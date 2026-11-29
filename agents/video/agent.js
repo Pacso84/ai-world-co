@@ -143,12 +143,11 @@ async function main() {
   console.log(`   ✍️  Szkript kész (${script.split(' ').length} szó) | $${r.costUsd.toFixed(4)}`);
 
   // 2) TTS + szó-időzítések (Microsoft Edge felolvasó — ingyenes)
-  const { MsEdgeTTS, OUTPUT_FORMAT } = await (await import('../../core/edge-tts.js')).edgeTts();   // új MS-host (10-12)
+  const etMod = await import('../../core/edge-tts.js');
+  const etKesz = await etMod.edgeTts();   // új MS-host (10-12)
   mkdirSync(OUT_DIR, { recursive: true });
-  const tts = new MsEdgeTTS();
-  await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, { wordBoundaryEnabled: true });
-  const { audioFilePath, metadataFilePath } = await tts.toFile(OUT_DIR, script);
-  tts.close();
+  // 11-29: védett hívás — a msedge-tts hiányzó szóidőzítésnél különben az egész folyamatot leállítja
+  const { audioFilePath, metadataFilePath } = await etMod.idozitettFelolvasas(etKesz, VOICE, script, OUT_DIR);
 
   // A könyvtár saját nevű fájlokat ír — átnevezzük a fix nevekre
   const mp3Path = join(OUT_DIR, 'weekly.mp3');
