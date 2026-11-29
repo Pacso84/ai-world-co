@@ -25,15 +25,19 @@ import { aznapElol } from './social-queue.js';
  * hálózatokon, de mind, ami aznap készült!"): 9 — a napi ~7–10 cikkből ami nem videóként
  * megy, az fotóként. A csatorna napi plafonja (config social_daily_caps.tiktok) ezért 12
  * = a napi 3 videó + 9 fotó.
+ * 2026-11-29 (user: „rád bízom”): 9 → 3, plafon 12 → 6. Mérve (nyilvános profil + Buffer, 300 poszt): 11-10-től
+ * napi 10–11 posztnál a fotók ~250 → 0–30 nézésre, a videók nagy része 0–2-re esett; napi ~5 posztnál
+ * (11-09-ig és 11-27–29) újra ~150–250. A TikTok a sűrű posztolást visszafogja — a kevesebb több.
  */
-export const FOTO_NAPI_MAX = 9;
+export const FOTO_NAPI_MAX = 3;
 
 /**
  * Futásonként legfeljebb ennyi fotó (2026-10-15, végső review I3: egy tömbben spamnek
  * látszana). 11-10: 1 → 4, mert a CI sokszor csak kétszer fut egy nap, és 1/futás mellett
  * a nap cikkeinek fele kimaradt (mérve: 11-10-én 8 cikkből 2 ment TikTokra).
+ * 11-29: 4 → 2 (napi 3 fotó két futásra oszlik, ne egy tömbben menjen ki).
  */
-export const FOTO_FUTASONKENT_MAX = 4;
+export const FOTO_FUTASONKENT_MAX = 2;
 
 const maiNap = now => new Date(now).toISOString().slice(0, 10);
 
