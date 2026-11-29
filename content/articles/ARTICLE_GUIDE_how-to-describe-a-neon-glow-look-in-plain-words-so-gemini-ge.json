@@ -1,0 +1,98 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge",
+    "company": "Google",
+    "tool": "Gemini",
+    "icon": "💡",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://support.google.com/gemini/answer/14286560",
+        "title": "Generate & edit images with Gemini Apps - Computer"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": {
+      "kifejezes": "how to use gemini neon",
+      "forras": [
+        "google-javaslat"
+      ],
+      "datum": "2026-11-29"
+    },
+    "extra_slot": null,
+    "written_at": "2026-11-29T16:40:35.963Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.00533,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2026-11-29T16:40:18.736Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1638
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [
+        "Minor: Step 1 says layout 'may look different on a phone or tablet' but then says steps follow 'computer version' — readers on phones might not realize early they should follow the desktop path",
+        "Minor: Specific UI element names like 'Library' (Step 5) and 'More' option (Step 6) are stated confidently despite acknowledging layouts vary — consider softer language like 'you might see a Library section'"
+      ],
+      "verdict": "A friendly, well-structured beginner guide with clear steps, good hedging language for variable UI, and a useful 'What this means for you' section. Minor clarity flag for phone users following a desktop-only guide and for confidently naming UI elements that might not exist in all layouts.",
+      "_aiCost": 0.0039114,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Hitelesség-kapu blokkolta: \"Nano Banana 2\" and \"Nano Banana Pro\" are stated as the actual names of Google's image models and attributed specific capabilities (reliable text rendering, extra detail for images with text) — these ",
+    "can_retry": true,
+    "rework_attempts": 2,
+    "reworked_from": "REJECTED_GUIDE_how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge.json",
+    "requeued_unchanged": false,
+    "nev_kifogas_kivetve": {
+      "at": "2026-11-29T16:40:18.953Z",
+      "nevek": [
+        "Nano Banana 2",
+        "Nano Banana Pro"
+      ],
+      "kifogasok": [
+        "\"Nano Banana 2\" and \"Nano Banana Pro\" are stated as the actual names of Google's image models and attributed specific capabilities (reliable text rendering, extra detail for images with text) — these model names are not on the verified-real list and appear to be fabricated."
+      ]
+    },
+    "published_at": "2026-11-29T16:40:41.528Z",
+    "slug": "how-to-generate-a-neon-glow-image-with-gemini-by-describing-it-in-plai",
+    "image_v": 2,
+    "image_at": "2026-11-29T16:41:37.904Z",
+    "seo": {
+      "keywords": [
+        "neon glow image Gemini",
+        "how to generate neon glow image",
+        "Gemini image prompt neon",
+        "neon style picture with Gemini",
+        "describe image Gemini neon",
+        "Gemini neon sign prompt"
+      ],
+      "seo_title": "How to Generate a Neon Glow Image with Gemini",
+      "meta_description": "Describe a neon-style picture in plain words and let Gemini create it. Plan four ideas for glow, color, background, and letters, then refine.",
+      "keresesek": [
+        "how to make neon glow",
+        "what makes neon signs glow",
+        "does neon glow in the dark",
+        "does neon glow"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-11-29T16:41:49.062Z"
+    },
+    "fact_verified_at": "2026-11-29T16:48:34.546Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words\"\nsubtitle: \"Learn four simple neon ideas and copy-paste prompts to get the glowing picture you have in mind, often on the first or second try.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"Google\"\ntool: \"Gemini\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"gemini\", \"image-generation\", \"prompts\", \"beginner\"]\n---\n\n# How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words\n\n> **In short:** You describe a neon-style picture in ordinary words, and Gemini generates it for you. Plan four ideas (glow, color, background, letter style) and expect one or two refinements. It creates a picture, not a real sign, and it can't promise the exact shade you imagine.\n\nBy the end of this guide, you'll have a neon-style picture that you described yourself, and you'll know how to adjust it when the first try is close but not quite right. This is for anyone who wants a glowing party invitation, a poster, or a fun wallpaper without design software. You don't need art skills. You only need to describe what you picture in your head.\n\n## Before you start\n\n- **A Google account** and a **computer with a web browser**. These steps follow the computer version of Gemini at gemini.google.com. You need to be signed in to use image features.\n- **Age requirements:** Google's official help center lists age rules for image features, and they differ for creating and editing. Check the help center for your age and country before you begin.\n- **Plan:** Basic image creation doesn't require mentioning a plan. Some image models and the redo option in Step 6 are available only with a Google AI plan. Check Google's official plan details rather than relying on this guide for what's included.\n- **Time:** About 15 minutes.\n\n## Step 1 — Sign in and find the image tool\n\nOpen your browser, go to gemini.google.com, and sign in with your Google account. The help center describes opening a **sidebar** from the top left of the page. Look for a small menu or three-line icon in that corner and click it. In the sidebar, look for an option related to **images**. Once you choose it, you should see an area where you can enter a prompt. A prompt is simply the written instruction you give the AI, like a request you'd make to a helpful friend.\n\nIf you can't find the sidebar, the layout may have changed or may look different on a phone or tablet. Look for a similar menu icon near the top of the screen. Google's official Gemini help center has the most current steps for your device.\n\nYou'll know it worked when you can see an image creation area with a box where you can type a description.\n\n## Step 2 — Choose your four neon ideas\n\nNeon looks come from four simple ideas, so decide on each one before you type. **Glow** is the light that seems to spill off the letters, like a shop sign in a dark window. **Color** is the tint of the light, such as pink, electric blue, or lime green. **Background** is what sits behind the light, such as a black wall, a night street, or a brick alley. **Letter style** is the shape of the letters, such as bubbly script, bold block capitals, or thin handwriting.\n\nWrite your four choices on paper or in a notes app. You don't need perfect wording. \"Pink glow, black background, bubbly script\" is enough. The clearer you are, the closer the first result is likely to be. If you're stuck, pick a color first and build the other choices around it. Pink and blue tend to look striking on dark backgrounds, so start there if you're unsure.\n\nYou'll know it worked when you have four short phrases ready to paste into your prompt.\n\n## Step 3 — Type your first prompt\n\nClick the text box in the image area and type your description. Put your four choices into one complete sentence. Gemini usually responds better to plain sentences than to a list of keywords.\n\n💬 Example: \"Create an image of the word [your word] in neon [color] letters with a soft glow on a [background] background.\"\n\nReplace each set of square brackets with your own words, and delete the brackets. For instance: \"Create an image of the word Party in neon pink letters with a soft glow on a black background.\" Then send it. Look for a send button at the end of the text box, or press Enter if your version supports it. The result takes a moment to appear. If you don't see a text box, look near the bottom of the page.\n\nYou'll know it worked when an image appears below your message, showing letters with colored light around them.\n\n## Step 4 — Look closely at the first result\n\nYour first picture is a draft, not the final answer. Check three things. Is the color right? Is the background dark enough for the glow to stand out? Are the letters spelled correctly? Image tools can still miss letters, especially with unusual words, so read the spelling yourself rather than trusting it.\n\nHere's what usually happens: the general idea matches, but one detail is off, such as a faint glow or plain lettering. That's normal, and you don't need to start over. Note the single thing you'd change, then move on to Step 5.\n\nIf the picture looks nothing like your idea, add more detail about the color and background, and try again. The help center also says you can upload an image as a reference when you create one, which can help if you already have a look in mind. Gemini can't guarantee the exact shade you're imagining, so treat the result as a close starting point.\n\nYou'll know it worked when you can name one specific thing you want to change.\n\n## Step 5 — Refine the picture with a follow-up edit\n\nTo change an image you've already made, look for your past images in the sidebar. The help center describes a **Library** area in the sidebar, so look for that first. If you don't see it, look for any section that holds your earlier creations, since menus can be arranged differently. Click the neon picture you want to edit. Look for a **Chat** option under the image, then type your change into the text box at the bottom and send it.\n\nKeep each edit to one or two changes so Gemini knows exactly what to adjust. Editing has its own age rule, so check the help center if you're unsure.\n\n💬 Example: \"Make the glow brighter and change the letters to [color], but keep the background and the font the same.\"\n\nYou'll know it worked when a new version appears with your change and the rest mostly unchanged.\n\n## Step 6 — Try a redo with a paid model (optional)\n\nIf you have a Google AI plan, you can ask Gemini to regenerate an image using a more advanced model. Google's help center says this option can add extra detail, especially for images with text. To use it, the help center says you first create an image, then look near the bottom right of that image for a **More** option, which may lead to a redo choice. If you don't see those words, look for a similar redo or regenerate option, since layouts can differ.\n\nBe aware of two limits. This option depends on your plan, so check Google's official plan details rather than assuming what's included. The help center also notes that if you reach your daily limit for images, you can't redo more images that day.\n\nIf you don't have a paid plan, skip this step. Your refined image from Step 5 is still a good result.\n\nYou'll know it worked when a redone image appears with more detail, or when you see a message that the option isn't available on your plan.\n\n## Common mistakes\n\n- **Writing a vague prompt.** \"Make something cool with neon\" gives Gemini too much freedom. Fix it by naming the color, background, and letter style every time.\n- **Trusting the spelling without checking.** Image tools can still miss letters, especially with unusual words. Fix it by reading the image carefully and asking for a correction in your next edit.\n- **Expecting a perfect first try.** Many results need one or two adjustments. Fix it by treating each version as a draft and changing one thing at a time.\n\nIt's also worth knowing what Gemini can't do here. It creates a picture from your description. It can't turn your design into a real glowing sign, and it can't promise the exact shade of pink you have in mind. Google's help center also asks you to use your discretion before you publish or rely on generated content, and not to violate others' copyright or privacy rights.\n\n## What this means for you\n\n- **In everyday life:** Make a glowing birthday banner, a retro-style party invitation, or a neon-themed phone wallpaper without opening design software.\n- **For your business or work:** Create a quick mockup of a neon sign idea for a café, event, or social post, then share it with a colleague to talk through before you hire a designer.\n- **If you're just getting started:** Begin with one simple word, like your first name, in one color on a dark background. Small wins build confidence quickly.\n\n## Try it now\n\nSign in to Gemini on your computer, open the image area from the sidebar, and type: \"Create an image of the word [your name] in neon [color] letters with a soft glow on a [background] background.\" Send it, look at the result for two minutes, and pick one thing to change.",
+  "original_title": "How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words"
+}

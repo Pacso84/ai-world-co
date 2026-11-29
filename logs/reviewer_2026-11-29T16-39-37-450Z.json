@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-11-29T16:39:29.052Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00378561,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-11-29T04-35-17-532Z_aiworld-editorial_This_Week_in_AI.json",
+      "article": "ARTICLE_2026-11-29T04-35-17-532Z_aiworld-editorial_This_Week_in_AI.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.003201
+    }
+  ],
+  "finished_at": "2026-11-29T16:39:37.450Z",
+  "duration_seconds": 8.398
+}

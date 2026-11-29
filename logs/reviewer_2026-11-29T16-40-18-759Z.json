@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-11-29T16:39:55.736Z",
+  "total": 1,
+  "passed": 0,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.009373030000000001,
+  "by_article": [],
+  "nev_felulbiralva": [
+    {
+      "file": "WRITER_GUIDE_how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge.json",
+      "cim": "How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words",
+      "nevek": [
+        "Nano Banana"
+      ],
+      "ujrabiralat": true,
+      "dontes": "PASS"
+    }
+  ],
+  "truth_blocked": 1,
+  "finished_at": "2026-11-29T16:40:18.759Z",
+  "duration_seconds": 23.023
+}
