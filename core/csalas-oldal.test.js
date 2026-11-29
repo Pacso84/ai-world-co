@@ -2,7 +2,7 @@
 // spec 8.6): papírlapos fejléc → legújabb csalás-hírek → átnézett útmutatók → bejelentő doboz → MI-címke.
 // Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
-import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt } from './csalas-oldal.js';
+import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt, csalasForrasHtml } from './csalas-oldal.js';
 import { peldaBlokk } from './csalas-sablon.js';
 import { BEJELENTES, ORSZAGFUGGETLEN } from './csalas-vedekezes.js';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -215,6 +215,29 @@ t('🌐 archív feliratok hu/es nyelven, {f} helyén a forrás', () => {
   assert.equal(CSALAS_UI.es.scWarnFrom.replace('{f}', 'FBI'), 'FBI · aviso oficial');
   assert.ok(oldal([A1], 'hu').includes('FBI-figyelmeztetés · 2026-09-17'));
   for (const l of ['hu', 'es']) assert.notEqual(CSALAS_UI[l].scEarlier, CSALAS_UI.en.scEarlier);
+});
+
+// 📄 11-29 (user: „de ezkehez irjuk ki a forrást is!”): a csalás-archív teljes oldalán látható forrás-doboz
+t('📄 forrás-doboz: név + dátum + link a hivatalos figyelmeztetésre, a lap nyelvén', () => {
+  const meta = { source_link: 'https://www.ic3.gov/PSA/2026/PSA260917', source_id: 'ic3-psa', source_name: 'FBI Internet Crime Complaint Center (IC3)' };
+  const d = iso => 'D:' + iso;
+  const en = csalasForrasHtml(meta, { forrasDatum: '2026-09-17', forrasNev: 'FBI' }, 'en', d);
+  assert.match(en, /<a href="https:\/\/www\.ic3\.gov\/PSA\/2026\/PSA260917" target="_blank" rel="noopener">/);
+  assert.ok(en.includes('Source:') && en.includes('public service announcement') && en.includes('D:2026-09-17'));
+  const hu = csalasForrasHtml(meta, { forrasDatum: '2026-09-17', forrasNev: 'FBI' }, 'hu', d);
+  assert.ok(hu.includes('Forrás:') && hu.includes('figyelmeztetése') && !hu.includes('public service'), 'a hu oldalon ne legyen angol mondat');
+  const es = csalasForrasHtml(meta, { forrasDatum: '2026-09-17', forrasNev: 'FBI' }, 'es', d);
+  assert.ok(es.includes('Fuente:') && es.includes('aviso') && !es.includes('public service'));
+});
+t('📄 forrás-doboz: nem jóváhagyott (nem https) link → nincs doboz; ismeretlen forrás → a source_name', () => {
+  assert.equal(csalasForrasHtml({ source_link: 'javascript:alert(1)' }, null, 'en'), '');
+  assert.equal(csalasForrasHtml({}, null, 'en'), '');
+  const x = csalasForrasHtml({ source_link: 'https://blog.google/x', source_name: 'Google <Blog>' }, null, 'hu');
+  assert.ok(x.includes('Google &lt;Blog&gt;') && x.includes('Forrás:'));
+});
+t('🔌 a build a csalás-archív oldalon kirajzolja a forrás-dobozt', () => {
+  const src = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
+  assert.match(src, /csalasForrasHtml\(/);
 });
 
 if (hiba) { console.log(`\n❌ csalas-oldal: ${hiba} hiba`); process.exit(1); }
