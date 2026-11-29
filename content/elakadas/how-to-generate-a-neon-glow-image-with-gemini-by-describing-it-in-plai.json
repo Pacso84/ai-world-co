@@ -1,0 +1,89 @@
+{
+  "slug": "how-to-generate-a-neon-glow-image-with-gemini-by-describing-it-in-plai",
+  "probalva": "2026-11-29T16:51:04.544Z",
+  "doboz": {
+    "keszult": "2026-11-29T16:51:04.544Z",
+    "enHash": "87dbf1870091902844c3e9186b533adcd02f7338",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/14286560": "Generate & edit images with Gemini Apps - Computer"
+    },
+    "en": [
+      {
+        "symptom": "I can't find the image option in Gemini.",
+        "why": "To use this feature, you must be signed in to Gemini Apps. Availability in any specific Gemini app is also limited to the supported languages and countries of that app.",
+        "fix": "On your computer, go to gemini.google.com. On the top left, click Open Sidebar Images. Then choose a template or enter your prompt to generate an image with Nano Banana.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "Gemini won't generate images on my account.",
+        "why": "To generate images, you must be 13 (or the applicable age in your country) or over. If you are signed in to a school account, you may be subject to different access restrictions.",
+        "fix": "Check that you meet the age requirement for your country. If you are signed in to a school account, you may be subject to different access restrictions.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "The Redo with Pro option stopped working for me.",
+        "why": "If you reach your daily quota of Nano Banana 2 images, you can't redo any additional images with Nano Banana Pro.",
+        "fix": "If you have a Google AI plan, you can use Nano Banana Pro to regenerate an image. At the bottom right, click More Redo with Pro.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "My image keeps coming from the wrong Nano Banana model.",
+        "why": "Nano Banana Lite is used when the Gemini model is set to Flash-Lite. Nano Banana 2 is selected when you make an image request with the Gemini model set to Flash or Pro.",
+        "fix": "Switch your Gemini model before you create your image request. To access Nano Banana Pro, set the Gemini model to Pro and state in your prompt that you want to redo an image.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Nem találom a képlehetőséget a Gemini alkalmazásban.",
+        "why": "A funkció használatához be kell jelentkezned a Gemini Appsba. Az egyes Gemini-alkalmazásokban való elérhetőség az adott alkalmazás által támogatott nyelvekre és országokra is korlátozódik.",
+        "fix": "A számítógépeden nyisd meg a gemini.google.com oldalt. A bal felső sarokban kattints az Open Sidebar Images lehetőségre. Ezután válassz egy sablont, vagy írd be a promptodat, hogy képet generálj a Nano Banana segítségével.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "A Gemini nem generál képeket a fiókomban.",
+        "why": "Képek generálásához legalább 13 évesnek kell lenned, vagy el kell érned az országodban érvényes korhatárt. Ha iskolai fiókkal vagy bejelentkezve, eltérő hozzáférési korlátozások vonatkozhatnak rád.",
+        "fix": "Ellenőrizd, hogy megfelelsz-e az országodban érvényes korhatárnak. Ha iskolai fiókkal vagy bejelentkezve, eltérő hozzáférési korlátozások vonatkozhatnak rád.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "A Redo with Pro lehetőség már nem működik nálam.",
+        "why": "Ha eléred a Nano Banana 2-képek napi kvótáját, további képeket már nem készíthetsz újra a Nano Banana Pro segítségével.",
+        "fix": "Ha rendelkezel Google AI-csomaggal, a Nano Banana Pro segítségével újragenerálhatsz egy képet. A jobb alsó sarokban kattints a More Redo with Pro lehetőségre.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "A képem folyamatosan a nem megfelelő Nano Banana-modellből érkezik.",
+        "why": "A rendszer a Nano Banana Lite modellt használja, amikor a Gemini modellje Flash-Lite-ra van állítva. A Nano Banana 2 van kiválasztva, amikor képkérést küldesz, és a Gemini modellje Flash vagy Pro értékre van állítva.",
+        "fix": "A képkérés létrehozása előtt válts Gemini-modellt. A Nano Banana Pro eléréséhez állítsd a Gemini modellt Pro értékre, és írd bele a promptodba, hogy újra szeretnél készíteni egy képet.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "No encuentro la opción de imágenes en Gemini.",
+        "why": "Para usar esta función, debes haber iniciado sesión en Gemini Apps. La disponibilidad en una aplicación específica de Gemini también está limitada a los idiomas y países admitidos por esa aplicación.",
+        "fix": "En tu ordenador, ve a gemini.google.com. En la parte superior izquierda, haz clic en Open Sidebar Images. Después, elige una plantilla o introduce tu instrucción para generar una imagen con Nano Banana.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "Gemini no genera imágenes en mi cuenta.",
+        "why": "Para generar imágenes, debes tener 13 años (o la edad aplicable en tu país) o más. Si has iniciado sesión con una cuenta escolar, es posible que estés sujeto a restricciones de acceso diferentes.",
+        "fix": "Comprueba que cumples el requisito de edad de tu país. Si has iniciado sesión con una cuenta escolar, es posible que estés sujeto a restricciones de acceso diferentes.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "La opción Redo with Pro ha dejado de funcionar para mí.",
+        "why": "Si alcanzas tu cuota diaria de imágenes de Nano Banana 2, no puedes rehacer ninguna imagen adicional con Nano Banana Pro.",
+        "fix": "Si tienes un plan de Google AI, puedes usar Nano Banana Pro para volver a generar una imagen. En la parte inferior derecha, haz clic en More Redo with Pro.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      },
+      {
+        "symptom": "Mi imagen sigue generándose con el modelo de Nano Banana equivocado.",
+        "why": "Nano Banana Lite se usa cuando el modelo de Gemini está configurado en Flash-Lite. Nano Banana 2 se selecciona cuando haces una solicitud de imagen con el modelo de Gemini configurado en Flash o Pro.",
+        "fix": "Cambia el modelo de Gemini antes de crear tu solicitud de imagen. Para acceder a Nano Banana Pro, configura el modelo de Gemini en Pro e indica en tu instrucción que quieres rehacer una imagen.",
+        "source": "https://support.google.com/gemini/answer/14286560"
+      }
+    ]
+  }
+}

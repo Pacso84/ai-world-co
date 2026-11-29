@@ -1285,16 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179477543007695",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Set Up Gemini as Your Default Helper on an \" — Az útmutató ellentmond önmagának: a bevezetésben a 'home button' (home gomb) lenyomva tartásáról van szó, de az 5. lépésben a 'power button' (bekapcsoló gomb) lenyomva tartásáról. A legtöbb modern Android telefonon a bekapcsoló gomb a helyes módszer a Gemini aktiválására, nem a home gomb. (áll",
-      "ref": "ARTICLE_GUIDE_how-to-set-up-gemini-as-your-default-helper-on-an-android-ph.json",
-      "open": true,
-      "at": "2026-11-15T20:43:50.076Z"
-    },
-    {
       "id": "m179477546669258",
       "from": "fact-check",
       "to": "ceo",
@@ -2685,6 +2675,15 @@
       "ref": "ARTICLE_2026-11-29T04-35-17-532Z_aiworld-editorial_This_Week_in_AI.json",
       "open": true,
       "at": "2026-11-29T16:49:03.993Z"
+    },
+    {
+      "id": "m179597146896398",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "2 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-11-29T16:57:48.963Z"
     }
   ]
 }

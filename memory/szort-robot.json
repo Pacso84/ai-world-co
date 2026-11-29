@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Szétszórt-robot JELZÉS naponta (core/szort-robot.js). Írja: core/traffic-log.js a CI-ban. Semmiből nem von le.",
-    "updated": "2026-11-29T04:51:52.415Z"
+    "updated": "2026-11-29T17:00:23.810Z"
   },
   "days": {
     "2026-11-04": {
@@ -258,13 +258,11 @@
       }
     },
     "2026-11-27": {
-      "elteres": 8,
-      "becsles": 16,
+      "elteres": 0,
+      "becsles": 0,
       "jelzes": false,
-      "orszagok": {
-        "CN": 7,
-        "US": 1
-      }
+      "orszagok": {},
+      "becsult": true
     },
     "2026-11-28": {
       "elteres": 3,

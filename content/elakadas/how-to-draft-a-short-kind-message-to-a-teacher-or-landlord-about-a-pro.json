@@ -1,5 +1,54 @@
 {
   "slug": "how-to-draft-a-short-kind-message-to-a-teacher-or-landlord-about-a-pro",
-  "probalva": "2026-10-29T14:48:10.708Z",
-  "doboz": null
+  "probalva": "2026-11-29T16:51:04.544Z",
+  "doboz": {
+    "keszult": "2026-11-29T16:51:04.544Z",
+    "enHash": "63c47d446485465a0d59209ca8f5ea4b351dfb86",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/18741629": "Draft Gmail messages in Gemini chats - Computer",
+      "https://support.google.com/gemini/answer/13275746": "Send feedback or report a problem with Gemini Apps - Computer"
+    },
+    "en": [
+      {
+        "symptom": "How do I move Gemini's email draft into my Gmail so I can send it?",
+        "why": "Gemini can draft and refine Gmail messages within the Gemini chat. To draft Gmail messages in Gemini, Google Workspace must be connected to Gemini Apps.",
+        "fix": "In Gemini: below the draft, select Edit in Gmail, and a new Gmail compose window opens with the drafted email content, subject, and recipient (if specified in your prompt). If that option is missing, make sure Google Workspace is connected to Gemini Apps first.",
+        "source": "https://support.google.com/gemini/answer/18741629"
+      },
+      {
+        "symptom": "Gemini gave me an answer that seems wrong or unsafe. How do I report it?",
+        "why": "If you get a response that's inaccurate or that you feel is unsafe, you can give feedback on that response. You need to be signed in to Gemini Apps to give feedback on a response.",
+        "fix": "In Gemini: sign in to Gemini Apps, since you need to be signed in to give feedback on a response. Below the response, click Bad response, and optionally select a reason and enter additional feedback. Click Submit after you add additional feedback.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Hogyan helyezhetem át a Gemini e-mail-piszkozatát a Gmailbe, hogy elküldhessem?",
+        "why": "A Gemini a Gemini-csevegésen belül képes Gmail-üzeneteket megfogalmazni és finomítani. Gmail-üzenetek Gemini-beli megfogalmazásához a Google Workspace-nek csatlakoztatva kell lennie a Gemini Appshez.",
+        "fix": "A Geminiben: a piszkozat alatt válaszd az Edit in Gmail lehetőséget, és megnyílik egy új Gmail-üzenetíró ablak a megfogalmazott e-mail tartalmával, tárgyával és címzettjével (ha megadtad az utasításodban). Ha ez a lehetőség hiányzik, először ellenőrizd, hogy a Google Workspace csatlakoztatva van-e a Gemini Appshoz.",
+        "source": "https://support.google.com/gemini/answer/18741629"
+      },
+      {
+        "symptom": "A Gemini olyan választ adott, amely helytelennek vagy nem biztonságosnak tűnik. Hogyan jelenthetem?",
+        "why": "Ha pontatlan választ kapsz, vagy úgy érzed, hogy nem biztonságos, visszajelzést adhatsz az adott válaszról. A válaszról való visszajelzéshez be kell jelentkezned a Gemini Appsbe.",
+        "fix": "A Geminiben: jelentkezz be a Gemini Appsbe, mivel a válaszról való visszajelzéshez be kell lenned jelentkezve. A válasz alatt kattints a Bad response lehetőségre, majd opcionálisan válassz egy indokot, és adj meg további visszajelzést. Miután hozzáadtad a további visszajelzést, kattints a Submit gombra.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "¿Cómo paso el borrador de correo electrónico de Gemini a mi Gmail para poder enviarlo?",
+        "why": "Gemini puede redactar y perfeccionar mensajes de Gmail dentro del chat de Gemini. Para redactar mensajes de Gmail en Gemini, Google Workspace debe estar conectado a Gemini Apps.",
+        "fix": "En Gemini: debajo del borrador, selecciona Edit in Gmail y se abrirá una nueva ventana de redacción de Gmail con el contenido, el asunto y el destinatario del correo redactado (si se especificó en tu indicación). Si falta esa opción, asegúrate primero de que Google Workspace esté conectado a Gemini Apps.",
+        "source": "https://support.google.com/gemini/answer/18741629"
+      },
+      {
+        "symptom": "Gemini me dio una respuesta que parece incorrecta o insegura. ¿Cómo la denuncio?",
+        "why": "Si recibes una respuesta inexacta o que consideras insegura, puedes enviar comentarios sobre esa respuesta. Debes haber iniciado sesión en Gemini Apps para enviar comentarios sobre una respuesta.",
+        "fix": "En Gemini: inicia sesión en Gemini Apps, ya que debes haber iniciado sesión para enviar comentarios sobre una respuesta. Debajo de la respuesta, haz clic en Bad response y, opcionalmente, selecciona un motivo e introduce comentarios adicionales. Haz clic en Submit después de añadir comentarios adicionales.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      }
+    ]
+  }
 }
