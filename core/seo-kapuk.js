@@ -21,6 +21,9 @@ import { cimTag } from './title-tag.js';
 // 2. rész ÉLES 2026-11-26 (user a 10 minta után: „rádbízom! … minél több olvasót vonzzon”). Vissza: false.
 export const SEO_ELES_BE = true;
 
+/** 3. rész (hu/es keresőcím): KI — a user a 10+10 minta után kapcsolja be. Vissza: false. */
+export const SEO_HUES_BE = false;
+
 export const CIM_MIN = 25;
 export const CIM_MAX = 60;
 export const LEIRAS_MIN = 120;
@@ -126,4 +129,4 @@ export function fejCimEsLeiras({ title, description, kereso }) {
   return { titleTag: cimTag(withBrand(kereso.cim)), metaDesc: kereso.leiras };
 }
 
-export default { SEO_ELES_BE, seoKapuk, igeretKapuk, keresoFej, fejCimEsLeiras, withBrand };
+export default { SEO_ELES_BE, SEO_HUES_BE, seoKapuk, igeretKapuk, keresoFej, fejCimEsLeiras, withBrand };
