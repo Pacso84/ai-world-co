@@ -1,7 +1,7 @@
 {
-  "at": "2026-11-28T16:45:29.451Z",
-  "kikuldve": 0,
-  "keres": 0,
+  "at": "2026-11-29T04:51:28.831Z",
+  "kikuldve": 3,
+  "keres": 3,
   "csatornak": [
     "tiktok",
     "threads"
@@ -9,14 +9,14 @@
   "problems": [
     {
       "code": "KOZZETETEL_BUKOTT",
-      "detail": "threads: a Buffer 4 posztot NEM tudott közzétenni az utolsó 48 órában (error 4, sent 6) · pl. „A simple two-prompt trick catches AI mis” — An unknown error has occurred. Please retry the post again, and get in touch if this persists. / [Si — nézd meg a Bufferben (Sent → hibás), és küldd újra"
+      "detail": "threads: a Buffer 4 posztot NEM tudott közzétenni az utolsó 48 órában (sending 1, sent 5, error 4) · pl. „A simple two-prompt trick catches AI mis” — An unknown error has occurred. Please retry the post again, and get in touch if this persists. / [Si — nézd meg a Bufferben (Sent → hibás), és küldd újra"
     }
   ],
   "tiktokMa": {
-    "nap": "2026-11-28",
-    "db": 3,
+    "nap": "2026-11-29",
+    "db": 1,
     "plafon": 12,
-    "video": 2,
-    "foto": 1
+    "video": 1,
+    "foto": 0
   }
 }

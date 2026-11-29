@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T16:45:26.727Z",
+  "at": "2026-11-29T04:49:45.417Z",
   "send": {
     "fazis": "send",
     "ok": true
@@ -11,11 +11,14 @@
       "ok": true,
       "reason": "",
       "nev": "Schibsted Grotesk"
-    },
-    "tiktokExtraOk": "nincs miből több videót gyártani: az elmúlt 7 nap minden videózható útmutatójából készült már videó"
+    }
   },
   "send_extra": {
     "fazis": "send_extra",
+    "ok": true
+  },
+  "send_csalas": {
+    "fazis": "send_csalas",
     "ok": true
   }
 }

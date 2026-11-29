@@ -1,5 +1,71 @@
 {
   "slug": "drafting-professional-presentations-from-scratch-using-microsoft-copil",
-  "probalva": "2026-10-29T14:48:10.708Z",
-  "doboz": null
+  "probalva": "2026-11-29T04:43:00.598Z",
+  "doboz": {
+    "keszult": "2026-11-29T04:43:00.598Z",
+    "enHash": "5cafff09b0e467ce14ef00a7aa0cd887bc1b302b",
+    "forrasok": {
+      "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts": "Add content to Microsoft Copilot Chat prompts"
+    },
+    "en": [
+      {
+        "symptom": "Copilot gives generic answers and ignores my own files",
+        "why": "Adding content to your prompts in Copilot Chat helps you get more specific and detailed results from Copilot.",
+        "fix": "Open the menu in the Message Copilot compose box and select Add content. Then upload images and files from your device, or attach cloud files from your OneDrive.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      },
+      {
+        "symptom": "Can Copilot answer questions about pictures inside my presentation file?",
+        "why": "Copilot Chat can answer questions about uploaded images and images embedded in other files, such as PowerPoint presentations.",
+        "fix": "Add the presentation to your prompt using Add content. Then ask your question about the images in that file.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      },
+      {
+        "symptom": "I can't add my files to Copilot Chat",
+        "why": "Without a Microsoft Copilot subscription, there are some limitations to adding content and using agents in Copilot Chat.",
+        "fix": "Go to Copilot Chat and sign in with your Microsoft 365 account. Then open the menu in the Message Copilot compose box and select Add content.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Copilot általános válaszokat ad, és figyelmen kívül hagyja a saját fájljaimat",
+        "why": "Ha tartalmat adsz a Copilot Chatben írt kéréseidhez, konkrétabb és részletesebb eredményeket kaphatsz a Copilottól.",
+        "fix": "Nyisd meg a menüt a Message Copilot írási mezőjében, és válaszd az Add content lehetőséget. Ezután tölts fel képeket és fájlokat az eszközödről, vagy csatolj felhőben tárolt fájlokat a OneDrive-ból.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      },
+      {
+        "symptom": "A Copilot tud válaszolni a bemutatófájlomban lévő képekkel kapcsolatos kérdésekre?",
+        "why": "A Copilot Chat válaszolni tud a feltöltött képekkel, valamint más fájlokba, például PowerPoint-bemutatókba beágyazott képekkel kapcsolatos kérdésekre.",
+        "fix": "Az Add content használatával add hozzá a bemutatót a kérésedhez. Ezután tedd fel a fájlban lévő képekkel kapcsolatos kérdésedet.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      },
+      {
+        "symptom": "Nem tudom hozzáadni a fájljaimat a Copilot Chathez",
+        "why": "Microsoft Copilot-előfizetés nélkül bizonyos korlátozások vonatkoznak a tartalom hozzáadására és az ügynökök használatára a Copilot Chatben.",
+        "fix": "Nyisd meg a Copilot Chatet, és jelentkezz be a Microsoft 365-fiókoddal. Ezután nyisd meg a menüt a Message Copilot írási mezőjében, és válaszd az Add content lehetőséget.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Copilot da respuestas genéricas e ignora mis propios archivos",
+        "why": "Añadir contenido a tus indicaciones en Copilot Chat te ayuda a obtener resultados más específicos y detallados de Copilot.",
+        "fix": "Abre el menú del cuadro de redacción Message Copilot y selecciona Add content. Después, carga imágenes y archivos desde tu dispositivo, o adjunta archivos de la nube desde tu OneDrive.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      },
+      {
+        "symptom": "¿Puede Copilot responder preguntas sobre imágenes dentro de mi archivo de presentación?",
+        "why": "Copilot Chat puede responder preguntas sobre imágenes cargadas e imágenes insertadas en otros archivos, como presentaciones de PowerPoint.",
+        "fix": "Añade la presentación a tu indicación mediante Add content. Después, haz tu pregunta sobre las imágenes de ese archivo.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      },
+      {
+        "symptom": "No puedo añadir mis archivos a Copilot Chat",
+        "why": "Sin una suscripción a Microsoft Copilot, existen algunas limitaciones para añadir contenido y usar agentes en Copilot Chat.",
+        "fix": "Ve a Copilot Chat e inicia sesión con tu cuenta de Microsoft 365. Después, abre el menú del cuadro de redacción Message Copilot y selecciona Add content.",
+        "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+      }
+    ]
+  }
 }
