@@ -18,6 +18,8 @@
 // ===================================================================
 
 import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 
 // ── 2026-10-24: ÚJ TOKEN (Sec-MS-GEC v2) ────────────────────────────
 // MI TÖRTÉNT: 10-24-én mind a 3 futásban „Unexpected server response: 200" → 0 Reel, 0 TikTok-videó.
@@ -73,6 +75,44 @@ export async function edgeTts() {
   return kesz;
 }
 
+// ── SZÓIDŐZÍTÉSES FELOLVASÁS FÁJLBA (2026-11-29) ────────────────────
+// Élesben 11-29 16:53: „ENOENT: no such file or directory, unlink …/.video-munka/h3/metadata.json”
+// → a délutáni Reel-gyártás ÖSSZEOMLOTT (0 Reel, TikTok 1/2). OK: a msedge-tts 2.0.7 hibája —
+// ha a Microsoft egy szakaszhoz hangot küld, de szóidőzítést NEM, a könyvtár a soha létre nem
+// hozott metadata.json-t próbálja törölni EGY ESEMÉNYKEZELŐBEN; ez nem elkapható kivétel, az egész
+// folyamatot leállítja (a Kokoro-tartalék sem kap szót). Ezért:
+//   1) a metadata.json-t ELŐRE létrehozzuk → a törlés sikerül, a könyvtár rendes hibával tér vissza;
+//   2) „No metadata received” esetén a szakaszt szóidőzítés NÉLKÜL újra felolvastatjuk (külön
+//      almappába, hogy a félbehagyott első írás ne keveredjen bele) → üres szólista = egyenletes
+//      felirat-ütem (core/motion-reel.js idovonal()), a hang ugyanaz a Microsoft-hang marad.
+export const NINCS_IDOZITES_RX = /No metadata received/i;
+
+/** Hang + szóidőzítés fájlba. → { audioFilePath, metadataFilePath|null, szoIdozites:boolean } */
+export async function idozitettFelolvasas({ MsEdgeTTS, OUTPUT_FORMAT }, voice, szoveg, dir,
+  { formatum = OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, naplo = console.log } = {}) {
+  mkdirSync(dir, { recursive: true });
+  const meta = join(dir, 'metadata.json');
+  writeFileSync(meta, '');   // a könyvtár hibája ellen (lásd fent) — siker esetén felülírja
+  const tts = new MsEdgeTTS();
+  try {
+    await tts.setMetadata(voice, formatum, { wordBoundaryEnabled: true });
+    const { audioFilePath, metadataFilePath } = await tts.toFile(dir, szoveg);
+    return { audioFilePath, metadataFilePath, szoIdozites: true };
+  } catch (e) {
+    if (!NINCS_IDOZITES_RX.test(String(e?.message || e))) throw e;
+    naplo('   ⚠️ a felolvasó nem küldött szóidőzítést — újra, időzítés nélkül (egyenletes felirat-ütem)');
+  } finally { try { tts.close?.(); } catch { /* */ } }
+  try { rmSync(meta, { force: true }); } catch { /* */ }
+  const ujraDir = join(dir, 'ujra');
+  mkdirSync(ujraDir, { recursive: true });
+  const tts2 = new MsEdgeTTS();
+  try {
+    await tts2.setMetadata(voice, formatum);
+    const { audioFilePath } = await tts2.toFile(ujraDir, szoveg);
+    return { audioFilePath, metadataFilePath: null, szoIdozites: false };
+  } finally { try { tts2.close?.(); } catch { /* */ } }
+}
+
 // ── TÜRELMES SZINTÉZIS (2026-10-14) ─────────────────────────────────
 // Élesben: „Edge TTS WebSocket error: Unexpected server response: 429" — a Microsoft
 // egy futásban sok kérést kapott (a nap Reeljeinek újragyártása + a TikTok-extra), és
@@ -104,4 +144,4 @@ export async function hangSzintezis({ MsEdgeTTS, OUTPUT_FORMAT }, voice, szoveg,
   }
 }
 
-export default { SZINTEZIS_HOST, SZINTEZIS_UT, EDGE_TTS_COMMIT, szintezisUrl, edgeTts, hangSzintezis };
+export default { SZINTEZIS_HOST, SZINTEZIS_UT, EDGE_TTS_COMMIT, szintezisUrl, edgeTts, hangSzintezis, idozitettFelolvasas };

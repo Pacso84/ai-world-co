@@ -95,3 +95,6 @@ core/*.tmp-*
 # git-történetben: mérve 165,9 KB/commit a stabil 14,3 KB helyett (11,6×),
 # ~335 MB/év, VÉGLEGESEN. Ingyenes és újraépíthető adat — nem való ide.
 memory/memory-embeddings.json
+
+# Reel-gyártás munkamappája (11-29: a TTS-összeomlás után bent maradt és a CI becommitolta)
+.video-munka/

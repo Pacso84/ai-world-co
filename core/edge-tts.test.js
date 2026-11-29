@@ -1,7 +1,9 @@
 // core/edge-tts.js — a felolvasó az ÚJ Microsoft-hoston (2026-10-12). Hálózat nélkül.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'fs';
-import { edgeTts, SZINTEZIS_HOST, SZINTEZIS_UT, szintezisUrl, beallitTokenForras, EDGE_TTS_COMMIT } from './edge-tts.js';
+import { readFileSync, writeFileSync, existsSync, unlinkSync, mkdtempSync, rmSync } from 'fs';
+import { join } from 'path';
+import { tmpdir } from 'os';
+import { edgeTts, SZINTEZIS_HOST, SZINTEZIS_UT, szintezisUrl, beallitTokenForras, EDGE_TTS_COMMIT, idozitettFelolvasas } from './edge-tts.js';
 
 // 10-24: a v2 tokent a Python edge-tts adja (CI-ban telepítve) — a tesztben hamis forrás, hálózat/Python nélkül.
 // A minta-token VALÓDI: az USA-beli próbafutás (tts-proba.yml, 10-24) írta ki az 1761350400-as időpontra.
@@ -100,6 +102,61 @@ await t('🔴 10-28: a félbeszakadt adás („Stream closed … no turn.end”)
 await t('🔌 a Reel-gyártó (short-video.js) az újrapróbáló szintézist használja', async () => {
   const src = readFileSync(new URL('../core/short-video.js', import.meta.url), 'utf-8');
   assert.match(src, /await et\.hangSzintezis\(\{ MsEdgeTTS, OUTPUT_FORMAT \}, voice, cards\[i\]\.mond\)/);
+});
+
+// ── 11-29: hiányzó szóidőzítés ne döntse le a Reel-gyártást ──
+// Hamis MsEdgeTTS, ami a msedge-tts 2.0.7 valódi viselkedését utánozza: üres szóidőzítésnél
+// a metadata.json-t TÖRÖLNI próbálja — ha nem létezik, az élesben nem elkapható ENOENT (itt: hibás jelzés).
+function hamisIdozitoTts({ uresIdozites }) {
+  const hivasok = [];
+  class F {
+    async setMetadata(voice, fmt, opt) { this.ido = !!opt?.wordBoundaryEnabled; hivasok.push({ ido: this.ido }); }
+    async toFile(dir, szoveg) {
+      const audio = join(dir, 'audio.mp3');
+      writeFileSync(audio, 'MP3:' + szoveg);
+      if (!this.ido) return { audioFilePath: audio, metadataFilePath: null };
+      const meta = join(dir, 'metadata.json');
+      if (uresIdozites) {
+        if (!existsSync(meta)) { hivasok.push({ osszeomlas: true }); throw new Error('ENOENT unlink (élesben: folyamat-összeomlás)'); }
+        unlinkSync(meta);
+        throw new Error('No metadata received');
+      }
+      writeFileSync(meta, JSON.stringify({ Metadata: [{ Type: 'WordBoundary', Data: { Offset: 0, Duration: 1e6, text: { Text: 'Hi' } } }] }));
+      return { audioFilePath: audio, metadataFilePath: meta };
+    }
+    close() {}
+  }
+  return { kesz: { MsEdgeTTS: F, OUTPUT_FORMAT: { AUDIO_24KHZ_96KBITRATE_MONO_MP3: 'mp3' } }, hivasok };
+}
+
+await t('🔴 11-29: üres szóidőzítésnél NEM omlik össze — időzítés nélkül újra felolvas, a hang megvan', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ett-'));
+  const { kesz, hivasok } = hamisIdozitoTts({ uresIdozites: true });
+  const r = await idozitettFelolvasas(kesz, 'v', 'Szia', join(dir, 'h3'), { naplo: () => {} });
+  assert.ok(!hivasok.some(h => h.osszeomlas), 'a könyvtár a nem létező metadata.json-t törölte volna → élesben összeomlás');
+  assert.equal(r.szoIdozites, false);
+  assert.equal(r.metadataFilePath, null);
+  assert.equal(readFileSync(r.audioFilePath, 'utf-8'), 'MP3:Szia');
+  assert.deepEqual(hivasok.map(h => h.ido).filter(x => x !== undefined), [true, false]);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+await t('rendes esetben a szóidőzítés megmarad (egy hívás)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ett-'));
+  const { kesz, hivasok } = hamisIdozitoTts({ uresIdozites: false });
+  const r = await idozitettFelolvasas(kesz, 'v', 'Szia', join(dir, 'h0'), { naplo: () => {} });
+  assert.equal(r.szoIdozites, true);
+  assert.equal(JSON.parse(readFileSync(r.metadataFilePath, 'utf-8')).Metadata.length, 1);
+  assert.equal(hivasok.length, 1);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+await t('🔌 a motion-reel és a heti videó-agent a védett felolvasást használja (nem közvetlen toFile-t)', async () => {
+  for (const f of ['../core/motion-reel.js', '../agents/video/agent.js']) {
+    const src = readFileSync(new URL(f, import.meta.url), 'utf-8');
+    assert.match(src, /idozitettFelolvasas\(/, f);
+    assert.doesNotMatch(src, /tts\.toFile\(/, f + ' még közvetlenül hívja a toFile-t');
+  }
 });
 
 if (hiba) { console.log(`\n❌ edge-tts.test: ${hiba} hiba`); process.exit(1); }

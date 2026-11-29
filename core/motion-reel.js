@@ -381,12 +381,8 @@ function hangHossz(ut) {
 async function felolvas(et, kesz, voice, szoveg, dir, nev) {
   for (let proba = 0; ; proba++) {
     try {
-      const tts = new kesz.MsEdgeTTS();
-      await tts.setMetadata(voice, kesz.OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, { wordBoundaryEnabled: true });
-      const alDir = join(dir, nev);
-      mkdirSync(alDir, { recursive: true });
-      const { audioFilePath, metadataFilePath } = await tts.toFile(alDir, szoveg);
-      tts.close?.();
+      // 11-29: a védett hívás (core/edge-tts.js idozitettFelolvasas) — a hiányzó szóidőzítés nem dönti le a gyártást
+      const { audioFilePath, metadataFilePath } = await et.idozitettFelolvasas(kesz, voice, szoveg, join(dir, nev));
       const sz = [];
       if (metadataFilePath && existsSync(metadataFilePath)) {
         const j = JSON.parse(readFileSync(metadataFilePath, 'utf-8'));
