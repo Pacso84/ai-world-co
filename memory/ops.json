@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179571609162133",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-26T18:01:31.621Z",
-      "updated": "2026-11-26T18:01:31.798Z"
-    },
-    {
-      "id": "t17957160918003",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-11-26T18:01:31.800Z",
-      "updated": "2026-11-26T18:01:31.996Z"
-    },
-    {
-      "id": "t179571609207193",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-26T18:01:32.071Z",
-      "updated": "2026-11-26T18:01:32.262Z"
-    },
-    {
-      "id": "t179571609226442",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-26T18:01:32.264Z",
-      "updated": "2026-11-26T18:01:32.454Z"
-    },
-    {
-      "id": "t179571609249468",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-26T18:01:32.494Z",
-      "updated": "2026-11-26T18:01:32.691Z"
-    },
-    {
-      "id": "t179571609269249",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-11-26T18:01:32.692Z",
-      "updated": "2026-11-26T18:01:32.898Z"
-    },
-    {
-      "id": "t179571609290066",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-26T18:01:32.900Z",
-      "updated": "2026-11-26T18:01:57.842Z"
-    },
-    {
-      "id": "t179571611784471",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-11-26T18:01:57.844Z",
-      "updated": "2026-11-26T18:02:33.561Z"
-    },
-    {
-      "id": "t179575845843544",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-11-27T05:47:38.435Z",
-      "updated": "2026-11-27T05:47:38.635Z"
-    },
-    {
-      "id": "t179575845863783",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-11-27T05:47:38.637Z",
-      "updated": "2026-11-27T05:48:11.141Z"
-    },
-    {
-      "id": "t179575849114370",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-11-27T05:48:11.143Z",
-      "updated": "2026-11-27T05:48:23.165Z"
-    },
-    {
-      "id": "t179575850321994",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-11-27T05:48:23.219Z",
-      "updated": "2026-11-27T05:51:37.554Z"
-    },
-    {
-      "id": "t179575869755534",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-27T05:51:37.555Z",
-      "updated": "2026-11-27T05:52:03.609Z"
-    },
-    {
-      "id": "t179575872361168",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-11-27T05:52:03.611Z",
-      "updated": "2026-11-27T05:52:42.414Z"
-    },
-    {
       "id": "t179575876246263",
       "title": "Run guide",
       "status": "done",
@@ -479,41 +367,121 @@
       "agent": "publisher",
       "created": "2026-11-28T16:31:33.098Z",
       "updated": "2026-11-28T16:31:57.549Z"
+    },
+    {
+      "id": "t179592665663537",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-11-29T04:30:56.635Z",
+      "updated": "2026-11-29T04:30:56.805Z"
+    },
+    {
+      "id": "t17959266568066",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-11-29T04:30:56.806Z",
+      "updated": "2026-11-29T04:31:31.707Z"
+    },
+    {
+      "id": "t179592669170817",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-11-29T04:31:31.708Z",
+      "updated": "2026-11-29T04:31:31.862Z"
+    },
+    {
+      "id": "t179592669190682",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-11-29T04:31:31.906Z",
+      "updated": "2026-11-29T04:31:32.080Z"
+    },
+    {
+      "id": "t179592669208191",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-11-29T04:31:32.081Z",
+      "updated": "2026-11-29T04:31:32.251Z"
+    },
+    {
+      "id": "t179592669225361",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-11-29T04:31:32.253Z",
+      "updated": "2026-11-29T04:31:32.443Z"
+    },
+    {
+      "id": "t17959266924842",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-11-29T04:31:32.484Z",
+      "updated": "2026-11-29T04:32:54.531Z"
+    },
+    {
+      "id": "t179592677453357",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-11-29T04:32:54.533Z",
+      "updated": "2026-11-29T04:33:01.727Z"
+    },
+    {
+      "id": "t179592678176517",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-11-29T04:33:01.765Z",
+      "updated": "2026-11-29T04:33:01.942Z"
+    },
+    {
+      "id": "t179592678194443",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-11-29T04:33:01.944Z",
+      "updated": "2026-11-29T04:33:02.128Z"
+    },
+    {
+      "id": "t179592678220643",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-11-29T04:33:02.206Z",
+      "updated": "2026-11-29T04:33:17.736Z"
+    },
+    {
+      "id": "t17959267977385",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-11-29T04:33:17.738Z",
+      "updated": "2026-11-29T04:33:22.534Z"
+    },
+    {
+      "id": "t17959268025359",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-11-29T04:33:22.535Z",
+      "updated": "2026-11-29T04:34:33.633Z"
+    },
+    {
+      "id": "t179592687363556",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-11-29T04:34:33.635Z",
+      "updated": "2026-11-29T04:34:56.958Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179502079401587",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Ellenőrizendő állítás: \"Beyond answers: New Genie One features to turn ins\" — A közzétett cikk általános AI asszisztense",
-      "agent": "fact-check",
-      "at": "2026-11-18T16:53:14.015Z",
-      "loud": false
-    },
-    {
-      "id": "n17950648693407",
-      "level": "info",
-      "text": "SEO: 6 cikk optimalizálva (átlag 148131.5/10).",
-      "agent": "seo",
-      "at": "2026-11-19T05:07:49.340Z",
-      "loud": false
-    },
-    {
-      "id": "n179506489063519",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup is solid and practical — it covers real everyday needs from privacy awareness to getting writing done fast, with a nice mix of tool-specific tutorials and helpful guidance. One note: it's h",
-      "agent": "publisher",
-      "at": "2026-11-19T05:08:10.635Z",
-      "loud": false
-    },
-    {
-      "id": "n179506490867842",
-      "level": "success",
-      "text": "4 hír + 2 útmutató publikálva (költség: $0.0495).",
-      "agent": "ceo",
-      "at": "2026-11-19T05:08:28.678Z",
-      "loud": false
-    },
     {
       "id": "n179510754803742",
       "level": "warn",
@@ -1281,27 +1249,41 @@
       "agent": "seo",
       "at": "2026-11-28T16:38:03.384Z",
       "loud": false
+    },
+    {
+      "id": "n179592680252062",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-11-29T04:33:22.520Z",
+      "loud": false
+    },
+    {
+      "id": "n179592688202879",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). A solid, practical lineup that balances helpful how-tos with privacy awareness — exactly what everyday people need. One friendly note: since you're naming specific tools in several articles (Cohere, D",
+      "agent": "publisher",
+      "at": "2026-11-29T04:34:42.028Z",
+      "loud": false
+    },
+    {
+      "id": "n179592689699521",
+      "level": "success",
+      "text": "0 hír + 1 útmutató publikálva (költség: $0.0207).",
+      "agent": "ceo",
+      "at": "2026-11-29T04:34:56.995Z",
+      "loud": false
+    },
+    {
+      "id": "n179592728138778",
+      "level": "info",
+      "text": "SEO: 43 cikk új keresőcímet kapott, 2 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-11-29T04:41:21.387Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m17947553611401",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"This Week in AI: The 5 Stories That Matter (November 15, 2026)\" — mi a baj: NO_LEDE: Hiányzik a RÖVIDEN-doboz (> **In short:** …) közvetlenül a főcím után — az AI-keresők és a Google kivonat-doboza ezt olvassák (style-guide 2a).; The article claims OpenAI and Google both rolled out tools that let their AI assistants connect directly to users' financial accounts, including ch",
-      "ref": "2026-11-15T03-56-28-510Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-15T15:09:21.140Z"
-    },
-    {
-      "id": "m179475537650342",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"This Week in AI: The 5 Stories That Matter (November 15, 2026)\" — javítva: NO_LEDE: Hiányzik a RÖVIDEN-doboz (> **In short:** …) közvetlenül a főcím után — az AI-keresők és a Google kivonat-doboza ezt olvassák (style-guide 2a).; The article claims OpenAI and Google both rolled out tools that let their AI assistants connect directly to users' financial accounts, including checking bal",
-      "ref": "2026-11-15T03-56-28-510Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-15T15:09:36.503Z"
-    },
     {
       "id": "m17947553949273",
       "from": "ellenorzo",
@@ -2684,6 +2666,24 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
       "ref": "mobile",
       "at": "2026-11-28T16:31:33.056Z"
+    },
+    {
+      "id": "m17959267817138",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words\" — mi a baj: FACTUAL: 'Nano Banana' image model appears 3 times (intro, Step 4, Step 6) but is not a verified real Google product name — this appears to be an invented term that will mislead readers; FACTUAL: 'Nano Banana Pro' and 'Nano Banana 2' (Step 6) are also unverifiable invented product name",
+      "ref": "GUIDE_how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge.json",
+      "at": "2026-11-29T04:33:01.713Z"
+    },
+    {
+      "id": "m179592687362415",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-11-29T04:34:33.624Z"
     }
   ]
 }

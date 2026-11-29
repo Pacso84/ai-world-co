@@ -9719,15 +9719,28 @@
       "id": "explaining-a-tricky-work-term-to-a-colleague-using-lumo",
       "company": "Proton",
       "tool": "Lumo",
-      "title": "Explaining a Tricky Work Term to a Colleague Using Lumo",
+      "title": "How to Get a Plain-Language Explanation of a Technical Term from Lumo",
       "audience": "business",
       "level": "beginner",
       "angle": "Ask Lumo to rewrite a technical term or internal jargon in plain words with one everyday analogy, then review the result for accuracy before you send it to a new team member.",
-      "status": "todo",
+      "status": "done",
       "icon": "💡",
       "priority": "balance",
       "proposed_at": "2026-11-25T06:04:52.623Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-11-29T04:31:52.005Z",
+        "ok": true,
+        "url": "https://proton.me/support/lumo"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://proton.me/support/lumo",
+          "title": "Proton Lumo support | Proton"
+        }
+      ],
+      "written_at": "2026-11-29T04:32:54.516Z"
     },
     {
       "id": "how-to-write-a-short-r-sum-summary-when-you-have-little-work",
@@ -9887,7 +9900,12 @@
       "status": "todo",
       "icon": "🗂️",
       "proposed_at": "2026-11-25T06:06:03.711Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-11-29T04:31:52.005Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-dictate-messages-to-an-ai-assistant-hands-free-on-you",
@@ -10057,6 +10075,40 @@
         "datum": "2026-11-28"
       },
       "written_at": "2026-11-28T05:30:13.151Z"
+    },
+    {
+      "id": "how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge",
+      "company": "Google",
+      "tool": "Gemini",
+      "title": "How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Teach the simple vocabulary for neon looks (glow, color, background, font style) and give copy-paste prompts so the reader gets the result they picture on the first or second try.",
+      "status": "done",
+      "icon": "💡",
+      "proposed_at": "2026-11-29T04:31:51.968Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to use gemini neon",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-11-29"
+      },
+      "horgony": {
+        "at": "2026-11-29T04:31:52.005Z",
+        "ok": true,
+        "url": "https://support.google.com/gemini/answer/14286560"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/14286560",
+          "title": "Generate & edit images with Gemini Apps - Computer"
+        }
+      ],
+      "written_at": "2026-11-29T04:32:34.910Z"
     }
   ],
   "trend_proba": [
@@ -10183,6 +10235,10 @@
     {
       "kifejezes": "can ai help with daily tasks",
       "at": "2026-11-28T05:28:48.173Z"
+    },
+    {
+      "kifejezes": "how to use gemini neon",
+      "at": "2026-11-29T04:31:32.651Z"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-11-29T04:32:54.693Z",
+  "total": 2,
+  "passed": 1,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00757834,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_explaining-a-tricky-work-term-to-a-colleague-using-lumo.json",
+      "article": "ARTICLE_GUIDE_explaining-a-tricky-work-term-to-a-colleague-using-lumo.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0034104
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge.json",
+      "rejected": "REJECTED_GUIDE_how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge.json",
+      "decision": "FAIL",
+      "score": 4,
+      "cost_usd": 0.0035394
+    }
+  ],
+  "finished_at": "2026-11-29T04:33:01.714Z",
+  "duration_seconds": 7.021
+}
