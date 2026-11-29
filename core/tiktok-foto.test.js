@@ -58,8 +58,8 @@ t('SORREND (11-10): a mai + tegnapi a legrégebbitől elöl, utána a régebbi f
   assert.deepEqual(slugok(r), ['b', 'c', 'a'], '🔴 a hajnali/tegnapi cikk megint a frissebbek mögé csúszik');
 });
 
-t('napi max 3 (11-29: vissza — napi 6 poszt felett a TikTok visszafogja a fiókot), a MAI jelölésekből számolva (tegnapi nem számít)', () => {
-  assert.equal(FOTO_NAPI_MAX, 3);
+t('napi max 9 (11-10, user: „mind, ami aznap készült”), a MAI jelölésekből számolva (tegnapi nem számít)', () => {
+  assert.equal(FOTO_NAPI_MAX, 9);
   const mind = [
     it('x1', '2026-10-15T01:00:00Z', { posted_tiktok_photo: '2026-10-15T01:30:00Z' }),
     it('x2', '2026-10-14T01:00:00Z', { posted_tiktok_photo: '2026-10-14T23:59:00Z' }),   // tegnap
@@ -67,8 +67,8 @@ t('napi max 3 (11-29: vissza — napi 6 poszt felett a TikTok visszafogja a fió
   ];
   assert.equal(maiMarkaDb(mind, 'posted_tiktok_photo', MOST), 1);
   const r = tiktokFotoSor(mind, { now: MOST, keret: 12 });
-  assert.equal(r.hely, 2, 'futásonként legfeljebb 2');
-  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: 12, futasMax: 20 }).hely, 2, '3 - 1 mai = 2 hely, ha a futásonkénti max nem szűkít');
+  assert.equal(r.hely, 4, 'futásonként legfeljebb 4');
+  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: 12, futasMax: 20 }).hely, 8, '9 - 1 mai = 8 hely, ha a futásonkénti max nem szűkít');
   assert.equal(r.sor.length, 3, 'a jelöltek listája teljes (a kép-ellenőrzés a hívónál szűr)');
 });
 
@@ -79,8 +79,8 @@ t('a csatorna maradék kerete is korlátoz; 0 / ismeretlen keret → 0 hely', ()
   for (const rossz of [null, undefined, NaN, -1]) {
     assert.equal(tiktokFotoSor(mind, { now: MOST, keret: rossz }).hely, 0, '🔒 keret=' + rossz);
   }
-  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: Infinity, futasMax: 20 }).hely, 3, 'plafon nélkül a napi 3 marad');
-  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: Infinity }).hely, 2, 'alapból futásonként 2');
+  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: Infinity, futasMax: 20 }).hely, 9, 'plafon nélkül a napi 9 marad');
+  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: Infinity }).hely, 4, 'alapból futásonként 4');
 });
 
 t('hibás bemenetre üres, nem borul', () => {
@@ -185,13 +185,13 @@ t('🔌 poszter: minden jelölés a friss-fájlos jelolMezo-n megy, és a fotó 
   assert.match(src, /video: maiMarkaDb\(/, '🔴 a riport nem kapja külön a videó-számot');
 });
 
-t('I3: futásonként legfeljebb 2 fotó (11-10: 1 → 4; 11-29: 4 → 2), a nap így 2 futásra oszlik', () => {
-  assert.equal(FOTO_FUTASONKENT_MAX, 2);
+t('I3: futásonként legfeljebb 4 fotó (11-10: 1 → 4), a nap így 2–3 futásra oszlik', () => {
+  assert.equal(FOTO_FUTASONKENT_MAX, 4);
   const mind = ['01', '02', '03', '04', '05', '06'].map(h => it('c' + h, `2026-10-15T${h}:00:00Z`));
-  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: 12 }).hely, 2);
+  assert.equal(tiktokFotoSor(mind, { now: MOST, keret: 12 }).hely, 4);
   assert.equal(tiktokFotoSor(mind, { now: MOST, keret: 2 }).hely, 2, 'a csatorna maradék kerete szűkít');
   const cfg = JSON.parse(readFileSync(join(ROOT, 'config.json'), 'utf-8'));
-  assert.equal(cfg.limits.social_daily_caps.tiktok, 6, '🔴 a TikTok napi plafonja nem 3 videó + 3 fotó (11-29: napi 6 felett a TikTok visszafogja a fiókot)');
+  assert.equal(cfg.limits.social_daily_caps.tiktok, 12, '🔴 a TikTok napi plafonja nem 3 videó + 9 fotó');
   assert.equal(cfg.limits.social_daily_caps.tiktok, 3 + FOTO_NAPI_MAX, 'a plafon és a fotó-max szétcsúszott');
   assert.equal(tiktokFotoSor(mind, { now: MOST, keret: 0 }).hely, 0, 'a keret továbbra is zár');
 });
