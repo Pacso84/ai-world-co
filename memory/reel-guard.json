@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T04:49:45.417Z",
+  "at": "2026-11-29T16:57:32.304Z",
   "send": {
     "fazis": "send",
     "ok": true
@@ -15,7 +15,8 @@
   },
   "send_extra": {
     "fazis": "send_extra",
-    "ok": true
+    "ok": false,
+    "hiba": "A videó nem tölthető le (HTTP 404) — a Facebook ettől bukna el."
   },
   "send_csalas": {
     "fazis": "send_csalas",

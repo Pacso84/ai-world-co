@@ -1,5 +1,71 @@
 {
   "slug": "how-to-troubleshoot-your-home-wi-fi-step-by-step-with-an-ai-assistant",
-  "probalva": "2026-10-29T20:48:11.088Z",
-  "doboz": null
+  "probalva": "2026-11-29T16:51:04.544Z",
+  "doboz": {
+    "keszult": "2026-11-29T16:51:04.544Z",
+    "enHash": "4366550c7ea4e1a87d5af66a39ffdd45e108fb99",
+    "forrasok": {
+      "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app": "Troubleshooting the ChatGPT mobile app"
+    },
+    "en": [
+      {
+        "symptom": "ChatGPT keeps freezing or crashing while I work through my Wi-Fi steps",
+        "why": "If the app crashes or stops responding, the official guidance says to check the OpenAI status page for an incident affecting ChatGPT.",
+        "fix": "In ChatGPT: close and reopen the app, then try the action again. Check the OpenAI status page for an incident affecting ChatGPT. If the problem continues, try a different connection, such as switching between Wi-Fi and mobile data.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      },
+      {
+        "symptom": "I can't tell if the ChatGPT app is the problem or my connection is",
+        "why": "Trying the same account on the web shows whether the problem happens there too.",
+        "fix": "In ChatGPT: try the same account at ChatGPT on the web, and note whether the problem happens there too. Then sign in to the same account and try the affected feature again.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      },
+      {
+        "symptom": "ChatGPT shows an error asking me to check my date, time or internet connection",
+        "why": "You may see an error that asks you to check your device's date, time, or internet connection. The message may include DeviceCheckError.",
+        "fix": "In ChatGPT: check that your device's date, time, and time zone are correct, and use automatic date and time if available. Then check your internet connection, and close and reopen ChatGPT. Install available updates to ChatGPT and your device's operating system if the issue continues.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A ChatGPT folyamatosan lefagy vagy összeomlik, miközben végrehajtom a Wi-Fi-lépéseimet",
+        "why": "Ha az alkalmazás összeomlik vagy nem válaszol, a hivatalos útmutatás szerint ellenőrizd az OpenAI állapotoldalát, hogy van-e a ChatGPT-t érintő incidens.",
+        "fix": "A ChatGPT-ben: zárd be, majd nyisd meg újra az alkalmazást, aztán próbáld meg ismét a műveletet. Ellenőrizd az OpenAI állapotoldalát, hogy van-e a ChatGPT-t érintő incidens. Ha a probléma továbbra is fennáll, próbálj másik kapcsolatot, például válts a Wi-Fi és a mobiladat-kapcsolat között.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      },
+      {
+        "symptom": "Nem tudom megállapítani, hogy a ChatGPT alkalmazással vagy a kapcsolatommal van-e probléma",
+        "why": "Ha ugyanazzal a fiókkal próbálkozol a weben, kiderül, hogy ott is jelentkezik-e a probléma.",
+        "fix": "A ChatGPT-ben: próbáld ki ugyanazt a fiókot a webes ChatGPT-ben, és figyeld meg, hogy ott is jelentkezik-e a probléma. Ezután jelentkezz be ugyanabba a fiókba, és próbáld meg újra az érintett funkciót.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      },
+      {
+        "symptom": "A ChatGPT olyan hibaüzenetet jelenít meg, amely arra kér, hogy ellenőrizzem a dátumot, az időt vagy az internetkapcsolatot",
+        "why": "Olyan hibaüzenetet láthatsz, amely arra kér, hogy ellenőrizd az eszközöd dátumát, idejét vagy internetkapcsolatát. Az üzenet tartalmazhatja a DeviceCheckError kifejezést.",
+        "fix": "A ChatGPT-ben: ellenőrizd, hogy az eszközöd dátuma, ideje és időzónája helyes-e, és ha elérhető, használd az automatikus dátum- és időbeállítást. Ezután ellenőrizd az internetkapcsolatodat, majd zárd be és nyisd meg újra a ChatGPT-t. Ha a probléma továbbra is fennáll, telepítsd a ChatGPT-hez és az eszközöd operációs rendszeréhez elérhető frissítéseket.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "ChatGPT se bloquea o se cierra continuamente mientras sigo mis pasos de Wi‑Fi",
+        "why": "Si la aplicación se cierra o deja de responder, la guía oficial indica que debes consultar la página de estado de OpenAI para comprobar si hay un incidente que afecte a ChatGPT.",
+        "fix": "En ChatGPT: cierra y vuelve a abrir la aplicación, y luego intenta realizar la acción de nuevo. Consulta la página de estado de OpenAI para comprobar si hay un incidente que afecte a ChatGPT. Si el problema continúa, prueba con otra conexión, como cambiar entre Wi‑Fi y datos móviles.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      },
+      {
+        "symptom": "No puedo determinar si el problema es la aplicación ChatGPT o mi conexión",
+        "why": "Probar la misma cuenta en la web indica si el problema también ocurre allí.",
+        "fix": "En ChatGPT: prueba la misma cuenta en ChatGPT en la web y observa si el problema también ocurre allí. Después, inicia sesión en la misma cuenta y vuelve a probar la función afectada.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      },
+      {
+        "symptom": "ChatGPT muestra un error en el que me pide que compruebe la fecha, la hora o la conexión a Internet",
+        "why": "Es posible que veas un error en el que se te pide que compruebes la fecha, la hora o la conexión a Internet de tu dispositivo. El mensaje puede incluir DeviceCheckError.",
+        "fix": "En ChatGPT: comprueba que la fecha, la hora y la zona horaria de tu dispositivo sean correctas, y usa la fecha y hora automáticas si están disponibles. Después, comprueba tu conexión a Internet y cierra y vuelve a abrir ChatGPT. Si el problema continúa, instala las actualizaciones disponibles de ChatGPT y del sistema operativo de tu dispositivo.",
+        "source": "https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app"
+      }
+    ]
+  }
 }
