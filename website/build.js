@@ -72,7 +72,7 @@ import { kedvencForrasHtml } from '../core/preferred-source.js';
 import { CSALAS_FIGYELO_BE, csalasHir } from '../core/csalas-figyelo.js';   // 🛡️ 2026-11-27 csalás-figyelő 8. rész
 import { csalasArchivBetolt, csalasArchivAdat } from '../core/csalas-archiv.js';   // 🗂️ 2026-11-28 csalás-archív
 import { peldaBlokkCsere } from '../core/csalas-sablon.js';
-import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt } from '../core/csalas-oldal.js';
+import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt, csalasForrasHtml } from '../core/csalas-oldal.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, '..');
@@ -1259,6 +1259,7 @@ function loadArticles(forras = null) {
         elakadas: elakadasBetolt(PROJECT_ROOT, slug),
         sourceName: data._meta?.source_name || '',
         sourceLink: data._meta?.source_link || '',
+        sourceId: data._meta?.source_id || '',
         reviewScore: data._meta?.ai_review?.overall_score || null
       });
     } catch (e) {
@@ -2258,7 +2259,7 @@ function buildArticlePage(a, { teljes = false } = {}) {
         <span class="dot">·</span>
         <span>${formatDate(a.publishedAt)}</span>
         ${frissitveHtml(a)}
-        ${a.csalasArchiv ? `<span class="sc-archiv-datum">🗓️ ${escapeHtml(tr('scWarnFrom').replace('{f}', a.csalasArchiv.forrasNev))} · ${formatDate(a.csalasArchiv.forrasDatum)}</span>` : ''}
+        ${a.csalasArchiv ? `<span class="sc-archiv-datum">🗓️ ${/^https:\/\//.test(a.sourceLink) ? `<a href="${escapeHtml(a.sourceLink)}" target="_blank" rel="noopener">` : ''}${escapeHtml(tr('scWarnFrom').replace('{f}', a.csalasArchiv.forrasNev))} · ${formatDate(a.csalasArchiv.forrasDatum)}${/^https:\/\//.test(a.sourceLink) ? '</a>' : ''}</span>` : ''}
       </div>
       ${aiLabelHtml('aiLabelNews')}
       ${kedvencForrasHtml(SITE.url, LANG)}
@@ -2267,6 +2268,7 @@ function buildArticlePage(a, { teljes = false } = {}) {
     <div class="article__body">
       ${hirTorzs.html}
     </div>
+    ${a.csalasArchiv ? csalasForrasHtml({ source_link: a.sourceLink, source_id: a.sourceId, source_name: a.sourceName }, a.csalasArchiv, LANG, formatDate) : ''}
     ${teljesGomb}
     ${tagsHtml}
     ${(a.csalas && CSALAS_FIGYELO_BE && !rovidCsalas) ? `<p class="sc-more"><a href="../scams">🛡️ ${escapeHtml(tr('scMore'))} →</a></p>` : ''}

@@ -78,6 +78,26 @@ export function bejelentesNyelven(lang) {
   return BEJELENTES.map((b, i) => ({ nev: nevek ? nevek[i] : b.nev, url: b.url }));
 }
 
+// 📄 FORRÁS-DOBOZ (2026-11-29, user: „de ezkehez irjuk ki a forrást is!”): a csalás-archív teljes oldalán (/scams/<slug>)
+// a cikk alatt a hivatalos figyelmeztetés neve + dátuma + linkje, a lap nyelvén (nem angol oldalon nincs angol mondat).
+// Csak https link kerül ki; ismeretlen forrás-azonosítónál a source_name (escape-elve).
+const FORRAS_CIMKE = { en: 'Source:', hu: 'Forrás:', es: 'Fuente:' };
+const FORRAS_LEIRAS = {
+  'ic3-psa': {
+    en: 'FBI Internet Crime Complaint Center (IC3) public service announcement',
+    hu: 'az FBI internetes bűnügyi panaszközpontjának (IC3) közérdekű figyelmeztetése',
+    es: 'aviso de servicio público del Centro de Denuncias de Delitos en Internet del FBI (IC3)',
+  },
+};
+export function csalasForrasHtml(meta, archiv, lang = 'en', datumSzoveg = iso => String(iso || '').slice(0, 10)) {
+  const link = String(meta?.source_link || '');
+  if (!/^https:\/\/[^\s"<>]+$/.test(link)) return '';
+  const leiras = FORRAS_LEIRAS[meta?.source_id]?.[lang] || FORRAS_LEIRAS[meta?.source_id]?.en || meta?.source_name || link;
+  const datum = archiv?.forrasDatum ? `, ${datumSzoveg(archiv.forrasDatum)}` : '';
+  return `<aside class="sc-source">📄 <strong>${FORRAS_CIMKE[lang] || FORRAS_CIMKE.en}</strong> `
+    + `<a href="${esc(link).replace(/"/g, '&quot;')}" target="_blank" rel="noopener">${esc(leiras)}${esc(datum)} ↗</a></aside>`;
+}
+
 // A hírkártya/cikk borítója: a hu/es oldalon a nyelvi 16:9 kép (core/csalas-kepek.js), ha elkészült —
 // a <slug>.jpg angol feliratú. `letezik(relUt)` a website/assets/images alatti útra felel.
 export function csalasBorito(a, lang, letezik) {
