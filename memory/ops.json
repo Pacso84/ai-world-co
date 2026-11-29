@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m17947553949273",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"This Week in AI: The 5 Stories That Matter (November 15, 2026)\" (?/10)",
-      "ref": "2026-11-15T03-56-28-510Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-15T15:09:54.927Z"
-    },
-    {
       "id": "m179475543744670",
       "from": "designer",
       "to": "team",
@@ -2684,6 +2675,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
       "ref": "mobile",
       "at": "2026-11-29T04:34:33.624Z"
+    },
+    {
+      "id": "m179592779295086",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-11-29T04:49:52.950Z"
     }
   ]
 }
