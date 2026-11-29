@@ -93,6 +93,7 @@ const FRISSESSEG_KIVETEL = {
   'ai-latency-guard.json': 'csak akkor íródik, ha VOLT AI-hívás: a HAVI keret betelte (user-döntés — minden agent paid-only, az ask() hívás nélkül null-t ad) hónapfordulóig egyetlen hívást sem enged, és ott a régi `at` a helyes állapot, nem lefagyás',
   'semantic-guard.json': 'naponta csak az ELSŐ szemantikus keresés írja, és csak ha az Író/Útmutató dolgozott — üres napon nincs keresés, a régi `at` normális',
   'name-guard.json': 'csak NÉV-ZÁR-kifogásnál íródik (core/name-guard.js jegyezNevZar), és nincs felső szintű `at` mezője',
+  'hirlevel-guard.json': 'csak valódi hírlevél-küldési kísérletnél íródik (core/hirlevel.js --send: kiment / hiba / kevés hír) — hetente egyszer, vasárnap; a riport-sor 24 óránál régebbi állapotnál hallgat',
   'horgony-allapot.json': 'csak akkor íródik, ha VOLT horgony-próba (agents/guide/agent.js: if (valasztas.probak)); próba nélküli napon a régi `at` a helyes állapot, nem lefagyás'
 };
 

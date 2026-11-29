@@ -18,6 +18,10 @@ import { hetiOsszefoglalo, focimek } from './heti-hirado.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const NAPLO_UT = join(ROOT, 'content', 'hirlevel-naplo.json');
+// ✉️ ŐRSZEM (2026-11-29): a napi riport ebből ír sort (core/report-lines.js hirlevelLine) — a 11-29-i Kit 401 csak a
+// CI-naplóban látszott. CSAK valódi küldési kísérletnél íródik (kiment / hiba / kevés hír), ezért nem minden futásban.
+const GUARD_UT = join(ROOT, 'memory', 'hirlevel-guard.json');
+function orszemIr(adat) { try { writeFileSync(GUARD_UT, JSON.stringify({ at: new Date().toISOString(), ...adat }, null, 2) + '\n'); } catch { /* a riport-sor elmarad, a küldést nem állítja meg */ } }
 export const SITE = 'https://aiworldhq.com';
 export const SRC = 'src=nl';   // jelölt link → a napi riportban mérhető, mint a Threads ?src=th
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -134,13 +138,14 @@ if (kozvetlen) {
     const naplo = naploBe(); const k = kuldendo(cikkekBetolt(), naplo);
     if (!k) { console.log('✉️ hírlevél: nincs új heti összefoglaló — kihagyom'); process.exit(0); }
     const t = hirlevelTartalom(k.heti, k.utmutatok);
-    if (t.hirDb < 3) { console.log(`⚠️ hírlevél: a heti cikkben csak ${t.hirDb} hír-alcím — nem küldöm`); process.exit(0); }
+    if (t.hirDb < 3) { console.log(`⚠️ hírlevél: a heti cikkben csak ${t.hirDb} hír-alcím — nem küldöm`); orszemIr({ eredmeny: 'kevés hír', hirDb: t.hirDb, slug: k.heti.slug }); process.exit(0); }
     try {
       const nev = `Weekly ${k.heti.published_at.slice(0, 10)}`;
       const id = b.szolg === 'kit' ? await kitKuldes(b, t, { nev }) : await brevoKuldes(b, t, { nev });
       naplo.kuldve = { ...(naplo.kuldve || {}), [k.heti.slug]: { at: new Date().toISOString(), kampany: id } };
       writeFileSync(NAPLO_UT, JSON.stringify(naplo, null, 2) + '\n');
       console.log(`✉️ hírlevél KIMENT: „${t.targy}” (${b.szolg} ${id})`);
-    } catch (e) { console.log('⚠️ hírlevél-küldés hiba: ' + e.message); process.exit(0); }
+      orszemIr({ eredmeny: 'kiment', targy: t.targy, kampany: id, slug: k.heti.slug });
+    } catch (e) { console.log('⚠️ hírlevél-küldés hiba: ' + e.message); orszemIr({ eredmeny: 'hiba', hiba: String(e.message).slice(0, 200), slug: k.heti.slug }); process.exit(0); }
   }
 }

@@ -49,6 +49,7 @@ import { kokoroRiportSor } from './kokoro-tts.js';   // 🤗 2026-11-19
 import { seoRiportSor } from './seo-iro.js';          // 🔎 2026-11-26
 import { csalasKepRiportSorok } from './csalas-kepek.js';   // 🛡️ 2026-11-23 (csalás-figyelő 4. rész)
 import { csalasLine } from './report-lines.js';   // 🛡️ 2026-11-27 (csalás-figyelő 10. rész)
+import { hirlevelLine } from './report-lines.js';   // ✉️ 2026-11-29 (a Kit 401 néma maradt)
 import { csalasHir } from './csalas-figyelo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -749,6 +750,12 @@ async function main() {
         .map(d => (String(d.article_markdown || '').match(/^title:s*"?(.*?)"?s*$/m) || [])[1] || d.original_title || d._meta?.slug || '');
       lines.push(...csalasLine(csGuard, csCimek, Date.now(), { irasHibak: [...irasHibak.values()] }));
     }
+
+    // ✉️ HÍRLEVÉL (11-29): a küldés eredménye — csak a küldési kísérlet napján (24 óra); hiba → ⚠️ a zárósorba.
+    try {
+      const hl = hirlevelLine(JSON.parse(readFileSync(join(ROOT, 'memory', 'hirlevel-guard.json'), 'utf-8')));
+      if (hl) lines.push(hl);
+    } catch { /* nincs fájl = még nem volt küldési kísérlet */ }
 
     // ⚠️ BETŰTÍPUS-VISSZAESÉS (2026-09-17). A Reel-táblák „Arial Black"-et
     // kértek; az a futtatón NINCS, és a betűmotor ilyenkor nem hibázik,
