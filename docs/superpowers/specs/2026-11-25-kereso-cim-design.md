@@ -25,6 +25,116 @@ a bővített tervre: „oké csináld!”. Az SEO-agent munkája július óta ne
 3. **hu/es**: a fordító lefordítja a `seo_title` + `meta_description` párt (nem angol oldalon nincs angol mondat).
 4. **Heti Bing-mért csiszolás** a top oldalakra (a lenti 1–8. pont).
 
+## 0.3 A 3. RÉSZ RÉSZLETESEN — hu/es keresőcím + leírás (user 11-29: jóváhagyta, „csináljuk egyenként”)
+
+**Miért (mérve 11-29, 939 hu + 939 es élő cikk):** a hu/es oldal `<title>`-je a lefordított cikkcím
+(`cimTag`-gel vágva), a leírás a lefordított alcím. A címek **775 hu / 827 es** esetben 60 karakter felettiek
+(a kereső vágja, vagy a cimTag csonkolja); a leírás 338 hu / 271 es esetben 110–165 karakteren kívül esik.
+Ma a build szándékosan `kereso: null`-t ad a hu/es oldalnak (website/build.js `localizeArticle`, „a 3. rész fordítja”).
+
+**Megközelítések:**
+- **A) VÁLASZTOTT — külön rövid fordítókör egy szótár-fájlba.** A fordító (agents/translator/agent.js) a nagy
+  cikkfordítás UTÁN egy mellékkörben csak az angol `seo_title` + `meta_description` párt fordítja hu/es-re,
+  a minta a meglévő `trendKeresesekForditasa()` (content/trend-forditas.json). Olcsó, a cikk-fordítás cache-ét
+  nem érinti, az angol pár változásakor ujjlenyomattal magától újrafordul.
+- B) Elvetve — a teljes cikk újrafordítása `seo_title`/`meta_description` frontmatterrel: ~1850 teljes
+  fordítás (több dollár), és a fájl+nyelv kulcsú cache tömeges felborítása (07-31: $2,88-as tanulság).
+- C) Elvetve — az angol SEO-író (Haiku) írjon közvetlenül hu/es-t is: kimarad a magyar helyesírás-javító
+  (hu-proofread) és a fordító bevált kapui; a spec 0.3. pontja is a fordítót nevezi meg.
+
+**Tárolás:** `content/seo-forditas.json` = `{ "<_meta.slug>": { "hu": { cim, leiras, ujj, at }, "es": {…} } }`.
+`ujj` = az angol `seo_title + "\n" + meta_description` ujjlenyomata (rövid hash); ha az angol pár megváltozik
+(új SEO-kör, 4. rész), a régi fordítás érvénytelen → a build nem használja, a fordító újrafordítja.
+`at` = ISO idő a mentéskor (IndexNow-hoz). Csak SIKERES (kapun átment) fordítás kerül bele.
+A kapun kétszer elbukott (cikk, nyelv) pár a `memory/seo-forditas-bukott.json`-ba (`{ "<slug>|<nyelv>": ujj }`)
+→ ugyanarra az ujjlenyomatra nem próbálkozunk újra (költség-plafon); új angol pár → újra sorra kerül.
+
+**Kapcsoló:** `SEO_HUES_BE` a core/seo-kapuk.js-ben, **false**. false-nál: a build bájtra a mostani hu/es fejlécet
+adja, ÉS a CI-ben a fordító mellékköre NEM fut (nincs költés a jóváhagyás előtt). Bekapcsolás csak user-jóváhagyással.
+
+**Kapuk (`seoForditasKapuk({ cim, leiras, enCim, enLeiras, nyelv })` a core/seo-kapuk.js-ben, tesztelve):**
+- cím 25–60 karakter, leírás 110–160 karakter (a hu/es hosszabb nyelv, ezért a leírás-sáv tágabb, mint az angol 120–158);
+- NEM ANGOL: `titleLooksUntranslated(enCim, cim)` (core/translation-guard.js) a címre ÉS a leírásra (enLeiras-szal) —
+  angolul maradt pár nem mehet ki a nem angol oldalra (user-szabály: nem angol oldalon nincs angol mondat);
+- ár (`vanAr`, core/ar-tilalom.js) és kreditszám tilos;
+- összehasonlítás / felsőfok tilos a lap nyelvén is: hu `legjobb|jobb, mint|vs\.?|összehasonlít|alternatív`,
+  es `mejor(es)?|vs\.?|comparad|comparación|alternativa`;
+- kattintásvadász: felkiáltójel;
+- MÁRKANÉV: az angol `seo_title`-ben szereplő minden eszköznév (`eszkozNevek()`, a leghosszabb fedi a rövidebbet,
+  mint a `markaKapu`) a fordított címben is szerepeljen, változatlan alakban;
+- prompt-szivárgás (`looksLikePromptLeak`) tilos.
+Ígéret-kapu NINCS külön: a hu/es csak akkor használható, ha az ANGOL keresőfej él (`keresoFej(..., lang:'en')` nem null
+a mostani angol szövegen) — a fordítás ugyanazt ígéri.
+
+**Fordítás (fordító mellékköre, `seoParokForditasa(hatarido)`):**
+- Jelöltek: azok a cikkek, amelyek angol keresőfeje él (`keresoFej` nem null; tehát `seo.v===2`, `eles!==false`,
+  `!megtartva`), és amelyeknél a (slug, nyelv) párhoz nincs érvényes (`ujj` egyező) fordítás és nincs bukás-bejegyzés
+  ugyanarra az ujjlenyomatra. Sorrend: legolvasottabb elöl (ugyanaz a forgalmi sorrend, mint az angol tömeges kör),
+  utána a többi.
+- Csomagolás: egy hívás = egy nyelv × legfeljebb 10 cikk, JSON-tömb be/ki (`[{"i":1,"title":"…","description":"…"}]`).
+  A prompt: természetes, a lap nyelvén keresőbe illő cím és leírás; márka- és terméknevek változatlanul;
+  hossz-sávok megadva; ár, összehasonlítás, felkiáltójel tilos; amerikai angolból fordít, nem szóról szóra.
+- hu: a kész cím és leírás átmegy az `applyFixes(…, loadHuStore())` javítón (mint a cikkfordításnál).
+- Kapu-bukás: az adott cikkre 1 egyedi újrapróba a hibaszövegekkel; ha úgy is bukik → bukás-bejegyzés, az oldal a régi marad.
+- Plafon: futásonként legfeljebb **150 (cikk, nyelv) pár**, és a mellékkör saját időkerete **3 perc**; a nagy
+  cikkfordítás ELSŐBBSÉGET élvez (a mellékkör csak utána fut, a fordító 9 perces fali-óra keretén belül, ha még van idő).
+  Költség-becslés a mintamérésből (lásd lent), várhatóan ~$1–2 az egész ~1850 párra.
+- Futtatás: `node agents/translator/agent.js --seo-minta N` = MINTA mód: N cikkre (legolvasottabbak) hu+es fordítás,
+  az eredmény a régi hu/es cím/leírás mellett egy fájlba (`--ki <út>`, alap: kiírás a konzolra), a szótár-fájlt NEM írja.
+  Ez a kapcsoló állásától függetlenül fut (csak kézzel indítva).
+
+**Build (website/build.js `localizeArticle`):** ha `SEO_HUES_BE` és az angol cikk `kereso` mezője nem null, és a
+szótárban van érvényes (`ujj` egyező) bejegyzés erre a slugra és nyelvre → `kereso = { cim, leiras }` a hu/es oldalon is;
+különben `null` (a mostani viselkedés). A `<title>` = `withBrand(cim)` vágás nélkül (a cim ≤60), meta-leírás = leiras.
+NEM változik: H1, látható cím/alcím, og:*, twitter:*, JSON-LD, hreflang, „Frissítve”, sitemap lastmod.
+A teljes csalás-oldal (/scams/<slug>) és a csalás-archív továbbra is `kereso: null`.
+
+**Őrök:**
+- kimenet-őr (core/output-guard.js `seoFejEllenorzes`): az elvárt-térkép a hu/es élő keresőfejes lapokat is tartalmazza
+  (`hu/article/<slug>`, `es/article/<slug>`) → eltérésnél SEO_FEJ_ELTER.
+- sablon-nyelv őr (core/sablon-nyelv.test.js) érintetlen marad; új teszt: a hu/es kapu elutasítja az angolul maradt párt.
+- `core/meta-mezo-iro.test.js` szellemében: a build által olvasott szótár-mezőknek (cim, leiras, ujj) van írója.
+
+**IndexNow (core/indexnow.js):** a hu/es URL akkor is bejelentendő, ha a szótár-bejegyzés `at`-je a FRESH_HOURS ablakon
+belül van (a cikk többi ideje régi) — csak az adott nyelvű URL. A „Frissítve” nem mozdul.
+
+**Riport (core/daily-report.js, magyarul, csak ha történt valami):** pl. „🔎 Keresőcím hu/es: 140 lefordítva,
+6-ot a minőségkapu visszatartott (nincs teendő), hátra 1210”. Az „elbukott”/„⚠️” szó TILOS info-sorban (HIBA_JEL,
+11-28-i tanulság); valódi hiba (a hívás válasz nélkül tért vissza minden csomagnál) ⚠️-tel.
+
+**Élesítés menete:** (1) kód + tesztek, kapcsoló KI, build-próba scratchpad-másolatban + kimenet-őr — a hu/es fej
+bájtra a régi → push. (2) `--seo-minta 10` helyben (≈ $0,02) → 10 hu + 10 es pár a régi mellett a user elé, magyar
+magyarázattal + mért költség/pár → becslés az egészre. (3) User-jóváhagyás után `SEO_HUES_BE = true` + push →
+a következő CI-k futásonként ≤150 párral haladnak (~13 futás ≈ 4–5 nap). (4) Az első éles futás után: élő hu/es
+lapon a `<title>` és a leírás = a szótár, kimenet-őr zöld, IndexNow bejelentette, riport-sor rendben.
+
+**Anti-célok (3. rész):** angol mondat a hu/es fejlécben · márkanév kimarad vagy „fordítódik” · hosszabb cím, mint 60 ·
+a látható cikk / FB-előnézet / „Frissítve” megváltozik · költés a jóváhagyás előtt · a nagy cikkfordítás lassul
+(az új cikkek később jelennek meg hu/es-en).
+
+**Builder-check után eldöntve (11-29, Claude döntése, user: „csináljuk”):**
+- IDŐKERET: a mellékkör a fordító FOLYAMATÁN BELÜL fut (nincs új CI-lépés, nincs új `timeout-minutes` — a
+  core/ci-timeouts.test.js tartaléka nem engedi), a `forditasJavitas(startedAt + maxMs)` mintájára: a CI-ben a fordító
+  `--max-minutes 27`-tel fut, a mellékkör a maradék időből dolgozik, új csomagot csak akkor indít, ha a határidőig
+  > 90 mp van hátra, és legfeljebb 3 percig fut. Ha a nagy cikkfordítás `stopReason === 'time'`-mal állt meg,
+  a mellékkör KIMARAD (az új cikkek fordítása elsőbbség). `'limit'`-nél futhat. Egyszerre legfeljebb 3 csomag-hívás
+  párhuzamosan. Ha így kevesebb pár/futás jön ki, a tempó lassul — elfogadott (a cél a teljes lefedés, nem a sebesség).
+- MAGYAR RAGOZOTT MÁRKANÉV: hu-ban a márkanév után a szó folytatódhat magyar betűkkel/kötőjellel („Geminiben”,
+  „Claude-dal”, „Canvával” — a név tőalakja változatlanul elöl áll). Az „ékezetes hosszítás” (Canva → Canvá-)
+  is elfogadott: a név utolsó a/e betűje á/é lehet a toldalék előtt. es-ben marad a szigorú szóhatár.
+  (Ez NEM a helyesírási szótár „explicit szóalak” szabálya — itt csak azt nézzük, hogy a márkanév megvan-e.)
+- CSAK AHOL VAN CIKKFORDÍTÁS: jelölt csak az a (cikk, nyelv) pár, amelynek nyelvi cikkfordítása megvan
+  (content/translations/<file>[nyelv]). Ahol nincs, ott a lap angol tartalék — a build ott a mostani viselkedést
+  tartja (angol cikk, angol fej), a kimenet-őr hu/es elvárt-térképe CSAK a fordított + érvényes szótár-bejegyzéses
+  lapokat tartalmazza; a kimenet-őr CLI a `public/hu/article` és `public/es/article` mappát is beolvassa.
+- „bájtra a régi” a build-próbán = a hu/es `<title>` és meta-leírás egyezik (az `ASSET_V` időbélyeg miatt a teljes
+  fájl nem lehet bájtra azonos).
+- `--seo-minta`: a translator/agent.js feltétel nélküli `main()` hívása előtt korai ágazás.
+
+**A builderre bízva:** a hash-függvény (pl. sha1 első 12 jel), a JSON-válasz robusztus feldolgozása (a meglévő
+`valaszFeldolgoz`-minták szerint), a pontos prompt-szöveg a fenti szabályokkal, a jelölt-sorrend forrása
+(az angol tömeges kör forgalmi térképe — `agents/seo/agent.js`), a tesztek felépítése (TDD, valódi cikk-JSON-ból).
+
 ## 1. Szándék — miért
 A user (11-25): „örülnék, ha az SEO-javítások javítások lennének, ne csak tárolások!” Majd: „hogy a leghatékonyabb?” →
 a javasolt 1. utat választotta („oké”).
