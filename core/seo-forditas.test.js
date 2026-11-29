@@ -4,11 +4,13 @@
 // ===================================================================
 import assert from 'assert/strict';
 import { fileURLToPath } from 'url';
+import { readFileSync, readdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { SEO_HUES_BE } from './seo-kapuk.js';
 import {
   HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX,
-  ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, SZOTAR_UT
+  ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, SZOTAR_UT,
+  MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, jeloltek, csomagPrompt, csomagValasz, seoForditasKor
 } from './seo-forditas.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +19,12 @@ const t = (nev, fn) => {
   try { fn(); pass++; console.log('  ✅ ' + nev); }
   catch (e) { bukott++; console.log('  ❌ ' + nev + '\n     ' + String(e.message).split('\n')[0]); }
 };
+// Aszinkron teszt: az ígéretek a fájl végén bevárva.
+const ig = [];
+const ta = (nev, fn) => ig.push((async () => {
+  try { await fn(); pass++; console.log('  ✅ ' + nev); }
+  catch (e) { bukott++; console.log('  ❌ ' + nev + '\n     ' + String(e.message).split('\n')[0]); }
+})());
 console.log('🧪 SEO hu/es keresőcím (seo-forditas)\n');
 
 t('kapcsoló alapból KI', () => assert.equal(SEO_HUES_BE, false));
@@ -96,6 +104,295 @@ t('ervenyesBejegyzes: egyező ujj → pár; eltérő ujj / hiány → null', () 
   assert.equal(ervenyesBejegyzes({}, 's1', 'hu', en), null);
 });
 t('szotarBetolt: hiányzó fájl → {}', () => assert.deepEqual(szotarBetolt(join(ROOT, 'nincs-ilyen.json')), {}));
+
+// ===================================================================
+// 2. FELADAT — jelöltek, csomag-prompt, válasz-feldolgozás, mellékkör (injektált ask)
+// ===================================================================
+t('konstansok: 150 pár, 10-es csomag, 3 párhuzamos, 3 perc kör, 90 mp tartalék', () =>
+  assert.deepEqual([MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS], [150, 10, 3, 180000, 90000]));
+
+// VALÓDI cikk: a Google Meet-cikk élő v2-es angol keresőfejjel + a valódi hu/es fordítása
+const MEET_SLUG2 = 'how-to-find-your-google-meet-recordings-transcripts-and-notes';
+const meetFajl2 = readdirSync(join(ROOT, 'content', 'articles')).find(f => {
+  try { return JSON.parse(readFileSync(join(ROOT, 'content', 'articles', f), 'utf-8'))._meta?.slug === MEET_SLUG2; } catch { return false; }
+});
+const MEET2 = JSON.parse(readFileSync(join(ROOT, 'content', 'articles', meetFajl2), 'utf-8'));
+const MEET_TR = JSON.parse(readFileSync(join(ROOT, 'content', 'translations', meetFajl2), 'utf-8'));
+const MD2 = MEET2.article_markdown;
+const EN_CIM = MEET2._meta.seo.seo_title, EN_LEIRAS = MEET2._meta.seo.meta_description;
+const UJJ = ujjlenyomat(EN_CIM, EN_LEIRAS);
+const cikk = (file, slug, o = {}) => ({ file, cikkMd: o.cikkMd !== undefined ? o.cikkMd : MD2, meta: { ...MEET2._meta, slug, ...o.meta } });
+const TR = { A: MEET_TR, B: { hu: MEET_TR.hu }, C: MEET_TR, D: { hu: '', es: '   ' }, E: MEET_TR, F: MEET_TR };
+const forditasok = f => TR[f] || {};
+const jel = o => jeloltek({ cikkek: [], forditasok, szotar: {}, bukott: {}, forgalom: new Map(), ...o });
+const kulcs = l => l.map(x => `${x.slug}|${x.nyelv}`);
+
+t('jeloltek: csak élő angol fej + meglévő nyelvi fordítás; érvényes bejegyzés és bukás kizár', () => {
+  const cikkek = [
+    cikk('A', 'a'),                                   // hu + es fordítás
+    cikk('B', 'b'),                                   // csak hu fordítás
+    cikk('C', 'c', { meta: { seo: { ...MEET2._meta.seo, megtartva: true } } }),  // megtartva → nincs fej
+    cikk('D', 'd'),                                   // üres fordítások
+    cikk('E', 'e', { meta: { seo: { ...MEET2._meta.seo, v: 1 } } }),             // nem v2
+    cikk('F', 'f', { cikkMd: 'Teljesen más szöveg macskákról.' })                // az angol ígéret a mostani szövegen bukik
+  ];
+  const l = jel({ cikkek });
+  assert.deepEqual(kulcs(l), ['a|hu', 'a|es', 'b|hu']);
+  assert.deepEqual(l[0], { slug: 'a', nyelv: 'hu', enCim: EN_CIM, enLeiras: EN_LEIRAS, ujj: UJJ });
+  // a valódi fordítás tényleg létezik (a teszt nem üres adaton fut)
+  assert.ok(typeof MEET_TR.hu === 'string' && MEET_TR.hu.length > 100 && typeof MEET_TR.es === 'string' && MEET_TR.es.length > 100);
+  // cikk A hu érvényes szótárban → csak es
+  const sz = { a: { hu: { cim: 'x', leiras: 'y', ujj: UJJ, at: 't' } } };
+  assert.deepEqual(kulcs(jel({ cikkek, szotar: sz })), ['a|es', 'b|hu']);
+  // régi ujjú szótár-bejegyzés nem számít érvényesnek → újra jelölt
+  const regi = { a: { hu: { cim: 'x', leiras: 'y', ujj: 'regiujjlenyom', at: 't' } } };
+  assert.deepEqual(kulcs(jel({ cikkek, szotar: regi })), ['a|hu', 'a|es', 'b|hu']);
+  // bukott['a|es'] = aktuális ujj → nincs jelölt; régi ujjal újra jelölt
+  assert.deepEqual(kulcs(jel({ cikkek, bukott: { 'a|es': UJJ } })), ['a|hu', 'b|hu']);
+  assert.deepEqual(kulcs(jel({ cikkek, bukott: { 'a|es': 'regiujjlenyom' } })), ['a|hu', 'a|es', 'b|hu']);
+  // csak az egyik nyelv kérve
+  assert.deepEqual(kulcs(jel({ cikkek, nyelvek: ['es'] })), ['a|es']);
+});
+t('jeloltek: forgalom szerinti sorrend, egyenlőnél frissebb elöl; hu és es páros ugyanabban a sorrendben', () => {
+  const cikkek = [
+    cikk('A', 'regi', { meta: { published_at: '2026-07-01T00:00:00.000Z' } }),
+    cikk('A', 'uj', { meta: { published_at: '2026-08-01T00:00:00.000Z' } }),
+    cikk('A', 'nepszeru', { meta: { published_at: '2026-06-01T00:00:00.000Z' } }),
+    cikk('A', 'nulla', { meta: { published_at: '2026-09-01T00:00:00.000Z' } })
+  ];
+  const forgalom = new Map([['regi', 5], ['uj', 5], ['nepszeru', 40]]);
+  assert.deepEqual(kulcs(jel({ cikkek, forgalom })), [
+    'nepszeru|hu', 'nepszeru|es', 'uj|hu', 'uj|es', 'regi|hu', 'regi|es', 'nulla|hu', 'nulla|es'
+  ]);
+  // forgalom nélkül (üres Map) csak a frissesség dönt
+  assert.deepEqual(kulcs(jel({ cikkek, nyelvek: ['hu'] })), ['nulla|hu', 'uj|hu', 'regi|hu', 'nepszeru|hu']);
+});
+t('jeloltek: be=false → [] (kikapcsolt angol fej)', () => {
+  const cikkek = [cikk('A', 'a')];
+  assert.equal(jel({ cikkek }).length, 2);
+  assert.deepEqual(jel({ cikkek, be: false }), []);
+});
+
+t('csomagValasz: tiszta, ```json-be csomagolt és szöveggel körülvett tömb', () => {
+  assert.deepEqual(csomagValasz('[{"i":1,"title":"A","description":"B"}]', 1), [{ cim: 'A', leiras: 'B' }]);
+  assert.deepEqual(csomagValasz('Here:\n```json\n[{"i":2,"title":"C","description":"D"},{"i":1,"title":"A","description":"B"}]\n```', 2), [{ cim: 'A', leiras: 'B' }, { cim: 'C', leiras: 'D' }]);
+  assert.deepEqual(csomagValasz('Sure! Result: [{"i":1,"title":"A [x]","description":"B"}] Hope that helps.', 1), [{ cim: 'A [x]', leiras: 'B' }]);
+});
+t('csomagValasz: hiányzó / ismeretlen / duplikált i → null az adott helyen; nem JSON → null', () => {
+  assert.deepEqual(csomagValasz('[{"i":1,"title":"A","description":"B"},{"i":9,"title":"X","description":"Y"}]', 2), [{ cim: 'A', leiras: 'B' }, null]);
+  assert.equal(csomagValasz('sorry, I cannot', 2), null);
+  // duplikált i: nem tudni, melyik a jó → mindkettő kimarad
+  assert.deepEqual(csomagValasz('[{"i":1,"title":"A","description":"B"},{"i":1,"title":"C","description":"D"},{"i":2,"title":"E","description":"F"}]', 2), [null, { cim: 'E', leiras: 'F' }]);
+  // hiányzó mező / üres szöveg / nem objektum elem kimarad
+  assert.deepEqual(csomagValasz('[{"i":1,"title":"A"},{"i":2,"title":"  ","description":"F"},7,{"i":3,"title":"G","description":"H"}]', 3), [null, null, { cim: 'G', leiras: 'H' }]);
+  assert.equal(csomagValasz('{"i":1,"title":"A","description":"B"}', 1), null);
+  assert.equal(csomagValasz('', 1), null);
+  assert.equal(csomagValasz(undefined, 1), null);
+});
+t('csomagPrompt: nyelvnév, hossz-sávok, JSON-alak, tiltások benne', () => {
+  const p = csomagPrompt([{ enCim: 'X', enLeiras: 'Y' }], 'es');
+  for (const s of ['Spanish', '25', '60', '110', '160', '"i"', 'price', '!']) assert.ok(p.includes(s), s);
+  assert.ok(p.includes('"title":"X"') && p.includes('"description":"Y"'), 'az angol pár JSON-ban benne van');
+  const h = csomagPrompt([{ enCim: 'X', enLeiras: 'Y' }, { enCim: 'Z', enLeiras: 'W' }], 'hu');
+  assert.ok(h.includes('Hungarian') && !h.includes('Spanish'));
+  assert.ok(h.includes('"i":2'), 'a tételek 1-től számozva');
+  assert.ok(/suffix/i.test(h), 'hu: magyar toldalék megengedett');
+});
+
+// --- seoForditasKor -------------------------------------------------
+const nevek = ['Google Meet'];
+const HU = { cim: 'Hol találod a Google Meet felvételeit és jegyzeteit', leiras: 'A Google Meet a felvételeket, az átiratokat és a Gemini-jegyzeteket a szervező Google Drive-jában, a Meet Recordings mappában tárolja. Itt megtalálod őket.' };
+const ES = { cim: 'Dónde encontrar las grabaciones y notas de Google Meet', leiras: 'Google Meet guarda las grabaciones, las transcripciones y las notas de Gemini en el Google Drive del organizador, en la carpeta Meet Recordings.' };
+t('a teszt-szövegek (hu/es) átmennek a kapukon', () => {
+  assert.deepEqual(seoForditasKapuk({ ...HU, enCim: EN_CIM, enLeiras: EN_LEIRAS, nyelv: 'hu', nevek }), []);
+  assert.deepEqual(seoForditasKapuk({ ...ES, enCim: EN_CIM, enLeiras: EN_LEIRAS, nyelv: 'es', nevek }), []);
+});
+const elem = (slug, nyelv) => ({ slug, nyelv, enCim: EN_CIM, enLeiras: EN_LEIRAS, ujj: UJJ });
+const JSON_TOMB = (...p) => JSON.stringify(p.map((x, i) => ({ i: i + 1, title: x.cim, description: x.leiras })));
+const ANGOL = { cim: EN_CIM, leiras: EN_LEIRAS };
+const MA = new Date('2026-11-29T20:00:00.000Z').getTime();
+const kor = o => seoForditasKor({ jeloltLista: [], szotar: {}, orszemElozo: {}, huJavito: s => s, most: () => MA, ...o });
+/** Az „Items:” után következő sor a tételek JSON-ja: hány tételt kaptunk. */
+const tetelDb = prompt => JSON.parse(prompt.split('Items:\n')[1].split('\n')[0]).length;
+/** Hamis ask: a válaszát a prompt alapján adja; a hívásokat naplózza. */
+const hamisAsk = valasz => {
+  const hivasok = [];
+  const ask = async (prompt, opts) => { hivasok.push({ prompt, opts }); return valasz(prompt, hivasok.length); };
+  return { ask, hivasok };
+};
+
+ta('seoForditasKor: jó elem a szótárba, rossz elem 1 újrapróba után bukott-ba, olvashatatlan válasz hiba (nem bukás)', async () => {
+  const { ask, hivasok } = hamisAsk(prompt => {
+    if (prompt.includes('Previous attempt was rejected')) return { text: JSON_TOMB(ANGOL), costUsd: 0.001 };   // újrapróba: angolul maradt
+    if (prompt.includes('Spanish')) return { text: 'nem json', costUsd: 0.001 };                              // es csomag: olvashatatlan
+    return { text: JSON_TOMB(HU, ANGOL), costUsd: 0.002 };                                                    // hu csomag: [jó, angolul maradt]
+  });
+  const lista = [elem('slug1', 'hu'), elem('slug2', 'hu'), elem('slug3', 'es')];
+  const r = await kor({ jeloltLista: lista, ask });
+  assert.equal(r.orszem.kesz, 1);
+  assert.equal(r.orszem.visszatartva, 1);
+  assert.equal(r.orszem.hiba, 1);
+  assert.equal(r.orszem.maradt, 1);
+  assert.deepEqual(r.orszem.bukott, { 'slug2|hu': UJJ });
+  assert.deepEqual(Object.keys(r.szotar), ['slug1']);
+  assert.deepEqual(r.szotar.slug1.hu, { cim: HU.cim, leiras: HU.leiras, ujj: UJJ, at: '2026-11-29T20:00:00.000Z' });
+  assert.equal(r.szotar.slug3, undefined, 'az olvashatatlan válasz elemei nincsenek a szótárban');
+  assert.ok(!('slug3|es' in r.orszem.bukott), 'és nincsenek bukottként sem');
+  assert.equal(hivasok.length, 3, 'hu csomag + 1 újrapróba + es csomag');
+  const ujra = hivasok.find(h => h.prompt.includes('Previous attempt was rejected'));
+  assert.ok(ujra.prompt.includes('ANGOL:'), 'az újrapróba a hibaszövegeket kapja');
+  assert.ok(!ujra.prompt.includes('"i":2'), 'az újrapróba egy elemű csomag');
+  assert.equal(hivasok[0].opts.maxTokens, 1500 + 250 * 2);
+  assert.ok(Math.abs(r.koltseg - 0.004) < 1e-9, 'költség: 0,002 + 0,001 + 0,001');
+  assert.ok(Math.abs(r.orszem.koltseg - 0.004) < 1e-9);
+});
+ta('seoForditasKor: az újrapróba sikere is a szótárba kerül (nem bukás)', async () => {
+  const { ask } = hamisAsk(prompt => prompt.includes('Previous attempt was rejected')
+    ? { text: JSON_TOMB(HU), costUsd: 0 } : { text: JSON_TOMB(ANGOL), costUsd: 0 });
+  const r = await kor({ jeloltLista: [elem('s', 'hu')], ask });
+  assert.equal(r.orszem.kesz, 1);
+  assert.equal(r.orszem.visszatartva, 0);
+  assert.deepEqual(r.orszem.bukott, {});
+  assert.equal(r.szotar.s.hu.cim, HU.cim);
+});
+ta('seoForditasKor: kivétel az ask-ban nem dönti el a kört, az elemek nem bukottak', async () => {
+  let n = 0;
+  const ask = async prompt => {
+    n++;
+    if (prompt.includes('Spanish')) throw new Error('hálózati hiba');
+    return { text: JSON_TOMB(HU), costUsd: 0.001 };
+  };
+  const r = await kor({ jeloltLista: [elem('h', 'hu'), elem('e', 'es')], ask });
+  assert.equal(r.orszem.kesz, 1);
+  assert.equal(r.orszem.hiba, 1);
+  assert.equal(r.orszem.visszatartva, 0);
+  assert.deepEqual(r.orszem.bukott, {});
+  assert.equal(r.szotar.e, undefined);
+  assert.equal(n, 2);
+});
+ta('seoForditasKor: hiányzó elem a válaszban nem bukás (csak most marad ki)', async () => {
+  const { ask } = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 }));   // 2 elemet kértünk, 1 jött
+  const r = await kor({ jeloltLista: [elem('a', 'hu'), elem('b', 'hu')], ask });
+  assert.equal(r.orszem.kesz, 1);
+  assert.equal(r.orszem.maradt, 1);
+  assert.deepEqual(r.orszem.bukott, {});
+  assert.equal(r.szotar.b, undefined);
+});
+ta('seoForditasKor: huJavito lefut a hu elemre (cím + leírás), es-re nem', async () => {
+  const hivott = [];
+  const huJavito = s => { hivott.push(s); return s.replace('Hol találod', 'Hol leled'); };
+  const { ask } = hamisAsk(prompt => ({ text: prompt.includes('Spanish') ? JSON_TOMB(ES) : JSON_TOMB(HU), costUsd: 0 }));
+  const r = await kor({ jeloltLista: [elem('h', 'hu'), elem('e', 'es')], ask, huJavito });
+  assert.deepEqual(hivott, [HU.cim, HU.leiras]);
+  assert.equal(r.szotar.h.hu.cim, HU.cim.replace('Hol találod', 'Hol leled'));
+  assert.equal(r.szotar.e.es.cim, ES.cim);
+  assert.equal(r.szotar.e.es.leiras, ES.leiras);
+});
+ta('seoForditasKor: huJavito kivétele → az eredeti szöveg marad', async () => {
+  const { ask } = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 }));
+  const r = await kor({ jeloltLista: [elem('h', 'hu')], ask, huJavito: () => { throw new Error('javító hiba'); } });
+  assert.equal(r.orszem.kesz, 1);
+  assert.equal(r.szotar.h.hu.cim, HU.cim);
+});
+ta('seoForditasKor: a javított szöveget is átvizsgálják a kapuk (javító által rontott pár bukik)', async () => {
+  const { ask } = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 }));
+  const r = await kor({ jeloltLista: [elem('h', 'hu')], ask, huJavito: s => s + '!' });
+  assert.equal(r.orszem.kesz, 0);
+  assert.equal(r.orszem.visszatartva, 1);
+  assert.deepEqual(r.orszem.bukott, { 'h|hu': UJJ });
+});
+ta('seoForditasKor: határidő — lejárt időnél egy hívás sem indul, orszem.maradt = jelöltszám', async () => {
+  const { ask, hivasok } = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 }));
+  const lista = [elem('a', 'hu'), elem('b', 'es')];
+  const r = await kor({ jeloltLista: lista, ask, hatarido: MA });                   // a tartalék miatt már késő
+  assert.equal(hivasok.length, 0);
+  assert.equal(r.orszem.maradt, 2);
+  assert.equal(r.orszem.kesz + r.orszem.visszatartva + r.orszem.hiba, 0);
+  assert.deepEqual(r.szotar, {});
+  // épp a tartalékon: még késő; fölötte: indul
+  const k1 = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 }));
+  await kor({ jeloltLista: [elem('a', 'hu')], ask: k1.ask, hatarido: MA + TARTALEK_MS });
+  assert.equal(k1.hivasok.length, 0, 'hatarido - TARTALEK_MS == most() → nem indul');
+  const k2 = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 }));
+  await kor({ jeloltLista: [elem('a', 'hu')], ask: k2.ask, hatarido: MA + TARTALEK_MS + 1 });
+  assert.equal(k2.hivasok.length, 1);
+});
+ta('seoForditasKor: a kör saját 3 perces kerete — új csomag a KOR_MS után nem indul', async () => {
+  let ido = MA;
+  const hivasok = [];
+  const ask = async () => { hivasok.push(1); ido += KOR_MS + 1; return { text: JSON_TOMB(HU), costUsd: 0 }; };
+  const lista = Array.from({ length: 40 }, (_, i) => elem('s' + i, 'hu'));          // 4 csomag lenne
+  const r = await kor({ jeloltLista: lista, ask, most: () => ido });
+  assert.equal(hivasok.length, 1, 'az első csomag után lejárt a kör kerete');
+  assert.equal(r.orszem.maradt, 40 - r.orszem.kesz - r.orszem.visszatartva);
+  assert.ok(r.orszem.maradt >= 30);
+});
+ta('seoForditasKor: legfeljebb PARHUZAM (3) csomag egyszerre, és 10-es csomagok nyelvenként', async () => {
+  let bent = 0, csucs = 0;
+  const csomagok = [];
+  const ask = async prompt => {
+    bent++; csucs = Math.max(csucs, bent);
+    csomagok.push({ nyelv: prompt.includes('Spanish') ? 'es' : 'hu', db: tetelDb(prompt) });
+    await new Promise(r => setTimeout(r, 15));
+    bent--;
+    return { text: '[]', costUsd: 0 };
+  };
+  const lista = [];
+  for (let i = 0; i < 25; i++) lista.push(elem('h' + i, 'hu'));
+  for (let i = 0; i < 12; i++) lista.push(elem('e' + i, 'es'));
+  const r = await kor({ jeloltLista: lista, ask });
+  assert.equal(csucs, PARHUZAM);
+  assert.deepEqual(csomagok.map(c => c.db).sort((a, b) => b - a), [10, 10, 10, 5, 2]);
+  assert.deepEqual(csomagok.filter(c => c.nyelv === 'es').map(c => c.db).sort((a, b) => b - a), [10, 2]);
+  assert.equal(r.orszem.hiba, 5, 'a [] válasz nulla értelmezhető elem → csomag-hiba (nem bukás)');
+  assert.deepEqual(r.orszem.bukott, {});
+});
+ta('seoForditasKor: max=2 → legfeljebb 2 pár készül', async () => {
+  const { ask, hivasok } = hamisAsk(() => ({ text: JSON_TOMB(HU, HU), costUsd: 0 }));
+  const lista = ['a', 'b', 'c', 'd', 'e'].map(s => elem(s, 'hu'));
+  const r = await kor({ jeloltLista: lista, ask, max: 2 });
+  assert.deepEqual(Object.keys(r.szotar), ['a', 'b']);
+  assert.equal(r.orszem.kesz, 2);
+  assert.equal(r.orszem.maradt, 3);
+  assert.equal(hivasok.length, 1);
+  assert.equal(tetelDb(hivasok[0].prompt), 2);
+});
+ta('seoForditasKor: azonos napon az őrszem számai összeadódnak, másnap újraindulnak; bukott megmarad', async () => {
+  const { ask } = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0.5 }));
+  const elozo = { at: 'x', nap: '2026-11-29', kesz: 5, visszatartva: 2, hiba: 3, koltseg: 1, bukott: { 'regi|hu': 'abc' }, kikapcsolva: true, kimaradt: 'time', maradt: 99 };
+  const ma = await kor({ jeloltLista: [elem('uj', 'hu')], ask, orszemElozo: elozo });
+  assert.deepEqual([ma.orszem.kesz, ma.orszem.visszatartva, ma.orszem.hiba], [6, 2, 3]);
+  assert.ok(Math.abs(ma.orszem.koltseg - 1.5) < 1e-9);
+  assert.ok(Math.abs(ma.koltseg - 0.5) < 1e-9, 'a visszaadott koltseg a mostani futásé');
+  assert.equal(ma.orszem.nap, '2026-11-29');
+  assert.equal(ma.orszem.at, '2026-11-29T20:00:00.000Z');
+  assert.equal(ma.orszem.maradt, 0, 'a maradt a mostani futás számából jön');
+  assert.deepEqual(ma.orszem.bukott, { 'regi|hu': 'abc' });
+  assert.ok(!('kikapcsolva' in ma.orszem) && !('kimaradt' in ma.orszem), 'a régi kikapcsolva/kimaradt jelzés nem öröklődik');
+  const holnap = await seoForditasKor({ jeloltLista: [elem('uj2', 'hu')], szotar: {}, orszemElozo: elozo, ask, huJavito: s => s, most: () => MA + 86400000 });
+  assert.deepEqual([holnap.orszem.kesz, holnap.orszem.visszatartva, holnap.orszem.hiba], [1, 0, 0]);
+  assert.ok(Math.abs(holnap.orszem.koltseg - 0.5) < 1e-9);
+  assert.equal(holnap.orszem.nap, '2026-11-30');
+  assert.deepEqual(holnap.orszem.bukott, { 'regi|hu': 'abc' });
+  // a bemeneti szótár nem módosul
+  const sz = { mar: { hu: { cim: 'c', leiras: 'l', ujj: 'u', at: 't' } } };
+  const r = await kor({ jeloltLista: [elem('uj3', 'hu')], ask, szotar: sz });
+  assert.deepEqual(Object.keys(sz), ['mar']);
+  assert.deepEqual(Object.keys(r.szotar).sort(), ['mar', 'uj3']);
+});
+ta('seoForditasKor: hu és es ugyanarra a slugra egy szótár-bejegyzésbe kerül', async () => {
+  const { ask } = hamisAsk(prompt => ({ text: prompt.includes('Spanish') ? JSON_TOMB(ES) : JSON_TOMB(HU), costUsd: 0 }));
+  const r = await kor({ jeloltLista: [elem('s', 'hu'), elem('s', 'es')], ask });
+  assert.deepEqual(Object.keys(r.szotar.s).sort(), ['es', 'hu']);
+});
+ta('seoForditasKor: üres jelölt-lista → nincs hívás, őrszem nullákkal', async () => {
+  const { ask, hivasok } = hamisAsk(() => ({ text: '[]', costUsd: 0 }));
+  const r = await kor({ jeloltLista: [], ask });
+  assert.equal(hivasok.length, 0);
+  assert.deepEqual([r.orszem.kesz, r.orszem.visszatartva, r.orszem.hiba, r.orszem.maradt], [0, 0, 0, 0]);
+});
+
+await Promise.all(ig);
 
 console.log(`\n${pass} sikeres, ${bukott} bukott`);
 process.exitCode = bukott ? 1 : 0;
