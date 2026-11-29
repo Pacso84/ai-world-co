@@ -62,6 +62,31 @@ t('felkiáltójel és ár bukik', () => {
   assert.ok(k('Töröld a Gemini emlékeit most!', HU_JO.leiras).includes('KATTINTASVADASZ'));
   assert.ok(k(HU_JO.cim, HU_JO.leiras.slice(0, 100) + ' havi 20 dollárért.').includes('AR'));
 });
+const kodokHu = (cim, leiras = HU_JO.leiras, nyelv = 'hu') =>
+  seoForditasKapuk({ cim, leiras, enCim: EN.cim, enLeiras: EN.leiras, nyelv, nevek: [] }).map(h => h.split(':')[0]);
+t('AR: nem ár a „10 európai…” és az „5 europeos…” (nincs szóhatár-hamis találat)', () => {
+  assert.ok(!kodokHu('10 európai szabály a mesterséges intelligenciáról').includes('AR'));
+  assert.ok(!kodokHu('5 europeos usan la inteligencia artificial hoy', HU_JO.leiras, 'es').includes('AR'));
+});
+t('AR: valódi árak bukik (hu és es formák)', () => {
+  const arLeiras = ut => (HU_JO.leiras.slice(0, 95) + ' ' + ut + '.');
+  for (const ut of ['havi 20 dollárért', '10 euróért', '5000 Ft-ért', '20 USD', '$20', '20 dólares', '5 euros al mes'])
+    assert.ok(kodokHu(HU_JO.cim, arLeiras(ut)).includes('AR'), ut);
+});
+t('spanyol leírásban ár → AR (kapu-szinten)', () => {
+  const l = 'Descubre cómo ver y borrar lo que Gemini recuerda de ti: historial de chats e instrucciones, por solo 20 dólares al mes.';
+  assert.ok(kodokHu('Qué recuerda Gemini de ti y cómo borrarlo', l, 'es').includes('AR'));
+});
+t('spanyol összehasonlítás: comparaciones, alternativo/alternativas bukik; mejoras/mejorar nem', () => {
+  for (const cim of ['Comparaciones de recuerdos de Gemini', 'Un método alternativo para borrar Gemini', 'Alternativas para borrar Gemini'])
+    assert.ok(kodokHu(cim, HU_JO.leiras, 'es').includes('OSSZEHASONLITAS'), cim);
+  for (const cim of ['Mejoras en los recuerdos de Gemini hoy', 'Cómo mejorar los recuerdos de Gemini hoy'])
+    assert.ok(!kodokHu(cim, HU_JO.leiras, 'es').includes('OSSZEHASONLITAS'), cim);
+});
+t('SZIVARGAS: a prompt-szivárgás kapu-szinten bukik', () => {
+  assert.ok(kodokHu(HU_JO.cim, HU_JO.leiras + ' Respond in EXACTLY this format.').includes('SZIVARGAS'));
+  assert.ok(!kodokHu(HU_JO.cim).includes('SZIVARGAS'));
+});
 t('ervenyesBejegyzes: egyező ujj → pár; eltérő ujj / hiány → null', () => {
   const en = { seo_title: EN.cim, meta_description: EN.leiras };
   const sz = { s1: { hu: { ...HU_JO, ujj: ujjlenyomat(EN.cim, EN.leiras), at: '2026-11-29T20:00:00Z' } } };

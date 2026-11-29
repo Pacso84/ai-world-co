@@ -73,11 +73,12 @@ export function markaHianyzik(cim, enCim, nyelv, nevek = eszkozNevek()) {
 // Összehasonlítás tilos — a lap saját nyelvén is (spec 0.3).
 const OSSZEHASONLITAS = {
   hu: /(?<![\p{L}\p{N}])(legjobb\p{L}*|jobb,? mint|vs\.?(?![\p{L}\p{N}])|összehasonlít\p{L}*|alternatív\p{L}*)/iu,
-  es: /(?<![\p{L}\p{N}])(mejor(es)?(?![\p{L}\p{N}])|vs\.?(?![\p{L}\p{N}])|comparad\p{L}*|comparación|alternativa\p{L}*)/iu
+  es: /(?<![\p{L}\p{N}])(mejor(es)?(?![\p{L}\p{N}])|vs\.?(?![\p{L}\p{N}])|comparad\p{L}*|comparaci(?:ón|ones)(?![\p{L}\p{N}])|alternativ\p{L}*)/iu
 };
 const KREDIT = /\d+\s*(credits?|kredit\w*|créditos?)/i;
 // A vanAr() az angol árformákat ismeri (a magyar „20 dollárért” átcsúszik) — a „nincs ár” szabály a lap nyelvén is él.
-const AR_HELYI = /\d[\d.,\s]*\s*(dollár\p{L}*|dollar\p{L}*|USD|\$|€|euró\p{L}*|euro\p{L}*|Ft(?![\p{L}\p{N}])|forint\p{L}*|dólares)|[$€]\s*\d/iu;
+// A pénznem-szó után szóhatár kell, és csak valódi ragok jöhetnek („10 európai”, „5 europeos” NEM ár).
+const AR_HELYI = /(?<![\p{L}\p{N}])\d[\d.,\s]*\s*(?:(?:dollár|dollar|euró|euro|forint|dólar)(?:t|ért|ba|ra|nak|os|ok|ral|s|es)?|USD|Ft|dólares|\$|€)(?![\p{L}\p{N}])|[$€]\s*\d/iu;
 
 /**
  * A lefordított keresőcím + -leírás kapui.
