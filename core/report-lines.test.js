@@ -757,3 +757,36 @@ console.log('\n✅ report-lines.test: mind a ' + pass + ' eset rendben');
   assert.match(src, /csalas_hiba/, 'a riport nem olvassa a writer-naplók csalas_hiba-ját');
   console.log('  ✅ csalasLine (kikapcsolva / nem futott / normál / képhiba / hibák) + bekötés');
 }
+
+// ✉️ HÍRLEVÉL-SOR (2026-11-29): a 11-29-i Kit 401 („Authentication Failed”) csak a CI-naplóban látszott, a Telegram-
+// riportban és a zárósorban NEM — a hírlevél-lépés semmit nem hagyott a riportnak. Forrás: memory/hirlevel-guard.json.
+{
+  const { hirlevelLine } = await import('./report-lines.js');
+  const most = Date.parse('2026-11-29T17:10:00Z');
+  // 1) nincs fájl / 24 óránál régebbi → nincs sor (a hírlevél hetente egyszer megy)
+  assert.equal(hirlevelLine(null, most), null);
+  assert.equal(hirlevelLine({ at: '2026-11-28T17:00:00Z', eredmeny: 'kiment', targy: 'x' }, most), null);
+  // 2) kiment → ✉️ sor, nem hibajelzés
+  const ok = hirlevelLine({ at: '2026-11-29T17:01:00Z', eredmeny: 'kiment', targy: 'This Week in AI', kampany: 27215548 }, most);
+  assert.ok(ok.startsWith('✉️ Hírlevél KIMENT'), ok);
+  assert.ok(ok.includes('This Week in AI'));
+  assert.equal(hibaSorok([ok]).length, 0, 'a sikeres küldés hibának számít: ' + ok);
+  // 3) küldési hiba → ⚠️, a zárósor hibái közé kerül; 401-nél a teendő is benne
+  const h = hirlevelLine({ at: '2026-11-29T17:01:00Z', eredmeny: 'hiba', hiba: 'Kit broadcast: HTTP 401 {"errors":["Authentication Failed"]}' }, most);
+  assert.ok(h.startsWith('⚠️ Hírlevél NEM ment ki'), h);
+  assert.ok(/API-kulcs/.test(h), '401-nél a teendő (új Kit API-kulcs) hiányzik: ' + h);
+  assert.equal(hibaSorok([h]).length, 1);
+  // 4) más hiba: a hibaszöveg rövidítve, kulcs-teendő nélkül
+  const h2 = hirlevelLine({ at: '2026-11-29T17:01:00Z', eredmeny: 'hiba', hiba: 'fetch failed' }, most);
+  assert.ok(h2.includes('fetch failed') && !/API-kulcs/.test(h2), h2);
+  // 5) kevés hír → nem küldte → ⚠️
+  const k = hirlevelLine({ at: '2026-11-29T17:01:00Z', eredmeny: 'kevés hír', hirDb: 2 }, most);
+  assert.equal(hibaSorok([k]).length, 1, k);
+  // bekötés: a hírlevél-küldő írja, a napi riport olvassa
+  const src = readFileSync(new URL('./daily-report.js', import.meta.url), 'utf-8');
+  assert.match(src, /hirlevelLine\(/, 'a riport nem hívja a hirlevelLine-t');
+  assert.match(src, /'memory', 'hirlevel-guard\.json'/, 'a riport nem olvassa a memory/hirlevel-guard.json-t');
+  const hl = readFileSync(new URL('./hirlevel.js', import.meta.url), 'utf-8');
+  assert.match(hl, /'memory', 'hirlevel-guard\.json'/, 'a hírlevél-küldő nem írja az őrszemet');
+  console.log('  ✅ hirlevelLine (nincs / kiment / 401 / más hiba / kevés hír) + bekötés');
+}

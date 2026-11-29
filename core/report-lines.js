@@ -753,3 +753,20 @@ export function csalasLine(guard, maiCsalasCimek = [], now = Date.now(), { be = 
   if (kh) sorok.push(`   🖼️ képhiba: ${kh}`);
   return sorok;
 }
+
+// ✉️ HÍRLEVÉL-SOR (2026-11-29). Forrás: memory/hirlevel-guard.json — a core/hirlevel.js --send írja, ha TÉNYLEG
+// küldeni próbált (kiment / hiba / kevés hír). Mért ok: 11-29-én a Kit 401-et adott („Authentication Failed”), és ez csak
+// a CI-naplóban látszott — a Telegram-riport és a zárósor néma maradt. 24 óránál régebbi állapot → nincs sor
+// (a hírlevél hetente egyszer megy; a heti napon kívül nincs mit mondani). A ⚠️ a zárósor hibái közé kerül (hibaSorok).
+export function hirlevelLine(guard, now = Date.now()) {
+  const g = guard && typeof guard === 'object' ? guard : null;
+  const at = Date.parse(g?.at || '');
+  if (!g || !Number.isFinite(at) || now - at > 24 * 3600000) return null;
+  if (g.eredmeny === 'kiment') return `✉️ Hírlevél KIMENT: „${rovidCim(String(g.targy || '?'), 70)}”${g.kampany ? ` (Kit ${g.kampany})` : ''}`;
+  if (g.eredmeny === 'kevés hír') return `⚠️ Hírlevél NEM ment ki: a heti cikkben csak ${Number(g.hirDb) || 0} hír-alcím (legalább 3 kell) — a következő futás újra próbálja`;
+  const hiba = String(g.hiba || 'ismeretlen hiba');
+  const kulcs = /\b401\b|Authentication Failed|Unauthorized/i.test(hiba)
+    ? ' — a Kit nem fogadja el a kulcsot: új API-kulcs kell (app.kit.com → Settings → Developer), majd a KIT_API_KEY titok cseréje (GitHub + Worker)'
+    : ' — a következő futás újra próbálja';
+  return `⚠️ Hírlevél NEM ment ki: ${hiba.slice(0, 90)}${kulcs}`;
+}
