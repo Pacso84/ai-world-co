@@ -275,7 +275,10 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
     let p = javit(pare, nyelv);
     let hibak = kapuk(p, nyelv, tetel);
     if (hibak.length) {
-      // 1 egyedi újrapróba: egy elemű csomag + a kapuk szövege
+      // 1 egyedi újrapróba: egy elemű csomag + a kapuk szövege.
+      // Minden újrapróba ELŐTT idő-ellenőrzés: lejárt keretnél nincs új hívás, az elem se bukott, se hiba
+      // (a következő futásban újra sorra kerül, most a `maradt`-ban marad).
+      if (!lehet()) return;
       try {
         const text = await hivas(`${csomagPrompt([tetel], nyelv)}\n\nPrevious attempt was rejected: ${hibak.join('; ')}`, 1);
         const v = csomagValasz(text, 1);

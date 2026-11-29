@@ -327,6 +327,20 @@ ta('seoForditasKor: a kör saját 3 perces kerete — új csomag a KOR_MS után 
   assert.equal(r.orszem.maradt, 40 - r.orszem.kesz - r.orszem.visszatartva);
   assert.ok(r.orszem.maradt >= 30);
 });
+ta('seoForditasKor: újrapróba előtt idő-ellenőrzés — a csomag-hívás után lejárt keretnél nincs újrapróba, az elemek nem bukottak', async () => {
+  let ido = MA;
+  const hivasok = [];
+  const ask = async prompt => { hivasok.push(prompt); ido += KOR_MS + 1; return { text: JSON_TOMB(ANGOL, ANGOL), costUsd: 0.002 }; };   // mindkét elem angolul maradt
+  const r = await kor({ jeloltLista: [elem('a', 'hu'), elem('b', 'hu')], ask, most: () => ido });
+  assert.equal(hivasok.length, 1, 'csak a csomag-hívás volt, újrapróba nincs');
+  assert.ok(!hivasok.some(p => p.includes('Previous attempt was rejected')));
+  assert.equal(r.orszem.visszatartva, 0);
+  assert.equal(r.orszem.kesz, 0);
+  assert.equal(r.orszem.hiba, 0);
+  assert.deepEqual(r.orszem.bukott, {});
+  assert.deepEqual(r.szotar, {});
+  assert.equal(r.orszem.maradt, 2, 'az elemek a maradt-ban vannak, jövő futásban újra sorra kerülnek');
+});
 ta('seoForditasKor: legfeljebb PARHUZAM (3) csomag egyszerre, és 10-es csomagok nyelvenként', async () => {
   let bent = 0, csucs = 0;
   const csomagok = [];
