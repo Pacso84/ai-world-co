@@ -46,6 +46,9 @@ import { CSOMAG_IDK, NAGY_ID } from '../core/packs-data.js';
 import { cimTag } from '../core/title-tag.js';
 // 🔎 SEO KERESŐCÍM (2026-11-25, user: „azért volt a seo agent!”): a <title> + meta-leírás döntése a core-ban él
 import { withBrand as markasCim, keresoFej, fejCimEsLeiras } from '../core/seo-kapuk.js';
+// 🔎 SEO 3. rész (2026-11-29): hu/es keresőcím a szótárból — kapcsoló: SEO_HUES_BE (core/seo-kapuk.js), alapból KI
+import { keresoForditott, szotarBetolt } from '../core/seo-forditas.js';
+const SEO_SZOTAR = szotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';
 import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';   // 🧩 2026-10-23
 import { regiBetolt, mezosites, promptKulcs } from '../core/kitoltheto-regi.js';   // 🧩 2026-10-29 régi promptok
@@ -932,7 +935,8 @@ function localizeArticle(a, lang) {
     title: meta.title || a.title,
     subtitle: meta.subtitle || a.subtitle,
     seoDescription: meta.subtitle || a.seoDescription,
-    kereso: null,   // 🔎 a keresőcím CSAK angol (hu/es: a fordított alcím marad — a 3. rész fordítja)
+    // 🔎 hu/es: a szótár érvényes párja (kapcsoló KI / nincs pár → null = a mostani fej: a fordított alcím)
+    kereso: keresoForditott({ enKereso: a.kereso, enSeo: a.enSeo, slug: a.slug, nyelv: lang, szotar: SEO_SZOTAR, vanForditas: true }),
     // 🛡️ csalás-hír: a hu/es oldal a saját nyelvű 16:9 borítót kapja (a <slug>.jpg angol feliratú)
     image: a.csalas ? csalasBorito(a, lang, kepVan) : a.image,
     bodyHtml: wrapTables(wrapInShort(wrapImpactSection(torzsH1(marked.parse(csalasTorzs(body, a.csalas, a.slug, lang, meta.title || a.title)), meta.title || a.title)))),
@@ -1212,6 +1216,7 @@ function loadArticles(forras = null) {
         // a keresőben látszó leírás a `kereso` mezőből jön (core/seo-kapuk.js keresoFej).
         seoDescription: meta.subtitle || '',
         kereso: keresoFej(data._meta, { lang: 'en', cikkMd: body }),
+        enSeo: forras ? null : (data._meta?.seo || null),   // az ANGOL pár: a hu/es szótár-bejegyzés ujjlenyomata ehhez kötött (csalás-archív: nincs → marad a mostani fej)
         seoKeywords: (data._meta?.seo?.keywords || meta.tags || []).join(', '),
         bodyHtml: wrapTables(wrapInShort(wrapImpactSection(torzsH1(marked.parse(csalasTorzs(body, csalasHir(data._meta), slug, 'en', meta.title || data.original_title)), meta.title || data.original_title)))),
         // 🛡️ 12. rész (11-28): a Hírek közötti RÖVID változat; a teljes cikk a /scams/<slug> oldalon

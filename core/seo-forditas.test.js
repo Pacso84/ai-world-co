@@ -9,7 +9,7 @@ import { dirname, join } from 'path';
 import { SEO_HUES_BE } from './seo-kapuk.js';
 import {
   HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX,
-  ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, SZOTAR_UT,
+  ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, SZOTAR_UT, keresoForditott,
   MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, jeloltek, csomagPrompt, csomagValasz, seoForditasKor
 } from './seo-forditas.js';
 
@@ -405,6 +405,17 @@ ta('seoForditasKor: üres jelölt-lista → nincs hívás, őrszem nullákkal', 
   assert.equal(hivasok.length, 0);
   assert.deepEqual([r.orszem.kesz, r.orszem.visszatartva, r.orszem.hiba, r.orszem.maradt], [0, 0, 0, 0]);
 });
+
+// ── 3. feladat: keresoForditott — a build/őr közös döntése ──
+const enSeo3 = { seo_title: EN.cim, meta_description: EN.leiras };
+const sz3 = { s1: { hu: { ...HU_JO, ujj: ujjlenyomat(EN.cim, EN.leiras), at: '2026-11-29T20:00:00Z' } } };
+const ALAP3 = { enKereso: { cim: 'x', leiras: 'y' }, enSeo: enSeo3, slug: 's1', nyelv: 'hu', szotar: sz3, vanForditas: true, be: true };
+t('keresoForditott: minden feltétel → pár; bármelyik hiányzik → null', () => {
+  assert.deepEqual(keresoForditott(ALAP3), { cim: HU_JO.cim, leiras: HU_JO.leiras });
+  for (const k of [{ be: false }, { enKereso: null }, { vanForditas: false }, { nyelv: 'en' }, { slug: 'nincs' }, { enSeo: { ...enSeo3, seo_title: 'Changed English Title For Gemini' } }])
+    assert.equal(keresoForditott({ ...ALAP3, ...k }), null, JSON.stringify(k));
+});
+t('keresoForditott alapból (SEO_HUES_BE=false) null', () => { const { be, ...r } = ALAP3; assert.equal(keresoForditott(r), null); });
 
 await Promise.all(ig);
 
