@@ -15,6 +15,7 @@
 // Terv: docs/superpowers/specs/2026-10-14-trendkutato-es-utmutato-torles-design.md
 // ===================================================================
 import { halottLinkTorles } from './guide-links.js';
+import { CSALAS_UTMUTATOK } from './csalas-oldal.js';
 
 export const SITE = 'https://aiworldhq.com';
 const NAP = 864e5;
@@ -22,6 +23,9 @@ const NAP = 864e5;
 // az is a hír olvasója (különben a 90 napos hír-törlés egy olvasott csalás-hírt is kivenne). Útmutató sosincs ott.
 const UTVONAL_RX = /^\/(?:hu\/|es\/)?(?:article|scams)\/([^/?#]+)/;
 const GYANUS_ARANY = 0.6;
+// 🛡️ 2026-11-30: a /scams oldal kézzel válogatott, átnézett útmutatói (core/csalas-oldal.js) VÉDETTEK — a 60 napos
+// olvasatlansági szabály nem veheti ki őket (11-30-án a phishing-útmutató így tűnt el a /scams-ról, piros teszt).
+export const VEDETT_UTMUTATOK = new Set(CSALAS_UTMUTATOK);
 export const CSONKA_SOR = 1000;  // a core/traffic-log.js ennyi útvonalat kér naponta (NAPI_LIMIT; 10-22 előtt 200)
 const SZEGENY_ARANY = 0.25;      // ennél kevesebb sor a szokásoshoz képest = hibás naplónap (10-16)
 const SZOMSZED_NAP = 7;          // a „szokásos” a nap ±7 napos környezetéből (11-24: nő a forgalom)
@@ -98,7 +102,7 @@ export function lefedettseg(days, now, ablakNap) {
  * Mely útmutatók törlendők? A `cikkek` CSAK útmutató legyen (a hívó szűr: utmutatoE).
  * @returns {{ok: boolean, ok_ok: string, jeloltek: object[], torlendo: object[]}}
  */
-export function torlendok({ cikkek, days, now = Date.now(), ablakNap = 60, max = 25 }) {
+export function torlendok({ cikkek, days, now = Date.now(), ablakNap = 60, max = 25, vedett = VEDETT_UTMUTATOK }) {
   const ures = { jeloltek: [], torlendo: [] };
   const lf = lefedettseg(days, now, ablakNap);
   if (!lf.ok) return { ok: false, ok_ok: lf.ok_ok, ...ures };
@@ -109,7 +113,7 @@ export function torlendok({ cikkek, days, now = Date.now(), ablakNap = 60, max =
     const t = Date.parse(c?.published_at || '');
     return c?.slug && Number.isFinite(t) && t <= korHatar;
   });
-  const jeloltek = regiek.filter(c => !(v.get(c.slug) > 0))
+  const jeloltek = regiek.filter(c => !(v.get(c.slug) > 0) && !vedett.has(c.slug))
     .sort((a, b) => String(a.published_at).localeCompare(String(b.published_at)));
   if (regiek.length && jeloltek.length / regiek.length > GYANUS_ARANY) {
     return { ok: false, ok_ok: `a régi útmutatók ${Math.round(100 * jeloltek.length / regiek.length)}%-a lenne törlendő (határ: 60%) — mérési hibára gyanús`, ...ures };
