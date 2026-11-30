@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179580154463817",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-27T17:45:44.638Z",
-      "updated": "2026-11-27T17:45:57.261Z"
-    },
-    {
-      "id": "t179580155726241",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-11-27T17:45:57.262Z",
-      "updated": "2026-11-27T17:46:21.630Z"
-    },
-    {
-      "id": "t179584365315485",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-11-28T05:27:33.154Z",
-      "updated": "2026-11-28T05:27:33.380Z"
-    },
-    {
-      "id": "t179584365338262",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-11-28T05:27:33.382Z",
-      "updated": "2026-11-28T05:28:12.511Z"
-    },
-    {
-      "id": "t179584369251272",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-11-28T05:28:12.512Z",
-      "updated": "2026-11-28T05:28:12.729Z"
-    },
-    {
-      "id": "t17958436927848",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-11-28T05:28:12.784Z",
-      "updated": "2026-11-28T05:28:33.294Z"
-    },
-    {
-      "id": "t179584371329688",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-28T05:28:33.296Z",
-      "updated": "2026-11-28T05:28:39.671Z"
-    },
-    {
-      "id": "t179584371967376",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-11-28T05:28:39.673Z",
-      "updated": "2026-11-28T05:28:47.889Z"
-    },
-    {
-      "id": "t179584372793830",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-28T05:28:47.938Z",
-      "updated": "2026-11-28T05:30:13.178Z"
-    },
-    {
-      "id": "t17958438131793",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-28T05:30:13.179Z",
-      "updated": "2026-11-28T05:30:23.275Z"
-    },
-    {
-      "id": "t179584382331915",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-28T05:30:23.319Z",
-      "updated": "2026-11-28T05:30:23.572Z"
-    },
-    {
-      "id": "t179584382357339",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-28T05:30:23.573Z",
-      "updated": "2026-11-28T05:30:23.829Z"
-    },
-    {
-      "id": "t179584382391718",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-28T05:30:23.917Z",
-      "updated": "2026-11-28T05:31:27.734Z"
-    },
-    {
-      "id": "t179584388773682",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-11-28T05:31:27.736Z",
-      "updated": "2026-11-28T05:31:45.009Z"
-    },
-    {
       "id": "t179584390501192",
       "title": "Run designer",
       "status": "done",
@@ -479,49 +367,121 @@
       "agent": "publisher",
       "created": "2026-11-29T16:41:58.941Z",
       "updated": "2026-11-29T16:42:23.520Z"
+    },
+    {
+      "id": "t179601484922494",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-11-30T05:00:49.224Z",
+      "updated": "2026-11-30T05:00:49.398Z"
+    },
+    {
+      "id": "t17960148494004",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-11-30T05:00:49.400Z",
+      "updated": "2026-11-30T05:01:33.199Z"
+    },
+    {
+      "id": "t179601489320019",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-11-30T05:01:33.200Z",
+      "updated": "2026-11-30T05:01:33.370Z"
+    },
+    {
+      "id": "t179601489341764",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-11-30T05:01:33.417Z",
+      "updated": "2026-11-30T05:01:48.960Z"
+    },
+    {
+      "id": "t17960149089612",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-11-30T05:01:48.961Z",
+      "updated": "2026-11-30T05:01:54.562Z"
+    },
+    {
+      "id": "t179601491456498",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-11-30T05:01:54.564Z",
+      "updated": "2026-11-30T05:02:06.001Z"
+    },
+    {
+      "id": "t179601492604454",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-11-30T05:02:06.044Z",
+      "updated": "2026-11-30T05:03:19.394Z"
+    },
+    {
+      "id": "t179601499939547",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-11-30T05:03:19.395Z",
+      "updated": "2026-11-30T05:03:28.185Z"
+    },
+    {
+      "id": "t179601500822426",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-11-30T05:03:28.224Z",
+      "updated": "2026-11-30T05:03:28.413Z"
+    },
+    {
+      "id": "t179601500841417",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-11-30T05:03:28.414Z",
+      "updated": "2026-11-30T05:03:28.604Z"
+    },
+    {
+      "id": "t179601500868156",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-11-30T05:03:28.681Z",
+      "updated": "2026-11-30T05:04:44.895Z"
+    },
+    {
+      "id": "t179601508489647",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-11-30T05:04:44.896Z",
+      "updated": "2026-11-30T05:05:01.887Z"
+    },
+    {
+      "id": "t179601510188887",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-11-30T05:05:01.889Z",
+      "updated": "2026-11-30T05:05:20.053Z"
+    },
+    {
+      "id": "t179601512005546",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-11-30T05:05:20.055Z",
+      "updated": "2026-11-30T05:05:50.684Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179515064953240",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid and ready to go! It's a nice mix of practical how-tos, privacy guidance, and everyday use cases — perfect for our audience. Quick note: articles #8 and #9 both use Cohere, so ju",
-      "agent": "publisher",
-      "at": "2026-11-20T04:57:29.532Z",
-      "loud": false
-    },
-    {
-      "id": "n17951506675129",
-      "level": "success",
-      "text": "4 hír + 0 útmutató publikálva (költség: $0.0491).",
-      "agent": "ceo",
-      "at": "2026-11-20T04:57:47.512Z",
-      "loud": false
-    },
-    {
-      "id": "n179519237274746",
-      "level": "warn",
-      "text": "📨 guide → ceo: Kell még adat: \"How to preview and choose a Gemini voice in the mobile app\" — az Ellenőrző tényt/forrást kér, amit nem t",
-      "agent": "guide",
-      "at": "2026-11-20T16:32:52.747Z",
-      "loud": false
-    },
-    {
-      "id": "n179519238916724",
-      "level": "warn",
-      "text": "📨 guide → ceo: Kell még adat: \"How to Remove Personal Details From a Document Before Sharing It With an AI Tool\" — az Ellenőrző tényt/f",
-      "agent": "guide",
-      "at": "2026-11-20T16:33:09.167Z",
-      "loud": false
-    },
-    {
-      "id": "n179519253701356",
-      "level": "info",
-      "text": "SEO: 3 cikk optimalizálva (átlag 7.7/10).",
-      "agent": "seo",
-      "at": "2026-11-20T16:35:37.013Z",
-      "loud": false
-    },
     {
       "id": "n179519255476177",
       "level": "success",
@@ -1281,28 +1241,49 @@
       "agent": "fact-check",
       "at": "2026-11-29T16:49:03.993Z",
       "loud": false
+    },
+    {
+      "id": "n179601510187483",
+      "level": "info",
+      "text": "SEO: 3 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-11-30T05:05:01.874Z",
+      "loud": false
+    },
+    {
+      "id": "n179601513446333",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks solid and ready — you've got a nice mix of practical how-tos, privacy guidance, and general AI explainers that should work for both curious newcomers and regular users. One thing to f",
+      "agent": "publisher",
+      "at": "2026-11-30T05:05:34.463Z",
+      "loud": false
+    },
+    {
+      "id": "n179601515072222",
+      "level": "success",
+      "text": "1 hír + 2 útmutató publikálva (költség: $0.0282).",
+      "agent": "ceo",
+      "at": "2026-11-30T05:05:50.722Z",
+      "loud": false
+    },
+    {
+      "id": "n17960155177234",
+      "level": "info",
+      "text": "SEO: 50 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-11-30T05:11:57.723Z",
+      "loud": false
+    },
+    {
+      "id": "n179601556573543",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to write your first LinkedIn post with Claude \" — Az útmutató 'M",
+      "agent": "fact-check",
+      "at": "2026-11-30T05:12:45.735Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179477546669258",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „It works on personal and Workspace for Education accounts globally, except in the EEA; ski”): \"Find your learning tools all in one place with the\" — A cikk azt állítja, hogy a diák központ még nem érhető el az EGT-ben, de az 1. forrás kifejezetten megerősíti, hogy a funkció már elérhető ott a Googl",
-      "ref": "ARTICLE_2026-10-02T03-03-36-994Z_google-workspace_Find_your_learning_tools_all_in_one_place_with_the.json",
-      "open": true,
-      "at": "2026-11-15T20:44:26.692Z"
-    },
-    {
-      "id": "m179480075103098",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"This Week in AI: The 5 Stories That Matter (November 15, 2026)\" — javítva: The headline and roundup claim there are five stories, but the article explicitly covers only four stories.; The claim that Samsung's AI smart glasses will launch on December 10, were built with Gentle Monster and Warby Parker, support voice questions, translation and directions, use Google's Gemini AI system,",
-      "ref": "2026-11-15T18-56-13-241Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-16T03:45:51.030Z"
-    },
     {
       "id": "m179480077077065",
       "from": "ellenorzo",
@@ -2684,6 +2665,25 @@
       "text": "2 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-11-29T16:57:48.963Z"
+    },
+    {
+      "id": "m179601512004353",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-11-30T05:05:20.043Z"
+    },
+    {
+      "id": "m179601556573562",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to write your first LinkedIn post with Claude \" — Az útmutató 'Max' néven említ egy fizetős csomagot, de az Anthropic jelenlegi fizetős csomágai a Pro, Team és Enterprise; a 'Max' lehet elavult vagy hibás név. (állítás: 'paid plans (Pro, Max, Team, Enterprise)' — Anthropic's current paid plans are Pro, Team, and Enterprise; 'Max' may not be a",
+      "ref": "ARTICLE_GUIDE_how-to-write-your-first-linkedin-post-with-claude-in-15-minu.json",
+      "open": true,
+      "at": "2026-11-30T05:12:45.735Z"
     }
   ]
 }

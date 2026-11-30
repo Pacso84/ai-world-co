@@ -9764,10 +9764,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Paste the recipe, tell the assistant how many people you're cooking for, and get a shopping list grouped by store section with what you already have crossed out.",
-      "status": "todo",
+      "status": "done",
       "icon": "🛒",
       "proposed_at": "2026-11-25T06:05:11.134Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-11-30T05:02:57.075Z"
     },
     {
       "id": "how-to-prepare-questions-for-a-parent-teacher-conference-wit",
@@ -9777,10 +9778,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Describe your child's report card comments and worries, then get a short list of specific, polite questions to ask at the meeting.",
-      "status": "todo",
+      "status": "done",
       "icon": "🏫",
       "proposed_at": "2026-11-25T06:05:11.836Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-11-30T05:03:19.371Z"
     },
     {
       "id": "how-to-sort-your-monthly-spending-into-categories-using-your",
@@ -10109,6 +10111,32 @@
         }
       ],
       "written_at": "2026-11-29T04:32:34.910Z"
+    },
+    {
+      "id": "how-to-find-old-outlook-emails-by-describing-them-to-copilot",
+      "company": "Microsoft",
+      "tool": "Copilot",
+      "title": "How to Find Old Outlook Emails by Describing Them to Copilot in Plain Words",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Describe what you remember, such as who sent it, roughly when, and what it was about, then confirm the match by opening the message, since Copilot's answer is only a starting point.",
+      "status": "todo",
+      "icon": "🔎",
+      "proposed_at": "2026-11-30T05:02:29.740Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to use copilot to organize emails in outlook",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-11-30"
+      },
+      "horgony": {
+        "at": "2026-11-30T05:02:29.781Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     }
   ],
   "trend_proba": [
@@ -10239,6 +10267,10 @@
     {
       "kifejezes": "how to use gemini neon",
       "at": "2026-11-29T04:31:32.651Z"
+    },
+    {
+      "kifejezes": "how to use copilot to organize emails in outlook",
+      "at": "2026-11-30T05:02:06.227Z"
     }
   ]
 }
