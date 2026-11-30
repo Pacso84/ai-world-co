@@ -24,6 +24,8 @@ import { noindexNyelv } from './noindex-langs.js';
 import { toroltUrlek } from './guide-prune.js';
 import { valodiModositas } from './sitemap-lastmod.js';
 import { osszevontUrlek } from './utmutato-osszevonas.js';
+import { SEO_HUES_BE } from './seo-kapuk.js';   // 🔎 SEO 3. rész: hu/es keresőcím
+import { szotarBetolt as seoSzotarBetolt, frissNyelvek } from './seo-forditas.js';
 import { csalasArchivBetolt } from './csalas-archiv.js';   // 🗂️ 2026-11-28 csalás-archív
 import { CSALAS_FIGYELO_BE, csalasHir } from './csalas-figyelo.js';   // 🛡️ 12. rész: a csalás-hír teljes oldala
 import { frissit as halottFrissit, esedekes as halottEsedekes, bejelentve as halottBejelentve } from './halott-url.js';   // 🪦 2026-10-31
@@ -73,6 +75,9 @@ export async function submitIndexNow({ all = false, dry = false } = {}) {
   const urls = new Set();
   const now = Date.now();
   const eloSlugok = [];   // 🪦 a halott-link őrnek: MINDEN élő cikk, nem csak a friss
+  // 🔎 hu/es keresőcím (SEO 3. rész): a friss szótár-bejegyzés a NEM friss cikk hu/es lapját is bejelentetti (a <title> változott).
+  // Kapcsoló KI → a build nem használja a szótárat, nincs mit bejelenteni.
+  const seoSzotar = SEO_HUES_BE ? seoSzotarBetolt() : {};
   if (existsSync(ARTICLES_DIR)) {
     for (const f of readdirSync(ARTICLES_DIR).filter(x => x.startsWith('ARTICLE_') && x.endsWith('.json'))) {
       try {
@@ -81,7 +86,11 @@ export async function submitIndexNow({ all = false, dry = false } = {}) {
         // ami az oldalon „Frissítve”-ként és a sitemapban lastmod-ként látszik (core/sitemap-lastmod.js).
         if (d._meta?.slug) eloSlugok.push(d._meta.slug);
         // (valodiModositas(d._meta) + írás + élesített SEO-átírás — bejelentesIdo, fent)
-        if (!all && (now - bejelentesIdo(d._meta)) > FRESH_HOURS * 3600e3) continue;
+        if (!all && (now - bejelentesIdo(d._meta)) > FRESH_HOURS * 3600e3) {
+          const sl = d._meta?.slug;
+          if (sl) for (const ny of frissNyelvek(seoSzotar[sl], now, FRESH_HOURS * 3600e3)) if (LANGS.includes('/' + ny)) urls.add(`${site}/${ny}/article/${sl}`);
+          continue;
+        }
         // ===================================================================
         // 2026-07-28 — KÉT JAVÍTÁS EGY SORBAN:
         // 1) A RÖGZÍTETT slug (_meta.slug) az igazság, nem a címből számolt.
