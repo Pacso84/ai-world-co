@@ -119,7 +119,7 @@ t('fekSzuro: szétválaszt és megtartja a sorrendet', () => {
     { id: 'c', tool: '', company: '' },
     { id: 'd', tool: 'Qwen', company: 'Alibaba' },
     { id: 'e', tool: 'Claude', company: 'Anthropic' },
-    { id: 'f', tool: 'Midjourney', company: 'Midjourney' }
+    { id: 'f', tool: 'Kling', company: 'Kling' }   // 11-30: a Midjourney kapott súgót → a Kling a „nincs” példa
   ];
   const { mehet, fekezett: f } = fekSzuro(lista);
   assert.deepEqual(mehet.map(x => x.id), ['a', 'c', 'e']);

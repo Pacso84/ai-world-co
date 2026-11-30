@@ -30,6 +30,59 @@ t('új jóváhagyott súgók: teljes', () => {
     assert.equal(sz(tool, ceg), 'teljes', tool);
 });
 
+// 11-30 (user-jóváhagyás: „Mind a 8”): 8 új hivatalos súgó
+t('🆕 11-30: Word, Google Docs/Meet/Flow, Midjourney, Picsart, Zapier, Together AI: teljes — aliasokkal együtt', () => {
+  for (const [tool, ceg, kanon] of [
+    ['Word', 'Microsoft', 'Microsoft Word'], ['Microsoft Word', 'Microsoft', 'Microsoft Word'], ['Word', '', 'Microsoft Word'],
+    ['Google Docs', 'Google', 'Google Docs'], ['Google Meet', 'Google', 'Google Meet'], ['Meet', 'Google', 'Google Meet'],
+    ['Google Flow', 'Google', 'Google Flow'],
+    ['Midjourney', 'Midjourney', 'Midjourney'], ['Midjourney', 'Midjourney Inc.', 'Midjourney'],
+    ['Picsart', 'Picsart', 'Picsart'], ['Picsart Flow', 'Picsart', 'Picsart'], ['Picsart AI Playground', 'Picsart', 'Picsart'],
+    ['Zapier', 'Zapier', 'Zapier'],
+    ['Together AI', 'Together AI', 'Together AI'], ['Together', 'Together AI', 'Together AI'], ['Together AI', 'Together', 'Together AI']]) {
+    const r = forrasSzint(tool, ceg);
+    assert.equal(r.szint, 'teljes', tool + '/' + ceg);
+    assert.equal(r.eszkoz, kanon, tool + '/' + ceg);
+  }
+  // csak cég (az új, saját cégű sorok)
+  assert.equal(forrasSzint('', 'Midjourney').eszkoz, 'Midjourney');
+  assert.equal(forrasSzint('', 'Picsart').eszkoz, 'Picsart');
+  assert.equal(forrasSzint('', 'Zapier').eszkoz, 'Zapier');
+  assert.equal(forrasSzint('', 'Together AI').eszkoz, 'Together AI');
+  assert.equal(forrasSzint('', 'Google').eszkoz, 'Gemini', 'a Google fő terméke továbbra is a Gemini');
+  assert.equal(forrasSzint('', 'Microsoft').eszkoz, 'Microsoft Copilot', 'a Microsoft fő terméke továbbra is a Copilot');
+  // előtag-illesztés nincs
+  assert.equal(sz('Word Pro', 'Microsoft'), 'nincs');
+  assert.equal(sz('Google Docs Offline', 'Google'), 'nincs');
+});
+
+t('🆕 11-30: a puszta „Flow” a CÉG szerint dől el (Picsart / Google / más → nincs); Vids, Tabletop, Qwen, Meta AI marad nincs', () => {
+  assert.equal(forrasSzint('Flow', 'Picsart').eszkoz, 'Picsart');
+  assert.equal(sz('Flow', 'Picsart'), 'teljes');
+  assert.equal(forrasSzint('Flow', 'Google').eszkoz, 'Google Flow');
+  assert.equal(sz('Flow', 'Google'), 'teljes');
+  assert.equal(forrasSzint(' flow ', 'GOOGLE').eszkoz, 'Google Flow', 'kisbetű/szóköz nem számít');
+  assert.equal(sz('Flow', ''), 'nincs');
+  assert.equal(sz('Flow', 'Zapier'), 'nincs', 'más cég: nincs');
+  assert.equal(forrasSzint('Flow', '').eszkoz, null);
+  // a puszta „flow” nem alias egyik soron sem
+  for (const [nev, e] of Object.entries(ESZKOZ_SZINT)) assert.ok(!e.aliasok.includes('flow'), nev + ': puszta flow alias tilos');
+  for (const [tool, ceg] of [['Vids', 'Google'], ['Tabletop', 'Google'], ['Qwen', 'Alibaba'], ['Meta AI', 'Meta']]) assert.equal(sz(tool, ceg), 'nincs', tool);
+  // a Flow-eset kulcsot is a cég szerint ad
+  assert.deepEqual(sugoKulcsok('Flow', 'Picsart'), ['picsart']);
+  assert.deepEqual(sugoKulcsok('Flow', 'Google'), ['googleflow']);
+  assert.deepEqual(sugoKulcsok('Flow', ''), []);
+});
+
+t('🆕 11-30: az új súgó-kulcsok és forrás-sorok megvannak', () => {
+  for (const [nev, kulcs] of [['Microsoft Word', 'word'], ['Google Docs', 'googledocs'], ['Google Meet', 'googlemeet'], ['Google Flow', 'googleflow'],
+    ['Midjourney', 'midjourney'], ['Picsart', 'picsart'], ['Zapier', 'zapier'], ['Together AI', 'together']]) {
+    assert.deepEqual(ESZKOZ_SZINT[nev].kulcsok, [kulcs], nev);
+    assert.equal(ESZKOZ_SZINT[nev].szint, SZINT.TELJES, nev);
+    assert.ok(FORRASOK[kulcs] && FORRASOK[kulcs].length, 'FORRASOK.' + kulcs);
+  }
+});
+
 t('részleges: csak a funkció léte igazolható', () => {
   for (const [tool, ceg] of [['DeepSeek', 'DeepSeek'], ['DeepSeek Chat', 'DeepSeek'], ['Kimi', 'Moonshot AI'],
     ['MiniMax Code', 'MiniMax'], ['Brave Leo', 'Brave']])
@@ -45,8 +98,9 @@ t('Kimi (11-18): a felhasználói súgó is a súgó-listán, a szint MARAD rés
 
 t('🧯 nincs jóváhagyott súgó: fék', () => {
   for (const [tool, ceg] of [['Meta AI', 'Meta'], ['Qwen', 'Alibaba'], ['Qwen Chat', 'Alibaba'], ['Alibaba Cloud', 'Alibaba'],
-    ['Midjourney', 'Midjourney'], ['Picsart', 'Picsart'], ['Suno.ai', 'Suno.ai'], ['Kling', 'Kling'], ['Recraft', 'Recraft'],
-    ['Ideogram', 'Ideogram'], ['Zapier', 'Zapier'], ['Galaxy Ring', 'Samsung'], ['Upscayl', 'NVIDIA'],
+    ['Suno.ai', 'Suno.ai'], ['Kling', 'Kling'], ['Recraft', 'Recraft'],
+    ['Ideogram', 'Ideogram'], ['Galaxy Ring', 'Samsung'], ['Upscayl', 'NVIDIA'],
+    ['Vids', 'Google'], ['Tabletop', 'Google'],   // 11-30: nincs olvasható hivatalos súgó (mérve) → marad nincs
     ['Project Genie', 'Google'], ['FooBot', 'Foo Inc']]) {
     const r = forrasSzint(tool, ceg);
     assert.equal(r.szint, 'nincs', tool);
@@ -169,7 +223,8 @@ t('🔑 sugoKulcsok: az eszköz kanonikus neve alapján adja a súgó-kulcsokat'
   assert.deepEqual(sugoKulcsok('', 'xAI'), ['grok']);
   assert.deepEqual(sugoKulcsok('DeepSeek Chat', 'DeepSeek'), ['deepseek']);
   assert.deepEqual(sugoKulcsok('Meta AI', 'Meta'), []);
-  assert.deepEqual(sugoKulcsok('Word', 'Microsoft'), [], 'ismeretlen eszköz ismert cégnél: nincs (az 1f rész dönt a Wordről)');
+  assert.deepEqual(sugoKulcsok('Word', 'Microsoft'), ['word'], '11-30: a Word súgója jóváhagyva (user: „Mind a 8”)');
+  assert.deepEqual(sugoKulcsok('Excel', 'Microsoft'), [], 'ismeretlen eszköz ismert cégnél: nincs');
   assert.deepEqual(sugoKulcsok('', ''), []);
   // másolatot ad: a hívó nem írhatja át a táblát
   sugoKulcsok('ChatGPT', 'OpenAI').push('x');

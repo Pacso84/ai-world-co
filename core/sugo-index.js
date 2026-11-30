@@ -11,6 +11,8 @@
 // (11-12: 13 új súgó jóváhagyva, spec 4.1).
 // 11-18 (user-jóváhagyás 11-17): Kimi felhasználói súgó (angol: www.kimi.com/en/help/) · a felfedezett forrásokra a jóváhagyás a tool-links.json
 // hivatalos címlistája (core/sugo-felfedezo.js), lásd spec 5.
+// 11-30 (user-jóváhagyás: „Mind a 8”): 8 új hivatalos súgó — Word (support.microsoft.com, már engedélyezett előtag), Google Docs / Meet / Flow,
+// Midjourney, Picsart, Zapier, Together AI. A fék (core/fek.js) eddig ezek eszközeinél új/frissített útmutatót nem engedett.
 // 11-14: a CI-próba (futás 43634082156) szerint mind a 20 új forrás-kulcs letölthető, a Perplexity is (korábban 403).
 // Élőben 10-24: az Amazon (gépi lekérésre üres oldal) NEM tölthető le → nincs
 // doboz; az Apple cikklistája még nincs kiépítve (2b). A cikkek SZÖVEGÉT nem tároljuk, csak URL + cím.
@@ -44,7 +46,14 @@ export const ENGEDELY = [
   // 11-18: a Kimi felhasználói súgója — az ANGOL súgóközpont (a platform-dok mellett). A www.kimi.com/help/ a KÍNAI változat (11-18 mérés) → NINCS jóváhagyva.
   'https://www.kimi.com/en/help/',
   'https://platform.minimax.io/docs/',
-  'https://brave.com/leo/'
+  'https://brave.com/leo/',
+  // 11-30 (user-jóváhagyás: „Mind a 8”): a Word a már jóváhagyott support.microsoft.com/ alatt van (nincs új előtag); a többi ÚJ, cikk-szintű előtag
+  // (a Zendesk-súgóknál csak az angol /hc/en-us/articles/; a közösségi/nyelvi részek nincsenek jóváhagyva)
+  'https://support.google.com/docs/', 'https://support.google.com/meet/', 'https://support.google.com/flow/',
+  'https://docs.midjourney.com/hc/en-us/articles/',
+  'https://support.picsart.com/hc/en-us/articles/',
+  'https://help.zapier.com/hc/en-us/articles/',
+  'https://docs.together.ai/docs/'
 ];
 
 // Szűkítés: az a jóváhagyott előtag, amely a spec-nél tágabb, csak az itt megadott útvonalmintára illő cikket engedi.
@@ -208,7 +217,16 @@ export const FORRASOK = {
     // a /en/help/search keresőlap → kizárva; a szakasz-nyitólapok (/en/help/<szakasz>) listaoldalak → a minta legalább 2 szegmenst kér a /en/help/ után
     { sitemap: 'https://www.kimi.com/sitemap/sitemap-ug-helpcenter-en-cn.xml', minta: /^https:\/\/www\.kimi\.com\/en\/help\/[a-z0-9-]+(\/[a-z0-9-]+)+$/, kizar: /\/en\/help\/(kimi-api|search)(\/|$)/ }],
   minimax: [{ lap: 'https://platform.minimax.io/docs', alap: 'https://platform.minimax.io', minta: /^\/docs\/[a-z0-9\/-]+$/, kizar: /\/api-reference\// }], // helyben 0 — a CI-próba dönt
-  braveleo: [{ egy: 'https://brave.com/leo/', cim: 'Brave Leo', minta: /./ }]    // egyetlen lap, letöltés nélkül
+  braveleo: [{ egy: 'https://brave.com/leo/', cim: 'Brave Leo', minta: /./ }],    // egyetlen lap, letöltés nélkül
+  // 11-30 (user-jóváhagyás: „Mind a 8”) — curl-lel mérve 11-30 ($0): HTTP 200, a cikkszöveg a HTML-ben van; a darabszám a mért cikk-szám
+  word: [{ sitemap: 'https://support.microsoft.com/_sitemaps/word_en-us_1.xml', minta: /\/en-us\/word\// }],                  // 574
+  googledocs: [{ lap: 'https://support.google.com/docs/?hl=en', alap: 'https://support.google.com', minta: /^\/docs\/answer\/\d+$/ }],   // 81
+  googlemeet: [{ lap: 'https://support.google.com/meet/?hl=en', alap: 'https://support.google.com', minta: /^\/meet\/answer\/\d+$/ }],   // 58
+  googleflow: [{ lap: 'https://support.google.com/flow/?hl=en', alap: 'https://support.google.com', minta: /^\/flow\/answer\/\d+$/ }],   // 25
+  midjourney: [{ sitemap: 'https://docs.midjourney.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                  // 105
+  picsart: [{ sitemap: 'https://support.picsart.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                     // 262 angol a 2473 URL-ből
+  zapier: [{ sitemap: 'https://help.zapier.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                          // 1280
+  together: [{ sitemap: 'https://docs.together.ai/sitemap.xml', minta: /docs\.together\.ai\/docs\//, kizar: /\/(reference|api-reference)\// }]   // 426
 };
 export const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
