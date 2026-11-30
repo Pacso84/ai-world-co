@@ -47,6 +47,7 @@ import { cegLefedettsegSor } from './ceg-lefedettseg.js';   // 🏢 2026-11-05
 import { bingTerkepek, terkepAllapot, bingTerkepSor, ujrakuldesKell, ujrakuld, ELVART_TERKEPEK } from './bing-terkep.js';   // 🔍 2026-11-14
 import { kokoroRiportSor } from './kokoro-tts.js';   // 🤗 2026-11-19
 import { seoRiportSor } from './seo-iro.js';          // 🔎 2026-11-26
+import { seoForditasRiportSor } from './seo-forditas.js';   // 🔎 SEO 3. rész hu/es (2026-11-29)
 import { csalasKepRiportSorok } from './csalas-kepek.js';   // 🛡️ 2026-11-23 (csalás-figyelő 4. rész)
 import { csalasLine } from './report-lines.js';   // 🛡️ 2026-11-27 (csalás-figyelő 10. rész)
 import { hirlevelLine } from './report-lines.js';   // ✉️ 2026-11-29 (a Kit 401 néma maradt)
@@ -728,6 +729,11 @@ async function main() {
       const sSor = seoRiportSor(JSON.parse(readFileSync(join(ROOT, 'memory', 'seo-tomeges.json'), 'utf-8')), today());
       if (sSor) lines.push(sSor);
     } catch { /* nincs fájl = a tömeges kör még egyszer sem futott */ }
+    // 🔎 hu/es KERESŐCÍM (SEO 3. rész, memory/seo-forditas.json, agents/translator/agent.js mellékköre)
+    try {
+      const fSor = seoForditasRiportSor(JSON.parse(readFileSync(join(ROOT, 'memory', 'seo-forditas.json'), 'utf-8')), today());
+      if (fSor) lines.push(fSor);
+    } catch { /* nincs fájl = a fordító még nem futott ezzel a lépéssel */ }
     // 🛡️ CSALÁS-KÉPEK (11-23): elmaradt példa-kép vagy hiányzó normál betűvastagság. Kikapcsolt csalás-figyelőnél
     // a fájl nem is létezik (core/csalas-kepek.js azonnal kilép) → nincs sor.
     try {
@@ -977,6 +983,8 @@ async function main() {
       'ceg-lefedettseg.json': 'cég-lefedettség',
       // Az SEO tömeges kör (2026-11-26) MINDEN futásban ír (kész kör / kikapcsolva is) — megálló `at` = a lépés kimaradt.
       'seo-tomeges.json': 'SEO tömeges kör',
+      // A hu/es keresőcím mellékköre (2026-11-29) a fordító MINDEN futásában ír (kikapcsolva / kimaradt is) — megálló `at` = a lépés kimaradt.
+      'seo-forditas.json': 'keresőcím hu/es',
       // A belső hivatkozás-őr (2026-09-08) MINDEN sikeres build után ír, üres
       // `problems`-szel is (core/internal-link-guard.js parancssori ága), ugyanabban
       // a lépés-láncban, mint a SEO- és a kimenet-őr. Ha a lépés kimarad, a lemezen

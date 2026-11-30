@@ -17,7 +17,7 @@
 // ===================================================================
 
 import { createHash } from 'crypto';
-import { readFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { eszkozNevek } from './forras-tema.js';
@@ -262,6 +262,7 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
   const ki = { ...szotar };
   const ujBukott = {};
   let kesz = 0, visszatartva = 0, hiba = 0, koltseg = 0;
+  const reszletek = [];   // minta-módhoz: minden DÖNTÖTT elem (kész vagy visszatartott) a hibáival
 
   const csomagok = [];
   for (const nyelv of [...new Set(lista.map(x => x.nyelv))]) {
@@ -304,6 +305,7 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
       ujBukott[`${tetel.slug}|${nyelv}`] = tetel.ujj;
       visszatartva++;
     }
+    reszletek.push({ slug: tetel.slug, nyelv, cim: p.cim, leiras: p.leiras, hibak, kesz: !hibak.length });
   }
 
   async function csomagFeldolgoz(cs) {
@@ -339,8 +341,106 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
     koltseg: kerek(osszeg('koltseg', koltseg)),
     bukott: { ...(elozo.bukott || {}), ...ujBukott }
   };
-  return { szotar: ki, orszem, koltseg: kerek(koltseg) };
+  return { szotar: ki, orszem, koltseg: kerek(koltseg), reszletek };
+}
+
+// ===================================================================
+// 4. FELADAT — őrszem (memory/seo-forditas.json), riport-sor, IndexNow-nyelvek, minta-mód
+// A fordító agent (agents/translator/agent.js) feltétel nélkül futtatja a main()-t, ezért NEM importálható tesztből:
+// minden tesztelhető döntés ITT, tiszta függvényként él.
+// ===================================================================
+
+/** Az őrszem-fájl: { at, nap, kikapcsolva?, kimaradt?, kesz, visszatartva, hiba, maradt, koltseg, bukott } — MINDEN fordító-futásban íródik. */
+export const ORSZEM_UT = join(ROOT, 'memory', 'seo-forditas.json');
+
+/** Az őrszem betöltése; hiányzó vagy rossz fájl → {}. */
+export function orszemBetolt(ut = ORSZEM_UT) {
+  try {
+    const o = JSON.parse(readFileSync(ut, 'utf-8'));
+    return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  } catch { return {}; }
+}
+
+/** Az őrszem írása (a fordító MINDEN futásban hívja). Hiba esetén nem dob: az őrszem hibája nem állíthatja meg a fordítót. @returns {boolean} sikerült-e */
+export function orszemIr(o, ut = ORSZEM_UT) {
+  try { writeFileSync(ut, JSON.stringify(o, null, 2) + '\n', 'utf-8'); return true; } catch { return false; }
+}
+
+/** Kapcsoló KI: nincs AI-hívás, csak őrszem (a megálló `at` = a lépés kimaradt). A régi bukások megmaradnak. */
+export function orszemKikapcsolva(regi, most = Date.now()) {
+  const { kimaradt, ...r } = regi || {};
+  return { ...r, at: new Date(most).toISOString(), nap: new Date(most).toISOString().slice(0, 10), kikapcsolva: true };
+}
+
+/** A fordító időkerete lejárt (stopReason === 'time') → a mellékkör kimarad; a számok és a bukások maradnak. */
+export function orszemKimaradt(regi, most = Date.now()) {
+  const { kikapcsolva, ...r } = regi || {};
+  return { ...r, at: new Date(most).toISOString(), kimaradt: 'idő' };
+}
+
+/** A mellékkör kivétellel állt meg: hiba +1 (aznapi számlálóra), a fordító nem bukik el miatta. */
+export function orszemHiba(regi, most = Date.now()) {
+  const nap = new Date(most).toISOString().slice(0, 10);
+  const { kikapcsolva, kimaradt, ...r } = regi || {};
+  const aznap = r.nap === nap;
+  const n = k => (aznap ? Number(r[k]) || 0 : 0);
+  return { ...r, at: new Date(most).toISOString(), nap, kesz: n('kesz'), visszatartva: n('visszatartva'), hiba: n('hiba') + 1, koltseg: n('koltseg'), maradt: Number(r.maradt) || 0, bukott: r.bukott || {} };
+}
+
+/**
+ * A napi riport 🔎 sora a hu/es keresőcímekről. Info-esetben NINCS „elbukott” és ⚠️ (core/report-lines.js HIBA_JEL);
+ * ⚠️ csak ha csomag maradt válasz nélkül ÉS aznap semmi nem készült el.
+ * Régebbi nap adata sosem „ma”: a nagy fordítás időhiánya miatt egy nap kimaradhat — nem hiba.
+ */
+export function seoForditasRiportSor(orszem, ma) {
+  const o = orszem || {};
+  if (o.kikapcsolva) return '🔎 Keresőcím hu/es: kikapcsolva (core/seo-kapuk.js SEO_HUES_BE=false)';
+  if (o.nap !== ma) return '';
+  const kesz = Number(o.kesz) || 0, vissza = Number(o.visszatartva) || 0, hiba = Number(o.hiba) || 0;
+  if (!kesz && !vissza && !hiba) return '';
+  return (hiba && !kesz ? '⚠️ ' : '') + `🔎 Keresőcím hu/es: ma ${kesz} lefordítva`
+    + (vissza ? ` · ${vissza}-et a minőségkapu visszatartott (a régi marad, nincs teendő)` : '')
+    + (hiba ? ` · ${hiba} csomag válasz nélkül` : '')
+    + ` · hátra ${Number(o.maradt) || 0}`;
+}
+
+/** Az IndexNow-nak: egy cikk szótár-bejegyzéséből azok a nyelvek, ahol a fordítás a `freshMs` ablakon belül készült. */
+export function frissNyelvek(szotarBejegyzes, now, freshMs) {
+  const ki = [];
+  for (const ny of ['hu', 'es']) {
+    const at = Date.parse(szotarBejegyzes?.[ny]?.at || '');
+    if (Number.isFinite(at) && now - at <= freshMs) ki.push(ny);
+  }
+  return ki;
+}
+
+/** Minta-mód: a (forgalom szerint rendezett) jelölt-listából az első N KÜLÖNBÖZŐ cikk összes (cikk, nyelv) párja. */
+export function elsoCikkek(lista, n) {
+  const slugok = [];
+  for (const x of lista || []) if (!slugok.includes(x.slug) && slugok.length < n) slugok.push(x.slug);
+  return (lista || []).filter(x => slugok.includes(x.slug));
+}
+
+/**
+ * Minta-mód kimenete: soronként a MOSTANI (régi) és az ÚJ pár. uj = a modell jelöltje (a kapu-bukottnál is, a `hibak`
+ * mutatja, hogy visszatartották), null = nem jött használható válasz. A költség a pároknak egyenlően elosztva.
+ */
+export function mintaSorok({ lista = [], reszletek = [], regi, forgalom = new Map(), koltseg = 0 } = {}) {
+  const egy = lista.length ? Math.round((koltseg / lista.length) * 1e6) / 1e6 : 0;
+  return lista.map(x => {
+    const r = reszletek.find(y => y.slug === x.slug && y.nyelv === x.nyelv);
+    return {
+      slug: x.slug,
+      latogatas30: Number(forgalom?.get?.(x.slug)) || 0,
+      nyelv: x.nyelv,
+      regi: regi(x.slug, x.nyelv),
+      uj: r ? { cim: r.cim, leiras: r.leiras } : null,
+      hibak: r ? r.hibak : ['nincs használható válasz'],
+      koltseg: egy
+    };
+  });
 }
 
 export default { HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX, SZOTAR_UT, ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, keresoForditott,
-  MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, jeloltek, csomagPrompt, csomagValasz, seoForditasKor };
+  MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, jeloltek, csomagPrompt, csomagValasz, seoForditasKor,
+  ORSZEM_UT, orszemBetolt, orszemIr, orszemKikapcsolva, orszemKimaradt, orszemHiba, seoForditasRiportSor, frissNyelvek, elsoCikkek, mintaSorok };

@@ -38,6 +38,13 @@ import { peldaDomainJavit } from '../../core/example-domain.js';
 import { forditasEgyezik } from '../../core/csalas-sablon.js';   // 🛡️ 11-24 csalás-példablokk kapu
 import { SZOTAR, szotarBetolt, hianyzoForditasok, valaszFeldolgoz } from '../../core/trend-forditas.js';
 import { angolDarabok, csere, javitoPrompt, ujjlenyomat, valaszFeldolgoz as valaszJavito, MAX_FUTASONKENT as JAVITO_MAX } from '../../core/forditas-javito.js';
+import { SEO_HUES_BE } from '../../core/seo-kapuk.js';   // 🔎 SEO 3. rész: hu/es keresőcím kapcsoló (alapból KI)
+import {
+  jeloltek as seoJeloltek, seoForditasKor, szotarBetolt as seoSzotarBetolt, SZOTAR_UT as SEO_SZOTAR_UT,
+  orszemBetolt, orszemIr, orszemKikapcsolva, orszemKimaradt, orszemHiba, elsoCikkek, mintaSorok
+} from '../../core/seo-forditas.js';
+import { forgalom30 } from '../../core/seo-iro.js';
+import { cimTag } from '../../core/title-tag.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -74,13 +81,16 @@ function parseArgs() {
   // concurrency: hány cikken dolgozunk EGYSZERRE (2026-07-27). 4 sáv a mért
   // ~30-80 mp/fordítás mellett ~4x átbocsátást ad, így egy futás friss termése
   // (36-52 fordítás) belefér az időkeretbe — nem csúszik át a következő futásra.
-  const p = { limit: 16, force: false, lang: null, maxMinutes: 9, concurrency: 4 };
+  const p = { limit: 16, force: false, lang: null, maxMinutes: 9, concurrency: 4, minta: false, seoMinta: 10, ki: null };
   for (let i = 0; i < a.length; i++) {
     if (a[i] === '--limit' && a[i + 1]) p.limit = parseInt(a[++i], 10) || 16;
     else if (a[i] === '--force') p.force = true;
     else if (a[i] === '--lang' && a[i + 1]) p.lang = a[++i];
     else if (a[i] === '--max-minutes' && a[i + 1]) p.maxMinutes = parseFloat(a[++i]) || 9;
     else if (a[i] === '--concurrency' && a[i + 1]) p.concurrency = Math.max(1, parseInt(a[++i], 10) || 4);
+    // 🔎 MINTA-MÓD (SEO 3. rész): a legolvasottabb N cikk hu+es keresőcím-mintája, a szótárat/őrszemet NEM írja
+    else if (a[i] === '--seo-minta') { p.minta = true; if (a[i + 1] && /^\d+$/.test(a[i + 1])) p.seoMinta = Math.max(1, parseInt(a[++i], 10)); }
+    else if (a[i] === '--ki' && a[i + 1]) p.ki = a[++i];
   }
   return p;
 }
@@ -271,6 +281,90 @@ async function forditasJavitas(hatarido = Infinity) {
       + `${kihagyva ? `, ${kihagyva} szándékosan idegen nyelvű kihagyva` : ''} ($${koltseg.toFixed(4)})`);
   }
   return koltseg;
+}
+
+// ===================================================================
+// 🔎 SEO 3. RÉSZ — hu/es keresőcím + meta-leírás (core/seo-forditas.js; a döntések ott élnek és ott tesztelve)
+// ===================================================================
+/** A mellékkör AI-hívása: UGYANAZ az útvonal (ai-router, ugyanaz az agent-név), mint a cikk-fordításé. */
+const seoAsk = (prompt, o = {}) => ask(prompt, { agentName: AGENT_NAME, ...o });
+
+function seoOlvas(ut) { try { return JSON.parse(readFileSync(ut, 'utf-8')); } catch { return null; } }
+
+/** A publikált cikkek (_meta.slug-gal): a jelöltek és a minta ebből dolgoznak. cikkMd = a törzs frontmatter nélkül (mint a build). */
+function seoCikkek() {
+  const ki = [];
+  for (const f of readdirSync(ARTICLES_DIR).filter(x => x.startsWith('ARTICLE_') && x.endsWith('.json'))) {
+    const d = seoOlvas(join(ARTICLES_DIR, f));
+    if (d?._meta?.status !== 'published' || !d._meta.slug) continue;
+    ki.push({ file: f, meta: d._meta, cikkMd: String(d.article_markdown || '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '') });
+  }
+  return ki;
+}
+
+/** A magyar helyesírás-javítás (a már megítélt szóalakok) — ugyanaz, mint a cikk-fordításnál. */
+function seoHuJavito() {
+  const store = loadHuStore();
+  return s => applyFixes(s, store).text;
+}
+
+function seoOrszemIr(o) {
+  if (!orszemIr(o)) console.log('   ⚠️ keresőcím-őrszem (memory/seo-forditas.json) írása elmaradt');
+}
+
+/**
+ * A hu/es keresőcímek mellékköre — MINDEN fordító-futás végén (a fordítás-javító után). Kapcsoló KI → csak őrszem
+ * (nincs AI-hívás); a fordító ideje lejárt → kimarad; hibája SOHA nem állítja meg a fordítót. Visszaadja a költséget.
+ */
+async function seoParokForditasa(hatarido, stopReason) {
+  const most = Date.now();
+  const regi = orszemBetolt();
+  if (!SEO_HUES_BE) { seoOrszemIr(orszemKikapcsolva(regi, most)); return 0; }
+  if (stopReason === 'time') {
+    seoOrszemIr(orszemKimaradt(regi, most));
+    console.log('   ⏱️ keresőcím hu/es: a fordítás ideje lejárt — a mellékkör a következő futásban megy');
+    return 0;
+  }
+  try {
+    const sz = seoSzotarBetolt();
+    const lista = seoJeloltek({
+      cikkek: seoCikkek(), forditasok: loadCache, szotar: sz, bukott: regi.bukott || {},
+      forgalom: forgalom30(seoOlvas(join(ROOT, 'memory', 'traffic-log.json')) || {})
+    });
+    const r = await seoForditasKor({ jeloltLista: lista, szotar: sz, orszemElozo: regi, ask: seoAsk, huJavito: seoHuJavito(), hatarido });
+    writeFileSync(SEO_SZOTAR_UT, JSON.stringify(r.szotar, null, 2) + '\n', 'utf-8');
+    seoOrszemIr(r.orszem);
+    const o = r.orszem;
+    console.log(`   🔎 keresőcím hu/es: ${o.kesz} lefordítva, ${o.visszatartva} visszatartva, hátra ${o.maradt} ($${r.koltseg.toFixed(4)})`);
+    return r.koltseg;
+  } catch (e) {
+    console.log(`   ⚠️ keresőcím hu/es elmaradt (nem kritikus): ${String(e?.message || e).slice(0, 80)}`);
+    seoOrszemIr(orszemHiba(regi, Date.now()));
+    return 0;
+  }
+}
+
+/**
+ * --seo-minta N [--ki <út>]: a legolvasottabb N cikk hu+es keresőcím-MINTÁJA (fizetős: hívja a modellt). A kapcsolótól
+ * független; a szótárat és az őrszemet NEM írja. Soronként a mostani (régi) és az új pár + a kapu-hibák.
+ */
+async function mintaMod(args) {
+  console.log(`🔎 KERESŐCÍM-MINTA hu/es — a legolvasottabb ${args.seoMinta} cikk (a szótár és az őrszem érintetlen)`);
+  const cikkek = seoCikkek();
+  const forgalom = forgalom30(seoOlvas(join(ROOT, 'memory', 'traffic-log.json')) || {});
+  const lista = elsoCikkek(seoJeloltek({ cikkek, forditasok: loadCache, szotar: {}, bukott: {}, forgalom, be: true }), args.seoMinta);
+  const r = await seoForditasKor({ jeloltLista: lista, szotar: {}, orszemElozo: {}, ask: seoAsk, huJavito: seoHuJavito(), max: 2 * args.seoMinta });
+  const fajl = new Map(cikkek.map(c => [c.meta.slug, c.file]));
+  const regi = (slug, nyelv) => {
+    const p = splitFrontmatter(loadCache(fajl.get(slug))[nyelv]);
+    return p ? { cim: cimTag(fmValue(p.fm, 'title')), leiras: fmValue(p.fm, 'subtitle') } : { cim: '', leiras: '' };
+  };
+  const sorok = mintaSorok({ lista, reszletek: r.reszletek, regi, forgalom, koltseg: r.koltseg });
+  const json = JSON.stringify(sorok, null, 2) + '\n';
+  if (args.ki) { writeFileSync(args.ki, json, 'utf-8'); console.log(`   💾 minta kiírva: ${args.ki}`); }
+  else console.log(json);
+  const ok = sorok.filter(x => x.uj && !x.hibak.length).length;
+  console.log(`📊 ${sorok.length} pár, ebből ${ok} átment a kapukon | összköltség $${r.koltseg.toFixed(4)} | pár/költség $${(sorok.length ? r.koltseg / sorok.length : 0).toFixed(5)}`);
 }
 
 /** A trend-keresések hiányzó fordításai (core/trend-forditas.js szótár). Visszaadja a költséget. */
@@ -484,6 +578,8 @@ async function main() {
   // 🩹 FORDÍTÁS-JAVÍTÓ (2026-10-20, user: „nem minden magyar”) — az angolul maradt darabok
   // (prompt, bekezdés, cím…) utólagos fordítása, futásonként legfeljebb MAX_FUTASONKENT cikk.
   try { cost += await forditasJavitas(startedAt + maxMs); } catch (e) { console.log(`   ⚠️ fordítás-javító elmaradt (nem kritikus): ${String(e?.message || e).slice(0, 80)}`); }
+  // 🔎 SEO 3. RÉSZ: hu/es keresőcím-mellékkör (kapcsoló KI → csak őrszem; időhiánynál kimarad; hibája nem állítja meg a fordítót)
+  try { cost += await seoParokForditasa(startedAt + maxMs, stopReason); } catch (e) { console.log(`   ⚠️ keresőcím hu/es elmaradt (nem kritikus): ${String(e?.message || e).slice(0, 80)}`); }
 
   if (stopReason === 'limit') console.log(`\n⏸️  Elértem a futás-limitet (${args.limit}). A többit a következő futás fordítja.`);
   if (stopReason === 'time') console.log(`\n⏱️  Elértem az idő-keretet (${args.maxMinutes} perc). A többit a következő futás fordítja.`);
@@ -539,4 +635,6 @@ async function main() {
   }
 }
 
-main().catch(e => { console.error('💥 FORDÍTÓ HIBA:', e); process.exit(1); });
+// A minta-mód a main() ELŐTT ágazik: --seo-minta mellett a teljes fordítás SOHA nem indul.
+const ARGS = parseArgs();
+(ARGS.minta ? mintaMod(ARGS) : main()).catch(e => { console.error('💥 FORDÍTÓ HIBA:', e); process.exit(1); });
