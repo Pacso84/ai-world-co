@@ -1,60 +1,4 @@
 {
-  "2026-10-18": [
-    {
-      "at": "2026-10-18T02:10:20.084Z",
-      "source": "guide-ideas",
-      "rejected": "How to ask Alexa+ to read a bedtime story to your kids on Echo",
-      "closest": "Teach Alexa+ to read bedtime stories to kids",
-      "score": 0.942,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-10-18T02:10:21.816Z",
-      "source": "guide-ideas",
-      "rejected": "Use Alexa+ on Echo to recap tomorrow's calendar and prep you the night before",
-      "closest": "Ask Alexa+ to read your calendar aloud and remind you about today's meetings",
-      "score": 0.88,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-10-18T02:10:44.368Z",
-      "source": "guide-balance",
-      "rejected": "Create a custom Genmoji for a birthday message or group chat",
-      "closest": "Create a custom Genmoji of a friend or pet for your next message",
-      "score": 0.928,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-10-18T02:10:44.994Z",
-      "source": "guide-balance",
-      "rejected": "Make a custom illustration for a school or work project with Image Playground",
-      "closest": "Generate a custom illustration for a slide or document with Image Playground",
-      "score": 0.914,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-10-18T02:10:46.831Z",
-      "source": "guide-balance",
-      "rejected": "Translate a foreign menu, sign, or document with your iPhone camera",
-      "closest": "Translate a foreign menu or street sign with your iPhone camera",
-      "score": 0.978,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-10-18T02:10:48.343Z",
-      "source": "guide-balance",
-      "rejected": "Turn a long web article in Safari into a quick summary",
-      "closest": "Summarize long web articles in Safari with Apple Intelligence",
-      "score": 0.937,
-      "by": "embedding",
-      "unresolved": 0
-    }
-  ],
   "2026-10-19": [
     {
       "at": "2026-10-19T02:23:25.097Z",
@@ -381,6 +325,26 @@
       "rejected": "How to Use Gemini to Plan a Neon-Style Party Sign, Step by Step",
       "closest": "How to plan a kid's birthday party (guests, games, cake) with Gemini",
       "score": 0.838,
+      "by": "embedding",
+      "unresolved": 0
+    }
+  ],
+  "2026-11-30": [
+    {
+      "at": "2026-11-30T05:02:17.064Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use Copilot to Sort a Cluttered Outlook Inbox Into Simple Groups",
+      "closest": "How to Triage and Clean Up an Overwhelming Inbox with Copilot",
+      "score": 0.869,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-11-30T05:02:27.306Z",
+      "source": "guide-ideas",
+      "rejected": "How to Ask Copilot to Summarize a Long Email Thread in Outlook",
+      "closest": "Turn a long email thread into a 3-bullet summary with Copilot in Outlook",
+      "score": 0.884,
       "by": "embedding",
       "unresolved": 0
     }
