@@ -76,6 +76,8 @@ const OSSZEHASONLITAS = {
   hu: /(?<![\p{L}\p{N}])(legjobb\p{L}*|jobb,? mint|vs\.?(?![\p{L}\p{N}])|összehasonlít\p{L}*|alternatív\p{L}*)/iu,
   es: /(?<![\p{L}\p{N}])(mejor(es)?(?![\p{L}\p{N}])|vs\.?(?![\p{L}\p{N}])|comparad\p{L}*|comparaci(?:ón|ones)(?![\p{L}\p{N}])|alternativ\p{L}*)/iu
 };
+// KARAKTER-KAPU: a cím/leírás sima szöveg — sortörés, tab, HTML/markdown-jel és HTML-entitás nem mehet a <title>-be.
+const TILTOTT_KARAKTER = /[\r\n\t<>`*#|]|&(?:[a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);/i;
 const KREDIT = /\d+\s*(credits?|kredit\w*|créditos?)/i;
 // A vanAr() az angol árformákat ismeri (a magyar „20 dollárért” átcsúszik) — a „nincs ár” szabály a lap nyelvén is él.
 // A pénznem-szó után szóhatár kell, és csak valódi ragok jöhetnek („10 európai”, „5 europeos” NEM ár).
@@ -94,6 +96,7 @@ export function seoForditasKapuk({ cim, leiras, enCim, enLeiras, nyelv, nevek } 
   const mindketto = `${c}\n${l}`;
   if (vanAr(`title: ${c}\ndescription: ${l}`) || KREDIT.test(mindketto) || AR_HELYI.test(mindketto)) hibak.push('AR: árat vagy kreditszámot tartalmaz — árat nem közlünk');
   if ((OSSZEHASONLITAS[nyelv] || OSSZEHASONLITAS.es).test(mindketto)) hibak.push('OSSZEHASONLITAS: összehasonlító vagy felsőfokú szó — tilos');
+  if (TILTOTT_KARAKTER.test(String(cim ?? '')) || TILTOTT_KARAKTER.test(String(leiras ?? ''))) hibak.push('KARAKTER: sortörés, tabulátor, <, >, `, *, #, | vagy HTML-entitás van a szövegben — csak sima szöveg lehet');
   if (mindketto.includes('!')) hibak.push('KATTINTASVADASZ: felkiáltójel — nem használunk');
   const hiany = markaHianyzik(c, enCim, nyelv, nevek);
   if (hiany.length) hibak.push(`MARKANEV: az angol címben szereplő név kimaradt (${hiany.join(', ')}) — az olvasók erre keresnek, maradjon a címben`);
@@ -104,7 +107,10 @@ export function seoForditasKapuk({ cim, leiras, enCim, enLeiras, nyelv, nevek } 
 /** A szótár-bejegyzés, ha az ANGOL pár ujjlenyomata még egyezik; különben null (a build a mostanit használja). */
 export function ervenyesBejegyzes(szotar, slug, nyelv, enSeo) {
   const b = szotar?.[slug]?.[nyelv];
-  if (!b || !b.cim || !b.leiras || !enSeo) return null;
+  if (!b || !enSeo) return null;
+  // Kézzel szerkesztett / sérült szótár ellen: csak szöveg, a kapuk hossz-határain belül (különben a lap a régi fejet kapja).
+  if (typeof b.cim !== 'string' || typeof b.leiras !== 'string') return null;
+  if (b.cim.length < HUES_CIM_MIN || b.cim.length > HUES_CIM_MAX || b.leiras.length < HUES_LEIRAS_MIN || b.leiras.length > HUES_LEIRAS_MAX) return null;
   if (b.ujj !== ujjlenyomat(enSeo.seo_title, enSeo.meta_description)) return null;
   return { cim: b.cim, leiras: b.leiras };
 }
@@ -138,6 +144,8 @@ export const PARHUZAM = 3;
 /** A mellékkör saját időkerete, és a hívó határidejéből levont tartalék: új csomag csak ha belefér. */
 export const KOR_MS = 180000;
 export const TARTALEK_MS = 90000;
+/** Új csomag (és újrapróba) csak ha a hívó határidejéig legalább ennyi marad: egy `ask` akár 8 percig + újrapróbákig tarthat, a szótár pedig a kör végén íródik. */
+export const CSOMAG_MIN_MS = 600000;
 
 const NYELV_NEV = { hu: 'Hungarian', es: 'Spanish' };
 
@@ -332,7 +340,7 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
     for (let i = 0; i < valasz.length; i++) if (valasz[i]) await elem(cs.tetelek[i], cs.nyelv, valasz[i]);
   }
 
-  const lehet = () => most() < Math.min(hatarido - TARTALEK_MS, start + KOR_MS);
+  const lehet = () => most() < Math.min(hatarido - TARTALEK_MS, start + KOR_MS) && hatarido - most() >= CSOMAG_MIN_MS;
   let kov = 0;
   const dolgozo = async () => {
     while (kov < csomagok.length && lehet()) {
@@ -390,9 +398,17 @@ export function orszemKikapcsolva(regi, most = Date.now()) {
 }
 
 /** A fordító időkerete lejárt (stopReason === 'time') → a mellékkör kimarad; a számok és a bukások maradnak. */
-export function orszemKimaradt(regi, most = Date.now()) {
+export function orszemKimaradt(regi, most = Date.now(), ok = 'idő') {
   const { kikapcsolva, ...r } = regi || {};
-  return { ...r, at: new Date(most).toISOString(), kimaradt: 'idő' };
+  return { ...r, at: new Date(most).toISOString(), kimaradt: ok };
+}
+
+/**
+ * A KEMÉNY költségkeret (havi / napi hard cap) betelt → a fordító ugyanúgy szünetel, mint a router paid-only agentjei
+ * (core/ai-router.js: `mb.blocked && mb.hard`). A bemenet a core/budget.js meteredBlocked() eredménye. Tervezett szünet, nem hiba.
+ */
+export function keretSzunet(mb) {
+  return !!(mb && mb.blocked && mb.hard);
 }
 
 /** A mellékkör kivétellel állt meg: hiba +1 (aznapi számlálóra), a fordító nem bukik el miatta. */
@@ -412,6 +428,8 @@ export function orszemHiba(regi, most = Date.now()) {
 export function seoForditasRiportSor(orszem, ma) {
   const o = orszem || {};
   if (o.kikapcsolva) return '🔎 Keresőcím hu/es: kikapcsolva (core/seo-kapuk.js SEO_HUES_BE=false)';
+  // Tervezett szünet (a user költségkerete): sima info-sor — se ⚠️, se „elbukott”; a MAI szünetről szól (at), a régi nap sosem „ma”.
+  if (o.kimaradt === 'keret') return String(o.at || '').slice(0, 10) === ma ? '🔎 Keresőcím hu/es: szünet — a költségkeret elérve, a fordítás a keret felengedése után folytatódik (nincs teendő)' : '';
   if (o.nap !== ma) return '';
   const kesz = Number(o.kesz) || 0, vissza = Number(o.visszatartva) || 0, hiba = Number(o.hiba) || 0;
   if (!kesz && !vissza && !hiba) return '';
@@ -459,5 +477,5 @@ export function mintaSorok({ lista = [], reszletek = [], regi, forgalom = new Ma
 }
 
 export default { HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX, SZOTAR_UT, ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, keresoForditott,
-  MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, jeloltek, csomagPrompt, csomagValasz, seoForditasKor,
+  MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, CSOMAG_MIN_MS, keretSzunet, jeloltek, csomagPrompt, csomagValasz, seoForditasKor,
   ORSZEM_UT, orszemBetolt, orszemIr, orszemKikapcsolva, orszemKimaradt, orszemHiba, seoForditasRiportSor, frissNyelvek, elsoCikkek, mintaSorok };

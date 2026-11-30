@@ -38,10 +38,11 @@ import { peldaDomainJavit } from '../../core/example-domain.js';
 import { forditasEgyezik } from '../../core/csalas-sablon.js';   // 🛡️ 11-24 csalás-példablokk kapu
 import { SZOTAR, szotarBetolt, hianyzoForditasok, valaszFeldolgoz } from '../../core/trend-forditas.js';
 import { angolDarabok, csere, javitoPrompt, ujjlenyomat, valaszFeldolgoz as valaszJavito, MAX_FUTASONKENT as JAVITO_MAX } from '../../core/forditas-javito.js';
+import { meteredBlocked } from '../../core/budget.js';   // 🔎 a kemény költségkeret ELŐZETES ellenőrzése (ugyanaz, mint az ai-router paid-only ága)
 import { SEO_HUES_BE } from '../../core/seo-kapuk.js';   // 🔎 SEO 3. rész: hu/es keresőcím kapcsoló (alapból KI)
 import {
   jeloltek as seoJeloltek, seoForditasKor, szotarBetolt as seoSzotarBetolt, SZOTAR_UT as SEO_SZOTAR_UT,
-  orszemBetolt, orszemIr, orszemKikapcsolva, orszemKimaradt, orszemHiba, elsoCikkek, mintaSorok
+  orszemBetolt, orszemIr, orszemKikapcsolva, orszemKimaradt, orszemHiba, elsoCikkek, mintaSorok, keretSzunet
 } from '../../core/seo-forditas.js';
 import { forgalom30 } from '../../core/seo-iro.js';
 import { cimTag } from '../../core/title-tag.js';
@@ -323,6 +324,13 @@ async function seoParokForditasa(hatarido, stopReason) {
   if (stopReason === 'time') {
     seoOrszemIr(orszemKimaradt(regi, most));
     console.log('   ⏱️ keresőcím hu/es: a fordítás ideje lejárt — a mellékkör a következő futásban megy');
+    return 0;
+  }
+  // Betelt kemény keret = TERVEZETT szünet: a paid-only fordító úgyis null-t kapna → nincs AI-hívás, nincs „válasz nélkül” hiba.
+  const mb = meteredBlocked();
+  if (keretSzunet(mb)) {
+    seoOrszemIr(orszemKimaradt(regi, most, 'keret'));
+    console.log(`   ⏸️ keresőcím hu/es: költségkeret-szünet (${mb.reason}) — a mellékkör a keret felengedése után megy`);
     return 0;
   }
   try {
