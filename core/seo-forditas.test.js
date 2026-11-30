@@ -31,7 +31,7 @@ const ta = (nev, fn) => ig.push((async () => {
 })());
 console.log('🧪 SEO hu/es keresőcím (seo-forditas)\n');
 
-t('kapcsoló alapból KI', () => assert.equal(SEO_HUES_BE, false));
+t('kapcsoló BE (user-jóváhagyás 2026-11-30)', () => assert.equal(SEO_HUES_BE, true));
 t('határok: 25–60 / 110–160', () => assert.deepEqual([HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX], [25, 60, 110, 160]));
 t('SZOTAR_UT a content/seo-forditas.json', () => assert.equal(SZOTAR_UT, join(ROOT, 'content', 'seo-forditas.json')));
 t('ujjlenyomat: 12 hex, determinisztikus, a pár bármely részére érzékeny', () => {
@@ -488,7 +488,12 @@ t('keresoForditott: minden feltétel → pár; bármelyik hiányzik → null', (
   for (const k of [{ be: false }, { enKereso: null }, { vanForditas: false }, { nyelv: 'en' }, { slug: 'nincs' }, { enSeo: { ...enSeo3, seo_title: 'Changed English Title For Gemini' } }])
     assert.equal(keresoForditott({ ...ALAP3, ...k }), null, JSON.stringify(k));
 });
-t('keresoForditott alapból (SEO_HUES_BE=false) null', () => { const { be, ...r } = ALAP3; assert.equal(keresoForditott(r), null); });
+t('keresoForditott: az alapértelmezés a SEO_HUES_BE kapcsolót követi (BE → pár; a be:false kifejezetten null)', () => {
+  const { be, ...r } = ALAP3;
+  assert.deepEqual(keresoForditott(r), SEO_HUES_BE ? { cim: HU_JO.cim, leiras: HU_JO.leiras } : null);
+  assert.deepEqual(keresoForditott(r), { cim: HU_JO.cim, leiras: HU_JO.leiras }, 'a kapcsoló BE → a build a szótár párját adja');
+  assert.equal(keresoForditott({ ...r, be: false }), null);
+});
 
 // ── 4. feladat: őrszem, riport-sor, IndexNow-nyelvek, minta-mód (tiszta függvények; a fordító agent NEM importálható) ──
 t('ORSZEM_UT a memory/seo-forditas.json; hiányzó fájl → {}', () => {

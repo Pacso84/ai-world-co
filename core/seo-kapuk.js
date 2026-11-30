@@ -21,8 +21,8 @@ import { cimTag } from './title-tag.js';
 // 2. rész ÉLES 2026-11-26 (user a 10 minta után: „rádbízom! … minél több olvasót vonzzon”). Vissza: false.
 export const SEO_ELES_BE = true;
 
-/** 3. rész (hu/es keresőcím): KI — a user a 10+10 minta után kapcsolja be. Vissza: false. */
-export const SEO_HUES_BE = false;
+/** 3. rész (hu/es keresőcím): ÉLES 2026-11-30 (user-jóváhagyás a 10+10 minta után). Vissza: false. */
+export const SEO_HUES_BE = true;
 
 export const CIM_MIN = 25;
 export const CIM_MAX = 60;
