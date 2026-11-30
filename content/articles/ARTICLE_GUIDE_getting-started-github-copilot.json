@@ -20,22 +20,22 @@
     "status": "published",
     "published_at": "2026-06-25T20:01:43.461Z",
     "seo": {
-      "meta_description": "Learn how to install and use GitHub Copilot in VS Code with this beginner-friendly guide. Get AI to write code for you in just 10 minutes—no prior coding experience needed.",
       "keywords": [
         "how to use GitHub Copilot",
         "GitHub Copilot beginner guide",
-        "AI coding assistant tutorial",
-        "set up GitHub Copilot in VS Code",
-        "AI write code for me",
-        "GitHub Copilot for beginners"
+        "install GitHub Copilot VS Code",
+        "how to learn AI coding",
+        "AI code writing tool for beginners",
+        "GitHub Copilot hello world"
       ],
-      "seo_score": 9,
-      "suggestions": [
-        "Add a short intro sentence clarifying who this guide is for (e.g., 'Ideal for non-developers or new programmers').",
-        "Include a quick troubleshooting tip for common installation issues.",
-        "Optimize the first paragraph to include the primary keyword naturally."
+      "seo_title": "How to Get Started with GitHub Copilot",
+      "meta_description": "Learn how to install GitHub Copilot in Visual Studio Code and let AI write your first lines of code. You'll try it on a tiny hello world file first.",
+      "keresesek": [
+        "how to learn ai coding"
       ],
-      "optimised_at": "2026-06-26T02:21:10.173Z"
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-11-30T19:26:23.417Z"
     },
     "rules_version": 2,
     "upgraded_from": "ARTICLE_GUIDE_getting-started-github-copilot.json",

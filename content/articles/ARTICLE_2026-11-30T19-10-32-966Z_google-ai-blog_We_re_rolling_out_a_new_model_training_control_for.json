@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-11-30T19:11:58.912Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0033942,
+    "original_draft": "2026-11-30T19-10-32-966Z_google-ai-blog_We_re_rolling_out_a_new_model_training_control_for.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+    "source_links": [
+      "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
+    ],
+    "source_snippet_len": 148,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 909,
+    "source_text_key": "63d6f7daffde85fb",
+    "source_overlap_words": 12,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-11-30T19:12:45.136Z",
+    "slug": "google-s-new-setting-lets-you-opt-out-of-ai-training-on-search-activit",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 611
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured article with clear explanations of technical terms, friendly tone, and actionable guidance. Passes all quality checks: brand voice is teaching and accessible, structure includes all required sections, no prohibited content, no clichés, and no factual issues detected.",
+      "_aiCost": 0.00285,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-11-30T19:13:05.741Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-opt-out-of-ai-training-on-your-google-search-activity",
+    "image_v": 2,
+    "image_at": "2026-11-30T19:15:13.248Z",
+    "seo": {
+      "keywords": [
+        "Google AI training opt out",
+        "Search Services History setting",
+        "stop Google using search data for AI",
+        "Google Search Maps Shopping AI training",
+        "Google AI training settings",
+        "keep Google search history AI opt out",
+        "where to find Search Services History"
+      ],
+      "seo_title": "Opt Out of Google AI Training on Search Activity",
+      "meta_description": "Google's setting lets you keep Search Services History on while opting out of having future activity used to train its generative AI models. Where to check.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-11-30T19:21:47.748Z"
+    },
+    "fact_verified_at": "2026-11-30T19:29:34.446Z"
+  },
+  "article_markdown": "---\ntitle: \"Google's New Setting Lets You Opt Out of AI Training on Search Activity\"\nsubtitle: \"You can keep your Search Services History on and still choose whether your future activity helps train Google's AI.\"\ncategory: \"how-to\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"privacy\", \"google-search\", \"ai-training\", \"data-settings\"]\n---\n\n# Google's New Setting Lets You Opt Out of AI Training on Search Activity\n\n> **In short:** Google has announced a new setting that lets you keep your Search Services History turned on while opting out of having your future activity used to train generative AI models. The setting covers Google Search, Maps, and Shopping, and Google says it will roll out globally over the coming months.\n\nMost of us search, look up directions, and browse products without thinking about where that activity goes. A new Google setting gives you a clearer choice about one specific use of that data.\n\n## What the new setting does\n\nGoogle's Search Services History keeps a record of your activity across several services. Until now, many people only saw a simple on-or-off choice. Google says this update adds more detail, so you can make a narrower decision.\n\nHere is the key idea. You can:\n\n- **Keep Search Services History on.** Your history continues to be saved, so features that depend on it keep working.\n- **Opt out of model training.** Your future activity in Search services, including Google Search, Maps, and Shopping, will not be used to train generative AI models.\n\nA **generative AI model** is a program that creates new content, such as text or images, based on patterns it learned from a large amount of data. **Training** is the process of feeding that data into the model so it can learn those patterns. Opting out means your future activity is not part of that process.\n\n## Where to check your settings\n\nThe announcement points you to your Search Services History page. That is the place to review and manage this choice. Google says the setting is rolling out globally over the coming months, so you may not see it on your account right away. If you do not see the option yet, you do not need to do anything. Check the page again later.\n\nNotice that the setting applies to **future** activity. The announcement does not say it changes how past activity has been used, so do not expect it to undo anything that has already happened.\n\n## What this means for you\n\n- **In everyday life**: If you use Google for quick searches, directions, or shopping, you now have a separate decision to make about AI training. You can keep the history feature working for your convenience and still choose not to contribute future activity to AI training.\n- **For your business or work**: If you search or shop on Google for work tasks, review the setting on the account you use for that work. Settings can differ between personal and work accounts, so check each one you rely on.\n- **If you're just getting started**: Find your Search Services History page, read the options carefully, and decide what you are comfortable with before changing anything.\n- **If you already use it**: Revisit your settings every few weeks while the rollout continues, since the option may appear on your account at different times.\n\n## Wrap-up\n\nGoogle's new setting separates two choices that used to feel tied together: keeping your Search Services History on, and deciding whether your future activity helps train generative AI models. You can make each decision on its own. Today, open your Search Services History page, see whether the new option is available to you, and decide what fits your comfort level.",
+  "original_title": "We're rolling out a new model training control for Search Services History."
+}

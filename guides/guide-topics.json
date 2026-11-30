@@ -10137,6 +10137,22 @@
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
+    },
+    {
+      "id": "how-to-opt-out-of-ai-training-on-your-google-search-activity",
+      "company": "Google",
+      "tool": "Search",
+      "title": "How to opt out of AI training on your Google Search activity",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Focus on step-by-step instructions for finding the new opt-out toggle in Search Services History and explaining what it does.",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-11-30T19-10-32-966Z_google-ai-blog_We_re_rolling_out_a_new_model_training_control_for.json",
+        "title": "We're rolling out a new model training control for Search Services History."
+      },
+      "created_at": "2026-11-30T19:13:05.741Z"
     }
   ],
   "trend_proba": [
