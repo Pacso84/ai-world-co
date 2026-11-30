@@ -1,5 +1,53 @@
 {
   "slug": "how-to-turn-a-meeting-into-clear-notes-and-action-items-with-ai",
-  "probalva": "2026-10-31T03:24:56.094Z",
-  "doboz": null
+  "probalva": "2026-11-30T05:14:52.319Z",
+  "doboz": {
+    "keszult": "2026-11-30T05:14:52.319Z",
+    "enHash": "2fd0e7ad1b5ae31fbb1c4287ab8dc16f51822bfd",
+    "forrasok": {
+      "https://help.openai.com/en/articles/11487532-chatgpt-record": "ChatGPT Record"
+    },
+    "en": [
+      {
+        "symptom": "Record doesn't work on my account.",
+        "why": "Record is available on Plus, Pro, Business, Enterprise, and Edu. Workspace owners can turn Record on or off.",
+        "fix": "In ChatGPT: Make sure you're signed in to a Plus, Pro, Business, Enterprise, or Edu account. If you're in a workspace, ask the workspace owner whether Record is turned on.",
+        "source": "https://help.openai.com/en/articles/11487532-chatgpt-record"
+      },
+      {
+        "symptom": "How do I pause my recording and continue later?",
+        "why": "To pause or finish recording, select the Stop icon. After you select the Stop icon, select Resume to continue recording.",
+        "fix": "In ChatGPT: Select the Stop icon to pause, then select Resume to continue recording. To finish, select Send.",
+        "source": "https://help.openai.com/en/articles/11487532-chatgpt-record"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Record nem működik a fiókomban.",
+        "why": "A Record Plus, Pro, Business, Enterprise és Edu csomagban érhető el. A munkaterület tulajdonosai be- és kikapcsolhatják a Record funkciót.",
+        "fix": "A ChatGPT-ben: Győződj meg róla, hogy Plus, Pro, Business, Enterprise vagy Edu-fiókkal vagy bejelentkezve. Ha munkaterületen vagy, kérdezd meg a munkaterület tulajdonosát, hogy be van-e kapcsolva a Record.",
+        "source": "https://help.openai.com/en/articles/11487532-chatgpt-record"
+      },
+      {
+        "symptom": "Hogyan szüneteltethetem a felvételt, és hogyan folytathatom később?",
+        "why": "A felvétel szüneteltetéséhez vagy befejezéséhez válaszd a Stop ikont. A Stop ikon kiválasztása után válaszd a Resume lehetőséget a felvétel folytatásához.",
+        "fix": "A ChatGPT-ben: A szüneteltetéshez válaszd a Stop ikont, majd a folytatáshoz válaszd a Resume lehetőséget. A befejezéshez válaszd a Send lehetőséget.",
+        "source": "https://help.openai.com/en/articles/11487532-chatgpt-record"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "La grabación no funciona en mi cuenta.",
+        "why": "La grabación está disponible en Plus, Pro, Business, Enterprise y Edu. Los propietarios del espacio de trabajo pueden activar o desactivar la grabación.",
+        "fix": "En ChatGPT: Asegúrate de haber iniciado sesión en una cuenta Plus, Pro, Business, Enterprise o Edu. Si estás en un espacio de trabajo, pregunta al propietario del espacio de trabajo si la grabación está activada.",
+        "source": "https://help.openai.com/en/articles/11487532-chatgpt-record"
+      },
+      {
+        "symptom": "¿Cómo pauso la grabación y continúo más tarde?",
+        "why": "Para pausar o terminar la grabación, selecciona el icono Stop. Después de seleccionar el icono Stop, selecciona Resume para continuar grabando.",
+        "fix": "En ChatGPT: Selecciona el icono Stop para pausar y, después, selecciona Resume para continuar grabando. Para terminar, selecciona Send.",
+        "source": "https://help.openai.com/en/articles/11487532-chatgpt-record"
+      }
+    ]
+  }
 }

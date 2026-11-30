@@ -1,5 +1,54 @@
 {
   "slug": "turn-off-ai-chat-history-and-data-saving-in-chatgpt-claude-and-gemini",
-  "probalva": "2026-10-31T03:24:56.094Z",
-  "doboz": null
+  "probalva": "2026-11-30T05:14:52.319Z",
+  "doboz": {
+    "keszult": "2026-11-30T05:14:52.319Z",
+    "enHash": "a99a4c8d7291bf3b1e5164232ded23df1c87f595",
+    "forrasok": {
+      "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt": "Data controls in ChatGPT",
+      "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data": "Exporting your ChatGPT history and data"
+    },
+    "en": [
+      {
+        "symptom": "I turned off training, but did my saved chats get deleted or hidden?",
+        "why": "Turning off Improve the model for everyone does not delete or hide saved chats. Regular chats remain in history.",
+        "fix": "In ChatGPT: on the web, open your profile menu, select Settings, then select Data controls and turn off Improve the model for everyone. Your regular chats stay in your history after you turn it off.",
+        "source": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+      },
+      {
+        "symptom": "Can I download a copy of my chat history before I change these settings?",
+        "why": "You can request a copy of eligible ChatGPT account data using available export or privacy-request options. Exports are available for ChatGPT Free, Go, Plus, and Pro accounts when signed in.",
+        "fix": "In ChatGPT: on the web, open Settings, select Data controls, then under Export data select Export and Confirm export. Check the downloaded export before deleting any chats, because an export cannot restore chats that have already been deleted.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Kikapcsoltam a betanítást, de a mentett csevegéseim törlődtek vagy el vannak rejtve?",
+        "why": "Az Improve the model for everyone kikapcsolása nem törli és nem rejti el a mentett csevegéseket. A normál csevegések megmaradnak az előzményekben.",
+        "fix": "A ChatGPT-ben: a weben nyisd meg a profilmenüt, válaszd a Settings lehetőséget, majd válaszd a Data controls lehetőséget, és kapcsold ki az Improve the model for everyone beállítást. A normál csevegéseid az előzményekben maradnak, miután kikapcsolod.",
+        "source": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+      },
+      {
+        "symptom": "Letölthetek egy másolatot a csevegési előzményeimről, mielőtt módosítom ezeket a beállításokat?",
+        "why": "A rendelkezésre álló exportálási vagy adatvédelmi kérelmi lehetőségekkel másolatot kérhetsz a jogosult ChatGPT-fiókadataidról. Az exportálás a ChatGPT Free, Go, Plus és Pro-fiókokhoz érhető el, amikor be vagy jelentkezve.",
+        "fix": "A ChatGPT-ben: a weben nyisd meg a Settings menüt, válaszd a Data controls lehetőséget, majd az Export data résznél válaszd az Export, aztán a Confirm export lehetőséget. Ellenőrizd a letöltött exportot, mielőtt törölnél bármilyen csevegést, mert az exportálás nem tudja visszaállítani a már törölt csevegéseket.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Desactivé el entrenamiento, pero ¿se eliminaron u ocultaron mis chats guardados?",
+        "why": "Desactivar Improve the model for everyone no elimina ni oculta los chats guardados. Los chats normales permanecen en el historial.",
+        "fix": "En ChatGPT: en la web, abre el menú de tu perfil, selecciona Settings, luego selecciona Data controls y desactiva Improve the model for everyone. Tus chats normales permanecen en el historial después de desactivarlo.",
+        "source": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+      },
+      {
+        "symptom": "¿Puedo descargar una copia de mi historial de chats antes de cambiar esta configuración?",
+        "why": "Puedes solicitar una copia de los datos elegibles de tu cuenta de ChatGPT mediante las opciones disponibles de exportación o solicitud de privacidad. Las exportaciones están disponibles para las cuentas ChatGPT Free, Go, Plus y Pro cuando has iniciado sesión.",
+        "fix": "En ChatGPT: en la web, abre Settings, selecciona Data controls y, en Export data, selecciona Export y Confirm export. Comprueba la exportación descargada antes de eliminar chats, porque una exportación no puede restaurar los chats que ya se hayan eliminado.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      }
+    ]
+  }
 }
