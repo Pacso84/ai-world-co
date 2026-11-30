@@ -5,6 +5,7 @@ import {
   SITE, CSONKA_SOR, MAX_BECSULT, pruneBeallitas, latogatasok, lefedettseg, torlendok,
   linkAlakok, linkekKi, toroltListaFrissit, toroltUrlek, maiToroltDb, toroltHalottak
 } from './guide-prune.js';
+import { CSALAS_UTMUTATOK } from './csalas-oldal.js';
 
 let pass = 0;
 const t = (n, f) => { f(); pass++; console.log('  ✅ ' + n); };
@@ -118,6 +119,17 @@ t('jelölt: legalább 60 napos ÉS 60 napja 0 olvasó; a legrégebbi előre; fut
   assert.equal(r.ok, true);
   assert.deepEqual(r.jeloltek.map(x => x.slug), ['ures-regi', 'ures-kozep'], '🔴 olvasott, fiatal vagy dátum nélküli útmutató is törlődne');
   assert.deepEqual(r.torlendo.map(x => x.slug), ['ures-regi']);
+});
+
+t('🛡️ VÉDETT: a /scams oldal útmutatói (CSALAS_UTMUTATOK) olvasatlanul sem törlődnek (11-30: a phishing-útmutató eltűnt a /scams-ról)', () => {
+  const vedettSlug = CSALAS_UTMUTATOK[0];
+  const cikkek = [ut(vedettSlug, 120), ut('ures-regi', 120), ut('olvasott', 100), ut('olvasott2', 100)];
+  const days = naplo({ '/article/olvasott': 3, '/article/olvasott2': 3 });
+  const r = torlendok({ cikkek, days, now: MOST, ablakNap: 60, max: 25 });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.jeloltek.map(x => x.slug), ['ures-regi'], '🔴 a /scams-on linkelt útmutató is törlődne');
+  const r2 = torlendok({ cikkek, days, now: MOST, ablakNap: 60, max: 25, vedett: new Set() });
+  assert.ok(r2.jeloltek.some(x => x.slug === vedettSlug), 'üres védett-listával a szabály a régi');
 });
 
 t('🔴 Review Focus 1: ha a naplóban egyetlen cikk-látogatás sincs (útvonal-formátum változott) → nincs törlés', () => {
