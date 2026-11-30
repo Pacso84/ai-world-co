@@ -180,6 +180,20 @@ t('SEO: üres elvárás-lista / hiányzó lap → nincs lelet', () => {
   assert.equal(seoFejEllenorzes([seoLap('meet', 'a', 'b')], new Map()), null);
   assert.equal(seoFejEllenorzes([], SEO_ELV), null);
 });
+t('SEO: hu/article/<slug> kulcs a hu lapra illeszkedik, az angol kulcs nem keveredik vele', () => {
+  const lapok = [{ f: 'hu/article/s1.html', h: '<title>Jó cím — AI WORLD HQ</title><meta name="description" content="Jó leírás">' }];
+  assert.equal(seoFejEllenorzes(lapok, new Map([['hu/article/s1', { titleTag: 'Jó cím — AI WORLD HQ', metaDesc: 'Jó leírás' }]])), null);
+  assert.equal(seoFejEllenorzes(lapok, new Map([['hu/article/s1', { titleTag: 'Más', metaDesc: 'Jó leírás' }]]))?.code, 'SEO_FEJ_ELTER');
+  assert.equal(seoFejEllenorzes(lapok, new Map([['s1', { titleTag: 'Más', metaDesc: 'Más' }]])), null);
+});
+t('🔌 SEO: a CLI a hu/es lapokat is olvassa, és ugyanazt a keresoForditott-döntést használja, mint a build; a kimenet-őr csak az angolt kapja', () => {
+  const og = kommentNelkul(forras('core/output-guard.js'));
+  assert.match(og, /keresoForditott/);
+  assert.match(og, /'public', nyelv, 'article'/);
+  assert.ok(og.includes("f: `${nyelv}/article/${f}`"));
+  assert.ok(og.includes("kimenetEllenorzes(lapok)"));
+  assert.ok(og.includes("seoFejEllenorzes(seoLapok, elvart)"));
+});
 
 VEGE = true;
 console.log(`\n✅ ${pass} teszt rendben`);

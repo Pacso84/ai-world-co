@@ -163,10 +163,22 @@ if (kozvetlenFuttatas(process.argv[1])) {
     for (const f of readdirSync(PUB).filter(x => x.endsWith('.html'))) {
       try { lapok.push({ f, h: readFileSync(join(PUB, f), 'utf-8') }); } catch { /* romlott fájl — a többit nézzük */ }
     }
-    eredmeny = kimenetEllenorzes(lapok);
+    eredmeny = kimenetEllenorzes(lapok);   // CSAK az angol lapok (a hu/es külön tömbben megy a SEO-fej őrhöz)
     // 🔎 az élő SEO-keresőcímek (ugyanaz a döntés, mint a buildben: core/seo-kapuk.js keresoFej)
     try {
       const { keresoFej, fejCimEsLeiras } = await import('./seo-kapuk.js');
+      const { keresoForditott, szotarBetolt } = await import('./seo-forditas.js');
+      // SEO 3. rész: a hu/es cikklapok is (f = hu/article/<név>.html → kulcs: hu/article/<slug>)
+      const seoLapok = [...lapok];
+      for (const nyelv of ['hu', 'es']) {
+        const mappa = join(ROOT, 'website', 'public', nyelv, 'article');
+        if (!existsSync(mappa)) continue;
+        for (const f of readdirSync(mappa).filter(x => x.endsWith('.html'))) {
+          try { seoLapok.push({ f: `${nyelv}/article/${f}`, h: readFileSync(join(mappa, f), 'utf-8') }); } catch { /* romlott fájl */ }
+        }
+      }
+      const szotar = szotarBetolt();
+      const TRANS = join(ROOT, 'content', 'translations');
       const CIKKEK = join(ROOT, 'content', 'articles');
       const elvart = new Map();
       for (const f of readdirSync(CIKKEK).filter(x => x.startsWith('ARTICLE_') && x.endsWith('.json'))) {
@@ -175,8 +187,16 @@ if (kozvetlenFuttatas(process.argv[1])) {
         const body = String(d.article_markdown || '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
         const kereso = keresoFej(d._meta, { lang: 'en', cikkMd: body });
         if (kereso) elvart.set(d._meta.slug, fejCimEsLeiras({ title: '', description: '', kereso }));
+        // hu/es: ugyanaz a döntés, mint a build localizeArticle-ben (kapcsoló KI → soha nincs elvárt pár)
+        if (kereso) {
+          let tr = {}; try { tr = JSON.parse(readFileSync(join(TRANS, f), 'utf-8')); } catch { /* nincs fordítás */ }
+          for (const nyelv of ['hu', 'es']) {
+            const par = keresoForditott({ enKereso: kereso, enSeo: d._meta.seo, slug: d._meta.slug, nyelv, szotar, vanForditas: typeof tr?.[nyelv] === 'string' && tr[nyelv].trim() !== '' });
+            if (par) elvart.set(`${nyelv}/article/${d._meta.slug}`, fejCimEsLeiras({ title: '', description: '', kereso: par }));
+          }
+        }
       }
-      const seo = seoFejEllenorzes(lapok, elvart);
+      const seo = seoFejEllenorzes(seoLapok, elvart);
       if (seo) eredmeny.problems.unshift(seo);
       eredmeny.seoKeresocim = elvart.size;
     } catch (e) { eredmeny.problems.unshift({ code: 'SEO_FEJ_HIBA', uzenet: `🔎 a keresőcím-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }

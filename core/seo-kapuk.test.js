@@ -128,10 +128,16 @@ t('build: az og:title / twitter:title NEM a keresőcím (a Facebook-előnézet v
   assert.match(BUILD, /<meta name="twitter:title" content="\$\{escapeHtml\(title\)\}">/);
   assert.match(BUILD, /<meta property="og:description" content="\$\{escapeHtml\(description\)\}">/);
 });
-t('build: a betöltő angolul keresoFej-et számol, a lokalizáló hu/es-re null-t ad', () => {
+t('build: a betöltő angolul keresoFej-et számol, a lokalizáló hu/es-re a szótárból (kapcsoló mögött) ad párt', () => {
   assert.match(BUILD, /kereso: keresoFej\(data\._meta, \{ lang: 'en', cikkMd: body \}\)/);
-  const lok = BUILD.slice(BUILD.indexOf('function localizeArticle'), BUILD.indexOf('function localizeArticle') + 900);
-  assert.match(lok, /kereso: null/);
+  assert.match(BUILD, /enSeo: forras \? null : \(data\._meta\?\.seo \|\| null\)/);   // csalás-archív: nincs szótár
+  const lok = BUILD.slice(BUILD.indexOf('function localizeArticle'), BUILD.indexOf('function localizeArticle') + 1400);
+  assert.match(lok, /kereso: keresoForditott\(\{ enKereso: a\.kereso, enSeo: a\.enSeo, slug: a\.slug, nyelv: lang, szotar: SEO_SZOTAR, vanForditas: true \}\)/);
+  // a fallback-ág (nincs fordítás) az ANGOL lapot adja vissza, a keresőfej változatlan
+  assert.match(lok, /if \(!md\) return a;/);
+});
+t('build: a teljes csalás-lap (/scams/<slug>) továbbra is kereso: null', () => {
+  assert.match(BUILD, /if \(teljesCsalas\) a = \{ \.\.\.a, kereso: null \};/);
 });
 t('build: mindkét cikk-sablon átadja a keresőcímet a pageShell-nek', () => {
   assert.equal((BUILD.match(/kereso: a\.kereso/g) || []).length, 2);

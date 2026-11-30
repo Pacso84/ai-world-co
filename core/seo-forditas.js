@@ -21,7 +21,7 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { eszkozNevek } from './forras-tema.js';
-import { keresoFej } from './seo-kapuk.js';
+import { keresoFej, SEO_HUES_BE } from './seo-kapuk.js';
 import { vanAr } from './ar-tilalom.js';
 import { titleLooksUntranslated, looksLikePromptLeak } from './translation-guard.js';
 
@@ -115,6 +115,16 @@ export function szotarBetolt(ut = SZOTAR_UT) {
     const o = JSON.parse(readFileSync(ut, 'utf-8'));
     return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
   } catch { return {}; }
+}
+
+/**
+ * A hu/es lap keresőfeje (build + kimenet-őr UGYANEZT hívja): a szótár érvényes (cím, leírás) párja,
+ * különben null (→ a lap a mostani fejet kapja). null, ha a kapcsoló KI, nincs angol keresőfej (a cikk
+ * azóta átíródott / nem fedezett), nincs nyelvi cikkfordítás (angol tartalék-lap), vagy a nyelv angol.
+ */
+export function keresoForditott({ enKereso, enSeo, slug, nyelv, szotar, vanForditas, be = SEO_HUES_BE } = {}) {
+  if (!be || !enKereso || !vanForditas || !nyelv || nyelv === 'en') return null;
+  return ervenyesBejegyzes(szotar, slug, nyelv, enSeo);
 }
 
 // ===================================================================
@@ -332,5 +342,5 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
   return { szotar: ki, orszem, koltseg: kerek(koltseg) };
 }
 
-export default { HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX, SZOTAR_UT, ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt,
+export default { HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX, SZOTAR_UT, ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, keresoForditott,
   MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, jeloltek, csomagPrompt, csomagValasz, seoForditasKor };
