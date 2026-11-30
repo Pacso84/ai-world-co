@@ -15,8 +15,10 @@
 //                Duck.ai (duckduckgo.com/duckduckgo-help-pages) · Lumo (proton.me/support/lumo) · Z.ai (docs.z.ai) ·
 //                ElevenLabs (elevenlabs.io/docs)
 //                ÚJ 11-30 (user-jóváhagyás: „Mind a 8”): Microsoft Word (support.microsoft.com/en-us/word) · Google Docs / Meet / Flow
-//                (support.google.com/docs, /meet, /flow) · Midjourney (docs.midjourney.com, eddig NINCS) · Picsart (support.picsart.com, eddig NINCS) ·
+//                (support.google.com/docs, /meet, /flow) ·
 //                Zapier (help.zapier.com, eddig NINCS) · Together AI (docs.together.ai/docs). A puszta „Flow” a CÉG szerint dől el (lásd CEG_SZERINTI).
+//                11-30 javítás: Midjourney és Picsart MÉGIS NINCS — a cikklista letölthető, de a cikkoldal gépi lekérésre 403 (Cloudflare);
+//                a forrás-sor és az engedély marad (core/sugo-index.js), a CI súgó-próba (sugo-proba.yml) dönt.
 //   RÉSZLEGES  — csak a funkció LÉTEZÉSE igazolható, a felület nem → útmutató gomb-/menü-/ikonnév NÉLKÜL:
 //                DeepSeek (api-docs.deepseek.com) · Kimi (platform.kimi.ai/docs + www.kimi.com/en/help) · MiniMax (platform.minimax.io/docs) ·
 //                Brave Leo (brave.com/leo)
@@ -65,8 +67,6 @@ export const ESZKOZ_SZINT = {
   'Google Docs':       { szint: SZINT.TELJES, aliasok: ['google docs'], cegek: [], kulcsok: ['googledocs'], sugo: ['https://support.google.com/docs/'] },
   'Google Meet':       { szint: SZINT.TELJES, aliasok: ['google meet', 'meet'], cegek: [], kulcsok: ['googlemeet'], sugo: ['https://support.google.com/meet/'] },
   'Google Flow':       { szint: SZINT.TELJES, aliasok: ['google flow'] /* a puszta „flow” NEM alias: CEG_SZERINTI */, cegek: [], kulcsok: ['googleflow'], sugo: ['https://support.google.com/flow/'] },
-  'Midjourney':        { szint: SZINT.TELJES, aliasok: ['midjourney'], cegek: ['midjourney'], kulcsok: ['midjourney'], sugo: ['https://docs.midjourney.com/hc/en-us/articles/'] },
-  'Picsart':           { szint: SZINT.TELJES, aliasok: ['picsart', 'picsart flow', 'picsart ai playground'], cegek: ['picsart'], kulcsok: ['picsart'], sugo: ['https://support.picsart.com/hc/en-us/articles/'] },
   'Zapier':            { szint: SZINT.TELJES, aliasok: ['zapier'], cegek: ['zapier'], kulcsok: ['zapier'], sugo: ['https://help.zapier.com/hc/en-us/articles/'] },
   'Together AI':       { szint: SZINT.TELJES, aliasok: ['together ai', 'together'], cegek: ['together'], kulcsok: ['together'], sugo: ['https://docs.together.ai/docs/'] },
 
@@ -78,6 +78,10 @@ export const ESZKOZ_SZINT = {
 
   // ── NINCS: ismert, de jóváhagyott súgó nélküli eszközök (a táblán kívüli név is „nincs”) ───────────
   'Meta AI':           { szint: SZINT.NINCS, aliasok: ['meta ai'], cegek: ['meta'], kulcsok: [], sugo: [] },
+  // 11-30: a cikklista letölthető, de a cikkoldal gépi lekérésre 403 (Cloudflare) → NINCS, amíg a CI súgó-próba (sugo-proba.yml) mást nem mutat
+  // (a FORRASOK-sor és az ENGEDELY-előtag a core/sugo-index.js-ben szándékosan marad, hogy a CI-próba tesztelhesse)
+  'Midjourney':        { szint: SZINT.NINCS, aliasok: ['midjourney'], cegek: ['midjourney'], kulcsok: [], sugo: [] },
+  'Picsart':           { szint: SZINT.NINCS, aliasok: ['picsart', 'picsart flow', 'picsart ai playground'], cegek: ['picsart'], kulcsok: [], sugo: [] },
   'Qwen':              { szint: SZINT.NINCS, aliasok: ['qwen', 'qwen chat'], cegek: ['alibaba'], kulcsok: [], sugo: [] },
   'Alibaba Cloud':     { szint: SZINT.NINCS, aliasok: ['alibaba cloud'], cegek: [], kulcsok: [], sugo: [] },
   'Suno':              { szint: SZINT.NINCS, aliasok: ['suno', 'suno.ai'], cegek: ['suno'], kulcsok: [], sugo: [] },
