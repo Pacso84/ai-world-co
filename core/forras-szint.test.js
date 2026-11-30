@@ -31,13 +31,11 @@ t('új jóváhagyott súgók: teljes', () => {
 });
 
 // 11-30 (user-jóváhagyás: „Mind a 8”): 8 új hivatalos súgó
-t('🆕 11-30: Word, Google Docs/Meet/Flow, Midjourney, Picsart, Zapier, Together AI: teljes — aliasokkal együtt', () => {
+t('🆕 11-30: Word, Google Docs/Meet/Flow, Zapier, Together AI: teljes — aliasokkal együtt (Midjourney és Picsart: lásd a következő teszt)', () => {
   for (const [tool, ceg, kanon] of [
     ['Word', 'Microsoft', 'Microsoft Word'], ['Microsoft Word', 'Microsoft', 'Microsoft Word'], ['Word', '', 'Microsoft Word'],
     ['Google Docs', 'Google', 'Google Docs'], ['Google Meet', 'Google', 'Google Meet'], ['Meet', 'Google', 'Google Meet'],
     ['Google Flow', 'Google', 'Google Flow'],
-    ['Midjourney', 'Midjourney', 'Midjourney'], ['Midjourney', 'Midjourney Inc.', 'Midjourney'],
-    ['Picsart', 'Picsart', 'Picsart'], ['Picsart Flow', 'Picsart', 'Picsart'], ['Picsart AI Playground', 'Picsart', 'Picsart'],
     ['Zapier', 'Zapier', 'Zapier'],
     ['Together AI', 'Together AI', 'Together AI'], ['Together', 'Together AI', 'Together AI'], ['Together AI', 'Together', 'Together AI']]) {
     const r = forrasSzint(tool, ceg);
@@ -45,8 +43,6 @@ t('🆕 11-30: Word, Google Docs/Meet/Flow, Midjourney, Picsart, Zapier, Togethe
     assert.equal(r.eszkoz, kanon, tool + '/' + ceg);
   }
   // csak cég (az új, saját cégű sorok)
-  assert.equal(forrasSzint('', 'Midjourney').eszkoz, 'Midjourney');
-  assert.equal(forrasSzint('', 'Picsart').eszkoz, 'Picsart');
   assert.equal(forrasSzint('', 'Zapier').eszkoz, 'Zapier');
   assert.equal(forrasSzint('', 'Together AI').eszkoz, 'Together AI');
   assert.equal(forrasSzint('', 'Google').eszkoz, 'Gemini', 'a Google fő terméke továbbra is a Gemini');
@@ -56,9 +52,25 @@ t('🆕 11-30: Word, Google Docs/Meet/Flow, Midjourney, Picsart, Zapier, Togethe
   assert.equal(sz('Google Docs Offline', 'Google'), 'nincs');
 });
 
+// 11-30 javítás: a Midjourney és a Picsart cikkoldala gépi lekérésre 403 (Cloudflare) → NINCS, amíg a CI súgó-próba (sugo-proba.yml) mást nem mutat
+t('🆕 11-30: Midjourney és Picsart (aliasokkal, Picsart Flow-val együtt) NINCS — a cikkoldal gépi lekérésre 403', () => {
+  for (const [tool, ceg, kanon] of [['Midjourney', 'Midjourney', 'Midjourney'], ['Midjourney', 'Midjourney Inc.', 'Midjourney'],
+    ['Picsart', 'Picsart', 'Picsart'], ['Picsart Flow', 'Picsart', 'Picsart'], ['Picsart AI Playground', 'Picsart', 'Picsart'], ['Flow', 'Picsart', 'Picsart']]) {
+    const r = forrasSzint(tool, ceg);
+    assert.equal(r.szint, 'nincs', tool + '/' + ceg);
+    assert.equal(r.eszkoz, kanon, tool + '/' + ceg);
+    assert.equal(r.ok, 'nincs jóváhagyott hivatalos súgó', tool);
+  }
+  assert.equal(forrasSzint('', 'Midjourney').eszkoz, 'Midjourney');
+  assert.equal(forrasSzint('', 'Picsart').eszkoz, 'Picsart');
+  for (const n of ['Midjourney', 'Picsart']) { assert.deepEqual(ESZKOZ_SZINT[n].kulcsok, [], n); assert.deepEqual(ESZKOZ_SZINT[n].sugo, [], n); }
+  assert.deepEqual(sugoKulcsok('Picsart', 'Picsart'), []);
+  assert.deepEqual(sugoKulcsok('Midjourney', 'Midjourney'), []);
+});
+
 t('🆕 11-30: a puszta „Flow” a CÉG szerint dől el (Picsart / Google / más → nincs); Vids, Tabletop, Qwen, Meta AI marad nincs', () => {
   assert.equal(forrasSzint('Flow', 'Picsart').eszkoz, 'Picsart');
-  assert.equal(sz('Flow', 'Picsart'), 'teljes');
+  assert.equal(sz('Flow', 'Picsart'), 'nincs', 'a Picsart 11-30 óta NINCS (cikkoldal 403) — a Flow-szabály azonosít, a szint a Picsart soré');
   assert.equal(forrasSzint('Flow', 'Google').eszkoz, 'Google Flow');
   assert.equal(sz('Flow', 'Google'), 'teljes');
   assert.equal(forrasSzint(' flow ', 'GOOGLE').eszkoz, 'Google Flow', 'kisbetű/szóköz nem számít');
@@ -69,18 +81,20 @@ t('🆕 11-30: a puszta „Flow” a CÉG szerint dől el (Picsart / Google / m�
   for (const [nev, e] of Object.entries(ESZKOZ_SZINT)) assert.ok(!e.aliasok.includes('flow'), nev + ': puszta flow alias tilos');
   for (const [tool, ceg] of [['Vids', 'Google'], ['Tabletop', 'Google'], ['Qwen', 'Alibaba'], ['Meta AI', 'Meta']]) assert.equal(sz(tool, ceg), 'nincs', tool);
   // a Flow-eset kulcsot is a cég szerint ad
-  assert.deepEqual(sugoKulcsok('Flow', 'Picsart'), ['picsart']);
+  assert.deepEqual(sugoKulcsok('Flow', 'Picsart'), [], 'Picsart = NINCS → nincs kulcs');
   assert.deepEqual(sugoKulcsok('Flow', 'Google'), ['googleflow']);
   assert.deepEqual(sugoKulcsok('Flow', ''), []);
 });
 
 t('🆕 11-30: az új súgó-kulcsok és forrás-sorok megvannak', () => {
   for (const [nev, kulcs] of [['Microsoft Word', 'word'], ['Google Docs', 'googledocs'], ['Google Meet', 'googlemeet'], ['Google Flow', 'googleflow'],
-    ['Midjourney', 'midjourney'], ['Picsart', 'picsart'], ['Zapier', 'zapier'], ['Together AI', 'together']]) {
+    ['Zapier', 'zapier'], ['Together AI', 'together']]) {
     assert.deepEqual(ESZKOZ_SZINT[nev].kulcsok, [kulcs], nev);
     assert.equal(ESZKOZ_SZINT[nev].szint, SZINT.TELJES, nev);
     assert.ok(FORRASOK[kulcs] && FORRASOK[kulcs].length, 'FORRASOK.' + kulcs);
   }
+  // a Midjourney/Picsart forrás-sor és engedély MARAD (a CI-próba teszteli őket), de nincs eszköz-kulcsuk
+  for (const k of ['midjourney', 'picsart']) assert.ok(FORRASOK[k] && FORRASOK[k].length, 'FORRASOK.' + k);
 });
 
 t('részleges: csak a funkció léte igazolható', () => {
@@ -238,7 +252,9 @@ t('🔑 tábla-épség: minden kulcs létezik; a „nincs” szintnek nincs kulc
     if (e.szint === SZINT.NINCS) assert.deepEqual(e.kulcsok, [], nev);
     for (const k of e.kulcsok) { assert.ok(FORRASOK[k], nev + ': ismeretlen kulcs ' + k); hasznalt.add(k); }
   }
-  for (const k of Object.keys(FORRASOK)) assert.ok(hasznalt.has(k), 'árva FORRASOK-kulcs: ' + k);
+  // 11-30: a Midjourney és a Picsart forrás-sora szándékosan marad (NINCS szint, de a sugo-proba.yml CI-próba teszteli) — ez az egyetlen megengedett „árva”
+  const PROBARA_VARO = new Set(['midjourney', 'picsart']);
+  for (const k of Object.keys(FORRASOK)) assert.ok(hasznalt.has(k) || PROBARA_VARO.has(k), 'árva FORRASOK-kulcs: ' + k);
 });
 
 if (hiba) { console.log(`\n❌ forras-szint.test: ${hiba} hiba`); process.exit(1); }

@@ -223,6 +223,8 @@ export const FORRASOK = {
   googledocs: [{ lap: 'https://support.google.com/docs/?hl=en', alap: 'https://support.google.com', minta: /^\/docs\/answer\/\d+$/ }],   // 81
   googlemeet: [{ lap: 'https://support.google.com/meet/?hl=en', alap: 'https://support.google.com', minta: /^\/meet\/answer\/\d+$/ }],   // 58
   googleflow: [{ lap: 'https://support.google.com/flow/?hl=en', alap: 'https://support.google.com', minta: /^\/flow\/answer\/\d+$/ }],   // 25
+  // 11-30 javítás: a Midjourney és a Picsart cikkoldala gépi lekérésre 403 (Cloudflare) → az eszköz szintje NINCS (core/forras-szint.js);
+  // a forrás-sor és az engedély MARAD, hogy a CI súgó-próba (sugo-proba.yml) mérhesse — a szint csak annak eredménye után változhat
   midjourney: [{ sitemap: 'https://docs.midjourney.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                  // 105
   picsart: [{ sitemap: 'https://support.picsart.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                     // 262 angol a 2473 URL-ből
   zapier: [{ sitemap: 'https://help.zapier.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                          // 1280
