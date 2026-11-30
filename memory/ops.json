@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179480125503370",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-16T03:54:15.033Z"
-    },
-    {
       "id": "m179480181881289",
       "from": "social",
       "to": "team",
@@ -2684,6 +2675,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
       "ref": "mobile",
       "at": "2026-11-30T19:22:23.029Z"
+    },
+    {
+      "id": "m179606753255116",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "4 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-11-30T19:38:52.551Z"
     }
   ]
 }
