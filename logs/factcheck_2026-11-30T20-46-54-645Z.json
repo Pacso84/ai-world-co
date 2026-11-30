@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.009080459999999999,
+  "at": "2026-11-30T20:46:54.645Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-08-15T00-37-12-118Z_microsoft-365_Co-create_slides_with_Copilot_in_PowerPoint_for_iP.json",
+      "cim": "Co-create slides with Copilot in PowerPoint for iPad",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „These features are described in Microsoft's own Copilot documentation for PowerPoint, and ”",
+      "modell_hu": "A forrás megerősíti, hogy a Copilot ELÉRHETŐ az iPad-en konkrét funkciókkal, nem bizonytalan vagy 'nem mindig elérhető.' A cikk alábecsüli a megerősített tényeket."
+    },
+    {
+      "file": "ARTICLE_GUIDE_make-sense-of-a-confusing-phone-internet-or-medical-bill-in-.json",
+      "cim": "Make sense of a confusing phone, internet, or medical bill in plain English",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-10T16-42-37-020Z_meta-ai_The_Future_is_for_Everyone.json",
+      "cim": "The Future is for Everyone",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk egy általános magyarázó cikk a 2026-ban elérhető MI-eszközökről, nem a Meta forrás közvetlen összefoglalója. Nem tartalmaz olyan konkrét állítást a Meta termékeiről vagy bejelentéseiről, amely ellentmondana a forrásnak."
+    },
+    {
+      "file": "ARTICLE_GUIDE_making-a-moving-house-checklist-quickly-with-any-ai-assistan.json",
+      "cim": "Making a moving‑house checklist quickly with any AI assistant",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-30T02-55-14-269Z_picsart_How_to_use_Ideogram_Character_for_consistent_AI_ma.json",
+      "cim": "How to use Ideogram Character for consistent AI mascot visuals",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_meta-ai-whatsapp.json",
+      "cim": "How to use Meta AI inside WhatsApp",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "Az útmutató pontosan írja le a Meta AI WhatsApp-integrációját, megfelelő figyelmeztetésekkel a regionális elérhetőségről."
+    }
+  ]
+}
