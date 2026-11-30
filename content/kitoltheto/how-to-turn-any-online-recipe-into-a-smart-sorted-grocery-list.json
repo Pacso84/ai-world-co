@@ -1,0 +1,39 @@
+{
+  "slug": "how-to-turn-any-online-recipe-into-a-smart-sorted-grocery-list",
+  "keszult": "2026-11-30T05:15:34.514Z",
+  "promptok": {
+    "80becbcc1269": [
+      {
+        "eredeti": "produce, dairy, meat, bakery, pantry, spices, and frozen",
+        "hely": "your store sections"
+      }
+    ],
+    "aff563077bb4": []
+  },
+  "promptok_hu": {
+    "5e56b4c2c28e": [
+      {
+        "eredeti": "zöldség-gyümölcs",
+        "hely": "az első üzletrészed"
+      },
+      {
+        "eredeti": "tejtermékek",
+        "hely": "a második üzletrészed"
+      },
+      {
+        "eredeti": "pékáru",
+        "hely": "a harmadik üzletrészed"
+      }
+    ],
+    "5095f5e8833f": []
+  },
+  "promptok_es": {
+    "ba9d942f7314": [
+      {
+        "eredeti": "lácteos",
+        "hely": "una sección de tu tienda"
+      }
+    ],
+    "14d33edf6e84": []
+  }
+}
