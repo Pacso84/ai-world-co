@@ -125,7 +125,11 @@ const MD2 = MEET2.article_markdown;
 const EN_CIM = MEET2._meta.seo.seo_title, EN_LEIRAS = MEET2._meta.seo.meta_description;
 const UJJ = ujjlenyomat(EN_CIM, EN_LEIRAS);
 const cikk = (file, slug, o = {}) => ({ file, cikkMd: o.cikkMd !== undefined ? o.cikkMd : MD2, meta: { ...MEET2._meta, slug, ...o.meta } });
-const TR = { A: MEET_TR, B: { hu: MEET_TR.hu }, C: MEET_TR, D: { hu: '', es: '   ' }, E: MEET_TR, F: MEET_TR };
+const FM_IDEZETES = '---\ntitle: "Cím idézőjelben"\nsubtitle: "Alcím idézőjelben, vesszővel."\ncategory: "guide"\n---\nTörzs.';
+const FM_IDEZETLEN = '---\ntitle: Cím idézőjel nélkül\nsubtitle: Alcím idézőjel nélkül\n---\nTörzs.';
+const FM_HIANY = '---\ncategory: "guide"\n---\nTörzs.';
+const TR = { A: MEET_TR, B: { hu: MEET_TR.hu }, C: MEET_TR, D: { hu: '', es: '   ' }, E: MEET_TR, F: MEET_TR,
+  G: { hu: FM_IDEZETES, es: FM_IDEZETLEN }, H: { hu: FM_HIANY, es: 'Nincs frontmatter, csak törzs.' } };
 const forditasok = f => TR[f] || {};
 const jel = o => jeloltek({ cikkek: [], forditasok, szotar: {}, bukott: {}, forgalom: new Map(), ...o });
 const kulcs = l => l.map(x => `${x.slug}|${x.nyelv}`);
@@ -141,7 +145,9 @@ t('jeloltek: csak élő angol fej + meglévő nyelvi fordítás; érvényes beje
   ];
   const l = jel({ cikkek });
   assert.deepEqual(kulcs(l), ['a|hu', 'a|es', 'b|hu']);
-  assert.deepEqual(l[0], { slug: 'a', nyelv: 'hu', enCim: EN_CIM, enLeiras: EN_LEIRAS, ujj: UJJ });
+  const fmSor = (md, k) => md.match(new RegExp('^' + k + ': "(.*)"$', 'm'))[1];
+  assert.deepEqual(l[0], { slug: 'a', nyelv: 'hu', enCim: EN_CIM, enLeiras: EN_LEIRAS, ujj: UJJ, oldalCim: fmSor(MEET_TR.hu, 'title'), oldalAlcim: fmSor(MEET_TR.hu, 'subtitle') });
+  assert.ok(l[0].oldalCim.length > 10 && l[0].oldalAlcim.length > 10, 'a valódi fordítás címe/alcíme tényleg beolvasva');
   // a valódi fordítás tényleg létezik (a teszt nem üres adaton fut)
   assert.ok(typeof MEET_TR.hu === 'string' && MEET_TR.hu.length > 100 && typeof MEET_TR.es === 'string' && MEET_TR.es.length > 100);
   // cikk A hu érvényes szótárban → csak es
@@ -176,6 +182,19 @@ t('jeloltek: be=false → [] (kikapcsolt angol fej)', () => {
   assert.deepEqual(jel({ cikkek, be: false }), []);
 });
 
+t('jeloltek: oldalCim/oldalAlcim a nyelvi fordítás frontmatterjéből (idézőjeles és idézőjel nélküli); hiányzó → ""', () => {
+  const l = jel({ cikkek: [cikk('G', 'g'), cikk('H', 'h')] });
+  const k = (slug, nyelv) => l.find(x => x.slug === slug && x.nyelv === nyelv);
+  assert.equal(k('g', 'hu').oldalCim, 'Cím idézőjelben');
+  assert.equal(k('g', 'hu').oldalAlcim, 'Alcím idézőjelben, vesszővel.');
+  assert.equal(k('g', 'es').oldalCim, 'Cím idézőjel nélkül');
+  assert.equal(k('g', 'es').oldalAlcim, 'Alcím idézőjel nélkül');
+  assert.equal(k('h', 'hu').oldalCim, '');
+  assert.equal(k('h', 'hu').oldalAlcim, '');
+  assert.equal(k('h', 'es').oldalCim, '');
+  assert.equal(k('h', 'es').oldalAlcim, '');
+});
+
 t('csomagValasz: tiszta, ```json-be csomagolt és szöveggel körülvett tömb', () => {
   assert.deepEqual(csomagValasz('[{"i":1,"title":"A","description":"B"}]', 1), [{ cim: 'A', leiras: 'B' }]);
   assert.deepEqual(csomagValasz('Here:\n```json\n[{"i":2,"title":"C","description":"D"},{"i":1,"title":"A","description":"B"}]\n```', 2), [{ cim: 'A', leiras: 'B' }, { cim: 'C', leiras: 'D' }]);
@@ -200,6 +219,17 @@ t('csomagPrompt: nyelvnév, hossz-sávok, JSON-alak, tiltások benne', () => {
   assert.ok(h.includes('Hungarian') && !h.includes('Spanish'));
   assert.ok(h.includes('"i":2'), 'a tételek 1-től számozva');
   assert.ok(/suffix/i.test(h), 'hu: magyar toldalék megengedett');
+});
+t('csomagPrompt: page_title/page_subtitle csak ha van; a szabálysor mindig benne', () => {
+  const tetelek = [{ enCim: 'X', enLeiras: 'Y', oldalCim: 'Oldal címe', oldalAlcim: 'Oldal alcíme' }, { enCim: 'Z', enLeiras: 'W', oldalCim: '', oldalAlcim: '' }, { enCim: 'Q', enLeiras: 'R', oldalCim: 'Csak cím' }];
+  const p = csomagPrompt(tetelek, 'hu');
+  const items = JSON.parse(p.split('Items:\n')[1].split('\n')[0]);
+  assert.deepEqual(items[0], { i: 1, title: 'X', description: 'Y', page_title: 'Oldal címe', page_subtitle: 'Oldal alcíme' });
+  assert.deepEqual(items[1], { i: 2, title: 'Z', description: 'W' });
+  assert.deepEqual(items[2], { i: 3, title: 'Q', description: 'R', page_title: 'Csak cím' });
+  const szabaly = "- page_title and page_subtitle are this page's existing Hungarian title and subtitle. Keep their meaning and terminology; when the English wording is ambiguous, follow the meaning shown there. Do not copy them verbatim if they break the length rules.";
+  assert.ok(p.includes(szabaly), 'hu szabálysor');
+  assert.ok(csomagPrompt([{ enCim: 'X', enLeiras: 'Y' }], 'es').includes(szabaly.replace('Hungarian', 'Spanish')), 'es szabálysor');
 });
 
 // --- seoForditasKor -------------------------------------------------

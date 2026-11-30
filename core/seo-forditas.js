@@ -142,6 +142,17 @@ export const TARTALEK_MS = 90000;
 const NYELV_NEV = { hu: 'Hungarian', es: 'Spanish' };
 
 /**
+ * Egy frontmatter-mező a lefordított cikk-markdownból (a fordító agent fmValue-jával azonos viselkedés: a körítő
+ * idézőjel lemarad). Nincs frontmatter / nincs mező → ''. Az agent nem importálható (feltétel nélküli main()).
+ */
+function fmErtek(md, kulcs) {
+  const m = String(md || '').trimStart().match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!m) return '';
+  const sor = m[1].match(new RegExp('^' + kulcs + ':\\s*(.*)$', 'm'));
+  return sor ? sor[1].trim().replace(/^["']|["']$/g, '') : '';
+}
+
+/**
  * Mely (cikk, nyelv) párokra kell fordítás: él az ANGOL keresőfej (a mostani szövegen), megvan a nyelvi
  * cikkfordítás, nincs érvényes szótár-bejegyzés, és nincs bukás-bejegyzés ugyanarra az ujjlenyomatra.
  * Sorrend: legolvasottabb elöl (forgalom30), egyenlőnél a frissebb; egy cikk nyelvei egymás után.
@@ -164,7 +175,8 @@ export function jeloltek({ cikkek = [], forditasok, szotar = {}, bukott = {}, fo
       if (typeof tr[nyelv] !== 'string' || !tr[nyelv].trim()) continue;
       if (ervenyesBejegyzes(szotar, slug, nyelv, c.meta.seo)) continue;
       if (bukott?.[`${slug}|${nyelv}`] === ujj) continue;
-      ki.push({ slug, nyelv, enCim: fej.cim, enLeiras: fej.leiras, ujj });
+      // oldalCim/oldalAlcim: a lap MEGLÉVŐ, már lefordított címe + alcíme — kontextus a félreérthető angol leíráshoz
+      ki.push({ slug, nyelv, enCim: fej.cim, enLeiras: fej.leiras, ujj, oldalCim: fmErtek(tr[nyelv], 'title'), oldalAlcim: fmErtek(tr[nyelv], 'subtitle') });
     }
   }
   return ki;
@@ -173,7 +185,11 @@ export function jeloltek({ cikkek = [], forditasok, szotar = {}, bukott = {}, fo
 /** Az AI-nak szóló csomag-utasítás (angol): 1 nyelv, tetszőleges számú tétel, válasz = JSON-tömb. */
 export function csomagPrompt(tetelek, nyelv) {
   const nev = NYELV_NEV[nyelv] || NYELV_NEV.es;
-  const be = JSON.stringify((tetelek || []).map((t, i) => ({ i: i + 1, title: t.enCim, description: t.enLeiras })));
+  const be = JSON.stringify((tetelek || []).map((t, i) => ({
+    i: i + 1, title: t.enCim, description: t.enLeiras,
+    ...(t.oldalCim ? { page_title: t.oldalCim } : {}),
+    ...(t.oldalAlcim ? { page_subtitle: t.oldalAlcim } : {})
+  })));
   const hang = nyelv === 'hu'
     ? 'Address the reader informally and directly (use the informal "te" form, e.g. "találod", "töröld").'
     : 'Address the reader with the informal "tú" form (e.g. "encuentras", "borra").';
@@ -190,6 +206,7 @@ export function csomagPrompt(tetelek, nyelv) {
     '- Never mention a price, a currency amount or a number of credits. Never use comparative or superlative claims (best, better than, vs, alternative, comparison and their equivalents). Never use an exclamation mark ("!") or clickbait wording.',
     `- ${hang}`,
     '- Promise only what the source description promises; do not add facts.',
+    `- page_title and page_subtitle are this page's existing ${nev} title and subtitle. Keep their meaning and terminology; when the English wording is ambiguous, follow the meaning shown there. Do not copy them verbatim if they break the length rules.`,
     '',
     'Answer with ONLY a JSON array, no other text, one object per item, using the same "i" numbers: [{"i":1,"title":"…","description":"…"}]',
     '',
