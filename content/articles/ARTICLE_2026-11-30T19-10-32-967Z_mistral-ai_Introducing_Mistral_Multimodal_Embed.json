@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-11-30T19:11:45.479Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037984,
+    "original_draft": "2026-11-30T19-10-32-967Z_mistral-ai_Introducing_Mistral_Multimodal_Embed.json",
+    "source_id": "mistral-ai",
+    "source_name": "Mistral AI (hivatalos)",
+    "source_link": "https://mistral.ai/news/mistral-multimodal-embed/",
+    "source_links": [
+      "https://mistral.ai/news/mistral-multimodal-embed/"
+    ],
+    "source_snippet_len": 145,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "fa3d23978c3c47c0",
+    "source_overlap_words": 11,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-11-30T19:12:49.198Z",
+    "slug": "mistral-s-clipstral-puts-photos-videos-and-text-in-one-searchable-spac",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 770
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Article meets standards: clear explanations of embedding concepts, proper \"What this means for you\" structure with audience segments, attributed benchmark claims to Mistral's own testing, no prohibited content or clichés, and accessible language for everyday business readers.",
+      "_aiCost": 0.0027588,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-11-30T19:13:20.827Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a technical model release for developers to build with, not a consumer-facing tool — the article explicitly states everyday users wont run this model themselves · súgó: nincs illő súgócikk",
+    "image_v": 2,
+    "image_at": "2026-11-30T19:17:27.465Z",
+    "seo": {
+      "keywords": [
+        "Mistral Clipstral",
+        "Mistral Multimodal Embed",
+        "open-weight multimodal embedding model",
+        "search photos by meaning",
+        "Clipstral Hugging Face",
+        "Mistral image and video search",
+        "multilingual image search model"
+      ],
+      "seo_title": "Mistral's Clipstral Matches Photos, Videos and Text",
+      "meta_description": "Mistral's open-weight Clipstral model puts images, video and multilingual text in one space. Weights are on Hugging Face under Apache 2.0.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-11-30T19:21:56.552Z"
+    },
+    "fact_verified_at": "2026-11-30T19:29:24.530Z"
+  },
+  "article_markdown": "---\ntitle: \"Mistral's Clipstral Puts Photos, Videos and Text in One Searchable Space\"\nsubtitle: \"A new open-weight model from Mistral can match pictures, clips and sentences in any language, and the company has published it for anyone to download.\"\ncategory: \"ai-news\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"embeddings\", \"multimodal-ai\", \"open-weight-models\", \"mistral\", \"search\"]\n---\n\n# Mistral's Clipstral Puts Photos, Videos and Text in One Searchable Space\n\n> **In short:** Mistral has released Mistral Multimodal Embed, also called Clipstral, an open-weight model that places images, videos and multilingual text in one shared space. Its weights and inference code are on Hugging Face under the Apache 2.0 license.\n\nHave you ever tried to find one photo in a folder of ten thousand and given up after scrolling? Search tools that rely on file names or tags break down quickly. A new model from Mistral aims to make large collections of pictures and video easier to search by meaning.\n\n## What Clipstral actually does\n\nClipstral is an **embedding model**. An embedding (a list of numbers that captures what something means) turns an image, a video clip or a sentence into a point in a shared map. Things that mean similar things land close together on that map.\n\nBecause all three kinds of media use the same map, you can search in any direction. You can type a sentence and get matching photos, or upload a picture and find similar videos. Mistral describes the search step as a fast \"nearest-neighbor lookup,\" which just means finding the closest points on the map to your query.\n\nAccording to Mistral, the model:\n\n- Handles images and video clips at their **native resolution and aspect ratio**, so it does not need to squash them into a fixed size first.\n- Accepts multilingual text **of any length**, from a single word to a full paragraph.\n- Has **1.2 billion parameters**, the adjustable numbers that make up the model. The company calls this compact for the level of accuracy it reports.\n\nMistral also says that, in its own tests across 37 benchmarks (standardized test sets), Clipstral scored higher than other open-weight multimodal models of up to 4 billion parameters on image and video retrieval. Those are the company's results, so treat them as its claims until independent testers confirm them.\n\n## Why it matters for real collections\n\nReal photo and video libraries are messy. Files come in many sizes, and their captions can be one word or several paragraphs in different languages. Mistral notes that some existing open models lose accuracy on high-resolution images, limit text length, support only English, or skip video entirely. Its goal is to cover all of those cases in one model.\n\nHere is what that could look like in practice:\n\n- A company with a large image archive could search for \"a red bike near a river\" in any language.\n- A team building a dataset could remove near-duplicate videos before training another system.\n- A small app could sort uploaded clips into categories without writing separate tools for each media type.\n\n## What this means for you\n\n- **In everyday life**: You probably won't run this model yourself. Its benefit will show up later, in photo apps and search tools that may use models like it. Expect better \"find by description\" results over time, though no product has been named for this yet.\n- **For your business or work**: If you manage media libraries, product catalogs or training data, this is the kind of building block your technical team could evaluate. Start by asking whether your current search misses photos or clips that a meaning-based search would catch.\n- **If you're just getting started**: Learn the basic idea of embeddings. Once you understand that \"closeness in meaning\" is how the search works, you'll follow future announcements much more easily.\n- **If you already use it**: If your team works with open-weight models, the weights and code are on Hugging Face under Apache 2.0, a permissive license that generally allows commercial use with attribution. Check the license text and Mistral's technical report before building on it.\n\n## Wrap-up\n\nMistral's Clipstral model is a compact, open-weight way to put pictures, videos and text into one searchable space, and the company says it performs strongly in its own benchmark tests. For most people, the change will arrive quietly, as search tools that understand what you mean instead of just what a file is called. Your next step is simple: the next time you search your photo library and come up empty, note the words you used. Those are exactly the kinds of queries meaning-based search is designed to handle.",
+  "original_title": "Introducing Mistral Multimodal Embed"
+}

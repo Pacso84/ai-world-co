@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-11-30T19:12:41.801Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01471181,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-11-30T19-10-32-966Z_google-ai-blog_We_re_rolling_out_a_new_model_training_control_for.json",
+      "article": "ARTICLE_2026-11-30T19-10-32-966Z_google-ai-blog_We_re_rolling_out_a_new_model_training_control_for.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.00285
+    },
+    {
+      "writer": "WRITER_2026-11-30T19-10-32-967Z_mistral-ai_Introducing_Mistral_Multimodal_Embed.json",
+      "article": "ARTICLE_2026-11-30T19-10-32-967Z_mistral-ai_Introducing_Mistral_Multimodal_Embed.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0027588
+    },
+    {
+      "writer": "WRITER_2026-11-30T19-10-32-968Z_salesforce_Salesforce_and_AWS_Bring_Trusted_Business_Context_.json",
+      "article": "ARTICLE_2026-11-30T19-10-32-968Z_salesforce_Salesforce_and_AWS_Bring_Trusted_Business_Context_.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0027624
+    },
+    {
+      "writer": "WRITER_2026-11-30T19-10-41-865Z_ibm_New_Granite_models_help_agents_put_documents_to_wo.json",
+      "article": "ARTICLE_2026-11-30T19-10-41-865Z_ibm_New_Granite_models_help_agents_put_documents_to_wo.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0036006
+    }
+  ],
+  "finished_at": "2026-11-30T19:12:57.115Z",
+  "duration_seconds": 15.314
+}
