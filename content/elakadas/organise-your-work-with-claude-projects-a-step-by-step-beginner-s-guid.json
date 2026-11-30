@@ -1,5 +1,72 @@
 {
   "slug": "organise-your-work-with-claude-projects-a-step-by-step-beginner-s-guid",
-  "probalva": "2026-10-30T20:19:56.618Z",
-  "doboz": null
+  "probalva": "2026-11-30T20:49:07.374Z",
+  "doboz": {
+    "keszult": "2026-11-30T20:49:07.374Z",
+    "enHash": "e1d959852f2a4db79e410024c78117f73f07e817",
+    "forrasok": {
+      "https://support.claude.com/en/articles/8241126-upload-files-to-claude": "Upload files to claude",
+      "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork": "Organize your tasks with projects in claude cowork"
+    },
+    "en": [
+      {
+        "symptom": "My file won't add to the project. Is there a size limit?",
+        "why": "Project files are limited to 30MB per file.",
+        "fix": "If you're working with larger files, consider dividing them into smaller sections to stay within limits. Then upload each section to the project's Files section.",
+        "source": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "symptom": "I can't upload my Excel spreadsheet to the project.",
+        "why": "You must enable code execution and file creation in your account to upload XLSX files.",
+        "fix": "Enable code execution and file creation in your account first. Then upload the XLSX file again.",
+        "source": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "symptom": "Details from my other chats keep showing up in this project.",
+        "why": "A project also shares memory with your chats outside of projects.",
+        "fix": "To keep a project's memory fully separate, turn off \"Use account memory\" under Memory on the project's page.",
+        "source": "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Nem tudom hozzáadni a fájlomat a projekthez. Van méretkorlát?",
+        "why": "A projektfájlok mérete fájlonként legfeljebb 30 MB lehet.",
+        "fix": "Ha nagyobb fájlokkal dolgozol, fontold meg, hogy kisebb részekre osztod őket, hogy a korlátokon belül maradj. Ezután töltsd fel az egyes részeket a projekt Files szakaszába.",
+        "source": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "symptom": "Nem tudom feltölteni az Excel-táblázatomat a projektbe.",
+        "why": "Az XLSX-fájlok feltöltéséhez engedélyezned kell a kódfuttatást és a fájlok létrehozását a fiókodban.",
+        "fix": "Először engedélyezd a kódfuttatást és a fájlok létrehozását a fiókodban. Ezután töltsd fel újra az XLSX-fájlt.",
+        "source": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "symptom": "Más csevegéseim részletei folyamatosan megjelennek ebben a projektben.",
+        "why": "A projekt a projekteken kívüli csevegéseiddel is megosztja a memóriát.",
+        "fix": "Ha teljesen külön szeretnéd tartani a projekt memóriáját, kapcsold ki a projekt oldalán a Memory alatt a „Use account memory” beállítást.",
+        "source": "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Mi archivo no se añade al proyecto. ¿Hay un límite de tamaño?",
+        "why": "Los archivos del proyecto están limitados a 30 MB por archivo.",
+        "fix": "Si estás trabajando con archivos más grandes, considera dividirlos en secciones más pequeñas para mantenerte dentro de los límites. Después, sube cada sección a la sección Files del proyecto.",
+        "source": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "symptom": "No puedo subir mi hoja de cálculo de Excel al proyecto.",
+        "why": "Debes habilitar la ejecución de código y la creación de archivos en tu cuenta para subir archivos XLSX.",
+        "fix": "Habilita primero la ejecución de código y la creación de archivos en tu cuenta. Después, vuelve a subir el archivo XLSX.",
+        "source": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "symptom": "Los detalles de mis otros chats siguen apareciendo en este proyecto.",
+        "why": "Un proyecto también comparte memoria con tus chats fuera de los proyectos.",
+        "fix": "Para mantener completamente separada la memoria de un proyecto, desactiva \"Use account memory\" en Memory en la página del proyecto.",
+        "source": "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"
+      }
+    ]
+  }
 }
