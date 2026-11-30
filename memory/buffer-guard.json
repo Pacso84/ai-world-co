@@ -1,7 +1,7 @@
 {
-  "at": "2026-11-30T05:25:49.870Z",
-  "kikuldve": 8,
-  "keres": 8,
+  "at": "2026-11-30T19:41:36.910Z",
+  "kikuldve": 9,
+  "keres": 9,
   "csatornak": [
     "tiktok",
     "threads"
@@ -9,14 +9,14 @@
   "problems": [
     {
       "code": "KOZZETETEL_BUKOTT",
-      "detail": "threads: a Buffer 3 posztot NEM tudott közzétenni az utolsó 48 órában (sending 1, error 3, sent 6) · pl. „Paste your child's report card comments ” — An unknown error has occurred. Please retry the post again, and get in touch if this persists. / [Si — nézd meg a Bufferben (Sent → hibás), és küldd újra"
+      "detail": "threads: a Buffer 2 posztot NEM tudott közzétenni az utolsó 48 órában (sending 1, sent 7, error 2) · pl. „Turn any online recipe into a sorted sho” — An unknown error has occurred. Please retry the post again, and get in touch if this persists. / [Si — nézd meg a Bufferben (Sent → hibás), és küldd újra"
     }
   ],
   "tiktokMa": {
     "nap": "2026-11-30",
-    "db": 4,
+    "db": 8,
     "plafon": 12,
     "video": 2,
-    "foto": 1
+    "foto": 5
   }
 }
