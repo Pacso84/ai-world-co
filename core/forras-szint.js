@@ -14,11 +14,14 @@
 //                (docs.github.com/en/copilot) · Hugging Face (huggingface.co/docs) · Cohere (docs.cohere.com) ·
 //                Duck.ai (duckduckgo.com/duckduckgo-help-pages) · Lumo (proton.me/support/lumo) · Z.ai (docs.z.ai) ·
 //                ElevenLabs (elevenlabs.io/docs)
+//                ÚJ 11-30 (user-jóváhagyás: „Mind a 8”): Microsoft Word (support.microsoft.com/en-us/word) · Google Docs / Meet / Flow
+//                (support.google.com/docs, /meet, /flow) · Midjourney (docs.midjourney.com, eddig NINCS) · Picsart (support.picsart.com, eddig NINCS) ·
+//                Zapier (help.zapier.com, eddig NINCS) · Together AI (docs.together.ai/docs). A puszta „Flow” a CÉG szerint dől el (lásd CEG_SZERINTI).
 //   RÉSZLEGES  — csak a funkció LÉTEZÉSE igazolható, a felület nem → útmutató gomb-/menü-/ikonnév NÉLKÜL:
 //                DeepSeek (api-docs.deepseek.com) · Kimi (platform.kimi.ai/docs + www.kimi.com/en/help) · MiniMax (platform.minimax.io/docs) ·
 //                Brave Leo (brave.com/leo)
-//   NINCS      — gépileg nem olvasható → új eszköz-útmutató NEM készül: Meta AI, Qwen, Midjourney, Picsart, Suno,
-//                Kling, minden más jóváhagyás nélküli eszköz (a leképezésben a táblán kívüli név is ide esik).
+//   NINCS      — gépileg nem olvasható → új eszköz-útmutató NEM készül: Meta AI, Qwen, Suno,
+//                Kling, (11-30: Google Vids, Tabletop — nincs olvasható súgó, a táblán kívüliek), minden más jóváhagyás nélküli eszköz (a leképezésben a táblán kívüli név is ide esik).
 //   CÉGFÜGGETLEN — se eszköz, se cég a frontmatterben („hogyan írj follow-up e-mailt MI-vel”): mehet súgó nélkül,
 //                de felületet nem állíthat (ezt az Ellenőrző méri, nem ez a modul).
 //
@@ -57,6 +60,16 @@ export const ESZKOZ_SZINT = {
   'Z.ai':              { szint: SZINT.TELJES, aliasok: ['z.ai'], cegek: ['z'], kulcsok: ['zai'], sugo: ['https://docs.z.ai/'] },
   'ElevenLabs':        { szint: SZINT.TELJES, aliasok: ['elevenlabs', 'scribe', 'scribe v3'] /* Scribe = az ElevenLabs beszéd-szöveg modellje, az elevenlabs.io/docs leírja */, cegek: ['elevenlabs'], kulcsok: ['elevenlabs'], sugo: ['https://elevenlabs.io/docs/'] },
 
+  // ── TELJES: új jóváhagyás 11-30 (user: „Mind a 8”; curl-lel mérve: HTTP 200, a cikkszöveg a HTML-ben van) ─────────
+  'Microsoft Word':    { szint: SZINT.TELJES, aliasok: ['word', 'microsoft word'], cegek: [], kulcsok: ['word'], sugo: ['https://support.microsoft.com/en-us/word/'] },
+  'Google Docs':       { szint: SZINT.TELJES, aliasok: ['google docs'], cegek: [], kulcsok: ['googledocs'], sugo: ['https://support.google.com/docs/'] },
+  'Google Meet':       { szint: SZINT.TELJES, aliasok: ['google meet', 'meet'], cegek: [], kulcsok: ['googlemeet'], sugo: ['https://support.google.com/meet/'] },
+  'Google Flow':       { szint: SZINT.TELJES, aliasok: ['google flow'] /* a puszta „flow” NEM alias: CEG_SZERINTI */, cegek: [], kulcsok: ['googleflow'], sugo: ['https://support.google.com/flow/'] },
+  'Midjourney':        { szint: SZINT.TELJES, aliasok: ['midjourney'], cegek: ['midjourney'], kulcsok: ['midjourney'], sugo: ['https://docs.midjourney.com/hc/en-us/articles/'] },
+  'Picsart':           { szint: SZINT.TELJES, aliasok: ['picsart', 'picsart flow', 'picsart ai playground'], cegek: ['picsart'], kulcsok: ['picsart'], sugo: ['https://support.picsart.com/hc/en-us/articles/'] },
+  'Zapier':            { szint: SZINT.TELJES, aliasok: ['zapier'], cegek: ['zapier'], kulcsok: ['zapier'], sugo: ['https://help.zapier.com/hc/en-us/articles/'] },
+  'Together AI':       { szint: SZINT.TELJES, aliasok: ['together ai', 'together'], cegek: ['together'], kulcsok: ['together'], sugo: ['https://docs.together.ai/docs/'] },
+
   // ── RÉSZLEGES: csak a funkció léte igazolható — útmutató felület-név nélkül ────────────────────────
   'DeepSeek':          { szint: SZINT.RESZLEGES, aliasok: ['deepseek', 'deepseek chat'], cegek: ['deepseek'], kulcsok: ['deepseek'], sugo: ['https://api-docs.deepseek.com/'] },
   'Kimi':              { szint: SZINT.RESZLEGES, aliasok: ['kimi'], cegek: ['moonshot'], kulcsok: ['kimi'], sugo: ['https://platform.kimi.ai/docs', 'https://www.kimi.com/en/help'] },
@@ -67,13 +80,10 @@ export const ESZKOZ_SZINT = {
   'Meta AI':           { szint: SZINT.NINCS, aliasok: ['meta ai'], cegek: ['meta'], kulcsok: [], sugo: [] },
   'Qwen':              { szint: SZINT.NINCS, aliasok: ['qwen', 'qwen chat'], cegek: ['alibaba'], kulcsok: [], sugo: [] },
   'Alibaba Cloud':     { szint: SZINT.NINCS, aliasok: ['alibaba cloud'], cegek: [], kulcsok: [], sugo: [] },
-  'Midjourney':        { szint: SZINT.NINCS, aliasok: ['midjourney'], cegek: ['midjourney'], kulcsok: [], sugo: [] },
-  'Picsart':           { szint: SZINT.NINCS, aliasok: ['picsart'], cegek: ['picsart'], kulcsok: [], sugo: [] },
   'Suno':              { szint: SZINT.NINCS, aliasok: ['suno', 'suno.ai'], cegek: ['suno'], kulcsok: [], sugo: [] },
   'Kling':             { szint: SZINT.NINCS, aliasok: ['kling'], cegek: ['kling'], kulcsok: [], sugo: [] },
   'Recraft':           { szint: SZINT.NINCS, aliasok: ['recraft'], cegek: ['recraft'], kulcsok: [], sugo: [] },
   'Ideogram':          { szint: SZINT.NINCS, aliasok: ['ideogram'], cegek: ['ideogram'], kulcsok: [], sugo: [] },
-  'Zapier':            { szint: SZINT.NINCS, aliasok: ['zapier'], cegek: ['zapier'], kulcsok: [], sugo: [] },
   'Galaxy Ring':       { szint: SZINT.NINCS, aliasok: ['galaxy ring'], cegek: [], kulcsok: [], sugo: [] },
   'Upscayl':           { szint: SZINT.NINCS, aliasok: ['upscayl'], cegek: [], kulcsok: [], sugo: [] },
   'Project Genie':     { szint: SZINT.NINCS, aliasok: ['project genie'], cegek: [], kulcsok: [], sugo: [] }   // Google Labs — NEM Gemini-súgós
@@ -84,6 +94,10 @@ const eszkozNorm = s => String(s ?? '').toLowerCase().replace(/\s+/g, ' ').trim(
 // Cégnév: ugyanez, és a végi „.ai” / „ ai” levágva (Perplexity AI, Moonshot AI, Suno.ai, Z.ai).
 const cegNorm = s => eszkozNorm(s).replace(/(\.ai| ai)$/, '').trim();
 const ures = s => s === '' || s === '-';
+
+// 11-30: ÉRTELMEZÉS CÉG SZERINT — ugyanaz a rövid eszköznév két cégnél két különböző termék (Picsart Flow ≠ Google Flow).
+// A puszta „flow” tehát SEMMILYEN sor aliasa; a kanonikus nevet a cég adja: Picsart → Picsart, Google → Google Flow, más/üres cég → nincs.
+const CEG_SZERINTI = { flow: { picsart: 'Picsart', google: 'Google Flow' } };
 
 /**
  * Egy útmutató `tool`/`company` párjára: milyen forrásszintje van.
@@ -104,6 +118,8 @@ export function forrasSzint(tool, company) {
   };
 
   if (tVan) {
+    // többértelmű rövid név: a cég dönt (a cég nélküli vagy más cégű eset „nincs”, mint a táblán kívüli név)
+    if (CEG_SZERINTI[t]) { const k = CEG_SZERINTI[t][c]; return k ? talalat(k) : { szint: SZINT.NINCS, eszkoz: null, ok: NINCS_OK }; }
     // az eszköz-egyezés erősebb a cégnél: ismeretlen eszköz ismert cégnél is „nincs”
     const nev = Object.keys(ESZKOZ_SZINT).find(n => ESZKOZ_SZINT[n].aliasok.includes(t));
     return nev ? talalat(nev) : { szint: SZINT.NINCS, eszkoz: null, ok: NINCS_OK };

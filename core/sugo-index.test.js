@@ -231,4 +231,52 @@ for (const u of ['https://support.google.com/gemini/../accounts/x', 'https://sup
   assert.ok(!engedelyezett(FORRASOK.lumo[0].sitemap));
 }
 
+// 11-30 (user-jóváhagyás: „Mind a 8”): Word, Google Docs/Meet/Flow, Midjourney, Picsart, Zapier, Together AI
+{
+  for (const u of ['https://support.microsoft.com/en-us/word/x', 'https://support.google.com/docs/answer/1', 'https://support.google.com/meet/answer/2',
+    'https://support.google.com/flow/answer/3', 'https://docs.midjourney.com/hc/en-us/articles/4-x', 'https://support.picsart.com/hc/en-us/articles/5-x',
+    'https://help.zapier.com/hc/en-us/articles/6-x', 'https://docs.together.ai/docs/quickstart'])
+    assert.ok(engedelyezett(u), '11-30 jóváhagyott: ' + u);
+  for (const u of ['https://support.picsart.com/hc/es/articles/1', 'https://support.picsart.com/hc/en-us/community/x', 'https://help.zapier.com/hc/en-us/community/x',
+    'https://help.zapier.com/hc/de/articles/1', 'https://docs.midjourney.com/hc/fr/articles/1', 'https://docs.midjourney.com/hc/en-us/community/x',
+    'https://support.google.com/youtube/answer/1', 'https://support.google.com/docsx/answer/1', 'https://support.google.com/flowx/answer/1',
+    'https://docs.together.ai/reference/x', 'https://docs.together.ai/changelog/x', 'https://docs.together.ai.evil.example/docs/x'])
+    assert.ok(!engedelyezett(u), '11-30: jóváhagyáson kívül: ' + u);
+  assert.ok(ENGEDELY.every(p => p.startsWith('https://') && p.endsWith('/')));
+
+  for (const k of ['word', 'googledocs', 'googlemeet', 'googleflow', 'midjourney', 'picsart', 'zapier', 'together'])
+    assert.ok(Array.isArray(FORRASOK[k]) && FORRASOK[k].length === 1, 'hiányzó 11-30 forrás: ' + k);
+
+  // Word: sitemap, csak az angol Word-cikkek
+  const w = FORRASOK.word[0];
+  assert.equal(w.sitemap, 'https://support.microsoft.com/_sitemaps/word_en-us_1.xml');
+  assert.deepEqual(sitemapCikkek('<loc>https://support.microsoft.com/en-us/word/insert-a-table-1</loc><loc>https://support.microsoft.com/de-de/word/tabelle-2</loc>' +
+    '<loc>https://support.microsoft.com/en-us/excel/sum-3</loc>', w.minta, w.kizar).map(c => c.url), ['https://support.microsoft.com/en-us/word/insert-a-table-1']);
+
+  // Google-súgók: lap-forrás, csak a saját termék /answer/<szám> linkjei
+  for (const [k, t, masT] of [['googledocs', 'docs', 'meet'], ['googlemeet', 'meet', 'docs'], ['googleflow', 'flow', 'meet']]) {
+    const f = FORRASOK[k][0];
+    assert.equal(f.lap, `https://support.google.com/${t}/?hl=en`);
+    assert.deepEqual(linkCikkek(`<a href="/${t}/answer/111?hl=en">Create a thing in ${t}</a> <a href="/${masT}/answer/222">Másik termék</a>` +
+      `<a href="/${t}/topic/333">Témakör</a> <a href="/${t}/answer/abc">Nem szám</a>`, f.alap, f.minta, f.kizar),
+    [{ url: `https://support.google.com/${t}/answer/111`, cim: `Create a thing in ${t}` }], k);
+  }
+
+  // help-center (Zendesk) sitemapok: csak a /hc/en-us/articles/ cikkek
+  for (const [k, host] of [['midjourney', 'docs.midjourney.com'], ['picsart', 'support.picsart.com'], ['zapier', 'help.zapier.com']]) {
+    const f = FORRASOK[k][0];
+    assert.equal(f.sitemap, `https://${host}/hc/sitemap.xml`);
+    assert.deepEqual(sitemapCikkek(`<loc>https://${host}/hc/en-us/articles/100-how-to-x</loc><loc>https://${host}/hc/es/articles/101-como</loc>` +
+      `<loc>https://${host}/hc/en-us/sections/102-s</loc><loc>https://${host}/hc/en-us/articles/100-how-to-x</loc>`, f.minta, f.kizar).map(c => c.url),
+    [`https://${host}/hc/en-us/articles/100-how-to-x`], k);
+  }
+
+  // Together AI: csak /docs/, a reference / api-reference kizárva
+  const tg = FORRASOK.together[0];
+  assert.equal(tg.sitemap, 'https://docs.together.ai/sitemap.xml');
+  assert.deepEqual(sitemapCikkek('<loc>https://docs.together.ai/docs/quickstart</loc><loc>https://docs.together.ai/reference/chat</loc>' +
+    '<loc>https://docs.together.ai/docs/api-reference/x</loc><loc>https://docs.together.ai/api-reference/y</loc><loc>https://docs.together.ai/changelog/z</loc>', tg.minta, tg.kizar).map(c => c.url),
+  ['https://docs.together.ai/docs/quickstart']);
+}
+
 console.log('✅ sugo-index: rendben');
