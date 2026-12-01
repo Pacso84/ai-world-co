@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-write-a-simple-faq-for-a-small-shop-with-an-ai-assist",
+    "company": "",
+    "tool": "",
+    "icon": "🏪",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-01T12:58:34.723Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0048137,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-01T12:58:39.760Z",
+    "slug": "how-to-write-a-simple-faq-for-a-small-shop-with-an-ai-assistant",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1320
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [
+        "Step 6 mentions a generic text block label without naming a specific builder; beginner on unfamiliar platform may need more guidance",
+        "Step 1 asks beginners to check multiple channels without listing what to look for or how long this realistically takes"
+      ],
+      "verdict": "Clear, friendly beginner guide with strong structure, plain language, and a useful wrap-up. Minor vagueness in a couple of steps keeps clarity just under top marks but does not warrant rejection.",
+      "_aiCost": 0.00083609,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-01T12:59:00.456Z",
+    "seo": {
+      "keywords": [
+        "shop FAQ page",
+        "small shop FAQ",
+        "FAQ with AI assistant",
+        "write FAQ for small business",
+        "AI chatbot FAQ answers",
+        "customer questions FAQ template",
+        "FAQ page for online shop"
+      ],
+      "seo_title": "How to Write a Small Shop FAQ With an AI Assistant",
+      "meta_description": "Collect the questions customers really ask, let an AI assistant draft short answers, then add your own policies and check every fact before you publish.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-01T12:59:05.395Z"
+    },
+    "fact_verified_at": "2026-12-01T13:05:53.796Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Write a Simple FAQ for a Small Shop With an AI Assistant\"\nsubtitle: \"Gather the questions customers really ask, let an AI assistant draft short answers, then add your own policies so every answer fits your shop.\"\ncategory: \"guide\"\naudience: \"business\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"faq\", \"small-business\", \"getting-started\"]\n---\n\n# How to Write a Simple FAQ for a Small Shop With an AI Assistant\n\n> **In short:** Learn to turn real customer questions into a short FAQ page. Collect the questions, let an AI assistant draft plain answers, then add and check your own policies. The key rule: the AI does not know your shop, so you supply every fact.\n\nIf you run a small shop, you probably answer the same five questions every week: What time do you close? Can I return this? Do you ship? By the end of this guide, you will have a short, friendly FAQ page that answers those questions, written with an AI assistant's help. It is for shop owners and staff who want fewer repeated questions and clearer answers for customers.\n\n## Before you start\n- **An AI assistant account.** Free versions of tools such as ChatGPT, Gemini, Claude, or Copilot all work for this job. Paid plans are optional. Check each tool's help center for current details.\n- **Your real policies and details.** Have your opening hours, return rules, and shipping details written down, even on paper.\n- **A blank document.** Any notes app or word processor works.\n- **About 60 minutes**, including a short break.\n\n## Step 1 — Collect the questions customers actually ask\nOpen your blank document and write down every question you were asked in the last month. Check the places questions come in: in-person conversations, phone calls, emails, direct messages, and comments on reviews. Write each one exactly the way the customer phrased it, even if it sounds informal. You will see a plain page, and that is fine. Aim for at least 15 questions. If you have no records, ask a friend to pretend to be a customer, or jot down each question for one week. You'll know it worked when your document holds a real list of questions, not guesses about what people might ask.\n\n## Step 2 — Group the questions by topic\nRead your list and sort similar questions together. Give each group a simple heading, such as \"Orders and shipping,\" \"Returns and exchanges,\" \"Hours and location,\" or \"Products.\" Some questions will fit several groups; put them where a customer would look first. This step is for you, not the AI, but it makes the final page much easier to scan. If a group has only one question, merge it with a related group. Don't worry about perfect labels. The goal is a rough outline that makes sense when you read it back. You'll know it worked when you have four to six headings, each with two or more questions under it.\n\n## Step 3 — Ask the AI to draft short answers\nOpen your AI assistant and start a new chat. You'll see an empty chat with a message box at the bottom. Paste your grouped questions into the box, then add an instruction. Copy the example below, filling in your details. The AI's reply appears below your message, usually as a list of answers. If it writes long essays, reply with \"Shorter, please, two sentences each.\" If it asks you questions back, answer them briefly. Remember that the AI is only drafting. It does not know your prices, hours, or rules unless you tell it.\n\n💬 Example: \"Here are my customer questions for a [type of shop] called [shop name]. Write a short, friendly answer to each one in two or three plain sentences. If an answer depends on my policy, write the answer, then add the words CHECK ME after it.\"\n\nYou'll know it worked when each question has a short, readable answer and the policy-based ones are marked CHECK ME.\n\n## Step 4 — Add your own policies and facts\nNow replace the guesses with your real details. Go through every answer marked CHECK ME and write down the facts from your own notes. Then ask the AI to rewrite only those answers using your information. Keep the instruction tight so it doesn't invent new rules. If a reply adds a detail you never gave it, such as a free-shipping threshold you don't offer, delete that sentence. Don't rely on the AI to remember your policies from earlier in the chat; paste the facts again each time you ask.\n\n💬 Example: \"My return policy is [return policy summary]. Rewrite only the returns answer using this information, and do not add any other details.\"\n\nYou'll know it worked when every answer that mentions a rule matches what you actually do in your shop.\n\n## Step 5 — Check every answer against reality\nRead each answer out loud, as if you were a customer. Check it against your own records: hours, locations, delivery times, and any product details. Look for phrases like \"always,\" \"never,\" or \"free,\" because these are easy to get wrong. Also check that nothing sounds like legal, medical, or financial advice. If a question touches on those areas, point customers to the right professional instead. The AI cannot see your inventory, your current policies, or whether something changed last week. It can polish wording, but only you can confirm the facts. You'll know it worked when you can read every answer and say \"yes, that's true for my shop\" for each one.\n\n## Step 6 — Publish the page and keep it current\nCopy your finished answers into a simple page on your website, a shared document, or a printed sheet by the register. Use your question headings as page sections so customers can scan quickly. If you use a website builder, look for a text or page block like \"Text\" or \"Add section,\" since menus vary by platform. Put a date at the bottom, such as \"Last updated: [month and year],\" so you remember to review it. Each month, add any new questions you hear and remove any that no longer apply. You'll know it worked when a customer can find the answer to a common question on the page without asking you.\n\n## Common mistakes\n- **Trusting the AI's facts without checking.** The AI doesn't know your shop. Fix it by reviewing every answer against your own notes before publishing.\n- **Making answers too long.** Long replies get skipped. Fix it by asking for two or three sentences per answer and cutting anything that doesn't help the customer act.\n- **Forgetting to update the page.** Hours and policies change. Fix it by setting a monthly reminder to review the page and write the \"last updated\" date.\n\n## What this means for you\n- **In everyday life:** A short FAQ can help friends or family who run a neighborhood stall, a bake sale, or a craft table answer the same questions without typing them again.\n- **For your business or work:** A clear FAQ page cuts down repeated emails and phone calls, and staff can point customers to one trusted place for answers.\n- **If you're just getting started:** Begin with five questions you heard this week. Write those answers yourself first, then use the AI only to tighten the wording.\n\nAI assistants can draft clean, friendly answers quickly, but they cannot know your shop, your prices, or your current rules. That part is always your job.\n\n## Try it now\nTake the last three questions a customer asked you, write them in a blank document, and paste them into your AI assistant with this prompt: \"Here are three customer questions for a [type of shop] called [shop name]. Write a short, friendly answer to each in two sentences.\" Then check each answer against what you actually do.",
+  "original_title": "How to Write a Simple FAQ for a Small Shop With an AI Assistant"
+}

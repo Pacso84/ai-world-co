@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-01T12:57:34.694Z",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00091311,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "rejected": "REJECTED_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "decision": "FAIL",
+      "score": 4,
+      "cost_usd": 0.00091311
+    }
+  ],
+  "finished_at": "2026-12-01T12:57:38.552Z",
+  "duration_seconds": 3.858
+}

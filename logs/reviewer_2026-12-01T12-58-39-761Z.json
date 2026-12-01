@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-01T12:58:34.861Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.0014616400000000002,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-write-a-simple-faq-for-a-small-shop-with-an-ai-assist.json",
+      "article": "ARTICLE_GUIDE_how-to-write-a-simple-faq-for-a-small-shop-with-an-ai-assist.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.00083609
+    }
+  ],
+  "finished_at": "2026-12-01T12:58:39.761Z",
+  "duration_seconds": 4.9
+}

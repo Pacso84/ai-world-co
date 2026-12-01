@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-01T11:26:06.923Z"
+    "updated": "2026-12-01T12:59:05.543Z"
   },
   "items": [
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-01T11:16:26.087Z",
-      "accessCount": 360,
-      "salience": 0.9997310949074074,
+      "lastAccessed": "2026-12-01T12:59:05.543Z",
+      "accessCount": 361,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-01T11:16:26.087Z",
-      "accessCount": 357,
-      "salience": 0.9997310949074074,
+      "lastAccessed": "2026-12-01T12:59:05.543Z",
+      "accessCount": 358,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-01T11:16:26.087Z",
-      "accessCount": 350,
-      "salience": 0.9997310949074074,
+      "lastAccessed": "2026-12-01T12:59:05.543Z",
+      "accessCount": 351,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -705,12 +705,12 @@
         "guide"
       ],
       "created": "2026-07-07T02:09:38.543Z",
-      "lastAccessed": "2026-07-25T02:01:46.154Z",
-      "accessCount": 231,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-01T12:58:00.806Z",
+      "accessCount": 232,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 1,
-      "lastRepeat": "2026-07-23T10:22:15.466Z"
+      "repeats": 2,
+      "lastRepeat": "2026-12-01T12:58:00.806Z"
     },
     {
       "id": "m178339651985681",
@@ -827,10 +827,12 @@
         "guide"
       ],
       "created": "2026-07-13T10:51:38.280Z",
-      "lastAccessed": "2026-07-21T10:17:39.083Z",
-      "accessCount": 101,
-      "salience": 0.05,
-      "tier": "cold"
+      "lastAccessed": "2026-12-01T12:57:38.546Z",
+      "accessCount": 102,
+      "salience": 0.2,
+      "tier": "cold",
+      "repeats": 1,
+      "lastRepeat": "2026-12-01T12:57:38.546Z"
     },
     {
       "id": "m1783964912332916",
@@ -1273,12 +1275,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T01:52:26.985Z",
-      "lastAccessed": "2026-11-29T16:40:18.757Z",
-      "accessCount": 39,
-      "salience": 0.10776779490740741,
+      "lastAccessed": "2026-12-01T12:56:52.948Z",
+      "accessCount": 40,
+      "salience": 0.2577677949074074,
       "tier": "cold",
-      "repeats": 37,
-      "lastRepeat": "2026-11-29T16:40:18.757Z"
+      "repeats": 38,
+      "lastRepeat": "2026-12-01T12:56:52.948Z"
     },
     {
       "id": "m1784253930864616",
@@ -2057,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 295,
-      "salience": 0.9996590111111111,
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 300,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3501,9 +3503,9 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 301,
-      "salience": 0.9996590111111111,
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 306,
+      "salience": 1,
       "tier": "hot",
       "repeats": 17,
       "lastRepeat": "2026-11-17T05:46:43.303Z"
@@ -6319,12 +6321,12 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 310,
-      "salience": 0.9996590111111111,
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 316,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 40,
-      "lastRepeat": "2026-11-29T16:40:18.739Z"
+      "repeats": 41,
+      "lastRepeat": "2026-12-01T12:56:52.936Z"
     },
     {
       "id": "m1787014595442513",
@@ -6715,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 301,
-      "salience": 0.9996590111111111,
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 306,
+      "salience": 1,
       "tier": "hot",
       "repeats": 24,
       "lastRepeat": "2026-11-28T05:30:18.690Z"
@@ -8629,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: \"Nano Banana 2\" and \"Nano Banana Pro\" are stated as the actual names of Google's image models and attributed specific capabilities (reliable text rend — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: The article claims Together AI's Organization Settings contains a 'Privacy' section with a 'Prompt storage' toggle that controls zero data retention — — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-11-29T16:40:18.753Z",
-      "accessCount": 53,
-      "salience": 0.25776779120370363,
-      "tier": "cold",
-      "repeats": 53,
-      "lastRepeat": "2026-11-29T16:40:18.753Z"
+      "lastAccessed": "2026-12-01T12:56:52.945Z",
+      "accessCount": 54,
+      "salience": 0.40776779120370366,
+      "tier": "warm",
+      "repeats": 54,
+      "lastRepeat": "2026-12-01T12:56:52.945Z"
     },
     {
       "id": "m1788833241347628",
@@ -8846,12 +8848,12 @@
         "guide"
       ],
       "created": "2026-09-09T02:09:22.187Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 205,
-      "salience": 0.9996590111111111,
+      "lastAccessed": "2026-12-01T12:57:39.498Z",
+      "accessCount": 210,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 3,
-      "lastRepeat": "2026-11-12T04:56:44.286Z"
+      "repeats": 4,
+      "lastRepeat": "2026-12-01T12:57:38.541Z"
     },
     {
       "id": "m1788957451863684",
@@ -8938,9 +8940,9 @@
         "guide"
       ],
       "created": "2026-09-11T02:06:30.057Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 198,
-      "salience": 0.9996590111111111,
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 203,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12132,9 +12134,9 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 24,
-      "salience": 0.9996590111111111,
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 29,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12312,9 +12314,114 @@
         "guide"
       ],
       "created": "2026-12-01T11:14:19.847Z",
-      "lastAccessed": "2026-12-01T11:14:19.847Z",
+      "lastAccessed": "2026-12-01T12:57:39.498Z",
+      "accessCount": 4,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796129837369603",
+      "scope": "guide",
+      "text": "Privacy section with Prompt storage toggle description cannot be independently verified against Together AI's actual interface",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-01T12:57:17.369Z",
+      "lastAccessed": "2026-12-01T12:57:17.369Z",
       "accessCount": 0,
-      "salience": 0.99967265,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796129837373824",
+      "scope": "guide",
+      "text": "risk of reader frustration if UI differs from described layout",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-01T12:57:17.373Z",
+      "lastAccessed": "2026-12-01T12:57:17.373Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796129837375374",
+      "scope": "guide",
+      "text": "contact email privacy@together.ai stated as fact without verification",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-01T12:57:17.375Z",
+      "lastAccessed": "2026-12-01T12:57:17.375Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m179612988081034",
+      "scope": "guide",
+      "text": "Specific UI details (Privacy section, Prompt storage toggle, passthrough models) are stated as facts but are not verified — risk of fabricated interface",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-01T12:58:00.810Z",
+      "lastAccessed": "2026-12-01T12:58:00.810Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796129880813761",
+      "scope": "guide",
+      "text": "Lesson directly applies: do not invent Together AI interface elements, sections, or settings as facts",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-01T12:58:00.813Z",
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 1,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796129882999663",
+      "scope": "guide",
+      "text": "Never describe a product's UI sections, toggles, or screen elements as facts unless they are explicitly stated by the company's official source.",
+      "tags": [
+        "ceo",
+        "escalation",
+        "hold"
+      ],
+      "created": "2026-12-01T12:58:02.999Z",
+      "lastAccessed": "2026-12-01T12:58:02.999Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796129883002844",
+      "scope": "guide",
+      "text": "Avoid (CEO hold): Guide presents Together AI's 'Privacy' section and 'Prompt storage' toggle as facts without verified sourcing, directly echoing a past lesson about inventing UI",
+      "tags": [
+        "ceo",
+        "escalation",
+        "hold"
+      ],
+      "created": "2026-12-01T12:58:03.002Z",
+      "lastAccessed": "2026-12-01T12:58:12.259Z",
+      "accessCount": 1,
+      "salience": 1,
       "tier": "hot"
     }
   ],

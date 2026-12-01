@@ -1,190 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179597043597870",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-29T16:40:35.978Z",
-      "updated": "2026-11-29T16:40:41.546Z"
-    },
-    {
-      "id": "t179597044154716",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-11-29T16:40:41.547Z",
-      "updated": "2026-11-29T16:40:49.147Z"
-    },
-    {
-      "id": "t17959704492255",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-29T16:40:49.225Z",
-      "updated": "2026-11-29T16:40:49.403Z"
-    },
-    {
-      "id": "t179597044940592",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-29T16:40:49.405Z",
-      "updated": "2026-11-29T16:40:49.598Z"
-    },
-    {
-      "id": "t179597044963611",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-29T16:40:49.636Z",
-      "updated": "2026-11-29T16:41:37.938Z"
-    },
-    {
-      "id": "t179597049793956",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-11-29T16:41:37.939Z",
-      "updated": "2026-11-29T16:41:49.074Z"
-    },
-    {
-      "id": "t179597050907683",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-29T16:41:49.076Z",
-      "updated": "2026-11-29T16:41:58.939Z"
-    },
-    {
-      "id": "t179597051894118",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-11-29T16:41:58.941Z",
-      "updated": "2026-11-29T16:42:23.520Z"
-    },
-    {
-      "id": "t179601484922494",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-11-30T05:00:49.224Z",
-      "updated": "2026-11-30T05:00:49.398Z"
-    },
-    {
-      "id": "t17960148494004",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-11-30T05:00:49.400Z",
-      "updated": "2026-11-30T05:01:33.199Z"
-    },
-    {
-      "id": "t179601489320019",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-11-30T05:01:33.200Z",
-      "updated": "2026-11-30T05:01:33.370Z"
-    },
-    {
-      "id": "t179601489341764",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-11-30T05:01:33.417Z",
-      "updated": "2026-11-30T05:01:48.960Z"
-    },
-    {
-      "id": "t17960149089612",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-30T05:01:48.961Z",
-      "updated": "2026-11-30T05:01:54.562Z"
-    },
-    {
-      "id": "t179601491456498",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-11-30T05:01:54.564Z",
-      "updated": "2026-11-30T05:02:06.001Z"
-    },
-    {
-      "id": "t179601492604454",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-30T05:02:06.044Z",
-      "updated": "2026-11-30T05:03:19.394Z"
-    },
-    {
-      "id": "t179601499939547",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-30T05:03:19.395Z",
-      "updated": "2026-11-30T05:03:28.185Z"
-    },
-    {
-      "id": "t179601500822426",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-30T05:03:28.224Z",
-      "updated": "2026-11-30T05:03:28.413Z"
-    },
-    {
-      "id": "t179601500841417",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-30T05:03:28.414Z",
-      "updated": "2026-11-30T05:03:28.604Z"
-    },
-    {
-      "id": "t179601500868156",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-30T05:03:28.681Z",
-      "updated": "2026-11-30T05:04:44.895Z"
-    },
-    {
-      "id": "t179601508489647",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-11-30T05:04:44.896Z",
-      "updated": "2026-11-30T05:05:01.887Z"
-    },
-    {
-      "id": "t179601510188887",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-30T05:05:01.889Z",
-      "updated": "2026-11-30T05:05:20.053Z"
-    },
-    {
-      "id": "t179601512005546",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-11-30T05:05:20.055Z",
-      "updated": "2026-11-30T05:05:50.684Z"
-    },
-    {
-      "id": "t179606578251448",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-11-30T19:09:42.514Z",
-      "updated": "2026-11-30T19:09:42.673Z"
-    },
-    {
       "id": "t179606578267550",
       "title": "Run rss-scraper",
       "status": "done",
@@ -479,89 +295,193 @@
       "agent": "publisher",
       "created": "2026-12-01T11:16:36.419Z",
       "updated": "2026-12-01T11:16:56.283Z"
+    },
+    {
+      "id": "t179612972745759",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-01T12:55:27.457Z",
+      "updated": "2026-12-01T12:55:27.575Z"
+    },
+    {
+      "id": "t179612972757763",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-01T12:55:27.577Z",
+      "updated": "2026-12-01T12:56:12.435Z"
+    },
+    {
+      "id": "t179612977243662",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-01T12:56:12.436Z",
+      "updated": "2026-12-01T12:56:12.557Z"
+    },
+    {
+      "id": "t179612977259190",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-01T12:56:12.591Z",
+      "updated": "2026-12-01T12:56:25.476Z"
+    },
+    {
+      "id": "t179612978548042",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-01T12:56:25.480Z",
+      "updated": "2026-12-01T12:56:25.624Z"
+    },
+    {
+      "id": "t179612978562669",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-01T12:56:25.626Z",
+      "updated": "2026-12-01T12:56:45.017Z"
+    },
+    {
+      "id": "t179612980501893",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-01T12:56:45.018Z",
+      "updated": "2026-12-01T12:56:52.972Z"
+    },
+    {
+      "id": "t17961298129770",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-01T12:56:52.977Z",
+      "updated": "2026-12-01T12:57:10.875Z"
+    },
+    {
+      "id": "t179612983087697",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-01T12:57:10.876Z",
+      "updated": "2026-12-01T12:57:17.403Z"
+    },
+    {
+      "id": "t179612983740538",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-01T12:57:17.405Z",
+      "updated": "2026-12-01T12:57:34.563Z"
+    },
+    {
+      "id": "t17961298545647",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-01T12:57:34.564Z",
+      "updated": "2026-12-01T12:57:38.565Z"
+    },
+    {
+      "id": "t179612985856896",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-01T12:57:38.568Z",
+      "updated": "2026-12-01T12:57:57.622Z"
+    },
+    {
+      "id": "t179612987762315",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-01T12:57:57.623Z",
+      "updated": "2026-12-01T12:58:00.829Z"
+    },
+    {
+      "id": "t179612988083183",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-01T12:58:00.831Z",
+      "updated": "2026-12-01T12:58:03.018Z"
+    },
+    {
+      "id": "t179612988302875",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-01T12:58:03.028Z",
+      "updated": "2026-12-01T12:58:03.207Z"
+    },
+    {
+      "id": "t179612988324095",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-01T12:58:03.240Z",
+      "updated": "2026-12-01T12:58:34.736Z"
+    },
+    {
+      "id": "t179612991473758",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-01T12:58:34.737Z",
+      "updated": "2026-12-01T12:58:39.773Z"
+    },
+    {
+      "id": "t17961299198011",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-01T12:58:39.801Z",
+      "updated": "2026-12-01T12:58:39.944Z"
+    },
+    {
+      "id": "t179612991994521",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-01T12:58:39.945Z",
+      "updated": "2026-12-01T12:58:40.091Z"
+    },
+    {
+      "id": "t179612992012294",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-01T12:58:40.122Z",
+      "updated": "2026-12-01T12:59:00.472Z"
+    },
+    {
+      "id": "t179612994047488",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-01T12:59:00.474Z",
+      "updated": "2026-12-01T12:59:05.410Z"
+    },
+    {
+      "id": "t179612994541146",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-01T12:59:05.411Z",
+      "updated": "2026-12-01T12:59:17.156Z"
+    },
+    {
+      "id": "t179612995715734",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-01T12:59:17.157Z",
+      "updated": "2026-12-01T12:59:38.507Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n17952960216683",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). Publish summary: The lineup is ready and coherent — it leans heavily into practical \"write this in 2 minutes\" how-tos, nicely balanced by the privacy guide and the \"what AI is actually good at (and wh",
-      "agent": "publisher",
-      "at": "2026-11-21T21:20:21.668Z",
-      "loud": false
-    },
-    {
-      "id": "n179529603509030",
-      "level": "info",
-      "text": "Pipeline lefutott — ma nem volt publikálható új tartalom.",
-      "agent": "ceo",
-      "at": "2026-11-21T21:20:35.090Z",
-      "loud": false
-    },
-    {
-      "id": "n179529605996660",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The most promising ",
-      "agent": "fact-check",
-      "at": "2026-11-21T21:20:59.966Z",
-      "loud": false
-    },
-    {
-      "id": "n179529606964849",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to turn a selfie into a polaroid-style portrai\" — A képgenerálás",
-      "agent": "fact-check",
-      "at": "2026-11-21T21:21:09.648Z",
-      "loud": false
-    },
-    {
-      "id": "n179529609043231",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Turn Voice Memos Into Clean, Searchable Not\" — Az audiófájlok",
-      "agent": "fact-check",
-      "at": "2026-11-21T21:21:30.432Z",
-      "loud": false
-    },
-    {
-      "id": "n179529613346266",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „Every major AI serv",
-      "agent": "fact-check",
-      "at": "2026-11-21T21:22:13.462Z",
-      "loud": false
-    },
-    {
-      "id": "n179532006426049",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to enable zero data retention in Together AI to protect your prompts\"",
-      "agent": "pairing",
-      "at": "2026-11-22T04:01:04.260Z",
-      "loud": false
-    },
-    {
-      "id": "n179532043429469",
-      "level": "info",
-      "text": "SEO: 6 cikk optimalizálva (átlag 8.0/10).",
-      "agent": "seo",
-      "at": "2026-11-22T04:07:14.294Z",
-      "loud": false
-    },
-    {
-      "id": "n179532046902758",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). Line-up is solid and on-brand overall — Article 2 is a perfect welcoming anchor, Article 3 covers important privacy ground, and Article 1 builds AI literacy, giving non-writing readers something to ch",
-      "agent": "publisher",
-      "at": "2026-11-22T04:07:49.027Z",
-      "loud": false
-    },
-    {
-      "id": "n179532048212662",
-      "level": "success",
-      "text": "4 hír + 2 útmutató publikálva (költség: $0.0547).",
-      "agent": "ceo",
-      "at": "2026-11-22T04:08:02.126Z",
-      "loud": false
-    },
     {
       "id": "n179536262760180",
       "level": "info",
@@ -1281,149 +1201,89 @@
       "agent": "seo",
       "at": "2026-12-01T11:23:02.455Z",
       "loud": false
+    },
+    {
+      "id": "n17961298308645",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást k",
+      "agent": "guide",
+      "at": "2026-12-01T12:57:10.864Z",
+      "loud": false
+    },
+    {
+      "id": "n179612985455242",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást k",
+      "agent": "guide",
+      "at": "2026-12-01T12:57:34.552Z",
+      "loud": false
+    },
+    {
+      "id": "n179612987761111",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást k",
+      "agent": "guide",
+      "at": "2026-12-01T12:57:57.611Z",
+      "loud": false
+    },
+    {
+      "id": "n179612988300581",
+      "level": "info",
+      "text": "📨 ceo → team: Visszatartottam emberi döntésre: \"How to enable zero data retention in Together AI to protect your prompts\" — Guide pres",
+      "agent": "ceo",
+      "at": "2026-12-01T12:58:03.005Z",
+      "loud": false
+    },
+    {
+      "id": "n179612988300628",
+      "level": "warn",
+      "text": "📨 ceo → human: Emberi döntés kell: \"How to enable zero data retention in Together AI to protect your prompts\" — Guide presents Together",
+      "agent": "ceo",
+      "at": "2026-12-01T12:58:03.006Z",
+      "loud": false
+    },
+    {
+      "id": "n179612994539624",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-01T12:59:05.396Z",
+      "loud": false
+    },
+    {
+      "id": "n179612996678121",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up is solid and ready — practical, varied, and covers real everyday needs. One note: since it touches 6 different AI tools, consider a quick \"New Here?\" intro page so first-time visitors feel",
+      "agent": "publisher",
+      "at": "2026-12-01T12:59:26.781Z",
+      "loud": false
+    },
+    {
+      "id": "n179612997854036",
+      "level": "success",
+      "text": "0 hír + 1 útmutató publikálva (költség: $0.0202).",
+      "agent": "ceo",
+      "at": "2026-12-01T12:59:38.540Z",
+      "loud": false
+    },
+    {
+      "id": "n179613034586890",
+      "level": "info",
+      "text": "SEO: 43 cikk új keresőcímet kapott, 2 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-01T13:05:45.868Z",
+      "loud": false
+    },
+    {
+      "id": "n17961303685420",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Ellenőrizendő állítás: \"Agentic Resource Discovery (ARD): An open specific\" — A cikk a Google A2A és az Anthropic MCP pr",
+      "agent": "fact-check",
+      "at": "2026-12-01T13:06:08.542Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179485765258087",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"Regional voices are rolling out in the Gemini app.\" (?/10)",
-      "ref": "2026-11-16T19-32-39-717Z_google-gemini_Regional_voices_are_rolling_out_in_the_Gemini_app_.json",
-      "at": "2026-11-16T19:34:12.580Z"
-    },
-    {
-      "id": "m179485766051381",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to preview and choose a regional voice in Gemini\"",
-      "ref": "how-to-preview-and-choose-a-regional-voice-in-gemini",
-      "open": true,
-      "at": "2026-11-16T19:34:20.513Z"
-    },
-    {
-      "id": "m17948577013828",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-16T19:35:01.382Z"
-    },
-    {
-      "id": "m179485778630139",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „Pick a photo, brush over something simple like a lamp in the background, type \"empty wall,”): \"How to replace objects with inpainting in Picsart \" — A cikk a fő Picsart alkalmazás AI eszközei között említi a funkciót, de a forrás kizárólag a Picsart Flow sablonfunkciójaként, csomópont-alapú munkafo",
-      "ref": "ARTICLE_2026-09-15T12-59-05-469Z_picsart_How_to_replace_objects_with_inpainting_in_Picsart_.json",
-      "open": true,
-      "at": "2026-11-16T19:36:26.301Z"
-    },
-    {
-      "id": "m179485779781476",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to summarize a long YouTube video in 60 second\" — A legtöbb AI asszisztens nem tud külső URL-ekből (például YouTube linkekből) tartalmat lekérni specifikus bővítmények vagy fizetős funkciók nélkül — az útmutató túl általánosnak ábrázolja ezt a funkciót. (állítás: Any modern AI assistant can read the page a YouTube link points to and pull out ",
-      "ref": "ARTICLE_GUIDE_how-to-summarize-a-long-youtube-video-in-60-seconds-with-any.json",
-      "open": true,
-      "at": "2026-11-16T19:36:37.814Z"
-    },
-    {
-      "id": "m179485830690732",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-16T19:45:06.907Z"
-    },
-    {
-      "id": "m179489417218986",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"This Week in AI: The 5 Stories That Matter (November 16, 2026)\" — mi a baj: NO_LEDE: Hiányzik a RÖVIDEN-doboz (> **In short:** …) közvetlenül a főcím után — az AI-keresők és a Google kivonat-doboza ezt olvassák (style-guide 2a).; The article describes a Google Labs tool called \"Tabletop\" for group planning via a shared link. This is an invented product/feature not supported ",
-      "ref": "2026-11-16T19-35-36-903Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-17T05:42:52.189Z"
-    },
-    {
-      "id": "m179489425436053",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"This Week in AI: The 5 Stories That Matter (November 16, 2026)\" — javítva: NO_LEDE: Hiányzik a RÖVIDEN-doboz (> **In short:** …) közvetlenül a főcím után — az AI-keresők és a Google kivonat-doboza ezt olvassák (style-guide 2a).; The article describes a Google Labs tool called \"Tabletop\" for group planning via a shared link. This is an invented product/feature not supported by the sou",
-      "ref": "2026-11-16T19-35-36-903Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-17T05:44:14.360Z"
-    },
-    {
-      "id": "m179489427330240",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"This Week in AI: The 5 Stories That Matter (November 16, 2026)\" (?/10)",
-      "ref": "2026-11-16T19-35-36-903Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-17T05:44:33.302Z"
-    },
-    {
-      "id": "m179489431617426",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "info",
-      "text": "A \"Share skills and add files from Google Drive, Gemini No\" hír a meglévő útmutatóra mutat: use-gemini-on-your-phone-to-pull-editable-text-from-any-phot",
-      "ref": "use-gemini-on-your-phone-to-pull-editable-text-from-any-phot",
-      "at": "2026-11-17T05:45:16.174Z"
-    },
-    {
-      "id": "m179489440331720",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to Run Your First Viral ChatGPT Trend Prompt From Start to Finish\" — mi a baj: Beginner clarity too low (7/10): steps are vague or could mislead a first-time user; Step 1 is vague about WHERE to find trend prompts beyond 'a post, article or caption' - a beginner may not know where to look; Step 3 references bracketed placeholders but Step 1 never explicitly says 'look fo",
-      "ref": "GUIDE_how-to-run-your-first-viral-chatgpt-trend-prompt-from-start-.json",
-      "at": "2026-11-17T05:46:43.317Z"
-    },
-    {
-      "id": "m179489468147863",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-17T05:51:21.478Z"
-    },
-    {
-      "id": "m179489534845457",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "6 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-17T06:02:28.454Z"
-    },
-    {
-      "id": "m179493573180414",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to Run Your First Viral ChatGPT Trend Prompt From Start to Finish\" — javítva: Beginner clarity too low (7/10): steps are vague or could mislead a first-time user; Step 1 is vague about WHERE to find trend prompts beyond 'a post, article or caption' - a beginner may not know where to look; újraküldöm.",
-      "ref": "GUIDE_how-to-run-your-first-viral-chatgpt-trend-prompt-from-start-.json",
-      "at": "2026-11-17T17:15:31.804Z"
-    },
-    {
-      "id": "m179493573180531",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to Run Your First Viral ChatGPT Trend Prompt From Start to Finish\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: Step 3 references bracketed placeholders but Step 1 never explicitly says 'look for text in square brackets like [this]'",
-      "ref": "GUIDE_how-to-run-your-first-viral-chatgpt-trend-prompt-from-start-.json",
-      "open": false,
-      "at": "2026-11-17T17:15:31.805Z",
-      "resolved_at": "2026-11-17T17:15:50.132Z"
-    },
     {
       "id": "m179493575013148",
       "from": "ellenorzo",
@@ -2684,6 +2544,146 @@
       "text": "5 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-01T11:34:46.267Z"
+    },
+    {
+      "id": "m17961298050066",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to enable zero data retention in Together AI to protect your prompts\" — javítva: Beginner clarity too low (6/10): steps are vague or could mislead a first-time user; Step 1 says 'Look for it in your account menu or settings area, usually in a corner of the screen. Some layouts use a gear icon' — vague location, no specific menu path; újraküldöm.",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:56:45.006Z"
+    },
+    {
+      "id": "m179612981294295",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to enable zero data retention in Together AI to protect your prompts\" — mi a baj: UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"organization settings\", \"privacy\", \"zdr\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article claims Together AI's Organization Settings contains a 'Privacy' section with",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:56:52.942Z"
+    },
+    {
+      "id": "m179612983086331",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to enable zero data retention in Together AI to protect your prompts\" — javítva: UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"organization settings\", \"privacy\", \"zdr\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article claims Together AI's Organization Settings contains a 'Privacy' section with a 'Prompt",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:57:10.863Z"
+    },
+    {
+      "id": "m179612983086490",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"organization settings\", \"privacy\", \"zdr\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "open": true,
+      "at": "2026-12-01T12:57:10.864Z"
+    },
+    {
+      "id": "m179612983737859",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to enable zero data retention in Together AI to protect your prompts\" — mi a baj: Privacy section with Prompt storage toggle description cannot be independently verified against Together AI's actual interface; risk of reader frustration if UI differs from described layout; contact email privacy@together.ai stated as fact without verification",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:57:17.378Z"
+    },
+    {
+      "id": "m179612985455177",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to enable zero data retention in Together AI to protect your prompts\" — javítva: Privacy section with Prompt storage toggle description cannot be independently verified against Together AI's actual interface; risk of reader frustration if UI differs from described layout; újraküldöm.",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:57:34.551Z"
+    },
+    {
+      "id": "m179612985455218",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: contact email privacy@together.ai stated as fact without verification",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "open": true,
+      "at": "2026-12-01T12:57:34.552Z"
+    },
+    {
+      "id": "m179612985855129",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to enable zero data retention in Together AI to protect your prompts\" — mi a baj: ACCESS_NOT_SELF_SERVE: 2 jel arra, hogy az olvasónak céges/IT-hozzáférés kell (\"your organization's account\", \"ask your administrator\") — a hétköznapi olvasónk el sem tud indulni.; Beginner clarity too low (3/10): steps are vague or could mislead a first-time user; Past mistake explicitly w",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:57:38.551Z"
+    },
+    {
+      "id": "m17961298776100",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to enable zero data retention in Together AI to protect your prompts\" — javítva: ACCESS_NOT_SELF_SERVE: 2 jel arra, hogy az olvasónak céges/IT-hozzáférés kell (\"your organization's account\", \"ask your administrator\") — a hétköznapi olvasónk el sem tud indulni.; Beginner clarity too low (3/10): steps are vague or could mislead a first-time user; újraküldöm.",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:57:57.610Z"
+    },
+    {
+      "id": "m179612987761196",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: Step 5 invents a 'delete option' and a privacy email channel without verified sources",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "open": true,
+      "at": "2026-12-01T12:57:57.611Z"
+    },
+    {
+      "id": "m179612988081518",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to enable zero data retention in Together AI to protect your prompts\" — mi a baj: Beginner clarity too low (4/10): steps are vague or could mislead a first-time user; Specific UI details (Privacy section, Prompt storage toggle, passthrough models) are stated as facts but are not verified — risk of fabricated interface; Lesson directly applies: do not invent Together AI i",
+      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:58:00.815Z"
+    },
+    {
+      "id": "m179612988300554",
+      "from": "ceo",
+      "to": "team",
+      "kind": "decision",
+      "text": "Visszatartottam emberi döntésre: \"How to enable zero data retention in Together AI to protect your prompts\" — Guide presents Together AI's 'Privacy' section and 'Prompt storage' toggle as facts without verified sourcing, directly echoing a past lesson about inventing UI details — must not publish.",
+      "ref": "REJECTED_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "at": "2026-12-01T12:58:03.005Z"
+    },
+    {
+      "id": "m179612988300688",
+      "from": "ceo",
+      "to": "human",
+      "kind": "need",
+      "text": "Emberi döntés kell: \"How to enable zero data retention in Together AI to protect your prompts\" — Guide presents Together AI's 'Privacy' section and 'Prompt storage' toggle as facts without verified sourcing, directly echoing a past lesson about inventing UI details — must not publish.",
+      "ref": "REJECTED_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "open": true,
+      "at": "2026-12-01T12:58:03.006Z"
+    },
+    {
+      "id": "m179612995712157",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-01T12:59:17.121Z"
+    },
+    {
+      "id": "m17961303685425",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Ellenőrizendő állítás: \"Agentic Resource Discovery (ARD): An open specific\" — A cikk a Google A2A és az Anthropic MCP protokollokról szól, de a forrás az AWS Agent Registry és az ARD (Agentic Resource Discovery) — teljesen más témák",
+      "ref": "2026-08-24T16-23-52-028Z_aws-ml_Agentic_Resource_Discovery__ARD___An_open_specific.json",
+      "open": true,
+      "at": "2026-12-01T13:06:08.542Z"
     }
   ]
 }

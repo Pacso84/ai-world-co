@@ -9891,7 +9891,12 @@
       "status": "todo",
       "icon": "🧳",
       "proposed_at": "2026-11-25T06:05:58.708Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-01T12:58:03.404Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-ask-an-ai-assistant-to-check-its-own-work-before-you-",
@@ -9915,10 +9920,11 @@
       "audience": "business",
       "level": "beginner",
       "angle": "List the questions customers actually ask you, have an AI assistant turn them into clear short answers, and then add your own policies and details.",
-      "status": "todo",
+      "status": "done",
       "icon": "🏪",
       "proposed_at": "2026-11-25T06:06:02.762Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-01T12:58:34.723Z"
     },
     {
       "id": "how-to-use-gemini-notebook-flashcards-with-images-and-a-time",
