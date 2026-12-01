@@ -1,71 +1,306 @@
 {
   "_comment": "Bing Webmaster Tools → AI Performance → Topic Portfolio → Top Opportunity Queries (+ Citations & Pages → Grounding Queries). HAVONTA KÉZZEL frissül: Claude a user böngészőjéből olvassa ki, vagy a user a 'Letöltés' gombbal tölti le. Olvassa: core/trend-kutato.js (a szűrők az összehasonlítást és a szám/ár-kérdést kiveszik). A riport 45 nap után szól.",
-  "frissitve": "2026-10-14",
-  "adat_honap": "2026-08",
+  "frissitve": "2026-12-01",
+  "adat_honap": "2026-10",
+  "idezett_idoszak": "2026-11-01…11-29 (30 nap, Citations & Pages → Grounding Queries, top 25)",
   "lehetosegek": [
-    { "kifejezes": "lovable ai", "sav": "100K-500K" },
-    { "kifejezes": "gemini (bot conversacional)", "sav": "10K-50K" },
-    { "kifejezes": "gpt", "sav": "10K-50K" },
-    { "kifejezes": "gpt chat", "sav": "10K-50K" },
-    { "kifejezes": "ai chat gpt", "sav": "10K-50K" },
-    { "kifejezes": "elicit ai", "sav": "5K-10K" },
-    { "kifejezes": "chat gptt", "sav": "1K-5K" },
-    { "kifejezes": "chat gpt versions", "sav": "1K-5K" },
-    { "kifejezes": "gemini ai chatbot", "sav": "1K-5K" },
-    { "kifejezes": "copilot ai gratis", "sav": "1K-5K" },
-    { "kifejezes": "chet gpt", "sav": "500-1K" },
-    { "kifejezes": "chatgpt paraphrase", "sav": "500-1K" },
-    { "kifejezes": "chatgpt web", "sav": "500-1K" },
-    { "kifejezes": "bot ai", "sav": "500-1K" },
-    { "kifejezes": "claude cowork vs chat", "sav": "101-500" },
-    { "kifejezes": "anthropic ai claude", "sav": "101-500" },
-    { "kifejezes": "claude record a skill", "sav": "101-500" },
-    { "kifejezes": "sci-bot", "sav": "101-500" },
-    { "kifejezes": "record a skill claude", "sav": "101-500" },
-    { "kifejezes": "can ai help with daily tasks", "sav": "101-500" },
-    { "kifejezes": "jet gpt", "sav": "101-500" },
-    { "kifejezes": "ChatGPT versions comparison", "sav": "51-100" },
-    { "kifejezes": "chat gpt no longer free", "sav": "51-100" },
-    { "kifejezes": "copilot benchmark", "sav": "51-100" },
-    { "kifejezes": "latest ChatGPT models differences", "sav": "51-100" },
-    { "kifejezes": "copilot adoption rate 2026", "sav": "51-100" },
-    { "kifejezes": "chat gpt models comparison", "sav": "51-100" },
-    { "kifejezes": "supergrok vs chatgpt", "sav": "51-100" },
-    { "kifejezes": "super grok vs chatgpt plus", "sav": "51-100" },
-    { "kifejezes": "according to this training, how can chatgpt be used by someone in operations and administration?", "sav": "11-50" },
-    { "kifejezes": "caredge ai negotiator", "sav": "11-50" },
-    { "kifejezes": "what is claude co work vs chat", "sav": "11-50" },
-    { "kifejezes": "Microsoft Copilot vs ChatGPT vs Claude comparison", "sav": "11-50" },
-    { "kifejezes": "record skill claude", "sav": "11-50" },
-    { "kifejezes": "how much does grok ai cost", "sav": "11-50" },
-    { "kifejezes": "gemini aziendale", "sav": "11-50" },
-    { "kifejezes": "video avatars multilingual customer support", "sav": "11-50" },
-    { "kifejezes": "Microsoft Copilot daily active users", "sav": "11-50" },
-    { "kifejezes": "reasons users stop using AI assistants", "sav": "11-50" },
-    { "kifejezes": "how many use microsoft copilot", "sav": "11-50" },
-    { "kifejezes": "loveable mcp", "sav": "11-50" },
-    { "kifejezes": "difference between AI copilots and traditional automation tools", "sav": "11-50" },
-    { "kifejezes": "Can ChatGPT identify pictures", "sav": "11-50" },
-    { "kifejezes": "Microsoft Copilot vs Claude vs ChatGPT comparison", "sav": "11-50" },
-    { "kifejezes": "copilot subscription numbers 2026", "sav": "11-50" },
-    { "kifejezes": "Microsoft Copilot Linux support", "sav": "0-10" },
-    { "kifejezes": "Microsoft Copilot vs ChatGPT vs Claude differences", "sav": "0-10" },
-    { "kifejezes": "quando è stata lanciata chat gpt", "sav": "0-10" },
-    { "kifejezes": "grok context window", "sav": "0-10" },
-    { "kifejezes": "claude cowork vs desktop", "sav": "0-10" }
+    {
+      "kifejezes": "ai apps",
+      "sav": "10K-50K"
+    },
+    {
+      "kifejezes": "best free ai",
+      "sav": "5K-10K"
+    },
+    {
+      "kifejezes": "best free ai tools",
+      "sav": "1K-5K"
+    },
+    {
+      "kifejezes": "best ai apps",
+      "sav": "1K-5K"
+    },
+    {
+      "kifejezes": "ai 一覧",
+      "sav": "1K-5K"
+    },
+    {
+      "kifejezes": "reflection ai",
+      "sav": "1K-5K"
+    },
+    {
+      "kifejezes": "grok pricing",
+      "sav": "500-1K"
+    },
+    {
+      "kifejezes": "new ai models",
+      "sav": "500-1K"
+    },
+    {
+      "kifejezes": "top ai apps",
+      "sav": "500-1K"
+    },
+    {
+      "kifejezes": "best free ai websites",
+      "sav": "500-1K"
+    },
+    {
+      "kifejezes": "best ai video generator free",
+      "sav": "500-1K"
+    },
+    {
+      "kifejezes": "best ai apps 2026",
+      "sav": "500-1K"
+    },
+    {
+      "kifejezes": "grok pricing plans",
+      "sav": "500-1K"
+    },
+    {
+      "kifejezes": "best ai programs",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "grok ai pricing",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "best ai for programming",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "the best ai for coding",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "new ai model",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "best ai for data analysis",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "best free ai platforms",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "latest ai model",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "new ai models 2026",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "best free ai for writing",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "liquid ai d1",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "open ai financials",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "grok precios",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "large language models explained simply",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "m dashes in ai",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "chat gpt types",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "android apps ai tools",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "new ai models released",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "gemini模型排名",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "chat gpt revenue",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "business assistant ai",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "lmstudio skills",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "how much money does chatgpt make",
+      "sav": "101-500"
+    },
+    {
+      "kifejezes": "how many paid copilot users",
+      "sav": "51-100"
+    },
+    {
+      "kifejezes": "latest ai tools used in 2026",
+      "sav": "51-100"
+    },
+    {
+      "kifejezes": "ai new models",
+      "sav": "51-100"
+    },
+    {
+      "kifejezes": "chatgpt variants",
+      "sav": "51-100"
+    },
+    {
+      "kifejezes": "does grok cost money",
+      "sav": "51-100"
+    },
+    {
+      "kifejezes": "how to keep ai models accurate over time",
+      "sav": "51-100"
+    },
+    {
+      "kifejezes": "grok tracking tool pricing",
+      "sav": "51-100"
+    },
+    {
+      "kifejezes": "new llm model releases",
+      "sav": "11-50"
+    },
+    {
+      "kifejezes": "how many people use copilot",
+      "sav": "11-50"
+    },
+    {
+      "kifejezes": "ai model releases",
+      "sav": "11-50"
+    },
+    {
+      "kifejezes": "new ai tools launched 2026",
+      "sav": "11-50"
+    },
+    {
+      "kifejezes": "ai models 2026",
+      "sav": "11-50"
+    },
+    {
+      "kifejezes": "peec ai grok availability plans",
+      "sav": "11-50"
+    }
   ],
   "idezett": [
-    { "kifejezes": "can you put a streaming app on alexa", "idezes": 21 },
-    { "kifejezes": "ai compose questions", "idezes": 15 },
-    { "kifejezes": "AI PC benefits everyday use", "idezes": 12 },
-    { "kifejezes": "apple intelligence email summarization iphone duo", "idezes": 11 },
-    { "kifejezes": "AI PC everyday life uses", "idezes": 10 },
-    { "kifejezes": "apple iphone 18 pro ai email writing features", "idezes": 7 },
-    { "kifejezes": "iphone 18 pro apple intelligence email summarization", "idezes": 6 },
-    { "kifejezes": "Apple Intelligence Mac write emails", "idezes": 6 },
-    { "kifejezes": "apple intelligence professional email writing iphone duo", "idezes": 5 },
-    { "kifejezes": "google meet_files", "idezes": 5 },
-    { "kifejezes": "how AI improves daily business operations simple explanation", "idezes": 4 },
-    { "kifejezes": "how to use GPT Builder", "idezes": 3 }
+    {
+      "kifejezes": "hugging face spaces",
+      "idezes": 111
+    },
+    {
+      "kifejezes": "how does copilot sort through a crowded inbox?",
+      "idezes": 90
+    },
+    {
+      "kifejezes": "can gemini generate images",
+      "idezes": 89
+    },
+    {
+      "kifejezes": "hugging face spaces free",
+      "idezes": 89
+    },
+    {
+      "kifejezes": "how to use gemini to generate images",
+      "idezes": 46
+    },
+    {
+      "kifejezes": "where to find gemini notes from google meet",
+      "idezes": 38
+    },
+    {
+      "kifejezes": "how to install stable diffusion forge",
+      "idezes": 32
+    },
+    {
+      "kifejezes": "zero data retention",
+      "idezes": 32
+    },
+    {
+      "kifejezes": "where to find google meet recordings",
+      "idezes": 31
+    },
+    {
+      "kifejezes": "use copilot to cleanup outlook inbox",
+      "idezes": 31
+    },
+    {
+      "kifejezes": "gemini. where should we start?",
+      "idezes": 24
+    },
+    {
+      "kifejezes": "why are powerful computers important for ai?",
+      "idezes": 20
+    },
+    {
+      "kifejezes": "how to teach chatgpt your writing style for edits",
+      "idezes": 20
+    },
+    {
+      "kifejezes": "generate ai images gemini",
+      "idezes": 18
+    },
+    {
+      "kifejezes": "siri draft text iphone 18 pro",
+      "idezes": 18
+    },
+    {
+      "kifejezes": "setting up stable diffusion locally",
+      "idezes": 18
+    },
+    {
+      "kifejezes": "how to run stable diffusion",
+      "idezes": 18
+    },
+    {
+      "kifejezes": "google meet recording where to find",
+      "idezes": 13
+    },
+    {
+      "kifejezes": "generate images with gemini",
+      "idezes": 12
+    },
+    {
+      "kifejezes": "can gemini create images",
+      "idezes": 12
+    },
+    {
+      "kifejezes": "where do i find gemini notes from google meet",
+      "idezes": 12
+    },
+    {
+      "kifejezes": "stable diffusion locale pc",
+      "idezes": 10
+    },
+    {
+      "kifejezes": "where are my gemini meeting notes",
+      "idezes": 10
+    },
+    {
+      "kifejezes": "free google gemini image creator",
+      "idezes": 10
+    },
+    {
+      "kifejezes": "how to download stable diffusion locally",
+      "idezes": 10
+    }
   ]
 }
