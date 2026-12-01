@@ -100,6 +100,18 @@ t('🎵 11-06: „nincs miből” — ha minden friss útmutatóból volt már v
   const sor = tiktokSor(g, D, { ok });
   assert.match(sor, /nincs miből több videót gyártani: az elmúlt 7 nap/);
   assert.doesNotMatch(sor, /nem jegyezte fel/);
+  // 12-01 (user-szabály: info-sorban nincs ⚠️): a „nincs miből” NEM hiba — minden friss útmutatóból
+  // készült már videó. A ⚠️ a zárósorban „hibajelzésnek” számított (report-lines.js HIBA_JEL).
+  assert.doesNotMatch(sor, /^\s*(⚠️|❌|🔴|🚨|⛔)/, '🔴 a „nincs miből” info-sor ⚠️-tel téves hibajelzés');
+  assert.match(sor, /^🎵 TikTok ma eddig: 2 videó \(cél: 3\) \+ 2 fotó/);
+  // a valódi hiány (más ok vagy ismeretlen ok) TOVÁBBRA IS ⚠️
+  assert.match(tiktokSor(g, D, { ok: 'csak 0 lépés (legalább 3 kell)' }), /^⚠️ TIKTOK/);
+  assert.match(tiktokSor(g, D), /^⚠️ TIKTOK/);
+  // a Buffer-eltérés a „nincs miből” mellett is ⚠️ marad (külön sorban)
+  const elt = tiktokSor({ tiktokMa: { nap: '2026-11-06', db: 3, plafon: 6, video: 2, foto: 2 } }, D, { ok });
+  assert.match(elt, /\n⚠️ TIKTOK: a Buffer csak 3/);
+  // a régi, darabszámos ág (nincs külön videó/fotó szám) is infó
+  assert.match(tiktokSor({ tiktokMa: { nap: '2026-11-06', db: 1, plafon: 3 } }, D, { ok }), /^🎵 TikTok ma eddig: 1\/3/);
   // a konkrét útmutató-ok (0 lépés) előnyt élvez
   const mindketto = tiktokHianyOk({ at: '2026-11-06T15:40:00Z', prepare: { tiktokExtraOk: okSz, nemVideozhato: [{ slug: 's', ok: 'csak 0 lépés' }] } }, '2026-11-06');
   assert.match(mindketto, /csak 0 lépés/);
