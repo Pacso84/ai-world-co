@@ -1,17 +1,4 @@
 {
-  "2026-10-18": [
-    {
-      "at": "2026-10-18T02:09:44.874Z",
-      "file": "WRITER_GUIDE_set-up-an-alexa-routine-that-runs-different-steps-on-weekday.json",
-      "action": "block",
-      "reasons": [
-        "The article repeatedly describes per-action day-of-week filtering as a feature of Alexa+ routines (e.g., 'the app will usually ask When? — choose Weekday mornings', 'Conditions section at the bottom of the routine form', and tagging individual actions with Mon–Fri vs Sat–Sun filters). Alexa routines apply day-of-week selection to the entire routine via its schedule, not to individual actions. There is no per-action day-of-week condition in Alexa+ routines.",
-        "The article claims a 'Test routine' button (sometimes labeled 'Try it now' or 'Run routine') exists inside routines for manual testing, and that Alexa+ can simulate dates. Alexa routines do not have an in-app 'Test routine' feature and do not support date simulation.",
-        "The article describes Alexa+ being able to 'branch on device, location (home/away), and alarm state' as part of routine conditional logic. Alexa routines do not have conditional 'if/then' branching across these dimensions in the way described."
-      ],
-      "confidence": 8
-    }
-  ],
   "2026-10-19": [
     {
       "at": "2026-10-19T02:22:17.850Z",
@@ -210,6 +197,20 @@
         "The instruction to find past images by opening the sidebar, choosing \"Library\", clicking the image, then clicking \"Chat\" under the image is an invented UI flow not verifiable in the real Gemini interface."
       ],
       "confidence": 7
+    }
+  ],
+  "2026-12-01": [
+    {
+      "at": "2026-12-01T12:56:52.943Z",
+      "file": "WRITER_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "action": "block",
+      "reasons": [
+        "The article claims Together AI's Organization Settings contains a 'Privacy' section with a 'Prompt storage' toggle that controls zero data retention — this is an invented UI element. Together AI does not have an organization-level 'Privacy' section or a 'Prompt storage' setting; ZDR is configured per-request via API headers or per-deployment, not via an in-app Privacy toggle.",
+        "The article asserts a contact address 'privacy@together.ai' — this email address is fabricated and not verifiable as an official Together AI contact.",
+        "The article invents a behavioral rule that 'turning off prompt storage also turns off passthrough models' and that passthrough models 'need stored prompts to work' — this is a fabricated technical constraint.",
+        "The article states 'new organizations start with zero data retention turned on and prompt storage turned off' as a factual default — this claim about Together AI's default settings is invented."
+      ],
+      "confidence": 8
     }
   ]
 }
