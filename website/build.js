@@ -26,6 +26,7 @@ import { buildMetaDescription } from '../core/meta-description.js';
 import { legacyRedirect } from '../core/legacy-urls.js';
 import { rankRelated } from '../core/related.js';
 import { kindOf, KIND_ORDER, KINDS } from '../core/tool-kinds.js';
+import { utmutatoLapja, lapKulcs, MORE_UT } from '../core/eszkoz-lap.js';   // 🎨 2026-12-01: /tools | /more-tools
 import { langSentence } from '../core/llms-txt.js';
 import { insertMidGuide } from '../core/mid-guide.js';
 import { RETIRED_LANGS } from '../core/retired-langs.js';
@@ -320,6 +321,10 @@ const UI_GUIDES = {
         kindImage: 'Image and video <span class="muted-word">generators</span>',
         kindData: 'Data and analytics <span class="muted-word">platforms</span>',
         kindOther: 'Other <span class="muted-word">AI tools</span>',
+        // 🎨 2026-12-01: második eszköz-lap (/more-tools) + a két fül (core/eszkoz-lap.js)
+        moreTitle: 'Guides for <em>image, audio and video</em> tools', moreTag: 'Step-by-step how-tos for AI image, video, audio, music and other tools you don’t chat with.',
+        moreMetaDesc: 'Step-by-step guides for AI image, video, audio and other tools: Midjourney, Hugging Face, ElevenLabs, Picsart, Google Photos and more. Pick your tool and start.',
+        tabAssistants: '🤖 AI assistants', tabMore: '🎨 Images, audio, video and more', tabsLabel: 'Tool type',
         comingSoon: 'Guides are on their way — check back shortly.',
         audPersonal: 'Everyday life', audBusiness: 'Business', audBoth: 'Life & Business',
         aiSkills: 'AI skills', coverSub: 'For everyday people', exampleLabel: 'Example', tryTyping: 'Try typing this', stepOf: 'Step {n} of {m}', okLabel: 'You\'ll know it worked when', diffLabel: 'If it looks different', nextStep: 'Next step', nextGuide: 'Next guide', copyBtn: 'Copy', copiedBtn: 'Copied!', favBadge: 'Readers’ favorite', favRowH: 'Readers’ favorites — last 30 days', voteQ: 'Worked?', voteThanks: 'Thanks! 💛', fillHint: 'Type your own details into the dashed boxes, then copy.', tovWiz: 'Using a different AI? <b>Find the right one for you</b>', tovPb: 'Want your own prompt? <b>Prompt Builder</b>', elakCim: '🔧 If you get stuck', elakMiert: 'Why:', elakMit: 'What to do:', elakForras: 'Source:', xrefNews: 'What prompted this guide', xrefGuide: 'Want to try it? Step-by-step guide',
@@ -341,6 +346,9 @@ const UI_GUIDES = {
         kindImage: 'Kép- és videó<span class="muted-word">generátorok</span>',
         kindData: 'Adat- és <span class="muted-word">elemzőplatformok</span>',
         kindOther: 'Egyéb <span class="muted-word">AI-eszközök</span>',
+        moreTitle: 'Útmutatók <em>kép-, hang- és videó</em>eszközökhöz', moreTag: 'Lépésről lépésre útmutatók AI-s kép-, videó-, hang-, zene- és egyéb eszközökhöz, amelyekkel nem beszélgetsz.',
+        moreMetaDesc: 'Lépésről lépésre útmutatók AI-s kép-, videó- és hangeszközökhöz: Midjourney, Hugging Face, ElevenLabs, Picsart, Google Fotók és társaik. Válaszd ki az eszközöd.',
+        tabAssistants: '🤖 AI-asszisztensek', tabMore: '🎨 Kép, hang, videó és egyéb', tabsLabel: 'Eszköztípus',
         comingSoon: 'Az útmutatók úton vannak — nézz vissza hamarosan.',
         audPersonal: 'Hétköznapok', audBusiness: 'Üzlet', audBoth: 'Otthon és munka',
         aiSkills: 'AI-készségek', coverSub: 'Hétköznapi embereknek', exampleLabel: 'Példa', tryTyping: 'Írd be ezt', stepOf: '{n}. lépés / {m}', okLabel: 'Akkor sikerült, ha', diffLabel: 'Ha másképp néz ki', nextStep: 'Következő lépés', nextGuide: 'Következő útmutató', copyBtn: 'Másolás', copiedBtn: 'Kimásolva!', favBadge: 'Olvasóink kedvence', favRowH: 'Olvasóink kedvencei — az elmúlt 30 nap', voteQ: 'Bevált?', voteThanks: 'Köszönjük! 💛', fillHint: 'A szaggatott keretes mezőkbe írd a saját adataidat, aztán másold ki.', tovWiz: 'Nem ezt az MI-t használod? <b>Melyik való neked?</b>', tovPb: 'Saját promptot raknál össze? <b>Promptépítő</b>', elakCim: '🔧 Ha elakadsz', elakMiert: 'Miért:', elakMit: 'Mit tegyél:', elakForras: 'Forrás:', xrefNews: 'Ebből a hírből született az útmutató', xrefGuide: 'Kipróbálnád? Lépésről lépésre útmutató',
@@ -359,6 +367,9 @@ const UI_GUIDES = {
         kindImage: '<span class="muted-word">Generadores de</span> imagen y vídeo',
         kindData: '<span class="muted-word">Plataformas de</span> datos y analítica',
         kindOther: 'Otras <span class="muted-word">herramientas de IA</span>',
+        moreTitle: 'Guías de herramientas de <em>imagen, audio y vídeo</em>', moreTag: 'Guías paso a paso para herramientas de IA de imagen, vídeo, audio, música y otras con las que no chateas.',
+        moreMetaDesc: 'Guías paso a paso para herramientas de IA de imagen, vídeo y audio: Midjourney, Hugging Face, ElevenLabs, Picsart, Google Fotos y más. Elige tu herramienta.',
+        tabAssistants: '🤖 Asistentes de IA', tabMore: '🎨 Imagen, audio, vídeo y más', tabsLabel: 'Tipo de herramienta',
         comingSoon: 'Las guías están en camino — vuelve pronto.',
         audPersonal: 'Día a día', audBusiness: 'Negocios', audBoth: 'Vida y negocios',
         aiSkills: 'Habilidades de IA', coverSub: 'Para el día a día', exampleLabel: 'Ejemplo', tryTyping: 'Escribe esto', stepOf: 'Paso {n} de {m}', okLabel: 'Sabrás que funcionó cuando', diffLabel: 'Si se ve distinto', nextStep: 'Siguiente paso', nextGuide: 'Siguiente guía', copyBtn: 'Copiar', copiedBtn: '¡Copiado!', favBadge: 'Favorito de los lectores', favRowH: 'Los favoritos de los lectores — últimos 30 días', voteQ: '¿Te funcionó?', voteThanks: '¡Gracias! 💛', fillHint: 'Escribe tus datos en los recuadros punteados y luego copia.', tovWiz: '¿Usas otra IA? <b>Encuentra la tuya</b>', tovPb: '¿Quieres tu propio prompt? <b>Creador de prompts</b>', elakCim: '🔧 Si te atascas', elakMiert: 'Por qué:', elakMit: 'Qué hacer:', elakForras: 'Fuente:', xrefNews: 'La noticia detrás de esta guía', xrefGuide: '¿Quieres probarlo? Guía paso a paso',
@@ -2095,23 +2106,35 @@ function temaSav(csoportok) {
 }
 const elemem = (a) => Array.isArray(a) && a.length > 0;
 
-// CÉGES (eszköz-specifikus) útmutatók — tools.html
-function buildToolsPage(companyGuides, counts) {
-  // Cég-alias: ugyanaz a cég két néven ne adjon két csempét (2026-07-18)
-  const COMPANY_ALIAS = { 'Perplexity AI': 'Perplexity', 'Suno': 'Suno.ai' };
+// CÉGES (eszköz-specifikus) útmutatók — tools.html ÉS more-tools.html
+// 🎨 2026-12-01 (user: „külön kéne rakni az llm modeleket és a másik oldalra az
+// egyébb útmutatókat!”): KÉT lap ugyanabból a függvényből.
+//   mod 'tools' → /tools: asszisztens-ESZKÖZ útmutatói, CÉG szerinti szekciók (#c-<cég>, nem mozdulhat)
+//   mod 'more'  → /more-tools: minden más eszközé, ESZKÖZ szerinti szekciók (#t-<eszköz>)
+// Melyik útmutató hova: core/eszkoz-lap.js (a hívó oszt szét, itt nincs szűrés).
+function buildToolsPage(companyGuides, counts, mod = 'tools') {
+  const more = mod === 'more';
+  const hp = more ? 't-' : 'c-';   // horgony-előtag
   const groups = {};
-  for (const g of companyGuides) { const k = COMPANY_ALIAS[g.company] || g.company || 'Other'; (groups[k] = groups[k] || []).push(g); }
+  for (const g of companyGuides) { const k = lapKulcs(g, more ? 'more' : 'tools'); (groups[k] = groups[k] || []).push(g); }
+  // A /more-tools csempéjén az eszköz logója; ha nincs, a cégé — de CSAK ha az eszköz neve a cégé is
+  // (Google Photos → Google). Az Upscayl útmutatója NVIDIA-cégmezős, de az Upscayl nem NVIDIA-termék → monogram.
+  const sajatCeg = (c) => { const co = groups[c]?.[0]?.company || ''; return co && c.toLowerCase().startsWith(co.toLowerCase()) ? co : ''; };
+  const glyph = (c) => more ? (companyLogoSvg(c) || companyLogoSvg(sajatCeg(c)) || companyGlyph(c)) : companyGlyph(c);
+  const szin = (c) => GUIDE_COVER_COLORS[c] || (more && GUIDE_COVER_COLORS[sajatCeg(c)]) || '#4f7a86';
   const ORDER = ['OpenAI', 'Google', 'Anthropic', 'Microsoft', 'Meta', 'Perplexity', 'Alibaba', 'xAI', 'Mistral', 'DeepSeek', 'Amazon', 'Apple', 'Hugging Face', 'NVIDIA', 'GitHub', 'Cohere'];
   // ⚠️ USER-SZABÁLY (2026-08-17): ITT CSAK LLM-ASSZISZTENS LEHET. A szűrés
   // NEM itt történik, hanem a hívónál, ahol a /guides–/tools szétosztás egyben
   // eldől — különben KÉT hely döntene ugyanarról, és pont ebből lett a baj:
   // az első változat itt szűrt, a szétosztás nem tudott róla, és 17 útmutató
   // egyik oldalra sem került. Ide már csak asszisztens-cég érkezik.
-  const companies = [...ORDER.filter(c => groups[c]), ...Object.keys(groups).filter(c => c && !ORDER.includes(c))];
+  const companies = more
+    ? Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || a.localeCompare(b))   // /more-tools: a legtöbb útmutatós eszköz elöl
+    : [...ORDER.filter(c => groups[c]), ...Object.keys(groups).filter(c => c && !ORDER.includes(c))];
   const cnt = n => `${n} ${n > 1 ? tr('guideWordMany') : tr('guideWordOne')}`;
 
-  const brandTile = (c) => `<a class="brandtile" href="#c-${companySlug(c)}" style="--gc:${GUIDE_COVER_COLORS[c] || '#4f7a86'}">
-      <span class="brandtile__i">${companyGlyph(c)}</span>
+  const brandTile = (c) => `<a class="brandtile" href="#${hp}${companySlug(c)}" style="--gc:${szin(c)}">
+      <span class="brandtile__i">${glyph(c)}</span>
       <span class="brandtile__n">${escapeHtml(c)}</span><span class="brandtile__c">${cnt(groups[c].length)}</span></a>`;
   const brandRow = companies.length ? `<section class="brandpick">
       <p class="section-note">${tr('pickTool')}</p>
@@ -2131,8 +2154,10 @@ function buildToolsPage(companyGuides, counts) {
       seen.add(norm(u));
       links.push({ href: u, felirat: t });
     }
-    const cu = COMPANY_LINKS[c];
-    if (cu && !seen.has(norm(cu))) links.push({ href: cu, felirat: c });
+    // /more-tools: a szekció kulcsa ESZKÖZ — cég-linket csak akkor teszünk, ha az eszköznek nincs sajátja
+    const cu = COMPANY_LINKS[c] || (more && !links.length ? COMPANY_LINKS[sajatCeg(c)] : null);
+    const cuFelirat = COMPANY_LINKS[c] ? c : (sajatCeg(c) || c);
+    if (cu && !seen.has(norm(cu))) links.push({ href: cu, felirat: cuFelirat });
     return links;
   };
   const officialRow = (c) => {
@@ -2142,8 +2167,8 @@ function buildToolsPage(companyGuides, counts) {
   // A cég-szekció H3 (2026-08-17): fölé fajta-fejléc (H2) került, és a
   // címsor-sorrend nem ugorhat H1 → H2 → H2. A stílus osztály-alapú
   // (.section-title), ezért a kinézet változatlan.
-  const companySection = (c) => `<section class="grid-section" id="c-${companySlug(c)}">
-      <div class="section-head"><span class="pill"><span class="pill__i">${companyGlyph(c)}</span> ${escapeHtml(c)}</span>
+  const companySection = (c) => `<section class="grid-section" id="${hp}${companySlug(c)}">
+      <div class="section-head"><span class="pill"><span class="pill__i">${glyph(c)}</span> ${escapeHtml(c)}</span>
         <h3 class="section-title">${tr('companyGuides').replace('{c}', escapeHtml(c))}</h3>${officialRow(c)}</div>
       <div class="gtiles">${groups[c].map(guideTile).join('')}</div></section>`;
 
@@ -2165,7 +2190,9 @@ function buildToolsPage(companyGuides, counts) {
     [KINDS.DATA]: 'kindData', [KINDS.OTHER]: 'kindOther'
   };
   const byKind = new Map(KIND_ORDER.map(k => [k, []]));
-  for (const c of companies) byKind.get(kindOf(c) || KINDS.OTHER).push(c);
+  // /tools: a hívó CSAK asszisztens-eszköz útmutatóit adja ide (core/eszkoz-lap.js), ezért minden szekció az
+  // asszisztens-fejléc alá megy — akkor is, ha a cég maga nem az (pl. készülékgyártó + Gemini-útmutató).
+  for (const c of companies) byKind.get(more ? (kindOf(c) || KINDS.OTHER) : KINDS.ASSISTANT).push(c);
   const kindBlock = (k) => {
     const list = byKind.get(k);
     if (!list.length) return '';
@@ -2181,23 +2208,28 @@ function buildToolsPage(companyGuides, counts) {
   const napLinkek = napCeg ? officialLinks(napCeg) : [];
   const felirat = l => napLinkek.filter(x => x.felirat === l.felirat).length > 1 ? new URL(l.href).hostname.replace(/^www\./, '') : l.felirat;
   const header = lapHeroHtml({
-    badge: lapoSz(LANG).eszkozDb(companies.length), badgeIkon: '🧰', h1: plainText(tr('toolsTitle')), lead: tr('toolsTag'),
+    badge: lapoSz(LANG).eszkozDb(companies.length), badgeIkon: more ? '🎨' : '🧰', h1: plainText(tr(more ? 'moreTitle' : 'toolsTitle')), lead: tr(more ? 'moreTag' : 'toolsTag'),
     lap: napCeg ? eszkozLapHtml({
-      lang: LANG, nev: napCeg, logo: companyGlyph(napCeg), db: groups[napCeg].length,
+      lang: LANG, nev: napCeg, logo: glyph(napCeg), db: groups[napCeg].length,
       hivatalos: napLinkek.map(l => ({ href: l.href, felirat: felirat(l) })),
       elso: groups[napCeg][0] ? { href: `article/${groups[napCeg][0].slug}`, cim: groups[napCeg][0].title } : null,
-      horgony: `c-${companySlug(napCeg)}`
+      horgony: `${hp}${companySlug(napCeg)}`
     }) : ''
   });
+  // 🗂️ KÉT FÜL (2026-12-01): a menü nem változik (Eszközök → /tools); a lapok tetején lehet váltani.
+  const fulek = `<nav class="eszk-fulek" aria-label="${escapeHtml(tr('tabsLabel'))}">
+      <a class="eszk-ful${more ? '' : ' is-on'}" href="${LP}/tools"${more ? '' : ' aria-current="page"'}>${tr('tabAssistants')}</a>
+      <a class="eszk-ful${more ? ' is-on' : ''}" href="${LP}/${MORE_UT}"${more ? ' aria-current="page"' : ''}>${tr('tabMore')}</a>
+    </nav>`;
   const empty = `<p class="muted" style="color:var(--ink-soft)">${tr('comingSoon')}</p>`;
   // 📢 2026-10-30: EGY hirdetés a cégválasztó sor UTÁN, a cég-szakaszok előtt (természetes szünet)
-  const body = designStyleBlock() + header + (companyGuides.length ? (brandRow + hirdetesBlokk(HIRDETES, LANG) + sections) : empty);
+  const body = designStyleBlock() + header + fulek + (companyGuides.length ? (brandRow + hirdetesBlokk(HIRDETES, LANG) + sections) : empty);
   return pageShell({
-    title: `${plainText(tr('toolsTitle'))} — ${SITE.name}`,
-    description: tr('toolsMetaDesc'),
-    noIntro: true, pagePath: 'tools.html',
+    title: `${plainText(tr(more ? 'moreTitle' : 'toolsTitle'))} — ${SITE.name}`,
+    description: tr(more ? 'moreMetaDesc' : 'toolsMetaDesc'),
+    noIntro: true, pagePath: more ? `${MORE_UT}.html` : 'tools.html',
     // ⚠️ A ${LP} KÖTELEZŐ — lásd a /guides-nál írt indoklást.
-    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: plainText(tr('toolsTitle')), url: `${SITE.url}${LP}/tools` },
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: plainText(tr(more ? 'moreTitle' : 'toolsTitle')), url: `${SITE.url}${LP}/${more ? MORE_UT : 'tools'}` },
     bodyContent: body
   });
 }
@@ -3164,11 +3196,14 @@ function buildGuideLinks(articles) {
     // egy képgenerátor cég-horgonya (#c-midjourney) már nem létezik — az oda
     // mutató link a lap tetejére dobná az olvasót, némán. Ezért nem-asszisztens
     // eszköznél egyenesen a cikkre megyünk, ahogy 1-2 útmutatónál is.
-    const useHub = list.length >= 3 && company && kindOf(company) === KINDS.ASSISTANT;
+    // 🎨 2026-12-01: a /more-tools ESZKÖZ-horgonyokkal (#t-<eszköz>) — oda is vihet a gyűjtő-link.
+    // A lapot UGYANAZ a döntés választja, mint a szétosztást (core/eszkoz-lap.js), így a horgony létezik.
+    const lap = utmutatoLapja(list[0]);
+    const useHub = list.length >= 3 && (lap === 'more' || (lap === 'tools' && company));
     out.push({
       tool,
       count: list.length,
-      hub: useHub ? `/tools#c-${companySlug(company)}` : null,
+      hub: !useHub ? null : (lap === 'more' ? `/${MORE_UT}#t-${companySlug(lapKulcs(list[0], 'more'))}` : `/tools#c-${companySlug(lapKulcs(list[0], 'tools'))}`),
       target: list[0],
       // Szóhatáron, kis-nagybetűre ÉRZÉKENYEN (a márkanevek nagybetűsek, és
       // így a "grok"/"claude" köznévi előfordulás nem lesz link).
@@ -3884,13 +3919,13 @@ function main() {
     // került. Élt és elérhető volt közvetlen címen, de SEHONNAN nem lehetett
     // rákattintani. A user vette észre: „nem volt elérhető linkje sem."
     //
-    // A helyes szabály: a /tools CSAK asszisztens-cég útmutatóit viszi, MINDEN
-    // MÁS a /guides-ra megy — a cég nélküliek ÉS a nem-asszisztens cégeké is.
-    // Így egy útmutató PONTOSAN az egyik oldalon van, sosem nullán.
-    const toolsCeg = (c) => !!c && kindOf(c) === KINDS.ASSISTANT;
-    const generalGuides = guides.filter(g => !toolsCeg(g.company));
-    const companyGuides = guides.filter(g => toolsCeg(g.company));
-    const guideCounts = { everyday: generalGuides.length, tool: companyGuides.length };
+    // A szabály (2026-12-01 óta HÁROM lap): egy útmutató PONTOSAN egy lapon van, sosem nullán.
+    // 🎨 2026-12-01: HÁROM lap — /guides (cég és eszköz nélkül) · /tools (asszisztens-ESZKÖZ) · /more-tools
+    // (minden más eszköz). A döntés EGY helyen: core/eszkoz-lap.js utmutatoLapja — az ESZKÖZ szerint, nem a cég szerint.
+    const generalGuides = guides.filter(g => utmutatoLapja(g) === 'guides');
+    const companyGuides = guides.filter(g => utmutatoLapja(g) === 'tools');
+    const moreGuides = guides.filter(g => utmutatoLapja(g) === 'more');
+    const guideCounts = { everyday: generalGuides.length, tool: companyGuides.length, more: moreGuides.length };
 
     // ŐRSZEM: MINDEN útmutató PONTOSAN EGY oldalon (2026-08-17).
     // Ez az invariáns némán dőlt meg — 17 útmutató sehonnan sem volt
@@ -3898,20 +3933,20 @@ function main() {
     // A user vette észre. Mostantól hangosan szól, és állapotfájlba is megy,
     // mert a CI naplója senkihez nem jut el.
     if (lang === 'en') {
-      const arva = generalGuides.length + companyGuides.length - guides.length;
+      const arva = generalGuides.length + companyGuides.length + moreGuides.length - guides.length;
       const problems = [];
       if (arva !== 0) {
-        const hol = guides.filter(g => !generalGuides.includes(g) && !companyGuides.includes(g));
+        const hol = guides.filter(g => !generalGuides.includes(g) && !companyGuides.includes(g) && !moreGuides.includes(g));
         problems.push({ code: 'GUIDES_ORPHANED', count: hol.length, slugs: hol.slice(0, 10).map(g => g.slug) });
         console.log(`   ⚠️  ${hol.length} ÚTMUTATÓ EGYIK OLDALON SINCS — sehonnan nem kattintható!`);
         for (const g of hol.slice(0, 10)) console.log(`        ${g.slug}`);
       } else {
-        console.log(`   ✅ útmutató-lefedés: ${generalGuides.length} /guides + ${companyGuides.length} /tools = ${guides.length}`);
+        console.log(`   ✅ útmutató-lefedés: ${generalGuides.length} /guides + ${companyGuides.length} /tools + ${moreGuides.length} /more-tools = ${guides.length}`);
       }
       try {
         mkdirSync(join(PROJECT_ROOT, 'memory'), { recursive: true });
         writeFileSync(join(PROJECT_ROOT, 'memory', 'guide-coverage-guard.json'),
-          JSON.stringify({ at: new Date().toISOString(), guides: guides.length, general: generalGuides.length, tools: companyGuides.length, problems }, null, 2), 'utf-8');
+          JSON.stringify({ at: new Date().toISOString(), guides: guides.length, general: generalGuides.length, tools: companyGuides.length, more: moreGuides.length, problems }, null, 2), 'utf-8');
       } catch { /* a build ettől soha ne bukjon el */ }
     }
 
@@ -3929,6 +3964,7 @@ function main() {
     }
     writeFileSync(join(outBase, 'guides.html'), buildGuidesPage(generalGuides, guideCounts, temaCsoportok, KEDVENCEK.map(sl => guides.find(g => g.slug === sl)).filter(Boolean)), 'utf-8');
     writeFileSync(join(outBase, 'tools.html'), buildToolsPage(companyGuides, guideCounts), 'utf-8');
+    writeFileSync(join(outBase, MORE_UT + '.html'), buildToolsPage(moreGuides, guideCounts, 'more'), 'utf-8');   // 🎨 2026-12-01
     writeFileSync(join(outBase, 'glossary.html'), buildGlossaryPage(), 'utf-8');   // AI-kisszótár
     writeFileSync(join(outBase, 'prompts.html'), buildPromptsPage(articles, loc), 'utf-8');   // Prompt-tár (2026-10-16)
     writeFileSync(join(outBase, 'trending.html'), buildTrendingPage(articles, loc), 'utf-8'); // Trend-radar (2026-10-18)
@@ -4013,6 +4049,7 @@ function main() {
       sitemapUrls.push({ loc: `${SITE.url}${lp}/`, date: gyujtoLastmod(loc) });
       if (generalGuides.length) sitemapUrls.push({ loc: `${SITE.url}${lp}/guides`, date: gyujtoLastmod(generalGuides) });
       if (companyGuides.length) sitemapUrls.push({ loc: `${SITE.url}${lp}/tools`, date: gyujtoLastmod(companyGuides) });
+      if (moreGuides.length) sitemapUrls.push({ loc: `${SITE.url}${lp}/${MORE_UT}`, date: gyujtoLastmod(moreGuides) });
       if (SUPPORT.enabled) sitemapUrls.push({ loc: `${SITE.url}${lp}/support`, date: null });
       if (PACKS.enabled) sitemapUrls.push({ loc: `${SITE.url}${lp}/packs`, date: napja(PACKS.updated) });
       sitemapUrls.push({ loc: `${SITE.url}${lp}/glossary`, date: null });
@@ -4096,7 +4133,7 @@ ${newsArts.map(a => `  <url><loc>${SITE.url}/article/${a.slug}</loc><news:news><
     .sort((a, b) => b[1].length - a[1].length)
     .map(([c, lista]) => `### ${c}\n`
       + lista.sort(sorrend).slice(0, max).map(sor).join('\n')
-      + (lista.length > max ? `\n- [… and ${lista.length - max} more ${c} guides](${SITE.url}/tools)` : ''))
+      + (lista.length > max ? `\n- [… and ${lista.length - max} more ${c} guides](${SITE.url}/${kindOf(c) === KINDS.ASSISTANT ? 'tools' : MORE_UT})` : ''))
     .join('\n\n');
   const byTool = toolBlokk(5);
   const byToolFull = toolBlokk(Infinity);
@@ -4116,6 +4153,7 @@ ${newsArts.map(a => `  <url><loc>${SITE.url}/article/${a.slug}</loc><news:news><
 - [Latest AI news](${SITE.url}/): daily plain-language news about ChatGPT, Gemini, Claude, Copilot and other AI tools
 - [Everyday guides](${SITE.url}/guides): practical how-to guides for daily life (email, study, travel, safety, work)
 - [AI tool guides](${SITE.url}/tools): beginner guides organized by tool — ChatGPT, Gemini, Claude, Copilot, Perplexity and more
+- [Image, audio and video tool guides](${SITE.url}/${MORE_UT}): beginner guides for Midjourney, Hugging Face, ElevenLabs, Picsart and other tools you don't chat with
 - [RSS feed](${SITE.url}/feed.xml)
 - [Sitemap](${SITE.url}/sitemap.xml)
 - [Full guide list](${SITE.url}/llms-full.txt): every guide we have published, grouped by tool

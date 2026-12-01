@@ -692,6 +692,17 @@ body {
   font-size:clamp(19px,2.6vw,26px); letter-spacing:-.02em; line-height:1.15; }
 @media(max-width:560px){ .gtiles{ grid-template-columns:repeat(2,1fr); } .guides-cta{ flex-wrap:wrap; } .brandtiles{ grid-template-columns:repeat(3,1fr); }
   .kindgroup{ gap:10px; margin:34px 0 20px; } }
+/* 🗂️ Két fül az eszköz-lapok tetején (2026-12-01): /tools | /more-tools — a menü nem változik.
+   Papírlapos dizájnhoz illő, szegélyes kapcsoló; az aktív fül tintás, a másik halk. */
+.eszk-fulek { display:flex; gap:10px; margin:6px 0 28px; flex-wrap:wrap; }
+.eszk-ful { flex:1 1 220px; display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:13px 16px; border:1px solid var(--line-strong); border-radius:var(--radius-sm); background:var(--card);
+  color:var(--ink); text-decoration:none; font-family:'Schibsted Grotesk',sans-serif; font-weight:800; font-size:15px; line-height:1.25;
+  transition:border-color .15s ease, transform .15s ease; }
+.eszk-ful:hover { border-color:var(--accent); transform:translateY(-2px); }
+.eszk-ful.is-on { background:var(--ink); color:var(--card); border-color:var(--ink); box-shadow:0 10px 22px -14px rgba(28,26,22,.6); }
+.eszk-ful.is-on:hover { transform:none; }
+@media(max-width:560px){ .eszk-fulek{ gap:8px; margin-bottom:22px; } .eszk-ful{ flex-basis:0; padding:11px 10px; font-size:13.5px; } }
 
 /* ===== Kereszthivatkozás (hír ↔ útmutató) ===== */
 .xref { display:block; margin:26px 0 8px; padding:16px 18px; border:1px solid var(--line-strong); border-radius:14px; background:var(--paper-2); }
