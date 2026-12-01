@@ -21,7 +21,7 @@
 /**
  * Ennél régebbi állapotfájl már gyanús.
  *
- * A pipeline 8 óránként fut (00/08/16 UTC), és a pipeline-őrkutya legfeljebb
+ * A pipeline 8 óránként fut (01:23/09:23/17:23 UTC, 12-01 óta), és a pipeline-őrkutya legfeljebb
  * ~11 órás rést enged. 26 óra tehát legalább HÁROM kihagyott futást jelent —
  * jóval a normál ingadozás fölött, de még nem kell hozzá napokat várni.
  */
