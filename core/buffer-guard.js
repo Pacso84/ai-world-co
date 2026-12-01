@@ -191,6 +191,10 @@ export function tiktokHianyOk(reelGuard, maNap) {
 const TIKTOK_OK_ISMERETLEN = 'az okát a videó-gyártás nem jegyezte fel (ha fent nincs REEL- vagy BUFFER-hibasor, nem volt több videózható friss útmutató)';
 export function tiktokSor(guard, now = Date.now(), { ok = '' } = {}) {
   const okSzoveg = String(ok || '').trim() || TIKTOK_OK_ISMERETLEN;
+  // 12-01 (user-szabály: info-sorban nincs ⚠️): „nincs miből több videót gyártani” = minden friss útmutatóból
+  // készült már videó → nem hiba, csak tájékoztatás. A szöveg forrása: reel-post.js tiktokNincsMibolOk()
+  // (a riport-valosag.test.js a kettő egyezését a valódi függvényen ellenőrzi).
+  const nincsMibol = /^nincs miből több videót gyártani/.test(okSzoveg);
   const tt = guard && guard.tiktokMa;
   const ma = new Date(now).toISOString().slice(0, 10);
   if (!tt || tt.nap !== ma || !Number.isFinite(tt.plafon) || tt.plafon <= 0) return '';
@@ -207,6 +211,9 @@ export function tiktokSor(guard, now = Date.now(), { ok = '' } = {}) {
     const eltérés = tt.db < jelolt ? `
 ⚠️ TIKTOK: a Buffer csak ${tt.db} posztot mutat, a saját jelöléseink szerint ${jelolt} ment ki — elutasított poszt lehet.` : '';
     if (tt.video >= videoCel) return `🎵 TikTok ma: ${tt.video} videó + ${tt.foto} fotó` + eltérés;
+    if (new Date(now).getUTCHours() >= 12 && nincsMibol) {
+      return `🎵 TikTok ma eddig: ${tt.video} videó (cél: ${videoCel}) + ${tt.foto} fotó — ${okSzoveg}.` + eltérés;
+    }
     if (new Date(now).getUTCHours() >= 12) {
       return `⚠️ TIKTOK: ma eddig csak ${tt.video} videó ment ki (cél: ${videoCel}) + ${tt.foto} fotó — ${okSzoveg}.` + eltérés;
     }
@@ -214,6 +221,9 @@ export function tiktokSor(guard, now = Date.now(), { ok = '' } = {}) {
   }
   const cel = Math.min(tt.plafon, 3);
   if (tt.db >= cel) return `🎵 TikTok ma: ${tt.db}/${tt.plafon} poszt kint (videó + fotó)`;
+  if (new Date(now).getUTCHours() >= 12 && nincsMibol) {
+    return `🎵 TikTok ma eddig: ${tt.db}/${tt.plafon} poszt (cél: ${cel} videó) — ${okSzoveg}.`;
+  }
   if (new Date(now).getUTCHours() >= 12) {
     return `⚠️ TIKTOK: ma eddig csak ${tt.db}/${tt.plafon} poszt ment ki (cél: ${cel} videó) — ${okSzoveg}.`;
   }
