@@ -1,5 +1,53 @@
 {
   "slug": "transcribe-spoken-meetings-or-interviews-into-text-with-ai-for-notes",
-  "probalva": "2026-11-01T03:19:18.481Z",
-  "doboz": null
+  "probalva": "2026-12-01T11:26:07.082Z",
+  "doboz": {
+    "keszult": "2026-12-01T11:26:07.082Z",
+    "enHash": "15364679d867e19c518632687608cbd7aa0304ba",
+    "forrasok": {
+      "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt": "Uploading files and audio to ChatGPT"
+    },
+    "en": [
+      {
+        "symptom": "My recording is long and the transcript fails or stops partway.",
+        "why": "Processing is best-effort, and very long recordings may time out.",
+        "fix": "In ChatGPT: For GPT-6 at Instant in Chat, uploaded recordings can be up to 6 minutes long. Longer recordings may be processed in smaller sections when Data Analysis is available.",
+        "source": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+      },
+      {
+        "symptom": "I attached the recording but ChatGPT only confirms the upload.",
+        "why": "Attaching or previewing a file can succeed even when transcription is unavailable. Model availability alone does not confirm uploaded-audio transcription support.",
+        "fix": "In ChatGPT: On eligible paid plans and workspaces, select GPT-6 in the Chat model picker and choose Instant if it's available to you. Attach the recording and ask for a transcript.",
+        "source": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A felvételem hosszú, és az átirat elkészítése sikertelen, vagy félúton leáll.",
+        "why": "A feldolgozás best-effort módon történik, és a nagyon hosszú felvételek feldolgozása időtúllépést okozhat.",
+        "fix": "A ChatGPT-ben: A Chat GPT-6 modelljének Instant módjában a feltöltött felvételek legfeljebb 6 percesek lehetnek. A hosszabb felvételek kisebb szakaszokban dolgozhatók fel, ha elérhető a Data Analysis.",
+        "source": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+      },
+      {
+        "symptom": "Csatoltam a felvételt, de a ChatGPT csak megerősíti a feltöltést.",
+        "why": "Egy fájl csatolása vagy előnézetének megtekintése akkor is sikerülhet, ha az átírás nem érhető el. Önmagában a modell elérhetősége nem igazolja a feltöltött hanganyag átírásának támogatását.",
+        "fix": "A ChatGPT-ben: A jogosult fizetős csomagokban és munkaterületeken válaszd ki a GPT-6 modellt a Chat modellválasztójában, majd válaszd az Instant lehetőséget, ha az elérhető számodra. Csatold a felvételt, és kérj átiratot.",
+        "source": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Mi grabación es larga y la transcripción falla o se detiene a mitad de camino.",
+        "why": "El procesamiento se realiza según la disponibilidad y las grabaciones muy largas pueden agotar el tiempo de espera.",
+        "fix": "En ChatGPT: Para GPT-6 en Instant dentro de Chat, las grabaciones subidas pueden durar hasta 6 minutos. Las grabaciones más largas pueden procesarse en secciones más pequeñas cuando Data Analysis está disponible.",
+        "source": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+      },
+      {
+        "symptom": "Adjunté la grabación, pero ChatGPT solo confirma la carga.",
+        "why": "Adjuntar o previsualizar un archivo puede funcionar aunque la transcripción no esté disponible. La disponibilidad del modelo por sí sola no confirma la compatibilidad con la transcripción de audio subido.",
+        "fix": "En planes y espacios de trabajo de pago que cumplan los requisitos, selecciona GPT-6 en el selector de modelos de Chat y elige Instant si está disponible para ti. Adjunta la grabación y solicita una transcripción.",
+        "source": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+      }
+    ]
+  }
 }

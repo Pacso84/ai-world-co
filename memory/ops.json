@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179485762566794",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"Regional voices are rolling out in the Gemini app.\" — javítva: The article says the selected voice carries across the whole app, but later advises users to \"Try setting one voice for Gemini Live and a different one for chat read-aloud.\" This contradicts Google's announcement that the selected voice carries across the entire app, including Gemini Live, language practice, and chat's Li",
-      "ref": "2026-11-16T19-32-39-717Z_google-gemini_Regional_voices_are_rolling_out_in_the_Gemini_app_.json",
-      "at": "2026-11-16T19:33:45.667Z"
-    },
-    {
       "id": "m179485765258087",
       "from": "ellenorzo",
       "to": "iro",
@@ -2684,6 +2675,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
       "ref": "mobile",
       "at": "2026-12-01T11:16:36.383Z"
+    },
+    {
+      "id": "m17961248862675",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "5 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-01T11:34:46.267Z"
     }
   ]
 }
