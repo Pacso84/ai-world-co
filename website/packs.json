@@ -1,7 +1,7 @@
 {
   "_comment": "GÉPI FÁJL — ne szerkeszd kézzel. Előállítás: node core/packs-data.js --write",
   "live": true,
-  "generated_at": "2026-11-16",
+  "generated_at": "2026-12-01",
   "currency": "USD",
   "shop_url": "https://ko-fi.com/aiworldhq/shop",
   "packs": [
@@ -9,11 +9,11 @@
       "id": "work",
       "price": 3,
       "en": {
-        "pages": 151,
+        "pages": 149,
         "guides": 30
       },
       "es": {
-        "pages": 159,
+        "pages": 163,
         "guides": 30
       },
       "urls": {
@@ -25,11 +25,11 @@
       "id": "home",
       "price": 3,
       "en": {
-        "pages": 147,
+        "pages": 148,
         "guides": 30
       },
       "es": {
-        "pages": 156,
+        "pages": 159,
         "guides": 30
       },
       "urls": {
@@ -41,12 +41,12 @@
       "id": "safe",
       "price": 3,
       "en": {
-        "pages": 48,
-        "guides": 9
+        "pages": 43,
+        "guides": 8
       },
       "es": {
-        "pages": 50,
-        "guides": 9
+        "pages": 48,
+        "guides": 8
       },
       "urls": {
         "en": "https://ko-fi.com/s/929d65b1f4",
@@ -57,11 +57,11 @@
       "id": "learn",
       "price": 3,
       "en": {
-        "pages": 145,
+        "pages": 146,
         "guides": 30
       },
       "es": {
-        "pages": 160,
+        "pages": 164,
         "guides": 30
       },
       "urls": {
@@ -73,11 +73,11 @@
       "id": "explain",
       "price": 3,
       "en": {
-        "pages": 137,
+        "pages": 139,
         "guides": 30
       },
       "es": {
-        "pages": 151,
+        "pages": 155,
         "guides": 30
       },
       "urls": {
@@ -89,11 +89,11 @@
       "id": "create",
       "price": 3,
       "en": {
-        "pages": 141,
+        "pages": 147,
         "guides": 30
       },
       "es": {
-        "pages": 157,
+        "pages": 162,
         "guides": 30
       },
       "urls": {
@@ -109,7 +109,7 @@
         "guides": 12
       },
       "es": {
-        "pages": 68,
+        "pages": 69,
         "guides": 12
       },
       "urls": {
@@ -121,12 +121,12 @@
       "id": "money",
       "price": 3,
       "en": {
-        "pages": 96,
-        "guides": 19
+        "pages": 100,
+        "guides": 20
       },
       "es": {
-        "pages": 101,
-        "guides": 19
+        "pages": 107,
+        "guides": 20
       },
       "urls": {
         "en": "https://ko-fi.com/s/aa084f01fc",
@@ -137,12 +137,12 @@
       "id": "all",
       "price": 9,
       "en": {
-        "pages": 1599,
-        "guides": 354
+        "pages": 1698,
+        "guides": 370
       },
       "es": {
-        "pages": 1729,
-        "guides": 354
+        "pages": 1860,
+        "guides": 370
       },
       "urls": {
         "en": "https://ko-fi.com/s/4af412de02",

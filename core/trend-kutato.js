@@ -48,7 +48,7 @@ const BING_PONT = { '100K-500K': 30, '10K-50K': 25, '5K-10K': 20, '1K-5K': 15, '
 export const OSSZEHASONLITAS_RX = /\b(vs\.?|versus|compar\w*|alternatives?|better than|best|top \d+|differen\w*)\b/i;
 export const TILTOTT_RX = /\b(nsfw|nude|naked|porn\w*|sex\w*|onlyfans|undress\w*|casino|gambl\w*|betting|lottery|trump|biden|harris|election\w*|politic\w*|democrat\w*|republican\w*)\b/i;
 // Szám-, ár- és statisztika-kérdés: csak hivatalos adattal írható, a trendből nem lesz cikk.
-export const TENY_RX = /\b(cost|costs|price|prices|pricing|no longer free|benchmark\w*|adoption|daily active|users|subscribers?|subscription numbers|how many|market share|revenue|stock|context window|launched|release date)\b/i;
+export const TENY_RX = /\b(cost|costs|price|prices|pricing|no longer free|how much money|financials?|earnings|benchmark\w*|adoption|daily active|users|subscribers?|subscription numbers|how many|market share|revenue|stock|context window|launched|release date)\b/i;
 const NEM_ANGOL_RX = /\b(gratis|aziendale|quando|stata|lanciata|conversacional|para|cómo|como|qué|kostenlos|wie|pour|avec)\b|[àèéìòùñ]/i;
 const AI_RX = /\b(ai|a\.i\.|chatgpt|gpt|gemini|claude|copilot|alexa|notebooklm|perplexity|grok|meta ai|midjourney|deepfakes?|chatbots?|prompts?)\b/i;
 const FELADAT_RX = /\b(how|use|using|make|create|write|prompts?|trend\w*|photos?|pictures?|images?|videos?|voice|help|scams?|plan|learn|study|edit|summar\w*|translate|paraphrase|record|skill|identify|build|setup|set up|organi[sz]e|emails?|resume|budget|cook\w*|recipes?|travel|homework|letter|schedule|remind\w*|shopping|clone)\b/i;

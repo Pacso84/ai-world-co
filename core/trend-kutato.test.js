@@ -37,6 +37,8 @@ t('🔴 szűrő: összehasonlítás, tiltott, szám/ár-kérdés, nem angol, nav
     ['difference between AI copilots and traditional automation tools', /összehasonlítás/],
     ['best ai photo app', /összehasonlítás/], ['ai undress app', /nem nekünk való/],
     ['how much does grok ai cost', /szám/], ['copilot adoption rate 2026', /szám/],
+    // 12-01 Bing-lista: cégbevétel/pénzügy = statisztika, nem útmutató (ÁRAKAT/SZÁMOT NEM KÖZLÜNK)
+    ['how much money does chatgpt make', /szám/], ['open ai financials', /szám/],
     ['copilot ai gratis', /nem angol/], ['gemini (bot conversacional)', /nem angol/],
     ['gpt chat', /csak márkanév/], ['anthropic ai claude', /csak márkanév/],
     ['lovable ai', /ismeretlen márka/], ['viral air fryer', /nem AI-téma/],
