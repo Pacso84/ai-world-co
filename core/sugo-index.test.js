@@ -62,7 +62,7 @@ assert.deepEqual(await indexLetolt('braveleo', async () => { hivas++; throw new 
 assert.equal(hivas, 0);
 // minden FORRASOK-elem forrás-URL-je https, és minden elem mintája RegExp
 for (const [k, lista] of Object.entries(FORRASOK)) for (const f of lista) {
-  assert.ok(String(f.sitemap || f.lap || f.lista || f.egy).startsWith('https://'), k);
+  assert.ok(String(f.sitemap || f.lap || f.lista || f.llms || f.egy).startsWith('https://'), k);   // 12-01: + llms (Recraft)
   assert.ok(f.minta instanceof RegExp, k);
   if (f.egy) assert.ok(engedelyezett(f.egy), k + ': az egy-lapos forrás URL-je nincs az engedélylistán: ' + f.egy);   // 11-14
 }
@@ -321,6 +321,40 @@ for (const u of ['https://support.google.com/gemini/../accounts/x', 'https://sup
   const kert2 = [];
   await indexLetolt('openai', async url => { kert2.push(url); return { ok: true, text: async () => '<a href="/en/articles/1-x">Cikk egy</a>' }; });
   assert.equal(kert2.length, 1, 'temak nélkül nincs bejárás');
+}
+
+// 12-01: Suno (Intercom: kategória-oldalak → cikkek), Ideogram (sitemap, a cégbemutató nélkül),
+// Recraft (llms.txt — markdown-linkek, .md levágva, API/MCP nélkül), Upscayl (a projekt GitHub-wikije, előzmény-lap nélkül)
+{
+  // engedély: a cikkek igen, a szomszédos / fejlesztői részek nem
+  for (const u of ['https://help.suno.com/en/articles/3484161-what-are-personas', 'https://docs.ideogram.ai/create/ai-assistants',
+    'https://www.recraft.ai/docs/recraft-studio/vectorize', 'https://github.com/upscayl/upscayl/wiki/Guide'])
+    assert.ok(engedelyezett(u), 'engedélyezett: ' + u);
+  for (const u of ['https://help.suno.com/de/articles/1', 'https://suno.com/blog/x', 'https://github.com/upscayl/upscayl/issues/1',
+    'https://github.com/other/repo/wiki/Guide', 'https://www.recraft.ai/blog/x'])
+    assert.ok(!engedelyezett(u), 'nem engedélyezett: ' + u);
+  // Ideogram: a cégbemutató (about-ideogram) kimarad
+  const ix = '<loc>https://docs.ideogram.ai/create/ai-assistants</loc><loc>https://docs.ideogram.ai/about-ideogram/company</loc><loc>https://docs.ideogram.ai/prompting/basics</loc>';
+  assert.deepEqual((await indexLetolt('ideogram', async () => ({ ok: true, text: async () => ix }))).map(c => c.url),
+    ['https://docs.ideogram.ai/create/ai-assistants', 'https://docs.ideogram.ai/prompting/basics']);
+  // Recraft: llms.txt markdown-linkjei → HTML-cím (.md nélkül), a link szövege a cím; API/MCP kimarad
+  const llms = '# Recraft\n\n- [Vectorize an image](https://www.recraft.ai/docs/recraft-studio/vectorize.md): Turn a raster…\n' +
+    '- [Recraft API Quickstart](https://www.recraft.ai/docs/api-reference/getting-started.md): Get a key\n' +
+    '- [MCP tools](https://www.recraft.ai/docs/mcp-reference/tools.md)\n- [Plans](https://www.recraft.ai/docs/plans-and-billing/plans.md)\n';
+  assert.deepEqual(await indexLetolt('recraft', async () => ({ ok: true, text: async () => llms })),
+    [{ url: 'https://www.recraft.ai/docs/recraft-studio/vectorize', cim: 'Vectorize an image' },
+     { url: 'https://www.recraft.ai/docs/plans-and-billing/plans', cim: 'Plans' }]);
+  // Suno: kezdőlap → kategória-oldal → cikk (a meglévő téma-bejárás)
+  const S = 'https://help.suno.com';
+  const sl = { [S + '/en']: '<a href="/en/categories/550017-making-music">Making Music</a><a href="/en/search">Search</a>',
+    [S + '/en/categories/550017-making-music?hl=en']: '<a href="/en/articles/3484161">What are Personas?</a><a href="/en/articles/8049409">Create: Hooks</a>' };
+  const su = await indexLetolt('suno', async url => sl[url] ? { ok: true, text: async () => sl[url] } : { ok: false });
+  assert.deepEqual(su.map(c => c.cim), ['What are Personas?', 'Create: Hooks']);
+  // Upscayl: a wiki-lapok, a _history nélkül
+  const wk = '<a href="/upscayl/upscayl/wiki/Guide">Guide</a><a href="/upscayl/upscayl/wiki/Troubleshooting">Troubleshooting</a>' +
+    '<a href="/upscayl/upscayl/wiki/Home/_history">History</a><a href="/upscayl/upscayl/issues">Issues</a>';
+  assert.deepEqual((await indexLetolt('upscayl', async () => ({ ok: true, text: async () => wk }))).map(c => c.url),
+    ['https://github.com/upscayl/upscayl/wiki/Guide', 'https://github.com/upscayl/upscayl/wiki/Troubleshooting']);
 }
 
 console.log('✅ sugo-index: rendben');

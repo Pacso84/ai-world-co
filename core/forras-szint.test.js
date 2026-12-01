@@ -97,6 +97,25 @@ t('🆕 11-30: az új súgó-kulcsok és forrás-sorok megvannak', () => {
   for (const k of ['midjourney', 'picsart']) assert.ok(FORRASOK[k] && FORRASOK[k].length, 'FORRASOK.' + k);
 });
 
+// 12-01 (user: „a 4 új forrást … az egyéb útmutatókat” → „oké”): Suno, Ideogram, Recraft, Upscayl — curl-lel mérve 12-01 ($0)
+t('🆕 12-01: Suno, Ideogram, Recraft, Upscayl: teljes — aliasokkal; a Kling és a Galaxy Ring marad nincs', () => {
+  for (const [tool, ceg, kanon] of [
+    ['Suno', 'Suno', 'Suno'], ['Suno.ai', 'Suno.ai', 'Suno'], ['Suno', '', 'Suno'],
+    ['Ideogram', 'Ideogram', 'Ideogram'], ['Recraft', 'Recraft', 'Recraft'],
+    ['Upscayl', 'NVIDIA', 'Upscayl'], ['Upscayl', '', 'Upscayl']]) {
+    const r = forrasSzint(tool, ceg);
+    assert.equal(r.szint, 'teljes', tool + '/' + ceg);
+    assert.equal(r.eszkoz, kanon, tool + '/' + ceg);
+  }
+  for (const [nev, kulcs] of [['Suno', 'suno'], ['Ideogram', 'ideogram'], ['Recraft', 'recraft'], ['Upscayl', 'upscayl']]) {
+    assert.deepEqual(ESZKOZ_SZINT[nev].kulcsok, [kulcs], nev);
+    assert.ok(ESZKOZ_SZINT[nev].sugo.length, nev + ': súgó-előtag');
+    assert.ok(FORRASOK[kulcs] && FORRASOK[kulcs].length, 'FORRASOK.' + kulcs);
+  }
+  for (const [tool, ceg] of [['Kling', 'Kling'], ['Galaxy Ring', 'Samsung'], ['Vids', 'Google']]) assert.equal(sz(tool, ceg), 'nincs', tool);
+  assert.equal(forrasSzint('', 'Suno').eszkoz, 'Suno', 'csak cég: a Suno-sor');
+});
+
 t('részleges: csak a funkció léte igazolható', () => {
   for (const [tool, ceg] of [['DeepSeek', 'DeepSeek'], ['DeepSeek Chat', 'DeepSeek'], ['Kimi', 'Moonshot AI'],
     ['MiniMax Code', 'MiniMax'], ['Brave Leo', 'Brave']])
@@ -112,8 +131,7 @@ t('Kimi (11-18): a felhasználói súgó is a súgó-listán, a szint MARAD rés
 
 t('🧯 nincs jóváhagyott súgó: fék', () => {
   for (const [tool, ceg] of [['Meta AI', 'Meta'], ['Qwen', 'Alibaba'], ['Qwen Chat', 'Alibaba'], ['Alibaba Cloud', 'Alibaba'],
-    ['Suno.ai', 'Suno.ai'], ['Kling', 'Kling'], ['Recraft', 'Recraft'],
-    ['Ideogram', 'Ideogram'], ['Galaxy Ring', 'Samsung'], ['Upscayl', 'NVIDIA'],
+    ['Kling', 'Kling'], ['Galaxy Ring', 'Samsung'],   // 12-01: Suno, Recraft, Ideogram, Upscayl kapott súgót (lásd lent)
     ['Vids', 'Google'], ['Tabletop', 'Google'],   // 11-30: nincs olvasható hivatalos súgó (mérve) → marad nincs
     ['Project Genie', 'Google'], ['FooBot', 'Foo Inc']]) {
     const r = forrasSzint(tool, ceg);
