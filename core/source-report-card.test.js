@@ -26,7 +26,7 @@ import { dirname, join } from 'path';
 import { tmpdir } from 'os';
 import {
   judgeSource, reportLine, reportLineFromFile, collectArticleStats, sourceIdFromFile, runReportCard,
-  DEAD_FEED_DAYS, MIN_SAMPLE, BAD_RATIO, TRUTH_WINDOW_DAYS, UNFIXED_GRACE_HOURS
+  NEM_HIRFORRAS, DEAD_FEED_DAYS, MIN_SAMPLE, BAD_RATIO, TRUTH_WINDOW_DAYS, UNFIXED_GRACE_HOURS
 } from './source-report-card.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -606,11 +606,19 @@ await (async () => {
 t('A JAVÍTÁS TÉNYLEG SZÁMOL: az éles naplóból >0 blokk jut el a mérőig', () => {
   // Ez a lépés bukik, ha a mérő újra egy ürülő mappát néz. A régi kód
   // ÖSSZESEN 1 blokkot talált 57 forrásra — a napló 29-et rögzít.
-  const naploBlokk = elesNapok.reduce((s, nap) => s + elesNaplo[nap].filter(e => e.action === 'block').length, 0);
+  // 2026-12-01: a viszonyítási alap UGYANAZ a szűrő, amit a mérő használ (mért ablak + csak hírforrás).
+  // Korábban a napló TELJES állományához mérte: amikor az utolsó hírforrás-blokk kicsúszott a
+  // 14 napos ablakból, és bent csak útmutató / heti összefoglaló blokk maradt (ezeket a mérő
+  // szándékosan kihagyja), a helyes 0 is bukásnak számított.
+  const since = new Date(Date.now() - TRUTH_WINDOW_DAYS * 86400000).toISOString().slice(0, 10);
+  const merheto = (e) => e.action === 'block' && sourceIdFromFile(e.file) && !NEM_HIRFORRAS.has(sourceIdFromFile(e.file));
+  const naploOssz = elesNapok.reduce((s, nap) => s + elesNaplo[nap].filter(e => e.action === 'block').length, 0);
+  const naploBlokk = elesNapok.filter(nap => nap >= since)
+    .reduce((s, nap) => s + elesNaplo[nap].filter(merheto).length, 0);
   const per = collectArticleStats();
   const ossz = Object.values(per).reduce((s, a) => s + a.truthBlocks, 0);
-  console.log('     ↳ a mérőnél ' + ossz + ' blokk (a napló teljes állománya: ' + naploBlokk + ')');
-  if (naploBlokk === 0) { console.log('     ⚠️ az éles napló most üres — ezt a lépést kihagyom'); return; }
+  console.log('     ↳ a mérőnél ' + ossz + ' blokk (a naplóban mérhető: ' + naploBlokk + ', teljes állomány: ' + naploOssz + ')');
+  if (naploBlokk === 0) { console.log('     ⚠️ a mért ablakban most nincs hírforrás-blokk — ezt a lépést kihagyom'); return; }
   assert.ok(ossz > 0, 'a napló rögzít blokkokat, de a mérőhöz egy sem jut el');
 });
 
