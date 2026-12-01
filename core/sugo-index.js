@@ -186,8 +186,9 @@ export const FORRASOK = {
   claude: [{ sitemap: 'https://support.claude.com/sitemap.xml', minta: /\/en\/articles\// }],                    // 364
   mistral: [{ sitemap: 'https://help.mistral.ai/sitemap.xml', minta: /\/en\/articles\// }],                        // 43
   openai: [{ lap: 'https://help.openai.com/en/collections/3742473-chatgpt', alap: 'https://help.openai.com', minta: /^\/en\/articles\/\d+/ }], // 197
-  gemini: [{ lap: 'https://support.google.com/gemini/?hl=en', alap: 'https://support.google.com', minta: /^\/gemini\/answer\/\d+$/ }],          // 102
-  photos: [{ lap: 'https://support.google.com/photos/?hl=en', alap: 'https://support.google.com', minta: /^\/photos\/answer\/\d+$/ }],          // 77
+  // 12-01: `temak` = a kezdőlap téma-oldalait is bejárjuk (a kezdőlap csak a kiemelt cikkeket linkeli) — mért: gemini 107 → 141, photos 77 → 89
+  gemini: [{ lap: 'https://support.google.com/gemini/?hl=en', alap: 'https://support.google.com', minta: /^\/gemini\/answer\/\d+$/, temak: /^\/gemini\/topic\/\d+$/ }],
+  photos: [{ lap: 'https://support.google.com/photos/?hl=en', alap: 'https://support.google.com', minta: /^\/photos\/answer\/\d+$/, temak: /^\/photos\/topic\/\d+$/ }],
   // 11-05: EDDIG HIÁNYZOTT — a szolgaltatok() 'notebooklm'-et adott, de itt nem volt sora → üres lista, és a riport
   // naponta „kimaradt: index ×3”-at írt (mindhárom NotebookLM-útmutató). A súgó 07-16 óta a gemininotebook/ alatt van.
   notebooklm: [{ lap: 'https://support.google.com/gemininotebook/?hl=en', alap: 'https://support.google.com', minta: /^\/gemininotebook\/answer\/\d+$/ }],
@@ -220,8 +221,9 @@ export const FORRASOK = {
   braveleo: [{ egy: 'https://brave.com/leo/', cim: 'Brave Leo', minta: /./ }],    // egyetlen lap, letöltés nélkül
   // 11-30 (user-jóváhagyás: „Mind a 8”) — curl-lel mérve 11-30 ($0): HTTP 200, a cikkszöveg a HTML-ben van; a darabszám a mért cikk-szám
   word: [{ sitemap: 'https://support.microsoft.com/_sitemaps/word_en-us_1.xml', minta: /\/en-us\/word\// }],                  // 574
-  googledocs: [{ lap: 'https://support.google.com/docs/?hl=en', alap: 'https://support.google.com', minta: /^\/docs\/answer\/\d+$/ }],   // 81
-  googlemeet: [{ lap: 'https://support.google.com/meet/?hl=en', alap: 'https://support.google.com', minta: /^\/meet\/answer\/\d+$/ }],   // 58
+  // 12-01: téma-bejárással mért: docs 81 → 293 (benne a „Use inline captions & cross-references” cikk), meet 58 → 135
+  googledocs: [{ lap: 'https://support.google.com/docs/?hl=en', alap: 'https://support.google.com', minta: /^\/docs\/answer\/\d+$/, temak: /^\/docs\/topic\/\d+$/ }],
+  googlemeet: [{ lap: 'https://support.google.com/meet/?hl=en', alap: 'https://support.google.com', minta: /^\/meet\/answer\/\d+$/, temak: /^\/meet\/topic\/\d+$/ }],
   googleflow: [{ lap: 'https://support.google.com/flow/?hl=en', alap: 'https://support.google.com', minta: /^\/flow\/answer\/\d+$/ }],   // 25
   // 11-30 javítás: a Midjourney és a Picsart cikkoldala gépi lekérésre 403 (Cloudflare) → az eszköz szintje NINCS (core/forras-szint.js);
   // a forrás-sor és az engedély MARAD, hogy a CI súgó-próba (sugo-proba.yml) mérhesse — a szint csak annak eredménye után változhat
@@ -232,20 +234,63 @@ export const FORRASOK = {
 };
 export const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
+/**
+ * 12-01: TÉMA-BEJÁRÁS (Google-súgók). A kezdőlap csak a kiemelt cikkeket linkeli; a többi a /<termék>/topic/<szám>
+ * oldalakon van. Szintenként (legfeljebb TEMA_MELYSEG) a még nem látott téma-oldalakat töltjük le, összesen legfeljebb
+ * TEMA_MAX lapot (futásonként kulcsonként egyszer hívják, a hívók gyorsítótáraznak). Csak a `temak` mintára illő,
+ * azonos hostú útvonalat követünk — keresőt, más terméket, külső linket nem.
+ */
+export const TEMA_MELYSEG = 2;
+export const TEMA_MAX = 40;
+
+/** HTML → a téma-mintára illő, egyedi relatív útvonalak (query/hash nélkül), előfordulási sorrendben. */
+function temaLinkek(html, alap, temak) {
+  const ki = [];
+  for (const m of String(html || '').matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+    let href = m[1].replace(/&amp;/g, '&');
+    if (href.startsWith(alap)) href = href.slice(alap.length);
+    if (!href.startsWith('/')) continue;
+    const ut = href.split('?')[0].split('#')[0];
+    if (temak.test(ut) && !ki.includes(ut)) ki.push(ut);
+  }
+  return ki;
+}
+
 /** Egy szolgáltató cikklistája. Hibánál üres lista (a futás nem áll meg). */
 export async function indexLetolt(szolg, fetchFn = fetch) {
   const ki = [];
+  const letolt = async url => {
+    const r = await fetchFn(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(30000) });
+    return r && r.ok ? await r.text() : null;
+  };
   for (const f of FORRASOK[szolg] || []) {
     // egy-lapos forrás: nincs mit letölteni. `termekoldal: true` = a lap a TERMÉK bemutatója, nem súgócikk: csak azt igazolja, hogy a funkció
     // létezik, használati esetet nem (core/sugo-horgony.js: ilyen forrásból csak „Getting started with …” bevezető horgonyozható; 11-17 mérés)
     if (f.egy) { ki.push({ url: f.egy, cim: f.cim, termekoldal: true }); continue; }
     try {
-      const r = await fetchFn(f.sitemap || f.lap || f.lista, { headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(30000) });
-      if (!r.ok) continue;
-      const t = await r.text();
+      const t = await letolt(f.sitemap || f.lap || f.lista);
+      if (t === null) continue;
       ki.push(...(f.sitemap ? sitemapCikkek(t, f.minta, f.kizar)
         : f.lista ? listaCikkek(t, f.alap, f.minta, f.kizar)
         : linkCikkek(t, f.alap, f.minta, f.kizar)));
+      if (f.lap && f.temak) {
+        const latott = new Set(ki.map(c => c.url));
+        const bejart = new Set();
+        let szint = temaLinkek(t, f.alap, f.temak);
+        for (let d = 1; d <= TEMA_MELYSEG && szint.length; d++) {
+          const kov = [];
+          for (const ut of szint) {
+            if (bejart.has(ut) || bejart.size >= TEMA_MAX) continue;
+            bejart.add(ut);
+            let h = null;
+            try { h = await letolt(f.alap + ut + '?hl=en'); } catch { /* egy téma-oldal hibája nem viszi el a többit */ }
+            if (h === null) continue;
+            for (const c of linkCikkek(h, f.alap, f.minta, f.kizar)) if (!latott.has(c.url)) { latott.add(c.url); ki.push(c); }
+            for (const u of temaLinkek(h, f.alap, f.temak)) if (!bejart.has(u) && !kov.includes(u)) kov.push(u);
+          }
+          szint = kov;
+        }
+      }
     } catch { /* a következő forrás még mehet */ }
   }
   return ki;

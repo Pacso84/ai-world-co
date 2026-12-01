@@ -279,4 +279,48 @@ for (const u of ['https://support.google.com/gemini/../accounts/x', 'https://sup
   ['https://docs.together.ai/docs/quickstart']);
 }
 
+// 12-01: a Google-súgók kezdőlapja csak a KIEMELT cikkeket linkeli (Docs 81 a ~300-ból) — a horgony ezért nem talált
+// pl. „Use inline captions & cross-references in Google Docs” cikket (11-30/12-01: Docs, Meet „nincs illő súgócikk”).
+// A `temak` minta: a kezdőlap téma-oldalait (/<termék>/topic/<szám>) is bejárjuk, legfeljebb TEMA_MELYSEG szintig és
+// TEMA_MAX lapig. (robots.txt: a /topic/ engedélyezett, csak a /search és /api tiltott — mérve 12-01.)
+{
+  const { TEMA_MAX, TEMA_MELYSEG } = await import('./sugo-index.js');
+  assert.ok(TEMA_MELYSEG >= 1 && TEMA_MELYSEG <= 3, 'értelmes bejárási mélység');
+  assert.ok(TEMA_MAX >= 20 && TEMA_MAX <= 60, 'a futásonkénti letöltés korlátos');
+  for (const k of ['googledocs', 'googlemeet', 'gemini', 'photos']) {
+    assert.ok(FORRASOK[k][0].temak instanceof RegExp, k + ': hiányzik a téma-bejárás');
+    assert.ok(FORRASOK[k][0].temak.test('/' + FORRASOK[k][0].lap.split('/')[3] + '/topic/123'), k + ': a minta a saját téma-oldalait fogja');
+    assert.ok(!FORRASOK[k][0].temak.test('/' + FORRASOK[k][0].lap.split('/')[3] + '/search'), k + ': a keresőt nem járja');
+  }
+  const G = 'https://support.google.com';
+  const lapok = {
+    [G + '/docs/?hl=en']: '<a href="/docs/answer/1">Kiemelt cikk</a><a href="/docs/topic/10">Téma</a><a href="/docs/search?q=x">Keresés</a><a href="/meet/topic/99">Más termék</a>',
+    [G + '/docs/topic/10?hl=en']: '<a href="https://support.google.com/docs/answer/2?hl=en">Use inline captions &amp; cross-references in Google Docs</a><a href="/docs/topic/11">Al-téma</a><a href="/docs/answer/1">Kiemelt cikk</a>',
+    [G + '/docs/topic/11?hl=en']: '<a href="/docs/answer/3">Mély cikk</a><a href="/docs/topic/10">vissza</a><a href="/docs/topic/12">még mélyebb</a>',
+    [G + '/docs/topic/12?hl=en']: '<a href="/docs/answer/4">Túl mély</a>'
+  };
+  const kert = [];
+  const fetchFn = async url => { kert.push(url); return lapok[url] ? { ok: true, text: async () => lapok[url] } : { ok: false, text: async () => '' }; };
+  const ki = await indexLetolt('googledocs', fetchFn);
+  const urlek = ki.map(c => c.url);
+  assert.deepEqual(urlek.slice(0, 3), [G + '/docs/answer/1', G + '/docs/answer/2', G + '/docs/answer/3'], 'a kezdőlap cikkei elöl, utánuk a téma-oldalaké, sorrendben');
+  assert.equal(new Set(urlek).size, urlek.length, 'nincs ismétlődő cikk');
+  assert.equal(ki.find(c => c.url === G + '/docs/answer/2').cim, 'Use inline captions & cross-references in Google Docs');
+  assert.ok(!kert.some(u => /\/search|\/meet\//.test(u)), 'keresőt és más terméket nem tölt le: ' + kert.join(' '));
+  assert.equal(kert.filter(u => u.includes('/docs/topic/10')).length, 1, 'egy téma-oldalt egyszer tölt le (kör esetén is)');
+  if (TEMA_MELYSEG === 2) assert.ok(!urlek.includes(G + '/docs/answer/4') && !kert.some(u => u.includes('/topic/12')), 'a mélységkorlát tart');
+  // plafon: 100 téma-oldal a kezdőlapon → legfeljebb TEMA_MAX letöltés a kezdőlapon felül
+  const sok = '<a href="/docs/answer/1">A</a>' + Array.from({ length: 100 }, (_, i) => `<a href="/docs/topic/${500 + i}">T${i}</a>`).join('');
+  let n = 0;
+  await indexLetolt('googledocs', async url => { n++; return { ok: true, text: async () => (url.includes('/topic/') ? '' : sok) }; });
+  assert.ok(n <= 1 + TEMA_MAX, 'a téma-letöltés plafonja tart: ' + n);
+  // egy téma-oldal hibája nem viszi el a többit
+  const hibas = await indexLetolt('googledocs', async url => { if (url.includes('/topic/11')) throw new Error('x'); return lapok[url] ? { ok: true, text: async () => lapok[url] } : { ok: false }; });
+  assert.ok(hibas.some(c => c.url === G + '/docs/answer/2'), 'a hibás al-téma mellett a többi cikk megmarad');
+  // a nem-Google `lap` forrás (temak nélkül) változatlanul csak a kezdőlapot tölti le
+  const kert2 = [];
+  await indexLetolt('openai', async url => { kert2.push(url); return { ok: true, text: async () => '<a href="/en/articles/1-x">Cikk egy</a>' }; });
+  assert.equal(kert2.length, 1, 'temak nélkül nincs bejárás');
+}
+
 console.log('✅ sugo-index: rendben');
