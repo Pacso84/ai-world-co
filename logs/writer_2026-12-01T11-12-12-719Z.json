@@ -1,0 +1,92 @@
+{
+  "started_at": "2026-12-01T11:10:34.403Z",
+  "drafts_total": 5,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 2,
+  "merged_total": 1,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 2,
+    "html": 3,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0174082,
+  "by_article": [
+    {
+      "draft": "2026-12-01T11-10-34-095Z_zapier-blog_Your_agent_builds_it__Zapier_keeps_it_running__Age.json",
+      "writer_output": "WRITER_2026-12-01T11-10-34-095Z_zapier-blog_Your_agent_builds_it__Zapier_keeps_it_running__Age.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0037078,
+      "duration_ms": 12450,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-11-30T19-10-32-966Z_google-gemini_What_this_year_s_Black_Friday_trends_say_about_how.json",
+      "writer_output": "WRITER_2026-11-30T19-10-32-966Z_google-gemini_What_this_year_s_Black_Friday_trends_say_about_how.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 4915,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0035558,
+      "duration_ms": 10930,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-11-30T20-39-52-769Z_github-copilot-changelog_Automation_and_more_in_GitHub_Copilot_for_JetBrain.json",
+      "writer_output": "WRITER_2026-11-30T20-39-52-769Z_github-copilot-changelog_Automation_and_more_in_GitHub_Copilot_for_JetBrain.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "GitHub Copilot code review and JetBrains updates",
+      "source_via": [
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 7242,
+      "source_overlap_words": 13,
+      "cost_usd": 0.0044292,
+      "duration_ms": 17868,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-01T11-10-34-094Z_elevenlabs_How_CyberAgent_Legit_made_music_for_the_dance_floo.json",
+      "writer_output": "WRITER_2026-12-01T11-10-34-094Z_elevenlabs_How_CyberAgent_Legit_made_music_for_the_dance_floo.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 3723,
+      "source_overlap_words": 12,
+      "cost_usd": 0.003622,
+      "duration_ms": 12421,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 1,
+  "termek_extra": 0,
+  "finished_at": "2026-12-01T11:12:12.719Z",
+  "duration_seconds": 98.316
+}

@@ -1,32 +1,17 @@
 {
-  "at": "2026-11-30T05:02:29.749Z",
-  "db": 10,
+  "at": "2026-12-01T11:13:08.777Z",
+  "db": 6,
   "eszkozok": {
-    "Word": 1,
     "Tabletop": 1,
-    "Google Docs": 1,
     "Vids": 1,
-    "Together AI": 1,
-    "Meet": 1,
-    "Flow": 1,
-    "Zapier": 1,
-    "Picsart": 2
+    "Picsart": 3,
+    "Search": 1
   },
   "minta": [
-    {
-      "id": "how-to-check-a-word-document-for-missing-headings-on-windows",
-      "title": "How to Check a Word Document for Missing Headings on Windows",
-      "eszkoz": "Word"
-    },
     {
       "id": "how-to-sign-up-for-google-tabletop-and-create-your-first-gro",
       "title": "How to sign up for Google Tabletop and create your first group plan",
       "eszkoz": "Tabletop"
-    },
-    {
-      "id": "add-inline-captions-cross-references-and-tables-of-captions-",
-      "title": "How to use Add inline captions, cross-references, and tables of captions in Google Docs",
-      "eszkoz": "Google Docs"
     },
     {
       "id": "how-to-use-the-assets-section-in-google-vids-to-reuse-your-m",
@@ -34,24 +19,9 @@
       "eszkoz": "Vids"
     },
     {
-      "id": "how-to-enable-zero-data-retention-in-together-ai-to-protect-",
-      "title": "How to enable zero data retention in Together AI to protect your prompts",
-      "eszkoz": "Together AI"
-    },
-    {
-      "id": "how-to-enable-or-adjust-1080p-video-quality-in-google-meet-o",
-      "title": "How to enable or adjust 1080p video quality in Google Meet on the web",
-      "eszkoz": "Meet"
-    },
-    {
       "id": "how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
       "title": "How to create a Thanksgiving invitation with Picsart Flow templates",
-      "eszkoz": "Flow"
-    },
-    {
-      "id": "how-to-export-your-openai-agent-builder-workflows-and-rebuil",
-      "title": "How to export your OpenAI Agent Builder workflows and rebuild them in Zapier",
-      "eszkoz": "Zapier"
+      "eszkoz": "Picsart"
     },
     {
       "id": "how-to-create-voiceovers-with-seed-tts-3-0-in-picsart-ai-pla",
@@ -62,6 +32,11 @@
       "id": "how-to-use-topaz-generative-upscale-to-enlarge-and-restore-y",
       "title": "How to use Topaz Generative Upscale to enlarge and restore your photos",
       "eszkoz": "Picsart"
+    },
+    {
+      "id": "how-to-opt-out-of-ai-training-on-your-google-search-activity",
+      "title": "How to opt out of AI training on your Google Search activity",
+      "eszkoz": "Search"
     }
   ]
 }

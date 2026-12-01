@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-sort-your-monthly-spending-into-categories-using-your",
+    "company": "",
+    "tool": "",
+    "icon": "🧾",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-01T11:14:12.938Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0048542,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-01T11:14:22.526Z",
+    "slug": "how-to-sort-your-monthly-spending-into-categories-using-your-own-numbe",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1479
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, beginner-friendly guide with strong structure, proper privacy guidance, and actionable steps. Each step includes a 'you'll know it worked' checkpoint and fallbacks for varying screens or plans.",
+      "_aiCost": 0.0008326,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-01T11:15:55.439Z",
+    "seo": {
+      "keywords": [
+        "sort monthly spending into categories",
+        "categorize bank transactions with AI",
+        "AI chat expense tracker",
+        "how to categorize credit card spending",
+        "group transactions by category ChatGPT",
+        "track where my money goes each month",
+        "sort bank statement transactions"
+      ],
+      "seo_title": "Sort Your Monthly Spending Into Categories With AI",
+      "meta_description": "Paste one month of bank or card transactions into an AI chat to sort them into categories with totals. Remove account numbers first and check the totals.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-01T11:16:25.946Z"
+    },
+    "fact_verified_at": "2026-12-01T11:23:10.922Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Sort Your Monthly Spending Into Categories Using Your Own Numbers\"\nsubtitle: \"Paste one month of your own transactions into an AI chat and see, in about 20 minutes, where your money actually went.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"budgeting\", \"everyday-ai\"]\n---\n\n# How to Sort Your Monthly Spending Into Categories Using Your Own Numbers\n\n> **In short:** You will learn to paste one month of your bank or card transactions into an AI chat assistant and get them grouped into categories with totals. Most important: remove account numbers and personal details first, and check the totals yourself.\n\nMost of us know roughly what we spend, but \"roughly\" tends to hide the surprises. In this guide you will take one month of your own transactions, clean them up, and ask an AI chat assistant to sort them into clear categories like groceries, eating out, and subscriptions. It works the same way with ChatGPT, Gemini, Claude, or most other assistants, so use whichever one you already have.\n\n## Before you start\n\n- **An account with any AI chat assistant.** A free account is usually enough for one month of transactions, though limits can change, so check your app.\n- **One month of transactions** from your bank or card website or app. A downloaded spreadsheet (often called a CSV file) works best.\n- **About 20 to 30 minutes** in total, plus a few minutes to check the results.\n\n## Step 1 — Get one month of transactions\n\nLog in to your bank or card account on a computer, which is usually easier than a phone for this. Look for a section called something like statements, transactions, or activity, then choose one full calendar month, such as last month. Look for a download option, often labeled export, download, or a file icon. Choose the spreadsheet or CSV format if it's offered. If there is no download button, you can select the rows on screen, copy them, and paste them into a plain document. Your screen may look different depending on your bank, so if you can't find the section, search the site for \"statement\" or \"transactions.\" Stick to one month at a time so the totals are easy to compare later.\n\nYou'll know it worked when you have a file or a block of text with one line per purchase, each showing a date, a merchant name, and an amount.\n\n## Step 2 — Remove the private details\n\nBefore anything goes into an AI tool, take a minute to clean the list. Open the file in a spreadsheet program or a simple text editor. Delete any account numbers, card digits, addresses, phone numbers, and full names of people you paid. Keep the three things the sorting needs: the date, the merchant or description, and the amount. Look for a column named something like account or card number and delete it, or select and remove those pieces from the text. If a description contains a personal name, such as \"Transfer to Maria Lopez,\" you can shorten it to \"Transfer\" or \"Maria\" before you paste. Save a copy of the cleaned version and keep your original file somewhere safe.\n\nYou'll know it worked when each line shows only a date, a short description, and an amount, with no numbers that identify your account.\n\n## Step 3 — Ask the assistant to sort the list\n\nOpen a new chat with your AI assistant. You should see an empty chat with a message box at the bottom. Type your instructions first, then paste the cleaned list below them. Replace the words in square brackets with your own details. Keep your instructions short and specific, because the clearer the request, the more useful the answer.\n\n💬 Example: \"Below is my list of transactions for [month]. Group each one into a category such as groceries, eating out, housing, transport, subscriptions, or other. Then give me the total for each category.\"\n\nPress send. The assistant usually writes its answer below your message, and for a long list it may take a moment to finish. If it stops partway through or asks you to continue, reply with \"continue\" and it will pick up where it left off.\n\nYou'll know it worked when the reply lists your categories with an amount next to each one.\n\n## Step 4 — Ask for a table you can check\n\nA list of sentences is hard to scan, so ask for a table. Type a follow-up in the same chat. Tables are easy to copy into a spreadsheet later, and they make it easier to spot a category that looks too large.\n\n💬 Example: \"Show the results as a table with three columns: category, total amount, and number of transactions. Then list any transactions you were unsure about.\"\n\nThe assistant's answer usually appears as a grid with rows and columns. If the table doesn't appear, the answer may have come out as plain text, so ask again and add \"use a table.\" If you are using a free plan and the chat gets very long, you may see a message that it's getting too long, so start a new chat and paste just the table.\n\nYou'll know it worked when you can read the categories side by side with their totals and counts.\n\n## Step 5 — Check the totals against your statement\n\nThis is the most important step. AI assistants are helpful with sorting, but they can miscount, put one purchase in the wrong group, or miss a line. Add up a few numbers yourself. Pick the largest category and check that its total matches the purchases you can see in your own list. Then look at the grand total of all categories and compare it with your statement's total for the month. Look for a line at the bottom of your statement showing the total spent or total debits, and use that as your benchmark.\n\nIf something is off, tell the assistant exactly what to fix.\n\n💬 Example: \"Move [merchant name] from [old category] to [new category], then recalculate the totals.\"\n\nYou'll know it worked when the category totals add up to the same amount as your statement, or when you can explain any small difference.\n\n## Step 6 — Save your categories for next month\n\nOnce your categories feel right, you can reuse them. Some AI apps let you save instructions or create a project where your category list stays in place. Look for a feature called projects, custom instructions, or memory in the settings or menu, and check whether it's included in your plan, since some of these features may require a paid plan. If you don't see one, copy your category list into a note on your phone or computer so you can paste it next month.\n\n💬 Example: \"Use these categories every time I share my transactions: groceries, eating out, housing, transport, subscriptions, medical, and other.\"\n\nYou'll know it worked when the next time you start a chat, your categories are ready to use without retyping them.\n\n## Common mistakes\n\n- **Pasting private details.** Account numbers and full addresses don't belong in any chat. The fix is Step 2: delete them before you paste anything.\n- **Trusting the totals without checking.** A long list can contain small errors. The fix is Step 5: compare the grand total with your statement and spot-check the biggest category.\n- **Mixing in transfers and card payments.** Paying a credit card from your checking account shows up twice, once as the payment and once as the purchases. The fix is to tell the assistant to leave out \"payments\" and \"transfers\" so your spending isn't counted twice.\n\nKeep in mind that the assistant can't see your bank account, can't fix errors in your bank's records, and can't decide what you should cut or keep. The categories show you where the money went, and what to do about it is your decision.\n\n## What this means for you\n\n- **In everyday life:** A monthly sort can show you that eating out or subscriptions added up to more than you guessed, and that gives you a clear picture to think about.\n- **For your business or work:** The same method works for a small business's card expenses or a freelancer's monthly receipts, as long as you remove sensitive details first and check the totals against official records.\n- **If you're just getting started:** Begin with one month and one list. You don't need to set up anything fancy, only copy, clean, paste, and check.\n\n## Try it now\n\nPick any one week of your recent transactions, delete the account numbers, and paste that week into a new chat with this request: \"Group these transactions into categories and give me the total for each one.\" See which category is biggest, then decide whether anything surprised you.",
+  "original_title": "How to Sort Your Monthly Spending Into Categories Using Your Own Numbers"
+}

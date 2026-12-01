@@ -37,22 +37,25 @@
     "guide_worthy": false,
     "pairing_reason": "The provided article is already a generic how-to guide, not a news article announcing a specific new feature.",
     "seo": {
-      "meta_description": "Learn how to use Claude for multi-step daily tasks. This guide shows you how to get started and manage emails, meetings, and research with AI.",
       "keywords": [
-        "how to use Claude AI",
-        "Claude for daily tasks",
-        "multi-step tasks with AI",
-        "Claude AI guide",
-        "Anthropic Claude tutorial",
-        "Claude for productivity"
+        "claude for everyday tasks",
+        "using claude for daily tasks",
+        "claude ai daily tasks",
+        "how to use claude",
+        "claude multi-step tasks",
+        "anthropic claude assistant",
+        "claude free account"
       ],
-      "seo_score": 8,
-      "suggestions": [
-        "Include specific prompt examples readers can copy-paste for emails or research.",
-        "Clarify the difference between the free and Pro plans in a simple comparison table.",
-        "Add a section on creating a project or 'artifact' to visualize multi-step workflows."
+      "seo_title": "How to Use Claude for Multi-Step Daily Tasks",
+      "meta_description": "Step-by-step guide to using Claude, Anthropic's AI assistant, for daily tasks. Set up a free account and work through your to-do list in one chat.",
+      "keresesek": [
+        "claude for everyday tasks",
+        "using claude for daily tasks",
+        "claude ai daily tasks"
       ],
-      "optimised_at": "2026-07-24T10:17:28.346Z"
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-01T11:19:18.751Z"
     },
     "social": true,
     "social_at": "2026-07-24T10:26:45.247Z",

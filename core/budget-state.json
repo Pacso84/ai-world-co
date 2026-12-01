@@ -1,11 +1,5 @@
 {
   "days": {
-    "2026-10-17": {
-      "total": 0.344019,
-      "byProvider": {
-        "openrouter": 0.344019
-      }
-    },
     "2026-10-18": {
       "total": 0.257024,
       "byProvider": {
@@ -268,6 +262,12 @@
       "total": 0.3153,
       "byProvider": {
         "openrouter": 0.3153
+      }
+    },
+    "2026-12-01": {
+      "total": 0.117979,
+      "byProvider": {
+        "openrouter": 0.117979
       }
     }
   }

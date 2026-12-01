@@ -1,0 +1,38 @@
+{
+  "started_at": "2026-12-01T11:14:13.073Z",
+  "total": 2,
+  "passed": 1,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00299096,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "rejected": "REJECTED_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "decision": "FAIL",
+      "score": 7,
+      "cost_usd": 0.00075638
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-sort-your-monthly-spending-into-categories-using-your.json",
+      "article": "ARTICLE_GUIDE_how-to-sort-your-monthly-spending-into-categories-using-your.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0008326
+    }
+  ],
+  "nev_felulbiralva": [
+    {
+      "file": "WRITER_GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
+      "cim": "How to enable zero data retention in Together AI to protect your prompts",
+      "nevek": [
+        "security incident"
+      ],
+      "ujrabiralat": true,
+      "dontes": "FAIL"
+    }
+  ],
+  "finished_at": "2026-12-01T11:14:22.526Z",
+  "duration_seconds": 9.453
+}

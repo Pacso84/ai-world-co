@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "written_at": "2026-12-01T11:12:00.097Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0044292,
+    "original_draft": "2026-11-30T20-39-52-769Z_github-copilot-changelog_Automation_and_more_in_GitHub_Copilot_for_JetBrain.json",
+    "source_id": "github-copilot-changelog",
+    "source_name": "GitHub Changelog – Copilot (hivatalos)",
+    "source_link": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+    "source_links": [
+      "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+      "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    ],
+    "source_snippet_len": 502,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 7242,
+    "source_text_key": "0eb2536e34c148f4",
+    "source_overlap_words": 13,
+    "merged_from": 2,
+    "merged_theme": "GitHub Copilot code review and JetBrains updates",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-01T11:12:21.187Z",
+    "slug": "what-github-copilot-s-code-review-changes-and-jetbrains-updates-mean-f",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 865
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid explainer with clear explanations of technical terms, proper structure including a hook, the required What this means for you section, and a practical wrap-up. The math example illustrating reviewer effectiveness is accurate, claims are properly attributed to GitHub, and the tone is friendly and non-judgmental. No prohibited content, rankings, or clichés detected. Readable for business audiences while respecting developers.",
+      "_aiCost": 0.0028212,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-01T11:12:42.457Z",
+    "guide_worthy": false,
+    "pairing_reason": "Developer-focused update about internal code review tiers and a Preview feature for JetBrains IDE users — not a named consumer feature ordinary people can use today",
+    "image_v": 2,
+    "image_at": "2026-12-01T11:14:58.892Z",
+    "seo": {
+      "keywords": [
+        "what is github copilot code review",
+        "github copilot code review",
+        "github copilot jetbrains plugin",
+        "github copilot scheduled tasks",
+        "ai code review pull requests",
+        "jetbrains copilot automation preview"
+      ],
+      "seo_title": "GitHub Copilot Code Review and JetBrains Updates",
+      "meta_description": "GitHub says several smaller AI reviewers can catch more bugs than one larger one, and its JetBrains plugin adds scheduled tasks in Preview.",
+      "keresesek": [
+        "what is github copilot code review",
+        "can github run code"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-01T11:16:07.732Z"
+    },
+    "fact_verified_at": "2026-12-01T11:23:36.606Z"
+  },
+  "article_markdown": "---\ntitle: \"What GitHub Copilot's Code Review Changes and JetBrains Updates Mean for You\"\nsubtitle: \"GitHub says several smaller AI reviewers can catch more bugs than one large one, and its JetBrains plugin gains scheduled automated tasks.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"github-copilot\", \"code-review\", \"jetbrains\", \"ai-for-developers\", \"getting-started\"]\n---\n\n# What GitHub Copilot's Code Review Changes and JetBrains Updates Mean for You\n\n> **In short:** GitHub says that several smaller, independent AI reviewers working on the same code change can catch more bugs than one stronger reviewer at a similar cost. Its GitHub Copilot plugin for JetBrains coding tools also adds scheduled automated tasks, currently in Preview.\n\nImagine you are one of the people who checks a coworker's changes before they go live. The more code your team writes with AI help, the harder it gets to read every line carefully. This pair of GitHub announcements is about helping with that job, and about a few quality-of-life updates for developers who use JetBrains editors.\n\n## Why more reviewers can catch more bugs\n\nCode changes on GitHub are usually proposed as a **pull request** (a bundle of proposed edits that a team looks over before merging them into the main project). An AI reviewer reads that bundle and leaves comments. The hard part is balance. If the AI misses real bugs, people stop trusting its silence. If it floods the page with false alarms, people stop reading its comments.\n\nGitHub says it found that several smaller reviewers, each working independently and using different AI models, often beat a single reviewer powered by a stronger model, when the total cost is the same. Each model has its own strengths and blind spots, so a mix can notice things one model would skip.\n\nHere is the simple math GitHub uses to show the idea. Say one reviewer has a 60% chance of catching a certain bug. Run it twice, independently, and the chance that at least one run catches it rises to about 84%. Run it three times and it rises to about 94%. The cost goes up with each run, and review can take a bit longer because the team waits for the slowest reviewer to finish. These figures are GitHub's illustration, not a promise about your code.\n\n## How the reviews get combined\n\nSeveral reviewers can produce overlapping comments, so GitHub merges their findings into one review. It describes two methods:\n\n- **Voting**: findings flagged by enough reviewers get kept, and lonely findings get dropped. It is fast and inexpensive.\n- **Agentic aggregation**: an AI agent (a program that can take several steps on its own) reviews the combined findings, settles disagreements, and double-checks them. It takes longer and costs more.\n\nGitHub says it used this approach to rebuild the Lite and Balanced review tiers and to add a new Max tier for the most important pull requests. Check the official pricing page for what each tier costs.\n\n## What the JetBrains update adds\n\nJetBrains is a company that makes coding editors such as IntelliJ IDEA. GitHub's update for its Copilot plugin (an add-on that brings the AI into the editor) includes:\n\n- **Automation (Preview)**: you can create automated tasks and run them on a regular schedule. Preview means an early version that may still change.\n- **More model choices**: you can set up Microsoft Foundry and Azure OpenAI models in the Copilot agent and pick a \"thinking effort\" (how much reasoning the model spends before answering).\n- **Session pickup**: when you open a session from the Copilot app, IntelliJ IDEA takes you straight to it.\n- **Fixes**: GitHub says it fixed issues that could delete saved chat history and that could block sign-in behind an HTTPS proxy (a network gateway some workplaces use).\n- **A support change**: Copilot no longer supports JetBrains IDEs 2025.2. GitHub recommends 2025.3 or later.\n\n## What this means for you\n\n- **In everyday life**: If you are not a programmer, the main idea is still useful. AI tools work best as a second pair of eyes, not a final judge. Keep a human in the loop for anything important.\n- **For your business or work**: If your team reviews code, a mix of reviewers and a clear tier choice can help you decide how much checking each change deserves. Start with the tier that fits your riskiest projects.\n- **If you're just getting started**: Read GitHub's announcement first, then look at your current plugin version. If it is older than 2025.3, update before anything else.\n- **If you already use it**: Try the scheduled automation in Preview on a low-risk, repetitive task, such as a weekly check that runs on a schedule you set. Keep your feedback in mind, since GitHub asks users to share it through the in-product options or its issues page.\n\n## Wrap-up\n\nGitHub's main lesson is that AI review works better as a team of different reviewers than as one very strong voice. The JetBrains update adds scheduled tasks, more model options, and smoother settings. Your next step is simple: check your JetBrains version, update the GitHub Copilot plugin if needed, and read GitHub's announcement so you know which review tier fits your team's work.",
+  "original_title": "Automation and more in GitHub Copilot for JetBrains"
+}

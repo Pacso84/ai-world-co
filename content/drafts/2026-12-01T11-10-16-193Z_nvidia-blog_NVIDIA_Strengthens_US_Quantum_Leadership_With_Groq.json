@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "scraped_at": "2026-12-01T11:10:16.193Z",
+    "source_id": "nvidia-blog",
+    "source_name": "NVIDIA Blog (hivatalos)",
+    "source_country": "US",
+    "relevance": {
+      "index": 7,
+      "relevant": true,
+      "score": 6,
+      "category": "ai-news",
+      "reason": "Quantum computing breakthrough with AI applications - significant tech advancement showing AI's future potential"
+    }
+  },
+  "title": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+  "link": "https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/",
+  "pub_date": "Tue, 01 Dec 2026 10:00:02 +0000",
+  "author": "Sam Stanwyck",
+  "content_snippet_len": 400,
+  "content_full_len": 7125,
+  "categories": [
+    "AI Infrastructure",
+    "Research",
+    "Supercomputing",
+    "CUDA",
+    "GTC 2026",
+    "Quantum Computing"
+  ]
+}

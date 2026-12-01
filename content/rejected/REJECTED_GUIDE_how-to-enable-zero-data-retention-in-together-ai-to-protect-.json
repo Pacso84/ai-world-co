@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-enable-zero-data-retention-in-together-ai-to-protect-",
+    "company": "Together AI",
+    "tool": "",
+    "icon": "🆕",
+    "level": "beginner",
+    "source_news": {
+      "file": "ARTICLE_2026-11-22T03-58-38-682Z_together_Security_event__Prompt_leakage_for_requests_in_Jun.json",
+      "title": "Security event: Prompt leakage for requests in June and July of 2026"
+    },
+    "official_sources": [
+      {
+        "url": "https://docs.together.ai/docs/zero-data-retention",
+        "title": "Zero data retention"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-01T11:13:50.167Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0051839,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "rejected",
+    "rejected_at": "2026-12-01T11:14:19.837Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1315
+    },
+    "ai_review": {
+      "overall_score": 7,
+      "clarity_score": 6,
+      "decision": "FAIL",
+      "issues": [
+        "Beginner clarity too low (6/10): steps are vague or could mislead a first-time user",
+        "Step 1 says 'Look for it in your account menu or settings area, usually in a corner of the screen. Some layouts use a gear icon' — vague location, no specific menu path",
+        "Step 2 says 'If the Privacy section doesn't open, try scrolling the page or refreshing your browser' — weak fallback, doesn't tell the reader what to look for",
+        "Step 5 instructs to 'email Together AI's privacy team at the address listed in the help center' — the actual address isn't given, so the step isn't completable from the article alone",
+        "Pricing-sensitive UI details (switch vs on-off control) are hedged but never given concretely, leaving a beginner uncertain about what they're seeing"
+      ],
+      "verdict": "Structure, brand voice, and tone are solid, but the guide lacks concrete UI specifics (exact menu paths, fallback screens) a true beginner needs to follow every step without help. Send back for tightening the navigation details and providing the privacy contact or a verifiable path to it.",
+      "_aiCost": 0.00075638,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1,
+      "nev_felulbiralva": {
+        "nevek": [
+          "security incident"
+        ],
+        "kivett_kifogasok": [
+          "Article contains unverified factual claims - references a 'security incident' and specific help article wording without confirmation, risking hallucination"
+        ]
+      }
+    },
+    "reason": "Structure, brand voice, and tone are solid, but the guide lacks concrete UI specifics (exact menu paths, fallback screens) a true beginner needs to follow every step without help. Send back for tightening the navigation details and providing the privacy contact or a verifiable path to it.",
+    "can_retry": true
+  },
+  "article_markdown": "---\ntitle: \"How to enable zero data retention in Together AI to protect your prompts\"\nsubtitle: \"Find the Privacy section in your organization settings, turn off prompt storage, and learn what this does and doesn't cover.\"\ncategory: \"guide\"\naudience: \"business\"\ncompany: \"Together AI\"\ntool: \"Together AI\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"privacy\", \"together-ai\", \"getting-started\"]\n---\n\n# How to enable zero data retention in Together AI to protect your prompts\n\n> **In short:** Zero data retention (ZDR) means Together AI does not store your prompts or the model's answers. To turn it on, open Organization Settings, find the Privacy section, and turn off Prompt storage. It applies only to requests sent after you change it.\n\nIf you paste customer details, internal documents, or draft contracts into an AI tool, you want to know where that text goes afterward. This guide shows business users how to check and turn on zero data retention in Together AI, one step at a time. You don't need technical skills, just access to your organization's account.\n\nTogether AI has said it recommends this setting if you send sensitive prompts, following a security incident it recently announced. Use the steps below to check your own setting.\n\n## Before you start\n- A Together AI account, with access to your organization's settings. If you don't see the options described below, ask whoever manages your organization's account to make the change.\n- A web browser on a computer. Settings pages are easier to work with on a larger screen.\n- About 10 minutes.\n\n## Step 1 — Check your current setting\nSign in to Together AI in your browser. Open **Organization Settings**. Look for it in your account menu or settings area, usually in a corner of the screen. Some layouts use a gear icon for settings. Once you're on the page, you should see several sections with headings, and one of them is called **Privacy**.\n\nDon't change anything yet. Together AI's help article says new organizations start with zero data retention turned on and prompt storage turned off. That means your account may already be set up this way. If you're an older account, the setting may be on, and you'll need to change it.\n\nIf you can't find Organization Settings, look for a settings link under your profile or account name. Together AI's official help center has the current location of this page.\n\n💬 Example: No text to type in this step. Just look at the Privacy section and note whether **Prompt storage** is on or off.\n\nYou'll know it worked when you've found the Privacy section and can see the Prompt storage option, even if you decide not to change it yet.\n\n## Step 2 — Open the Privacy section\nClick or tap the **Privacy** section inside Organization Settings. It should expand or open so you can see its options. You're looking for one specific control, labeled **Prompt storage**. Zero data retention is controlled through this setting, and no separate \"ZDR\" switch is named in the help article.\n\nIf the Privacy section doesn't open, try scrolling the page or refreshing your browser. If it still doesn't appear, the layout may have changed. Look for the same words in the page's search or in the help center.\n\n💬 Example: Write nothing. Confirm that **Prompt storage** appears inside the Privacy section.\n\nYou'll know it worked when the Privacy section is open and **Prompt storage** is visible with a switch or on-off control next to it.\n\n## Step 3 — Turn off Prompt storage\nUse the switch or control next to **Prompt storage** to turn it off. Together AI's help article says that when prompt storage is off, zero data retention is on. The page should update after you make the change. If it asks you to confirm, read the message and confirm.\n\nOnce it's off, your prompts and model outputs are not stored by Together AI and are not used for any secondary purpose, except as needed to deliver the service. This applies only to requests sent after the change. It does not erase what was stored before.\n\nIf the switch looks different or you can't find it, look for a similar on/off control near the words Prompt storage. Don't guess. Check the help center for the current layout.\n\n💬 Example: Before you turn it off, write a note to yourself: \"Prompt storage turned off on [date] for [organization name].\" Keep it with your records.\n\nYou'll know it worked when Prompt storage shows as off and the page confirms the change, or it shows the new setting when you reload.\n\n## Step 4 — Understand what changes for passthrough models\nTogether AI's help article says turning off prompt storage also turns off **passthrough models**. Passthrough models are models that need stored prompts to work. Non-passthrough models keep working as normal.\n\nBefore you rely on a model in your daily work, check whether it's a passthrough model. The help center has a list of models and their status. If a tool you use suddenly stops responding, this is the most likely reason. Turn prompt storage back on only if your team decides it's needed, and understand that doing so reduces the protection described above.\n\n💬 Example: Write a quick check for your team: \"Which of our models are passthrough models, and do any of our workflows depend on them?\"\n\nYou'll know it worked when you know which of your models are affected, so nothing unexpected breaks during your work.\n\n## Step 5 — Handle older data\nZero data retention applies only to new requests. If you want to remove prompts stored before you made this change, use the delete option in your settings. If you can't find it, or you need a deletion request beyond what settings provide, email Together AI's privacy team at the address listed in the help center. Include your organization name and the date range you need.\n\nBe aware of what zero data retention doesn't cover. Your account information, billing details, and usage records (such as token counts and timestamps) are still kept. Files you upload for fine-tuning or batch jobs stay stored until you delete them. This setting does not make those files disappear.\n\n💬 Example: \"I'd like to request deletion of prompts sent before [date] for [organization name].\"\n\nYou'll know it worked when you have either used the delete option or sent your request, and you have a written record of what you asked for.\n\n## Common mistakes\n- **Assuming it's already on without checking.** New organizations start with it on, but older accounts may differ. Fix: open the Privacy section and read the Prompt storage setting yourself.\n- **Expecting old data to disappear.** The setting protects requests from the moment you change it. Fix: use the delete option or email the privacy team for earlier data.\n- **Being surprised when a model stops working.** Turning off prompt storage also turns off passthrough models. Fix: check the model list before you change the setting, and tell your team beforehand.\n\n## What this means for you\n- **In everyday life:** Zero data retention matters most if you use an AI tool for personal finances or private family details. Check the setting before you share anything personal, and remember the help article describes business use.\n- **For your business or work:** Ask whoever manages your Together AI account to review the Privacy section and write down the setting's state. Keep the record with your security documents.\n- **If you're just getting started:** Your first move is simple: look at the Prompt storage switch and see whether it's off. That one check tells you more than any other step.\n\n## Try it now\nSign in to your Together AI account, open Organization Settings, and find the Privacy section. Look at the Prompt storage setting and write down whether it's on or off. You'll have a clear answer in under two minutes.",
+  "original_title": "How to enable zero data retention in Together AI to protect your prompts"
+}
