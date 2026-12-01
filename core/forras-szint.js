@@ -22,7 +22,8 @@
 //   RÉSZLEGES  — csak a funkció LÉTEZÉSE igazolható, a felület nem → útmutató gomb-/menü-/ikonnév NÉLKÜL:
 //                DeepSeek (api-docs.deepseek.com) · Kimi (platform.kimi.ai/docs + www.kimi.com/en/help) · MiniMax (platform.minimax.io/docs) ·
 //                Brave Leo (brave.com/leo)
-//   NINCS      — gépileg nem olvasható → új eszköz-útmutató NEM készül: Meta AI, Qwen, Suno,
+//                ÚJ 12-01: Suno (help.suno.com) · Ideogram (docs.ideogram.ai) · Recraft (recraft.ai/docs, llms.txt) · Upscayl (GitHub-wiki).
+//   NINCS      — gépileg nem olvasható → új eszköz-útmutató NEM készül: Meta AI, Qwen,
 //                Kling, (11-30: Google Vids, Tabletop — nincs olvasható súgó, a táblán kívüliek), minden más jóváhagyás nélküli eszköz (a leképezésben a táblán kívüli név is ide esik).
 //   CÉGFÜGGETLEN — se eszköz, se cég a frontmatterben („hogyan írj follow-up e-mailt MI-vel”): mehet súgó nélkül,
 //                de felületet nem állíthat (ezt az Ellenőrző méri, nem ez a modul).
@@ -82,14 +83,16 @@ export const ESZKOZ_SZINT = {
   // (a FORRASOK-sor és az ENGEDELY-előtag a core/sugo-index.js-ben szándékosan marad, hogy a CI-próba tesztelhesse)
   'Midjourney':        { szint: SZINT.NINCS, aliasok: ['midjourney'], cegek: ['midjourney'], kulcsok: [], sugo: [] },
   'Picsart':           { szint: SZINT.NINCS, aliasok: ['picsart', 'picsart flow', 'picsart ai playground'], cegek: ['picsart'], kulcsok: [], sugo: [] },
+  // ── TELJES: új jóváhagyás 12-01 (user: „a 4 új forrást … külön” → „oké”; curl-lel mérve 12-01: a cikkszöveg a HTML-ben van) ──
+  'Suno':              { szint: SZINT.TELJES, aliasok: ['suno', 'suno.ai'], cegek: ['suno'], kulcsok: ['suno'], sugo: ['https://help.suno.com/en/articles/'] },
+  'Ideogram':          { szint: SZINT.TELJES, aliasok: ['ideogram'], cegek: ['ideogram'], kulcsok: ['ideogram'], sugo: ['https://docs.ideogram.ai/'] },
+  'Recraft':           { szint: SZINT.TELJES, aliasok: ['recraft'], cegek: ['recraft'], kulcsok: ['recraft'], sugo: ['https://www.recraft.ai/docs/'] },
+  'Upscayl':           { szint: SZINT.TELJES, aliasok: ['upscayl'], cegek: [], kulcsok: ['upscayl'], sugo: ['https://github.com/upscayl/upscayl/wiki/'] },
+
   'Qwen':              { szint: SZINT.NINCS, aliasok: ['qwen', 'qwen chat'], cegek: ['alibaba'], kulcsok: [], sugo: [] },
   'Alibaba Cloud':     { szint: SZINT.NINCS, aliasok: ['alibaba cloud'], cegek: [], kulcsok: [], sugo: [] },
-  'Suno':              { szint: SZINT.NINCS, aliasok: ['suno', 'suno.ai'], cegek: ['suno'], kulcsok: [], sugo: [] },
   'Kling':             { szint: SZINT.NINCS, aliasok: ['kling'], cegek: ['kling'], kulcsok: [], sugo: [] },
-  'Recraft':           { szint: SZINT.NINCS, aliasok: ['recraft'], cegek: ['recraft'], kulcsok: [], sugo: [] },
-  'Ideogram':          { szint: SZINT.NINCS, aliasok: ['ideogram'], cegek: ['ideogram'], kulcsok: [], sugo: [] },
   'Galaxy Ring':       { szint: SZINT.NINCS, aliasok: ['galaxy ring'], cegek: [], kulcsok: [], sugo: [] },
-  'Upscayl':           { szint: SZINT.NINCS, aliasok: ['upscayl'], cegek: [], kulcsok: [], sugo: [] },
   'Project Genie':     { szint: SZINT.NINCS, aliasok: ['project genie'], cegek: [], kulcsok: [], sugo: [] }   // Google Labs — NEM Gemini-súgós
 };
 

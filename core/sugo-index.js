@@ -53,7 +53,9 @@ export const ENGEDELY = [
   'https://docs.midjourney.com/hc/en-us/articles/',
   'https://support.picsart.com/hc/en-us/articles/',
   'https://help.zapier.com/hc/en-us/articles/',
-  'https://docs.together.ai/docs/'
+  'https://docs.together.ai/docs/',
+  // 12-01 (user-jóváhagyás): Suno (csak az angol cikkek), Ideogram, Recraft (felhasználói doksi; az API/MCP a listából kimarad), Upscayl (a projekt saját wikije)
+  'https://help.suno.com/en/articles/', 'https://docs.ideogram.ai/', 'https://www.recraft.ai/docs/', 'https://github.com/upscayl/upscayl/wiki/'
 ];
 
 // Szűkítés: az a jóváhagyott előtag, amely a spec-nél tágabb, csak az itt megadott útvonalmintára illő cikket engedi.
@@ -230,8 +232,25 @@ export const FORRASOK = {
   midjourney: [{ sitemap: 'https://docs.midjourney.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                  // 105
   picsart: [{ sitemap: 'https://support.picsart.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                     // 262 angol a 2473 URL-ből
   zapier: [{ sitemap: 'https://help.zapier.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                          // 1280
-  together: [{ sitemap: 'https://docs.together.ai/sitemap.xml', minta: /docs\.together\.ai\/docs\//, kizar: /\/(reference|api-reference)\// }]   // 426
+  together: [{ sitemap: 'https://docs.together.ai/sitemap.xml', minta: /docs\.together\.ai\/docs\//, kizar: /\/(reference|api-reference)\// }],   // 426
+  // 12-01 (user-jóváhagyás) — curl-lel mérve 12-01 ($0): Suno 64 cikk (9 kategória), Ideogram 71 lap, Recraft 117 nem-API lap, Upscayl 6 wiki-lap
+  suno: [{ lap: 'https://help.suno.com/en', alap: 'https://help.suno.com', minta: /^\/en\/articles\/\d+(-[a-z0-9-]+)?$/, temak: /^\/en\/categories\/\d+-[a-z0-9-]+$/ }],
+  ideogram: [{ sitemap: 'https://docs.ideogram.ai/sitemap.xml', minta: /^https:\/\/docs\.ideogram\.ai\/[a-z]/, kizar: /\/about-ideogram(\/|$)/ }],
+  recraft: [{ llms: 'https://www.recraft.ai/docs/llms.txt', minta: /^https:\/\/www\.recraft\.ai\/docs\//, kizar: /\/docs\/(api-reference|mcp-reference)\// }],
+  upscayl: [{ lap: 'https://github.com/upscayl/upscayl/wiki', alap: 'https://github.com', minta: /^\/upscayl\/upscayl\/wiki\/[^/]+$/ }]
 };
+
+/** llms.txt (markdown-linkek: „- [Cím](https://…/lap.md): leírás”) → engedélyezett, egyedi cikkek; a cím a link szövege, a .md levágva (a HTML-lap a forrás). */
+export function llmsCikkek(szoveg, minta, kizar) {
+  const ki = [], latott = new Set();
+  for (const m of String(szoveg || '').matchAll(/\[([^\]\n]{2,200})\]\((https:\/\/[^)\s]+)\)/g)) {
+    const url = m[2].split('?')[0].split('#')[0].replace(/\.md$/, '');
+    if (!minta.test(url) || (kizar && kizar.test(url)) || !engedelyezett(url) || latott.has(url)) continue;
+    latott.add(url);
+    ki.push({ url, cim: m[1].trim() });
+  }
+  return ki;
+}
 export const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
 /**
@@ -268,10 +287,11 @@ export async function indexLetolt(szolg, fetchFn = fetch) {
     // létezik, használati esetet nem (core/sugo-horgony.js: ilyen forrásból csak „Getting started with …” bevezető horgonyozható; 11-17 mérés)
     if (f.egy) { ki.push({ url: f.egy, cim: f.cim, termekoldal: true }); continue; }
     try {
-      const t = await letolt(f.sitemap || f.lap || f.lista);
+      const t = await letolt(f.sitemap || f.lap || f.lista || f.llms);
       if (t === null) continue;
       ki.push(...(f.sitemap ? sitemapCikkek(t, f.minta, f.kizar)
         : f.lista ? listaCikkek(t, f.alap, f.minta, f.kizar)
+        : f.llms ? llmsCikkek(t, f.minta, f.kizar)
         : linkCikkek(t, f.alap, f.minta, f.kizar)));
       if (f.lap && f.temak) {
         const latott = new Set(ki.map(c => c.url));
