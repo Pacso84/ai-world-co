@@ -1,6 +1,13 @@
 {
-  "at": "2026-11-30T20:39:00.758Z",
+  "at": "2026-12-01T11:09:08.094Z",
   "osszes": 245,
-  "bukottak": [],
-  "problems": []
+  "bukottak": [
+    "source-report-card.test.js"
+  ],
+  "problems": [
+    {
+      "code": "TESZT_BUKOTT",
+      "detail": "source-report-card.test.js"
+    }
+  ]
 }

@@ -8936,7 +8936,12 @@
         "file": "ARTICLE_2026-11-10T15-57-47-706Z_microsoft-365_Improved_detection_for_improper_or_missing_heading.json",
         "title": "Improved detection for improper or missing headings in Word"
       },
-      "created_at": "2026-11-13T15:53:23.199Z"
+      "created_at": "2026-11-13T15:53:23.199Z",
+      "horgony": {
+        "at": "2026-12-01T11:13:08.800Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-make-purchases-with-chatgpt-wallet",
@@ -9238,7 +9243,12 @@
         "file": "ARTICLE_2026-11-19T04-58-42-029Z_google-workspace_Add_inline_captions__cross-references__and_tables_.json",
         "title": "Add inline captions, cross-references, and tables of captions in Google Docs"
       },
-      "created_at": "2026-11-19T16:59:08.033Z"
+      "created_at": "2026-11-19T16:59:08.033Z",
+      "horgony": {
+        "at": "2026-12-01T11:13:08.800Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-use-gemini-s-computer-use-feature-on-your-mac",
@@ -9311,13 +9321,26 @@
       "audience": "business",
       "level": "beginner",
       "angle": "Step-by-step guide to finding and enabling the zero data retention setting in account settings",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-11-22T03-58-38-682Z_together_Security_event__Prompt_leakage_for_requests_in_Jun.json",
         "title": "Security event: Prompt leakage for requests in June and July of 2026"
       },
-      "created_at": "2026-11-22T04:01:04.259Z"
+      "created_at": "2026-11-22T04:01:04.259Z",
+      "horgony": {
+        "at": "2026-12-01T11:13:08.800Z",
+        "ok": true,
+        "url": "https://docs.together.ai/docs/zero-data-retention"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://docs.together.ai/docs/zero-data-retention",
+          "title": "Zero data retention"
+        }
+      ],
+      "written_at": "2026-12-01T11:13:50.167Z"
     },
     {
       "id": "how-to-turn-a-long-report-into-five-plain-english-bullet-poi",
@@ -9491,7 +9514,12 @@
         "file": "ARTICLE_2026-11-23T19-10-42-119Z_google-workspace_Google_Meet_on_the_web_now_supports_sending_1080p_.json",
         "title": "Google Meet on the web now supports sending 1080p video for all users, enabled by default"
       },
-      "created_at": "2026-11-23T19:14:33.212Z"
+      "created_at": "2026-11-23T19:14:33.212Z",
+      "horgony": {
+        "at": "2026-12-01T11:13:08.800Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-practice-for-a-job-interview-with-duck-ai",
@@ -9792,10 +9820,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Copy a month of your own transactions into the chat and have the assistant group them into clear categories, so you see where the money went.",
-      "status": "todo",
+      "status": "done",
       "icon": "🧾",
       "proposed_at": "2026-11-25T06:05:11.839Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-01T11:14:12.938Z"
     },
     {
       "id": "how-to-give-ai-a-spreadsheet-export-and-ask-for-clean-summar",
@@ -9970,7 +9999,12 @@
         "file": "ARTICLE_2026-11-24T19-14-23-106Z_zapier-blog_OpenAI_Agent_Builder_is_shutting_down__How_to_expo.json",
         "title": "OpenAI Agent Builder is shutting down: How to export your workflows and move to Zapier"
       },
-      "created_at": "2026-11-26T05:57:01.423Z"
+      "created_at": "2026-11-26T05:57:01.423Z",
+      "horgony": {
+        "at": "2026-12-01T11:13:08.800Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-create-voiceovers-with-seed-tts-3-0-in-picsart-ai-pla",
@@ -10153,6 +10187,32 @@
         "title": "We're rolling out a new model training control for Search Services History."
       },
       "created_at": "2026-11-30T19:13:05.741Z"
+    },
+    {
+      "id": "how-to-save-a-repeated-request-as-a-template-you-can-reuse-i",
+      "company": "Anthropic",
+      "tool": "Claude",
+      "title": "How to Save a Repeated Request as a Template You Can Reuse in Claude",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Write the request once with clear blanks for the details that change, so you can paste the same structure into a new chat each time and fill in only the new parts.",
+      "status": "todo",
+      "icon": "📝",
+      "proposed_at": "2026-12-01T11:13:08.769Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "claude record a skill",
+        "forras": [
+          "bing-lehetoseg"
+        ],
+        "datum": "2026-12-01"
+      },
+      "horgony": {
+        "at": "2026-12-01T11:13:08.800Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     }
   ],
   "trend_proba": [
@@ -10287,6 +10347,10 @@
     {
       "kifejezes": "how to use copilot to organize emails in outlook",
       "at": "2026-11-30T05:02:06.227Z"
+    },
+    {
+      "kifejezes": "claude record a skill",
+      "at": "2026-12-01T11:12:55.994Z"
     }
   ]
 }

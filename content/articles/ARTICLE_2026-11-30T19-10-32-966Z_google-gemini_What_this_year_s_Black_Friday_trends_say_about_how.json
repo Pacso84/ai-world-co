@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-01T11:11:34.840Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0035558,
+    "original_draft": "2026-11-30T19-10-32-966Z_google-gemini_What_this_year_s_Black_Friday_trends_say_about_how.json",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_link": "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/",
+    "source_links": [
+      "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/"
+    ],
+    "source_snippet_len": 97,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 4915,
+    "source_text_key": "ab3bec15e9d50d6d",
+    "source_overlap_words": 8,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-01T11:12:17.951Z",
+    "slug": "what-shoppers-asked-google-and-gemini-this-black-friday",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 669
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article passes all gates with strong structure, plain explanations of terms (Gemini, prompts), kind and encouraging tone, and a useful 'What this means for you' section with actionable advice for readers at different skill levels. No prohibited content, no comparisons, factual claims attributed to Google, and no clichés detected.",
+      "_aiCost": 0.002982,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-01T11:12:34.988Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a trends/behavior article showing how people already used existing tools, not introducing a new specific feature for users to adopt",
+    "image_v": 2,
+    "image_at": "2026-12-01T11:14:42.000Z",
+    "seo": {
+      "keywords": [
+        "Black Friday shopping AI",
+        "Google Gemini shopping questions",
+        "Black Friday deals Google search",
+        "using Gemini for gift ideas",
+        "Gemini return policy searches",
+        "Google holiday shopping data",
+        "Black Friday same day pickup"
+      ],
+      "seo_title": "What Shoppers Asked Google and Gemini This Black Friday",
+      "meta_description": "Google's holiday data shows shoppers using Search and Gemini to research and check deals before buying, and still visiting stores on Black Friday.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-01T11:16:00.229Z"
+    },
+    "fact_verified_at": "2026-12-01T11:23:43.529Z"
+  },
+  "article_markdown": "---\ntitle: \"What Shoppers Asked Google and Gemini This Black Friday\"\nsubtitle: \"Google's latest holiday data shows people using AI to research, compare, and double-check deals before they buy.\"\ncategory: \"news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"google-gemini\", \"shopping\", \"holiday-season\", \"everyday-ai\", \"gift-ideas\"]\n---\n\n# What Shoppers Asked Google and Gemini This Black Friday\n\n> **In short:** Google says shoppers this Black Friday used Google Search and the Gemini app to research, compare, and check deals before buying, rather than buying on impulse. Gemini is Google's AI assistant, and the company's data shows people asking it for gift ideas and whether a deal is worth it.\n\nThink about the last time you stood in a store aisle, phone in hand, trying to decide whether a sale was really a sale. Google's new holiday data suggests a lot of people now do that homework with AI first.\n\n## What people did differently\n\nGoogle says it looked at how people used Search and Gemini around Black Friday and found a more careful kind of shopper. Instead of grabbing whatever was on sale, people let AI help them compare options, read through reviews, and weigh the trade-offs.\n\nSome of the clearest shifts:\n\n- **Checking the deal:** Searches for \"deals\" hit a five-year high on November 27. Questions like \"is this a good deal?\" in Gemini rose 190% compared with last year.\n- **Planning for returns:** Searches for \"return policy for online orders\" jumped more than 5,000% and reached an all-time high. People wanted the flexibility to change their minds.\n- **Sanity-checking brands:** Asking whether a brand was \"legit\" rose 160% year over year.\n- **Setting a budget:** Prompts that included a specific dollar limit nearly doubled.\n\n## Gift shopping became a conversation\n\nGoogle also noticed that people stopped typing short keywords like \"dad gift\" and started describing the person instead. Gemini users wrote things like a gift for a dad who loves pour-over coffee and plays pickleball, with a budget attached. More than half of the gift prompts in Gemini included details like who the gift was for, their interests, or a budget.\n\nA prompt (the instruction you type to an AI) like that gives the assistant much more to work with than a single word does.\n\n## Stores still matter\n\nShoppers still went to physical stores. Google says searches for \"same day pickup\" grew 110%, and searches for \"is the mall open\" rose 64%. Google's data also lists apparel, consumer electronics, and gaming devices, including PlayStation 5 and Nintendo Switch 2, among the top items people looked for.\n\n## What this means for you\n\n- **In everyday life**: Before you buy, describe what you need in plain language: the person, their interests, your budget, and what you want to avoid. You'll often get a more useful answer than from a one-word search.\n- **For your business or work**: Google says the brands that stood out made product details, return policies, and in-stock information easy to find. Clear, accurate product information is what helps AI connect a store with a customer who is ready to buy.\n- **If you're just getting started**: Try asking Gemini one simple question about something you plan to buy, like \"Is this a good deal for what it does?\" Then check the answer against the store's own product page.\n- **If you already use it**: Give Gemini the details up front, such as the recipient's hobbies, a budget, and what you'd want to return if it doesn't fit. Then ask it to list the questions you should check on the store's return policy page before you buy.\n\n## Wrap-up\n\nGoogle's numbers point to a simple habit: research first, then buy. Whether you use Search, Gemini, or both, the key is to give the tool specific details and then verify the important facts on the seller's own site. Your next step is easy: the next time you shop for a gift, write one sentence describing the person and what you can spend, and see how much better the suggestions get.",
+  "original_title": "What this year’s Black Friday trends say about how people shop"
+}
