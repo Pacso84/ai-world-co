@@ -1,0 +1,51 @@
+{
+  "slug": "how-to-sort-your-monthly-spending-into-categories-using-your-own-numbe",
+  "keszult": "2026-12-01T11:26:48.242Z",
+  "promptok": {
+    "e8cbed6233cf": [],
+    "d8b7b5f18e61": [
+      {
+        "eredeti": "groceries",
+        "hely": "your first category"
+      },
+      {
+        "eredeti": "eating out",
+        "hely": "your second category"
+      },
+      {
+        "eredeti": "housing",
+        "hely": "your third category"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "fa57979a426d": [],
+    "09af45fb7275": [
+      {
+        "eredeti": "élelmiszerek",
+        "hely": "az első kategória"
+      },
+      {
+        "eredeti": "lakhatás",
+        "hely": "a második kategória"
+      },
+      {
+        "eredeti": "előfizetések",
+        "hely": "a harmadik kategória"
+      }
+    ]
+  },
+  "promptok_es": {
+    "bbb847173d4f": [],
+    "1cf6daf95cc7": [
+      {
+        "eredeti": "alimentación",
+        "hely": "tu categoría de comida"
+      },
+      {
+        "eredeti": "gastos médicos",
+        "hely": "otra categoría de gasto"
+      }
+    ]
+  }
+}
