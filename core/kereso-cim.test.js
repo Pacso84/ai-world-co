@@ -1,0 +1,146 @@
+// ===================================================================
+// TESZT — heti Bing-mért kereső-cím csiszolás (core/kereso-cim.js, SEO 4. rész). Ingyenes, hálózat nélkül.
+// A számok a 2026-12-02-i valódi Bing GetPageStats-ból (4 hét: 10-31 … 11-27).
+// ===================================================================
+import assert from 'assert/strict';
+import { readdirSync, readFileSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+import {
+  KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj,
+} from './kereso-cim.js';
+
+let pass = 0, bukott = 0;
+const t = (nev, fn) => {
+  try { fn(); pass++; console.log('  ✅ ' + nev); }
+  catch (e) { bukott++; console.log('  ❌ ' + nev + '\n     ' + String(e.message).split('\n')[0]); }
+};
+console.log('🧪 Kereső-cím (SEO 4. rész)\n');
+
+const U = 'https://aiworldhq.com/article/';
+const het = iso => `/Date(${Date.parse(iso + 'T00:00:00Z')})/`;
+const sor = (slug, iso, megj, katt, poz = 5, elo = U) =>
+  ({ Query: elo + slug, Date: het(iso), Impressions: megj, Clicks: katt, AvgImpressionPosition: poz, AvgClickPosition: -1 });
+const NAP = 86400000;
+const MOST = Date.parse('2026-12-02T20:00:00Z');
+
+const MEET = 'how-to-find-your-google-meet-recordings-transcripts-and-notes';
+const HF = 'try-free-ai-demos-in-your-browser-with-hugging-face-spaces';
+const TEAMS = 'automate-meeting-note-taking-with-microsoft-copilot-in-teams';
+const SD = 'how-to-run-stable-diffusion-on-your-computer-without-the-tech-headache';
+const SOROK = [
+  sor(MEET, '2026-11-13', 1795, 32, 5.0),
+  sor(HF, '2026-11-20', 1191, 15, 6.2),
+  sor(TEAMS, '2026-11-27', 319, 3, 7.8),
+  sor(SD, '2026-11-06', 1466, 128, 5.2),
+  sor('kicsi', '2026-11-20', 40, 10, 3),
+  sor('messze-hatul', '2026-11-20', 500, 2, 11),
+  sor(MEET, '2026-10-23', 9000, 0, 5),                  // az ablakon KÍVÜL (5. hét) — nem számít
+  sor(MEET, '2026-11-20', 1, 0, 5, 'https://aiworldhq.com/hu/article/'),   // /hu/ — nem angol cikkoldal
+];
+const regiFej = { seo: { v: 2, optimised_at: '2026-10-01T00:00:00Z' } };
+const cikk = (slug, meta = regiFej) => ({ slug, meta: { slug, ...meta } });
+const CIKKEK = [MEET, HF, TEAMS, SD, 'kicsi', 'messze-hatul'].map(s => cikk(s));
+
+t('a kapcsoló első feltöltéskor KI', () => assert.equal(KERESO_CIM_BE, false));
+
+t('ablak: az utolsó 4 Bing-hét, a hét = hét-vége − 6 nap', () => {
+  const a = ablak(SOROK);
+  assert.deepEqual(a.hetVegek.map(x => new Date(x).toISOString().slice(0, 10)), ['2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27']);
+  assert.equal(new Date(a.tol).toISOString(), '2026-10-31T00:00:00.000Z');
+  assert.equal(new Date(a.ig).toISOString(), '2026-11-27T00:00:00.000Z');
+});
+
+t('oldalStat: .html és záró / ugyanaz a slug; /hu/ és ablakon kívüli sor kimarad', () => {
+  const sorok = [sor('x', '2026-11-27', 100, 2, 4), sor('x.html', '2026-11-20', 100, 4, 6), sor('x/', '2026-11-13', 0, 0, -1), ...SOROK];
+  const m = oldalStat(sorok, ablak(sorok));
+  assert.deepEqual(m.get('x'), { megj: 200, katt: 6, poz: 5 });
+  assert.equal(m.get(MEET).megj, 1795);
+});
+
+t('jeloltek (12-02 valódi számai): Meet, HF Spaces, Teams — elveszett kattintás szerint', () => {
+  const j = jeloltek(SOROK, CIKKEK, { most: MOST });
+  assert.deepEqual(j.map(x => x.slug), [MEET, HF, TEAMS]);
+  assert.ok(j[0].elveszett > j[1].elveszett && j[1].elveszett > j[2].elveszett);
+  assert.equal(j[0].megj, 1795); assert.equal(j[0].katt, 32); assert.equal(j[2].poz, 7.8);
+});
+
+t('jeloltek: a még le nem mért (az ablaknál fiatalabb) élő fej NEM jelölt', () => {
+  const cikkek = CIKKEK.map(c => c.slug === MEET ? cikk(MEET, { seo: { v: 2, optimised_at: '2026-11-27T05:58:49Z' } }) : c);
+  assert.deepEqual(jeloltek(SOROK, cikkek, { most: MOST }).map(x => x.slug), [HF, TEAMS]);
+});
+
+const kor = (statusz, at, extra = {}) => ({ cim: 'C', leiras: 'L', at, statusz, ...extra });
+const ert = napja => ({ ertekeles: { at: new Date(MOST - napja * NAP).toISOString() } });
+const kizar = (korok) => jeloltek(SOROK, CIKKEK.map(c => c.slug === HF ? cikk(HF, { ...regiFej, kereso: { korok } }) : c), { most: MOST }).map(x => x.slug).includes(HF);
+
+t('kizárás: mérés alatt álló oldal', () => assert.equal(kizar([kor('meres', '2026-09-01T00:00:00Z')]), false));
+t('kizárás: 12 héten belül visszaállított igen, 13 hete nem', () => {
+  assert.equal(kizar([kor('visszaallitva', '2026-08-01T00:00:00Z', ert(77))]), false);
+  assert.equal(kizar([kor('visszaallitva', '2026-08-01T00:00:00Z', ert(91))]), true);
+});
+t('kizárás: 8 héten belül „marad” igen; érvénytelen kör nem zár ki', () => {
+  assert.equal(kizar([kor('marad', '2026-09-01T00:00:00Z', ert(49))]), false);
+  assert.equal(kizar([kor('ervenytelen', '2026-09-01T00:00:00Z')]), true);
+});
+t('kizárás: nem élő slug (nincs a cikkek között)', () => {
+  assert.equal(jeloltek(SOROK, CIKKEK.filter(c => c.slug !== HF), { most: MOST }).some(x => x.slug === HF), false);
+});
+
+t('eloKor: a visszaállított utáni élő kör a korábbi „marad”', () => {
+  const A = kor('marad', '2026-09-01T00:00:00Z'), B = kor('visszaallitva', '2026-10-01T00:00:00Z');
+  assert.equal(eloKor({ korok: [A, B] }), A);
+  assert.equal(eloKor({ korok: [] }), null);
+  assert.equal(eloKor(undefined), null);
+  assert.equal(eloKor({ korok: [A, kor('meres_nelkul', '2026-10-01T00:00:00Z')] }).statusz, 'meres_nelkul');
+});
+
+t('eloFejKezdete: a 2. rész fej-ideje és az élő kör ideje közül a későbbi', () => {
+  assert.equal(eloFejKezdete({ seo: { optimised_at: '2026-11-27T05:00:00Z' } }), Date.parse('2026-11-27T05:00:00Z'));
+  assert.equal(eloFejKezdete({ seo: { optimised_at: '2026-11-27T05:00:00Z' }, kereso: { korok: [kor('meres', '2026-12-01T00:00:00Z')] } }), Date.parse('2026-12-01T00:00:00Z'));
+  assert.equal(eloFejKezdete({}), 0);
+});
+
+// ── ÉRTÉKELÉS: csere 11-01 10:00 → teljes hetek utána: 11-13, 11-20, 11-27 (a 11-06-i hét 10-31-én kezdődött)
+const CSERE = kor('meres', '2026-11-01T10:00:00Z', { alap: { megj: 1000, katt: 20, arany: 0.02, poz: 5 } });
+const hetek = (megjPerHet, kattPerHet, poz = 5, vegek = ['2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27']) =>
+  vegek.map(v => sor(MEET, v, megjPerHet, kattPerHet, poz));
+const ertekelMeet = (sorok, most = MOST) => ertekel({ ...CSERE }, sorok.map(s => s), { most, slug: MEET });
+
+t('ertekel: 3 teljes hét, jobb arány → marad', () => {
+  const r = ertekelMeet(hetek(100, 4));
+  assert.equal(r.dontes, 'marad');
+  assert.equal(r.ertekeles.megj, 300); assert.equal(r.ertekeles.katt, 12);
+  assert.equal(r.ertekeles.tol, '2026-11-07'); assert.equal(r.ertekeles.ig, '2026-11-27');
+});
+t('ertekel: rosszabb arány → visszaallitva', () => assert.equal(ertekelMeet(hetek(100, 1)).dontes, 'visszaallitva'));
+t('ertekel: csak 2 teljes hét → var', () => assert.equal(ertekelMeet(hetek(100, 4, 5, ['2026-11-06', '2026-11-13', '2026-11-20'])).dontes, 'var'));
+t('ertekel: kevés megjelenés (< 100), csere óta < 6 hét → var', () => assert.equal(ertekelMeet(hetek(25, 1)).dontes, 'var'));
+t('ertekel: kevés megjelenés, de csere óta > 6 hét → a meglévő adatból dönt', () => {
+  assert.equal(ertekelMeet(hetek(25, 1), Date.parse('2026-12-20T00:00:00Z')).dontes, 'marad');
+});
+t('ertekel: a helyezés > 1,5 helyet mozdult → a riport-ok jelzi', () => {
+  assert.match(ertekelMeet(hetek(100, 4, 7)).ertekeles.ok, /a helyezés is változott/);
+  assert.doesNotMatch(ertekelMeet(hetek(100, 4, 6)).ertekeles.ok || '', /helyezés/);
+});
+
+t('szovegUjj: CRLF/LF mindegy, 12 hex', () => {
+  assert.match(szovegUjj('a\nb'), /^[0-9a-f]{12}$/);
+  assert.equal(szovegUjj('a\r\nb'), szovegUjj('a\nb'));
+  assert.notEqual(szovegUjj('a\nb'), szovegUjj('a\nc'));
+});
+
+// VALÓDI ADAT: minden élő cikk meta-ja feldolgozható (nem omlik össze, ma senkinek nincs körje)
+t('valódi cikkek: eloFejKezdete / eloKor minden élő cikken lefut', () => {
+  const D = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'articles');
+  let n = 0;
+  for (const f of readdirSync(D).filter(f => f.startsWith('ARTICLE_') && f.endsWith('.json'))) {
+    const m = JSON.parse(readFileSync(join(D, f), 'utf-8'))._meta || {};
+    assert.ok(Number.isFinite(eloFejKezdete(m)));
+    eloKor(m.kereso); n++;
+  }
+  assert.ok(n > 500, `csak ${n} cikk`);
+});
+
+console.log(`\n${bukott ? '❌' : '✅'} ${pass} rendben, ${bukott} bukott`);
+if (bukott) process.exit(1);
