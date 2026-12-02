@@ -110,9 +110,9 @@ t('a csatornák tudják, melyik jelölőmezőt használják a videóra / fotóra
 
 const src = readFileSync(join(ROOT, 'agents', 'social', 'buffer-poster.js'), 'utf-8');
 
-t('🔌 poszter: a Threads a videókat videó-posztként küldi, saját jelölőmezővel', () => {
-  assert.match(src, /cfg\.videoField/, '🔴 a Threads-videó ág nincs bekötve');
-  assert.match(src, /maiVideok\(cfg\.videoField, cikkLista\)/, '🔴 a Threads-videó a saját mezőre szűr');
+t('🔌 poszter: a Threads a videókat videó-posztként küldi, saját jelölőmezővel (12-02 óta a THREADS_VIDEO_BE kapcsoló mögött)', () => {
+  assert.match(src, /const vMezo = videoMezo\(ch\.key\)/, '🔴 a Threads-videó ág nincs bekötve (a kapcsolón át)');
+  assert.match(src, /maiVideok\(vMezo, cikkLista\)/, '🔴 a Threads-videó a saját mezőre szűr');
   assert.match(src, /markField/, '🔴 a jelölés mezőjét tételenként kell megadni (a videó ≠ link-poszt)');
 });
 

@@ -202,4 +202,20 @@ assert.equal(composePost({ text: 'a', url: '', channel: 'x' }), null,
   assert.ok(Number(m[1]) >= 12, `🔴 a posztszöveg-gyártó futásonként csak ${m[1]} cikket visz — egy futás akár 11-et publikál`);
 }
 
+// --- THREADS-VIDEÓ LEÁLLÍTVA (2026-12-02, user: „video megszüntetése”) ---------------------------------------
+// A Meta 11-05 óta MINDEN videót elutasít ennél a fióknál (a threads.com saját feltöltője is HTTP 500, a kép 200).
+// A kapcsoló KI → a Buffer-poszter nem küld Threads-videót; a link-posztok változatlanul mennek. A TikTok videója marad.
+{
+  const st = await import('./social-text.js');
+  assert.equal(st.THREADS_VIDEO_BE, false, 'a Threads-videó kapcsolója KI (user 12-02)');
+  assert.equal(st.videoMezo('threads'), null, 'kikapcsolva a Threadsre nem megy videó');
+  assert.equal(st.videoMezo('threads', { be: true }), 'posted_threads_video', 'visszakapcsolva a régi jelölővel megy');
+  assert.equal(st.videoMezo('tiktok'), null, 'a TikTok videója a videoOnly-soron megy, nem ezen');
+  assert.equal(st.videoMezo('x'), null);
+  const { readFileSync } = await import('fs');
+  const poster = readFileSync(new globalThis.URL('../agents/social/buffer-poster.js', import.meta.url), 'utf-8');
+  assert.ok(/videoMezo\(ch\.key\)/.test(poster) && !/cfg\.videoField/.test(poster),
+    '🔴 a Buffer-poszter a kapcsolót megkerülve, közvetlenül a cfg.videoField-et olvassa');
+}
+
 console.log('✅ social-text: minden teszt átment');

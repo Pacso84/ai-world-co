@@ -42,7 +42,7 @@ import { readFileSync, readdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { selectSocialBatch, aznapiKeret } from '../../core/social-queue.js';
-import { composePost, followCta, CHANNELS } from '../../core/social-text.js';
+import { composePost, followCta, CHANNELS, videoMezo } from '../../core/social-text.js';
 // A SOR KÖZÖS DÖNTÉSE (2026-09-12) — ugyanaz, mint a Facebook-poszterben.
 // Eddig karakterre lemásolva élt itt; most egy példány: core/social-published.js.
 import { isArticleFile, buildPublishedMap, queueStatus, realSlug } from '../../core/social-published.js';
@@ -489,7 +489,9 @@ async function main() {
     // THREADS-VIDEÓK (2026-10-15): a link-posztok UTÁN a mai videók is, saját jelölővel
     // (posted_threads_video) — a cikk link-posztja napokkal korábban kimehetett. Ugyanaz a
     // videó-készlet, mint a TikToké (maiVideok), ugyanaz a 404-védelem és újrapróba.
-    const vq = cfg.videoField ? (await maiVideok(cfg.videoField, cikkLista)).map(x => ({ ...x, markField: cfg.videoField })) : [];
+    // 2026-12-02: a Threads-videó KI (core/social-text.js THREADS_VIDEO_BE — a Meta minden videót elutasít).
+    const vMezo = videoMezo(ch.key);
+    const vq = vMezo ? (await maiVideok(vMezo, cikkLista)).map(x => ({ ...x, markField: vMezo })) : [];
     // TIKTOK-FOTÓK (2026-10-15): jelöltek a core-ból; a keretet a videók után számoljuk.
     const fotoNy = cfg.photoField ? fotoNyersanyag(pub, now) : [];
     const fotoLehet = cfg.photoField ? tiktokFotoSor(fotoNy, { now, keret: Infinity }) : { sor: [], hely: 0 };
