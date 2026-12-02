@@ -1,5 +1,71 @@
 {
   "slug": "set-up-chatgpt-custom-instructions-so-it-stops-asking-the-same-questio",
-  "probalva": "2026-11-01T14:40:18.380Z",
-  "doboz": null
+  "probalva": "2026-12-02T03:28:46.315Z",
+  "doboz": {
+    "keszult": "2026-12-02T03:28:46.315Z",
+    "enHash": "064577a9dd15653312730a1abdc556c1745dfb68",
+    "forrasok": {
+      "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions": "ChatGPT Custom Instructions"
+    },
+    "en": [
+      {
+        "symptom": "How do I stop using my custom instructions without deleting them?",
+        "why": "You can turn custom instructions off with a toggle.",
+        "fix": "In your Settings, select Personalization and then Custom Instructions on web or desktop, or Customize ChatGPT on mobile. Toggle Enable customization OFF. Delete your instructions from the relevant fields only if you want to remove them.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Can plug-ins see what I wrote in my custom instructions?",
+        "why": "If you use third party plug-ins, the model may give plug-in developers relevant information from your instructions. Only use plug-ins that you trust.",
+        "fix": "Only use plug-ins that you trust. Don't share any information you don't want to give to third party plug-in developers.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Are the things I write in custom instructions used to improve ChatGPT?",
+        "why": "Information from your use of custom instructions is also used to improve model performance. This includes teaching the model how to adapt its responses to your instructions without overdoing it.",
+        "fix": "You can opt out of your content being used to improve model performance. Changes to your instructions are applied to future conversations.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Hogyan hagyhatom abba az egyéni utasításaim használatát a törlésük nélkül?",
+        "why": "Az egyéni utasításokat egy kapcsolóval kikapcsolhatod.",
+        "fix": "A Beállításokban válaszd a Personalization, majd a Custom Instructions lehetőséget a weben vagy asztali gépen, illetve a Customize ChatGPT lehetőséget mobilon. Kapcsold KI az Enable customization beállítást. Csak akkor töröld az utasításaidat a vonatkozó mezőkből, ha el szeretnéd távolítani őket.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Láthatják a beépülő modulok, amit az egyéni utasításaimban írtam?",
+        "why": "Ha harmadik féltől származó beépülő modulokat használsz, a modell az utasításaidból származó releváns információkat adhat át a beépülő modulok fejlesztőinek. Csak olyan beépülő modulokat használj, amelyekben megbízol.",
+        "fix": "Csak olyan beépülő modulokat használj, amelyekben megbízol. Ne ossz meg olyan információkat, amelyeket nem szeretnél átadni harmadik féltől származó beépülő modulok fejlesztőinek.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Felhasználják-e a modell ChatGPT javítására azokat a dolgokat, amelyeket az egyéni utasításokban írok?",
+        "why": "Az egyéni utasítások használatából származó információkat a modell teljesítményének javítására is felhasználják. Ez magában foglalja annak megtanítását a modellnek, hogyan igazítsa a válaszait az utasításaidhoz anélkül, hogy túlzásba vinné ezt.",
+        "fix": "Leiratkozhatsz arról, hogy a tartalmadat a modell teljesítményének javítására használják. Az utasításaid módosításai a jövőbeli beszélgetésekre vonatkoznak.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "¿Cómo puedo dejar de usar mis instrucciones personalizadas sin eliminarlas?",
+        "why": "Puedes desactivar las instrucciones personalizadas con un interruptor.",
+        "fix": "En Settings, selecciona Personalization y después Custom Instructions en la web o en el escritorio, o Customize ChatGPT en el móvil. Desactiva Enable customization. Elimina tus instrucciones de los campos correspondientes solo si quieres quitarlas.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "¿Pueden los complementos ver lo que escribí en mis instrucciones personalizadas?",
+        "why": "Si usas complementos de terceros, el modelo puede proporcionar a los desarrolladores de complementos información relevante de tus instrucciones. Usa solo complementos en los que confíes.",
+        "fix": "Usa solo complementos en los que confíes. No compartas ninguna información que no quieras proporcionar a desarrolladores de complementos de terceros.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "¿Se usan las cosas que escribo en las instrucciones personalizadas para mejorar ChatGPT?",
+        "why": "La información procedente de tu uso de las instrucciones personalizadas también se usa para mejorar el rendimiento del modelo. Esto incluye enseñar al modelo a adaptar sus respuestas a tus instrucciones sin excederse.",
+        "fix": "Puedes optar por que tu contenido no se use para mejorar el rendimiento del modelo. Los cambios en tus instrucciones se aplican a las conversaciones futuras.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ]
+  }
 }
