@@ -212,6 +212,45 @@
         "The article states captions have 'Include label in the caption' checkbox and an 'Add custom label' option in a side panel. This UI element does not exist in Google Docs."
       ],
       "confidence": 7
+    },
+    {
+      "at": "2026-12-02T18:35:36.236Z",
+      "file": "WRITER_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "action": "block",
+      "reasons": [
+        "The article describes an 'Insert → Page elements → Inline caption' menu path with a side panel containing caption type ('Figure', 'Table', 'Equation'), 'Include label in the caption' checkbox, and numbering style dropdown. Google Docs does not have an 'Inline caption' menu item under Insert → Page elements; this UI is fabricated.",
+        "The article describes an 'Insert → Page elements → Cross reference → Insert cross reference' menu path opening a side panel with reference type, dropdown, and display format fields. This cross-reference UI under a 'Page elements' submenu is fabricated for Google Docs.",
+        "The article describes an 'Insert → Page elements → Table of captions' option that opens a side panel with 'Caption label type', 'Include label and numbers' checkbox, 'Update table of captions', 'Delete table of captions', and 'Edit table of captions' commands. This menu path and panel are fabricated for Google Docs.",
+        "The article describes a 'Refresh cross-reference' / 'Refresh all' option accessible by clicking linked caption text or via Insert → Page elements → Cross reference. This UI does not exist in Google Docs as described."
+      ],
+      "confidence": 8
+    },
+    {
+      "at": "2026-12-02T18:36:01.661Z",
+      "file": "WRITER_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "action": "block",
+      "reasons": [
+        "The article describes an 'Insert → Page elements → Inline caption' menu path with a side panel containing caption type ('Figure', 'Table', 'Equation') — this UI flow does not exist in Google Docs and is fabricated as stated fact, despite being presented as the real current interface."
+      ],
+      "confidence": 7
+    },
+    {
+      "at": "2026-12-02T18:36:27.536Z",
+      "file": "WRITER_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "action": "block",
+      "reasons": [
+        "The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type options ('Figure', 'Table', 'Equation') and a 'Refresh all' option — that does not exist in Google Docs. Google Docs does not have an 'Inline caption' feature, a 'Page elements' submenu for captions/cross-references/table of captions, or a right-side panel for inserting them. These menu paths and panel controls are fabricated."
+      ],
+      "confidence": 9
+    },
+    {
+      "at": "2026-12-02T18:36:48.724Z",
+      "file": "WRITER_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "action": "block",
+      "reasons": [
+        "The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and refresh options. These menu paths, panel options and refresh-all option are presented as fact, but the documented Google Docs UI for captions does not contain an 'Inline caption' item under Insert → Page elements, nor a 'Table of captions' feature, nor a built-in refresh-all option for cross-references. The article fabricates these UI elements as concrete steps."
+      ],
+      "confidence": 7
     }
   ]
 }

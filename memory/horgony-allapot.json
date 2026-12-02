@@ -1,11 +1,17 @@
 {
-  "at": "2026-12-02T03:14:54.821Z",
-  "probak": 3,
-  "sikeres": 2,
+  "at": "2026-12-02T18:37:33.248Z",
+  "probak": 2,
+  "sikeres": 0,
   "sikertelen": [
     {
-      "cim": "How to Save Your Favorite Copilot Outlook Prompts as a Reusable Email Library",
-      "eszkoz": "Microsoft Copilot",
+      "cim": "How to Ask Gemini to Build a Packing List for Any Trip, Step by Step",
+      "eszkoz": "Gemini",
+      "ok": "a súgócikk nem tölthető le",
+      "atmeneti": true
+    },
+    {
+      "cim": "How to use dots in ChatGPT to automate bills, price tracking and follow-ups",
+      "eszkoz": "ChatGPT",
       "ok": "a cikkből nem írható útmutató"
     }
   ]

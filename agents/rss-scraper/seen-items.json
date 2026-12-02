@@ -1,6 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/safety-alignment-long-horizon-models",
     "https://openai.com/index/introducing-chatgpt-small-business-program",
     "https://openai.com/index/hugging-face-model-evaluation-security-incident",
     "https://openai.com/index/david-velez-robin-vince-join-openai-boards",
@@ -299,7 +298,8 @@
     "https://openai.com/business/customer-stories/smart-biz-it-dots",
     "https://openai.com/business/customer-stories/netomi-2026",
     "https://openai.com/index/people-must-remain-in-control-of-the-future",
-    "https://openai.com/index/openai-aws-reinvent-2026"
+    "https://openai.com/index/openai-aws-reinvent-2026",
+    "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -367,7 +367,8 @@
     "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
     "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
     "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
-    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
   ],
   "google-ai-blog": [
     "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-may-2026/",
@@ -1525,7 +1526,10 @@
     "https://mistral.ai/news/voxtral-3/",
     "https://mistral.ai/news/build-with-studio/",
     "https://mistral.ai/news/mistral-multimodal-embed/",
-    "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+    "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+    "https://mistral.ai/news/keyrings-textorca-watermark/",
+    "https://mistral.ai/news/content-authenticity/",
+    "https://mistral.ai/news/glm-5-4/"
   ],
   "alibaba-qwen": [
     "https://qwenlm.github.io/blog/qwen3guard/",
@@ -1797,7 +1801,8 @@
     "https://www.salesforce.com/news/linked-content/always-learning-always-improving-the-era-of-self-evolving-ai-systems/",
     "https://www.salesforce.com/news/stories/27-years-1-1-1-model/",
     "https://www.salesforce.com/news/stories/nonprofit-fundraising-agents/",
-    "https://www.salesforce.com/news/press-releases/2026/12/01/missionforce-foundry-launch/"
+    "https://www.salesforce.com/news/press-releases/2026/12/01/missionforce-foundry-launch/",
+    "https://www.salesforce.com/news/stories/fy27-q3-highlights/"
   ],
   "sap": [
     "https://news.sap.com/2026/07/advanced-success-plan-for-sap-cx-offers-utilities/",
@@ -1992,10 +1997,10 @@
     "https://news.sap.com/2026/11/sap-store-private-offers-sct-software/",
     "https://news.sap.com/2026/11/how-sap-helps-accelerate-india-growth/",
     "https://news.sap.com/2026/12/how-ai-reshapes-sap-s4hana-migration/",
-    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/",
+    "https://news.sap.com/2026/12/assistance-dogs-sap-workplace-colleagues-on-four-paws/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/how-fda-built-ai-platform-85-its-staff-now-use-daily",
     "https://www.databricks.com/blog/provisioning-agentic-era-how-databricks-built-self-serve-infrastructure-vending-machine",
     "https://www.databricks.com/blog/why-frontier-data-agent-outperforms-general-coding-agents-quality-and-cost",
     "https://www.databricks.com/blog/introducing-ai-spend-controls-unity-ai-gateway",
@@ -2294,7 +2299,8 @@
     "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
     "https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills",
     "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert",
-    "https://www.databricks.com/blog/cellcentric-gets-more-teams-building-dashboards-databricks-aibi"
+    "https://www.databricks.com/blog/cellcentric-gets-more-teams-building-dashboards-databricks-aibi",
+    "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -2612,7 +2618,9 @@
     "https://research.ibm.com/blog/genesis-first-anniversary?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/ponder-this-december-2026?utm_medium=rss&utm_source=rss",
-    "https://research.ibm.com/blog/anthropic-pqc-security?utm_medium=rss&utm_source=rss"
+    "https://research.ibm.com/blog/anthropic-pqc-security?utm_medium=rss&utm_source=rss",
+    "https://research.ibm.com/blog/first-light-brings-high-na-euv-research-to-albany?utm_medium=rss&utm_source=rss",
+    "https://research.ibm.com/blog/ai-for-quantum-code?utm_medium=rss&utm_source=rss"
   ],
   "ntt-research": [
     "https://ntt-research.com/ntt-researchers-contribute-17-papers-to-eurocrypt-2026/",
@@ -2858,7 +2866,8 @@
     "https://news.google.com/rss/articles/CBMiOkFVX3lxTE81MTR6cm5ZM3pBdWhkNVdIbm5hallHak9UVjNudi1uX1FNdC1KZFhGTEd1bEJaN1BiVVE?oc=5",
     "https://news.google.com/rss/articles/CBMiPkFVX3lxTE9BOTYzNnFwekVDVXN2SFdNTzA3WC14ZmNKd2x0dE5aOFA2bEEySENESlNtVEhJZzVqcDJxVnB3?oc=5",
     "https://news.google.com/rss/articles/CBMiOEFVX3lxTE5paUVLQ0VleGttOUpHdDVNUGNCdUJ6VE54NmVYbjZRY3V4UWw0YzRvazZxTmFzSlpN?oc=5",
-    "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5vSkU5UGFfalFsRVdQRVFNZzRfZ2VxeHRsT3hySjBxYVhiY29OblJTOFlSVExRaUpXSTVxN3J0TXoyVTQ?oc=5"
+    "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5vSkU5UGFfalFsRVdQRVFNZzRfZ2VxeHRsT3hySjBxYVhiY29OblJTOFlSVExRaUpXSTVxN3J0TXoyVTQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5lTTRiOXNheWV1WnNLQURQakt6cndSM21sOUwyaGtxS3FtYUhPVE9iUDN5UmR2bmNxWFEyWWRUS28tS0RwOEZRYU45N2VnZ2U1VGJKVVB0Mjh2YVU?oc=5"
   ],
   "perplexity-news": [
     "https://news.google.com/rss/articles/CBMiP0FVX3lxTE9YTkRwd0ZQU2VUZXRGVGJwWm0yRnJWaWw2WnlpeEp0MWFJZnJ0Y0s0VzFweHdUZUJXV0JCYVlacw?oc=5",
@@ -3029,7 +3038,10 @@
     "https://news.google.com/rss/articles/CBMiekFVX3lxTE9vX2oyN25SVGRBSUtkcWJ5VTI4ODB5TGN0emMzT1BWVS1ILWpmVktTa2hCcDRLVWVkZDhjZ1hJa014TmhxdHRMeXI4dkx4Qnk4czQtVkxIangyclA0dENuREw0bGR5VkluV3d6QjhnWlZNdTY3aXBEYkRn?oc=5",
     "https://news.google.com/rss/articles/CBMiekFVX3lxTE1Ja0sycmxMZnVDYW5lSV9wYlpMMmxNUHlOZkZTazZEUWJwRFl3TE9YeFpSekRnU1I0bnRhb1BCLXZPNE1WQVk0MEFKVlpjQ2RJbGZscnhVTklWNDhVOTVmLXcwazRfdHc3WEtibXBVWEpnUWFWZEVHYVpB?oc=5",
     "https://news.google.com/rss/articles/CBMiekFVX3lxTFByMjFROWNLcXRoM1p0T2w5a0xZQkRjc0ViOTdscGExZGE4YkRaN0tRb2ZaVFVnOGl4Y3BlbEpuY3lxLWZHb1l3c0YzcEg1ZGdicnNYR09GQzhKR2l5SW1ydzl5clpHVzI4bkN1QTJ2T3V1S21hRTJHbDF3?oc=5",
-    "https://news.google.com/rss/articles/CBMiekFVX3lxTE52bzVjQmhMNEt0REhxckN6Q2F1ZUtEV3Flcmt2enNZLURtNnVTR1Foc01CNkQwUVRRR1lORy1Ua3hZY3Z0Zk1tSUkySFRocjVOcUhvZXJTTDFFWjlGaU9Fd3NiZHdkNFZNaHhNOFpURGhiWWxpSWItbVBR?oc=5"
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE52bzVjQmhMNEt0REhxckN6Q2F1ZUtEV3Flcmt2enNZLURtNnVTR1Foc01CNkQwUVRRR1lORy1Ua3hZY3Z0Zk1tSUkySFRocjVOcUhvZXJTTDFFWjlGaU9Fd3NiZHdkNFZNaHhNOFpURGhiWWxpSWItbVBR?oc=5",
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTE44WndCVk9rS2lXXzZ5SXBseDJMT2txQy1MQlJySkJCTWRhRkg2OWJZWEFWTVF0N291XzVtZWE1cjdMOHdqTVg0MU1OZGN6LS1sN1VaTmJZS3hMSU9Eb016SjhxazA?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE5YUUhvWnBWYjBVRG1rSG9WUXRxRW9XN3l4V29MaU5Ecll4TDhrOVFWWkFja3Mzcl9kSmxBRmxEaF9QS3ZBRTlOY2JkWXNLMEd3d3ZXbWdhOHBHcU83TTNRenVIRmRUcHdDNGpqVlFGbG1UMzV5MWF1NlhB?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE52QlVDQzM0SHVXSWlVWjdxUmgtbHF0Vno5N0xBV1kzeVVvMkM5SElMNFpZWlNqZWdkYjYxR0xhSkYzLU9zQ3pwTXJUamp1ZVdkYVdKV0ZERkItczlMOXJyODY4UGFjc2dxSDAyTWp4ajN3ZkdYeTFqbEN3?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
@@ -3242,7 +3254,8 @@
     "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/6-python-in-excel-techniques-worth-stealing-from-an-excel/ba-p/4552793",
     "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/put-multiple-values-in-one-cell-with-lists-and-arrays-in-excel/ba-p/4559395",
     "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/personalize-powerpoint-live-with-theme-navigation-and-notes-pane/ba-p/4567855",
-    "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/improved-detection-for-improper-or-missing-headings-in-word/ba-p/4506225"
+    "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/improved-detection-for-improper-or-missing-headings-in-word/ba-p/4506225",
+    "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/build-your-own-data-types-right-in-the-excel-grid/ba-p/4578064"
   ],
   "pixlr": [
     "https://pixlr.com/blog/5-beginner-photo-editing-tips-that-will-transform-your-summer-travel-shots/?utm_source=rss&utm_medium=rss&utm_campaign=5-beginner-photo-editing-tips-that-will-transform-your-summer-travel-shots",
@@ -3812,7 +3825,15 @@
     "https://zapier.com/blog/what-is-a-task-in-zapier",
     "https://zapier.com/blog/zapier-for-enterprise-automation",
     "https://zapier.com/blog/ai-automation-examples",
-    "https://zapier.com/blog/zapier-pricing"
+    "https://zapier.com/blog/zapier-pricing",
+    "https://zapier.com/blog/best-invoicing-software",
+    "https://zapier.com/blog/best-calendar-apps",
+    "https://zapier.com/blog/best-free-crm",
+    "https://zapier.com/blog/ai-automation-tools",
+    "https://zapier.com/blog/google-meet-vs-zoom",
+    "https://zapier.com/blog/free-small-business-software",
+    "https://zapier.com/blog/airtable-vs-google-sheets",
+    "https://zapier.com/blog/proof-next-gen-zaps"
   ],
   "dropbox-blog": [
     "  https://blog.dropbox.com/topics/company/dropbox-announces-q1-2026-results ",
@@ -3948,7 +3969,8 @@
     "https://news.samsung.com/global/a-day-in-the-life-of-a-dog-with-galaxy-smarttag3-and-smartthings",
     "https://news.samsung.com/global/video-voices-of-galaxy-meet-the-physician-from-mexico-whose-galaxy-watch-helped-him-care-for-his-mother-and-himself",
     "https://news.samsung.com/global/small-actions-big-impact-give-back-this-holiday-season-with-the-samsung-global-goals-app",
-    "https://news.samsung.com/global/flaktgroup-wins-trailblazer-award-at-2026-microsoft-supplier-prestige-awards"
+    "https://news.samsung.com/global/flaktgroup-wins-trailblazer-award-at-2026-microsoft-supplier-prestige-awards",
+    "https://news.samsung.com/global/samsung-electronics-launches-newsrooms-in-denmark-and-finland"
   ],
   "deepseek-sitemap": [
     "https://www.deepseek.com/en/news/deepseek-v4-1-flash/"
@@ -4012,7 +4034,9 @@
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-neon-builders/",
     "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/",
     "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
-    "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/"
+    "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/"
   ],
   "google-photos": [
     "https://blog.google/products-and-platforms/products/photos/halloween-tricks-2026/",
@@ -4132,7 +4156,10 @@
     "https://blog.github.com/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/",
     "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
     "https://blog.github.com/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
-    "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+    "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
+    "https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/",
+    "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+    "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
@@ -4247,7 +4274,11 @@
     "https://proton.me/business/blog/cybersecurity-leadership-communication",
     "https://proton.me/business/blog/scattered-spider",
     "https://proton.me/blog/introducing-mobile-email-content-search",
-    "https://proton.me/blog/best-messaging-apps-privacy"
+    "https://proton.me/blog/best-messaging-apps-privacy",
+    "https://proton.me/business/blog/move-passwords-off-spreadsheets",
+    "https://proton.me/business/blog/proton-pass-basic",
+    "https://proton.me/business/blog/password-manager-adoption-techniques",
+    "https://proton.me/business/blog/team-passwords-on-slack"
   ],
   "elevenlabs": [
     "https://elevenlabs.io/blog/what-is-call-transcription",
@@ -4312,7 +4343,8 @@
     "https://elevenlabs.io/blog/connect-an-ai-phone-agent",
     "https://elevenlabs.io/blog/cyberagent-legit-elevenmusic",
     "https://elevenlabs.io/blog/what-is-a-knowledge-base",
-    "https://elevenlabs.io/blog/nothing-ear-note"
+    "https://elevenlabs.io/blog/nothing-ear-note",
+    "https://elevenlabs.io/blog/cretan-language"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",
@@ -4348,6 +4380,7 @@
     "https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/",
     "https://blog.google/innovation-and-ai/technology/safety-security/how-to-set-up-passkey/",
     "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/",
-    "https://blog.google/products-and-platforms/platforms/google-pay/zero-knowledge-proof-library-linux-foundation/"
+    "https://blog.google/products-and-platforms/platforms/google-pay/zero-knowledge-proof-library-linux-foundation/",
+    "https://blog.google/products/ads-commerce/how-to-spot-scam-ads/"
   ]
 }

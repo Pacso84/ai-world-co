@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-02T03:28:46.177Z"
+    "updated": "2026-12-02T18:40:05.590Z"
   },
   "items": [
     {
@@ -12,9 +12,9 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 961,
-      "salience": 0.9995609092592592,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 964,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -26,9 +26,9 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 1430,
-      "salience": 0.9995609092592592,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 1433,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-02T03:17:53.346Z",
-      "accessCount": 362,
-      "salience": 0.9996977638888889,
+      "lastAccessed": "2026-12-02T18:40:05.590Z",
+      "accessCount": 363,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-02T03:17:53.346Z",
-      "accessCount": 359,
-      "salience": 0.9996977638888889,
+      "lastAccessed": "2026-12-02T18:40:05.590Z",
+      "accessCount": 360,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-02T03:17:53.346Z",
-      "accessCount": 352,
-      "salience": 0.9996977638888889,
+      "lastAccessed": "2026-12-02T18:40:05.590Z",
+      "accessCount": 353,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -1275,12 +1275,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T01:52:26.985Z",
-      "lastAccessed": "2026-12-02T03:15:47.215Z",
-      "accessCount": 41,
-      "salience": 0.40740716435185187,
-      "tier": "warm",
-      "repeats": 39,
-      "lastRepeat": "2026-12-02T03:15:47.215Z"
+      "lastAccessed": "2026-12-02T18:36:48.728Z",
+      "accessCount": 45,
+      "salience": 1,
+      "tier": "hot",
+      "repeats": 43,
+      "lastRepeat": "2026-12-02T18:36:48.728Z"
     },
     {
       "id": "m1784253930864616",
@@ -2059,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-02T03:15:19.815Z",
-      "accessCount": 302,
-      "salience": 0.9996266842592593,
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 307,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,9 +2567,9 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 814,
-      "salience": 0.9995609087962963,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 817,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3503,9 +3503,9 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-02T03:15:19.815Z",
-      "accessCount": 308,
-      "salience": 0.9996266842592593,
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 313,
+      "salience": 1,
       "tier": "hot",
       "repeats": 17,
       "lastRepeat": "2026-11-17T05:46:43.303Z"
@@ -3950,9 +3950,9 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 514,
-      "salience": 0.9995609087962963,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 517,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -4543,9 +4543,9 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 513,
-      "salience": 0.9995609087962963,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 516,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -6098,9 +6098,9 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 48,
-      "salience": 0.9995609087962963,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 51,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -6321,12 +6321,12 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-02T03:15:47.202Z",
-      "accessCount": 319,
-      "salience": 0.999639363425926,
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 327,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 42,
-      "lastRepeat": "2026-12-02T03:15:47.202Z"
+      "repeats": 45,
+      "lastRepeat": "2026-12-02T18:36:27.529Z"
     },
     {
       "id": "m1787014595442513",
@@ -6717,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-02T03:15:19.815Z",
-      "accessCount": 308,
-      "salience": 0.9996266842592593,
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 313,
+      "salience": 1,
       "tier": "hot",
       "repeats": 24,
       "lastRepeat": "2026-11-28T05:30:18.690Z"
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: The article describes an 'Insert → Page elements → Inline caption' menu path with a side panel for caption type, label, and numbering, and a separate  — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-02T03:15:47.212Z",
-      "accessCount": 55,
-      "salience": 0.5574071592592592,
-      "tier": "warm",
-      "repeats": 55,
-      "lastRepeat": "2026-12-02T03:15:47.212Z"
+      "lastAccessed": "2026-12-02T18:36:48.725Z",
+      "accessCount": 59,
+      "salience": 1,
+      "tier": "hot",
+      "repeats": 59,
+      "lastRepeat": "2026-12-02T18:36:48.725Z"
     },
     {
       "id": "m1788833241347628",
@@ -8940,9 +8940,9 @@
         "guide"
       ],
       "created": "2026-09-11T02:06:30.057Z",
-      "lastAccessed": "2026-12-02T03:15:19.815Z",
-      "accessCount": 205,
-      "salience": 0.9996266842592593,
+      "lastAccessed": "2026-12-02T18:36:28.330Z",
+      "accessCount": 209,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -11527,9 +11527,9 @@
         "article"
       ],
       "created": "2026-11-04T03:53:54.017Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 142,
-      "salience": 0.9995609087962963,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 145,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -11718,9 +11718,9 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-02T03:12:57.740Z",
-      "accessCount": 26,
-      "salience": 0.9995609087962963,
+      "lastAccessed": "2026-12-02T18:34:43.052Z",
+      "accessCount": 29,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12134,9 +12134,9 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-02T03:15:19.815Z",
-      "accessCount": 31,
-      "salience": 0.9996266842592593,
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 36,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12389,9 +12389,9 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-02T03:15:19.815Z",
-      "accessCount": 3,
-      "salience": 0.9996266842592593,
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 8,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12419,9 +12419,54 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-02T03:15:19.815Z",
-      "accessCount": 3,
-      "salience": 0.9996266842592593,
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 8,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796236608720906",
+      "scope": "guide",
+      "text": "The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and refresh options. These menu paths, panel options and refresh-all option are presented as fact, but the documented Google Docs UI for captions does not contain an 'Inline caption' item under Insert → Page elements, nor a 'Table of captions' feature, nor a built-in refresh-all option for cross-references. The article fabricates these UI elements as concrete steps.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-02T18:36:48.720Z",
+      "lastAccessed": "2026-12-02T18:36:48.720Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796236611307888",
+      "scope": "guide",
+      "text": "Never describe a product's UI flow as a step-by-step without verifying it against official documentation — if the official help center does not name the menu path or option, write generally and tell t",
+      "tags": [
+        "ceo",
+        "escalation",
+        "hold"
+      ],
+      "created": "2026-12-02T18:36:51.307Z",
+      "lastAccessed": "2026-12-02T18:37:35.258Z",
+      "accessCount": 1,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796236611310574",
+      "scope": "guide",
+      "text": "Avoid (CEO hold): The guide fabricates specific UI elements (Insert → Page elements → Inline caption, Table of captions, refresh-all option, side panel with caption type/numberin",
+      "tags": [
+        "ceo",
+        "escalation",
+        "hold"
+      ],
+      "created": "2026-12-02T18:36:51.310Z",
+      "lastAccessed": "2026-12-02T18:36:51.310Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

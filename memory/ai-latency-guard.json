@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-02T03:34:24.857Z",
+  "at": "2026-12-02T18:48:54.106Z",
   "nap": "2026-12-02",
-  "hivasok": 145,
+  "hivasok": 251,
   "bukott": 0,
-  "osszMp": 1150.7,
+  "osszMp": 2045.8,
   "veszettMp": 0,
   "leglassabb": {
-    "agent": "translator",
+    "agent": "cluster",
     "provider": "openrouter",
-    "model": "openai/gpt-5.6-luna",
-    "mp": 38.1,
+    "model": "minimax/minimax-m2.5",
+    "mp": 137.8,
     "ok": true,
     "tullepes": false
   },
