@@ -7,8 +7,9 @@ import { readdirSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
-  KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj,
+  KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
 } from './kereso-cim.js';
+import { keresoFej } from './seo-kapuk.js';
 
 let pass = 0, bukott = 0;
 const t = (nev, fn) => {
@@ -128,6 +129,34 @@ t('szovegUjj: CRLF/LF mindegy, 12 hex', () => {
   assert.match(szovegUjj('a\nb'), /^[0-9a-f]{12}$/);
   assert.equal(szovegUjj('a\r\nb'), szovegUjj('a\nb'));
   assert.notEqual(szovegUjj('a\nb'), szovegUjj('a\nc'));
+});
+
+// ── 2. FELADAT: az angol oldal keresőfeje EGY függvényből (build + kimenet-őr)
+const FEJ_MD = 'Where to find Google Meet recordings, transcripts and notes in Google Drive after a meeting.';
+const fejMeta = korok => ({ seo: { v: 2, eles: true, seo_title: 'Where to Find Google Meet Recordings and Notes', meta_description: 'x'.repeat(130) }, kereso: { korok } });
+const JO = kor('meres', '2026-12-01T00:00:00Z', { cim: 'Find Google Meet Recordings in Google Drive', leiras: 'L1' });
+
+t('keresoFejOsszes: kapcsoló KI → pontosan a 2. rész keresoFej-e (valódi cikkeken)', () => {
+  const D = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'articles');
+  const fajlok = readdirSync(D).filter(f => f.startsWith('ARTICLE_') && f.endsWith('.json')).slice(0, 60);
+  for (const f of fajlok) {
+    const d = JSON.parse(readFileSync(join(D, f), 'utf-8'));
+    const md = String(d.article_markdown || '');
+    assert.deepEqual(keresoFejOsszes(d._meta, { lang: 'en', cikkMd: md }), keresoFej(d._meta, { lang: 'en', cikkMd: md }), f);
+  }
+  assert.deepEqual(keresoFejOsszes(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD }), keresoFej(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD }));
+});
+t('keresoFejOsszes: BE + élő kör → a heti kör címe és leírása', () => {
+  assert.deepEqual(keresoFejOsszes(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD, be: true }), { cim: JO.cim, leiras: 'L1' });
+});
+t('keresoFejOsszes: nem angol oldal → a heti kör nem számít', () => {
+  assert.deepEqual(keresoFejOsszes(fejMeta([JO]), { lang: 'hu', cikkMd: FEJ_MD, be: true }), keresoFej(fejMeta([JO]), { lang: 'hu', cikkMd: FEJ_MD }));
+});
+t('keresoFejOsszes: az élő kör már nem fedezett (cikk átírva) → az előző élő kör, ha az sincs → 2. rész', () => {
+  const regi = kor('marad', '2026-10-01T00:00:00Z', { cim: 'Google Meet Recordings and Notes in Drive', leiras: 'L0' });
+  const rossz = kor('meres', '2026-12-01T00:00:00Z', { cim: 'Google Meet Recordings in Microsoft Teams', leiras: 'L2' });
+  assert.deepEqual(keresoFejOsszes(fejMeta([regi, rossz]), { lang: 'en', cikkMd: FEJ_MD, be: true }), { cim: regi.cim, leiras: 'L0' });
+  assert.deepEqual(keresoFejOsszes(fejMeta([rossz]), { lang: 'en', cikkMd: FEJ_MD, be: true }), keresoFej(fejMeta([rossz]), { lang: 'en', cikkMd: FEJ_MD }));
 });
 
 // VALÓDI ADAT: minden élő cikk meta-ja feldolgozható (nem omlik össze, ma senkinek nincs körje)

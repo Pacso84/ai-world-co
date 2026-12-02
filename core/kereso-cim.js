@@ -14,6 +14,7 @@
 
 import { createHash } from 'crypto';
 import { CIKK, datum } from './seo-vedett.js';
+import { igeretKapuk, keresoFej } from './seo-kapuk.js';
 
 /** A KAPCSOLÓ — false: a heti futás semmit nem csinál, és a build sem használja a `_meta.kereso`-t. */
 export const KERESO_CIM_BE = false;
@@ -138,4 +139,22 @@ export function szovegUjj(md) {
   return createHash('sha1').update(String(md || '').replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
 }
 
-export default { KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj };
+
+/**
+ * Az ANGOL cikkoldal keresőfeje — a build ÉS a kimenet-őr ezt hívja (egy igazság).
+ * BE + angol: a legutolsó élő heti kör, amely a MOSTANI szövegen is átmegy az ígéret-kapun
+ * (ha a cikket közben átírták, visszafelé a korábbi élő kör); ha nincs ilyen → a 2. rész keresoFej-e.
+ * A hu/es fej NEM ebből jön (az a 2. rész angol párjához kötött fordítás — spec: hu/es változatlan).
+ */
+export function keresoFejOsszes(meta, { lang, cikkMd, be = KERESO_CIM_BE } = {}) {
+  if (be && lang === 'en') {
+    const korok = Array.isArray(meta?.kereso?.korok) ? meta.kereso.korok : [];
+    for (let i = korok.length - 1; i >= 0; i--) {
+      const k = korok[i];
+      if (!ELO.includes(k?.statusz) || !k.cim || !k.leiras) continue;
+      if (!igeretKapuk(k.cim, cikkMd).length) return { cim: k.cim, leiras: k.leiras };
+    }
+  }
+  return keresoFej(meta, { lang, cikkMd });
+}
+export default { KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes };

@@ -167,6 +167,7 @@ if (kozvetlenFuttatas(process.argv[1])) {
     // 🔎 az élő SEO-keresőcímek (ugyanaz a döntés, mint a buildben: core/seo-kapuk.js keresoFej)
     try {
       const { keresoFej, fejCimEsLeiras } = await import('./seo-kapuk.js');
+      const { keresoFejOsszes } = await import('./kereso-cim.js');   // SEO 4. rész: az angol fej heti köre (mint a buildben)
       const { keresoForditott, szotarBetolt } = await import('./seo-forditas.js');
       // SEO 3. rész: a hu/es cikklapok is (f = hu/article/<név>.html → kulcs: hu/article/<slug>)
       const seoLapok = [...lapok];
@@ -185,8 +186,9 @@ if (kozvetlenFuttatas(process.argv[1])) {
         let d; try { d = JSON.parse(readFileSync(join(CIKKEK, f), 'utf-8')); } catch { continue; }
         if (d?._meta?.status !== 'published' || !d._meta.slug) continue;
         const body = String(d.article_markdown || '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-        const kereso = keresoFej(d._meta, { lang: 'en', cikkMd: body });
-        if (kereso) elvart.set(d._meta.slug, fejCimEsLeiras({ title: '', description: '', kereso }));
+        const enFej = keresoFejOsszes(d._meta, { lang: 'en', cikkMd: body });
+        if (enFej) elvart.set(d._meta.slug, fejCimEsLeiras({ title: '', description: '', kereso: enFej }));
+        const kereso = keresoFej(d._meta, { lang: 'en', cikkMd: body });   // a 2. rész párja — a hu/es ehhez kötött
         // hu/es: ugyanaz a döntés, mint a build localizeArticle-ben (kapcsoló KI → soha nincs elvárt pár)
         if (kereso) {
           let tr = {}; try { tr = JSON.parse(readFileSync(join(TRANS, f), 'utf-8')); } catch { /* nincs fordítás */ }

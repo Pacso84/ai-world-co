@@ -39,6 +39,8 @@ const KIVETEL = new Map([
   ["csalas_archiv", "csalás-archív (2026-11-28): a kézzel írt content/csalas-archiv/ fájlokban van (core/csalas-archiv.js), a content/articles-ben SOHA — a napi gép nem írja"],
   ["csalas_video_at", "csalás-Reel (13. rész): a core/reel-post.js prepareCsalasReel írja a gyártáskor — élő cikkben a kapcsoló (CSALAS_FIGYELO_BE) bekapcsolása után lesz"],
   ["csalas_reel_at", "csalás-Reel (13. rész): a core/reel-post.js sendCsalasReel írja a Facebook-küldéskor — élő cikkben a kapcsoló bekapcsolása után lesz"],
+  ["kereso", "SEO 4. rész (2026-12-02): az agents/kereso-cim/agent.js írja a heti Bing-mért körnél — élő cikkben a KERESO_CIM_BE bekapcsolása és az első csere után lesz"],
+  ["kereso.korok", "ugyanaz: a heti kör listája (_meta.kereso.korok) — az első csere után jelenik meg"],
   ["fact_check_flag", "a tény-ellenőrző CSAK elavultság-gyanúnál írja (agents/fact-check/agent.js: 'may-be-obsolete') — ma épp egy cikkben sincs"],
   ["source_snippet", "régi kivonat-mező (11-02 óta a privát forrás-tárban; core/forras-cache.js visszafelé-kompatibilis tartaléka)"],
   ["source_text", "csak KOMMENT (core/iro-forras.js 147. sor: a bíró szövegének leírása), nem olvasás"],
