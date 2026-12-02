@@ -1,0 +1,92 @@
+{
+  "started_at": "2026-12-02T03:11:41.651Z",
+  "drafts_total": 5,
+  "articles_written": 3,
+  "articles_failed": 0,
+  "skipped_duplicate": 1,
+  "clusters_found": 1,
+  "merged_total": 1,
+  "skipped_repeat": 1,
+  "repeats": [
+    {
+      "cim": "What AI by Zapier Is and When Adding AI to Your Automations Makes Sense",
+      "mar": "What Automating an AI Personal Assistant With Zapier Means",
+      "pont": 0.8966782563661583,
+      "by": "embedding",
+      "theme": null
+    }
+  ],
+  "source_via": {
+    "hirfolyam": 4,
+    "html": 1,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0187188,
+  "by_article": [
+    {
+      "draft": "2026-12-02T03-11-03-590Z_github-copilot-changelog_Claude_Opus_4_8__fast__deprecated_on_November_30__.json",
+      "writer_output": "WRITER_2026-12-02T03-11-03-590Z_github-copilot-changelog_Claude_Opus_4_8__fast__deprecated_on_November_30__.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 1469,
+      "source_overlap_words": 17,
+      "cost_usd": 0.0036198,
+      "duration_ms": 12385,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-01T12-56-12-417Z_zapier-blog_AI_by_Zapier__Add_agentic_AI_steps_to_your_workflo.json",
+      "success": false,
+      "reason": "repeat",
+      "repeat_of": "What Automating an AI Personal Assistant With Zapier Means",
+      "score": 0.8966782563661583,
+      "cost_usd": 0.0041606
+    },
+    {
+      "draft": "2026-12-02T03-11-19-099Z_snowflake_Snowflake_and_Microsoft_Bring_Trusted_AI_to_Every_.json",
+      "writer_output": "WRITER_2026-12-02T03-11-19-099Z_snowflake_Snowflake_and_Microsoft_Bring_Trusted_AI_to_Every_.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 14,
+      "cost_usd": 0.0042382,
+      "duration_ms": 16864,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-02T03-11-35-749Z_picsart_Seed_Audio_1_5_is_now_in_Picsart__dub_and_translat.json",
+      "writer_output": "WRITER_2026-12-02T03-11-35-749Z_picsart_Seed_Audio_1_5_is_now_in_Picsart__dub_and_translat.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "New audio AI models in Picsart",
+      "source_via": [
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 9007,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0043767,
+      "duration_ms": 16435,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 4,
+  "termek_extra": 0,
+  "finished_at": "2026-12-02T03:13:17.213Z",
+  "duration_seconds": 95.562
+}

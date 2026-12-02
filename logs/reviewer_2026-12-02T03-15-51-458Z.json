@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-12-02T03:15:41.529Z",
+  "total": 2,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00819809,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-enable-or-adjust-1080p-video-quality-in-google-meet-o.json",
+      "article": "ARTICLE_GUIDE_how-to-enable-or-adjust-1080p-video-quality-in-google-meet-o.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0033918
+    }
+  ],
+  "truth_blocked": 1,
+  "finished_at": "2026-12-02T03:15:51.458Z",
+  "duration_seconds": 9.929
+}

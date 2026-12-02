@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179606578267550",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-11-30T19:09:42.675Z",
-      "updated": "2026-11-30T19:10:41.882Z"
-    },
-    {
-      "id": "t179606584188487",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-11-30T19:10:41.884Z",
-      "updated": "2026-11-30T19:11:22.168Z"
-    },
-    {
-      "id": "t179606588221248",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-11-30T19:11:22.212Z",
-      "updated": "2026-11-30T19:12:41.637Z"
-    },
-    {
-      "id": "t179606596163817",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-30T19:12:41.638Z",
-      "updated": "2026-11-30T19:12:57.125Z"
-    },
-    {
-      "id": "t179606597712758",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-11-30T19:12:57.127Z",
-      "updated": "2026-11-30T19:13:34.940Z"
-    },
-    {
-      "id": "t179606601501725",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-30T19:13:35.017Z",
-      "updated": "2026-11-30T19:13:35.192Z"
-    },
-    {
-      "id": "t179606601519396",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-30T19:13:35.194Z",
-      "updated": "2026-11-30T19:13:35.468Z"
-    },
-    {
-      "id": "t179606601550772",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-30T19:13:35.507Z",
-      "updated": "2026-11-30T19:21:41.435Z"
-    },
-    {
-      "id": "t179606650143787",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-11-30T19:21:41.437Z",
-      "updated": "2026-11-30T19:22:10.104Z"
-    },
-    {
-      "id": "t179606653010541",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-30T19:22:10.105Z",
-      "updated": "2026-11-30T19:22:23.074Z"
-    },
-    {
-      "id": "t179606654307583",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-11-30T19:22:23.075Z",
-      "updated": "2026-11-30T19:22:50.177Z"
-    },
-    {
-      "id": "t179607114097692",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-11-30T20:39:00.976Z",
-      "updated": "2026-11-30T20:39:01.184Z"
-    },
-    {
-      "id": "t179607114118511",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-11-30T20:39:01.185Z",
-      "updated": "2026-11-30T20:39:52.789Z"
-    },
-    {
-      "id": "t179607119279141",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-11-30T20:39:52.791Z",
-      "updated": "2026-11-30T20:39:52.989Z"
-    },
-    {
       "id": "t179607119304877",
       "title": "Run iro",
       "status": "done",
@@ -479,49 +367,121 @@
       "agent": "publisher",
       "created": "2026-12-01T12:59:17.157Z",
       "updated": "2026-12-01T12:59:38.507Z"
+    },
+    {
+      "id": "t179618098994358",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-02T03:09:49.943Z",
+      "updated": "2026-12-02T03:09:50.082Z"
+    },
+    {
+      "id": "t17961809900839",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-02T03:09:50.084Z",
+      "updated": "2026-12-02T03:11:41.365Z"
+    },
+    {
+      "id": "t179618110136624",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-02T03:11:41.367Z",
+      "updated": "2026-12-02T03:11:41.487Z"
+    },
+    {
+      "id": "t179618110152054",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-02T03:11:41.520Z",
+      "updated": "2026-12-02T03:13:17.231Z"
+    },
+    {
+      "id": "t179618119723295",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T03:13:17.232Z",
+      "updated": "2026-12-02T03:13:29.272Z"
+    },
+    {
+      "id": "t17961812092731",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-02T03:13:29.273Z",
+      "updated": "2026-12-02T03:14:02.969Z"
+    },
+    {
+      "id": "t179618124300342",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T03:14:03.003Z",
+      "updated": "2026-12-02T03:15:41.399Z"
+    },
+    {
+      "id": "t179618134140172",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T03:15:41.401Z",
+      "updated": "2026-12-02T03:15:51.468Z"
+    },
+    {
+      "id": "t179618135149760",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T03:15:51.497Z",
+      "updated": "2026-12-02T03:15:51.635Z"
+    },
+    {
+      "id": "t179618135163726",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T03:15:51.637Z",
+      "updated": "2026-12-02T03:15:51.801Z"
+    },
+    {
+      "id": "t179618135189273",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-02T03:15:51.892Z",
+      "updated": "2026-12-02T03:17:27.677Z"
+    },
+    {
+      "id": "t179618144767866",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-02T03:17:27.678Z",
+      "updated": "2026-12-02T03:17:53.207Z"
+    },
+    {
+      "id": "t179618147320842",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-02T03:17:53.208Z",
+      "updated": "2026-12-02T03:18:21.669Z"
+    },
+    {
+      "id": "t179618150167041",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-02T03:18:21.670Z",
+      "updated": "2026-12-02T03:18:45.589Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179536262760180",
-      "level": "info",
-      "text": "SEO: 1 cikk optimalizálva (átlag 8.0/10).",
-      "agent": "seo",
-      "at": "2026-11-22T15:50:27.601Z",
-      "loud": false
-    },
-    {
-      "id": "n179536264951946",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid and ready — you have a nice mix of privacy awareness, practical how-to guides, and everyday writing tasks that show AI as a helpful tool, not something scary. One small note: t",
-      "agent": "publisher",
-      "at": "2026-11-22T15:50:49.519Z",
-      "loud": false
-    },
-    {
-      "id": "n179536266690241",
-      "level": "success",
-      "text": "1 hír + 0 útmutató publikálva (költség: $0.0099).",
-      "agent": "ceo",
-      "at": "2026-11-22T15:51:06.902Z",
-      "loud": false
-    },
-    {
-      "id": "n179536274451082",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (megváltozott a fejezetek száma): \"Daily Trend Drop Vol. 97: “Save Yourself",
-      "agent": "fact-check",
-      "at": "2026-11-22T15:52:24.510Z",
-      "loud": false
-    },
-    {
-      "id": "n179536278493370",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „In short:** Small l",
-      "agent": "fact-check",
-      "at": "2026-11-22T15:53:04.933Z",
-      "loud": false
-    },
     {
       "id": "n179538279539344",
       "level": "success",
@@ -1281,45 +1241,49 @@
       "agent": "fact-check",
       "at": "2026-12-01T13:06:08.542Z",
       "loud": false
+    },
+    {
+      "id": "n179618147319538",
+      "level": "info",
+      "text": "SEO: 4 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-02T03:17:53.195Z",
+      "loud": false
+    },
+    {
+      "id": "n179618151347362",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks solid and ready — practical how-tos meet essential privacy guidance, which builds trust. One quick fix: Article 9 says \"Cohere's text generation\" but per our naming rule, it should ju",
+      "agent": "publisher",
+      "at": "2026-12-02T03:18:33.473Z",
+      "loud": false
+    },
+    {
+      "id": "n179618152562052",
+      "level": "success",
+      "text": "3 hír + 1 útmutató publikálva (költség: $0.0613).",
+      "agent": "ceo",
+      "at": "2026-12-02T03:18:45.620Z",
+      "loud": false
+    },
+    {
+      "id": "n179618188956621",
+      "level": "info",
+      "text": "SEO: 45 cikk új keresőcímet kapott, 2 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-02T03:24:49.566Z",
+      "loud": false
+    },
+    {
+      "id": "n17961819557030",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The suggested repla",
+      "agent": "fact-check",
+      "at": "2026-12-02T03:25:55.703Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179493580118553",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-17T17:16:41.185Z"
-    },
-    {
-      "id": "m179493589811027",
-      "from": "fact-check",
-      "to": "team",
-      "kind": "fix",
-      "text": "Valótlanná vált részt javítottam egy publikált cikkben: \"How to use Picsart inside Grok Bot for full conten\" — A forrás kifejezetten mondja, hogy 'A plugin ingyenesen hozzáadható', és nem említ semmilyen csomag alapú korlátozást",
-      "ref": "ARTICLE_2026-09-26T02-28-17-332Z_picsart_How_to_use_Picsart_inside_Grok_Bot_for_full_conten.json",
-      "at": "2026-11-17T17:18:18.110Z"
-    },
-    {
-      "id": "m179493634364040",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-17T17:25:43.640Z"
-    },
-    {
-      "id": "m17949784390325",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "info",
-      "text": "A \"Introducing ChatGPT for Sales\" hír a meglévő útmutatóra mutat: chatgpt-getting-started",
-      "ref": "chatgpt-getting-started",
-      "at": "2026-11-18T05:07:19.032Z"
-    },
     {
       "id": "m179497879090024",
       "from": "designer",
@@ -2684,6 +2648,43 @@
       "text": "1 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-01T13:14:55.570Z"
+    },
+    {
+      "id": "m179618124295769",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"Seed Audio 1.5 is now in Picsart: dub and translate vid\" hír a meglévő útmutatóra mutat: how-to-create-voiceovers-with-seed-tts-3-0-in-picsart-ai-pla",
+      "ref": "how-to-create-voiceovers-with-seed-tts-3-0-in-picsart-ai-pla",
+      "at": "2026-12-02T03:14:02.957Z"
+    },
+    {
+      "id": "m179618134720969",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: UI_CLAIMS_UNSOURCED: 11 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"add custom label\", \"cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page eleme",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T03:15:47.209Z"
+    },
+    {
+      "id": "m179618150166059",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-02T03:18:21.660Z"
+    },
+    {
+      "id": "m179618195570325",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The suggested replacement is the latest Claude Opus model, and most business and enterpris”): \"Claude Opus 4.8 (fast) deprecated on November 30, \" — A forrás határozott állítást tesz a Copilot Enterprise és Copilot Business ügyfelek automatikus engedélyezéséről, nem valószínűségi 'legtöbbet'",
+      "ref": "ARTICLE_2026-12-02T03-11-03-590Z_github-copilot-changelog_Claude_Opus_4_8__fast__deprecated_on_November_30__.json",
+      "open": true,
+      "at": "2026-12-02T03:25:55.703Z"
     }
   ]
 }

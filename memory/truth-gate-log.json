@@ -1,16 +1,4 @@
 {
-  "2026-10-19": [
-    {
-      "at": "2026-10-19T02:22:17.850Z",
-      "file": "WRITER_2026-10-18T02-16-12-366Z_aiworld-editorial_This_Week_in_AI.json",
-      "action": "block",
-      "reasons": [
-        "Item 4 attributes a 'four real examples of AI agents in cities, hospitals, and sports' announcement to NVIDIA, including specific claims that one routes citizen requests across government departments and another helps hospital staff with scheduling — the source block only references the weekly roundup headline and provides no detail about such an NVIDIA announcement; these specific agent examples appear fabricated or unsupported.",
-        "Item 1 claims Google announced two specific Gmail AI features (inbox grouping by theme with summaries, and natural-language Q&A search) for paid US Workspace users — these specific feature descriptions are not supported by the source block and may be fabricated specifics."
-      ],
-      "confidence": 5
-    }
-  ],
   "2026-10-24": [
     {
       "at": "2026-10-24T02:30:35.731Z",
@@ -211,6 +199,19 @@
         "The article states 'new organizations start with zero data retention turned on and prompt storage turned off' as a factual default — this claim about Together AI's default settings is invented."
       ],
       "confidence": 8
+    }
+  ],
+  "2026-12-02": [
+    {
+      "at": "2026-12-02T03:15:47.210Z",
+      "file": "WRITER_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "action": "block",
+      "reasons": [
+        "The article describes an 'Insert → Page elements → Inline caption' menu path with a side panel for caption type, label, and numbering, and a separate 'Cross reference' submenu with 'Insert cross reference' and 'Refresh all' options. Google Docs does not have an 'Inline caption' feature under Insert → Page elements; captions are added via Insert → Image → Insert caption (or a similar path that has varied), and the described side-panel workflow with 'Include label in the caption', custom labels, and 'Table of captions' with 'Include label and numbers' checkbox is fabricated.",
+        "The article states there is a 'Table of captions' feature with 'Update table of captions', 'Delete table of captions', and 'Edit table of captions' buttons. Google Docs has no built-in 'Table of captions' feature, and these menu/panel options are invented.",
+        "The article states captions have 'Include label in the caption' checkbox and an 'Add custom label' option in a side panel. This UI element does not exist in Google Docs."
+      ],
+      "confidence": 7
     }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.011750159999999999,
+  "at": "2026-12-02T03:24:49.719Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-enable-or-adjust-1080p-video-quality-in-google-meet-o.json",
+      "cim": "How to adjust video resolution in Google Meet on the web",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-11-35-749Z_picsart_Seed_Audio_1_5_is_now_in_Picsart__dub_and_translat.json",
+      "cim": "Seed Audio 1.5 is now in Picsart: dub and translate videos into 30 languages",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben szereplő összes ténybeli állítás megegyezik a forrásanyaggal"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-11-19-099Z_snowflake_Snowflake_and_Microsoft_Bring_Trusted_AI_to_Every_.json",
+      "cim": "Snowflake and Microsoft Bring Trusted AI to Every User",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben lévő összes tényállítás megegyezik a forrásszöveggel."
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-11-03-590Z_github-copilot-changelog_Claude_Opus_4_8__fast__deprecated_on_November_30__.json",
+      "cim": "Claude Opus 4.8 (fast) deprecated on November 30, 2026",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „The suggested replacement is the latest Claude Opus model, and most business and enterpris”",
+      "modell_hu": "A forrás határozott állítást tesz a Copilot Enterprise és Copilot Business ügyfelek automatikus engedélyezéséről, nem valószínűségi 'legtöbbet'"
+    },
+    {
+      "file": "ARTICLE_2026-09-18T02-04-26-641Z_aws-ml_Reduce_time-to-hire_for_quality_candidates_with_AI.json",
+      "cim": "Reduce time-to-hire for quality candidates with AI-powered Amazon Connect Talent",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk egy általános magyarázó anyag az AI specializáció trendjeiről, nem konkrét AWS bejelentésekről szóló hír. A HR-es eszközökre és az egészségügyre való utalások megfelelnek mindkét forrás általános témáinak."
+    },
+    {
+      "file": "ARTICLE_GUIDE_perform-a-basic-swot-analysis-with-grok-to-evaluate-a-projec.json",
+      "cim": "Perform a basic SWOT analysis with Grok to evaluate a project",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}

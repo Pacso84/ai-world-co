@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-12-02T03:13:17.358Z",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01175989,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-02T03-11-03-590Z_github-copilot-changelog_Claude_Opus_4_8__fast__deprecated_on_November_30__.json",
+      "article": "ARTICLE_2026-12-02T03-11-03-590Z_github-copilot-changelog_Claude_Opus_4_8__fast__deprecated_on_November_30__.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029754
+    },
+    {
+      "writer": "WRITER_2026-12-02T03-11-19-099Z_snowflake_Snowflake_and_Microsoft_Bring_Trusted_AI_to_Every_.json",
+      "article": "ARTICLE_2026-12-02T03-11-19-099Z_snowflake_Snowflake_and_Microsoft_Bring_Trusted_AI_to_Every_.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0032682
+    },
+    {
+      "writer": "WRITER_2026-12-02T03-11-35-749Z_picsart_Seed_Audio_1_5_is_now_in_Picsart__dub_and_translat.json",
+      "article": "ARTICLE_2026-12-02T03-11-35-749Z_picsart_Seed_Audio_1_5_is_now_in_Picsart__dub_and_translat.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.003141
+    }
+  ],
+  "finished_at": "2026-12-02T03:13:29.262Z",
+  "duration_seconds": 11.904
+}
