@@ -10,8 +10,8 @@
 // ===================================================================
 
 const NAP = 86400000;
-const CIKK = /^https:\/\/aiworldhq\.com\/article\/([^/?#]+?)(?:\.html)?\/?$/;
-const datum = s => { const m = /Date\((\d+)/.exec(String(s || '')); return m ? Number(m[1]) : NaN; };
+export const CIKK = /^https:\/\/aiworldhq\.com\/article\/([^/?#]+?)(?:\.html)?\/?$/;
+export const datum = s => { const m = /Date\((\d+)/.exec(String(s || '')); return m ? Number(m[1]) : NaN; };
 
 /** @returns {{atlagArany:number, vedett:string[]}} */
 export function vedettLista(rows, { most = Date.now(), hetek = 4, minMegj = 100 } = {}) {
