@@ -44,7 +44,7 @@ const regiFej = { seo: { v: 2, optimised_at: '2026-10-01T00:00:00Z' } };
 const cikk = (slug, meta = regiFej) => ({ slug, meta: { slug, ...meta } });
 const CIKKEK = [MEET, HF, TEAMS, SD, 'kicsi', 'messze-hatul'].map(s => cikk(s));
 
-t('a kapcsoló első feltöltéskor KI', () => assert.equal(KERESO_CIM_BE, false));
+t('a kapcsoló BE (user-jóváhagyás 2026-12-02)', () => assert.equal(KERESO_CIM_BE, true));
 
 t('ablak: az utolsó 4 Bing-hét, a hét = hét-vége − 6 nap', () => {
   const a = ablak(SOROK);
@@ -147,7 +147,7 @@ t('keresoFejOsszes: kapcsoló KI → pontosan a 2. rész keresoFej-e (valódi ci
     const md = String(d.article_markdown || '');
     assert.deepEqual(keresoFejOsszes(d._meta, { lang: 'en', cikkMd: md }), keresoFej(d._meta, { lang: 'en', cikkMd: md }), f);
   }
-  assert.deepEqual(keresoFejOsszes(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD }), keresoFej(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD }));
+  assert.deepEqual(keresoFejOsszes(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD, be: false }), keresoFej(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD }));
 });
 t('keresoFejOsszes: BE + élő kör → a heti kör címe és leírása', () => {
   assert.deepEqual(keresoFejOsszes(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD, be: true }), { cim: JO.cim, leiras: 'L1' });
