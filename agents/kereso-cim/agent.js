@@ -19,11 +19,12 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { seoKapuk } from '../../core/seo-kapuk.js';
-import { seoBemenet, seoPrompt, seoValasz } from '../../core/seo-iro.js';
+import { seoBemenet, seoPrompt, seoValasz, javaslatMagok, hasznosKeresesek } from '../../core/seo-iro.js';
+import { googleJavaslatok } from '../../core/trend-kutato.js';
 import { toUS } from '../../core/us-spelling.js';
 import {
   KERESO_CIM_BE, HETI_MAX, BING_CIMKE, ablak, jeloltek, ertekel, eloKor, korEllenorzes, ujKor,
-  bingKeresesek, keresoFejOsszes, isoHet, orszem,
+  bingKeresesek, keresoFejOsszes, isoHet, orszem, kevertKeresesek,
 } from '../../core/kereso-cim.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -74,6 +75,22 @@ async function bing(metodus, params) {
   const j = await r.json().catch(() => null);
   if (!r.ok || !Array.isArray(j?.d)) throw new Error(`${metodus}: HTTP ${r.status}`);
   return j.d;
+}
+
+// GOOGLE-KERESŐJAVASLATOK (user 12-02: „de a google trend is benne van?”) — ugyanaz, mint a 2. részben
+// (agents/seo/agent.js keresesekLeker): ingyenes, kulcs nélküli; 1–2 mag a cikk kulcsszavaiból / címéből;
+// hiba (403/429/hálózat) → a futás hátralevő részében kihagyjuk, a cikk a Bing-szavakkal megy tovább.
+const GOOGLE = { be: true, hiba: '', lekert: 0 };
+async function googleLeker(c, b, cikkSzoveg) {
+  if (!GOOGLE.be) return [];
+  const magok = javaslatMagok({ keywords: c.meta.seo?.keywords, cim: b.cim });
+  if (!magok.length) return [];
+  if (GOOGLE.lekert++) await new Promise(r => setTimeout(r, 1000));
+  try {
+    const r = await googleJavaslatok(magok, { hatarido: Date.now() + 30000 });
+    if (r.hiba) { GOOGLE.be = false; GOOGLE.hiba = r.hiba; return []; }
+    return hasznosKeresesek(r.talalat, cikkSzoveg);
+  } catch (e) { GOOGLE.be = false; GOOGLE.hiba = String(e.message).slice(0, 60); return []; }
 }
 
 /** Új cím + leírás egy oldalra: 1 hívás + legfeljebb 1 újrapróba a kapu-hibákkal. */
@@ -144,10 +161,14 @@ async function main() {
     let qrows = [];
     try { qrows = await bing('GetPageQueryStats', { page: `${SITE}article/${j.slug}` }); }
     catch (e) { console.log(`   ⚠️ keresőszavak nem jöttek (${String(e.message).slice(0, 60)}) — nélkülük megy`); }
-    const keresesek = bingKeresesek(qrows, a, [b.cim, b.alcim, c.md].join(' '));
+    const cikkSzoveg = [b.cim, b.alcim, c.md].join(' ');
+    const bingSzavak = bingKeresesek(qrows, a, cikkSzoveg);
+    const googleSzavak = await googleLeker(c, b, cikkSzoveg);
+    const keresesek = kevertKeresesek(bingSzavak, googleSzavak);
     console.log(`\n   • ${j.slug}\n     Bing 4 hét: ${j.megj} megjelenés, ${j.katt} kattintás (${pct(j.arany)}), átl. helyezés ${j.poz}`);
     console.log(`     mostani cím:   ${elo.cim}\n     mostani leírás: ${elo.leiras}`);
-    console.log(`     Bing-keresések: ${keresesek.slice(0, 6).join(' · ') || '—'}`);
+    console.log(`     Bing-keresések: ${bingSzavak.slice(0, 6).join(' · ') || '—'}`);
+    console.log(`     Google-javaslatok: ${googleSzavak.slice(0, 6).join(' · ') || (GOOGLE.hiba ? 'kiesett (' + GOOGLE.hiba + ')' : '—')}`);
     if (NO_AI) continue;
     const r = await optimalizal(c, elo, keresesek);
     koltseg += r.koltseg;

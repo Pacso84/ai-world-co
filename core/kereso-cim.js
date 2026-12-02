@@ -204,8 +204,24 @@ export function bingKeresesek(queryRows, { hetVegek = [] } = {}, cikkSzoveg = ''
   return hasznosKeresesek(sor, cikkSzoveg, max);
 }
 export const KERESES_BING_MAX = 15;
-/** A promptban a Bing-keresések címkéje (core/seo-iro.js seoPrompt keresesCimke). */
-export const BING_CIMKE = 'What people actually typed into Bing before this page appeared in the results (real searches, most frequent first). Put the most common intent words at the start of the title, but use a word only if the article covers it; never add a topic the article does not explain';
+/** A promptban a keresések címkéje (core/seo-iro.js seoPrompt keresesCimke): előbb a Bing, utána a Google-javaslatok. */
+export const BING_CIMKE = 'What people actually search for: first the real searches people typed into Bing before this page appeared in the results (most frequent first), then real Google autocomplete searches on the same topic. Put the most common intent words at the start of the title, but use a word only if the article covers it; never add a topic the article does not explain';
+
+/**
+ * A prompt keresőszó-listája (user 12-02: „de a google trend is benne van?”): a Bing-keresések elöl
+ * (ezeken mérünk), utána a Google-keresőjavaslatok (ingyenes, core/trend-kutato.js googleJavaslatok —
+ * mindkettő már átment a hasznosKeresesek szűrőn), kisbetűs ismétlés nélkül, legfeljebb `max`.
+ */
+export function kevertKeresesek(bing, google, max = KERESES_BING_MAX) {
+  const lat = new Set(), ki = [];
+  for (const k of [...(bing || []), ...(google || [])]) {
+    const n = String(k || '').trim().toLowerCase();
+    if (!n || lat.has(n)) continue;
+    lat.add(n); ki.push(n);
+    if (ki.length >= max) break;
+  }
+  return ki;
+}
 
 /** ISO-hét („2026-W49”) — a heti futás egyszeriségéhez. */
 export function isoHet(most = Date.now()) {
