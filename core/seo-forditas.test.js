@@ -12,7 +12,7 @@ import { SEO_HUES_BE } from './seo-kapuk.js';
 import { hibaSorok } from './report-lines.js';
 import {
   HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX,
-  ujjlenyomat, markaHianyzik, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, SZOTAR_UT, keresoForditott,
+  ujjlenyomat, markaHianyzik, duplikaltCim, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, SZOTAR_UT, keresoForditott,
   MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, CSOMAG_MIN_MS, keretSzunet, jeloltek, csomagPrompt, csomagValasz, seoForditasKor,
   ORSZEM_UT, orszemBetolt, orszemIr, seoForditasRiportSor, frissNyelvek, orszemKikapcsolva, orszemKimaradt, orszemHiba, elsoCikkek, mintaSorok
 } from './seo-forditas.js';
@@ -316,6 +316,35 @@ ta('seoForditasKor: jó elem a szótárba, rossz elem 1 újrapróba után bukott
   assert.ok(Math.abs(r.koltseg - 0.004) < 1e-9, 'költség: 0,002 + 0,001 + 0,001');
   assert.ok(Math.abs(r.orszem.koltseg - 0.004) < 1e-9);
 });
+ta('seoForditasKor (parkolt M8): másik lap AZONOS nyelvű címe → DUPLIKALT_CIM, újrapróba; a saját régi címe nem ütközés', async () => {
+  // 12-02 élő eset: két kézírás-útmutató ugyanazt az es címet kapta („Convierte notas manuscritas en texto editable”).
+  const MAS = { cim: 'Hol vannak a Meet felvételei és jegyzetei a Drive-ban', leiras: HU.leiras };
+  const { ask, hivasok } = hamisAsk(prompt => prompt.includes('Previous attempt was rejected')
+    ? { text: JSON_TOMB(MAS), costUsd: 0 } : { text: JSON_TOMB(HU), costUsd: 0 });
+  const szotar = { masik: { hu: { cim: HU.cim.toUpperCase(), leiras: 'x', ujj: 'abc', at: 'r' } } };
+  const r = await kor({ jeloltLista: [elem('s', 'hu')], ask, szotar });
+  assert.equal(r.orszem.kesz, 1);
+  assert.equal(r.szotar.s.hu.cim, MAS.cim, 'az újrapróba másik címe került be');
+  const ujra = hivasok.find(h => h.prompt.includes('Previous attempt was rejected'));
+  assert.ok(ujra && ujra.prompt.includes('DUPLIKALT_CIM'), 'az újrapróba megkapja az ütközés okát');
+  // A lap SAJÁT régi bejegyzése (ugyanaz a slug) nem ütközés.
+  const r2 = await kor({ jeloltLista: [elem('s', 'hu')], ask: hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 })).ask, szotar: { s: { hu: { cim: HU.cim, leiras: 'régi', ujj: 'regi', at: 'r' } } } });
+  assert.equal(r2.szotar.s.hu.cim, HU.cim);
+});
+ta('seoForditasKor (M8): egy csomagon belül két lap ugyanazt a címet kapja → a második újrapróbára megy', async () => {
+  const MAS = { cim: 'Hol vannak a Meet felvételei és jegyzetei a Drive-ban', leiras: HU.leiras };
+  const { ask } = hamisAsk(prompt => prompt.includes('Previous attempt was rejected')
+    ? { text: JSON_TOMB(MAS), costUsd: 0 } : { text: JSON_TOMB(HU, HU), costUsd: 0 });
+  const r = await kor({ jeloltLista: [elem('a', 'hu'), elem('b', 'hu')], ask });
+  assert.equal(r.orszem.kesz, 2);
+  assert.notEqual(r.szotar.a.hu.cim, r.szotar.b.hu.cim);
+});
+t('duplikaltCim: kis/nagybetű és szóköz-tűrő, más nyelv nem számít', () => {
+  const sz = { x: { hu: { cim: 'Kézzel írt jegyzet  AI-val' }, es: { cim: 'Notas a mano' } } };
+  assert.equal(duplikaltCim(sz, 'y', 'hu', 'kézzel írt jegyzet ai-val'), 'x');
+  assert.equal(duplikaltCim(sz, 'x', 'hu', 'Kézzel írt jegyzet AI-val'), null, 'saját slug');
+  assert.equal(duplikaltCim(sz, 'y', 'es', 'Kézzel írt jegyzet AI-val'), null, 'más nyelv');
+});
 ta('seoForditasKor: az újrapróba sikere is a szótárba kerül (nem bukás)', async () => {
   const { ask } = hamisAsk(prompt => prompt.includes('Previous attempt was rejected')
     ? { text: JSON_TOMB(HU), costUsd: 0 } : { text: JSON_TOMB(ANGOL), costUsd: 0 });
@@ -447,7 +476,7 @@ ta('seoForditasKor: legfeljebb PARHUZAM (3) csomag egyszerre, és 10-es csomagok
   assert.deepEqual(r.orszem.bukott, {});
 });
 ta('seoForditasKor: max=2 → legfeljebb 2 pár készül', async () => {
-  const { ask, hivasok } = hamisAsk(() => ({ text: JSON_TOMB(HU, HU), costUsd: 0 }));
+  const { ask, hivasok } = hamisAsk(() => ({ text: JSON_TOMB(HU, { ...HU, cim: 'Hol vannak a Meet felvételei és jegyzetei a Drive-ban' }), costUsd: 0 }));
   const lista = ['a', 'b', 'c', 'd', 'e'].map(s => elem(s, 'hu'));
   const r = await kor({ jeloltLista: lista, ask, max: 2 });
   assert.deepEqual(Object.keys(r.szotar), ['a', 'b']);
