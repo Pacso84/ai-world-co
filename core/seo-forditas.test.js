@@ -431,6 +431,16 @@ ta('seoForditasKor: M1 — a csomag (és az újrapróba) csak akkor indul, ha a 
   assert.equal(r2.orszem.visszatartva, 0);
   assert.deepEqual(r2.orszem.bukott, {});
 });
+ta('seoForditasKor: utolsoHaladas — kész elemnél a mai nap, üres körben az előző marad (régi őrszemnél a kesz>0 nap)', async () => {
+  const k = hamisAsk(() => ({ text: JSON_TOMB(HU), costUsd: 0 }));
+  const r = await kor({ jeloltLista: [elem('a', 'hu')], ask: k.ask, orszemElozo: { nap: '2026-11-20', kesz: 0, utolsoHaladas: '2026-11-18' } });
+  assert.equal(r.orszem.kesz, 1);
+  assert.equal(r.orszem.utolsoHaladas, new Date(MA).toISOString().slice(0, 10));
+  const ures = await kor({ jeloltLista: [elem('a', 'hu')], ask: hamisAsk(() => ({ text: '', costUsd: 0 })).ask, hatarido: MA, orszemElozo: { nap: '2026-11-20', kesz: 0, utolsoHaladas: '2026-11-18' } });
+  assert.equal(ures.orszem.utolsoHaladas, '2026-11-18', 'nem indult csomag → a régi marad');
+  const regiOrszem = await kor({ jeloltLista: [elem('a', 'hu')], ask: hamisAsk(() => ({ text: '', costUsd: 0 })).ask, hatarido: MA, orszemElozo: { nap: '2026-11-20', kesz: 12 } });
+  assert.equal(regiOrszem.orszem.utolsoHaladas, '2026-11-20', 'mező nélküli régi őrszem: a kesz>0 nap számít');
+});
 ta('seoForditasKor: a kör saját 3 perces kerete — új csomag a KOR_MS után nem indul', async () => {
   let ido = MA;
   const hivasok = [];
@@ -565,6 +575,15 @@ t('seoForditasRiportSor: nulla nap, hiba+kész nem ⚠️, régi nap sosem „ma
   assert.equal(seoForditasRiportSor({ nap: '2026-11-28', kesz: 50, visszatartva: 1, hiba: 0, maradt: 0 }, '2026-11-29'), '');
   assert.ok(seoForditasRiportSor({ nap: '2026-11-28', kikapcsolva: true }, '2026-11-29').includes('kikapcsolva'), 'a kikapcsolt állapot napoktól független');
   assert.ok(!/elbukott/.test(seoForditasRiportSor({ nap: '2026-11-29', kesz: 0, visszatartva: 0, hiba: 2, maradt: 5 }, '2026-11-29')));
+});
+t('seoForditasRiportSor: M1 — 3+ napja nem haladt (az időkeret elfogy) → ⚠️, előtte és kész körnél csend', () => {
+  const s = seoForditasRiportSor({ nap: '2026-11-29', kesz: 0, visszatartva: 0, hiba: 0, maradt: 700, utolsoHaladas: '2026-11-26', kimaradt: 'idő' }, '2026-11-29');
+  assert.equal(s, '⚠️ 🔎 Keresőcím hu/es: 3 napja nem haladt (utoljára 11-26) — a cikkfordítás elviszi a fordító időkeretét · hátra 700');
+  assert.equal(seoForditasRiportSor({ nap: '2026-11-26', kesz: 40, maradt: 700 }, '2026-11-29').slice(0, 2), '⚠️', 'régi őrszem mező nélkül: a kesz>0 nap számít');
+  assert.equal(seoForditasRiportSor({ nap: '2026-11-27', kesz: 40, maradt: 700 }, '2026-11-29'), '', '2 nap még belefér');
+  assert.equal(seoForditasRiportSor({ nap: '2026-11-20', kesz: 40, maradt: 0 }, '2026-11-29'), '', 'kész kör: nincs mit fordítani');
+  assert.match(seoForditasRiportSor({ kimaradt: 'keret', at: '2026-11-29T10:00:00Z', nap: '2026-11-20', kesz: 5, maradt: 9 }, '2026-11-29'), /költségkeret/, 'a keret-szünet elsőbb');
+  assert.equal(seoForditasRiportSor({ kikapcsolva: true, nap: '2026-11-20', kesz: 5, maradt: 9 }, '2026-11-29'), '🔎 Keresőcím hu/es: kikapcsolva (core/seo-kapuk.js SEO_HUES_BE=false)');
 });
 t('frissNyelvek: csak az ablakon belüli at', () => {
   const now = Date.parse('2026-11-29T20:00:00Z');
