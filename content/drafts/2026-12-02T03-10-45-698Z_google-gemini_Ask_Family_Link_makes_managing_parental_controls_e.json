@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "scraped_at": "2026-12-02T03:10:45.698Z",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_country": "US",
+    "relevance": {
+      "index": 1,
+      "relevant": true,
+      "score": 8,
+      "category": "ai-news",
+      "reason": "Google's parental control tool uses AI to help parents manage children's screen time - practical AI for everyday family life"
+    }
+  },
+  "title": "Ask Family Link makes managing parental controls easier",
+  "link": "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/",
+  "pub_date": "Tue, 01 Dec 2026 17:00:00 +0000",
+  "author": {
+    "$": {
+      "xmlns:author": "http://www.w3.org/2005/Atom"
+    },
+    "name": [
+      "Mindy Brooks"
+    ],
+    "title": [
+      "VP, Product Management"
+    ],
+    "department": [
+      ""
+    ],
+    "company": [
+      ""
+    ]
+  },
+  "content_snippet_len": 118,
+  "content_full_len": 246,
+  "categories": [
+    "Android",
+    "Gemini",
+    "Families"
+  ]
+}

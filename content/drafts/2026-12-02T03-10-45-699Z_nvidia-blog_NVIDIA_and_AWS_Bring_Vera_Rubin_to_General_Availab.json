@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "scraped_at": "2026-12-02T03:10:45.699Z",
+    "source_id": "nvidia-blog",
+    "source_name": "NVIDIA Blog (hivatalos)",
+    "source_country": "US",
+    "relevance": {
+      "index": 7,
+      "relevant": true,
+      "score": 6,
+      "category": "ai-news",
+      "reason": "NVIDIA Vera Rubin on AWS EC2 - makes powerful AI computing more accessible, relevant for those interested in AI infrastructure"
+    }
+  },
+  "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+  "link": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+  "pub_date": "Tue, 01 Dec 2026 18:00:22 +0000",
+  "author": "Ian Buck",
+  "content_snippet_len": 382,
+  "content_full_len": 13298,
+  "categories": [
+    "AI",
+    "AI Infrastructure",
+    "Hardware",
+    "Robotics",
+    "Software",
+    "Agentic AI",
+    "CUDA-X",
+    "Isaac",
+    "NVIDIA Vera",
+    "NVIDIA Vera Rubin",
+    "Open Source",
+    "Physical AI"
+  ]
+}

@@ -1,15 +1,4 @@
 {
-  "2026-10-19": [
-    {
-      "at": "2026-10-19T02:23:25.097Z",
-      "source": "guide-ideas",
-      "rejected": "How to spot an AI-generated image on social media before sharing",
-      "closest": "How to Spot a Deepfake Video or Voice Clone Before You Share It",
-      "score": 0.884,
-      "by": "embedding",
-      "unresolved": 0
-    }
-  ],
   "2026-10-21": [
     {
       "at": "2026-10-21T02:34:28.777Z",
@@ -345,6 +334,26 @@
       "rejected": "How to Ask Copilot to Summarize a Long Email Thread in Outlook",
       "closest": "Turn a long email thread into a 3-bullet summary with Copilot in Outlook",
       "score": 0.884,
+      "by": "embedding",
+      "unresolved": 0
+    }
+  ],
+  "2026-12-02": [
+    {
+      "at": "2026-12-02T03:14:19.104Z",
+      "source": "guide-ideas",
+      "rejected": "How to Draft a Polite Email Reply in Outlook With Copilot, Step by Step",
+      "closest": "How to Find Old Outlook Emails by Describing Them to Copilot in Plain Words",
+      "score": 0.827,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-02T03:14:20.303Z",
+      "source": "guide-ideas",
+      "rejected": "How to Summarize a Long Outlook Email Thread With Copilot Quickly",
+      "closest": "Turn a long email thread into a 3-bullet summary with Copilot in Outlook",
+      "score": 0.897,
       "by": "embedding",
       "unresolved": 0
     }

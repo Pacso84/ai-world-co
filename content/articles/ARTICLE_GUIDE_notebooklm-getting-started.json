@@ -20,19 +20,23 @@
     "status": "published",
     "published_at": "2026-06-24T19:23:06.893Z",
     "seo": {
-      "meta_description": "Get started with Gemini Notebook to organize your documents and ask smart questions, learn how to upload PDFs and generate audio discussions with this simple guide",
       "keywords": [
-        "Gemini Notebook tutorial",
-        "uploading PDFs to Gemini Notebook",
-        "using AI for document organization"
+        "gemini notebook guide",
+        "gemini summary",
+        "gemini notebook",
+        "notebooklm",
+        "upload documents to gemini notebook",
+        "summarize documents with gemini"
       ],
-      "seo_score": 8,
-      "suggestions": [
-        "Add a section on troubleshooting common issues with Google NotebookLM",
-        "Include screenshots of the upload process for better clarity",
-        "Emphasize the benefits of using Google NotebookLM for different professions or industries"
+      "seo_title": "Gemini Notebook Guide: Upload Files and Get Summaries",
+      "meta_description": "Learn how to upload your own documents to Gemini Notebook, ask questions based only on your sources, and generate a summary in this beginner's guide.",
+      "keresesek": [
+        "gemini notebook guide",
+        "gemini summary"
       ],
-      "optimised_at": "2026-06-25T18:54:20.163Z"
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-02T03:19:08.885Z"
     },
     "rules_version": 2,
     "upgraded_from": "ARTICLE_GUIDE_notebooklm-getting-started.json",

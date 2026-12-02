@@ -9237,13 +9237,26 @@
       "audience": "both",
       "level": "beginner",
       "angle": "Focus on how to use Inline captions and cross-references to automatically number figures and tables, and how the cross-references update when captions change",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-11-19T04-58-42-029Z_google-workspace_Add_inline_captions__cross-references__and_tables_.json",
         "title": "Add inline captions, cross-references, and tables of captions in Google Docs"
       },
-      "created_at": "2026-11-19T16:59:08.033Z"
+      "created_at": "2026-11-19T16:59:08.033Z",
+      "horgony": {
+        "at": "2026-12-02T03:14:22.190Z",
+        "ok": true,
+        "url": "https://support.google.com/docs/answer/18882431"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/docs/answer/18882431",
+          "title": "Use inline captions & cross-references in Google Docs"
+        }
+      ],
+      "written_at": "2026-12-02T03:15:19.523Z"
     },
     {
       "id": "how-to-use-gemini-s-computer-use-feature-on-your-mac",
@@ -9499,17 +9512,30 @@
       "id": "how-to-enable-or-adjust-1080p-video-quality-in-google-meet-o",
       "company": "Google",
       "tool": "Meet",
-      "title": "How to enable or adjust 1080p video quality in Google Meet on the web",
+      "title": "How to adjust video resolution in Google Meet on the web",
       "audience": "both",
       "level": "beginner",
       "angle": "How to check and adjust the new 1080p video setting in Meet web settings",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-11-23T19-10-42-119Z_google-workspace_Google_Meet_on_the_web_now_supports_sending_1080p_.json",
         "title": "Google Meet on the web now supports sending 1080p video for all users, enabled by default"
       },
-      "created_at": "2026-11-23T19:14:33.212Z"
+      "created_at": "2026-11-23T19:14:33.212Z",
+      "horgony": {
+        "at": "2026-12-02T03:14:22.190Z",
+        "ok": true,
+        "url": "https://support.google.com/meet/answer/9302964"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/meet/answer/9302964",
+          "title": "Improve your video & audio experience - Computer"
+        }
+      ],
+      "written_at": "2026-12-02T03:15:41.381Z"
     },
     {
       "id": "how-to-practice-for-a-job-interview-with-duck-ai",
@@ -10204,6 +10230,32 @@
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
+    },
+    {
+      "id": "how-to-save-your-favorite-copilot-outlook-prompts-as-a-reusa",
+      "company": "Microsoft",
+      "tool": "Copilot",
+      "title": "How to Save Your Favorite Copilot Outlook Prompts as a Reusable Email Library",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Keep a short document of tested prompts for recurring emails, such as weekly updates or meeting follow-ups, and fill in the details each time you use them.",
+      "status": "todo",
+      "icon": "🗂️",
+      "proposed_at": "2026-12-02T03:14:22.155Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "copilot outlook prompts",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-02"
+      },
+      "horgony": {
+        "at": "2026-12-02T03:14:22.190Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     }
   ],
   "trend_proba": [
@@ -10342,6 +10394,10 @@
     {
       "kifejezes": "claude record a skill",
       "at": "2026-12-01T11:12:55.994Z"
+    },
+    {
+      "kifejezes": "copilot outlook prompts",
+      "at": "2026-12-02T03:14:03.139Z"
     }
   ]
 }
