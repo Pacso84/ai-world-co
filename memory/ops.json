@@ -1285,17 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179519237274770",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to preview and choose a Gemini voice in the mobile app\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: The article states that specific regional voices including U.S. English, U.K. English, India English, Hindi, Brazilian Portuguese, Indonesian, and Korean are available in the app, but it provides no source and presents this list as current fact despite availability ",
-      "ref": "GUIDE_how-to-preview-and-choose-a-regional-voice-in-gemini.json",
-      "open": false,
-      "at": "2026-11-20T16:32:52.747Z",
-      "resolved_at": "2026-11-20T16:33:24.484Z"
-    },
-    {
       "id": "m179519238916534",
       "from": "guide",
       "to": "ellenorzo",
@@ -2688,6 +2677,15 @@
       "ref": "ARTICLE_2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
       "open": true,
       "at": "2026-12-02T18:48:22.111Z"
+    },
+    {
+      "id": "m179623787864235",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "4 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-02T18:57:58.642Z"
     }
   ]
 }

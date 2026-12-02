@@ -1,0 +1,91 @@
+{
+  "slug": "how-to-dictate-messages-to-an-ai-assistant-hands-free-on-your-phone",
+  "probalva": "2026-12-02T18:50:49.405Z",
+  "doboz": {
+    "keszult": "2026-12-02T18:50:49.405Z",
+    "enHash": "e299a9e1414780f3d26743e1c556ea66c6d64577",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/15574928": "Make calls & send messages on WhatsApp with the Gemini mobile app on Android",
+      "https://support.google.com/gemini/answer/15574940": "Send messages with the Gemini mobile app on Android",
+      "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone": "1-800-ChatGPT - Calling and Messaging ChatGPT with your phone"
+    },
+    "en": [
+      {
+        "symptom": "Gemini won't send my WhatsApp message.",
+        "why": "WhatsApp in Gemini will work automatically on your device depending on your device app permissions and other settings. Gemini cannot send messages or make calls with WhatsApp when these settings are not in place.",
+        "fix": "In Gemini: If WhatsApp isn't working, try the following steps. Check that the WhatsApp Messenger app is installed on your device. Check that Save contact info from your signed-in devices is turned on.",
+        "source": "https://support.google.com/gemini/answer/15574928"
+      },
+      {
+        "symptom": "Gemini sent my text through the wrong messaging app.",
+        "why": "By default, the Gemini mobile app uses the last app it used to message the same contact. The Messages app works depending on your device app permissions and other settings.",
+        "fix": "In Gemini: If Gemini doesn't use the Messages app, add @Messages to your prompt. If the app isn't connected, you'll get the option to connect it, so follow the on-screen instructions.",
+        "source": "https://support.google.com/gemini/answer/15574940"
+      },
+      {
+        "symptom": "Can Gemini read my WhatsApp chats back to me?",
+        "why": "Gemini cannot read or summarize your WhatsApp message history or any messages directly in WhatsApp. Gemini can read or reply to messages in your notifications, including those from WhatsApp.",
+        "fix": "In Gemini: Ask Gemini to read or reply to messages in your notifications, including those from WhatsApp. This works only through notifications, not by opening your WhatsApp message history.",
+        "source": "https://support.google.com/gemini/answer/15574928"
+      },
+      {
+        "symptom": "The ChatGPT phone line stopped responding partway through the month.",
+        "why": "You can talk to 1-800-ChatGPT for a limited number of minutes each month. We provide a notice as you approach the limit and inform you when the limit has been reached.",
+        "fix": "In ChatGPT: You can talk to 1-800-ChatGPT for 30 minutes per month for free (US and CA only). You can continue chatting with ChatGPT by downloading the ChatGPT app at chatgpt.com/download or going to chatgpt.com.",
+        "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Gemini nem küldi el a WhatsApp-üzenetemet.",
+        "why": "A Geminiben a WhatsApp automatikusan működik az eszközödön, az eszközöd alkalmazásengedélyeitől és egyéb beállításaitól függően. A Gemini nem tud üzeneteket küldeni vagy hívásokat indítani a WhatsApp segítségével, ha ezek a beállítások nincsenek megadva.",
+        "fix": "A Geminiben: Ha a WhatsApp nem működik, próbáld ki a következő lépéseket. Ellenőrizd, hogy a WhatsApp Messenger alkalmazás telepítve van-e az eszközödön. Ellenőrizd, hogy a Bejelentkezett eszközökről származó kapcsolattartási adatok mentése be van-e kapcsolva.",
+        "source": "https://support.google.com/gemini/answer/15574928"
+      },
+      {
+        "symptom": "A Gemini a szöveges üzenetemet nem a megfelelő üzenetküldő alkalmazáson keresztül küldte el.",
+        "why": "Alapértelmezés szerint a Gemini mobilalkalmazás azt az alkalmazást használja, amellyel legutóbb üzenetet küldött ugyanannak a névjegynek. Az Üzenetek alkalmazás az eszközöd alkalmazásengedélyeitől és egyéb beállításaitól függően működik.",
+        "fix": "A Geminiben: Ha a Gemini nem az Üzenetek alkalmazást használja, írd a promptba, hogy @Messages. Ha az alkalmazás nincs csatlakoztatva, lehetőséget kapsz a csatlakoztatására, ezért kövesd a képernyőn megjelenő utasításokat.",
+        "source": "https://support.google.com/gemini/answer/15574940"
+      },
+      {
+        "symptom": "Fel tudja olvasni nekem a Gemini a WhatsApp-csevegéseimet?",
+        "why": "A Gemini nem tudja felolvasni vagy összefoglalni a WhatsApp-üzenetelőzményeidet, illetve közvetlenül a WhatsAppban lévő üzeneteket. A Gemini el tudja olvasni az értesítéseidben megjelenő üzeneteket, és válaszolni is tud rájuk, beleértve a WhatsApp-üzeneteket is.",
+        "fix": "A Geminiben: Kérd meg a Geminit, hogy olvassa fel vagy válaszolja meg az értesítéseidben megjelenő üzeneteket, beleértve a WhatsApp-üzeneteket is. Ez csak az értesítéseken keresztül működik, a WhatsApp-üzenetelőzmények megnyitásával nem.",
+        "source": "https://support.google.com/gemini/answer/15574928"
+      },
+      {
+        "symptom": "A ChatGPT telefonvonala a hónap közepén abbahagyta a válaszadást.",
+        "why": "Az 1-800-ChatGPT szolgáltatással havonta korlátozott számú percig beszélhetsz. A limit közeledtével értesítést küldünk, és tájékoztatunk, amikor eléred a limitet.",
+        "fix": "A ChatGPT-ben: Az 1-800-ChatGPT szolgáltatással havonta 30 percig ingyenesen beszélhetsz (csak az Egyesült Államokban és Kanadában). A ChatGPT-vel folytathatod a csevegést a ChatGPT alkalmazás letöltésével a chatgpt.com/download oldalról, vagy a chatgpt.com megnyitásával.",
+        "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Gemini no envía mi mensaje de WhatsApp.",
+        "why": "WhatsApp en Gemini funcionará automáticamente en tu dispositivo según los permisos de las aplicaciones y otros ajustes de tu dispositivo. Gemini no puede enviar mensajes ni hacer llamadas con WhatsApp cuando estos ajustes no están configurados.",
+        "fix": "En Gemini: Si WhatsApp no funciona, prueba los siguientes pasos. Comprueba que la aplicación WhatsApp Messenger esté instalada en tu dispositivo. Comprueba que Guardar información de contacto de tus dispositivos donde has iniciado sesión esté activado.",
+        "source": "https://support.google.com/gemini/answer/15574928"
+      },
+      {
+        "symptom": "Gemini envió mi mensaje de texto a través de la aplicación de mensajería equivocada.",
+        "why": "De forma predeterminada, la aplicación móvil de Gemini usa la última aplicación que utilizó para enviar mensajes al mismo contacto. La aplicación Mensajes funciona según los permisos de las aplicaciones y otros ajustes de tu dispositivo.",
+        "fix": "En Gemini: Si Gemini no usa la aplicación Mensajes, añade @Messages a tu mensaje. Si la aplicación no está conectada, tendrás la opción de conectarla, así que sigue las instrucciones que aparecen en pantalla.",
+        "source": "https://support.google.com/gemini/answer/15574940"
+      },
+      {
+        "symptom": "¿Puede Gemini leerme mis chats de WhatsApp?",
+        "why": "Gemini no puede leer ni resumir tu historial de mensajes de WhatsApp ni ningún mensaje directamente en WhatsApp. Gemini puede leer o responder a los mensajes de tus notificaciones, incluidos los de WhatsApp.",
+        "fix": "En Gemini: Pide a Gemini que lea o responda a los mensajes de tus notificaciones, incluidos los de WhatsApp. Esto solo funciona a través de las notificaciones, no al abrir tu historial de mensajes de WhatsApp.",
+        "source": "https://support.google.com/gemini/answer/15574928"
+      },
+      {
+        "symptom": "La línea telefónica de ChatGPT dejó de responder a mitad de mes.",
+        "why": "Puedes hablar con 1-800-ChatGPT durante un número limitado de minutos cada mes. Te avisamos cuando te acercas al límite y te informamos cuando se alcanza el límite.",
+        "fix": "En ChatGPT: Puedes hablar con 1-800-ChatGPT durante 30 minutos al mes de forma gratuita (solo en EE. UU. y Canadá). Puedes seguir chateando con ChatGPT descargando la aplicación ChatGPT en chatgpt.com/download o accediendo a chatgpt.com.",
+        "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
+      }
+    ]
+  }
+}
