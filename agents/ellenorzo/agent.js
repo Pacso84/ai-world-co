@@ -1023,7 +1023,8 @@ async function main() {
     // AI-bíró által fogott kitalált állítás = NEM publikálódik. AI-hiba = HOLD:
     // a piszkozat marad, a következő futás újrapróbálja.
     if (finalPass) {
-      const gate = await truthGate(writerData, { ask });
+      // 📘 12-02: súgó-alapú útmutatónál a bíró a fent letöltött hivatalos súgót is látja (core/truth-gate.js)
+      const gate = await truthGate(writerData, { ask, sugoSzovegek: szovegek });
       stats.total_cost_usd += gate.cost || 0;
       if (!gate.pass && gate.hold) {
         console.log(`   ⏸️  VISSZATARTVA (hitelesség-bíró nem elérhető): ${gate.blockers[0] || ''}\n`);

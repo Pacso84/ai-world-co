@@ -207,4 +207,46 @@ assert.ok(/=== SOURCE/.test(latottPrompt) && latottPrompt.includes('Dropbox in C
   assert.ok(!latottPrompt.includes(vedekezesCsatornara('sms')[0].lepes), 'rendes hírnél is bekerült a csalás-tár');
 }
 
-console.log('✅ truth-gate.test: mind a 11 blokk átment');
+// --- 12. 📘 SÚGÓ-ALAPÚ ÚTMUTATÓ (2026-12-02): a bíró a HIVATALOS SÚGÓ szövegét is megkapja.
+// Valós eset: a Google Docs „inline captions” útmutatót (support.google.com/docs/answer/18882431) a bíró
+// „kitalált felület” miatt blokkolta (Insert → Page elements → Inline caption, oldalpanel) — pedig a súgó szó
+// szerint ezt írja. Az útmutató source_link-je üres, így a bíró forrás NÉLKÜL, a saját régi tudásához mért.
+{
+  const SUGO_URL = 'https://support.google.com/docs/answer/18882431';
+  const SUGO_SZOVEG = 'At the top, click Insert > Page elements > Inline caption. On the right, in the "Inline Caption" section you can enter caption text.';
+  const docs = {
+    article_markdown: '---\ntitle: "How to add inline captions in Google Docs"\n---\nClick **Insert > Page elements > Inline caption**.',
+    original_title: 'How to use inline captions in Google Docs',
+    _meta: { type: 'guide', tool: 'Google Docs', company: 'Google', source_id: 'guide', source_name: 'AI World Guide', source_link: '',
+      sugo_alapu: true, official_sources: [{ url: SUGO_URL, title: 'Use inline captions & cross-references in Google Docs' }] }
+  };
+  // (a) a hívó (ellenőrző) már letöltötte a súgót → azt kapja a bíró, újabb letöltés nélkül
+  let letoltes = 0;
+  const nemKell = async () => { letoltes++; return null; };
+  latottPrompt = '';
+  await truthGate(docs, { ask: figyelo, fetcher: nincsLink, sugoSzovegek: [SUGO_SZOVEG], sugoSzovegFn: nemKell });
+  assert.ok(/=== SOURCE/.test(latottPrompt), '🔑 súgó-alapú útmutatónál a bíró NEM kap forrás-blokkot');
+  assert.ok(latottPrompt.includes(SUGO_SZOVEG), 'a bíró nem látja a súgó szövegét');
+  assert.ok(latottPrompt.includes(SUGO_URL), 'a bíró nem látja a súgó URL-jét');
+  assert.ok(/help/i.test(latottPrompt.split('=== SOURCE')[1].split('\n')[0]), 'a forrás-blokk nem súgócikkként mutatja be a forrást');
+  assert.equal(letoltes, 0, 'átadott súgószöveg mellett is újra letöltött');
+  // (b) más hívó (CEO-javító, régi útmutató-frissítő) nem ad súgót → a kapu maga tölti le
+  latottPrompt = '';
+  await truthGate(docs, { ask: figyelo, fetcher: nincsLink, sugoSzovegFn: async (url) => (url === SUGO_URL ? { szoveg: SUGO_SZOVEG, cim: 'x', honnan: 'tar' } : null) });
+  assert.ok(latottPrompt.includes(SUGO_SZOVEG), 'súgó átadása nélkül a kapu nem tölti le maga');
+  // (c) a súgó nem tölthető le / a letöltő dob → nincs forrás-blokk, a kapu NEM dob (a régi viselkedés)
+  latottPrompt = '';
+  const g = await truthGate(docs, { ask: figyelo, fetcher: nincsLink, sugoSzovegFn: async () => { throw new Error('hálózat'); } });
+  assert.equal(g.pass, true, 'a súgó-letöltés hibája megállította a kaput');
+  assert.ok(!/=== SOURCE/.test(latottPrompt), 'súgószöveg nélkül üres forrás-blokk került a promptba');
+  // (d) nem súgó-alapú útmutató (régi kézi forráslista) → nincs letöltés, nincs forrás-blokk
+  letoltes = 0; latottPrompt = '';
+  await truthGate({ ...docs, _meta: { ...docs._meta, sugo_alapu: false } }, { ask: figyelo, fetcher: nincsLink, sugoSzovegFn: nemKell });
+  assert.equal(letoltes, 0, 'nem súgó-alapú útmutatónál is letöltött');
+  assert.ok(!/=== SOURCE/.test(latottPrompt), 'nem súgó-alapú útmutatónál forrás-blokk került a promptba');
+  // (e) a súgó a felület-kifogást NEM engedi el gépileg (FELULET_RX) — a döntés a bíróé, aki most látja a súgót
+  const g2 = await truthGate(docs, { ask: itelet(["The 'Inline caption' menu item under Insert does not exist in Google Docs"]), fetcher: nincsLink, sugoSzovegek: [SUGO_SZOVEG] });
+  assert.equal(g2.pass, false, 'felületről szóló kifogást a kód sosem enged el, súgó mellett sem');
+}
+
+console.log('✅ truth-gate.test: mind a 12 blokk átment');

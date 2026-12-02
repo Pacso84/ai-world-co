@@ -135,6 +135,10 @@ const OTHER_NAMES = [
   'Alibaba Cloud',                    // felhőplatform
   'Credential Provider for Windows',  // Windows-bejelentkezés, nem is AI-eszköz
   'Google Photos',                    // fotótár AI-szerkesztéssel, nem generátor
+  // 2026-12-02: a 11-30-i új hivatalos súgók (Google Meet/Docs, Microsoft Word) útmutatói — irodai/videóhívás-
+  // alkalmazások beépített MI-vel, nem chatbotok. A 'Meet' alak élő útmutatóban áll (how-to-check-and-adjust-
+  // video-resolution-in-google-meet-on-the-web); a puszta 'Word'/'Docs' szándékosan NINCS (köznév, téves egyezés).
+  'Google Meet', 'Meet', 'Google Docs', 'Microsoft Word',
   'Hugging Face Spaces'
 ];
 
