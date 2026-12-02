@@ -258,5 +258,20 @@ export function riportSor(o, ma) {
   return sorok.length ? sorok.join('\n') : null;
 }
 
+
+/**
+ * IndexNow (core/indexnow.js): változott-e az ANGOL lap keresőfeje az ablakon belül? Új kör (at) vagy
+ * visszaállítás / érvénytelenítés (ertekeles.at) mozdítja a <title>-t; a „marad” nem. A „Frissítve” nem mozdul.
+ */
+export function keresoFriss(meta, { most = Date.now(), ablakMs, be = KERESO_CIM_BE } = {}) {
+  if (!be) return false;
+  let utolso = 0;
+  for (const k of Array.isArray(meta?.kereso?.korok) ? meta.kereso.korok : []) {
+    utolso = Math.max(utolso, Date.parse(k?.at) || 0);
+    if (k?.statusz === 'visszaallitva' || k?.statusz === 'ervenytelen') utolso = Math.max(utolso, Date.parse(k?.ertekeles?.at) || 0);
+  }
+  return utolso > 0 && most - utolso <= ablakMs;
+}
+
 export default { KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
-  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor };
+  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, keresoFriss };
