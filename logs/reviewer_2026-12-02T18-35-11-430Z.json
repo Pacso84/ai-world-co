@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-12-02T18:34:57.222Z",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01149567,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
+      "article": "ARTICLE_2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0027306
+    },
+    {
+      "writer": "WRITER_2026-12-02T18-31-29-461Z_google-gemini_Introducing_Gemini_4_Live_and_Gemini_4_Live_Transl.json",
+      "article": "ARTICLE_2026-12-02T18-31-29-461Z_google-gemini_Introducing_Gemini_4_Live_and_Gemini_4_Live_Transl.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.003888
+    },
+    {
+      "writer": "WRITER_2026-12-02T18-31-29-461Z_salesforce_Salesforce_Quarterly_Highlights__FY27_Q3_Product_R.json",
+      "article": "ARTICLE_2026-12-02T18-31-29-461Z_salesforce_Salesforce_Quarterly_Highlights__FY27_Q3_Product_R.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0027288
+    }
+  ],
+  "finished_at": "2026-12-02T18:35:11.429Z",
+  "duration_seconds": 14.207
+}

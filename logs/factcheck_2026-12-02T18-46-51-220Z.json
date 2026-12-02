@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.012438719999999999,
+  "at": "2026-12-02T18:46:51.220Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 2,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-dictate-messages-to-an-ai-assistant-hands-free-on-you.json",
+      "cim": "How to Dictate Messages to an AI Assistant Hands-Free on Your Phone",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T18-31-29-461Z_salesforce_Salesforce_Quarterly_Highlights__FY27_Q3_Product_R.json",
+      "cim": "Salesforce Quarterly Highlights: FY27 Q3 Product Releases and Corporate Announcements",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „Salesforce says it was trained on its CRM work and runs inside its own secure environment.”",
+      "modell_hu": "The article paraphrases the source's description of Koa's security model but uses a slightly different term (\"own secure environment\" vs \"own trust boundary\")"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T18-31-29-461Z_google-gemini_Introducing_Gemini_4_Live_and_Gemini_4_Live_Transl.json",
+      "cim": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes fő tényközlő állítása megegyezik a forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
+      "cim": "Bringing dots to more people in ChatGPT",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „According to OpenAI, dots are now available worldwide on ChatGPT Plus, Pro, Business Stand”",
+      "modell_hu": "A forrás szerint a pontok a világméretben érhetők el a Pluson, és a hozzáférést KIBŐVÍTIK az EGT/UK/Svájc felé – nem pedig, hogy a Pro és Business csomagokon is világszinten elérhetők. A cikk helytelenül állítja a Pro, Business Standard és Business Premium világméretű elérhetőségét."
+    },
+    {
+      "file": "ARTICLE_2026-09-16T02-14-36-973Z_nvidia-blog__Now_We_Can_Know_Everything_and_Do_Anything___Jens.json",
+      "cim": "‘Now We Can Know Everything and Do Anything,’ Jensen Huang Says at Dreamforce",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A magyarázó cikk pontos általános információkat nyújt az NVIDIA szerepéről az AI infrastruktúrában, amelyek összhangban vannak a forrásanyagokkal. Helyesen magyarázza el a GPU-kat, az AI gyárakat és az energiagazdálkodás témáit."
+    },
+    {
+      "file": "ARTICLE_GUIDE_perplexity-getting-started.json",
+      "cim": "Getting started with Perplexity for answers that show their sources",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}

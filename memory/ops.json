@@ -1,190 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179607119304877",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-11-30T20:39:53.048Z",
-      "updated": "2026-11-30T20:40:04.133Z"
-    },
-    {
-      "id": "t17960712041352",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-11-30T20:40:04.135Z",
-      "updated": "2026-11-30T20:40:04.358Z"
-    },
-    {
-      "id": "t179607120436161",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-11-30T20:40:04.361Z",
-      "updated": "2026-11-30T20:40:04.608Z"
-    },
-    {
-      "id": "t179607120470926",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-30T20:40:04.709Z",
-      "updated": "2026-11-30T20:40:04.931Z"
-    },
-    {
-      "id": "t179607120493397",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-11-30T20:40:04.933Z",
-      "updated": "2026-11-30T20:40:05.168Z"
-    },
-    {
-      "id": "t179607120521765",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-30T20:40:05.217Z",
-      "updated": "2026-11-30T20:40:05.457Z"
-    },
-    {
-      "id": "t179607120545994",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-11-30T20:40:05.459Z",
-      "updated": "2026-11-30T20:40:05.737Z"
-    },
-    {
-      "id": "t179607120573916",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-11-30T20:40:05.739Z",
-      "updated": "2026-11-30T20:40:19.918Z"
-    },
-    {
-      "id": "t179607121992067",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-11-30T20:40:19.920Z",
-      "updated": "2026-11-30T20:40:52.628Z"
-    },
-    {
-      "id": "t179612334825073",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-01T11:09:08.250Z",
-      "updated": "2026-12-01T11:09:08.389Z"
-    },
-    {
-      "id": "t179612334839075",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-01T11:09:08.390Z",
-      "updated": "2026-12-01T11:10:34.112Z"
-    },
-    {
-      "id": "t179612343411317",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-01T11:10:34.113Z",
-      "updated": "2026-12-01T11:10:34.231Z"
-    },
-    {
-      "id": "t179612343426936",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-01T11:10:34.269Z",
-      "updated": "2026-12-01T11:12:12.744Z"
-    },
-    {
-      "id": "t179612353274523",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T11:12:12.745Z",
-      "updated": "2026-12-01T11:12:27.357Z"
-    },
-    {
-      "id": "t179612354735870",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-01T11:12:27.358Z",
-      "updated": "2026-12-01T11:12:55.834Z"
-    },
-    {
-      "id": "t179612357586768",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T11:12:55.867Z",
-      "updated": "2026-12-01T11:14:12.958Z"
-    },
-    {
-      "id": "t179612365295977",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T11:14:12.959Z",
-      "updated": "2026-12-01T11:14:22.538Z"
-    },
-    {
-      "id": "t179612366256820",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T11:14:22.568Z",
-      "updated": "2026-12-01T11:14:22.704Z"
-    },
-    {
-      "id": "t179612366270528",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T11:14:22.705Z",
-      "updated": "2026-12-01T11:14:22.844Z"
-    },
-    {
-      "id": "t179612366290318",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-01T11:14:22.903Z",
-      "updated": "2026-12-01T11:15:55.460Z"
-    },
-    {
-      "id": "t179612375546139",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-01T11:15:55.461Z",
-      "updated": "2026-12-01T11:16:25.958Z"
-    },
-    {
-      "id": "t179612378595951",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-01T11:16:25.959Z",
-      "updated": "2026-12-01T11:16:36.418Z"
-    },
-    {
-      "id": "t179612379641924",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-01T11:16:36.419Z",
-      "updated": "2026-12-01T11:16:56.283Z"
-    },
-    {
       "id": "t179612972745759",
       "title": "Run ceo",
       "status": "done",
@@ -479,113 +295,193 @@
       "agent": "publisher",
       "created": "2026-12-02T03:18:21.670Z",
       "updated": "2026-12-02T03:18:45.589Z"
+    },
+    {
+      "id": "t179623622597591",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-02T18:30:25.975Z",
+      "updated": "2026-12-02T18:30:26.105Z"
+    },
+    {
+      "id": "t179623622610732",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-02T18:30:26.107Z",
+      "updated": "2026-12-02T18:31:47.455Z"
+    },
+    {
+      "id": "t179623630745662",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-02T18:31:47.456Z",
+      "updated": "2026-12-02T18:31:47.570Z"
+    },
+    {
+      "id": "t179623630760246",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-02T18:31:47.602Z",
+      "updated": "2026-12-02T18:34:57.092Z"
+    },
+    {
+      "id": "t179623649709344",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T18:34:57.093Z",
+      "updated": "2026-12-02T18:35:11.439Z"
+    },
+    {
+      "id": "t179623651144222",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T18:35:11.442Z",
+      "updated": "2026-12-02T18:35:28.249Z"
+    },
+    {
+      "id": "t179623652825140",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T18:35:28.251Z",
+      "updated": "2026-12-02T18:35:36.256Z"
+    },
+    {
+      "id": "t179623653625873",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T18:35:36.258Z",
+      "updated": "2026-12-02T18:35:55.025Z"
+    },
+    {
+      "id": "t179623655502618",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T18:35:55.026Z",
+      "updated": "2026-12-02T18:36:01.689Z"
+    },
+    {
+      "id": "t179623656169182",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T18:36:01.691Z",
+      "updated": "2026-12-02T18:36:20.635Z"
+    },
+    {
+      "id": "t179623658063666",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T18:36:20.636Z",
+      "updated": "2026-12-02T18:36:27.565Z"
+    },
+    {
+      "id": "t179623658756821",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T18:36:27.568Z",
+      "updated": "2026-12-02T18:36:41.896Z"
+    },
+    {
+      "id": "t179623660189776",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T18:36:41.897Z",
+      "updated": "2026-12-02T18:36:48.744Z"
+    },
+    {
+      "id": "t179623660874668",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-02T18:36:48.746Z",
+      "updated": "2026-12-02T18:36:51.325Z"
+    },
+    {
+      "id": "t179623661132613",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-02T18:36:51.326Z",
+      "updated": "2026-12-02T18:37:22.420Z"
+    },
+    {
+      "id": "t179623664245086",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T18:37:22.450Z",
+      "updated": "2026-12-02T18:38:01.335Z"
+    },
+    {
+      "id": "t179623668133619",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-02T18:38:01.336Z",
+      "updated": "2026-12-02T18:38:07.047Z"
+    },
+    {
+      "id": "t179623668707522",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T18:38:07.075Z",
+      "updated": "2026-12-02T18:38:07.220Z"
+    },
+    {
+      "id": "t179623668722118",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-02T18:38:07.221Z",
+      "updated": "2026-12-02T18:38:07.356Z"
+    },
+    {
+      "id": "t179623668738474",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-02T18:38:07.384Z",
+      "updated": "2026-12-02T18:39:39.466Z"
+    },
+    {
+      "id": "t179623677946717",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-02T18:39:39.467Z",
+      "updated": "2026-12-02T18:40:05.442Z"
+    },
+    {
+      "id": "t179623680544388",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-02T18:40:05.443Z",
+      "updated": "2026-12-02T18:40:24.604Z"
+    },
+    {
+      "id": "t179623682460595",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-02T18:40:24.605Z",
+      "updated": "2026-12-02T18:40:48.955Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179538279539344",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid and ready to go! It's a practical mix of how-to guides, privacy tips, and real-world writing examples that everyday people can actually use. One small note: Cohere appears in tw",
-      "agent": "publisher",
-      "at": "2026-11-22T21:26:35.393Z",
-      "loud": false
-    },
-    {
-      "id": "n179538281343126",
-      "level": "info",
-      "text": "Pipeline lefutott — ma nem volt publikálható új tartalom.",
-      "agent": "ceo",
-      "at": "2026-11-22T21:26:53.431Z",
-      "loud": false
-    },
-    {
-      "id": "n17954091538962",
-      "level": "info",
-      "text": "SEO: 5 cikk optimalizálva (átlag 8.2/10).",
-      "agent": "seo",
-      "at": "2026-11-23T04:45:53.896Z",
-      "loud": false
-    },
-    {
-      "id": "n179540917294558",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid and varied—practical how-tos, privacy guidance, and even some mythbusting (Article 2) cover good ground for everyday readers. One friendly note: the mix leans toward intermediat",
-      "agent": "publisher",
-      "at": "2026-11-23T04:46:12.945Z",
-      "loud": false
-    },
-    {
-      "id": "n179540919134751",
-      "level": "success",
-      "text": "3 hír + 2 útmutató publikálva (költség: $0.0492).",
-      "agent": "ceo",
-      "at": "2026-11-23T04:46:31.347Z",
-      "loud": false
-    },
-    {
-      "id": "n179546118050647",
-      "level": "info",
-      "text": "🧭 Forráskutató: 1 ÚJ megbízható forrás-javaslat (küszöb 100).\n• [100] Pika Labs (hivatalos)\nJóváhagyod valamelyiket?",
-      "agent": "source-scout",
-      "at": "2026-11-23T19:13:00.506Z",
-      "loud": false
-    },
-    {
-      "id": "n179546127321333",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to enable or adjust 1080p video quality in Google Meet on the web\"",
-      "agent": "pairing",
-      "at": "2026-11-23T19:14:33.213Z",
-      "loud": false
-    },
-    {
-      "id": "n179546136810214",
-      "level": "info",
-      "text": "SEO: 3 cikk optimalizálva (átlag 296.0/10).",
-      "agent": "seo",
-      "at": "2026-11-23T19:16:08.102Z",
-      "loud": false
-    },
-    {
-      "id": "n17954613856565",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid—practical how-tos, privacy guidance, and real-life task examples. It covers a nice range from beginners (resume, LinkedIn bio) to more confident users (fact-checking, marketing)",
-      "agent": "publisher",
-      "at": "2026-11-23T19:16:25.656Z",
-      "loud": false
-    },
-    {
-      "id": "n179546140039851",
-      "level": "success",
-      "text": "3 hír + 0 útmutató publikálva (költség: $0.0281).",
-      "agent": "ceo",
-      "at": "2026-11-23T19:16:40.398Z",
-      "loud": false
-    },
-    {
-      "id": "n179546148623215",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „Gmail has had Reply",
-      "agent": "fact-check",
-      "at": "2026-11-23T19:18:06.232Z",
-      "loud": false
-    },
-    {
-      "id": "n179550594398578",
-      "level": "info",
-      "text": "SEO: 5 cikk optimalizálva (átlag 7.6/10).",
-      "agent": "seo",
-      "at": "2026-11-24T07:39:03.985Z",
-      "loud": false
-    },
-    {
-      "id": "n179550596857476",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up is solid and on-brand — a nice blend of practical writing how-tos, a privacy guide, a fact-checker, and a meta \"what AI is good at\" piece that grounds it all for everyday readers. Two smal",
-      "agent": "publisher",
-      "at": "2026-11-24T07:39:28.574Z",
-      "loud": false
-    },
     {
       "id": "n179550598684127",
       "level": "success",
@@ -1281,185 +1177,113 @@
       "agent": "fact-check",
       "at": "2026-12-02T03:25:55.703Z",
       "loud": false
+    },
+    {
+      "id": "n179623652823994",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző ",
+      "agent": "guide",
+      "at": "2026-12-02T18:35:28.239Z",
+      "loud": false
+    },
+    {
+      "id": "n179623655501556",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző ",
+      "agent": "guide",
+      "at": "2026-12-02T18:35:55.015Z",
+      "loud": false
+    },
+    {
+      "id": "n179623658062523",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző ",
+      "agent": "guide",
+      "at": "2026-12-02T18:36:20.625Z",
+      "loud": false
+    },
+    {
+      "id": "n179623660188421",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző ",
+      "agent": "guide",
+      "at": "2026-12-02T18:36:41.884Z",
+      "loud": false
+    },
+    {
+      "id": "n179623661131319",
+      "level": "info",
+      "text": "📨 ceo → team: Visszatartottam emberi döntésre: \"How to use Add inline captions, cross-references, and tables of captions in Google Doc",
+      "agent": "ceo",
+      "at": "2026-12-02T18:36:51.313Z",
+      "loud": false
+    },
+    {
+      "id": "n179623661131424",
+      "level": "warn",
+      "text": "📨 ceo → human: Emberi döntés kell: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — The guid",
+      "agent": "ceo",
+      "at": "2026-12-02T18:36:51.314Z",
+      "loud": false
+    },
+    {
+      "id": "n179623662175544",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use dots in ChatGPT to automate bills, price tracking and follow-ups\"",
+      "agent": "pairing",
+      "at": "2026-12-02T18:37:01.755Z",
+      "loud": false
+    },
+    {
+      "id": "n179623680542986",
+      "level": "info",
+      "text": "SEO: 4 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-02T18:40:05.429Z",
+      "loud": false
+    },
+    {
+      "id": "n179623683721152",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks great—practical, varied, and perfect for everyday people exploring AI. Good mix of how-tos, privacy tips, and real-world writing tasks across different tools. One small note: Article",
+      "agent": "publisher",
+      "at": "2026-12-02T18:40:37.211Z",
+      "loud": false
+    },
+    {
+      "id": "n179623684899076",
+      "level": "success",
+      "text": "3 hír + 1 útmutató publikálva (költség: $0.0628).",
+      "agent": "ceo",
+      "at": "2026-12-02T18:40:48.990Z",
+      "loud": false
+    },
+    {
+      "id": "n179623721108361",
+      "level": "info",
+      "text": "SEO: 46 cikk új keresőcímet kapott, 1 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-02T18:46:51.083Z",
+      "loud": false
+    },
+    {
+      "id": "n179623724529834",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „Salesforce says it ",
+      "agent": "fact-check",
+      "at": "2026-12-02T18:47:25.298Z",
+      "loud": false
+    },
+    {
+      "id": "n179623730211133",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „According to OpenAI",
+      "agent": "fact-check",
+      "at": "2026-12-02T18:48:22.111Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179497886890825",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „In short:** GitHub has expanded Copilot Fusion with three newly added AI models, support o”): \"GitHub Copilot Fusion updates: more availability, \" — A forrás három házigazdó intézményt említ (Stanford, Harbor és Laude Institute), nem két leaderboardot",
-      "ref": "ARTICLE_2026-11-18T05-03-44-578Z_github-copilot-changelog_GitHub_Copilot_Fusion_updates__more_availability__.json",
-      "open": true,
-      "at": "2026-11-18T05:14:28.908Z"
-    },
-    {
-      "id": "m179497956848182",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "6 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-18T05:26:08.481Z"
-    },
-    {
-      "id": "m179502074751823",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-18T16:52:27.518Z"
-    },
-    {
-      "id": "m179502079401566",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Ellenőrizendő állítás: \"Beyond answers: New Genie One features to turn ins\" — A közzétett cikk általános AI asszisztensekről (ChatGPT, Claude, Gemini) szól, amelyek alkalmazásokhoz kapcsolódnak, de a hivatalos forrás kizárólag a Databricks Genie One funkcióiról rendelkezik — ezek teljesen különböző termékek és témák, amelyeknek nincs átfedésük.",
-      "ref": "2026-08-28T19-08-01-717Z_databricks_Beyond_answers__New_Genie_One_features_to_turn_ins.json",
-      "open": true,
-      "at": "2026-11-18T16:53:14.015Z"
-    },
-    {
-      "id": "m179502124579549",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-18T17:00:45.795Z"
-    },
-    {
-      "id": "m179506454230888",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "info",
-      "text": "A \"Introducing GPT-6.2 Astra and Sol\" hír a meglévő útmutatóra mutat: create-your-own-custom-gpt-in-chatgpt-no-coding",
-      "ref": "create-your-own-custom-gpt-in-chatgpt-no-coding",
-      "at": "2026-11-19T05:02:22.308Z"
-    },
-    {
-      "id": "m179506456897962",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "info",
-      "text": "A \"The Gemini app is now available on lower-memory Android\" hír a meglévő útmutatóra mutat: gemini-phone",
-      "ref": "gemini-phone",
-      "at": "2026-11-19T05:02:48.979Z"
-    },
-    {
-      "id": "m179506488366218",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-19T05:08:03.662Z"
-    },
-    {
-      "id": "m179506557058612",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "6 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-19T05:19:30.586Z"
-    },
-    {
-      "id": "m179510754803773",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"undefined\"",
-      "ref": "add-inline-captions-cross-references-and-tables-of-captions-",
-      "open": true,
-      "at": "2026-11-19T16:59:08.037Z"
-    },
-    {
-      "id": "m179510761887234",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-19T17:00:18.872Z"
-    },
-    {
-      "id": "m179510769501921",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Ellenőrizendő állítás: \"How to make reels with AI: meet your personal reel\" — A cikk általános útmutatóként van megírva az 'AI reel rendezők' témájában, de a forrás kifejezetten a Picsart Reel Maker agentjéről szól, Reeva néven, olyan funkciókkal és munkafolyamatokkal, amelyek nem vonatkoznak minden AI videóeszközre. A forrás kulcsfontosságú funkciói (felirat/hashtagek mellékelve az outputban, ide",
-      "ref": "2026-09-04T01-58-59-343Z_picsart_How_to_make_reels_with_AI__meet_your_personal_reel.json",
-      "open": true,
-      "at": "2026-11-19T17:01:35.019Z"
-    },
-    {
-      "id": "m179510825635861",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-19T17:10:56.358Z"
-    },
-    {
-      "id": "m179515037309163",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Gemini's computer use feature on your Mac\"",
-      "ref": "how-to-use-gemini-s-computer-use-feature-on-your-mac",
-      "open": true,
-      "at": "2026-11-20T04:52:53.091Z"
-    },
-    {
-      "id": "m179515049943775",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to preview and choose a Gemini voice in the mobile app\" — mi a baj: The article claims that Gemini's Voice is available only in the mobile app and not in a web browser; this is presented as a firm limitation without support and is likely inaccurate given Gemini voice settings are also available on the web.; The article describes a mobile-app flow with a left-side Menu, t",
-      "ref": "GUIDE_how-to-preview-and-choose-a-regional-voice-in-gemini.json",
-      "at": "2026-11-20T04:54:59.437Z"
-    },
-    {
-      "id": "m17951504994858",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to Remove Personal Details From a Document Before Sharing It With an AI Tool\" — mi a baj: HOWTO_TOO_LONG: 1721 szó (~8.6 perc olvasás) — a cél 1000-1400 szó, a felső kapu 1700. A Facebookról érkező mobilolvasó ennyit ritkán olvas végig.; UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"find\", \"replace\", \"replace all\"). Vagy nézd meg a hiva",
-      "ref": "GUIDE_how-to-remove-personal-details-from-a-document-before-sharin.json",
-      "at": "2026-11-20T04:54:59.485Z"
-    },
-    {
-      "id": "m179515064011485",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-20T04:57:20.114Z"
-    },
-    {
-      "id": "m179515126060643",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "4 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-20T05:07:40.606Z"
-    },
-    {
-      "id": "m179519237274566",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to preview and choose a Gemini voice in the mobile app\" — javítva: The article claims that Gemini's Voice is available only in the mobile app and not in a web browser; this is presented as a firm limitation without support and is likely inaccurate given Gemini voice settings are also available on the web.; The article describes a mobile-app flow with a left-side Menu, then Settin",
-      "ref": "GUIDE_how-to-preview-and-choose-a-regional-voice-in-gemini.json",
-      "at": "2026-11-20T16:32:52.745Z"
-    },
     {
       "id": "m179519237274770",
       "from": "guide",
@@ -2685,6 +2509,185 @@
       "text": "4 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-02T03:34:24.859Z"
+    },
+    {
+      "id": "m179623652823827",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — javítva: UI_CLAIMS_UNSOURCED: 11 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"add custom label\", \"cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page elements → Inli",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:35:28.238Z"
+    },
+    {
+      "id": "m179623652823986",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 11 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"add custom label\", \"cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "open": true,
+      "at": "2026-12-02T18:35:28.239Z"
+    },
+    {
+      "id": "m179623653623599",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"cross reference\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page ",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:35:36.235Z"
+    },
+    {
+      "id": "m179623655501450",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — javítva: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"cross reference\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page elements →",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:35:55.014Z"
+    },
+    {
+      "id": "m179623655501562",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"cross reference\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "open": true,
+      "at": "2026-12-02T18:35:55.015Z"
+    },
+    {
+      "id": "m179623656166088",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: UI_CLAIMS_UNSOURCED: 9 konkrét képernyő-feliratot állít tényként forrás nélkül (\"inline caption\", \"add custom label\", \"insert\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:36:01.660Z"
+    },
+    {
+      "id": "m179623658062312",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — javítva: UI_CLAIMS_UNSOURCED: 9 konkrét képernyő-feliratot állít tényként forrás nélkül (\"inline caption\", \"add custom label\", \"insert\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page elements ",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:36:20.623Z"
+    },
+    {
+      "id": "m179623658062575",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 9 konkrét képernyő-feliratot állít tényként forrás nélkül (\"inline caption\", \"add custom label\", \"insert\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "open": true,
+      "at": "2026-12-02T18:36:20.625Z"
+    },
+    {
+      "id": "m179623658753549",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"insert cross reference\", \"refresh all\", \"table of captions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes a specific UI flow — I",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:36:27.535Z"
+    },
+    {
+      "id": "m179623660188331",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — javítva: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"insert cross reference\", \"refresh all\", \"table of captions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes a specific UI flow — Insert → Pa",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:36:41.883Z"
+    },
+    {
+      "id": "m179623660188456",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"insert cross reference\", \"refresh all\", \"table of captions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "open": true,
+      "at": "2026-12-02T18:36:41.884Z"
+    },
+    {
+      "id": "m179623660872254",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and refresh options. These menu paths, panel options and refresh-all option are",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:36:48.722Z"
+    },
+    {
+      "id": "m179623661131355",
+      "from": "ceo",
+      "to": "team",
+      "kind": "decision",
+      "text": "Visszatartottam emberi döntésre: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — The guide fabricates specific UI elements (Insert → Page elements → Inline caption, Table of captions, refresh-all option, side panel with caption type/numbering/display format) that do not exist in Google Docs — this is the company-level credibility block that must not be o",
+      "ref": "REJECTED_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-02T18:36:51.313Z"
+    },
+    {
+      "id": "m179623661131454",
+      "from": "ceo",
+      "to": "human",
+      "kind": "need",
+      "text": "Emberi döntés kell: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — The guide fabricates specific UI elements (Insert → Page elements → Inline caption, Table of captions, refresh-all option, side panel with caption type/numbering/display format) that do not exist in Google Docs — this is the company-level credibility block that must not be overruled.",
+      "ref": "REJECTED_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "open": true,
+      "at": "2026-12-02T18:36:51.314Z"
+    },
+    {
+      "id": "m179623662175533",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use dots in ChatGPT to automate bills, price tracking and follow-ups\"",
+      "ref": "how-to-use-dots-in-chatgpt-to-automate-bills-price-tracking-",
+      "open": true,
+      "at": "2026-12-02T18:37:01.755Z"
+    },
+    {
+      "id": "m179623663277397",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"Introducing Gemini 4 Live and Gemini 4 Live Translate\" hír a meglévő útmutatóra mutat: how-to-preview-and-choose-a-regional-voice-in-gemini",
+      "ref": "how-to-preview-and-choose-a-regional-voice-in-gemini",
+      "at": "2026-12-02T18:37:12.773Z"
+    },
+    {
+      "id": "m179623682459650",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-02T18:40:24.596Z"
+    },
+    {
+      "id": "m179623724529875",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „Salesforce says it was trained on its CRM work and runs inside its own secure environment.”): \"Salesforce Quarterly Highlights: FY27 Q3 Product R\" — The article paraphrases the source's description of Koa's security model but uses a slightly different term (\"own secure environment\" vs \"own trust bo",
+      "ref": "ARTICLE_2026-12-02T18-31-29-461Z_salesforce_Salesforce_Quarterly_Highlights__FY27_Q3_Product_R.json",
+      "open": true,
+      "at": "2026-12-02T18:47:25.298Z"
+    },
+    {
+      "id": "m179623730211149",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „According to OpenAI, dots are now available worldwide on ChatGPT Plus, Pro, Business Stand”): \"Bringing dots to more people in ChatGPT\" — A forrás szerint a pontok a világméretben érhetők el a Pluson, és a hozzáférést KIBŐVÍTIK az EGT/UK/Svájc felé – nem pedig, hogy a Pro és Business csomagokon is ",
+      "ref": "ARTICLE_2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
+      "open": true,
+      "at": "2026-12-02T18:48:22.111Z"
     }
   ]
 }

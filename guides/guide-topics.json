@@ -9963,10 +9963,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Use your phone's microphone button to speak a rough thought, ask the assistant to tidy it up, and check the wording before you send.",
-      "status": "todo",
+      "status": "done",
       "icon": "🎙️",
       "proposed_at": "2026-11-25T06:06:04.538Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-02T18:38:01.322Z"
     },
     {
       "id": "how-to-use-copilot-notebooks-to-keep-all-your-notes-on-one-t",
@@ -10253,6 +10254,27 @@
       },
       "horgony": {
         "at": "2026-12-02T03:14:22.190Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
+    },
+    {
+      "id": "how-to-use-dots-in-chatgpt-to-automate-bills-price-tracking-",
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "title": "How to use dots in ChatGPT to automate bills, price tracking and follow-ups",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Enable and configure dots for proactive bill monitoring and client follow-up tracking",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
+        "title": "Bringing dots to more people in ChatGPT"
+      },
+      "created_at": "2026-12-02T18:37:01.754Z",
+      "horgony": {
+        "at": "2026-12-02T18:37:22.627Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }

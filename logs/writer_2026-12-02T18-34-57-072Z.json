@@ -1,0 +1,75 @@
+{
+  "started_at": "2026-12-02T18:31:47.723Z",
+  "drafts_total": 3,
+  "articles_written": 3,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 1,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 1,
+    "html": 2,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0156346,
+  "by_article": [
+    {
+      "draft": "2026-12-02T18-31-29-461Z_google-gemini_Introducing_Gemini_4_Live_and_Gemini_4_Live_Transl.json",
+      "writer_output": "WRITER_2026-12-02T18-31-29-461Z_google-gemini_Introducing_Gemini_4_Live_and_Gemini_4_Live_Transl.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0037668,
+      "duration_ms": 12385,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-02T18-31-29-461Z_salesforce_Salesforce_Quarterly_Highlights__FY27_Q3_Product_R.json",
+      "writer_output": "WRITER_2026-12-02T18-31-29-461Z_salesforce_Salesforce_Quarterly_Highlights__FY27_Q3_Product_R.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0040149,
+      "duration_ms": 15569,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
+      "writer_output": "WRITER_2026-12-02T18-31-29-460Z_openai-blog_Bringing_dots_to_more_people_in_ChatGPT.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0035587,
+      "duration_ms": 11165,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 3,
+  "termek_extra": 2,
+  "finished_at": "2026-12-02T18:34:57.072Z",
+  "duration_seconds": 189.349
+}
