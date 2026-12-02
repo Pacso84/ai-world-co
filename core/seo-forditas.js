@@ -390,8 +390,11 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
     hiba: osszeg('hiba', hiba),
     maradt: jeloltLista.length - kesz - visszatartva,
     koltseg: kerek(osszeg('koltseg', koltseg)),
-    bukott: { ...(elozo.bukott || {}), ...ujBukott }
+    bukott: { ...(elozo.bukott || {}), ...ujBukott },
+    // M1 (parkolt review): az utolsó nap, amikor elem elkészült — a riport ebből látja, ha napokig nem jut idő a körre
+    utolsoHaladas: kesz > 0 ? nap : utolsoHaladasa(elozo)
   };
+  if (!orszem.utolsoHaladas) delete orszem.utolsoHaladas;
   return { szotar: ki, orszem, koltseg: kerek(koltseg), reszletek };
 }
 
@@ -446,6 +449,15 @@ export function orszemHiba(regi, most = Date.now()) {
   return { ...r, at: new Date(most).toISOString(), nap, kesz: n('kesz'), visszatartva: n('visszatartva'), hiba: n('hiba') + 1, koltseg: n('koltseg'), maradt: Number(r.maradt) || 0, bukott: r.bukott || {} };
 }
 
+/** Ennyi nap haladás nélkül (maradt > 0) a riport ⚠️-et ad (M1). */
+export const ALLAS_NAP = 3;
+
+/** Az utolsó haladás napja: az `utolsoHaladas` mező, régi (mező nélküli) őrszemnél a `nap`, ha aznap volt kész elem. */
+export function utolsoHaladasa(o) {
+  if (o?.utolsoHaladas) return o.utolsoHaladas;
+  return Number(o?.kesz) > 0 && o?.nap ? o.nap : undefined;
+}
+
 /**
  * A napi riport 🔎 sora a hu/es keresőcímekről. Info-esetben NINCS „elbukott” és ⚠️ (core/report-lines.js HIBA_JEL);
  * ⚠️ csak ha csomag maradt válasz nélkül ÉS aznap semmi nem készült el.
@@ -456,6 +468,12 @@ export function seoForditasRiportSor(orszem, ma) {
   if (o.kikapcsolva) return '🔎 Keresőcím hu/es: kikapcsolva (core/seo-kapuk.js SEO_HUES_BE=false)';
   // Tervezett szünet (a user költségkerete): sima info-sor — se ⚠️, se „elbukott”; a MAI szünetről szól (at), a régi nap sosem „ma”.
   if (o.kimaradt === 'keret') return String(o.at || '').slice(0, 10) === ma ? '🔎 Keresőcím hu/es: szünet — a költségkeret elérve, a fordítás a keret felengedése után folytatódik (nincs teendő)' : '';
+  // M1: a kör csak ≥10 perc maradék időnél indít csomagot → hosszú cikkfordítás-napokon NÉMÁN kimarad. 1–2 nap belefér, 3+ napnyi állás jelzés.
+  const utolso = utolsoHaladasa(o);
+  const allNap = utolso ? Math.round((Date.parse(ma) - Date.parse(utolso)) / 864e5) : 0;
+  if ((Number(o.maradt) || 0) > 0 && allNap >= ALLAS_NAP && !(o.nap === ma && Number(o.kesz) > 0)) {
+    return `⚠️ 🔎 Keresőcím hu/es: ${allNap} napja nem haladt (utoljára ${utolso.slice(5)}) — a cikkfordítás elviszi a fordító időkeretét · hátra ${Number(o.maradt) || 0}`;
+  }
   if (o.nap !== ma) return '';
   const kesz = Number(o.kesz) || 0, vissza = Number(o.visszatartva) || 0, hiba = Number(o.hiba) || 0;
   if (!kesz && !vissza && !hiba) return '';
