@@ -111,6 +111,19 @@ export function seoForditasKapuk({ cim, leiras, enCim, enLeiras, nyelv, nevek } 
   return hibak;
 }
 
+/**
+ * DUPLIKÁLT CÍM (parkolt M8, 12-02 élő eset: két kézírás-útmutató es címe azonos lett): két lap azonos keresőcíme
+ * a keresőben egymással versenyez. Kis/nagybetű és többes szóköz nem számít; a lap saját régi bejegyzése nem ütközés.
+ * @returns {string|null} az ütköző MÁSIK lap slugja
+ */
+export function duplikaltCim(szotar, slug, nyelv, cim) {
+  const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const c = norm(cim);
+  if (!c) return null;
+  for (const [s, o] of Object.entries(szotar || {})) if (s !== slug && norm(o?.[nyelv]?.cim) === c) return s;
+  return null;
+}
+
 /** A szótár-bejegyzés, ha az ANGOL pár ujjlenyomata még egyezik; különben null (a build a mostanit használja). */
 export function ervenyesBejegyzes(szotar, slug, nyelv, enSeo) {
   const b = szotar?.[slug]?.[nyelv];
@@ -311,7 +324,13 @@ export async function seoForditasKor({ jeloltLista = [], szotar = {}, orszemEloz
     koltseg += Number(r?.costUsd) || 0;
     return r?.text;
   };
-  const kapuk = (p, nyelv, tetel) => seoForditasKapuk({ cim: p.cim, leiras: p.leiras, enCim: tetel.enCim, enLeiras: tetel.enLeiras, nyelv, nevek });
+  // M8 (12-02): a kapuk mellé a DUPLIKÁLT CÍM — a `ki` a kör közben bekerült párokat is látja (csomagon belüli ütközés).
+  const kapuk = (p, nyelv, tetel) => {
+    const h = seoForditasKapuk({ cim: p.cim, leiras: p.leiras, enCim: tetel.enCim, enLeiras: tetel.enLeiras, nyelv, nevek });
+    const masik = duplikaltCim(ki, tetel.slug, nyelv, p.cim);
+    if (masik) h.push(`DUPLIKALT_CIM: another page already uses this exact title (${masik}) — write a different, more specific title`);
+    return h;
+  };
   const javit = (p, nyelv) => nyelv === 'hu' ? { cim: biztonsagos(huJavito, p.cim), leiras: biztonsagos(huJavito, p.leiras) } : p;
 
   async function elem(tetel, nyelv, pare) {
