@@ -47,7 +47,7 @@ import { CSOMAG_IDK, NAGY_ID } from '../core/packs-data.js';
 import { cimTag } from '../core/title-tag.js';
 // 🔎 SEO KERESŐCÍM (2026-11-25, user: „azért volt a seo agent!”): a <title> + meta-leírás döntése a core-ban él
 import { withBrand as markasCim, keresoFej, fejCimEsLeiras } from '../core/seo-kapuk.js';
-// 🔎 SEO 3. rész (2026-11-29): hu/es keresőcím a szótárból — kapcsoló: SEO_HUES_BE (core/seo-kapuk.js), alapból KI
+// 🔎 SEO 3. rész (2026-11-29): hu/es keresőcím a szótárból — kapcsoló: SEO_HUES_BE (core/seo-kapuk.js), BE 2026-11-30 óta (user-jóváhagyás)
 import { keresoForditott, szotarBetolt as seoSzotarBetolt } from '../core/seo-forditas.js';
 const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';

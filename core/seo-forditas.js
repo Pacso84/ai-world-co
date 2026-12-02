@@ -13,7 +13,7 @@
 //   - markaHianyzik(): a magyar ragozott névalak elfogadva (Geminiben, Claude-dal),
 //     a spanyol szigorú szóhatáron áll;
 //   - ervenyesBejegyzes() / szotarBetolt(): a content/seo-forditas.json olvasása.
-// A kapcsoló (SEO_HUES_BE) a core/seo-kapuk.js-ben van, alapból KI.
+// A kapcsoló (SEO_HUES_BE) a core/seo-kapuk.js-ben van — BE 2026-11-30 óta (user-jóváhagyás).
 // ===================================================================
 
 import { createHash } from 'crypto';
