@@ -18,7 +18,8 @@ import { igeretKapuk, keresoFej } from './seo-kapuk.js';
 import { hasznosKeresesek } from './seo-iro.js';
 
 /** A KAPCSOLÓ — false: a heti futás semmit nem csinál, és a build sem használja a `_meta.kereso`-t. */
-export const KERESO_CIM_BE = false;
+// ÉLES 2026-12-02 (user: „oké kapcsold be”). Vissza: false — a build azonnal a 2. rész fejére áll, a heti futás leáll.
+export const KERESO_CIM_BE = true;
 
 const NAP = 86400000;
 const HET = 7 * NAP;
