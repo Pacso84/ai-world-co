@@ -26,6 +26,7 @@ import { valodiModositas } from './sitemap-lastmod.js';
 import { osszevontUrlek } from './utmutato-osszevonas.js';
 import { SEO_HUES_BE } from './seo-kapuk.js';   // 🔎 SEO 3. rész: hu/es keresőcím
 import { szotarBetolt as seoSzotarBetolt, frissNyelvek } from './seo-forditas.js';
+import { keresoFriss } from './kereso-cim.js';   // 🔎 SEO 4. rész: heti Bing-mért kereső-cím (csak angol lap)
 import { csalasArchivBetolt } from './csalas-archiv.js';   // 🗂️ 2026-11-28 csalás-archív
 import { CSALAS_FIGYELO_BE, csalasHir } from './csalas-figyelo.js';   // 🛡️ 12. rész: a csalás-hír teljes oldala
 import { frissit as halottFrissit, esedekes as halottEsedekes, bejelentve as halottBejelentve } from './halott-url.js';   // 🪦 2026-10-31
@@ -89,6 +90,8 @@ export async function submitIndexNow({ all = false, dry = false } = {}) {
         if (!all && (now - bejelentesIdo(d._meta)) > FRESH_HOURS * 3600e3) {
           const sl = d._meta?.slug;
           if (sl) for (const ny of frissNyelvek(seoSzotar[sl], now, FRESH_HOURS * 3600e3)) if (LANGS.includes('/' + ny)) urls.add(`${site}/${ny}/article/${sl}`);
+          // 🔎 SEO 4. rész: friss heti kereső-cím kör (új / visszaállított) → CSAK az angol lap <title>-je változott
+          if (sl) if (keresoFriss(d._meta, { most: now, ablakMs: FRESH_HOURS * 3600e3 })) urls.add(`${site}/article/${sl}`);
           continue;
         }
         // ===================================================================

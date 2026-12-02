@@ -375,6 +375,27 @@ jobs:
           TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
         run: node agents/seo/agent.js --atiras 100 --perc 6 || true
 
+      # HETI BING-MÉRT KERESŐ-CÍM (SEO 4. rész, 2026-12-02). Hetente egyszer (ISO-hét, memory/kereso-cim.json)
+      # legfeljebb 3 angol cikkoldal, amely a Bingen sokszor megjelenik, de az átlagnál ritkábban kattintanak rá,
+      # új <title> + meta-leírást kap a VALÓDI Bing-keresőszavakból (core/kereso-cim.js + agents/kereso-cim/agent.js);
+      # 3 teljes hét után visszamérve, rosszabbnál magától visszaáll. Csak olyan oldal jelölt, amelynek MOSTANI feje
+      # végig élt a 4 hetes Bing-ablakban. A cikk szövege, H1, Facebook-előnézet, hu/es, „Frissítve” NEM változik.
+      # MINDEN futásban lefut (feltétel nélkül, || true), és MINDIG ír őrszemet (kikapcsolva / már volt a héten is) —
+      # feltételes ágban ülő lépés = néma halál. A build ELŐTT fut, így ugyanebben a futásban már az új fej megy ki.
+      # IDŐ: belső --perc 3 (timeout-minutes nem fér a keretbe, core/ci-timeouts.test.js). KI: KERESO_CIM_BE=false.
+      - name: Kereső-cím — heti Bing-mért csiszolás (SEO 4. rész)
+        if: always()
+        env:
+          BING_WM_API_KEY: ${{ secrets.BING_WM_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+        run: node agents/kereso-cim/agent.js --heti --perc 3 || true
+
       # TÉNY-ELLENŐRZŐ (2026-07-30): a MÁR KINT LÉVŐ útmutatók frissesség-őre.
       #
       # MIÉRT KELLETT: a hitelesség-kapu (core/truth-gate.js) CSAK publikálás

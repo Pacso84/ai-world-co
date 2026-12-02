@@ -8,7 +8,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
-  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, BING_CIMKE,
+  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, BING_CIMKE, keresoFriss,
 } from './kereso-cim.js';
 import { keresoFej } from './seo-kapuk.js';
 
@@ -230,6 +230,23 @@ t('riportSor: csere, visszamérés, hiba — csak aznap; info-sorban nincs hibaj
     assert.ok(seoPrompt(b, { keresesek: ['x'] }).includes('What people type into Google (real autocomplete searches)'));
   });
 }
+
+// ── 4. FELADAT: IndexNow — a friss heti kör angol lapját be kell jelenteni (a „Frissítve” nem mozdul)
+t('keresoFriss: élő kör az ablakon belül → igen; régebbi / kikapcsolva / nincs kör → nem', () => {
+  const ABL = 48 * 3600e3;
+  const m = at => ({ kereso: { korok: [kor('meres', at)] } });
+  assert.equal(keresoFriss(m(new Date(MOST - 2 * 3600e3).toISOString()), { most: MOST, ablakMs: ABL, be: true }), true);
+  assert.equal(keresoFriss(m(new Date(MOST - 3 * 86400e3).toISOString()), { most: MOST, ablakMs: ABL, be: true }), false);
+  assert.equal(keresoFriss(m(new Date(MOST - 2 * 3600e3).toISOString()), { most: MOST, ablakMs: ABL, be: false }), false);
+  assert.equal(keresoFriss({}, { most: MOST, ablakMs: ABL, be: true }), false);
+  // visszaállítás is fej-változás: az előző élő kör marad, de a lap <title>-je megváltozott → be kell jelenteni
+  const vissza = { kereso: { korok: [kor('marad', '2026-09-01T00:00:00Z'), kor('visszaallitva', '2026-11-01T00:00:00Z', { ertekeles: { at: new Date(MOST - 3600e3).toISOString() } })] } };
+  assert.equal(keresoFriss(vissza, { most: MOST, ablakMs: ABL, be: true }), true);
+});
+t('indexnow.js: a nem friss cikk angol lapját a friss heti kör bejelenti (csak az angolt)', () => {
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'indexnow.js'), 'utf-8');
+  assert.match(src, /if \(keresoFriss\(d\._meta, \{ most: now, ablakMs: FRESH_HOURS \* 3600e3 \}\)\) urls\.add\(`\$\{site\}\/article\/\$\{sl\}`\);/);
+});
 
 // VALÓDI ADAT: minden élő cikk meta-ja feldolgozható (nem omlik össze, ma senkinek nincs körje)
 t('valódi cikkek: eloFejKezdete / eloKor minden élő cikken lefut', () => {
