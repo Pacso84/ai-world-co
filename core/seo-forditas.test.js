@@ -95,6 +95,18 @@ t('spanyol összehasonlítás: comparaciones, alternativo/alternativas bukik; me
   for (const cim of ['Mejoras en los recuerdos de Gemini hoy', 'Cómo mejorar los recuerdos de Gemini hoy'])
     assert.ok(!kodokHu(cim, HU_JO.leiras, 'es').includes('OSSZEHASONLITAS'), cim);
 });
+t('összehasonlítás-rés (parkolt M3): versus, top N, #1, kontra, „X frente a Y” bukik', () => {
+  for (const cim of ['Gemini versus ChatGPT az emlékek törlésében', 'Gemini kontra ChatGPT: az emlékek törlése', 'Top 5 mód a Gemini-emlékek törlésére', 'A #1 mód a Gemini-emlékek törlésére'])
+    assert.ok(kodokHu(cim).includes('OSSZEHASONLITAS'), cim);
+  for (const cim of ['Gemini versus ChatGPT para borrar recuerdos', 'Gemini frente a ChatGPT para borrar recuerdos', 'Top 5 formas de borrar recuerdos de Gemini', 'TOP 3 formas de borrar recuerdos', 'La MEJOR forma de borrar recuerdos de Gemini'])
+    assert.ok(kodokHu(cim, HU_JO.leiras, 'es').includes('OSSZEHASONLITAS'), cim);
+});
+t('összehasonlítás-rés: ártalmatlan szavak NEM buknak (feladat-ige compara/comparar, frente a tu…, comparte, kontraszt, topográfia) — 12-02: 3 élő es cím ilyen', () => {
+  for (const cim of ['Comparte tus recuerdos de Gemini con tu familia', 'Cómo compartir un chat de Gemini con otra persona', 'Compara documentos con Z.ai y detecta cambios', 'Comprueba cada habilidad frente a tu currículum', 'Compara el resultado con tu foto original hoy'])
+    assert.ok(!kodokHu(cim, HU_JO.leiras, 'es').includes('OSSZEHASONLITAS'), cim);
+  for (const cim of ['Kontraszt állítása a Gemini képeinél egyszerűen', 'Topográfiai térkép készítése a Gemini segítségével'])
+    assert.ok(!kodokHu(cim).includes('OSSZEHASONLITAS'), cim);
+});
 t('SZIVARGAS: a prompt-szivárgás kapu-szinten bukik', () => {
   assert.ok(kodokHu(HU_JO.cim, HU_JO.leiras + ' Respond in EXACTLY this format.').includes('SZIVARGAS'));
   assert.ok(!kodokHu(HU_JO.cim).includes('SZIVARGAS'));
