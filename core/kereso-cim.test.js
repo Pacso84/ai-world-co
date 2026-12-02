@@ -8,7 +8,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
-  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, BING_CIMKE, keresoFriss,
+  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, BING_CIMKE, keresoFriss, kevertKeresesek,
 } from './kereso-cim.js';
 import { keresoFej } from './seo-kapuk.js';
 
@@ -246,6 +246,17 @@ t('keresoFriss: élő kör az ablakon belül → igen; régebbi / kikapcsolva / 
 t('indexnow.js: a nem friss cikk angol lapját a friss heti kör bejelenti (csak az angolt)', () => {
   const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'indexnow.js'), 'utf-8');
   assert.match(src, /if \(keresoFriss\(d\._meta, \{ most: now, ablakMs: FRESH_HOURS \* 3600e3 \}\)\) urls\.add\(`\$\{site\}\/article\/\$\{sl\}`\);/);
+});
+
+// ── Google-keresőjavaslatok is (user 12-02: „de a google trend is benne van?”)
+t('kevertKeresesek: Bing elöl, utána a Google-javaslatok, ismétlés nélkül, max 15', () => {
+  assert.deepEqual(kevertKeresesek(['a b', 'c'], ['c', 'd', 'A B ']), ['a b', 'c', 'd']);
+  assert.deepEqual(kevertKeresesek([], ['x']), ['x']);
+  assert.equal(kevertKeresesek(Array.from({ length: 12 }, (_, i) => 'b' + i), Array.from({ length: 12 }, (_, i) => 'g' + i)).length, 15);
+  assert.deepEqual(kevertKeresesek(undefined, undefined), []);
+});
+t('BING_CIMKE: mindkét forrást megnevezi (Bing + Google autocomplete)', () => {
+  assert.match(BING_CIMKE, /Bing/); assert.match(BING_CIMKE, /Google autocomplete/);
 });
 
 // VALÓDI ADAT: minden élő cikk meta-ja feldolgozható (nem omlik össze, ma senkinek nincs körje)
