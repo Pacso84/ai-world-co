@@ -160,7 +160,7 @@ async function main() {
     csere.push({ slug: j.slug, cim: r.cim });
   }
 
-  console.log(`\n   ✔ ${csere.length} csere · visszamérve: ${ert.marad.length} marad, ${ert.vissza} visszaállítva · költés $${koltseg.toFixed(4)}`);
+  console.log(`\n   ✔ ${csere.length} ${DRY ? "javaslat (próba: semmi nem íródott ki)" : "csere"} · visszamérve: ${ert.marad.length} marad, ${ert.vissza} visszaállítva · költés $${koltseg.toFixed(4)}`);
   orszemIr({ eredmeny: 'lefutott', lefutott: true, csere, ertekeles: (ert.marad.length || ert.vissza) ? ert : null });
 }
 
