@@ -81,7 +81,7 @@ async function bing(metodus, params) {
 // (agents/seo/agent.js keresesekLeker): ingyenes, kulcs nélküli; 1–2 mag a cikk kulcsszavaiból / címéből;
 // hiba (403/429/hálózat) → a futás hátralevő részében kihagyjuk, a cikk a Bing-szavakkal megy tovább.
 const GOOGLE = { be: true, hiba: '', lekert: 0 };
-async function googleLeker(c, b, cikkSzoveg) {
+async function googleLeker(c, b, teljesSzoveg) {
   if (!GOOGLE.be) return [];
   const magok = javaslatMagok({ keywords: c.meta.seo?.keywords, cim: b.cim });
   if (!magok.length) return [];
@@ -89,7 +89,7 @@ async function googleLeker(c, b, cikkSzoveg) {
   try {
     const r = await googleJavaslatok(magok, { hatarido: Date.now() + 30000 });
     if (r.hiba) { GOOGLE.be = false; GOOGLE.hiba = r.hiba; return []; }
-    return hasznosKeresesek(r.talalat, cikkSzoveg);
+    return hasznosKeresesek(r.talalat, teljesSzoveg);
   } catch (e) { GOOGLE.be = false; GOOGLE.hiba = String(e.message).slice(0, 60); return []; }
 }
 
@@ -161,9 +161,9 @@ async function main() {
     let qrows = [];
     try { qrows = await bing('GetPageQueryStats', { page: `${SITE}article/${j.slug}` }); }
     catch (e) { console.log(`   ⚠️ keresőszavak nem jöttek (${String(e.message).slice(0, 60)}) — nélkülük megy`); }
-    const cikkSzoveg = [b.cim, b.alcim, c.md].join(' ');
-    const bingSzavak = bingKeresesek(qrows, a, cikkSzoveg);
-    const googleSzavak = await googleLeker(c, b, cikkSzoveg);
+    const teljesSzoveg = [b.cim, b.alcim, c.md].join(' ');
+    const bingSzavak = bingKeresesek(qrows, a, teljesSzoveg);
+    const googleSzavak = await googleLeker(c, b, teljesSzoveg);
     const keresesek = kevertKeresesek(bingSzavak, googleSzavak);
     console.log(`\n   • ${j.slug}\n     Bing 4 hét: ${j.megj} megjelenés, ${j.katt} kattintás (${pct(j.arany)}), átl. helyezés ${j.poz}`);
     console.log(`     mostani cím:   ${elo.cim}\n     mostani leírás: ${elo.leiras}`);
