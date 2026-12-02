@@ -8631,7 +8631,7 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: a cikk olyan felületet/linket/számot írt le tényként, amit a forrás nem igazol — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
@@ -12425,21 +12425,6 @@
       "tier": "hot"
     },
     {
-      "id": "m1796236608720906",
-      "scope": "guide",
-      "text": "The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and refresh options. These menu paths, panel options and refresh-all option are presented as fact, but the documented Google Docs UI for captions does not contain an 'Inline caption' item under Insert → Page elements, nor a 'Table of captions' feature, nor a built-in refresh-all option for cross-references. The article fabricates these UI elements as concrete steps.",
-      "tags": [
-        "rejection",
-        "lesson",
-        "guide"
-      ],
-      "created": "2026-12-02T18:36:48.720Z",
-      "lastAccessed": "2026-12-02T18:36:48.720Z",
-      "accessCount": 0,
-      "salience": 1,
-      "tier": "hot"
-    },
-    {
       "id": "m1796236611307888",
       "scope": "guide",
       "text": "Never describe a product's UI flow as a step-by-step without verifying it against official documentation — if the official help center does not name the menu path or option, write generally and tell t",
@@ -12451,21 +12436,6 @@
       "created": "2026-12-02T18:36:51.307Z",
       "lastAccessed": "2026-12-02T18:37:35.258Z",
       "accessCount": 1,
-      "salience": 1,
-      "tier": "hot"
-    },
-    {
-      "id": "m1796236611310574",
-      "scope": "guide",
-      "text": "Avoid (CEO hold): The guide fabricates specific UI elements (Insert → Page elements → Inline caption, Table of captions, refresh-all option, side panel with caption type/numberin",
-      "tags": [
-        "ceo",
-        "escalation",
-        "hold"
-      ],
-      "created": "2026-12-02T18:36:51.310Z",
-      "lastAccessed": "2026-12-02T18:36:51.310Z",
-      "accessCount": 0,
       "salience": 1,
       "tier": "hot"
     }
