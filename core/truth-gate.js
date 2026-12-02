@@ -150,8 +150,13 @@ export async function aiTruthVerdict(markdown, meta = {}, askFn) {
   // ⚠️ CSAK VALÓDI KÜLSŐ FORRÁS-URL MELLETT. Az útmutatónak is van
   // `original_title`-je (a TÉMÁJA), de az nem hivatalos bejelentés — ha
   // annak mutatnánk be, a bíró a mi saját témacímünket hinné forrásnak.
+  // 📘 SÚGÓ-ALAPÚ ÚTMUTATÓ (2026-12-02): a forrás a cég hivatalos súgócikke — a benne leírt menük, gombok, panelek
+  // VALÓDIAK (a Google Docs „Insert > Page elements > Inline caption” útmutatót a bíró enélkül kitaláltnak hitte).
+  const sugo = meta.forrasFajta === 'sugo';
   const forrasBlock = /^https?:\/\//i.test(meta.sourceUrl || '')
-    ? `\n\n=== SOURCE (the official announcement this article rewrites) ===\nPublisher: ${meta.sourceName || '-'}\nOriginal headline: ${meta.originalTitle || '-'}\nURL: ${meta.sourceUrl || '-'}\nToday's date: ${meta.today || new Date().toISOString().slice(0, 10)}\nThis source is NEWER than your training data. Names, models, products and version numbers that appear in the original headline or the URL are REAL — never flag them as invented. Flag only specifics the article ADDS that the source does not support.${meta.sourceSnippet ? `\nWhat the official announcement says (excerpt):\n${meta.sourceSnippet}` : ''}`
+    ? sugo
+      ? `\n\n=== SOURCE (the official help-center article this guide is based on) ===\nHelp article title: ${meta.originalTitle || '-'}\nURL: ${meta.sourceUrl || '-'}\nToday's date: ${meta.today || new Date().toISOString().slice(0, 10)}\nThis help article is the company's own documentation and is NEWER than your training data. Features, menu paths, buttons, panels, settings and names that the help article describes are REAL — never flag them as invented, even if you have never seen them. Flag only specifics the guide ADDS that the help article does not support.${meta.sourceSnippet ? `\nWhat the official help article says:\n${meta.sourceSnippet}` : ''}`
+      : `\n\n=== SOURCE (the official announcement this article rewrites) ===\nPublisher: ${meta.sourceName || '-'}\nOriginal headline: ${meta.originalTitle || '-'}\nURL: ${meta.sourceUrl || '-'}\nToday's date: ${meta.today || new Date().toISOString().slice(0, 10)}\nThis source is NEWER than your training data. Names, models, products and version numbers that appear in the original headline or the URL are REAL — never flag them as invented. Flag only specifics the article ADDS that the source does not support.${meta.sourceSnippet ? `\nWhat the official announcement says (excerpt):\n${meta.sourceSnippet}` : ''}`
     : '';
   const body = String(markdown || '').slice(0, 14000);
   const response = await askFn(`${head}${knownBlock}${forrasBlock}\n\n=== ARTICLE MARKDOWN ===\n${body}`, {
@@ -222,7 +227,36 @@ export function forrasVisszaigazol(problems, { originalTitle = '', sourceUrl = '
 //   pass=false + hold=true  → piszkozat marad (AI nem elérhető)
 //   pass=false + hold=false → rejected (kitaláltság)
 // ---------------------------------------------------------------
-export async function truthGate(writerData, { ask, fetcher = fetch } = {}) {
+// 📘 A SÚGÓ-ALAPÚ ÚTMUTATÓ FORRÁSA (2026-12-02) — { originalTitle, sourceUrl, sourceText } vagy null.
+// Az útmutató source_link-je üres, ezért a bíró eddig FORRÁS NÉLKÜL, a saját (régebbi) tudásához mérte a súgóban
+// leírt, új felületet (Google Docs inline captions, 12-02: valós cikk elutasítva). Most a hivatalos súgó szövegét
+// kapja: a hívó (ellenőrző) által már letöltöttet, ennek híján maga tölti le (súgó-tár). SOHA nem dob.
+// Dinamikus import: a biralo-forrasinfo.js ebből a modulból importál (körkörös statikus import elkerülése).
+async function sugoUtmutatoForras(meta, { sugoSzovegek, sugoSzovegFn } = {}) {
+  try {
+    // (a sugo_alapu jelölés csak útmutatón van — a sugoForrasok erre szűr, külön útmutató-vizsgálat nem kell)
+    const { sugoForrasok } = await import('./sugo-parositas.js');
+    const lista = sugoForrasok(meta);
+    if (!lista.length) return null;
+    let szovegek = Array.isArray(sugoSzovegek) ? sugoSzovegek.filter(s => String(s || '').trim()) : null;
+    if (!szovegek) {
+      const fn = sugoSzovegFn || (await import('./sugo-tar.js')).sugoSzoveg;
+      szovegek = [];
+      for (const s of lista) {
+        try {
+          const sz = await fn(s.url, s.felfedezett ? { felfedezettEszkoz: s.eszkoz } : undefined);
+          if (sz?.szoveg) szovegek.push(sz.szoveg);
+        } catch { /* egy súgó hibája nem állítja meg a kaput */ }
+      }
+    }
+    if (!szovegek.length) return null;
+    const { utmutatoNevForras } = await import('./biralo-forrasinfo.js');
+    const f = utmutatoNevForras(meta, { sugoSzovegek: szovegek });
+    return /^https?:\/\//i.test(f.sourceUrl || '') && f.sourceText ? f : null;
+  } catch { return null; }
+}
+
+export async function truthGate(writerData, { ask, fetcher = fetch, sugoSzovegek, sugoSzovegFn } = {}) {
   // 🛡️ CSALÁS-HÍR (2026-11-24, csalás-figyelő 7. rész): a kitalált példaüzenet helyett a jelölő sort látja a bíró (nem
   // tényállítás), a forrás MELLÉ pedig a kézzel ellenőrzött védekezés-/bejelentés-tárat kapja (core/csalas-sablon.js).
   const csalas = writerData._meta?.csalas;
@@ -245,6 +279,11 @@ export async function truthGate(writerData, { ask, fetcher = fetch } = {}) {
       + (csalas ? `\n\n${csalasTenyTar(csalas.csatorna)}` : ''),
     today: new Date().toISOString().slice(0, 10)
   };
+  // 📘 súgó-alapú útmutató: a hivatalos súgócikk a forrás (csak ha nincs külső forrás-link, és a csalás-hír kimarad)
+  if (!csalas && !/^https?:\/\//i.test(meta.sourceUrl)) {
+    const sf = await sugoUtmutatoForras(writerData._meta, { sugoSzovegek, sugoSzovegFn });
+    if (sf) Object.assign(meta, { originalTitle: sf.originalTitle, sourceUrl: sf.sourceUrl, sourceName: 'Official help center', sourceSnippet: String(sf.sourceText).slice(0, BIRO_FORRAS_MAX), forrasFajta: 'sugo' });
+  }
 
   // 1. réteg: linkek ($0) — ha itt bukik, AI-t sem hívunk
   const links = await checkLinks(md, fetcher);
