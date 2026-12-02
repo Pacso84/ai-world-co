@@ -71,7 +71,8 @@ const EGYEB_ORSZEM = {
   'horgony-allapot.json': 'a súgó-horgony próbáinak állapota (core/horgony-valasztas.js horgonyAllapotIr, a guide agent írja): hány próba, hány siker, mely témák nem kaptak súgócikket; a napi riport 🧭 sora olvassa (tényközpont 1d)',
   'kokoro-tartalek.json': 'a Kokoro tartalék felolvasó napi feljegyzése (core/kokoro-tts.js tartalekFeljegyez): beugrott-e / elbukott-e ma a Microsoft-felolvasó helyett; a napi riport 🤗 sora olvassa (2026-11-19)',
   'seo-tomeges.json': 'az SEO tömeges kör őrszeme (agents/seo/agent.js --atiras, core/seo-iro.js seoOrszem): MINDEN futásban íródik (kikapcsolva / védett-lista hiány is); a napi riport 🔎 sora olvassa (seoRiportSor, 2026-11-26)',
-  'seo-forditas.json': 'a hu/es keresőcím mellékkörének őrszeme (agents/translator/agent.js seoParokForditasa, core/seo-forditas.js orszemIr): MINDEN fordító-futásban íródik (kikapcsolva / kimaradt is) + a minőségkapu bukásai; a napi riport 🔎 sora olvassa (seoForditasRiportSor, 2026-11-29)'
+  'seo-forditas.json': 'a hu/es keresőcím mellékkörének őrszeme (agents/translator/agent.js seoParokForditasa, core/seo-forditas.js orszemIr): MINDEN fordító-futásban íródik (kikapcsolva / kimaradt is) + a minőségkapu bukásai; a napi riport 🔎 sora olvassa (seoForditasRiportSor, 2026-11-29)',
+  'kereso-cim.json': 'a heti Bing-mért kereső-cím őrszeme (agents/kereso-cim/agent.js --heti, core/kereso-cim.js orszem): MINDEN futásban íródik (kikapcsolva / már volt a héten / Bing-hiba is); a napi riport 🔎 sora olvassa (riportSor, 2026-12-02)',
 };
 
 /**

@@ -79,8 +79,11 @@ export function hasznosKeresesek(talalat, cikkSzoveg, max = KERESES_MAX) {
   return ki;
 }
 
+/** A Google-javaslatok címkéje a promptban (a heti Bing-kör saját címkét ad: core/kereso-cim.js BING_CIMKE). */
+export const GOOGLE_CIMKE = 'What people type into Google (real autocomplete searches). Use these words in the title or description only if the article covers them; never add a topic the article does not explain';
+
 /** A prompt: a cikk + a szabályok (+ újrapróbánál a kapu-hibák; + a valódi Google-keresések, ha vannak). */
-export function seoPrompt(b, { hibak = [], regi = null, keresesek = [] } = {}) {
+export function seoPrompt(b, { hibak = [], regi = null, keresesek = [], keresesCimke = GOOGLE_CIMKE } = {}) {
   return `You write the search-result title and meta description for one article on AI World HQ (plain-language AI news and how-to guides for everyday people).
 
 RULES (all required):
@@ -94,7 +97,7 @@ RULES (all required):
 - No self-promotion like "with our guide" or "our step-by-step guide".
 - American English spelling.
 - keywords: 5-8 realistic search phrases people type.
-${keresesek.length ? `\nWhat people type into Google (real autocomplete searches). Use these words in the title or description only if the article covers them; never add a topic the article does not explain:\n${keresesek.map(k => '- ' + k).join('\n')}\n` : ''}${hibak.length ? `\nYOUR PREVIOUS ANSWER WAS REJECTED. Fix every problem:\n${hibak.map(h => '- ' + h).join('\n')}\n` : ''}${regi ? `\nCurrent search title: ${regi.cim || '-'}\nCurrent description: ${regi.leiras || '-'}\n` : ''}
+${keresesek.length ? `\n${keresesCimke}:\n${keresesek.map(k => '- ' + k).join('\n')}\n` : ''}${hibak.length ? `\nYOUR PREVIOUS ANSWER WAS REJECTED. Fix every problem:\n${hibak.map(h => '- ' + h).join('\n')}\n` : ''}${regi ? `\nCurrent search title: ${regi.cim || '-'}\nCurrent description: ${regi.leiras || '-'}\n` : ''}
 ARTICLE
 Title: ${b.cim}
 Subtitle: ${b.alcim}

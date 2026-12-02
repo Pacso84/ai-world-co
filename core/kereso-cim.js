@@ -15,6 +15,7 @@
 import { createHash } from 'crypto';
 import { CIKK, datum } from './seo-vedett.js';
 import { igeretKapuk, keresoFej } from './seo-kapuk.js';
+import { hasznosKeresesek } from './seo-iro.js';
 
 /** A KAPCSOLÓ — false: a heti futás semmit nem csinál, és a build sem használja a `_meta.kereso`-t. */
 export const KERESO_CIM_BE = false;
@@ -90,7 +91,7 @@ function korKizar(korok, most) {
  * @param cikkek [{ slug, meta }] — az élő angol cikkek
  * @returns [{ slug, megj, katt, arany, poz, elveszett }]
  */
-export function jeloltek(rows, cikkek, { most = Date.now() } = {}) {
+export function jeloltek(rows, cikkek, { most = Date.now(), fiatalFejIs = false } = {}) {
   const a = ablak(rows);
   if (!a.hetVegek.length) return [];
   const stat = oldalStat(rows, a);
@@ -104,7 +105,7 @@ export function jeloltek(rows, cikkek, { most = Date.now() } = {}) {
     if (!meta || x.megj < MIN_MEGJ || x.poz == null || x.poz > MAX_POZ) continue;
     const arany = x.katt / x.megj;
     if (arany >= atlag) continue;
-    if (eloFejKezdete(meta) > a.tol) continue;           // a mostani fej még nem élt végig az ablakban → nincs mért alap
+    if (!fiatalFejIs && eloFejKezdete(meta) > a.tol) continue;   // a mostani fej még nem élt végig az ablakban → nincs mért alap (fiatalFejIs: CSAK helyi előnézet)
     if (korKizar(meta.kereso?.korok, most)) continue;
     ki.push({ slug, megj: x.megj, katt: x.katt, arany, poz: x.poz, elveszett: x.megj * (atlag - arany) });
   }
@@ -157,4 +158,105 @@ export function keresoFejOsszes(meta, { lang, cikkMd, be = KERESO_CIM_BE } = {})
   }
   return keresoFej(meta, { lang, cikkMd });
 }
-export default { KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes };
+
+// ── KÖRKEZELÉS (spec 6.6b) ───────────────────────────────────────────
+
+/**
+ * A MOSTANI szövegen ellenőrzi az élő kört (HELYBEN módosítja a `kereso`-t):
+ * - a cím már nem fedezett (a cikket átírták) → 'ervenytelen' (a build az előző kört / a 2. rész fejét mutatja);
+ * - 'meres' alatt a szöveg változott, de a cím fedezett → 'meres_nelkul' (a cím él, értékelés nem lesz).
+ */
+export function korEllenorzes(kereso, cikkMd, { most = Date.now() } = {}) {
+  const k = eloKor(kereso);
+  if (!k) return { valtozott: false };
+  const at = new Date(most).toISOString();
+  if (igeretKapuk(k.cim, cikkMd).length) {
+    k.statusz = 'ervenytelen';
+    k.ertekeles = { ...(k.ertekeles || {}), at, ok: 'a cikk változott, a cím már nem fedezett' };
+    return { valtozott: true };
+  }
+  if (k.statusz === 'meres' && k.szoveg_ujjlenyomat && k.szoveg_ujjlenyomat !== szovegUjj(cikkMd)) {
+    k.statusz = 'meres_nelkul';
+    k.ertekeles = { ...(k.ertekeles || {}), at, ok: 'a tartalom is változott, a mérés nem tiszta' };
+    return { valtozott: true };
+  }
+  return { valtozott: false };
+}
+
+/** Új mérési kör (a cikk `_meta.kereso.korok` végére kerül). */
+export function ujKor({ cim, leiras, alap, cikkMd, at }) {
+  return { cim, leiras, at, szoveg_ujjlenyomat: szovegUjj(cikkMd), alap, statusz: 'meres' };
+}
+
+/**
+ * Az oldal valódi Bing-keresőszavai az ablakban (GetPageQueryStats sorai), megjelenés szerint csökkenőn,
+ * a Google-javaslatokkal AZONOS szűrőn át (core/seo-iro.js hasznosKeresesek: ár, összehasonlítás,
+ * navigáció, és amit a cikk nem fed le — kimarad).
+ */
+export function bingKeresesek(queryRows, { hetVegek = [] } = {}, cikkSzoveg = '', max = KERESES_BING_MAX) {
+  const hetek = new Set(hetVegek), gy = new Map();
+  for (const r of Array.isArray(queryRows) ? queryRows : []) {
+    const q = String(r?.Query || '').trim().toLowerCase();
+    if (!q || !hetek.has(datum(r?.Date))) continue;
+    gy.set(q, (gy.get(q) || 0) + (Number(r.Impressions) || 0));
+  }
+  const sor = [...gy].sort((a, b) => b[1] - a[1]).map(([kifejezes]) => ({ kifejezes }));
+  return hasznosKeresesek(sor, cikkSzoveg, max);
+}
+export const KERESES_BING_MAX = 15;
+/** A promptban a Bing-keresések címkéje (core/seo-iro.js seoPrompt keresesCimke). */
+export const BING_CIMKE = 'What people actually typed into Bing before this page appeared in the results (real searches, most frequent first). Put the most common intent words at the start of the title, but use a word only if the article covers it; never add a topic the article does not explain';
+
+/** ISO-hét („2026-W49”) — a heti futás egyszeriségéhez. */
+export function isoHet(most = Date.now()) {
+  const d = new Date(most);
+  const n = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  n.setUTCDate(n.getUTCDate() + 4 - (n.getUTCDay() || 7));            // a hét csütörtöke dönti el az évet
+  const ev = n.getUTCFullYear();
+  const het = Math.ceil(((n - Date.UTC(ev, 0, 1)) / NAP + 1) / 7);
+  return `${ev}-W${String(het).padStart(2, '0')}`;
+}
+
+// ── ŐRSZEM + RIPORT (memory/kereso-cim.json; a lépés MINDEN futásban ír — megálló `at` = a lépés kimaradt) ──
+
+const HIBA_EREDMENY = new Set(['Bing-hiba', 'Bing-kulcs hiányzik', 'futási hiba']);
+
+/** Az őrszem új állapota. f = { nap, het, eredmeny, lefutott?, csere?, ertekeles? } */
+export function orszem(regi, f, at = new Date().toISOString()) {
+  const aznap = regi?.nap === f.nap;
+  const hiba = HIBA_EREDMENY.has(f.eredmeny);
+  return {
+    at, nap: f.nap, eredmeny: f.eredmeny,
+    utolso_het: f.lefutott ? f.het : (regi?.utolso_het || null),
+    csere: f.csere?.length ? f.csere : (aznap ? regi.csere || [] : []),
+    ertekeles: f.ertekeles || (aznap ? regi.ertekeles || null : null),
+    hiba_het: hiba ? f.het : (regi?.hiba_het || null),
+    hiba_uj: (hiba && regi?.hiba_het !== f.het) || Boolean(aznap && regi?.hiba_uj),
+  };
+}
+
+const szazalek = x => (100 * (Number(x) || 0)).toFixed(1).replace('.', ',') + '%';
+
+/** A napi Telegram-riport sora(i) — null, ha ma nem történt semmi. */
+export function riportSor(o, ma) {
+  if (!o || o.nap !== ma) return null;
+  const sorok = [];
+  if (o.hiba_uj && o.eredmeny === 'Bing-kulcs hiányzik') sorok.push('⚠️ Kereső-cím: a Bing-kulcs (BING_WM_API_KEY) hiányzik — a héten kimaradt.');
+  else if (o.hiba_uj && o.eredmeny === 'futási hiba') sorok.push('⚠️ Kereső-cím: a heti futás hibával leállt — a héten kimaradt (a napló: „Kereső-cím” CI-lépés).');
+  else if (o.hiba_uj) sorok.push('⚠️ Kereső-cím: a Bing-adat nem jött le — a héten kimaradt.');
+  const cs = Array.isArray(o.csere) ? o.csere : [];
+  if (cs.length) sorok.push(`🔎 Kereső-cím: ${cs.length} oldal új címet kapott a Bing-keresések alapján (pl. „${cs[0].cim}”) — 3 hét múlva visszamérem.`);
+  const e = o.ertekeles;
+  const marad = Array.isArray(e?.marad) ? e.marad : [], vissza = Number(e?.vissza) || 0;
+  if (marad.length || vissza) {
+    const r = [];
+    if (marad.length) r.push(`✅ ${marad.length} marad (${szazalek(marad[0].regi)} → ${szazalek(marad[0].uj)})`);
+    if (vissza) r.push(`↩️ ${vissza} visszaállítva (a régi cím jobban teljesített)`);
+    if (e.bizonytalan) r.push(`${e.bizonytalan} oldalnál a helyezés is változott, az eredmény bizonytalan`);
+    sorok.push(`🔎 Kereső-cím visszamérve: ${r.join(' · ')}.`);
+  }
+  return sorok.length ? sorok.join('\n') : null;
+}
+
+export default { KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
+  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor };
