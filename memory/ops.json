@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179497879090024",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-18T05:13:10.900Z"
-    },
-    {
       "id": "m179497886890825",
       "from": "fact-check",
       "to": "ceo",
@@ -2685,6 +2676,15 @@
       "ref": "ARTICLE_2026-12-02T03-11-03-590Z_github-copilot-changelog_Claude_Opus_4_8__fast__deprecated_on_November_30__.json",
       "open": true,
       "at": "2026-12-02T03:25:55.703Z"
+    },
+    {
+      "id": "m179618246485911",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "4 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-02T03:34:24.859Z"
     }
   ]
 }
