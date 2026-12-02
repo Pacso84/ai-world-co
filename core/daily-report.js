@@ -48,6 +48,7 @@ import { bingTerkepek, terkepAllapot, bingTerkepSor, ujrakuldesKell, ujrakuld, E
 import { kokoroRiportSor } from './kokoro-tts.js';   // 🤗 2026-11-19
 import { seoRiportSor } from './seo-iro.js';          // 🔎 2026-11-26
 import { seoForditasRiportSor } from './seo-forditas.js';   // 🔎 SEO 3. rész hu/es (2026-11-29)
+import { riportSor as keresoCimRiportSor } from './kereso-cim.js';   // 🔎 SEO 4. rész: heti Bing-mért kereső-cím (2026-12-02)
 import { csalasKepRiportSorok } from './csalas-kepek.js';   // 🛡️ 2026-11-23 (csalás-figyelő 4. rész)
 import { csalasLine } from './report-lines.js';   // 🛡️ 2026-11-27 (csalás-figyelő 10. rész)
 import { hirlevelLine } from './report-lines.js';   // ✉️ 2026-11-29 (a Kit 401 néma maradt)
@@ -734,6 +735,11 @@ async function main() {
       const fSor = seoForditasRiportSor(JSON.parse(readFileSync(join(ROOT, 'memory', 'seo-forditas.json'), 'utf-8')), today());
       if (fSor) lines.push(fSor);
     } catch { /* nincs fájl = a fordító még nem futott ezzel a lépéssel */ }
+    // 🔎 HETI KERESŐ-CÍM (SEO 4. rész, memory/kereso-cim.json, agents/kereso-cim/agent.js --heti): csere / visszamérés / Bing-hiba — csak aznap
+    try {
+      const kcSor = keresoCimRiportSor(JSON.parse(readFileSync(join(ROOT, 'memory', 'kereso-cim.json'), 'utf-8')), today());
+      if (kcSor) lines.push(kcSor);
+    } catch { /* nincs fájl = a lépés még nem futott */ }
     // 🛡️ CSALÁS-KÉPEK (11-23): elmaradt példa-kép vagy hiányzó normál betűvastagság. Kikapcsolt csalás-figyelőnél
     // a fájl nem is létezik (core/csalas-kepek.js azonnal kilép) → nincs sor.
     try {
@@ -985,6 +991,8 @@ async function main() {
       'seo-tomeges.json': 'SEO tömeges kör',
       // A hu/es keresőcím mellékköre (2026-11-29) a fordító MINDEN futásában ír (kikapcsolva / kimaradt is) — megálló `at` = a lépés kimaradt.
       'seo-forditas.json': 'keresőcím hu/es',
+      // A heti Bing-mért kereső-cím (2026-12-02) MINDEN futásban ír (kikapcsolva / már volt a héten is) — megálló `at` = a lépés kimaradt.
+      'kereso-cim.json': 'kereső-cím (heti)',
       // A belső hivatkozás-őr (2026-09-08) MINDEN sikeres build után ír, üres
       // `problems`-szel is (core/internal-link-guard.js parancssori ága), ugyanabban
       // a lépés-láncban, mint a SEO- és a kimenet-őr. Ha a lépés kimarad, a lemezen

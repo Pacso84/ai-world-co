@@ -8,6 +8,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
+  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, BING_CIMKE,
 } from './kereso-cim.js';
 import { keresoFej } from './seo-kapuk.js';
 
@@ -69,6 +70,8 @@ t('jeloltek (12-02 valódi számai): Meet, HF Spaces, Teams — elveszett kattin
 t('jeloltek: a még le nem mért (az ablaknál fiatalabb) élő fej NEM jelölt', () => {
   const cikkek = CIKKEK.map(c => c.slug === MEET ? cikk(MEET, { seo: { v: 2, optimised_at: '2026-11-27T05:58:49Z' } }) : c);
   assert.deepEqual(jeloltek(SOROK, cikkek, { most: MOST }).map(x => x.slug), [HF, TEAMS]);
+  // csak a helyi előnézethez (--dry --nem-var-fejre): a fiatal fej is jelölt lehet
+  assert.deepEqual(jeloltek(SOROK, cikkek, { most: MOST, fiatalFejIs: true }).map(x => x.slug), [MEET, HF, TEAMS]);
 });
 
 const kor = (statusz, at, extra = {}) => ({ cim: 'C', leiras: 'L', at, statusz, ...extra });
@@ -158,6 +161,75 @@ t('keresoFejOsszes: az élő kör már nem fedezett (cikk átírva) → az előz
   assert.deepEqual(keresoFejOsszes(fejMeta([regi, rossz]), { lang: 'en', cikkMd: FEJ_MD, be: true }), { cim: regi.cim, leiras: 'L0' });
   assert.deepEqual(keresoFejOsszes(fejMeta([rossz]), { lang: 'en', cikkMd: FEJ_MD, be: true }), keresoFej(fejMeta([rossz]), { lang: 'en', cikkMd: FEJ_MD }));
 });
+
+// ── 3. FELADAT: körkezelés, Bing-keresőszavak, őrszem, riport
+t('korEllenorzes: az élő kör címe már nem fedezett (cikk átírva) → érvénytelen', () => {
+  const k = { korok: [kor('meres', '2026-12-01T00:00:00Z', { cim: 'Google Meet Recordings in Microsoft Teams', szoveg_ujjlenyomat: szovegUjj(FEJ_MD) })] };
+  assert.equal(korEllenorzes(k, FEJ_MD, { most: MOST }).valtozott, true);
+  assert.equal(k.korok[0].statusz, 'ervenytelen');
+  assert.match(k.korok[0].ertekeles.ok, /a cikk változott, a cím már nem fedezett/);
+});
+t('korEllenorzes: mérés alatt a szöveg változott, a cím még fedezett → meres_nelkul (a cím él, értékelés nincs)', () => {
+  const k = { korok: [kor('meres', '2026-12-01T00:00:00Z', { cim: JO.cim, szoveg_ujjlenyomat: 'aaaaaaaaaaaa' })] };
+  assert.equal(korEllenorzes(k, FEJ_MD, { most: MOST }).valtozott, true);
+  assert.equal(k.korok[0].statusz, 'meres_nelkul');
+  assert.match(k.korok[0].ertekeles.ok, /a tartalom is változott, a mérés nem tiszta/);
+  assert.equal(korEllenorzes(k, FEJ_MD, { most: MOST }).valtozott, false);          // második futás: nincs új változás
+  assert.equal(korEllenorzes(undefined, FEJ_MD, { most: MOST }).valtozott, false);
+});
+t('ujKor: mérés-státusz, ujjlenyomat, alap', () => {
+  const k = ujKor({ cim: 'C', leiras: 'L', alap: { megj: 1 }, cikkMd: FEJ_MD, at: '2026-12-02T00:00:00Z' });
+  assert.deepEqual(k, { cim: 'C', leiras: 'L', at: '2026-12-02T00:00:00Z', szoveg_ujjlenyomat: szovegUjj(FEJ_MD), alap: { megj: 1 }, statusz: 'meres' });
+});
+t('bingKeresesek: ablakbeli összeg, gyakoriság szerint; navigációs, ár és le nem fedett kimarad', () => {
+  const q = (query, iso, megj) => ({ Query: query, Date: het(iso), Impressions: megj, Clicks: 0 });
+  const sorok = [q('where to find google meet recordings', '2026-11-27', 20), q('where to find google meet recordings', '2026-11-20', 13),
+    q('google meet recordings drive', '2026-11-20', 25), q('google meet log in', '2026-11-20', 90), q('google meet price', '2026-11-20', 80),
+    q('zoom recordings', '2026-11-20', 70), q('google meet notes', '2026-10-02', 500)];
+  assert.deepEqual(bingKeresesek(sorok, ablak(SOROK), FEJ_MD), ['where to find google meet recordings', 'google meet recordings drive']);
+});
+t('isoHet: 2026-12-02 → 2026-W49; 2027-01-01 → 2026-W53', () => {
+  assert.equal(isoHet(Date.parse('2026-12-02T20:00:00Z')), '2026-W49');
+  assert.equal(isoHet(Date.parse('2027-01-01T12:00:00Z')), '2026-W53');
+});
+t('orszem: a hét lefutása lépteti az utolsó hetet; ugyanaznapi „már volt” nem törli a cserét', () => {
+  const o1 = orszem(null, { nap: '2026-12-02', het: '2026-W49', eredmeny: 'lefutott', lefutott: true, csere: [{ slug: 's', cim: 'C' }] }, 'A1');
+  assert.equal(o1.utolso_het, '2026-W49');
+  const o2 = orszem(o1, { nap: '2026-12-02', het: '2026-W49', eredmeny: 'már volt a héten' }, 'A2');
+  assert.deepEqual(o2.csere, [{ slug: 's', cim: 'C' }]); assert.equal(o2.at, 'A2'); assert.equal(o2.utolso_het, '2026-W49');
+  const o3 = orszem(o2, { nap: '2026-12-03', het: '2026-W49', eredmeny: 'már volt a héten' }, 'A3');
+  assert.deepEqual(o3.csere, []);
+});
+t('orszem: Bing-hiba nem lépteti a hetet, és hetente egyszer jelez', () => {
+  const o1 = orszem({ utolso_het: '2026-W48' }, { nap: '2026-12-02', het: '2026-W49', eredmeny: 'Bing-hiba' }, 'A');
+  assert.equal(o1.utolso_het, '2026-W48'); assert.equal(o1.hiba_uj, true);
+  assert.equal(orszem(o1, { nap: '2026-12-02', het: '2026-W49', eredmeny: 'Bing-hiba' }, 'B').hiba_uj, true);   // aznap még látszik
+  assert.equal(orszem(o1, { nap: '2026-12-03', het: '2026-W49', eredmeny: 'Bing-hiba' }, 'C').hiba_uj, false);  // másnap ugyanazon a héten már nem
+});
+t('riportSor: csere, visszamérés, hiba — csak aznap; info-sorban nincs hibajel', () => {
+  const ma = '2026-12-02';
+  const csere = riportSor({ nap: ma, csere: [{ slug: 's', cim: 'Where to Find Google Meet Recordings' }, { slug: 't', cim: 'X' }] }, ma);
+  assert.equal(csere, '🔎 Kereső-cím: 2 oldal új címet kapott a Bing-keresések alapján (pl. „Where to Find Google Meet Recordings”) — 3 hét múlva visszamérem.');
+  const ert = riportSor({ nap: ma, csere: [], ertekeles: { marad: [{ slug: 's', regi: 0.021, uj: 0.04 }], vissza: 1, bizonytalan: 1 } }, ma);
+  assert.equal(ert, '🔎 Kereső-cím visszamérve: ✅ 1 marad (2,1% → 4,0%) · ↩️ 1 visszaállítva (a régi cím jobban teljesített) · 1 oldalnál a helyezés is változott, az eredmény bizonytalan.');
+  for (const s of [csere, ert]) assert.doesNotMatch(s, /elbukott|⚠️/);
+  assert.equal(riportSor({ nap: ma, hiba_uj: true, eredmeny: 'Bing-hiba' }, ma), '⚠️ Kereső-cím: a Bing-adat nem jött le — a héten kimaradt.');
+  assert.equal(riportSor({ nap: ma, hiba_uj: true, eredmeny: 'Bing-kulcs hiányzik' }, ma), '⚠️ Kereső-cím: a Bing-kulcs (BING_WM_API_KEY) hiányzik — a héten kimaradt.');
+  assert.equal(riportSor({ nap: ma, hiba_uj: true, eredmeny: 'futási hiba' }, ma), '⚠️ Kereső-cím: a heti futás hibával leállt — a héten kimaradt (a napló: „Kereső-cím” CI-lépés).');
+  assert.equal(riportSor({ nap: '2026-12-01', csere: [{ slug: 's', cim: 'C' }] }, ma), null);
+  assert.equal(riportSor({ nap: ma, eredmeny: 'kikapcsolva' }, ma), null);
+  assert.equal(riportSor(null, ma), null);
+});
+
+{
+  const { seoPrompt } = await import('./seo-iro.js');
+  const b = { cim: 'T', alcim: 'S', roviden: 'R', h2k: [], torzs: 'X' };
+  t('seoPrompt: Bing-címke', () => {
+    const p = seoPrompt(b, { keresesek: ['where to find google meet recordings'], keresesCimke: BING_CIMKE });
+    assert.ok(p.includes(BING_CIMKE)); assert.ok(!p.includes('Google (real autocomplete'));
+    assert.ok(seoPrompt(b, { keresesek: ['x'] }).includes('What people type into Google (real autocomplete searches)'));
+  });
+}
 
 // VALÓDI ADAT: minden élő cikk meta-ja feldolgozható (nem omlik össze, ma senkinek nincs körje)
 t('valódi cikkek: eloFejKezdete / eloKor minden élő cikken lefut', () => {
