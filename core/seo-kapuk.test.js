@@ -129,10 +129,12 @@ t('build: az og:title / twitter:title NEM a keresőcím (a Facebook-előnézet v
   assert.match(BUILD, /<meta property="og:description" content="\$\{escapeHtml\(description\)\}">/);
 });
 t('build: a betöltő angolul keresoFej-et számol, a lokalizáló hu/es-re a szótárból (kapcsoló mögött) ad párt', () => {
-  assert.match(BUILD, /kereso: keresoFej\(data\._meta, \{ lang: 'en', cikkMd: body \}\)/);
+  // SEO 4. rész (12-02): az angol fej a heti kört is nézi (keresoFejOsszes); a hu/es a 2. rész párjához (keresoSeo) kötött
+  assert.match(BUILD, /kereso: keresoFejOsszes\(data\._meta, \{ lang: 'en', cikkMd: body \}\)/);
+  assert.match(BUILD, /keresoSeo: keresoFej\(data\._meta, \{ lang: 'en', cikkMd: body \}\)/);
   assert.match(BUILD, /enSeo: forras \? null : \(data\._meta\?\.seo \|\| null\)/);   // csalás-archív: nincs szótár
   const lok = BUILD.slice(BUILD.indexOf('function localizeArticle'), BUILD.indexOf('function localizeArticle') + 1400);
-  assert.match(lok, /kereso: keresoForditott\(\{ enKereso: a\.kereso, enSeo: a\.enSeo, slug: a\.slug, nyelv: lang, szotar: SEO_SZOTAR, vanForditas: true \}\)/);
+  assert.match(lok, /kereso: keresoForditott\(\{ enKereso: a\.keresoSeo, enSeo: a\.enSeo, slug: a\.slug, nyelv: lang, szotar: SEO_SZOTAR, vanForditas: true \}\)/);
   // a fallback-ág (nincs fordítás) az ANGOL lapot adja vissza, a keresőfej változatlan
   assert.match(lok, /if \(!md\) return a;/);
 });

@@ -47,6 +47,7 @@ import { CSOMAG_IDK, NAGY_ID } from '../core/packs-data.js';
 import { cimTag } from '../core/title-tag.js';
 // 🔎 SEO KERESŐCÍM (2026-11-25, user: „azért volt a seo agent!”): a <title> + meta-leírás döntése a core-ban él
 import { withBrand as markasCim, keresoFej, fejCimEsLeiras } from '../core/seo-kapuk.js';
+import { keresoFejOsszes } from '../core/kereso-cim.js';   // 🔎 SEO 4. rész: heti Bing-mért kör (csak angol fej)
 // 🔎 SEO 3. rész (2026-11-29): hu/es keresőcím a szótárból — kapcsoló: SEO_HUES_BE (core/seo-kapuk.js), BE 2026-11-30 óta (user-jóváhagyás)
 import { keresoForditott, szotarBetolt as seoSzotarBetolt } from '../core/seo-forditas.js';
 const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
@@ -947,7 +948,7 @@ function localizeArticle(a, lang) {
     subtitle: meta.subtitle || a.subtitle,
     seoDescription: meta.subtitle || a.seoDescription,
     // 🔎 hu/es: a szótár érvényes párja (kapcsoló KI / nincs pár → null = a mostani fej: a fordított alcím)
-    kereso: keresoForditott({ enKereso: a.kereso, enSeo: a.enSeo, slug: a.slug, nyelv: lang, szotar: SEO_SZOTAR, vanForditas: true }),
+    kereso: keresoForditott({ enKereso: a.keresoSeo, enSeo: a.enSeo, slug: a.slug, nyelv: lang, szotar: SEO_SZOTAR, vanForditas: true }),
     // 🛡️ csalás-hír: a hu/es oldal a saját nyelvű 16:9 borítót kapja (a <slug>.jpg angol feliratú)
     image: a.csalas ? csalasBorito(a, lang, kepVan) : a.image,
     bodyHtml: wrapTables(wrapInShort(wrapImpactSection(torzsH1(marked.parse(csalasTorzs(body, a.csalas, a.slug, lang, meta.title || a.title)), meta.title || a.title)))),
@@ -1226,7 +1227,9 @@ function loadArticles(forras = null) {
         // `meta_description`-t ír), így július óta minden leírás az alcím volt. A JSON-LD továbbra is az alcímből;
         // a keresőben látszó leírás a `kereso` mezőből jön (core/seo-kapuk.js keresoFej).
         seoDescription: meta.subtitle || '',
-        kereso: keresoFej(data._meta, { lang: 'en', cikkMd: body }),
+        // 🔎 angol fej: a heti Bing-mért kör (SEO 4. rész, core/kereso-cim.js), ha van és BE; különben a 2. rész párja
+        kereso: keresoFejOsszes(data._meta, { lang: 'en', cikkMd: body }),
+        keresoSeo: keresoFej(data._meta, { lang: 'en', cikkMd: body }),   // a 2. rész angol párja: a hu/es fordítás EHHEZ kötött (a heti kör hu/es-t nem érint)
         enSeo: forras ? null : (data._meta?.seo || null),   // az ANGOL pár: a hu/es szótár-bejegyzés ujjlenyomata ehhez kötött (csalás-archív: nincs → marad a mostani fej)
         seoKeywords: (data._meta?.seo?.keywords || meta.tags || []).join(', '),
         bodyHtml: wrapTables(wrapInShort(wrapImpactSection(torzsH1(marked.parse(csalasTorzs(body, csalasHir(data._meta), slug, 'en', meta.title || data.original_title)), meta.title || data.original_title)))),
