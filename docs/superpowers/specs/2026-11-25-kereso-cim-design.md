@@ -212,6 +212,11 @@ jó, egy későbbi körben kiterjeszthető.
 - Kizárva: mérés alatt álló oldal; 12 héten belül visszaállított oldal; 8 héten belül már „marad”-ra értékelt oldal;
   nem élő slug; útmutató/hír egyaránt mehet.
 - Rangsor: elveszett kattintás = megjelenés × (átlag arány − saját arány). Hetente legfeljebb **3** oldal.
+- **Kiegészítés 2026-12-02 (megvalósításkor):** csak az az oldal jelölt, amelynek MOSTANI keresőfeje (2. rész
+  `seo.optimised_at`, ill. az élő heti kör `at`-je) végig élt a 4 hetes ablakban — különben az „alap” egy már lecserélt
+  címet mérne, és egy még le sem mért címet írnánk felül (pörgetés). Mérve 12-02: mind a 6 jelölt 11-27–29 között
+  kapott v2-címet → az első valódi csere ~2027-01 eleje. Megvalósítás: `core/kereso-cim.js` + `agents/kereso-cim/agent.js`
+  (a pénzt költő futtató az agents/ alatt, nem a core CLI-jében).
 
 ### 6.4 Az új cím és leírás megírása
 - Bemenet: a cikk angol szövege (cím, alcím, „In short”, H2-k, az első ~2500 karakter), a jelenlegi `<title>` és leírás,
