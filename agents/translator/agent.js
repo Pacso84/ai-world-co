@@ -39,7 +39,7 @@ import { forditasEgyezik } from '../../core/csalas-sablon.js';   // 🛡️ 11-2
 import { SZOTAR, szotarBetolt, hianyzoForditasok, valaszFeldolgoz } from '../../core/trend-forditas.js';
 import { angolDarabok, csere, javitoPrompt, ujjlenyomat, valaszFeldolgoz as valaszJavito, MAX_FUTASONKENT as JAVITO_MAX } from '../../core/forditas-javito.js';
 import { meteredBlocked } from '../../core/budget.js';   // 🔎 a kemény költségkeret ELŐZETES ellenőrzése (ugyanaz, mint az ai-router paid-only ága)
-import { SEO_HUES_BE } from '../../core/seo-kapuk.js';   // 🔎 SEO 3. rész: hu/es keresőcím kapcsoló (alapból KI)
+import { SEO_HUES_BE } from '../../core/seo-kapuk.js';   // 🔎 SEO 3. rész: hu/es keresőcím kapcsoló (BE 2026-11-30, user-jóváhagyás)
 import {
   jeloltek as seoJeloltek, seoForditasKor, szotarBetolt as seoSzotarBetolt, SZOTAR_UT as SEO_SZOTAR_UT,
   orszemBetolt, orszemIr, orszemKikapcsolva, orszemKimaradt, orszemHiba, elsoCikkek, mintaSorok, keretSzunet
