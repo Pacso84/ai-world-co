@@ -39,6 +39,21 @@ export const CHANNELS = {
   tiktok: { limit: 2200, urlWeight: null, field: 'posted_tiktok', label: 'TikTok', linkMode: 'bio', videoOnly: true, aiLabel: true, photoField: 'posted_tiktok_photo' }
 };
 
+// ── THREADS-VIDEÓ KAPCSOLÓ (2026-12-02, user: „video megszüntetése”) ──────────────────────────────
+// 11-05 óta a Meta MINDEN videót elutasít ennél a fióknál: Buffer-hiba „Unable to get media container status
+// from Threads: UNKNOWN”, és a threads.com SAJÁT feltöltője is HTTP 500 (bármilyen videóra; a kép 200). A fiók
+// állapota tiszta. KI → nincs Threads-videó-poszt; a link-posztok (posted_threads) mennek tovább.
+// Visszakapcsolás: true (előtte kézi videó-próba a threads.com-on).
+export const THREADS_VIDEO_BE = false;
+
+/** A csatorna videó-poszt jelölője, ha oda videó mehet (a videoOnly-sor, pl. TikTok, nem ezen megy). Különben null. */
+export function videoMezo(key, { be = THREADS_VIDEO_BE } = {}) {
+  const mezo = CHANNELS[key]?.videoField || null;
+  if (!mezo) return null;
+  if (key === 'threads' && !be) return null;
+  return mezo;
+}
+
 const SEP = '\n\n';
 const ELLIPSIS = '…';
 
