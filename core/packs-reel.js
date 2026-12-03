@@ -133,7 +133,7 @@ const PROMO_TEMAK = [
 ];
 
 /** Táblánként egy borítókép útvonala (a kártyák számával egyező hosszú tömb), vagy null. */
-export function promoKepUtak({ ROOT, join, fs, db = PROMO_TEMAK.length }) {
+export function promoKepUtak({ ROOT, join, fs, db = PROMO_TEMAK.length, temak = PROMO_TEMAK }) {   // temak: a 🧩 Promptépítő-reklám is ezt használja (12-03)
   try {
     const AD = join(ROOT, 'content', 'articles');
     const IMG = join(ROOT, 'website', 'assets', 'images');
@@ -151,7 +151,7 @@ export function promoKepUtak({ ROOT, join, fs, db = PROMO_TEMAK.length }) {
     const hasznalt = new Set();
     const ki = [];
     for (let i = 0; i < db; i++) {
-      const minta = PROMO_TEMAK[i] || null;
+      const minta = temak[i] || null;
       const v = (minta && utmutatok.find(u => minta.test(u.cim) && !hasznalt.has(u.kep)))
         || utmutatok.find(u => !hasznalt.has(u.kep)) || utmutatok[0];
       hasznalt.add(v.kep);

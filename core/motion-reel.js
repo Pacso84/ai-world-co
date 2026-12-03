@@ -551,6 +551,27 @@ async function main() {
       } catch (e) { hiba++; console.log('💥 csalas-minta: ' + e.message.slice(0, 300)); }
       continue;
     }
+    // 🧩 Promptépítő-reklám minta (2026-12-03): UGYANAZZAL a renderelővel és borító-választással, mint élesben
+    // (reel-post.js prepare → short-video renderVideo + kepUtak). „pb-minta:3” = a 4. cél (terv) videója.
+    if (kulcs === 'pb-minta') {
+      try {
+        const fs = await import('node:fs');
+        const pb = await import('./pb-reel.js');
+        const { promoKepUtak } = await import('./packs-reel.js');
+        const sv = await import('./short-video.js');
+        const nP = Number.parseInt(sab, 10) || 0;
+        const { cards, cel } = pb.pbKartyak(nP);
+        console.log(`🧩 pb-minta [${nP}: ${cel}] — ${cards.length} tábla`);
+        for (const c of cards) console.log('   «' + c.mond + '»');
+        console.log('📝 leírás:\n' + pb.pbCaption({ n: nP }));
+        if (dry) continue;
+        const kepUtak = promoKepUtak({ ROOT, join, fs: { readdirSync: fs.readdirSync, readFileSync: fs.readFileSync, existsSync: fs.existsSync }, db: cards.length, temak: pb.pbTemak(nP) });
+        const r = await sv.renderVideo(cards, { out: join(kiDir, `pb-minta-${nP}-${cel}.mp4`), workDir: join(kiDir, '.munka-' + n), kepUtak });
+        rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
+        console.log(`✅ pb-minta-${nP}-${cel}.mp4 — ${r.seconds.toFixed(1)} mp`);
+      } catch (e) { hiba++; console.log('💥 pb-minta: ' + e.message.slice(0, 300)); }
+      continue;
+    }
     const sablon = SABLONOK.includes(sab) ? sab : SABLONOK[n % SABLONOK.length];
     const talalt = findArticleBySlug(join(ROOT, 'content', 'articles'), kulcs);
     if (!talalt) { console.log('❌ nincs ilyen cikk: ' + kulcs); hiba++; continue; }
