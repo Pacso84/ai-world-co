@@ -27,28 +27,29 @@
     "source_id": "guide",
     "source_name": "AI World Guide",
     "source_link": "",
-    "status": "awaiting-review",
-    "rejected_at": "2026-12-02T18:36:48.718Z",
+    "status": "rejected",
+    "rejected_at": "2026-12-03T09:13:37.763Z",
     "auto_check": {
       "passed": true,
       "issues": [],
       "wordCount": 1374
     },
     "ai_review": {
-      "overall_score": 9,
+      "overall_score": 7,
       "clarity_score": 8,
-      "decision": "FAIL",
+      " decision": "CONDITIONAL PASS",
       "issues": [
-        "The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and refresh options. These menu paths, panel options and refresh-all option are presented as fact, but the documented Google Docs UI for captions does not contain an 'Inline caption' item under Insert → Page elements, nor a 'Table of captions' feature, nor a built-in refresh-all option for cross-references. The article fabricates these UI elements as concrete steps."
+        "Duplicate \"Table Table\" in Step 4 and 5: the official feature name is \"Table of Diagrams\"",
+        "artly vague instruction in Step 5: location of edit/delete access is not specified, no screenshot context mentioned"
       ],
-      "verdict": "Hitelesség-kapu blokkolta: The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and",
-      "_aiCost": 0.005109,
+      "writer_needs_fix": "Rename \"Table of Table\" to \"Table of Diagrams\" (the official Google Docs entry point). Specify where in the interface the edit and delete options appear in Step 5 (e.g., from the Format panel, a right-click context menu, or when the table is selected). The duplicate \"Table\" is a plain error that needs one find-and-re replace fix.",
+      "_aiCost": 0.0046386,
       "_provider": "openrouter",
       "_model": "minimax/minimax-m2.7",
       "_attempts": 1
     },
-    "reason": "Hitelesség-kapu blokkolta: The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and",
-    "can_retry": false,
+    "reason": "Auto-check failed",
+    "can_retry": true,
     "rework_attempts": 4,
     "reworked_from": "REJECTED_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
     "requeued_unchanged": true,

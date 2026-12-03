@@ -32,24 +32,28 @@
     "guide_worthy": false,
     "pairing_reason": "Open-source technology for developers, not a consumer product with concrete action - ordinary users cannot directly use Qwen3-TTS today, only developers can build with it",
     "seo": {
-      "meta_description": "Open-source voice AI just leveled up. Alibaba's Qwen3 TTS can design, clone, and generate voices — and it may power the apps you use every day.",
       "keywords": [
-        "Qwen3 TTS",
-        "open source text to speech",
-        "voice AI",
-        "AI voice cloning",
-        "free voice generator",
-        "Qwen AI",
-        "text to speech open source",
-        "Alibaba voice AI"
+        "qwen ai model",
+        "voice ai text to speech",
+        "voice ai free",
+        "open source voice ai",
+        "ai voice cloning",
+        "text to speech ai model"
       ],
-      "seo_score": 8,
-      "suggestions": [
-        "Add a practical example or use case showing how someone could use Qwen3 TTS in a real project",
-        "Include a brief comparison with paid voice AI services to highlight the cost benefit of open source",
-        "Add a section with step-by-step guidance on how developers can get started with Qwen3 TTS"
+      "seo_title": "Qwen3-TTS Voice AI: Open-Source Upgrade Explained",
+      "meta_description": "Alibaba's Qwen team open-sourced Qwen3-TTS, which designs voices from descriptions, clones them from short samples, and generates natural speech.",
+      "keresesek": [
+        "qwen ai model",
+        "qwen ai app",
+        "voice ai text to speech",
+        "voice ai free"
       ],
-      "optimised_at": "2026-07-30T01:49:20.488Z"
+      "v": 2,
+      "eles": false,
+      "kapu_hibak": [
+        "KATTINTASVADASZ: kattintásvadász elem (CSUPA NAGY: TTS)"
+      ],
+      "optimised_at": "2026-12-03T09:24:32.786Z"
     },
     "social": true,
     "social_at": "2026-07-30T02:07:58.562Z",

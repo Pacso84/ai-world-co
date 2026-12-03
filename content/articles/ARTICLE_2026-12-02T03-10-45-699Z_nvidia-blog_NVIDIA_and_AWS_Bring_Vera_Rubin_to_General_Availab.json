@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "written_at": "2026-12-03T09:13:53.732Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0044234,
+    "original_draft": "2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+    "source_id": "nvidia-blog",
+    "source_name": "NVIDIA Blog (hivatalos)",
+    "source_link": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+    "source_links": [
+      "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+    ],
+    "source_snippet_len": 382,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "cbd48fa0829c5135",
+    "source_overlap_words": 5,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "rejected_at": "2026-12-03T09:13:25.811Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 725
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article clear, non-promotional, explains technical a hardware news terms well (GPU, inference, training, agentic AI), attributes all benchmarks and use cases correctly, and has a highly actionable 'What it means for you' section covering four distinct reader personas. No prohibited content, no invented facts, no clichés. Strong publication candidate.",
+      "_aiCost": 0.0026982,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "The article passes all gate checks: brand voice remains teaching and accessible, substituting plain language (a chip originally built for graphics that turned out to be excellent at the math AI needs) for jargon; the \"What this means for you\" section covers four reader personas; all performance claims correctly stay attributed to NVIDIA and AWS's own framing; and no prohibited content is present. The structure is complete and the content matches the source announcement.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-03T09:13:58.842Z",
+    "slug": "nvidia-vera-rubin-is-now-generally-available-on-aws-what-it-means-for-",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-03T09:14:25.538Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is enterprise cloud infrastructure (AWS EC2 GPU instances) that everyday people cannot access or use directly — the article explicitly states most users won't interact with it and should focus on writing prompts instead.",
+    "image_v": 2,
+    "image_at": "2026-12-03T09:19:19.446Z",
+    "seo": {
+      "keywords": [
+        "nvidia vera rubin what is it",
+        "what is nvidia vera rubin platform",
+        "what is nvidia vera rubin nvl72",
+        "nvidia vera rubin aws",
+        "vera rubin amazon ec2",
+        "aws p7 instances"
+      ],
+      "seo_title": "What Is NVIDIA Vera Rubin, Now on AWS?",
+      "meta_description": "NVIDIA and AWS say Vera Rubin systems are now available on Amazon EC2. Most people won't use them directly, but the AI tools built on them may reach you.",
+      "keresesek": [
+        "nvidia vera rubin what is it",
+        "what is nvidia vera rubin platform",
+        "what is nvidia vera rubin nvl72"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-03T09:20:40.461Z"
+    },
+    "fact_verified_at": "2026-12-03T09:28:04.715Z"
+  },
+  "article_markdown": "---\ntitle: \"NVIDIA Vera Rubin Is Now Generally Available on AWS: What It Means for You\"\nsubtitle: \"AWS customers can now rent NVIDIA's Vera Rubin systems to train and run AI models, mostly out of sight for everyday users.\"\ncategory: \"news\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"nvidia\", \"aws\", \"cloud-computing\", \"ai-infrastructure\", \"agentic-ai\"]\n---\n\n# NVIDIA Vera Rubin Is Now Generally Available on AWS: What It Means for You\n\n> **In short:** NVIDIA and AWS say their Vera Rubin-based systems are now available on Amazon EC2, so customers can rent this hardware to train and run AI models. Most people won't use it directly, but the tools built on it may reach them.\n\nEvery time an AI tool answers your question in a second or two, a large amount of computer hardware is working behind the scenes. This announcement is about that hardware, and about who can rent it.\n\n## What was announced\n\nAmazon EC2 is the rental service from Amazon Web Services (AWS) for computing power. Instead of buying servers, a company can rent them over the internet and pay for what it uses. A GPU (graphics processing unit, a chip originally built for graphics that turned out to be excellent at the math AI needs) is the workhorse of modern AI.\n\nAccording to NVIDIA and AWS, a new set of EC2 options built on NVIDIA's Vera Rubin platform is now available to customers. The lineup includes:\n\n- **P7 UltraServers**: large systems made of many connected chips, including Vera Rubin NVL72 systems.\n- **P7 instances**: rentable options for medium- to large-scale training and inference, including reasoning and multimodal work (AI that handles text, images and video together).\n\nThe companies say the P7 UltraServers deliver 2.3 times the GPU compute of the previous-generation P6e-GB300 UltraServers. They say the P7 instances deliver 2.6 times the GPU compute of the previous-generation P6-B300 instances. These are NVIDIA and AWS's own comparisons with their earlier hardware, not independent measurements.\n\n## Why it matters for AI tools\n\nThink of training as teaching an AI model, and inference as the moment the model uses what it learned to answer you. Both need a lot of computing power, and both can get faster and cheaper when the hardware improves.\n\nThe announcement highlights three kinds of work:\n\n- **Training and fine-tuning** large models, which means adjusting an existing model for specific jobs.\n- **Inference** at high speed and with low delay.\n- **Agentic AI**, meaning AI systems that take several steps in a row to finish a task, such as gathering information and running code.\n\nDatadog, a cloud observability and security platform, says it uses Vera Rubin to help train and serve its own AI models that investigate problems in production software. Salesforce says it expects NVIDIA's serving software to help it use computing resources more evenly. These are company statements about their own plans.\n\nNVIDIA and AWS also describe work to bring NVIDIA Vera CPU-based infrastructure to AWS, along with efforts in open models and robotics development. The announcement gives no dates for most of these pieces.\n\n## What this means for you\n\n- **In everyday life**: You probably won't see \"Vera Rubin\" in any app. Over time, the AI tools you use may feel quicker or more reliable, and hardware like this is part of that picture.\n- **For your business or work**: If your company already runs on AWS, this adds more hardware options for AI projects. Check with your IT or cloud team before assuming anything about cost or availability for your account.\n- **If you're just getting started**: You don't need to understand GPUs to use AI well. Focus on writing clear prompts (the instructions you type to an AI), and leave hardware choices to your technical team.\n- **If you already use it**: If your team already builds on AWS, read the official EC2 documentation for the P7 instance types and compare them against your own workloads. Start with a small test job before planning anything larger.\n\n## Wrap-up\n\nNVIDIA and AWS say Vera Rubin-based EC2 options are now available, with larger performance gains than their earlier hardware, by their own figures. For most people, this is background news about the engine under AI tools. A useful next step is to notice which AI tools you rely on most, then try one new prompt with one of them today.",
+  "original_title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI"
+}

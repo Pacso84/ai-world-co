@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "written_at": "2026-12-03T09:12:27.980Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0048451,
+    "original_draft": "2026-12-01T12-56-12-418Z_zapier-blog_Zapier_Copilot__Build_Zaps_with_AI.json",
+    "source_id": "zapier-blog",
+    "source_name": "Zapier Blog (hivatalos)",
+    "source_link": "https://zapier.com/blog/zapier-copilot-guide",
+    "source_links": [
+      "https://zapier.com/blog/zapier-copilot-guide",
+      "https://zapier.com/blog/zapier-pricing",
+      "https://zapier.com/blog/ai-automation-examples",
+      "https://zapier.com/blog/zapier-ai-guide"
+    ],
+    "source_snippet_len": 2020,
+    "source_text_via": [
+      "html",
+      "html",
+      "html",
+      "html"
+    ],
+    "source_text_len": 9020,
+    "source_text_key": "fe6e9fb35d411479",
+    "source_overlap_words": 12,
+    "merged_from": 4,
+    "merged_theme": "Zapier AI automation tools and pricing",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-03T09:13:18.543Z",
+    "slug": "zapier-s-ai-tools-explained-automations-you-describe-in-plain-language",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "OPENING_REPETITIVE: A legutóbbi 20 cikkből 4 kezdődik ugyanígy (\"think about…\"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel."
+      ],
+      "wordCount": 792
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, accessible explainer that faithfully reflects Zapier's claims about its AI tools, defines key terms, and includes the required structure with a useful wrap-up. No prohibited content or obvious hallucinations; mild stylistic note that the phrase 'The best first step' in the wrap-up edges close to cliché but does not trigger a fail.",
+      "_aiCost": 0.00069196,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-03T09:14:07.828Z",
+    "guide_worthy": false,
+    "pairing_reason": "Article is an explainer covering multiple AI features (Copilot, MCP, AI steps) rather than introducing one specific named feature for users to act on",
+    "image_v": 2,
+    "image_at": "2026-12-03T09:18:35.648Z",
+    "seo": {
+      "keywords": [
+        "Zapier AI tools",
+        "Zapier Copilot",
+        "Zapier MCP",
+        "describe automation in plain language",
+        "what is a Zap in Zapier",
+        "connect Claude to Zapier",
+        "control AI access Zapier"
+      ],
+      "seo_title": "Zapier's AI Tools Explained in Plain Language",
+      "meta_description": "Learn how Zapier Copilot and Zapier MCP let you describe an automation in plain words, how Zaps keep running, and how you control AI access.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-03T09:20:29.155Z"
+    },
+    "fact_verified_at": "2026-12-03T09:28:50.226Z"
+  },
+  "article_markdown": "---\ntitle: \"Zapier's AI Tools Explained: Automations You Describe in Plain Language\"\nsubtitle: \"What Zapier's AI features do, how they connect to AI assistants, and how you stay in control\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"zapier\", \"automation\", \"ai-agents\", \"productivity\", \"getting-started\"]\n---\n\n# Zapier's AI Tools Explained: Automations You Describe in Plain Language\n\n> **In short:** Zapier says its AI tools let you describe an automation in plain words and have it run across 10,000+ apps. Copilot builds it inside Zapier, and Zapier MCP lets assistants like Claude or ChatGPT build it for you.\n\nThink about the small, repetitive chores that quietly eat your week: copying details from one app into another, or filing the same kind of email every morning. Zapier is a tool that handles these jobs in the background. It calls each automation a **Zap**: a trigger (the event that starts it, such as a new form submission) followed by one or more actions (what happens next, such as adding a row to a spreadsheet).\n\nBuilding a Zap used to mean working through a visual editor. Zapier's newer AI tools let you start with a sentence instead.\n\n## The main pieces\n\n- **Zapier Copilot** is a chat assistant built into the Zapier platform. You type a plain request, and it builds a Zap for you. You can keep chatting to change it. Zapier also says Copilot can help you brainstorm an idea that is not fully formed yet, and troubleshoot a Zap that is misbehaving. If you want a person to take over, you can ask it to pass your conversation to Zapier Support.\n- **Zapier MCP** connects an outside AI tool to Zapier. MCP stands for Model Context Protocol, a shared standard that lets AI tools plug into apps, a bit like a universal charger. Zapier says that once you connect it to Claude, ChatGPT, or another compatible tool, your assistant can build Zaps and take action across 10,000+ apps.\n- **AI steps** are optional steps inside a Zap that use AI to make a judgment, such as sorting an incoming message by topic. Zapier says AI is used only where a workflow needs that kind of judgment. The rest of the Zap runs on fixed rules.\n\n## Why it keeps running\n\nZapier says a Zap built this way runs on its own schedule or when its trigger happens, even after you close the chat or your laptop. Every run is recorded, so you can open the history and see what happened.\n\nZapier also makes a point about reliability. A Zap is built from code and follows the same steps each time. That is what the company calls \"deterministic\" (meaning the same input gives the same result, following fixed rules). An AI asked to redo a task from scratch every time can behave differently from one run to the next.\n\n## Stay in control\n\nZapier says you decide what the AI can touch. You can choose which apps and actions your assistant may use, and you can turn off access for every AI tool in one place. Every Zap an agent builds appears in your Zapier account, so you can review or edit it.\n\n## What this means for you\n\n- **In everyday life**: Consider a simple rule, such as saving email receipts to a folder you choose, or adding a reminder when a family event lands on a shared calendar. Start with a chore you already dislike.\n- **For your business or work**: Zapier's own examples cover sales, marketing, customer service, HR, IT, finance, and operations. Pick one handoff that happens every day, like moving a new lead into your tracking sheet, and automate only that.\n- **If you're just getting started**: Write one sentence that names the trigger and the result, for example: \"When someone fills out my contact form, add their name and email to my spreadsheet.\" Check Zapier's official pricing page for current plan details before you commit. Zapier says every plan includes unlimited Zaps and access to its AI assistant.\n- **If you already use it**: After connecting Zapier to your AI assistant, ask for a Zap that runs on a schedule. Then open its run history to confirm it behaved as expected, and narrow the assistant's permissions to only the apps the Zap truly needs.\n\n## Wrap-up\n\nZapier's AI tools turn a plain-language request into an automation that runs in the background, while you keep control over which apps it can use and what it did. The best first step is small: pick one repetitive task you do every week, write it as a single sentence, and see whether Copilot or your AI assistant can build it. Then check the official Zapier pricing page to confirm the plan that fits you.",
+  "original_title": "Zapier Copilot: Build Zaps with AI"
+}
