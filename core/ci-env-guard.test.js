@@ -53,7 +53,10 @@ const KIVETELEK = {
       + 'A modul maga is így dönt (core/reel-post.js:138-142).',
     DEPLOY_OUTCOME:
       'a --prepare a deploy ELŐTT fut (a deploy-kimenetel még nem létezik); csak a --send '
-      + 'nézi, hogy a videó kikerült-e (core/reel-post.js deployEngedi, 2026-11-13).'
+      + 'nézi, hogy a videó kikerült-e (core/reel-post.js deployEngedi, 2026-11-13).',
+    BUFFER_ACCESS_TOKEN:
+      'a --prepare nem posztol; a Buffer-kulcsot csak a --send 🧩 Promptépítő-reklám ága olvassa (TikTok + Threads, '
+      + 'core/pb-buffer.js, 2026-12-03) — a --send lépés megkapja.'
   },
   'node core/quality-guard.js --fix': {
     NAME_GUARD_PATH:

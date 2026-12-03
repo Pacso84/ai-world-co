@@ -850,6 +850,8 @@ jobs:
           MAKE_REEL_WEBHOOK_URL: ${{ secrets.MAKE_REEL_WEBHOOK_URL }}
           # 11-13: bukott deploy után a most gyártott videó nincs kint → nem küld (core/reel-post.js deployEngedi)
           DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
+          # 🧩 12-03: a Promptépítő-reklám TikTokra (videó) + Threadsre (link) is kimegy (core/pb-buffer.js)
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
         run: node core/reel-post.js --send || true
 
       # 📺 HETI MI-HÍRADÓ — automata kiküldés (2026-10-19, user: „mehet ki automatikusan!").

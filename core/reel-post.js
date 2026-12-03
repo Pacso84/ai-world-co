@@ -1053,13 +1053,30 @@ export async function send(ROOT, join, dry) {
     const nB = Number.isInteger(pending.n) ? pending.n : 0;
     console.log('🧩 Promptépítő-reklám küldése (cél: ' + (pending.cel || '?') + ')');
     const rb = await sendReel({ video: videoB, caption: pbCaption({ n: nB }), hook: hookB, dry });
-    if (rb.ok && rb.dry) { console.log('   🧪 PRÓBA — nem küldtem el.'); return; }
+    const memB = join(ROOT, 'memory', 'pb-reel.json');
     if (rb.ok || rb.sent === 'unknown') {
-      try {
-        writeFileSync(join(ROOT, 'memory', 'pb-reel.json'),
-          JSON.stringify({ last: new Date().toISOString(), n: nB + 1, cel: pending.cel || '' }, null, 2), 'utf-8');
-      } catch { /* a jelölés hibája ne rontsa el a küldést */ }
+      if (!rb.dry) {
+        // összefésülve: a TikTok/Threads jelölés (`buffer`) megmarad
+        let regi = {}; try { regi = JSON.parse(readFileSync(memB, 'utf-8')) || {}; } catch { /* még nincs */ }
+        try {
+          writeFileSync(join(ROOT, 'memory', 'pb-reel.json'),
+            JSON.stringify({ ...regi, last: new Date().toISOString(), n: nB + 1, cel: pending.cel || '' }, null, 2), 'utf-8');
+        } catch { /* a jelölés hibája ne rontsa el a küldést */ }
+      }
     }
+    // 🎵 TIKTOK + THREADS (Buffer) — user 12-03: „de minden hova menjen ki”. A Facebook eredményétől
+    // FÜGGETLENÜL; csatornánként jelölve (core/pb-buffer.js), így újrapróbánál sem megy ki kétszer.
+    try {
+      const pbB = await import('./pb-buffer.js');
+      const bapi = await import('./buffer-api.js');
+      const ccap = await import('./channel-cap.js');
+      let config = {}; try { config = JSON.parse(readFileSync(join(ROOT, 'config.json'), 'utf-8')); } catch { /* */ }
+      console.log('🎵 Promptépítő-reklám → TikTok (videó) + Threads (link-poszt)');
+      await pbB.pbBufferKuld({ memUt: memB, video: videoB, n: nB, dry: Boolean(dry || rb.dry), token: (process.env.BUFFER_ACCESS_TOKEN || '').trim(), config,
+        api: { lekerSzervezet: bapi.lekerSzervezet, lekerCsatornak: bapi.lekerCsatornak, lekerPosztok: bapi.lekerPosztok, createPost: bapi.createPost,
+          capFor: ccap.capFor, allowedNow: ccap.allowedNow, countSentToday: ccap.countSentToday } });
+    } catch (e) { console.log('   ❌ Buffer-ág: ' + String(e?.message || e).slice(0, 200)); }
+    if (rb.ok && rb.dry) { console.log('   🧪 PRÓBA — nem küldtem el.'); return; }
     try { unlinkSync(P); } catch { /* */ }
     if (rb.ok) { console.log('   ✅ Átvette a Make (HTTP ' + rb.status + ')'); return { kiment: true }; }
     console.error('   ❌ ' + rb.reason);
