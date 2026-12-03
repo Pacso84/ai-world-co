@@ -73,6 +73,7 @@
     "ask-alexa-to-read-your-calendar-aloud-and-get-a-heads-up-before-meetin",
     "ask-any-ai-assistant-to-explain-the-confusing-parts-of-a-lease-or-cont",
     "ask-copilot-to-compare-two-product-specs-and-list-the-differences",
+    "ask-family-link-how-parents-can-manage-screen-time-by-chatting-with-an",
     "ask-gemini-in-google-chat-what-google-s-new-workspace-helper-does",
     "ask-perplexity-to-find-and-cite-sources-for-a-topic-you-re-researching",
     "ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
@@ -144,6 +145,7 @@
     "creating-a-polished-readme-with-github-copilot",
     "credit-saison-reports-954-roi-from-a-chatgpt-enterprise-pilot",
     "d-id-s-presentation-mode-turns-slides-into-interactive-ai-talks",
+    "databricks-ai-bi-dashboards-what-they-are-and-what-one-company-learned",
     "databricks-free-edition-for-teaching-and-the-new-real-time-mode-explai",
     "databricks-genie-what-the-new-context-and-ai-cowork-updates-mean-for-y",
     "decode-any-confusing-phone-internet-or-medical-bill-in-10-minutes",
@@ -318,6 +320,7 @@
     "how-to-ask-an-ai-assistant-to-check-its-own-work-before-you-use-it",
     "how-to-ask-chatgpt-for-step-by-step-photo-editing-help-in-your-phone-s",
     "how-to-ask-chatgpt-to-explain-any-ai-news-headline-in-plain-english",
+    "how-to-ask-duck-ai-for-a-five-minute-presentation-outline-step-by-step",
     "how-to-ask-duck-ai-to-explain-hard-ideas-in-plain-english-step-by-step",
     "how-to-ask-gemini-for-a-trending-portrait-style-look-from-your-own-pho",
     "how-to-ask-gemini-to-explain-your-bank-statement-in-plain-english",
@@ -470,6 +473,7 @@
     "how-to-summarize-and-organize-a-long-meeting-transcript-you-recorded",
     "how-to-switch-from-live-stream-viewer-to-contributor-in-google-meet-on",
     "how-to-tailor-your-resume-to-a-specific-job-posting-in-15-minutes",
+    "how-to-teach-an-ai-your-writing-voice-using-three-sample-emails",
     "how-to-teach-claude-a-repeat-task-by-writing-down-the-steps-once",
     "how-to-train-chatgpt-to-write-like-you-5-practical-steps",
     "how-to-translate-a-letter-or-document-into-plain-english-with-any-ai",
@@ -512,7 +516,6 @@
     "how-to-use-chatgpt-or-claude-to-handle-government-paperwork",
     "how-to-use-chatgpt-s-memory-to-remember-your-unique-preferences",
     "how-to-use-chatgpt-to-build-a-daily-learning-habit-that-actually-stick",
-    "how-to-use-chatgpt-to-cut-a-day-s-work-down-to-hours-in-your-small-bus",
     "how-to-use-chatgpt-without-losing-your-critical-thinking-skills",
     "how-to-use-claude-artifacts-to-create-and-preview-your-work",
     "how-to-use-claude-as-a-writing-partner-draft-first-then-ask-it-to-crit",
@@ -612,6 +615,7 @@
     "nvidia-just-pushed-ai-in-two-directions-here-s-what-that-means-for-you",
     "nvidia-rtx-spark-compact-desktops-what-they-are-and-who-they-re-for",
     "nvidia-rtx-spark-laptops-what-the-new-thin-light-windows-models-mean-f",
+    "nvidia-vera-rubin-is-now-generally-available-on-aws-what-it-means-for-",
     "open-ai-in-your-browser-what-mozilla-and-mistral-are-building-together",
     "open-source-ai-models-are-moving-to-the-big-cloud-platforms",
     "open-source-voice-ai-just-got-a-major-upgrade-here-s-what-that-means-f",
@@ -955,6 +959,7 @@
     "youtube-s-new-ai-turns-long-videos-into-up-to-12-captioned-shorts",
     "zapier-lets-your-ai-assistant-build-work-automations-for-whatsapp-noti",
     "zapier-s-ai-agent-automations-for-email-youtube-and-social-media",
+    "zapier-s-ai-tools-explained-automations-you-describe-in-plain-language",
     "zapier-s-ai-updates-what-they-mean-for-your-daily-work"
   ],
   "sor": {
@@ -3553,7 +3558,8 @@
     "how-to-make-old-blurry-photos-look-new-again-with-ai-upscaling": {
       "eltunt_at": "2026-11-26T06:12:30.215Z",
       "bejelentve": [
-        "2026-11-26T06:12:30.215Z"
+        "2026-11-26T06:12:30.215Z",
+        "2026-12-03T09:36:38.569Z"
       ]
     },
     "ai-image-editing-tools-can-now-change-photos-with-plain-english": {
@@ -3596,6 +3602,12 @@
       "eltunt_at": "2026-12-02T03:33:30.677Z",
       "bejelentve": [
         "2026-12-02T03:33:30.677Z"
+      ]
+    },
+    "how-to-use-chatgpt-to-cut-a-day-s-work-down-to-hours-in-your-small-bus": {
+      "eltunt_at": "2026-12-03T09:36:38.569Z",
+      "bejelentve": [
+        "2026-12-03T09:36:38.569Z"
       ]
     }
   }

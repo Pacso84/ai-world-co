@@ -1,91 +1,9 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-02T19:01:41.856Z"
+    "updated": "2026-12-03T09:41:09.994Z"
   },
   "days": {
-    "2026-08-04": [
-      {
-        "path": "/article/how-to-practice-a-job-interview-out-loud-with-chatgpt-s-voice-mode",
-        "visits": 10,
-        "views": 10
-      },
-      {
-        "path": "/",
-        "visits": 10,
-        "views": 10
-      },
-      {
-        "path": "/hu/",
-        "visits": 0,
-        "views": 6
-      },
-      {
-        "path": "/article/how-to-plan-a-simple-weekly-workout-routine-that-fits-your-real-life",
-        "visits": 6,
-        "views": 6
-      },
-      {
-        "path": "/article/grok-text-to-speech-explained-how-ai-voices-with-inline-tags-work",
-        "visits": 4,
-        "views": 4
-      },
-      {
-        "path": "/article/what-your-phone-s-ai-assistant-knows-about-you-a-plain-english-privacy",
-        "visits": 4,
-        "views": 4
-      },
-      {
-        "path": "/hu/glossary",
-        "visits": 0,
-        "views": 2
-      },
-      {
-        "path": "/hu/guides",
-        "visits": 0,
-        "views": 2
-      },
-      {
-        "path": "/hu/article/how-students-and-teachers-can-use-ai-to-learn-and-teach-better",
-        "visits": 0,
-        "views": 2
-      },
-      {
-        "path": "/hu/article/this-week-in-ai-the-5-stories-that-matter-2-august-2026",
-        "visits": 0,
-        "views": 1
-      },
-      {
-        "path": "/es/article/how-to-use-claude-for-multi-step-daily-tasks",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/how-students-and-teachers-can-use-ai-to-learn-and-teach-better",
-        "visits": 0,
-        "views": 1
-      },
-      {
-        "path": "/article/how-to-run-a-free-ai-coding-helper-on-your-own-computer",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/how-github-copilot-can-write-unit-tests-for-your-code",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/hu/about",
-        "visits": 0,
-        "views": 1
-      },
-      {
-        "path": "/hu/start",
-        "visits": 0,
-        "views": 1
-      }
-    ],
     "2026-08-05": [
       {
         "path": "/article/how-to-use-ai-safely-with-your-personal-information",
@@ -32275,7 +32193,7 @@
         "views": 1
       },
       {
-        "path": "/article/generate-unique-profile-pictures-for-social-media-with-midjourney",
+        "path": "/es/article/how-to-use-qwen-chat-to-create-personalised-study-flashcards-for-any-s",
         "visits": 1,
         "views": 1
       },
@@ -32295,7 +32213,7 @@
         "views": 1
       },
       {
-        "path": "/es/article/how-to-use-qwen-chat-to-create-personalised-study-flashcards-for-any-s",
+        "path": "/article/generate-unique-profile-pictures-for-social-media-with-midjourney",
         "visits": 1,
         "views": 1
       },
@@ -32380,7 +32298,7 @@
         "views": 1
       },
       {
-        "path": "/article/plan-a-3-day-weekend-trip-with-deepseek-based-on-your-interests-and-bu",
+        "path": "/article/how-to-create-summer-photos-with-ai-practical-prompts-for-beach-travel",
         "visits": 1,
         "views": 1
       },
@@ -32395,7 +32313,7 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-create-summer-photos-with-ai-practical-prompts-for-beach-travel",
+        "path": "/article/plan-a-3-day-weekend-trip-with-deepseek-based-on-your-interests-and-bu",
         "visits": 1,
         "views": 1
       },
@@ -32465,6 +32383,238 @@
         "views": 1
       },
       {
+        "path": "/article/how-to-use-gemini-a-beginner-s-guide-to-google-s-ai-assistant",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/use-qwen-chat-to-create-a-simple-meal-plan-for-the-week-using-ingredie",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/help-your-child-with-homework-using-ai-without-giving-the-answer",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/plan-a-weekend-trip-with-le-chat-a-4-step-itinerary-for-any-city",
+        "visits": 1,
+        "views": 1
+      }
+    ],
+    "2026-12-02": [
+      {
+        "path": "/article/salesforce-s-new-ai-agent-tools-what-they-mean-for-business-teams",
+        "visits": 17,
+        "views": 17
+      },
+      {
+        "path": "/article/claude-opus-4-8-fast-is-being-retired-in-github-copilot-what-it-means-",
+        "visits": 16,
+        "views": 16
+      },
+      {
+        "path": "/article/snowflake-and-microsoft-bring-company-data-into-the-office-tools-you-a",
+        "visits": 14,
+        "views": 14
+      },
+      {
+        "path": "/article/gemini-4-live-and-gemini-4-live-translate-what-changed-and-who-it-help",
+        "visits": 13,
+        "views": 13
+      },
+      {
+        "path": "/article/how-to-check-and-adjust-video-resolution-in-google-meet-on-the-web",
+        "visits": 12,
+        "views": 12
+      },
+      {
+        "path": "/article/chatgpt-s-new-dots-what-the-proactive-assistant-can-do-for-you",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/picsart-adds-two-new-audio-ai-models-what-they-do-and-who-they-re-for",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/how-to-dictate-messages-to-an-ai-assistant-hands-free-on-your-phone",
+        "visits": 7,
+        "views": 7
+      },
+      {
+        "path": "/article/how-to-use-perplexity-to-find-real-job-openings-and-check-each-source",
+        "visits": 6,
+        "views": 6
+      },
+      {
+        "path": "/article/how-to-generate-images-with-google-gemini-a-beginner-s-guide",
+        "visits": 4,
+        "views": 4
+      },
+      {
+        "path": "/",
+        "visits": 4,
+        "views": 4
+      },
+      {
+        "path": "/article/how-to-find-your-google-meet-recordings-transcripts-and-notes",
+        "visits": 3,
+        "views": 3
+      },
+      {
+        "path": "/article/how-to-run-stable-diffusion-on-your-computer-without-the-tech-headache",
+        "visits": 3,
+        "views": 3
+      },
+      {
+        "path": "/es/article/how-to-add-numbered-captions-and-cross-references-in-google-docs",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/es/article/how-to-find-your-google-meet-recordings-transcripts-and-notes",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/how-to-start-learning-ai-for-free-a-practical-plan-for-beginners",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/turn-voice-memos-into-clear-notes-with-apple-intelligence",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/how-to-write-a-calm-fair-billing-complaint-that-gets-a-response",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-use-gemini-in-google-docs-to-tame-your-comment-threads",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/use-chatgpt-to-practice-a-foreign-language-without-feeling-awkward",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/how-to-fact-check-a-viral-news-story-with-gemini-before-you-share-it",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-use-qwen-chat-to-plan-a-weekend-road-trip-without-getting-lost",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/what",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/pull-names-emails-and-phone-numbers-out-of-messy-text-with-cohere",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/talk-to-chatgpt-by-voice-on-your-phone-while-cooking-or-driving",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/generate-unique-profile-pictures-for-social-media-with-midjourney",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/organise-your-work-with-claude-projects-a-step-by-step-beginner-s-guid",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-train-chatgpt-to-write-like-you-5-practical-steps",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/why-ai-starts-your-work-but-you-still-finish-it-and-what-to-do-about-i",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-ai-is-helping-teachers-create-lessons-and-teach-step-by-step",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/digitise-handwritten-notes-into-editable-text-with-ai",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/write-a-friendly-product-description-with-deepseek",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/your-first-cinematic-ai-video-with-kling-a-beginner-s-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/what-github-copilot-automations-and-copilot-fusion-are-and-who-they-re",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/why-big-ai-models-are-getting-cheaper-to-run-and-what-that-means-for-y",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/ask-alexa-to-read-your-calendar-aloud-and-get-a-heads-up-before-meetin",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/tools",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/get-started-with-xai-s-grok-to-draft-professional-emails-in-seconds",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/turn-one-sentence-into-a-ready-to-use-study-timetable-with-qwen-chat",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/plan-a-week-of-social-media-posts-with-ai-a-small-business-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/turn-whatever-s-left-in-your-fridge-into-a-real-recipe-with-le-chat",
+        "visits": 1,
+        "views": 1
+      },
+      {
         "path": "/article/help-your-child-with-homework-using-ai-without-giving-the-answer",
         "visits": 1,
         "views": 1
@@ -32475,12 +32625,22 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-use-gemini-a-beginner-s-guide-to-google-s-ai-assistant",
+        "path": "/article/how-to-make-an-animated-cartoon-of-yourself-with-picsart-flow",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/plan-a-weekend-trip-with-le-chat-a-4-step-itinerary-for-any-city",
+        "path": "/es/article/how-to-start-learning-ai-for-free-a-practical-plan-for-beginners",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-translate-menus-signs-and-labels-with-your-phone-and-gemini",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/getting-started-with-grok-your-guide-to-everyday-ai-answers",
         "visits": 1,
         "views": 1
       }

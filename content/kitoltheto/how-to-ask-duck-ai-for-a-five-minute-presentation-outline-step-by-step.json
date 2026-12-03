@@ -1,0 +1,36 @@
+{
+  "slug": "how-to-ask-duck-ai-for-a-five-minute-presentation-outline-step-by-step",
+  "keszult": "2026-12-03T09:31:28.844Z",
+  "promptok": {
+    "5fef97f69ccb": [
+      {
+        "eredeti": "five-minute",
+        "hely": "your talk length"
+      },
+      {
+        "eredeti": "three main points",
+        "hely": "your number of points"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "257eb43a0fe1": [
+      {
+        "eredeti": "ötperces",
+        "hely": "a prezentációd hossza"
+      },
+      {
+        "eredeti": "három",
+        "hely": "a fő pontjaid száma"
+      }
+    ]
+  },
+  "promptok_es": {
+    "46cf74d29078": [
+      {
+        "eredeti": "cinco minutos",
+        "hely": "la duración deseada"
+      }
+    ]
+  }
+}
