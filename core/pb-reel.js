@@ -107,6 +107,19 @@ export function pbKartyak(n = 0) {
   return { cards, cel: c.id };
 }
 
+/**
+ * 🖼️ A táblák háttere: a PROMPTÉPÍTŐ SAJÁT képernyői (website/assets/promo/pb/, telefonos képernyőkép
+ * 1080×1920 — a 12-03-i első mintában az útmutató-borítók véletlenszerűek voltak: pirulásdoboz, neonspirál).
+ * Sorrend: célválasztó (a soros cél kijelölve) → gyenge prompt → kitöltött kérdések → kész prompt („great”)
+ * → az eszköz fejléce („Runs in your browser”) → kész prompt. Ha bármelyik hiányzik: null (→ pbTemak tartalék).
+ */
+export function pbKepUtak({ ROOT, join, existsSync, n = 0 }) {
+  const g = pbCel(n).id;
+  const dir = join(ROOT, 'website', 'assets', 'promo', 'pb');
+  const ut = ['tiles-' + g, 'weak', 'form-' + g, 'out-' + g, 'hero', 'out-' + g].map(f => join(dir, f + '.jpg'));
+  return ut.every(u => existsSync(u)) ? ut : null;
+}
+
 /** A borító-témák a táblák sorrendjében (a csomag-reklám promoKepUtak-jának adható). */
 export function pbTemak(n = 0) {
   const c = pbCel(n);
@@ -121,4 +134,4 @@ export function pbCaption({ site = 'https://aiworldhq.com', n = 0 } = {}) {
     + `\n\n${AI_JELOLES}`;
 }
 
-export default { PB_REEL_BE, PB_SLUG, PB_SZUNET_NAP, PB_UT, PB_CELOK, pbReelKell, pbCel, pbKartyak, pbTemak, pbCaption };
+export default { PB_REEL_BE, PB_SLUG, PB_SZUNET_NAP, PB_UT, PB_CELOK, pbReelKell, pbCel, pbKartyak, pbKepUtak, pbTemak, pbCaption };

@@ -1,10 +1,10 @@
 // core/pb-reel.test.js — 🧩 Promptépítő-reklám Reel 2–3 naponta (2026-12-03). Hálózat nélküli.
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { pbReelKell, pbCel, pbKartyak, pbTemak, pbCaption, PB_CELOK, PB_SLUG, PB_UT, PB_SZUNET_NAP } from './pb-reel.js';
+import { pbReelKell, pbCel, pbKartyak, pbKepUtak, pbTemak, pbCaption, PB_CELOK, PB_SLUG, PB_UT, PB_SZUNET_NAP } from './pb-reel.js';
 import { pbAllapot } from './reel-post.js';
 import { ESZKOZ_UTAK } from './ingyenes-eszkozok.js';
 
@@ -99,6 +99,16 @@ t('🔌 bekötés: a gyártó ág a csomag-reklám UTÁN, csak ha az nem lépett
   const cikkAg = b.indexOf("if (!pending?.file) { console.log('💤 Reel: hibás előkészítés");
   assert.ok(pbKuld > 0 && cikkAg > pbKuld, 'a pb-küldés nem a cikk-ág előtt van');
   assert.ok(b.slice(pbKuld, cikkAg).includes("'pb-reel.json'"), 'a küldés nem jelöl');
+});
+
+t('🖼️ minden célhoz megvan a 6 háttérkép (az eszköz képernyői), a táblák számával egyezően', () => {
+  for (let n = 0; n < 6; n++) {
+    const k = pbKepUtak({ ROOT, join, existsSync, n });
+    assert.ok(k, 'hiányzó kép a(z) ' + pbCel(n).id + ' célhoz');
+    assert.equal(k.length, pbKartyak(n).cards.length);
+    assert.ok(k[0].includes('tiles-' + pbCel(n).id));
+  }
+  assert.equal(pbKepUtak({ ROOT: '/nincs/ilyen', join, existsSync, n: 0 }), null);
 });
 
 if (hiba) { console.log(`\n❌ pb-reel.test: ${hiba} hiba`); process.exit(1); }
