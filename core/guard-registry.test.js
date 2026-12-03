@@ -120,6 +120,7 @@ const NEM_ORSZEM = {
   'memory-embeddings.json': 'a beágyazás-vektorok gitignore-olt gyorsítótára — adat; a beágyazó életét az embed-guard.json őrzi',
   'ops.json': 'feladat- és értesítés-tár (core/ops.js) — működési adat; a hízását a Házmester hízás-őre figyeli',
   'packs-reel.json': 'a heti csomag-reklám Reel ÜTEMEZŐ-jelölése (mikor ment utoljára) — ismétlés-védelem; a gyártás és a küldés kimenetelét a reel-guard.json viszi a napi riportba',
+  'pb-reel.json': 'a 2–3 naponta menő 🧩 Promptépítő-reklám Reel ÜTEMEZŐ-jelölése (utolsó küldés + cél-sorszám, core/pb-reel.js) — ismétlés-védelem, mint a packs-reel.json; a kimenetelt a reel-guard.json viszi a riportba',
   'quality-fix-log.json': 'a minőség-önjavító javítás-naplója (mit javított magától) — eseménynapló, nem lelet-állapot',
   'reel-pending.json': 'a Reel két fázisa közti átadó fájl (--prepare → --send) — munkaanyag; a bukást a reel-guard.json jelzi',
   'search-report-state.json': 'a heti kereső-riport küldés-dedupja (last_week) — ismétlés-védelem, nem ellenőrzési eredmény',

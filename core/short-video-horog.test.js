@@ -301,9 +301,9 @@ t('a reel-post MINDEN útmutató-videó gyártásánál átadja a horgot (4 hely
   const rp = kodbol('reel-post.js');
   const db = (rp.match(/horog: horogSlugbol\(ROOT, /g) || []).length;
   assert.equal(db, 4, db + ' helyen (4 kell: TikTok-extra + újragyártás + fő ág + a nap korábbi Reelje)');
-  // minden renderVideo-hívás előtt közvetlenül horgos kártya készül (a csomag-reklám kivétel)
+  // minden renderVideo-hívás előtt közvetlenül horgos kártya készül (a csomag- és a 🧩 Promptépítő-reklám kivétel — nincs mögöttük cikk)
   const renderek = (rp.match(/await renderVideo\(/g) || []).length;
-  assert.equal(renderek, 5, 'a renderVideo-hívások száma megváltozott — nézd át a horog-bekötést');
+  assert.equal(renderek, 6, 'a renderVideo-hívások száma megváltozott — nézd át a horog-bekötést');
 });
 
 t('a short-video parancssora (CI „csak_render" / reel-test.yml) is horgot ad', () => {
