@@ -65,6 +65,7 @@ import { hirdetesBeallitas, fejKod, hirdetesBlokk, adsTxt, hirdetesHirbe, hirdet
 import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
 import { eszkozSzoveg } from '../core/ingyenes-eszkozok-szoveg.js';
+import { pbDobozKell, pbDobozHtml } from '../core/pb-doboz.js';   // 🧩 2026-12-03
 import { fooldalHeroHtml, szotarOldalHtml, lapHeroHtml } from '../core/lap-hero.js';   // 📄 2026-10-28
 import { lapoSz, utmutatoLapHtml, eszkozLapHtml, honapLapHtml, honapId, kerdesLapHtml, szovegLapHtml, napIndex, TEMA_IKON, nagyKezdo,
   pdfLapHtml, csomagRovid, keresesLapHtml, promptLapHtml } from '../core/lap-oldalak.js';
@@ -2634,6 +2635,12 @@ function buildGuidePage(a) {
 
   let stepNo = 0;
   let faqPrepBody = '', faqMistBody = '';   // GYIK-hoz: meglévő szekciók újracsomagolva
+  // 🧩 PROMPTÉPÍTŐ-DOBOZ (2026-12-03, core/pb-doboz.js): az ELSŐ kész promptos („Try typing this”) lépés
+  // végére egy jelölő kerül; a dobozt az autolinkek UTÁN tesszük a helyére, hogy a szótár-/útmutató-link
+  // ne a doboz szövegébe essen (és ne vegye el a cikk egyetlen szótár-linkjét).
+  const PB_JEL = '<!--PBDOBOZ-->';
+  const pbDoboz = pbDobozKell({ tool: a.tool, company: a.company, slug: a.slug }) ? pbDobozHtml(eszkozSzoveg(LANG).pb, '../' + ESZKOZ_UTAK.pb) : '';
+  let pbKesz = false;
   const blocks = sections.map(s => {
     const t = s.title;
     if (STEP_RX.test(t)) {
@@ -2647,14 +2654,19 @@ function buildGuidePage(a) {
       const oldalsoKep = (KAPCSOLO.vazlat && vazlatHtml(reszek.fo, LANG, a.tool)) || stepArtHtml(artKeys[stepNo - 1], heading);
       const osszes = stepHeadings.length;
       const szazalek = Math.round(stepNo / Math.max(1, osszes) * 100);
+      const foHtml = guideSectionHtml(reszek.fo);
+      // bármely 💬 példa-doboz (a „Try typing this” ÉS az idézőjel nélküli „Example” is — mérve 12-03: az idézőjel nélküli miatt a 251-ből csak 125 kapott volna dobozt)
+      const pbIde = Boolean(pbDoboz) && !pbKesz && foHtml.includes('class="g-prompt"');
+      if (pbIde) pbKesz = true;
       return `<div class="g-step g-slide" id="step-${stepNo}"><div class="g-step__no">${stepNo}</div>
         <div class="g-step__grid${oldalsoKep ? '' : ' g-step__grid--szoveg'}">
           <div class="g-step__body">
             <div class="g-slide__top"><span class="g-slide__cnt">${escapeHtml(tr('stepOf').replace('{n}', stepNo).replace('{m}', osszes))}</span><span class="g-slide__bar" aria-hidden="true"><i style="width:${szazalek}%"></i></span></div>
-            <h3 class="g-step__h">${inlineHeadingHtml(heading)}</h3>${guideSectionHtml(reszek.fo)}
+            <h3 class="g-step__h">${inlineHeadingHtml(heading)}</h3>${foHtml}
             ${/* ELŐTTE → UTÁNA (2026-10-23): a ✅ „akkor sikerült” közvetlenül a prompt után, a 🔄 tartalék utána */ ''}
             ${reszek.siker ? `<div class="g-ok"><span class="g-ok__lbl">✅ ${escapeHtml(tr('okLabel'))}</span>${guideSectionHtml(dobozSzoveg(reszek.siker, 'siker', LANG))}</div>` : ''}
             ${reszek.maskepp ? `<div class="g-diff"><span class="g-diff__lbl">🔄 ${escapeHtml(tr('diffLabel'))}</span>${guideSectionHtml(dobozSzoveg(reszek.maskepp, 'maskepp', LANG))}</div>` : ''}
+            ${pbIde ? PB_JEL : ''}
             ${stepNo < osszes ? `<a class="g-next" href="#step-${stepNo + 1}">${escapeHtml(tr('nextStep'))} ↓</a>` : ''}
           </div>
           ${oldalsoKep}
@@ -2728,7 +2740,7 @@ function buildGuidePage(a) {
   // sorrend maga zárja ki a kérdést).
   const blocksLinked = insertMidGuide(
     guideAutolink(glossAutolink(blocks, alState), a, glOpts),
-    stepHeadings.length, midReadBox(a), midReadBox(a, 1));
+    stepHeadings.length, midReadBox(a), midReadBox(a, 1)).replace(PB_JEL, pbDoboz);
   // HIRDETÉS A LÉPÉSEK KÖZÖTT (2026-10-16): a ~40%-hoz legközelebbi lépés-határra, soha nem a
   // közép-doboz mellé; ha nincs hely, a cikk aljára — oldalanként legfeljebb EGY (core/ads.js).
   const lepesTorzs = hirdetesLepesek(blocksLinked, stepHeadings.length, hirdetesBlokk(HIRDETES, LANG));
