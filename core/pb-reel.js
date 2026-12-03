@@ -15,13 +15,13 @@
 // ⚠️ KÉPESSÉGET NEM TALÁLUNK KI: a táblák csak azt mondják, amit az eszköz tényleg tud
 // (kérdések → kész, másolható prompt; ChatGPT/Gemini/Claude — az eszköz saját leírása is ezt mondja).
 //
-// KI: PB_REEL_BE = false. Mérés: a /prompt-builder BELÉPŐI (traffic-log visits) a posztnapokon.
+// KI: PB_REEL_BE = false (BE 12-03 óta). Mérés: a /prompt-builder BELÉPŐI (traffic-log visits) a posztnapokon.
 // ===================================================================
 import { tordel } from './short-video.js';
 import { AI_JELOLES } from './social-text.js';
 import { PROMO_NAP } from './packs-reel.js';
 
-export const PB_REEL_BE = false;   // ⏸️ előnézetig KI (user-jóváhagyás után true)
+export const PB_REEL_BE = true;   // ✅ BE 12-03 este (user „oké” a mintavideók után)
 
 /** A videó fájlneve (nem cikk-slug) — website/assets/video/shorts/prompt-builder.mp4 */
 export const PB_SLUG = 'prompt-builder';
