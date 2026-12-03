@@ -23,6 +23,9 @@ import { sendReel, reelVideoUrl, reelArticleUrl, MOBIL_VAGAS } from './reel-post
 import { composePost, followCta, trimToWords, AI_JELOLES } from './social-text.js';
 import { lekerSzervezet, lekerCsatornak, lekerPosztok, createPost } from './buffer-api.js';
 import { capFor, allowedNow, countSentToday } from './channel-cap.js';
+// 📺 2026-12-03 (user): a heti összefoglaló csak videóként — a Threadsre csak akkor megy videó, ha ott a videó BE
+// (THREADS_VIDEO_BE); különben a heti cikk link-posztja marad ott (core/heti-csak-video.js).
+import { hiradoVideoCsatornak } from './heti-csak-video.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const HIRADO_DIR = join(ROOT, 'content', 'hirado');
@@ -43,8 +46,9 @@ export function bufferSzoveg(h, csatorna) {
 }
 
 /** Mely csatornákra kell még kimennie? (a jelölés alapján) */
-export function hatravan(h) {
-  return ['posted_fb', 'posted_tiktok', 'posted_threads'].filter(m => !h[m]);
+export function hatravan(h, { csatornak = hiradoVideoCsatornak() } = {}) {
+  const mezo = { facebook: 'posted_fb', tiktok: 'posted_tiktok', threads: 'posted_threads' };
+  return csatornak.map(c => mezo[c]).filter(m => m && !h[m]);
 }
 
 /** Az automata kiküldés legfeljebb ennyi napos heti híradót küld (a deploy-késés + hétfői pótlás belefér). */
@@ -119,6 +123,8 @@ async function main() {
         const kulcs = String(c.service).toLowerCase();
         const mezo = BUFFER_MEZO[kulcs];
         if (!mezo) continue;
+        if (!hiradoVideoCsatornak().includes(kulcs)) { console.log(`
+💤 ${kulcs}: ide most nem megy videó (Threads-videó KI) — a heti cikk link-posztja megy ki helyette.`); continue; }
         if (h[mezo]) { console.log(`\n🎵 ${kulcs}: már kiment — kihagyom.`); continue; }
         const plafon = capFor(config, kulcs);
         if (plafon !== null) {

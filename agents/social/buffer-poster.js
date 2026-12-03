@@ -46,6 +46,8 @@ import { composePost, followCta, CHANNELS, videoMezo } from '../../core/social-t
 // A SOR KÖZÖS DÖNTÉSE (2026-09-12) — ugyanaz, mint a Facebook-poszterben.
 // Eddig karakterre lemásolva élt itt; most egy példány: core/social-published.js.
 import { isArticleFile, buildPublishedMap, queueStatus, realSlug } from '../../core/social-published.js';
+// 📺 a heti összefoglaló csak videóként (2026-12-03, core/heti-csak-video.js)
+import { hetiCsakVideo } from '../../core/heti-csak-video.js';
 import { capFor, allowedNow, countSentToday, countTodayWithQueued, figyelendoCsatornak } from '../../core/channel-cap.js';
 import { videoCsatornaMai } from '../../core/reel-queue.js';
 // 2026-10-15 (user): a TikTokra a Facebookra kiment cikkek FOTÓ-posztként is mennek (napi max 3),
@@ -235,6 +237,13 @@ function queueFor(field, pub, now) {
 
     const st = queueStatus(pub, post, now);
     if (!st) continue;                               // nincs találat → VÁRUNK, nem dobunk
+    // 📺 HETI ÖSSZEFOGLALÓ (2026-12-03, user): ahová a heti híradó VIDEÓJA megy, oda a sima poszt nem
+    // (duplikáció). A Threads-link marad, amíg a Threads-videó KI (core/heti-csak-video.js).
+    if (hetiCsakVideo(realSlug(post), field.replace(/^posted_/, ''))) {
+      post[field] = 'skipped-heti-video';
+      if (!DRY) jelolMezo(path, field, 'skipped-heti-video', { fallback: post });
+      continue;
+    }
     // HÍR: csak friss. ÚTMUTATÓ: örökzöld (ugyanaz a szabály, mint a Facebooknál).
     if (st.stale) {
       post[field] = 'skipped-stale';
@@ -257,6 +266,8 @@ function fotoNyersanyag(pub, now) {
     const path = join(SOCIAL_DIR, f);
     let post; try { post = JSON.parse(readFileSync(path, 'utf-8')); } catch { continue; }
     if (!post.facebook || !post.url) continue;
+    // 📺 a heti összefoglaló TikTok-fotóként sem megy: a TikTokra a heti híradó videója viszi (2026-12-03)
+    if (hetiCsakVideo(realSlug(post), 'tiktok')) continue;
     const st = queueStatus(pub, post, now);
     out.push({ path, post, pubAt: st ? st.pubAt : '', isGuide: !!st?.isGuide, isFresh: !!st?.isFresh });
   }
