@@ -393,6 +393,7 @@
     "cateringmunkához",
     "cegneve",
     "cegneved",
+    "cellcentric",
     "cenar",
     "chanclát",
     "chargeback",
@@ -956,6 +957,7 @@
     "feedhez",
     "fehértáblára",
     "fehértábláról",
+    "fehértáblát",
     "fejezetösszefoglaló",
     "fejezetösszefoglalót",
     "feladatad",
@@ -1120,6 +1122,8 @@
     "hajtanivaló",
     "hallatát",
     "hallgatóságod",
+    "hallgatóságodat",
+    "hallgatóságodhoz",
     "hallj",
     "hallótávolságon",
     "handleket",
@@ -1378,6 +1382,7 @@
     "iphoneodból",
     "iphoneodon",
     "irányelvet",
+    "irányítópultkészítő",
     "iskolai-hirlevel",
     "ismertséget",
     "ismerősödn",
@@ -1632,6 +1637,7 @@
     "közelére",
     "közelét",
     "köznyelven",
+    "közvetlenséget",
     "közönséget",
     "közösséget",
     "közösségimédia",
@@ -1878,6 +1884,7 @@
     "menütervet",
     "merch-en",
     "merch-ötletekhez",
+    "merevséget",
     "mesekönyvet",
     "mesterprompt-sablont",
     "mesterségesintelligencia",
@@ -6686,8 +6693,8 @@
     }
   },
   "scan": {
-    "at": "2026-12-02",
-    "files": 956,
-    "candidates": 1
+    "at": "2026-12-03",
+    "files": 962,
+    "candidates": 7
   }
 }

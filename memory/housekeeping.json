@@ -1,11 +1,13 @@
 {
-  "at": "2026-12-02T18:50:49.287Z",
+  "at": "2026-12-03T09:30:50.193Z",
   "dry": false,
   "keep_days": 14,
-  "articles": 956,
-  "logs": 248,
+  "articles": 961,
+  "logs": 243,
   "actions": [
-    "📖 167 régi hír megtartva — az utolsó 90 napban is olvasták",
-    "🖼️  árva borítókép törölve: 7 db · 554 KB — pl. crypto-atm-scams-are-rising-why-no-real-agen"
+    "📄 régi napló törölve: 16 fájl · 28 KB (14 napnál régebbi)",
+    "📰 lejárt hír törölve: 1 cikk · 11 KB (90 napnál régebbi és 90 napja 0 olvasó; a keresők értesítve; 172 olvasott régi hír megtartva) — az útmutatókat külön szabály kezeli (60 nap olvasó nélkül)",
+    "🖼️  árva borítókép törölve: 8 db · 598 KB — pl. crypto-atm-scams-are-rising-why-no-real-agen",
+    "🌍 árva fordítás törölve: 1 db · 19 KB"
   ]
 }

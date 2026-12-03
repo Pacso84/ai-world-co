@@ -1,5 +1,53 @@
 {
   "slug": "how-to-use-gemini-to-keep-one-project-s-notes-and-chats-together-in-on",
-  "probalva": "2026-11-03T04:49:19.272Z",
-  "doboz": null
+  "probalva": "2026-12-03T09:30:50.324Z",
+  "doboz": {
+    "keszult": "2026-12-03T09:30:50.324Z",
+    "enHash": "19b433d068e7d2d51936cfaa71a31413b9ff9f5d",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/16972047": "Organize your projects with notebooks in Gemini Apps - Computer"
+    },
+    "en": [
+      {
+        "symptom": "Gemini doesn't act on my notebooks when I ask it to, or offers to connect something.",
+        "why": "Gemini Notebook must be connected to Gemini Apps before notebooks can be used there. If Gemini Notebook isn't connected, you'll get the option to connect it.",
+        "fix": "Add @Gemini Notebook to your prompt in a chat or task thread. Follow the on-screen instructions to connect it if it isn't connected.",
+        "source": "https://support.google.com/gemini/answer/16972047"
+      },
+      {
+        "symptom": "I can't find a notebook that someone shared with me.",
+        "why": "Shared notebooks aren't listed in Gemini Apps, but Gemini can link to them in its response. These links open in a new tab within the Gemini Notebook app.",
+        "fix": "Ask Gemini in your chat to link to the shared notebook. Select the link to open the notebook in a new tab within the Gemini Notebook app.",
+        "source": "https://support.google.com/gemini/answer/16972047"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Gemini nem hajtja végre a kéréseimet a jegyzetfüzeteimen, vagy felajánlja, hogy csatlakoztat valamit.",
+        "why": "A Gemini Notebookot csatlakoztatni kell a Gemini Appshez, mielőtt a jegyzetfüzetek ott használhatók lennének. Ha a Gemini Notebook nincs csatlakoztatva, megjelenik a csatlakoztatási lehetőség.",
+        "fix": "Egy csevegésben vagy feladatszálban add hozzá a @Gemini Notebookot a promptodhoz. Ha nincs csatlakoztatva, kövesd a képernyőn megjelenő utasításokat a csatlakoztatásához.",
+        "source": "https://support.google.com/gemini/answer/16972047"
+      },
+      {
+        "symptom": "Nem találok egy jegyzetfüzetet, amelyet valaki megosztott velem.",
+        "why": "A megosztott jegyzetfüzetek nem jelennek meg a Gemini Appsben, de a Gemini a válaszában hivatkozhat rájuk. Ezek a hivatkozások a Gemini Notebook alkalmazáson belül egy új lapon nyílnak meg.",
+        "fix": "Kérd meg a Geminit a csevegésben, hogy hivatkozzon a megosztott jegyzetfüzetre. Válaszd ki a hivatkozást, hogy a jegyzetfüzet a Gemini Notebook alkalmazáson belül egy új lapon nyíljon meg.",
+        "source": "https://support.google.com/gemini/answer/16972047"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Gemini no actúa en mis cuadernos cuando se lo pido o se ofrece a conectar algo.",
+        "why": "Gemini Notebook debe estar conectado a Gemini Apps antes de que los cuadernos puedan usarse allí. Si Gemini Notebook no está conectado, aparecerá la opción de conectarlo.",
+        "fix": "Añade @Gemini Notebook a tu solicitud en un chat o hilo de tareas. Sigue las instrucciones que aparecen en pantalla para conectarlo si no está conectado.",
+        "source": "https://support.google.com/gemini/answer/16972047"
+      },
+      {
+        "symptom": "No encuentro un cuaderno que alguien compartió conmigo.",
+        "why": "Los cuadernos compartidos no aparecen en la lista de Gemini Apps, pero Gemini puede incluir un enlace a ellos en su respuesta. Estos enlaces se abren en una pestaña nueva dentro de la aplicación Gemini Notebook.",
+        "fix": "Pide a Gemini en tu chat que incluya un enlace al cuaderno compartido. Selecciona el enlace para abrir el cuaderno en una pestaña nueva dentro de la aplicación Gemini Notebook.",
+        "source": "https://support.google.com/gemini/answer/16972047"
+      }
+    ]
+  }
 }

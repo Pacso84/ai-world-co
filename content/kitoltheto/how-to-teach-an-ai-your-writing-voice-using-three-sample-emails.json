@@ -1,0 +1,71 @@
+{
+  "slug": "how-to-teach-an-ai-your-writing-voice-using-three-sample-emails",
+  "keszult": "2026-12-03T09:31:28.844Z",
+  "promptok": {
+    "5f3b90aea414": [
+      {
+        "eredeti": "three",
+        "hely": "number of sample emails"
+      }
+    ],
+    "5a41f7ef8f3b": [
+      {
+        "eredeti": "three",
+        "hely": "number of sample emails"
+      },
+      {
+        "eredeti": "five",
+        "hely": "number of points"
+      }
+    ],
+    "e4a1b682b58d": [
+      {
+        "eredeti": "two",
+        "hely": "number of sentences"
+      }
+    ],
+    "1ac8793519f8": []
+  },
+  "promptok_hu": {
+    "0fc5063adef5": [
+      {
+        "eredeti": "három e-mail",
+        "hely": "a saját e-mailjeid"
+      }
+    ],
+    "1c4cb22f0871": [
+      {
+        "eredeti": "három e-mailt",
+        "hely": "a mintaleveleid"
+      }
+    ],
+    "17149be11fac": [
+      {
+        "eredeti": "munkahelyi e-mailekben",
+        "hely": "a fő levelezési területed"
+      }
+    ],
+    "a63c4df32294": []
+  },
+  "promptok_es": {
+    "96085dc6ce5a": [
+      {
+        "eredeti": "tres correos",
+        "hely": "tus correos de ejemplo"
+      }
+    ],
+    "8d20da632557": [
+      {
+        "eredeti": "tres correos",
+        "hely": "tus correos de ejemplo"
+      }
+    ],
+    "ebafc53a9090": [
+      {
+        "eredeti": "correos de trabajo",
+        "hely": "tu tipo de correos"
+      }
+    ],
+    "c4da74c07e3c": []
+  }
+}

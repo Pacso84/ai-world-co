@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-02T19:00:57.643Z",
-  "kikuldve": 9,
-  "keres": 9,
+  "at": "2026-12-03T09:40:39.664Z",
+  "kikuldve": 12,
+  "keres": 12,
   "csatornak": [
     "tiktok",
     "threads"
@@ -9,14 +9,14 @@
   "problems": [
     {
       "code": "KOZZETETEL_BUKOTT",
-      "detail": "threads: a Buffer 1 posztot NEM tudott közzétenni az utolsó 48 órában (sending 1, sent 8, error 1) · pl. „Your video calls can look sharper. Here'” — An unknown error has occurred. Please retry the post again, and get in touch if this persists. / [Si — nézd meg a Bufferben (Sent → hibás), és küldd újra"
+      "detail": "threads: a Buffer 1 posztot NEM tudott közzétenni az utolsó 48 órában (sent 9, error 1) · pl. „Speak a rough thought, let AI tidy the w” — An unknown error has occurred. Please retry the post again, and get in touch if this persists. / [Si — nézd meg a Bufferben (Sent → hibás), és küldd újra"
     }
   ],
   "tiktokMa": {
-    "nap": "2026-12-02",
-    "db": 8,
+    "nap": "2026-12-03",
+    "db": 6,
     "plafon": 12,
     "video": 2,
-    "foto": 6
+    "foto": 4
   }
 }
