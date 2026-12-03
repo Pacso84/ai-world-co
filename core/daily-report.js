@@ -27,7 +27,7 @@ import { summarizeRuns, describeFailures } from './make-health.js';
 // A forgatókönyv-azonosítók EGY helyen élnek (ott a művelet-keret is őket
 // összegzi) — egy kimásolt szám matematikai biztonsággal csúszik szét.
 import { FB_SCENARIO_ID, REEL_SCENARIO_ID } from './make-budget.js';
-import { describePosts, describeRepeat, ismetlesSuru, describeTranslationGaps, mergeLine, termekHirLine,huSpellingLine, elakadasLine, kitolthetoRegiLine, tenyellenorzoLine, nevVedesLine, repeatLine, visitorLine, orFutott, zaroSor, rovidCim, fonokiDontesSor, kimenetOrSor, fekLine, horgonyLine, felfedezettSzamok, deployLine, eloOrszemLine } from './report-lines.js';
+import { describePosts, describeRepeat, ismetlesSuru, describeTranslationGaps, mergeLine, termekHirLine,huSpellingLine, elakadasLine, kitolthetoRegiLine, tenyellenorzoLine, nevVedesLine, idezetVedesLine, repeatLine, visitorLine, orFutott, zaroSor, rovidCim, fonokiDontesSor, kimenetOrSor, fekLine, horgonyLine, felfedezettSzamok, deployLine, eloOrszemLine } from './report-lines.js';
 import { bodyLooksUntranslated } from './translation-guard.js';
 import { shouldSendReport, sikeresKuldes } from './report-window.js';
 import { szurZajt, csendesSor } from './report-noise.js';
@@ -539,6 +539,9 @@ async function main() {
       .filter(Boolean) : [];
     const sor = nevVedesLine(naplok, Date.now());
     if (sor) lines.push(sor);
+    // 🛟 12-03: kifogás a cikkben nem szereplő szövegre — felülbírálva (core/biralo-idezet.js)
+    const sorQ = idezetVedesLine(naplok, Date.now());
+    if (sorQ) lines.push(sorQ);
   } catch { /* a riport ettől még kimegy */ }
   // HITELESSÉG-KAPU összegzés (2026-07-16): mit fogott a publikálás előtti
   // hallucináció-szűrő — blokk = rejected-be ment, hold = bíró-hiba, várakozik.

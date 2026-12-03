@@ -606,6 +606,23 @@ export function nevVedesLine(naplok, now = Date.now(), oraAblak = 24) {
   return [`🛟 Ellenőrző: ${esetek.length}× téves „kitalált név” kifogást a kód felülbírált (${at} a bírálaton átment) — a név a hivatalos forrásban áll: ${nevek.join(', ')}. Ha új termék: vedd fel a website/tool-links.json-ba.`, ...sorok].join('\n');
 }
 
+// 🛟 NEM LÉTEZŐ IDÉZETRE ÉPÜLŐ KIFOGÁS FELÜLBÍRÁLVA (2026-12-03): a bíráló olyan szöveget kifogásolt
+// („Duplicate "Table Table"”), ami nincs a cikkben (core/biralo-idezet.js). Az ellenőrző a logs/reviewer_*.json
+// `idezet_felulbiralva` tömbjébe írja. Csak akkor szól, ha volt ilyen. Info-sor, nem hibajel.
+export function idezetVedesLine(naplok, now = Date.now(), oraAblak = 24) {
+  const tol = now - oraAblak * 3600e3;
+  const esetek = [];
+  for (const n of Array.isArray(naplok) ? naplok : []) {
+    const t = Date.parse(n?.started_at || '');
+    if (!Number.isFinite(t) || t < tol || t > now + 3600e3) continue;
+    for (const e of Array.isArray(n.idezet_felulbiralva) ? n.idezet_felulbiralva : []) if (e && Array.isArray(e.idezetek)) esetek.push(e);
+  }
+  if (!esetek.length) return '';
+  const at = esetek.filter(e => e.dontes === 'PASS').length;
+  const sorok = esetek.slice(0, 3).map(e => `   · ${e.idezetek.map(q => `„${q}”`).join(', ')} — „${rovidCim(e.cim, 60)}” → ${e.dontes === 'PASS' ? '✅ a bírálaton átment' : 'más okból nem ment át'}`);
+  return [`🛟 Ellenőrző: ${esetek.length}× olyan kifogást vett ki a kód, ami a cikkben NEM szereplő szövegre hivatkozott (${at} a bírálaton átment).`, ...sorok].join('\n');
+}
+
 /**
  * 🧯 A FÉK sora a napi Telegram-riportban (TÉNYKÖZPONT 0. fázis, 2026-11-12): hány útmutató-téma vár hivatalos súgóra,
  * mert az eszközének még nincs jóváhagyott, olvasható súgója (core/fek.js írja: memory/fek-allapot.json).

@@ -37,6 +37,7 @@ import { forrasSzint } from '../../core/forras-szint.js';   // 🧯 11-12 (0c): 
 import { arJelzes } from '../../core/ar-tilalom.js';
 import { tevedesJelzes } from '../../core/ismert-tevedesek.js';
 import { biraloForrasInfo, tevesNevKifogas, nevJavitoMegjegyzes, utmutatoNevForras } from '../../core/biralo-forrasinfo.js';
+import { nemLetezoIdezetKifogas, idezetJavitoMegjegyzes, biraloKulcsok } from '../../core/biralo-idezet.js';   // 🛟 12-03: kifogás a cikkben nem szereplő szövegre
 import { cikkForrasSzovege, cikkKivonat } from '../../core/forras-cache.js';
 import { forrasHirJelzesek } from '../../core/forras-tema.js';   // 11-10: a hír a forrásáról szóljon (eszköz + gombnevek)
 import { csalasHir } from '../../core/csalas-figyelo.js';   // 🛡️ 11-24 csalás-figyelő 7. rész
@@ -546,7 +547,8 @@ function parseReview(raw) {
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
   if (start !== -1 && end !== -1 && end > start) {
-    try { return JSON.parse(text.slice(start, end + 1)); } catch { /* megy a mentésre */ }
+    // 12-03: a modell néha szóközös kulcsot ad („ decision”) → a döntés elveszett volna
+    try { return biraloKulcsok(JSON.parse(text.slice(start, end + 1))); } catch { /* megy a mentésre */ }
   }
 
   // 2) Mentő kinyerés — a két DÖNTŐ mező kell: score + decision
@@ -979,6 +981,37 @@ async function main() {
         vegso.nev_felulbiralva = { nevek: elso.nevek, kivett_kifogasok: kivett };
         aiReviewResult = vegso;
         (stats.nev_felulbiralva = stats.nev_felulbiralva || []).push({ file: writerFilename, cim: writerData.original_title || '', nevek: elso.nevek, ujrabiralat: !!ujra, dontes: vegso.decision });
+      }
+    }
+
+    // 🛟 NEM LÉTEZŐ IDÉZETRE ÉPÜLŐ KIFOGÁS — KÓD-BIZTOSÍTÉK (2026-12-03, user: „B legyen”).
+    // A Docs feliratos útmutatót a bíráló 7/10-re buktatta: „Duplicate "Table Table" in Step 4 and 5” —
+    // a cikkben NINCS ilyen. Ha a kifogás azt állítja, hogy valami BENNE VAN a szövegben, de egyik idézett
+    // része sincs a cikkben: egyszer újrabírálat javító megjegyzéssel, és a téves kifogás SEHOVA nem jut
+    // tovább (elutasítás oka, átdolgozó, memória-lecke). Szabályok + teszt: core/biralo-idezet.js.
+    if (aiReviewResult) {
+      const elsoQ = nemLetezoIdezetKifogas(aiReviewResult, vizsgaltMd);
+      if (elsoQ.teves.length || elsoQ.verdictTeves) {
+        console.log(`   🛟 Téves kifogás — az idézett szöveg nincs a cikkben: ${elsoQ.idezetek.map(q => `"${q}"`).join(', ') || '(verdikt)'} → újrabírálat`);
+        const ujra = await aiReview(vizsgaltMd, sourceInfo + idezetJavitoMegjegyzes(elsoQ.idezetek), brandContext, writerData._meta?.brief_attempt === true);
+        if (ujra) stats.total_cost_usd += aiReviewResult._aiCost || 0;   // az első bírálat költsége
+        const vegso = ujra || aiReviewResult;
+        const masodikQ = nemLetezoIdezetKifogas(vegso, vizsgaltMd);
+        const kivett = [...elsoQ.teves, ...(ujra ? masodikQ.teves : [])];
+        vegso.issues = ujra ? masodikQ.maradt : elsoQ.maradt;
+        if (ujra ? masodikQ.verdictTeves : elsoQ.verdictTeves) {
+          vegso.verdict = vegso.issues.length ? 'Remaining issues: ' + vegso.issues.join('; ') : 'Only objections to text that is not in the article — overruled by code.';
+        }
+        // Ha a FAIL-nak a téves kifogáson kívül NINCS más oka, nem buktatjuk (a hitelesség-kapu úgyis átnézi).
+        // Az érthetőségi kaput ez NEM érinti.
+        if (vegso.decision !== 'PASS' && !vegso.issues.length) {
+          vegso.decision = 'PASS';
+          vegso.overall_score = Math.max(Number(vegso.overall_score) || 0, MIN_PASSING_SCORE);
+          vegso.idezet_felulbiralva_pass = true;
+        }
+        vegso.idezet_felulbiralva = { idezetek: elsoQ.idezetek, kivett_kifogasok: kivett };
+        aiReviewResult = vegso;
+        (stats.idezet_felulbiralva = stats.idezet_felulbiralva || []).push({ file: writerFilename, cim: writerData.original_title || '', idezetek: elsoQ.idezetek, ujrabiralat: !!ujra, dontes: vegso.decision });
       }
     }
 
