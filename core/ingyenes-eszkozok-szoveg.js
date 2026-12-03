@@ -71,7 +71,9 @@ export const ESZKOZ_SZ = {
       copy: 'Copy prompt', copied: 'Copied ✓', tipFill: 'Swap the [brackets] for your own details before you send it.',
       pii: 'Your prompt contains personal details: {list}. Hide them before you paste it into AI.', piiBtn: 'Hide them with Safe Paste',
       rows: { hatter: 'Background', kinek: 'Audience', hangnem: 'Tone', formatum: 'Format', kerdezz: 'If anything is unclear or missing, ask me 1–3 questions before you start.' },
-      library: 'Prefer ready-made prompts? Browse the Prompt Library'
+      library: 'Prefer ready-made prompts? Browse the Prompt Library',
+      // 🧩 ÚTMUTATÓ-DOBOZ (2026-12-03, core/pb-doboz.js): az asszisztens-útmutató első „Try typing this” lépésében
+      cta: { kicker: 'Free tool', h: 'Make this prompt fit your own situation', p: 'Answer a few short questions and the Prompt Builder writes the whole prompt for you, ready to copy.', btn: 'Build my prompt', meta: 'Free · no sign-up · runs in your browser' }
     }
   },
   hu: {
@@ -115,7 +117,8 @@ export const ESZKOZ_SZ = {
       copy: 'Prompt másolása', copied: 'Kimásolva ✓', tipFill: 'Küldés előtt cseréld ki a [szögletes] részeket a saját adataidra.',
       pii: 'A promptodban személyes adat van: {list}. Rejtsd el, mielőtt az AI-nak adod.', piiBtn: 'Elrejtem a Biztonságos bemásolással',
       rows: { hatter: 'Háttér', kinek: 'Kinek szól', hangnem: 'Hangnem', formatum: 'Formátum', kerdezz: 'Ha valami nem egyértelmű vagy hiányzik, mielőtt nekikezdesz, tegyél fel nekem 1–3 kérdést.' },
-      library: 'Inkább kész promptot keresel? Nézd meg a Prompt-tárat'
+      library: 'Inkább kész promptot keresel? Nézd meg a Prompt-tárat',
+      cta: { kicker: 'Ingyenes eszköz', h: 'Szabd a promptot a saját helyzetedre', p: 'Válaszolj néhány rövid kérdésre, és a Promptépítő megírja helyetted a teljes promptot, másolásra készen.', btn: 'Összerakom a promptomat', meta: 'Ingyenes · regisztráció nélkül · a böngésződben fut' }
     }
   },
   es: {
@@ -159,7 +162,8 @@ export const ESZKOZ_SZ = {
       copy: 'Copiar prompt', copied: 'Copiado ✓', tipFill: 'Antes de enviarlo, cambia los [corchetes] por tus propios datos.',
       pii: 'Tu prompt contiene datos personales: {list}. Ocúltalos antes de pegarlo en la IA.', piiBtn: 'Ocultarlos con Pegado seguro',
       rows: { hatter: 'Contexto', kinek: 'Público', hangnem: 'Tono', formatum: 'Formato', kerdezz: 'Si algo no está claro o falta, hazme de 1 a 3 preguntas antes de empezar.' },
-      library: '¿Prefieres prompts ya hechos? Mira la Biblioteca de prompts'
+      library: '¿Prefieres prompts ya hechos? Mira la Biblioteca de prompts',
+      cta: { kicker: 'Herramienta gratuita', h: 'Adapta este prompt a tu situación', p: 'Responde unas preguntas cortas y el Creador de prompts escribe el prompt completo por ti, listo para copiar.', btn: 'Crear mi prompt', meta: 'Gratis · sin registro · funciona en tu navegador' }
     }
   }
 };
