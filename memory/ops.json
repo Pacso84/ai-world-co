@@ -1,166 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179612972745759",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-01T12:55:27.457Z",
-      "updated": "2026-12-01T12:55:27.575Z"
-    },
-    {
-      "id": "t179612972757763",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-01T12:55:27.577Z",
-      "updated": "2026-12-01T12:56:12.435Z"
-    },
-    {
-      "id": "t179612977243662",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-01T12:56:12.436Z",
-      "updated": "2026-12-01T12:56:12.557Z"
-    },
-    {
-      "id": "t179612977259190",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-01T12:56:12.591Z",
-      "updated": "2026-12-01T12:56:25.476Z"
-    },
-    {
-      "id": "t179612978548042",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T12:56:25.480Z",
-      "updated": "2026-12-01T12:56:25.624Z"
-    },
-    {
-      "id": "t179612978562669",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T12:56:25.626Z",
-      "updated": "2026-12-01T12:56:45.017Z"
-    },
-    {
-      "id": "t179612980501893",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T12:56:45.018Z",
-      "updated": "2026-12-01T12:56:52.972Z"
-    },
-    {
-      "id": "t17961298129770",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T12:56:52.977Z",
-      "updated": "2026-12-01T12:57:10.875Z"
-    },
-    {
-      "id": "t179612983087697",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T12:57:10.876Z",
-      "updated": "2026-12-01T12:57:17.403Z"
-    },
-    {
-      "id": "t179612983740538",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T12:57:17.405Z",
-      "updated": "2026-12-01T12:57:34.563Z"
-    },
-    {
-      "id": "t17961298545647",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T12:57:34.564Z",
-      "updated": "2026-12-01T12:57:38.565Z"
-    },
-    {
-      "id": "t179612985856896",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T12:57:38.568Z",
-      "updated": "2026-12-01T12:57:57.622Z"
-    },
-    {
-      "id": "t179612987762315",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T12:57:57.623Z",
-      "updated": "2026-12-01T12:58:00.829Z"
-    },
-    {
-      "id": "t179612988083183",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-01T12:58:00.831Z",
-      "updated": "2026-12-01T12:58:03.018Z"
-    },
-    {
-      "id": "t179612988302875",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-01T12:58:03.028Z",
-      "updated": "2026-12-01T12:58:03.207Z"
-    },
-    {
-      "id": "t179612988324095",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T12:58:03.240Z",
-      "updated": "2026-12-01T12:58:34.736Z"
-    },
-    {
-      "id": "t179612991473758",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-01T12:58:34.737Z",
-      "updated": "2026-12-01T12:58:39.773Z"
-    },
-    {
-      "id": "t17961299198011",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T12:58:39.801Z",
-      "updated": "2026-12-01T12:58:39.944Z"
-    },
-    {
-      "id": "t179612991994521",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-01T12:58:39.945Z",
-      "updated": "2026-12-01T12:58:40.091Z"
-    },
-    {
-      "id": "t179612992012294",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-01T12:58:40.122Z",
-      "updated": "2026-12-01T12:59:00.472Z"
-    },
-    {
       "id": "t179612994047488",
       "title": "Run seo",
       "status": "done",
@@ -479,49 +319,169 @@
       "agent": "publisher",
       "created": "2026-12-02T18:40:24.605Z",
       "updated": "2026-12-02T18:40:48.955Z"
+    },
+    {
+      "id": "t179628898199887",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-03T09:09:41.998Z",
+      "updated": "2026-12-03T09:09:42.131Z"
+    },
+    {
+      "id": "t179628898213234",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-03T09:09:42.132Z",
+      "updated": "2026-12-03T09:10:52.653Z"
+    },
+    {
+      "id": "t179628905265531",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-03T09:10:52.655Z",
+      "updated": "2026-12-03T09:10:52.786Z"
+    },
+    {
+      "id": "t179628905282087",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-03T09:10:52.820Z",
+      "updated": "2026-12-03T09:12:28.001Z"
+    },
+    {
+      "id": "t179628914800267",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-03T09:12:28.002Z",
+      "updated": "2026-12-03T09:13:37.781Z"
+    },
+    {
+      "id": "t179628921778268",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-03T09:13:37.782Z",
+      "updated": "2026-12-03T09:13:53.745Z"
+    },
+    {
+      "id": "t179628923374662",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-03T09:13:53.746Z",
+      "updated": "2026-12-03T09:13:58.856Z"
+    },
+    {
+      "id": "t17962892388586",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-03T09:13:58.858Z",
+      "updated": "2026-12-03T09:14:33.754Z"
+    },
+    {
+      "id": "t179628927378570",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-03T09:14:33.785Z",
+      "updated": "2026-12-03T09:15:06.759Z"
+    },
+    {
+      "id": "t179628930676046",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-03T09:15:06.761Z",
+      "updated": "2026-12-03T09:15:06.893Z"
+    },
+    {
+      "id": "t179628930692216",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-03T09:15:06.922Z",
+      "updated": "2026-12-03T09:15:07.059Z"
+    },
+    {
+      "id": "t179628930706128",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-03T09:15:07.061Z",
+      "updated": "2026-12-03T09:15:07.203Z"
+    },
+    {
+      "id": "t179628930726339",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-03T09:15:07.263Z",
+      "updated": "2026-12-03T09:15:29.638Z"
+    },
+    {
+      "id": "t179628932964125",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-03T09:15:29.641Z",
+      "updated": "2026-12-03T09:17:15.250Z"
+    },
+    {
+      "id": "t179628943525349",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-03T09:17:15.253Z",
+      "updated": "2026-12-03T09:18:15.276Z"
+    },
+    {
+      "id": "t179628949528298",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-03T09:18:15.282Z",
+      "updated": "2026-12-03T09:18:24.023Z"
+    },
+    {
+      "id": "t17962895040248",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-03T09:18:24.024Z",
+      "updated": "2026-12-03T09:20:24.344Z"
+    },
+    {
+      "id": "t179628962434541",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-03T09:20:24.345Z",
+      "updated": "2026-12-03T09:20:56.456Z"
+    },
+    {
+      "id": "t17962896564587",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-03T09:20:56.458Z",
+      "updated": "2026-12-03T09:21:08.159Z"
+    },
+    {
+      "id": "t179628966816081",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-03T09:21:08.160Z",
+      "updated": "2026-12-03T09:21:28.662Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179550598684127",
-      "level": "success",
-      "text": "4 hír + 1 útmutató publikálva (költség: $0.0507).",
-      "agent": "ceo",
-      "at": "2026-11-24T07:39:46.841Z",
-      "loud": false
-    },
-    {
-      "id": "n179550600245073",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Ask Duck.ai to Explain Hard Ideas in Plain \" — A konkrét limi",
-      "agent": "fact-check",
-      "at": "2026-11-24T07:40:02.450Z",
-      "loud": false
-    },
-    {
-      "id": "n179550603713717",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „A 3D desert ranch.*",
-      "agent": "fact-check",
-      "at": "2026-11-24T07:40:37.137Z",
-      "loud": false
-    },
-    {
-      "id": "n179554786963862",
-      "level": "info",
-      "text": "SEO: 1 cikk optimalizálva (átlag 8.0/10).",
-      "agent": "seo",
-      "at": "2026-11-24T19:17:49.638Z",
-      "loud": false
-    },
-    {
-      "id": "n179554790522815",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid—practical, friendly, and covers a nice range from fact-checking to resume writing. One small note: article #7 (\"Write a Resume From Scratch\") doesn't mention a tool in the titl",
-      "agent": "publisher",
-      "at": "2026-11-24T19:18:25.228Z",
-      "loud": false
-    },
     {
       "id": "n179554791647277",
       "level": "success",
@@ -1281,65 +1241,49 @@
       "agent": "fact-check",
       "at": "2026-12-02T18:48:22.111Z",
       "loud": false
+    },
+    {
+      "id": "n17962892576360",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Ask Family Link to manage your child's screen time\"",
+      "agent": "pairing",
+      "at": "2026-12-03T09:14:17.636Z",
+      "loud": false
+    },
+    {
+      "id": "n179628965644541",
+      "level": "info",
+      "text": "SEO: 6 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-03T09:20:56.445Z",
+      "loud": false
+    },
+    {
+      "id": "n179628967743761",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid and ready to go — practical, helpful content that covers the full range of what everyday people can do with AI tools, from privacy awareness to actual writing tasks. A quick no",
+      "agent": "publisher",
+      "at": "2026-12-03T09:21:17.437Z",
+      "loud": false
+    },
+    {
+      "id": "n179628968869136",
+      "level": "success",
+      "text": "4 hír + 2 útmutató publikálva (költség: $0.0664).",
+      "agent": "ceo",
+      "at": "2026-12-03T09:21:28.691Z",
+      "loud": false
+    },
+    {
+      "id": "n179629005448936",
+      "level": "info",
+      "text": "SEO: 47 cikk új keresőcímet kapott, 2 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-03T09:27:34.489Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179519238916534",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to Remove Personal Details From a Document Before Sharing It With an AI Tool\" — javítva: HOWTO_TOO_LONG: 1721 szó (~8.6 perc olvasás) — a cél 1000-1400 szó, a felső kapu 1700. A Facebookról érkező mobilolvasó ennyit ritkán olvas végig.; UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"find\", \"replace\", \"replace all\"). Vagy nézd meg a hivatalos olda",
-      "ref": "GUIDE_how-to-remove-personal-details-from-a-document-before-sharin.json",
-      "at": "2026-11-20T16:33:09.165Z"
-    },
-    {
-      "id": "m17951923891676",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to Remove Personal Details From a Document Before Sharing It With an AI Tool\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"find\", \"replace\", \"replace all\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_how-to-remove-personal-details-from-a-document-before-sharin.json",
-      "open": false,
-      "at": "2026-11-20T16:33:09.167Z",
-      "resolved_at": "2026-11-20T16:33:43.159Z"
-    },
-    {
-      "id": "m179519240448322",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"How to preview and choose a Gemini voice in the mobile app\" (?/10)",
-      "ref": "GUIDE_how-to-preview-and-choose-a-regional-voice-in-gemini.json",
-      "at": "2026-11-20T16:33:24.483Z"
-    },
-    {
-      "id": "m179519242315788",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"How to Remove Personal Details From a Document Before Sharing It With an AI Tool\" (?/10)",
-      "ref": "GUIDE_how-to-remove-personal-details-from-a-document-before-sharin.json",
-      "at": "2026-11-20T16:33:43.157Z"
-    },
-    {
-      "id": "m179519254661361",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-20T16:35:46.613Z"
-    },
-    {
-      "id": "m17951934085788",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "3 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-20T16:50:08.578Z"
-    },
     {
       "id": "m179523645962567",
       "from": "pairing",
@@ -2686,6 +2630,61 @@
       "text": "4 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-02T18:57:58.642Z"
+    },
+    {
+      "id": "m179628920581869",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI\" — mi a baj: The article passes all gate checks: brand voice remains teaching and accessible, substituting plain language (a chip originally built for graphics that turned out to be excellent at the math AI needs) for jargon; the \"What this means for you\" section covers f",
+      "ref": "2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "at": "2026-12-03T09:13:25.818Z"
+    },
+    {
+      "id": "m17962892177706",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: Duplicate \"Table Table\" in Step 4 and 5: the official feature name is \"Table of Diagrams\"; artly vague instruction in Step 5: location of edit/delete access is not specified, no screenshot context mentioned",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-03T09:13:37.770Z"
+    },
+    {
+      "id": "m179628923373357",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI\" — javítva: Reviewer verdict: The article passes all gate checks: brand voice remains teaching and accessible, substituting plain language (a chip originally built for graphics that turned out to be excellent at the math AI needs) for jargon; the \"What this means for you\" section ",
+      "ref": "2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "at": "2026-12-03T09:13:53.733Z"
+    },
+    {
+      "id": "m17962892388437",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI\" (?/10)",
+      "ref": "2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "at": "2026-12-03T09:13:58.843Z"
+    },
+    {
+      "id": "m17962892576361",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Ask Family Link to manage your child's screen time\"",
+      "ref": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
+      "open": true,
+      "at": "2026-12-03T09:14:17.636Z"
+    },
+    {
+      "id": "m179628966812648",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-03T09:21:08.126Z"
     }
   ]
 }

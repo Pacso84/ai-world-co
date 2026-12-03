@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-03T09:12:03.615Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0036075,
+    "original_draft": "2026-12-02T03-10-45-698Z_google-gemini_Ask_Family_Link_makes_managing_parental_controls_e.json",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/"
+    ],
+    "source_snippet_len": 118,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 4203,
+    "source_text_key": "ff538cb1edabd856",
+    "source_overlap_words": 19,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-03T09:13:23.419Z",
+    "slug": "ask-family-link-how-parents-can-manage-screen-time-by-chatting-with-an",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 712
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Article passes all checks — friendly, teaching tone; explains key terms like AI model and conversational AI; strong personal examples in 'What this means for you'; accurate attributions to Google throughout; wraps up with a clear next step. Ready to publish.",
+      "_aiCost": 0.0031008,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-03T09:14:17.633Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
+    "image_v": 2,
+    "image_at": "2026-12-03T09:18:58.189Z",
+    "seo": {
+      "keywords": [
+        "Family Link screen time",
+        "Ask Family Link",
+        "Google Family Link AI assistant",
+        "manage kids screen time with AI",
+        "Family Link downtime schedule",
+        "Family Link Gemini chat",
+        "parental controls Google Gemini",
+        "how to use Family Link chat"
+      ],
+      "seo_title": "Ask Family Link: Chat to Manage Kids' Screen Time",
+      "meta_description": "Google's Gemini-powered assistant in the Family Link app lets parents understand screen habits, change device settings, and get advice by typing questions.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-03T09:20:34.513Z"
+    },
+    "fact_verified_at": "2026-12-03T09:28:27.572Z"
+  },
+  "article_markdown": "---\ntitle: \"Ask Family Link: How Parents Can Manage Screen Time by Chatting With an AI Assistant\"\nsubtitle: \"Google's new Gemini-powered helper in the Family Link app lets parents ask questions and change settings in plain language.\"\ncategory: \"ai-news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"parental-controls\", \"family-safety\", \"screen-time\", \"gemini\", \"google\"]\n---\n\n# Ask Family Link: How Parents Can Manage Screen Time by Chatting With an AI Assistant\n\n> **In short:** Google says Ask Family Link, a new assistant built into the Family Link app, lets parents understand their kids' screen habits, change device settings, and get tailored advice by typing questions. It launches first in the U.S. in English, and Google says a child's screen-time data is not used to train its AI models.\n\nAnyone who has ever dug through menus to pause a phone at dinnertime knows how tiring managing kids' devices can be. Google's new feature aims to make that job feel more like sending a text.\n\n## What Ask Family Link is\n\nFamily Link is Google's app for families. It helps parents set daily limits, create downtime schedules (a set window when a device's apps are restricted), and choose age-appropriate protections across services such as YouTube, Google Search, and Google Play.\n\nAsk Family Link adds a chat box on top of those tools. It runs on Gemini, which is Google's AI model (a program trained to understand and write language). You type a question or request, and the assistant responds in the same conversation.\n\n## What you can do with it\n\nGoogle describes three main jobs for the assistant:\n\n- **Understand screen time.** You can ask for a clearer picture of how your child uses their devices and apps, so you can guide them toward healthier habits.\n- **Change settings in the chat.** Google gives examples such as \"Lock Alex's phone for dinner,\" \"Adjust downtime to 8 p.m.,\" or \"Grant 30 minutes of bonus screen time.\" Google says these changes apply right away.\n- **Get tailored guidance.** The assistant uses your child's current device status and screen-time data, plus some web context, to answer open-ended questions. It can explain why a certain change might help and how to set up tools like School Time or Parent-Managed Contacts.\n\n## How Google says it protects your data\n\nGoogle says the assistant follows strict privacy rules. You can view and delete your Ask Family Link chat history, and you can manage your privacy settings at any time. Google also states that, although the feature is powered by Gemini, your child's screen-time data and parental-control settings are not used to train generative AI models (AI systems that learn from large amounts of content in order to create new content).\n\n## What this means for you\n\n- **In everyday life**: If you find yourself negotiating bedtime or screen limits every evening, you can ask the assistant to change a downtime window or grant extra time in one message.\n- **For your work**: If you work with families, schools, or youth programs, this shows how AI assistants are being built into everyday parenting tools. Think about how you would explain privacy settings to the parents you serve.\n- **If you're just getting started**: Open Family Link first and get comfortable with its menus before you try the chat. Then start with one simple question about your child's screen time.\n- **If you already use it**: Ask for a weekly pattern review, then ask which one setting change might help most. Compare the advice with what you already know about your child's routine before you act on it.\n\nGoogle says the feature is launching in the U.S. in English first, with more markets and languages planned for later. The assistant is meant to make it easier to find the right balance for each child, and every family's balance looks different.\n\n## Wrap-up\n\nAsk Family Link turns parental controls into a conversation: you ask, it explains, and you approve the change. Google says your child's data stays out of AI training and that you can review and delete the chat history. Your next step is simple. If you're a parent in the U.S. who uses Family Link, open the app, check whether the assistant is available to you, and try one question about your child's screen time today.",
+  "original_title": "Ask Family Link makes managing parental controls easier"
+}

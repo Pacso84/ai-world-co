@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.009994800000000002,
+  "at": "2026-12-03T09:27:36.447Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-teach-an-ai-your-writing-voice-using-three-sample-ema.json",
+      "cim": "How to Teach an AI Your Writing Voice Using Three Sample Emails",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-outline-a-five-minute-presentation-with-duck-ai.json",
+      "cim": "How to Ask Duck.ai for a Five-Minute Presentation Outline",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "Az útmutató a DuckDuckGo ismert szolgáltatásaival, ármodelljével és adatvédelmi megközelítésével összhangban lévő Duck.ai funkciókat ír le, anélkül, hogy olyan konkrét technikai állításokat tenne, amelyek ellenőrizhetők lennének."
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "cim": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása alátámasztott a forrásszövegben."
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-11-19-098Z_databricks_cellcentric_gets_more_teams_building_dashboards_wi.json",
+      "cim": "cellcentric gets more teams building dashboards with Databricks AI/BI",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben szereplő összes ténybeli állítást a forrás alátámasztja"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-10-45-698Z_google-gemini_Ask_Family_Link_makes_managing_parental_controls_e.json",
+      "cim": "Ask Family Link makes managing parental controls easier",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi az Ask Family Link forrásban szereplő összes állítását: ez egy új, a Family Link alkalmazásba épített Gemini-vezérelt asszisztens, amely lehetővé teszi a szülők számára, hogy megérjék a képernyőidő-szokásokat, módosítsák a beállításokat és testre szabott tanácsokat kapjanak, "
+    },
+    {
+      "file": "ARTICLE_2026-12-01T12-56-12-418Z_zapier-blog_Zapier_Copilot__Build_Zaps_with_AI.json",
+      "cim": "Zapier Copilot: Build Zaps with AI",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásanyagokat. Minden állítás a Zapier Copilotról, Zapier MCP-ről, AI lépésekről és az árképzésről a források által támogatott."
+    }
+  ]
+}

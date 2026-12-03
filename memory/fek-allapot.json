@@ -1,11 +1,12 @@
 {
-  "at": "2026-12-02T18:37:22.601Z",
-  "db": 6,
+  "at": "2026-12-03T09:17:15.386Z",
+  "db": 7,
   "eszkozok": {
     "Tabletop": 1,
     "Vids": 1,
     "Picsart": 3,
-    "Search": 1
+    "Search": 1,
+    "Family Link": 1
   },
   "minta": [
     {
@@ -37,6 +38,11 @@
       "id": "how-to-opt-out-of-ai-training-on-your-google-search-activity",
       "title": "How to opt out of AI training on your Google Search activity",
       "eszkoz": "Search"
+    },
+    {
+      "id": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
+      "title": "How to use Ask Family Link to manage your child's screen time",
+      "eszkoz": "Family Link"
     }
   ]
 }

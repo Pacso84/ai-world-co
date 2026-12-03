@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-outline-a-five-minute-presentation-with-duck-ai",
+    "company": "DuckDuckGo",
+    "tool": "Duck.ai",
+    "icon": "🎤",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+        "title": "Duck.ai - DuckDuckGo Help Pages"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-03T09:18:15.258Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0052205,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-03T09:18:20.352Z",
+    "slug": "how-to-ask-duck-ai-for-a-five-minute-presentation-outline-step-by-step",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1235
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide with a clear hook, actionable steps, friendly tone, and useful What this means for you section. DuckDuckGo's claims are properly attributed and privacy notes are balanced. The pin limit of five chats should be verified as a hard fact against current DuckDuckGo documentation before final publication, but this is a minor note.",
+      "_aiCost": 0.0035688,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-03T09:20:02.971Z",
+    "seo": {
+      "keywords": [
+        "Duck.ai presentation outline",
+        "how to use Duck.ai",
+        "DuckDuckGo AI chat",
+        "five-minute presentation outline",
+        "AI presentation outline",
+        "Duck.ai for presentations",
+        "AI help writing a talk outline"
+      ],
+      "seo_title": "How to Ask Duck.ai for a Five-Minute Presentation Outline",
+      "meta_description": "Tell Duck.ai, DuckDuckGo's AI chat, your audience and one key message to get a five-minute outline with an opening, three points and a closing question.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-03T09:20:51.478Z"
+    },
+    "fact_verified_at": "2026-12-03T09:27:53.469Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Ask Duck.ai for a Five-Minute Presentation Outline, Step by Step\"\nsubtitle: \"Describe your listeners and your one key message, then get a simple opening, three points and a closing question.\"\ncategory: \"guide\"\naudience: \"business\"\ncompany: \"DuckDuckGo\"\ntool: \"Duck.ai\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"duck-ai\", \"presentations\", \"business\"]\n---\n\n# How to Ask Duck.ai for a Five-Minute Presentation Outline, Step by Step\n\n> **In short:** You can ask Duck.ai, DuckDuckGo's AI chat, to turn your audience and one key message into a five-minute outline with an opening, three points and a closing question. The most important thing to know: Duck.ai knows nothing about your slides or listeners unless you tell it.\n\nShort on time before a meeting, a team update or a class talk? This guide shows you how to use Duck.ai to build a simple outline you can edit and deliver. By the end, you will have a draft structure, a follow-up tweak and a saved chat you can return to. It is written for anyone who presents at work, even if you have never used an AI chat before.\n\n## Before you start\n- A web browser on a computer, tablet or phone, with internet access.\n- Access to Duck.ai. DuckDuckGo says several AI models are free to use in Duck.ai, while its Plus and Pro subscription plans add more advanced models. Check DuckDuckGo's official help center for current plan details.\n- A few facts about your talk: who is listening, how long you have, and the one thing you want them to remember. Allow about 10 minutes.\n\n## Step 1 — Open Duck.ai\nGo to Duck.ai directly in your browser's address bar. You can also start from a DuckDuckGo search page and move on to Duck.ai from there to ask follow-up questions. When it opens, you should see an empty chat with a message box where you type. Your conversation will appear in this chat as you go.\n\nIf the layout looks different on your phone or tablet, look for a Duck.ai link or button on the page. Layouts vary by device and change over time, so DuckDuckGo's official help center is the best place for exact details on your device.\n\nYou'll know it worked when you see an empty chat with a message box ready for typing.\n\n## Step 2 — Describe your audience and your one key message\nClick inside the message box and type a short description of your talk. Be specific about who is listening and what you want them to remember. The more detail you give, the better the outline fits your situation, because Duck.ai has no other information about your meeting. Keep it to two or three sentences, and write it the way you would explain it to a colleague. Avoid pasting confidential company information, and remember that the outline is only as accurate as the details you supply.\n\n💬 Example: \"I'm presenting to [audience type] for five minutes. The one thing I want them to remember is [your key message].\"\n\nYou'll know it worked when your message appears in the chat and an answer begins to appear below it.\n\n## Step 3 — Ask for the five-minute outline\nNow ask for the structure you want. Being explicit about the parts helps the answer stay useful. You are asking for an opening, three main points and a closing question. If the first answer is too long, that is normal. Read it through and move on to the next step, where you can adjust it.\n\n💬 Example: \"Create a simple five-minute presentation outline with an opening, three main points, and a closing question. Keep each point to one sentence.\"\n\nYou'll know it worked when the answer shows a clear opening, three numbered or labeled points and one closing question.\n\n## Step 4 — Ask a follow-up to adjust it\nDuck.ai is built for back-and-forth conversation, so you do not need to start over. Read the outline out loud, or time yourself, and then ask for a change. This is where your own knowledge matters most. If the opening feels flat, or a point is too complicated, say exactly what to change. Your edits should reflect facts you know to be true about your topic. If the AI's answer includes a number or claim you cannot confirm, check it against your own sources before you present.\n\n💬 Example: \"Make the opening a short story about [a relevant situation] and shorten point two so I can say it in 30 seconds.\"\n\nYou'll know it worked when the revised answer reflects your change and keeps the three-point structure.\n\n## Step 5 — Save the chat you want to return to\nDuck.ai has a Recent Chats feature that lets you return to past conversations. DuckDuckGo says it stores these chats locally on your device, not on its own or other remote servers. You can delete a chat one at a time, or delete recent chats with the Fire Button. You can also pin up to five chats to the top of the list, which keeps them easy to find and protects them from the Fire Button within Duck.ai. Pin the chat with your final outline before you close the tab.\n\nIf you cannot find the chat list, look for Recent Chats in Duck.ai's menus, and check DuckDuckGo's official help center for where it appears on your device.\n\nYou'll know it worked when your outline chat appears in your recent chats list, ready to reopen next time.\n\n## Common mistakes\n- **Being too vague about your audience.** Writing \"my team\" gives a generic outline. Fix it by naming the role, the experience level and the situation, such as \"new hires on their first week.\"\n- **Treating the first answer as final.** AI drafts often need trimming. Fix it by asking a follow-up for one specific change, then reading the result out loud.\n- **Assuming it knows your facts.** Duck.ai cannot see your slides, your data or your company's policies. Fix it by checking every number or claim against your own materials before you present.\n\n## What this means for you\n- **In everyday life:** Use this method to plan a short talk for a family event, a school project or a community meeting, adjusting the story in the opening to fit your listeners.\n- **For your business or work:** Prepare a quick five-minute team update, a client overview or a training intro by naming your audience and the one takeaway, then refining the points in follow-ups.\n- **If you're just getting started:** Begin with Steps 2 and 3 only. Even one usable outline shows you how the tool responds to your details.\n\nDuckDuckGo says Duck.ai is designed not to track how you use it, not to store your prompts and not to train on your data. That is the company's own description of its approach, and you can read more in its official help center. Duck.ai still cannot stand up and deliver your talk for you, and it will not know your room, your audience's mood or what happened in last week's meeting.\n\n## Try it now\nOpen Duck.ai and type one sentence: \"I'm presenting to [audience type] for five minutes, and the one thing I want them to remember is [your key message].\" Then ask for the opening, three points and a closing question. Give yourself two minutes, and you will have a first draft to work from.",
+  "original_title": "How to Ask Duck.ai for a Five-Minute Presentation Outline"
+}

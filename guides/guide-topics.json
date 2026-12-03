@@ -9907,7 +9907,12 @@
       "status": "todo",
       "icon": "🧳",
       "proposed_at": "2026-11-25T06:05:58.708Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-03T09:14:57.438Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-ask-an-ai-assistant-to-check-its-own-work-before-you-",
@@ -10278,6 +10283,225 @@
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
+    },
+    {
+      "id": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
+      "company": "Google",
+      "tool": "Family Link",
+      "title": "How to use Ask Family Link to manage your child's screen time",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Step-by-step: opening Family Link, finding the chat, typing questions like 'how much screen time did my child have today' or 'set downtime to 8pm', and approving changes",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-02T03-10-45-698Z_google-gemini_Ask_Family_Link_makes_managing_parental_controls_e.json",
+        "title": "Ask Family Link makes managing parental controls easier"
+      },
+      "created_at": "2026-12-03T09:14:17.633Z"
+    },
+    {
+      "id": "how-to-use-copilot-in-onenote-to-draft-an-email-from-your-bu",
+      "company": "Microsoft",
+      "tool": "Copilot",
+      "title": "How to Use Copilot in OneNote to Draft an Email From Your Bullet Points",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Type rough bullet points on a OneNote page, have Copilot turn them into a polite draft, and edit the result before you send it.",
+      "status": "todo",
+      "icon": "✉️",
+      "proposed_at": "2026-12-03T09:14:57.408Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to use copilot in onenote",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-03"
+      },
+      "horgony": {
+        "at": "2026-12-03T09:14:57.438Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
+    },
+    {
+      "id": "how-to-build-a-two-week-study-schedule-with-duck-ai",
+      "company": "DuckDuckGo",
+      "tool": "Duck.ai",
+      "title": "How to Build a Two-Week Study Schedule With Duck.ai",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Give Duck.ai your exam date, the subjects you need to cover, and how many hours a day you can study, then ask for a day-by-day plan you can print or copy into a calendar.",
+      "status": "todo",
+      "icon": "📚",
+      "priority": "balance",
+      "proposed_at": "2026-12-03T09:15:26.489Z",
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-12-03T09:17:15.412Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
+    },
+    {
+      "id": "how-to-outline-a-five-minute-presentation-with-duck-ai",
+      "company": "DuckDuckGo",
+      "tool": "Duck.ai",
+      "title": "How to Ask Duck.ai for a Five-Minute Presentation Outline",
+      "audience": "business",
+      "level": "beginner",
+      "angle": "Describe your audience and the one thing you want them to remember, then ask for a simple outline with an opening, three points, and a closing question.",
+      "status": "done",
+      "icon": "🎤",
+      "priority": "balance",
+      "proposed_at": "2026-12-03T09:15:26.491Z",
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-12-03T09:17:15.412Z",
+        "ok": true,
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+          "title": "Duck.ai - DuckDuckGo Help Pages"
+        }
+      ],
+      "written_at": "2026-12-03T09:18:15.258Z"
+    },
+    {
+      "id": "how-to-teach-an-ai-your-writing-voice-using-three-sample-ema",
+      "company": "",
+      "tool": "",
+      "title": "How to Teach an AI Your Writing Voice Using Three Sample Emails",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Paste three of your real emails with a short instruction describing your tone, then reuse that instruction so every draft sounds like you.",
+      "status": "done",
+      "icon": "🗣️",
+      "proposed_at": "2026-12-03T09:16:05.885Z",
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-03T09:17:51.167Z"
+    },
+    {
+      "id": "how-to-tailor-one-r-sum-to-several-job-posts-without-startin",
+      "company": "",
+      "tool": "",
+      "title": "How to Tailor One Résumé to Several Job Posts Without Starting Over",
+      "audience": "personal",
+      "level": "intermediate",
+      "angle": "Keep one master résumé, then have the AI rework only the matching bullet points for each job description while you check every claim is true.",
+      "status": "todo",
+      "icon": "💼",
+      "proposed_at": "2026-12-03T09:16:08.930Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu",
+      "company": "Google",
+      "tool": "Gemini",
+      "title": "How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Save your instructions and reference text in a Gem once, so the same weekly task, such as a meeting recap format, starts from the same setup every time.",
+      "status": "todo",
+      "icon": "💎",
+      "proposed_at": "2026-12-03T09:16:59.610Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-describe-a-simple-automation-in-plain-words-with-zapi",
+      "company": "Zapier",
+      "tool": "Zapier",
+      "title": "How to Describe a Simple Automation in Plain Words With Zapier's AI Tools",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Describe a repeating task, like saving email attachments to a folder, in everyday language and let Zapier's AI build the first draft of the automation for you to check.",
+      "status": "todo",
+      "icon": "⚡",
+      "proposed_at": "2026-12-03T09:17:03.193Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-plan-a-gift-budget-for-the-holidays-without-overspend",
+      "company": "",
+      "tool": "",
+      "title": "How to Plan a Gift Budget for the Holidays Without Overspending",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Enter your own total budget and the names on your list, then ask AI to split the money by person and suggest a simple tracking sheet you can update as you buy.",
+      "status": "todo",
+      "icon": "🎁",
+      "proposed_at": "2026-12-03T09:17:05.323Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-use-ai-to-describe-photos-for-someone-who-is-blind-or",
+      "company": "",
+      "tool": "",
+      "title": "How to Use AI to Describe Photos for Someone Who Is Blind or Low Vision",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Upload a photo to an AI assistant and ask for a short description first, then a longer one, so the person can choose how much detail they want.",
+      "status": "todo",
+      "icon": "🖼️",
+      "proposed_at": "2026-12-03T09:17:06.200Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-build-a-weekly-review-routine-inside-one-long-ai-chat",
+      "company": "",
+      "tool": "",
+      "title": "How to Build a Weekly Review Routine Inside One Long AI Chat Thread",
+      "audience": "personal",
+      "level": "intermediate",
+      "angle": "Keep one running conversation for your week, adding wins and open items each Friday, so the AI can help you spot patterns and plan the next week.",
+      "status": "todo",
+      "icon": "🔁",
+      "proposed_at": "2026-12-03T09:17:11.241Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-ask-claude-to-compare-two-versions-of-a-document-and-",
+      "company": "Anthropic",
+      "tool": "Claude",
+      "title": "How to Ask Claude to Compare Two Versions of a Document and Explain Changes",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Paste the old and new versions of a document, ask for a list of meaningful changes ranked by importance, and confirm anything it misses by reading the originals.",
+      "status": "todo",
+      "icon": "🔍",
+      "proposed_at": "2026-12-03T09:17:13.287Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-draft-reply-templates-for-common-customer-questions-w",
+      "company": "",
+      "tool": "",
+      "title": "How to Draft Reply Templates for Common Customer Questions Without Sounding Robotic",
+      "audience": "business",
+      "level": "intermediate",
+      "angle": "Give an AI assistant your five most common customer questions and your real tone examples, then edit each draft so it still sounds like you.",
+      "status": "todo",
+      "icon": "💬",
+      "proposed_at": "2026-12-03T09:17:14.569Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-check-what-personal-details-you-ve-shared-with-an-ai-",
+      "company": "",
+      "tool": "",
+      "title": "How to Check What Personal Details You've Shared With an AI Chatbot",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Scroll back through your old chats for addresses, account numbers or passwords, delete what you can, and learn to redact details before you paste text into any AI tool.",
+      "status": "todo",
+      "icon": "🔒",
+      "proposed_at": "2026-12-03T09:17:15.230Z",
+      "proposed_by": "guide-ideas"
     }
   ],
   "trend_proba": [
@@ -10420,6 +10644,10 @@
     {
       "kifejezes": "copilot outlook prompts",
       "at": "2026-12-02T03:14:03.139Z"
+    },
+    {
+      "kifejezes": "how to use copilot in onenote",
+      "at": "2026-12-03T09:14:33.900Z"
     }
   ]
 }

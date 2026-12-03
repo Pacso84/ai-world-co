@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-03T09:18:15.421Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00833478,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-outline-a-five-minute-presentation-with-duck-ai.json",
+      "article": "ARTICLE_GUIDE_how-to-outline-a-five-minute-presentation-with-duck-ai.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0035688
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-teach-an-ai-your-writing-voice-using-three-sample-ema.json",
+      "article": "ARTICLE_GUIDE_how-to-teach-an-ai-your-writing-voice-using-three-sample-ema.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0034728
+    }
+  ],
+  "finished_at": "2026-12-03T09:18:24.013Z",
+  "duration_seconds": 8.592
+}

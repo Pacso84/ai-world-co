@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-03T09:13:53.859Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00330994,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "article": "ARTICLE_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0026982
+    }
+  ],
+  "finished_at": "2026-12-03T09:13:58.844Z",
+  "duration_seconds": 4.985
+}

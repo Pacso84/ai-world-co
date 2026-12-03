@@ -1,0 +1,47 @@
+{
+  "started_at": "2026-12-03T09:12:28.129Z",
+  "total": 5,
+  "passed": 3,
+  "failed": 2,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01643622,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-01T12-56-12-418Z_zapier-blog_Zapier_Copilot__Build_Zaps_with_AI.json",
+      "article": "ARTICLE_2026-12-01T12-56-12-418Z_zapier-blog_Zapier_Copilot__Build_Zaps_with_AI.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.00069196
+    },
+    {
+      "writer": "WRITER_2026-12-02T03-10-45-698Z_google-gemini_Ask_Family_Link_makes_managing_parental_controls_e.json",
+      "article": "ARTICLE_2026-12-02T03-10-45-698Z_google-gemini_Ask_Family_Link_makes_managing_parental_controls_e.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0031008
+    },
+    {
+      "writer": "WRITER_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "rejected": "REJECTED_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
+      "decision": "FAIL",
+      "cost_usd": 0.0025518
+    },
+    {
+      "writer": "WRITER_2026-12-02T03-11-19-098Z_databricks_cellcentric_gets_more_teams_building_dashboards_wi.json",
+      "article": "ARTICLE_2026-12-02T03-11-19-098Z_databricks_cellcentric_gets_more_teams_building_dashboards_wi.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.003078
+    },
+    {
+      "writer": "WRITER_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "rejected": "REJECTED_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "decision": "FAIL",
+      "score": 7,
+      "cost_usd": 0.0046386
+    }
+  ],
+  "finished_at": "2026-12-03T09:13:37.771Z",
+  "duration_seconds": 69.642
+}
