@@ -875,7 +875,8 @@ async function prepareReel(ROOT, join) {
         console.log((maMarPb ? '♻️  Promptépítő-reklám újragyártása' : '🧩 Promptépítő-reklám készül')
           + ' — cél: ' + cel + ', ' + cards.length + ' tábla');
         mkdirSync(kiDirB, { recursive: true });
-        const kepUtakB = promoKepUtak({ ROOT, join, fs: { readdirSync, readFileSync, existsSync }, db: cards.length, temak: pbMod.pbTemak(nB) });
+        const kepUtakB = pbMod.pbKepUtak({ ROOT, join, existsSync, n: nB })   // az eszköz saját képernyői; tartalék: borítók
+          || promoKepUtak({ ROOT, join, fs: { readdirSync, readFileSync, existsSync }, db: cards.length, temak: pbMod.pbTemak(nB) });
         const rb = await renderVideo(cards, { out: utvonalB, workDir: join(ROOT, '.video-munka'), kepUtak: kepUtakB });
         try { rmSync(join(ROOT, '.video-munka'), { recursive: true, force: true }); } catch { /* */ }
         console.log('   ✅ ' + rb.seconds.toFixed(1) + ' mp');

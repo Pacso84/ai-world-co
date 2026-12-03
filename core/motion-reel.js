@@ -565,7 +565,8 @@ async function main() {
         for (const c of cards) console.log('   «' + c.mond + '»');
         console.log('📝 leírás:\n' + pb.pbCaption({ n: nP }));
         if (dry) continue;
-        const kepUtak = promoKepUtak({ ROOT, join, fs: { readdirSync: fs.readdirSync, readFileSync: fs.readFileSync, existsSync: fs.existsSync }, db: cards.length, temak: pb.pbTemak(nP) });
+        const kepUtak = pb.pbKepUtak({ ROOT, join, existsSync: fs.existsSync, n: nP })
+          || promoKepUtak({ ROOT, join, fs: { readdirSync: fs.readdirSync, readFileSync: fs.readFileSync, existsSync: fs.existsSync }, db: cards.length, temak: pb.pbTemak(nP) });
         const r = await sv.renderVideo(cards, { out: join(kiDir, `pb-minta-${nP}-${cel}.mp4`), workDir: join(kiDir, '.munka-' + n), kepUtak });
         rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
         console.log(`✅ pb-minta-${nP}-${cel}.mp4 — ${r.seconds.toFixed(1)} mp`);
