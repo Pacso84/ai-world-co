@@ -30,7 +30,9 @@ import { postsPerRun, usedThisMonth, MONTHLY_CAP } from '../../core/make-budget.
 // és friss-e. Ugyanez a buffer-poster.js-ben is kellett, és KARAKTERRE
 // lemásolva élt a két fájlban — semmi nem tartotta szinkronban. Most egy
 // példány van: core/social-published.js (teszt + bekötés-őr mellette).
-import { isArticleFile, buildPublishedMap, queueStatus } from '../../core/social-published.js';
+import { isArticleFile, buildPublishedMap, queueStatus, realSlug } from '../../core/social-published.js';
+// 📺 a heti összefoglaló csak videóként (2026-12-03, core/heti-csak-video.js)
+import { hetiCsakVideo } from '../../core/heti-csak-video.js';
 import { cikkKint } from '../../core/cikk-kint.js';
 // A Make-ben elbukott fotóposzt magától vissza a sorba + lecsengés friss deploy után (2026-11-17).
 import { fbUjraproba, LECSENGES_FOTO_MS } from '../../core/fb-ujraproba.js';
@@ -118,6 +120,13 @@ async function main() {
     // a körre. A néma eldobás visszafordíthatatlan, a várakozás nem.
     const st = queueStatus(pub, post, now);
     if (!st) continue;
+    // 📺 A HETI ÖSSZEFOGLALÓ CSAK VIDEÓKÉNT (2026-12-03, user): a Facebookra a heti MI-híradó Reelje viszi
+    // (core/hirado-kuldes.js) — a sima képes poszt duplikáció lenne.
+    if (hetiCsakVideo(realSlug(post), 'facebook')) {
+      post.posted_fb = 'skipped-heti-video';
+      if (!DRY) writeFileSync(path, JSON.stringify(post, null, 2), 'utf-8');
+      continue;
+    }
     // Ami REELKÉNT már kiment, az képként nem megy ki (2026-09-27, user-szabály).
     // A Reel-küldés (reel-post --send) a CI-ban ELŐTTE fut, és a cikk reel_at-ját írja.
     if (st.reel) {

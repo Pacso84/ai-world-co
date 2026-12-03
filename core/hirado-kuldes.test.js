@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { fbFelirat, bufferSzoveg, hatravan, automataMehet, BUFFER_MEZO, HIRADO_DIR } from './hirado-kuldes.js';
-import { BIO_LINE, AI_JELOLES } from './social-text.js';
+import { BIO_LINE, AI_JELOLES, THREADS_VIDEO_BE } from './social-text.js';
+import { hiradoVideoCsatornak } from './heti-csak-video.js';
 
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
@@ -28,8 +29,12 @@ t('TikTok: begépelhető domain (nincs kattintható link), Threads: a cikk linkj
 });
 
 t('jelölés: ami kiment, az nincs a hátralévők között; csak tiktok/threads a Bufferen', () => {
-  assert.deepEqual(hatravan(H), ['posted_fb', 'posted_tiktok', 'posted_threads']);
-  assert.deepEqual(hatravan({ ...H, posted_fb: 'x', posted_tiktok: 'y' }), ['posted_threads']);
+  const mind = { csatornak: ['facebook', 'tiktok', 'threads'] };   // ha a Threads-videó visszajön
+  assert.deepEqual(hatravan(H, mind), ['posted_fb', 'posted_tiktok', 'posted_threads']);
+  assert.deepEqual(hatravan({ ...H, posted_fb: 'x', posted_tiktok: 'y' }, mind), ['posted_threads']);
+  // alapból a csatornák a Threads-videó kapcsolótól függnek (core/heti-csak-video.js)
+  assert.deepEqual(hatravan(H), hiradoVideoCsatornak().map(c => ({ facebook: 'posted_fb', tiktok: 'posted_tiktok', threads: 'posted_threads' })[c]));
+  if (!THREADS_VIDEO_BE) assert.deepEqual(hatravan({ ...H, posted_fb: 'x', posted_tiktok: 'y' }), [], 'Threads-videó KI → nincs hátralévő');
   assert.deepEqual(Object.keys(BUFFER_MEZO).sort(), ['threads', 'tiktok']);
 });
 
