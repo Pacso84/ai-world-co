@@ -5,9 +5,10 @@ name: AI World Co. — auto pipeline
 # A gépednek NEM kell bekapcsolva lennie — a GitHub szerverén fut, ingyen.
 on:
   schedule:
-    # 12-01 (user: „Igen, állítsd át”): kerek óra helyett :23 — 11-17 óta a '0 */8' egyik futása szinte naponta
-    # el sem indult (kerek órán a GitHub ütemezője túlterhelt, „legjobb szándék”). A 8 órás köz változatlan.
-    - cron: '23 1,9,17 * * *'   # 01:23, 09:23, 17:23 UTC (naponta 3x)
+    # 12-03: VISSZA '0 */8'-ra. A 12-01-i ':23 1,9,17' óta EGYETLEN ütemezett futás sem indult
+    # (12-02: 0/3, 12-03: 0/3, ki-be kapcsolás után sem); a '0 */8' 11-17–12-01 között napi ~2-t hozott.
+    # A kimaradót az őrkutya (Cloudflare Worker) pótolja.
+    - cron: '0 */8 * * *'       # 00:00, 08:00, 16:00 UTC (naponta 3x)
   workflow_dispatch: {}       # kézi indítás a GitHub felületről is
 
   # 🐕 ŐRKUTYA (2026-08-27): a Cloudflare Worker cron-ja indítja, HA a GitHub
