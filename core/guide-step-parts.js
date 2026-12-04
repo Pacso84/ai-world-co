@@ -32,6 +32,9 @@ function mondatHatarok(szoveg, idx) {
   let eleje = 0;
   for (let i = idx - 1; i >= 0; i--) {
     if (/[.!?]/.test(szoveg[i]) && /\s/.test(szoveg[i + 1] || '')) { eleje = i + 1; break; }
+    // 12-04: a mondatvég után záró idézőjel / ** is állhat („…press release."** You'll know…")
+    const zar = /[.!?]/.test(szoveg[i]) && szoveg.slice(i + 1, i + 6).match(/^["'”’»)*]+(?=\s)/);
+    if (zar) { eleje = i + 1 + zar[0].length; break; }
     if (szoveg[i] === '\n') { eleje = i + 1; break; }
   }
   let vege = szoveg.length;
@@ -55,9 +58,19 @@ function kiemel(md, rx, { utolso = false } = {}) {
   }
   if (!talalatok.length) return null;
   const idx = utolso ? talalatok[talalatok.length - 1] : talalatok[0];
-  const [eleje, vege] = mondatHatarok(s, idx);
+  let [eleje, vege] = mondatHatarok(s, idx);
+  // Címkés doboz-bekezdés („**Ha máshogy néz ki:** … . Az is lehet, …"): a találat a félkövér címkében
+  // van → a bekezdés VÉGÉIG tart, különben a 2. mondata árván, szóközzel kezdve a fő szövegben marad (12-04).
+  const cm = s.slice(eleje).match(/^\*\*([^*\n]+?)\*\*/);
+  if (cm && idx - eleje < cm[0].length) {
+    const p = s.indexOf('\n\n', eleje);
+    vege = p < 0 ? s.length : p;
+  }
   const kiemelt = s.slice(eleje, vege).trim().replace(/^[-*]\s+/, '');
   if (kiemelt.length < 12) return null;
+  // Párosítatlan ** (a félkövér a mondaton túl ér) → nem bontunk: a lépés a régi nézetben marad,
+  // különben a dobozban és a fő szövegben is félbe vágott félkövér állna (12-04).
+  if ((kiemelt.match(/\*\*/g) || []).length % 2) return null;
   const maradek = (s.slice(0, eleje) + ' ' + s.slice(vege)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim();
   return { maradek, kiemelt };
 }
@@ -76,12 +89,27 @@ const MASKEPP_ELEJE = {
   es: /^(?:\*\*)?si (?:se ve|lo ves) (?:distinto|diferente)[:,—–-]?\s*/i
 };
 function eleje(mondat, rx) {
+  // 2026-12-04 (élő hiba, ~190 útmutató): ha CSAK A CÍMKE félkövér („**Ha máshogy néz ki:** ha nem
+  // látod…"), a régi levágás a záró **-t bent hagyta és elé még egy nyitót tett → „**** ha nem látod".
+  // Ilyenkor a teljes félkövér címke a doboz címe: levágjuk a ** párral együtt, a maradék sima szöveg.
+  const cimke = String(mondat).match(/^\*\*([^*]+?)\*\*\s*/);
+  if (cimke) {
+    const lbl = cimke[1].trim() + ' ';
+    const lm = lbl.match(rx);
+    if (lm && lm[0].length >= lbl.length) {
+      const maradek = String(mondat).slice(cimke[0].length).replace(/^[:,—–-]\s*/, '').trim();
+      return maradek.length < 8 ? mondat : maradek;
+    }
+  }
   const m = String(mondat).match(rx);
   if (!m) return mondat;
   const maradek = mondat.slice(m[0].length).trim();
   if (maradek.length < 8) return mondat;
-  // a nyitó ** párját is rendbe tesszük: ha a levágott rész **-gal kezdődött, a maradék is azzal kezdődjön
-  return (m[0].startsWith('**') ? '**' : '') + maradek;
+  // a nyitó ** párját is rendbe tesszük: ha a levágott részben PÁRATLAN számú ** volt (a nyitó a
+  // levágottban, a záró a maradékban), a maradék is azzal kezdődjön. Ha a levágott részben a pár
+  // mindkét fele benne volt („**Akkor tudod, hogy sikerült,** ha …"), nem kell (12-04).
+  const levagottJel = (m[0].match(/\*\*/g) || []).length;
+  return (levagottJel % 2 ? '**' : '') + maradek;
 }
 
 /**

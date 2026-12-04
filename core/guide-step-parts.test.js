@@ -48,6 +48,48 @@ t('a doboz szövege nem ismétli a doboz címét (élő kép 09-27)', () => {
   assert.match(b, /dobozSzoveg\(reszek\.siker, 'siker', LANG\)/);
 });
 
+t('🔑 csak a CÍMKE félkövér („**Ha máshogy néz ki:** ha…”) → nincs „****” (élő hiba 12-04, ~190 útmutató)', () => {
+  // A user egy külső bírálatból hozta: a /hu/article/how-to-generate-images-with-google-gemini-…
+  // dobozában „**** ha nem látod…” állt. A levágás a záró **-t bent hagyta, és elé még egy nyitót tett.
+  assert.equal(dobozSzoveg("**You'll know it worked when** the Images page shows a text box.", 'siker', 'en'), 'the Images page shows a text box.');
+  assert.equal(dobozSzoveg("**If it looks different:** if you don't see Images, sign in.", 'maskepp', 'en'), "if you don't see Images, sign in.");
+  assert.equal(dobozSzoveg('**Ha máshogy néz ki:** ha nem látod a Képek pontot, jelentkezz be.', 'maskepp', 'hu'), 'ha nem látod a Képek pontot, jelentkezz be.');
+  assert.equal(dobozSzoveg('**Akkor sikerült, ha** a Képek oldalon megjelennek a sablonok.', 'siker', 'hu'), 'a Képek oldalon megjelennek a sablonok.');
+  assert.equal(dobozSzoveg('**Sabrás que funcionó cuando** aparezca la imagen.', 'siker', 'es'), 'aparezca la imagen.');
+  assert.equal(dobozSzoveg('**Si se ve distinto:** busca el menú Imágenes.', 'maskepp', 'es'), 'busca el menú Imágenes.');
+  // a régi alak (az EGÉSZ mondat félkövér) változatlanul jó marad
+  assert.equal(dobozSzoveg('**If it looks different: tap the ⋯ menu.**', 'maskepp', 'en'), '**tap the ⋯ menu.**');
+});
+
+t('a címkés („**…:**”) doboz-bekezdés EGÉSZBEN a dobozba kerül, nem szakad le a 2. mondata', () => {
+  const md = 'Kattints a Képek pontra.\n\n**Ha máshogy néz ki:** ha nem látod a **Képek** pontot, jelentkezz be. Az is lehet, hogy a funkció még nem érhető el.';
+  const r = lepesReszek(md, 'hu');
+  assert.equal(r.maskepp, '**Ha máshogy néz ki:** ha nem látod a **Képek** pontot, jelentkezz be. Az is lehet, hogy a funkció még nem érhető el.');
+  assert.equal(r.fo, 'Kattints a Képek pontra.');
+});
+
+t('🔒 a VALÓDI útmutatókon egyetlen doboz-szöveg sem kezdődik „****”-gal, és nincs párosítatlan **', () => {
+  const STEP = /^##\s*(?:(?:step|paso)\s*\d*|\d+\s*\.?\s*l[ée]p[ée]s)/im;
+  const AD = join(ROOT, 'content', 'articles'), TD = join(ROOT, 'content', 'translations');
+  const rossz = [];
+  for (const f of readdirSync(AD).filter(x => x.startsWith('ARTICLE_'))) {
+    const d = JSON.parse(readFileSync(join(AD, f), 'utf-8'));
+    if (!utmutatoE(f, d)) continue;
+    const tr = existsSync(join(TD, f)) ? JSON.parse(readFileSync(join(TD, f), 'utf-8')) : {};
+    for (const [ny, md] of [['en', d.article_markdown], ['hu', tr.hu], ['es', tr.es]]) {
+      for (const l of String(md || '').split(/\n(?=##\s)/).filter(s => STEP.test(s))) {
+        const r = lepesReszek(l.split('\n').slice(1).join('\n'), ny);
+        for (const [k, x] of [['siker', r.siker], ['maskepp', r.maskepp]]) {
+          if (!x) continue;
+          const o = dobozSzoveg(x, k, ny);
+          if (/^\*{3,}/.test(o) || ((o.match(/\*\*/g) || []).length % 2)) rossz.push(`${ny} ${f.slice(14, 50)}: ${o.slice(0, 50)}`);
+        }
+      }
+    }
+  }
+  assert.equal(rossz.length, 0, rossz.length + ' hibás doboz, pl. ' + rossz.slice(0, 3).join(' | '));
+});
+
 t('ha nincs ilyen mondat, a lépés ÉRINTETLEN', () => {
   const md = 'Open the app and sign in with your account.';
   assert.deepEqual(lepesReszek(md, 'en'), { fo: md, siker: '', maskepp: '' });
