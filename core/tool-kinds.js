@@ -137,8 +137,11 @@ const OTHER_NAMES = [
   'Google Photos',                    // fotótár AI-szerkesztéssel, nem generátor
   // 2026-12-02: a 11-30-i új hivatalos súgók (Google Meet/Docs, Microsoft Word) útmutatói — irodai/videóhívás-
   // alkalmazások beépített MI-vel, nem chatbotok. A 'Meet' alak élő útmutatóban áll (how-to-check-and-adjust-
-  // video-resolution-in-google-meet-on-the-web); a puszta 'Word'/'Docs' szándékosan NINCS (köznév, téves egyezés).
-  'Google Meet', 'Meet', 'Google Docs', 'Microsoft Word',
+  // video-resolution-in-google-meet-on-the-web).
+  // 2026-12-04: a 'Docs' alak is élő útmutatóban áll (add-inline-captions-…, a canonicalChip a „Google ”
+  // cégnevet levágja, mint a Meetnél) → a tool-kinds.test.js őrszeme pirosra váltott. A regiszter PONTOS
+  // névegyezésű (normalize + Map), így a köznév-alak nem okoz téves egyezést; a 'Word' ugyanezért előre bent.
+  'Google Meet', 'Meet', 'Google Docs', 'Docs', 'Microsoft Word', 'Word',
   'Hugging Face Spaces'
 ];
 
