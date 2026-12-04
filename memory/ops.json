@@ -1285,16 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179529613346226",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „Every major AI service has a billing page where you can set a hard cap on what you'll be c”): \"Vibe coding security: How to be sure your vibe-cod\" — A forrás egyértelműen az RLS-t (sor-szintű adatbázisbiztonság) azonosítja a legfontosabb biztonsági intézkedésként, nem a költségkorlátokat.",
-      "ref": "ARTICLE_2026-09-17T02-18-56-349Z_zapier-blog_Vibe_coding_security__How_to_be_sure_your_vibe-cod.json",
-      "open": true,
-      "at": "2026-11-21T21:22:13.462Z"
-    },
-    {
       "id": "m179532006426076",
       "from": "pairing",
       "to": "guide",
@@ -2682,6 +2672,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
       "ref": "mobile",
       "at": "2026-12-04T23:03:02.403Z"
+    },
+    {
+      "id": "m179642628373047",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-04T23:18:03.730Z"
     }
   ]
 }
