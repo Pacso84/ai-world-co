@@ -2273,7 +2273,10 @@ function supportLine() {
 function buildArticlePage(a, { teljes = false } = {}) {
   const cat = CATEGORIES[a.category] || CATEGORIES.other;
   const aud = AUDIENCES[a.audience] || AUDIENCES.both;
-  const tagsHtml = a.tags.length
+  // A címkék angol slugok (#image-generation, #small-business), nem kattinthatók és nincs fordításuk →
+  // magyar/spanyol lapon NEM írjuk ki (2026-12-04, külső bírálat a /hu/ Flux 3.1 Picsart-hírről; szabály:
+  // nem angol oldalon nincs angol szöveg). Őr: core/sablon-nyelv.test.js.
+  const tagsHtml = a.tags.length && LANG === 'en'
     ? `<div class="article__tags">${a.tags.map(t => `<span class="minitag">#${escapeHtml(t)}</span>`).join('')}</div>`
     : '';
   const rovidCsalas = Boolean(CSALAS_FIGYELO_BE && a.csalas && !teljes && a.bodyHtmlRovid);
