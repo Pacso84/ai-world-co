@@ -1,6 +1,6 @@
 # Kreátor-műhely + böngészős videóvágó (csendvágás + felirat) — terv
 
-Dátum: 2026-12-04 · Állapot: TERV (user-jóváhagyásra vár) · Kutatás: `memoria/reports/Kreátor-eszközök kutatás (2026-12-04).md`
+Dátum: 2026-12-04 · Állapot: JÓVÁHAGYVA (user, 12-04: „igen!” + megosztás-gomb) · Kutatás: `memoria/reports/Kreátor-eszközök kutatás (2026-12-04).md`
 
 ## 1. Miért (a user szavaival)
 
@@ -111,7 +111,14 @@ User döntése: **A** (12-04). Ha a telefonos mérés elfogadhatatlan, a C kés�
    visszavonható (megtartom ezt a részt). Ez KÖTELEZŐ, mert a felismerés hibázik.
 6. **Kimenet**: MP4 (H.264 + AAC; Mediabunny újrakódolás, a megtartott szakaszok összefűzve, a felirat canvasra rajzolva
    képkockánként), eredeti képarány és felbontás (max 1080p; felette lekicsinyítés). Letöltés: MP4 + opcionálisan .srt.
-7. Semmit nem tárolunk (sem localStorage, sem szerver) — az oldal bezárásával minden eltűnik.
+7. **Megosztás** (user, 12-04 a jóváhagyáskor: „lehessen megosztani más közösségi médiában, ha akarják!”):
+   a kész MP4 alatt „📤 Megosztás” gomb → Web Share API fájllal (`navigator.canShare({ files })` → `navigator.share`)
+   → a telefon saját megosztó menüje (TikTok, Instagram, Facebook, YouTube, WhatsApp… ami telepítve van); a videó a
+   telefonról közvetlenül az appba megy, rajtunk nem halad át. Ha a böngésző nem tudja (asztali gép, FB-appon belüli
+   böngésző, régi iOS): a gomb el sem jelenik, a letöltés marad + egy mondat, hogyan töltse fel az appban.
+   „Lájkot/megosztást SOHA nem kérünk” szabály: a gomb csak lehetőség, felszólító szöveg nincs. A 0. kapu ezt is
+   kipróbálja (Chrome + FB-app).
+8. Semmit nem tárolunk (sem localStorage, sem szerver) — az oldal bezárásával minden eltűnik.
 
 ### 6.3 Kód-szerkezet (javaslat, a mostani mintát követve)
 - `core/videovago.js`: TISZTA függvények, Node-ban tesztelhetően (mint az `eszkozMag`): csendkeresés PCM-ből,
