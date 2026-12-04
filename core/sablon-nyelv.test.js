@@ -38,5 +38,9 @@ t('🌗 a sötét mód és a menü gombjának felirata fordított (nincs beéget
   for (const k of ['themeToggle', 'menuLabel']) assert.equal((src.match(new RegExp(`${k}: '`, 'g')) || []).length, 3, `${k}: nincs meg mindhárom nyelven`);
 });
 
+t('#️⃣ az angol címke-cédulák (article__tags) csak az angol lapon jelennek meg', () => {
+  assert.match(src, /const tagsHtml = a\.tags\.length && LANG === 'en'/, 'a címkesor nincs az angol nyelvhez kötve');
+});
+
 if (hiba) { console.log(`\n❌ sablon-nyelv.test: ${hiba} hiba`); process.exit(1); }
 console.log('✅ sablon-nyelv.test: mind rendben');
