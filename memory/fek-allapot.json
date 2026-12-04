@@ -1,12 +1,13 @@
 {
-  "at": "2026-12-03T09:17:15.386Z",
-  "db": 7,
+  "at": "2026-12-04T00:15:30.756Z",
+  "db": 8,
   "eszkozok": {
     "Tabletop": 1,
     "Vids": 1,
     "Picsart": 3,
     "Search": 1,
-    "Family Link": 1
+    "Family Link": 1,
+    "Muse Charm": 1
   },
   "minta": [
     {
@@ -43,6 +44,11 @@
       "id": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
       "title": "How to use Ask Family Link to manage your child's screen time",
       "eszkoz": "Family Link"
+    },
+    {
+      "id": "how-to-get-and-set-up-your-muse-charm-device",
+      "title": "How to Get and Set Up Your Muse Charm Device",
+      "eszkoz": "Muse Charm"
     }
   ]
 }
