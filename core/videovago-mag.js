@@ -1,0 +1,177 @@
+// ===================================================================
+// 🎬 VIDEÓVÁGÓ — a tiszta számítási mag (2026-12-04)
+// ===================================================================
+//
+// MIÉRT VAN: a user 12-04-én: „csináljunk influenszereknek segítő oldalt MI-vel!” → „Egy hasonló,
+// egyszerűbb vágót az oldalra, ami böngészőben fut, mindenkinek, telepítés nélkül: csendvágás +
+// felirat.” A-út (user: „a”): MINDEN a látogató gépén fut, semmit nem töltünk fel.
+// Terv: docs/superpowers/specs/2026-12-04-kreator-muhely-vago-design.md
+//
+// MIT CSINÁL: csak számol — csendkeresés a hangmintákból, a megtartott szakaszok, az idővonal
+// átszámítása a vágások után, a feliratsorok és az SRT. Nincs benne DOM, fájl- és hálózatkezelés.
+//
+// ⚠️ KÉT HELYEN FUT UGYANAZ A FÁJL: a Node-tesztben (core/videovago-mag.test.js) ÉS a böngészőben —
+// a build `/assets/free/vago/mag.js`-ként másolja ki (core/videovago-lib.js). Ezért NEM importálhat
+// semmit, és nem hivatkozhat böngésző- vagy Node-objektumra (a teszt ezt szövegesen őrzi).
+// ===================================================================
+
+// A vágás erőssége: legalább ennyi ideig tartó csendet vágunk ki; a csendküszöb = zajpadló + eltolás.
+export const ERO_FOKOK = {
+  enyhe: { minCsendS: 0.8, eltolasDb: 6 },
+  kozepes: { minCsendS: 0.55, eltolasDb: 8 },
+  eros: { minCsendS: 0.35, eltolasDb: 10 }
+};
+export const RAHAGYAS_S = 0.12;     // a megtartott rész mindkét szélén — hogy ne „harapja el” a szavakat
+export const MIN_MEGTART_S = 0.15;  // ennél rövidebb megmaradt darab csak villanás lenne → eldobjuk
+export const MAX_HOSSZ_S = 180;     // a telefon memóriája miatt (spec 6.2)
+export const MAX_BAJT = 300 * 1024 * 1024;
+
+// Ha a hangos és a halk rész között nincs legalább ekkora különbség, nincs mit kivágni
+// (csupa beszéd vagy csupa zene/csend) — a küszöb a „hangos” szint alá ennyivel kerül.
+const KONTRASZT_DB = 20;
+const SOR_SZUNET_S = 0.8;           // ekkora szünet után új feliratsor indul
+
+/** Ablakonkénti RMS-energia. */
+export function rmsAblakok(pcm, sampleRate, ablakS) {
+  if (ablakS === undefined) ablakS = 0.02;
+  const n = Math.max(1, Math.round(ablakS * sampleRate));
+  const db = Math.floor(pcm.length / n);
+  const ki = new Float32Array(db);
+  for (let a = 0; a < db; a++) {
+    let s = 0;
+    for (let i = a * n; i < (a + 1) * n; i++) s += pcm[i] * pcm[i];
+    ki[a] = Math.sqrt(s / n);
+  }
+  return ki;
+}
+
+function percentilis(rendezett, p) {
+  if (!rendezett.length) return 0;
+  const i = Math.min(rendezett.length - 1, Math.max(0, Math.floor(p * (rendezett.length - 1))));
+  return rendezett[i];
+}
+
+/** Csend-szakaszok másodpercben. Zajpadló = a dB-értékek 10. percentilise; küszöb = padló + eltolás,
+ *  de legfeljebb a hangos szint (95. percentilis) − 20 dB — így csupa beszédnél / csupa csendnél nem vág. */
+export function csendek(rms, ablakS, ero) {
+  const fok = ERO_FOKOK[ero] || ERO_FOKOK.kozepes;
+  const dB = Array.prototype.map.call(rms, function (r) { return 20 * Math.log10(r + 1e-9); });
+  const rendezett = dB.slice().sort(function (a, b) { return a - b; });
+  const padlo = percentilis(rendezett, 0.1);
+  const csucs = percentilis(rendezett, 0.95);
+  const kuszob = Math.min(padlo + fok.eltolasDb, csucs - KONTRASZT_DB);
+  const ki = [];
+  let kezd = -1;
+  for (let i = 0; i <= dB.length; i++) {
+    const halk = i < dB.length && dB[i] < kuszob;
+    if (halk && kezd < 0) kezd = i;
+    if (!halk && kezd >= 0) {
+      if ((i - kezd) * ablakS >= fok.minCsendS) ki.push({ start: kezd * ablakS, end: i * ablakS });
+      kezd = -1;
+    }
+  }
+  return ki;
+}
+
+/** A csendek komplementere, ráhagyással; az egymásba érők összeolvadnak, a túl rövidek kiesnek. */
+export function megtartott(csendLista, hosszS, rahagyasS) {
+  if (rahagyasS === undefined) rahagyasS = RAHAGYAS_S;
+  const nyers = [];
+  let t = 0;
+  const rendezett = csendLista.slice().sort(function (a, b) { return a.start - b.start; });
+  for (const c of rendezett) {
+    if (c.start > t) nyers.push({ start: t, end: c.start });
+    t = Math.max(t, c.end);
+  }
+  if (t < hosszS) nyers.push({ start: t, end: hosszS });
+  const ki = [];
+  for (const d of nyers) {
+    const s = Math.max(0, d.start - rahagyasS), e = Math.min(hosszS, d.end + rahagyasS);
+    const elozo = ki[ki.length - 1];
+    if (elozo && s <= elozo.end) elozo.end = Math.max(elozo.end, e);
+    else ki.push({ start: s, end: e });
+  }
+  return ki.filter(function (d) { return d.end - d.start >= MIN_MEGTART_S; });
+}
+
+/** Eredeti idő → a vágott videó ideje; a kivágott részbe eső időre null. */
+export function atszamol(t, megt) {
+  let eltolas = 0;
+  for (const d of megt) {
+    if (t < d.start) return null;
+    if (t <= d.end) return eltolas + (t - d.start);
+    eltolas += d.end - d.start;
+  }
+  return null;
+}
+
+/** A szavak a vágott idővonalon: a teljesen kivágott kimarad, a részben kivágott a legnagyobb
+ *  megmaradt darabjára szorul. */
+export function szavakAt(szavak, megt) {
+  const ki = [];
+  for (const sz of szavak) {
+    let legjobb = null, atfedes = 0;
+    for (const d of megt) {
+      const a = Math.min(sz.end, d.end) - Math.max(sz.start, d.start);
+      if (a > atfedes) { atfedes = a; legjobb = d; }
+    }
+    if (!legjobb) continue;
+    const s = atszamol(Math.max(sz.start, legjobb.start), megt);
+    const e = atszamol(Math.min(sz.end, legjobb.end), megt);
+    ki.push({ w: sz.w, start: s, end: e });
+  }
+  return ki;
+}
+
+/** Feliratsorok: új sor mondatvégnél, `maxKar` elérésekor és nagy szünet után. */
+export function sorokba(szavak, maxKar) {
+  if (maxKar === undefined) maxKar = 42;
+  const sorok = [];
+  let akt = null;
+  const lezar = function () { if (akt && akt.szavak.length) sorok.push(akt); akt = null; };
+  for (const sz of szavak) {
+    if (akt) {
+      const utolso = akt.szavak[akt.szavak.length - 1];
+      const hossz = akt.szavak.map(function (x) { return x.w; }).join(' ').length + 1 + sz.w.length;
+      if (hossz > maxKar || sz.start - utolso.end > SOR_SZUNET_S) lezar();
+    }
+    if (!akt) akt = { start: sz.start, end: sz.end, szavak: [] };
+    akt.szavak.push(sz);
+    akt.end = sz.end;
+    if (/[.!?…]$/.test(sz.w)) lezar();
+  }
+  lezar();
+  return sorok;
+}
+
+function idoSrt(t) {
+  const ms = Math.round(t * 1000);
+  const p = function (n, h) { return String(n).padStart(h, '0'); };
+  return p(Math.floor(ms / 3600000), 2) + ':' + p(Math.floor(ms / 60000) % 60, 2) + ':' + p(Math.floor(ms / 1000) % 60, 2) + ',' + p(ms % 1000, 3);
+}
+
+/** SubRip (.srt) szöveg. */
+export function srt(sorok) {
+  return sorok.map(function (s, i) {
+    return (i + 1) + '\n' + idoSrt(s.start) + ' --> ' + idoSrt(s.end) + '\n' + s.szavak.map(function (x) { return x.w; }).join(' ') + '\n\n';
+  }).join('');
+}
+
+/** A `t` időpontban elhangzó szó indexe a soron belül; ha épp nincs szó, -1. */
+export function aktivIndex(sor, t) {
+  for (let i = 0; i < sor.szavak.length; i++) if (t >= sor.szavak[i].start && t <= sor.szavak[i].end) return i;
+  return -1;
+}
+
+/** Elfér-e a videó a telefon memóriájában — a nehéz letöltés ELŐTT ellenőrizzük. */
+export function korlatEllenor(hosszS, bajt) {
+  if (hosszS > MAX_HOSSZ_S) return { ok: false, kod: 'HOSSZ' };
+  if (bajt > MAX_BAJT) return { ok: false, kod: 'MERET' };
+  return { ok: true };
+}
+
+/** A videószerkesztéshez hiányzó böngésző-képességek (pl. a Facebook-app belső böngészőjében). */
+export function kepessegek(g) {
+  return ['VideoDecoder', 'VideoEncoder', 'AudioDecoder', 'AudioEncoder', 'WebAssembly', 'Worker']
+    .filter(function (n) { return !g || g[n] === undefined || g[n] === null; });
+}
