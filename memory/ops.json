@@ -1,134 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179612994047488",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-01T12:59:00.474Z",
-      "updated": "2026-12-01T12:59:05.410Z"
-    },
-    {
-      "id": "t179612994541146",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-01T12:59:05.411Z",
-      "updated": "2026-12-01T12:59:17.156Z"
-    },
-    {
-      "id": "t179612995715734",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-01T12:59:17.157Z",
-      "updated": "2026-12-01T12:59:38.507Z"
-    },
-    {
-      "id": "t179618098994358",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-02T03:09:49.943Z",
-      "updated": "2026-12-02T03:09:50.082Z"
-    },
-    {
-      "id": "t17961809900839",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-02T03:09:50.084Z",
-      "updated": "2026-12-02T03:11:41.365Z"
-    },
-    {
-      "id": "t179618110136624",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-02T03:11:41.367Z",
-      "updated": "2026-12-02T03:11:41.487Z"
-    },
-    {
-      "id": "t179618110152054",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-02T03:11:41.520Z",
-      "updated": "2026-12-02T03:13:17.231Z"
-    },
-    {
-      "id": "t179618119723295",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T03:13:17.232Z",
-      "updated": "2026-12-02T03:13:29.272Z"
-    },
-    {
-      "id": "t17961812092731",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-02T03:13:29.273Z",
-      "updated": "2026-12-02T03:14:02.969Z"
-    },
-    {
-      "id": "t179618124300342",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T03:14:03.003Z",
-      "updated": "2026-12-02T03:15:41.399Z"
-    },
-    {
-      "id": "t179618134140172",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T03:15:41.401Z",
-      "updated": "2026-12-02T03:15:51.468Z"
-    },
-    {
-      "id": "t179618135149760",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T03:15:51.497Z",
-      "updated": "2026-12-02T03:15:51.635Z"
-    },
-    {
-      "id": "t179618135163726",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T03:15:51.637Z",
-      "updated": "2026-12-02T03:15:51.801Z"
-    },
-    {
-      "id": "t179618135189273",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-02T03:15:51.892Z",
-      "updated": "2026-12-02T03:17:27.677Z"
-    },
-    {
-      "id": "t179618144767866",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-02T03:17:27.678Z",
-      "updated": "2026-12-02T03:17:53.207Z"
-    },
-    {
-      "id": "t179618147320842",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-02T03:17:53.208Z",
-      "updated": "2026-12-02T03:18:21.669Z"
-    },
-    {
       "id": "t179618150167041",
       "title": "Run publisher",
       "status": "done",
@@ -479,49 +351,137 @@
       "agent": "publisher",
       "created": "2026-12-03T09:21:08.160Z",
       "updated": "2026-12-03T09:21:28.662Z"
+    },
+    {
+      "id": "t179634296903516",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-04T00:09:29.035Z",
+      "updated": "2026-12-04T00:09:29.191Z"
+    },
+    {
+      "id": "t179634296919240",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-04T00:09:29.192Z",
+      "updated": "2026-12-04T00:11:19.036Z"
+    },
+    {
+      "id": "t179634307903835",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-04T00:11:19.038Z",
+      "updated": "2026-12-04T00:12:14.177Z"
+    },
+    {
+      "id": "t179634313422466",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-04T00:12:14.224Z",
+      "updated": "2026-12-04T00:13:40.744Z"
+    },
+    {
+      "id": "t179634322074665",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-04T00:13:40.746Z",
+      "updated": "2026-12-04T00:13:56.178Z"
+    },
+    {
+      "id": "t179634323618198",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-04T00:13:56.181Z",
+      "updated": "2026-12-04T00:14:21.371Z"
+    },
+    {
+      "id": "t179634326140078",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-04T00:14:21.400Z",
+      "updated": "2026-12-04T00:14:28.855Z"
+    },
+    {
+      "id": "t179634326885872",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-04T00:14:28.858Z",
+      "updated": "2026-12-04T00:15:16.468Z"
+    },
+    {
+      "id": "t179634331651412",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-04T00:15:16.514Z",
+      "updated": "2026-12-04T00:15:54.288Z"
+    },
+    {
+      "id": "t179634335429053",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-04T00:15:54.290Z",
+      "updated": "2026-12-04T00:15:59.256Z"
+    },
+    {
+      "id": "t179634335929484",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-04T00:15:59.294Z",
+      "updated": "2026-12-04T00:15:59.482Z"
+    },
+    {
+      "id": "t179634335948466",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-04T00:15:59.484Z",
+      "updated": "2026-12-04T00:15:59.672Z"
+    },
+    {
+      "id": "t179634335975150",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-04T00:15:59.751Z",
+      "updated": "2026-12-04T00:18:08.675Z"
+    },
+    {
+      "id": "t179634348867692",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-04T00:18:08.676Z",
+      "updated": "2026-12-04T00:18:45.263Z"
+    },
+    {
+      "id": "t179634352526458",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-04T00:18:45.264Z",
+      "updated": "2026-12-04T00:18:57.573Z"
+    },
+    {
+      "id": "t179634353757586",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-04T00:18:57.575Z",
+      "updated": "2026-12-04T00:19:24.698Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179554791647277",
-      "level": "success",
-      "text": "1 hír + 0 útmutató publikálva (költség: $0.0119).",
-      "agent": "ceo",
-      "at": "2026-11-24T19:18:36.472Z",
-      "loud": false
-    },
-    {
-      "id": "n179554795833841",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Ellenőrizendő állítás: \"AI Image Upscaling Tools – Best AI Upscaler Softwa\" — A cikk a ChatGPT képnagyításáról szól, de ",
-      "agent": "fact-check",
-      "at": "2026-11-24T19:19:18.338Z",
-      "loud": false
-    },
-    {
-      "id": "n179558666331715",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to create a Thanksgiving invitation with Picsart Flow templates\"",
-      "agent": "pairing",
-      "at": "2026-11-25T06:04:23.317Z",
-      "loud": false
-    },
-    {
-      "id": "n179558698928836",
-      "level": "info",
-      "text": "SEO: 5 cikk optimalizálva (átlag 8.0/10).",
-      "agent": "seo",
-      "at": "2026-11-25T06:09:49.288Z",
-      "loud": false
-    },
-    {
-      "id": "n179558701444831",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks strong — practical, varied, and genuinely useful for everyday people. You've got a nice balance of critical advice (privacy, what to avoid) alongside hands-on writing tasks. One smal",
-      "agent": "publisher",
-      "at": "2026-11-25T06:10:14.448Z",
-      "loud": false
-    },
     {
       "id": "n179558702948051",
       "level": "success",
@@ -1281,94 +1241,49 @@
       "agent": "seo",
       "at": "2026-12-03T09:27:34.489Z",
       "loud": false
+    },
+    {
+      "id": "n179634328883655",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to Get and Set Up Your Muse Charm Device\"",
+      "agent": "pairing",
+      "at": "2026-12-04T00:14:48.836Z",
+      "loud": false
+    },
+    {
+      "id": "n179634352525096",
+      "level": "info",
+      "text": "SEO: 6 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-04T00:18:45.250Z",
+      "loud": false
+    },
+    {
+      "id": "n179634354897064",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). **Publish Summary:**\n\nThe line-up looks strong and ready — practical, varied, and directly useful for everyday readers. A few notes: Cohere appears in two articles (8 & 9), which is fine but worth not",
+      "agent": "publisher",
+      "at": "2026-12-04T00:19:08.970Z",
+      "loud": false
+    },
+    {
+      "id": "n17963435647381",
+      "level": "success",
+      "text": "4 hír + 2 útmutató publikálva (költség: $0.0543).",
+      "agent": "ceo",
+      "at": "2026-12-04T00:19:24.738Z",
+      "loud": false
+    },
+    {
+      "id": "n179634393319982",
+      "level": "info",
+      "text": "SEO: 46 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-04T00:25:33.199Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179523654504695",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to Ask MiniMax Code to Build a Simple Web Page\" — mi a baj: LEDE_TOO_LONG: A RÖVIDEN-doboz 61 szó (max ~45) — ami hosszú, az már nem \"röviden\".; Beginner clarity too low (5/10): steps are vague or could mislead a first-time user; Step 1 lacks an exact location for New Task or the home composer; the help article reference is vague",
-      "ref": "GUIDE_building-a-simple-shopping-list-web-page-with-minimax-code.json",
-      "at": "2026-11-21T04:49:05.046Z"
-    },
-    {
-      "id": "m179523677074091",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-21T04:52:50.740Z"
-    },
-    {
-      "id": "m17952373557037",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "5 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-21T05:02:35.703Z"
-    },
-    {
-      "id": "m179527607497672",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to Ask MiniMax Code to Build a Simple Web Page\" — javítva: LEDE_TOO_LONG: A RÖVIDEN-doboz 61 szó (max ~45) — ami hosszú, az már nem \"röviden\".; Beginner clarity too low (5/10): steps are vague or could mislead a first-time user; újraküldöm.",
-      "ref": "GUIDE_building-a-simple-shopping-list-web-page-with-minimax-code.json",
-      "at": "2026-11-21T15:47:54.976Z"
-    },
-    {
-      "id": "m179527607497864",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to Ask MiniMax Code to Build a Simple Web Page\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: Step 1 lacks an exact location for New Task or the home composer; the help article reference is vague",
-      "ref": "GUIDE_building-a-simple-shopping-list-web-page-with-minimax-code.json",
-      "open": false,
-      "at": "2026-11-21T15:47:54.978Z",
-      "resolved_at": "2026-11-21T15:47:59.747Z"
-    },
-    {
-      "id": "m179527607974558",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"How to Ask MiniMax Code to Build a Simple Web Page\" (?/10)",
-      "ref": "GUIDE_building-a-simple-shopping-list-web-page-with-minimax-code.json",
-      "at": "2026-11-21T15:47:59.745Z"
-    },
-    {
-      "id": "m179527616966354",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-21T15:49:29.663Z"
-    },
-    {
-      "id": "m179527622108288",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Ask MiniMax Code to Build a Simple Web Page\" — Ezek a MiniMax Code konkrét felületi/funkciós állításai (hangbemenet, munkaterület-kiválasztás, súgólap tartalom) nem ellenőrizhetők, és nem biztos, hogy megfelelnek a jelenlegi terméknek. (állítás: MiniMax Code has voice input with microphone icon in message box, and voice settings under Sett",
-      "ref": "ARTICLE_GUIDE_building-a-simple-shopping-list-web-page-with-minimax-code.json",
-      "open": true,
-      "at": "2026-11-21T15:50:21.082Z"
-    },
-    {
-      "id": "m179527625627212",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Turn a Long Voice Memo Into a Short Summary\" — Az útmutató egy nem létező iPhone átirat funkciót ír le tartalékmódszerként. Az iPhone beépített hangrögzítőjén nincs olyan átirat funkció, amivel ki lehet másolni a szöveget, így a leírt lépések nem működnének a legtöbb felhasználónál. (állítás: Step 3 fallback mentions 'Settings → Voice Memo",
-      "ref": "ARTICLE_GUIDE_how-to-turn-a-long-voice-memo-into-a-short-summary-in-minute.json",
-      "open": true,
-      "at": "2026-11-21T15:50:56.272Z"
-    },
     {
       "id": "m179527630105927",
       "from": "fact-check",
@@ -2449,8 +2364,9 @@
       "kind": "need",
       "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 11 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"add custom label\", \"cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
       "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": true,
-      "at": "2026-12-02T18:35:28.239Z"
+      "open": false,
+      "at": "2026-12-02T18:35:28.239Z",
+      "resolved_at": "2026-12-04T00:13:56.160Z"
     },
     {
       "id": "m179623653623599",
@@ -2477,8 +2393,9 @@
       "kind": "need",
       "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"cross reference\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
       "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": true,
-      "at": "2026-12-02T18:35:55.015Z"
+      "open": false,
+      "at": "2026-12-02T18:35:55.015Z",
+      "resolved_at": "2026-12-04T00:13:56.160Z"
     },
     {
       "id": "m179623656166088",
@@ -2505,8 +2422,9 @@
       "kind": "need",
       "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 9 konkrét képernyő-feliratot állít tényként forrás nélkül (\"inline caption\", \"add custom label\", \"insert\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
       "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": true,
-      "at": "2026-12-02T18:36:20.625Z"
+      "open": false,
+      "at": "2026-12-02T18:36:20.625Z",
+      "resolved_at": "2026-12-04T00:13:56.160Z"
     },
     {
       "id": "m179623658753549",
@@ -2533,8 +2451,9 @@
       "kind": "need",
       "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"insert cross reference\", \"refresh all\", \"table of captions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
       "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": true,
-      "at": "2026-12-02T18:36:41.884Z"
+      "open": false,
+      "at": "2026-12-02T18:36:41.884Z",
+      "resolved_at": "2026-12-04T00:13:56.160Z"
     },
     {
       "id": "m179623660872254",
@@ -2684,6 +2603,88 @@
       "text": "6 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-03T09:37:27.604Z"
+    },
+    {
+      "id": "m179634322455573",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"Meet Muse Charm, the First Device Made Just for Your Muse\" — mi a baj: PRICE_IN_ARTICLE: 1 termékár a szövegben (\"Meta says it costs $299 in its first limited run, is sold at Meta Lab stores in the US whi\"). Árat NEM közlünk: nevezd meg a csomagot, és küldd az olvasót a hivatalos árlapra.",
+      "ref": "2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+      "at": "2026-12-04T00:13:44.555Z"
+    },
+    {
+      "id": "m179634323184963",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research\" — mi a baj: Parameter counts (2.74T, 66B) and context window (1M) appear without attribution to MiniMax — reader may think they're verified facts; MSA2 and MFlashKV technical names lack clear attribution to company claims in the article text; For your business section is very short — only 2 s",
+      "ref": "2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "at": "2026-12-04T00:13:51.849Z"
+    },
+    {
+      "id": "m179634323615995",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" (?/10)",
+      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "at": "2026-12-04T00:13:56.159Z"
+    },
+    {
+      "id": "m179634324739788",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"Meet Muse Charm, the First Device Made Just for Your Muse\" — javítva: PRICE_IN_ARTICLE: 1 termékár a szövegben (\"Meta says it costs $299 in its first limited run, is sold at Meta Lab stores in the US whi\"). Árat NEM közlünk: nevezd meg a csomagot, és küldd az olvasót a hivatalos árlapra.; Reviewer verdict: Critical auto-check failures: PRICE_IN_ARTICLE: 1 termékár a szövegben (\"Meta ",
+      "ref": "2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+      "at": "2026-12-04T00:14:07.397Z"
+    },
+    {
+      "id": "m179634326135961",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research\" — javítva: Parameter counts (2.74T, 66B) and context window (1M) appear without attribution to MiniMax — reader may think they're verified facts; MSA2 and MFlashKV technical names lack clear attribution to company claims in the article text; újraküldöm.",
+      "ref": "2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "at": "2026-12-04T00:14:21.359Z"
+    },
+    {
+      "id": "m179634326530983",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"Meet Muse Charm, the First Device Made Just for Your Muse\" (?/10)",
+      "ref": "2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+      "at": "2026-12-04T00:14:25.309Z"
+    },
+    {
+      "id": "m179634326883926",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research\" (?/10)",
+      "ref": "2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "at": "2026-12-04T00:14:28.839Z"
+    },
+    {
+      "id": "m179634328883649",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to Get and Set Up Your Muse Charm Device\"",
+      "ref": "how-to-get-and-set-up-your-muse-charm-device",
+      "open": true,
+      "at": "2026-12-04T00:14:48.836Z"
+    },
+    {
+      "id": "m179634353752831",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-04T00:18:57.528Z"
     }
   ]
 }

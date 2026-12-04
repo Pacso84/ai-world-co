@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-tailor-one-r-sum-to-several-job-posts-without-startin",
+    "company": "",
+    "tool": "",
+    "icon": "💼",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-04T00:15:54.274Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0047558,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-04T00:15:59.241Z",
+    "slug": "how-to-tailor-one-r-sum-to-several-job-posts-without-starting-over",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1621
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide with clear step-by-step instructions, friendly tone, and practical advice that everyday job seekers can follow. The 'What this means for you' section and 'Try it now' wrap-up complete the required structure. No prohibited content, no clichés, no factual issues. Passes all quality checks.",
+      "_aiCost": 0.0037146,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-04T00:18:08.652Z",
+    "seo": {
+      "keywords": [
+        "how to tailor resume to job post with AI",
+        "tailor resume for each job with AI",
+        "AI resume tailoring",
+        "customize resume for each job application",
+        "master resume AI prompt",
+        "rewrite resume bullet points with AI"
+      ],
+      "seo_title": "How to Tailor One Résumé to Several Job Posts",
+      "meta_description": "Keep one master résumé you wrote yourself, let an AI rework only the bullet points that match each job post, and check every claim before you apply.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-04T00:18:45.249Z"
+    },
+    "fact_verified_at": "2026-12-04T00:25:44.145Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Tailor One Résumé to Several Job Posts Without Starting Over\"\nsubtitle: \"Keep one master résumé, let an AI rework only the matching bullet points, and check every claim before you apply.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"resume\", \"job-search\", \"prompts\", \"productivity\", \"checking-ai\"]\n---\n\n# How to Tailor One Résumé to Several Job Posts Without Starting Over\n\n> **In short:** Keep one master résumé you wrote yourself, then use an AI assistant to rewrite only the bullet points that match each job post. Check every new line against your master before you use it. The AI cannot know what you actually did, so the truth check is your job.\n\nYou already know how to start a chat with an AI assistant. In this guide you'll learn a more capable workflow: keeping one master résumé, saving reusable instructions, feeding the assistant a job post, and rewriting just the matching bullets. By the end, a new application takes about 20 minutes instead of a full evening.\n\n## Before you start\n- An AI assistant account you already use, and a way to paste text or upload a file. Some uploads may need a paid plan, so check your tool's plan details if the upload option is missing.\n- Your current résumé, plus two or three job posts you're interested in.\n- A word processor or notes app on your own computer. This is where your master résumé will live.\n- About 60 minutes for your first run. Later applications take far less.\n\n## Step 1 — Build your master résumé\nOpen your word processor and create a new file called something like \"Master résumé.\" Paste in every job you've ever held, every bullet point you wrote, and every number, tool and award you can remember. Don't polish anything yet and don't worry about length. The goal is a complete record of what is true.\n\nKeep this file on your own computer, not only inside the chat. Chats can be hard to find later, and you need one place that always holds the real version.\n\nLook for an option like \"Save\" or \"Save as\" to keep a copy. If you have an older résumé that's shorter, paste that too. Anything missing from the master is something the AI will be unable to use later.\n\n💬 Example: \"I'm keeping this as my master document. Please don't change any facts. I'll ask you to rework parts of it later.\"\n\nYou'll know it worked when you have one file that lists every real job, with at least three specific bullets for each.\n\n## Step 2 — Save your rules as a reusable instruction\nRepeating the same rules in every chat wastes time and invites mistakes. Many assistants let you save standing instructions, often under a setting with a name like \"Projects\" or \"custom instructions.\" Look for it in the settings or in a side menu. If you can't find it, don't worry: you can paste these rules at the top of each new chat instead.\n\nWrite your rules once in your own words. Keep them short and specific, so the assistant knows its job and its limits.\n\n💬 Example: \"For every job I share, only rewrite bullet points using facts already in my master résumé. Never add a new job, number, tool, award or result. If a job post asks for something I don't have, list it separately and do not invent it.\"\n\nIf your assistant doesn't offer saved instructions, paste this paragraph at the start of each new chat. The steps below still work the same way.\n\nYou'll know it worked when your rules are saved in a place you can reuse, or are in a note you can copy from quickly.\n\n## Step 3 — Share the job post and ask for a match list\nCopy the full text of one job post. Start a new chat, paste your rules if needed, then paste your master résumé. Only after that, paste the job post. Giving the assistant your facts before the job post keeps the order clear.\n\nAsk the assistant to compare the two and list the job's main requirements, followed by the matching facts from your master. This is the multi-step part: the second answer depends on the first.\n\n💬 Example: \"Here is my master résumé, then a job post for [job title]. List the five most important requirements from the post, then for each one, quote the matching line from my master résumé. If there's no match, say 'no match in master.'\"\n\nRead the list. If the assistant mentions a requirement you have no experience with, that's fine. You'll handle it honestly later, not by inventing it now.\n\nYou'll know it worked when each requirement has either a matching line from your master or a clear \"no match.\"\n\n## Step 4 — Rewrite only the matching bullets\nNow ask for the rewrite, and be strict about scope. The assistant should change only the bullets that matched in Step 3. Everything else stays exactly as it is in your master.\n\nAsk for each rewritten bullet next to the original, so you can compare them side by side. This keeps the assistant accountable and makes your review fast.\n\n💬 Example: \"Rewrite only the bullets that matched in your list, using the job post's wording where it fits. For each one, show the original bullet first, then the new version. Do not change any bullet that didn't match.\"\n\nIf the new bullets sound like marketing copy, ask for plainer language: \"Use short, plain sentences, and keep the verbs I actually used.\" If the answer adds a result you never mentioned, stop and go back to Step 5 before you change anything.\n\nYou'll know it worked when you see pairs of original and rewritten bullets, and the unmatched sections are untouched.\n\n## Step 5 — Check every claim against your master\nThis is the most important step. An AI can produce a polished sentence that sounds true and isn't. It may round a number, merge two projects, or add a tool you only read about. You are the only one who knows what really happened.\n\nGo through each rewritten bullet and ask three questions: Is every fact in my master? Is every number exactly the same? Did I actually do this, not just watch it happen? If the answer to any question is no, cut that part or go back to your master and fix the wording there.\n\n💬 Example: \"For each rewritten bullet, mark whether every fact appears in my master résumé: yes or no. If any bullet has a 'no,' rewrite only that bullet using only the master facts.\"\n\nWatch for words like \"led,\" \"increased,\" \"saved\" and any percentage or dollar amount. Those are the spots where an assistant most often drifts from the truth.\n\nYou'll know it worked when every line you plan to submit points back to a sentence in your master résumé.\n\n## Step 6 — Assemble, save and reuse\nCopy your approved bullets into a copy of your master résumé, not into the master itself. Name the new file with the job title and company, so you can find it later. Keep the master untouched so it stays the source of truth.\n\nThen repeat Steps 3 to 5 for the next job post. If you're using saved instructions or pasted rules, the process should get noticeably faster with each application.\n\n💬 Example: \"Résumé - [job title] - [company name].docx\"\n\nUse whatever file format your application asks for. If the job portal reformats your résumé, read the final version once before you submit it.\n\nYou'll know it worked when you have one master file plus a separate, checked version for each job you apply to.\n\n## Common mistakes\n- **Letting the AI add achievements.** Assistants sometimes invent results to make a bullet sound stronger. The fix: keep the \"never add facts\" rule in your saved instructions, and check every number against your master in Step 5.\n- **Editing the master instead of a copy.** Small changes pile up until you can't tell what's true anymore. The fix: keep the master read-only in spirit, and always work on a named copy for each job.\n- **Copying the job post word for word.** Recruiters can tell when a résumé is stuffed with phrases lifted from the posting. The fix: use the post's terms only where your real experience fits, and write the rest in your own plain words.\n\n## What this means for you\n- **In everyday life:** Use the same method for a volunteer role, a club application or a school scholarship. One true master record, plus a checked version for each request.\n- **For your business or work:** Keep a master profile of your projects and results, then tailor it for internal promotions, client proposals or conference bios without rewriting from memory.\n- **If you want to go further:** Ask the assistant to flag which of your bullets are weakest for each job, then decide yourself whether to add a real example you haven't written down yet. Your honest gaps are often the most useful thing to learn from a job post.\n\nAn honest limit: the assistant cannot verify your history, your numbers or how a hiring manager will read your résumé. Only you can confirm what is true, and only you can decide what to submit.\n\n## Try it now\nOpen your word processor and copy the job title and first three bullet points from your current résumé into a new file called \"Master résumé.\" Then paste the first sentence of one job post you like under them. You've just started the same workflow, and you can keep building from there.",
+  "original_title": "How to Tailor One Résumé to Several Job Posts Without Starting Over"
+}

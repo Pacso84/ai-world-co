@@ -1,0 +1,47 @@
+{
+  "started_at": "2026-12-04T00:13:40.910Z",
+  "total": 5,
+  "passed": 3,
+  "failed": 2,
+  "auto_check_failed": 1,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01444582,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-03T09-10-52-637Z_perplexity-news_How_Perplexity_defended_against_an_autonomous_AI_a.json",
+      "article": "ARTICLE_2026-12-03T09-10-52-637Z_perplexity-news_How_Perplexity_defended_against_an_autonomous_AI_a.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0028722
+    },
+    {
+      "writer": "WRITER_2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+      "decision": "FAIL",
+      "reason": "auto-check critical",
+      "skipped_ai": true
+    },
+    {
+      "writer": "WRITER_2026-12-04T00-10-43-027Z_google-workspace_Faster__more_accurate_real-time_speech_translation.json",
+      "article": "ARTICLE_2026-12-04T00-10-43-027Z_google-workspace_Faster__more_accurate_real-time_speech_translation.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0027168
+    },
+    {
+      "writer": "WRITER_2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "rejected": "REJECTED_2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "decision": "FAIL",
+      "score": 6,
+      "cost_usd": 0.003201
+    },
+    {
+      "writer": "WRITER_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "article": "ARTICLE_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0036198
+    }
+  ],
+  "finished_at": "2026-12-04T00:13:56.161Z",
+  "duration_seconds": 15.251
+}

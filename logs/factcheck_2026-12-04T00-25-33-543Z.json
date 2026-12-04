@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00739488,
+  "at": "2026-12-04T00:25:33.543Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-tailor-one-r-sum-to-several-job-posts-without-startin.json",
+      "cim": "How to Tailor One Résumé to Several Job Posts Without Starting Over",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "cim": "MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben szereplő összes tényszerű állítás megegyezik a forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+      "cim": "Meet Muse Charm, the First Device Made Just for Your Muse",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben található összes ténybeli állítást a forrás alátámasztja. A cikk helyesen írja le az eszköz jellemzőit (2 hüvelykes OLED, ujjlenyomat-érzékelő, 5 MP/9 MP-es kamerák, 5G/Wi-Fi/Bluetooth, akár 24 órás akkumulátor-élettartam), elérhetőségét (USA, Meta Lab üzletek, 18+, korlátozott első soroza"
+    },
+    {
+      "file": "ARTICLE_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
+      "cim": "How to use Add inline captions, cross-references, and tables of captions in Google Docs",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-04T00-10-43-027Z_google-workspace_Faster__more_accurate_real-time_speech_translation.json",
+      "cim": "Faster, more accurate real-time speech translation in Google Meet with Gemini 4 Live Translate",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk minden tényszerű állítása megegyezik a forrásszöveggel."
+    },
+    {
+      "file": "ARTICLE_2026-12-03T09-10-52-637Z_perplexity-news_How_Perplexity_defended_against_an_autonomous_AI_a.json",
+      "cim": "How Perplexity defended against an autonomous AI attacker - Perplexity",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: túl rövid szöveg (11 karakter))",
+      "status": 200
+    }
+  ]
+}

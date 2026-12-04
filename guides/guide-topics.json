@@ -10394,10 +10394,11 @@
       "audience": "personal",
       "level": "intermediate",
       "angle": "Keep one master résumé, then have the AI rework only the matching bullet points for each job description while you check every claim is true.",
-      "status": "todo",
+      "status": "done",
       "icon": "💼",
       "proposed_at": "2026-12-03T09:16:08.930Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-04T00:15:54.274Z"
     },
     {
       "id": "how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu",
@@ -10502,6 +10503,43 @@
       "icon": "🔒",
       "proposed_at": "2026-12-03T09:17:15.230Z",
       "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-get-and-set-up-your-muse-charm-device",
+      "company": "Meta",
+      "tool": "Muse Charm",
+      "title": "How to Get and Set Up Your Muse Charm Device",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Step-by-step setup: where to buy, how to activate, and how to use the button+camera handoff to your AI agent",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+        "title": "Meet Muse Charm, the First Device Made Just for Your Muse"
+      },
+      "created_at": "2026-12-04T00:14:48.833Z"
+    },
+    {
+      "id": "how-to-brainstorm-image-ideas-with-a-free-ai-chatbot-then-us",
+      "company": "",
+      "tool": "",
+      "title": "How to Brainstorm Image Ideas With a Free AI Chatbot, Then Use Them in Midjourney",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Ask any free AI assistant to turn a rough idea into three short, vivid image descriptions, then paste the best one into Midjourney as your prompt.",
+      "status": "todo",
+      "icon": "💡",
+      "proposed_at": "2026-12-04T00:15:30.747Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to use midjourney for free",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-04"
+      }
     }
   ],
   "trend_proba": [
@@ -10648,6 +10686,10 @@
     {
       "kifejezes": "how to use copilot in onenote",
       "at": "2026-12-03T09:14:33.900Z"
+    },
+    {
+      "kifejezes": "how to use midjourney for free",
+      "at": "2026-12-04T00:15:16.680Z"
     }
   ]
 }

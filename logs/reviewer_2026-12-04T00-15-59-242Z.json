@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-04T00:15:54.457Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00441743,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-tailor-one-r-sum-to-several-job-posts-without-startin.json",
+      "article": "ARTICLE_GUIDE_how-to-tailor-one-r-sum-to-several-job-posts-without-startin.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0037146
+    }
+  ],
+  "finished_at": "2026-12-04T00:15:59.242Z",
+  "duration_seconds": 4.785
+}

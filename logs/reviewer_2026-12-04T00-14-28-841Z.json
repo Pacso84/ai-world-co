@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-04T00:14:21.565Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00708723,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+      "article": "ARTICLE_2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.003003
+    },
+    {
+      "writer": "WRITER_2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "article": "ARTICLE_2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0029286
+    }
+  ],
+  "finished_at": "2026-12-04T00:14:28.841Z",
+  "duration_seconds": 7.276
+}

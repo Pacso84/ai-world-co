@@ -27,14 +27,57 @@
     "source_id": "guide",
     "source_name": "AI World Guide",
     "source_link": "",
-    "status": "awaiting-review",
+    "status": "published",
     "can_retry": true,
     "rework_attempts": 4,
     "reworked_from": "REJECTED_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
     "requeued_unchanged": true,
     "ceo_decision": "hold",
     "needs_human": true,
-    "requeue_note": "2026-12-03 kézi újrasorolás (user: „B legyen”): a minőségi bíráló a cikkben nem szereplő „Table Table” szövegre hivatkozva buktatta — kód-szűrő core/biralo-idezet.js"
+    "requeue_note": "2026-12-03 kézi újrasorolás (user: „B legyen”): a minőségi bíráló a cikkben nem szereplő „Table Table” szövegre hivatkozva buktatta — kód-szűrő core/biralo-idezet.js",
+    "published_at": "2026-12-04T00:13:56.158Z",
+    "slug": "how-to-number-figures-and-tables-automatically-with-captions-in-google",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1374
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "This is a well-structured, friendly guide with clear step-by-step instructions for Google Docs' caption tools. It earns high marks on all criteria: accurate menu paths with appropriate caveats, honest limits noted, no prohibited content, excellent beginner-friendly explanations of cross-references and tables, and a useful What this means for you section with audience-specific applications. Minor ceiling point because Step 3's refresh instructions could benefit from one more screen landmark, but the fallback guidance is solid.",
+      "_aiCost": 0.0036198,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-04T00:17:46.895Z",
+    "seo": {
+      "keywords": [
+        "how to number figures and tables",
+        "how to number figures and tables automatically",
+        "how to number figures and tables in google docs",
+        "google docs figure captions",
+        "google docs cross-reference",
+        "google docs table of captions"
+      ],
+      "seo_title": "How to Number Figures and Tables in Google Docs",
+      "meta_description": "Add captions in Google Docs so figures and tables are numbered automatically, with cross-references that stay correct. You still write the text around them.",
+      "keresesek": [
+        "how to number figures and tables in word",
+        "how to number figures and tables in a report",
+        "how to number figures and tables",
+        "how to automatically number figures and tables in word",
+        "what is a list of figures and tables"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-04T00:18:40.015Z"
+    },
+    "fact_verified_at": "2026-12-04T00:26:17.326Z"
   },
   "article_markdown": "---\ntitle: \"How to Number Figures and Tables Automatically with Captions in Google Docs\"\nsubtitle: \"Let Google Docs number your figures and tables, and keep every reference to them correct when you add or move one.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Google\"\ntool: \"Google Docs\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"google-docs\", \"captions\", \"cross-references\", \"documents\", \"productivity\"]\n---\n\n# How to Number Figures and Tables Automatically with Captions in Google Docs\n\n> **In short:** Google Docs has built-in caption tools for figures, tables, images, and equations, plus cross-references that link your sentences to them. Add at least one caption first, because a cross-reference has to point to something. Menu names may vary, so check Google's help center if yours differ.\n\nBy the end of this guide, you'll know how to label a visual, link a sentence to that label, and build a list of every captioned item in a document. This is useful for school papers, reports, manuals, and any document with many charts or pictures. One honest limit: these tools handle the labels and links, but they can't decide where a figure belongs or rewrite the sentences around it. That part is still your job.\n\n## Before you start\n\n- A Google account and a Google Docs document you can edit.\n- A document with at least one figure, chart, image, table, or equation in it.\n- About 15 to 20 minutes.\n- This guide is written for a computer web browser. Phones and tablets often arrange menus differently. Google's Docs Help Center has an article called \"Use inline captions & cross-references in Google Docs,\" which has the current wording. If a name on your screen doesn't match this guide, look for the closest match and check that article.\n\n## Step 1 — Add a caption to a visual\n\nFirst, click the figure, chart, image, table, or equation you want to label, so it is selected. Next, look at the menu bar at the top of the screen for **Insert**. Open it and look for an option called **Page elements**, which should lead to an **Inline caption** option. Google's help article describes this path, but menus can shift, so if you can't find it, search the menus for the word \"caption.\"\n\nWhen the caption controls open, you'll usually see a panel on the right side of the screen. In it, type your caption text. Choose a caption type, such as Figure, Table, or Equation. If you want the type name to appear before your text, look for an option to include the label in the caption. Pick a numbering style, then confirm the insertion.\n\n💬 Example: \"Monthly sales by [region], January to June\"\n\nYou'll know it worked when a label and number appear next to the item you selected, followed by the caption text you typed.\n\n## Step 2 — Add a cross-reference in your text\n\nA cross-reference is a clickable piece of text that jumps the reader to a captioned item. Unlike an ordinary web link, its wording can update to match the caption, so it stays accurate.\n\nClick in the sentence where the reference belongs, such as right after the words \"as shown in.\" Then go to **Insert**, look for **Page elements**, and find an option for **Cross reference**. It may lead to a choice like **Insert cross reference**. A side panel should open. Choose the reference type, such as Figure or Table, then pick the specific caption from the drop-down list. Choose a display format and confirm.\n\nIf the cross-reference option is missing or grayed out, the most likely cause is that your document has no captions yet. Add one using Step 1, then try again.\n\n💬 Example: \"Sales rose sharply in March, as shown in [figure name].\"\n\nYou'll know it worked when linked text appears in your sentence, and clicking it moves you to the captioned item.\n\n## Step 3 — Refresh references after you edit a caption\n\nSuppose you change a caption's wording or move a figure, and a reference in your text no longer matches. To fix a single reference, click the linked text itself, not the sentence around it. Look for an option to refresh the cross-reference and select it. The link should update to match the current caption.\n\nIf your document has many references, updating them one by one takes time. Google's help article describes a way to update all cross-references at once, usually through the same **Cross reference** path in the **Insert** menu. Look for a refresh-all option there. If you don't see it, refresh the references individually.\n\n💬 Example: \"The trend continues through the second half of the year, as shown in [table name].\"\n\nYou'll know it worked when the linked text matches the current caption, even after you moved the item.\n\n## Step 4 — Create a table of captions\n\nA table of captions is a list of every captioned figure and table in your document, along with where each one appears. It works like the index at the back of a book, except it's built from your captions.\n\nPlace your cursor where the list should go, such as near the start of a report. Go to **Insert**, then **Page elements**, and look for **Table of captions**. A side panel should open. Choose a caption label type, then turn on the option that includes the label name and numbers in each entry. Confirm the insertion. The list builds from your captions in the order they appear in the document.\n\n💬 Example: type the heading \"Figures and Tables in this report\" above the list.\n\nYou'll know it worked when every captioned item you added appears in the list.\n\n## Step 5 — Update, edit, or remove the table of captions\n\nAfter you add, remove, or move captions, the list can fall out of date. Click anywhere inside the table of captions to select it. Then look for an option to update the table and select it. The list should rebuild from your current captions.\n\nTo remove the list, select it and look for a delete option. To change its layout, select it and look for an edit option. These choices usually appear only when the table is selected, so click the list again if you don't see them.\n\nOne display issue is worth knowing. Google's help article notes that in Pageless format, page numbers and dot or dash separators may not appear in the table of captions. If yours are missing, check whether your document is in Pageless format, and try switching to Pages format through the document's view settings.\n\nYou'll know it worked when your newest captions appear after an update, and page numbers show once the document is in Pages format.\n\n## Common mistakes\n\n- **Typing \"Figure 3\" by hand.** This works until you add a figure above it, and then every later number is wrong. The fix is an inline caption, so Google Docs handles the numbering for you.\n- **Forgetting to refresh after a change.** A cross-reference can show outdated text until you update it. The fix is to refresh the linked text after every caption edit, or use the refresh-all option after large changes.\n- **Expecting page numbers in the table of captions and not seeing them.** This can happen in Pageless format. The fix is to switch the document to Pages format, then update the table.\n\n## What this means for you\n\n- **In everyday life:** If you're writing a family cookbook or a school project with photos, captions keep a reference like \"see the photo of the soup\" accurate even after you move pages around.\n- **For your business or work:** In a sales report or technical manual, captions and cross-references keep chart and table references correct across many revisions, and a table of captions gives readers a quick map.\n- **If you're just getting started:** Begin with one caption on one image. Once you see the label appear, the other steps will feel familiar.\n\n## Try it now\n\nOpen a document that has a table or image in it. Select the item, find the caption option under **Insert**, and add a simple caption. Then type a sentence below it with a cross-reference to that caption, and click the link to confirm it takes you to the item.",
   "original_title": "How to use Add inline captions, cross-references, and tables of captions in Google Docs"
