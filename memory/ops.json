@@ -1,102 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179618150167041",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-02T03:18:21.670Z",
-      "updated": "2026-12-02T03:18:45.589Z"
-    },
-    {
-      "id": "t179623622597591",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-02T18:30:25.975Z",
-      "updated": "2026-12-02T18:30:26.105Z"
-    },
-    {
-      "id": "t179623622610732",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-02T18:30:26.107Z",
-      "updated": "2026-12-02T18:31:47.455Z"
-    },
-    {
-      "id": "t179623630745662",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-02T18:31:47.456Z",
-      "updated": "2026-12-02T18:31:47.570Z"
-    },
-    {
-      "id": "t179623630760246",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-02T18:31:47.602Z",
-      "updated": "2026-12-02T18:34:57.092Z"
-    },
-    {
-      "id": "t179623649709344",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T18:34:57.093Z",
-      "updated": "2026-12-02T18:35:11.439Z"
-    },
-    {
-      "id": "t179623651144222",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T18:35:11.442Z",
-      "updated": "2026-12-02T18:35:28.249Z"
-    },
-    {
-      "id": "t179623652825140",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T18:35:28.251Z",
-      "updated": "2026-12-02T18:35:36.256Z"
-    },
-    {
-      "id": "t179623653625873",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T18:35:36.258Z",
-      "updated": "2026-12-02T18:35:55.025Z"
-    },
-    {
-      "id": "t179623655502618",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T18:35:55.026Z",
-      "updated": "2026-12-02T18:36:01.689Z"
-    },
-    {
-      "id": "t179623656169182",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T18:36:01.691Z",
-      "updated": "2026-12-02T18:36:20.635Z"
-    },
-    {
-      "id": "t179623658063666",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T18:36:20.636Z",
-      "updated": "2026-12-02T18:36:27.565Z"
-    },
-    {
       "id": "t179623658756821",
       "title": "Run guide",
       "status": "done",
@@ -479,49 +383,105 @@
       "agent": "publisher",
       "created": "2026-12-04T00:18:57.575Z",
       "updated": "2026-12-04T00:19:24.698Z"
+    },
+    {
+      "id": "t179638760880318",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-04T12:33:28.803Z",
+      "updated": "2026-12-04T12:33:28.936Z"
+    },
+    {
+      "id": "t179638760893770",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-04T12:33:28.937Z",
+      "updated": "2026-12-04T12:34:14.950Z"
+    },
+    {
+      "id": "t179638765495155",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-04T12:34:14.951Z",
+      "updated": "2026-12-04T12:36:59.372Z"
+    },
+    {
+      "id": "t179638781940546",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-04T12:36:59.405Z",
+      "updated": "2026-12-04T12:37:37.151Z"
+    },
+    {
+      "id": "t179638785715367",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-04T12:37:37.153Z",
+      "updated": "2026-12-04T12:37:41.940Z"
+    },
+    {
+      "id": "t179638786194230",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-04T12:37:41.942Z",
+      "updated": "2026-12-04T12:37:54.388Z"
+    },
+    {
+      "id": "t17963878744438",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-04T12:37:54.443Z",
+      "updated": "2026-12-04T12:37:54.570Z"
+    },
+    {
+      "id": "t179638787457143",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-04T12:37:54.571Z",
+      "updated": "2026-12-04T12:37:54.704Z"
+    },
+    {
+      "id": "t179638787473356",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-04T12:37:54.733Z",
+      "updated": "2026-12-04T12:38:16.186Z"
+    },
+    {
+      "id": "t179638789618895",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-04T12:38:16.188Z",
+      "updated": "2026-12-04T12:38:21.657Z"
+    },
+    {
+      "id": "t179638790165890",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-04T12:38:21.658Z",
+      "updated": "2026-12-04T12:38:42.274Z"
+    },
+    {
+      "id": "t179638792227528",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-04T12:38:42.275Z",
+      "updated": "2026-12-04T12:39:06.425Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179558702948051",
-      "level": "success",
-      "text": "3 hír + 2 útmutató publikálva (költség: $0.0594).",
-      "agent": "ceo",
-      "at": "2026-11-25T06:10:29.480Z",
-      "loud": false
-    },
-    {
-      "id": "n179563085623374",
-      "level": "info",
-      "text": "SEO: 1 cikk optimalizálva (átlag 8.0/10).",
-      "agent": "seo",
-      "at": "2026-11-25T18:20:56.233Z",
-      "loud": false
-    },
-    {
-      "id": "n179563089111974",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid and ready to go — you have a nice mix of practical how-tos, privacy guidance, and real-world writing tasks that everyday people will actually find useful. One small note: articl",
-      "agent": "publisher",
-      "at": "2026-11-25T18:21:31.119Z",
-      "loud": false
-    },
-    {
-      "id": "n179563090599239",
-      "level": "success",
-      "text": "1 hír + 0 útmutató publikálva (költség: $0.0171).",
-      "agent": "ceo",
-      "at": "2026-11-25T18:21:45.992Z",
-      "loud": false
-    },
-    {
-      "id": "n179563097632958",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „Four hours per week",
-      "agent": "fact-check",
-      "at": "2026-11-25T18:22:56.329Z",
-      "loud": false
-    },
     {
       "id": "n179563099368591",
       "level": "warn",
@@ -1281,37 +1241,49 @@
       "agent": "seo",
       "at": "2026-12-04T00:25:33.199Z",
       "loud": false
+    },
+    {
+      "id": "n179638790164516",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-04T12:38:21.645Z",
+      "loud": false
+    },
+    {
+      "id": "n17963879352998",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid — practical, varied, and hits real everyday needs from privacy awareness to job hunting to thank-you speeches. Good mix of cautionary content (what NOT to share) and hands-on t",
+      "agent": "publisher",
+      "at": "2026-12-04T12:38:55.299Z",
+      "loud": false
+    },
+    {
+      "id": "n179638794645622",
+      "level": "success",
+      "text": "1 hír + 0 útmutató publikálva (költség: $0.0117).",
+      "agent": "ceo",
+      "at": "2026-12-04T12:39:06.456Z",
+      "loud": false
+    },
+    {
+      "id": "n179638830770160",
+      "level": "info",
+      "text": "SEO: 43 cikk új keresőcímet kapott, 1 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-04T12:45:07.701Z",
+      "loud": false
+    },
+    {
+      "id": "n179638854936052",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The top things peop",
+      "agent": "fact-check",
+      "at": "2026-12-04T12:49:09.360Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179527686790575",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-21T16:01:07.905Z"
-    },
-    {
-      "id": "m179529601197643",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-21T21:20:11.976Z"
-    },
-    {
-      "id": "m179529605996510",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The most promising workflow uses three frames:”): \"How to make AI fight videos with one workflow\" — A cikk egy Picsart-specifikus munkafolyamatot általánosít úgy, mintha az AI-videó eszközöket általánosságban írná le, és hibásan írja le a három kulcsképet kezdő/befejező fotóként, nem üres környezet",
-      "ref": "ARTICLE_2026-08-15T00-37-23-464Z_picsart_How_to_make_AI_fight_videos_with_one_workflow.json",
-      "open": true,
-      "at": "2026-11-21T21:20:59.965Z"
-    },
     {
       "id": "m179529606964885",
       "from": "fact-check",
@@ -2684,6 +2656,34 @@
       "text": "6 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-04T00:41:18.363Z"
+    },
+    {
+      "id": "m179638787437316",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"Flux 3.1 Image is now in Picsart: fast drafts, text edi\" hír a meglévő útmutatóra mutat: how-to-use-nano-banana-2-1-in-picsart-for-ai-image-generatio",
+      "ref": "how-to-use-nano-banana-2-1-in-picsart-for-ai-image-generatio",
+      "at": "2026-12-04T12:37:54.373Z"
+    },
+    {
+      "id": "m179638792226620",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-04T12:38:42.266Z"
+    },
+    {
+      "id": "m179638854936094",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The top things people do with ChatGPT”): \"From asking to doing: How the world is putting Cha\" — A forrás nem tartalmazza a cikkben szereplő konkrét ranglistát (írási segítség, tanulás, munkafeladatok, kódolás, személyes tervezés); a forrás csak a „gyakorlati útmutató, írás, információkeresés” kateg",
+      "ref": "ARTICLE_2026-08-07T02-05-03-922Z_openai-blog_From_asking_to_doing__How_the_world_is_putting_Cha.json",
+      "open": true,
+      "at": "2026-12-04T12:49:09.360Z"
     }
   ]
 }

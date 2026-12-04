@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-04T12:37:37.265Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00388787,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-04T12-34-14-935Z_picsart_Flux_3_1_Image_is_now_in_Picsart__fast_drafts__tex.json",
+      "article": "ARTICLE_2026-12-04T12-34-14-935Z_picsart_Flux_3_1_Image_is_now_in_Picsart__fast_drafts__tex.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0030636
+    }
+  ],
+  "finished_at": "2026-12-04T12:37:41.926Z",
+  "duration_seconds": 4.661
+}
