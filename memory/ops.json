@@ -1285,16 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179529606964885",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to turn a selfie into a polaroid-style portrai\" — A képgeneráláshoz való hozzáféréssel kapcsolatos állítás valószínűleg elavult, mivel a Google bővítette a hozzáférést; a Create image kapcsoló leírása úgy tűnik, kitalált felületi elem (állítás: Image creation may sit behind a paid Google AI plan on some accounts; If your prompt returns only t",
-      "ref": "ARTICLE_GUIDE_how-to-turn-a-selfie-into-a-polaroid-style-portrait-with-a-g.json",
-      "open": true,
-      "at": "2026-11-21T21:21:09.648Z"
-    },
-    {
       "id": "m179529609043217",
       "from": "fact-check",
       "to": "ceo",
@@ -2684,6 +2674,15 @@
       "ref": "ARTICLE_2026-08-07T02-05-03-922Z_openai-blog_From_asking_to_doing__How_the_world_is_putting_Cha.json",
       "open": true,
       "at": "2026-12-04T12:49:09.360Z"
+    },
+    {
+      "id": "m179638892967782",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-04T12:55:29.677Z"
     }
   ]
 }
