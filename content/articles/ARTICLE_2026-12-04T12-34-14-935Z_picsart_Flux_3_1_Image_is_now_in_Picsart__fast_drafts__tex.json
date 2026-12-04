@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "written_at": "2026-12-04T12:37:37.136Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0038584,
+    "original_draft": "2026-12-04T12-34-14-935Z_picsart_Flux_3_1_Image_is_now_in_Picsart__fast_drafts__tex.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/flux-3-1-image-in-picsart/",
+    "source_links": [
+      "https://picsart.com/blog/flux-3-1-image-in-picsart/"
+    ],
+    "source_snippet_len": 362,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "335a0a49d0c31ed9",
+    "source_overlap_words": 11,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-04T12:37:41.922Z",
+    "slug": "flux-3-1-image-in-picsart-what-it-does-and-who-can-use-it",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "OPENING_REPETITIVE: A legutóbbi 20 cikkből 5 kezdődik ugyanígy (\"if you…\"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel."
+      ],
+      "wordCount": 689
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent explainer that meets all quality gates: teaches with friendly tone, explains technical terms (prompt, mask, reference images), accessible language for everyday people, no prohibited content, complete structure with hook and What this means for you section, facts sourced and qualified appropriately, no clichés, kind and encouraging throughout.",
+      "_aiCost": 0.0030636,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-04T12:37:54.334Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-nano-banana-2-1-in-picsart-for-ai-image-generatio",
+    "image_v": 2,
+    "image_at": "2026-12-04T12:38:16.155Z",
+    "seo": {
+      "keywords": [
+        "Flux 3.1 Image Picsart",
+        "Picsart AI image model",
+        "Black Forest Labs Flux 3.1",
+        "Picsart AI Playground",
+        "Flux 3.1 Image features",
+        "AI image model fast mode quality mode",
+        "edit text in AI image Picsart"
+      ],
+      "seo_title": "Flux 3.1 Image in Picsart: What It Does and Who Can Use It",
+      "meta_description": "Learn what Flux 3.1 Image does in Picsart AI Playground, how its fast and quality modes differ, and which features may help everyday users and businesses.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-04T12:38:21.645Z"
+    },
+    "fact_verified_at": "2026-12-04T12:45:44.659Z"
+  },
+  "article_markdown": "---\ntitle: \"Flux 3.1 Image in Picsart: What It Does and Who Can Use It\"\nsubtitle: \"A plain-language look at the new image model, its fast and quality modes, and when it could help you.\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 3\ntags: [\"image-generation\", \"picsart\", \"flux\", \"creative-tools\", \"small-business\"]\n---\n\n# Flux 3.1 Image in Picsart: What It Does and Who Can Use It\n\n> **In short:** Flux 3.1 Image, the newest model from Black Forest Labs, is now in Picsart AI Playground on the web and in the Picsart desktop app. Picsart says it makes quick drafts, rewrites text on signs and labels, and renders images up to 16MP.\n\nIf you have ever wanted a product photo with a different price tag, or a poster in another language, you know how slow that can be. A new image model in Picsart aims to shrink that wait from minutes to seconds.\n\n## What Flux 3.1 Image is\n\nAn image model is an AI tool that creates pictures from a written description, or changes a photo you upload. You type what you want (this written instruction is called a **prompt**), and the model builds the picture. Flux 3.1 Image is a model from Black Forest Labs that does both jobs. It succeeds the earlier Flux 3 Image.\n\nInside Picsart, it sits in AI Playground, which also offers more than 150 other image, video and audio models. You can use the same model through the Picsart CLI, MCP, REST API and SDK, which are tools for developers who want to connect it to their own apps.\n\n## The two modes\n\nThe model offers two ways to work, and this is the part worth understanding first:\n\n- **Fast mode** returns rough images quickly. Use it to brainstorm and to try many versions of one prompt.\n- **Quality mode** takes longer but aims for better typography, small details and scenes with several reference photos.\n\nBlack Forest Labs says a 1MP image arrives in about 3 seconds, and a 4K image in under 15. Picsart's announcement repeats those figures as the developer's own numbers, so treat them as estimates. Your actual wait will depend on your settings and the current load.\n\n## Three features that stand out\n\n- **Text edits.** The model can change the wording on a sign, label or poster, or translate it, while keeping the lettering style and the rest of the photo the same. A shop photo can become several versions for different names or prices.\n- **Masks.** A mask is a marked area you draw over an image. The edit stays inside it, so you can fix one object without redrawing the whole scene.\n- **Reference images.** You can add up to 10 reference photos to one generation. For example, you can combine a portrait and a product shot so the person and the item both still look like themselves.\n\n## What this means for you\n\n- **In everyday life**: Use fast mode to sketch a birthday invitation or a party decoration in a few tries, then switch to quality mode only for the version you like.\n- **For your business or work**: Online sellers and social media managers can update a price or an offer on an existing image instead of reshooting it. Picsart says sizes up to 16MP keep fine detail for posters and large displays.\n- **If you're just getting started**: Begin with a simple prompt, such as a poster for a local event with the date in bold type. Look at what comes back, then change one word at a time.\n- **If you already use it**: Try a two-pass workflow. Explore many drafts in fast mode at the default size, then rerun your favorite prompt in quality mode at a larger size, and add a mask for last-minute fixes.\n\n## Wrap-up\n\nFlux 3.1 Image is available now in Picsart AI Playground, so you can test it without setting anything up. Pick one photo you already have, write a short prompt that changes one thing about it, and compare a fast draft with a quality version. For current plan details and pricing, check Picsart's official pricing page.",
+  "original_title": "Flux 3.1 Image is now in Picsart: fast drafts, text edits and 16MP"
+}
