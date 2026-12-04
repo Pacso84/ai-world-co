@@ -3,7 +3,7 @@
   "probalva": "2026-10-27T20:23:46.711Z",
   "doboz": {
     "keszult": "2026-10-27T20:23:46.711Z",
-    "enHash": "48edffb554ec96b67df751d86b0a48e1e4d3ced2",
+    "enHash": "e62ee5fd4fef7ea55b02a9f4f37bd8db84382fa7",
     "forrasok": {
       "https://support.google.com/gemini/answer/14286560": "Generate & edit images with Gemini Apps - Computer",
       "https://support.google.com/gemini/answer/16722517": "Verify AI-generated images, videos, and audio - Computer"
@@ -12,7 +12,7 @@
       {
         "symptom": "Gemini won't start creating my image when I open the app.",
         "why": "Image features require you to be signed in to Gemini Apps. Age requirements also apply to personal accounts.",
-        "fix": "Sign in to Gemini Apps before you start your image request. To generate images, you must be 13 (or the applicable age in your country) or over. To generate and edit images, you must be 18 or over.",
+        "fix": "Sign in to Gemini Apps before you start your image request. With a personal account you can generate images from age 13 (or the applicable age in your country); editing images is only available from age 18.",
         "source": "https://support.google.com/gemini/answer/14286560"
       },
       {
@@ -26,7 +26,7 @@
       {
         "symptom": "A Gemini nem kezdi el létrehozni a képemet, amikor megnyitom az alkalmazást.",
         "why": "A képfunkciók használatához be kell jelentkezned a Gemini Appsba. A személyes fiókokra életkori követelmények is vonatkoznak.",
-        "fix": "Jelentkezz be a Gemini Appsba, mielőtt elküldöd a képkérésedet. Képek létrehozásához legalább 13 évesnek kell lenned (vagy az országodban érvényes alsó korhatárt kell elérned). Képek létrehozásához és szerkesztéséhez legalább 18 évesnek kell lenned.",
+        "fix": "Jelentkezz be a Gemini Appsba, mielőtt elküldöd a képkérésedet. Személyes fiókkal képet 13 éves kortól (vagy az országodban érvényes korhatártól) készíthetsz, a képek szerkesztése viszont csak 18 éves kortól érhető el.",
         "source": "https://support.google.com/gemini/answer/14286560"
       },
       {
@@ -40,7 +40,7 @@
       {
         "symptom": "Gemini no empieza a crear mi imagen cuando abro la aplicación.",
         "why": "Las funciones de imagen requieren que hayas iniciado sesión en Gemini Apps. También se aplican requisitos de edad a las cuentas personales.",
-        "fix": "Inicia sesión en Gemini Apps antes de comenzar tu solicitud de imagen. Para generar imágenes, debes tener 13 años (o la edad aplicable en tu país) o más. Para generar y editar imágenes, debes tener 18 años o más.",
+        "fix": "Inicia sesión en Gemini Apps antes de comenzar tu solicitud de imagen. Con una cuenta personal puedes generar imágenes desde los 13 años (o la edad aplicable en tu país); la edición de imágenes solo está disponible a partir de los 18.",
         "source": "https://support.google.com/gemini/answer/14286560"
       },
       {

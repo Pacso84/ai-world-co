@@ -52,6 +52,7 @@ import { keresoFejOsszes } from '../core/kereso-cim.js';   // 🔎 SEO 4. rész:
 import { keresoForditott, szotarBetolt as seoSzotarBetolt } from '../core/seo-forditas.js';
 const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';
+import { elvegzesiIdo } from '../core/faq-ido.js';   // 2026-12-04: a GYIK „Mennyi idő?” = az előkészület ideje, nem az olvasási idő
 import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';   // 🧩 2026-10-23
 import { regiBetolt, mezosites, promptKulcs } from '../core/kitoltheto-regi.js';   // 🧩 2026-10-29 régi promptok
 import { elakadasBetolt, elakadasHtml } from '../core/elakadas-html.js';   // 🔧 2026-10-26 „Ha elakadsz” doboz
@@ -2672,7 +2673,9 @@ function buildGuidePage(a) {
           ${oldalsoKep}
         </div></div>`;
     }
-    if (/before you start|before we start|prerequisit|miel[őo]tt elkezd|kezd[ée]s el[őo]tt|antes de (?:empezar|comenzar)|bevor (?:du|sie) (?:loslegst|beginn)|vorbereitung|avant de commencer/i.test(t)) {
+    // 2026-12-04: a magyar fordítás 200+ útmutatóban „Mielőtt belevágsz/belekezdenél/nekiállsz” címet ad —
+    // ezek eddig sima szekcióként jelentek meg (se ✅ keret, se GYIK), az en/es lapon viszont kerettel.
+    if (/before you start|before we start|prerequisit|miel[őo]tt (?:elkezd|belev[áa]g|belekezd|nekikezd|neki[áa]ll|nekil[áa]t)|kezd[ée]s el[őo]tt|antes de (?:empezar|comenzar)|bevor (?:du|sie) (?:loslegst|beginn)|vorbereitung|avant de commencer/i.test(t)) {
       faqPrepBody = s.body;
       return `<div class="g-prereq"><div class="g-block__h">✅ ${escapeHtml(t)}</div>${guideSectionHtml(s.body)}</div>`;
     }
@@ -2759,7 +2762,10 @@ function buildGuidePage(a) {
   // GYIK-blokk (2026-07-11): 2 templatelt kérdés (idő, eszköz) + max 2 a már
   // MEGLÉVŐ (lefordított) szekciókból — $0 AI-költség, Google FAQ-jelöléssel.
   const faqs = [];
-  if (a.readTime && stepsTotal) faqs.push({ q: tr('faqQTime'), aHtml: `<p>${escapeHtml(tr('faqATime').replace('{min}', a.readTime).replace('{steps}', stepsTotal))}</p>` });
+  // 2026-12-04: ha a „Mielőtt elkezded” lista kimondja az elvégzés idejét („Nagyjából 10 perc”), a válasz
+  // AZT mondja — a read_time OLVASÁSI idő, és 181 útmutatóban ellentmondott a lapon álló előkészület-sornak.
+  const faqPerc = elvegzesiIdo(faqPrepBody) || a.readTime;
+  if (faqPerc && stepsTotal) faqs.push({ q: tr('faqQTime'), aHtml: `<p>${escapeHtml(tr('faqATime').replace('{min}', faqPerc).replace('{steps}', stepsTotal))}</p>` });
   // Kettőződés nélkül: "GitHub" + "GitHub Copilot" → "GitHub Copilot" (core/tool-label.js).
   const faqTool = toolLabel(a.company, a.tool);
   if (faqTool) faqs.push({ q: tr('faqQTool'), aHtml: `<p>${escapeHtml(tr('faqATool').replace('{tool}', faqTool))}</p>` });
