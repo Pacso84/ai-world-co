@@ -1,5 +1,46 @@
 {
   "slug": "how-to-set-chatgpt-custom-instructions-so-it-answers-your-way",
-  "probalva": "2026-11-03T15:40:34.695Z",
-  "doboz": null
+  "probalva": "2026-12-04T00:28:30.468Z",
+  "doboz": {
+    "keszult": "2026-12-04T00:28:30.468Z",
+    "enHash": "b1b6e6a676efd22ef6a715d1366e670c9a8fad0e",
+    "forrasok": {
+      "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions": "ChatGPT Custom Instructions"
+    },
+    "en": [
+      {
+        "symptom": "Can I turn off my custom instructions without deleting them?",
+        "why": "You can edit or delete custom instructions at any time for future conversations.",
+        "fix": "On web or desktop, in Settings under Personalization, select Custom Instructions and toggle Enable customization OFF. Optionally, delete your instructions from the relevant fields.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Will my instructions be shared if I use plug-ins?",
+        "why": "If you use third party plug-ins, then the model may provide plug-in developers with relevant information from your instructions. Your instructions won't be shared with shared link viewers.",
+        "fix": "Only use plug-ins that you trust. Don't share any information you don't want to give to third party plug-in developers.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ],
+    "hu": null,
+    "es": [
+      {
+        "symptom": "¿Puedo desactivar mis instrucciones personalizadas sin eliminarlas?",
+        "why": "Puedes editar o eliminar las instrucciones personalizadas en cualquier momento para las conversaciones futuras.",
+        "fix": "En la web o en el escritorio, en Settings, dentro de Personalization, selecciona Custom Instructions y desactiva Enable customization. Si quieres, elimina tus instrucciones de los campos correspondientes.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "¿Se compartirán mis instrucciones si uso complementos?",
+        "why": "Si usas complementos de terceros, el modelo puede proporcionar a los desarrolladores de complementos información relevante de tus instrucciones. Tus instrucciones no se compartirán con quienes vean el enlace compartido.",
+        "fix": "Usa únicamente complementos en los que confíes. No compartas ninguna información que no quieras proporcionar a desarrolladores de complementos de terceros.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ],
+    "forditasProba": {
+      "hu": {
+        "db": 1,
+        "utolso": "2026-12-04T00:28:30.468Z"
+      }
+    }
+  }
 }

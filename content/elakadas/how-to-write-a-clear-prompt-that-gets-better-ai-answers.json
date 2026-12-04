@@ -1,5 +1,54 @@
 {
   "slug": "how-to-write-a-clear-prompt-that-gets-better-ai-answers",
-  "probalva": "2026-11-03T04:49:19.272Z",
-  "doboz": null
+  "probalva": "2026-12-04T00:28:30.468Z",
+  "doboz": {
+    "keszult": "2026-12-04T00:28:30.468Z",
+    "enHash": "9fc3c5a283ded5e40c1a5bf7d13491ea7dd8a831",
+    "forrasok": {
+      "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer": "My prompt isn t giving me a helpful answer",
+      "https://support.claude.com/en/articles/14553240-give-claude-context-claude-md-and-better-prompts": "Give claude context claude md and better prompts"
+    },
+    "en": [
+      {
+        "symptom": "The answer doesn't help, and I'm not sure my prompt is the problem.",
+        "why": "Claude works best when you give it clear and specific instructions.",
+        "fix": "In Claude: explain your ask simply and clearly, and make sure your prompt contains as much context as possible.",
+        "source": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "symptom": "Claude can't find the cause of my error message.",
+        "why": "The exact filename, line number, and message are what allow Claude to find the right location quickly.",
+        "fix": "In Claude: paste the full stack trace rather than summarizing it.",
+        "source": "https://support.claude.com/en/articles/14553240-give-claude-context-claude-md-and-better-prompts"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A válasz nem segít, és nem vagyok biztos benne, hogy a promptom a probléma.",
+        "why": "A Claude akkor működik a legjobban, ha világos és konkrét utasításokat adsz neki.",
+        "fix": "A Claude-ban: egyszerűen és világosan fogalmazd meg, mit szeretnél, és győződj meg róla, hogy a promptod a lehető legtöbb kontextust tartalmazza.",
+        "source": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "symptom": "A Claude nem találja a hibaüzenetem okát.",
+        "why": "A pontos fájlnév, sorszám és üzenet teszi lehetővé, hogy a Claude gyorsan megtalálja a megfelelő helyet.",
+        "fix": "A Claude-ban: másold be a teljes stack trace-t ahelyett, hogy összefoglalnád.",
+        "source": "https://support.claude.com/en/articles/14553240-give-claude-context-claude-md-and-better-prompts"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "La respuesta no ayuda y no estoy seguro de que el problema sea mi instrucción.",
+        "why": "Claude funciona mejor cuando le das instrucciones claras y específicas.",
+        "fix": "En Claude: explica lo que necesitas de forma sencilla y clara, y asegúrate de que tu instrucción contenga todo el contexto posible.",
+        "source": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "symptom": "Claude no puede encontrar la causa de mi mensaje de error.",
+        "why": "El nombre exacto del archivo, el número de línea y el mensaje son lo que permiten a Claude encontrar rápidamente la ubicación correcta.",
+        "fix": "En Claude: pega el seguimiento completo de la pila en lugar de resumirlo.",
+        "source": "https://support.claude.com/en/articles/14553240-give-claude-context-claude-md-and-better-prompts"
+      }
+    ]
+  }
 }

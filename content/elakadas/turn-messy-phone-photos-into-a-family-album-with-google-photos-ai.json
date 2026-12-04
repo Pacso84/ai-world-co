@@ -1,5 +1,72 @@
 {
   "slug": "turn-messy-phone-photos-into-a-family-album-with-google-photos-ai",
-  "probalva": "2026-11-03T15:40:34.695Z",
-  "doboz": null
+  "probalva": "2026-12-04T00:28:30.468Z",
+  "doboz": {
+    "keszult": "2026-12-04T00:28:30.468Z",
+    "enHash": "ef25934d235f8e7d2947fadf647b8295ecbb688a",
+    "forrasok": {
+      "https://support.google.com/photos/answer/6128838": "Set up & manage your face groups - Computer",
+      "https://support.google.com/photos/answer/7378566": "Label your face group - Computer"
+    },
+    "en": [
+      {
+        "symptom": "A person keeps showing up in my memories and I want them left out.",
+        "why": "Hiding a face applies to the photos in the featured memories carousel. Face hiding may not work perfectly in all photos.",
+        "fix": "On your computer, go to photos.google.com and click Settings at the top, then scroll to Memories and click Hide faces. Under Blocked, click Select faces, select who you want to hide, and click Done.",
+        "source": "https://support.google.com/photos/answer/6128838"
+      },
+      {
+        "symptom": "Will turning off Face Groups delete my labels?",
+        "why": "If you turn off Face Groups, you delete your face groups, the face models used to create them, and the face labels you created. You can turn Face Groups on or off in settings on your computer.",
+        "fix": "On your computer, go to photos.google.com/settings and click Show more next to Group similar faces. Turn Face Groups on or off there.",
+        "source": "https://support.google.com/photos/answer/6128838"
+      },
+      {
+        "symptom": "My creations and search don't seem to include me.",
+        "why": "When you label your face group as \"me\", you get more personalized creations and personalized search. Face Groups must be on for this label to be set.",
+        "fix": "On your computer, open photos.google.com, click Settings at the top, and next to Group similar faces click the Down arrow. Turn on Face Groups if it isn't on already, then under No face labeled as Me, click Choose, select your face, and click Ok.",
+        "source": "https://support.google.com/photos/answer/7378566"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Egy személy újra és újra megjelenik az emlékeimben, és szeretném, ha kimaradna.",
+        "why": "Egy arc elrejtése a kiemelt emlékek körhintájában szereplő fotókra vonatkozik. Előfordulhat, hogy az arc elrejtése nem működik tökéletesen minden fotón.",
+        "fix": "A számítógépeden nyisd meg a photos.google.com oldalt, és felül kattints a Settings lehetőségre, majd görgess a Memories részhez, és kattints a Hide faces lehetőségre. A Blocked alatt kattints a Select faces lehetőségre, válaszd ki, kit szeretnél elrejteni, majd kattints a Done lehetőségre.",
+        "source": "https://support.google.com/photos/answer/6128838"
+      },
+      {
+        "symptom": "A Face Groups kikapcsolása törli a címkéimet?",
+        "why": "Ha kikapcsolod a Face Groups funkciót, törlöd az arccsoportjaidat, a létrehozásukhoz használt arcmodelleket és az általad létrehozott arccímkéket. A Face Groups funkciót a számítógépeden, a beállításokban kapcsolhatod be vagy ki.",
+        "fix": "A számítógépeden nyisd meg a photos.google.com/settings oldalt, és a Group similar faces mellett kattints a Show more lehetőségre. Itt kapcsold be vagy ki a Face Groups funkciót.",
+        "source": "https://support.google.com/photos/answer/6128838"
+      },
+      {
+        "symptom": "Úgy tűnik, hogy a létrehozásaimban és a keresésben nem szerepelek.",
+        "why": "Ha az arccsoportodat „me” címkével látod el, több személyre szabott létrehozást és személyre szabott keresést kapsz. Ennek a címkének a beállításához a Face Groups funkciónak be kell lennie kapcsolva.",
+        "fix": "A számítógépeden nyisd meg a photos.google.com oldalt, felül kattints a Settings lehetőségre, majd a Group similar faces mellett kattints a Down arrow ikonra. Kapcsold be a Face Groups funkciót, ha még nincs bekapcsolva, majd a No face labeled as Me alatt kattints a Choose lehetőségre, válaszd ki az arcodat, és kattints az Ok lehetőségre.",
+        "source": "https://support.google.com/photos/answer/7378566"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Una persona sigue apareciendo en mis recuerdos y quiero que no aparezca.",
+        "why": "Ocultar un rostro se aplica a las fotos del carrusel de recuerdos destacados. Es posible que ocultar rostros no funcione perfectamente en todas las fotos.",
+        "fix": "En tu ordenador, ve a photos.google.com y haz clic en Settings en la parte superior; después, desplázate hasta Memories y haz clic en Hide faces. En Blocked, haz clic en Select faces, selecciona a quién quieres ocultar y haz clic en Done.",
+        "source": "https://support.google.com/photos/answer/6128838"
+      },
+      {
+        "symptom": "¿Desactivar Face Groups eliminará mis etiquetas?",
+        "why": "Si desactivas Face Groups, eliminas tus grupos de rostros, los modelos faciales utilizados para crearlos y las etiquetas de rostros que creaste. Puedes activar o desactivar Face Groups en la configuración de tu ordenador.",
+        "fix": "En tu ordenador, ve a photos.google.com/settings y haz clic en Show more junto a Group similar faces. Allí, activa o desactiva Face Groups.",
+        "source": "https://support.google.com/photos/answer/6128838"
+      },
+      {
+        "symptom": "Mis creaciones y búsquedas no parecen incluirme.",
+        "why": "Cuando etiquetas tu grupo de rostros como \"yo\", obtienes creaciones más personalizadas y búsquedas personalizadas. Face Groups debe estar activado para establecer esta etiqueta.",
+        "fix": "En tu ordenador, abre photos.google.com, haz clic en Settings en la parte superior y, junto a Group similar faces, haz clic en la flecha hacia abajo. Activa Face Groups si aún no está activado; después, en No face labeled as Me, haz clic en Choose, selecciona tu rostro y haz clic en Ok.",
+        "source": "https://support.google.com/photos/answer/7378566"
+      }
+    ]
+  }
 }
