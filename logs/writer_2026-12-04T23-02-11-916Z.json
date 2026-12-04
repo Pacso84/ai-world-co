@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-12-04T23:01:03.930Z",
+  "drafts_total": 1,
+  "articles_written": 1,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 12,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 0,
+    "html": 1,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0080129,
+  "by_article": [
+    {
+      "draft": "2026-12-04T23-00-13-136Z_openai-blog_Expanding_AI_access_for_California_s_public_servan.json",
+      "writer_output": "WRITER_2026-12-04T23-00-13-136Z_openai-blog_Expanding_AI_access_for_California_s_public_servan.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 3689,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0037715,
+      "duration_ms": 14012,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 1,
+  "termek_extra": 1,
+  "finished_at": "2026-12-04T23:02:11.916Z",
+  "duration_seconds": 67.986
+}

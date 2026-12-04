@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.0090171,
+  "at": "2026-12-04T23:09:33.294Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-04T23-00-13-136Z_openai-blog_Expanding_AI_access_for_California_s_public_servan.json",
+      "cim": "Expanding AI access for California’s public servants",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrást: helyesen írja le az állami megállapodást, az adminisztratív feladatok csökkentésének célját, a Minnesota és Észak-Karolina példákat, az ügynökségek lépéseit (California listing, ajánlatkérés e-mailben, 20A űrlap, december 10-i webinárium), az árképzési részleteket "
+    },
+    {
+      "file": "ARTICLE_2026-12-03T09-10-52-637Z_perplexity-news_How_Perplexity_defended_against_an_autonomous_AI_a.json",
+      "cim": "How Perplexity defended against an autonomous AI attacker - Perplexity",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: túl rövid szöveg (11 karakter))",
+      "status": 200
+    },
+    {
+      "file": "ARTICLE_2026-09-11T18-51-46-518Z_google-workspace_The_Gemini_desktop_app_is_now_available_for_Window.json",
+      "cim": "The Gemini desktop app is now available for Windows",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítását a forrás alátámasztja. A cikk helyesen írja le a Windows asztali alkalmazás elérhetőségét, funkcióit (képgenerálás - Nano Banana), Alt+Space billentyűparancsot, Gmail és Drive integrációt, valamint a Workspace ügyfelek és személyes fiókok elérhetőségét."
+    },
+    {
+      "file": "ARTICLE_GUIDE_plan-a-budget-friendly-vacation-to-a-new-city-in-just-one-af.json",
+      "cim": "Plan a budget-friendly vacation to a new city in just one afternoon",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-08T19-07-52-016Z_openai-blog_Introducing_ChatGPT_Images_2_5.json",
+      "cim": "Introducing ChatGPT Images 2.5",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk általános magyarázó cikk az AI képgenerálásról a ChatGPT-ben, és nem tesz konkrét ténybeli állításokat a forrásoknak ellentmondó dátumokról, terméknevekről vagy funkciókról."
+    },
+    {
+      "file": "ARTICLE_GUIDE_plan-a-family-weekend-getaway-with-deepseek.json",
+      "cim": "Plan a family weekend getaway with DeepSeek",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}

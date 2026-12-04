@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-04T23:02:12.093Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.003871988,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-04T23-00-13-136Z_openai-blog_Expanding_AI_access_for_California_s_public_servan.json",
+      "article": "ARTICLE_2026-12-04T23-00-13-136Z_openai-blog_Expanding_AI_access_for_California_s_public_servan.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0030582
+    }
+  ],
+  "finished_at": "2026-12-04T23:02:16.343Z",
+  "duration_seconds": 4.25
+}

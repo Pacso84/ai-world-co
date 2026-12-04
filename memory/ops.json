@@ -1,102 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179623658756821",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T18:36:27.568Z",
-      "updated": "2026-12-02T18:36:41.896Z"
-    },
-    {
-      "id": "t179623660189776",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T18:36:41.897Z",
-      "updated": "2026-12-02T18:36:48.744Z"
-    },
-    {
-      "id": "t179623660874668",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-02T18:36:48.746Z",
-      "updated": "2026-12-02T18:36:51.325Z"
-    },
-    {
-      "id": "t179623661132613",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-02T18:36:51.326Z",
-      "updated": "2026-12-02T18:37:22.420Z"
-    },
-    {
-      "id": "t179623664245086",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T18:37:22.450Z",
-      "updated": "2026-12-02T18:38:01.335Z"
-    },
-    {
-      "id": "t179623668133619",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-02T18:38:01.336Z",
-      "updated": "2026-12-02T18:38:07.047Z"
-    },
-    {
-      "id": "t179623668707522",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T18:38:07.075Z",
-      "updated": "2026-12-02T18:38:07.220Z"
-    },
-    {
-      "id": "t179623668722118",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-02T18:38:07.221Z",
-      "updated": "2026-12-02T18:38:07.356Z"
-    },
-    {
-      "id": "t179623668738474",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-02T18:38:07.384Z",
-      "updated": "2026-12-02T18:39:39.466Z"
-    },
-    {
-      "id": "t179623677946717",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-02T18:39:39.467Z",
-      "updated": "2026-12-02T18:40:05.442Z"
-    },
-    {
-      "id": "t179623680544388",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-02T18:40:05.443Z",
-      "updated": "2026-12-02T18:40:24.604Z"
-    },
-    {
-      "id": "t179623682460595",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-02T18:40:24.605Z",
-      "updated": "2026-12-02T18:40:48.955Z"
-    },
-    {
       "id": "t179628898199887",
       "title": "Run ceo",
       "status": "done",
@@ -479,41 +383,105 @@
       "agent": "publisher",
       "created": "2026-12-04T12:38:42.275Z",
       "updated": "2026-12-04T12:39:06.425Z"
+    },
+    {
+      "id": "t179642516174159",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-04T22:59:21.741Z",
+      "updated": "2026-12-04T22:59:21.908Z"
+    },
+    {
+      "id": "t179642516191089",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-04T22:59:21.910Z",
+      "updated": "2026-12-04T23:00:33.744Z"
+    },
+    {
+      "id": "t179642523374616",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-04T23:00:33.746Z",
+      "updated": "2026-12-04T23:01:03.722Z"
+    },
+    {
+      "id": "t179642526376740",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-04T23:01:03.767Z",
+      "updated": "2026-12-04T23:02:11.934Z"
+    },
+    {
+      "id": "t179642533193680",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-04T23:02:11.936Z",
+      "updated": "2026-12-04T23:02:16.356Z"
+    },
+    {
+      "id": "t179642533635938",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-04T23:02:16.359Z",
+      "updated": "2026-12-04T23:02:23.876Z"
+    },
+    {
+      "id": "t179642534395530",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-04T23:02:23.955Z",
+      "updated": "2026-12-04T23:02:24.137Z"
+    },
+    {
+      "id": "t17964253441393",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-04T23:02:24.139Z",
+      "updated": "2026-12-04T23:02:24.327Z"
+    },
+    {
+      "id": "t179642534436766",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-04T23:02:24.367Z",
+      "updated": "2026-12-04T23:02:41.854Z"
+    },
+    {
+      "id": "t179642536185630",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-04T23:02:41.856Z",
+      "updated": "2026-12-04T23:02:47.205Z"
+    },
+    {
+      "id": "t179642536720668",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-04T23:02:47.206Z",
+      "updated": "2026-12-04T23:03:02.447Z"
+    },
+    {
+      "id": "t17964253824499",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-04T23:03:02.449Z",
+      "updated": "2026-12-04T23:03:30.179Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179563099368591",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use Nano Banana 2.1 in Picsart for AI image\" — A \"Nano Banana",
-      "agent": "fact-check",
-      "at": "2026-11-25T18:23:13.685Z",
-      "loud": false
-    },
-    {
-      "id": "n179567262142495",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to export your OpenAI Agent Builder workflows and rebuild them in Zapier\"",
-      "agent": "pairing",
-      "at": "2026-11-26T05:57:01.424Z",
-      "loud": false
-    },
-    {
-      "id": "n179567263805069",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to create voiceovers with Seed TTS 3.0 in Picsart AI Playground\"",
-      "agent": "pairing",
-      "at": "2026-11-26T05:57:18.050Z",
-      "loud": false
-    },
-    {
-      "id": "n179567295431964",
-      "level": "info",
-      "text": "SEO: 16 cikk új keresőcímet kapott, 2 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-26T06:02:34.319Z",
-      "loud": false
-    },
     {
       "id": "n179567297932524",
       "level": "success",
@@ -1281,19 +1249,41 @@
       "agent": "fact-check",
       "at": "2026-12-04T12:49:09.360Z",
       "loud": false
+    },
+    {
+      "id": "n179642536719142",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-04T23:02:47.191Z",
+      "loud": false
+    },
+    {
+      "id": "n179642539457869",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup is solid — practical, varied, and clearly focused on helping everyday people get real tasks done with AI. There's good balance between tool-specific tutorials (DeepSeek, ChatGPT, Cohere, Pe",
+      "agent": "publisher",
+      "at": "2026-12-04T23:03:14.578Z",
+      "loud": false
+    },
+    {
+      "id": "n179642541022313",
+      "level": "success",
+      "text": "1 hír + 0 útmutató publikálva (költség: $0.0145).",
+      "agent": "ceo",
+      "at": "2026-12-04T23:03:30.223Z",
+      "loud": false
+    },
+    {
+      "id": "n179642577294216",
+      "level": "info",
+      "text": "SEO: 43 cikk új keresőcímet kapott, 2 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-04T23:09:32.942Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179529609043217",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Turn Voice Memos Into Clean, Searchable Not\" — Az audiófájlokat fel lehet tölteni néhány AI asszisztensbe, de nem lehet 'beilleszteni' őket mint szöveget — ez hibás műveletet ír le. (állítás: You can paste the audio file directly into an AI assistant that accepts voice (most do now, including ChatGPT, Gemini, and Claude)). Nem nyúltam hozz",
-      "ref": "ARTICLE_GUIDE_how-to-turn-voice-memos-into-clean-searchable-notes.json",
-      "open": true,
-      "at": "2026-11-21T21:21:30.432Z"
-    },
     {
       "id": "m179529613346226",
       "from": "fact-check",
@@ -2683,6 +2673,15 @@
       "text": "1 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-04T12:55:29.677Z"
+    },
+    {
+      "id": "m179642538240318",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-04T23:03:02.403Z"
     }
   ]
 }
