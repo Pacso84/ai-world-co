@@ -3,7 +3,7 @@ import assert from 'assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { elvegzesiIdo } from './faq-ido.js';
+import { elvegzesiIdo, GYIK_ISMETLO_BE } from './faq-ido.js';
 import { utmutatoE } from './guide-kind.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -67,6 +67,16 @@ t('🔒 a VALÓDI útmutatókon: ahol az angol előkészület időt mond, a hu/e
 t('a honlap TÉNYLEG használja a GYIK idő-válaszában', () => {
   const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
   assert.match(b, /elvegzesiIdo\(faqPrepBody\)/);
+});
+
+t('🔌 a lapot SZÓ SZERINT ismétlő GYIK-kérdések (előkészítés, gyakori hibák) KI — user 12-04: „rádbízom”', () => {
+  assert.equal(GYIK_ISMETLO_BE, false);
+  const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
+  assert.match(b, /if \(GYIK_ISMETLO_BE && faqPrepBody\) faqs\.push/);
+  assert.match(b, /if \(GYIK_ISMETLO_BE && faqMistBody\) faqs\.push/);
+  // az idő + eszköz kérdés marad → a blokk (≥2 kérdés) továbbra is megjelenik
+  assert.match(b, /faqs\.push\(\{ q: tr\('faqQTime'\)/);
+  assert.match(b, /faqs\.push\(\{ q: tr\('faqQTool'\)/);
 });
 
 console.log(`\n${bukott ? '❌' : '✅'} ${pass} sikeres, ${bukott} bukott`);

@@ -52,7 +52,7 @@ import { keresoFejOsszes } from '../core/kereso-cim.js';   // 🔎 SEO 4. rész:
 import { keresoForditott, szotarBetolt as seoSzotarBetolt } from '../core/seo-forditas.js';
 const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';
-import { elvegzesiIdo } from '../core/faq-ido.js';   // 2026-12-04: a GYIK „Mennyi idő?” = az előkészület ideje, nem az olvasási idő
+import { elvegzesiIdo, GYIK_ISMETLO_BE } from '../core/faq-ido.js';   // 2026-12-04: a GYIK „Mennyi idő?” = az előkészület ideje, nem az olvasási idő
 import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';   // 🧩 2026-10-23
 import { regiBetolt, mezosites, promptKulcs } from '../core/kitoltheto-regi.js';   // 🧩 2026-10-29 régi promptok
 import { elakadasBetolt, elakadasHtml } from '../core/elakadas-html.js';   // 🔧 2026-10-26 „Ha elakadsz” doboz
@@ -2769,8 +2769,9 @@ function buildGuidePage(a) {
   // Kettőződés nélkül: "GitHub" + "GitHub Copilot" → "GitHub Copilot" (core/tool-label.js).
   const faqTool = toolLabel(a.company, a.tool);
   if (faqTool) faqs.push({ q: tr('faqQTool'), aHtml: `<p>${escapeHtml(tr('faqATool').replace('{tool}', faqTool))}</p>` });
-  if (faqPrepBody) faqs.push({ q: tr('faqQPrep'), aHtml: guideSectionHtml(faqPrepBody) });
-  if (faqMistBody) faqs.push({ q: tr('faqQMist'), aHtml: guideSectionHtml(faqMistBody) });
+  // 2026-12-04: a lapot szó szerint ismétlő két kérdés KI (core/faq-ido.js GYIK_ISMETLO_BE)
+  if (GYIK_ISMETLO_BE && faqPrepBody) faqs.push({ q: tr('faqQPrep'), aHtml: guideSectionHtml(faqPrepBody) });
+  if (GYIK_ISMETLO_BE && faqMistBody) faqs.push({ q: tr('faqQMist'), aHtml: guideSectionHtml(faqMistBody) });
   const faqHtml = faqs.length >= 2 ? `<section class="g-faq"><h2 class="g-faq__h">❓ ${tr('faqTitle')}</h2>
     ${faqs.map(f => `<details class="g-faq__item"><summary>${escapeHtml(f.q)}</summary><div class="g-faq__a">${f.aHtml}</div></details>`).join('\n')}</section>` : '';
   const faqSchema = faqs.length >= 2 ? {

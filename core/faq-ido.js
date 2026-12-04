@@ -35,4 +35,12 @@ export function elvegzesiIdo(prepBody) {
   return null;
 }
 
-export default { elvegzesiIdo };
+// 🔌 A LAPOT SZÓ SZERINT ISMÉTLŐ GYIK-KÉRDÉSEK (2026-12-04, user: „rádbízom”).
+// A GYIK 07-11 óta a „Kell valamit előkészítenem?” és a „Milyen hibákat kerüljek el?” válaszába a
+// lap meglévő „Mielőtt elkezded” / „Gyakori hibák” szekcióját másolta be SZÓ SZERINT. Egy külső
+// bírálat ezt felesleges ismétlésnek látta, és a Google 2023 augusztusa óta a GYIK-kiemelést csak
+// kormányzati/egészségügyi oldalaknál mutatja — így haszna nincs, csak ismétel. KI; az idő- és az
+// eszköz-kérdés marad (a blokk ≥2 kérdéssel továbbra is megjelenik). true = a régi viselkedés.
+export const GYIK_ISMETLO_BE = false;
+
+export default { elvegzesiIdo, GYIK_ISMETLO_BE };
