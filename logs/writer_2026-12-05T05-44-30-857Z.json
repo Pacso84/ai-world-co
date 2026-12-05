@@ -1,0 +1,97 @@
+{
+  "started_at": "2026-12-05T05:43:02.886Z",
+  "drafts_total": 4,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 7,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 1,
+    "html": 2,
+    "rss": 0,
+    "kivonat": 1
+  },
+  "source_fail": [
+    {
+      "draft": "2026-12-02T03-11-19-099Z_snowflake_Snowflake_CoCo_Bots__Always-On_Agents_for_Data_Tea.json",
+      "link": "https://www.snowflake.com/content/snowflake-site/global/en/blog/introducing-snowflake-coco-bots",
+      "hiba": "HTTP 403"
+    }
+  ],
+  "total_cost_usd": 0.0186871,
+  "by_article": [
+    {
+      "draft": "2026-12-04T23-00-13-138Z_ibm_A_lightweight_way_to_steer_AI_models_carries_a_hid.json",
+      "writer_output": "WRITER_2026-12-04T23-00-13-138Z_ibm_A_lightweight_way_to_steer_AI_models_carries_a_hid.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0046722,
+      "duration_ms": 21582,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-04T23-00-33-730Z_zapier-blog_You_can_hand_AI_the_work__You_can_t_hand_it_the_bl.json",
+      "writer_output": "WRITER_2026-12-04T23-00-33-730Z_zapier-blog_You_can_hand_AI_the_work__You_can_t_hand_it_the_bl.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 20,
+      "cost_usd": 0.0039064,
+      "duration_ms": 13369,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-04T23-00-13-137Z_salesforce_Don_t_vibe_code_your_CRM___vibe_code_with_it.json",
+      "writer_output": "WRITER_2026-12-04T23-00-13-137Z_salesforce_Don_t_vibe_code_your_CRM___vibe_code_with_it.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0038171,
+      "duration_ms": 14107,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-02T03-11-19-099Z_snowflake_Snowflake_CoCo_Bots__Always-On_Agents_for_Data_Tea.json",
+      "writer_output": "WRITER_2026-12-02T03-11-19-099Z_snowflake_Snowflake_CoCo_Bots__Always-On_Agents_for_Data_Tea.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "kivonat"
+      ],
+      "source_chars": 149,
+      "source_overlap_words": 7,
+      "cost_usd": 0.003193,
+      "duration_ms": 9817,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 0,
+  "termek_extra": 0,
+  "finished_at": "2026-12-05T05:44:30.857Z",
+  "duration_seconds": 87.971
+}

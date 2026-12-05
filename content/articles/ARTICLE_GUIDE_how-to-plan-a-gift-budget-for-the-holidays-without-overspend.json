@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-plan-a-gift-budget-for-the-holidays-without-overspend",
+    "company": "",
+    "tool": "",
+    "icon": "🎁",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-05T05:46:18.010Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0057673,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-05T05:46:26.596Z",
+    "slug": "how-to-plan-a-holiday-gift-budget-with-ai-without-overspending",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1527
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent guide with clear step-by-step instructions, helpful fallbacks, and a warm but practical tone. Structure meets all requirements including the What this means for you section and encouraging wrap-up. Only minor gap is not naming a specific free spreadsheet app in Step 5, but the general guidance is sufficient for beginners.",
+      "_aiCost": 0.0035004,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-05T05:47:55.164Z",
+    "seo": {
+      "keywords": [
+        "holiday gift budget",
+        "plan holiday gift budget with AI",
+        "AI chatbot gift budget",
+        "split gift money across list",
+        "holiday gift tracking sheet",
+        "how to track holiday gift spending",
+        "holiday spending budget AI"
+      ],
+      "seo_title": "How to Plan a Holiday Gift Budget with AI",
+      "meta_description": "Use an AI chatbot to split your holiday gift money across your list and build a simple sheet to track spending as you shop.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-05T05:48:27.825Z"
+    },
+    "fact_verified_at": "2026-12-05T05:55:23.029Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Plan a Holiday Gift Budget with AI Without Overspending\"\nsubtitle: \"Use an AI chatbot to split your gift money across your list and build a simple sheet to track what you spend.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"budgeting\", \"holidays\", \"gift-planning\"]\n---\n\n# How to Plan a Holiday Gift Budget with AI Without Overspending\n\n> **In short:** You can ask an AI chatbot to split your total gift money across everyone on your list, then build a simple tracking sheet. It only knows what you tell it, so enter your real budget and update the sheet as you buy.\n\nHoliday gifts have a way of adding up quietly. A stocking stuffer here, a last-minute card there, and suddenly the total is well past what you planned. In this guide you will use an AI chatbot to decide how much each person gets, and to create a tracking sheet you can update as you shop. It's written for anyone who wants a plan, with no spreadsheet experience needed.\n\n## Before you start\n- **An AI chatbot account.** A free account on any major AI assistant works for these steps.\n- **A phone or computer** with internet access.\n- **A notebook or a spreadsheet app** (optional; paper works too).\n- **Your total gift budget as a number**, plus a list of everyone you plan to buy for.\n- **About 30 minutes** for the whole process.\n\n## Step 1 — Write down your total budget and your list\n\nBefore you open any AI tool, grab a sheet of paper or a note on your phone. Write your total holiday gift budget at the top. Use the full amount you have decided to spend, not a guess at what you might spend. Then list every person you plan to buy for, one name per line, with a short note about your relationship, such as \"partner,\" \"niece,\" \"coworker,\" or \"neighbor.\"\n\nAdd one more line called \"unplanned\" and give it a small amount. Surprise gifts almost always come up, and this line keeps them from breaking the plan. This step has no typing, so your only job is the list. The AI can only work with the numbers and names you give it, so take your time here.\n\nYou'll know it worked when you have one total at the top and every name on its own line with a relationship next to it.\n\n## Step 2 — Ask the AI to split the money\n\nOpen your AI chatbot and start a new chat. You will see an empty chat with a message box at the bottom of the screen. Tap or click that box and type your budget and list in one message. If some people matter more to you than others, say so, because the AI can give them a larger share. Then send it, usually with an arrow or paper-plane icon next to the box, or by pressing Enter.\n\nAfter a few seconds the answer appears below your message, often as a list with an amount for each person. If it comes back as a paragraph, that's fine; just ask it to list the amounts. If the names look wrong, copy your list again with one name per line.\n\n💬 Example: \"My total holiday gift budget is [total amount]. Here is my list: [names with relationships]. Please split the total across these people, give the largest share to [most important person], and show each amount in a simple list with the total at the bottom.\"\n\nYou'll know it worked when every person has an amount and the amounts add up to your total budget.\n\n## Step 3 — Check the split against your real life\n\nRead the list slowly and ask yourself whether each amount fits what you actually want to give. Notice whether the \"unplanned\" line is still there. If it isn't, ask for it back. Think about small costs that are easy to forget, such as shipping, wrapping paper, or a holiday meal you're hosting.\n\nIf something looks off, ask the AI to adjust it. Usually it will recalculate and show a new list. If the reply doesn't change, repeat your request with more specific numbers. Keep in mind that the AI cannot see real store prices or sale dates where you live, so treat these amounts as planning targets, not price quotes.\n\n💬 Example: \"Please keep [number] percent of the total as a reserve for surprise gifts, and lower the share for [name] to [amount]. Show the new list with the total at the bottom.\"\n\nYou'll know it worked when the new list still adds up to your original total and includes a reserve line.\n\n## Step 4 — Ask for a simple tracking sheet\n\nNow ask the AI to turn your final list into a table. A table is simply rows and columns, like a grid, where each row is one person. Many AI assistants can produce a table you can copy directly. If you don't see one in the reply, ask for comma-separated text instead. That's plain text with commas between columns, and a spreadsheet app can read it.\n\nKeep the sheet simple. Five columns are enough, and you can add more later if you need them.\n\n💬 Example: \"Create a simple tracking sheet as a table with these columns: person, planned amount, item bought, amount spent, and amount left. Fill in one row for each name on my list, and add a total row at the bottom.\"\n\nYou'll know it worked when you see a table with those five column headings and one row for each name.\n\n## Step 5 — Set up the sheet where you can update it\n\nCopy the table from the chat. Open a spreadsheet app on your phone or computer, such as a free one from your device's app store or a web-based spreadsheet, and paste the table into a blank sheet. Use your device's paste option, or press Ctrl+V on Windows or Command+V on a Mac. If everything lands in one column, look for a button or menu option with a name like \"split text to columns.\" If you'd rather use paper, draw the same five columns in your notebook.\n\nSave the file with a name you'll recognize, like \"Holiday Gifts 2026,\" so you can find it later.\n\n💬 Example: If you prefer to type the headings yourself, use: \"Person | Planned | Item | Spent | Left.\"\n\nYou'll know it worked when the headings sit in a neat row and each person has their own line.\n\n## Step 6 — Update the sheet as you buy and check your progress\n\nAfter each purchase, write the amount you spent in the right person's row and update the \"amount left\" cell by hand, or ask the AI to do the math for you. Doing this within a minute of each purchase is much easier than trying to remember everything in December.\n\nOnce a week, copy your sheet into a new message and ask the AI for a quick check. Be aware that the AI does not track your purchases on its own. It cannot see your receipts, your bank account, or your card transactions, and a new chat may not remember this conversation, so paste the sheet again each time.\n\n💬 Example: \"Here is my holiday gift sheet with what I've spent so far: [paste your sheet here]. Tell me how much budget is left and which people are over their planned amount.\"\n\nYou'll know it worked when the total left in the AI's reply matches the math on your own sheet.\n\n## Common mistakes\n\n- **Leaving out the reserve line.** Surprise gifts and small extras always show up. The fix is to keep the \"unplanned\" line from Step 1 and to spend from it first.\n- **Treating the AI's amounts as real prices.** The AI doesn't know what things cost in your local stores today. The fix is to check actual prices before you buy and adjust your sheet.\n- **Waiting until the end to record purchases.** A month of unrecorded spending makes the sheet useless. The fix is to log each purchase right after you make it.\n\n## What this means for you\n\n- **In everyday life:** A simple budget sheet can help you enjoy the season without a January surprise on your card statement. Even a rough plan keeps your choices calm and clear.\n- **For your business or work:** The same method works for office gift exchanges, client gifts, or a team holiday party. List each recipient, set a planned amount, and track spending in one shared sheet.\n- **If you're just getting started:** Do Step 1 on paper tonight. Writing down your total and your names is the hardest part, and the AI can handle the rest.\n\n## Try it now\n\nTake a pen and write down your total holiday gift budget and three names from your list. Then open your AI chatbot and send the first example prompt from Step 2, filling in your own details. In about two minutes you'll have your first split, and you can refine it from there.",
+  "original_title": "How to Plan a Gift Budget for the Holidays Without Overspending"
+}

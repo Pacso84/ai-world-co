@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-12-05T05:46:18.238Z",
+  "total": 3,
+  "passed": 2,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.013152888000000001,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-04T23-00-13-138Z_ibm_A_lightweight_way_to_steer_AI_models_carries_a_hid.json",
+      "article": "ARTICLE_2026-12-04T23-00-13-138Z_ibm_A_lightweight_way_to_steer_AI_models_carries_a_hid.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0033216
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-plan-a-gift-budget-for-the-holidays-without-overspend.json",
+      "article": "ARTICLE_GUIDE_how-to-plan-a-gift-budget-for-the-holidays-without-overspend.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0035004
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "rejected": "REJECTED_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "decision": "FAIL",
+      "score": 5,
+      "cost_usd": 0.0042774
+    }
+  ],
+  "finished_at": "2026-12-05T05:46:31.245Z",
+  "duration_seconds": 13.007
+}

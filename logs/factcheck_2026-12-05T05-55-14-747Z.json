@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00589782,
+  "at": "2026-12-05T05:55:14.747Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-plan-a-gift-budget-for-the-holidays-without-overspend.json",
+      "cim": "How to Plan a Gift Budget for the Holidays Without Overspending",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-04T23-00-13-138Z_ibm_A_lightweight_way_to_steer_AI_models_carries_a_hid.json",
+      "cim": "A lightweight way to steer AI models carries a hidden cost",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása megegyezik a forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-12-04T23-00-33-730Z_zapier-blog_You_can_hand_AI_the_work__You_can_t_hand_it_the_bl.json",
+      "cim": "You can hand AI the work. You can't hand it the blame.",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrást – minden felmérési szám, százalék, név és idézet egyezik."
+    },
+    {
+      "file": "ARTICLE_2026-12-04T23-00-13-137Z_salesforce_Don_t_vibe_code_your_CRM___vibe_code_with_it.json",
+      "cim": "Don’t vibe code your CRM — vibe code with it",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben szereplő összes ténybeli állítást a forrásszöveg támasztja alá"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-11-19-099Z_snowflake_Snowflake_CoCo_Bots__Always-On_Agents_for_Data_Tea.json",
+      "cim": "Snowflake CoCo Bots: Always-On Agents for Data Teams",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_2026-09-08T12-23-05-031Z_picsart_From_one_image_to_a_full_set__Recraft_V4_Styles_pr.json",
+      "cim": "From one image to a full set: Recraft V4 Styles prompts",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    }
+  ]
+}

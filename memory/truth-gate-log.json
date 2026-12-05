@@ -1,22 +1,4 @@
 {
-  "2026-10-24": [
-    {
-      "at": "2026-10-24T02:30:35.731Z",
-      "file": "WRITER_2026-10-24T02-27-21-099Z_google-workspace_Google_Workspace_Weekly_Recap_-_October_23__2026.json",
-      "action": "hold",
-      "reasons": [
-        "AI-bíró nem elérhető (érthetetlen AI-válasz: credible mező hiányzik) — visszatartva a következő futásig"
-      ]
-    },
-    {
-      "at": "2026-10-24T02:33:14.337Z",
-      "file": "WRITER_2026-10-24T02-27-21-099Z_google-workspace_Google_Workspace_Weekly_Recap_-_October_23__2026.json",
-      "action": "hold",
-      "reasons": [
-        "AI-bíró nem elérhető (érthetetlen AI-válasz: credible mező hiányzik) — visszatartva a következő futásig"
-      ]
-    }
-  ],
   "2026-10-26": [
     {
       "at": "2026-10-26T02:16:57.011Z",
@@ -251,6 +233,16 @@
         "The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and refresh options. These menu paths, panel options and refresh-all option are presented as fact, but the documented Google Docs UI for captions does not contain an 'Inline caption' item under Insert → Page elements, nor a 'Table of captions' feature, nor a built-in refresh-all option for cross-references. The article fabricates these UI elements as concrete steps."
       ],
       "confidence": 7
+    }
+  ],
+  "2026-12-05": [
+    {
+      "at": "2026-12-05T05:44:41.292Z",
+      "file": "WRITER_2026-12-04T23-00-13-138Z_ibm_A_lightweight_way_to_steer_AI_models_carries_a_hid.json",
+      "action": "hold",
+      "reasons": [
+        "AI-bíró nem elérhető (érthetetlen AI-válasz: credible mező hiányzik) — visszatartva a következő futásig"
+      ]
     }
   ]
 }
