@@ -6,7 +6,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
-  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, korlatEllenor, kepessegek
+  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, korlatEllenor, kepessegek
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -146,6 +146,18 @@ t('🎞️ aktivSor: sorváltáskor az ÚJ sor látszik (12-05 élő próba: az 
   assert.equal(aktivSor(sorok, 12), null);
   assert.equal(aktivSor(sorok, 1), null);
   assert.equal(aktivSor([], 1), null);
+});
+
+t('🎼 beszedSzavak: a Whisper nem-beszéd címkéit (zenére „Music”) eldobja, a valódi beszédet nem', () => {
+  const sz = (...w) => w.map((x, i) => ({ w: x, start: i, end: i + 0.5 }));
+  assert.deepEqual(beszedSzavak(sz('Music')), []);
+  assert.deepEqual(beszedSzavak(sz('[Music]', 'Hello', 'world.')).map((x) => x.w), ['Hello', 'world.']);
+  assert.deepEqual(beszedSzavak(sz('I', 'love', 'music.')).map((x) => x.w), ['I', 'love', 'music.']);
+  assert.deepEqual(beszedSzavak(sz('♪', 'Music')), []);
+  assert.deepEqual(beszedSzavak([]), []);
+  assert.deepEqual(beszedSzavak(sz('[', 'Music', ']')), []);
+  assert.deepEqual(beszedSzavak(sz('(applause)', '*laughs*', '♪♪')), []);
+  assert.deepEqual(beszedSzavak(sz('Música.', 'Aplausos')), []);
 });
 
 t('🚧 korlatEllenor: 180 s és 300 MiB a határ', () => {

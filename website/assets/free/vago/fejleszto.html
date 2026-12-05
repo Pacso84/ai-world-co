@@ -31,7 +31,7 @@
 <p><a id="letolt" download="vagott.mp4" hidden>Letöltés</a></p>
 <script type="module">
 import { hangKinyer, MINTA_HZ } from './hang.js';
-import { rmsAblakok, csendek, megtartott, szavakAt, sorokba, srt, RAHAGYAS_S } from './mag.js';
+import { rmsAblakok, csendek, megtartott, szavakAt, sorokba, srt, beszedSzavak, RAHAGYAS_S } from './mag.js';
 import { renderel } from './kodolo.js';
 
 const $ = (id) => document.getElementById(id);
@@ -83,10 +83,12 @@ async function futtat(file, o = {}) {
     const a = await atir(h.pcm, opt.nyelv, opt.modell);
     er.atirasMs = Math.round(performance.now() - t);
     er.backend = a.backend;
-    er.szavak = a.szavak.length;
-    sorok = sorokba(szavakAt(a.szavak, megt));
+    er.nyersSzavak = a.szavak.length;
+    const szavak = beszedSzavak(a.szavak);   // a „Music”-féle nem-beszéd címkék nem kapnak feliratot
+    er.szavak = szavak.length;
+    sorok = sorokba(szavakAt(szavak, megt));
     er.sorok = sorok.length;
-    er.szoveg = a.szavak.map((s) => s.w).join(' ');
+    er.szoveg = szavak.map((s) => s.w).join(' ');
     er.srt = srt(sorok);
     naplo(`📝 átírás: ${er.atirasMs} ms · ${a.backend} · ${er.szavak} szó · ${er.sorok} feliratsor`);
     naplo('   ' + er.szoveg.slice(0, 400));
