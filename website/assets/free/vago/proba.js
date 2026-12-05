@@ -3,13 +3,13 @@
 // szövegdobozba írja. SEMMIT nem küld el: a videó a telefonon marad, csak a modellek töltődnek le.
 // Minden lépés maga fogja el a hibáját („hiba_<lépés>: …” sor), így egy bukó lépés mellett is lesznek számok.
 import { hangKinyer, MINTA_HZ } from './hang.js';
-import { rmsAblakok, csendek, megtartott, szavakAt, sorokba, beszedSzavak, kepessegek, korlatEllenor, RAHAGYAS_S, probaSzoveg } from './mag.js';
+import { rmsAblakok, csendek, megtartott, szavakAt, sorokba, beszedSzavak, kepessegek, korlatEllenor, RAHAGYAS_S, probaSzoveg, idotullepesSzoveg } from './mag.js';
 import { renderel } from './kodolo.js';
 
 const $ = (id) => document.getElementById(id);
 const ABLAK_S = 0.02;
 const ERO = 'kozepes';
-const VERZIO = 'proba-2';
+const VERZIO = 'proba-3';
 
 const par = [];                       // [kulcs, érték] — a szövegdoboz forrása
 function ir(kulcs, ertek) { par.push([kulcs, ertek]); $('eredmeny').value = probaSzoveg(par); $('masol').disabled = false; }
@@ -24,26 +24,46 @@ async function lepes(nev, fn) {
   catch (e) { ir('hiba_' + nev, hibaSzoveg(e)); return undefined; }
 }
 
+/** Egy átírás időkorlátai: a CSEND (két jelzés közti idő; minden halad-üzenet újraindítja, így a lassú letöltés nem bukik el) és az abszolút felső korlát. */
+const CSEND_KORLAT_MS = 4 * 60 * 1000;
+const FELSO_KORLAT_MS = 15 * 60 * 1000;
+/** Gépi próbához felülbírálható: window.PROBA_KORLAT = { csendMs, felsoMs } — alapból nincs beállítva. */
+function korlatok() {
+  const k = globalThis.PROBA_KORLAT || {};
+  return { csend: k.csendMs > 0 ? k.csendMs : CSEND_KORLAT_MS, felso: k.felsoMs > 0 ? k.felsoMs : FELSO_KORLAT_MS };
+}
+
 /** Átírás külön workerben; visszaadja: az összidőt, a betöltésre (modell + motor) ment időt és a backendet. */
 function atir(pcm, modell, eszkoz, kiir) {
   return new Promise((ok, bukik) => {
     const t0 = performance.now();
+    const kor = korlatok();
     let elsoAtiras = null;
+    let utolsoFazis = null, utolsoSzaz = null;
+    let csendIdo = null, felsoIdo = null;
     let w;
+    // minden kimenetnél leállítjuk az időzítőket és a workert (a lefagyott worker is megáll)
+    const lezar = () => { clearTimeout(csendIdo); clearTimeout(felsoIdo); try { w && w.terminate(); } catch (e) { /* már leállt */ } };
+    const idoVege = (ok2) => { lezar(); bukik(new Error(idotullepesSzoveg(utolsoFazis, utolsoSzaz, ok2))); };
+    const csendUjra = () => { clearTimeout(csendIdo); csendIdo = setTimeout(() => idoVege('csend'), kor.csend); };
     try { w = new Worker(new URL('./felismero-worker.js', import.meta.url), { type: 'module' }); }
     catch (e) { return bukik(e); }
+    csendUjra();
+    felsoIdo = setTimeout(() => idoVege('felso'), kor.felso);
     w.onmessage = (e) => {
       const m = e.data;
       if (m.tipus === 'halad') {
+        csendUjra();
+        utolsoFazis = m.fazis; utolsoSzaz = m.szazalek;
         if (m.fazis === 'atiras' && elsoAtiras === null) elsoAtiras = performance.now();
         kiir(m.fazis === 'letoltes' ? 'modell letöltése/betöltése ' + m.szazalek + '%' : 'átírás ' + m.szazalek + '%');
       } else if (m.tipus === 'kesz') {
-        w.terminate();
+        lezar();
         const vege = performance.now();
         ok({ szavak: m.szavak, backend: m.backend, osszesMs: kerek(vege - t0), betoltesMs: kerek((elsoAtiras || vege) - t0), atirasMs: kerek(vege - (elsoAtiras || t0)) });
-      } else if (m.tipus === 'hiba') { w.terminate(); bukik(new Error(m.uzenet)); }
+      } else if (m.tipus === 'hiba') { lezar(); bukik(new Error(m.uzenet)); }
     };
-    w.onerror = (e) => { w.terminate(); bukik(new Error((e && e.message) || 'worker-hiba (a modul vagy a motor nem töltődött be)')); };
+    w.onerror = (e) => { lezar(); bukik(new Error((e && e.message) || 'worker-hiba (a modul vagy a motor nem töltődött be)')); };
     const masolat = pcm.slice();   // az eredetit a többi mérés is használja
     w.postMessage({ tipus: 'indit', pcm: masolat, nyelv: 'auto', modell, eszkoz }, [masolat.buffer]);
   });
