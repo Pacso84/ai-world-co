@@ -17,21 +17,24 @@
     "status": "published",
     "published_at": "2026-06-28T21:24:20.327Z",
     "seo": {
-      "meta_description": "Learn how GitHub Copilot writes unit tests for your code in minutes. Step-by-step guide to generate test snippets automatically with AI, saving time and improving reliability.",
       "keywords": [
-        "how to use GitHub Copilot for unit testing",
-        "automate unit tests with Copilot",
-        "GitHub Copilot test generation",
+        "GitHub Copilot unit tests",
+        "generate unit tests with Copilot",
+        "GitHub Copilot VS Code",
+        "unit test VS Code",
         "write unit tests with AI",
-        "Copilot unit test tutorial"
+        "Copilot test snippets",
+        "beginner unit testing guide"
       ],
-      "seo_score": 8,
-      "suggestions": [
-        "Add a short intro sentence with 'unit testing' to improve keyword density.",
-        "Include a quick troubleshooting tip for common Copilot test generation issues.",
-        "Link to a related article on debugging Copilot-generated code for better internal linking."
+      "seo_title": "Unit Tests with GitHub Copilot in VS Code",
+      "meta_description": "Follow five steps to ask GitHub Copilot in VS Code to generate a unit test for your function, run it, and see it pass. No testing experience needed.",
+      "keresesek": [],
+      "v": 2,
+      "eles": false,
+      "kapu_hibak": [
+        "OSSZEHASONLITAS: összehasonlító vagy felsőfokú szó (best, vs, compared, alternative, top N) — tilos"
       ],
-      "optimised_at": "2026-06-29T02:51:10.657Z"
+      "optimised_at": "2026-12-05T05:54:32.453Z"
     },
     "rules_version": 2,
     "upgraded_from": "ARTICLE_GUIDE_how-github-copilot-can-write-unit-tests-for-your-code.json",

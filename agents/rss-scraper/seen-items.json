@@ -1,6 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/scientific-computing-agentic-ai",
     "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores",
     "https://openai.com/index/chatgpt-for-academic-researchers",
     "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency",
@@ -299,7 +298,8 @@
     "https://openai.com/index/how-we-measure-alignment",
     "https://openai.com/business/customer-stories/intuit",
     "https://openai.com/business/customer-stories/pillsbury",
-    "https://openai.com/index/expanding-ai-access-california-government"
+    "https://openai.com/index/expanding-ai-access-california-government",
+    "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -3099,7 +3099,9 @@
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5idlJ5VWM5VDc2b2ZBRHpUeHZYbEJBcGVIWDg5cGNvaDVmVlVHSXJOMWx1a0NWd1Zua0pueVVKZ1pWWmgyTUY4X0pLTTNuTmZKZ0JVU245YVpuUWxHNGJYMU9vZWlkQQ?oc=5",
     "https://news.google.com/rss/articles/CBMilwFBVV95cUxQNUw0UGMwSkFWNjRLZkNlYUpRS085T1ZIbXhsbm5QNjVBWnliRHc1eG1RcjBMZXlIWmlQenM4QVVvYTlMOTVzRW1yWExma042UE11UWVVTjhxV0trbU9fb0MwcnQtenpPUURGa1otcXJBSUs1d0RhNlNDbC0yS2g1b2ozbW1lRkJoY0wtb3drOXZYNXdVRkpr?oc=5",
     "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdjl3b1N2a0V3M1g3R2d1Zk1yM3JwSTZJUkZ6d2lzYWRqRndvQ2xwVzRiV2xSdk4yY0lVWHNTZmhMcEhETVIwOFppUGo3ZXRRWXdidnUzSkE1UWZXYW9EMlVwZ0lVTjR6ZFRsQzFKcGdXRm5hYlFkYTRTYlYyU2tYdHptamJTTzZFc2o0Mw?oc=5",
-    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5fMUlNMS1ac0ZHdFpQSTJtMDZvc211bzU4MjJ2R3hXM3BWWUE1WDRURVNmWTVyVFA0Z0EweWQtZkJVaUVoRnc0akxuS2pkOTZTOTROaUhNZjNmMDJEVHpCWg?oc=5"
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5fMUlNMS1ac0ZHdFpQSTJtMDZvc211bzU4MjJ2R3hXM3BWWUE1WDRURVNmWTVyVFA0Z0EweWQtZkJVaUVoRnc0akxuS2pkOTZTOTROaUhNZjNmMDJEVHpCWg?oc=5",
+    "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5uYTJuWmRnY2s5Wjl1QkJhVXlJU2lXNmE2VFp2UXY2NmtFb3huMVhSNFhQdXVUMzR1RndlSHEyT216WTE1VFR1Vg?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdEZNTU1nTjRtX0UwNG9URmt2elFPNUZHcFVTY21sMlZjT2dSd01oMjRlY0dLR21HTjNXcE1HNUZsT0s2SllnRFF1TWpiNXdoOG1KTThyRlFHNXU1X3JRTmFJMk9LZFY1a2R1dU50V0hnVXpsSndNeEkxUXdxUnB3TUwyb3RXRm9sRkVVOGVCdw?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
@@ -4254,7 +4256,9 @@
     "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
     "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
     "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
-    "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/"
+    "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/",
+    "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+    "https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",

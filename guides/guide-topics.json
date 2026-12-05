@@ -8689,7 +8689,7 @@
       "proposed_at": "2026-11-12T04:56:59.426Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-20T04:53:22.269Z",
+        "at": "2026-12-05T05:45:05.098Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -8708,7 +8708,7 @@
       "proposed_at": "2026-11-12T04:57:00.138Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-20T04:53:22.269Z",
+        "at": "2026-12-05T05:45:05.098Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9266,7 +9266,7 @@
       "audience": "both",
       "level": "intermediate",
       "angle": "Step-by-step guide to enabling and using Gemini's computer use to automate clicking, typing, and form-filling while you stay in control",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-11-20T04-49-21-796Z_google-gemini_Let_Gemini_tackle_repetitive_chores_on_your_Mac.json",
@@ -9274,10 +9274,18 @@
       },
       "created_at": "2026-11-20T04:52:53.090Z",
       "horgony": {
-        "at": "2026-11-20T04:53:22.269Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
-      }
+        "at": "2026-12-05T05:45:05.098Z",
+        "ok": true,
+        "url": "https://support.google.com/gemini/answer/18956635"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/18956635",
+          "title": "Use Gemini to work with apps on your Mac"
+        }
+      ],
+      "written_at": "2026-12-05T05:45:46.995Z"
     },
     {
       "id": "how-to-spot-fake-chatgpt-tricks-and-hoaxes-spreading-on-soci",
@@ -9300,7 +9308,7 @@
         "datum": "2026-11-20"
       },
       "horgony": {
-        "at": "2026-11-20T04:53:22.269Z",
+        "at": "2026-12-05T05:45:05.098Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10434,10 +10442,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Enter your own total budget and the names on your list, then ask AI to split the money by person and suggest a simple tracking sheet you can update as you buy.",
-      "status": "todo",
+      "status": "done",
       "icon": "🎁",
       "proposed_at": "2026-12-03T09:17:05.323Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-05T05:46:18.010Z"
     },
     {
       "id": "how-to-use-ai-to-describe-photos-for-someone-who-is-blind-or",
