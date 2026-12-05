@@ -90,6 +90,7 @@
     "aktiv",
     "aktivitás-logokkal",
     "aktivitássávon",
+    "aktivációvezérlés",
     "aktívabb",
     "aktívabban",
     "alacsonabb",
@@ -2878,6 +2879,7 @@
     "tartalomtervet",
     "tasmán",
     "te-ízűnek",
+    "teaminget",
     "teaserek",
     "tech-ben",
     "techben",
@@ -3086,6 +3088,7 @@
     "ugyanazhoz",
     "ukat",
     "univerális",
+    "unokahúgod",
     "unokahúgokat",
     "unokaöccsöket",
     "upokkal",
@@ -4920,6 +4923,11 @@
       "correct": "válaszoljanak",
       "at": "2026-11-26",
       "mondattal": true
+    },
+    "workslopnak": {
+      "correct": "workshopnak",
+      "at": "2026-12-05",
+      "mondattal": true
     }
   },
   "review": {
@@ -6702,8 +6710,8 @@
     }
   },
   "scan": {
-    "at": "2026-12-04",
-    "files": 966,
-    "candidates": 1
+    "at": "2026-12-05",
+    "files": 971,
+    "candidates": 4
   }
 }
