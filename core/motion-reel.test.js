@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   trukkSzkript, lepesRovid, becsultHossz, becsultSzavak, idovonal, illesztes, kockaSvg, allapot, sablonValaszt,
-  kimondottDb, nyers, vagasHatarok, sablonCikkhez, motionLepesDb, MOTION_REEL_BE, CEL_MIN_MP, CEL_MAX_MP, HUROK_MP, LEPES_DB, SABLONOK, SZOVEG_SZELES,
+  kimondottDb, nyers, vagasHatarok, sablonCikkhez, motionLepesDb, MOTION_REEL_BE, AKTIV_SABLONOK, CEL_MIN_MP, CEL_MAX_MP, HUROK_MP, LEPES_DB, SABLONOK, SZOVEG_SZELES,
   SZOVEG_ELRENDEZES, ABLAK_TETO, ABLAK_MAG, SOR_TAV
 } from './motion-reel.js';
 import { horogSzeles, SAV_FELSO } from './short-video.js';
@@ -158,10 +158,11 @@ t('a szöveg kifér: szélesség ≤ a sáv, magasság ≤ az elrendezés; ablak
   assert.ok(ABLAK_TETO >= SAV_FELSO + 100);
 });
 
-t('sablon-forgatás: egymás utáni Reelek és napok más sablont kapnak', () => {
-  assert.notEqual(sablonValaszt('2026-11-16', 0), sablonValaszt('2026-11-16', 1));
-  assert.notEqual(sablonValaszt('2026-11-16', 0), sablonValaszt('2026-11-17', 0));
-  assert.ok(SABLONOK.includes(sablonValaszt('2026-11-16', 5)));
+t('sablon: 12-05 óta CSAK a papír (user-döntés a 28 napos FB-mérés után); a másik kettő a kódban marad', () => {
+  assert.deepEqual(AKTIV_SABLONOK, ['papir']);
+  for (const [d, i] of [['2026-11-16', 0], ['2026-11-16', 1], ['2026-11-17', 0], ['2026-12-06', 5]]) assert.equal(sablonValaszt(d, i), 'papir');
+  for (const s of AKTIV_SABLONOK) assert.ok(SABLONOK.includes(s), 'az aktív sablon a renderelhetők közt legyen: ' + s);
+  assert.deepEqual(SABLONOK, ['tinta', 'borito', 'papir'], 'a visszakapcsolhatóság miatt mindhárom renderelhető marad');
 });
 
 t('raw-adat továbbadása: csak méret és csatorna (a premultiplied jelzés kiégette a színeket)', () => {
@@ -185,7 +186,7 @@ t('kimondottDb: az írásjel nem szó', () => {
   assert.equal(kimondottDb('One. Attach your selfie — now.'), 5);
 });
 
-t('sablon cikkenként: ugyanarra a cikkre mindig ugyanaz; a nap útmutatói különbözőt kapnak; a hír nem számít', () => {
+t('sablon cikkenként: ugyanarra a cikkre mindig ugyanaz; a hír nem számít', () => {
   const cikkek = [
     { slug: 'a', type: 'guide', published_at: '2026-11-16T04:01:00Z' },
     { slug: 'b', type: 'guide', published_at: '2026-11-16T04:02:00Z' },
@@ -194,12 +195,12 @@ t('sablon cikkenként: ugyanarra a cikkre mindig ugyanaz; a nap útmutatói kül
     { slug: 'x', type: 'guide', published_at: '2026-11-17T04:01:00Z' }
   ];
   const sa = sablonCikkhez(cikkek[0], cikkek), sb = sablonCikkhez(cikkek[1], cikkek), sc = sablonCikkhez(cikkek[2], cikkek);
-  assert.equal(new Set([sa, sb, sc]).size, 3, 'a nap 3 útmutatója nem 3 különböző sablont kapott');
+  assert.equal(new Set([sa, sb, sc]).size, AKTIV_SABLONOK.length, 'a nap útmutatói az aktív sablonok közt forognak');
   assert.equal(sablonCikkhez(cikkek[0], cikkek), sa);
   // egy később megjelenő útmutató nem változtatja meg a korábbiak sablonját (a nap közbeni újragyártás ugyanazt adja)
   assert.equal(sablonCikkhez(cikkek[0], cikkek.slice(0, 2)), sa);
   assert.equal(sablonCikkhez(cikkek[1], cikkek.slice(0, 2)), sb);
-  assert.notEqual(sablonCikkhez(cikkek[4], cikkek), sablonCikkhez({ ...cikkek[4], published_at: '2026-11-18T04:01:00Z' }, cikkek));
+  assert.equal(sablonCikkhez(cikkek[4], cikkek), 'papir');
 });
 
 t('a leírás lépésszáma: motion Reelnél 3 (a videó ennyit mutat)', () => {
