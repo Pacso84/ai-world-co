@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videóvágó — fejlesztői próba</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; max-width: 900px; }
+  fieldset { margin: 10px 0; }
+  pre { background: #111; color: #cfc; padding: 10px; white-space: pre-wrap; min-height: 6em; }
+  video { max-width: 100%; max-height: 70vh; background: #000; }
+</style>
+</head>
+<body>
+<!-- 🎬 Videóvágó — FEJLESZTŐI PRÓBALAP (2026-12-05, Task 3). Sehonnan nincs rá link, noindex.
+     A teljes láncot futtatja: hangkinyerés → csendkeresés → átírás (worker) → renderelés,
+     és kiírja az időket. A videó a gépen marad. -->
+<h1>Videóvágó — fejlesztői próba</h1>
+<fieldset>
+  <input type="file" id="fajl" accept="video/*">
+  <label>Nyelv <select id="nyelv"><option>auto</option><option>en</option><option>hu</option><option>es</option></select></label>
+  <label>Modell <select id="modell"><option>base</option><option>tiny</option></select></label>
+  <label>Erő <select id="ero"><option>enyhe</option><option selected>kozepes</option><option>eros</option></select></label>
+  <label>Stílus <select id="stilus"><option>klasszikus</option><option>doboz</option><option>nagy</option></select></label>
+  <label><input type="checkbox" id="felirat" checked> felirat</label>
+  <button id="indit">Teljes lánc</button>
+</fieldset>
+<pre id="naplo"></pre>
+<video id="ki" controls playsinline></video>
+<p><a id="letolt" download="vagott.mp4" hidden>Letöltés</a></p>
+<script type="module">
+import { hangKinyer, MINTA_HZ } from './hang.js';
+import { rmsAblakok, csendek, megtartott, szavakAt, sorokba, srt, RAHAGYAS_S } from './mag.js';
+import { renderel } from './kodolo.js';
+
+const $ = (id) => document.getElementById(id);
+const ABLAK_S = 0.02;
+function naplo(s) { $('naplo').textContent += s + '\n'; console.log('[vago] ' + s); }
+
+function atir(pcm, nyelv, modell) {
+  return new Promise((ok, bukik) => {
+    const w = new Worker(new URL('./felismero-worker.js', import.meta.url), { type: 'module' });
+    let utolso = '';
+    w.onmessage = (e) => {
+      const m = e.data;
+      if (m.tipus === 'halad') { const s = m.fazis + ' ' + m.szazalek + '%'; if (s !== utolso && m.szazalek % 10 === 0) naplo('  … ' + s); utolso = s; }
+      else if (m.tipus === 'kesz') { w.terminate(); ok(m); }
+      else if (m.tipus === 'hiba') { w.terminate(); bukik(new Error(m.uzenet)); }
+    };
+    w.onerror = (e) => { w.terminate(); bukik(new Error(e.message || 'worker-hiba')); };
+    // a pcm másolatát küldjük át (az eredetit a csendkeresés már használta)
+    const masolat = pcm.slice();
+    w.postMessage({ tipus: 'indit', pcm: masolat, nyelv, modell }, [masolat.buffer]);
+  });
+}
+
+/** A teljes lánc egy fájlra; az eredmény a window.eredmeny-be is kerül (automatikus próbához). */
+async function futtat(file, o = {}) {
+  const opt = Object.assign({ nyelv: $('nyelv').value, modell: $('modell').value, ero: $('ero').value,
+    stilus: $('stilus').value, felirat: $('felirat').checked }, o);
+  $('naplo').textContent = '';
+  const er = { fajl: file.name, meretMB: +(file.size / 1048576).toFixed(2), opt };
+  let t = performance.now();
+  const h = await hangKinyer(file);
+  er.hangMs = Math.round(performance.now() - t);
+  er.eredetiS = +h.hosszS.toFixed(2);
+  naplo(`🔊 hangkinyerés: ${er.hangMs} ms · ${er.eredetiS} s · ${h.pcm.length} minta (${MINTA_HZ} Hz)`);
+
+  let megt = [{ start: 0, end: h.hosszS }];
+  if (h.pcm.length) {
+    const cs = csendek(rmsAblakok(h.pcm, MINTA_HZ, ABLAK_S), ABLAK_S, opt.ero);
+    megt = megtartott(cs, h.hosszS, RAHAGYAS_S);
+    er.csendek = cs.length;
+  } else er.csendek = 0;
+  er.megtartott = megt.length;
+  er.vagottS = +megt.reduce((s, d) => s + d.end - d.start, 0).toFixed(2);
+  naplo(`✂️ csendek: ${er.csendek} · megtartott szakasz: ${er.megtartott} · ${er.eredetiS} s → ${er.vagottS} s`);
+
+  let sorok = [];
+  if (opt.felirat && h.pcm.length) {
+    t = performance.now();
+    const a = await atir(h.pcm, opt.nyelv, opt.modell);
+    er.atirasMs = Math.round(performance.now() - t);
+    er.backend = a.backend;
+    er.szavak = a.szavak.length;
+    sorok = sorokba(szavakAt(a.szavak, megt));
+    er.sorok = sorok.length;
+    er.szoveg = a.szavak.map((s) => s.w).join(' ');
+    er.srt = srt(sorok);
+    naplo(`📝 átírás: ${er.atirasMs} ms · ${a.backend} · ${er.szavak} szó · ${er.sorok} feliratsor`);
+    naplo('   ' + er.szoveg.slice(0, 400));
+  }
+
+  t = performance.now();
+  let utolsoSzaz = -1;
+  const blob = await renderel(file, megt, sorok, opt.stilus, (x) => {
+    const sz = Math.floor(x * 10) * 10;
+    if (sz !== utolsoSzaz) { utolsoSzaz = sz; naplo('  … renderelés ' + sz + '%'); }
+  });
+  er.renderMs = Math.round(performance.now() - t);
+  er.kiMB = +(blob.size / 1048576).toFixed(2);
+  const url = URL.createObjectURL(blob);
+  $('ki').src = url;
+  $('letolt').href = url; $('letolt').hidden = false;
+  await new Promise((ok) => { $('ki').onloadedmetadata = ok; $('ki').onerror = ok; });
+  er.kiS = +($('ki').duration || 0).toFixed(2);
+  er.kiMeret = $('ki').videoWidth + '×' + $('ki').videoHeight;
+  naplo(`🎞️ renderelés: ${er.renderMs} ms · ${er.kiMB} MB · ${er.kiS} s · ${er.kiMeret}`);
+  window.eredmeny = er;
+  window.kimenet = blob;
+  window.megtartottSzakaszok = megt;
+  return er;
+}
+window.futtat = futtat;
+
+$('indit').onclick = async () => {
+  const f = $('fajl').files[0];
+  if (!f) return naplo('Válassz egy videót.');
+  try { await futtat(f); } catch (e) { naplo('❌ ' + (e && e.stack || e)); window.eredmeny = { hiba: String(e && e.message || e) }; }
+};
+</script>
+</body>
+</html>

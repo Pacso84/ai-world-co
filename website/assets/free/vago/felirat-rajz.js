@@ -1,17 +1,12 @@
 // 🎬 Videóvágó — a felirat rajzolása egy képkockára (2026-12-04). Ugyanez rajzol az előnézetben
 // és a kész videóban, így amit a látogató lát, az kerül a fájlba.
-import { aktivIndex } from './mag.js';
+import { aktivIndex, aktivSor } from './mag.js';
+export { aktivSor };   // a kodolo.js innen veszi (a logika a magban, Node-teszttel)
 
 export const FELIRAT_STILUSOK = ['klasszikus', 'doboz', 'nagy'];
 
 const BETU = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 const SARGA = '#FFD400', ZOLD = '#2BD576';
-
-/** Az a feliratsor, amelyik a `t` (vágott) időpontban látszik; ha egyik sem, null. */
-export function aktivSor(sorok, t) {
-  for (const s of sorok) if (t >= s.start && t <= s.end + 0.25) return s;
-  return null;
-}
 
 // a szavakat legfeljebb 2 sorba tördeli a kép szélességének 86%-ára
 function tordel(ctx, szavak, maxW) {

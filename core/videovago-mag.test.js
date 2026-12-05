@@ -6,7 +6,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
-  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, korlatEllenor, kepessegek
+  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, korlatEllenor, kepessegek
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,6 +119,33 @@ t('✨ aktivIndex: a szó idején belül az index, szavak között -1', () => {
   assert.equal(aktivIndex(sor, 1.2), 1);
   assert.equal(aktivIndex(sor, 0.7), -1);
   assert.equal(aktivIndex(sor, 5), -1);
+});
+
+t('🔗 osszefuz: a dekódolt hangdarabok egy sávba, időbélyeg szerint (12-05: 2508 külön forrás = 6,6 s → 23 ms)', () => {
+  const d = (ts, ...cs) => ({ timestamp: ts, csatornak: cs.map((c) => Float32Array.from(c)) });
+  // 10 Hz, 1 s: két darab, köztük rés, a második túllóg a végén
+  const ki = osszefuz([d(0, [1, 2, 3], [4, 5, 6]), d(0.5, [7, 8, 9, 9, 9, 9, 9])], 10, 2, 1);
+  assert.equal(ki.length, 2);
+  assert.deepEqual(Array.from(ki[0]), [1, 2, 3, 0, 0, 7, 8, 9, 9, 9]);
+  assert.deepEqual(Array.from(ki[1]), [4, 5, 6, 0, 0, 0, 0, 0, 0, 0], 'a hiányzó csatorna csenddel telik');
+  // negatív kezdőidő: az eleje levágva
+  assert.deepEqual(Array.from(osszefuz([d(-0.2, [1, 2, 3, 4])], 10, 1, 0.5)[0]), [3, 4, 0, 0, 0]);
+  assert.deepEqual(Array.from(osszefuz([], 10, 1, 0.3)[0]), [0, 0, 0]);
+  // folyamatos írás egy meglévő célba (a böngésző darabonként hívja — nem tartja meg az összes darabot)
+  const cel = osszefuz([], 10, 1, 0.6);
+  osszefuz([d(0, [1, 1])], 10, 1, 0.6, cel); osszefuz([d(0.3, [2, 2])], 10, 1, 0.6, cel);
+  assert.deepEqual(Array.from(cel[0]), [1, 1, 0, 2, 2, 0]);
+});
+
+t('🎞️ aktivSor: sorváltáskor az ÚJ sor látszik (12-05 élő próba: az előző sor 0,25 s-ig rajta maradt)', () => {
+  const sorok = [{ start: 6.24, end: 8.08, szavak: [] }, { start: 8.08, end: 9.04, szavak: [] }, { start: 9.34, end: 11.36, szavak: [] }];
+  assert.equal(aktivSor(sorok, 7), sorok[0]);
+  assert.equal(aktivSor(sorok, 8.3), sorok[1], 'az új sor már elindult');
+  assert.equal(aktivSor(sorok, 9.2), sorok[1], 'a sor vége után 0,25 s-ig még látszik, ha nem jön új');
+  assert.equal(aktivSor(sorok, 9.34), sorok[2]);
+  assert.equal(aktivSor(sorok, 12), null);
+  assert.equal(aktivSor(sorok, 1), null);
+  assert.equal(aktivSor([], 1), null);
 });
 
 t('🚧 korlatEllenor: 180 s és 300 MiB a határ', () => {
