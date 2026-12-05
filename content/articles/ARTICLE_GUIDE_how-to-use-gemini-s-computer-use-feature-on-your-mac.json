@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-use-gemini-s-computer-use-feature-on-your-mac",
+    "company": "Google",
+    "tool": "Gemini",
+    "icon": "🆕",
+    "level": "intermediate",
+    "source_news": {
+      "file": "ARTICLE_2026-11-20T04-49-21-796Z_google-gemini_Let_Gemini_tackle_repetitive_chores_on_your_Mac.json",
+      "title": "Let Gemini tackle repetitive chores on your Mac"
+    },
+    "official_sources": [
+      {
+        "url": "https://support.google.com/gemini/answer/18956635",
+        "title": "Use Gemini to work with apps on your Mac"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-05T16:50:07.196Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0052301,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2026-12-05T16:49:50.192Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1570
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent beginner-friendly guide with clear steps, good fallbacks when screens may differ, friendly tone, and practical \"You'll know it worked when\" checkpoints throughout. The writer wisely hedges uncertain UI details with \"the help center has the exact wording for your version\" and \"the app's layout may have changed.\" Structure is complete with hook, step-by-step instructions, What this means for you, and a Try it now wrap-up. No prohibited content, no clichés, no invented facts that can't be reasonably supported.",
+      "_aiCost": 0.003408,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Hitelesség-kapu blokkolta: Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whichever comes first' and that users can find a 'View backups' option in the chat — the source article does not specify the 24",
+    "can_retry": true,
+    "rework_attempts": 4,
+    "reworked_from": "REJECTED_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-05T16:50:11.301Z",
+    "slug": "how-to-use-gemini-s-computer-use-on-your-mac-for-repetitive-tasks",
+    "image_v": 2,
+    "image_at": "2026-12-05T16:50:40.140Z",
+    "seo": {
+      "keywords": [
+        "how to use gemini computer use",
+        "gemini computer use mac",
+        "gemini computer use repetitive tasks",
+        "gemini mac app computer use",
+        "gemini computer use settings",
+        "gemini computer use file backups"
+      ],
+      "seo_title": "How to Use Gemini Computer Use on Your Mac",
+      "meta_description": "Learn how to turn on Gemini's computer use in the Mac app, choose which apps it can open, and watch, approve, or stop its work as it runs.",
+      "keresesek": [
+        "how to use gemini computer use",
+        "how to use gemini 2.5 computer use",
+        "gemini computer use browser use"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-05T16:50:45.000Z"
+    },
+    "fact_verified_at": "2026-12-05T16:57:18.389Z",
+    "fact_check_suspect": "A(z) 4. lépés egy „igény szerinti fájl backup” funkcióról ír, amely ideiglenes másolatokat készít a fájlokról, mielőtt a Gemini megváltoztatná őket - nem tudom megerősíteni, hogy ez a biztonsági funkció létezik a tényleges Mac alkalmazásban, mivel a számítógép-használat egy nagyon új képesség, és ni",
+    "fact_check_suspect_at": "2026-12-05T16:57:18.389Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Use Gemini's Computer Use on Your Mac for Repetitive Tasks\"\nsubtitle: \"Let Gemini click, type and fill in forms on your Mac while you approve each app and can stop it at any time.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Google\"\ntool: \"Gemini\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"computer-use\", \"gemini\", \"mac\", \"automation\", \"productivity\"]\n---\n\n# How to Use Gemini's Computer Use on Your Mac for Repetitive Tasks\n\n> **In short:** Gemini's computer use feature in the Mac app can click, type and scroll through your apps for repetitive jobs. You turn it on in Gemini Settings, choose which apps it may use, and watch it work. It needs a paid Google AI plan and a personal Google Account.\n\nSome jobs eat an afternoon, like copying numbers from receipts into an expense report or entering the same details into a spreadsheet for the twentieth time. By the end of this guide, you'll know how to turn on computer use, decide which Mac apps Gemini may open, start a small task, and keep control while it works. Gemini can make mistakes, so you'll also learn how to check its work.\n\n## Before you start\n\n- **A Mac with the Gemini app and a personal Google Account.** Work and school accounts can't use this feature yet.\n- **You must be 18 or older.**\n- **A paid Google AI plan.** The help center says computer use needs a Google AI Plus, Google AI Pro, or Google AI Ultra subscription. Check the official pricing page for current details.\n- **Location and language.** The help center says this is offered in English in a limited set of countries. Its list of supported places is the place to check.\n- **Time:** about 20 minutes for setup, plus however long your first task takes.\n\n## Step 1 — Open the Computer use settings\n\nOpen the Gemini app on your Mac. At the top of your screen, look for **Gemini Settings**. You can also press the Command key and the comma key together to open it. A settings window opens. On the side menu, find the option for **Computer use** and click it. This page holds every control for the feature, so you'll come back to it several times.\n\nIf you don't see Gemini Settings, look for a Settings or Preferences option in the app's menu at the top of the screen, since menus can change. If you can't find Computer use at all, the feature may not be available on your account yet. The Gemini help center has the current steps.\n\n💬 Example: There's nothing to type in this step. Just open the page.\n\nYou'll know it worked when the Computer use page is open and you can see switches for letting Gemini work with your Mac.\n\n## Step 2 — Turn on access to your Mac\n\nOn the Computer use page, look for a switch that allows Gemini to work with your Mac, and make sure it's turned on. Then check two more permissions, one for **Accessibility** and one for **Screen & System Audio Recording**. If either one is off, turn it on. These permissions let Gemini work with your screen, mouse and keyboard, so only turn them on if you're comfortable with that.\n\nYour Mac may show its own privacy prompt asking you to approve these permissions. Read what it says, then follow the on-screen instructions. You can turn these permissions off again later if you change your mind.\n\nIf the wording looks different on your version of the app, look near the top of the Computer use page for the main switch, and check the permission names nearby. The help center has the exact wording for your version.\n\n💬 Example: There's nothing to type here. Just confirm each switch is on.\n\nYou'll know it worked when the main switch and both permissions show as turned on.\n\n## Step 3 — Choose which apps Gemini may use\n\nStay on the Computer use page and find two lists, one for blocked apps and one for allowed apps. To block an app that Gemini should never open or use, find the blocked list, click **Add app**, then click the app you want to block and confirm with **Open**. To let Gemini use an app without asking for confirmation in the chat, do the same under the allowed list.\n\nTo remove an app from either list, hover your pointer over it and look for a **Remove** option. Start with a short list. Add only what your first task needs, such as your web browser and your spreadsheet program. If you'd rather Gemini never touch your banking app, put it in the blocked list.\n\n💬 Example: For an expense report, allow your web browser and your spreadsheet app, and block your banking app.\n\nYou'll know it worked when each app appears under the list you chose and you can remove it again.\n\n## Step 4 — Turn on file backups\n\nStill on the Computer use page, find the switch for **on-demand file backups** and turn it on. This lets Gemini try to make a temporary copy of files before it changes them. Treat it as a safety net, not a guarantee. The help center notes that Gemini isn't always able to make a backup, and some apps may not be backed up depending on their own settings.\n\nThe help center also explains how long backups are kept and how to find one later. Check that page for the current details rather than relying on memory. If a file matters to you, save your own copy before you begin.\n\n💬 Example: There's nothing to type here. Turn the switch on before you run any task that changes files.\n\nYou'll know it worked when the file backup switch shows as turned on.\n\n## Step 5 — Describe a small task\n\nOpen a new chat in the Gemini app and describe the job in plain words. The help center says you can mention computer use in your request, and it describes Gemini working in desktop apps on your behalf. Name the app, the files or folder, and the result you want. Be specific about what the finished list or form should look like. Keep your first task small, such as filling in one form.\n\nLook for a **Task** option below the chat box, since the help center describes starting a desktop task from there. If you don't see it, the app's layout may have changed, so check the Gemini help center for the current steps.\n\n💬 Example: \"In [app name], find the receipts from [trip name] in my Downloads folder, then list the date and amount of each one.\"\n\nYou'll know it worked when Gemini begins working in the app you named and you can see it on your screen.\n\n## Step 6 — Watch, approve, stop, and check the result\n\nWhile Gemini works, keep an eye on the app it's using. The first time Gemini needs an app, it asks whether to deny access, allow it once, or always allow it. Choosing to deny or allow once keeps you in control. Choosing always allow adds that app to your allowed list, so only do that for apps you trust with ongoing work.\n\nFor sensitive tasks, Gemini will ask you to confirm before it continues, so read its plan before you say yes. If anything looks wrong, look for an option that ends the task. The help center describes a way to end a task at any time, but if you can't find it on your screen, check the help center for where it appears in your version. When the task finishes, compare the result with your original receipts yourself. If something went wrong, use the backup information from the help center to look at what changed.\n\n💬 Example: After the task ends, type: \"Summarize what you changed in [app name] and list every file you opened.\"\n\nYou'll know it worked when you've checked the result and the changes match what you asked for.\n\n## Common mistakes\n\n- **Trying to use it without a paid plan, or with a work or school account.** The feature needs a paid Google AI plan and a personal Google Account. Fix: confirm both before you start.\n- **Giving a vague request.** Gemini can't guess which folder or app you mean. Fix: name the folder, the app, and the finished result in every request.\n- **Trusting the result without checking it.** Gemini can make mistakes, and some actions can't be undone. Fix: review every changed file and keep your own copy of anything important.\n\n## What this means for you\n\n- **In everyday life:** Use the feature for dull, repeatable chores on your personal Mac, such as gathering receipts from a folder into a simple list, and always review the result.\n- **For your business or work:** Computer use currently works only with personal accounts, so work and school users can't use it yet. For team tasks, regular Gemini chats can still help you draft the steps you do by hand.\n- **If you're just getting started:** Begin with one small, low-stakes task in a folder you don't mind changing, and watch each step closely as it happens.\n\n## Try it now\n\nOpen Gemini Settings, go to Computer use, and check that the main switch is on. Then give Gemini one small, safe request and watch the app it works in from start to finish.",
+  "original_title": "How to use Gemini's computer use feature on your Mac"
+}

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-05T05:57:54.006Z"
+    "updated": "2026-12-05T16:50:45.160Z"
   },
   "items": [
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-05T05:48:28.063Z",
-      "accessCount": 368,
-      "salience": 0.9997379898148148,
+      "lastAccessed": "2026-12-05T16:50:45.160Z",
+      "accessCount": 369,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-05T05:48:28.063Z",
-      "accessCount": 365,
-      "salience": 0.9997379898148148,
+      "lastAccessed": "2026-12-05T16:50:45.160Z",
+      "accessCount": 366,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-05T05:48:28.063Z",
-      "accessCount": 358,
-      "salience": 0.9997379898148148,
+      "lastAccessed": "2026-12-05T16:50:45.160Z",
+      "accessCount": 359,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -1275,12 +1275,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T01:52:26.985Z",
-      "lastAccessed": "2026-12-02T18:36:48.728Z",
-      "accessCount": 45,
-      "salience": 0.8264776333333334,
+      "lastAccessed": "2026-12-05T16:49:50.221Z",
+      "accessCount": 48,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 43,
-      "lastRepeat": "2026-12-02T18:36:48.728Z"
+      "repeats": 46,
+      "lastRepeat": "2026-12-05T16:49:50.221Z"
     },
     {
       "id": "m1784253930864616",
@@ -2059,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-05T05:45:47.361Z",
-      "accessCount": 312,
-      "salience": 0.9996635902777777,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 316,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3503,9 +3503,9 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-05T05:46:31.233Z",
-      "accessCount": 319,
-      "salience": 0.9996839013888889,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 323,
+      "salience": 1,
       "tier": "hot",
       "repeats": 18,
       "lastRepeat": "2026-12-05T05:46:31.233Z"
@@ -6321,12 +6321,12 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-05T05:46:31.224Z",
-      "accessCount": 333,
-      "salience": 0.9996838972222222,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 339,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 46,
-      "lastRepeat": "2026-12-05T05:46:31.224Z"
+      "repeats": 48,
+      "lastRepeat": "2026-12-05T16:49:50.196Z"
     },
     {
       "id": "m1787014595442513",
@@ -6717,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-05T05:45:47.361Z",
-      "accessCount": 318,
-      "salience": 0.9996635902777777,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 322,
+      "salience": 1,
       "tier": "hot",
       "repeats": 24,
       "lastRepeat": "2026-11-28T05:30:18.690Z"
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: a cikk olyan felületet/linket/számot írt le tényként, amit a forrás nem igazol — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whichever comes first' and that users can find a 'View backups' option in the — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-02T18:36:48.725Z",
-      "accessCount": 59,
-      "salience": 0.8264776287037038,
+      "lastAccessed": "2026-12-05T16:49:50.218Z",
+      "accessCount": 62,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 59,
-      "lastRepeat": "2026-12-02T18:36:48.725Z"
+      "repeats": 62,
+      "lastRepeat": "2026-12-05T16:49:50.218Z"
     },
     {
       "id": "m1788833241347628",
@@ -12134,9 +12134,9 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-05T05:45:47.361Z",
-      "accessCount": 41,
-      "salience": 0.9996635902777777,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 45,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12389,9 +12389,9 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-05T05:45:47.361Z",
-      "accessCount": 13,
-      "salience": 0.9996635902777777,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 17,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12419,9 +12419,9 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-05T05:45:47.361Z",
-      "accessCount": 13,
-      "salience": 0.9996635902777777,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 17,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12434,9 +12434,9 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-05T05:45:47.361Z",
-      "accessCount": 6,
-      "salience": 0.9996635902777777,
+      "lastAccessed": "2026-12-05T16:49:51.852Z",
+      "accessCount": 10,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12557,6 +12557,96 @@
       "lastAccessed": "2026-12-05T05:46:31.241Z",
       "accessCount": 0,
       "salience": 0.9996839050925926,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796489345129787",
+      "scope": "guide",
+      "text": "The guide mentions a \"Full screen\" button for enlarging the live preview (\"Click Full screen if you want a larger view\"). The provided source does not mention a Full screen button.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-05T16:49:05.129Z",
+      "lastAccessed": "2026-12-05T16:49:05.129Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796489345132366",
+      "scope": "guide",
+      "text": "The guide mentions a \"Stop task\" control (\"click Stop task\"). The provided source does not mention a Stop task button.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-05T16:49:05.132Z",
+      "lastAccessed": "2026-12-05T16:49:05.132Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796489366398904",
+      "scope": "guide",
+      "text": "Step 5 claims \"Look for a Task option below the chat box, and click it\" and that requests use \"@Computer use\" — the help article does not mention a Task button or @Computer use syntax, only describes typing requests in the chat.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-05T16:49:26.398Z",
+      "lastAccessed": "2026-12-05T16:49:26.398Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796489390201293",
+      "scope": "guide",
+      "text": "Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whichever comes first' and that users can find a 'View backups' option in the chat — the source article does not specify the 24-hour retention period and does not mention a 'View backups' option.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-05T16:49:50.201Z",
+      "lastAccessed": "2026-12-05T16:49:50.201Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796489390206879",
+      "scope": "guide",
+      "text": "Step 5 claims 'Once Gemini starts working in an app, the help center says you'll see a live preview of that app' — the help article does not mention a live preview of the app.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-05T16:49:50.206Z",
+      "lastAccessed": "2026-12-05T16:49:50.206Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796489390211574",
+      "scope": "guide",
+      "text": "Step 6 claims the help center says users can click 'Full screen' for a larger view — the help article does not mention a 'Full screen' button or option.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-05T16:49:50.211Z",
+      "lastAccessed": "2026-12-05T16:49:50.211Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

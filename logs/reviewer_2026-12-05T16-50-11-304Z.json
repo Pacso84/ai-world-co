@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-05T16:50:07.343Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00456439,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "article": "ARTICLE_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.003408
+    }
+  ],
+  "finished_at": "2026-12-05T16:50:11.304Z",
+  "duration_seconds": 3.961
+}

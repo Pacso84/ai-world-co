@@ -1,166 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179628943525349",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-03T09:17:15.253Z",
-      "updated": "2026-12-03T09:18:15.276Z"
-    },
-    {
-      "id": "t179628949528298",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-03T09:18:15.282Z",
-      "updated": "2026-12-03T09:18:24.023Z"
-    },
-    {
-      "id": "t17962895040248",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-03T09:18:24.024Z",
-      "updated": "2026-12-03T09:20:24.344Z"
-    },
-    {
-      "id": "t179628962434541",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-03T09:20:24.345Z",
-      "updated": "2026-12-03T09:20:56.456Z"
-    },
-    {
-      "id": "t17962896564587",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-03T09:20:56.458Z",
-      "updated": "2026-12-03T09:21:08.159Z"
-    },
-    {
-      "id": "t179628966816081",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-03T09:21:08.160Z",
-      "updated": "2026-12-03T09:21:28.662Z"
-    },
-    {
-      "id": "t179634296903516",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-04T00:09:29.035Z",
-      "updated": "2026-12-04T00:09:29.191Z"
-    },
-    {
-      "id": "t179634296919240",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-04T00:09:29.192Z",
-      "updated": "2026-12-04T00:11:19.036Z"
-    },
-    {
-      "id": "t179634307903835",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-04T00:11:19.038Z",
-      "updated": "2026-12-04T00:12:14.177Z"
-    },
-    {
-      "id": "t179634313422466",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-04T00:12:14.224Z",
-      "updated": "2026-12-04T00:13:40.744Z"
-    },
-    {
-      "id": "t179634322074665",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-04T00:13:40.746Z",
-      "updated": "2026-12-04T00:13:56.178Z"
-    },
-    {
-      "id": "t179634323618198",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-04T00:13:56.181Z",
-      "updated": "2026-12-04T00:14:21.371Z"
-    },
-    {
-      "id": "t179634326140078",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-04T00:14:21.400Z",
-      "updated": "2026-12-04T00:14:28.855Z"
-    },
-    {
-      "id": "t179634326885872",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-04T00:14:28.858Z",
-      "updated": "2026-12-04T00:15:16.468Z"
-    },
-    {
-      "id": "t179634331651412",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-04T00:15:16.514Z",
-      "updated": "2026-12-04T00:15:54.288Z"
-    },
-    {
-      "id": "t179634335429053",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-04T00:15:54.290Z",
-      "updated": "2026-12-04T00:15:59.256Z"
-    },
-    {
-      "id": "t179634335929484",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-04T00:15:59.294Z",
-      "updated": "2026-12-04T00:15:59.482Z"
-    },
-    {
-      "id": "t179634335948466",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-04T00:15:59.484Z",
-      "updated": "2026-12-04T00:15:59.672Z"
-    },
-    {
-      "id": "t179634335975150",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-04T00:15:59.751Z",
-      "updated": "2026-12-04T00:18:08.675Z"
-    },
-    {
-      "id": "t179634348867692",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-04T00:18:08.676Z",
-      "updated": "2026-12-04T00:18:45.263Z"
-    },
-    {
       "id": "t179634352526458",
       "title": "Run designer",
       "status": "done",
@@ -479,81 +319,169 @@
       "agent": "publisher",
       "created": "2026-12-05T05:48:42.537Z",
       "updated": "2026-12-05T05:49:12.907Z"
+    },
+    {
+      "id": "t179648923088798",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-05T16:47:10.887Z",
+      "updated": "2026-12-05T16:47:11.028Z"
+    },
+    {
+      "id": "t179648923103037",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-05T16:47:11.030Z",
+      "updated": "2026-12-05T16:48:01.873Z"
+    },
+    {
+      "id": "t179648928187548",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-05T16:48:01.875Z",
+      "updated": "2026-12-05T16:48:02.009Z"
+    },
+    {
+      "id": "t179648928204461",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-05T16:48:02.044Z",
+      "updated": "2026-12-05T16:48:32.889Z"
+    },
+    {
+      "id": "t179648931289087",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-05T16:48:32.890Z",
+      "updated": "2026-12-05T16:48:33.033Z"
+    },
+    {
+      "id": "t179648931303689",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-05T16:48:33.036Z",
+      "updated": "2026-12-05T16:48:57.073Z"
+    },
+    {
+      "id": "t179648933707727",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-05T16:48:57.077Z",
+      "updated": "2026-12-05T16:49:05.160Z"
+    },
+    {
+      "id": "t179648934516328",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-05T16:49:05.163Z",
+      "updated": "2026-12-05T16:49:20.748Z"
+    },
+    {
+      "id": "t179648936075087",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-05T16:49:20.750Z",
+      "updated": "2026-12-05T16:49:26.442Z"
+    },
+    {
+      "id": "t179648936644411",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-05T16:49:26.444Z",
+      "updated": "2026-12-05T16:49:44.596Z"
+    },
+    {
+      "id": "t179648938459883",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-05T16:49:44.598Z",
+      "updated": "2026-12-05T16:49:50.238Z"
+    },
+    {
+      "id": "t179648939024143",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-05T16:49:50.241Z",
+      "updated": "2026-12-05T16:50:07.208Z"
+    },
+    {
+      "id": "t179648940721081",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-05T16:50:07.210Z",
+      "updated": "2026-12-05T16:50:11.318Z"
+    },
+    {
+      "id": "t179648941132025",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-05T16:50:11.320Z",
+      "updated": "2026-12-05T16:50:17.664Z"
+    },
+    {
+      "id": "t179648941772622",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-05T16:50:17.726Z",
+      "updated": "2026-12-05T16:50:17.881Z"
+    },
+    {
+      "id": "t179648941788324",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-05T16:50:17.883Z",
+      "updated": "2026-12-05T16:50:18.036Z"
+    },
+    {
+      "id": "t179648941806862",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-05T16:50:18.068Z",
+      "updated": "2026-12-05T16:50:40.159Z"
+    },
+    {
+      "id": "t179648944016191",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-05T16:50:40.161Z",
+      "updated": "2026-12-05T16:50:45.015Z"
+    },
+    {
+      "id": "t179648944501623",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-05T16:50:45.016Z",
+      "updated": "2026-12-05T16:50:56.889Z"
+    },
+    {
+      "id": "t179648945689177",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-05T16:50:56.891Z",
+      "updated": "2026-12-05T16:51:19.181Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179571628676879",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „It is rolling out t",
-      "agent": "fact-check",
-      "at": "2026-11-26T18:04:46.768Z",
-      "loud": false
-    },
-    {
-      "id": "n179571630896045",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Use Picsart AI Playground on Your Desktop\" — A képgenerálásho",
-      "agent": "fact-check",
-      "at": "2026-11-26T18:05:08.960Z",
-      "loud": false
-    },
-    {
-      "id": "n17957163473053",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Use Project Genie with Street View\" — Az útmutató egy konkrét",
-      "agent": "fact-check",
-      "at": "2026-11-26T18:05:47.305Z",
-      "loud": false
-    },
-    {
-      "id": "n179575876240016",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Topaz Generative Upscale to enlarge and restore your photos\"",
-      "agent": "pairing",
-      "at": "2026-11-27T05:52:42.400Z",
-      "loud": false
-    },
-    {
-      "id": "n179575907234276",
-      "level": "info",
-      "text": "SEO: 6 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-27T05:57:52.342Z",
-      "loud": false
-    },
-    {
-      "id": "n179575910101751",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). A lineup egységes és kész a publikálásra: a cikkek gyakorlati, hétköznapi AI-feladatokat fednek le, barátságos hangnemben. Egy apró javaslat: a 2. cikk címe lehetne konkrétabb (pl. \"Mire jó az AI a mi",
-      "agent": "publisher",
-      "at": "2026-11-27T05:58:21.017Z",
-      "loud": false
-    },
-    {
-      "id": "n179575911967431",
-      "level": "success",
-      "text": "4 hír + 2 útmutató publikálva (költség: $0.0622).",
-      "agent": "ceo",
-      "at": "2026-11-27T05:58:39.674Z",
-      "loud": false
-    },
-    {
-      "id": "n179575948485429",
-      "level": "info",
-      "text": "SEO: 44 cikk új keresőcímet kapott, 1 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-27T06:04:44.854Z",
-      "loud": false
-    },
-    {
-      "id": "n179580156836038",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid — you've got a nice mix of privacy guidance, practical how-tos, and real-world writing examples that everyday people can actually use. A few articles target specific tools, whic",
-      "agent": "publisher",
-      "at": "2026-11-27T17:46:08.360Z",
-      "loud": false
-    },
     {
       "id": "n179580158166359",
       "level": "info",
@@ -1281,138 +1209,81 @@
       "agent": "seo",
       "at": "2026-12-05T05:55:14.267Z",
       "loud": false
+    },
+    {
+      "id": "n179648933706327",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találha",
+      "agent": "guide",
+      "at": "2026-12-05T16:48:57.063Z",
+      "loud": false
+    },
+    {
+      "id": "n179648936073730",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találha",
+      "agent": "guide",
+      "at": "2026-12-05T16:49:20.737Z",
+      "loud": false
+    },
+    {
+      "id": "n17964894071986",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találha",
+      "agent": "guide",
+      "at": "2026-12-05T16:50:07.198Z",
+      "loud": false
+    },
+    {
+      "id": "n17964894450013",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-05T16:50:45.001Z",
+      "loud": false
+    },
+    {
+      "id": "n179648946651227",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid—practical, varied, and nicely balanced between beginner-friendly explainers and hands-on templates. Quick note: items 8 and 9 both reference Cohere, so double-check that's the ",
+      "agent": "publisher",
+      "at": "2026-12-05T16:51:06.512Z",
+      "loud": false
+    },
+    {
+      "id": "n179648947921440",
+      "level": "success",
+      "text": "0 hír + 1 útmutató publikálva (költség: $0.0271).",
+      "agent": "ceo",
+      "at": "2026-12-05T16:51:19.214Z",
+      "loud": false
+    },
+    {
+      "id": "n179648982511916",
+      "level": "info",
+      "text": "SEO: 50 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-05T16:57:05.119Z",
+      "loud": false
+    },
+    {
+      "id": "n179648983839055",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use Gemini's computer use feature on your M\" — A(z) 4. lépés ",
+      "agent": "fact-check",
+      "at": "2026-12-05T16:57:18.390Z",
+      "loud": false
+    },
+    {
+      "id": "n179648984717237",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"Plan a home renovation budget using Perplexity’s d\" — Santa Monica K",
+      "agent": "fact-check",
+      "at": "2026-12-05T16:57:27.172Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179536254444688",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"This Week in AI: The 5 Stories That Matter (November 22, 2026)\" — mi a baj: CLICHE: Tiltott klisé találva: \"game-changer\"; Cliché in story 4: 'game-changer' is a tired phrase — rewrite to describe what voice cloning actually enables; Story 1 oversells with 'a big deal' — replace with specific impact (e.g., what the IPO means for AI investment)",
-      "ref": "2026-11-22T04-08-25-757Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-22T15:49:04.446Z"
-    },
-    {
-      "id": "m179536256464267",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"This Week in AI: The 5 Stories That Matter (November 22, 2026)\" — javítva: CLICHE: Tiltott klisé találva: \"game-changer\"; Cliché in story 4: 'game-changer' is a tired phrase — rewrite to describe what voice cloning actually enables; újraküldöm.",
-      "ref": "2026-11-22T04-08-25-757Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-22T15:49:24.642Z"
-    },
-    {
-      "id": "m179536257067064",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"This Week in AI: The 5 Stories That Matter (November 22, 2026)\" (?/10)",
-      "ref": "2026-11-22T04-08-25-757Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-22T15:49:30.670Z"
-    },
-    {
-      "id": "m179536263992267",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-22T15:50:39.922Z"
-    },
-    {
-      "id": "m179536274451084",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (megváltozott a fejezetek száma): \"Daily Trend Drop Vol. 97: “Save Yourself” – The Cl\" — A forrás egy kattintásos Picsartpresetet ír le, amely NEM igényel prompot, 7 másodperces videókat készít, és a Picsart Gen AI Studio-jában található. A cikk helytelenül állítja, hogy a felhasználóknak prompot kell írniuk és eszközöket kell használniuk mint a ChatGPT",
-      "ref": "ARTICLE_2026-09-10T01-59-45-639Z_picsart_Daily_Trend_Drop_Vol__97___Save_Yourself____The_Cl.json",
-      "open": true,
-      "at": "2026-11-22T15:52:24.510Z"
-    },
-    {
-      "id": "m17953627849333",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „In short:** Small language models (SLMs) are compact AI models designed to run on a phone,”): \"The Benefits of Small Language Models (SLMs)\" — A forrásszöveg nem említi a telefonokat az SLM-ek telepítési platformjaként - laptopokról, fogyasztói szintű hardverekről és edge/IoT eszközökről beszél, de",
-      "ref": "ARTICLE_2026-09-04T01-58-59-343Z_cohere-blog_The_Benefits_of_Small_Language_Models__SLMs_.json",
-      "open": true,
-      "at": "2026-11-22T15:53:04.933Z"
-    },
-    {
-      "id": "m179536325187511",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-22T16:00:51.875Z"
-    },
-    {
-      "id": "m179538278752793",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-22T21:26:27.527Z"
-    },
-    {
-      "id": "m179540886730588",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"Can AI help scientists identify promising drug candidates?\" — mi a baj: British spelling 'behaviour' should be 'behavior' (US English); Scoring mechanism under-explained - 'partial credit based on how close a prediction comes' is vague and could mislead readers about how rigorous the scoring is",
-      "ref": "2026-11-21T04-44-49-346Z_openai-blog_Can_AI_help_scientists_identify_promising_drug_can.json",
-      "at": "2026-11-23T04:41:07.305Z"
-    },
-    {
-      "id": "m179540888058743",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"Can AI help scientists identify promising drug candidates?\" — javítva: British spelling 'behaviour' should be 'behavior' (US English); Scoring mechanism under-explained - 'partial credit based on how close a prediction comes' is vague and could mislead readers about how rigorous the scoring is; újraküldöm.",
-      "ref": "2026-11-21T04-44-49-346Z_openai-blog_Can_AI_help_scientists_identify_promising_drug_can.json",
-      "at": "2026-11-23T04:41:20.587Z"
-    },
-    {
-      "id": "m179540888482298",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"Can AI help scientists identify promising drug candidates?\" (?/10)",
-      "ref": "2026-11-21T04-44-49-346Z_openai-blog_Can_AI_help_scientists_identify_promising_drug_can.json",
-      "at": "2026-11-23T04:41:24.822Z"
-    },
-    {
-      "id": "m179540916393732",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-23T04:46:03.937Z"
-    },
-    {
-      "id": "m17954098466651",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "5 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-23T04:57:26.665Z"
-    },
-    {
-      "id": "m17954612732131",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to enable or adjust 1080p video quality in Google Meet on the web\"",
-      "ref": "how-to-enable-or-adjust-1080p-video-quality-in-google-meet-o",
-      "open": true,
-      "at": "2026-11-23T19:14:33.213Z"
-    },
     {
       "id": "m179546128377359",
       "from": "pairing",
@@ -2680,6 +2551,140 @@
       "text": "5 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-05T06:04:53.202Z"
+    },
+    {
+      "id": "m179648933706194",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"task\", \"full screen\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Beginner clarity too low (7/10): steps are vague or could mislead a first-time user; újraküldöm.",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:48:57.061Z"
+    },
+    {
+      "id": "m179648933706381",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"task\", \"full screen\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "open": false,
+      "at": "2026-12-05T16:48:57.063Z",
+      "resolved_at": "2026-12-05T16:50:11.303Z"
+    },
+    {
+      "id": "m179648934513421",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Gemini's computer use feature on your Mac\" — mi a baj: UI_CLAIMS_UNSOURCED: 10 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"allow gemini to work with your mac\", \"add app\", \"use on-demand file backups\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The guide mentions a \"Task\" button below the chat bo",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:49:05.134Z"
+    },
+    {
+      "id": "m179648936073656",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: UI_CLAIMS_UNSOURCED: 10 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"allow gemini to work with your mac\", \"add app\", \"use on-demand file backups\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The guide mentions a \"Task\" button below the chat box (\"Google",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:49:20.736Z"
+    },
+    {
+      "id": "m17964893607374",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 10 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"allow gemini to work with your mac\", \"add app\", \"use on-demand file backups\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "open": false,
+      "at": "2026-12-05T16:49:20.737Z",
+      "resolved_at": "2026-12-05T16:50:11.303Z"
+    },
+    {
+      "id": "m179648936640281",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Gemini's computer use feature on your Mac\" — mi a baj: Step 5 claims \"Look for a Task option below the chat box, and click it\" and that requests use \"@Computer use\" — the help article does not mention a Task button or @Computer use syntax, only describes typing requests in the chat.",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:49:26.402Z"
+    },
+    {
+      "id": "m179648938458531",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: Step 5 claims \"Look for a Task option below the chat box, and click it\" and that requests use \"@Computer use\" — the help article does not mention a Task button or @Computer use syntax, only describes typing requests in the chat.; Reviewer verdict: Hitelesség-kapu blokkolta: Step 5 claims \"Look for a Task option below th",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:49:44.585Z"
+    },
+    {
+      "id": "m179648939021412",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to use Gemini's computer use feature on your Mac\" — mi a baj: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"use on-demand file backups\", \"full screen\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whiche",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:49:50.214Z"
+    },
+    {
+      "id": "m179648940719726",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"use on-demand file backups\", \"full screen\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whichever comes ",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:50:07.197Z"
+    },
+    {
+      "id": "m179648940719872",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"use on-demand file backups\", \"full screen\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "open": false,
+      "at": "2026-12-05T16:50:07.198Z",
+      "resolved_at": "2026-12-05T16:50:11.303Z"
+    },
+    {
+      "id": "m179648941130223",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How to use Gemini's computer use feature on your Mac\" (?/10)",
+      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "at": "2026-12-05T16:50:11.302Z"
+    },
+    {
+      "id": "m179648945686827",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-05T16:50:56.868Z"
+    },
+    {
+      "id": "m179648983839042",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use Gemini's computer use feature on your M\" — A(z) 4. lépés egy „igény szerinti fájl backup” funkcióról ír, amely ideiglenes másolatokat készít a fájlokról, mielőtt a Gemini megváltoztatná őket - nem tudom megerősíteni, hogy ez a biztonsági funkció létezik a tényleges Mac alkalmazásban, mivel a számítógép-használat egy nagyon új képesség,",
+      "ref": "ARTICLE_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "open": true,
+      "at": "2026-12-05T16:57:18.390Z"
+    },
+    {
+      "id": "m179648984717160",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"Plan a home renovation budget using Perplexity’s d\" — Santa Monica Kaliforniában van, Chicago Illinoisban van - nem kombinálható 'Santa Monica, Chicago'ként. New South Wales (Ausztrália) is említve van inkonzisztensen az USA-s helyszínekkel. (állítás: Santa Monica, Chicago - appears in Steps 1, 2, 4, 7 and the Try It Now section as a location for",
+      "ref": "ARTICLE_GUIDE_plan-a-home-renovation-budget-using-perplexity-s-data-lookup.json",
+      "open": true,
+      "at": "2026-12-05T16:57:27.172Z"
     }
   ]
 }
