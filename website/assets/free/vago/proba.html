@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videóvágó — telefonos sebességpróba</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; max-width: 640px; }
+  h1 { font-size: 1.3em; margin: 0 0 8px; }
+  p { margin: 8px 0; }
+  .jegyzet { background: #fff8e1; border: 1px solid #f0d78c; border-radius: 8px; padding: 10px 12px; font-size: 0.92em; }
+  .hiba { background: #fdecea; border: 1px solid #f5b5ae; border-radius: 8px; padding: 10px 12px; }
+  input[type=file] { width: 100%; margin: 8px 0; font-size: 1em; }
+  button { font: inherit; padding: 12px 18px; border-radius: 8px; border: 0; background: #1a5fd0; color: #fff; margin: 4px 6px 4px 0; }
+  button[disabled] { background: #9aa7bd; }
+  #allapot { font-weight: 600; min-height: 1.5em; }
+  textarea { width: 100%; box-sizing: border-box; height: 22em; font: 13px/1.4 ui-monospace, Consolas, monospace; margin-top: 6px; }
+  video { width: 100%; max-height: 60vh; background: #000; margin-top: 8px; }
+</style>
+</head>
+<body>
+<!-- 🎬 Videóvágó — TELEFONOS SEBESSÉGPRÓBA (0. kapu, 2026-12-05, Task 4). Rejtett lap: noindex, hirdetés és
+     mérés nélkül, sehonnan nincs rá link. A videó a telefonon marad; a lap SEMMIT nem küld el —
+     csak a beszédfelismerő modellek töltődnek le (Hugging Face), az eredményt a user másolja ki és küldi vissza.
+     A betöltő ide ES5-ben íródott (régi Facebook-app böngésző): a modulokat csak képesség-ellenőrzés után,
+     import()-tal töltjük be. -->
+<h1>Videóvágó — sebességpróba</h1>
+<p class="jegyzet">Ez egy mérés, nem a kész eszköz. A <b>videód a telefonodon marad</b>, semmit nem töltünk fel.
+Az első futásnál a beszédfelismerő modellek letöltődnek (a gyorsabb tiny + a pontosabb base: együtt kb. 150–400 MB, egyszer; a böngésző eltárolja), ezért
+<b>Wi-Fi ajánlott</b>. A mérés alatt tartsd bekapcsolva a képernyőt, és ne válts másik appra.
+Egy ~60 másodperces videóval a leghasznosabb.</p>
+
+<p id="uzenet" class="hiba" hidden></p>
+
+<input type="file" id="fajl" accept="video/*">
+<button id="indit" disabled>Mérés indítása</button>
+<p id="allapot">Betöltés…</p>
+
+<p><b>Eredmény</b> — ezt másold ki és küldd vissza:</p>
+<textarea id="eredmeny" readonly spellcheck="false"></textarea>
+<button id="masol" disabled>Másolás</button>
+
+<video id="ki" controls playsinline hidden></video>
+
+<script>
+/* ES5 betöltő: nincs => let const ?. sablon-string. */
+(function () {
+  var uzenet = document.getElementById('uzenet');
+  var allapot = document.getElementById('allapot');
+  function hiba(szoveg) {
+    uzenet.hidden = false;
+    uzenet.textContent = szoveg;
+    allapot.textContent = 'A mérés ebben a böngészőben nem indítható.';
+  }
+  try {
+    if (typeof Promise === 'undefined' || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') {
+      hiba('Ez a böngésző túl régi a méréshez (hiányzik: Promise / Worker / WebAssembly). Ez is hasznos adat — küldd vissza ezt az üzenetet. Böngésző: ' + navigator.userAgent);
+      return;
+    }
+    var betolt;
+    try { betolt = new Function('u', 'return import(u)'); }
+    catch (e) {
+      hiba('Ez a böngésző nem támogatja a modulok dinamikus betöltését (import()), ezért a mérés nem indítható. Ez is hasznos adat — küldd vissza ezt az üzenetet. Böngésző: ' + navigator.userAgent);
+      return;
+    }
+    var cim = new URL('proba.js', location.href).href;
+    betolt(cim).then(function () {
+      // a proba.js maga állítja be a gombokat
+    }, function (e) {
+      hiba('A mérő kód betöltése nem sikerült: ' + (e && e.message ? e.message : e) + ' — Böngésző: ' + navigator.userAgent);
+    });
+  } catch (e2) {
+    hiba('Váratlan hiba a betöltésnél: ' + (e2 && e2.message ? e2.message : e2));
+  }
+})();
+</script>
+</body>
+</html>
