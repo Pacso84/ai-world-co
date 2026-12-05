@@ -38,20 +38,20 @@ const $ = (id) => document.getElementById(id);
 const ABLAK_S = 0.02;
 function naplo(s) { $('naplo').textContent += s + '\n'; console.log('[vago] ' + s); }
 
-function atir(pcm, nyelv, modell) {
+function atir(pcm, nyelv, modell, eszkoz) {
   return new Promise((ok, bukik) => {
     const w = new Worker(new URL('./felismero-worker.js', import.meta.url), { type: 'module' });
     let utolso = '';
     w.onmessage = (e) => {
       const m = e.data;
-      if (m.tipus === 'halad') { const s = m.fazis + ' ' + m.szazalek + '%'; if (s !== utolso && m.szazalek % 10 === 0) naplo('  … ' + s); utolso = s; }
+      if (m.tipus === 'halad') { const s = m.fazis + ' ' + m.szazalek + '%'; if (s !== utolso && (m.fazis === 'atiras' || m.szazalek % 10 === 0)) naplo('  … ' + s); utolso = s; }
       else if (m.tipus === 'kesz') { w.terminate(); ok(m); }
       else if (m.tipus === 'hiba') { w.terminate(); bukik(new Error(m.uzenet)); }
     };
     w.onerror = (e) => { w.terminate(); bukik(new Error(e.message || 'worker-hiba')); };
     // a pcm másolatát küldjük át (az eredetit a csendkeresés már használta)
     const masolat = pcm.slice();
-    w.postMessage({ tipus: 'indit', pcm: masolat, nyelv, modell }, [masolat.buffer]);
+    w.postMessage({ tipus: 'indit', pcm: masolat, nyelv, modell, eszkoz }, [masolat.buffer]);
   });
 }
 
@@ -80,7 +80,7 @@ async function futtat(file, o = {}) {
   let sorok = [];
   if (opt.felirat && h.pcm.length) {
     t = performance.now();
-    const a = await atir(h.pcm, opt.nyelv, opt.modell);
+    const a = await atir(h.pcm, opt.nyelv, opt.modell, opt.eszkoz);
     er.atirasMs = Math.round(performance.now() - t);
     er.backend = a.backend;
     er.nyersSzavak = a.szavak.length;

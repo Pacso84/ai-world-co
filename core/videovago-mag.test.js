@@ -6,7 +6,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
-  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, korlatEllenor, kepessegek
+  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -158,6 +158,65 @@ t('🎼 beszedSzavak: a Whisper nem-beszéd címkéit (zenére „Music”) eldo
   assert.deepEqual(beszedSzavak(sz('[', 'Music', ']')), []);
   assert.deepEqual(beszedSzavak(sz('(applause)', '*laughs*', '♪♪')), []);
   assert.deepEqual(beszedSzavak(sz('Música.', 'Aplausos')), []);
+});
+
+// Segéd: a kodolo.js hangszálának tiszta mása — ugyanazt a tervet hajtja végre, mintákra.
+function hangSzalSzimulacio(puffer, szakaszok, sr) {
+  const ki = []; let kum = 0;
+  for (const d of szakaszok) {
+    const hossz = d.end - d.start;
+    const n = Math.round((kum + hossz) * sr) - Math.round(kum * sr); kum += hossz;
+    const S = Math.round(d.start * sr), E = S + n;
+    let kurzor = S, db = 0;
+    for (const b of puffer) {
+      const p = hangIllesztes(kurzor, b.kezd, b.hossz, S, E);
+      db += p.nulla + (p.ig - p.tol); kurzor = p.kurzor;
+    }
+    ki.push({ n, db: db + hangVeg(kurzor, E) });
+  }
+  return ki;
+}
+
+t('🧩 hangIllesztes: a hang 0,05 s-mal a szakasz után indul → 50 csendminta elé, a szakasz hossza marad', () => {
+  const p = hangIllesztes(0, 50, 1000, 0, 1000);   // sr = 1000 Hz
+  assert.deepEqual(p, { nulla: 50, tol: 0, ig: 950, kurzor: 1000 });
+  assert.equal(hangVeg(p.kurzor, 1000), 0);
+});
+
+t('🧩 hangIllesztes: hézag a szakasz közepén → csend pótolja, a későbbi hang nem csúszik', () => {
+  const a = hangIllesztes(0, 0, 400, 0, 1000);
+  assert.deepEqual(a, { nulla: 0, tol: 0, ig: 400, kurzor: 400 });
+  const b = hangIllesztes(a.kurzor, 500, 500, 0, 1000);
+  assert.deepEqual(b, { nulla: 100, tol: 0, ig: 500, kurzor: 1000 });
+});
+
+t('🧩 hangIllesztes: a puffer túllóg a szakasz végén / előtte kezdődik → levágja', () => {
+  assert.deepEqual(hangIllesztes(800, 800, 400, 0, 1000), { nulla: 0, tol: 0, ig: 200, kurzor: 1000 });
+  assert.deepEqual(hangIllesztes(100, 0, 300, 100, 1000), { nulla: 0, tol: 100, ig: 300, kurzor: 300 });
+  assert.deepEqual(hangIllesztes(500, 0, 300, 100, 1000), { nulla: 0, tol: 0, ig: 0, kurzor: 500 });   // a kurzor mögött
+  assert.deepEqual(hangIllesztes(500, 1200, 300, 100, 1000), { nulla: 0, tol: 0, ig: 0, kurzor: 500 }); // a szakasz után
+  assert.equal(hangVeg(500, 1000), 500);
+});
+
+t('🧩 hangIllesztes: az összes szakasz hangja együtt pontosan Σ(end−start) minta (késő hangkezdet + hézag + túllógás)', () => {
+  const sr = 48000;
+  const szakaszok = [{ start: 0, end: 1.0003 }, { start: 2.0, end: 2.7777 }, { start: 5.1, end: 6.4 }];
+  // a hang 0,08 s-mal későn indul, 1,2 s körül 30 ms hézag van, a vége túllóg
+  const puf = []; let t0 = 0.08;
+  for (let i = 0; i < 80; i++) { const hossz = Math.round(0.1 * sr); puf.push({ kezd: Math.round(t0 * sr), hossz }); t0 += 0.1 + (i === 11 ? 0.03 : 0); }
+  const ki = hangSzalSzimulacio(puf, szakaszok, sr);
+  for (const k of ki) assert.equal(k.db, k.n, 'szakaszonként pontos hossz');
+  const ossz = ki.reduce((s, k) => s + k.db, 0);
+  assert.equal(ossz, Math.round(szakaszok.reduce((s, d) => s + d.end - d.start, 0) * sr));
+});
+
+t('📊 darabSzam: a 30 s / 5 s-os Whisper-darabolás (a transformers.js ciklusával egyezően)', () => {
+  const SR = 16000;
+  assert.equal(darabSzam(0, SR, 30, 5), 1);
+  assert.equal(darabSzam(30 * SR, SR, 30, 5), 1);
+  assert.equal(darabSzam(30 * SR + 1, SR, 30, 5), 2);
+  assert.equal(darabSzam(53.5 * SR, SR, 30, 5), 3);     // 0–30, 20–50, 40–53,5
+  assert.equal(darabSzam(180 * SR, SR, 30, 5), 9);      // 1 + ceil(150/20) = 9 (v = 0, 20 … 160 s)
 });
 
 t('🚧 korlatEllenor: 180 s és 300 MiB a határ', () => {

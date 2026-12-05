@@ -3,13 +3,15 @@
 // ORT-motorfájl (rögzített jsDelivr-cím, core/videovago-lib.js) — egyszer, utána a böngésző tárolja.
 //
 // Üzenetek:
-//   be:  { tipus: 'indit', pcm: Float32Array, nyelv: 'auto'|'hu'|'en'|'es', modell: 'base'|'tiny' }
-//   ki:  { tipus: 'halad', szazalek, fazis: 'letoltes'|'atiras' }
+//   be:  { tipus: 'indit', pcm: Float32Array, nyelv: 'auto'|'hu'|'en'|'es', modell: 'base'|'tiny', eszkoz?: 'wasm' }
+//   ki:  { tipus: 'halad', szazalek, fazis: 'letoltes'|'atiras' }   (átírás: a kész 30 s-os darabok aránya, 0→100)
 //        { tipus: 'kesz', szavak: [{ w, start, end }], backend: 'webgpu'|'wasm', ms }
 //        { tipus: 'hiba', uzenet }
 // A könyvtár a rögzített jsDelivr-címről (core/videovago-lib.js TF_CDN — a teszt betűre egyezteti).
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+import { darabSzam } from './mag.js';
 
+const MINTA_HZ = 16000;
 env.allowLocalModels = false;
 env.backends.onnx.wasm.numThreads = 1;   // COOP/COEP tilos (AdSense) → nincs SharedArrayBuffer → 1 szál
 
@@ -36,26 +38,45 @@ async function betolt(modell, device) {
   });
 }
 
+// Egy teljes átírási kísérlet adott eszközön: betöltés (ha kell) + az átírás darabonkénti haladás-jelzéssel.
+async function atirEszkozon(m, device) {
+  const kulcs = m.modell + '|' + device;
+  if (!cso || csoKulcs !== kulcs) {
+    cso = await betolt(m.modell, device);
+    csoKulcs = kulcs;
+  }
+  const CHUNK_S = 30, STRIDE_S = 5;
+  const osszes = darabSzam(m.pcm.length, MINTA_HZ, CHUNK_S, STRIDE_S);
+  let kesz = 0;
+  const jelez = function () { self.postMessage({ tipus: 'halad', szazalek: Math.min(100, Math.round(kesz / osszes * 100)), fazis: 'atiras' }); };
+  jelez();
+  // A csővezeték minden 30 s-os darab generálása végén meghívja a streamer end()-jét → ebből a haladás
+  // (a transformers.js 4.3.2-ben nincs chunk_callback; ellenőrizve a könyvtárfájlban).
+  const streamer = { put: function () {}, end: function () { kesz++; jelez(); } };
+  const opts = { return_timestamps: 'word', chunk_length_s: CHUNK_S, stride_length_s: STRIDE_S, streamer };
+  if (NYELV[m.nyelv]) { opts.language = NYELV[m.nyelv]; opts.task = 'transcribe'; }
+  return cso(m.pcm, opts);
+}
+
 self.onmessage = async function (e) {
   const m = e.data || {};
   if (m.tipus !== 'indit') return;
   const t0 = performance.now();
   try {
-    let device = (await vanWebGpu()) ? 'webgpu' : 'wasm';
-    const kulcs = m.modell + '|' + device;
-    if (!cso || csoKulcs !== kulcs) {
-      try { cso = await betolt(m.modell, device); }
+    // m.eszkoz === 'wasm' → kényszerített CPU-ág (a telefonos kapu és a próbák ezt használják)
+    let device = m.eszkoz === 'wasm' ? 'wasm' : ((await vanWebGpu()) ? 'webgpu' : 'wasm');
+    let ki;
+    for (;;) {
+      try { ki = await atirEszkozon(m, device); break; }
       catch (err) {
+        // 12-05 (átnézés): a WebGPU futásidejű hibája is (shader-fordítás, device lost, OOM az első hívásnál)
+        // a CPU-ágra visz — a hibás csővezetéket eldobjuk, WASM-ra töltünk újra és újrapróbáljuk.
         if (device !== 'webgpu') throw err;
-        device = 'wasm';                       // a WebGPU-s indulás elbukott → CPU-n próbáljuk
-        cso = await betolt(m.modell, device);
+        try { if (cso && cso.dispose) await cso.dispose(); } catch (e2) { /* a hibás csővezeték eldobása nem kritikus */ }
+        cso = null; csoKulcs = '';
+        device = 'wasm';
       }
-      csoKulcs = m.modell + '|' + device;
     }
-    self.postMessage({ tipus: 'halad', szazalek: 0, fazis: 'atiras' });
-    const opts = { return_timestamps: 'word', chunk_length_s: 30, stride_length_s: 5 };
-    if (NYELV[m.nyelv]) { opts.language = NYELV[m.nyelv]; opts.task = 'transcribe'; }
-    const ki = await cso(m.pcm, opts);
     const szavak = (ki.chunks || []).map(function (c) {
       const s = c.timestamp[0], v = c.timestamp[1];
       return { w: String(c.text || '').trim(), start: s, end: v === null || v === undefined ? s + 0.3 : v };
