@@ -118,7 +118,7 @@ export function szavakAt(szavak, megt) {
     if (!legjobb) continue;
     const s = atszamol(Math.max(sz.start, legjobb.start), megt);
     const e = atszamol(Math.min(sz.end, legjobb.end), megt);
-    ki.push({ w: sz.w, start: s, end: e });
+    ki.push(Object.assign({}, sz, { start: s, end: e }));   // a további mezők (pl. id) megmaradnak — a szerkesztés ezen követi a szót
   }
   return ki;
 }
@@ -252,6 +252,42 @@ export function darabSzam(mintaSzam, sampleRate, chunkS, strideS) {
   const darab = sampleRate * chunkS, lepes = darab - 2 * sampleRate * strideS;
   if (mintaSzam <= darab || lepes <= 0) return 1;
   return 1 + Math.ceil((mintaSzam - darab) / lepes);
+}
+
+
+/** Az alapértelmezett felismerő-modell az eszköz szerint — EGYETLEN hely, hogy a telefonos mérés
+ *  (Task 4 kapu) egy sorban átállíthassa. 12-05 (user: „jó lenne telefonra és pc-re is”): ahol van WebGPU,
+ *  a pontosabb base megy (asztali mérés: 22 s / 53 s hang); ahol nincs, a kisebb, gyorsabb tiny
+ *  (a base CPU-n ~197 MB letöltés és lassú). @param {{webgpu?: boolean}} [g] */
+export function alapModell(g) {
+  return g && g.webgpu ? 'base' : 'tiny';
+}
+
+/** A látogató javításai a szavakon: szerk = { [id]: 'új szöveg' }. Üres szöveg = a szó kimarad a feliratból;
+ *  a belső szóköz egyre zsugorodik. Az eredeti szavakat nem módosítja. */
+export function szavakSzerkesztve(szavak, szerk) {
+  const ki = [];
+  for (const sz of szavak) {
+    if (szerk && Object.prototype.hasOwnProperty.call(szerk, sz.id)) {
+      const w = String(szerk[sz.id]).replace(/\s+/g, ' ').trim();
+      if (!w) continue;
+      ki.push(Object.assign({}, sz, { w }));
+    } else ki.push(sz);
+  }
+  return ki;
+}
+
+/** A vágott idővonal `t` ideje → az eredeti videó ideje (az atszamol fordítottja); a határon az előző szakasz vége. */
+export function forrasIdo(t, megt) {
+  if (!megt.length) return 0;
+  if (t <= 0) return megt[0].start;
+  let maradt = t;
+  for (const d of megt) {
+    const hossz = d.end - d.start;
+    if (maradt <= hossz) return d.start + maradt;
+    maradt -= hossz;
+  }
+  return megt[megt.length - 1].end;
 }
 
 /** A videószerkesztéshez hiányzó böngésző-képességek (pl. a Facebook-app belső böngészőjében). */
