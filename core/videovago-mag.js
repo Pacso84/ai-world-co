@@ -223,6 +223,37 @@ export function beszedSzavak(szavak) {
   return csupaszCimke ? [] : marad;
 }
 
+/**
+ * A renderelt hang pontos elhelyezése egy megtartott szakaszon belül (12-05, átnézés: a hang időbélyeg
+ * szerint kerül a kimenetbe, nem „egymás után fűzve” — különben a hangsáv késői kezdete vagy egy hézag
+ * az egész videót elcsúsztatná). Minden érték MINTA a forrás idővonalán.
+ *  kurzor   = a szakasz eddig kiadott vége (indulás: szakKezd)
+ *  pufKezd  = a dekódolt puffer első mintájának helye, pufHossz = a hossza
+ *  [szakKezd, szakVeg) = a megtartott szakasz
+ * Vissza: { nulla: ennyi csendmintát kell ELŐRE tenni (hézag), tol/ig: a pufferből a [tol, ig) rész,
+ *           kurzor: az új kurzor }. Ha a puffer nem ad hozzá semmit (a kurzor mögött / a szakasz után van),
+ *           nulla = 0, tol = ig = 0 és a kurzor változatlan.
+ */
+export function hangIllesztes(kurzor, pufKezd, pufHossz, szakKezd, szakVeg) {
+  const veg = Math.min(pufKezd + pufHossz, szakVeg);
+  const kezd = Math.max(pufKezd, szakKezd, kurzor);
+  if (veg <= kezd) return { nulla: 0, tol: 0, ig: 0, kurzor };
+  return { nulla: kezd - kurzor, tol: kezd - pufKezd, ig: veg - pufKezd, kurzor: veg };
+}
+
+/** A szakasz végén hiányzó csendminták száma — így minden szakasz hangja pontosan szakVeg − szakKezd hosszú. */
+export function hangVeg(kurzor, szakVeg) {
+  return Math.max(0, szakVeg - kurzor);
+}
+
+/** Hány darabban dolgozza fel a Whisper-csővezeték a hangot (chunk_length_s / stride_length_s) — az
+ *  átírási haladás-jelzéshez. A transformers.js ciklusával egyezik: lépés = chunk − 2·stride. */
+export function darabSzam(mintaSzam, sampleRate, chunkS, strideS) {
+  const darab = sampleRate * chunkS, lepes = darab - 2 * sampleRate * strideS;
+  if (mintaSzam <= darab || lepes <= 0) return 1;
+  return 1 + Math.ceil((mintaSzam - darab) / lepes);
+}
+
 /** A videószerkesztéshez hiányzó böngésző-képességek (pl. a Facebook-app belső böngészőjében). */
 export function kepessegek(g) {
   return ['VideoDecoder', 'VideoEncoder', 'AudioDecoder', 'AudioEncoder', 'WebAssembly', 'Worker']

@@ -7,21 +7,23 @@ import {
   QUALITY_HIGH, QUALITY_MEDIUM, canEncodeAudio
 } from './lib/mediabunny.min.mjs';
 import { feliratRajzol, aktivSor } from './felirat-rajz.js';
+import { hangIllesztes, hangVeg } from './mag.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
 
 function parosra(n) { return Math.max(2, Math.round(n / 2) * 2); }   // a H.264 páros méretet kér
 
-// Egy AudioBuffer [a, b) másodperc közé eső része (a buffer saját idejében).
-function hangSzelet(buf, kezdS, a, b) {
-  const sr = buf.sampleRate;
-  const i0 = Math.max(0, Math.round((a - kezdS) * sr));
-  const i1 = Math.min(buf.length, Math.round((b - kezdS) * sr));
-  if (i1 <= i0) return null;
-  const ki = new AudioBuffer({ length: i1 - i0, numberOfChannels: buf.numberOfChannels, sampleRate: sr });
+// Egy AudioBuffer [i0, i1) mintatartománya (a buffer saját mintáiban).
+function hangSzelet(buf, i0, i1) {
+  const ki = new AudioBuffer({ length: i1 - i0, numberOfChannels: buf.numberOfChannels, sampleRate: buf.sampleRate });
   for (let c = 0; c < buf.numberOfChannels; c++) ki.copyToChannel(buf.getChannelData(c).subarray(i0, i1), c);
   return ki;
+}
+
+// n minta csend (nullák) — a hang késői kezdetének / hézagainak pótlására.
+function csendPuffer(n, csatorna, sr) {
+  return new AudioBuffer({ length: n, numberOfChannels: csatorna, sampleRate: sr });
 }
 
 /**
@@ -82,12 +84,24 @@ export async function renderel(file, megt, sorok, stilus, onHalad) {
   async function hangSzal() {
     if (!aForras) return;
     const sink = new AudioBufferSink(aSav);
+    const sr = await aSav.getSampleRate(), csat = await aSav.getNumberOfChannels();
+    let kum = 0;   // a kimenet eddigi hossza (s) — a mintaszám kumulatívan kerekítve, hogy ne halmozódjon a hiba
     for (const d of megt) {
-      // pontosan [start, end) — így a hang hossza = a kép hossza, a vágások után is szinkronban
+      // 12-05 (átnézés): a hang az IDŐBÉLYEG szerint kerül a kimenetbe (hangIllesztes, tiszta, Node-teszttel):
+      // a hangsáv késői kezdete / egy hézag csenddel pótolódik, a túllógó rész levágódik, így minden szakasz
+      // hangja pontosan a kép hosszával egyezik, és a vágások után sem csúszik el semmi.
+      const n = Math.round((kum + d.end - d.start) * sr) - Math.round(kum * sr);
+      kum += d.end - d.start;
+      const S = Math.round(d.start * sr), E = S + n;
+      let kurzor = S;
       for await (const b of sink.buffers(d.start, d.end)) {
-        const szelet = hangSzelet(b.buffer, b.timestamp, Math.max(d.start, b.timestamp), Math.min(d.end, b.timestamp + b.duration));
-        if (szelet) await aForras.add(szelet);
+        const p = hangIllesztes(kurzor, Math.round(b.timestamp * sr), b.buffer.length, S, E);
+        if (p.nulla > 0) await aForras.add(csendPuffer(p.nulla, csat, sr));
+        if (p.ig > p.tol) await aForras.add(hangSzelet(b.buffer, p.tol, p.ig));
+        kurzor = p.kurzor;
       }
+      const hiany = hangVeg(kurzor, E);
+      if (hiany > 0) await aForras.add(csendPuffer(hiany, csat, sr));
     }
     aForras.close();
   }
