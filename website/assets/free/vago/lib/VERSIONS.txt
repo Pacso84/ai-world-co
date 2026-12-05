@@ -1,0 +1,3 @@
+mediabunny 1.66.5 (MPL-2.0) — dist/bundles/mediabunny.min.mjs, változatlan
+@huggingface/transformers 4.3.2 (Apache-2.0) — dist/transformers.min.js futásidőben a jsDelivr-ről (a gitben tartott példányra a GitHub titokkeresője téves riasztást adott, 12-05)
+onnxruntime-web 1.31.0-dev.20260914-8d85527a0 (MIT) — a .wasm/.mjs futásidőben a jsDelivr-ről (25 MiB feletti, nem fér a Cloudflare Pages-re)

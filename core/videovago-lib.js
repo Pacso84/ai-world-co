@@ -1,0 +1,58 @@
+// ===================================================================
+// 🎬 VIDEÓVÁGÓ — a böngészős könyvtárak (2026-12-04)
+// ===================================================================
+//
+// A terv (Task 2) eredetileg npm-függőséget írt elő, de MÉRVE (2026-12-04):
+//   • a @huggingface/transformers npm-csomag behúzza az onnxruntime-node-ot (~288 MB) és az
+//     onnxruntime-web-et (~141 MB) → a CI minden futásban (napi 3×) ezt telepítené;
+//   • a böngészőnek ebből csak 2 kis fájl kell: mediabunny.min.mjs (~0,8 MB) → VÁLTOZATLANUL a gitben
+//     (website/assets/free/vago/lib/, licencfájllal; a build a free/ mappát magától kimásolja), és
+//     transformers.min.js (~0,6 MB, az ORT JS-része BELE VAN ÉPÍTVE) → a RÖGZÍTETT jsDelivr-címről
+//     (TF_CDN). 12-05: a gitben tartott példányban a GitHub titokkeresője téves „Mistral AI API Key”
+//     riasztást adott (a minimalizált kódban egy véletlen karaktersor) és blokkolta a pusht — a
+//     riasztás felülbírálása helyett a fájl nem kerül a repóba (a jsDelivr-példány bájtra azonos, mérve);
+//   • az ORT motorfájlja (ort-wasm-simd-threaded.asyncify.wasm) 25,6 MiB — NEM fér a Cloudflare
+//     Pages fájlonkénti 25 MiB-os korlátjába → a böngésző a RÖGZÍTETT verziójú jsDelivr-címről tölti
+//     (a transformers.js alapértelmezése is ez; CORS: `*`, mérve 2026-12-04).
+// Frissítés: mediabunny: npm pack → a dist-fájl + LICENSE ide; transformers: TF_VERZIO + a hozzá tartozó
+// ORT_VERZIO (a dist/transformers.min.js-ben keresd); mindkettőnél VERSIONS.txt.
+// ===================================================================
+
+import { copyFileSync, existsSync, mkdirSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/** A gitben tartott, változatlan könyvtárfájlok (a website/assets/ alatt). */
+export const VAGO_VENDOR = [
+  'free/vago/lib/mediabunny.min.mjs',
+  'free/vago/lib/LICENSE-mediabunny.txt'
+];
+
+/** A transformers.js — a felismerő worker innen importálja (a címnek BETŰRE egyeznie kell, teszt). */
+export const TF_VERZIO = '4.3.2';
+export const TF_CDN = `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${TF_VERZIO}/dist/transformers.min.js`;
+
+/** A transformers.js 4.3.2-be épített onnxruntime-web verzió — a motorfájl innen jön. */
+export const ORT_VERZIO = '1.31.0-dev.20260914-8d85527a0';
+export const ORT_CDN = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERZIO}/dist/`;
+
+/** A build által kimásolt fájlok (a repó gyökeréhez → az assets/ alá). */
+export const VAGO_LIB = [
+  { from: 'core/videovago-mag.js', to: 'free/vago/mag.js' }   // ugyanaz a kód fut a Node-tesztben és a böngészőben
+];
+
+/** Kimásolja a VAGO_LIB fájljait; hiányzó forrásnál HIBÁT dob (ne menjen ki félkész eszköz). */
+export function vagoLibMasol(outAssetsDir, lista = VAGO_LIB) {
+  const kesz = [];
+  for (const l of lista) {
+    const src = join(ROOT, l.from);
+    if (!existsSync(src)) throw new Error('🎬 videóvágó: hiányzó forrásfájl: ' + l.from);
+    const cel = join(outAssetsDir, l.to);
+    mkdirSync(dirname(cel), { recursive: true });
+    copyFileSync(src, cel);
+    kesz.push(l.to);
+  }
+  return kesz;
+}
