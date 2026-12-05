@@ -4928,6 +4928,11 @@
       "correct": "workshopnak",
       "at": "2026-12-05",
       "mondattal": true
+    },
+    "töltenöd": {
+      "correct": "töltened",
+      "at": "2026-12-05",
+      "mondattal": true
     }
   },
   "review": {
@@ -6711,7 +6716,7 @@
   },
   "scan": {
     "at": "2026-12-05",
-    "files": 971,
-    "candidates": 4
+    "files": 972,
+    "candidates": 1
   }
 }
