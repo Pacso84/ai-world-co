@@ -1,0 +1,89 @@
+{
+  "slug": "how-to-use-gemini-s-computer-use-on-your-mac-for-repetitive-tasks",
+  "probalva": "2026-12-05T16:59:36.109Z",
+  "doboz": {
+    "keszult": "2026-12-05T16:59:36.109Z",
+    "enHash": "e9dc59d85d2f4e43020160eb1c8e0c9d4277cc49",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/17208717": "Assign tasks in the Gemini app on Mac"
+    },
+    "en": [
+      {
+        "symptom": "Gemini can't find or work with a folder I want it to use.",
+        "why": "Gemini can only view files or directories that you specifically add to the Connected folders toolbar. Gemini can view and edit most folders on your Mac once you grant permission.",
+        "fix": "On your Mac, open the Gemini app and click Task below the text box. Under Connected folders, click Add Mac folder, and grant permission first if you need to.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "I added the wrong folder to Gemini by mistake.",
+        "why": "Gemini will complete operations on computer files in your Connected Folders. Don't include any files that you don't want Gemini to work with or which are too sensitive to lose.",
+        "fix": "Next to the item you added by mistake, click Disconnect. Check the Connected folders list before you click Send on a new task.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "Will Gemini delete or share my files without asking me first?",
+        "why": "Gemini can be used to permanently delete files and to send or share files with third parties. Gemini is designed to ask your permission before taking these actions.",
+        "fix": "Always double check the contents of your files before you give Gemini permission to share them. Make sure you trust the intended recipients before you approve any sharing.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "Can I type my password or card details into a task?",
+        "why": "Gemini is still learning and can make mistakes. Avoid tasks or schedules that use information or perform actions that you find sensitive, because these tasks may need your supervision and input.",
+        "fix": "Do not enter sign-in info, payment details, or info you may find sensitive directly into the task thread. Keep sensitive tasks under your own supervision.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Gemini nem találja vagy nem tud dolgozni azzal a mappával, amelyet használni szeretnék.",
+        "why": "A Gemini csak azokat a fájlokat vagy könyvtárakat tudja megtekinteni, amelyeket kifejezetten hozzáadsz a Connected folders eszköztárhoz. A Gemini a Mac gépeden található legtöbb mappát meg tudja tekinteni és szerkeszteni, miután engedélyt adsz neki.",
+        "fix": "A Mac gépeden nyisd meg a Gemini alkalmazást, és kattints a szövegmező alatti Task lehetőségre. A Connected folders alatt kattints az Add Mac folder lehetőségre, és ha szükséges, előbb adj engedélyt.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "Tévedésből rossz mappát adtam hozzá a Geminihez.",
+        "why": "A Gemini a Connected Folders mappáidban található számítógépes fájlokon fog műveleteket végrehajtani. Ne adj hozzá olyan fájlokat, amelyekkel nem szeretnéd, hogy a Gemini dolgozzon, vagy amelyek elvesztése túl érzékenyen érintene.",
+        "fix": "A tévedésből hozzáadott elem mellett kattints a Disconnect lehetőségre. Ellenőrizd a Connected folders listát, mielőtt egy új feladatnál a Send lehetőségre kattintasz.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "A Gemini az engedélyem nélkül törölni vagy megosztani fogja a fájljaimat?",
+        "why": "A Gemini fájlok végleges törlésére, valamint fájlok harmadik feleknek való elküldésére vagy megosztására is használható. A Geminit úgy tervezték, hogy ezeknek a műveleteknek a végrehajtása előtt engedélyt kérjen tőled.",
+        "fix": "Mindig ellenőrizd még egyszer a fájljaid tartalmát, mielőtt engedélyt adsz a Gemininek a megosztásukra. Mielőtt jóváhagynád a megosztást, győződj meg róla, hogy megbízol a kijelölt címzettekben.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "Beírhatom a jelszavamat vagy a kártyaadataimat egy feladatba?",
+        "why": "A Gemini még tanul, és hibázhat. Kerüld az olyan feladatokat vagy ütemezéseket, amelyek olyan információkat használnak vagy olyan műveleteket hajtanak végre, amelyeket érzékenynek tartasz, mert ezek a feladatok felügyeletet és közreműködést igényelhetnek tőled.",
+        "fix": "Ne írj be bejelentkezési adatokat, fizetési adatokat vagy számodra érzékenynek minősülő információkat közvetlenül a feladat szálába. Az érzékeny feladatokat tartsd saját felügyeleted alatt.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Gemini no puede encontrar ni trabajar con una carpeta que quiero que use.",
+        "why": "Gemini solo puede ver archivos o directorios que añadas específicamente a la barra de herramientas Connected folders. Gemini puede ver y editar la mayoría de las carpetas de tu Mac una vez que le concedas permiso.",
+        "fix": "En tu Mac, abre la aplicación Gemini y haz clic en Task debajo del cuadro de texto. En Connected folders, haz clic en Add Mac folder y concede permiso primero si es necesario.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "Añadí por error la carpeta equivocada a Gemini.",
+        "why": "Gemini completará operaciones en los archivos del ordenador de tus Connected Folders. No incluyas archivos con los que no quieras que Gemini trabaje o que sean demasiado confidenciales como para perderlos.",
+        "fix": "Junto al elemento que añadiste por error, haz clic en Disconnect. Comprueba la lista de Connected folders antes de hacer clic en Send en una tarea nueva.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "¿Gemini eliminará o compartirá mis archivos sin preguntarme primero?",
+        "why": "Gemini puede usarse para eliminar archivos permanentemente y para enviar o compartir archivos con terceros. Gemini está diseñado para pedirte permiso antes de realizar estas acciones.",
+        "fix": "Comprueba siempre dos veces el contenido de tus archivos antes de dar permiso a Gemini para compartirlos. Asegúrate de confiar en los destinatarios previstos antes de aprobar cualquier uso compartido.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      },
+      {
+        "symptom": "¿Puedo escribir mi contraseña o los datos de mi tarjeta en una tarea?",
+        "why": "Gemini todavía está aprendiendo y puede cometer errores. Evita las tareas o programaciones que utilicen información o realicen acciones que consideres confidenciales, porque estas tareas pueden requerir tu supervisión y participación.",
+        "fix": "No introduzcas directamente en el hilo de la tarea información de inicio de sesión, datos de pago ni información que consideres confidencial. Mantén las tareas confidenciales bajo tu propia supervisión.",
+        "source": "https://support.google.com/gemini/answer/17208717"
+      }
+    ]
+  }
+}
