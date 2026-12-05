@@ -157,6 +157,37 @@ export function srt(sorok) {
   }).join('');
 }
 
+/** Dekódolt hangdarabok ({ timestamp, csatornak: Float32Array[] }) EGY folytonos sávba csatornánként,
+ *  az időbélyeg szerinti helyre; rés = csend, a hossz utáni rész és a negatív idő levágva.
+ *  MIÉRT: a böngésző átmintavételezőjében (OfflineAudioContext) darabonként külön forrás 2508
+ *  AAC-darabnál 6,6 s volt, egyetlen sávval 23 ms (12-05, mérve).
+ *  `cel` megadásával abba ír (darabonkénti hívás — nem kell az összes darabot megtartani). */
+export function osszefuz(darabok, sampleRate, csatornaSzam, hosszS, cel) {
+  const n = Math.max(1, Math.ceil(hosszS * sampleRate));
+  const ki = cel || [];
+  if (!cel) for (let c = 0; c < csatornaSzam; c++) ki.push(new Float32Array(n));
+  for (const d of darabok) {
+    const kezd = Math.round(d.timestamp * sampleRate);
+    for (let c = 0; c < csatornaSzam && c < d.csatornak.length; c++) {
+      let forras = d.csatornak[c], hova = kezd;
+      if (hova < 0) { forras = forras.subarray(-hova); hova = 0; }
+      if (hova >= n) continue;
+      ki[c].set(forras.subarray(0, n - hova), hova);
+    }
+  }
+  return ki;
+}
+
+/** Az a feliratsor, amelyik a `t` (vágott) időpontban látszik; ha egyik sem, null.
+ *  A sor a vége után még UTANA_S-ig kint marad, de ha közben új sor indult, az új nyer
+ *  (12-05 élő próba: az első találat miatt az előző sor 0,25 s-ig rátakart az újra). */
+export const UTANA_S = 0.25;
+export function aktivSor(sorok, t) {
+  let ki = null;
+  for (const s of sorok) if (t >= s.start && t <= s.end + UTANA_S && (!ki || s.start >= ki.start)) ki = s;
+  return ki;
+}
+
 /** A `t` időpontban elhangzó szó indexe a soron belül; ha épp nincs szó, -1. */
 export function aktivIndex(sor, t) {
   for (let i = 0; i < sor.szavak.length; i++) if (t >= sor.szavak[i].start && t <= sor.szavak[i].end) return i;
