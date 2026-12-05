@@ -144,7 +144,11 @@ User döntése: **A** (12-04). Ha a telefonos mérés elfogadhatatlan, a C kés�
 0. **Telefonos sebességpróba (kapu)**: egy eldobható próbaoldal (helyi szerveren / előnézetben), amely egy 60 mp-es
    videón méri a whisper-base és a whisper-tiny idejét + a Mediabunny újrakódolást a user telefonján (és ha lehet,
    a Facebook-appon belül). **Döntési szabály:** ha a teljes feldolgozás 1 perces videóra a user telefonján ≤ ~3 perc →
-   mehet az A-út; ha lassabb → a user dönt (tiny alapból / C-út / csak asztali ajánlás).
+   mehet az A-út; ha lassabb → a user dönt (tiny alapból / C-út).
+   **User-döntés 12-05: „jó lenne telefonra és pc-re is”** → a „csak asztali ajánlás” kiesett: a vágó telefonon
+   ÉS PC-n is elérhető marad. Ha a telefon a base-zel lassú, a telefon kap kisebb modellt (tiny) és/vagy
+   rövidebb hosszkorlátot — a PC (asztali Chrome, mérve 12-05: 53 s-os videó ≈ 31 s) a base-t kapja.
+   Képernyőméret: a felület mobilon (390 px) és asztalon is kézre álljon (a Task 8 előnézete mindkettőt nézi).
 1. Tiszta függvények + tesztek.
 2. Az eszköz (csendvágás → felirat → előnézet/javítás → MP4 + SRT), angolul.
 3. hu + es szövegek.
