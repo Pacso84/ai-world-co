@@ -21,7 +21,20 @@
         "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
       }
     ],
-    "hu": null,
+    "hu": [
+      {
+        "symptom": "Kikapcsolhatom az egyéni utasításaimat a törlésük nélkül?",
+        "why": "Az egyéni utasításokat bármikor szerkesztheted vagy törölheted a jövőbeli beszélgetésekhez.",
+        "fix": "Weben vagy asztali gépen a Settings alatt, a Personalization menüpontban válaszd a Custom Instructions lehetőséget, majd kapcsold KI az Enable customization beállítást. Ha szeretnéd, töröld az utasításaidat a megfelelő mezőkből.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Megosztják az utasításaimat, ha plug-ineket használok?",
+        "why": "Ha harmadik féltől származó plug-ineket használsz, a modell az utasításaidból származó releváns információkat átadhatja a plug-infejlesztőknek. Az utasításaidat nem osztják meg a megosztott linkek megtekintőivel.",
+        "fix": "Csak olyan plug-ineket használj, amelyekben megbízol. Ne ossz meg olyan információt, amelyet nem szeretnél átadni harmadik féltől származó plug-infejlesztőknek.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ],
     "es": [
       {
         "symptom": "¿Puedo desactivar mis instrucciones personalizadas sin eliminarlas?",
@@ -35,12 +48,6 @@
         "fix": "Usa únicamente complementos en los que confíes. No compartas ninguna información que no quieras proporcionar a desarrolladores de complementos de terceros.",
         "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
       }
-    ],
-    "forditasProba": {
-      "hu": {
-        "db": 1,
-        "utolso": "2026-12-04T00:28:30.468Z"
-      }
-    }
+    ]
   }
 }
