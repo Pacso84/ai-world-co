@@ -30,7 +30,7 @@ import { BETU_CSALAD, betuRendben } from './video-font.js';
 import { horogCimbol, horogSzeles, W, H, SAV_FELSO } from './short-video.js';
 
 // ✅ BE (user, 11-15, az előnézet után: „rád bízom, de úgy válassz, hogy amelyik a legtöbb nézőt hozhatja!”).
-// A döntés: mindhárom sablon váltakozva megy, 2 hét mérés után a győztes(ek) maradnak (cikkenként _meta.video_sablon).
+// A döntés: mindhárom sablon váltakozva ment, mérés után a győztes marad (cikkenként _meta.video_sablon) → 12-05: papír (AKTIV_SABLONOK).
 // ⛔ VISSZA A RÉGI REELRE: false → a core/reel-post.js minden útmutató-videót a régi short-video.js-sel gyárt.
 export const MOTION_REEL_BE = true;
 
@@ -40,7 +40,11 @@ export const SZUNET_MP = 0.22;            // szegmensek közti levegő (a régi 
 export const HUROK_MP = 0.4;              // a végén az első képkocka ennyi ideig → varrat nélküli hurok
 export const CEL_MIN_MP = 12, CEL_MAX_MP = 18;
 export const SZO_PER_MP = 2.5;            // becsléshez (Ava a CI-ban 11-15: ~2,9 szó/mp + mondatvégi szünetek)
-export const SABLONOK = ['tinta', 'borito', 'papir'];
+export const SABLONOK = ['tinta', 'borito', 'papir'];   // mind renderelhető (előnézet, visszakapcsolás)
+// 📏 12-05 USER-DÖNTÉS a 28 napos FB-mérés után (Business Suite, 11-07…12-05): papír medián 181 megtekintés,
+// 17,8% nézi 3 mp-nél tovább (a 11-29-i mérésben is az első: 191 / 18,6%) · borító 214 / 11,6% · tinta 124 / 12,2%
+// → „Papír” — az új Reelek CSAK ezt kapják. Visszakapcsolás: ide a többi sablon nevét (a forgatás magától megy).
+export const AKTIV_SABLONOK = ['papir'];
 export const MARKA_URL = 'aiworldhq.com';
 
 const SZIN = {
@@ -503,10 +507,11 @@ export function motionLepesDb(md) {
   return MOTION_REEL_BE && trukkSzkript(md).szegmensek ? LEPES_DB : null;
 }
 
-/** Sablon-forgatás: napról napra és Reelenként más (determinisztikus, a dátumból és a sorszámból). */
+/** Sablon-forgatás az AKTÍV sablonok közt: napról napra és Reelenként más (determinisztikus); 12-05 óta csak papír. */
 export function sablonValaszt(datum, sorszam = 0) {
   const nap = Math.floor(new Date(datum).getTime() / 86400000);
-  return SABLONOK[((nap * 2 + sorszam) % SABLONOK.length + SABLONOK.length) % SABLONOK.length];
+  const L = AKTIV_SABLONOK.length;
+  return AKTIV_SABLONOK[((nap * 2 + sorszam) % L + L) % L];
 }
 
 // ── CLI (előnézet) ──────────────────────────────────────────────────
