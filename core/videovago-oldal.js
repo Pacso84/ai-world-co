@@ -135,6 +135,19 @@ const CSS = `
   .vg-csempe { min-height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .vg-halad-sav > i { transition: none; } }
+/* — a Kreátor-műhely (/creators) lépései: ugyanez a stíluslap, külön másolat nincs — */
+.mh-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.mh-chips li { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong, #bbb); border-radius: 50%; background: var(--paper, #fff); font-size: 19px; }
+.mh-lepesek { display: grid; gap: 14px; margin: 22px 0; padding: 0; list-style: none; }
+.mh-lepes { margin: 0; padding: 18px 20px; border: 1px solid var(--line, #ddd); border-radius: 16px; background: var(--card, #fff); }
+.mh-lepes-fej { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink, #1c1c1c); }
+.mh-lepes-fej .fx-num { box-shadow: none; }
+.mh-ikon { font-size: 22px; line-height: 1; }
+.mh-lepes p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink, #1c1c1c); }
+.mh-lepes .fx-btn { margin-top: 14px; min-height: 48px; text-decoration: none; }
+.mh-halado { margin: 24px 0 8px; padding: 18px 20px; border: 2px dashed var(--line-strong, #bbb); border-radius: 16px; background: var(--paper-2, #f6f6f3); }
+.mh-halado h2 { margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 800; color: var(--ink, #1c1c1c); }
+.mh-halado p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink, #1c1c1c); }
 `;
 
 /** A fejléc-hős papírlapja: a vágás képe (előtte csíkos szünetekkel, utána tömören) + egy minta-felirat. */
@@ -235,4 +248,48 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
 </div>
 <script type="application/json" id="vgSz">${jsonBe(adat)}</script>
 <script>${BETOLTO}</script>`;
+}
+
+/** A Kreátor-műhely papírlapja: a kilenc lépés ikonjai egy sorban (dísz, a szöveg a lépéslistában van). */
+function muhelyLap(m) {
+  return `<div class="fx-akta vg-minta" aria-hidden="true">
+      <span class="fx-akta-fej"><span class="fx-akta-ai">AI</span>${esc(m.name)}</span>
+      <ul class="mh-chips">${m.lepesek.map(l => `<li>${l.ikon}</li>`).join('')}</ul>
+    </div>`;
+}
+
+/**
+ * A /creators (Kreátor-műhely) lap törzse: 9 lépés, az 1. a Promptépítőre, a 4–5. a Videóvágóra mutat.
+ * A kilenc lépés csak általános, platformfüggetlen gyakorlati tipp (terv 9/b 2.) — szkriptet nem tölt.
+ * @param {object} sz  vagoSzoveg(lang)
+ * @param {{lp?: string, hirdetes?: string, vagoHref: string, pbHref: string}} opts
+ *   hirdetes: a kész hirdetés-blokk; vagoHref / pbHref: a két eszköz nyelvi előtaggal ellátott útvonala
+ */
+export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref } = {}) {
+  const m = sz.muhely;
+  const href = { vago: vagoHref, pb: pbHref };
+  const gomb = { vago: m.vagoBtn, pb: m.pbBtn };
+  const lepes = (l, i) => `<li class="mh-lepes">
+      <h2 class="mh-lepes-fej"><span class="fx-num">${i + 1}</span><span class="mh-ikon" aria-hidden="true">${l.ikon}</span>${esc(l.cim)}</h2>
+      <p>${esc(l.szoveg)}</p>${l.link ? `
+      <a class="fx-btn" href="${esc(href[l.link])}"><span class="fx-btn-l">${esc(gomb[l.link])}</span></a>` : ''}
+    </li>`;
+  return `<style id="vgCss">${CSS}</style>
+<div class="fx-page vg-page">
+  <section class="fx-top">
+    <div class="fx-top-t">
+      <h1 class="fx-h1">${esc(m.h1)}</h1>
+      <p class="fx-lead">${esc(m.lead)}</p>
+    </div>
+    ${muhelyLap(m)}
+  </section>
+  <ol class="mh-lepesek" aria-label="${esc(m.lepesCim)}">
+    ${m.lepesek.map(lepes).join('\n    ')}
+  </ol>
+  <section class="mh-halado" aria-labelledby="mhHalado">
+    <h2 id="mhHalado">${esc(m.haladok.cim)}</h2>
+    <p>${esc(m.haladok.szoveg)}</p>
+  </section>
+  ${hirdetes}
+</div>`;
 }

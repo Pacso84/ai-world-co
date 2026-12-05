@@ -7,9 +7,11 @@
 // website/assets/free/vago/vago.js (a szövegeket JSON-ként kapja az oldalból).
 // Terv: docs/superpowers/specs/2026-12-04-kreator-muhely-vago-design.md
 //
-// ÁLLAPOT: Task 5 — az `en` teljes a `vago` és a `priv` részre; a `hu` / `es` az `en` MÁSOLATA,
-// a Task 6 cseréli (addig a /hu és /es lap nincs kint: KREATOR_MUHELY_BE = false).
-// A `muhely` (Kreátor-műhely, 9 lépés) a Task 6 dolga — itt csak a váz.
+// ÁLLAPOT: Task 6 — mindhárom nyelv teljes (`vago`, `muhely`, `priv`). A /hu és /es lap addig nincs
+// kint, amíg KREATOR_MUHELY_BE = false.
+// NYELV: hu = tegező, rövid mondatok, helyes ékezetek; es = semleges spanyol (tú), ¿¡; en = amerikai.
+// A hu/es szövegben NINCS angol mondat — a videovago-oldal.test.js őrzi (kivétel: MP4, SRT, Whisper,
+// Mediabunny, transformers.js és a licenc-nevek). Az ígéret és az MI-jelölés nyelvenként SZÓ SZERINT rögzített.
 //
 // SZABÁLY: ár, összehasonlítás, „lájkolj/oszd meg kérés” NINCS. A megosztás-gomb csak lehetőség.
 // ===================================================================
@@ -69,17 +71,236 @@ const EN = {
     betoltesHiba: 'The video editor could not be loaded. Reload the page, or open it in Chrome or Safari.',
     lic: 'Open-source parts used here:'
   },
-  // A Kreátor-műhely (/creators) szövegei a Task 6 dolga.
-  muhely: { h1: '', lead: '', lepesek: [], haladok: { cim: '', szoveg: '' } },
+  // A Kreátor-műhely (/creators): 9 lépés, CSAK általános, platformfüggetlen gyakorlati tipp (terv 9/b 2.).
+  // link: 'pb' = Promptépítő, 'vago' = Videóvágó. Lépésenként 2–4 mondat (nem vékony tartalom).
+  muhely: {
+    name: 'Creator Workshop', emoji: '🎬',
+    title: 'Creator Workshop: 9 Simple Steps From Idea to Finished Video',
+    meta: 'Nine steps from idea to finished video: idea, recording, sound, cutting, captions, upright format, voice-over, AI label and posting — with practical tips.',
+    h1: 'Creator workshop: from idea to finished video',
+    lead: 'Whether you film with a phone or a camera, these nine steps take you from the first idea to posting. Each one has short, practical tips, and a few come with a free tool built right in.',
+    lepesCim: 'The nine steps',
+    vagoBtn: 'Open the Video Cutter', pbBtn: 'Open the Prompt Builder',
+    lepesek: [
+      { ikon: '💡', cim: 'Start with one idea', link: 'pb',
+        szoveg: 'Pick one idea for one video. Write it as a few short sentences you can say out loud, with the main point first. If you want help shaping the script, the Prompt Builder turns a rough idea into a clear request for an AI assistant.' },
+      { ikon: '🎥', cim: 'Record in good light',
+        szoveg: 'Film where the light is soft and even, ideally with the light in front of you and not behind you. Keep the camera steady and your face or subject well inside the frame. If you slip, pause for a moment and say the sentence again, because pauses are easy to cut out afterwards.' },
+      { ikon: '🎧', cim: 'Keep the sound clean',
+        szoveg: 'Good sound matters more than a sharp picture. Choose a quiet room, switch off fans, TVs and anything else that hums, and keep the microphone close to your mouth. Record ten seconds first and listen to them with headphones before you film the rest.' },
+      { ikon: '✂️', cim: 'Cut the silences', link: 'vago',
+        szoveg: 'Long pauses make a video feel slow, and they are the easiest thing to remove. The Video Cutter finds the quiet stretches and cuts them for you, and you can keep any pause you want. Start with the gentle setting and make it stronger only if the video still drags.' },
+      { ikon: '💬', cim: 'Add captions', link: 'vago',
+        szoveg: 'Captions make speech easier to follow, especially for people watching without sound. The Video Cutter writes them with AI, and you can tap any word to fix it. Read them through once, because names and unusual words are easy to get wrong.' },
+      { ikon: '📱', cim: 'Frame it upright',
+        szoveg: 'Hold the camera upright so the picture is tall. Keep the important part, such as your face or the object you show, near the middle. Leave a little space above and below it, because captions and on-screen buttons can cover the edges.' },
+      { ikon: '🎙️', cim: 'Add a voice-over',
+        szoveg: 'If you would rather not speak on camera, you can record only your voice and put it over footage or pictures. Write the words first and read them slowly in a quiet spot. Leave a short pause between sentences, which makes the editing easier.' },
+      { ikon: '🏷️', cim: 'Label AI honestly',
+        szoveg: 'Be honest about what AI did in your video, such as a voice, pictures, clips or captions. The big platforms may require content made with AI to be labeled — check the platform’s help page before you post. It takes a minute and spares you trouble afterwards.' },
+      { ikon: '📤', cim: 'Check it, then post',
+        szoveg: 'Make sure the main point comes in the first two seconds. Watch the finished video once with the sound off and once with it on, and check that the captions are easy to read. Then write a short, clear title and post it when you are happy with it.' }
+    ],
+    haladok: {
+      cim: 'For advanced creators',
+      szoveg: 'With AI agents, a whole video can be produced: the script, the voice, the pictures and the editing, all from a single idea. It takes more setup than the steps above, but it shows how far the process can go.'
+    }
+  },
   priv: {
     h: 'Video cutter',
     p: 'Your video is processed on your own device and is never uploaded. The first time you use it, your browser downloads a speech-recognition model from Hugging Face, which can see your IP address, like any website you visit.'
   }
 };
 
-const MASOLAT = () => JSON.parse(JSON.stringify(EN));
-// Task 5: a hu/es az en másolata — a Task 6 cseréli.
-export const VAGO_SZ = { en: EN, hu: MASOLAT(), es: MASOLAT() };
+const HU = {
+  vago: {
+    name: 'Videóvágó', emoji: '✂️',
+    title: 'Videóvágó: csendek kivágása és felirat a böngészőben',
+    h1: 'Vágd ki a csendeket. Tedd rá a feliratot. Egyenesen a böngészőben.',
+    lead: 'Válassz egy videót, az eszköz kivágja a szüneteket, és megírja a feliratot. Javítsd ki, ami nem stimmel, aztán töltsd le a kész MP4-et.',
+    meta: 'Ingyenes videóvágó, amely a böngésződben fut: kivágja a néma szüneteket, MI-felirattal látja el a videódat, és letöltheted az MP4-et. A videód nem hagyja el a gépedet.',
+    badge: 'A videód nem hagyja el a gépedet',
+    promise: 'A videód nem hagyja el a gépedet.',
+    promiseTail: 'Minden ezen az oldalon történik. Az egyetlen, ami letöltődik, a beszédfelismerő modell, és az is csak az első alkalommal, amikor feliratot adsz hozzá.',
+    nyelvAlap: 'hu',
+    back: 'Kreátor-műhely',
+    minta: { elotte: 'Előtte', utana: 'Utána', pelda: 'Sziasztok, üdv itt!' },
+    s1: 'Válaszd ki a videót', pick: 'Videó kiválasztása',
+    limits: 'Legfeljebb 3 perc és 300 MB. A telefonról származó MP4 és MOV fájlok jól működnek.',
+    s2: 'Válaszd ki a beállításokat',
+    ero: 'Mennyit vágjon ki',
+    eroOpt: { enyhe: 'Enyhe: csak a hosszú szünetek', kozepes: 'Közepes', eros: 'Erős: a rövid szüneteket is' },
+    felirat: 'Felirat hozzáadása',
+    nyelv: 'A beszélt nyelv', nyelvOpt: { auto: 'Felismerés automatikusan', en: 'Angol', hu: 'Magyar', es: 'Spanyol' },
+    stilus: 'A felirat stílusa', stilusOpt: { klasszikus: 'Klasszikus', doboz: 'Dobozos', nagy: 'Nagy' }, stilusPelda: 'Helló világ',
+    start: 'Indítás',
+    haladCim: 'A videód készül',
+    fazis: {
+      hang: 'Hang beolvasása…',
+      csend: 'Szünetek keresése…',
+      modell: 'A beszédfelismerő modell letöltése (csak az első alkalommal)…',
+      felirat: 'Felirat írása…',
+      render: 'A videó elkészítése…'
+    },
+    s3: 'Nézd át a videót',
+    elonezet: 'Előnézet', play: 'Lejátszás', pause: 'Szünet', pozicio: 'Pozíció a videóban',
+    szavakH: 'Felirat', szavakTip: 'Koppints egy szóra, ha ki akarod javítani. Ha kitörlöd a szót, kikerül a feliratból.',
+    szoSzerk: 'Szó szerkesztése',
+    vagasokH: 'Vágások', vagasInfo: '{n} szünet kivágva · {a} → {b}', nincsVagas: 'Ebben a videóban nincs kivágható szünet.',
+    tartsd: 'Szünet megtartása', vagdKi: 'Kivágás újra',
+    frissit: 'A videó frissítése…', kesz: 'A videód kész.',
+    letolt: 'MP4 letöltése', srt: 'Felirat (.srt)', megoszt: 'Megosztás',
+    nincsMegoszt: 'A posztoláshoz töltsd le a videót, és a galériából vagy a fájlok közül töltsd fel.',
+    ai: 'A feliratot MI készíti — letöltés előtt ellenőrizd.',
+    ujra: 'Újrakezdés',
+    hibak: {
+      hosszu: 'Ez a videó hosszabb 3 percnél. Válassz egy rövidebbet.',
+      nagy: 'Ez a fájl nagyobb 300 MB-nál. Válassz egy kisebbet.',
+      nemVideo: 'Ezt a fájlt nem tudtuk videóként beolvasni. Próbálj meg egy MP4 vagy MOV fájlt.',
+      nincsBeszed: 'Nem találtunk beszédet, ezért nincs felirat. A szüneteket így is kivágtuk, a videót letöltheted.',
+      nincsHang: 'Ebben a videóban nincs hang, ezért nincs mit vágni vagy feliratozni. Letöltheted így is.',
+      nincsFelirat: 'A felirat most nem érhető el (a beszédfelismerő modell nem töltődött be). A videót felirat nélkül vágtuk ki.',
+      hiba: 'Hiba történt a videó készítése közben. Próbáld újra, vagy válassz egy rövidebb részletet.',
+      nincsElonezet: 'A böngésződ nem tudja lejátszani ezt a fájlt az előnézetben, de a videód ettől még elkészül.'
+    },
+    hiany: 'A böngésződ nem tud videót szerkeszteni. Nyisd meg az oldalt Chrome-ban vagy Safariban: koppints a ⋯ → Megnyitás böngészőben pontra.',
+    betoltesHiba: 'A videószerkesztő nem töltődött be. Töltsd újra az oldalt, vagy nyisd meg Chrome-ban vagy Safariban.',
+    lic: 'Az itt használt nyílt forráskódú részek:'
+  },
+  muhely: {
+    name: 'Kreátor-műhely', emoji: '🎬',
+    title: 'Kreátor-műhely: 9 lépés az ötlettől a kész videóig',
+    meta: 'Kilenc lépés az ötlettől a kész videóig: ötlet, felvétel, hang, vágás, felirat, álló formátum, narráció, MI-jelölés és posztolás — gyakorlati tippekkel.',
+    h1: 'Kreátor-műhely: az ötlettől a kész videóig',
+    lead: 'Akár telefonnal, akár kamerával forgatsz, ez a kilenc lépés végigvezet az ötlettől a posztolásig. Mindegyikhez rövid, gyakorlati tippet kapsz, néhányhoz pedig ingyenes, beépített eszközt is.',
+    lepesCim: 'A kilenc lépés',
+    vagoBtn: 'Megnyitom a Videóvágót', pbBtn: 'Megnyitom a Promptépítőt',
+    lepesek: [
+      { ikon: '💡', cim: 'Indulj egyetlen ötlettel', link: 'pb',
+        szoveg: 'Válassz egy ötletet egyetlen videóhoz. Írd le néhány rövid mondatban, amit hangosan is el tudsz mondani, és a lényeggel kezdj. Ha segítség kell a forgatókönyvhöz, a Promptépítő a nyers ötletedből világos kérést formál egy MI-asszisztensnek.' },
+      { ikon: '🎥', cim: 'Vegyél fel jó fényben',
+        szoveg: 'Olyan helyen forgass, ahol a fény lágy és egyenletes, lehetőleg előtted van, nem a hátad mögött. Tartsd stabilan a kamerát, az arcod vagy a bemutatott tárgy pedig legyen jól bent a képben. Ha elhibázol egy mondatot, tarts egy kis szünetet, és mondd újra, mert a szünetet utána könnyű kivágni.' },
+      { ikon: '🎧', cim: 'Tartsd tisztán a hangot',
+        szoveg: 'A jó hang fontosabb az éles képnél. Válassz csendes helyiséget, kapcsold ki a ventilátort, a tévét és mindent, ami zümmög, a mikrofont pedig tartsd közel a szádhoz. Vegyél fel tíz másodpercet, és hallgasd meg fejhallgatóval, mielőtt a többit felveszed.' },
+      { ikon: '✂️', cim: 'Vágd ki a csendeket', link: 'vago',
+        szoveg: 'A hosszú szünetek lassúvá teszik a videót, és ezeket a legkönnyebb kivenni. A Videóvágó megkeresi a néma szakaszokat, és kivágja őket helyetted, a szünetet pedig megtarthatod, ha szeretnéd. Kezdd az enyhe beállítással, és csak akkor válts erősebbre, ha a videó még mindig vontatott.' },
+      { ikon: '💬', cim: 'Tegyél rá feliratot', link: 'vago',
+        szoveg: 'A felirat megkönnyíti a beszéd követését, különösen annak, aki hang nélkül nézi a videót. A Videóvágó MI-vel írja meg, és bármelyik szót kijavíthatod, ha rákoppintasz. Olvasd át egyszer, mert a neveket és a ritka szavakat könnyű eltéveszteni.' },
+      { ikon: '📱', cim: 'Állítsd álló formátumba',
+        szoveg: 'Tartsd álló helyzetben a kamerát, hogy a kép magas legyen. A fontos részt, például az arcodat vagy a bemutatott tárgyat, tartsd a kép közepe táján. Hagyj egy kis helyet fent és lent, mert a felirat és a képernyőn lévő gombok eltakarhatják a széleket.' },
+      { ikon: '🎙️', cim: 'Mondd rá a narrációt',
+        szoveg: 'Ha nem szeretnél kamera előtt beszélni, felvehetsz csak hangot, és ráteheted képekre vagy mozgóképre. Előbb írd meg a szöveget, aztán olvasd fel lassan, csendes helyen. Hagyj rövid szünetet a mondatok között, így könnyebb lesz a vágás.' },
+      { ikon: '🏷️', cim: 'Jelöld őszintén az MI-t',
+        szoveg: 'Légy őszinte abban, mit csinált az MI a videódban: hangot, képeket, jeleneteket vagy feliratot. A nagy platformok megkövetelhetik az MI-vel készült tartalom jelölését — nézd meg a platform súgóját, mielőtt posztolsz. Egy perc az egész, és megkímél a kellemetlenségektől.' },
+      { ikon: '📤', cim: 'Ellenőrizd, aztán posztolj',
+        szoveg: 'Az első két másodpercben legyen ott a lényeg. Nézd meg a kész videót egyszer hang nélkül, egyszer hanggal, és ellenőrizd, hogy a felirat jól olvasható. Aztán írj rövid, érthető címet, és posztold, amikor elégedett vagy vele.' }
+    ],
+    haladok: {
+      cim: 'Haladóknak',
+      szoveg: 'MI-ügynökökkel akár egy egész videót elkészíthetsz: a forgatókönyvet, a hangot, a képeket és a vágást is, egyetlen ötletből kiindulva. Ez több beállítást kér, mint a fenti lépések, de megmutatja, meddig mehet el a folyamat.'
+    }
+  },
+  priv: {
+    h: 'Videóvágó',
+    p: 'A videódat a saját eszközöd dolgozza fel, és soha nem töltődik fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről, amely — mint minden meglátogatott weboldal — látja az IP-címedet.'
+  }
+};
+
+const ES = {
+  vago: {
+    name: 'Cortador de vídeo', emoji: '✂️',
+    title: 'Cortador de vídeo: quita los silencios y añade subtítulos',
+    h1: 'Quita los silencios. Añade subtítulos. Directamente en tu navegador.',
+    lead: 'Elige un vídeo y la herramienta recorta las pausas y escribe los subtítulos por ti. Corrige cualquier palabra y descarga el MP4 terminado.',
+    meta: 'Cortador de vídeo gratuito que funciona en tu navegador: quita las pausas en silencio, añade subtítulos con IA a tu vídeo y descarga el MP4. Tu vídeo nunca sale de tu dispositivo.',
+    badge: 'Tu vídeo nunca sale de tu dispositivo',
+    promise: 'Tu vídeo nunca sale de tu dispositivo.',
+    promiseTail: 'Todo ocurre en esta página. Lo único que se descarga es el modelo de reconocimiento de voz, y solo la primera vez que añades subtítulos.',
+    nyelvAlap: 'es',
+    back: 'Taller para creadores',
+    minta: { elotte: 'Antes', utana: 'Después', pelda: '¡Hola y bienvenidos!' },
+    s1: 'Elige tu vídeo', pick: 'Elegir un vídeo',
+    limits: 'Hasta 3 minutos y 300 MB. Los MP4 y MOV del teléfono funcionan bien.',
+    s2: 'Elige tus ajustes',
+    ero: '¿Cuánto cortar?',
+    eroOpt: { enyhe: 'Suave: solo las pausas largas', kozepes: 'Medio', eros: 'Fuerte: también las pausas cortas' },
+    felirat: 'Añadir subtítulos',
+    nyelv: 'Idioma que hablas', nyelvOpt: { auto: 'Detectar automáticamente', en: 'Inglés', hu: 'Húngaro', es: 'Español' },
+    stilus: 'Estilo de los subtítulos', stilusOpt: { klasszikus: 'Clásico', doboz: 'Caja', nagy: 'Grande' }, stilusPelda: 'Hola mundo',
+    start: 'Empezar',
+    haladCim: 'Preparando tu vídeo',
+    fazis: {
+      hang: 'Leyendo el audio…',
+      csend: 'Buscando pausas…',
+      modell: 'Descargando el modelo de voz (solo la primera vez)…',
+      felirat: 'Escribiendo los subtítulos…',
+      render: 'Creando tu vídeo…'
+    },
+    s3: 'Revisa tu vídeo',
+    elonezet: 'Vista previa', play: 'Reproducir', pause: 'Pausar', pozicio: 'Posición en el vídeo',
+    szavakH: 'Subtítulos', szavakTip: 'Toca una palabra para corregirla. Borra una palabra para quitarla de los subtítulos.',
+    szoSzerk: 'Editar esta palabra',
+    vagasokH: 'Cortes', vagasInfo: '{n} pausas cortadas · {a} → {b}', nincsVagas: 'En este vídeo no hay pausas que cortar.',
+    tartsd: 'Conservar esta pausa', vagdKi: 'Volver a cortarla',
+    frissit: 'Actualizando tu vídeo…', kesz: 'Tu vídeo está listo.',
+    letolt: 'Descargar MP4', srt: 'Subtítulos (.srt)', megoszt: 'Compartir',
+    nincsMegoszt: 'Para publicarlo, descarga el vídeo y súbelo desde tu galería o tus archivos.',
+    ai: 'Los subtítulos los crea una IA: revísalos antes de descargar.',
+    ujra: 'Empezar de nuevo',
+    hibak: {
+      hosszu: 'Este vídeo dura más de 3 minutos. Elige uno más corto.',
+      nagy: 'Este archivo pesa más de 300 MB. Elige uno más pequeño.',
+      nemVideo: 'No hemos podido leer este archivo como vídeo. Prueba con un MP4 o MOV.',
+      nincsBeszed: 'No hemos encontrado voz, así que no hay subtítulos. Las pausas se han cortado igualmente y puedes descargar el vídeo.',
+      nincsHang: 'Este vídeo no tiene sonido, así que no hay nada que cortar ni subtitular. Aun así, puedes descargarlo.',
+      nincsFelirat: 'Los subtítulos no están disponibles ahora (no se pudo cargar el modelo de voz). Tu vídeo se ha cortado sin subtítulos.',
+      hiba: 'Algo salió mal al crear el vídeo. Inténtalo de nuevo o prueba con un clip más corto.',
+      nincsElonezet: 'Tu navegador no puede reproducir este archivo en la vista previa, pero tu vídeo se creará igualmente.'
+    },
+    hiany: 'Tu navegador no puede editar vídeo. Abre esta página en Chrome o Safari: toca ⋯ → Abrir en el navegador.',
+    betoltesHiba: 'No se pudo cargar el editor de vídeo. Recarga la página o ábrela en Chrome o Safari.',
+    lic: 'Partes de código abierto que se usan aquí:'
+  },
+  muhely: {
+    name: 'Taller para creadores', emoji: '🎬',
+    title: 'Taller para creadores: 9 pasos de la idea al vídeo terminado',
+    meta: 'Nueve pasos de la idea al vídeo terminado: idea, grabación, sonido, corte, subtítulos, formato vertical, locución, aviso de IA y publicación, con consejos prácticos.',
+    h1: 'Taller para creadores: de la idea al vídeo terminado',
+    lead: 'Ya grabes con el teléfono o con una cámara, estos nueve pasos te acompañan desde la primera idea hasta la publicación. Cada uno trae consejos breves y prácticos, y algunos incluyen una herramienta gratuita integrada.',
+    lepesCim: 'Los nueve pasos',
+    vagoBtn: 'Abrir el Cortador de vídeo', pbBtn: 'Abrir el Creador de prompts',
+    lepesek: [
+      { ikon: '💡', cim: 'Empieza con una sola idea', link: 'pb',
+        szoveg: 'Elige una idea para un solo vídeo. Escríbela en unas frases cortas que puedas decir en voz alta, con lo más importante primero. Si quieres ayuda con el guion, el Creador de prompts convierte una idea sin pulir en una petición clara para un asistente de IA.' },
+      { ikon: '🎥', cim: 'Graba con buena luz',
+        szoveg: 'Graba donde la luz sea suave y pareja, mejor si la luz queda delante de ti y no detrás. Mantén la cámara firme y tu cara o el objeto bien dentro del encuadre. Si te equivocas, haz una pausa breve y repite la frase, porque las pausas son fáciles de cortar después.' },
+      { ikon: '🎧', cim: 'Cuida el sonido',
+        szoveg: 'Un buen sonido importa más que una imagen nítida. Elige una sala tranquila, apaga ventiladores, televisores y todo lo que zumbe, y mantén el micrófono cerca de la boca. Graba diez segundos y escúchalos con auriculares antes de grabar el resto.' },
+      { ikon: '✂️', cim: 'Quita los silencios', link: 'vago',
+        szoveg: 'Las pausas largas hacen que un vídeo parezca lento, y son lo más fácil de quitar. El Cortador de vídeo encuentra los tramos en silencio y los corta por ti, y puedes conservar la pausa que quieras. Empieza con el ajuste suave y súbelo solo si el vídeo sigue arrastrándose.' },
+      { ikon: '💬', cim: 'Añade subtítulos', link: 'vago',
+        szoveg: 'Los subtítulos hacen más fácil seguir lo que dices, sobre todo a quien ve el vídeo sin sonido. El Cortador de vídeo los escribe con IA y puedes corregir cualquier palabra tocándola. Léelos una vez, porque los nombres y las palabras poco comunes se confunden con facilidad.' },
+      { ikon: '📱', cim: 'Encuádralo en vertical',
+        szoveg: 'Sujeta la cámara en vertical para que la imagen sea alta. Mantén lo importante, como tu cara o el objeto que enseñas, cerca del centro. Deja un poco de espacio arriba y abajo, porque los subtítulos y los botones de la pantalla pueden tapar los bordes.' },
+      { ikon: '🎙️', cim: 'Graba una locución',
+        szoveg: 'Si prefieres no hablar a cámara, puedes grabar solo tu voz y ponerla sobre imágenes o vídeo. Escribe primero el texto y léelo despacio en un lugar tranquilo. Deja una pausa corta entre frases, así el montaje resulta más fácil.' },
+      { ikon: '🏷️', cim: 'Avisa del uso de IA',
+        szoveg: 'Cuenta con honestidad lo que hizo la IA en tu vídeo: la voz, las imágenes, las escenas o los subtítulos. Las grandes plataformas pueden exigir que se señale el contenido creado con IA: consulta la ayuda de la plataforma antes de publicar. Solo lleva un minuto y te evita problemas.' },
+      { ikon: '📤', cim: 'Revísalo y publícalo',
+        szoveg: 'Haz que lo más importante llegue en los dos primeros segundos. Mira el vídeo terminado una vez sin sonido y otra con sonido, y comprueba que los subtítulos se leen bien. Después escribe un título breve y claro y publícalo cuando estés conforme.' }
+    ],
+    haladok: {
+      cim: 'Para usuarios avanzados',
+      szoveg: 'Con agentes de IA se puede producir un vídeo entero: el guion, la voz, las imágenes y el montaje, a partir de una sola idea. Requiere más preparación que los pasos de arriba, pero muestra hasta dónde puede llegar el proceso.'
+    }
+  },
+  priv: {
+    h: 'Cortador de vídeo',
+    p: 'Tu vídeo se procesa en tu propio dispositivo y nunca se sube. La primera vez que lo usas, tu navegador descarga un modelo de reconocimiento de voz desde Hugging Face, que puede ver tu dirección IP, como cualquier sitio web que visitas.'
+  }
+};
+
+export const VAGO_SZ = { en: EN, hu: HU, es: ES };
 
 /** A megjelenítés nyelvének szövegei (ismeretlen nyelvre angol). */
 export function vagoSzoveg(lang) {
