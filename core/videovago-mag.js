@@ -259,3 +259,16 @@ export function kepessegek(g) {
   return ['VideoDecoder', 'VideoEncoder', 'AudioDecoder', 'AudioEncoder', 'WebAssembly', 'Worker']
     .filter(function (n) { return !g || g[n] === undefined || g[n] === null; });
 }
+
+/**
+ * A telefonos sebességpróba kimásolható szövege (0. kapu): soronként egy „kulcs: érték”.
+ * Az érték egy sorba kerül (a User-Agent / hibaüzenet sortörése nem bonthatja szét a listát);
+ * ami nincs (undefined/null) az „n/a”.
+ * @param {Array<[string, any]>} parok
+ */
+export function probaSzoveg(parok) {
+  return parok.map(function (p) {
+    const v = p[1] === undefined || p[1] === null ? 'n/a' : String(p[1]).replace(/\s*[\r\n]+\s*/g, ' ').trim();
+    return p[0] + ': ' + (v === '' ? 'n/a' : v);
+  }).join('\n');
+}
