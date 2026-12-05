@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { vagoHtml, VAGO_UTAK, KREATOR_MUHELY_BE } from './videovago-oldal.js';
+import { vagoHtml, muhelyHtml, VAGO_UTAK, KREATOR_MUHELY_BE } from './videovago-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -131,6 +131,91 @@ t('🎚️ a beállítások: a vágás-erősség a mag ERO_FOKOK-ja, alap közep
   const stilus = html.match(/id="vgStilus"[\s\S]*?<\/div>/)[0];
   assert.equal(db(/data-stilus="/g, stilus), 3, 'stílus: 3 csempe');
   assert.ok(/<select[^>]*id="vgNyelv"[\s\S]*?value="en"[\s\S]*?<\/select>/.test(html));
+});
+
+// ── Task 6: magyar + spanyol szövegek, a Kreátor-műhely (/creators) ────────────────────────────
+// Kivétel-lista: márka-/formátumnevek és licencek, amik minden nyelven ugyanúgy íródnak.
+const KIVETEL = ['MP4', 'SRT', 'Whisper', 'Mediabunny', 'transformers.js', 'MPL-2.0', 'Apache-2.0', 'MIT'];
+const TILTOTT_ANGOL = /\b(the|your|and|video cutter|download|captions|share)\b/i;
+const levelek = (o, ut = '') => Object.entries(o).flatMap(([k, v]) =>
+  (v && typeof v === 'object') ? levelek(v, ut + k + '.') : (typeof v === 'string' ? [[ut + k, v]] : []));
+const kivetelNelkul = s => KIVETEL.reduce((a, k) => a.split(k).join(''), s);
+const esc2 = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+t('🌍 hu/es: minden szöveg-levél eltér az angoltól és nincs benne angol szó (kivétel-lista kívül)', () => {
+  const en = vagoSzoveg('en');
+  for (const ny of ['hu', 'es']) {
+    const x = vagoSzoveg(ny);
+    for (const resz of ['vago', 'muhely', 'priv']) {
+      const enL = Object.fromEntries(levelek(en[resz]));
+      const xL = Object.fromEntries(levelek(x[resz]));
+      assert.deepEqual(Object.keys(xL).sort(), Object.keys(enL).sort(), ny + '.' + resz + ' kulcsok');
+      for (const [ut, szoveg] of Object.entries(xL)) {
+        assert.ok(szoveg.trim().length > 0, `${ny}.${resz}.${ut} üres`);
+        const magTartalom = kivetelNelkul(szoveg).replace(/[^\p{L}]/gu, '');   // csak betűk: az emoji-levél (pl. ✂️) minden nyelven ugyanaz
+        if (magTartalom && !/\.(link|ikon)$/.test(ut)) assert.notEqual(szoveg, enL[ut], `${ny}.${resz}.${ut} még az angol szöveg`);
+        assert.equal(TILTOTT_ANGOL.test(kivetelNelkul(szoveg)), false, `${ny}.${resz}.${ut} angol szó: „${szoveg}”`);
+      }
+    }
+  }
+});
+
+t('📜 az ígéret és az MI-jelölés SZÓ SZERINT nyelvenként (hu, es)', () => {
+  const v = {
+    hu: ['A videód nem hagyja el a gépedet.', 'A feliratot MI készíti — letöltés előtt ellenőrizd.'],
+    es: ['Tu vídeo nunca sale de tu dispositivo.', 'Los subtítulos los crea una IA: revísalos antes de descargar.']
+  };
+  for (const ny of ['hu', 'es']) {
+    const h = vagoHtml(vagoSzoveg(ny), { lp: '/' + ny, hirdetes: HIRDETES });
+    assert.ok(h.includes(v[ny][0]), ny + ' ígéret');
+    assert.ok(h.includes(v[ny][1]), ny + ' MI-jelölés');
+    assert.equal(vagoSzoveg(ny).vago.promise, v[ny][0]);
+    assert.equal(vagoSzoveg(ny).vago.ai, v[ny][1]);
+  }
+});
+
+t('🧭 a műhely: pontosan 9 lépés, az 1. → Promptépítő, a 4. és 5. → videóvágó; nincs „később”/ár/összehasonlítás/kérés', () => {
+  const sorrend = ['pb', null, null, 'vago', 'vago', null, null, null, null];
+  for (const ny of ['en', 'hu', 'es']) {
+    const m = vagoSzoveg(ny).muhely;
+    assert.equal(m.lepesek.length, 9, ny + ': 9 lépés');
+    m.lepesek.forEach((l, i) => {
+      assert.equal(l.link || null, sorrend[i], `${ny} ${i + 1}. lépés linkje`);
+      assert.ok(l.ikon && l.cim && l.szoveg, `${ny} ${i + 1}. lépés hiányos`);
+      const mondat = (l.szoveg.match(/[.!?…](\s|$)/g) || []).length;
+      assert.ok(mondat >= 2 && mondat <= 4, `${ny} ${i + 1}. lépés: 2–4 mondat kell, van ${mondat}`);
+    });
+    assert.ok(m.haladok.cim && m.haladok.szoveg.length > 60, ny + ' haladók doboz');
+    const mind = JSON.stringify(m);
+    assert.equal(/\blater\b|coming soon|később|hamarosan|\bpronto\b|más adelante|próximamente/i.test(mind), false, ny + ': „később”-szerű szó');
+    assert.equal(/[$€£]|\bUSD\b|\bFt\b|\bEUR\b|price|precio|free trial/i.test(mind) || /(?<![\p{L}])ár(?![\p{L}])/u.test(mind), false, ny + ': ár');
+    assert.equal(/\b(better than|vs\.?|versus|unlike|jobb mint|mejor que|a diferencia de)\b/i.test(mind), false, ny + ': összehasonlítás');
+    assert.equal(/like and share|please share|kövess|lájkol|me gusta|sígueme/i.test(mind), false, ny + ': lájk/megosztás-kérés');
+  }
+  assert.ok(/help/i.test(vagoSzoveg('en').muhely.lepesek[7].szoveg), 'en 8. lépés: help');
+  assert.ok(/súgó/i.test(vagoSzoveg('hu').muhely.lepesek[7].szoveg), 'hu 8. lépés: súgó');
+  assert.ok(/ayuda/i.test(vagoSzoveg('es').muhely.lepesek[7].szoveg), 'es 8. lépés: ayuda');
+  assert.ok(vagoSzoveg('hu').muhely.lepesek[7].szoveg.includes('A nagy platformok megkövetelhetik az MI-vel készült tartalom jelölését — nézd meg a platform súgóját, mielőtt posztolsz.'), 'hu 8. lépés rögzített mondata');
+});
+
+t('🧾 a műhely-lap: 1 H1, 1 hirdetés, az 1. lépés a Promptépítőre, a 4. és 5. a videóvágóra mutat; a CSS közös', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const sz = vagoSzoveg(ny);
+    const h = muhelyHtml(sz, { lp: ny === 'en' ? '' : '/' + ny, hirdetes: HIRDETES, vagoHref: '/VAGO-HREF', pbHref: '/PB-HREF' });
+    assert.equal(db(/<h1[\s>]/g, h), 1, ny + ' H1');
+    assert.equal(db(/class="ad"/g, h), 1, ny + ' hirdetés');
+    const lepesek = [...h.matchAll(/<li class="mh-lepes"[\s\S]*?<\/li>/g)].map(m => m[0]);
+    assert.equal(lepesek.length, 9, ny + ' lépés-elem');
+    assert.ok(lepesek[3].includes('href="/VAGO-HREF"') && lepesek[4].includes('href="/VAGO-HREF"'), ny + ' 4–5. → vágó');
+    assert.ok(lepesek[0].includes('href="/PB-HREF"'), ny + ' 1. → Promptépítő');
+    lepesek.forEach((l, i) => { if (![0, 3, 4].includes(i)) assert.equal(l.includes('href='), false, `${ny} ${i + 1}. lépésben nincs link`); });
+    assert.equal(db(/id="vgCss"/g, h), 1, ny + ' a közös CSS egyszer');
+    assert.equal(/<script/i.test(h), false, ny + ' a műhely-lap nem tölt szkriptet');
+    assert.equal(/[$€]|\bUSD\b/.test(h), false, ny + ' ár-jel');
+    assert.equal(/href=""/.test(h), false, ny + ' üres href');
+    assert.ok(h.includes(esc2(sz.muhely.haladok.cim)) && h.includes(esc2(sz.muhely.haladok.szoveg)), ny + ' haladók doboz');
+    assert.ok(h.includes(esc2(sz.muhely.h1)), ny + ' H1 szöveg');
+  }
 });
 
 await Promise.all(jobb);
