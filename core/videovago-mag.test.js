@@ -6,7 +6,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
-  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg
+  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -235,6 +235,12 @@ t('🧭 kepessegek: a hiányzó WebCodecs-elemeket sorolja (FB-böngésző)', ()
 t('📋 probaSzoveg: soronként egy kulcs: érték, sortörés nélkül, hiányzó = n/a', () => {
   const sz = probaSzoveg([['a', 1], ['ua', 'Mozilla\r\n  Android'], ['gpu', undefined], ['x', ''], ['b', 0]]);
   assert.equal(sz, 'a: 1\nua: Mozilla Android\ngpu: n/a\nx: n/a\nb: 0');
+});
+
+t('⏱️ idotullepesSzoveg: az utolsó jel benne van, jel nélkül is érthető', () => {
+  assert.equal(idotullepesSzoveg('atiras', 0, 'csend'), 'időtúllépés (csend; utolsó jel: atiras 0%)');
+  assert.equal(idotullepesSzoveg('letoltes', 12, 'felso'), 'időtúllépés (felső korlát; utolsó jel: letoltes 12%)');
+  assert.equal(idotullepesSzoveg(null, null, 'csend'), 'időtúllépés (csend; utolsó jel: nem jött jel)');
 });
 
 t('🌐 a mag böngészőben is fut: nincs import/require/document/window/process', () => {

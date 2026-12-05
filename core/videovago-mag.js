@@ -272,3 +272,14 @@ export function probaSzoveg(parok) {
     return p[0] + ': ' + (v === '' ? 'n/a' : v);
   }).join('\n');
 }
+
+/**
+ * Az időtúllépő átírás hibasora a próbalapon: az utolsó jel (fázis + százalék) maga is mérési adat.
+ * @param {string|null} fazis 'letoltes'|'atiras'|null (null: még egyetlen jel sem jött)
+ * @param {number|null} szazalek
+ * @param {string} ok 'csend' (a jelek elmaradtak) | 'felso' (az abszolút felső korlát)
+ */
+export function idotullepesSzoveg(fazis, szazalek, ok) {
+  const jel = fazis ? fazis + ' ' + szazalek + '%' : 'nem jött jel';
+  return 'időtúllépés (' + (ok === 'felso' ? 'felső korlát' : 'csend') + '; utolsó jel: ' + jel + ')';
+}
