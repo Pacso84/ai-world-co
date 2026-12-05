@@ -6,7 +6,8 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
-  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg
+  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg,
+  alapModell, szavakSzerkesztve, forrasIdo
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -241,6 +242,39 @@ t('⏱️ idotullepesSzoveg: az utolsó jel benne van, jel nélkül is érthető
   assert.equal(idotullepesSzoveg('atiras', 0, 'csend'), 'időtúllépés (csend; utolsó jel: atiras 0%)');
   assert.equal(idotullepesSzoveg('letoltes', 12, 'felso'), 'időtúllépés (felső korlát; utolsó jel: letoltes 12%)');
   assert.equal(idotullepesSzoveg(null, null, 'csend'), 'időtúllépés (csend; utolsó jel: nem jött jel)');
+});
+
+// ── Task 5 (12-05): az eszközoldal vezérlőjének tiszta darabjai ──
+t('🧠 alapModell: WebGPU-n base, anélkül tiny (a telefonos mérés egyetlen helyen hangolja)', () => {
+  assert.equal(alapModell({ webgpu: true }), 'base');
+  assert.equal(alapModell({ webgpu: false }), 'tiny');
+  assert.equal(alapModell({}), 'tiny');
+  assert.equal(alapModell(), 'tiny');
+});
+
+t('🔤 szavakAt: a további mezők (pl. id) megmaradnak — a szerkesztés ezen a szón követi a javítást', () => {
+  const ki = szavakAt([{ id: 7, w: 'hello', start: 1, end: 2 }, { id: 8, w: 'gone', start: 5, end: 6 }], [{ start: 0, end: 3 }]);
+  assert.deepEqual(ki, [{ id: 7, w: 'hello', start: 1, end: 2 }]);
+});
+
+t('✏️ szavakSzerkesztve: a javított szöveg cseréje, üres = törlés, a többi érintetlen, az eredeti nem módosul', () => {
+  const sz = [{ id: 0, w: 'helo', start: 0, end: 1 }, { id: 1, w: 'world', start: 1, end: 2 }, { id: 2, w: 'um', start: 2, end: 3 }];
+  const ki = szavakSzerkesztve(sz, { 0: '  hello ', 2: '   ' });
+  assert.deepEqual(ki, [{ id: 0, w: 'hello', start: 0, end: 1 }, { id: 1, w: 'world', start: 1, end: 2 }]);
+  assert.equal(sz[0].w, 'helo', 'az eredeti szó nem módosul');
+  assert.deepEqual(szavakSzerkesztve(sz, null), sz);
+  assert.equal(szavakSzerkesztve(sz, { 1: 'a\n  b' })[1].w, 'a b', 'a belső szóköz egyetlen szóközzé válik');
+});
+
+t('⏪ forrasIdo: a vágott idővonal ideje → az eredeti videó ideje (az atszamol fordítottja)', () => {
+  const megt = [{ start: 0, end: 2 }, { start: 5, end: 8 }];
+  assert.equal(forrasIdo(1, megt), 1);
+  assert.equal(forrasIdo(2, megt), 2, 'a határon az első szakasz vége');
+  kozel(forrasIdo(3.5, megt), 6.5, 1e-9);
+  assert.equal(forrasIdo(99, megt), 8, 'a végén túl a vége');
+  assert.equal(forrasIdo(-1, megt), 0);
+  assert.equal(forrasIdo(1, []), 0);
+  for (const x of [0.4, 1.9, 2.6, 4.7]) kozel(atszamol(forrasIdo(x, megt), megt), x, 1e-9, 'oda-vissza');
 });
 
 t('🌐 a mag böngészőben is fut: nincs import/require/document/window/process', () => {
