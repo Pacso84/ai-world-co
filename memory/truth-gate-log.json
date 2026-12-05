@@ -243,6 +243,41 @@
       "reasons": [
         "AI-bíró nem elérhető (érthetetlen AI-válasz: credible mező hiányzik) — visszatartva a következő futásig"
       ]
+    },
+    {
+      "at": "2026-12-05T16:49:05.135Z",
+      "file": "WRITER_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "action": "block",
+      "reasons": [
+        "The guide mentions a \"Task\" button below the chat box (\"Google's help article describes a Task button below the chat box\"). The provided source does not mention a 'Task' button in the chat UI — this appears to be fabricated UI. The source only describes opening the Gemini app and using settings; it does not describe a Task button to click.",
+        "The guide mentions a \"Full screen\" button for enlarging the live preview (\"Click Full screen if you want a larger view\"). The provided source does not mention a Full screen button.",
+        "The guide mentions a \"Stop task\" control (\"click Stop task\"). The provided source does not mention a Stop task button.",
+        "The guide mentions a \"View backups\" option in the chat (\"select View backups\"). The provided source does not mention a View backups option in the chat; it only mentions the 'Use on-demand file backups' setting.",
+        "The guide states backups \"are kept for 24 hours, or until your next prompt, whichever comes first.\" The provided source does not state this retention period for backups — this appears to be an invented specific detail."
+      ],
+      "confidence": 7
+    },
+    {
+      "at": "2026-12-05T16:49:26.403Z",
+      "file": "WRITER_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "action": "block",
+      "reasons": [
+        "Step 5 claims \"Look for a Task option below the chat box, and click it\" and that requests use \"@Computer use\" — the help article does not mention a Task button or @Computer use syntax, only describes typing requests in the chat."
+      ],
+      "confidence": 8
+    },
+    {
+      "at": "2026-12-05T16:49:50.215Z",
+      "file": "WRITER_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
+      "action": "block",
+      "reasons": [
+        "Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whichever comes first' and that users can find a 'View backups' option in the chat — the source article does not specify the 24-hour retention period and does not mention a 'View backups' option.",
+        "Step 5 claims 'Once Gemini starts working in an app, the help center says you'll see a live preview of that app' — the help article does not mention a live preview of the app.",
+        "Step 6 claims the help center says users can click 'Full screen' for a larger view — the help article does not mention a 'Full screen' button or option.",
+        "Step 6 claims users can find a 'Stop task' option — the help article does not mention a 'Stop task' button or option.",
+        "Step 6 implies users can use 'View backups to look at the chat's backups' — the help article does not mention a 'View backups' option in the chat."
+      ],
+      "confidence": 8
     }
   ]
 }

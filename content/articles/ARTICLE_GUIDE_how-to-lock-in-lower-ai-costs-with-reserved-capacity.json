@@ -34,21 +34,21 @@
       "_attempts": 1
     },
     "seo": {
-      "meta_description": "Learn how to lock in lower AI costs with OpenAI’s Reserved Capacity in just 10 minutes. Save up to 50% on predictable workloads with this simple guide.",
       "keywords": [
-        "how to reduce AI costs",
-        "OpenAI Reserved Capacity",
-        "save on AI usage",
-        "fixed rate AI pricing",
-        "AI cost optimization"
+        "reserved capacity AI",
+        "lower AI costs",
+        "cut AI subscription costs",
+        "cheaper AI assistant",
+        "AI model picker",
+        "pay yearly AI subscription",
+        "free AI assistant versions"
       ],
-      "seo_score": 8,
-      "suggestions": [
-        "Add a step-by-step checklist for faster setup",
-        "Include a real-world cost comparison example",
-        "Link to OpenAI’s official Reserved Capacity page for credibility"
-      ],
-      "optimised_at": "2026-07-10T10:47:12.229Z"
+      "seo_title": "How to Lower Your AI Costs Without a Big Contract",
+      "meta_description": "Learn the everyday versions of reserved capacity anyone can use at home, from checking your AI subscriptions to picking lighter models and paying yearly.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-05T16:52:00.964Z"
     },
     "ceo_decision": "ceo-manual-fix",
     "manual_fix_note": "Removed all prices and the discontinued Copilot Pro plan name, updated the model-picker names (ChatGPT Instant, Gemini Flash/Flash-Lite, Claude Haiku) and the reserved-capacity providers; checked https://developers.openai.com/api/docs/guides/batch, https://platform.claude.com/docs/en/build-with-claude/batch-processing, https://support.google.com/gemini/answer/18648722, https://claude.com/pricing, https://www.microsoft.com/en-us/copilot/blog/2025/10/01/meet-microsoft-365-premium-your-ai-and-productivity-powerhouse/, https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html.",

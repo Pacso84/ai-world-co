@@ -1,8 +1,13 @@
 {
-  "figyelo_at": "2026-12-05T05:43:02.375Z",
-  "figyelo_jelolt": 0,
+  "figyelo_at": "2026-12-05T16:48:01.857Z",
+  "figyelo_jelolt": 1,
   "figyelo_csalas": 0,
-  "figyelo_eldobva": [],
+  "figyelo_eldobva": [
+    {
+      "cim": "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+      "ok": "This is a general FBI security advisory about attack techniques (TTPs/IOCs) targeting government and private sector organizations, not a specific scam targeting ordinary private people."
+    }
+  ],
   "at": "2026-12-05T05:58:19.999Z",
   "kep_at": "2026-12-05T05:58:19.999Z",
   "kep_cikk_db": 7,
