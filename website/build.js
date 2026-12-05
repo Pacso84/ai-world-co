@@ -65,6 +65,7 @@ import { dobozBe, hirlevelDoboz, hirlevelSav } from '../core/hirlevel-doboz.js';
 import { hirdetesBeallitas, fejKod, hirdetesBlokk, adsTxt, hirdetesHirbe, hirdetesLepesek, hirdetesKozbe, hirdetesRacsba } from '../core/ads.js';
 import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
+import { vagoLibMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { eszkozSzoveg } from '../core/ingyenes-eszkozok-szoveg.js';
 import { pbDobozKell, pbDobozHtml } from '../core/pb-doboz.js';   // 🧩 2026-12-03
 import { fooldalHeroHtml, szotarOldalHtml, lapHeroHtml } from '../core/lap-hero.js';   // 📄 2026-10-28
@@ -3885,6 +3886,9 @@ function main() {
     const db = readdirSync(freeSrc).filter(f => f.endsWith('.pdf')).length;
     console.log(`✅ ${db} ingyenes PDF-csomag másolva`);
   }
+  // 🎬 VIDEÓVÁGÓ (2026-12-04, core/videovago-lib.js): a könyvtárak a free/vago/lib/ alatt fent mentek ki;
+  // a számítási mag a core/-ból jön (ugyanaz a fájl fut a Node-tesztben és a böngészőben).
+  console.log(`✅ videóvágó: ${vagoLibMasol(OUT_ASSETS_DIR).join(', ')}`);
 
   // Képek mappa másolása (ha van)
   const imagesSrc = join(ASSETS_SRC, 'images');
