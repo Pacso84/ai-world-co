@@ -201,6 +201,28 @@ export function korlatEllenor(hosszS, bajt) {
   return { ok: true };
 }
 
+/**
+ * A Whisper nem-beszédre (zene, taps) címkét ír: „Music”, „[Music]”, „(applause)”, „♪”. Ezek nem
+ * felirat-szavak — különben a zenés videó „Nem találtam beszédet” ága (Review Focus 1) soha nem futna.
+ *  (a) a címke-alakú szavak (zárójelben / csillagok közt / csak hangjegy és írásjel) MINDIG kiesnek;
+ *  (b) ha a maradék MIND csupasz címke-szó, üres listát adunk; a valódi beszédben elhangzó „music” marad.
+ * @param {{w:string,start:number,end:number}[]} szavak
+ */
+const CIMKE_ALAK = /^\[.*\]$|^\(.*\)$|^\*.*\*$/;
+const NEM_BESZED = ['music', 'applause', 'laughter', 'laughing', 'silence', 'noise', 'inaudible', 'blank_audio',
+  'zene', 'música', 'musica', 'aplausos', 'risas', 'taps', 'nevetés'];
+export function beszedSzavak(szavak) {
+  const marad = (szavak || []).filter(function (s) {
+    const w = String(s.w || '').trim();
+    if (!w || CIMKE_ALAK.test(w)) return false;
+    return /[\p{L}\p{N}]/u.test(w) && !/^[♪♫]+$/u.test(w);   // csak hangjegy / írásjel → címke
+  });
+  const csupaszCimke = marad.length > 0 && marad.every(function (s) {
+    return NEM_BESZED.indexOf(String(s.w).trim().toLowerCase().replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu, '')) >= 0;
+  });
+  return csupaszCimke ? [] : marad;
+}
+
 /** A videószerkesztéshez hiányzó böngésző-képességek (pl. a Facebook-app belső böngészőjében). */
 export function kepessegek(g) {
   return ['VideoDecoder', 'VideoEncoder', 'AudioDecoder', 'AudioEncoder', 'WebAssembly', 'Worker']
