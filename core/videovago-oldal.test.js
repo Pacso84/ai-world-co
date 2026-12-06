@@ -7,6 +7,9 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { vagoHtml, muhelyHtml, VAGO_UTAK, KREATOR_MUHELY_BE } from './videovago-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
+import * as VO from './videovago-oldal.js';
+import { eszkozSavHtml } from './ingyenes-eszkozok.js';
+import { ESZKOZ_SZ } from './ingyenes-eszkozok-szoveg.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let hiba = 0;
@@ -215,6 +218,56 @@ t('🧾 a műhely-lap: 1 H1, 1 hirdetés, az 1. lépés a Promptépítőre, a 4.
     assert.equal(/href=""/.test(h), false, ny + ' üres href');
     assert.ok(h.includes(esc2(sz.muhely.haladok.cim)) && h.includes(esc2(sz.muhely.haladok.szoveg)), ny + ' haladók doboz');
     assert.ok(h.includes(esc2(sz.muhely.h1)), ny + ' H1 szöveg');
+  }
+});
+
+// ===== Task 7: a build-bekötés (forrás-vizsgálat, mint a sablon-nyelv.test.js) =====
+const BUILD = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
+const sorHa = re => BUILD.split('\n').filter(l => re.test(l));
+
+t('🔌 a build a két lapot CSAK a KREATOR_MUHELY_BE mögött írja, a sitemap-sor és az adatvédelmi kártya is', () => {
+  assert.ok(/import \{[^}]*KREATOR_MUHELY_BE[^}]*\} from '\.\.\/core\/videovago-oldal\.js'/.test(BUILD), 'a build nem importálja a kapcsolót');
+  const ir = sorHa(/writeFileSync\(join\(outBase, VAGO_UTAK\.(vago|muhely) \+ '\.html'\)/);
+  assert.equal(ir.length, 2, 'a két lap írása nem található');
+  for (const l of ir) assert.ok(/KREATOR_MUHELY_BE/.test(l), 'kapcsoló nélküli írás: ' + l.trim());
+  const sm = sorHa(/VAGO_UTAK/).filter(l => /sitemapUrls\.push/.test(l));
+  assert.ok(sm.length >= 1, 'nincs sitemap-sor');
+  for (const l of sm) assert.ok(/KREATOR_MUHELY_BE/.test(l), 'kapcsoló nélküli sitemap-sor: ' + l.trim());
+  const kartya = sorHa(/vagoSzoveg\(LANG\)\.priv/);
+  assert.ok(kartya.length >= 1 && kartya.every(l => /KREATOR_MUHELY_BE/.test(l)), 'az adatvédelmi kártya nincs a kapcsoló mögött');
+  // a noindex nyelv nem kerül a sitemapba: a sor a `if (!noindexNyelv(lang)) {` blokkban áll
+  const i = BUILD.indexOf('VAGO_UTAK', BUILD.indexOf('// sitemap (nyelvenként)'));
+  assert.ok(i > 0 && BUILD.lastIndexOf('if (!noindexNyelv(lang)) {', i) > BUILD.lastIndexOf('// sitemap (nyelvenként)', i), 'a sitemap-sor nem a noindex-őr alatt áll');
+});
+
+t('🔌 a /creators-csempe, a /more-tools kártya és a cikk-lábjegyzet link is kapcsoló mögött áll', () => {
+  const sav = sorHa(/muhelyHref:/);
+  assert.ok(sav.length >= 1 && sav.every(l => /KREATOR_MUHELY_BE/.test(l)), 'a sáv-csempe nincs a kapcsoló mögött');
+  const kart = sorHa(/muhely\.card/);
+  assert.ok(kart.length >= 1 && kart.every(l => /KREATOR_MUHELY_BE/.test(l)), '/more-tools kártya');
+  const tov = sorHa(/\.vago\.tov/);
+  assert.ok(tov.length >= 1 && tov.every(l => /KREATOR_MUHELY_BE/.test(l)), 'cikk-lábjegyzet link');
+});
+
+t('🔒 a kapcsoló az elkészült kódban KI van', () => {
+  assert.equal(VO.KREATOR_MUHELY_BE, false);
+});
+
+t('🎞️ videóeszköz-felismerés: Kling/ElevenLabs/Suno igen, ChatGPT/Midjourney nem', () => {
+  assert.equal(typeof VO.videoUtmutatoE, 'function', 'videoUtmutatoE hiányzik');
+  for (const a of [{ tool: 'Kling' }, { tool: 'ElevenLabs' }, { company: 'Suno' }, { tool: 'Google Flow' }]) assert.equal(VO.videoUtmutatoE(a), true, JSON.stringify(a));
+  for (const a of [{ tool: 'ChatGPT' }, { tool: 'Midjourney' }, {}, { tool: '' }]) assert.equal(VO.videoUtmutatoE(a), false, JSON.stringify(a));
+});
+
+t('🧰 az eszközsáv: muhelyHref nélkül változatlan, vele harmadik csempe a /creators-ra', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const e = ESZKOZ_SZ[ny];
+    const alap = eszkozSavHtml(e, { lp: '/' + ny });
+    assert.equal(db(/<a class="fx-mini/g, alap), 2, ny + ' alap: 2 csempe');
+    const sz = vagoSzoveg(ny);
+    const h = eszkozSavHtml(e, { lp: '/' + ny, muhelyHref: '/' + ny + '/creators', muhely: sz.muhely });
+    assert.equal(db(/<a class="fx-mini/g, h), 3, ny + ' 3 csempe');
+    assert.ok(h.includes('href="/' + ny + '/creators"') && h.includes(esc2(sz.muhely.name)) && h.includes(esc2(sz.muhely.card)), ny + ' a harmadik csempe tartalma');
   }
 });
 

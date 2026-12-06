@@ -28,6 +28,7 @@ const EN = {
     promiseTail: 'Everything happens on this page. The only thing that downloads is the speech-recognition model, and only the first time you add captions.',
     nyelvAlap: 'en',
     back: 'Creator workshop',
+    tov: 'Editing a video? Cut the silences with the Video Cutter',
     minta: { elotte: 'Before', utana: 'After', pelda: 'Hello and welcome!' },
     s1: 'Choose your video', pick: 'Choose a video',
     limits: 'Up to 3 minutes and 300 MB. MP4 and MOV from your phone work well.',
@@ -75,6 +76,7 @@ const EN = {
   // link: 'pb' = Promptépítő, 'vago' = Videóvágó. Lépésenként 2–4 mondat (nem vékony tartalom).
   muhely: {
     name: 'Creator Workshop', emoji: '🎬',
+    card: 'Nine simple steps from idea to finished video, with a free video cutter built in.',
     title: 'Creator Workshop: 9 Simple Steps From Idea to Finished Video',
     meta: 'Nine steps from idea to finished video: idea, recording, sound, cutting, captions, upright format, voice-over, AI label and posting — with practical tips.',
     h1: 'Creator workshop: from idea to finished video',
@@ -124,6 +126,7 @@ const HU = {
     promiseTail: 'Minden ezen az oldalon történik. Az egyetlen, ami letöltődik, a beszédfelismerő modell, és az is csak az első alkalommal, amikor feliratot adsz hozzá.',
     nyelvAlap: 'hu',
     back: 'Kreátor-műhely',
+    tov: 'Videót vágsz? Vágd ki a csendeket a Videóvágóval',
     minta: { elotte: 'Előtte', utana: 'Utána', pelda: 'Sziasztok, üdv itt!' },
     s1: 'Válaszd ki a videót', pick: 'Videó kiválasztása',
     limits: 'Legfeljebb 3 perc és 300 MB. A telefonról származó MP4 és MOV fájlok jól működnek.',
@@ -169,6 +172,7 @@ const HU = {
   },
   muhely: {
     name: 'Kreátor-műhely', emoji: '🎬',
+    card: 'Kilenc egyszerű lépés az ötlettől a kész videóig, beépített ingyenes videóvágóval.',
     title: 'Kreátor-műhely: 9 lépés az ötlettől a kész videóig',
     meta: 'Kilenc lépés az ötlettől a kész videóig: ötlet, felvétel, hang, vágás, felirat, álló formátum, narráció, MI-jelölés és posztolás — gyakorlati tippekkel.',
     h1: 'Kreátor-műhely: az ötlettől a kész videóig',
@@ -218,6 +222,7 @@ const ES = {
     promiseTail: 'Todo ocurre en esta página. Lo único que se descarga es el modelo de reconocimiento de voz, y solo la primera vez que añades subtítulos.',
     nyelvAlap: 'es',
     back: 'Taller para creadores',
+    tov: '¿Editas un vídeo? Quita los silencios con el Cortador de vídeo',
     minta: { elotte: 'Antes', utana: 'Después', pelda: '¡Hola y bienvenidos!' },
     s1: 'Elige tu vídeo', pick: 'Elegir un vídeo',
     limits: 'Hasta 3 minutos y 300 MB. Los MP4 y MOV del teléfono funcionan bien.',
@@ -263,6 +268,7 @@ const ES = {
   },
   muhely: {
     name: 'Taller para creadores', emoji: '🎬',
+    card: 'Nueve pasos sencillos de la idea al vídeo terminado, con un cortador de vídeo gratuito incluido.',
     title: 'Taller para creadores: 9 pasos de la idea al vídeo terminado',
     meta: 'Nueve pasos de la idea al vídeo terminado: idea, grabación, sonido, corte, subtítulos, formato vertical, locución, aviso de IA y publicación, con consejos prácticos.',
     h1: 'Taller para creadores: de la idea al vídeo terminado',
