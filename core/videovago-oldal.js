@@ -24,6 +24,17 @@ export const KREATOR_MUHELY_BE = false;
 /** Az oldalak útvonalai (a Task 7 buildje és a belső linkek ezt használják). */
 export const VAGO_UTAK = { vago: 'video-cutter', muhely: 'creators' };
 
+/**
+ * Videó-/hang-eszköz útmutatója-e (a cikk-lábjegyzetbe kerül a /video-cutter linkje, Task 7).
+ * Név szerinti lista (kisbetűs egyezés), mert a /more-tools besorolása („more”) ennél tágabb: kép, adat is.
+ * Ismeretlen név → hamis (nem tolunk linket olyan cikkre, ahol nem illik).
+ */
+const VIDEO_ESZKOZOK = new Set(['kling', 'elevenlabs', 'suno', 'suno.ai', 'sora', 'runway', 'veo', 'google flow', 'flow', 'heygen', 'synthesia', 'luma', 'pika', 'capcut']);
+export function videoUtmutatoE(g) {
+  const nev = String((g && (g.tool || g.company)) || '').trim().toLowerCase();
+  return nev !== '' && VIDEO_ESZKOZOK.has(nev);
+}
+
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // <script>-be ágyazott JSON: a „</” nem zárhatja le idő előtt a szkriptet
 const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');

@@ -160,7 +160,7 @@ t('🔗 a Promptépítő a szöveget sessionStorage-ben adja át, NEM az URL-ben
 t('🧭 bekötés: az eszközök a PROMPT-TÁR tetején (nincs külön menüpont/gyűjtőoldal), 2 oldal, sitemap, egy hirdetés az eszköz alatt, adatvédelmi szöveg', () => {
   const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
   assert.equal(/free-tools|buildFreeToolsPage|ESZKOZ_UTAK\.hub/.test(b), false, 'a külön gyűjtőoldal/menüpont megszűnt (user: „a prompttárral vond össze!”)');
-  assert.match(b, /eszkozok: eszkozSavHtml\(eszkozSzoveg\(LANG\), \{ lp: langPrefix\(LANG\) \}\), promptokCim: eszkozSzoveg\(LANG\)\.promptokH/);
+  assert.match(b, /eszkozok: (?:KREATOR_MUHELY_BE \? [^\n]*? : )?eszkozSavHtml\(eszkozSzoveg\(LANG\), \{ lp: langPrefix\(LANG\) \}\), promptokCim: eszkozSzoveg\(LANG\)\.promptokH/);
   for (const k of ['buildSafePastePage()', 'buildPromptBuilderPage()']) assert.ok(b.includes(k), k);
   // 📢 a Prompt-tár is kap EGY hirdetést (user 10-21: „ide is rakjunk reklámot!”): a „Felkapott és új” UTÁN, a témák ELŐTT
   assert.match(b, /promptokCim: eszkozSzoveg\(LANG\)\.promptokH,\s*hirdetes: hirdetesBlokk\(HIRDETES, LANG\)/);

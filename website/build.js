@@ -66,6 +66,8 @@ import { hirdetesBeallitas, fejKod, hirdetesBlokk, adsTxt, hirdetesHirbe, hirdet
 import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
 import { vagoLibMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
+import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
+import { vagoSzoveg } from '../core/videovago-szoveg.js';
 import { eszkozSzoveg } from '../core/ingyenes-eszkozok-szoveg.js';
 import { pbDobozKell, pbDobozHtml } from '../core/pb-doboz.js';   // 🧩 2026-12-03
 import { fooldalHeroHtml, szotarOldalHtml, lapHeroHtml } from '../core/lap-hero.js';   // 📄 2026-10-28
@@ -2229,7 +2231,9 @@ function buildToolsPage(companyGuides, counts, mod = 'tools') {
     </nav>`;
   const empty = `<p class="muted" style="color:var(--ink-soft)">${tr('comingSoon')}</p>`;
   // 📢 2026-10-30: EGY hirdetés a cégválasztó sor UTÁN, a cég-szakaszok előtt (természetes szünet)
-  const body = designStyleBlock() + header + fulek + (companyGuides.length ? (brandRow + hirdetesBlokk(HIRDETES, LANG) + sections) : empty);
+  // 🎬 2026-12-06: a /more-tools tetején egy kártya a Kreátor-műhelyre (kapcsoló mögött)
+  const muhelyKartya = KREATOR_MUHELY_BE && more ? `<section class="fx-sav"><div class="fx-sav-racs"><a class="fx-mini" href="${LP}/${VAGO_UTAK.muhely}"><div class="fx-mini-t"><span class="fx-show-i" aria-hidden="true">${vagoSzoveg(LANG).muhely.emoji}</span><div><h3 class="fx-mini-h">${escapeHtml(vagoSzoveg(LANG).muhely.name)}</h3><p class="fx-mini-p">${escapeHtml(vagoSzoveg(LANG).muhely.card)}</p></div></div><span class="fx-cta">${escapeHtml(eszkozSzoveg(LANG).open)}</span></a></div></section>` : '';
+  const body = designStyleBlock() + header + fulek + muhelyKartya + (companyGuides.length ? (brandRow + hirdetesBlokk(HIRDETES, LANG) + sections) : empty);
   return pageShell({
     title: `${plainText(tr(more ? 'moreTitle' : 'toolsTitle'))} — ${SITE.name}`,
     description: tr(more ? 'moreMetaDesc' : 'toolsMetaDesc'),
@@ -2644,6 +2648,7 @@ function buildGuidePage(a) {
   // végére egy jelölő kerül; a dobozt az autolinkek UTÁN tesszük a helyére, hogy a szótár-/útmutató-link
   // ne a doboz szövegébe essen (és ne vegye el a cikk egyetlen szótár-linkjét).
   const PB_JEL = '<!--PBDOBOZ-->';
+  const tovVago = KREATOR_MUHELY_BE && videoUtmutatoE(a) ? `<a class="g-tovabb__a" href="../${VAGO_UTAK.vago}">✂️ ${escapeHtml(vagoSzoveg(LANG).vago.tov)}</a>` : '';   // 🎬 videós útmutató → videóvágó (kapcsoló mögött)
   const pbDoboz = pbDobozKell({ tool: a.tool, company: a.company, slug: a.slug }) ? pbDobozHtml(eszkozSzoveg(LANG).pb, '../' + ESZKOZ_UTAK.pb) : '';
   let pbKesz = false;
   const blocks = sections.map(s => {
@@ -2808,7 +2813,7 @@ function buildGuidePage(a) {
     ${/* 🔧 HA ELAKADSZ (2026-10-26): a lépések után, a továbbvezetés előtt; fájl nélkül / kill-switch mellett üres. Nem hirdetés-hely. */ ''}
     ${elakadasHtml(a.elakadas, LANG, { cim: tr('elakCim'), miert: tr('elakMiert'), mitTegyel: tr('elakMit'), forras: tr('elakForras') })}
     ${/* TOVÁBBVEZETÉS (2026-10-23): a varázsló eddig csak a Rólunk oldalról volt elérhető. A tr-szöveg <b>-t tartalmaz — saját, megbízható felirat, ezért nincs escape. */ ''}
-    <nav class="g-tovabb"><a class="g-tovabb__a" href="../wizard">🧭 ${tr('tovWiz')}</a><a class="g-tovabb__a" href="../${ESZKOZ_UTAK.pb}">🧩 ${tr('tovPb')}</a></nav>
+    <nav class="g-tovabb"><a class="g-tovabb__a" href="../wizard">🧭 ${tr('tovWiz')}</a><a class="g-tovabb__a" href="../${ESZKOZ_UTAK.pb}">🧩 ${tr('tovPb')}</a>${tovVago}</nav>
     ${KAPCSOLO.kovetkezo ? nextGuideHtml(a) : ''}
     ${partnerDoboz(PARTNER, a, LANG)}
     ${faqHtml}
@@ -3421,7 +3426,7 @@ function buildPromptsPage(alap, loc) {
     temaNev: id => temaSzoveg(TEMAK.find(t => t.id === id), LANG).cim || id,
     nyelvTipp: '',   // a promptok már a megjelenítés nyelvén vannak
     // 🧰 2026-10-21 (user: „a prompttárral vond össze! … az eszközök felül, a promptok alul”)
-    eszkozok: eszkozSavHtml(eszkozSzoveg(LANG), { lp: langPrefix(LANG) }), promptokCim: eszkozSzoveg(LANG).promptokH,
+    eszkozok: KREATOR_MUHELY_BE ? eszkozSavHtml(eszkozSzoveg(LANG), { lp: langPrefix(LANG), muhelyHref: `${langPrefix(LANG)}/${VAGO_UTAK.muhely}`, muhely: vagoSzoveg(LANG).muhely }) : eszkozSavHtml(eszkozSzoveg(LANG), { lp: langPrefix(LANG) }), promptokCim: eszkozSzoveg(LANG).promptokH,
     hirdetes: hirdetesBlokk(HIRDETES, LANG)   // 📢 EGY, a témagombok ALATT, a „Felkapott és új” ELŐTT (11-01, e4408a62: ~1300 px; előtte ~3600 px-en senki nem látta) — user 10-21: „ide is rakjunk reklámot!”
   });
   return pageShell({
@@ -3451,6 +3456,24 @@ function buildPromptBuilderPage() {
   return pageShell({ title: `${sz.pb.name}: ${sz.pb.h1} — ${SITE.name}`, description: sz.pb.meta, noIntro: true,
     pagePath: `${ESZKOZ_UTAK.pb}.html`, jsonld: eszkozJsonLd(sz.pb.name, sz.pb.meta, ESZKOZ_UTAK.pb),
     bodyContent: promptEpitoHtml(sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG) }) });
+}
+
+// 🎬 VIDEÓVÁGÓ + KREÁTOR-MŰHELY (2026-12-06, Task 7) — CSAK a KREATOR_MUHELY_BE kapcsolóval készül el (alapból KI).
+// A szöveg a core/videovago-szoveg.js-ből jön (három nyelven); oldalanként EGY hirdetés, az eszköz ALATT.
+function buildVideoCutterPage() {
+  const sz = vagoSzoveg(LANG);
+  return pageShell({ title: `${sz.vago.title} — ${SITE.name}`, description: sz.vago.meta, noIntro: true,
+    pagePath: `${VAGO_UTAK.vago}.html`, jsonld: eszkozJsonLd(sz.vago.name, sz.vago.meta, VAGO_UTAK.vago),
+    bodyContent: vagoHtml(sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG) }) });
+}
+function buildCreatorsPage() {
+  const sz = vagoSzoveg(LANG);
+  const lp = langPrefix(LANG);
+  return pageShell({ title: `${sz.muhely.title} — ${SITE.name}`, description: sz.muhely.meta, noIntro: true,
+    pagePath: `${VAGO_UTAK.muhely}.html`,
+    jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: sz.muhely.name, description: sz.muhely.meta,
+      url: `${SITE.url}${lp}/${VAGO_UTAK.muhely}`, isAccessibleForFree: true, inLanguage: HTML_LANG[LANG] || LANG },
+    bodyContent: muhelyHtml(sz, { lp, hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref: `${lp}/${ESZKOZ_UTAK.pb}` }) });
 }
 
 // ===================================================================
@@ -3635,11 +3658,13 @@ function buildPrivacyPage() {
   const hirdetes = !HIRDETES.be ? '' : kartya('📢', 'privAdsH', 'privAdsP',
     `<p class="gloss__def"><a href="https://adssettings.google.com/" target="_blank" rel="noopener">${escapeHtml(tr('privAdsSet'))}</a> · `
     + `<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">${escapeHtml(tr('privAdsHow'))}</a></p>`);
+  const kartyaSzoveg = (icon, h, p) => `<div class="gloss__card"><h2 class="gloss__term">${icon} ${escapeHtml(h)}</h2><p class="gloss__def">${escapeHtml(p)}</p></div>`;   // 🎬 szó szerinti szöveggel (nem tr-kulccsal)
   const cards = [
     kartya('📊', 'privStatsH', 'privStatsP'),
     kartya('👍', 'privFbH', 'privFbP'),
     kartya('💬', 'privCsH', 'privCsP'),
     kartya('📱', 'privLocalH', 'privLocalP'),
+    ...(KREATOR_MUHELY_BE ? [kartyaSzoveg('🎬', vagoSzoveg(LANG).priv.h, vagoSzoveg(LANG).priv.p)] : []),   // 🎬 2026-12-06: videóvágó adatvédelmi kártya (kapcsoló mögött)
     SUPPORT.enabled || (PACKS.enabled && !PACKS.free) ? kartya('☕', 'privPayH', 'privPayP') : '',
     hirdetes,
     PARTNER.be ? kartya('🛒', 'privAffH', 'privAffP') : '',
@@ -4000,6 +4025,8 @@ function main() {
     if (CSALAS_FIGYELO_BE) writeFileSync(join(outBase, 'scams.html'), buildScamsPage([...loc, ...locArchiv]), 'utf-8');   // 🛡️ /scams (2026-11-27, kapcsoló mögött)
     writeFileSync(join(outBase, ESZKOZ_UTAK.sp + '.html'), buildSafePastePage(), 'utf-8');   // 🧰 Ingyenes eszközök (2026-10-21; a gyűjtő a Prompt-tár)
     writeFileSync(join(outBase, ESZKOZ_UTAK.pb + '.html'), buildPromptBuilderPage(), 'utf-8');
+    if (KREATOR_MUHELY_BE) writeFileSync(join(outBase, VAGO_UTAK.vago + '.html'), buildVideoCutterPage(), 'utf-8');   // 🎬 2026-12-06 (kapcsoló mögött)
+    if (KREATOR_MUHELY_BE) writeFileSync(join(outBase, VAGO_UTAK.muhely + '.html'), buildCreatorsPage(), 'utf-8');
     writeFileSync(join(outBase, 'wizard.html'), buildWizardPage(), 'utf-8');       // Melyik AI való neked?
     writeFileSync(join(outBase, 'about.html'), buildAboutPage(loc), 'utf-8');      // Rólunk (fent a Kezdd itt, 2026-10-17)
     writeFileSync(join(outBase, 'privacy.html'), buildPrivacyPage(), 'utf-8');     // Adatvédelem (2026-10-01, AdSense-feltétel)
@@ -4087,6 +4114,7 @@ function main() {
       if (CSALAS_FIGYELO_BE) sitemapUrls.push({ loc: `${SITE.url}${lp}/scams`, date: gyujtoLastmod([...loc.filter(a => a.csalas), ...locArchiv]) });   // 🛡️
       sitemapUrls.push({ loc: `${SITE.url}${lp}/wizard`, date: null });
       for (const ut of Object.values(ESZKOZ_UTAK)) sitemapUrls.push({ loc: `${SITE.url}${lp}/${ut}`, date: null });   // 🧰
+      if (KREATOR_MUHELY_BE) for (const ut of Object.values(VAGO_UTAK)) sitemapUrls.push({ loc: `${SITE.url}${lp}/${ut}`, date: null });   // 🎬 2026-12-06 (kapcsoló mögött)
       sitemapUrls.push({ loc: `${SITE.url}${lp}/about`, date: null });
       sitemapUrls.push({ loc: `${SITE.url}${lp}/privacy`, date: null });
       sitemapUrls.push({ loc: `${SITE.url}${lp}/archive`, date: gyujtoLastmod(news) });

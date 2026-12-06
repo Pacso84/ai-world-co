@@ -280,7 +280,7 @@ function csevegoMinta(sz) {
  * 🧰 Eszközsáv a PROMPT-TÁR tetején (2026-10-21, user: „a prompttárral vond össze! akkor minden egy helyen
  * lenne — az eszközök felül, a promptok alul”). Két kártya, mindegyiken az eszköz saját kis mintája.
  */
-export function eszkozSavHtml(sz, { lp = '' } = {}) {
+export function eszkozSavHtml(sz, { lp = '', muhelyHref = '', muhely = null } = {}) {
   const kartya = (ut, e, minta) => `<a class="fx-mini" href="${lp}/${ut}">
       <div class="fx-mini-t"><span class="fx-show-i" aria-hidden="true">${e.emoji}</span><div><h3 class="fx-mini-h">${esc(e.name)}</h3><p class="fx-mini-p">${esc(e.card)}</p></div></div>
       ${minta}
@@ -291,7 +291,11 @@ export function eszkozSavHtml(sz, { lp = '' } = {}) {
     <p class="fx-sav-local"><span aria-hidden="true">🔒</span> ${esc(sz.local)} <span class="fx-beta">🧪 ${esc(sz.beta)}</span></p>
     <div class="fx-sav-racs">
       ${kartya(ESZKOZ_UTAK.sp, sz.sp, akta(sz))}
-      ${kartya(ESZKOZ_UTAK.pb, sz.pb, csevegoMinta(sz))}
+      ${kartya(ESZKOZ_UTAK.pb, sz.pb, csevegoMinta(sz))}${muhelyHref && muhely ? `
+      <a class="fx-mini" href="${esc(muhelyHref)}">
+      <div class="fx-mini-t"><span class="fx-show-i" aria-hidden="true">${muhely.emoji}</span><div><h3 class="fx-mini-h">${esc(muhely.name)}</h3><p class="fx-mini-p">${esc(muhely.card)}</p></div></div>
+      <span class="fx-cta">${esc(sz.open)}</span>
+    </a>` : ''}
     </div>
   </section>`;
 }
