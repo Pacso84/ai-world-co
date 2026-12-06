@@ -5,11 +5,12 @@
 import { hangKinyer, MINTA_HZ } from './hang.js';
 import { rmsAblakok, csendek, megtartott, szavakAt, sorokba, beszedSzavak, kepessegek, korlatEllenor, RAHAGYAS_S, probaSzoveg, idotullepesSzoveg } from './mag.js';
 import { renderel } from './kodolo.js';
+import { mentes } from './mentes.js';   // ugyanaz a letöltési út, mint a kész eszközben (vago.js)
 
 const $ = (id) => document.getElementById(id);
 const ABLAK_S = 0.02;
 const ERO = 'kozepes';
-const VERZIO = 'proba-3';
+const VERZIO = 'proba-4';
 
 const par = [];                       // [kulcs, érték] — a szövegdoboz forrása
 function ir(kulcs, ertek) { par.push([kulcs, ertek]); $('eredmeny').value = probaSzoveg(par); $('masol').disabled = false; }
@@ -103,6 +104,14 @@ async function futtat(file) {
     ir('deviceMemory_GB', navigator.deviceMemory);
     ir('kepernyo_ebren_tartva', wake ? 'igen' : 'nem');
     ir('canShare_fuggveny', typeof navigator.canShare === 'function' ? 'van' : 'nincs');
+    ir('navigator_share', typeof navigator.share === 'function' ? 'van' : 'nincs');
+    // a megosztás kis fájllal (a futás végén a kész videóval is: canShare_fajl)
+    let kicsi = 'nem (nincs navigator.canShare)';
+    if (typeof navigator.canShare === 'function') {
+      try { kicsi = navigator.canShare({ files: [new File(['proba'], 'proba.mp4', { type: 'video/mp4' })] }) ? 'igen' : 'nem'; }
+      catch (e) { kicsi = 'hiba: ' + hibaSzoveg(e); }
+    }
+    ir('canShare_kis_fajl', kicsi);
     ir('userAgent', navigator.userAgent);
   });
 
@@ -197,7 +206,8 @@ async function futtat(file) {
   ir('csucs_js_memoria_MB', pm ? mb(Math.max(csucsMem, pm.usedJSHeapSize)) : 'n/a (nincs performance.memory; a workerek memóriája amúgy sem látszik)');
   ir('teljes_futas_ms', kerek(performance.now() - T0));
   try { if (wake) await wake.release(); } catch (e) { /* a képernyő-zár elengedése nem kritikus */ }
-  allapot('Kész. Másold ki az eredményt, és küldd vissza.');
+  $('letoltesProba').hidden = false;
+  allapot('Kész. Próbáld ki lent a letöltést is, aztán másold ki az eredményt, és küldd vissza.');
   window.probaEredmeny = par.slice();
   return par.slice();
 }
@@ -222,6 +232,17 @@ $('masol').onclick = async () => {
     allapot(ok ? 'Kimásolva a vágólapra.' : 'A doboz ki van jelölve — nyomd hosszan, és válaszd a Másolás-t.');
   } catch (e2) { allapot('A doboz ki van jelölve — nyomd hosszan, és válaszd a Másolás-t.'); }
 };
+
+// 12-06 (záró átnézés I1): blob-letöltés próba — a Facebook-app belső böngészője a blob-letöltést gyakran elnyeli.
+$('letoltBtn').onclick = () => {
+  try {
+    mentes(new Blob(['AI World videóvágó — letöltés-próba ' + new Date().toISOString()], { type: 'text/plain' }), 'aiworld-letoltes-proba.txt');
+    ir('blob_letoltes_inditva', 'igen');
+  } catch (e) { ir('blob_letoltes_inditva', 'hiba: ' + hibaSzoveg(e)); }
+  $('letoltKerdes').hidden = false;
+};
+$('letoltIgen').onclick = () => { ir('blob_letoltes_megjelent', 'igen (a user szerint)'); $('letoltKerdes').hidden = true; };
+$('letoltNem').onclick = () => { ir('blob_letoltes_megjelent', 'nem (a user szerint)'); $('letoltKerdes').hidden = true; };
 
 $('indit').disabled = false;
 allapot('Válassz egy videót, majd indítsd a mérést.');

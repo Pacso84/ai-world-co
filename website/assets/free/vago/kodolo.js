@@ -32,9 +32,13 @@ function csendPuffer(n, csatorna, sr) {
  * @param {{start:number,end:number,szavak:any[]}[]} sorok  feliratsorok a VÁGOTT idővonalon ([] = nincs felirat)
  * @param {'klasszikus'|'doboz'|'nagy'} stilus
  * @param {(arany:number)=>void} onHalad
+ * @param {AbortSignal} [jel]  megszakítás (12-06, záró átnézés I5): új javítás / új fájl esetén a futó,
+ *   már elavult renderelés leáll — képkockánként figyeljük, és az Output is leáll (nem nő tovább a puffer)
  * @returns {Promise<Blob>} video/mp4
  */
-export async function renderel(file, megt, sorok, stilus, onHalad) {
+export async function renderel(file, megt, sorok, stilus, onHalad, jel) {
+  const megszakitva = () => { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; return e; };
+  if (jel && jel.aborted) throw megszakitva();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   const vSav = await input.getPrimaryVideoTrack();
   if (!vSav) throw new Error('NINCS_VIDEO');
@@ -57,8 +61,12 @@ export async function renderel(file, megt, sorok, stilus, onHalad) {
     const kodek = (await canEncodeAudio('aac')) ? 'aac' : ((await canEncodeAudio('opus')) ? 'opus' : null);
     if (kodek) { aForras = new AudioBufferSource({ codec: kodek, bitrate: QUALITY_MEDIUM }); output.addAudioTrack(aForras); }
   }
-  output.setMetadataTags({ comment: MI_MEGJEGYZES });
+  // 12-06 (M3): az „MI-felirat” megjegyzés csak akkor kerül a fájlba, ha tényleg van felirat
+  if (sorok.length) output.setMetadataTags({ comment: MI_MEGJEGYZES });
   await output.start();
+  // megszakításkor az Output azonnal leáll: a függő add()-ok felszabadulnak, a puffer eldobódik
+  const leall = () => { output.cancel().catch(function () { /* már leállt */ }); };
+  if (jel) jel.addEventListener('abort', leall, { once: true });
 
   const osszHossz = megt.reduce(function (s, d) { return s + (d.end - d.start); }, 0) || 1;
   const kepek = new CanvasSink(vSav, { width: w, height: h, fit: 'contain', poolSize: 2 });
@@ -67,6 +75,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad) {
     let eltolas = 0, utolso = -1;
     for (const d of megt) {
       for await (const k of kepek.canvases(d.start, d.end)) {
+        if (jel && jel.aborted) throw megszakitva();   // a for-await kilépése a dekódolót is lezárja
         let t = eltolas + Math.max(0, k.timestamp - d.start);
         if (t <= utolso) t = utolso + 1e-4;          // szigorúan növekvő időbélyeg
         const tartam = Math.max(1 / 240, Math.min(k.duration, d.end - k.timestamp));
@@ -95,6 +104,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad) {
       const S = Math.round(d.start * sr), E = S + n;
       let kurzor = S;
       for await (const b of sink.buffers(d.start, d.end)) {
+        if (jel && jel.aborted) throw megszakitva();
         const p = hangIllesztes(kurzor, Math.round(b.timestamp * sr), b.buffer.length, S, E);
         if (p.nulla > 0) await aForras.add(csendPuffer(p.nulla, csat, sr));
         if (p.ig > p.tol) await aForras.add(hangSzelet(b.buffer, p.tol, p.ig));
@@ -106,8 +116,16 @@ export async function renderel(file, megt, sorok, stilus, onHalad) {
     aForras.close();
   }
 
-  await Promise.all([kepSzal(), hangSzal()]);
-  await output.finalize();
+  try {
+    await Promise.all([kepSzal(), hangSzal()]);
+    if (jel && jel.aborted) throw megszakitva();
+    await output.finalize();
+  } catch (e) {
+    leall();
+    throw (jel && jel.aborted) ? megszakitva() : e;
+  } finally {
+    if (jel) jel.removeEventListener('abort', leall);
+  }
   onHalad(1);
   return new Blob([target.buffer], { type: 'video/mp4' });
 }

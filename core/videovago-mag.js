@@ -255,13 +255,25 @@ export function darabSzam(mintaSzam, sampleRate, chunkS, strideS) {
 }
 
 
-/** Az alapértelmezett felismerő-modell az eszköz szerint — EGYETLEN hely, hogy a telefonos mérés
- *  (Task 4 kapu) egy sorban átállíthassa. 12-05 (user: „jó lenne telefonra és pc-re is”): ahol van WebGPU,
- *  a pontosabb base megy (asztali mérés: 22 s / 53 s hang); ahol nincs, a kisebb, gyorsabb tiny
- *  (a base CPU-n ~197 MB letöltés és lassú). @param {{webgpu?: boolean}} [g] */
-export function alapModell(g) {
-  return g && g.webgpu ? 'base' : 'tiny';
+/** Telefon/tablet-e: `mobil` = navigator.userAgentData.mobile, `ua` = navigator.userAgent (12-06, záró átnézés I2). */
+export function mobilEszkoz(g) {
+  return !!g && (g.mobil === true || /Android|iPhone|iPad|Mobi/.test(String(g.ua || '')));
 }
+
+/** Az alapértelmezett felismerő-modell az eszköz szerint — EGYETLEN hely, hogy a telefonos mérés
+ *  (Task 4 kapu) egy sorban átállíthassa. 12-05 (user: „jó lenne telefonra és pc-re is”): asztalon, ahol van
+ *  WebGPU, a pontosabb base megy (asztali mérés: 22 s / 53 s hang); minden más esetben a kisebb, gyorsabb tiny.
+ *  12-06 (záró átnézés I2, controller): TELEFONON MINDIG tiny, WebGPU-val is — a base WebGPU-n ~200 MB-os
+ *  letöltés (fp32 kódoló), mobilnetről bejelentés nélkül nem mehet le.
+ *  @param {{webgpu?: boolean, mobil?: boolean, ua?: string}} [g] */
+export function alapModell(g) {
+  if (!g || !g.webgpu || mobilEszkoz(g)) return 'tiny';
+  return 'base';
+}
+
+/** A modell első letöltésének mért, kerekített mérete (MB) — a Start előtti „kb. N MB, Wi-Fi ajánlott” jelzéshez.
+ *  Mérve 12-05: base WebGPU-n ~197 MB, tiny ~40 MB. */
+export const MODELL_MB = { base: 200, tiny: 40 };
 
 /** A látogató javításai a szavakon: szerk = { [id]: 'új szöveg' }. Üres szöveg = a szó kimarad a feliratból;
  *  a belső szóköz egyre zsugorodik. Az eredeti szavakat nem módosítja. */
@@ -318,4 +330,48 @@ export function probaSzoveg(parok) {
 export function idotullepesSzoveg(fazis, szazalek, ok) {
   const jel = fazis ? fazis + ' ' + szazalek + '%' : 'nem jött jel';
   return 'időtúllépés (' + (ok === 'felso' ? 'felső korlát' : 'csend') + '; utolsó jel: ' + jel + ')';
+}
+
+/**
+ * A feliratsor tördelése úgy, hogy MINDEN sor elférjen a kép szélességében (12-06, záró átnézés M2: álló
+ * videón a „nagy” stílus 42 karakteres sora kilógott). Mohó tördelés; ha `maxSor`-nál több sor kellene, vagy
+ * egy szó magában is szélesebb, a betűméret arányosan csökken (×0,92 lépésben, legfeljebb `minArany`-ig).
+ * A legkisebb aránynál a szélesség a fontosabb: akkor több sor is lehet.
+ * @param {number[]} szel  a szavak szélessége a TELJES betűméreten (a kiemelt szó helyével együtt)
+ * @param {number} ter  a szóköz szélessége a teljes betűméreten
+ * @param {number} maxW  a megengedett sorszélesség (px)
+ * @returns {{arany: number, sorok: number[][]}}  arany: a betűméret szorzója; sorok: szó-indexek soronként
+ */
+export function feliratElrendez(szel, ter, maxW, maxSor, minArany) {
+  if (maxSor === undefined) maxSor = 2;
+  if (minArany === undefined) minArany = 0.5;
+  const tordel = function (hatar) {
+    const sorok = [];
+    let akt = null, w = 0;
+    for (let i = 0; i < szel.length; i++) {
+      if (akt && w + ter + szel[i] > hatar) { sorok.push(akt); akt = null; }
+      if (!akt) { akt = [i]; w = szel[i]; } else { akt.push(i); w += ter + szel[i]; }
+    }
+    if (akt) sorok.push(akt);
+    return sorok;
+  };
+  const szelesseg = function (sor) {
+    let w = ter * (sor.length - 1);
+    for (const i of sor) w += szel[i];
+    return w;
+  };
+  let arany = 1;
+  for (;;) {
+    const hatar = maxW / arany;
+    const sorok = tordel(hatar);
+    const fer = sorok.every(function (s) { return szelesseg(s) <= hatar + 1e-9; });
+    if ((fer && sorok.length <= maxSor) || arany <= minArany) {
+      if (fer || arany > minArany) return { arany, sorok };
+      // a legkisebb arány mellett is kilógó egyetlen szó: annyival kisebb, hogy elférjen
+      let kell = minArany;
+      for (const s of sorok) kell = Math.min(kell, maxW / szelesseg(s));
+      return { arany: kell, sorok };
+    }
+    arany = Math.max(minArany, arany * 0.92);
+  }
 }

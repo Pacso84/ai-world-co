@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
   rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg,
-  alapModell, szavakSzerkesztve, forrasIdo
+  alapModell, szavakSzerkesztve, forrasIdo, mobilEszkoz, MODELL_MB, feliratElrendez
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -245,11 +245,69 @@ t('⏱️ idotullepesSzoveg: az utolsó jel benne van, jel nélkül is érthető
 });
 
 // ── Task 5 (12-05): az eszközoldal vezérlőjének tiszta darabjai ──
-t('🧠 alapModell: WebGPU-n base, anélkül tiny (a telefonos mérés egyetlen helyen hangolja)', () => {
+t('🧠 alapModell: asztalon (UA nélkül) WebGPU-n base, anélkül tiny', () => {
   assert.equal(alapModell({ webgpu: true }), 'base');
   assert.equal(alapModell({ webgpu: false }), 'tiny');
   assert.equal(alapModell({}), 'tiny');
   assert.equal(alapModell(), 'tiny');
+});
+
+// ── 12-06 (záró átnézés I2): telefonon MINDIG tiny (WebGPU-val is) — a base ~200 MB-os letöltés ──
+t('📱 mobilEszkoz: userAgentData.mobile vagy Android/iPhone/iPad/Mobi a UA-ban', () => {
+  assert.equal(mobilEszkoz({ mobil: true, ua: 'Mozilla/5.0 (Windows NT 10.0)' }), true);
+  for (const ua of ['Mozilla/5.0 (Linux; Android 14; 23078RKD5C) Chrome/131.0 Mobile Safari/537.36',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)', 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)', 'Opera Mobi'])
+    assert.equal(mobilEszkoz({ ua }), true, ua);
+  assert.equal(mobilEszkoz({ mobil: false, ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0' }), false);
+  assert.equal(mobilEszkoz({}), false);
+  assert.equal(mobilEszkoz(), false);
+});
+
+t('🧠 alapModell: telefonon tiny WebGPU-val is; asztalon WebGPU-val base; egyébként tiny', () => {
+  const android = 'Mozilla/5.0 (Linux; Android 14) Chrome/131.0 Mobile Safari/537.36';
+  assert.equal(alapModell({ webgpu: true, ua: android }), 'tiny');
+  assert.equal(alapModell({ webgpu: true, mobil: true }), 'tiny');
+  assert.equal(alapModell({ webgpu: true, mobil: false, ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }), 'base');
+  assert.equal(alapModell({ webgpu: false, ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }), 'tiny');
+  assert.equal(alapModell({ webgpu: false, ua: android }), 'tiny');
+});
+
+t('📦 MODELL_MB: a mért, kerekített letöltési méret (base/WebGPU ~200, tiny ~40)', () => {
+  assert.deepEqual(MODELL_MB, { base: 200, tiny: 40 });
+});
+
+// ── 12-06 (záró átnézés M2): a felirat MINDIG elfér a kép szélességében (álló videón a „nagy” stílus is) ──
+const sorSzel = (sor, szel, ter) => sor.reduce((a, i) => a + szel[i], 0) + ter * (sor.length - 1);
+t('📐 feliratElrendez: ami elfér, teljes méretben marad; a sorok sorrendben az összes szót adják', () => {
+  const r = feliratElrendez([100, 120, 80], 20, 900, 2);
+  assert.equal(r.arany, 1);
+  assert.deepEqual(r.sorok, [[0, 1, 2]]);
+  const r2 = feliratElrendez([300, 300, 300, 300], 20, 700, 2);
+  assert.equal(r2.arany, 1);
+  assert.deepEqual(r2.sorok, [[0, 1], [2, 3]]);
+});
+
+t('📐 feliratElrendez: ha 2 sorban sem fér el, kisebb betűvel — minden sor ≤ a szélesség, legfeljebb 2 sor', () => {
+  // álló 1080×1920, „nagy” stílus: 81 px-es betű, ~0,55·px karakterenként, a kiemelt szó helye 1,15×
+  const px = 81, kar = 0.55 * px * 1.15, maxW = 1080 * 0.86;
+  const szavak = 'This is a long caption line made of many words ok'.split(' ');   // 42 karakter
+  const szel = szavak.map((w) => w.length * kar), ter = 0.28 * px;
+  const r = feliratElrendez(szel, ter, maxW, 2);
+  assert.ok(r.arany < 1 && r.arany >= 0.5, 'kisebb betű: ' + r.arany);
+  assert.ok(r.sorok.length <= 2, 'legfeljebb 2 sor: ' + r.sorok.length);
+  for (const s of r.sorok) assert.ok(sorSzel(s, szel, ter) * r.arany <= maxW + 1e-6, 'a sor kilóg: ' + sorSzel(s, szel, ter) * r.arany);
+  assert.deepEqual(r.sorok.flat(), szavak.map((_, i) => i), 'minden szó, sorrendben');
+});
+
+t('📐 feliratElrendez: egyetlen túl hosszú szó is elfér (kicsinyítve); a legkisebb aránynál több sor is lehet', () => {
+  const r = feliratElrendez([1200], 20, 900, 2);
+  assert.ok(r.arany <= 0.75 && r.arany >= 0.5);
+  assert.ok(1200 * r.arany <= 900 + 1e-6);
+  const sok = Array(30).fill(200);
+  const r2 = feliratElrendez(sok, 20, 900, 2, 0.5);
+  assert.equal(r2.arany, 0.5);
+  for (const s of r2.sorok) assert.ok(sorSzel(s, sok, 20) * 0.5 <= 900 + 1e-6, 'a legkisebb aránynál sem lóghat ki');
+  assert.deepEqual(feliratElrendez([], 20, 900, 2).sorok, []);
 });
 
 t('🔤 szavakAt: a további mezők (pl. id) megmaradnak — a szerkesztés ezen a szón követi a javítást', () => {

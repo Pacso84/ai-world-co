@@ -271,6 +271,116 @@ t('🧰 az eszközsáv: muhelyHref nélkül változatlan, vele harmadik csempe a
   }
 });
 
+// ── 12-06 (záró átnézés I1): a Facebook/Instagram app belső böngészője — előbb „nyisd meg a böngésződben”, de NEM tiltás ──
+const FB_UA = 'Mozilla/5.0 (Linux; Android 14; 23078RKD5C Build/UP1A) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/490.0.0.40.108;]';
+const IG_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 357.0.0.25.101';
+function betoltoUa(ua, hianyzik) {
+  const elemek = {
+    vgHiany: { hidden: true, textContent: '', getAttribute: () => 'Betöltési hiba' }, vgApp: { hidden: false },
+    vgInApp: { hidden: true }, vgInAppTovabb: { onclick: null }
+  };
+  const win = { WebAssembly: {}, Worker: function () {}, VideoDecoder: function () {}, VideoEncoder: function () {}, AudioDecoder: function () {}, AudioEncoder: function () {}, navigator: { userAgent: ua } };
+  if (hianyzik) delete win[hianyzik];
+  const importok = [];
+  const g = { window: win, document: { getElementById: id => elemek[id] }, Promise,
+    Function: function () { return function (u) { importok.push(u); return new Promise(() => {}); }; }, console, setTimeout };
+  g.self = g.globalThis = g;
+  Object.assign(g, win);
+  if (hianyzik) delete g[hianyzik];
+  vm.runInNewContext(betolto[0], g);
+  return { elemek, importok };
+}
+t('📲 a betöltő: FB-app (FBAV/FB_IAB) → a „nyisd meg a böngésződben” doboz látszik, az eszköz rejtve, még nem tölt', () => {
+  for (const ua of [FB_UA, IG_UA, 'Mozilla/5.0 [FBAN/FBIOS;FBAV/450.0]']) {
+    const { elemek, importok } = betoltoUa(ua);
+    assert.equal(elemek.vgInApp.hidden, false, 'látszik a doboz: ' + ua);
+    assert.equal(elemek.vgApp.hidden, true, 'az eszköz rejtve');
+    assert.equal(elemek.vgHiany.hidden, true, 'nem a képesség-hiány doboz');
+    assert.equal(importok.length, 0, 'gombnyomás előtt nem tölt');
+    assert.equal(typeof elemek.vgInAppTovabb.onclick, 'function', 'a „Próbáld itt” gomb működik');
+    elemek.vgInAppTovabb.onclick();
+    assert.equal(elemek.vgInApp.hidden, true, 'gomb után eltűnik');
+    assert.equal(elemek.vgApp.hidden, false, 'gomb után az eszköz látszik');
+    assert.equal(importok.length, 1, 'gomb után betölt (nem tiltás)');
+  }
+});
+t('📲 a betöltő: rendes böngészőben nincs doboz, azonnal tölt; FB-appban hiányzó képességnél a képesség-hiány doboz jön', () => {
+  const r = betoltoUa('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36');
+  assert.equal(r.elemek.vgInApp.hidden, true);
+  assert.equal(r.importok.length, 1);
+  const r2 = betoltoUa(FB_UA, 'AudioEncoder');
+  assert.equal(r2.elemek.vgHiany.hidden, false);
+  assert.equal(r2.elemek.vgInApp.hidden, true);
+  assert.equal(r2.importok.length, 0);
+});
+t('📲 a lapon: #vgInApp alapból rejtve, benne a „Próbáld itt” gomb; a szöveg nem nevez meg készüléket', () => {
+  assert.ok(/<[^>]*id="vgInApp"[^>]*\shidden/.test(html), '#vgInApp rejtve');
+  assert.equal(db(/id="vgInAppTovabb"/g), 1);
+  for (const ny of ['en', 'hu', 'es']) {
+    const v = vagoSzoveg(ny).vago;
+    assert.ok(v.inApp && v.inAppTovabb, ny + ' inApp szövegek');
+    assert.ok(v.inApp.includes('⋯') && v.inApp.includes('⋮'), ny + ': a ⋯ / ⋮ menü');
+    assert.equal(/iPhone|Android|Samsung|Pixel|Redmi|Xiaomi|iPad/i.test(v.inApp), false, ny + ': készüléknév tilos');
+    const h = vagoHtml(vagoSzoveg(ny), { lp: '', hirdetes: HIRDETES });
+    assert.ok(h.includes(esc2(v.inApp)) && h.includes(esc2(v.inAppTovabb)), ny + ' a lapon');
+  }
+});
+
+// ── 12-06 (I2, I3, I6): modellméret + Wi-Fi a letöltés előtt; jsDelivr az adatvédelmi szövegben; kodek-hiba ──
+t('📦 a modell várható mérete a Start előtt ({mb}), a vezérlő a mag MODELL_MB-jét használja', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const v = vagoSzoveg(ny).vago;
+    assert.ok(v.modellInfo && v.modellInfo.includes('{mb}') && /Wi-?Fi/i.test(v.modellInfo), ny + ' modellInfo ({mb} + Wi-Fi)');
+    assert.ok(v.hibak.kodek && v.hibak.kodek.includes('MP4') && v.hibak.kodek.includes('H.264'), ny + ' kodek-hiba: MP4 (H.264)');
+  }
+  assert.equal(db(/id="vgModellInfo"/g), 1, '#vgModellInfo');
+  assert.ok(/<[^>]*id="vgModellInfo"[^>]*\shidden/.test(html), '#vgModellInfo alapból rejtve');
+  const v = readFileSync(join(ROOT, 'website/assets/free/vago/vago.js'), 'utf-8');
+  assert.ok(v.includes('MODELL_MB['), 'a méret a mag MODELL_MB-jéből');
+  assert.ok(/alapModell\(\{[^}]*ua:/.test(v), 'az alapModell megkapja a UA-t (telefonon tiny)');
+});
+t('🔒 az adatvédelmi kártya és az ígéret mögötti mondat a jsDelivrt is megnevezi (mindhárom nyelv)', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const sz = vagoSzoveg(ny);
+    for (const [nev, s] of [['priv.p', sz.priv.p], ['promiseTail', sz.vago.promiseTail]]) {
+      assert.ok(s.includes('Hugging Face') && s.includes('jsDelivr'), ny + ' ' + nev + ': Hugging Face + jsDelivr');
+    }
+    assert.ok(/IP/.test(sz.priv.p), ny + ' priv.p: IP-cím');
+  }
+});
+
+// ── 12-06 (I5, I6, I7, M1, M3): a vezérlő és a kódoló forrása ──
+const VEZ = readFileSync(join(ROOT, 'website/assets/free/vago/vago.js'), 'utf-8').replace(/\r\n/g, '\n');
+const KOD = readFileSync(join(ROOT, 'website/assets/free/vago/kodolo.js'), 'utf-8').replace(/\r\n/g, '\n');
+t('🎞️ kodek-ellenőrzés a fájl kiválasztásakor (canDecode), a modell-worker ELŐTT', () => {
+  const kod = VEZ.replace(/\/\/.*$/gm, '');
+  assert.ok(kod.includes('.canDecode()'), 'canDecode');
+  assert.ok(kod.indexOf('.canDecode()') < kod.indexOf('new Worker('), 'a kodek-ellenőrzés a worker előtt áll');
+  assert.ok(kod.includes('S.hibak.kodek'), 'saját üzenet');
+});
+t('🔆 képernyő ébren tartása munka közben (wakeLock), elengedés, újrakérés visszatéréskor', () => {
+  assert.ok(VEZ.includes("wakeLock.request('screen')"), 'wakeLock.request');
+  assert.ok(/'wakeLock' in navigator|navigator\.wakeLock\s*&&|!navigator\.wakeLock/.test(VEZ), 'képesség-ellenőrzés');
+  assert.ok(VEZ.includes('.release()'), 'elengedés');
+  assert.ok(VEZ.includes("'visibilitychange'"), 'újrakérés, ha a lap újra látszik');
+});
+t('🛑 megszakítható renderelés: AbortController, a jel a kódolóig megy; a régi kész videó eldobva; a fájlválasztó nem tiltott', () => {
+  assert.ok(VEZ.includes('new AbortController()') && /renderel\([\s\S]{0,400}?ctrl\.signal\)/.test(VEZ), 'a jel a renderel()-be megy');
+  assert.ok(/renderAllapot\.kesz = null;[^\n]*\n[^\n]*renderel\(|renderAllapot\.kesz = null;\s*\n\s*const blob = await renderel\(/.test(VEZ) || /renderAllapot\.kesz = null;[\s\S]{0,200}await renderel\(/.test(VEZ), 'a renderelés előtt a régi kész videó eldobva');
+  assert.equal(/el\.fajl\.disabled\s*=\s*dolgozik/.test(VEZ), false, 'a fájlválasztó munka közben is használható');
+  assert.ok(/export async function renderel\([^)]*jel\)/.test(KOD), 'a renderel() átveszi a jelet');
+  assert.ok(KOD.includes('output.cancel()'), 'megszakításkor az Output leáll');
+  assert.ok((KOD.match(/jel\s*&&\s*jel\.aborted|jel\.aborted/g) || []).length >= 2, 'a kép- és a hangszál is figyeli a jelet');
+});
+t('🎚️ a csúszka: pointercancel és change is elengedi a húzást (M1)', () => {
+  const m = VEZ.match(/\[([^\]]*)\]\.forEach\(\(ev\) => el\.poz\.addEventListener\(ev, \(\) => \{ elo\.huz = false; \}\)\)/);
+  assert.ok(m, 'a csúszka elengedő eseményei egy listában');
+  for (const ev of ['pointerup', 'pointercancel', 'change']) assert.ok(m[1].includes("'" + ev + "'"), 'a csúszka: ' + ev);
+});
+t('🏷️ az MP4 MI-megjegyzése csak felirattal kerül a fájlba (M3)', () => {
+  assert.ok(/if \(sorok\.length\) output\.setMetadataTags\(/.test(KOD), 'csak ha van feliratsor');
+});
+
 await Promise.all(jobb);
 if (hiba) { console.log(`\n❌ videovago-oldal.test: ${hiba} hiba`); process.exit(1); }
 console.log('✅ videovago-oldal.test: mind rendben');
