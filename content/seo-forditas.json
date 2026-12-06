@@ -11432,5 +11432,1049 @@
       "ujj": "d25d93a35dac",
       "at": "2026-12-06T05:33:54.644Z"
     }
+  },
+  "how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recurring-task": {
+    "es": {
+      "cim": "Configura un Gem de Gemini para repetir tareas",
+      "leiras": "Guarda en un Gem el formato de tus resúmenes y tus notas de referencia para repetir tu tarea semanal con la misma configuración y probarla.",
+      "ujj": "1e07e450afc4",
+      "at": "2026-12-06T16:52:14.972Z"
+    },
+    "hu": {
+      "cim": "Gemini Gem beállítása visszatérő feladathoz",
+      "leiras": "Mentsd el egyszer az összefoglaló formátumát és a jegyzeteidet egy Gemini Gembe, majd indítsd a heti feladatot mindig ugyanígy.",
+      "ujj": "1e07e450afc4",
+      "at": "2026-12-06T16:52:17.415Z"
+    }
+  },
+  "ai-generative-editing-on-the-canvas-what-it-means-for-everyday-photo-e": {
+    "hu": {
+      "cim": "Picsart Flow: AI-szerkesztés a vásznon",
+      "leiras": "A Picsart Flow-val közvetlenül a vásznon festheted újra, világíthatod át és forgathatod el a képeket. Megmutatjuk, mit tud.",
+      "ujj": "25a018439805",
+      "at": "2026-12-06T16:52:16.090Z"
+    },
+    "es": {
+      "cim": "Picsart Flow edita con IA sobre el lienzo",
+      "leiras": "Picsart Flow te permite repintar, cambiar la luz y variar el ángulo de tus fotos sobre el lienzo. Descubre qué implica para editarlas.",
+      "ujj": "25a018439805",
+      "at": "2026-12-06T16:52:21.517Z"
+    }
+  },
+  "practical-ways-to-automate-routine-tasks-across-google-workspace": {
+    "hu": {
+      "cim": "Google Workspace-feladatok egyszerű automatizálása",
+      "leiras": "Ismerd meg, hogyan csökkentheted a napi ismétlődő kattintásokat Gmail-szűrőkkel, sablonválaszokkal, megosztott Drive-mappákkal és Apps Scripttel.",
+      "ujj": "60ac989277aa",
+      "at": "2026-12-06T16:52:16.095Z"
+    },
+    "es": {
+      "cim": "Automatiza tareas rutinarias en Google Workspace",
+      "leiras": "Descubre cómo los filtros de Gmail, las respuestas guardadas, las carpetas compartidas de Drive y Google Apps Script evitan clics repetidos.",
+      "ujj": "60ac989277aa",
+      "at": "2026-12-06T16:52:21.518Z"
+    }
+  },
+  "alibaba-s-qwen-ai-image-tools-are-coming-to-picsart": {
+    "hu": {
+      "cim": "Az Alibaba Qwen képeszközei a Picsartban",
+      "leiras": "A Picsart az Alibaba Qwen-modelljeit is beépíti a fotószerkesztőbe. Megmutatjuk, mi a Qwen, és mire számíthatsz a mindennapokban.",
+      "ujj": "40cc30d92be9",
+      "at": "2026-12-06T16:52:16.098Z"
+    },
+    "es": {
+      "cim": "Qwen de Alibaba llega a Picsart",
+      "leiras": "Picsart integra los modelos de IA Qwen de Alibaba en su app de edición de fotos. Te contamos qué es Qwen y qué puedes esperar.",
+      "ujj": "40cc30d92be9",
+      "at": "2026-12-06T16:52:21.519Z"
+    }
+  },
+  "how-ai-video-templates-turn-a-photo-a-character-or-a-script-into-a-cli": {
+    "hu": {
+      "cim": "Kling AI-sablonok a Picsart Flow-ban",
+      "leiras": "A Kling három sablonnal működik a Picsart Flow-ban: fotóból, karakterlapból, illetve felvételből és szövegből készít videót. Válaszd ki a megfelelőt.",
+      "ujj": "8b5d2d9884e1",
+      "at": "2026-12-06T16:52:17.267Z"
+    },
+    "es": {
+      "cim": "Plantillas de vídeo Kling en Picsart Flow",
+      "leiras": "Kling funciona en Picsart Flow con tres plantillas: desde una foto, una ficha de personaje o un vídeo y un guion. Encuentra la adecuada.",
+      "ujj": "8b5d2d9884e1",
+      "at": "2026-12-06T16:52:21.520Z"
+    }
+  },
+  "help-your-child-with-homework-when-you-don-t-remember-the-topic": {
+    "hu": {
+      "cim": "Segíts a gyerekednek matekot tanulni AI-val",
+      "leiras": "Frissítsd fel egy elfelejtett témáról a tudásod egy AI-asszisztenssel, majd kérdésekkel vezesd a gyerekedet a megoldás felé, válaszadás helyett.",
+      "ujj": "5c55db3d7e89",
+      "at": "2026-12-06T16:52:17.271Z"
+    },
+    "es": {
+      "cim": "Ayuda a tu hijo con matemáticas usando IA",
+      "leiras": "Repasa con un asistente de IA el tema que has olvidado y guía a tu hijo con preguntas, no respuestas. Sigue seis pasos en unos minutos.",
+      "ujj": "5c55db3d7e89",
+      "at": "2026-12-06T16:52:21.521Z"
+    }
+  },
+  "claude-on-aws-bedrock-what-this-new-ai-access-path-means-for-businesse": {
+    "hu": {
+      "cim": "Claude az AWS Bedrockon: mit jelent ez",
+      "leiras": "Az Anthropic Claude-ja elérhető az AWS menedzselt AI-szolgáltatásán, az Amazon Bedrockon. Megmutatjuk, mit jelent ez a cégeknek és neked.",
+      "ujj": "6a81d24248fc",
+      "at": "2026-12-06T16:52:17.275Z"
+    },
+    "es": {
+      "cim": "Claude en AWS Bedrock: qué implica",
+      "leiras": "Claude, de Anthropic, ya está en Amazon Bedrock, el servicio gestionado de IA de AWS. Te explicamos qué supone para empresas y trabajadores.",
+      "ujj": "6a81d24248fc",
+      "at": "2026-12-06T16:52:21.522Z"
+    }
+  },
+  "what-gemini-in-google-meet-actually-does-for-you-right-now": {
+    "hu": {
+      "cim": "Mire képes a Gemini a Google Meetben",
+      "leiras": "A Google Meetben a Gemini jegyzetel, összefoglalja, miről maradtál le, és válaszol az átirat alapján. Megmutatjuk, hogyan működik.",
+      "ujj": "0ef15f526eaa",
+      "at": "2026-12-06T16:52:17.278Z"
+    },
+    "es": {
+      "cim": "Qué hace Gemini en Google Meet",
+      "leiras": "Gemini en Google Meet toma notas, te pone al día si llegas tarde y responde sobre la transcripción. Funciona en Chrome con planes Workspace de pago.",
+      "ujj": "0ef15f526eaa",
+      "at": "2026-12-06T16:52:21.522Z"
+    }
+  },
+  "ai-agents-are-coming-to-your-hospital-what-that-means-for-you-as-a-pat": {
+    "hu": {
+      "cim": "AI-ügynökök a kórházakban: mit jelent neked",
+      "leiras": "Az egészségügyi rendszerek AI-ügynökökkel kapcsolják össze a betegadatokat és szervezik a viziteket. Megmutatjuk, mit jelent ez páciensként.",
+      "ujj": "7acf8ac2e8d0",
+      "at": "2026-12-06T16:52:17.280Z"
+    },
+    "es": {
+      "cim": "Agentes de IA en tu hospital: qué implica",
+      "leiras": "Los sistemas de salud despliegan agentes de IA para unificar historiales y programar citas. Esto es lo que significa para ti como paciente.",
+      "ujj": "7acf8ac2e8d0",
+      "at": "2026-12-06T16:52:21.523Z"
+    }
+  },
+  "chatgpt-is-starting-to-read-doctors-medical-records-here-s-what-that-m": {
+    "hu": {
+      "cim": "A ChatGPT az orvosi betegrekordokat is olvassa",
+      "leiras": "A rendelők és kórházak összekapcsolhatják a ChatGPT-t az elektronikus betegrekordokkal, hogy az orvosok rákérdezhessenek az előzményekre.",
+      "ujj": "58257c9c71e9",
+      "at": "2026-12-06T16:52:17.284Z"
+    },
+    "es": {
+      "cim": "ChatGPT empieza a leer historiales médicos",
+      "leiras": "Hospitales y clínicas pueden conectar ChatGPT a historiales electrónicos para consultar la trayectoria de un paciente. Esto implica para ti.",
+      "ujj": "58257c9c71e9",
+      "at": "2026-12-06T16:52:21.524Z"
+    }
+  },
+  "ai-support-agents-now-solve-more-than-half-of-support-tickets-without-": {
+    "hu": {
+      "cim": "AI-ügynökök oldják meg a supportjegyeket",
+      "leiras": "A Pinecone szerint belső AI-ügynöke már önállóan kezeli az ügyfélszolgálati jegyek több mint felét. Megmutatjuk, hogyan működik, és mit jelent.",
+      "ujj": "adbb9adad799",
+      "at": "2026-12-06T16:52:17.286Z"
+    },
+    "es": {
+      "cim": "El agente de soporte de Pinecone resuelve tickets",
+      "leiras": "Pinecone afirma que su agente interno de soporte con IA resuelve por sí solo alrededor del 55 % de los tickets. Así funciona y esto implica para ti.",
+      "ujj": "adbb9adad799",
+      "at": "2026-12-06T16:52:21.525Z"
+    }
+  },
+  "this-week-in-ai-the-5-stories-that-matter-december-6-2026": {
+    "hu": {
+      "cim": "A hét AI-hírei: 5 fontos történet",
+      "leiras": "Öt AI-történet a hétköznapokról: munka, Salesforce AI-ügynökök, ünnepi Gemini-promptok, Meta Muse Charm és kaliforniai OpenAI-eszközök.",
+      "ujj": "65e08c7338f8",
+      "at": "2026-12-06T16:52:17.416Z"
+    },
+    "es": {
+      "cim": "Esta semana en IA: 5 historias clave",
+      "leiras": "Descubre novedades de IA para el trabajo, agentes de Salesforce, sugerencias navideñas de Gemini, Muse Charm de Meta y herramientas de OpenAI.",
+      "ujj": "65e08c7338f8",
+      "at": "2026-12-06T16:52:18.603Z"
+    }
+  },
+  "how-to-write-a-wedding-speech-or-toast-that-sounds-like-you": {
+    "hu": {
+      "cim": "Így írj esküvői beszédet vagy felköszöntőt",
+      "leiras": "Kedvenc emlékeidből AI-segéddel körülbelül 30 perc alatt megírhatsz egy szívből jövő, 5 perces beszédet, majd a saját hangodra formálhatod.",
+      "ujj": "4325004159c8",
+      "at": "2026-12-06T16:52:17.417Z"
+    },
+    "es": {
+      "cim": "Cómo escribir un discurso o brindis de boda",
+      "leiras": "Convierte algunos recuerdos favoritos en un discurso sentido de 5 minutos en unos 30 minutos con IA y edita el borrador para que suene como tú.",
+      "ujj": "4325004159c8",
+      "at": "2026-12-06T16:52:18.604Z"
+    }
+  },
+  "how-to-clean-up-a-flooded-email-inbox-using-ai-in-one-afternoon": {
+    "hu": {
+      "cim": "Rendezd az elárasztott postaládádat AI-val",
+      "leiras": "A ChatGPT, Claude, Gemini vagy Copilot csoportosítja az olvasatlan leveleidet, és összefoglalja, mire kell ma figyelned.",
+      "ujj": "c190f4873603",
+      "at": "2026-12-06T16:52:17.418Z"
+    },
+    "es": {
+      "cim": "Ordena una bandeja de entrada desbordada con IA",
+      "leiras": "Usa ChatGPT, Claude, Gemini o Copilot para agrupar tus correos sin leer en carpetas y resumir lo que requiere tu atención hoy.",
+      "ujj": "c190f4873603",
+      "at": "2026-12-06T16:52:18.605Z"
+    }
+  },
+  "build-a-simple-household-budget-calculator-with-github-copilot": {
+    "hu": {
+      "cim": "Háztartási költségvetés-kalkulátor GitHub Copilottal",
+      "leiras": "Készíts Pythonban kalkulátort a havi kiadásaid összeadásához a GitHub Copilottal, majd ellenőrizd, módosítsd és futtasd te a kódot.",
+      "ujj": "838770f5409b",
+      "at": "2026-12-06T16:52:17.420Z"
+    },
+    "es": {
+      "cim": "Crea un presupuesto del hogar con GitHub Copilot",
+      "leiras": "Crea una pequeña calculadora en Python que sume tus gastos mensuales con GitHub Copilot. Revisa el código, cambia cifras y ejecútala tú.",
+      "ujj": "838770f5409b",
+      "at": "2026-12-06T16:52:18.606Z"
+    }
+  },
+  "gemini-in-google-meet-what-it-actually-does-and-what-it-doesn-t": {
+    "hu": {
+      "cim": "Gemini a Google Meetben: mit tud és mit nem",
+      "leiras": "Ismerd meg, hogyan jegyzetel a Gemini a Google Meetben, hogyan pótolja a kihagyott részeket és hogyan fordít élő feliratokat.",
+      "ujj": "5498f85ac1f1",
+      "at": "2026-12-06T16:52:17.421Z"
+    },
+    "es": {
+      "cim": "Gemini en Google Meet: qué hace y qué no",
+      "leiras": "Descubre cómo Gemini en Google Meet toma notas, resume partes que te perdiste y traduce subtítulos en directo. Es un complemento de pago de Google Workspace.",
+      "ujj": "5498f85ac1f1",
+      "at": "2026-12-06T16:52:18.607Z"
+    }
+  },
+  "the-two-companies-behind-most-ai-tools-you-ve-never-heard-of": {
+    "hu": {
+      "cim": "NVIDIA és Hugging Face az AI-eszközök mögött",
+      "leiras": "Tudd meg, hogyan alakítja az NVIDIA chipje és a Hugging Face megosztott modellkönyvtára a telefonos AI-appok sebességét, árát és tudását.",
+      "ujj": "2f94d65c3a05",
+      "at": "2026-12-06T16:52:17.423Z"
+    },
+    "es": {
+      "cim": "NVIDIA y Hugging Face: claves de las herramientas de IA",
+      "leiras": "Descubre cómo los chips de NVIDIA y la biblioteca gratuita de modelos de IA compartidos de Hugging Face influyen en tus aplicaciones de IA.",
+      "ujj": "2f94d65c3a05",
+      "at": "2026-12-06T16:52:18.608Z"
+    }
+  },
+  "how-to-build-a-clean-invoice-and-payment-tracker-in-excel-with-copilot": {
+    "hu": {
+      "cim": "Számlakövető készítése Excelben a Copilottal",
+      "leiras": "A Copilot segítségével készíts Excelben számlakövetőt, amely felsorolja az ügyfeleket, a határidőket és a lejárt kifizetéseket.",
+      "ujj": "c98c2524bd05",
+      "at": "2026-12-06T16:52:17.426Z"
+    },
+    "es": {
+      "cim": "Crea un control de facturas en Excel con Copilot",
+      "leiras": "Usa Copilot en Excel para registrar clientes, vencimientos y pagos atrasados. Necesitas un plan de Microsoft 365 de pago con Copilot.",
+      "ujj": "c98c2524bd05",
+      "at": "2026-12-06T16:52:18.609Z"
+    }
+  },
+  "how-to-read-and-summarize-a-long-lease-or-insurance-policy-with-gemini": {
+    "hu": {
+      "cim": "Bérleti vagy biztosítási PDF összefoglalása Geminivel",
+      "leiras": "Töltsd fel a hosszú bérleti vagy biztosítási PDF-et a Geminibe, és kérj közérthető összefoglalót az aláírás előtt átnézendő záradékokról.",
+      "ujj": "01b59d1a4120",
+      "at": "2026-12-06T16:52:17.427Z"
+    },
+    "es": {
+      "cim": "Lee un PDF de alquiler o seguro con Gemini",
+      "leiras": "Sube a Gemini un PDF largo de alquiler o seguro y obtén un resumen claro que señale las cláusulas que conviene revisar antes de firmar.",
+      "ujj": "01b59d1a4120",
+      "at": "2026-12-06T16:52:18.610Z"
+    }
+  },
+  "how-to-use-gmail-labels-and-let-ai-handle-some-of-the-sorting": {
+    "hu": {
+      "cim": "Gmail-címkék használata és AI-segítség a rendezéshez",
+      "leiras": "Tanuld meg a Gmail-címkék használatát, a mappáktól való különbséget, az automatikus szűrőket és a Gmail beépített AI-lapjait.",
+      "ujj": "1a1a2365b267",
+      "at": "2026-12-06T16:52:17.428Z"
+    },
+    "es": {
+      "cim": "Usa las etiquetas de Gmail y deja que la IA ordene",
+      "leiras": "Aprende a usar las etiquetas de Gmail, sus diferencias con las carpetas, filtros automáticos y las pestañas de IA integradas en Gmail.",
+      "ujj": "1a1a2365b267",
+      "at": "2026-12-06T16:52:18.611Z"
+    }
+  },
+  "openai-is-backing-a-california-bill-to-protect-teens-using-ai-here-s-w": {
+    "es": {
+      "cim": "OpenAI apoya una ley sobre seguridad de IA",
+      "leiras": "OpenAI apoya el proyecto SB 1119 de California, que añadiría reglas de seguridad según la edad para chatbots de IA usados por menores.",
+      "ujj": "d2ee539f6cd3",
+      "at": "2026-12-06T16:52:22.700Z"
+    },
+    "hu": {
+      "cim": "Az OpenAI támogatja a kaliforniai javaslatot",
+      "leiras": "Az OpenAI támogatja a kiskorúaknak szánt AI-chatbotok életkornak megfelelő biztonsági szabályait előíró kaliforniai javaslatot, amelyről még vitáznak.",
+      "ujj": "d2ee539f6cd3",
+      "at": "2026-12-06T16:52:23.470Z"
+    }
+  },
+  "how-to-draft-a-gracious-resignation-letter-with-claude-in-10-minutes": {
+    "es": {
+      "cim": "Cómo redactar una renuncia amable con Claude",
+      "leiras": "Claude puede ayudarte a redactar una carta de renuncia breve y cordial. Sigue seis pasos para definir el tono y luego edita el borrador.",
+      "ujj": "28f6dd13aff0",
+      "at": "2026-12-06T16:52:22.701Z"
+    },
+    "hu": {
+      "cim": "Kedves felmondólevél írása Claude-dal",
+      "leiras": "Claude-dal rövid, kedves felmondólevelet készíthetsz. Kövesd a hat lépést a háttér és a hangnem beállításához, majd szerkeszd át a szöveget.",
+      "ujj": "28f6dd13aff0",
+      "at": "2026-12-06T16:52:23.472Z"
+    }
+  },
+  "how-to-use-chatgpt-or-claude-to-handle-government-paperwork": {
+    "es": {
+      "cim": "Usa ChatGPT o Claude para trámites públicos",
+      "leiras": "Usa cuentas gratuitas de ChatGPT o Claude para entender formularios públicos, redactar cartas oficiales y prepararte paso a paso para una visita.",
+      "ujj": "aaab8a7edd19",
+      "at": "2026-12-06T16:52:22.702Z"
+    },
+    "hu": {
+      "cim": "ChatGPT és Claude használata hivatalos ügyekhez",
+      "leiras": "Az ingyenes ChatGPT-vel vagy Claude-dal érthetővé teheted a sűrű hivatalos űrlapokat, levelet írhatsz és felkészülhetsz az ügyintézésre.",
+      "ujj": "aaab8a7edd19",
+      "at": "2026-12-06T16:52:23.474Z"
+    }
+  },
+  "ai-video-just-hit-4k-what-it-means-for-everyday-creators": {
+    "es": {
+      "cim": "Vídeo con IA en 4K: qué cambia para ti",
+      "leiras": "La nueva IA de vídeo de Google ya genera contenido en 4K. Descubre qué supone para tus proyectos personales y los vídeos de tu pequeño negocio.",
+      "ujj": "386935b4a3a1",
+      "at": "2026-12-06T16:52:22.703Z"
+    },
+    "hu": {
+      "cim": "4K-s AI-videó: mit jelent neked?",
+      "leiras": "A Google új videós AI-ja már 4K-ban készít felvételeket. Megmutatjuk, mit jelent ez a személyes projektekhez és a kisvállalkozások videóihoz.",
+      "ujj": "386935b4a3a1",
+      "at": "2026-12-06T16:52:23.476Z"
+    }
+  },
+  "this-week-in-ai-the-5-stories-that-matter-august-30-2026": {
+    "es": {
+      "cim": "Esta semana en IA: fotos, asistentes y viajes",
+      "leiras": "Cinco noticias de IA: novedades fotográficas de Midjourney, asistentes que reservan y organizan tareas, humanos digitales y viajes con Google AI.",
+      "ujj": "9524c5f57912",
+      "at": "2026-12-06T16:52:22.704Z"
+    },
+    "hu": {
+      "cim": "A hét AI-újdonságai: fotók és asszisztensek",
+      "leiras": "Öt AI-hír ezen a héten: a Midjourney fotós eszközei, feladatokat intéző asszisztensek, digitális emberek és a Google utazástervezője.",
+      "ujj": "9524c5f57912",
+      "at": "2026-12-06T16:52:23.480Z"
+    }
+  },
+  "how-to-make-a-clear-pros-and-cons-list-when-you-re-stuck-on-a-big-deci": {
+    "es": {
+      "cim": "Cómo hacer una lista de pros y contras",
+      "leiras": "Un método de seis pasos para analizar una decisión difícil, como mudarte o cambiar de trabajo. Solo necesitas papel o una app de notas.",
+      "ujj": "f3d665aeb4e0",
+      "at": "2026-12-06T16:52:22.705Z"
+    },
+    "hu": {
+      "cim": "Előny–hátrány lista nagy döntésekhez",
+      "leiras": "Hat lépésben átláthatóvá teheted egy nehéz döntés minden szempontját, például költözés vagy munkahelyváltás előtt. Papír vagy jegyzetapp is elég.",
+      "ujj": "f3d665aeb4e0",
+      "at": "2026-12-06T16:52:23.481Z"
+    }
+  },
+  "how-to-spot-an-ai-scam-call-fake-email-or-deepfake-voice-today": {
+    "es": {
+      "cim": "Cómo detectar una llamada o voz falsa con IA",
+      "leiras": "Aprende a reconocer cuatro señales de una llamada fraudulenta, por qué no debes fiarte del identificador ni de voces conocidas y cómo comprobarla.",
+      "ujj": "937f01feb27b",
+      "at": "2026-12-06T16:52:22.706Z"
+    },
+    "hu": {
+      "cim": "Így ismerd fel az AI-csalóhívást",
+      "leiras": "Ismerd meg a csalóhívások négy figyelmeztető jelét, tudd meg, miért nem elég a hívóazonosító vagy az ismerős hang, és ellenőrizd a hívást.",
+      "ujj": "937f01feb27b",
+      "at": "2026-12-06T16:52:23.482Z"
+    }
+  },
+  "your-ai-photo-editor-is-getting-sharper-here-s-what-changed": {
+    "es": {
+      "cim": "Editores de fotos con IA más precisos",
+      "leiras": "Las últimas mejoras ofrecen bordes más definidos, texturas más naturales y cambios de fondo más limpios. Descubre qué problemas aún tienen.",
+      "ujj": "24fcc5025b47",
+      "at": "2026-12-06T16:52:22.707Z"
+    },
+    "hu": {
+      "cim": "AI-fotószerkesztők: mi változott?",
+      "leiras": "Az új AI-fotószerkesztők tisztább széleket és textúrákat adnak, a hátterek cseréje és tárgyak eltávolítása is javult. Mutatjuk a korlátaikat.",
+      "ujj": "24fcc5025b47",
+      "at": "2026-12-06T16:52:23.483Z"
+    }
+  },
+  "what-an-ai-startup-accelerator-actually-does-and-why-it-matters-for-yo": {
+    "es": {
+      "cim": "Qué hace una aceleradora de startups de IA",
+      "leiras": "Descubre cómo una aceleradora de startups de IA convierte prototipos en productos fiables y conoce un programa de Tailandia realizado con OpenAI.",
+      "ujj": "f9adc44cf70f",
+      "at": "2026-12-06T16:52:22.708Z"
+    },
+    "hu": {
+      "cim": "Mit csinál egy AI startup-gyorsító?",
+      "leiras": "Megmutatjuk, hogyan lesz egy nyers prototípusból megbízható termék egy AI startup-gyorsítóban, egy OpenAI-jal közös thaiföldi program példáján.",
+      "ujj": "f9adc44cf70f",
+      "at": "2026-12-06T16:52:23.484Z"
+    }
+  },
+  "how-ai-search-tools-are-changing-the-way-you-plan-a-trip": {
+    "es": {
+      "cim": "Cómo la IA te ayuda a planificar viajes",
+      "leiras": "Descubre cómo los asistentes de búsqueda con IA comparan hoteles, siguen precios de vuelos y consultan puntos, además de sus límites y usos.",
+      "ujj": "aa53c6a0ce4b",
+      "at": "2026-12-06T16:52:22.709Z"
+    },
+    "hu": {
+      "cim": "AI-keresők az utazástervezésben",
+      "leiras": "Megtudhatod, hogyan hasonlítják össze az AI-asszisztensek a szállodákat, figyelik a repülőjegyárakat és ellenőrzik a pontokat, valamint mik a korlátaik.",
+      "ujj": "aa53c6a0ce4b",
+      "at": "2026-12-06T16:52:23.486Z"
+    }
+  },
+  "what-google-ai-mode-does-and-how-to-try-it-today": {
+    "es": {
+      "cim": "Qué es el modo de IA de Google",
+      "leiras": "Descubre qué es el modo de IA de Google, cómo divide tus preguntas en búsquedas y dónde encontrar la pestaña en Google.com.",
+      "ujj": "f34ba49bc5be",
+      "at": "2026-12-06T16:52:26.649Z"
+    },
+    "hu": {
+      "cim": "Mi a Google AI Mode, és hogyan próbáld ki",
+      "leiras": "Tudd meg, mi a Google AI Mode, hogyan bontja kisebb keresésekre a kérdésedet, és hol találod az AI Mode lapját a Google.com-on.",
+      "ujj": "f34ba49bc5be",
+      "at": "2026-12-06T16:52:27.017Z"
+    }
+  },
+  "connecting-claude-to-your-other-apps-a-plain-english-guide-to-zapier-c": {
+    "es": {
+      "cim": "Conecta Claude con Zapier sin programar",
+      "leiras": "Aprende a conectar Claude con Gmail, Google Sheets, Slack y Notion mediante Zapier para automatizar tareas repetitivas, sin programar.",
+      "ujj": "d8c8fd69b545",
+      "at": "2026-12-06T16:52:27.971Z"
+    },
+    "hu": {
+      "cim": "Claude összekötése a Zapierrel kódolás nélkül",
+      "leiras": "Ismerd meg, hogyan kötheted össze a Claude-ot a Gmaillel, a Google Sheetsszel, a Slackkel és a Notionnel a Zapieren át, kódolás nélkül.",
+      "ujj": "d8c8fd69b545",
+      "at": "2026-12-06T16:52:28.147Z"
+    }
+  },
+  "how-to-use-chatgpt-to-build-a-daily-learning-habit-that-actually-stick": {
+    "es": {
+      "cim": "Usa ChatGPT como tutor personal diario",
+      "leiras": "Aprende a usar ChatGPT como tutor diario con una rutina repetible: repaso, una idea nueva, un cuestionario breve y un plan para mañana.",
+      "ujj": "93387481f0df",
+      "at": "2026-12-06T16:52:27.972Z"
+    },
+    "hu": {
+      "cim": "Használd a ChatGPT-t személyes tutorként",
+      "leiras": "Tanuld meg a ChatGPT-t napi tutorként használni egy ismételhető rutinban: ismétlés, új ötlet, gyors kvíz és terv a holnapra.",
+      "ujj": "93387481f0df",
+      "at": "2026-12-06T16:52:28.149Z"
+    }
+  },
+  "use-ai-to-rewrite-your-resume-and-catch-a-recruiter-s-attention": {
+    "es": {
+      "cim": "Edita tu currículum con IA gratis",
+      "leiras": "Pega tu currículum en un asistente de IA gratuito para mejorar la redacción y detectar carencias; revisa cada cambio antes de conservarlo.",
+      "ujj": "28e750b11ff0",
+      "at": "2026-12-06T16:52:27.974Z"
+    },
+    "hu": {
+      "cim": "Önéletrajz szerkesztése AI-val ingyen",
+      "leiras": "Illeszd be az önéletrajzod egy ingyenes AI-asszisztensbe, kérj tömörebb megfogalmazást és hiánylistát, majd ellenőrizd a módosításokat.",
+      "ujj": "28e750b11ff0",
+      "at": "2026-12-06T16:52:28.150Z"
+    }
+  },
+  "ai-memory-games-for-dementia-care-what-families-should-know": {
+    "es": {
+      "cim": "Juegos de memoria con IA para la demencia",
+      "leiras": "SAP, EY y Memory Lane Games crearon un prototipo que convierte historias personales en juegos de memoria; todavía no se puede descargar.",
+      "ujj": "2b9bad644f54",
+      "at": "2026-12-06T16:52:27.975Z"
+    },
+    "hu": {
+      "cim": "AI-memóriajátékok demenciagondozáshoz",
+      "leiras": "Az SAP, az EY és a Memory Lane Games prototípusa személyes élettörténetekből készít memóriajátékokat. Még nem tölthető le.",
+      "ujj": "2b9bad644f54",
+      "at": "2026-12-06T16:52:28.152Z"
+    }
+  },
+  "fact-check-a-viral-claim-with-perplexity-before-you-share-it": {
+    "es": {
+      "cim": "Verifica titulares virales con Perplexity",
+      "leiras": "Pega un titular viral en Perplexity para consultar los artículos y fuentes originales, y decide por ti mismo si la información es cierta.",
+      "ujj": "d0f4af19bb4c",
+      "at": "2026-12-06T16:52:27.976Z"
+    },
+    "hu": {
+      "cim": "Vírusos állítások ellenőrzése a Perplexityvel",
+      "leiras": "Illessz be egy vírusos címet a Perplexitybe, nézd meg a mögöttes cikkeket és forrásokat, majd döntsd el, igaz-e az állítás.",
+      "ujj": "d0f4af19bb4c",
+      "at": "2026-12-06T16:52:28.154Z"
+    }
+  },
+  "what-is-an-ai-agent-and-how-is-it-different-from-a-chatbot": {
+    "es": {
+      "cim": "Qué es un agente de IA y cómo actúa",
+      "leiras": "Un agente de IA realiza acciones en varias aplicaciones y completa muchos pasos, no solo responde. Descubre qué significa para tu día a día.",
+      "ujj": "c2f9e0d1c9e2",
+      "at": "2026-12-06T16:52:27.977Z"
+    },
+    "hu": {
+      "cim": "Mi az AI-ügynök, és miben más",
+      "leiras": "Az AI-ügynök több alkalmazásban is műveleteket végez, és több lépésben dolgozik egy feladaton. Tudd meg, mit jelent ez neked.",
+      "ujj": "c2f9e0d1c9e2",
+      "at": "2026-12-06T16:52:28.155Z"
+    }
+  },
+  "the-ai-factory-what-s-actually-powering-the-ai-you-use-every-day": {
+    "es": {
+      "cim": "Qué es una fábrica de IA y por qué importa",
+      "leiras": "Descubre qué es una fábrica de IA: un edificio lleno de chips, energía y refrigeración que impulsa herramientas como ChatGPT y te afecta.",
+      "ujj": "a6704cfabea0",
+      "at": "2026-12-06T16:52:27.978Z"
+    },
+    "hu": {
+      "cim": "Mi az AI-gyár, és miért fontos neked",
+      "leiras": "Tudd meg, mi az AI-gyár: a ChatGPT-hez hasonló eszközök mögött álló, chipeket, energiát és hűtést összefogó épület.",
+      "ujj": "a6704cfabea0",
+      "at": "2026-12-06T16:52:28.157Z"
+    }
+  },
+  "this-week-in-ai-the-stories-that-matter-august-23-2026": {
+    "es": {
+      "cim": "Esta semana en IA: asistentes y agentes",
+      "leiras": "Noticias de IA: herramientas que leen tu bandeja de entrada, agentes que actúan por ti, Google Vids para crear vídeos y la retención de datos.",
+      "ujj": "9b9f926f2152",
+      "at": "2026-12-06T16:52:27.979Z"
+    },
+    "hu": {
+      "cim": "AI-hírek: postaláda-segítők és AI-ügynökök",
+      "leiras": "Ismerd meg a heti AI-híreket: postaládát olvasó eszközök, feladatokat végző AI-ügynökök, Google Vids és a nulla adatmegőrzés jelentése.",
+      "ujj": "9b9f926f2152",
+      "at": "2026-12-06T16:52:28.159Z"
+    }
+  },
+  "how-to-create-custom-images-with-copilot-for-invites-and-social-posts": {
+    "hu": {
+      "cim": "Egyedi képek készítése Microsoft Designerrel a Copilotban",
+      "leiras": "A Copilotban a Microsoft Designerrel egyszerű mondatból készíthetsz egyedi képet meghívóhoz, Instagram-poszthoz vagy vision boardhoz, dizájntudás nélkül.",
+      "ujj": "11a6ed708572",
+      "at": "2026-12-06T16:52:28.144Z"
+    }
+  },
+  "perplexity-s-ai-agents-for-email-what-they-can-do": {
+    "hu": {
+      "cim": "Perplexity AI-ügynökök e-mailekhez: mit tudnak",
+      "leiras": "Nézd meg, hogyan olvas, rendez és fogalmaz e-maileket a Perplexity asszisztense, és mit ellenőrizz, mielőtt hozzáférést adsz neki.",
+      "ujj": "b22a18c5cbe0",
+      "at": "2026-12-06T16:52:29.207Z"
+    },
+    "es": {
+      "cim": "Agentes de Perplexity para tu correo",
+      "leiras": "Descubre cómo el asistente de Perplexity puede leer, ordenar y redactar correos, qué implica la IA agéntica y qué revisar antes de darle acceso.",
+      "ujj": "b22a18c5cbe0",
+      "at": "2026-12-06T16:52:31.907Z"
+    }
+  },
+  "what-is-agentic-ai-a-plain-english-guide-for-everyday-people": {
+    "hu": {
+      "cim": "Mi az az agentic AI? Közérthető útmutató",
+      "leiras": "Az agentic AI olyan szoftver, amely műveleteket végez helyetted: alkalmazásokat nyit meg, üzeneteket küld és feladatokat ütemez.",
+      "ujj": "f61bea87149a",
+      "at": "2026-12-06T16:52:29.209Z"
+    },
+    "es": {
+      "cim": "¿Qué es la IA agéntica? Guía sencilla",
+      "leiras": "La IA agéntica es un software que actúa por ti: abre aplicaciones, envía mensajes y programa tareas. Descubre qué significa para tu día a día.",
+      "ujj": "f61bea87149a",
+      "at": "2026-12-06T16:52:31.908Z"
+    }
+  },
+  "ai-avatar-videos-for-internal-comms-5-use-cases-and-a-30-day-pilot": {
+    "hu": {
+      "cim": "Mikor használj AI-avatáros videókat belső hírekhez",
+      "leiras": "Tudd meg, mikor jók az AI-avatáros videók csapathírekhez, mikor jobb egy valódi ember vagy e-mail, és hogyan teszteld őket 30 napig.",
+      "ujj": "2da64580e100",
+      "at": "2026-12-06T16:52:29.210Z"
+    },
+    "es": {
+      "cim": "Cuándo usar vídeos con avatares de IA",
+      "leiras": "Descubre cuándo sirven para avisos rutinarios del equipo, cuándo conviene una persona o un correo y cómo probar uno con un piloto de 30 días.",
+      "ujj": "2da64580e100",
+      "at": "2026-12-06T16:52:31.908Z"
+    }
+  },
+  "get-plain-english-explanations-of-any-contract-with-claude": {
+    "hu": {
+      "cim": "Magyarázd el egyszerűen a szerződéseket Claude-dal",
+      "leiras": "Másold a bérleti szerződést, az ÁSZF-et vagy az állásajánlatot a Claude-ba, hogy a lényeget hétköznapi nyelven magyarázza el.",
+      "ujj": "e18ef0323180",
+      "at": "2026-12-06T16:52:29.212Z"
+    },
+    "es": {
+      "cim": "Explica contratos con Claude en lenguaje claro",
+      "leiras": "Pega en Claude un contrato de alquiler, términos de servicio o una oferta laboral y obtén los puntos clave explicados con palabras sencillas.",
+      "ujj": "e18ef0323180",
+      "at": "2026-12-06T16:52:31.909Z"
+    }
+  },
+  "practice-a-job-interview-with-le-chat-5-sample-questions-and-instant-f": {
+    "hu": {
+      "cim": "Gyakorolj állásinterjút a Le Chat segítségével",
+      "leiras": "Futtass próbainterjút a Le Chatben, kapj erős mintaválaszokat öt gyakori kérdésre, majd csiszold tovább az egyiket egy újabb prompttal.",
+      "ujj": "e185a5989e1d",
+      "at": "2026-12-06T16:52:29.215Z"
+    },
+    "es": {
+      "cim": "Practica entrevistas de trabajo con Le Chat",
+      "leiras": "Haz una entrevista simulada en Le Chat, recibe respuestas sólidas para cinco preguntas habituales y mejora una con un mensaje de seguimiento.",
+      "ujj": "e185a5989e1d",
+      "at": "2026-12-06T16:52:31.911Z"
+    }
+  },
+  "what-google-s-vids-app-does-and-who-it-s-really-for": {
+    "hu": {
+      "cim": "Mi a Google Vids, és kinek való?",
+      "leiras": "A Google Vids Workspace-alkalmazás sablonokkal, saját klipekkel és AI-segítséggel készít egyszerű munkahelyi videókat. Ismerd meg, kinek szól.",
+      "ujj": "78e271b9fc9d",
+      "at": "2026-12-06T16:52:29.216Z"
+    },
+    "es": {
+      "cim": "Qué es Google Vids y para quién sirve",
+      "leiras": "Google Vids es una aplicación independiente de Workspace para crear vídeos laborales sencillos con plantillas, clips propios y ayuda de IA.",
+      "ujj": "78e271b9fc9d",
+      "at": "2026-12-06T16:52:31.912Z"
+    }
+  },
+  "use-le-chat-to-turn-a-long-recipe-into-a-simple-shopping-list": {
+    "hu": {
+      "cim": "Rendezz hosszú receptet bevásárlólistává a Le Chattel",
+      "leiras": "Másolj be egy körülbelül tizenkét hozzávalós receptet a Le Chatbe, és kapj csoportosított listát, amit a telefonodon másolhatsz és pipálhatsz.",
+      "ujj": "d4aa0102dfec",
+      "at": "2026-12-06T16:52:29.218Z"
+    },
+    "es": {
+      "cim": "Convierte recetas en listas con Le Chat",
+      "leiras": "Pega una receta con unos doce ingredientes en Le Chat y obtén una lista de la compra agrupada que puedes copiar al móvil y marcar en la tienda.",
+      "ujj": "d4aa0102dfec",
+      "at": "2026-12-06T16:52:31.913Z"
+    }
+  },
+  "what-zero-data-retention-actually-means-when-ai-companies-say-it": {
+    "hu": {
+      "cim": "Mit jelent neked az OpenAI nulla adatmegőrzése?",
+      "leiras": "Az OpenAI megerősíti a nulla adatmegőrzést a jogosult API-ügyfeleknél: a promptokat és válaszokat feldolgozás után nem tárolják.",
+      "ujj": "097bf24f5c80",
+      "at": "2026-12-06T16:52:29.220Z"
+    },
+    "es": {
+      "cim": "Qué significa Zero Data Retention de OpenAI",
+      "leiras": "OpenAI reafirma Zero Data Retention para clientes aptos de la API: los mensajes y respuestas no se guardan tras procesarse. Esto significa.",
+      "ujj": "097bf24f5c80",
+      "at": "2026-12-06T16:52:31.913Z"
+    }
+  },
+  "ask-gemini-in-google-chat-what-google-s-new-workspace-helper-does": {
+    "hu": {
+      "cim": "Mit tud az Ask Gemini a Google Chatben?",
+      "leiras": "Ismerd meg az Ask Gemini funkciót a Google Chatben: Gmailből, Drive-ból és Naptárból keres, összefoglalja a beszélgetéseket, és válaszokat ír.",
+      "ujj": "cc1bb6cf7f11",
+      "at": "2026-12-06T16:52:29.222Z"
+    },
+    "es": {
+      "cim": "Qué hace Ask Gemini en Google Chat",
+      "leiras": "Google añadirá Ask Gemini a Google Chat el 26 de agosto de 2026. Busca en Gmail, Drive y Calendar, resume chats y redacta respuestas.",
+      "ujj": "cc1bb6cf7f11",
+      "at": "2026-12-06T16:52:31.914Z"
+    }
+  },
+  "chatgpt-ads-are-expanding-across-europe-what-everyday-users-should-kno": {
+    "hu": {
+      "cim": "A ChatGPT-hirdetések Európában is terjednek",
+      "leiras": "Az ingyenes ChatGPT-felhasználók szponzorált, jelölt tartalmakat láthatnak a válaszok mellett. A fizetős előfizetők nem találkoznak velük.",
+      "ujj": "cbf08d381aad",
+      "at": "2026-12-06T16:52:29.224Z"
+    },
+    "es": {
+      "cim": "Los anuncios de ChatGPT llegan a Europa",
+      "leiras": "Los usuarios gratuitos de ChatGPT en 31 países europeos verán contenido patrocinado etiquetado junto a las respuestas. Los suscriptores de pago no.",
+      "ujj": "cbf08d381aad",
+      "at": "2026-12-06T16:52:31.916Z"
+    }
+  },
+  "build-a-simple-weekly-meal-plan-with-grok-based-on-what-s-in-your-frid": {
+    "es": {
+      "cim": "Crea un plan semanal con Grok y tu nevera",
+      "leiras": "Usa Grok para convertir lo que tienes en la nevera en un plan de cenas para 7 días y una lista de la compra en unos diez minutos.",
+      "ujj": "b235da2e1bb1",
+      "at": "2026-12-06T16:52:33.417Z"
+    },
+    "hu": {
+      "cim": "Heti étlap és bevásárlólista a Grokkal",
+      "leiras": "Írd le a Groknak, mi van a hűtődben, és készíts személyre szabott heti vacsoratervet, valamint bevásárlólistát a hiányzó hozzávalókról.",
+      "ujj": "b235da2e1bb1",
+      "at": "2026-12-06T16:52:33.638Z"
+    }
+  },
+  "animating-a-logo-with-ai-what-it-is-how-it-works-and-what-to-watch-for": {
+    "es": {
+      "cim": "Animar un logo con IA: cómo funciona",
+      "leiras": "Descubre cómo Runway, Pika y Sora de OpenAI animan un logo estático, cuál es el proceso habitual y qué aspectos debes revisar antes.",
+      "ujj": "ab00ec7a7583",
+      "at": "2026-12-06T16:52:33.419Z"
+    },
+    "hu": {
+      "cim": "Logó animálása AI-val: így működik",
+      "leiras": "Tudd meg, hogyan animálhatsz álló logót a Runway, a Pika vagy az OpenAI Sora segítségével, és milyen munkafolyamattal, kompromisszumokkal számolj.",
+      "ujj": "ab00ec7a7583",
+      "at": "2026-12-06T16:52:33.640Z"
+    }
+  },
+  "the-four-skills-that-turn-ai-image-experiments-into-paid-work": {
+    "es": {
+      "cim": "Ganar dinero con arte creado con IA",
+      "leiras": "Descubre las cuatro habilidades clave para vivir del arte con IA: crear imágenes, mantener un estilo, rematar el trabajo y seguir encargos.",
+      "ujj": "f6993ed4252f",
+      "at": "2026-12-06T16:52:33.420Z"
+    },
+    "hu": {
+      "cim": "Négy készség AI-képes munkákhoz",
+      "leiras": "Ismerd meg azt a négy készséget, amelyre szükséged van ahhoz, hogy következetes, kész AI-képeket adj le mások briefjei alapján.",
+      "ujj": "f6993ed4252f",
+      "at": "2026-12-06T16:52:33.641Z"
+    }
+  },
+  "how-ai-is-reshaping-the-way-fans-watch-football": {
+    "es": {
+      "cim": "Cómo usan Gemini los aficionados al fútbol",
+      "leiras": "Descubre cómo los aficionados pueden usar Gemini para consultar reglas y estadísticas, y traducir crónicas gracias a su colaboración con clubes.",
+      "ujj": "5532fcf40773",
+      "at": "2026-12-06T16:52:33.421Z"
+    },
+    "hu": {
+      "cim": "AI a foci nézésében: Gemini a szurkolóknak",
+      "leiras": "Tudd meg, hogyan segíthet a Gemini a szabályok megértésében, a statisztikák értelmezésében és a meccsbeszámolók fordításában.",
+      "ujj": "5532fcf40773",
+      "at": "2026-12-06T16:52:33.642Z"
+    }
+  },
+  "set-up-chatgpt-custom-instructions-so-it-stops-asking-the-same-questio": {
+    "es": {
+      "cim": "Configura las instrucciones personalizadas de ChatGPT",
+      "leiras": "Cuéntale una vez quién eres a ChatGPT con sus instrucciones personalizadas para que cada chat nuevo empiece con tu contexto y tono.",
+      "ujj": "feeb0997f524",
+      "at": "2026-12-06T16:52:33.422Z"
+    },
+    "hu": {
+      "cim": "Így állítsd be a ChatGPT egyéni utasításait",
+      "leiras": "Mondd el egyszer a ChatGPT-nek, ki vagy és milyen hangnemet szeretnél, hogy az új beszélgetésekben is figyelembe vegye a megadott kontextust.",
+      "ujj": "feeb0997f524",
+      "at": "2026-12-06T16:52:33.644Z"
+    }
+  },
+  "what-ai-on-your-wrist-actually-knows-about-your-health": {
+    "es": {
+      "cim": "Qué puede saber la IA de tu salud",
+      "leiras": "Los smartwatches detectan patrones de sueño, ritmo cardíaco y movimiento. Descubre qué significan sus análisis y cuáles son sus límites.",
+      "ujj": "3a89a45adbe9",
+      "at": "2026-12-06T16:52:33.423Z"
+    },
+    "hu": {
+      "cim": "Mit árul el rólad az AI-okosóra?",
+      "leiras": "Tudd meg, milyen mintákat fedezhet fel az AI az alvásodban, a pulzusodban és a mozgásodban, és hol vannak ezeknek az értelmezéseknek a korlátai.",
+      "ujj": "3a89a45adbe9",
+      "at": "2026-12-06T16:52:33.645Z"
+    }
+  },
+  "picking-the-right-ai-model-for-your-automation-workflows": {
+    "es": {
+      "cim": "Elige un modelo de IA para automatizar tareas",
+      "leiras": "Aprende en qué se diferencian GPT, Gemini y Claude al crear automatizaciones sin código con Zapier y Make, y qué tareas encaja con cada uno.",
+      "ujj": "dcf5b18286f3",
+      "at": "2026-12-06T16:52:33.424Z"
+    },
+    "hu": {
+      "cim": "AI-modell választása automatizáláshoz",
+      "leiras": "Ismerd meg, miben tér el a GPT, a Gemini és a Claude a Zapierben és a Make-ben használható, kód nélküli automatizálásoknál.",
+      "ujj": "dcf5b18286f3",
+      "at": "2026-12-06T16:52:33.646Z"
+    }
+  },
+  "your-ai-assistant-can-now-read-your-dropbox-here-s-what-that-actually-": {
+    "es": {
+      "cim": "Haz preguntas a Claude sobre tu Dropbox",
+      "leiras": "Conecta Claude con Dropbox y haz preguntas en lenguaje natural sobre tus archivos guardados para entender qué aporta al trabajo diario.",
+      "ujj": "04ebd19f45ea",
+      "at": "2026-12-06T16:52:33.425Z"
+    },
+    "hu": {
+      "cim": "Kérdezz rá a Dropbox-fájljaidra a Claude-dal",
+      "leiras": "A Claude a Dropboxhoz kapcsolva egyszerű kérdésekre válaszolhat a fájljaidról. Tudd meg, mit jelent ez a mindennapi munkában.",
+      "ujj": "04ebd19f45ea",
+      "at": "2026-12-06T16:52:33.648Z"
+    }
+  },
+  "what-microsoft-365-copilot-can-do-in-powerpoint-and-how-to-find-it": {
+    "es": {
+      "cim": "Qué hace Microsoft 365 Copilot en PowerPoint",
+      "leiras": "Conoce las funciones documentadas de Microsoft 365 Copilot en PowerPoint, cuándo necesitas licencia y cómo comprobar si está disponible.",
+      "ujj": "1fedd38d87fd",
+      "at": "2026-12-06T16:52:33.426Z"
+    },
+    "hu": {
+      "cim": "Microsoft 365 Copilot a PowerPointban",
+      "leiras": "Nézd meg, mely Microsoft 365 Copilot-funkciók dokumentáltak a PowerPointban, kellhet-e külön licenc, és hogyan ellenőrizd a hozzáférést.",
+      "ujj": "1fedd38d87fd",
+      "at": "2026-12-06T16:52:33.649Z"
+    }
+  },
+  "ai-color-grading-from-a-reference-picture-what-it-actually-does": {
+    "es": {
+      "cim": "Color grading con IA a partir de una imagen",
+      "leiras": "Descubre cómo funciona el color grading de vídeo con una sola imagen de referencia, sin ajustar controles, y qué implica para tus vídeos.",
+      "ujj": "5ed9a34fdf45",
+      "at": "2026-12-06T16:52:33.427Z"
+    },
+    "hu": {
+      "cim": "AI-színosztályozás referenciaképpel",
+      "leiras": "Ismerd meg, hogyan működik a videók AI-alapú színosztályozása egyetlen referenciaképpel, csúszkák állítgatása nélkül, és mit jelent ez neked.",
+      "ujj": "5ed9a34fdf45",
+      "at": "2026-12-06T16:52:33.651Z"
+    }
+  },
+  "turn-a-meeting-transcript-into-a-to-do-list-with-owners-and-deadlines-": {
+    "hu": {
+      "cim": "Értekezlet-jegyzőkönyvből feladatlista a Cohere-rel",
+      "leiras": "Másold be az értekezlet szövegét a Cohere chatjébe, és készíts tiszta listát a feladatokról, felelősökről és határidőkről.",
+      "ujj": "e8fe28305e74",
+      "at": "2026-12-06T16:52:36.938Z"
+    },
+    "es": {
+      "cim": "Convierte una reunión en tareas con Cohere",
+      "leiras": "Pega la transcripción de una reunión en el chat de Cohere y obtén tareas claras, responsables y plazos para copiarlos en tu gestor.",
+      "ujj": "e8fe28305e74",
+      "at": "2026-12-06T16:52:40.522Z"
+    }
+  },
+  "this-week-in-ai-the-5-stories-that-matter-august-9-2026": {
+    "hu": {
+      "cim": "A hét AI-hírei: ChatGPT, tinik és videós eszközök",
+      "leiras": "Új kutatások a tinikről és az AI-chatbotokról, hétköznapi ChatGPT-tippek, a Picsart Seedance eszköze és az AI munkahelyi használata.",
+      "ujj": "13d34d4e5d90",
+      "at": "2026-12-06T16:52:36.940Z"
+    },
+    "es": {
+      "cim": "Esta semana en IA: usos de ChatGPT y vídeo",
+      "leiras": "Descubre investigaciones sobre adolescentes y chatbots, usos diarios de ChatGPT, Seedance en PicsArt y la IA en empresas fiscales.",
+      "ujj": "13d34d4e5d90",
+      "at": "2026-12-06T16:52:40.524Z"
+    }
+  },
+  "what-a-new-ai-center-in-indonesia-tells-us-about-ai-skills-worldwide": {
+    "es": {
+      "cim": "Un centro de IA en Indonesia forma talento local",
+      "leiras": "Descubre qué revela un nuevo centro universitario de IA creado con NVIDIA sobre la formación de talento local, aunque nunca viajes allí.",
+      "ujj": "9178d2d383ae",
+      "at": "2026-12-06T16:52:37.856Z"
+    },
+    "hu": {
+      "cim": "Mit árul el az indonéz AI-központ",
+      "leiras": "Egy új indonéz egyetemi AI-központ mutatja meg, miért képeznek az országok saját szakembereket, és miért érint ez téged is.",
+      "ujj": "9178d2d383ae",
+      "at": "2026-12-06T16:52:38.054Z"
+    }
+  },
+  "ai-video-tools-are-starting-to-generate-sound-alongside-their-clips": {
+    "es": {
+      "cim": "La IA ya genera sonido junto con el vídeo",
+      "leiras": "Herramientas como Kling crean diálogos y sonido ambiente al mismo tiempo que el vídeo. Descubre qué implica para quienes crean contenido.",
+      "ujj": "ac1d47cadafa",
+      "at": "2026-12-06T16:52:37.857Z"
+    },
+    "hu": {
+      "cim": "Az AI-videógenerátorok már hangot is készítenek",
+      "leiras": "A Klinghez hasonló AI-videógenerátorok már a videóval együtt párbeszédet és környezeti hangokat is készítenek. Megmutatjuk, mit jelent ez neked.",
+      "ujj": "ac1d47cadafa",
+      "at": "2026-12-06T16:52:38.056Z"
+    }
+  },
+  "how-ai-can-help-you-actually-see-your-spreadsheet-data": {
+    "es": {
+      "cim": "Cómo usar Gemini en Google Sheets con tus datos",
+      "leiras": "Aprende a pedir respuestas y gráficos sobre tus datos con Gemini en Google Sheets, además de conocer sus límites y cómo hacerle preguntas.",
+      "ujj": "2c12515cbd60",
+      "at": "2026-12-06T16:52:37.858Z"
+    },
+    "hu": {
+      "cim": "Így kérdezz az adataidról a Geminiben",
+      "leiras": "Megmutatjuk, hogyan válaszol a Gemini a Google Sheets adataival kapcsolatos kérdéseidre, hogyan ajánl diagramokat, és mire figyelj a kérdéseknél.",
+      "ujj": "2c12515cbd60",
+      "at": "2026-12-06T16:52:38.057Z"
+    }
+  },
+  "picsart-brings-its-ai-playground-to-your-desktop-what-it-does": {
+    "es": {
+      "cim": "Picsart AI Playground llega a Mac y Windows",
+      "leiras": "Descubre qué ofrece Picsart AI Playground como aplicación de escritorio para Mac y Windows: modelos de IA, herramientas sin conexión y vídeo local.",
+      "ujj": "6c8fa8ea9b4f",
+      "at": "2026-12-06T16:52:37.860Z"
+    },
+    "hu": {
+      "cim": "Mit tud a Picsart asztali AI-alkalmazása",
+      "leiras": "A Picsart AI Playground natív Mac- és Windows-alkalmazássá vált. Megmutatjuk az AI-modelleket, az offline eszközöket és a helyi videószerkesztést.",
+      "ujj": "6c8fa8ea9b4f",
+      "at": "2026-12-06T16:52:38.058Z"
+    }
+  },
+  "how-to-use-ai-for-competitor-ad-analysis-and-on-brand-ad-creation": {
+    "es": {
+      "cim": "Analiza anuncios de la competencia con IA",
+      "leiras": "Aprende a estudiar anuncios de la competencia con Claude o ChatGPT y a crear propuestas nuevas que mantengan la voz de tu marca.",
+      "ujj": "22a3785feee9",
+      "at": "2026-12-06T16:52:37.861Z"
+    },
+    "hu": {
+      "cim": "Elemezd a versenytársak hirdetéseit AI-val",
+      "leiras": "Ismerd meg, hogyan elemezhetsz Claude-dal vagy ChatGPT-vel 5–10 hirdetést, majd készíthetsz új szövegeket a saját márkád hangján.",
+      "ujj": "22a3785feee9",
+      "at": "2026-12-06T16:52:38.059Z"
+    }
+  },
+  "ai-authorship-tracking-is-coming-to-classrooms-what-students-and-teach": {
+    "es": {
+      "cim": "Qué es el seguimiento de autoría con IA",
+      "leiras": "Descubre cómo las escuelas registran lo que escribes, pegas o generas con IA, y qué deben saber estudiantes y profesores sobre estas herramientas.",
+      "ujj": "a2f014733392",
+      "at": "2026-12-06T16:52:37.862Z"
+    },
+    "hu": {
+      "cim": "Mit jelent az AI-szerzőség követése az iskolában",
+      "leiras": "Az iskolák egyre több olyan eszközt használnak, amely rögzíti, mit gépeltél, illesztettél be vagy készítettél AI-val. Ezt tudnod kell.",
+      "ujj": "a2f014733392",
+      "at": "2026-12-06T16:52:38.061Z"
+    }
+  },
+  "plan-a-week-long-trip-itinerary-with-copilot-from-a-simple-destination": {
+    "es": {
+      "cim": "Planifica una semana de viaje con Copilot",
+      "leiras": "Convierte una lista de ciudades y fechas en un itinerario diario con tiempos de viaje entre paradas usando GitHub Copilot Chat en el navegador.",
+      "ujj": "45e644de564f",
+      "at": "2026-12-06T16:52:37.863Z"
+    },
+    "hu": {
+      "cim": "Tervezz egyhetes utazást Copilottal",
+      "leiras": "Adj meg néhány várost és dátumot, a GitHub Copilot Chat pedig napról napra megtervezi az utat a megállók közötti útidőkkel együtt.",
+      "ujj": "45e644de564f",
+      "at": "2026-12-06T16:52:38.062Z"
+    }
+  },
+  "how-ai-is-changing-data-work-and-what-that-means-for-you": {
+    "es": {
+      "cim": "Cómo cambia la IA tu trabajo con datos",
+      "leiras": "La IA escribe consultas SQL, detecta valores atípicos y explica gráficos. Descubre qué sigue en manos de las personas y cómo mantenerte al día.",
+      "ujj": "0c1cb1ee20cc",
+      "at": "2026-12-06T16:52:37.863Z"
+    },
+    "hu": {
+      "cim": "Így alakítja át az AI az adatelemzést",
+      "leiras": "Az AI SQL-lekérdezéseket ír, kiugró értékeket keres és közérthetően magyarázza a diagramokat. Megmutatjuk, mi marad a te feladatod.",
+      "ujj": "0c1cb1ee20cc",
+      "at": "2026-12-06T16:52:38.064Z"
+    }
+  },
+  "how-to-spot-a-phishing-email-or-scam-text-before-you-click": {
+    "es": {
+      "cim": "Detecta correos de phishing y mensajes falsos",
+      "leiras": "Aprende a reconocer señales de phishing, verifica el mensaje con la empresa real y denúncialo; un asistente de IA puede ayudarte a entenderlo.",
+      "ujj": "3cd40962a5af",
+      "at": "2026-12-06T16:52:37.865Z"
+    },
+    "hu": {
+      "cim": "Ismerd fel az adathalász üzeneteket",
+      "leiras": "Tanuld meg felismerni az adathalász e-mailek és csaló üzenetek jeleit, ellenőrizd őket a valódi cégnél, majd jelentsd a gyanús tartalmat.",
+      "ujj": "3cd40962a5af",
+      "at": "2026-12-06T16:52:38.066Z"
+    }
+  },
+  "chatgpt-is-testing-ads-what-free-users-should-know": {
+    "es": {
+      "cim": "ChatGPT prueba anuncios en su versión gratuita",
+      "leiras": "OpenAI prueba anuncios en la versión gratuita de ChatGPT. Conoce qué dice sobre las etiquetas, las respuestas y la privacidad.",
+      "ujj": "0fc0eb4ec7d7",
+      "at": "2026-12-06T16:52:37.866Z"
+    },
+    "hu": {
+      "cim": "A ChatGPT ingyenes verziójában hirdetéseket tesztel",
+      "leiras": "Az OpenAI hirdetéseket tesztel a ChatGPT ingyenes verziójában. Megmutatjuk, mi marad változatlan a címkék, a válaszok és az adatvédelem terén.",
+      "ujj": "0fc0eb4ec7d7",
+      "at": "2026-12-06T16:52:38.067Z"
+    }
+  },
+  "how-to-plan-a-kids-birthday-party-without-losing-your-mind": {
+    "hu": {
+      "cim": "Gyerekzsúr tervezése lépésről lépésre",
+      "leiras": "Kövesd a nyugodt, hétlépéses tervet a dátumtól és témától a vendéglistán, költségkereten és ételen át a nagy napi menetrendig.",
+      "ujj": "511c72d81c66",
+      "at": "2026-12-06T16:52:38.253Z"
+    },
+    "es": {
+      "cim": "Cómo organizar una fiesta infantil paso a paso",
+      "leiras": "Sigue un plan tranquilo para elegir fecha, temática, invitados, presupuesto, comida y tareas del día, sin prisas ni olvidos.",
+      "ujj": "511c72d81c66",
+      "at": "2026-12-06T16:52:40.525Z"
+    }
+  },
+  "ai-video-generators-like-seedance-in-picsart-what-they-actually-do": {
+    "hu": {
+      "cim": "Seedance videógenerálás a Picsartban: mire jó",
+      "leiras": "A Picsart Seedance-alapú videógenerálást kínál. Tudd meg, mire jók a szövegből videót készítő eszközök, hol vannak a korlátaik, és hogyan próbáld ki.",
+      "ujj": "57392691bc29",
+      "at": "2026-12-06T16:52:38.256Z"
+    },
+    "es": {
+      "cim": "Seedance, el generador de vídeo con IA de Picsart",
+      "leiras": "Descubre qué hacen los generadores de vídeo a partir de prompts, dónde fallan y cómo probar la herramienta de Seedance en Picsart.",
+      "ujj": "57392691bc29",
+      "at": "2026-12-06T16:52:40.527Z"
+    }
+  },
+  "elevenlabs-tts-models-explained-which-one-fits-your-project": {
+    "hu": {
+      "cim": "ElevenLabs szövegfelolvasó modellek: melyiket válaszd",
+      "leiras": "Tudd meg, mit jelent a szövegfelolvasás, és miben tér el az ElevenLabs három modellje: az Eleven v3 kifejező, a Flash v2.5 pedig gyors.",
+      "ujj": "290aee46581b",
+      "at": "2026-12-06T16:52:38.260Z"
+    },
+    "es": {
+      "cim": "Modelos de texto a voz de ElevenLabs",
+      "leiras": "Entiende qué es el texto a voz y cómo se diferencian Eleven v3 y Flash v2.5 de ElevenLabs para elegir según tu proyecto.",
+      "ujj": "290aee46581b",
+      "at": "2026-12-06T16:52:40.528Z"
+    }
   }
 }
