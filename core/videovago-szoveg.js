@@ -143,7 +143,7 @@ const HU = {
       render: 'A videó elkészítése…'
     },
     s3: 'Nézd át a videót',
-    elonezet: 'Előnézet', play: 'Lejátszás', pause: 'Szünet', pozicio: 'Pozíció a videóban',
+    elonezet: 'Előnézet', play: 'Lejátszás', pause: 'Megállítás', pozicio: 'Pozíció a videóban',
     szavakH: 'Felirat', szavakTip: 'Koppints egy szóra, ha ki akarod javítani. Ha kitörlöd a szót, kikerül a feliratból.',
     szoSzerk: 'Szó szerkesztése',
     vagasokH: 'Vágások', vagasInfo: '{n} szünet kivágva · {a} → {b}', nincsVagas: 'Ebben a videóban nincs kivágható szünet.',
@@ -156,7 +156,7 @@ const HU = {
     hibak: {
       hosszu: 'Ez a videó hosszabb 3 percnél. Válassz egy rövidebbet.',
       nagy: 'Ez a fájl nagyobb 300 MB-nál. Válassz egy kisebbet.',
-      nemVideo: 'Ezt a fájlt nem tudtuk videóként beolvasni. Próbálj meg egy MP4 vagy MOV fájlt.',
+      nemVideo: 'Ezt a fájlt nem tudtuk videóként beolvasni. Próbálkozz egy MP4 vagy MOV fájllal.',
       nincsBeszed: 'Nem találtunk beszédet, ezért nincs felirat. A szüneteket így is kivágtuk, a videót letöltheted.',
       nincsHang: 'Ebben a videóban nincs hang, ezért nincs mit vágni vagy feliratozni. Letöltheted így is.',
       nincsFelirat: 'A felirat most nem érhető el (a beszédfelismerő modell nem töltődött be). A videót felirat nélkül vágtuk ki.',
@@ -178,12 +178,12 @@ const HU = {
     lepesek: [
       { ikon: '💡', cim: 'Indulj egyetlen ötlettel', link: 'pb',
         szoveg: 'Válassz egy ötletet egyetlen videóhoz. Írd le néhány rövid mondatban, amit hangosan is el tudsz mondani, és a lényeggel kezdj. Ha segítség kell a forgatókönyvhöz, a Promptépítő a nyers ötletedből világos kérést formál egy MI-asszisztensnek.' },
-      { ikon: '🎥', cim: 'Vegyél fel jó fényben',
+      { ikon: '🎥', cim: 'Forgass jó fényben',
         szoveg: 'Olyan helyen forgass, ahol a fény lágy és egyenletes, lehetőleg előtted van, nem a hátad mögött. Tartsd stabilan a kamerát, az arcod vagy a bemutatott tárgy pedig legyen jól bent a képben. Ha elhibázol egy mondatot, tarts egy kis szünetet, és mondd újra, mert a szünetet utána könnyű kivágni.' },
       { ikon: '🎧', cim: 'Tartsd tisztán a hangot',
         szoveg: 'A jó hang fontosabb az éles képnél. Válassz csendes helyiséget, kapcsold ki a ventilátort, a tévét és mindent, ami zümmög, a mikrofont pedig tartsd közel a szádhoz. Vegyél fel tíz másodpercet, és hallgasd meg fejhallgatóval, mielőtt a többit felveszed.' },
       { ikon: '✂️', cim: 'Vágd ki a csendeket', link: 'vago',
-        szoveg: 'A hosszú szünetek lassúvá teszik a videót, és ezeket a legkönnyebb kivenni. A Videóvágó megkeresi a néma szakaszokat, és kivágja őket helyetted, a szünetet pedig megtarthatod, ha szeretnéd. Kezdd az enyhe beállítással, és csak akkor válts erősebbre, ha a videó még mindig vontatott.' },
+        szoveg: 'A hosszú szünetek lassúvá teszik a videót, és ezeket a legkönnyebb kivágni. A Videóvágó megkeresi a néma szakaszokat, és kivágja őket helyetted — ha szeretnéd, bármelyik szünetet megtarthatod. Kezdd az enyhe beállítással, és csak akkor válts erősebbre, ha a videó még mindig vontatott.' },
       { ikon: '💬', cim: 'Tegyél rá feliratot', link: 'vago',
         szoveg: 'A felirat megkönnyíti a beszéd követését, különösen annak, aki hang nélkül nézi a videót. A Videóvágó MI-vel írja meg, és bármelyik szót kijavíthatod, ha rákoppintasz. Olvasd át egyszer, mert a neveket és a ritka szavakat könnyű eltéveszteni.' },
       { ikon: '📱', cim: 'Állítsd álló formátumba',
@@ -266,7 +266,7 @@ const ES = {
     title: 'Taller para creadores: 9 pasos de la idea al vídeo terminado',
     meta: 'Nueve pasos de la idea al vídeo terminado: idea, grabación, sonido, corte, subtítulos, formato vertical, locución, aviso de IA y publicación, con consejos prácticos.',
     h1: 'Taller para creadores: de la idea al vídeo terminado',
-    lead: 'Ya grabes con el teléfono o con una cámara, estos nueve pasos te acompañan desde la primera idea hasta la publicación. Cada uno trae consejos breves y prácticos, y algunos incluyen una herramienta gratuita integrada.',
+    lead: 'Ya sea que grabes con el teléfono o con una cámara, estos nueve pasos te acompañan desde la primera idea hasta la publicación. Cada uno trae consejos breves y prácticos, y algunos incluyen una herramienta gratuita integrada.',
     lepesCim: 'Los nueve pasos',
     vagoBtn: 'Abrir el Cortador de vídeo', pbBtn: 'Abrir el Creador de prompts',
     lepesek: [
