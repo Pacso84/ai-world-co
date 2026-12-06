@@ -253,10 +253,10 @@ t('🔒 a kapcsoló az elkészült kódban KI van', () => {
   assert.equal(VO.KREATOR_MUHELY_BE, false);
 });
 
-t('🎞️ videóeszköz-felismerés: Kling/ElevenLabs/Suno igen, ChatGPT/Midjourney nem', () => {
+t('🎞️ videóeszköz-felismerés: Kling/Google Flow igen; hang/zene (ElevenLabs, Suno), ChatGPT, Midjourney nem', () => {
   assert.equal(typeof VO.videoUtmutatoE, 'function', 'videoUtmutatoE hiányzik');
-  for (const a of [{ tool: 'Kling' }, { tool: 'ElevenLabs' }, { company: 'Suno' }, { tool: 'Google Flow' }]) assert.equal(VO.videoUtmutatoE(a), true, JSON.stringify(a));
-  for (const a of [{ tool: 'ChatGPT' }, { tool: 'Midjourney' }, {}, { tool: '' }]) assert.equal(VO.videoUtmutatoE(a), false, JSON.stringify(a));
+  for (const a of [{ tool: 'Kling' }, { tool: 'Google Flow' }]) assert.equal(VO.videoUtmutatoE(a), true, JSON.stringify(a));
+  for (const a of [{ tool: 'ChatGPT' }, { tool: 'Midjourney' }, { tool: 'ElevenLabs' }, { tool: 'Suno' }, { company: 'Suno' }, { company: 'ElevenLabs' }, {}, { tool: '' }]) assert.equal(VO.videoUtmutatoE(a), false, JSON.stringify(a));
 });
 
 t('🧰 az eszközsáv: muhelyHref nélkül változatlan, vele harmadik csempe a /creators-ra', () => {
