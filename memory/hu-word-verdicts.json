@@ -2296,6 +2296,7 @@
     "processzorokra",
     "processzoron",
     "produktívabb",
+    "produktívabbnak",
     "produktívabbá",
     "professzorod",
     "profitmarzs",
@@ -2351,6 +2352,7 @@
     "promptolássá",
     "promptolást",
     "promptpélda",
+    "promptpéldákat",
     "promptreceptet",
     "promptsablon",
     "promptsablonod",
@@ -2808,6 +2810,7 @@
     "szövegkönyvet",
     "szövegmennyiségen",
     "szövegmennyiséget",
+    "szövegsorod",
     "szövegsorok",
     "szövegtömeget",
     "szövegösszefoglalás",
@@ -3301,6 +3304,7 @@
     "wolframizzó",
     "wordcounter",
     "wordmark",
+    "workslop",
     "wp-admin",
     "xai-fiók",
     "xai-fiókoddal",
@@ -6712,11 +6716,16 @@
       "correct": "webináren",
       "at": "2026-12-04",
       "mondattal": true
+    },
+    "ablakkban": {
+      "correct": "ablakban",
+      "at": "2026-12-06",
+      "mondattal": true
     }
   },
   "scan": {
-    "at": "2026-12-05",
-    "files": 972,
-    "candidates": 1
+    "at": "2026-12-06",
+    "files": 977,
+    "candidates": 5
   }
 }
