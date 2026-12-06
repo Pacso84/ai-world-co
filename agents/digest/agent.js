@@ -21,6 +21,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { digestFuthat, hetKulcs } from '../../core/heti-utemezes.js';   // 🗓️ 2026-11-16 vasárnapi hét-jelző + pótlás
+import { digestLinkJavit } from '../../core/digest-link-javito.js';   // 🔗 2026-12-06: az AI a levágott slugot „kiegészítette” → 404
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -117,6 +118,14 @@ function enrichWithImages(md) {
   );
 }
 
+// 🔗 LINK-JAVÍTÁS (2026-12-06): a cikk-linkeket az ÁTADOTT címekhez igazítja (core/digest-link-javito.js).
+function linkJavit(md, items) {
+  const r = digestLinkJavit(md, items);
+  for (const j of r.javitott) console.log(`   🔗 Belső link javítva: ${j.rossz} → ${j.jo}`);
+  for (const x of r.ismeretlen) console.log(`   ⚠️ Nem átadott cikk-link maradt a heti cikkben: /article/${x}`);
+  return r.md;
+}
+
 function buildPrompt(items, exactTitle, dateStr) {
   const list = items.map((it, i) => `${i + 1}. "${it.title}" — ${it.subtitle} (source: ${it.source}) [link: ${it.url}]`).join('\n');
   return `Below are this week's articles from our own site. Pick the FIVE most important for everyday readers (variety matters: different companies/topics), then write our weekly roundup article.
@@ -168,12 +177,12 @@ async function main() {
   const prompt = buildPrompt(items, exactTitle, dateStr);
 
   let response = await ask(prompt, { agentName: AGENT_NAME, systemPrompt: SYSTEM_PROMPT, maxTokens: 3000 });
-  if (response) response.text = repairDigest(response.text);   // sérült belső linkek + hiányzó mezők javítása
+  if (response) response.text = linkJavit(repairDigest(response.text), items);   // sérült belső linkek + hiányzó mezők javítása
   if (response && !selfCheck(response.text)) {
     console.log('   ↻ Hiányos szerkezet (frontmatter / záró szekció / belső linkek) — újrapróbálom nyomatékkal...');
     const retry = await ask(prompt + `\n\n⚠️ CRITICAL: You MUST include (1) the YAML frontmatter, (2) an H1 heading line "# ${exactTitle}" right after the frontmatter, (3) at least 5 [Read the full story](...) links from the provided list, and (4) a "## What this means for you" H2 section. Write the complete article again.`,
       { agentName: AGENT_NAME, systemPrompt: SYSTEM_PROMPT, maxTokens: 3000 });
-    if (retry) retry.text = repairDigest(retry.text);
+    if (retry) retry.text = linkJavit(repairDigest(retry.text), items);
     if (retry && selfCheck(retry.text)) { retry.costUsd += response.costUsd; response = retry; }
   }
   if (!response || !selfCheck(response.text)) {
