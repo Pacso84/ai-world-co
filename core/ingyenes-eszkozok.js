@@ -414,10 +414,11 @@ export function biztonsagosHtml(sz, { lp = '', hirdetes = '' } = {}) {
 }
 
 /** 🧩 Promptépítő: cél-csempék → kérdések → csevegőablak a promptoddal + prompt-erő mérő. */
-export function promptEpitoHtml(sz, { lp = '', hirdetes = '' } = {}) {
+export function promptEpitoHtml(sz, { lp = '', hirdetes = '', kreator = false } = {}) {
   const p = sz.pb;
   const opciok = (lista, any) => `<option value="">${esc(any)}</option>` + lista.map(v => `<option>${esc(v)}</option>`).join('');
-  const adat = { labels: sz.labels, pb: { rows: p.rows, empty: p.empty, copied: p.copied, pii: p.pii, goals: p.goals, eroSzint: p.eroSzint }, kulcs: ATADAS_KULCS, spUrl: `${lp}/${ESZKOZ_UTAK.sp}` };
+  const adat = { labels: sz.labels, pb: { rows: p.rows, empty: p.empty, copied: p.copied, pii: p.pii, goals: p.goals, eroSzint: p.eroSzint, ...(kreator ? { kreatorGoals: p.kreatorGoals } : {}) }, kulcs: ATADAS_KULCS, spUrl: `${lp}/${ESZKOZ_UTAK.sp}` };
+  const celGomb = g => `<button type="button" class="fx-goal" data-goal="${g.id}" aria-pressed="false"><span class="fx-goal-i" aria-hidden="true">${esc(g.label.split(' ')[0])}</span><span class="fx-goal-l">${esc(g.label.split(' ').slice(1).join(' '))}</span><span class="fx-goal-d">${esc(g.desc)}</span></button>`;
   const mezoje = { feladat: 'pbFeladat', hatter: 'pbHatter', kinek: 'pbKinek', formatum: 'pbFormatum' };
   const ing = ['feladat', 'hatter', 'kinek', 'formatum'].map(k => `<li><button type="button" class="fx-ing" id="pbIng-${k}" data-mezo="${mezoje[k]}"><span class="fx-ing-d" aria-hidden="true"></span>${esc(p.ing[k])}</button></li>`).join('');
   return `<div class="fx-page fx-pb">
@@ -429,8 +430,12 @@ export function promptEpitoHtml(sz, { lp = '', hirdetes = '' } = {}) {
   </section>
   <p class="fx-goals-h" id="pbGoalsH">${esc(p.goalsH)}</p>
   <div class="fx-goals" role="group" aria-labelledby="pbGoalsH">
-    ${p.goals.map(g => `<button type="button" class="fx-goal" data-goal="${g.id}" aria-pressed="false"><span class="fx-goal-i" aria-hidden="true">${esc(g.label.split(' ')[0])}</span><span class="fx-goal-l">${esc(g.label.split(' ').slice(1).join(' '))}</span><span class="fx-goal-d">${esc(g.desc)}</span></button>`).join('\n    ')}
-  </div>
+    ${p.goals.map(celGomb).join('\n    ')}
+  </div>${kreator ? `
+  <p class="fx-goals-h" id="pbKreatorH">${esc(p.kreatorH)}</p>
+  <div class="fx-goals fx-goals--kreator" role="group" aria-labelledby="pbKreatorH">
+    ${p.kreatorGoals.map(celGomb).join('\n    ')}
+  </div>` : ''}
   <section class="fx-pad fx-pad--pb">
     <div class="fx-lap fx-kerdesek">
       <div class="fx-mezo"><label class="fx-label" for="pbFeladat"><span class="fx-ing-d" data-ing="feladat" aria-hidden="true"></span>${esc(p.feladat)}</label>
@@ -492,9 +497,11 @@ export function promptEpitoHtml(sz, { lp = '', hirdetes = '' } = {}) {
   }
   function valaszt(sel, v){ if (!v) { sel.value = ''; return; } var van = false; for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) van = true;
     if (!van) { var o = document.createElement('option'); o.textContent = v; sel.appendChild(o); } sel.value = v; }
-  document.querySelector('.fx-goals').addEventListener('click', function(e){
+  var celok = S.pb.goals.concat(S.pb.kreatorGoals || []);
+  function celGombKeres(id){ var bs = document.querySelectorAll('.fx-goal'); for (var i = 0; i < bs.length; i++) if (bs[i].getAttribute('data-goal') === id) return bs[i]; return null; }
+  function celKattint(e){
     var b = e.target.closest ? e.target.closest('.fx-goal') : null; if (!b) return;
-    var g = S.pb.goals.filter(function(x){ return x.id === b.getAttribute('data-goal'); })[0]; if (!g) return;
+    var g = celok.filter(function(x){ return x.id === b.getAttribute('data-goal'); })[0]; if (!g) return;
     Array.prototype.forEach.call(document.querySelectorAll('.fx-goal'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     f.feladat.value = g.feladat; f.kinek.value = g.kinek || '';
     valaszt(f.hangnem, g.hangnem); valaszt(f.formatum, g.formatum); valaszt(f.hossz, g.hossz);
@@ -502,7 +509,8 @@ export function promptEpitoHtml(sz, { lp = '', hirdetes = '' } = {}) {
     // az első [kitöltendő] részt kijelöljük — azonnal át lehet írni
     var i = g.feladat.indexOf('['), j = g.feladat.indexOf(']', i);
     f.feladat.focus(); if (i >= 0 && j > i && f.feladat.setSelectionRange) f.feladat.setSelectionRange(i, j + 1);
-  });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.fx-goals'), function(cs){ cs.addEventListener('click', celKattint); });
   // a hiányzó hozzávalóra kattintva a mezőjére ugrunk
   document.querySelector('.fx-tippek').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.fx-ing') : null; if (!b) return;
@@ -513,6 +521,11 @@ export function promptEpitoHtml(sz, { lp = '', hirdetes = '' } = {}) {
   copyB.addEventListener('click', function(){ masol(utolso, copyB, S.pb.copied); });
   $('pbPiiB').addEventListener('click', function(){ try { sessionStorage.setItem(S.kulcs, utolso); } catch (e) {} location.href = S.spUrl; });
   frissit();
+  // mélylink: ?cel=<id> → a megfelelő cél-gomb automatikus kiválasztása (ismeretlen id → semmi)
+  var cm = /[?&]cel=([^&#]*)/.exec(location.search);
+  if (cm) { var celId = ''; try { celId = decodeURIComponent(cm[1]); } catch (e) {}
+    var cb = celId ? celGombKeres(celId) : null;
+    if (cb) { cb.click(); if (cb.scrollIntoView) cb.scrollIntoView({ block: 'center' }); } }
 })();
 </script>`;
 }

@@ -3455,7 +3455,7 @@ function buildPromptBuilderPage() {
   const sz = eszkozSzoveg(LANG);
   return pageShell({ title: `${sz.pb.name}: ${sz.pb.h1} — ${SITE.name}`, description: sz.pb.meta, noIntro: true,
     pagePath: `${ESZKOZ_UTAK.pb}.html`, jsonld: eszkozJsonLd(sz.pb.name, sz.pb.meta, ESZKOZ_UTAK.pb),
-    bodyContent: promptEpitoHtml(sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG) }) });
+    bodyContent: promptEpitoHtml(sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG), kreator: KREATOR_MUHELY_BE }) });   // 🎬 2026-12-06: kreátor-sablonok (kapcsoló mögött)
 }
 
 // 🎬 VIDEÓVÁGÓ + KREÁTOR-MŰHELY (2026-12-06, Task 7) — CSAK a KREATOR_MUHELY_BE kapcsolóval készül el (alapból KI).
@@ -3473,7 +3473,7 @@ function buildCreatorsPage() {
     pagePath: `${VAGO_UTAK.muhely}.html`,
     jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: sz.muhely.name, description: sz.muhely.meta,
       url: `${SITE.url}${lp}/${VAGO_UTAK.muhely}`, isAccessibleForFree: true, inLanguage: HTML_LANG[LANG] || LANG },
-    bodyContent: muhelyHtml(sz, { lp, hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref: `${lp}/${ESZKOZ_UTAK.pb}` }) });
+    bodyContent: muhelyHtml(sz, { lp, hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref: `${lp}/${ESZKOZ_UTAK.pb}?cel=script` }) });
 }
 
 // ===================================================================
