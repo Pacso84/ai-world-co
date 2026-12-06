@@ -10416,10 +10416,23 @@
       "audience": "both",
       "level": "intermediate",
       "angle": "Save your instructions and reference text in a Gem once, so the same weekly task, such as a meeting recap format, starts from the same setup every time.",
-      "status": "todo",
+      "status": "done",
       "icon": "💎",
       "proposed_at": "2026-12-03T09:16:59.610Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-06T05:28:03.647Z",
+        "ok": true,
+        "url": "https://support.google.com/gemini/answer/15146780"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/15146780",
+          "title": "Use Gems in Gemini Apps - Computer"
+        }
+      ],
+      "written_at": "2026-12-06T05:28:35.731Z"
     },
     {
       "id": "how-to-describe-a-simple-automation-in-plain-words-with-zapi",
@@ -10537,7 +10550,7 @@
       "audience": "both",
       "level": "beginner",
       "angle": "Ask any free AI assistant to turn a rough idea into three short, vivid image descriptions, then paste the best one into Midjourney as your prompt.",
-      "status": "todo",
+      "status": "done",
       "icon": "💡",
       "proposed_at": "2026-12-04T00:15:30.747Z",
       "proposed_by": "trend-kutato",
@@ -10548,7 +10561,8 @@
           "google-javaslat"
         ],
         "datum": "2026-12-04"
-      }
+      },
+      "written_at": "2026-12-06T05:28:57.967Z"
     }
   ],
   "trend_proba": [

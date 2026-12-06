@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "written_at": "2026-12-06T05:26:35.284Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0032653,
+    "original_draft": "2026-11-30T20-39-52-770Z_xai-news_Grok__Grok_in_X_-_xAI.json",
+    "source_id": "xai-news",
+    "source_name": "xAI (hivatalos, Google News szűrve)",
+    "source_link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9nQWI0NWVvREpEMVdTaHdZbGJkaGFDVU1POERhTl9pNmpodTZvYlU2bXNzajdIZ3Q5OE1Sa2JYclVrOHM?oc=5",
+    "source_links": [
+      "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9nQWI0NWVvREpEMVdTaHdZbGJkaGFDVU1POERhTl9pNmpodTZvYlU2bXNzajdIZ3Q5OE1Sa2JYclVrOHM?oc=5"
+    ],
+    "source_snippet_len": 19,
+    "source_text_via": [
+      "kivonat"
+    ],
+    "source_text_len": 19,
+    "source_text_key": "589e135f98ef8dd4",
+    "source_overlap_words": 3,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-06T05:27:13.793Z",
+    "slug": "what-grok-in-x-is-and-who-it-may-help",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "OPENING_REPETITIVE: A legutóbbi 20 cikkből 6 kezdődik ugyanígy (\"if you…\"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel."
+      ],
+      "wordCount": 647
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-crafted explainer that stays within known facts, explains technical terms accessibly, and gives readers actionable steps while honestly acknowledging gaps in information. No prohibited content or clichés detected.",
+      "_aiCost": 0.0026208,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-06T05:27:42.402Z",
+    "guide_worthy": false,
+    "pairing_reason": "The article is an announcement that Grok is coming to X, but explicitly states features, availability, and pricing are not confirmed - users cannot actually use this feature today",
+    "image_v": 2,
+    "image_at": "2026-12-06T05:29:31.917Z",
+    "seo": {
+      "keywords": [
+        "what is grok in x",
+        "what does grok mean in x",
+        "what is grok ai in x",
+        "what does grok do in x",
+        "what is grok in x twitter"
+      ],
+      "seo_title": "What Is Grok in X and Who It May Help",
+      "meta_description": "xAI has announced Grok in X, but its features and availability are not confirmed yet. Here is what the name means and how to check the official details.",
+      "keresesek": [
+        "what's grok in x",
+        "what is grok in x app",
+        "what is grok in x twitter",
+        "what does grok do in x",
+        "what does grok mean in x",
+        "what is grok ai in x"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-06T05:30:43.197Z"
+    },
+    "fact_check_skip": "a forrás nem olvasható (0/1: túl rövid szöveg (11 karakter))",
+    "fact_check_skip_count": 1,
+    "fact_check_skip_at": "2026-12-06T05:32:57.534Z"
+  },
+  "article_markdown": "---\ntitle: \"What Grok in X Is and Who It May Help\"\nsubtitle: \"xAI has announced Grok inside X. Here is what that name means and how to check the details yourself.\"\ncategory: \"ai-news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"grok\", \"xai\", \"x\", \"ai-assistant\", \"getting-started\"]\n---\n\n# What Grok in X Is and Who It May Help\n\n> **In short:** xAI has announced \"Grok in X,\" which means its AI assistant Grok is coming to the social network X. The announcement we have gives only the name, so the exact features and availability are not confirmed yet.\n\nIf you scroll through X every day, you may soon see an AI assistant built into the app. That raises a simple question: what will it actually do for you? Here is what we know, what we don't, and how to find out more.\n\n## What the announcement tells us\n\nGrok is an AI assistant from xAI, the AI company behind it. An AI assistant is a program you talk to in everyday language, and it answers, summarizes, or writes text based on what you type. Under the hood it runs on a large language model (a computer system trained on huge amounts of text to predict and produce human-like language).\n\n\"Grok in X\" suggests that this assistant will be part of X, the platform formerly known as Twitter. That is the whole fact base for this article. The announcement does not describe the buttons, the menus, or the specific tasks Grok will handle inside X, so we will not guess at them.\n\n## What we can't confirm yet\n\nSeveral things matter to an everyday user, and none of them are settled in what we have:\n\n- **Which features** are included at launch\n- **Whether it is free** or part of a paid plan (for prices, check the official pricing page rather than any article, ours included)\n- **Which countries and devices** get it first\n- **How your posts and conversations** are handled for privacy\n\nWhen an answer is missing, treat it as unknown, not as \"no.\" Official help pages usually answer these questions first.\n\n## How to check the details yourself\n\n1. Go to X's official help resources or xAI's official website.\n2. Look for the announcement page and any linked help articles.\n3. Find the sections on features, availability, and privacy.\n4. Compare what you read with what you actually see in your app.\n\nYou'll know you're on track when you can say, in one sentence, what Grok does inside X and which part is still unclear.\n\n## What this means for you\n\n- **In everyday life**: If you already read or post on X, an assistant built into the app may help you make sense of long threads or draft a reply. Wait for the official details before you rely on it.\n- **For your business or work**: If you use X to follow news or customers, keep an eye on official updates so you know what information the assistant can and cannot provide.\n- **If you're just getting started**: You don't need to do anything yet. Learn what an AI assistant is, and try a free general chatbot in a low-stakes way so you know how to ask good questions.\n- **If you already use it**: Once the feature appears in your account, read the privacy notes before you paste personal or work details into it, and test it on public content first.\n\n## Wrap-up\n\nThe main news is simple: xAI's Grok is coming into X. The details that matter most to you, such as features, cost, and privacy, are not in the announcement we have, so they are not confirmed here. Your next step is to open X's official help resources or xAI's website today, read what they say about Grok in X, and decide how you want to use it once it reaches your account.",
+  "original_title": "Grok: Grok in X - xAI"
+}

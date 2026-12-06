@@ -1,0 +1,53 @@
+{
+  "started_at": "2026-12-06T05:27:09.898Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01878832,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-11-30T20-39-52-770Z_xai-news_Grok__Grok_in_X_-_xAI.json",
+      "article": "ARTICLE_2026-11-30T20-39-52-770Z_xai-news_Grok__Grok_in_X_-_xAI.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0026208
+    },
+    {
+      "writer": "WRITER_2026-12-04T00-10-23-913Z_google-ai-blog_3_Gemini_holiday_trends___and_prompts_to_try.json",
+      "article": "ARTICLE_2026-12-04T00-10-23-913Z_google-ai-blog_3_Gemini_holiday_trends___and_prompts_to_try.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0031572
+    },
+    {
+      "writer": "WRITER_2026-12-04T00-10-59-225Z_salesforce_The_First_Agentic_Holiday_Season__How_Shoppers_and.json",
+      "article": "ARTICLE_2026-12-04T00-10-59-225Z_salesforce_The_First_Agentic_Holiday_Season__How_Shoppers_and.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0031278
+    },
+    {
+      "writer": "WRITER_2026-12-04T23-00-33-729Z_zapier-blog_Workers_spend_less_time_fixing_AI_workslop_than_a_.json",
+      "article": "ARTICLE_2026-12-04T23-00-33-729Z_zapier-blog_Workers_spend_less_time_fixing_AI_workslop_than_a_.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0027636
+    }
+  ],
+  "nev_felulbiralva": [
+    {
+      "file": "WRITER_2026-12-04T00-10-59-225Z_salesforce_The_First_Agentic_Holiday_Season__How_Shoppers_and.json",
+      "cim": "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week",
+      "nevek": [
+        "Meta Muse",
+        "OpenAI Dots"
+      ],
+      "ujrabiralat": true,
+      "dontes": "PASS"
+    }
+  ],
+  "finished_at": "2026-12-06T05:27:31.478Z",
+  "duration_seconds": 21.58
+}

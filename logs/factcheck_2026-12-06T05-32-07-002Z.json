@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00706914,
+  "at": "2026-12-06T05:32:07.002Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-brainstorm-image-ideas-with-a-free-ai-chatbot-then-us.json",
+      "cim": "How to Brainstorm Image Ideas With a Free AI Chatbot, Then Use Them in Midjourney",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-04T23-00-33-729Z_zapier-blog_Workers_spend_less_time_fixing_AI_workslop_than_a_.json",
+      "cim": "Workers spend less time fixing AI workslop than a year ago, but fewer say AI boosts their productivity",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Az összes ténybeli állítás egyezik a forrással — százalékok, dátumok és statisztikák mind pontosak."
+    },
+    {
+      "file": "ARTICLE_2026-12-04T00-10-59-225Z_salesforce_The_First_Agentic_Holiday_Season__How_Shoppers_and.json",
+      "cim": "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Minden állítás egyezik a forrásokkal - a cikk helyesen közli, hogy a mesterséges intelligencia 77,5 milliárd dollárt befolyásolt (kb. minden negyedik dollár a 352,4 milliárdos összegből), és pontosan leírja a Missionforce Foundry szolgáltatásait és a három nonprofit adománygyűjtő ügynököt."
+    },
+    {
+      "file": "ARTICLE_2026-12-04T00-10-23-913Z_google-ai-blog_3_Gemini_holiday_trends___and_prompts_to_try.json",
+      "cim": "3 Gemini holiday trends — and prompts to try",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan adja vissza a forrásokat. A Gemini használati esetek (ajándékok, utazás, alapanyagcsere) és a Workspace frissítések (Meet badge-ek, videó összefoglalók, Élő fordítás, Forms fájlfeltöltés) mindegyike megtalálható a forrásokban."
+    },
+    {
+      "file": "ARTICLE_2026-11-30T20-39-52-770Z_xai-news_Grok__Grok_in_X_-_xAI.json",
+      "cim": "Grok: Grok in X - xAI",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: túl rövid szöveg (11 karakter))",
+      "status": 200
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-11-19-099Z_snowflake_Snowflake_CoCo_Bots__Always-On_Agents_for_Data_Tea.json",
+      "cim": "Snowflake CoCo Bots: Always-On Agents for Data Teams",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    }
+  ]
+}

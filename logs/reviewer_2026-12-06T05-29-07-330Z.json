@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-06T05:28:58.139Z",
+  "total": 2,
+  "passed": 1,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00795074,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-brainstorm-image-ideas-with-a-free-ai-chatbot-then-us.json",
+      "article": "ARTICLE_GUIDE_how-to-brainstorm-image-ideas-with-a-free-ai-chatbot-then-us.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0037626
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu.json",
+      "rejected": "REJECTED_GUIDE_how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu.json",
+      "decision": "FAIL",
+      "score": 8,
+      "cost_usd": 0.0036408
+    }
+  ],
+  "finished_at": "2026-12-06T05:29:07.330Z",
+  "duration_seconds": 9.191
+}
