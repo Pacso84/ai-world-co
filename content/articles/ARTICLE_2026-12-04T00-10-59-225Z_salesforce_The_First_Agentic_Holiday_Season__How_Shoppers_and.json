@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "written_at": "2026-12-06T05:27:09.634Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.004065,
+    "original_draft": "2026-12-04T00-10-59-225Z_salesforce_The_First_Agentic_Holiday_Season__How_Shoppers_and.json",
+    "source_id": "salesforce",
+    "source_name": "Salesforce AI Blog (hivatalos)",
+    "source_link": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
+    "source_links": [
+      "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
+      "https://www.salesforce.com/news/press-releases/2026/12/01/missionforce-foundry-launch/",
+      "https://www.salesforce.com/news/stories/nonprofit-fundraising-agents/"
+    ],
+    "source_snippet_len": 1207,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 9013,
+    "source_text_key": "baf070d14af1ebed",
+    "source_overlap_words": 9,
+    "merged_from": 3,
+    "merged_theme": "Salesforce AI announcements covering holiday shopping, government/regulated industries, and nonprofits",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-06T05:27:28.135Z",
+    "slug": "ai-agents-are-showing-up-in-holiday-shopping-government-work-and-nonpr",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 769
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured article that clearly explains AI agents, includes three use-case sections, defines technical terms (air-gapped, agent), and ends with a practical 'What this means for you' section and actionable wrap-up. All factual claims are attributed to Salesforce as the company's own figures. Tone is friendly, explanatory, and non-judgmental.",
+      "_aiCost": 0.0031278,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1,
+      "nev_felulbiralva": {
+        "nevek": [
+          "Meta Muse",
+          "OpenAI Dots"
+        ],
+        "kivett_kifogasok": [
+          "Unverified product names 'Meta Muse' and 'OpenAI Dots' appear as hard facts — verify these are real products from the source before publication"
+        ]
+      }
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-06T05:27:57.749Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a news roundup covering multiple AI agent announcements across shopping, government, and nonprofits — not a single specific feature with a concrete action for everyday users.",
+    "image_v": 2,
+    "image_at": "2026-12-06T05:30:01.956Z",
+    "seo": {
+      "keywords": [
+        "AI agents",
+        "Salesforce AI agents",
+        "AI agents holiday shopping",
+        "Salesforce Missionforce Foundry",
+        "AI agents for nonprofits",
+        "AI agents government",
+        "Cyber Week AI shopping"
+      ],
+      "seo_title": "Salesforce AI Agents in Shopping and Government Work",
+      "meta_description": "Salesforce says AI agents helped drive record Cyber Week shopping, and covers its new government platform and donor-focused agents for nonprofits.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-06T05:30:55.667Z"
+    },
+    "fact_verified_at": "2026-12-06T05:32:39.325Z"
+  },
+  "article_markdown": "---\ntitle: \"AI Agents Are Showing Up in Holiday Shopping, Government Work, and Nonprofits\"\nsubtitle: \"Salesforce's latest announcements show how AI agents are being used in three very different corners of everyday life.\"\ncategory: \"ai-news\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"ai-agents\", \"shopping\", \"nonprofits\", \"government-ai\", \"salesforce\"]\n---\n\n# AI Agents Are Showing Up in Holiday Shopping, Government Work, and Nonprofits\n\n> **In short:** Salesforce says AI agents, which are programs that can carry out tasks for you, played a large part in this year's record Cyber Week shopping. The company is also launching a platform for government agencies and new donor-focused agents for nonprofits.\n\nChances are you've already used an AI chatbot to ask a question. AI agents go a step further. Instead of only answering, they can look things up, compare options, and handle a small job from start to finish. Salesforce, the software company known for customer-management tools, recently shared three announcements that show where this is heading.\n\n## Shopping: AI as a holiday helper\n\nSalesforce says that one in five shoppers started their Cyber Week shopping inside an AI tool. About 31% of shoppers tried a personal agent, such as Meta Muse or OpenAI Dots, to research gifts and compare prices. Those shoppers, the company says, spent 27% more at checkout than shoppers who did not use AI.\n\nRetailers responded with their own shopper agents. Salesforce says brands that added these agents grew sales 69% faster than competitors without them, and that shoppers who talked with a brand's agent spent 54% more. The company also reports that global online sales for the week reached a record $352.4 billion, and that AI and agents influenced roughly one in every four of those dollars.\n\nThose are Salesforce's own figures, so treat them as the company's view of the season, not an independent measurement.\n\n## Government and regulated industries\n\nOn December 1, 2026, Salesforce launched Missionforce Foundry. The company describes it as a platform that lets government and regulated organizations build their own AI agents and apps, and train or customize their own models. Those organizations keep control of their data, even in classified or air-gapped environments. An air-gapped system is one that is physically cut off from the public internet, which is common for sensitive government work.\n\nSalesforce also says it is working with NVIDIA to bring its open Nemotron models into the platform, so agencies can analyze text, audio, and images. As one example, the company points to a state emergency agency combining satellite heat imagery and weather data to spot wildfire threats sooner. A company called EMBERPOINT is already using the platform for wildfire response.\n\n## Nonprofits and donors\n\nSalesforce is adding three fundraising agents for nonprofits:\n\n- **Donor Engagement Agent**: prepares a short brief before a fundraiser meets a donor, then logs notes and schedules follow-up tasks.\n- **Donor Support Agent**: answers routine donor questions around the clock, such as updating a recurring gift, and passes harder cases to a person.\n- **Applicant and Grantee Support Agent**: answers common questions about grant eligibility, deadlines, and reporting rules.\n\nThe company notes that nearly 81% of first-time donors never give again, and that the period right after a donation is a key window for reconnecting. Salesforce says these agents are prebuilt and work within each organization's existing permissions.\n\n## What this means for you\n\n- **In everyday life**: Next time you shop during a big sale, you may meet an AI helper that compares products or answers order questions. Read its suggestions the way you would read a friend's recommendation, and check the details yourself.\n- **For your business or work**: If your team uses Salesforce, ask whether these agents fit your workflow. Follow-up tasks and routine questions are often the most time-consuming parts of the job.\n- **If you're just getting started**: Think about one repetitive task you do each week, such as answering the same questions or writing the same follow-up emails. That is the kind of job an agent is designed for.\n- **If you already use it**: If your organization already runs Salesforce, check which agents are included in your setup and who manages their settings before you rely on them.\n\n## Wrap-up\n\nSalesforce's announcements point to one idea: AI is moving from answering questions to handling small jobs for people. Shoppers, public agencies, and nonprofit teams are each trying it in different ways. The company's numbers come from its own reports, so read them as a starting point. Your next step is simple: pick one task you repeat every week and notice where an AI tool could take a first pass at it.",
+  "original_title": "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week"
+}

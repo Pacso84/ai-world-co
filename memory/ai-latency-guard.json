@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-05T17:05:04.752Z",
-  "nap": "2026-12-05",
-  "hivasok": 256,
+  "at": "2026-12-06T05:32:57.272Z",
+  "nap": "2026-12-06",
+  "hivasok": 45,
   "bukott": 0,
-  "osszMp": 1505.3,
+  "osszMp": 367.6,
   "veszettMp": 0,
   "leglassabb": {
-    "agent": "guide",
+    "agent": "cluster",
     "provider": "openrouter",
-    "model": "anthropic/claude-haiku-5.5",
-    "mp": 30.6,
+    "model": "minimax/minimax-m2.5",
+    "mp": 24.3,
     "ok": true,
     "tullepes": false
   },
