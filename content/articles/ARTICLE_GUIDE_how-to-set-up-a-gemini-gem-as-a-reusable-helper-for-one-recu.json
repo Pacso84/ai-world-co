@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu",
+    "company": "Google",
+    "tool": "Gemini",
+    "icon": "💎",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://support.google.com/gemini/answer/15146780",
+        "title": "Use Gems in Gemini Apps - Computer"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-06T16:49:23.186Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0050639,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2026-12-06T05:29:07.306Z",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "UI_CLAIMS_UNSOURCED: 6 konkrét képernyő-feliratot állít tényként forrás nélkül (\"new gem\", \"knowledge\", \"add files\", \"upload files\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\")."
+      ],
+      "wordCount": 1549
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent step-by-step guide with clear fallback options, tested UI descriptions attributed to the help article, appropriate warnings about availability, and a helpful What this means for you section. The Gems-to-skills transition note is properly sourced to Google. No invented UI elements, no prohibited content, and the instructions are specific enough for the intermediate audience.",
+      "_aiCost": 0.0032286,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Solid intermediate guide with clear structure, good examples, and helpful 'You'll know it worked' checkpoints. Minor clarity gaps around UI locations and fallbacks, but the \"Before you start\" section and grounded examples compensate. Passes all content and quality gates.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_GUIDE_how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-06T16:49:27.248Z",
+    "slug": "how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recurring-task",
+    "image_v": 2,
+    "image_at": "2026-12-06T16:50:07.835Z",
+    "seo": {
+      "keywords": [
+        "gemini gem",
+        "how to create a gemini gem",
+        "gemini gems",
+        "gemini weekly meeting recap",
+        "gemini reference files",
+        "edit gemini gem"
+      ],
+      "seo_title": "Set Up a Gemini Gem for a Recurring Task",
+      "meta_description": "Save your recap format and reference notes once in a Gem, then start your weekly task from the same setup every time. It also covers testing it.",
+      "keresesek": [
+        "set up a gemini account"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-06T16:50:20.731Z"
+    },
+    "fact_verified_at": "2026-12-06T16:51:11.124Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\"\nsubtitle: \"Save your recap format and reference notes once in a Gem, then start the same weekly task from the same setup every time.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Google\"\ntool: \"Gemini\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"gemini\", \"gems\", \"reusable-prompts\", \"google\"]\n---\n\n# How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\n\n> **In short:** A Gem is a saved helper in Gemini with its own instructions and optional reference files, so a recurring task like a weekly meeting recap starts from the same setup each time. Google says Gems will move to skills on personal accounts starting November 2026.\n\nEvery Monday you may write the same kind of summary, then spend ten minutes retyping the same rules: the sections, the length, the tone. A Gem lets you save those rules once. In this guide you will create one, give it instructions and reference material, test it, and reuse it. It's written for people who already use Gemini and know how to start a chat and send a message.\n\n## Before you start\n\n- **A Google account with access to Gemini.** You need to be signed in to Gemini Apps. The official Gems help article says that to create and use Gems on a personal Google Account, you must be 13 or older.\n- **Your recap notes ready.** Have one past recap, or a short description of the format you like.\n- **Time:** about 20 to 30 minutes for the first setup. The help article doesn't list a paid-plan requirement, but availability can depend on your account type, so check Google's Gems help article if a feature is missing.\n\n## Step 1 — Open your Gem manager\n\nOn a computer, go to gemini.google.com in your web browser. The help article says that at the bottom of the page you click **Settings**, then **Gems**. This opens the area where your Gems are listed under \"My Gems.\" If you don't see Settings at the bottom, look for a settings icon, which is often a gear, in the left-hand menu. Layouts change, so if you can't find it, search Google's help center for \"Gems\" to see the current location.\n\n**What happens next:** you should see a Gems page. It may be empty if you haven't made one yet, and that's normal.\n\nYou'll know it worked when you see the Gems page and a way to start a new Gem.\n\n## Step 2 — Create a new Gem and write its instructions\n\nClick **New Gem**, the button the help article names for starting a Gem. Enter a name that describes the job, such as Weekly Meeting Recap. Then write the instructions: the rules the helper should follow every time. Be specific about sections, length, and who owns each action item. A Gem follows the same rules every time you use it, so clear rules matter more than clever wording.\n\nIf you're unsure how to phrase them, write a rough version first. The help article says that after you type a few words, you can click a button to use Gemini to re-write your instructions. It may take a few seconds. Read the result and trim anything you don't need. If you don't see that option, just keep your own wording.\n\n💬 Example: \"Turn my rough meeting notes into a recap with three sections: Decisions, Action items with owners, and Open questions. Write in plain sentences and keep the whole recap under [word limit] words.\"\n\nYou'll know it worked when your instructions appear in the Gem's setup and you can still edit them before saving.\n\n## Step 3 — Add reference files under Knowledge\n\nFind the section labeled **Knowledge**. The help article says you click **Add files** there. Then choose **Upload files** to send a file from your device, or **Add from Drive** to pick one from Google Drive. Good choices are a past recap you like or a template that shows your team's format.\n\nAdding Drive files has requirements. The help article says you need History turned on and Google Workspace connected to Gemini Apps. If it isn't connected, you'll be offered the chance to connect it. Also note that Gemini uses the most recent version of a Drive file, so later edits to that file show up in your Gem.\n\nIf you don't see Knowledge, scroll down. The help article notes that you may need to scroll to find it.\n\nYou'll know it worked when your uploaded file's name appears in the Knowledge section.\n\n## Step 4 — Test the Gem in the preview box\n\nWhile you're setting up the Gem, there's a preview area where you can try it out. The help article describes it as a text box on the right side of the screen. Type a sample request there, then click **Submit**. Read the reply and compare it with your real format: are the sections right, is the length close, and does it use the names you expect? If not, edit the instructions and test again.\n\nWhere the preview box sits may vary by account type or interface version, so look for a text box near your instructions if the right side looks different. The preview is a test space, so you can try several sample notes before you save.\n\n💬 Example: \"Here are my notes from [meeting name] today: [paste your notes here]\"\n\n**If the reply ignores your reference file,** make the instruction more direct, such as \"Follow the layout of the attached recap exactly.\" If the reply is vague, try a shorter, more realistic set of notes.\n\nYou'll know it worked when the reply looks like a recap you would actually send, with the right sections in the right order.\n\n## Step 5 — Save the Gem and use it in a chat\n\nWhen you're happy with the test, click **Save**. Your Gem should now appear under \"My Gems.\" To use it, go to gemini.google.com, click **Settings** at the bottom, then **Gems**, and select your Gem under \"My Gems.\" This step matters: the text box you type into comes after you've selected the Gem. Once it's selected, type this week's notes into the text box at the bottom and click **Submit**.\n\nGems can't be used with Gemini Live, so use the typed chat for this task. The help article also says that Gems you create on the web appear in the Gemini mobile app and in the Gemini side panel in Google Workspace.\n\n💬 Example: \"Recap this week's notes for the [team name] team: [paste your notes here]\"\n\n**If the reply drifts from your format,** don't start over. Say what changed in your next message, such as \"Use the same sections, but put owners first in Action items.\"\n\nYou'll know it worked when a new set of notes produces a recap in your usual format without you retyping the instructions.\n\n## Step 6 — Edit or delete the Gem when your needs change\n\nTo change a Gem, go to Settings, then Gems, and click the Gem under \"My Gems.\" Make your edits and click **Submit**. You can also add or remove files later. To delete a Gem, find it under \"My Gems,\" click **Options**, then **Delete**, as the help article describes.\n\nThe help article also mentions an option called **Disable knowledge citations**. Select it if you don't want replies to include citations to your reference files. Be aware that it also turns off citations for files you upload in that Gem's chats.\n\nIf these options look different on your screen, look for an edit or menu icon near the Gem's name.\n\nYou'll know it worked when your edited Gem gives a revised reply on the next test, and a deleted Gem no longer appears under \"My Gems.\"\n\n## Common mistakes\n\n- **Writing instructions that are too vague.** \"Make a good recap\" gives different results each week. The fix is to name the sections, the length, and who owns each action item.\n- **Expecting the Gem to know things you didn't paste.** It works from your instructions, your uploaded files, and the notes you type. It can't read your meeting unless you give it the notes. The fix is to paste the notes into each chat.\n- **Trusting the output without checking it.** Gemini can misread notes or leave something out. The fix is to skim each recap against your notes before you send it to your team.\n\n## What this means for you\n\n- **In everyday life:** a Gem can hold the format for a family planning message or a monthly check-in, so you don't retype the rules every time.\n- **For your business or work:** a team lead can keep one Gem for weekly recaps, using a shared template, and reuse it for each project meeting.\n- **If you're just getting started:** the easiest first move is one Gem for one task you already repeat. Google says Gems will move to skills on personal accounts starting November 2026, so check Google's help center to see how your Gems will change.\n\n## Try it now\n\nGo to gemini.google.com, open your Gems under Settings, and write three sentences describing the format of your weekly recap. Then click **Submit** on a test request before you save.",
+  "original_title": "How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task"
+}

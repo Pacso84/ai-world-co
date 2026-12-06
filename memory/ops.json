@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179642516174159",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-04T22:59:21.741Z",
-      "updated": "2026-12-04T22:59:21.908Z"
-    },
-    {
-      "id": "t179642516191089",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-04T22:59:21.910Z",
-      "updated": "2026-12-04T23:00:33.744Z"
-    },
-    {
-      "id": "t179642523374616",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-04T23:00:33.746Z",
-      "updated": "2026-12-04T23:01:03.722Z"
-    },
-    {
-      "id": "t179642526376740",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-04T23:01:03.767Z",
-      "updated": "2026-12-04T23:02:11.934Z"
-    },
-    {
-      "id": "t179642533193680",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-04T23:02:11.936Z",
-      "updated": "2026-12-04T23:02:16.356Z"
-    },
-    {
-      "id": "t179642533635938",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-04T23:02:16.359Z",
-      "updated": "2026-12-04T23:02:23.876Z"
-    },
-    {
-      "id": "t179642534395530",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-04T23:02:23.955Z",
-      "updated": "2026-12-04T23:02:24.137Z"
-    },
-    {
-      "id": "t17964253441393",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-04T23:02:24.139Z",
-      "updated": "2026-12-04T23:02:24.327Z"
-    },
-    {
-      "id": "t179642534436766",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-04T23:02:24.367Z",
-      "updated": "2026-12-04T23:02:41.854Z"
-    },
-    {
-      "id": "t179642536185630",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-04T23:02:41.856Z",
-      "updated": "2026-12-04T23:02:47.205Z"
-    },
-    {
-      "id": "t179642536720668",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-04T23:02:47.206Z",
-      "updated": "2026-12-04T23:03:02.447Z"
-    },
-    {
-      "id": "t17964253824499",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-04T23:03:02.449Z",
-      "updated": "2026-12-04T23:03:30.179Z"
-    },
-    {
-      "id": "t179644934321114",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-05T05:42:23.211Z",
-      "updated": "2026-12-05T05:42:23.422Z"
-    },
-    {
-      "id": "t179644934342495",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-05T05:42:23.424Z",
-      "updated": "2026-12-05T05:43:02.392Z"
-    },
-    {
       "id": "t179644938239428",
       "title": "Run source-scout",
       "status": "done",
@@ -479,41 +367,121 @@
       "agent": "publisher",
       "created": "2026-12-06T05:31:19.975Z",
       "updated": "2026-12-06T05:31:45.530Z"
+    },
+    {
+      "id": "t179657569772083",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-06T16:48:17.720Z",
+      "updated": "2026-12-06T16:48:17.935Z"
+    },
+    {
+      "id": "t179657569793716",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-06T16:48:17.937Z",
+      "updated": "2026-12-06T16:48:43.452Z"
+    },
+    {
+      "id": "t179657572345426",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-06T16:48:43.454Z",
+      "updated": "2026-12-06T16:48:43.658Z"
+    },
+    {
+      "id": "t179657572371378",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-06T16:48:43.713Z",
+      "updated": "2026-12-06T16:49:02.185Z"
+    },
+    {
+      "id": "t179657574218629",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-06T16:49:02.186Z",
+      "updated": "2026-12-06T16:49:06.167Z"
+    },
+    {
+      "id": "t179657574617033",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-06T16:49:06.170Z",
+      "updated": "2026-12-06T16:49:23.201Z"
+    },
+    {
+      "id": "t179657576320346",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-06T16:49:23.203Z",
+      "updated": "2026-12-06T16:49:27.274Z"
+    },
+    {
+      "id": "t179657576727698",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-06T16:49:27.276Z",
+      "updated": "2026-12-06T16:49:34.929Z"
+    },
+    {
+      "id": "t179657577502325",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-06T16:49:35.023Z",
+      "updated": "2026-12-06T16:49:35.266Z"
+    },
+    {
+      "id": "t179657577526883",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-06T16:49:35.268Z",
+      "updated": "2026-12-06T16:49:35.498Z"
+    },
+    {
+      "id": "t179657577554441",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-06T16:49:35.544Z",
+      "updated": "2026-12-06T16:50:07.864Z"
+    },
+    {
+      "id": "t179657580786616",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-06T16:50:07.866Z",
+      "updated": "2026-12-06T16:50:20.745Z"
+    },
+    {
+      "id": "t179657582074723",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-06T16:50:20.747Z",
+      "updated": "2026-12-06T16:50:32.336Z"
+    },
+    {
+      "id": "t179657583233869",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-06T16:50:32.338Z",
+      "updated": "2026-12-06T16:51:00.361Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179580202467973",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use Qwen Chat to plan a weekend road trip i\" — Az útmutató kö",
-      "agent": "fact-check",
-      "at": "2026-11-27T17:53:44.679Z",
-      "loud": false
-    },
-    {
-      "id": "n179584390499593",
-      "level": "info",
-      "text": "SEO: 3 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-28T05:31:44.995Z",
-      "loud": false
-    },
-    {
-      "id": "n179584392659987",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). Great lineup — practical, varied, and hits real everyday needs from privacy to resume writing. One small suggestion: since some readers may be new to AI, a welcoming intro or the fact-check article co",
-      "agent": "publisher",
-      "at": "2026-11-28T05:32:06.599Z",
-      "loud": false
-    },
-    {
-      "id": "n179584394712545",
-      "level": "success",
-      "text": "1 hír + 2 útmutató publikálva (költség: $0.0280).",
-      "agent": "ceo",
-      "at": "2026-11-28T05:32:27.125Z",
-      "loud": false
-    },
     {
       "id": "n179584431336111",
       "level": "info",
@@ -1281,47 +1249,41 @@
       "agent": "ceo",
       "at": "2026-12-06T05:31:45.568Z",
       "loud": false
+    },
+    {
+      "id": "n17965757631891",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\" — az Ellenőrző tényt/forrást kér",
+      "agent": "guide",
+      "at": "2026-12-06T16:49:23.189Z",
+      "loud": false
+    },
+    {
+      "id": "n179657582073227",
+      "level": "info",
+      "text": "SEO: 2 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-06T16:50:20.732Z",
+      "loud": false
+    },
+    {
+      "id": "n179657584036013",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks solid — you've got a nice mix of practical how-tos (writing emails, resumes, bios) and helpful explainers (what AI is good at, privacy tips, fact-checking). One small note: articles 4",
+      "agent": "publisher",
+      "at": "2026-12-06T16:50:40.360Z",
+      "loud": false
+    },
+    {
+      "id": "n179657586040825",
+      "level": "success",
+      "text": "1 hír + 1 útmutató publikálva (költség: $0.0107).",
+      "agent": "ceo",
+      "at": "2026-12-06T16:51:00.408Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179546202845079",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "3 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-23T19:27:08.450Z"
-    },
-    {
-      "id": "m179550595438418",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-24T07:39:14.384Z"
-    },
-    {
-      "id": "m179550600245067",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Ask Duck.ai to Explain Hard Ideas in Plain \" — A konkrét limit (öt beszélgetés) és a helyi tárolás állítása ellenőrizhető részleteknek tűnnek, amelyeket nem tudok megerősíteni; jobb jelezni, mint feltételezni, hogy pontosak (állítás: pins up to five chats to the top of the list for quick access; chats are stored locally on your device rath",
-      "ref": "ARTICLE_GUIDE_how-students-can-use-duck-ai-to-explain-hard-ideas-in-plain-.json",
-      "open": true,
-      "at": "2026-11-24T07:40:02.450Z"
-    },
-    {
-      "id": "m179550603713762",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „A 3D desert ranch.** One builder ran the same prompt on an earlier model and on Hydrogen, ”): \"See what 6 builders are making with Gemini 4 Hydro\" — A factual detail (the 1 minute time) is omitted from the desert ranch project description",
-      "ref": "ARTICLE_2026-11-24T07-32-35-089Z_google-gemini_See_what_6_builders_are_making_with_Gemini_4_Hydro.json",
-      "open": true,
-      "at": "2026-11-24T07:40:37.137Z"
-    },
     {
       "id": "m179550656310949",
       "from": "social",
@@ -2684,6 +2646,44 @@
       "text": "5 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-06T05:41:10.635Z"
+    },
+    {
+      "id": "m179657576318743",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\" — javítva: OPENING_REPETITIVE: A legutóbbi 20 cikkből 6 kezdődik ugyanígy (\"if you…\"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel.; UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"new gem\", \"knowledge\", \"add files\", \"options\"). Vagy nézd meg a hivatalos oldalon",
+      "ref": "GUIDE_how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu.json",
+      "at": "2026-12-06T16:49:23.187Z"
+    },
+    {
+      "id": "m179657576318920",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"new gem\", \"knowledge\", \"add files\", \"options\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu.json",
+      "open": false,
+      "at": "2026-12-06T16:49:23.189Z",
+      "resolved_at": "2026-12-06T16:49:27.251Z"
+    },
+    {
+      "id": "m179657576725025",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\" (?/10)",
+      "ref": "GUIDE_how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu.json",
+      "at": "2026-12-06T16:49:27.250Z"
+    },
+    {
+      "id": "m179657583227883",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-06T16:50:32.278Z"
     }
   ]
 }
