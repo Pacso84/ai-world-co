@@ -2232,7 +2232,7 @@ function buildToolsPage(companyGuides, counts, mod = 'tools') {
   const empty = `<p class="muted" style="color:var(--ink-soft)">${tr('comingSoon')}</p>`;
   // 📢 2026-10-30: EGY hirdetés a cégválasztó sor UTÁN, a cég-szakaszok előtt (természetes szünet)
   // 🎬 2026-12-06: a /more-tools tetején egy kártya a Kreátor-műhelyre (kapcsoló mögött)
-  const muhelyKartya = KREATOR_MUHELY_BE && more ? `<section class="fx-sav"><div class="fx-sav-racs"><a class="fx-mini" href="${LP}/${VAGO_UTAK.muhely}"><div class="fx-mini-t"><span class="fx-show-i" aria-hidden="true">${vagoSzoveg(LANG).muhely.emoji}</span><div><h3 class="fx-mini-h">${escapeHtml(vagoSzoveg(LANG).muhely.name)}</h3><p class="fx-mini-p">${escapeHtml(vagoSzoveg(LANG).muhely.card)}</p></div></div><span class="fx-cta">${escapeHtml(eszkozSzoveg(LANG).open)}</span></a></div></section>` : '';
+  const muhelyKartya = KREATOR_MUHELY_BE && more ? `<section class="fx-sav"><div class="fx-sav-racs"><a class="fx-mini fx-mini--szeles" href="${LP}/${VAGO_UTAK.muhely}"><div class="fx-mini-t"><span class="fx-show-i" aria-hidden="true">${vagoSzoveg(LANG).muhely.emoji}</span><div><h3 class="fx-mini-h">${escapeHtml(vagoSzoveg(LANG).muhely.name)}</h3><p class="fx-mini-p">${escapeHtml(vagoSzoveg(LANG).muhely.card)}</p></div></div><span class="fx-cta">${escapeHtml(eszkozSzoveg(LANG).open)}</span></a></div></section>` : '';
   const body = designStyleBlock() + header + fulek + muhelyKartya + (companyGuides.length ? (brandRow + hirdetesBlokk(HIRDETES, LANG) + sections) : empty);
   return pageShell({
     title: `${plainText(tr(more ? 'moreTitle' : 'toolsTitle'))} — ${SITE.name}`,

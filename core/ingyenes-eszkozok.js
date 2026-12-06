@@ -292,7 +292,7 @@ export function eszkozSavHtml(sz, { lp = '', muhelyHref = '', muhely = null } = 
     <div class="fx-sav-racs">
       ${kartya(ESZKOZ_UTAK.sp, sz.sp, akta(sz))}
       ${kartya(ESZKOZ_UTAK.pb, sz.pb, csevegoMinta(sz))}${muhelyHref && muhely ? `
-      <a class="fx-mini" href="${esc(muhelyHref)}">
+      <a class="fx-mini fx-mini--szeles" href="${esc(muhelyHref)}">
       <div class="fx-mini-t"><span class="fx-show-i" aria-hidden="true">${muhely.emoji}</span><div><h3 class="fx-mini-h">${esc(muhely.name)}</h3><p class="fx-mini-p">${esc(muhely.card)}</p></div></div>
       <span class="fx-cta">${esc(sz.open)}</span>
     </a>` : ''}

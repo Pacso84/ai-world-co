@@ -1466,6 +1466,9 @@ body {
 .fx-mini .fx-chat-test { padding: 12px; }
 .fx-mini .fx-msg-b .fx-text { font-size: 14.5px; }
 .fx-cta { display: inline-block; align-self: flex-start; margin-top: auto; padding: 11px 20px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15.5px; font-weight: 700; }
+/* 🎬 2026-12-06: a 3. (Kreátor-műhely) csempe teljes szélességű, keskeny sáv — egyedül fél szélességben a 2. sorban befejezetlennek hatott */
+.fx-mini--szeles { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
+.fx-mini--szeles .fx-cta { align-self: center; margin-top: 0; flex-shrink: 0; }
 .fx-chat--minta .fx-chat-test { min-height: 0; }
 .pl-hero--promptok { padding-top: 30px; }
 .pl-page > .pl-ad { margin: 40px 0 0; }
@@ -1474,6 +1477,8 @@ body {
 
 @media (max-width: 859px) {
   .fx-top, .fx-sav-racs { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .fx-mini--szeles { flex-direction: column; align-items: stretch; }
+  .fx-mini--szeles .fx-cta { align-self: flex-start; }
   .fx-pad, .fx-pad--pb, .fx-valasz-racs { grid-template-columns: minmax(0, 1fr); }
   .fx-pajzs { padding: 10px 0; }
   .fx-pajzs svg { transform: rotate(0); }
