@@ -38,6 +38,16 @@ export const TF_CDN = `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${
 export const ORT_VERZIO = '1.31.0-dev.20260914-8d85527a0';
 export const ORT_CDN = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERZIO}/dist/`;
 
+/** A rögzített fájlok SHA-384 lenyomata (SRI-alak) — kiszámolva 2026-12-06 a jsDelivr-példányból.
+ *  ORT: a transformers.js a böngésző szerint választ (asyncify, ill. Safari 26 alatt WebGPU nélkül a sima) — mind a 4 kell. */
+export const TF_SHA384 = 'sha384-xFDNfwR3J/vPYzGjMr1VSM8LHIcA+ii2Ha4x+6WAuISKpT9I0dxgF/mVQW+I0kSd';
+export const ORT_SHA384 = {
+  'ort-wasm-simd-threaded.asyncify.mjs': 'sha384-ik7L7J2uXfXmGuWHh3yOUDPpUslz/dJjcvZgdX5hcItLjxlkEpUF7mpCcATr3Dg8',
+  'ort-wasm-simd-threaded.asyncify.wasm': 'sha384-JuzrCV6BUmTUbsgNhgU94qo0vZ4l3w0VqgQAKPm0La2hXL9kmv8P9pGenfsWJY9c',
+  'ort-wasm-simd-threaded.mjs': 'sha384-rwgdUeIyqfd2lxMuhdqXYPnZiluDqSM5liz/q+ulIt4vYtB52NCoTVWBkm1KFOeN',
+  'ort-wasm-simd-threaded.wasm': 'sha384-LrOPe1yNsLVzhsriuQfxO06RWx/XakR0S8uiOMx7HVJP6N/IEaR1EAgJMFeTanif'
+};
+
 /** A build által kimásolt fájlok (a repó gyökeréhez → az assets/ alá). */
 export const VAGO_LIB = [
   { from: 'core/videovago-mag.js', to: 'free/vago/mag.js' }   // ugyanaz a kód fut a Node-tesztben és a böngészőben

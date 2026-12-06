@@ -25,7 +25,7 @@ const EN = {
     meta: 'Free video cutter that runs in your browser: remove silent pauses and add AI captions to your video, then download the MP4. Your video never leaves your device.',
     badge: 'Your video never leaves your device',
     promise: 'Your video never leaves your device.',
-    promiseTail: 'Everything happens on this page. The only thing that downloads is the speech-recognition model, and only the first time you add captions.',
+    promiseTail: 'Everything happens on this page. The only things that download are the speech-recognition model (from Hugging Face) and its processing code (from jsDelivr), and only the first time you add captions.',
     nyelvAlap: 'en',
     back: 'Creator workshop',
     tov: 'Editing a video? Cut the silences with the Video Cutter',
@@ -39,6 +39,7 @@ const EN = {
     nyelv: 'Language you speak', nyelvOpt: { auto: 'Detect automatically', en: 'English', hu: 'Hungarian', es: 'Spanish' },
     stilus: 'Caption style', stilusOpt: { klasszikus: 'Classic', doboz: 'Box', nagy: 'Big' }, stilusPelda: 'Hello world',
     start: 'Start',
+    modellInfo: 'The first time you add captions, about {mb} MB downloads (the speech model). Wi-Fi is recommended.',
     haladCim: 'Working on your video',
     fazis: {
       hang: 'Reading audio…',
@@ -62,6 +63,7 @@ const EN = {
       hosszu: 'This video is longer than 3 minutes. Please pick a shorter one.',
       nagy: 'This file is bigger than 300 MB. Please pick a smaller one.',
       nemVideo: "We couldn't read this file as a video. Try an MP4 or MOV.",
+      kodek: "Your browser can't read this video's format (codec). Save or export the video as MP4 (H.264), then try again.",
       nincsBeszed: "We couldn't find any speech, so there are no captions. The pauses are still cut, and you can download the video.",
       nincsHang: 'This video has no sound, so there is nothing to cut or caption. You can still download it.',
       nincsFelirat: "Captions aren't available right now (the speech model could not be loaded). Your video is cut without captions.",
@@ -69,6 +71,8 @@ const EN = {
       nincsElonezet: "Your browser can't play this file in the preview, but your video will still be made."
     },
     hiany: "Your browser can't edit video. Open this page in Chrome or Safari: tap ⋯ → Open in browser.",
+    inApp: 'You opened this page inside an app, where saving the finished video may not work. For the best result, open it in your browser: tap the ⋯ or ⋮ menu, then “Open in browser” (or “Open in Chrome” / “Open in Safari”).',
+    inAppTovabb: 'Try here anyway',
     betoltesHiba: 'The video editor could not be loaded. Reload the page, or open it in Chrome or Safari.',
     lic: 'Open-source parts used here:'
   },
@@ -110,7 +114,7 @@ const EN = {
   },
   priv: {
     h: 'Video cutter',
-    p: 'Your video is processed on your own device and is never uploaded. The first time you use it, your browser downloads a speech-recognition model from Hugging Face, which can see your IP address, like any website you visit.'
+    p: 'Your video is processed on your own device and is never uploaded. The first time you use it, your browser downloads a speech-recognition model from Hugging Face and the processing code from jsDelivr; like any website you visit, these services can see your IP address.'
   }
 };
 
@@ -123,7 +127,7 @@ const HU = {
     meta: 'Ingyenes videóvágó, amely a böngésződben fut: kivágja a néma szüneteket, MI-felirattal látja el a videódat, és letöltheted az MP4-et. A videód nem hagyja el a gépedet.',
     badge: 'A videód nem hagyja el a gépedet',
     promise: 'A videód nem hagyja el a gépedet.',
-    promiseTail: 'Minden ezen az oldalon történik. Az egyetlen, ami letöltődik, a beszédfelismerő modell, és az is csak az első alkalommal, amikor feliratot adsz hozzá.',
+    promiseTail: 'Minden ezen az oldalon történik. Csak a beszédfelismerő modell (a Hugging Face-ről) és a feldolgozó kódja (a jsDelivrről) töltődik le, és az is csak az első alkalommal, amikor feliratot adsz hozzá.',
     nyelvAlap: 'hu',
     back: 'Kreátor-műhely',
     tov: 'Videót vágsz? Vágd ki a csendeket a Videóvágóval',
@@ -137,6 +141,7 @@ const HU = {
     nyelv: 'A beszélt nyelv', nyelvOpt: { auto: 'Felismerés automatikusan', en: 'Angol', hu: 'Magyar', es: 'Spanyol' },
     stilus: 'A felirat stílusa', stilusOpt: { klasszikus: 'Klasszikus', doboz: 'Dobozos', nagy: 'Nagy' }, stilusPelda: 'Helló világ',
     start: 'Indítás',
+    modellInfo: 'Az első feliratozáskor kb. {mb} MB töltődik le (a beszédfelismerő modell). Wi-Fi ajánlott.',
     haladCim: 'A videód készül',
     fazis: {
       hang: 'Hang beolvasása…',
@@ -160,6 +165,7 @@ const HU = {
       hosszu: 'Ez a videó hosszabb 3 percnél. Válassz egy rövidebbet.',
       nagy: 'Ez a fájl nagyobb 300 MB-nál. Válassz egy kisebbet.',
       nemVideo: 'Ezt a fájlt nem tudtuk videóként beolvasni. Próbálkozz egy MP4 vagy MOV fájllal.',
+      kodek: 'A böngésződ nem tudja beolvasni ennek a videónak a formátumát (kodekjét). Mentsd el vagy exportáld MP4 (H.264) formátumban, aztán próbáld újra.',
       nincsBeszed: 'Nem találtunk beszédet, ezért nincs felirat. A szüneteket így is kivágtuk, a videót letöltheted.',
       nincsHang: 'Ebben a videóban nincs hang, ezért nincs mit vágni vagy feliratozni. Letöltheted így is.',
       nincsFelirat: 'A felirat most nem érhető el (a beszédfelismerő modell nem töltődött be). A videót felirat nélkül vágtuk ki.',
@@ -167,6 +173,8 @@ const HU = {
       nincsElonezet: 'A böngésződ nem tudja lejátszani ezt a fájlt az előnézetben, de a videód ettől még elkészül.'
     },
     hiany: 'A böngésződ nem tud videót szerkeszteni. Nyisd meg az oldalt Chrome-ban vagy Safariban: koppints a ⋯ → Megnyitás böngészőben pontra.',
+    inApp: 'Ezt az oldalt egy alkalmazáson belül nyitottad meg, ahol a kész videó mentése nem mindig működik. A legjobb, ha a böngésződben nyitod meg: koppints a ⋯ vagy ⋮ menüre, majd a „Megnyitás böngészőben” (vagy „Megnyitás Chrome-ban” / „Megnyitás Safariban”) pontra.',
+    inAppTovabb: 'Kipróbálom itt is',
     betoltesHiba: 'A videószerkesztő nem töltődött be. Töltsd újra az oldalt, vagy nyisd meg Chrome-ban vagy Safariban.',
     lic: 'Az itt használt nyílt forráskódú részek:'
   },
@@ -206,7 +214,7 @@ const HU = {
   },
   priv: {
     h: 'Videóvágó',
-    p: 'A videódat a saját eszközöd dolgozza fel, és soha nem töltődik fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről, amely — mint minden meglátogatott weboldal — látja az IP-címedet.'
+    p: 'A videódat a saját eszközöd dolgozza fel, és soha nem töltődik fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások — mint minden meglátogatott weboldal — látják az IP-címedet.'
   }
 };
 
@@ -219,7 +227,7 @@ const ES = {
     meta: 'Cortador de vídeo gratuito que funciona en tu navegador: quita las pausas en silencio, añade subtítulos con IA a tu vídeo y descarga el MP4. Tu vídeo nunca sale de tu dispositivo.',
     badge: 'Tu vídeo nunca sale de tu dispositivo',
     promise: 'Tu vídeo nunca sale de tu dispositivo.',
-    promiseTail: 'Todo ocurre en esta página. Lo único que se descarga es el modelo de reconocimiento de voz, y solo la primera vez que añades subtítulos.',
+    promiseTail: 'Todo ocurre en esta página. Lo único que se descarga es el modelo de reconocimiento de voz (desde Hugging Face) y su código de procesamiento (desde jsDelivr), y solo la primera vez que añades subtítulos.',
     nyelvAlap: 'es',
     back: 'Taller para creadores',
     tov: '¿Editas un vídeo? Quita los silencios con el Cortador de vídeo',
@@ -233,6 +241,7 @@ const ES = {
     nyelv: 'Idioma que hablas', nyelvOpt: { auto: 'Detectar automáticamente', en: 'Inglés', hu: 'Húngaro', es: 'Español' },
     stilus: 'Estilo de los subtítulos', stilusOpt: { klasszikus: 'Clásico', doboz: 'Caja', nagy: 'Grande' }, stilusPelda: 'Hola mundo',
     start: 'Empezar',
+    modellInfo: 'La primera vez que añades subtítulos se descargan unos {mb} MB (el modelo de voz). Se recomienda usar Wi-Fi.',
     haladCim: 'Preparando tu vídeo',
     fazis: {
       hang: 'Leyendo el audio…',
@@ -256,6 +265,7 @@ const ES = {
       hosszu: 'Este vídeo dura más de 3 minutos. Elige uno más corto.',
       nagy: 'Este archivo pesa más de 300 MB. Elige uno más pequeño.',
       nemVideo: 'No hemos podido leer este archivo como vídeo. Prueba con un MP4 o MOV.',
+      kodek: 'Tu navegador no puede leer el formato (códec) de este vídeo. Guárdalo o expórtalo como MP4 (H.264) y vuelve a intentarlo.',
       nincsBeszed: 'No hemos encontrado voz, así que no hay subtítulos. Las pausas se han cortado igualmente y puedes descargar el vídeo.',
       nincsHang: 'Este vídeo no tiene sonido, así que no hay nada que cortar ni subtitular. Aun así, puedes descargarlo.',
       nincsFelirat: 'Los subtítulos no están disponibles ahora (no se pudo cargar el modelo de voz). Tu vídeo se ha cortado sin subtítulos.',
@@ -263,6 +273,8 @@ const ES = {
       nincsElonezet: 'Tu navegador no puede reproducir este archivo en la vista previa, pero tu vídeo se creará igualmente.'
     },
     hiany: 'Tu navegador no puede editar vídeo. Abre esta página en Chrome o Safari: toca ⋯ → Abrir en el navegador.',
+    inApp: 'Abriste esta página dentro de una aplicación, donde es posible que no se pueda guardar el vídeo terminado. Para un mejor resultado, ábrela en tu navegador: toca el menú ⋯ o ⋮ y luego «Abrir en el navegador» (o «Abrir en Chrome» / «Abrir en Safari»).',
+    inAppTovabb: 'Probar aquí de todos modos',
     betoltesHiba: 'No se pudo cargar el editor de vídeo. Recarga la página o ábrela en Chrome o Safari.',
     lic: 'Partes de código abierto que se usan aquí:'
   },
@@ -302,7 +314,7 @@ const ES = {
   },
   priv: {
     h: 'Cortador de vídeo',
-    p: 'Tu vídeo se procesa en tu propio dispositivo y nunca se sube. La primera vez que lo usas, tu navegador descarga un modelo de reconocimiento de voz desde Hugging Face, que puede ver tu dirección IP, como cualquier sitio web que visitas.'
+    p: 'Tu vídeo se procesa en tu propio dispositivo y nunca se sube. La primera vez que lo usas, tu navegador descarga un modelo de reconocimiento de voz desde Hugging Face y el código de procesamiento desde jsDelivr; como cualquier sitio web que visitas, estos servicios pueden ver tu dirección IP.'
   }
 };
 

@@ -55,6 +55,9 @@ const LICENCEK = [
 // mert a mag.js-t csak a képesség-ellenőrzés UTÁN töltjük. Hiányzó képességnél a #vgHiany látszik és
 // az eszköz rejtve; ha a modul betöltése bukik, ugyanez a doboz a „nem töltődött be” üzenettel.
 // Nincs benne `=>`, `let`, `const`, `?.`, sablonszöveg (a videovago-oldal.test.js őrzi).
+// 12-06 (záró átnézés I1): a Facebook/Instagram app belső böngészőjében (UA: FBAN/FBAV/FB_IAB/Instagram) a
+// kész videó letöltése sokszor nem működik → előbb a #vgInApp doboz („nyisd meg a böngésződben”) látszik,
+// a „Kipróbálom itt is” gombbal mégis indul (NEM tiltás — a user FB-appos mérése dönt majd).
 const BETOLTO = `(function () {
   var kell = ['VideoDecoder', 'VideoEncoder', 'AudioDecoder', 'AudioEncoder', 'WebAssembly', 'Worker'];
   var doboz = document.getElementById('vgHiany');
@@ -67,9 +70,21 @@ const BETOLTO = `(function () {
   for (var i = 0; i < kell.length; i++) {
     if (window[kell[i]] === undefined || window[kell[i]] === null) { hiany(); return; }
   }
-  try {
-    new Function('u', 'return import(u)')('${VAGO_VEZERLO}').then(null, hiba);
-  } catch (e) { hiba(); }
+  function indit() {
+    try {
+      new Function('u', 'return import(u)')('${VAGO_VEZERLO}').then(null, hiba);
+    } catch (e) { hiba(); }
+  }
+  var ua = (window.navigator && window.navigator.userAgent) || '';
+  var appBelul = document.getElementById('vgInApp');
+  if (appBelul && /FBAN|FBAV|FB_IAB|Instagram/.test(ua)) {
+    if (app) app.hidden = true;
+    appBelul.hidden = false;
+    var tovabb = document.getElementById('vgInAppTovabb');
+    if (tovabb) tovabb.onclick = function () { appBelul.hidden = true; if (app) app.hidden = false; indit(); };
+    return;
+  }
+  indit();
 })();`;
 
 // ── A LAP SAJÁT KINEZETE ─────────────────────────────────────────────────────
@@ -80,6 +95,8 @@ const CSS = `
 .vg-page { max-width: 920px; margin-inline: auto; }
 .vg-page [hidden] { display: none !important; }
 .vg-hiany { margin: 18px 0; padding: 16px 18px; border: 2px solid var(--c-creative, #b7791f); border-radius: 16px; background: color-mix(in srgb, var(--c-creative, #b7791f) 14%, var(--card, #fff)); color: var(--ink, #1c1c1c); font-size: 17px; font-weight: 700; line-height: 1.45; }
+.vg-inapp p { margin: 0 0 12px; }
+.vg-inapp .fx-btn { min-height: 48px; }
 .vg-lap { margin: 18px 0; }
 .vg-hint { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted, #666); }
 .vg-fajl { box-sizing: border-box; display: block; width: 100%; max-width: 100%; padding: 10px; border: 2px dashed var(--line-strong, #bbb); border-radius: 14px; background: var(--paper, #fff); color: var(--ink, #1c1c1c); font: inherit; font-size: 15px; cursor: pointer; }
@@ -184,7 +201,7 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
   const adat = {
     lp, nyelvAlap: v.nyelvAlap, fazis: v.fazis, hibak: v.hibak, vagasInfo: v.vagasInfo, nincsVagas: v.nincsVagas,
     play: v.play, pause: v.pause, tartsd: v.tartsd, vagdKi: v.vagdKi, szoSzerk: v.szoSzerk, frissit: v.frissit, kesz: v.kesz,
-    nincsMegoszt: v.nincsMegoszt, letolt: v.letolt, srt: v.srt, ujra: v.ujra
+    nincsMegoszt: v.nincsMegoszt, letolt: v.letolt, srt: v.srt, ujra: v.ujra, modellInfo: v.modellInfo
   };
   return `<style id="vgCss">${CSS}</style>
 <div class="fx-page vg-page">
@@ -198,6 +215,10 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
     ${mintaLap(v)}
   </section>
   <p class="vg-hiany" id="vgHiany" role="alert" hidden data-betoltes="${esc(v.betoltesHiba)}">${esc(v.hiany)}</p>
+  <div class="vg-hiany vg-inapp" id="vgInApp" role="alert" hidden>
+    <p>${esc(v.inApp)}</p>
+    <button type="button" class="fx-btn fx-btn--masod" id="vgInAppTovabb"><span class="fx-btn-l">${esc(v.inAppTovabb)}</span></button>
+  </div>
   <div id="vgApp">
     <section class="fx-lap vg-lap" aria-labelledby="vgS1">
       <div class="fx-lap-fej"><h2 class="fx-lap-h" id="vgS1"><span class="fx-num">1</span>${esc(v.s1)}</h2></div>
@@ -217,6 +238,7 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
           <div class="vg-stilus" id="vgStilus" role="group" aria-labelledby="vgStilusC">${STILUSOK.map((k, i) => `<button type="button" class="vg-csempe vg-csempe--${k}" data-stilus="${k}" aria-pressed="${i === 0}"><span class="vg-csempe-minta">${esc(v.stilusPelda)}</span><span class="vg-csempe-nev">${esc(v.stilusOpt[k])}</span></button>`).join('')}</div></div>
       </div>
       <div class="vg-inditsor"><button type="button" class="fx-btn" id="vgIndit" disabled><span class="fx-btn-l">${esc(v.start)}</span></button></div>
+      <p class="vg-hint" id="vgModellInfo" hidden></p>
       <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}</p>
     </section>
     <section class="vg-halad" id="vgHaladDoboz" aria-label="${esc(v.haladCim)}" hidden>

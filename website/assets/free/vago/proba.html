@@ -42,6 +42,15 @@ Az <b>első mérés a modell-letöltést is tartalmazza</b>, ezért érdemes <b>
 <textarea id="eredmeny" readonly spellcheck="false"></textarea>
 <button id="masol" disabled>Másolás</button>
 
+<!-- 12-06 (záró átnézés I1): letöltés-próba — UGYANAZ a letöltési út, mint a kész eszközben (mentes.js).
+     A böngésző nem árulja el, hogy a letöltés tényleg megtörtént-e, ezért a user jelzi a két gombbal. -->
+<div id="letoltesProba" hidden>
+  <p><b>Letöltés-próba</b> — koppints rá: egy kis próbafájlt (<code>aiworld-letoltes-proba.txt</code>) próbál letölteni, pontosan úgy, ahogy az eszköz a kész videót.</p>
+  <button id="letoltBtn">Letöltés-próba</button>
+  <p id="letoltKerdes" hidden>Megjelent a letöltés (értesítés, letöltések mappa)?
+    <button id="letoltIgen">Igen, letöltődött</button> <button id="letoltNem">Nem történt semmi</button></p>
+</div>
+
 <video id="ki" controls playsinline hidden></video>
 
 <script>

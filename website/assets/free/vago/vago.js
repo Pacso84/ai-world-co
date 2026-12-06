@@ -1,22 +1,27 @@
 // 🎬 Videóvágó — a /video-cutter lap vezérlője (2026-12-05, Task 5).
 // A lapba ágyazott ES5-betöltő tölti be (core/videovago-oldal.js), CSAK a képesség-ellenőrzés után.
 // A videó a látogató gépén marad: a fájlt a böngésző és a Mediabunny helyben olvassa, a felismerő
-// workerbe csak a hangminták mennek, a hálózaton csak a modell (Hugging Face) és az ORT-motor jön le.
+// workerbe csak a hangminták mennek, a hálózaton csak a modell (Hugging Face), a transformers.js és az ORT-motor
+// (jsDelivr, SHA-384-gyel ellenőrizve a workerben) jön le.
 // SEMMI nem tárolódik (se localStorage, se IndexedDB, se szerver) a modell böngésző-gyorsítótárán kívül.
 //
 // A lánc (a fejleszto.html szerint): hangKinyer → csendek → megtartott → worker → beszedSzavak →
 // szavakAt → sorokba → renderel. Üres hang vagy nulla szó = „nincs beszéd” ág: a vágás és a letöltés
-// felirat nélkül is működik. A modell a mag `alapModell()` döntése (WebGPU: base, egyébként tiny) —
-// egyetlen hely, a telefonos mérés (Task 4 kapu) egy sorban átállíthatja.
+// felirat nélkül is működik. A modell a mag `alapModell()` döntése (asztalon WebGPU-val base, telefonon és
+// WebGPU nélkül tiny) — egyetlen hely, a telefonos mérés (Task 4 kapu) egy sorban átállíthatja.
+// 12-06 (záró átnézés, javító kör): a várható modellméret + Wi-Fi-tipp a Start előtt (I2); kodek-ellenőrzés a
+// kiválasztáskor (I6); képernyő ébren tartása munka közben (I7); a futó renderelés/átírás megszakítható, új fájl
+// választható munka közben is (I5); a csúszka touch-görgetés után is követi a lejátszást (M1).
 // Terv: docs/superpowers/specs/2026-12-04-kreator-muhely-vago-design.md
 import { hangKinyer, MINTA_HZ } from './hang.js';
 import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
 import {
   rmsAblakok, csendek, megtartott, atszamol, forrasIdo, szavakAt, szavakSzerkesztve, sorokba, srt,
-  beszedSzavak, aktivSor, korlatEllenor, alapModell, RAHAGYAS_S
+  beszedSzavak, aktivSor, korlatEllenor, alapModell, mobilEszkoz, MODELL_MB, RAHAGYAS_S
 } from './mag.js';
 import { feliratRajzol } from './felirat-rajz.js';
 import { renderel } from './kodolo.js';
+import { mentes } from './mentes.js';
 
 const $ = (id) => document.getElementById(id);
 const S = JSON.parse($('vgSz').textContent);   // a lap szövegei (nyelvenként az oldal adja)
@@ -29,7 +34,7 @@ const SAVOK_FELIRAT_NELKUL = Object.assign({}, SAVOK, { render: [10, 100] });
 
 const el = {
   fajl: $('vgFajl'), uzenet: $('vgUzenet'), ero: $('vgEro'), nyelv: $('vgNyelv'), felirat: $('vgFelirat'), stilus: $('vgStilus'),
-  indit: $('vgIndit'), haladDoboz: $('vgHaladDoboz'), haladSzoveg: $('vgHaladSzoveg'), halad: $('vgHalad'),
+  indit: $('vgIndit'), modellInfo: $('vgModellInfo'), haladDoboz: $('vgHaladDoboz'), haladSzoveg: $('vgHaladSzoveg'), halad: $('vgHalad'),
   eredmeny: $('vgEredmeny'), vaszon: $('vgElonezet'), play: $('vgPlay'), poz: $('vgPoz'), ido: $('vgIdo'), eredmenyUzenet: $('vgEredmenyUzenet'),
   szavakDoboz: $('vgSzavakDoboz'), szavak: $('vgSzavak'), vagasInfo: $('vgVagasInfo'), vagasok: $('vgVagasok'),
   letolt: $('vgLetolt'), srt: $('vgSrt'), megoszt: $('vgMegoszt'), megosztInfo: $('vgMegosztInfo'), allapot: $('vgAllapot')
@@ -42,9 +47,11 @@ const st = {
   file: null, hosszS: 0, busy: false,
   stilus: 'klasszikus',
   cs: [], visszavont: new Set(), megt: [],    // a csendek, a visszavont vágások indexei, a megtartott szakaszok
-  szavak: [], szerk: {}                       // a felismert szavak (id-vel), a látogató javításai { id: szöveg }
+  szavak: [], szerk: {},                      // a felismert szavak (id-vel), a látogató javításai { id: szöveg }
+  atirLeallit: null                           // a futó beszédfelismerés leállítója (új fájlnál)
 };
-const renderAllapot = { fut: false, idozito: null, kesz: null };   // kesz: { kulcs, blob, fajl }
+// kesz: { kulcs, blob, fajl }; ctrl: a futó renderelés AbortController-e (új javítás / új fájl leállítja)
+const renderAllapot = { fut: false, idozito: null, kesz: null, ctrl: null };
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const mmss = (t) => Math.floor(t / 60) + ':' + pad2(Math.floor(t % 60));
@@ -58,10 +65,48 @@ function eredmenyUzenet(szoveg, fajta) {
   el.eredmenyUzenet.textContent = szoveg || '';
   el.eredmenyUzenet.className = 'vg-uzenet' + (fajta ? ' vg-uzenet--' + fajta : '');
 }
+// A fájlválasztó munka közben is használható (I5): az új fájl leállítja a futó munkát (reset → munkaLeallit).
 function gombokFrissit() {
   const dolgozik = st.busy || renderAllapot.fut;
-  el.fajl.disabled = dolgozik;
   el.indit.disabled = dolgozik || !st.file;
+  if (dolgozik) ebrenTart(); else ebrenEngedd();
+}
+
+// ── a képernyő ébren tartása munka közben (I7) ─────────────────────────────────────
+// Telefonon a feldolgozás percekig tart; ha a képernyő elalszik, a lap rejtett lesz (requestAnimationFrame áll,
+// az időzítők lassulnak) → az eszköz „megakadtnak” látszik. Képesség-ellenőrzéssel kérjük, a hibát elnyeljük.
+const ebren = { kell: false, zar: null, keres: false };
+async function ebrenTart() {
+  ebren.kell = true;
+  if (ebren.zar || ebren.keres || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  ebren.keres = true;
+  try {
+    const zar = await navigator.wakeLock.request('screen');
+    if (!ebren.kell) zar.release().catch(() => { /* már elengedve */ });
+    else {
+      ebren.zar = zar;
+      zar.addEventListener('release', () => { if (ebren.zar === zar) ebren.zar = null; });
+    }
+  } catch (e) { /* nem kritikus (pl. energiatakarékos mód) */ }
+  finally { ebren.keres = false; }
+}
+function ebrenEngedd() {
+  ebren.kell = false;
+  const zar = ebren.zar;
+  ebren.zar = null;
+  if (zar) zar.release().catch(() => { /* már elengedve */ });
+}
+// a böngésző a lap elrejtésekor magától elengedi — ha közben még dolgozunk, visszatéréskor újra kérjük
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ebren.kell) ebrenTart(); });
+
+// ── a futó munka leállítása (új fájl, új javítás) ─────────────────────────────────
+function renderLeallit() {
+  if (renderAllapot.ctrl) { renderAllapot.ctrl.abort(); renderAllapot.ctrl = null; }
+}
+function munkaLeallit() {
+  clearTimeout(renderAllapot.idozito);
+  renderLeallit();
+  if (st.atirLeallit) st.atirLeallit();
 }
 
 // ── haladás ──────────────────────────────────────────────────────────────────
@@ -75,21 +120,48 @@ function halad(fazis, arany, kiegeszites) {
 }
 
 // ── képesség-ellenőrzés a fájl kiválasztásakor (a modell-letöltés ELŐTT) ─────────────────
-async function fajlHossz(file) {
+// a hossz + hogy a böngésző dekódolni tudja-e a kép- (és ha van, a hang-) sávot — MIELŐTT bármi nehéz indulna (I6)
+async function fajlVizsgal(file) {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const video = await input.getPrimaryVideoTrack();
-  if (!video) throw new Error('NINCS_VIDEO');
-  return input.computeDuration();
+  try {
+    const video = await input.getPrimaryVideoTrack();
+    if (!video) throw new Error('NINCS_VIDEO');
+    const hossz = await input.computeDuration();
+    const hang = await input.getPrimaryAudioTrack();
+    const dekodolhato = (await video.canDecode()) && (!hang || await hang.canDecode());
+    return { hossz, dekodolhato };
+  } finally {
+    try { if (typeof input.dispose === 'function') input.dispose(); } catch (e) { /* nem kritikus */ }
+  }
+}
+
+// ── a modell és a várható letöltési méret (I2): telefonon mindig tiny; a méret a Start előtt látszik ──────
+let modellIgeret = null;
+function modellValaszt() {
+  if (!modellIgeret) {
+    const g = { mobil: navigator.userAgentData ? navigator.userAgentData.mobile : undefined, ua: navigator.userAgent };
+    modellIgeret = (mobilEszkoz(g) ? Promise.resolve(false) : vanWebGpu())
+      .then((webgpu) => alapModell({ webgpu, mobil: g.mobil, ua: g.ua }));
+  }
+  return modellIgeret;
+}
+async function modellInfoFrissit() {
+  if (!st.file || !el.felirat.checked) { el.modellInfo.hidden = true; return; }
+  const modell = await modellValaszt();
+  if (!st.file || !el.felirat.checked) return;
+  el.modellInfo.textContent = S.modellInfo.replace('{mb}', String(MODELL_MB[modell]));
+  el.modellInfo.hidden = false;
 }
 
 function reset() {
+  munkaLeallit();
   st.gen++;
   st.busy = false;
   st.file = null; st.hosszS = 0; st.cs = []; st.visszavont = new Set(); st.megt = []; st.szavak = []; st.szerk = {};
   renderAllapot.kesz = null;
   clearTimeout(renderAllapot.idozito);
   eloLeallit();
-  el.eredmeny.hidden = true; el.haladDoboz.hidden = true;
+  el.eredmeny.hidden = true; el.haladDoboz.hidden = true; el.modellInfo.hidden = true;
   eredmenyUzenet('');
   uzenet('');
   gombokFrissit();
@@ -102,15 +174,18 @@ async function fajlValasztva() {
   const sorszam = ++st.valasztas;
   const meret = korlatEllenor(0, file.size);
   if (!meret.ok) { uzenet(S.hibak.nagy, 'hiba'); return; }
-  let hossz;
-  try { hossz = await fajlHossz(file); } catch (e) { hossz = 0; }
+  let v;
+  try { v = await fajlVizsgal(file); } catch (e) { v = { hossz: 0, dekodolhato: false }; }
   if (sorszam !== st.valasztas) return;
+  const hossz = v.hossz;
   if (!(hossz > 0)) { uzenet(S.hibak.nemVideo, 'hiba'); return; }
   const k = korlatEllenor(hossz, file.size);
   if (!k.ok) { uzenet(k.kod === 'HOSSZ' ? S.hibak.hosszu : S.hibak.nagy, 'hiba'); return; }
+  if (!v.dekodolhato) { uzenet(S.hibak.kodek, 'hiba'); return; }   // pl. HEVC hardveres dekóder nélkül
   st.file = file; st.hosszS = hossz;
   uzenet(file.name + ' · ' + mmss(hossz), 'info');
   gombokFrissit();
+  modellInfoFrissit();
 }
 
 // ── beszédfelismerés külön workerben (4 perc csend / 15 perc felső korlát, mint a próbalapon) ─────
@@ -120,7 +195,13 @@ const FELSO_KORLAT_MS = 15 * 60 * 1000;
 function atir(pcm, nyelv, modell, jelez) {
   return new Promise((ok, bukik) => {
     let w, csendIdo = null, felsoIdo = null;
-    const lezar = () => { clearTimeout(csendIdo); clearTimeout(felsoIdo); try { w && w.terminate(); } catch (e) { /* már leállt */ } };
+    const lezar = () => {
+      clearTimeout(csendIdo); clearTimeout(felsoIdo);
+      try { w && w.terminate(); } catch (e) { /* már leállt */ }
+      if (st.atirLeallit === leallit) st.atirLeallit = null;
+    };
+    const leallit = () => { lezar(); bukik(new Error('MEGSZAKITVA')); };   // új fájl választásakor
+    st.atirLeallit = leallit;
     const idoVege = () => { lezar(); bukik(new Error('IDOTULLEPES')); };
     const csendUjra = () => { clearTimeout(csendIdo); csendIdo = setTimeout(idoVege, CSEND_KORLAT_MS); };
     try { w = new Worker(new URL('./felismero-worker.js', import.meta.url), { type: 'module' }); }
@@ -152,6 +233,7 @@ async function feldolgoz() {
   gombokFrissit();
   el.eredmeny.hidden = true; eredmenyUzenet('');
   eloLeallit();
+  clearTimeout(renderAllapot.idozito);
   renderAllapot.kesz = null;
   st.visszavont = new Set(); st.szerk = {}; st.szavak = []; st.cs = [];
   const felirat = el.felirat.checked;
@@ -173,7 +255,7 @@ async function feldolgoz() {
       st.megt = megtartottSzakaszok();
       if (felirat) {
         try {
-          const modell = alapModell({ webgpu: await vanWebGpu() });
+          const modell = await modellValaszt();
           const nyelv = el.nyelv.value;
           const a = await atir(h.pcm, nyelv, modell, (fazis, szaz) => {
             if (gen !== st.gen) return;
@@ -399,7 +481,8 @@ el.play.addEventListener('click', () => {
   elo.raf = requestAnimationFrame(eloLep);
 });
 el.poz.addEventListener('pointerdown', () => { elo.huz = true; });
-el.poz.addEventListener('pointerup', () => { elo.huz = false; });
+// M1: touch-görgetésnél pointerup helyett pointercancel jön — e nélkül a csúszka „befagyott”
+['pointerup', 'pointercancel', 'change', 'blur'].forEach((ev) => el.poz.addEventListener(ev, () => { elo.huz = false; }));
 el.poz.addEventListener('input', () => {
   if (!elo.video || elo.hiba) return;
   elo.video.currentTime = forrasIdo(Number(el.poz.value) / 1000 * vagottHossz(), st.megt);
@@ -423,8 +506,16 @@ function letoltAllapot() {
 
 function renderKer(azonnal) {
   clearTimeout(renderAllapot.idozito);
+  renderLeallit();                          // a futó, már elavult renderelés leáll (I5)
   el.allapot.textContent = S.frissit;
-  renderAllapot.idozito = setTimeout(() => { renderMenet(false, st.gen); }, azonnal ? 0 : 900);
+  const gen = st.gen;
+  const indit = () => {
+    if (gen !== st.gen) return;
+    // a leállított renderelés még kiléphet — megvárjuk, különben ez a kérés elveszne
+    if (renderAllapot.fut) { renderAllapot.idozito = setTimeout(indit, 150); return; }
+    renderMenet(false, gen);
+  };
+  renderAllapot.idozito = setTimeout(indit, azonnal ? 0 : 900);
 }
 
 async function elsoRender(gen) {
@@ -443,17 +534,24 @@ async function renderMenet(elso, gen) {
       const kulcs = renderKulcs();
       if (renderAllapot.kesz && renderAllapot.kesz.kulcs === kulcs) break;
       const megt = st.megt, sorok = aktSorok(), stilus = st.stilus, file = st.file;
+      // I5: az elavult kész videót a renderelés ELŐTT eldobjuk (telefonon különben ~3× a kimenet mérete a csúcs)
+      renderAllapot.kesz = null;
+      const ctrl = new AbortController();
+      renderAllapot.ctrl = ctrl;
       const blob = await renderel(file, megt, sorok, stilus, (x) => {
-        if (gen !== st.gen) return;
+        if (gen !== st.gen || ctrl.signal.aborted) return;
         if (elso) halad('render', x, Math.round(x * 100) + '%');
         else el.allapot.textContent = S.frissit + ' ' + Math.round(x * 100) + '%';
-      });
-      if (gen !== st.gen) return;
+      }, ctrl.signal);
+      if (renderAllapot.ctrl === ctrl) renderAllapot.ctrl = null;
+      if (gen !== st.gen || ctrl.signal.aborted) return;
       renderAllapot.kesz = { kulcs, blob, fajl: new File([blob], 'video.mp4', { type: 'video/mp4' }) };
       elso = false;
     }
   } catch (e) {
-    if (gen === st.gen) { eredmenyUzenet(S.hibak.hiba, 'hiba'); el.allapot.textContent = ''; }
+    // a leállított (elavult) renderelés nem hiba: az új kérés (renderKer) indítja a következőt
+    if (e && e.name === 'AbortError') { /* megszakítva */ }
+    else if (gen === st.gen) { eredmenyUzenet(S.hibak.hiba, 'hiba'); el.allapot.textContent = ''; }
   } finally {
     renderAllapot.fut = false;
     if (gen === st.gen) letoltAllapot(); else gombokFrissit();
@@ -462,16 +560,6 @@ async function renderMenet(elso, gen) {
 
 // ── letöltés, SRT, megosztás ─────────────────────────────────────────────────────
 function alapNev() { return (st.file ? st.file.name : 'video').replace(/\.[^.]+$/, '') || 'video'; }
-
-function mentes(blob, nev) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = nev;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-}
 
 el.letolt.addEventListener('click', () => {
   const k = renderAllapot.kesz;
@@ -495,7 +583,7 @@ el.stilus.addEventListener('click', (e) => {
   Array.prototype.forEach.call(el.stilus.querySelectorAll('[data-stilus]'), (g) => g.setAttribute('aria-pressed', g === gomb ? 'true' : 'false'));
   if (!el.eredmeny.hidden) valtozas();
 });
-el.felirat.addEventListener('change', () => { if (!el.eredmeny.hidden) { listakRajzol(); valtozas(); } });
+el.felirat.addEventListener('change', () => { modellInfoFrissit(); if (!el.eredmeny.hidden) { listakRajzol(); valtozas(); } });
 el.fajl.addEventListener('change', fajlValasztva);
 el.indit.addEventListener('click', feldolgoz);
 
