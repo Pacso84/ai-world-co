@@ -1485,6 +1485,7 @@ body {
   .fx-lepesek { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 26px 0 16px; }
   .fx-lepesek::before { top: 15px; bottom: 15px; left: 14px; right: auto; width: 2px; height: auto; }
   .fx-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-goals--kreator > .fx-goal:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* 3 kreátor-sablon 2 oszlopban: a 3. ne lógjon egyedül */
   .fx-irolap, .fx-dok { min-height: 210px; }
 }
 @media (max-width: 599px) {
