@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { olvasottsagBetolt, szotarBetolt, mezoJeloles, konyvHtml, utmutatokBetolt, SZOVEG } from './ebook-build.js';
-import { valogat, csomag } from './ebook-pack.js';
+import { valogat, csomag, alkalmas, teruletOf, szovegNyelven, DB_NAGY } from './ebook-pack.js';
 import { temaOf } from './topics.js';
 
 let hiba = 0;
@@ -132,8 +132,17 @@ t('5)+6) minden csomagban: szójegyzék + prompt-függelék a jegyzékben is; az
 });
 
 t('1)+2) VALÓDI adaton: a nagy gyűjteménybe a besorolt, alkalmas útmutatók legalább 90%-a bekerül', () => {
+  // ⚠️ 2026-12-06: a nevező eddig MIND az útmutató volt (417), benne a 23 alkalmatlannal és a 20 besorolatlannal —
+  // pedig a besorolatlan SZÁNDÉKOSAN marad ki (core/ebook-pack.js DB_NAGY fejkomment). Az új útmutatók így
+  // 374/417 = 89,7%-kal hamis bukást adtak, miközben a csomag MIND a 374 besorolt, alkalmas útmutatót tartalmazta.
+  // A mérce most az, amit a teszt neve mond: a besorolt + alkalmas + angolul kész útmutatók (a DB_NAGY plafonig).
   const c = csomag(elo, { tema: 'all', nyelv: 'en' });
-  assert.ok(c.ok && c.db >= Math.floor(elo.length * 0.9), `csak ${c.db} útmutató a ${elo.length}-ből`);   // 11-16: 354 / 385
+  const besorolt = elo.filter(x => alkalmas(x) && szovegNyelven(x, 'en') !== null && teruletOf(x)).length;
+  const elvart = Math.min(besorolt, DB_NAGY);
+  assert.ok(c.ok && c.db >= Math.floor(elvart * 0.9), `csak ${c.db} útmutató a ${elvart} besorolt, alkalmasból`);   // 12-06: 374 / 374
+  // …és a besorolás maga se romoljon el (különben a fenti mérce vele együtt zsugorodna): 12-06: 374 / 394 = 95%.
+  const alk = elo.filter(x => alkalmas(x) && szovegNyelven(x, 'en') !== null).length;
+  assert.ok(besorolt >= Math.floor(alk * 0.8), `csak ${besorolt} alkalmas útmutató kapott témát a ${alk}-ből (<80%) — a topics.js mintái?`);
 });
 
 console.log(`\n${hiba === 0 ? '✅' : '❌'} ebook-kiegeszitok.test: ${hiba} bukott`);
