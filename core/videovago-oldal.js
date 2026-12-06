@@ -25,11 +25,11 @@ export const KREATOR_MUHELY_BE = false;
 export const VAGO_UTAK = { vago: 'video-cutter', muhely: 'creators' };
 
 /**
- * Videó-/hang-eszköz útmutatója-e (a cikk-lábjegyzetbe kerül a /video-cutter linkje, Task 7).
+ * Videó-eszköz útmutatója-e (a hang-/zenegenerátorok — ElevenLabs, Suno — NEM: a videóvágó nem az ő olvasóiknak való; controller 12-06) (a cikk-lábjegyzetbe kerül a /video-cutter linkje, Task 7).
  * Név szerinti lista (kisbetűs egyezés), mert a /more-tools besorolása („more”) ennél tágabb: kép, adat is.
  * Ismeretlen név → hamis (nem tolunk linket olyan cikkre, ahol nem illik).
  */
-const VIDEO_ESZKOZOK = new Set(['kling', 'elevenlabs', 'suno', 'suno.ai', 'sora', 'runway', 'veo', 'google flow', 'flow', 'heygen', 'synthesia', 'luma', 'pika', 'capcut']);
+const VIDEO_ESZKOZOK = new Set(['kling', 'sora', 'runway', 'veo', 'google flow', 'flow', 'heygen', 'synthesia', 'luma', 'pika', 'capcut']);
 export function videoUtmutatoE(g) {
   const nev = String((g && (g.tool || g.company)) || '').trim().toLowerCase();
   return nev !== '' && VIDEO_ESZKOZOK.has(nev);
