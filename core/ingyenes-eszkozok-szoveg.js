@@ -29,6 +29,25 @@ const GOALS = {
   ]
 };
 
+// 🎬 Kreátor-sablonok (2026-12-06): a Promptépítő második célcsoportja — CSAK a KREATOR_MUHELY_BE kapcsolóval jelenik meg.
+const GOALS_KREATOR = {
+  en: [
+    { id: 'script', label: '🎬 Short video script', desc: '30–60 seconds, ready to read', feladat: 'Write a script for a [30–60]-second video about [topic]. Start with one sentence that makes people stay in the first 2 seconds, then give the main point, and end with one natural closing line.', formatum: 'short lines I can read out loud, one sentence per line', hangnem: 'friendly and natural', hossz: 'short (under 150 words)' },
+    { id: 'hooks', label: '🪝 Opening lines', desc: 'The first 2 seconds', feladat: "Give me 5 different opening sentences for a short video about [topic]. Each must be one short sentence that makes people want to keep watching, without exaggerating or promising something the video doesn't deliver.", formatum: 'a numbered list' },
+    { id: 'caption', label: '📝 Post text', desc: 'Caption + title ideas', feladat: 'Write a short post text for my video about [topic]: 2–3 sentences on what the viewer will get, then 3 title ideas.', formatum: 'the post text, then the 3 titles as a list', hangnem: 'friendly and natural' }
+  ],
+  hu: [
+    { id: 'script', label: '🎬 Videó-forgatókönyv', desc: '30–60 mp, felolvasható', feladat: 'Írj forgatókönyvet egy [30–60] másodperces videóhoz erről: [téma]. Kezdd egy olyan mondattal, ami az első 2 másodpercben ott tartja a nézőt, aztán jöjjön a lényeg, és zárd egy természetes mondattal.', formatum: 'rövid, hangosan felolvasható sorok, soronként egy mondat', hangnem: 'barátságos, természetes', hossz: 'rövid (150 szó alatt)' },
+    { id: 'hooks', label: '🪝 Nyitómondatok', desc: 'Az első 2 másodperc', feladat: 'Adj 5 különböző nyitómondatot egy rövid videóhoz erről: [téma]. Mindegyik legyen egyetlen rövid mondat, ami miatt a néző tovább nézi — túlzás és olyan ígéret nélkül, amit a videó nem teljesít.', formatum: 'számozott lista' },
+    { id: 'caption', label: '📝 Poszt-szöveg', desc: 'Leírás + címötletek', feladat: 'Írj rövid poszt-szöveget a videómhoz erről: [téma]. 2–3 mondatban írd le, mit kap a néző, alatta adj 3 címötletet.', formatum: 'a poszt-szöveg, alatta a 3 cím listában', hangnem: 'barátságos, természetes' }
+  ],
+  es: [
+    { id: 'script', label: '🎬 Guion de vídeo', desc: '30–60 segundos, para leer', feladat: 'Escribe un guion para un vídeo de [30–60] segundos sobre [tema]. Empieza con una frase que haga que la gente se quede en los primeros 2 segundos, luego da la idea principal y termina con una frase de cierre natural.', formatum: 'frases cortas para leer en voz alta, una por línea', hangnem: 'cercano y natural', hossz: 'corto (menos de 150 palabras)' },
+    { id: 'hooks', label: '🪝 Frases de inicio', desc: 'Los primeros 2 segundos', feladat: 'Dame 5 frases de inicio distintas para un vídeo corto sobre [tema]. Cada una debe ser una sola frase corta que invite a seguir mirando, sin exagerar ni prometer algo que el vídeo no cumple.', formatum: 'una lista numerada' },
+    { id: 'caption', label: '📝 Texto del post', desc: 'Descripción + ideas de título', feladat: 'Escribe un texto corto para publicar mi vídeo sobre [tema]: 2–3 frases sobre lo que obtendrá quien lo vea y después 3 ideas de título.', formatum: 'el texto del post y debajo los 3 títulos en una lista', hangnem: 'cercano y natural' }
+  ]
+};
+
 export const ESZKOZ_SZ = {
   en: {
     beta: 'Beta · still being improved', betaTip: 'We are adding more kinds of personal details. If something is missed, add it by hand.',
@@ -58,7 +77,7 @@ export const ESZKOZ_SZ = {
       lead: 'Answer a few short questions and we turn them into a prompt that tells the AI exactly what you need. Then copy it into ChatGPT, Gemini, Claude or any assistant.',
       meta: 'Free prompt builder: answer a few questions and get a clear, ready-to-copy prompt for ChatGPT, Gemini or Claude. Learn what makes a good prompt as you go.',
       card: 'Answer a few questions and get a clear, ready-to-copy prompt for ChatGPT, Gemini or Claude.',
-      goalsH: 'What do you need?', goals: GOALS.en,
+      goalsH: 'What do you need?', goals: GOALS.en, kreatorH: 'For video creators', kreatorGoals: GOALS_KREATOR.en,
       feladat: 'What should the AI do?', feladatPh: 'Write a short email to my landlord about the broken heater.',
       hatter: 'Background', hatterPh: 'Who are you, what happened, what matters? I’ve lived here 3 years and always pay on time.',
       kinek: 'Who is it for?', kinekPh: 'My landlord, a 10-year-old, my team…',
@@ -104,7 +123,7 @@ export const ESZKOZ_SZ = {
       lead: 'Válaszolj néhány rövid kérdésre, és mi olyan prompttá alakítjuk, amely pontosan elmondja az AI-nak, mire van szükséged. Utána másold be a ChatGPT-be, a Geminibe, a Claude-ba vagy bármelyik asszisztensbe.',
       meta: 'Ingyenes promptépítő: válaszolj néhány kérdésre, és kapsz egy világos, bemásolható promptot a ChatGPT-hez, a Geminihez vagy a Claude-hoz. Közben megtanulod, mitől jó egy prompt.',
       card: 'Válaszolj néhány kérdésre, és kapsz egy világos, bemásolható promptot a ChatGPT-hez, a Geminihez vagy a Claude-hoz.',
-      goalsH: 'Miben segítsen az AI?', goals: GOALS.hu,
+      goalsH: 'Miben segítsen az AI?', goals: GOALS.hu, kreatorH: 'Videókészítőknek', kreatorGoals: GOALS_KREATOR.hu,
       feladat: 'Mit csináljon az AI?', feladatPh: 'Írj egy rövid e-mailt a főbérlőmnek az elromlott fűtésről.',
       hatter: 'Háttér', hatterPh: 'Ki vagy, mi történt, mi a fontos? 3 éve lakom itt, és mindig időben fizetek.',
       kinek: 'Kinek szól?', kinekPh: 'A főbérlőmnek, egy 10 évesnek, a csapatomnak…',
@@ -149,7 +168,7 @@ export const ESZKOZ_SZ = {
       lead: 'Responde unas preguntas cortas y las convertimos en un prompt que le dice a la IA exactamente lo que necesitas. Luego cópialo en ChatGPT, Gemini, Claude o cualquier asistente.',
       meta: 'Creador de prompts gratis: responde unas preguntas y obtén un prompt claro y listo para copiar en ChatGPT, Gemini o Claude. Aprende de paso qué hace bueno a un prompt.',
       card: 'Responde unas preguntas y obtén un prompt claro y listo para copiar en ChatGPT, Gemini o Claude.',
-      goalsH: '¿Qué necesitas?', goals: GOALS.es,
+      goalsH: '¿Qué necesitas?', goals: GOALS.es, kreatorH: 'Para creadores de vídeo', kreatorGoals: GOALS_KREATOR.es,
       feladat: '¿Qué debe hacer la IA?', feladatPh: 'Escribe un correo breve a mi casero sobre la calefacción averiada.',
       hatter: 'Contexto', hatterPh: '¿Quién eres, qué pasó, qué importa? Vivo aquí desde hace 3 años y siempre pago a tiempo.',
       kinek: '¿Para quién es?', kinekPh: 'Mi casero, un niño de 10 años, mi equipo…',

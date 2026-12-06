@@ -6,6 +6,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { eszkozMag, eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from './ingyenes-eszkozok.js';
 import { ESZKOZ_SZ, eszkozSzoveg } from './ingyenes-eszkozok-szoveg.js';
+import { vanAr } from './ar-tilalom.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const M = eszkozMag();
@@ -184,6 +185,73 @@ t('🧭 bekötés: az eszközök a PROMPT-TÁR tetején (nincs külön menüpont
 t('📣 a promó-képek mappája kikerül az élő oldalra (10-23: a Safe Paste poszt képe 404 volt — a build nem másolta)', () => {
   const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
   assert.match(b, /for \(const dir of \[[^\]]*'promo'[^\]]*\]\)/, 'a website/assets/promo/ nincs a másolt mappák között');
+});
+
+// 🎬 Kreátor-sablonok a Promptépítőben + ?cel= mélylink (2026-12-06; a KREATOR_MUHELY_BE kapcsoló mögött)
+const KREATOR_ID = ['script', 'hooks', 'caption'];
+const csoportok = h => [...h.matchAll(/<div class="fx-goals([^"]*)"[^>]*>([\s\S]*?)\n  <\/div>/g)].map(m => ({ cls: m[1], ids: [...m[2].matchAll(/data-goal="([^"]+)"/g)].map(x => x[1]) }));
+const pbJson = h => JSON.parse(h.match(/var S = (\{.*?\});\n/)[1].replace(/\\u003c/g, '<'));
+
+t('🎬 kreátor nélkül a Promptépítő a régi: nincs kreátor-csoport, nincs kreatorGoals a JSON-ban', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const sz = ESZKOZ_SZ[ny], h = promptEpitoHtml(sz, { lp: '/' + ny });
+    assert.equal(h, promptEpitoHtml(sz, { lp: '/' + ny, kreator: false }), ny + ': a kreator:false = alapértelmezett');
+    assert.ok(!h.includes('fx-goals--kreator') && !h.includes('pbKreatorH'), ny + ': nincs kreátor-nyom a HTML-ben');
+    assert.ok(!('kreatorGoals' in pbJson(h).pb), ny + ': nincs kreatorGoals a JSON-ban');
+    assert.equal(csoportok(h).length, 1, ny + ': egy célcsoport');
+    assert.equal(csoportok(h)[0].ids.length, 6, ny + ': a 6 alapcél');
+  }
+});
+
+t('🎬 kreator:true: mindhárom nyelven pontosan 3 kreátor-cél, a csoportcím a nyelv kreatorH-ja, a 6 alapcél változatlan', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const sz = ESZKOZ_SZ[ny], h = promptEpitoHtml(sz, { lp: '/' + ny, kreator: true }), cs = csoportok(h);
+    assert.equal(cs.length, 2, ny + ': két célcsoport');
+    assert.deepEqual(cs[0].ids, csoportok(promptEpitoHtml(sz, { lp: '/' + ny }))[0].ids, ny + ': az alapcélok változatlanok');
+    assert.equal(cs[0].ids.length, 6);
+    assert.ok(cs[1].cls.includes('fx-goals--kreator'), ny + ': kreátor-csoport osztály');
+    assert.deepEqual(cs[1].ids, KREATOR_ID, ny + ': a kreátor-célok');
+    assert.ok(h.includes(`<p class="fx-goals-h" id="pbKreatorH">${sz.pb.kreatorH}</p>`), ny + ': csoportcím');
+    assert.ok(h.includes('aria-labelledby="pbKreatorH"'), ny + ': aria-labelledby');
+    assert.ok(h.indexOf('pbKreatorH') > h.indexOf('id="pbGoalsH"') && h.indexOf('pbKreatorH') < h.indexOf('fx-pad--pb'), ny + ': az alapcsoport alatt, a szerkesztő felett');
+    assert.deepEqual(pbJson(h).pb.kreatorGoals.map(g => g.id), KREATOR_ID, ny + ': kreatorGoals a JSON-ban');
+  }
+  assert.equal(ESZKOZ_SZ.en.pb.kreatorH, 'For video creators');
+  assert.equal(ESZKOZ_SZ.hu.pb.kreatorH, 'Videókészítőknek');
+  assert.equal(ESZKOZ_SZ.es.pb.kreatorH, 'Para creadores de vídeo');
+});
+
+t('🎬 a kreátor-célok: azonos id-k, hu/es nem az angol, ár és lájk/megosztás-kérés nélkül', () => {
+  const kerek = { en: /\b(like|share|subscribe|follow)\b/i, hu: /lájk|oszd meg|iratkozz|kövess/i, es: /me gusta|comparte|suscríbete|sígueme/i };
+  const g = ny => ESZKOZ_SZ[ny].pb.kreatorGoals;
+  for (const ny of ['en', 'hu', 'es']) assert.deepEqual(g(ny).map(x => x.id), KREATOR_ID, ny);
+  for (const ny of ['hu', 'es']) g(ny).forEach((x, i) => {
+    for (const k of ['label', 'desc', 'feladat']) assert.notEqual(x[k], g('en')[i][k], `${ny}/${x.id}/${k} az angol`);
+  });
+  for (const ny of ['en', 'hu', 'es']) for (const x of g(ny)) {
+    const szoveg = [x.label, x.desc, x.feladat, x.formatum, x.hangnem, x.hossz, x.kinek].filter(Boolean).join('\n');
+    assert.ok(!vanAr(szoveg), `${ny}/${x.id}: ár`);
+    assert.ok(!/[$€£]\s?\d|\d\s?(USD|EUR|Ft|dollár|euro)\b/i.test(szoveg), `${ny}/${x.id}: pénzösszeg`);
+    assert.ok(!kerek[ny].test(szoveg), `${ny}/${x.id}: lájk/megosztás/feliratkozás-kérés`);
+    assert.ok(/\[[^\]]+\]/.test(x.feladat), `${ny}/${x.id}: van kitöltendő [rész]`);
+  }
+});
+
+t('🎬 a beágyazott szkript: ES5, több célcsoport, ?cel= mélylink', () => {
+  const h = promptEpitoHtml(ESZKOZ_SZ.hu, { lp: '/hu', kreator: true });
+  const sz = h.slice(h.lastIndexOf('<script>'));
+  assert.ok(!/=>/.test(sz) && !/\blet /.test(sz) && !/\?\./.test(sz), 'ES5: nincs =>, let, ?.');
+  assert.ok(sz.includes('cel='), 'cel= mélylink-kezelés');
+  assert.ok(sz.includes('scrollIntoView({ block: \'center\' })') || sz.includes('scrollIntoView({block:\'center\'})'), 'a gombra görget');
+  assert.ok(!sz.includes("querySelector('.fx-goals')"), 'a kattintás nem egyetlen .fx-goals-hoz kötött');
+  assert.ok(sz.includes("querySelectorAll('.fx-goals')"), 'minden .fx-goals csoport');
+  assert.ok(sz.includes('kreatorGoals'), 'a kreatorGoals listában is keres');
+});
+
+t('🎬 a build: kreator: KREATOR_MUHELY_BE-ből, a műhely pbHref-je ?cel=script-tel végződik', () => {
+  const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
+  assert.match(b, /promptEpitoHtml\(sz, \{[^}\n]*kreator: KREATOR_MUHELY_BE[^}\n]*\}\)/);
+  assert.match(b, /pbHref: `\$\{lp\}\/\$\{ESZKOZ_UTAK\.pb\}\?cel=script`/);
 });
 
 if (hiba) { console.log(`\n❌ ingyenes-eszkozok.test: ${hiba} hiba`); process.exit(1); }
