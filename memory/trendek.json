@@ -1,7 +1,15 @@
 {
-  "at": "2026-12-07T20:10:10.172Z",
+  "at": "2026-12-07T20:34:07.664Z",
   "datum": "2026-12-07",
   "temak": [
+    {
+      "kifejezes": "ai image generator gemini",
+      "forras": [
+        "google-javaslat"
+      ],
+      "pont": 19,
+      "eszkoz": "Gemini"
+    },
     {
       "kifejezes": "gemini trending prompt for girls",
       "forras": [
@@ -19,15 +27,7 @@
       "eszkoz": "Copilot"
     },
     {
-      "kifejezes": "gemini image editor",
-      "forras": [
-        "google-javaslat"
-      ],
-      "pont": 18,
-      "eszkoz": "Gemini"
-    },
-    {
-      "kifejezes": "how to use copilot notebooks",
+      "kifejezes": "how to use copilot in onenote",
       "forras": [
         "google-javaslat"
       ],
@@ -39,7 +39,7 @@
       "forras": [
         "google-javaslat"
       ],
-      "pont": 14,
+      "pont": 13,
       "eszkoz": "Suno"
     },
     {
@@ -59,6 +59,14 @@
       "eszkoz": "Perplexity"
     },
     {
+      "kifejezes": "ai photo prompts",
+      "forras": [
+        "google-javaslat"
+      ],
+      "pont": 10,
+      "eszkoz": ""
+    },
+    {
       "kifejezes": "ai photo trends",
       "forras": [
         "google-javaslat"
@@ -73,14 +81,6 @@
       ],
       "pont": 10,
       "eszkoz": ""
-    },
-    {
-      "kifejezes": "chatgpt trends",
-      "forras": [
-        "google-javaslat"
-      ],
-      "pont": 10,
-      "eszkoz": "ChatGPT"
     }
   ],
   "hibak": [],

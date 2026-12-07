@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "written_at": "2026-12-07T20:36:29.447Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0040698,
+    "original_draft": "2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "https://openai.com/business/customer-stories/pillsbury",
+      "https://openai.com/business/customer-stories/intuit",
+      "https://openai.com/index/openai-aws-reinvent-2026"
+    ],
+    "source_snippet_len": 660,
+    "source_text_via": [
+      "html",
+      "html",
+      "html",
+      "html",
+      "html"
+    ],
+    "source_text_len": 9027,
+    "source_text_key": "0bcf56d16dd894e2",
+    "source_overlap_words": 8,
+    "merged_from": 5,
+    "merged_theme": "OpenAI enterprise partnerships and products",
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "rejected",
+    "rejected_at": "2026-12-07T20:36:32.747Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 631
+    },
+    "ai_review": {
+      "overall_score": 6,
+      "clarity_score": null,
+      "decision": "FAIL",
+      "issues": [
+        "SOURCE MISMATCH: The URL provided is about Google and Kaggle's 'AI Evaluation Intensive' course, but the article is about OpenAI's customer stories. The source does not support this article's content.",
+        "Article appears to have been generated from unrelated source material rather than the actual URL provided.",
+        "Verify source alignment before resubmission; the article must accurately reflect what the source actually covers."
+      ],
+      "verdict": "The article's content does not match the provided source URL (Google AI blog about Kaggle course) and appears to be about OpenAI's customer stories instead. Source integrity must be verified before publication.",
+      "_aiCost": 0.00309,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "The article's content does not match the provided source URL (Google AI blog about Kaggle course) and appears to be about OpenAI's customer stories instead. Source integrity must be verified before publication.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+    "requeued_unchanged": false
+  },
+  "article_markdown": "---\ntitle: \"What OpenAI's Business Customer Stories Show About AI at Work\"\nsubtitle: \"Recent OpenAI stories from Sierra, Pillsbury, Intuit and AWS show how organizations are building AI into daily work, and what that means for you.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"enterprise-ai\", \"openai\", \"workplace-ai\", \"ai-security\"]\n---\n\n# What OpenAI's Business Customer Stories Show About AI at Work\n\n> **In short:** OpenAI has published customer stories about Sierra, Pillsbury, Intuit and AWS. Each company describes how it uses OpenAI tools inside its own work, and each says a person still reviews the results.\n\nHave you noticed that the software at your job now has an AI feature built in? Many of those changes start with a company choosing an AI provider, building something for its own staff, and then describing what happened.\n\n## Four examples from OpenAI's customer stories\n\nAn **enterprise** is a large organization, such as a company, a bank or a law firm. OpenAI's recent customer stories describe how a few enterprises use its tools. These are each company's own accounts, not independent tests.\n\n- **Sierra** (a company that builds AI customer-service agents, which are AI programs that carry out tasks for a customer) used **Codex**, OpenAI's coding tool, to build an internal AI platform for its employees. Sierra says a project it estimated at about three months took two days with Codex. It also says more than 90% of its staff were using the platform three months after launch.\n- **Pillsbury** (a law firm) uses **ChatGPT Enterprise**, a version of ChatGPT made for organizations. Its Chief AI Officer describes a goal: a lawyer could ask how the firm worded a clause in similar past deals, and AI could help find those matters. The lawyer still makes the legal judgment.\n- **Intuit** (the company behind financial software) worked with OpenAI on **NightFalcon**, a security-review system. It checks how business rules and permissions hold up across connected services. Intuit reports that 87% of the system's findings were confirmed vulnerabilities that were fixed.\n- **AWS** (Amazon Web Services, a large cloud provider) says OpenAI models are available on **Amazon Bedrock**, its platform for running AI models. The announcement also covers cyber models for testing defenses and credits for eligible customers.\n\n## What \"red teaming\" means\n\nSome of these stories mention **red teaming**. This is when a security team plays the role of an attacker to find weak spots before a real attacker does. **Penetration testing** is a similar check, where testers try to get into a system in a controlled way. AI can help speed up the search, but the company decides what to change.\n\n## What this means for you\n\n- **In everyday life**: Expect AI to appear inside tools you already use, such as scheduling, search and document software. Ask what the tool can see and what it stores.\n- **For your business or work**: Look for AI that works inside your existing systems and permissions. The Intuit and Sierra stories both focus on connecting AI to how a business already runs.\n- **If you're just getting started**: Ask your IT or software team whether your organization has an approved AI tool. An approved tool is usually safer than pasting private files into a free app.\n- **If you already use it**: Ask your team how the tool handles permissions, so the AI only sees the files and systems each person is allowed to access.\n\n## Wrap-up\n\nThe main lesson from these stories is that the AI works inside trusted systems, and people check the results. Before you rely on any AI output at work, confirm it against the original source. Today, take one small step: ask your manager or IT contact which AI tools your organization has approved and what each one is allowed to access.",
+  "original_title": "Join Google and Kaggle’s new AI Evaluation Intensive"
+}
