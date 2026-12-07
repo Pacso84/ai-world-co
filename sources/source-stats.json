@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Forrás-bizonyítvány: frissesség + termés + megbízhatóság forrásonként. Gyártja: core/source-report-card.js",
-    "updated": "2026-12-07T20:51:16.631Z",
+    "updated": "2026-12-07T21:33:03.105Z",
     "thresholds": {
       "DEAD_FEED_DAYS": 365,
       "MIN_SAMPLE": 8,
@@ -20,7 +20,7 @@
   "sources": {
     "openai-blog": {
       "name": "OpenAI Blog (hivatalos)",
-      "feedAgeDays": 2,
+      "feedAgeDays": 3,
       "published30d": 13,
       "published30dAfterAgeGuard": 13,
       "truthBlocks": 0,
@@ -47,11 +47,11 @@
     "google-ai-blog": {
       "name": "Google AI (hivatalos, blog.google)",
       "feedAgeDays": 0,
-      "published30d": 7,
-      "published30dAfterAgeGuard": 7,
+      "published30d": 8,
+      "published30dAfterAgeGuard": 8,
       "truthBlocks": 0,
       "truthUnfixed": 0,
-      "totalAttempts": 3,
+      "totalAttempts": 4,
       "alreadyDisabled": false,
       "lastArticle": "2026-12-07",
       "verdict": "ok",
@@ -650,7 +650,7 @@
     },
     "xai-news": {
       "name": "xAI (hivatalos, Google News szűrve)",
-      "feedAgeDays": null,
+      "feedAgeDays": 2,
       "published30d": 2,
       "published30dAfterAgeGuard": 2,
       "truthBlocks": 0,

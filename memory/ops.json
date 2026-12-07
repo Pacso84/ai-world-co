@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179567261049665",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"OpenAI Agent Builder is shutting down: How to export your workflows and move to Zapier\" (?/10)",
-      "ref": "2026-11-24T19-14-23-106Z_zapier-blog_OpenAI_Agent_Builder_is_shutting_down__How_to_expo.json",
-      "at": "2026-11-26T05:56:50.496Z"
-    },
-    {
       "id": "m179567262142486",
       "from": "pairing",
       "to": "guide",
@@ -2684,6 +2675,15 @@
       "ref": "ARTICLE_2026-08-20T16-22-15-024Z_openai-blog_How_ChatGPT_Work_helps_Stampli_move_ideas_to_marke.json",
       "open": true,
       "at": "2026-12-07T21:23:53.639Z"
+    },
+    {
+      "id": "m179667907827976",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-07T21:31:18.279Z"
     }
   ]
 }
