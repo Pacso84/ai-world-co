@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "written_at": "2026-12-07T20:12:29.479Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0036405,
+    "original_draft": "2026-12-07T20-11-26-178Z_brave-leo_Brave_Search_now_offers_new_sites_with_no-AI__Safe.json",
+    "source_id": "brave-leo",
+    "source_name": "Brave / Leo (hivatalos blog, csak MI)",
+    "source_link": "https://brave.com/blog/search-subdomains/",
+    "source_links": [
+      "https://brave.com/blog/search-subdomains/"
+    ],
+    "source_snippet_len": 187,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 3976,
+    "source_text_key": "394725e50e3416b6",
+    "source_overlap_words": 19,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-07T20:12:38.515Z",
+    "slug": "brave-search-s-new-no-ai-safe-and-school-sites-what-they-are-and-who-t",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 758
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Article meets quality standards with friendly, explanatory tone, clear structure including hook and What This Means For You section, and no prohibited content. URLs and feature claims are attributed to Brave's announcement. Recommended to publish.",
+      "_aiCost": 0.0031668,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-07T20:13:05.420Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-brave-search-s-no-ai-safe-search-and-school-searc",
+    "image_v": 2,
+    "image_at": "2026-12-07T20:13:47.695Z",
+    "seo": {
+      "keywords": [
+        "brave search no ai",
+        "brave search without ai",
+        "turn off ai answers brave search",
+        "brave search safe search strict",
+        "brave search school site",
+        "brave search default search engine"
+      ],
+      "seo_title": "Brave Search Sites With No AI Answers",
+      "meta_description": "Brave Search now has separate sites for no AI answers, strict Safe Search, or both for schools. Brave says the settings stay locked once you set them.",
+      "keresesek": [
+        "brave search no ai"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-07T20:13:56.336Z"
+    },
+    "fact_verified_at": "2026-12-07T20:15:01.862Z"
+  },
+  "article_markdown": "---\ntitle: \"Brave Search's New No-AI, Safe, and School Sites: What They Are and Who They're For\"\nsubtitle: \"Three separate Brave Search addresses let you turn off AI answers, filter explicit results, or do both, and stay that way.\"\ncategory: \"how-to\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"brave-search\", \"search-engines\", \"ai-settings\", \"families\", \"schools\", \"privacy\"]\n---\n\n# Brave Search's New No-AI, Safe, and School Sites: What They Are and Who They're For\n\n> **In short:** Brave Search now has three separate addresses: one without AI answers, one with strict Safe Search filtering, and one that combines both for schools. Brave says the settings on these sites stay locked, so you can rely on them without checking every time.\n\nMaybe you want to search without an AI-written answer popping up first. Maybe you're setting up a computer for a child, or managing searches at a school or office. Brave has now made that easier with three dedicated search sites.\n\n## The three sites\n\nEach one is a separate web address for the same search engine. A search engine is the tool that finds pages for your question, and it helps to think of it as a librarian who fetches results from a huge index, which is simply its stored list of web pages.\n\n- **noai.search.brave.com**: Brave Search without AI. This is the entry point for people who don't want AI answers in their results from the start.\n- **safe.search.brave.com**: Safe Search set to \"Strict\" by default. Safe Search is a filter that hides explicit, adult, or potentially inappropriate content. Brave says the filter applies to both links and images, which makes it useful for families and workplaces.\n- **school.search.brave.com**: A combination of the two. AI is turned off and Safe Search is set to \"Strict.\" Brave says schools asked for AI-free options because of concerns about how AI affects children's learning.\n\n## Why the settings are locked\n\nBrave says the settings on these three sites are locked. If you try to turn off the filter or switch AI back on in the settings menu, the change won't take effect. Everything else, such as your language or display preferences, you can still change as usual.\n\nThat lock is the point. A filter that someone can switch off with one click doesn't do much for a child or a classroom.\n\n## Making one your default\n\nIf you want one of these sites to be your default search, Brave's announcement says you can add it as a custom search engine in most web browsers. You visit the matching address with `/default` at the end, then follow the instructions on that page:\n\n- No-AI: noai.search.brave.com/default\n- Safe: safe.search.brave.com/default\n- School: school.search.brave.com/default\n\nBrave also says it plans to offer these as default options inside the Brave browser in a future release. Until then, the custom-engine route is the way to go.\n\n## Who each site fits\n\n- **Anyone who finds AI answers distracting.** The no-AI site is your starting point. You can also turn AI answers off on the main Brave Search site in its settings.\n- **Families with children at home.** The safe site filters explicit results in both links and images.\n- **Schools and classrooms.** The school site combines both settings in one place.\n- **People who want AI back later.** The main Brave Search site still offers AI summaries and an AI answer engine. You can switch them on or off in its settings menu.\n\n## What this means for you\n\n- **In everyday life**: If you're tired of AI summaries cluttering your searches, try the no-AI address for a week and notice how much faster you reach the pages you want.\n- **For your business or work**: If you manage a shared computer in an office or a community space, the safe site gives you filtered results without constant supervision.\n- **If you're just getting started**: Open noai.search.brave.com in your browser and run a search you already know the answer to. You'll see the difference right away.\n- **If you already use it**: Set your preferred site as your default with the `/default` address, then check the main site's settings to decide whether you want AI features on for certain searches.\n\n## Wrap-up\n\nBrave Search now has three addresses that separate AI answers and explicit results into clear choices, with the settings on the new sites locked in place. Whether you want fewer AI answers, a family-friendly filter, or both, you can pick the address that fits. Your next step: open one of these sites today and run a search you care about.",
+  "original_title": "Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults, giving schools and families better control over their AI experience"
+}
