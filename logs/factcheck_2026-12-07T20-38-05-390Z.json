@@ -1,0 +1,64 @@
+{
+  "ok": 3,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00404268,
+  "at": "2026-12-07T20:38:05.390Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 3,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 3,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-07T20-35-15-733Z_brave-leo_Brave_Search_now_offers_new_sites_with_no-AI__Safe.json",
+      "cim": "Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults, giving schools and families better ",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása megegyezik a forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-11-30T20-39-52-770Z_xai-news_Grok__Grok_in_X_-_xAI.json",
+      "cim": "Grok: Grok in X - xAI",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: túl rövid szöveg (11 karakter))",
+      "status": 200
+    },
+    {
+      "file": "ARTICLE_2026-09-02T12-08-15-636Z_picsart_Introducing_MiniMax_H3_Max__fast_AI_video_in_Picsa.json",
+      "cim": "Introducing MiniMax H3 Max: fast AI video in Picsart",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_plan-a-weekend-getaway-itinerary-with-grok-in-10-minutes.json",
+      "cim": "Plan a weekend getaway itinerary with Grok in 10 minutes",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-31T21-12-28-506Z_picsart_How_to_dub_a_video_with_AI_and_keep_the_original_v.json",
+      "cim": "How to dub a video with AI and keep the original voice",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_plan-a-weekend-trip-itinerary-from-a-one-line-idea-with-cohe.json",
+      "cim": "Plan a weekend trip itinerary from a one-line idea with Cohere",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}

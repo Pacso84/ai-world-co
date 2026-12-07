@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-07T20:13:56.574Z"
+    "updated": "2026-12-07T20:37:14.086Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
-      "accessCount": 991,
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 992,
       "salience": 1,
       "tier": "hot"
     },
@@ -26,8 +26,8 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
-      "accessCount": 1460,
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 1461,
       "salience": 1,
       "tier": "hot"
     },
@@ -99,7 +99,7 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-07T20:13:56.574Z",
+      "lastAccessed": "2026-12-07T20:37:14.086Z",
       "accessCount": 373,
       "salience": 1,
       "tier": "hot"
@@ -112,7 +112,7 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-07T20:13:56.574Z",
+      "lastAccessed": "2026-12-07T20:37:14.086Z",
       "accessCount": 370,
       "salience": 1,
       "tier": "hot"
@@ -142,7 +142,7 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-07T20:13:56.574Z",
+      "lastAccessed": "2026-12-07T20:37:14.086Z",
       "accessCount": 363,
       "salience": 1,
       "tier": "hot"
@@ -2567,8 +2567,8 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
-      "accessCount": 844,
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 845,
       "salience": 1,
       "tier": "hot"
     },
@@ -3950,8 +3950,8 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
-      "accessCount": 544,
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 545,
       "salience": 1,
       "tier": "hot"
     },
@@ -4543,8 +4543,8 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
-      "accessCount": 543,
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 544,
       "salience": 1,
       "tier": "hot"
     },
@@ -6098,8 +6098,8 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
-      "accessCount": 78,
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 79,
       "salience": 1,
       "tier": "hot",
       "repeats": 19,
@@ -11527,7 +11527,7 @@
         "article"
       ],
       "created": "2026-11-04T03:53:54.017Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
+      "lastAccessed": "2026-12-07T20:35:58.070Z",
       "accessCount": 172,
       "salience": 1,
       "tier": "hot"
@@ -11718,8 +11718,8 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-07T20:12:15.768Z",
-      "accessCount": 56,
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 57,
       "salience": 1,
       "tier": "hot"
     },
@@ -12662,6 +12662,96 @@
       "lastAccessed": "2026-12-06T05:29:07.327Z",
       "accessCount": 0,
       "salience": 0.9590365375000001,
+      "tier": "hot"
+    },
+    {
+      "id": "m179667577253634",
+      "scope": "iro",
+      "text": "MAJOR SOURCE MISMATCH: Article is about OpenAI enterprise partnerships (AWS, Intuit, Pillsbury, Sierra), but source metadata points to Google/Kaggle AI Evaluation Intensive course — different topic, different companies, different products, different date context",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-07T20:36:12.536Z",
+      "lastAccessed": "2026-12-07T20:36:12.536Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m17966757725462",
+      "scope": "iro",
+      "text": "UNVERIFIABLE CONTENT: All company announcements, product names (Codex, NightFalcon, Pinecone, ChatGPT Enterprise, Amazon Bedrock), specific metrics (87%, two days, 90%), and quotes cannot be verified against the stated source",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-07T20:36:12.546Z",
+      "lastAccessed": "2026-12-07T20:36:12.546Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796675772551230",
+      "scope": "iro",
+      "text": "URL AND TITLE MISMATCH: URL references Kaggle course January 2027; article title references OpenAI enterprise partnerships with no connection to source",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-07T20:36:12.551Z",
+      "lastAccessed": "2026-12-07T20:36:18.474Z",
+      "accessCount": 1,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796675792752515",
+      "scope": "iro",
+      "text": "SOURCE MISMATCH: The URL provided is about Google and Kaggle's 'AI Evaluation Intensive' course, but the article is about OpenAI's customer stories. The source does not support this article's content.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-07T20:36:32.752Z",
+      "lastAccessed": "2026-12-07T20:36:32.752Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796675792760997",
+      "scope": "iro",
+      "text": "Article appears to have been generated from unrelated source material rather than the actual URL provided.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-07T20:36:32.760Z",
+      "lastAccessed": "2026-12-07T20:36:32.760Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796675792765601",
+      "scope": "iro",
+      "text": "Verify source alignment before resubmission; the article must accurately reflect what the source actually covers.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-07T20:36:32.765Z",
+      "lastAccessed": "2026-12-07T20:36:32.765Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

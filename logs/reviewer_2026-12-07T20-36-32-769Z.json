@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-07T20:36:29.658Z",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00309,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "rejected": "REJECTED_2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "decision": "FAIL",
+      "score": 6,
+      "cost_usd": 0.00309
+    }
+  ],
+  "finished_at": "2026-12-07T20:36:32.769Z",
+  "duration_seconds": 3.111
+}

@@ -1,22 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179648941772622",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T16:50:17.726Z",
-      "updated": "2026-12-05T16:50:17.881Z"
-    },
-    {
-      "id": "t179648941788324",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T16:50:17.883Z",
-      "updated": "2026-12-05T16:50:18.036Z"
-    },
-    {
       "id": "t179648941806862",
       "title": "Run designer",
       "status": "done",
@@ -385,100 +369,116 @@
       "updated": "2026-12-07T05:54:46.833Z"
     },
     {
-      "id": "t179667421507128",
+      "id": "t179667565211490",
       "title": "Run ceo",
       "status": "done",
       "agent": "ceo",
-      "created": "2026-12-07T20:10:15.071Z",
-      "updated": "2026-12-07T20:10:15.280Z"
+      "created": "2026-12-07T20:34:12.114Z",
+      "updated": "2026-12-07T20:34:12.318Z"
     },
     {
-      "id": "t179667421528299",
+      "id": "t179667565232023",
       "title": "Run rss-scraper",
       "status": "done",
       "agent": "rss-scraper",
-      "created": "2026-12-07T20:10:15.282Z",
-      "updated": "2026-12-07T20:11:26.196Z"
+      "created": "2026-12-07T20:34:12.320Z",
+      "updated": "2026-12-07T20:35:15.748Z"
     },
     {
-      "id": "t179667428619810",
+      "id": "t179667571574919",
       "title": "Run source-scout",
       "status": "done",
       "agent": "source-scout",
-      "created": "2026-12-07T20:11:26.198Z",
-      "updated": "2026-12-07T20:11:26.403Z"
+      "created": "2026-12-07T20:35:15.749Z",
+      "updated": "2026-12-07T20:35:15.937Z"
     },
     {
-      "id": "t179667428646138",
+      "id": "t179667571599531",
       "title": "Run iro",
       "status": "done",
       "agent": "iro",
-      "created": "2026-12-07T20:11:26.461Z",
-      "updated": "2026-12-07T20:12:29.501Z"
+      "created": "2026-12-07T20:35:15.995Z",
+      "updated": "2026-12-07T20:36:08.885Z"
     },
     {
-      "id": "t17966743495030",
+      "id": "t179667576888650",
       "title": "Run ellenorzo",
       "status": "done",
       "agent": "ellenorzo",
-      "created": "2026-12-07T20:12:29.503Z",
-      "updated": "2026-12-07T20:12:38.526Z"
+      "created": "2026-12-07T20:36:08.886Z",
+      "updated": "2026-12-07T20:36:16.464Z"
     },
     {
-      "id": "t179667435852852",
+      "id": "t179667577646638",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-07T20:36:16.466Z",
+      "updated": "2026-12-07T20:36:29.459Z"
+    },
+    {
+      "id": "t179667578946144",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-07T20:36:29.461Z",
+      "updated": "2026-12-07T20:36:32.782Z"
+    },
+    {
+      "id": "t179667579278520",
       "title": "Run pairing",
       "status": "done",
       "agent": "pairing",
-      "created": "2026-12-07T20:12:38.528Z",
-      "updated": "2026-12-07T20:13:05.436Z"
+      "created": "2026-12-07T20:36:32.785Z",
+      "updated": "2026-12-07T20:36:44.535Z"
     },
     {
-      "id": "t179667438552811",
+      "id": "t179667580463863",
       "title": "Run guide",
       "status": "done",
       "agent": "guide",
-      "created": "2026-12-07T20:13:05.528Z",
-      "updated": "2026-12-07T20:13:05.765Z"
+      "created": "2026-12-07T20:36:44.638Z",
+      "updated": "2026-12-07T20:36:44.859Z"
     },
     {
-      "id": "t179667438576760",
+      "id": "t179667580486017",
       "title": "Run guide",
       "status": "done",
       "agent": "guide",
-      "created": "2026-12-07T20:13:05.767Z",
-      "updated": "2026-12-07T20:13:05.991Z"
+      "created": "2026-12-07T20:36:44.860Z",
+      "updated": "2026-12-07T20:36:45.071Z"
     },
     {
-      "id": "t179667438603834",
+      "id": "t179667580512363",
       "title": "Run designer",
       "status": "done",
       "agent": "designer",
-      "created": "2026-12-07T20:13:06.038Z",
-      "updated": "2026-12-07T20:13:47.743Z"
+      "created": "2026-12-07T20:36:45.123Z",
+      "updated": "2026-12-07T20:37:10.504Z"
     },
     {
-      "id": "t17966744277451",
+      "id": "t179667583050773",
       "title": "Run seo",
       "status": "done",
       "agent": "seo",
-      "created": "2026-12-07T20:13:47.745Z",
-      "updated": "2026-12-07T20:13:56.350Z"
+      "created": "2026-12-07T20:37:10.507Z",
+      "updated": "2026-12-07T20:37:13.879Z"
     },
     {
-      "id": "t179667443635165",
+      "id": "t179667583388069",
       "title": "Run designer",
       "status": "done",
       "agent": "designer",
-      "created": "2026-12-07T20:13:56.351Z",
-      "updated": "2026-12-07T20:14:20.117Z"
+      "created": "2026-12-07T20:37:13.880Z",
+      "updated": "2026-12-07T20:37:33.760Z"
     },
     {
-      "id": "t179667446011913",
+      "id": "t179667585376383",
       "title": "Run publisher",
       "status": "done",
       "agent": "publisher",
-      "created": "2026-12-07T20:14:20.119Z",
-      "updated": "2026-12-07T20:14:48.731Z"
+      "created": "2026-12-07T20:37:33.763Z",
+      "updated": "2026-12-07T20:38:03.648Z"
     }
   ],
   "notifications": [
@@ -1251,57 +1251,39 @@
       "loud": false
     },
     {
-      "id": "n17966743854211",
+      "id": "n179667580449397",
       "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Brave Search's no-AI, Safe Search, and School Search variants\"",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Brave Search's AI-free, safe, and school search modes\"",
       "agent": "pairing",
-      "at": "2026-12-07T20:13:05.421Z",
+      "at": "2026-12-07T20:36:44.493Z",
       "loud": false
     },
     {
-      "id": "n179667443633764",
+      "id": "n179667583383796",
       "level": "info",
-      "text": "SEO: 2 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
       "agent": "seo",
-      "at": "2026-12-07T20:13:56.337Z",
+      "at": "2026-12-07T20:37:13.837Z",
       "loud": false
     },
     {
-      "id": "n179667446879014",
+      "id": "n179667586422732",
       "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks strong—practical, varied, and genuinely useful for everyday people. A quick check on the tool names (Le Chat is Mistral's assistant) and adding a \"New to AI?\" intro page would polish ",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid—practical, varied, and covers real everyday needs from resume writing to privacy awareness. One note: I'd quickly double-check that \"Le Chat\" and \"Qwen Chat\" are using their sh",
       "agent": "publisher",
-      "at": "2026-12-07T20:14:28.790Z",
+      "at": "2026-12-07T20:37:44.227Z",
       "loud": false
     },
     {
-      "id": "n179667448878450",
+      "id": "n179667588370125",
       "level": "success",
-      "text": "2 hír + 0 útmutató publikálva (költség: $0.0214).",
+      "text": "1 hír + 0 útmutató publikálva (költség: $0.0221).",
       "agent": "ceo",
-      "at": "2026-12-07T20:14:48.784Z",
+      "at": "2026-12-07T20:38:03.701Z",
       "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179563081036045",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"Combatting adversarial distillation\" (?/10)",
-      "ref": "2026-11-21T04-44-49-345Z_openai-blog_Combatting_adversarial_distillation.json",
-      "at": "2026-11-25T18:20:10.360Z"
-    },
-    {
-      "id": "m17956308789830",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-25T18:21:18.983Z"
-    },
     {
       "id": "m179563097632959",
       "from": "fact-check",
@@ -2659,32 +2641,50 @@
       "at": "2026-12-07T06:06:04.959Z"
     },
     {
-      "id": "m179667438542198",
+      "id": "m179667577255421",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"Join Google and Kaggle’s new AI Evaluation Intensive\" — mi a baj: MAJOR SOURCE MISMATCH: Article is about OpenAI enterprise partnerships (AWS, Intuit, Pillsbury, Sierra), but source metadata points to Google/Kaggle AI Evaluation Intensive course — different topic, different companies, different products, different date context; UNVERIFIABLE CONTENT: All company announcements",
+      "ref": "2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "at": "2026-12-07T20:36:12.554Z"
+    },
+    {
+      "id": "m17966757894484",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"Join Google and Kaggle’s new AI Evaluation Intensive\" — javítva: MAJOR SOURCE MISMATCH: Article is about OpenAI enterprise partnerships (AWS, Intuit, Pillsbury, Sierra), but source metadata points to Google/Kaggle AI Evaluation Intensive course — different topic, different companies, different products, different date context; UNVERIFIABLE CONTENT: All company announcements, product ",
+      "ref": "2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "at": "2026-12-07T20:36:29.448Z"
+    },
+    {
+      "id": "m17966757927684",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"Join Google and Kaggle’s new AI Evaluation Intensive\" — mi a baj: SOURCE MISMATCH: The URL provided is about Google and Kaggle's 'AI Evaluation Intensive' course, but the article is about OpenAI's customer stories. The source does not support this article's content.; Article appears to have been generated from unrelated source material rather than the actual URL provided.; V",
+      "ref": "2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "at": "2026-12-07T20:36:32.768Z"
+    },
+    {
+      "id": "m179667580449378",
       "from": "pairing",
       "to": "guide",
       "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Brave Search's no-AI, Safe Search, and School Search variants\"",
-      "ref": "how-to-use-brave-search-s-no-ai-safe-search-and-school-searc",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Brave Search's AI-free, safe, and school search modes\"",
+      "ref": "how-to-use-brave-search-s-ai-free-safe-and-school-search-mod",
       "open": true,
-      "at": "2026-12-07T20:13:05.421Z"
+      "at": "2026-12-07T20:36:44.493Z"
     },
     {
-      "id": "m179667446010530",
+      "id": "m179667585375258",
       "from": "designer",
       "to": "team",
       "kind": "fix",
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
       "ref": "mobile",
-      "at": "2026-12-07T20:14:20.105Z"
-    },
-    {
-      "id": "m179667531026816",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "2 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-07T20:28:30.268Z"
+      "at": "2026-12-07T20:37:33.752Z"
     }
   ]
 }

@@ -1,0 +1,63 @@
+{
+  "started_at": "2026-12-07T20:35:16.190Z",
+  "drafts_total": 6,
+  "articles_written": 2,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 7,
+  "merged_total": 1,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 1,
+    "html": 5,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.00996232,
+  "by_article": [
+    {
+      "draft": "2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "writer_output": "WRITER_2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "success": true,
+      "merged_from": 5,
+      "merged_theme": "OpenAI enterprise partnerships and products",
+      "source_via": [
+        "html",
+        "html",
+        "html",
+        "html",
+        "html"
+      ],
+      "source_chars": 9027,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0040396,
+      "duration_ms": 14045,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-07T20-35-15-733Z_brave-leo_Brave_Search_now_offers_new_sites_with_no-AI__Safe.json",
+      "writer_output": "WRITER_2026-12-07T20-35-15-733Z_brave-leo_Brave_Search_now_offers_new_sites_with_no-AI__Safe.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 3976,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0035031,
+      "duration_ms": 11111,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 2,
+  "termek_extra": 2,
+  "finished_at": "2026-12-07T20:36:08.873Z",
+  "duration_seconds": 52.683
+}
