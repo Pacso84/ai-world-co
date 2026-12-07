@@ -209,7 +209,7 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
   <a class="fx-vissza-link" href="${lp}/${VAGO_UTAK.muhely}">← ${esc(v.back)}</a>
   <section class="fx-top">
     <div class="fx-top-t">
-      <p class="fx-badges"><span class="fx-badge"><span aria-hidden="true">🔒</span> ${esc(v.badge)}</span></p>
+      <p class="fx-badges"><span class="fx-badge"><span aria-hidden="true">🔒</span> ${esc(v.badge)}</span><span class="fx-beta">🧪 ${esc(sz.beta)}</span></p>
       <h1 class="fx-h1">${esc(v.h1)}</h1>
       <p class="fx-lead">${esc(v.lead)}</p>
     </div>
@@ -315,6 +315,7 @@ export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref } = {}
 <div class="fx-page vg-page">
   <section class="fx-top">
     <div class="fx-top-t">
+      <p class="fx-badges"><span class="fx-beta">🧪 ${esc(sz.beta)}</span></p>
       <h1 class="fx-h1">${esc(m.h1)}</h1>
       <p class="fx-lead">${esc(m.lead)}</p>
     </div>
