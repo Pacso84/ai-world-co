@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179563078745425",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"Combatting adversarial distillation\" — javítva: Specific model names GPT-6.1 Astra and GPT-6.2 Astra are not found in the source title or URL — verify these are what OpenAI actually called the models, not invented examples; Reviewer verdict: Article is well-structured with good technical explanations in plain language, appropriate brand voice, and no prohibited content. The hook, exp",
-      "ref": "2026-11-21T04-44-49-345Z_openai-blog_Combatting_adversarial_distillation.json",
-      "at": "2026-11-25T18:19:47.455Z"
-    },
-    {
       "id": "m179563081036045",
       "from": "ellenorzo",
       "to": "iro",
@@ -2685,6 +2676,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
       "ref": "mobile",
       "at": "2026-12-07T20:14:20.105Z"
+    },
+    {
+      "id": "m179667531026816",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "2 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-07T20:28:30.268Z"
     }
   ]
 }
