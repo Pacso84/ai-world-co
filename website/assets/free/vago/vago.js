@@ -284,6 +284,7 @@ async function feldolgoz() {
           if (st.tisztitCtrl === ctrl) st.tisztitCtrl = null;
         }
       }
+      h.teljes = null;   // a ~35 MB-os 48 kHz-es másolat csak a tisztításhoz kellett — a renderelés előtt szabadulhat (a későbbi lépések h.pcm-et használják)
       if (felirat) {
         try {
           const modell = await modellValaszt();

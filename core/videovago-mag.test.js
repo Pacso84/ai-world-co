@@ -427,7 +427,12 @@ await (async () => {
   });
   await futat('🎧 tisztitasFutatas: kivétel → az eredeti hang, ok:false, nincs újrapróba', async () => {
     let hiv = 0;
-    const r = await tisztitasFutatas(be, [1000, 3000], async () => { hiv++; throw new Error('nincs AudioWorklet'); });
+    const warn = console.warn, napló = [];
+    console.warn = (...a) => napló.push(a);   // a hibaág diagnosztikája: a teszt kimenete ne zajos
+    let r;
+    try { r = await tisztitasFutatas(be, [1000, 3000], async () => { hiv++; throw new Error('nincs AudioWorklet'); }); }
+    finally { console.warn = warn; }
+    assert.equal(napló.length, 1); assert.equal(napló[0][0], '[vago] tisztítás:'); assert.equal(napló[0][1].message, 'nincs AudioWorklet', 'a valódi ok a konzolra kerül');
     assert.equal(r.ok, false); assert.equal(r.miert, 'hiba'); assert.equal(r.pcm, be); assert.equal(hiv, 1);
   });
   await futat('🎧 tisztitasFutatas: megszakítás (AbortError vagy előre megszakított jel) → továbbdobja, nem „hiba”', async () => {

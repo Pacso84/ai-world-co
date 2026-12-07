@@ -424,6 +424,13 @@ t('🎧 a vezérlő: a tisztítás CSAK a kimeneti hangot érinti — a csendker
   assert.equal(/addEventListener\('change'[^\n]*tisztit/.test(kod), false, 'a kapcsoló változása nem indít semmit (csak az Indításkor olvassuk)');
 });
 
+t('🧹 a tisztítás után a 48 kHz-es teljes hang elengedődik (GC), mielőtt a renderelés indul; utána senki nem olvassa', () => {
+  const kod = VEZ.replace(/\/\/.*$/gm, '');
+  const nullaz = kod.indexOf('h.teljes = null;');
+  assert.ok(nullaz > kod.indexOf('tisztit(h.teljes') && nullaz < kod.indexOf('await elsoRender(gen)'), 'a nullázás a tisztítás után, a renderelés előtt áll');
+  assert.equal(kod.indexOf('h.teljes', nullaz + 10), -1, 'a nullázás után nincs több h.teljes-olvasás');
+});
+
 t('🎧 a kódoló: a tisztított hang a megtartott szakaszokból, a kumulatív kerekítéssel; a megszakítást figyeli', () => {
   assert.ok(/export async function renderel\([^)]*jel, tisztaHang\)/.test(KOD), 'a renderel() átveszi a tisztított hangot');
   assert.ok(KOD.includes('pcmSzelet(pcm, i, j)') && KOD.includes('tisztaHangSzal()'), 'a szeletek a tisztított PCM-ből');

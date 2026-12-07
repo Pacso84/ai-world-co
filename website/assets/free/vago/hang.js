@@ -34,7 +34,7 @@ export async function hangKinyer(file, opciok) {
   // 12-07: a zajszűrő bemenete a TELJES minőségű (48 kHz) hang — a 16 kHz-es Whisper-hangot nem szabad kimenetnek használni
   if (opciok && opciok.teljes) {
     try { ki.teljes = await monoRender(egesz, TISZTITO_HZ, hosszS); }
-    catch (e) { /* nincs memória / nem támogatott: a vágás megy tovább, a hívó figyelmeztet */ }
+    catch (e) { console.warn('[vago] tisztítás:', e); /* nincs memória / nem támogatott: a vágás megy tovább, a hívó figyelmeztet */ }
   }
   return ki;
 }
@@ -140,10 +140,13 @@ async function egyProba(pcm, wasm, varMs, jel, onHalad) {
  * @returns {Promise<{ok:boolean, pcm:Float32Array, miert?:string}>}
  */
 export async function tisztit(pcm, sampleRate, jel, onHalad) {
-  if (sampleRate !== TISZTITO_HZ || !pcm || !pcm.length) return { ok: false, pcm: pcm, miert: 'hiba' };
+  if (sampleRate !== TISZTITO_HZ || !pcm || !pcm.length) {
+    console.warn('[vago] tisztítás: nem 48 kHz-es vagy üres bemenet', sampleRate);
+    return { ok: false, pcm: pcm, miert: 'hiba' };
+  }
   let wasm;
   try { wasm = await wasmBetolt(); }
-  catch (e) { return { ok: false, pcm: pcm, miert: 'hiba' }; }
+  catch (e) { console.warn('[vago] tisztítás:', e); return { ok: false, pcm: pcm, miert: 'hiba' }; }
   const r = await tisztitasFutatas(pcm, TISZTITO_VARAKOZAS_MS, function (varMs) { return egyProba(pcm, wasm, varMs, jel, onHalad); }, jel);
   if (r.ok && onHalad) onHalad(1);
   return r;
