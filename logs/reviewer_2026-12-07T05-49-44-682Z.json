@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-07T05:49:30.512Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.015129910000000002,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-02T03-10-45-698Z_microsoft-ai_Designing_tomorrow_s_airport_journeys_with_the_hel.json",
+      "article": "ARTICLE_2026-12-02T03-10-45-698Z_microsoft-ai_Designing_tomorrow_s_airport_journeys_with_the_hel.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0026976
+    },
+    {
+      "writer": "WRITER_2026-12-02T03-11-35-748Z_picsart_How_to_make_a_classroom_poster_with_AI__from_one_t.json",
+      "article": "ARTICLE_2026-12-02T03-11-35-748Z_picsart_How_to_make_a_classroom_poster_with_AI__from_one_t.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0031962
+    },
+    {
+      "writer": "WRITER_2026-12-03T09-10-35-399Z_openai-blog_OpenAI_and_Salesforce_expand_partnership_to_bring_.json",
+      "article": "ARTICLE_2026-12-03T09-10-35-399Z_openai-blog_OpenAI_and_Salesforce_expand_partnership_to_bring_.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0031578
+    },
+    {
+      "writer": "WRITER_2026-12-07T05-48-06-604Z_elevenlabs_Introducing_Audio_Effects_in_ElevenCreative.json",
+      "article": "ARTICLE_2026-12-07T05-48-06-604Z_elevenlabs_Introducing_Audio_Effects_in_ElevenCreative.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029358
+    }
+  ],
+  "finished_at": "2026-12-07T05:49:44.682Z",
+  "duration_seconds": 14.17
+}

@@ -10442,10 +10442,23 @@
       "audience": "both",
       "level": "intermediate",
       "angle": "Describe a repeating task, like saving email attachments to a folder, in everyday language and let Zapier's AI build the first draft of the automation for you to check.",
-      "status": "todo",
+      "status": "done",
       "icon": "⚡",
       "proposed_at": "2026-12-03T09:17:03.193Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-07T05:50:36.034Z",
+        "ok": true,
+        "url": "https://help.zapier.com/hc/en-us/articles/15705185924621-Generate-Zap-outlines-using-natural-language-and-the-power-of-AI-Beta"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://help.zapier.com/hc/en-us/articles/15705185924621-Generate-Zap-outlines-using-natural-language-and-the-power-of-AI-Beta",
+          "title": "Generate Zap outlines using natural language and the power of AI (Beta) &ndash; Zapier"
+        }
+      ],
+      "written_at": "2026-12-07T05:51:12.396Z"
     },
     {
       "id": "how-to-plan-a-gift-budget-for-the-holidays-without-overspend",
@@ -10563,6 +10576,56 @@
         "datum": "2026-12-04"
       },
       "written_at": "2026-12-06T05:28:57.967Z"
+    },
+    {
+      "id": "how-to-add-audio-effects-to-voice-generations-in-elevencreat",
+      "company": "ElevenLabs",
+      "tool": "ElevenCreative",
+      "title": "How to add audio effects to voice generations in ElevenCreative",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Focus on the five controls: Filter, Noise, Space, Distance, and Panning — and the step-by-step workflow for Text to Speech described in the article",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-07T05-48-06-604Z_elevenlabs_Introducing_Audio_Effects_in_ElevenCreative.json",
+        "title": "Introducing Audio Effects in ElevenCreative"
+      },
+      "created_at": "2026-12-07T05:50:19.984Z"
+    },
+    {
+      "id": "how-to-upload-your-resume-to-perplexity-and-get-gap-feedback",
+      "company": "Perplexity",
+      "tool": "Perplexity",
+      "title": "How to Upload Your Resume to Perplexity and Get Gap Feedback for a Specific Job",
+      "audience": "personal",
+      "level": "intermediate",
+      "angle": "Upload your resume file, paste one job posting, and ask Perplexity to list the requirements your resume doesn't clearly show, then rewrite those lines in your own words.",
+      "status": "done",
+      "icon": "📎",
+      "proposed_at": "2026-12-07T05:50:35.983Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to use perplexity for job search",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-07"
+      },
+      "horgony": {
+        "at": "2026-12-07T05:50:36.034Z",
+        "ok": true,
+        "url": "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads",
+          "title": "File Uploads"
+        }
+      ],
+      "written_at": "2026-12-07T05:51:36.659Z"
     }
   ],
   "trend_proba": [
@@ -10713,6 +10776,10 @@
     {
       "kifejezes": "how to use midjourney for free",
       "at": "2026-12-04T00:15:16.680Z"
+    },
+    {
+      "kifejezes": "how to use perplexity for job search",
+      "at": "2026-12-07T05:50:20.273Z"
     }
   ]
 }

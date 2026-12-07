@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-07T05:48:48.448Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0036886,
+    "original_draft": "2026-12-02T03-10-45-698Z_microsoft-ai_Designing_tomorrow_s_airport_journeys_with_the_hel.json",
+    "source_id": "microsoft-ai",
+    "source_name": "Microsoft AI (hivatalos)",
+    "source_link": "https://news.microsoft.com/source/emea/features/designing-tomorrows-airport-journeys-with-the-help-of-microsoft-copilot/",
+    "source_links": [
+      "https://news.microsoft.com/source/emea/features/designing-tomorrows-airport-journeys-with-the-help-of-microsoft-copilot/"
+    ],
+    "source_snippet_len": 107,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "13c9414bc05f90ea",
+    "source_overlap_words": 7,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-07T05:49:34.085Z",
+    "slug": "how-an-airport-planning-firm-uses-microsoft-copilot-to-map-passenger-f",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 720
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid explanatory article that applies well to business readers. All mandatory sections present, technical terms explained in plain language, no prohibited content, and no invented facts. Passes every gate.",
+      "_aiCost": 0.0026976,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-07T05:49:50.414Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a company case study (daa International) about using existing Copilot tools, not a new feature introduction with a specific action for everyday users",
+    "image_v": 2,
+    "image_at": "2026-12-07T05:52:00.932Z",
+    "seo": {
+      "keywords": [
+        "Microsoft Copilot airport planning",
+        "Copilot Studio agents",
+        "daa International Copilot",
+        "AI airport planning simulation",
+        "how airports plan passenger flow",
+        "AI for complex planning work",
+        "Microsoft Copilot Hanoi airport"
+      ],
+      "seo_title": "How Microsoft Copilot Helps Plan Airports",
+      "meta_description": "See how daa International, an airport consultancy, uses Microsoft Copilot and Copilot Studio agents to run planning simulations for passenger flow.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-07T05:53:36.798Z"
+    },
+    "fact_verified_at": "2026-12-07T05:56:04.402Z"
+  },
+  "article_markdown": "---\ntitle: \"How an Airport Planning Firm Uses Microsoft Copilot to Map Passenger Flow\"\nsubtitle: \"A real-world look at how daa International uses AI agents and simulations to plan airports, and what the approach means for anyone whose work involves complex planning.\"\ncategory: \"ai-news\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"microsoft-copilot\", \"copilot-studio\", \"ai-at-work\", \"business-planning\", \"simulation\"]\n---\n\n# How an Airport Planning Firm Uses Microsoft Copilot to Map Passenger Flow\n\n> **In short:** According to Microsoft, daa International, an airport consultancy in Dublin, uses Microsoft Copilot and Copilot Studio agents to run planning simulations for airports, including one being built in Hanoi, Vietnam. Microsoft says the work that once took years can now move in months, while experts still check every calculation before clients see it.\n\nThink about the last time you waited in a long security line and wondered why nobody had fixed it. Someone, somewhere, had to plan that space. Airport planning involves thousands of small decisions, and a single bad choice can leave travelers stuck for hours.\n\n## What the team is doing\n\nMicrosoft's announcement describes a planner, Stephen Byrne, who moved from designing bridges to designing airports. His current job is to work out how a passenger can move through an airport with as little frustration as possible.\n\nTo do that, he uses two tools side by side:\n\n- **Microsoft Copilot**, an AI assistant that helps organize information, weigh options, and explain choices in plain language.\n- **Copilot Studio agents**, which are custom helpers (think of an agent as a small, specialized assistant built for one job) that the team sets up to handle specific parts of the planning.\n\nThe team uses these to make visual models of possible bottlenecks, the points where crowds slow down. In the example Microsoft shares, a graphic shows clusters of people moving through checkpoints, and it changes as variables such as the number of checkpoints change. A **simulation** (a computer run of a what-if scenario) lets clients see the effect of a choice before anything gets built.\n\nAccording to Microsoft, the same approach supports planning across the Hanoi project, from the main terminal and about 50 other buildings to parking, baggage, and even the number of restrooms.\n\n## Why the visuals matter\n\nPlanners often struggle to explain technical decisions to clients who are not engineers. Microsoft says a picture makes the conversation faster. Instead of reading a long report, a client can watch how a change to one checkpoint ripples through the whole building.\n\nThe firm also describes a feature called **Work IQ**, which connects Copilot to the company's own project knowledge. In plain terms, that means the AI can draw on the team's past documents rather than only general information from the internet.\n\nMicrosoft also stresses that people still have the final say. Staff experts verify every calculation before advice reaches a client.\n\n## What this means for you\n\n- **In everyday life**: The same idea works at home. If you plan a family trip, a move, or a kitchen remodel, an AI assistant can help you compare options and explain tradeoffs. Check any numbers yourself before you rely on them.\n- **For your business or work**: If your job involves planning around many moving parts, you can ask an AI assistant to lay out scenarios, list assumptions, and summarize trade-offs for a meeting. Keep a human reviewer on anything that affects costs, safety, or customers.\n- **If you're just getting started**: Pick one recurring planning task, such as a weekly schedule or a project timeline. Ask Copilot to outline two or three options, then compare them with what you already know.\n- **If you already use it**: Try building a small Copilot Studio agent for one repeated task, such as drafting a standard project update from your notes. Keep it narrow, test it on past examples, and review the output before anyone else sees it.\n\n## Wrap-up\n\nThe daa International story is less about the airport and more about the working method. Microsoft says an AI assistant helped the team move faster on complex planning, while experienced people kept control of the decisions. You can apply that same pattern to your own work this week: pick one complicated planning task, ask an AI assistant to map out the options, and then check the result yourself before you act on it.",
+  "original_title": "Designing tomorrow’s airport journeys with the help of Microsoft Copilot"
+}

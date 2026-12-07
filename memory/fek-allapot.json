@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-06T05:28:03.614Z",
-  "db": 8,
+  "at": "2026-12-07T05:50:35.995Z",
+  "db": 9,
   "eszkozok": {
     "Tabletop": 1,
     "Vids": 1,
     "Picsart": 3,
     "Search": 1,
     "Family Link": 1,
-    "Muse Charm": 1
+    "Muse Charm": 1,
+    "ElevenCreative": 1
   },
   "minta": [
     {
@@ -49,6 +50,11 @@
       "id": "how-to-get-and-set-up-your-muse-charm-device",
       "title": "How to Get and Set Up Your Muse Charm Device",
       "eszkoz": "Muse Charm"
+    },
+    {
+      "id": "how-to-add-audio-effects-to-voice-generations-in-elevencreat",
+      "title": "How to add audio effects to voice generations in ElevenCreative",
+      "eszkoz": "ElevenCreative"
     }
   ]
 }

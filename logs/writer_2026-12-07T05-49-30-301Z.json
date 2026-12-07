@@ -1,0 +1,91 @@
+{
+  "started_at": "2026-12-07T05:48:07.068Z",
+  "drafts_total": 4,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 1,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 1,
+    "html": 3,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0186579,
+  "by_article": [
+    {
+      "draft": "2026-12-07T05-48-06-604Z_elevenlabs_Introducing_Audio_Effects_in_ElevenCreative.json",
+      "writer_output": "WRITER_2026-12-07T05-48-06-604Z_elevenlabs_Introducing_Audio_Effects_in_ElevenCreative.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 5777,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0039889,
+      "duration_ms": 14947,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-02T03-10-45-698Z_microsoft-ai_Designing_tomorrow_s_airport_journeys_with_the_hel.json",
+      "writer_output": "WRITER_2026-12-02T03-10-45-698Z_microsoft-ai_Designing_tomorrow_s_airport_journeys_with_the_hel.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 7,
+      "cost_usd": 0.0036886,
+      "duration_ms": 12160,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-03T09-10-35-399Z_openai-blog_OpenAI_and_Salesforce_expand_partnership_to_bring_.json",
+      "writer_output": "WRITER_2026-12-03T09-10-35-399Z_openai-blog_OpenAI_and_Salesforce_expand_partnership_to_bring_.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 19,
+      "cost_usd": 0.0037876,
+      "duration_ms": 12623,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-02T03-11-35-748Z_picsart_How_to_make_a_classroom_poster_with_AI__from_one_t.json",
+      "writer_output": "WRITER_2026-12-02T03-11-35-748Z_picsart_How_to_make_a_classroom_poster_with_AI__from_one_t.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 5999,
+      "source_overlap_words": 13,
+      "cost_usd": 0.0053412,
+      "duration_ms": 27399,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 1,
+  "termek_extra": 0,
+  "finished_at": "2026-12-07T05:49:30.300Z",
+  "duration_seconds": 83.232
+}

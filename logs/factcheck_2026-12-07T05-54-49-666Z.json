@@ -1,0 +1,61 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.01094208,
+  "at": "2026-12-07T05:54:49.666Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 1,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-upload-your-resume-to-perplexity-and-get-gap-feedback.json",
+      "cim": "How to Upload Your Resume to Perplexity and Get Gap Feedback for a Specific Job",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-describe-a-simple-automation-in-plain-words-with-zapi.json",
+      "cim": "How to Describe a Simple Automation in Plain Words With Zapier's AI Tools",
+      "tipus": "utmutato",
+      "eredmeny": "gyanu",
+      "ok_hu": "A legfrissebb bejelentések szerint a Zapier Agents mostantól „AI by Zapier” – a „Copilot” nem szerepel az aktuális anyagokban, és a béta státusz megváltozhatott a közzététel óta"
+    },
+    {
+      "file": "ARTICLE_2026-12-07T05-48-06-604Z_elevenlabs_Introducing_Audio_Effects_in_ElevenCreative.json",
+      "cim": "Introducing Audio Effects in ElevenCreative",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Minden ténykeddés egyezik a forrással - az öt vezérlő és példáik, a négy hely (Text to Speech, Agents, Flows, API), a tippek és az elérhetőségi információk mind pontosak."
+    },
+    {
+      "file": "ARTICLE_2026-12-03T09-10-35-399Z_openai-blog_OpenAI_and_Salesforce_expand_partnership_to_bring_.json",
+      "cim": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes állítása megfelel a forrásnak - a béta státusz, a csomag/munkaterület-beállítások követelménye, az Admin Console helye, a Tableau plugin elérhetősége, a partnerség dátuma, a három munkafolyamat-terület, a dot képességek, az engedélyek és az irányítások mind egyeznek a forrásszöveggel."
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-11-35-748Z_picsart_How_to_make_a_classroom_poster_with_AI__from_one_t.json",
+      "cim": "How to make a classroom poster with AI, from one theme",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrás összes állítását - hat poszter (ábécé, számok, formák, színek, időjárás, hét napjai), üdvözlő banner és borító, referenciatábla hat motívummal és hat színnel, dzsungel téma minta, korosztály funkció, osztálynév a banneren és borítón, maskot a banneren és borítón, és "
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-10-45-698Z_microsoft-ai_Designing_tomorrow_s_airport_journeys_with_the_hel.json",
+      "cim": "Designing tomorrow’s airport journeys with the help of Microsoft Copilot",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrást: helyesen írja le a Microsoft Copilot és Copilot Studio használatát, a hanoi repülőtéri projektet (kb. 50 épület), a Work IQ funkciót, a hónapok-vs-évek időkeretet, és hogy szakértők ellenőrzik a számításokat. Ellentmondás nem található."
+    }
+  ]
+}

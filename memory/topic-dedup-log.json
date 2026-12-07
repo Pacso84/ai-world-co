@@ -1,24 +1,4 @@
 {
-  "2026-10-23": [
-    {
-      "at": "2026-10-23T02:35:15.205Z",
-      "source": "guide-ideas",
-      "rejected": "How to Use Grok for Free to Plan a Week of Easy, Budget-Friendly Dinners",
-      "closest": "Build a simple weekly meal plan with Grok based on what's in your fridge",
-      "score": 0.883,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-10-23T02:35:16.317Z",
-      "source": "guide-ideas",
-      "rejected": "How to Use Grok for Free to Summarize an Article You Don't Have Time to Read",
-      "closest": "Summarize Long Articles into Key Bullet Points with Grok on X",
-      "score": 0.919,
-      "by": "embedding",
-      "unresolved": 0
-    }
-  ],
   "2026-10-24": [
     {
       "at": "2026-10-24T02:34:22.565Z",
@@ -570,6 +550,44 @@
       "rejected": "How to Use Gemini to Turn a Photo of Handwritten Notes Into Typed Text",
       "closest": "How to Turn a Messy Photo of Handwritten Notes Into Clean, Editable Text",
       "score": 0.861,
+      "by": "embedding",
+      "unresolved": 0
+    }
+  ],
+  "2026-12-07": [
+    {
+      "at": "2026-12-07T05:50:30.976Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use Perplexity to Research a Company Before a Job Interview",
+      "closest": "Use Perplexity to prepare for a job interview and research the company",
+      "score": 0.939,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-07T05:50:32.541Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use Perplexity to Find Job Openings That Match Your Skills",
+      "closest": "How to Use Perplexity to Find Real Job Openings and Check Each Source",
+      "score": 0.898,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-07T05:50:33.289Z",
+      "source": "guide-ideas",
+      "rejected": "How to Ask Perplexity to Explain a Confusing Job Posting in Plain English",
+      "closest": "How to Understand a Confusing Letter or Notice in Plain English",
+      "score": 0.848,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-07T05:50:34.052Z",
+      "source": "guide-ideas",
+      "rejected": "How to Build a Reusable Job Search Prompt in Perplexity for Every New Posting",
+      "closest": "How to Use Perplexity to Find Real Job Openings and Check Each Source",
+      "score": 0.822,
       "by": "embedding",
       "unresolved": 0
     }

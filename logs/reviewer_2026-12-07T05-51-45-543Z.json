@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-07T05:51:36.868Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.0088728,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-describe-a-simple-automation-in-plain-words-with-zapi.json",
+      "article": "ARTICLE_GUIDE_how-to-describe-a-simple-automation-in-plain-words-with-zapi.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0036024
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-upload-your-resume-to-perplexity-and-get-gap-feedback.json",
+      "article": "ARTICLE_GUIDE_how-to-upload-your-resume-to-perplexity-and-get-gap-feedback.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0037056
+    }
+  ],
+  "finished_at": "2026-12-07T05:51:45.543Z",
+  "duration_seconds": 8.675
+}

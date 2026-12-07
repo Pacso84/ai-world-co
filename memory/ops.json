@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179644938239428",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-05T05:43:02.394Z",
-      "updated": "2026-12-05T05:43:02.602Z"
-    },
-    {
-      "id": "t179644938265948",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-05T05:43:02.659Z",
-      "updated": "2026-12-05T05:44:30.879Z"
-    },
-    {
-      "id": "t17964494708816",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-05T05:44:30.881Z",
-      "updated": "2026-12-05T05:44:45.155Z"
-    },
-    {
-      "id": "t179644948515787",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-05T05:44:45.157Z",
-      "updated": "2026-12-05T05:45:04.785Z"
-    },
-    {
-      "id": "t179644950483439",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T05:45:04.834Z",
-      "updated": "2026-12-05T05:46:18.026Z"
-    },
-    {
-      "id": "t179644957802831",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-05T05:46:18.028Z",
-      "updated": "2026-12-05T05:46:31.256Z"
-    },
-    {
-      "id": "t179644959130185",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T05:46:31.301Z",
-      "updated": "2026-12-05T05:46:31.536Z"
-    },
-    {
-      "id": "t179644959153822",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T05:46:31.538Z",
-      "updated": "2026-12-05T05:46:31.774Z"
-    },
-    {
-      "id": "t179644959187073",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-05T05:46:31.870Z",
-      "updated": "2026-12-05T05:47:55.192Z"
-    },
-    {
-      "id": "t179644967519464",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-05T05:47:55.194Z",
-      "updated": "2026-12-05T05:48:27.840Z"
-    },
-    {
-      "id": "t179644970784124",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-05T05:48:27.841Z",
-      "updated": "2026-12-05T05:48:42.535Z"
-    },
-    {
-      "id": "t179644972253735",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-05T05:48:42.537Z",
-      "updated": "2026-12-05T05:49:12.907Z"
-    },
-    {
-      "id": "t179648923088798",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-05T16:47:10.887Z",
-      "updated": "2026-12-05T16:47:11.028Z"
-    },
-    {
-      "id": "t179648923103037",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-05T16:47:11.030Z",
-      "updated": "2026-12-05T16:48:01.873Z"
-    },
-    {
       "id": "t179648928187548",
       "title": "Run source-scout",
       "status": "done",
@@ -479,49 +367,121 @@
       "agent": "publisher",
       "created": "2026-12-06T16:50:32.338Z",
       "updated": "2026-12-06T16:51:00.361Z"
+    },
+    {
+      "id": "t179662245045135",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-07T05:47:30.451Z",
+      "updated": "2026-12-07T05:47:30.634Z"
+    },
+    {
+      "id": "t179662245063636",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-07T05:47:30.636Z",
+      "updated": "2026-12-07T05:48:06.619Z"
+    },
+    {
+      "id": "t179662248662113",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-07T05:48:06.622Z",
+      "updated": "2026-12-07T05:48:06.806Z"
+    },
+    {
+      "id": "t179662248686217",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-07T05:48:06.862Z",
+      "updated": "2026-12-07T05:49:30.319Z"
+    },
+    {
+      "id": "t179662257032434",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-07T05:49:30.324Z",
+      "updated": "2026-12-07T05:49:44.692Z"
+    },
+    {
+      "id": "t17966225846957",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-07T05:49:44.695Z",
+      "updated": "2026-12-07T05:50:20.021Z"
+    },
+    {
+      "id": "t179662262007737",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-07T05:50:20.077Z",
+      "updated": "2026-12-07T05:51:36.674Z"
+    },
+    {
+      "id": "t179662269667660",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-07T05:51:36.676Z",
+      "updated": "2026-12-07T05:51:45.552Z"
+    },
+    {
+      "id": "t179662270560032",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-07T05:51:45.600Z",
+      "updated": "2026-12-07T05:51:45.817Z"
+    },
+    {
+      "id": "t179662270581931",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-07T05:51:45.819Z",
+      "updated": "2026-12-07T05:51:46.034Z"
+    },
+    {
+      "id": "t179662270613780",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-07T05:51:46.137Z",
+      "updated": "2026-12-07T05:53:31.587Z"
+    },
+    {
+      "id": "t179662281158984",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-07T05:53:31.589Z",
+      "updated": "2026-12-07T05:54:03.570Z"
+    },
+    {
+      "id": "t179662284357271",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-07T05:54:03.572Z",
+      "updated": "2026-12-07T05:54:17.212Z"
+    },
+    {
+      "id": "t179662285721456",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-07T05:54:17.214Z",
+      "updated": "2026-12-07T05:54:46.833Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179584431336111",
-      "level": "info",
-      "text": "SEO: 44 cikk új keresőcímet kapott, 2 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-28T05:38:33.361Z",
-      "loud": false
-    },
-    {
-      "id": "n179588350410569",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). A solid, ready-to-publish lineup! The mix works well — practical how-tos for everyday tasks (resumes, emails, LinkedIn bios) paired with genuinely useful guides on what AI does well and privacy awaren",
-      "agent": "publisher",
-      "at": "2026-11-28T16:31:44.105Z",
-      "loud": false
-    },
-    {
-      "id": "n179588351758075",
-      "level": "info",
-      "text": "Pipeline lefutott — ma nem volt publikálható új tartalom.",
-      "agent": "ceo",
-      "at": "2026-11-28T16:31:57.580Z",
-      "loud": false
-    },
-    {
-      "id": "n179588388338460",
-      "level": "info",
-      "text": "SEO: 46 cikk új keresőcímet kapott, 1 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-28T16:38:03.384Z",
-      "loud": false
-    },
-    {
-      "id": "n179592680252062",
-      "level": "info",
-      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-29T04:33:22.520Z",
-      "loud": false
-    },
     {
       "id": "n179592688202879",
       "level": "success",
@@ -1281,47 +1241,49 @@
       "agent": "ceo",
       "at": "2026-12-06T16:51:00.408Z",
       "loud": false
+    },
+    {
+      "id": "n17966226200051",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to add audio effects to voice generations in ElevenCreative\"",
+      "agent": "pairing",
+      "at": "2026-12-07T05:50:20.005Z",
+      "loud": false
+    },
+    {
+      "id": "n179662284355869",
+      "level": "info",
+      "text": "SEO: 6 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-07T05:54:03.558Z",
+      "loud": false
+    },
+    {
+      "id": "n179662286661524",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks solid — mix of practical tutorials, helpful guides, and privacy info, all using clear everyday language. One quick check: article 9 mentions \"Cohere's text generation\" but Cohere is p",
+      "agent": "publisher",
+      "at": "2026-12-07T05:54:26.615Z",
+      "loud": false
+    },
+    {
+      "id": "n179662288688210",
+      "level": "success",
+      "text": "4 hír + 2 útmutató publikálva (költség: $0.0589).",
+      "agent": "ceo",
+      "at": "2026-12-07T05:54:46.882Z",
+      "loud": false
+    },
+    {
+      "id": "n179662290800921",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Describe a Simple Automation in Plain Words\" — A legfrissebb ",
+      "agent": "fact-check",
+      "at": "2026-12-07T05:55:08.009Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179554789421669",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-24T19:18:14.216Z"
-    },
-    {
-      "id": "m179554795833874",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Ellenőrizendő állítás: \"AI Image Upscaling Tools – Best AI Upscaler Softwa\" — A cikk a ChatGPT képnagyításáról szól, de a forrás a Deep Art Effects és más eszközökről — nincs átfedés",
-      "ref": "2026-07-22T10-14-03-157Z_deeparteffects_AI_Image_Upscaling_Tools___Best_AI_Upscaler_Softwa.json",
-      "open": true,
-      "at": "2026-11-24T19:19:18.338Z"
-    },
-    {
-      "id": "m179554823788979",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-24T19:23:57.889Z"
-    },
-    {
-      "id": "m179558666331716",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to create a Thanksgiving invitation with Picsart Flow templates\"",
-      "ref": "how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
-      "open": true,
-      "at": "2026-11-25T06:04:23.317Z"
-    },
     {
       "id": "m179558700426614",
       "from": "designer",
@@ -2684,6 +2646,44 @@
       "text": "2 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-06T17:01:17.822Z"
+    },
+    {
+      "id": "m179662260040154",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"How to make a classroom poster with AI, from one theme\" hír a meglévő útmutatóra mutat: how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
+      "ref": "how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
+      "at": "2026-12-07T05:50:00.401Z"
+    },
+    {
+      "id": "m179662262000599",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to add audio effects to voice generations in ElevenCreative\"",
+      "ref": "how-to-add-audio-effects-to-voice-generations-in-elevencreat",
+      "open": true,
+      "at": "2026-12-07T05:50:20.005Z"
+    },
+    {
+      "id": "m179662285716121",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-07T05:54:17.161Z"
+    },
+    {
+      "id": "m17966229080093",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Describe a Simple Automation in Plain Words\" — A legfrissebb bejelentések szerint a Zapier Agents mostantól „AI by Zapier” – a „Copilot” nem szerepel az aktuális anyagokban, és a béta státusz megváltozhatott a közzététel óta (állítás: Zapier's AI tools now include a chat assistant called Copilot; Zapier describes this builder as a beta fea",
+      "ref": "ARTICLE_GUIDE_how-to-describe-a-simple-automation-in-plain-words-with-zapi.json",
+      "open": true,
+      "at": "2026-12-07T05:55:08.009Z"
     }
   ]
 }
