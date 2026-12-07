@@ -1,102 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179648928187548",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-05T16:48:01.875Z",
-      "updated": "2026-12-05T16:48:02.009Z"
-    },
-    {
-      "id": "t179648928204461",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-05T16:48:02.044Z",
-      "updated": "2026-12-05T16:48:32.889Z"
-    },
-    {
-      "id": "t179648931289087",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-05T16:48:32.890Z",
-      "updated": "2026-12-05T16:48:33.033Z"
-    },
-    {
-      "id": "t179648931303689",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T16:48:33.036Z",
-      "updated": "2026-12-05T16:48:57.073Z"
-    },
-    {
-      "id": "t179648933707727",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-05T16:48:57.077Z",
-      "updated": "2026-12-05T16:49:05.160Z"
-    },
-    {
-      "id": "t179648934516328",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T16:49:05.163Z",
-      "updated": "2026-12-05T16:49:20.748Z"
-    },
-    {
-      "id": "t179648936075087",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-05T16:49:20.750Z",
-      "updated": "2026-12-05T16:49:26.442Z"
-    },
-    {
-      "id": "t179648936644411",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T16:49:26.444Z",
-      "updated": "2026-12-05T16:49:44.596Z"
-    },
-    {
-      "id": "t179648938459883",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-05T16:49:44.598Z",
-      "updated": "2026-12-05T16:49:50.238Z"
-    },
-    {
-      "id": "t179648939024143",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-05T16:49:50.241Z",
-      "updated": "2026-12-05T16:50:07.208Z"
-    },
-    {
-      "id": "t179648940721081",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-05T16:50:07.210Z",
-      "updated": "2026-12-05T16:50:11.318Z"
-    },
-    {
-      "id": "t179648941132025",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-05T16:50:11.320Z",
-      "updated": "2026-12-05T16:50:17.664Z"
-    },
-    {
       "id": "t179648941772622",
       "title": "Run guide",
       "status": "done",
@@ -479,41 +383,105 @@
       "agent": "publisher",
       "created": "2026-12-07T05:54:17.214Z",
       "updated": "2026-12-07T05:54:46.833Z"
+    },
+    {
+      "id": "t179667421507128",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-07T20:10:15.071Z",
+      "updated": "2026-12-07T20:10:15.280Z"
+    },
+    {
+      "id": "t179667421528299",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-07T20:10:15.282Z",
+      "updated": "2026-12-07T20:11:26.196Z"
+    },
+    {
+      "id": "t179667428619810",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-07T20:11:26.198Z",
+      "updated": "2026-12-07T20:11:26.403Z"
+    },
+    {
+      "id": "t179667428646138",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-07T20:11:26.461Z",
+      "updated": "2026-12-07T20:12:29.501Z"
+    },
+    {
+      "id": "t17966743495030",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-07T20:12:29.503Z",
+      "updated": "2026-12-07T20:12:38.526Z"
+    },
+    {
+      "id": "t179667435852852",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-07T20:12:38.528Z",
+      "updated": "2026-12-07T20:13:05.436Z"
+    },
+    {
+      "id": "t179667438552811",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-07T20:13:05.528Z",
+      "updated": "2026-12-07T20:13:05.765Z"
+    },
+    {
+      "id": "t179667438576760",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-07T20:13:05.767Z",
+      "updated": "2026-12-07T20:13:05.991Z"
+    },
+    {
+      "id": "t179667438603834",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-07T20:13:06.038Z",
+      "updated": "2026-12-07T20:13:47.743Z"
+    },
+    {
+      "id": "t17966744277451",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-07T20:13:47.745Z",
+      "updated": "2026-12-07T20:13:56.350Z"
+    },
+    {
+      "id": "t179667443635165",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-07T20:13:56.351Z",
+      "updated": "2026-12-07T20:14:20.117Z"
+    },
+    {
+      "id": "t179667446011913",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-07T20:14:20.119Z",
+      "updated": "2026-12-07T20:14:48.731Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179592688202879",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). A solid, practical lineup that balances helpful how-tos with privacy awareness — exactly what everyday people need. One friendly note: since you're naming specific tools in several articles (Cohere, D",
-      "agent": "publisher",
-      "at": "2026-11-29T04:34:42.028Z",
-      "loud": false
-    },
-    {
-      "id": "n179592689699521",
-      "level": "success",
-      "text": "0 hír + 1 útmutató publikálva (költség: $0.0207).",
-      "agent": "ceo",
-      "at": "2026-11-29T04:34:56.995Z",
-      "loud": false
-    },
-    {
-      "id": "n179592728138778",
-      "level": "info",
-      "text": "SEO: 43 cikk új keresőcímet kapott, 2 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-29T04:41:21.387Z",
-      "loud": false
-    },
-    {
-      "id": "n179597039555672",
-      "level": "warn",
-      "text": "📨 guide → ceo: Kell még adat: \"How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words\" — az Ellenőrző tényt/forr",
-      "agent": "guide",
-      "at": "2026-11-29T16:39:55.556Z",
-      "loud": false
-    },
     {
       "id": "n179597043596658",
       "level": "warn",
@@ -1281,27 +1249,41 @@
       "agent": "fact-check",
       "at": "2026-12-07T05:55:08.009Z",
       "loud": false
+    },
+    {
+      "id": "n17966743854211",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Brave Search's no-AI, Safe Search, and School Search variants\"",
+      "agent": "pairing",
+      "at": "2026-12-07T20:13:05.421Z",
+      "loud": false
+    },
+    {
+      "id": "n179667443633764",
+      "level": "info",
+      "text": "SEO: 2 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-07T20:13:56.337Z",
+      "loud": false
+    },
+    {
+      "id": "n179667446879014",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks strong—practical, varied, and genuinely useful for everyday people. A quick check on the tool names (Le Chat is Mistral's assistant) and adding a \"New to AI?\" intro page would polish ",
+      "agent": "publisher",
+      "at": "2026-12-07T20:14:28.790Z",
+      "loud": false
+    },
+    {
+      "id": "n179667448878450",
+      "level": "success",
+      "text": "2 hír + 0 útmutató publikálva (költség: $0.0214).",
+      "agent": "ceo",
+      "at": "2026-12-07T20:14:48.784Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179558768232044",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "5 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-25T06:21:22.320Z"
-    },
-    {
-      "id": "m179563077633199",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"Combatting adversarial distillation\" — mi a baj: Specific model names GPT-6.1 Astra and GPT-6.2 Astra are not found in the source title or URL — verify these are what OpenAI actually called the models, not invented examples",
-      "ref": "2026-11-21T04-44-49-345Z_openai-blog_Combatting_adversarial_distillation.json",
-      "at": "2026-11-25T18:19:36.331Z"
-    },
     {
       "id": "m179563078745425",
       "from": "iro",
@@ -2684,6 +2666,25 @@
       "text": "6 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-07T06:06:04.959Z"
+    },
+    {
+      "id": "m179667438542198",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Brave Search's no-AI, Safe Search, and School Search variants\"",
+      "ref": "how-to-use-brave-search-s-no-ai-safe-search-and-school-searc",
+      "open": true,
+      "at": "2026-12-07T20:13:05.421Z"
+    },
+    {
+      "id": "m179667446010530",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-07T20:14:20.105Z"
     }
   ]
 }
