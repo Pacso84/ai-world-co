@@ -63,6 +63,8 @@ globalThis.OfflineAudioContext = class {
   }
 };
 const setTimeoutEredeti = globalThis.setTimeout;
+const figyelmeztetesek = [];
+console.warn = (...a) => figyelmeztetesek.push(a);   // a hibaágak diagnosztikája: a teszt kimenete ne zajos, a tartalmát ellenőrizzük
 globalThis.setTimeout = (fn, ms, ...a) => { naplo.varakozas.push(ms); return setTimeoutEredeti(fn, 0, ...a); };   // a várakozás hosszát rögzítjük, de nem várjuk ki
 
 const { tisztit } = await import(pathToFileURL(join(tmp, 'hang.js')).href);
@@ -116,6 +118,8 @@ await t('🎧 nem 48 kHz-es bemenet / üres hang → nem fut, az eredeti hang, o
     assert.equal(r.ok, false); assert.equal(r.pcm, pcm);
   }
   assert.equal(naplo.kontextus.length, 0);
+  assert.equal(figyelmeztetesek.length, 2, 'a két hibaág a konzolra naplóz');
+  figyelmeztetesek.length = 0;
 });
 
 await t('🎧 a worklet-modul betöltése bukik → nem kivétel, az eredeti hang + ok:false', async () => {
@@ -127,6 +131,9 @@ await t('🎧 a worklet-modul betöltése bukik → nem kivétel, az eredeti han
     const r = await tisztit(be, HZ);
     assert.equal(r.ok, false); assert.equal(r.miert, 'hiba'); assert.equal(r.pcm, be);
     assert.equal(naplo.kontextus.length, 1, 'hibánál nincs újrapróba');
+    assert.equal(figyelmeztetesek.length, 1);
+    assert.equal(figyelmeztetesek[0][0], '[vago] tisztítás:'); assert.equal(figyelmeztetesek[0][1].message, 'nincs AudioWorklet', 'a valódi ok látszik');
+    figyelmeztetesek.length = 0;
   } finally { globalThis.OfflineAudioContext = AOC; }
 });
 
@@ -163,6 +170,8 @@ await t('🛑 a .wasm nem tölthető → ok:false, nincs kontextus; a következ�
   const r = await friss.tisztit(be, HZ);
   assert.equal(r.ok, false); assert.equal(r.miert, 'hiba'); assert.equal(r.pcm, be);
   assert.equal(naplo.kontextus.length, 0);
+  assert.equal(figyelmeztetesek.length, 1); assert.ok(/gtcrn.wasm: 404/.test(figyelmeztetesek[0][1].message), 'a letöltési hiba oka látszik');
+  figyelmeztetesek.length = 0;
   fetchHiba = false;
   const r2 = await friss.tisztit(be, HZ);
   assert.equal(r2.ok, true, 'a hibás letöltés nem ragad be');

@@ -452,6 +452,7 @@ export async function tisztitasFutatas(be, varakozasok, egyProba, jel) {
     try { ki = await egyProba(varakozasok[i]); }
     catch (e) {
       if (e && e.name === 'AbortError') throw e;
+      if (typeof console !== 'undefined') console.warn('[vago] tisztítás:', e);   // a valódi ok a konzolon (a látogató csak a figyelmeztető sort látja)
       return { ok: false, pcm: be, miert: 'hiba' };
     }
     if (jel && jel.aborted) throw megszakitva();
