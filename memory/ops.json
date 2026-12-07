@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179558700426614",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-25T06:10:04.266Z"
-    },
-    {
       "id": "m179558768232044",
       "from": "social",
       "to": "team",
@@ -2684,6 +2675,15 @@
       "ref": "ARTICLE_GUIDE_how-to-describe-a-simple-automation-in-plain-words-with-zapi.json",
       "open": true,
       "at": "2026-12-07T05:55:08.009Z"
+    },
+    {
+      "id": "m179662356495971",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "6 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-07T06:06:04.959Z"
     }
   ]
 }

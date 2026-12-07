@@ -33,6 +33,7 @@
     "adminfelületéről",
     "adminfelületével",
     "adminisztrátorod",
+    "adminisztrátorodat",
     "adminisztrátorodnak",
     "adminisztrátorok",
     "adminisztrátoroknak",
@@ -365,10 +366,12 @@
     "bárokat",
     "bérbeadott",
     "bétaalkalmazásokban",
+    "bétafázisban",
     "bétaprogramot",
     "bétatesztjei",
     "bétaverzióban",
     "bétaverzióhoz",
+    "bétaverziós",
     "bétaverziót",
     "bírságokat",
     "bíróságok",
@@ -731,6 +734,9 @@
     "donotcall",
     "dotja",
     "dotjával",
+    "dotnak",
+    "dotok",
+    "dotokra",
     "dotot",
     "draftok",
     "draftoljon",
@@ -1218,6 +1224,7 @@
     "hiányosságok",
     "hiányosságokat",
     "hiányosságoknak",
+    "hiányosságokra",
     "hiányosságokról",
     "hobbiidre",
     "hobbiistáknak",
@@ -2477,6 +2484,7 @@
     "reportphishing",
     "repozitóriumokban",
     "reptéren",
+    "repülőtéren",
     "requestekhez",
     "requesten",
     "requestet",
@@ -2737,6 +2745,7 @@
     "szemmagasság",
     "szemmagasságban",
     "szemmagasságból",
+    "szemmagasságában",
     "szemmagasságú",
     "személyazonosságodat",
     "személyazonosságoddal",
@@ -3484,6 +3493,7 @@
     "útvonaltervet",
     "überweisen",
     "übeszélgetés",
+    "üdvözlőszalagon",
     "ügyfélajándékozásnál",
     "ügyfélanyagod",
     "ügyfélanyagokat",
@@ -6722,11 +6732,16 @@
       "correct": "ablakban",
       "at": "2026-12-06",
       "mondattal": true
+    },
+    "szemmagasságába": {
+      "correct": "szemmagasságában",
+      "at": "2026-12-07",
+      "mondattal": true
     }
   },
   "scan": {
-    "at": "2026-12-06",
-    "files": 977,
-    "candidates": 1
+    "at": "2026-12-07",
+    "files": 983,
+    "candidates": 11
   }
 }
