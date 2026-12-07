@@ -47,7 +47,8 @@ const NYELVEK = ['auto', 'en', 'hu', 'es'];
 const LICENCEK = [
   ['Mediabunny', 'https://mediabunny.dev', 'MPL-2.0'],
   ['transformers.js', 'https://github.com/huggingface/transformers.js', 'Apache-2.0'],
-  ['Whisper', 'https://github.com/openai/whisper', 'MIT']
+  ['Whisper', 'https://github.com/openai/whisper', 'MIT'],
+  ['GTCRN', 'https://github.com/Xiaobin-Rong/gtcrn', 'MIT']   // a zajszűrő modellje (12-07; a fájl: free/vago/lib/gtcrn/, licenccel)
 ];
 
 // ── A BEÁGYAZOTT BETÖLTŐ (ES5!) ──────────────────────────────────────────────
@@ -234,6 +235,8 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
         <div><label class="fx-label" for="vgNyelv">${esc(v.nyelv)}</label>
           <select id="vgNyelv" class="fx-select">${NYELVEK.map(k => `<option value="${k}"${k === v.nyelvAlap ? ' selected' : ''}>${esc(v.nyelvOpt[k])}</option>`).join('')}</select></div>
         <div class="vg-felirat-sor"><label class="fx-check"><input type="checkbox" id="vgFelirat" checked> ${esc(v.felirat)}</label></div>
+        <div class="vg-felirat-sor" id="vgTisztitSor"><label class="fx-check"><input type="checkbox" id="vgTisztit" aria-describedby="vgTisztitInfo"> ${esc(v.tisztit)}</label>
+          <p class="vg-hint" id="vgTisztitInfo">${esc(v.tisztitInfo)}</p></div>
         <div class="vg-felirat-sor"><span class="fx-label" id="vgStilusC">${esc(v.stilus)}</span>
           <div class="vg-stilus" id="vgStilus" role="group" aria-labelledby="vgStilusC">${STILUSOK.map((k, i) => `<button type="button" class="vg-csempe vg-csempe--${k}" data-stilus="${k}" aria-pressed="${i === 0}"><span class="vg-csempe-minta">${esc(v.stilusPelda)}</span><span class="vg-csempe-nev">${esc(v.stilusOpt[k])}</span></button>`).join('')}</div></div>
       </div>
@@ -292,7 +295,7 @@ function muhelyLap(m) {
 }
 
 /**
- * A /creators (Kreátor-műhely) lap törzse: 9 lépés, az 1. a Promptépítőre, a 4–5. a Videóvágóra mutat.
+ * A /creators (Kreátor-műhely) lap törzse: 9 lépés, az 1. a Promptépítőre, a 3. a Videóvágó hangtisztítására, a 4–5. a Videóvágóra mutat.
  * A kilenc lépés csak általános, platformfüggetlen gyakorlati tipp (terv 9/b 2.) — szkriptet nem tölt.
  * @param {object} sz  vagoSzoveg(lang)
  * @param {{lp?: string, hirdetes?: string, vagoHref: string, pbHref: string}} opts
@@ -300,8 +303,9 @@ function muhelyLap(m) {
  */
 export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref } = {}) {
   const m = sz.muhely;
-  const href = { vago: vagoHref, pb: pbHref };
-  const gomb = { vago: m.vagoBtn, pb: m.pbBtn };
+  // a 3. lépés (hang) a vágó „🎧 Hang tisztítása” kapcsolójához visz (#vgTisztit horgony)
+  const href = { vago: vagoHref, pb: pbHref, tisztit: vagoHref + '#vgTisztit' };
+  const gomb = { vago: m.vagoBtn, pb: m.pbBtn, tisztit: m.tisztitBtn };
   const lepes = (l, i) => `<li class="mh-lepes">
       <h2 class="mh-lepes-fej"><span class="fx-num">${i + 1}</span><span class="mh-ikon" aria-hidden="true">${l.ikon}</span>${esc(l.cim)}</h2>
       <p>${esc(l.szoveg)}</p>${l.link ? `

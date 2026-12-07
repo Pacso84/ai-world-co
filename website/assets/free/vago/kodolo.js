@@ -7,7 +7,7 @@ import {
   QUALITY_HIGH, QUALITY_MEDIUM, canEncodeAudio
 } from './lib/mediabunny.min.mjs';
 import { feliratRajzol, aktivSor } from './felirat-rajz.js';
-import { hangIllesztes, hangVeg } from './mag.js';
+import { hangIllesztes, hangVeg, pcmSzelet } from './mag.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
@@ -34,9 +34,12 @@ function csendPuffer(n, csatorna, sr) {
  * @param {(arany:number)=>void} onHalad
  * @param {AbortSignal} [jel]  megszakítás (12-06, záró átnézés I5): új javítás / új fájl esetén a futó,
  *   már elavult renderelés leáll — képkockánként figyeljük, és az Output is leáll (nem nő tovább a puffer)
+ * @param {{pcm: Float32Array, sampleRate: number}|null} [tisztaHang]  12-07 (zajszűrő): a TISZTÍTOTT hang (monó, az
+ *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
+ *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
  * @returns {Promise<Blob>} video/mp4
  */
-export async function renderel(file, megt, sorok, stilus, onHalad, jel) {
+export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang) {
   const megszakitva = () => { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; return e; };
   if (jel && jel.aborted) throw megszakitva();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -90,8 +93,28 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel) {
     vForras.close();
   }
 
+  // A tisztított hang: a megtartott szakaszok mintái közvetlenül a tisztított PCM-ből (1 s-os darabokban).
+  async function tisztaHangSzal() {
+    const sr = tisztaHang.sampleRate, pcm = tisztaHang.pcm;
+    let kum = 0;
+    for (const d of megt) {
+      const n = Math.round((kum + d.end - d.start) * sr) - Math.round(kum * sr);   // ugyanaz a kumulatív kerekítés, mint lent
+      kum += d.end - d.start;
+      const S = Math.round(d.start * sr);
+      for (let i = S; i < S + n; i += sr) {
+        if (jel && jel.aborted) throw megszakitva();
+        const j = Math.min(S + n, i + sr);
+        const buf = new AudioBuffer({ length: j - i, numberOfChannels: 1, sampleRate: sr });
+        buf.copyToChannel(pcmSzelet(pcm, i, j), 0);
+        await aForras.add(buf);
+      }
+    }
+    aForras.close();
+  }
+
   async function hangSzal() {
     if (!aForras) return;
+    if (tisztaHang && tisztaHang.pcm && tisztaHang.pcm.length) return tisztaHangSzal();
     const sink = new AudioBufferSink(aSav);
     const sr = await aSav.getSampleRate(), csat = await aSav.getNumberOfChannels();
     let kum = 0;   // a kimenet eddigi hossza (s) — a mintaszám kumulatívan kerekítve, hogy ne halmozódjon a hiba

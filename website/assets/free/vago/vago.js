@@ -12,12 +12,14 @@
 // 12-06 (záró átnézés, javító kör): a várható modellméret + Wi-Fi-tipp a Start előtt (I2); kodek-ellenőrzés a
 // kiválasztáskor (I6); képernyő ébren tartása munka közben (I7); a futó renderelés/átírás megszakítható, új fájl
 // választható munka közben is (I5); a csúszka touch-görgetés után is követi a lejátszást (M1).
+// 12-07: 🎧 „Hang tisztítása” kapcsoló (GTCRN zajszűrő, hang.js tisztit). CSAK a KIMENETI hangsáv tisztul: a csendkeresés és az
+// átírás az EREDETI hangon fut (a vágások ne változzanak). A kapcsoló állapota nem tárolódik; az Indításkor olvassuk.
 // Terv: docs/superpowers/specs/2026-12-04-kreator-muhely-vago-design.md
-import { hangKinyer, MINTA_HZ } from './hang.js';
+import { hangKinyer, tisztit, MINTA_HZ } from './hang.js';
 import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
 import {
   rmsAblakok, csendek, megtartott, atszamol, forrasIdo, szavakAt, szavakSzerkesztve, sorokba, srt,
-  beszedSzavak, aktivSor, korlatEllenor, alapModell, mobilEszkoz, MODELL_MB, RAHAGYAS_S
+  beszedSzavak, aktivSor, korlatEllenor, alapModell, mobilEszkoz, MODELL_MB, RAHAGYAS_S, TISZTITO_HZ
 } from './mag.js';
 import { feliratRajzol } from './felirat-rajz.js';
 import { renderel } from './kodolo.js';
@@ -28,12 +30,18 @@ const S = JSON.parse($('vgSz').textContent);   // a lap szövegei (nyelvenként 
 const ABLAK_S = 0.02;
 const ELO_MAX = 720;                            // az előnézet-vászon hosszabbik oldala (a kész videó felbontásától független)
 
-// az összhaladás sávjai (%): a felirat nélküli futásnál a renderelés kapja a felirat helyét
-const SAVOK = { hang: [0, 6], csend: [6, 10], modell: [10, 40], felirat: [40, 85], render: [85, 100] };
-const SAVOK_FELIRAT_NELKUL = Object.assign({}, SAVOK, { render: [10, 100] });
+// az összhaladás sávjai (%): ami nincs bekapcsolva (felirat / hangtisztítás), annak a helyét a renderelés kapja
+const SAVOK_ALAP = { hang: [0, 6], csend: [6, 10], modell: [10, 40], felirat: [40, 85], render: [85, 100] };
+const SAVOK = {
+  'felirat': SAVOK_ALAP,
+  'felirat+tisztit': { hang: [0, 5], csend: [5, 8], tisztit: [8, 25], modell: [25, 45], felirat: [45, 85], render: [85, 100] },
+  'tisztit': { hang: [0, 6], csend: [6, 10], tisztit: [10, 50], render: [50, 100] },
+  '': Object.assign({}, SAVOK_ALAP, { render: [10, 100] })
+};
+function savokValaszt(felirat, tisztitas) { return SAVOK[(felirat ? 'felirat' : '') + (felirat && tisztitas ? '+' : '') + (tisztitas ? 'tisztit' : '')]; }
 
 const el = {
-  fajl: $('vgFajl'), uzenet: $('vgUzenet'), ero: $('vgEro'), nyelv: $('vgNyelv'), felirat: $('vgFelirat'), stilus: $('vgStilus'),
+  fajl: $('vgFajl'), tisztit: $('vgTisztit'), uzenet: $('vgUzenet'), ero: $('vgEro'), nyelv: $('vgNyelv'), felirat: $('vgFelirat'), stilus: $('vgStilus'),
   indit: $('vgIndit'), modellInfo: $('vgModellInfo'), haladDoboz: $('vgHaladDoboz'), haladSzoveg: $('vgHaladSzoveg'), halad: $('vgHalad'),
   eredmeny: $('vgEredmeny'), vaszon: $('vgElonezet'), play: $('vgPlay'), poz: $('vgPoz'), ido: $('vgIdo'), eredmenyUzenet: $('vgEredmenyUzenet'),
   szavakDoboz: $('vgSzavakDoboz'), szavak: $('vgSzavak'), vagasInfo: $('vgVagasInfo'), vagasok: $('vgVagasok'),
@@ -48,7 +56,8 @@ const st = {
   stilus: 'klasszikus',
   cs: [], visszavont: new Set(), megt: [],    // a csendek, a visszavont vágások indexei, a megtartott szakaszok
   szavak: [], szerk: {},                      // a felismert szavak (id-vel), a látogató javításai { id: szöveg }
-  atirLeallit: null                           // a futó beszédfelismerés leállítója (új fájlnál)
+  atirLeallit: null,                          // a futó beszédfelismerés leállítója (új fájlnál)
+  tiszta: null, tisztitCtrl: null             // a tisztított hang { pcm, sampleRate } (kodolo.js) és a futó tisztítás megszakítója
 };
 // kesz: { kulcs, blob, fajl }; ctrl: a futó renderelés AbortController-e (új javítás / új fájl leállítja)
 const renderAllapot = { fut: false, idozito: null, kesz: null, ctrl: null };
@@ -106,11 +115,12 @@ function renderLeallit() {
 function munkaLeallit() {
   clearTimeout(renderAllapot.idozito);
   renderLeallit();
+  if (st.tisztitCtrl) { st.tisztitCtrl.abort(); st.tisztitCtrl = null; }
   if (st.atirLeallit) st.atirLeallit();
 }
 
 // ── haladás ──────────────────────────────────────────────────────────────────
-let savok = SAVOK;
+let savok = SAVOK_ALAP;
 function halad(fazis, arany, kiegeszites) {
   const [a, b] = savok[fazis];
   const szaz = Math.max(0, Math.min(100, Math.round(a + (b - a) * Math.max(0, Math.min(1, arany)))));
@@ -157,7 +167,7 @@ function reset() {
   munkaLeallit();
   st.gen++;
   st.busy = false;
-  st.file = null; st.hosszS = 0; st.cs = []; st.visszavont = new Set(); st.megt = []; st.szavak = []; st.szerk = {};
+  st.file = null; st.hosszS = 0; st.cs = []; st.visszavont = new Set(); st.megt = []; st.szavak = []; st.szerk = {}; st.tiszta = null;
   renderAllapot.kesz = null;
   clearTimeout(renderAllapot.idozito);
   eloLeallit();
@@ -235,16 +245,17 @@ async function feldolgoz() {
   eloLeallit();
   clearTimeout(renderAllapot.idozito);
   renderAllapot.kesz = null;
-  st.visszavont = new Set(); st.szerk = {}; st.szavak = []; st.cs = [];
+  st.visszavont = new Set(); st.szerk = {}; st.szavak = []; st.cs = []; st.tiszta = null;
   const felirat = el.felirat.checked;
-  savok = felirat ? SAVOK : SAVOK_FELIRAT_NELKUL;
+  const tisztitas = el.tisztit.checked;
+  savok = savokValaszt(felirat, tisztitas);
   el.haladDoboz.hidden = false;
   uzenet(file.name + ' · ' + mmss(st.hosszS), 'info');
-  let figyelmeztetes = '';
+  let figyelmeztetes = '', tisztitFigy = '';
   try {
     halad('hang', 0);
     await kovKocka();
-    const h = await hangKinyer(file);
+    const h = await hangKinyer(file, { teljes: tisztitas });
     if (gen !== st.gen) return;
     st.hosszS = h.hosszS || st.hosszS;
     st.megt = [{ start: 0, end: st.hosszS }];
@@ -253,6 +264,26 @@ async function feldolgoz() {
       await kovKocka();
       st.cs = csendek(rmsAblakok(h.pcm, MINTA_HZ, ABLAK_S), ABLAK_S, el.ero.value);
       st.megt = megtartottSzakaszok();
+      // 🎧 a hang tisztítása: a KIMENETI hangsávhoz; a csend- és átírás-lépés az eredetin fut (fent, lent). Hibánál / néma
+      // kimenetnél az eredeti hang marad + figyelmeztető állapotsor (a tisztit() nem dob, csak megszakításkor).
+      if (tisztitas && !(h.teljes && h.teljes.length)) tisztitFigy = S.hibak.tisztitHiba;   // a 48 kHz-es másolat nem készült el
+      else if (tisztitas) {
+        halad('tisztit', 0);
+        const ctrl = new AbortController();
+        st.tisztitCtrl = ctrl;
+        try {
+          const r = await tisztit(h.teljes, TISZTITO_HZ, ctrl.signal, (arany) => {
+            if (gen === st.gen) halad('tisztit', arany, Math.round(arany * 100) + '%');
+          });
+          if (gen !== st.gen) return;
+          if (r.ok) st.tiszta = { pcm: r.pcm, sampleRate: TISZTITO_HZ }; else tisztitFigy = S.hibak.tisztitHiba;
+        } catch (e) {
+          if (gen !== st.gen) return;       // új fájl / újraindítás: a megszakítás nem hiba
+          tisztitFigy = S.hibak.tisztitHiba;
+        } finally {
+          if (st.tisztitCtrl === ctrl) st.tisztitCtrl = null;
+        }
+      }
       if (felirat) {
         try {
           const modell = await modellValaszt();
@@ -272,7 +303,7 @@ async function feldolgoz() {
         }
       }
     } else if (felirat) figyelmeztetes = S.hibak.nincsHang;
-    eredmenyMutat(file, figyelmeztetes);
+    eredmenyMutat(file, [figyelmeztetes, tisztitFigy].filter(Boolean).join(' '));
     await elsoRender(gen);
   } catch (e) {
     if (gen === st.gen) { uzenet(S.hibak.hiba, 'hiba'); el.haladDoboz.hidden = true; }
@@ -533,7 +564,7 @@ async function renderMenet(elso, gen) {
       if (gen !== st.gen) return;
       const kulcs = renderKulcs();
       if (renderAllapot.kesz && renderAllapot.kesz.kulcs === kulcs) break;
-      const megt = st.megt, sorok = aktSorok(), stilus = st.stilus, file = st.file;
+      const megt = st.megt, sorok = aktSorok(), stilus = st.stilus, file = st.file, tiszta = st.tiszta;
       // I5: az elavult kész videót a renderelés ELŐTT eldobjuk (telefonon különben ~3× a kimenet mérete a csúcs)
       renderAllapot.kesz = null;
       const ctrl = new AbortController();
@@ -542,7 +573,7 @@ async function renderMenet(elso, gen) {
         if (gen !== st.gen || ctrl.signal.aborted) return;
         if (elso) halad('render', x, Math.round(x * 100) + '%');
         else el.allapot.textContent = S.frissit + ' ' + Math.round(x * 100) + '%';
-      }, ctrl.signal);
+      }, ctrl.signal, tiszta);
       if (renderAllapot.ctrl === ctrl) renderAllapot.ctrl = null;
       if (gen !== st.gen || ctrl.signal.aborted) return;
       renderAllapot.kesz = { kulcs, blob, fajl: new File([blob], 'video.mp4', { type: 'video/mp4' }) };

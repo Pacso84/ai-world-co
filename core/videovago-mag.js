@@ -375,3 +375,87 @@ export function feliratElrendez(szel, ter, maxW, maxSor, minArany) {
     arany = Math.max(minArany, arany * 0.92);
   }
 }
+
+// ===================================================================
+// 🎧 ZAJSZŰRŐ (GTCRN) — a tiszta logika (2026-12-07). A böngészős rész: website/assets/free/vago/hang.js
+// ===================================================================
+// A mérések (Task 1 jelentés, .superpowers/sdd/2026-12-06-zajszuro/task-1-report.md):
+//  • a worklet CSAK 16 vagy 48 kHz-en él → mi 48 kHz-et használunk;
+//  • a processzor (WASM) aszinkron indul: ha a renderelés előbb kezdődik, a kimenet TÖKÉLETESEN NÉMA, hiba nélkül
+//    → várakozás + RMS-ellenőrzés + egyszer újra, hosszabb várakozással, különben az eredeti hang;
+//  • a kimenet ~1530 mintával (32 ms) KÉSIK → a bemenet végére csendes farok, a kimenet elejéről a késés eldobva.
+
+export const TISZTITO_HZ = 48000;
+export const TISZTITO_KESES = 1536;                // 2×768 minta @48 kHz (mérve ~1530) — a modell két kerete
+export const TISZTITO_VARAKOZAS_MS = [1000, 3000]; // a node létrehozása és a renderelés között; az újrapróbánál hosszabb
+const TISZTITO_FAROK_S = 0.05;                     // a bemenet végére tett csend (≥ a késés)
+const NEMA_BE_RMS = 0.001;                         // −60 dBFS: e fölött a bemenet „van hang”
+const NEMA_KI_RMS = 0.00001;                       // −100 dBFS: e alatt a kimenet „néma”
+
+/** A minták négyzetes közepe (0, ha üres). */
+export function pcmRms(pcm) {
+  if (!pcm || !pcm.length) return 0;
+  let s = 0;
+  for (let i = 0; i < pcm.length; i++) s += pcm[i] * pcm[i];
+  return Math.sqrt(s / pcm.length);
+}
+
+/** Igaz, ha a bemenet nem néma, de a kimenet az → a processzor nem indult el (néma-kimenet csapda). */
+export function tisztitasNema(be, ki) {
+  return pcmRms(be) > NEMA_BE_RMS && pcmRms(ki) < NEMA_KI_RMS;
+}
+
+/** A renderelt kontextus hossza (minta): az eredeti hossz + a késés + csendes farok. */
+export function tisztitasHossz(n, sampleRate) {
+  return n + TISZTITO_KESES + Math.round(TISZTITO_FAROK_S * sampleRate);
+}
+
+/** A renderelt kimenetből az eredeti hosszú, késés-mentes rész (rövid kimenetnél nullákkal tölt). */
+export function tisztitasKesesLevag(ki, n, keses) {
+  return pcmSzelet(ki, keses, keses + n);
+}
+
+/** A [i, j) mintatartomány új tömbben; a pcm vége utáni rész nulla. */
+export function pcmSzelet(pcm, i, j) {
+  const ki = new Float32Array(Math.max(0, j - i));
+  if (i < pcm.length) ki.set(pcm.subarray(i, Math.min(j, pcm.length)));
+  return ki;
+}
+
+/** A haladás-jelzés szünetei (másodperc): lépésS-enként, 128-as renderblokkra igazítva, szigorúan növekvők, a hossz alatt. */
+export function tisztitasLepesek(hosszMinta, sampleRate, lepesS) {
+  const ki = [];
+  const blokk = 128;
+  const lepes = Math.max(1, Math.round(lepesS * sampleRate / blokk)) * blokk;
+  let utolso = 0;
+  for (let m = lepes; m < hosszMinta; m += lepes) {
+    if (m > utolso) { ki.push(m / sampleRate); utolso = m; }
+  }
+  return ki;
+}
+
+/**
+ * A zajszűrés próbálkozási logikája (a tényleges renderelést az `egyProba` végzi).
+ * Néma kimenetnél a következő, hosszabb várakozással újra; ha mind néma, vagy kivétel jön → az EREDETI hang (ok:false).
+ * A megszakítás (AbortError / jel.aborted) nem hiba: továbbdobjuk, újrapróba nincs.
+ * @param {Float32Array} be  az eredeti (48 kHz) hang
+ * @param {number[]} varakozasok  ms; próbánként egy
+ * @param {(varMs:number)=>Promise<Float32Array>} egyProba  a késés-mentes, eredeti hosszú kimenet
+ * @param {{aborted:boolean}} [jel]
+ * @returns {Promise<{ok:boolean, pcm:Float32Array, miert?:string}>}  ok:false esetén miert = 'nema' | 'hiba'
+ */
+export async function tisztitasFutatas(be, varakozasok, egyProba, jel) {
+  const megszakitva = function () { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; return e; };
+  for (let i = 0; i < varakozasok.length; i++) {
+    if (jel && jel.aborted) throw megszakitva();
+    let ki;
+    try { ki = await egyProba(varakozasok[i]); }
+    catch (e) {
+      if (e && e.name === 'AbortError') throw e;
+      return { ok: false, pcm: be, miert: 'hiba' };
+    }
+    if (jel && jel.aborted) throw megszakitva();
+    if (!tisztitasNema(be, ki)) return { ok: true, pcm: ki };
+  }
+  return { ok: false, pcm: be, miert: 'nema' };
+}
