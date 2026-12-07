@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Forrás-bizonyítvány: frissesség + termés + megbízhatóság forrásonként. Gyártja: core/source-report-card.js",
-    "updated": "2026-12-07T20:30:49.108Z",
+    "updated": "2026-12-07T20:51:16.631Z",
     "thresholds": {
       "DEAD_FEED_DAYS": 365,
       "MIN_SAMPLE": 8,
@@ -650,7 +650,7 @@
     },
     "xai-news": {
       "name": "xAI (hivatalos, Google News szűrve)",
-      "feedAgeDays": 2,
+      "feedAgeDays": null,
       "published30d": 2,
       "published30dAfterAgeGuard": 2,
       "truthBlocks": 0,
@@ -752,11 +752,11 @@
     "brave-leo": {
       "name": "Brave / Leo (hivatalos blog, csak MI)",
       "feedAgeDays": 1,
-      "published30d": 1,
-      "published30dAfterAgeGuard": 1,
+      "published30d": 2,
+      "published30dAfterAgeGuard": 2,
       "truthBlocks": 0,
       "truthUnfixed": 0,
-      "totalAttempts": 1,
+      "totalAttempts": 2,
       "alreadyDisabled": false,
       "lastArticle": "2026-12-07",
       "verdict": "ok",
