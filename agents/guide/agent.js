@@ -50,6 +50,7 @@ import { sugoBlokk, sugoForrasok } from '../../core/sugo-parositas.js';   // �
 import { sugoSzoveg } from '../../core/sugo-tar.js';
 import { horgonyKeres, horgonyVar, FUTAS_MAX_PROBA, HORGONY_BE } from '../../core/sugo-horgony.js';   // ⚓ 2026-11-14 (TÉNYKÖZPONT 1d): útmutató csak a hivatalos súgó egy cikkéhez rögzített témáról
 import { horgonyozottValasztas, horgonyAllapotIr } from '../../core/horgony-valasztas.js';
+import { kiegyenlitoFekCegek, PARKOLT_MAX } from '../../core/kiegyenlito-fek.js';   // ⚖️ 2026-12-07: horgony nélkül parkoló cégnek nincs új kiegyenlítő téma
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -413,6 +414,13 @@ async function runBalanceMode(limit, brandContext) {
   deficits = deficits.filter(d => {
     if (!fekezettE({ company: d.company }).fek) return true;   // katalógus-név: a cég főterméke dönt (lásd addCompanyCoverage)
     console.log(`   🧯 kihagyva: ${d.company} (${d.tool}) — nincs jóváhagyott súgó`);
+    return false;
+  });
+  // ⚖️ KIEGYENLÍTŐ-FÉK (2026-12-07): akinek már PARKOLT_MAX+ témája parkol súgó-horgony nélkül, annak most nem kérünk újat
+  const parkolCeg = kiegyenlitoFekCegek(store.topics, normCompany);
+  deficits = deficits.filter(d => {
+    if (!parkolCeg.has(normCompany(d.company))) return true;
+    console.log(`   ⚓ kihagyva: ${d.company} — már ${PARKOLT_MAX}+ témája parkol illő súgócikk nélkül`);
     return false;
   });
   if (!deficits.length) { console.log('   ✓ Minden cég eléri a küszöböt — nincs teendő.'); return; }

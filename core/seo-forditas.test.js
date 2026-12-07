@@ -141,6 +141,10 @@ t('KARAKTER: sortörés, tab, <, >, backtick, *, #, |, HTML-entitás bukik; a si
     assert.ok(kodokHu(cim, leiras).includes('KARAKTER'), mit);
   assert.ok(!kodokHu(HU_JO.cim).includes('KARAKTER'));
   assert.ok(!kodokHu('Q&A a Gemini emlékeiről: így töröld őket', HU_JO.leiras).includes('KARAKTER'), 'önmagában álló & nem entitás');
+  // 12-07 (parkolt review): „R&D;” / „AT&T;” — egybetűs „entitás” nincs, ez sima szöveg (a &lt; és &gt; kétbetűs, az marad tiltott)
+  assert.ok(!kodokHu(HU_JO.cim, HU_JO.leiras.replace('Megmutatjuk', 'Az R&D; csapat megmutatja')).includes('KARAKTER'), 'R&D; nem entitás');
+  assert.ok(!kodokHu(HU_JO.cim, HU_JO.leiras.replace('Megmutatjuk', 'Az AT&T; ügyfeleinek megmutatjuk')).includes('KARAKTER'), 'AT&T; nem entitás');
+  assert.ok(kodokHu(HU_JO.cim, HU_JO.leiras.replace('Megmutatjuk', '&lt;Megmutatjuk')).includes('KARAKTER'), '&lt; entitás');
 });
 t('szotarBetolt: hiányzó fájl → {}', () => assert.deepEqual(szotarBetolt(join(ROOT, 'nincs-ilyen.json')), {}));
 
@@ -571,7 +575,7 @@ t('seoForditasRiportSor: nulla nap, hiba+kész nem ⚠️, régi nap sosem „ma
   assert.equal(seoForditasRiportSor({}, '2026-11-29'), '');
   assert.equal(seoForditasRiportSor(null, '2026-11-29'), '');
   const s = seoForditasRiportSor({ nap: '2026-11-29', kesz: 3, visszatartva: 0, hiba: 1, maradt: 4 }, '2026-11-29');
-  assert.equal(s, '🔎 Keresőcím hu/es: ma 3 lefordítva · 1 csomag válasz nélkül · hátra 4');
+  assert.equal(s, '🔎 Keresőcím hu/es: ma 3 lefordítva · 1 kérés válasz nélkül · hátra 4');
   assert.equal(seoForditasRiportSor({ nap: '2026-11-28', kesz: 50, visszatartva: 1, hiba: 0, maradt: 0 }, '2026-11-29'), '');
   assert.ok(seoForditasRiportSor({ nap: '2026-11-28', kikapcsolva: true }, '2026-11-29').includes('kikapcsolva'), 'a kikapcsolt állapot napoktól független');
   assert.ok(!/elbukott/.test(seoForditasRiportSor({ nap: '2026-11-29', kesz: 0, visszatartva: 0, hiba: 2, maradt: 5 }, '2026-11-29')));

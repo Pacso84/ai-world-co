@@ -24,7 +24,7 @@ import { googleJavaslatok } from '../../core/trend-kutato.js';
 import { toUS } from '../../core/us-spelling.js';
 import {
   KERESO_CIM_BE, HETI_MAX, BING_CIMKE, ablak, jeloltek, ertekel, eloKor, korEllenorzes, ujKor,
-  bingKeresesek, keresoFejOsszes, isoHet, orszem, kevertKeresesek,
+  bingKeresesek, keresoFejOsszes, isoHet, orszem, kevertKeresesek, hetEredmeny,
 } from '../../core/kereso-cim.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -151,7 +151,7 @@ async function main() {
   const jel = jeloltek(rows, lista, { most, fiatalFejIs: FIATAL_IS });
   console.log(`   jelölt: ${jel.length}${jel.length ? '' : ' (nincs olyan oldal, amelynek mért, végig élő feje az átlag alatt kattint)'}`);
   const csere = [];
-  let koltseg = 0;
+  let koltseg = 0, probalt = 0, valaszNelkul = 0;
   for (const j of jel) {
     if (csere.length >= HETI_MAX || (DRY && jel.indexOf(j) >= HETI_MAX)) break;
     if (PERC && Date.now() - INDULAS > PERC * 60000) { console.log(`   ⏱️ ${PERC} perces keret letelt`); break; }
@@ -171,6 +171,7 @@ async function main() {
     console.log(`     Google-javaslatok: ${googleSzavak.slice(0, 6).join(' · ') || (GOOGLE.hiba ? 'kiesett (' + GOOGLE.hiba + ')' : '—')}`);
     if (NO_AI) continue;
     const r = await optimalizal(c, elo, keresesek);
+    probalt++; if (r.ok === null) valaszNelkul++;
     koltseg += r.koltseg;
     if (!r.ok) { console.log(`     ⏭️ nincs új cím (${r.ok === null ? 'válasz nélkül' : 'minőségkapu: ' + (r.hibak || []).map(h => h.split(':')[0]).join(', ')}) — a következő jelölt jön`); continue; }
     console.log(`     ÚJ cím:   ${r.cim}\n     ÚJ leírás: ${r.leiras}`);
@@ -182,7 +183,9 @@ async function main() {
   }
 
   console.log(`\n   ✔ ${csere.length} ${DRY ? "javaslat (próba: semmi nem íródott ki)" : "csere"} · visszamérve: ${ert.marad.length} marad, ${ert.vissza} visszaállítva · költés $${koltseg.toFixed(4)}`);
-  orszemIr({ eredmeny: 'lefutott', lefutott: true, csere, ertekeles: (ert.marad.length || ert.vissza) ? ert : null });
+  const he = DRY ? { eredmeny: 'lefutott', lefutott: true } : hetEredmeny({ probalt, valaszNelkul, csere: csere.length });
+  if (!he.lefutott) console.log(`   ⚠️ az AI ${probalt} jelöltből egyikre sem válaszolt — a hét nyitva marad, a következő futás újrapróbálja`);
+  orszemIr({ ...he, csere, ertekeles: (ert.marad.length || ert.vissza) ? ert : null });
 }
 
 main().catch(e => { console.error('💥 KRITIKUS HIBA:', e); try { orszemIr({ eredmeny: 'futási hiba' }); } catch { /* */ } process.exit(0); });

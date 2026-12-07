@@ -236,7 +236,17 @@ export function isoHet(most = Date.now()) {
 
 // ── ŐRSZEM + RIPORT (memory/kereso-cim.json; a lépés MINDEN futásban ír — megálló `at` = a lépés kimaradt) ──
 
-const HIBA_EREDMENY = new Set(['Bing-hiba', 'Bing-kulcs hiányzik', 'futási hiba']);
+const HIBA_EREDMENY = new Set(['Bing-hiba', 'Bing-kulcs hiányzik', 'futási hiba', 'AI-hiba']);
+
+/**
+ * A heti kör eredménye a jelölt-ciklus után. Ha volt jelölt, de az AI EGYIKRE SEM válaszolt (kiesés, keret-szünet),
+ * az nem ítélet, hanem kimaradás: a hét NEM számít lefutottnak → a következő futás újrapróbálja (parkolt pont, 12-07;
+ * előtte egy AI-kiesés egy egész hetet elvitt, riport-sor nélkül). Kapu-bukás vagy csere = valódi lefutás.
+ */
+export function hetEredmeny({ probalt = 0, valaszNelkul = 0, csere = 0 } = {}) {
+  if (probalt > 0 && valaszNelkul >= probalt && !csere) return { eredmeny: 'AI-hiba', lefutott: false };
+  return { eredmeny: 'lefutott', lefutott: true };
+}
 
 /** Az őrszem új állapota. f = { nap, het, eredmeny, lefutott?, csere?, ertekeles? } */
 export function orszem(regi, f, at = new Date().toISOString()) {
@@ -259,6 +269,7 @@ export function riportSor(o, ma) {
   if (!o || o.nap !== ma) return null;
   const sorok = [];
   if (o.hiba_uj && o.eredmeny === 'Bing-kulcs hiányzik') sorok.push('⚠️ Kereső-cím: a Bing-kulcs (BING_WM_API_KEY) hiányzik — a héten kimaradt.');
+  else if (o.hiba_uj && o.eredmeny === 'AI-hiba') sorok.push('⚠️ Kereső-cím: az AI egyik jelöltre sem válaszolt — a következő futás újrapróbálja.');
   else if (o.hiba_uj && o.eredmeny === 'futási hiba') sorok.push('⚠️ Kereső-cím: a heti futás hibával leállt — a héten kimaradt (a napló: „Kereső-cím” CI-lépés).');
   else if (o.hiba_uj) sorok.push('⚠️ Kereső-cím: a Bing-adat nem jött le — a héten kimaradt.');
   const cs = Array.isArray(o.csere) ? o.csere : [];

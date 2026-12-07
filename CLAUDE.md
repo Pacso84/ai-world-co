@@ -4,7 +4,7 @@
 
 ## Mi ez
 
-Automata, több nyelvű AI-hírportál (aiworldhq.com), amit agentek üzemeltetnek ember nélkül. GitHub Actions (`.github/workflows/auto.yml`, cron 01:23/09:23/17:23 UTC (12-01 óta; előtte 00/08/16, amiből a GitHub naponta egyet eldobott) — a GitHub késleltethet) épít és deployol Cloudflare Pagesre. Nincs adatbázis: **minden tartalom JSON-fájl** a `content/` alatt, a pipeline állapota a fájlok `_meta` mezőjében él.
+Automata, több nyelvű AI-hírportál (aiworldhq.com), amit agentek üzemeltetnek ember nélkül. GitHub Actions (`.github/workflows/auto.yml`, cron `0 */8` = 00/08/16 UTC (a 12-01-i :23-as próba sosem indult → 12-03 vissza); a GitHub késleltet és naponta ~egyet eldob → valójában ~napi 2 futás, a Cloudflare-őrkutya 14 óra csend után pótol) épít és deployol Cloudflare Pagesre. Nincs adatbázis: **minden tartalom JSON-fájl** a `content/` alatt, a pipeline állapota a fájlok `_meta` mezőjében él.
 
 ⚠️ A `README.md` ELAVULT (ausztrál célközönséget ír) — ne abból tájékozódj.
 
