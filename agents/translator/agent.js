@@ -82,7 +82,7 @@ function parseArgs() {
   // concurrency: hány cikken dolgozunk EGYSZERRE (2026-07-27). 4 sáv a mért
   // ~30-80 mp/fordítás mellett ~4x átbocsátást ad, így egy futás friss termése
   // (36-52 fordítás) belefér az időkeretbe — nem csúszik át a következő futásra.
-  const p = { limit: 16, force: false, lang: null, maxMinutes: 9, concurrency: 4, minta: false, seoMinta: 10, ki: null };
+  const p = { limit: 16, force: false, lang: null, maxMinutes: 9, concurrency: 4, minta: false, seoMinta: 10, ki: null, seoKi: false };
   for (let i = 0; i < a.length; i++) {
     if (a[i] === '--limit' && a[i + 1]) p.limit = parseInt(a[++i], 10) || 16;
     else if (a[i] === '--force') p.force = true;
@@ -92,6 +92,9 @@ function parseArgs() {
     // 🔎 MINTA-MÓD (SEO 3. rész): a legolvasottabb N cikk hu+es keresőcím-mintája, a szótárat/őrszemet NEM írja
     else if (a[i] === '--seo-minta') { p.minta = true; if (a[i + 1] && /^\d+$/.test(a[i + 1])) p.seoMinta = Math.max(1, parseInt(a[++i], 10)); }
     else if (a[i] === '--ki' && a[i + 1]) p.ki = a[++i];
+    // --seo-ki: a hu/es keresőcím-mellékkör kimarad. A Telegram „fordíts” parancs adja (ceo/instruct.js): az a CI-től
+    // független csoportban fut, és két egyidejű író a szótárat (content/seo-forditas.json) összeveszhetné (parkolt review M7, 12-07).
+    else if (a[i] === '--seo-ki') p.seoKi = true;
   }
   return p;
 }
@@ -582,12 +585,16 @@ async function main() {
   // 🔎 A FELKAPOTT OLDAL KERESÉSEI (2026-10-20, user: „a magyarban vannak angol mondatok!”) —
   // a trend-útmutatók keresés-kifejezését is lefordítjuk (core/trend-forditas.js). Rövid, olcsó
   // hívás; a hibája nem állítja meg a fordítót — a nem angol oldalon a keresés addig kimarad.
+  // Az ÁTLAGOS FORDÍTÁSI ÁR (memory/translation-cost.json) csak a cikk-fordításokból számol: a mellékkörök (trend,
+  // javító, keresőcím) költsége nem cikk-fordítás, és felhúzná az átlagot (parkolt review M6, 12-07).
+  const cikkForditasKoltseg = cost;
   try { cost += await trendKeresesekForditasa(); } catch (e) { console.log(`   ⚠️ trend-keresések fordítása elmaradt (nem kritikus): ${String(e?.message || e).slice(0, 80)}`); }
   // 🩹 FORDÍTÁS-JAVÍTÓ (2026-10-20, user: „nem minden magyar”) — az angolul maradt darabok
   // (prompt, bekezdés, cím…) utólagos fordítása, futásonként legfeljebb MAX_FUTASONKENT cikk.
   try { cost += await forditasJavitas(startedAt + maxMs); } catch (e) { console.log(`   ⚠️ fordítás-javító elmaradt (nem kritikus): ${String(e?.message || e).slice(0, 80)}`); }
   // 🔎 SEO 3. RÉSZ: hu/es keresőcím-mellékkör (kapcsoló KI → csak őrszem; időhiánynál kimarad; hibája nem állítja meg a fordítót)
-  try { cost += await seoParokForditasa(startedAt + maxMs, stopReason); } catch (e) { console.log(`   ⚠️ keresőcím hu/es elmaradt (nem kritikus): ${String(e?.message || e).slice(0, 80)}`); }
+  if (args.seoKi) console.log('   ⏭️ keresőcím hu/es: --seo-ki (Telegram-parancs) — a mellékkör a CI-futásban megy');
+  else try { cost += await seoParokForditasa(startedAt + maxMs, stopReason); } catch (e) { console.log(`   ⚠️ keresőcím hu/es elmaradt (nem kritikus): ${String(e?.message || e).slice(0, 80)}`); }
 
   if (stopReason === 'limit') console.log(`\n⏸️  Elértem a futás-limitet (${args.limit}). A többit a következő futás fordítja.`);
   if (stopReason === 'time') console.log(`\n⏱️  Elértem az idő-keretet (${args.maxMinutes} perc). A többit a következő futás fordítja.`);
@@ -631,7 +638,7 @@ async function main() {
       const P = join(__dirname, '..', '..', 'memory', 'translation-cost.json');
       let s = { runs: [] };
       try { s = JSON.parse(readFileSync(P, 'utf-8')); } catch { /* első futás */ }
-      s.runs.push({ at: new Date().toISOString(), n: done, usd: Number(cost.toFixed(6)) });
+      s.runs.push({ at: new Date().toISOString(), n: done, usd: Number(cikkForditasKoltseg.toFixed(6)) });
       s.runs = s.runs.slice(-20);                       // csak a legutóbbi 20 futás
       const n = s.runs.reduce((a, r) => a + r.n, 0);
       const u = s.runs.reduce((a, r) => a + r.usd, 0);

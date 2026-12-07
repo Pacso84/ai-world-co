@@ -318,7 +318,7 @@ async function doRunPipeline() {
 }
 
 async function doTranslate() {
-  const r = await node('agents/translator/agent.js', ['--limit', '40']);
+  const r = await node('agents/translator/agent.js', ['--limit', '40', '--seo-ki']);   // --seo-ki: a keresőcím-szótárat csak a CI írja (M7, 12-07)
   await buildAndDeploy();
   const m = r.out.match(/Ford[íi]tva:\s*(\d+)/i);
   return `Haladtam a fordítással — ${m ? m[1] : 'néhány'} új fordítás kész, kiraktam. 🌍\n👉 ${SITE_URL}`;

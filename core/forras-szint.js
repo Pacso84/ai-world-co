@@ -23,8 +23,12 @@
 //                DeepSeek (api-docs.deepseek.com) · Kimi (platform.kimi.ai/docs + www.kimi.com/en/help) · MiniMax (platform.minimax.io/docs) ·
 //                Brave Leo (brave.com/leo)
 //                ÚJ 12-01: Suno (help.suno.com) · Ideogram (docs.ideogram.ai) · Recraft (recraft.ai/docs, llms.txt) · Upscayl (GitHub-wiki).
-//   NINCS      — gépileg nem olvasható → új eszköz-útmutató NEM készül: Meta AI, Qwen,
-//                Kling, (11-30: Google Vids, Tabletop — nincs olvasható súgó, a táblán kívüliek), minden más jóváhagyás nélküli eszköz (a leképezésben a táblán kívüli név is ide esik).
+//   NINCS      — gépileg nem olvasható → új eszköz-útmutató NEM készül: Meta AI, Midjourney, Picsart (11-30, Cloudflare 403),
+//                Qwen, Alibaba Cloud, Kling, Galaxy Ring, Project Genie (a táblában), továbbá (11-30) Google Vids, Tabletop — nincs
+//                olvasható súgó, a táblán kívüliek —, és minden más jóváhagyás nélküli eszköz (a táblán kívüli név is ide esik).
+//                ℹ️ A Midjourney/Picsart ENGEDELY-előtagja (core/sugo-index.js) SZÁNDÉKOSAN marad: a CI súgó-próba ezzel méri,
+//                olvasható lett-e. Forrásként így sem csúszik át: a cikkoldal 403-at ad (nincs szöveg), és NINCS-szintű
+//                eszközről a fék úgysem enged útmutatót (12-07, parkolt review lezárva).
 //   CÉGFÜGGETLEN — se eszköz, se cég a frontmatterben („hogyan írj follow-up e-mailt MI-vel”): mehet súgó nélkül,
 //                de felületet nem állíthat (ezt az Ellenőrző méri, nem ez a modul).
 //

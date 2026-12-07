@@ -8,7 +8,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
-  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, BING_CIMKE, keresoFriss, kevertKeresesek,
+  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, hetEredmeny, BING_CIMKE, keresoFriss, kevertKeresesek,
 } from './kereso-cim.js';
 import { keresoFej } from './seo-kapuk.js';
 
@@ -205,6 +205,17 @@ t('orszem: Bing-hiba nem lépteti a hetet, és hetente egyszer jelez', () => {
   assert.equal(o1.utolso_het, '2026-W48'); assert.equal(o1.hiba_uj, true);
   assert.equal(orszem(o1, { nap: '2026-12-02', het: '2026-W49', eredmeny: 'Bing-hiba' }, 'B').hiba_uj, true);   // aznap még látszik
   assert.equal(orszem(o1, { nap: '2026-12-03', het: '2026-W49', eredmeny: 'Bing-hiba' }, 'C').hiba_uj, false);  // másnap ugyanazon a héten már nem
+});
+t('hetEredmeny: ha az AI EGYIK jelöltre sem válaszolt, a hét NEM számít lefutottnak (parkolt pont, 12-07)', () => {
+  assert.deepEqual(hetEredmeny({ probalt: 3, valaszNelkul: 3, csere: 0 }), { eredmeny: 'AI-hiba', lefutott: false });
+  assert.deepEqual(hetEredmeny({ probalt: 3, valaszNelkul: 2, csere: 0 }), { eredmeny: 'lefutott', lefutott: true }, 'egy kapu-bukás = valódi ítélet');
+  assert.deepEqual(hetEredmeny({ probalt: 0, valaszNelkul: 0, csere: 0 }), { eredmeny: 'lefutott', lefutott: true }, 'nincs jelölt = lefutott');
+  assert.deepEqual(hetEredmeny({ probalt: 2, valaszNelkul: 1, csere: 1 }), { eredmeny: 'lefutott', lefutott: true });
+  const o1 = orszem({ utolso_het: '2026-W48' }, { nap: '2026-12-07', het: '2026-W50', ...hetEredmeny({ probalt: 3, valaszNelkul: 3, csere: 0 }) }, 'A');
+  assert.equal(o1.utolso_het, '2026-W48', 'a hét nyitva marad → holnap újrapróbálja');
+  assert.equal(o1.hiba_uj, true);
+  assert.equal(orszem(o1, { nap: '2026-12-08', het: '2026-W50', eredmeny: 'AI-hiba' }, 'B').hiba_uj, false, 'hetente egyszer jelez');
+  assert.equal(riportSor(o1, '2026-12-07'), '⚠️ Kereső-cím: az AI egyik jelöltre sem válaszolt — a következő futás újrapróbálja.');
 });
 t('riportSor: csere, visszamérés, hiba — csak aznap; info-sorban nincs hibajel', () => {
   const ma = '2026-12-02';

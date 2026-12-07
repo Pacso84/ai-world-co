@@ -84,7 +84,8 @@ const OSSZEHASONLITAS = {
   })()
 };
 // KARAKTER-KAPU: a cím/leírás sima szöveg — sortörés, tab, HTML/markdown-jel és HTML-entitás nem mehet a <title>-be.
-const TILTOTT_KARAKTER = /[\r\n\t<>`*#|]|&(?:[a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);/i;
+// A névvel írt entitás legalább 2 betűs (&lt; &gt; &amp; …): az „R&D;” / „AT&T;” sima szöveg, nem entitás (parkolt review, 12-07).
+const TILTOTT_KARAKTER = /[\r\n\t<>`*#|]|&(?:[a-z][a-z0-9]+|#\d+|#x[0-9a-f]+);/i;
 const KREDIT = /\d+\s*(credits?|kredit\w*|créditos?)/i;
 // A vanAr() az angol árformákat ismeri (a magyar „20 dollárért” átcsúszik) — a „nincs ár” szabály a lap nyelvén is él.
 // A pénznem-szó után szóhatár kell, és csak valódi ragok jöhetnek („10 európai”, „5 europeos” NEM ár).
@@ -479,7 +480,7 @@ export function seoForditasRiportSor(orszem, ma) {
   if (!kesz && !vissza && !hiba) return '';
   return (hiba && !kesz ? '⚠️ ' : '') + `🔎 Keresőcím hu/es: ma ${kesz} lefordítva`
     + (vissza ? ` · ${vissza}-et a minőségkapu visszatartott (a régi marad, nincs teendő)` : '')
-    + (hiba ? ` · ${hiba} csomag válasz nélkül` : '')
+    + (hiba ? ` · ${hiba} kérés válasz nélkül` : '')
     + ` · hátra ${Number(o.maradt) || 0}`;
 }
 
