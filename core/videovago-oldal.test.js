@@ -24,6 +24,16 @@ const betolto = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1
 
 console.log('\n🧪 videovago-oldal');
 
+t('🧪 próbaverzió-jelzés mindkét lapon, mindhárom nyelven (user 12-07)', () => {
+  const vart = { en: 'Beta · still in development', hu: 'Próbaverzió · fejlesztés alatt', es: 'Versión de prueba · en desarrollo' };
+  for (const [ny, szoveg] of Object.entries(vart)) {
+    const sz = vagoSzoveg(ny);
+    assert.equal(sz.beta, szoveg, ny);
+    const jel = '<span class="fx-beta">🧪 ' + szoveg + '</span>';
+    assert.ok(vagoHtml(sz, {}).includes(jel), ny + ': a vágón nincs próbaverzió-jelzés');
+    assert.ok(muhelyHtml(sz, {}).includes(jel), ny + ': a műhelyen nincs próbaverzió-jelzés');
+  }
+});
 t('🔒 a kapcsoló BE (élesítve 12-07), az útvonalak a terv szerintiek', () => {
   assert.equal(KREATOR_MUHELY_BE, true, 'élesítve 12-07 (user az előnézet után: „rád bízom!”); kikapcsolás csak user-döntéssel');
   assert.deepEqual(VAGO_UTAK, { vago: 'video-cutter', muhely: 'creators' });

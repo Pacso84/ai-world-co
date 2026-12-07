@@ -17,6 +17,8 @@
 // ===================================================================
 
 const EN = {
+  // 🧪 user 12-07: „írjuk bele, hogy próba verzió, fejlesztés alatt!” (a fejlécben, mint a Promptépítő béta-jelzése)
+  beta: 'Beta · still in development',
   vago: {
     name: 'Video Cutter', emoji: '✂️',
     title: 'Video Cutter: Remove Silences and Add Captions',
@@ -122,6 +124,7 @@ const EN = {
 };
 
 const HU = {
+  beta: 'Próbaverzió · fejlesztés alatt',
   vago: {
     name: 'Videóvágó', emoji: '✂️',
     title: 'Videóvágó: csendek kivágása és felirat a böngészőben',
@@ -225,6 +228,7 @@ const HU = {
 };
 
 const ES = {
+  beta: 'Versión de prueba · en desarrollo',
   vago: {
     name: 'Cortador de vídeo', emoji: '✂️',
     title: 'Cortador de vídeo: quita los silencios y añade subtítulos',
