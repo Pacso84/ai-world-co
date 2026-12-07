@@ -19,7 +19,7 @@
 // ===================================================================
 
 /** 🔒 Kapcsoló: a videóvágó + a Kreátor-műhely látható-e élesben. Csak user-jóváhagyással `true`. */
-export const KREATOR_MUHELY_BE = false;
+export const KREATOR_MUHELY_BE = true;   // ✅ ÉLES 2026-12-07 (user az előnézet után: „rád bízom!”) — KI: false
 
 /** Az oldalak útvonalai (a Task 7 buildje és a belső linkek ezt használják). */
 export const VAGO_UTAK = { vago: 'video-cutter', muhely: 'creators' };

@@ -24,8 +24,8 @@ const betolto = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1
 
 console.log('\n🧪 videovago-oldal');
 
-t('🔒 a kapcsoló alapból KI, az útvonalak a terv szerintiek', () => {
-  assert.equal(KREATOR_MUHELY_BE, false, 'élesítés csak a user előnézet utáni „igen”-jével');
+t('🔒 a kapcsoló BE (élesítve 12-07), az útvonalak a terv szerintiek', () => {
+  assert.equal(KREATOR_MUHELY_BE, true, 'élesítve 12-07 (user az előnézet után: „rád bízom!”); kikapcsolás csak user-döntéssel');
   assert.deepEqual(VAGO_UTAK, { vago: 'video-cutter', muhely: 'creators' });
 });
 
@@ -251,9 +251,6 @@ t('🔌 a /creators-csempe, a /more-tools kártya és a cikk-lábjegyzet link is
   assert.ok(tov.length >= 1 && tov.every(l => /KREATOR_MUHELY_BE/.test(l)), 'cikk-lábjegyzet link');
 });
 
-t('🔒 a kapcsoló az elkészült kódban KI van', () => {
-  assert.equal(VO.KREATOR_MUHELY_BE, false);
-});
 
 t('🎞️ videóeszköz-felismerés: Kling/Google Flow igen; hang/zene (ElevenLabs, Suno), ChatGPT, Midjourney nem', () => {
   assert.equal(typeof VO.videoUtmutatoE, 'function', 'videoUtmutatoE hiányzik');
