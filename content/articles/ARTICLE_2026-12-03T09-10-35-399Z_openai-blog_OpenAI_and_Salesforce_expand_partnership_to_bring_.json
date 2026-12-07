@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-07T05:49:02.810Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037876,
+    "original_draft": "2026-12-03T09-10-35-399Z_openai-blog_OpenAI_and_Salesforce_expand_partnership_to_bring_.json",
+    "source_id": "openai-blog",
+    "source_name": "OpenAI Blog (hivatalos)",
+    "source_link": "https://openai.com/index/expanding-our-salesforce-partnership",
+    "source_links": [
+      "https://openai.com/index/expanding-our-salesforce-partnership"
+    ],
+    "source_snippet_len": 154,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "4b86da9095a7f945",
+    "source_overlap_words": 19,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-07T05:49:41.154Z",
+    "slug": "salesforce-workflows-come-to-chatgpt-what-sales-teams-should-know",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "OPENING_REPETITIVE: A legutóbbi 20 cikkből 4 kezdődik ugyanígy (\"if you…\"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel."
+      ],
+      "wordCount": 856
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured news article with clear explanations of technical terms (plugin, dots, agents), appropriate hook, comprehensive What this means for you section covering 5 audience segments, and practical wrap-up. Tone is friendly and non-judgmental. No prohibited content, no rankings or comparisons, US English throughout.",
+      "_aiCost": 0.0031578,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-07T05:50:07.580Z",
+    "guide_worthy": false,
+    "pairing_reason": "Feature is in beta with limited availability dependent on admin setup and business plans, not yet a concrete actionable tool for everyday users",
+    "image_v": 2,
+    "image_at": "2026-12-07T05:52:40.572Z",
+    "seo": {
+      "keywords": [
+        "Salesforce ChatGPT plugin",
+        "Salesforce plugin for ChatGPT beta",
+        "ChatGPT Salesforce integration",
+        "OpenAI Salesforce partnership",
+        "ChatGPT dots agents",
+        "Salesforce Sales Cloud ChatGPT"
+      ],
+      "seo_title": "Salesforce Workflows Come to ChatGPT",
+      "meta_description": "OpenAI and Salesforce expand their partnership so sales, marketing and revenue teams can use Salesforce customer data in ChatGPT. The plugin is in beta.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-07T05:53:48.079Z"
+    },
+    "fact_verified_at": "2026-12-07T05:55:42.680Z"
+  },
+  "article_markdown": "---\ntitle: \"Salesforce Workflows Come to ChatGPT: What Sales Teams Should Know\"\nsubtitle: \"OpenAI and Salesforce are expanding their partnership so teams can work with customer data by voice and delegate ongoing tasks.\"\ncategory: \"ai-news\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"salesforce\", \"chatgpt\", \"sales-teams\", \"ai-agents\", \"enterprise-ai\"]\n---\n\n# Salesforce Workflows Come to ChatGPT: What Sales Teams Should Know\n\n> **In short:** OpenAI and Salesforce say their expanded partnership lets sales, marketing and revenue operations teams use Salesforce customer information inside ChatGPT, and assign ongoing work to OpenAI's proactive agents, called dots. The enhanced Salesforce plugin is in beta, and access depends on plan and workspace settings.\n\nIf you have ever opened three browser tabs just to prepare for one customer call, you know how much time goes into gathering information before the real work starts. This announcement is about cutting down that prep time without moving your data somewhere new.\n\n## What is being announced\n\nOpenAI and Salesforce say they are expanding a partnership that began in 2023. The main piece is an enhanced Salesforce plugin for ChatGPT. A plugin is an add-on that connects one app to another, so ChatGPT can read and act on information that lives in a different system. This plugin is currently in beta, which means it is available for testing and still being refined.\n\nAccording to the announcement, the plugin adds workflows from Marketing Cloud and Revenue Cloud, along with new Sales Cloud skills. Salesforce's Sales Cloud, Marketing Cloud and Revenue Cloud are its tools for sales, marketing and pricing and quoting. The companies say your team can keep its existing data and processes rather than replacing them.\n\n## Three everyday workflows\n\nThe announcement describes three areas where the plugin is meant to help:\n\n- **Sales:** Review pipeline risks, prepare for meetings, draft follow-ups and prepare opportunity updates.\n- **Marketing:** Prepare targeted campaigns for review, check how they performed and look for improvements.\n- **Revenue operations:** Build or revise quotes using product and pricing data, then send them through Salesforce's approval process.\n\nYou can also talk through customer information by voice in ChatGPT, then ask a follow-up question. OpenAI describes this as a way to move from analysis to next steps faster.\n\n## Dots: agents that keep working\n\nThe more unusual part is dots. OpenAI describes them as personal AI agents, which means software that can take on a task and keep making progress between conversations. An agent is different from a chatbot, which usually waits for your next question.\n\nAccording to the announcement, you can assign a dot work in ChatGPT or in Slack, including shared channels. A dot can pull customer details from Salesforce, update a briefing and flag changes to your team. The company stresses that people still make the decisions. In its example, a seller gets an alert about a changed account and then chooses how to respond.\n\n## Permissions and control\n\nThe announcement puts a lot of emphasis on control. ChatGPT workspace admins (the people who manage a company's ChatGPT account) decide who can access the plugin and whether it can make changes, which the announcement calls write actions. Salesforce still applies the connected account's permissions, business rules and required approvals. Users review and approve proposed record updates on screen before anything changes.\n\nAccess to plugins and dots depends on your plan and workspace settings. OpenAI says Business and Enterprise admins can make the Salesforce plugin available to their teams from the Admin Console. For specific plan details, check OpenAI's official pricing page rather than relying on anyone's summary.\n\n## What this means for you\n\n- **If you work in sales**: Think about the prep work you repeat before every meeting. This is the kind of task the announcement targets, so ask your admin whether the beta is available to your team.\n- **If you work in marketing or revenue operations**: Look at how campaign reviews and quote approvals currently move. The plugin is described as working inside your existing Salesforce rules, so the approval steps you already have should still apply.\n- **If you lead a team**: Decide who should have write actions turned on. The announcement suggests starting with clear rules about what an agent may change, and keeping a human in charge of decisions.\n- **If you're just getting started**: Ask your admin what ChatGPT access your company has and whether the Salesforce plugin is on the list. You do not need to change anything in Salesforce to find out.\n- **If you already use it**: If your team has beta access, try asking for a short pipeline summary by voice, then ask a follow-up question. Then review how the answer matches your Salesforce records before you rely on it.\n\n## Wrap-up\n\nOpenAI and Salesforce are positioning this update as a way to spend less time gathering customer information and more time acting on it. The Salesforce plugin is in beta, the Tableau plugin is available now, and access depends on your company's plan and admin settings. Your next step is simple: ask your admin whether the Salesforce plugin is available to you, and check the official OpenAI pricing page for plan details.",
+  "original_title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots"
+}
