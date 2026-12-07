@@ -2,6 +2,7 @@
 // Terv: docs/superpowers/plans/2026-12-04-kreator-muhely-vago.md (Task 2 + a ledger rulingja)
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync, mkdtempSync, rmSync } from 'fs';
+import { createHash } from 'crypto';
 import { join, dirname } from 'path';
 import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
@@ -22,6 +23,48 @@ t('📦 a gitben tartott (vendor) könyvtárak megvannak, ≤ 25 MiB, licencfáj
     assert.ok(statSync(p).size <= MAX, 'túl nagy a Pages-nek: ' + f);
   }
   assert.ok(VAGO_VENDOR.some(f => /LICENSE.*mediabunny/i.test(f)));
+});
+
+t('🎧 zajszűrő (GTCRN): a 3 fájl a gitben, VÁLTOZATLANUL (SHA-256), a licencek megvannak, a VERSIONS.txt rögzíti, npm-függőség nincs', () => {
+  const MAP = 'free/vago/lib/gtcrn/';
+  // a @sapphi-red/web-noise-suppressor 0.4.2 csomag fájljainak lenyomata — ha ezek eltérnek, a fájlt valaki átírta / újraépítette
+  const SHA = {
+    'workletProcessor.js': '6d953111d7baac2712300f2706fd0327a3d3104a5f4fecd1ae6a31daed67098f',
+    'gtcrn.wasm': '01a5286ddaa1ce6d0dd5510bd9241f3bf0cc727a05d5767ae6881d85d9983719',
+    'LICENSE': 'd91a727fcf7115e66c14fd7430b920baaa2c49f9908d0df473e7d971affcf21a'
+  };
+  for (const [nev, sha] of Object.entries(SHA)) {
+    assert.ok(VAGO_VENDOR.includes(MAP + nev), 'nincs a VAGO_VENDOR-ban: ' + nev);
+    const p = join(ROOT, 'website', 'assets', MAP + nev);
+    assert.ok(existsSync(p) && statSync(p).size > 0 && statSync(p).size <= MAX, 'hiányzik / túl nagy: ' + nev);
+    // a `.gitattributes` nélküli CRLF-konverzió ne hamisítsa a lenyomatot: a bináris (wasm) érintetlen, a szöveget LF-re hozzuk
+    const bajt = readFileSync(p);
+    const norm = nev === 'gtcrn.wasm' ? bajt : Buffer.from(bajt.toString('utf-8').split('\r\n').join('\n'), 'utf-8');
+    assert.equal(createHash('sha256').update(norm).digest('hex'), sha, nev + ' nem a hivatalos csomag fájlja');
+  }
+  const wasm = readFileSync(join(ROOT, 'website', 'assets', MAP + 'gtcrn.wasm'));
+  assert.deepEqual(Array.from(wasm.subarray(0, 4)), [0, 0x61, 0x73, 0x6d], 'WebAssembly-fejléc');
+  const worklet = readFileSync(join(ROOT, 'website', 'assets', MAP + 'workletProcessor.js'), 'utf-8');
+  assert.ok(/GTCRN[\s\S]{0,40}MIT License[\s\S]{0,80}Rong Xiaobin/.test(worklet), 'a GTCRN licenc-fejléc a workletben marad');
+  assert.ok(worklet.includes('registerProcessor(`@sapphi-red/web-noise-suppressor/gtcrn`'), 'a processzor neve (a hang.js erre hivatkozik)');
+  assert.ok(/MIT License/.test(readFileSync(join(ROOT, 'website', 'assets', MAP + 'LICENSE'), 'utf-8')));
+  const v = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'lib', 'VERSIONS.txt'), 'utf-8');
+  assert.ok(v.includes('web-noise-suppressor 0.4.2') && v.includes('GTCRN'), 'VERSIONS.txt');
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
+  assert.equal((pkg.dependencies || {})['@sapphi-red/web-noise-suppressor'], undefined, 'nincs npm-függőség (ledger 12-06)');
+  assert.equal((pkg.devDependencies || {})['@sapphi-red/web-noise-suppressor'], undefined);
+});
+
+t('🎧 hang.js: a tisztítás a lib/gtcrn/ fájljait tölti, a worklet nevét ismeri, nincs tárolás, egyetlen saját kérés', () => {
+  const h = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'hang.js'), 'utf-8').split('\r\n').join('\n');
+  const kod = h.replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+  assert.ok(kod.includes("new URL('./lib/gtcrn/workletProcessor.js', import.meta.url)"), 'worklet-útvonal');
+  assert.ok(kod.includes("new URL('./lib/gtcrn/gtcrn.wasm', import.meta.url)"), 'wasm-útvonal');
+  assert.ok(kod.includes("'@sapphi-red/web-noise-suppressor/gtcrn'"), 'processzor-név');
+  assert.ok(/new OfflineAudioContext\(1, hossz, TISZTITO_HZ\)/.test(kod), '48 kHz-es offline kontextus');
+  assert.ok(kod.indexOf('await varakozas(varMs, jel)') > kod.indexOf('new AudioWorkletNode(') && kod.indexOf('await varakozas(varMs, jel)') < kod.lastIndexOf('startRendering()'), 'node létrehozása → várakozás → renderelés');
+  for (const tilos of ['localStorage', 'sessionStorage', 'indexedDB', 'sendBeacon', 'XMLHttpRequest', 'https://']) assert.equal(kod.includes(tilos), false, 'tiltott a hang.js-ben: ' + tilos);
+  assert.equal((kod.match(/fetch\(/g) || []).length, 1, 'egyetlen kérés: a saját tárhelyről a .wasm');
 });
 
 t('🔗 a transformers.js a rögzített jsDelivr-címről jön (nem a gitből), a worker pontosan ezt tölti (ellenőrizve)', () => {

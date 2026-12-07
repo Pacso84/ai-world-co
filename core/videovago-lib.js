@@ -14,6 +14,10 @@
 //   • az ORT motorfájlja (ort-wasm-simd-threaded.asyncify.wasm) 25,6 MiB — NEM fér a Cloudflare
 //     Pages fájlonkénti 25 MiB-os korlátjába → a böngésző a RÖGZÍTETT verziójú jsDelivr-címről tölti
 //     (a transformers.js alapértelmezése is ez; CORS: `*`, mérve 2026-12-04).
+// 12-07 (zajszűrő, GTCRN): a @sapphi-red/web-noise-suppressor 0.4.2 három fájlja VÁLTOZATLANUL a gitben (free/vago/lib/gtcrn/:
+// workletProcessor.js 8,9 kB + gtcrn.wasm 197 kB + LICENSE) — npm-függőség NÉLKÜL (kicsi, így nincs build-lépés és hálózat; ledger 12-06).
+// A worklet fejléc-megjegyzése (GTCRN-MIT, pffft) benne marad. Frissítés: `npm pack @sapphi-red/web-noise-suppressor@<verzió> --ignore-scripts`
+// egy ÜRES mappába, a dist/gtcrn/workletProcessor.js + dist/gtcrn.wasm + LICENSE ide; VERSIONS.txt + a teszt SHA-256 lenyomatai.
 // Frissítés: mediabunny: npm pack → a dist-fájl + LICENSE ide; transformers: TF_VERZIO + a hozzá tartozó
 // ORT_VERZIO (a dist/transformers.min.js-ben keresd); mindkettőnél VERSIONS.txt.
 // ===================================================================
@@ -27,7 +31,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** A gitben tartott, változatlan könyvtárfájlok (a website/assets/ alatt). */
 export const VAGO_VENDOR = [
   'free/vago/lib/mediabunny.min.mjs',
-  'free/vago/lib/LICENSE-mediabunny.txt'
+  'free/vago/lib/LICENSE-mediabunny.txt',
+  'free/vago/lib/gtcrn/workletProcessor.js',   // 🎧 zajszűrő: AudioWorklet-modul (a hang.js addModule-lal tölti)
+  'free/vago/lib/gtcrn/gtcrn.wasm',            // a GTCRN modell + futtató (a hang.js fetch-eli, a worklet kapja)
+  'free/vago/lib/gtcrn/LICENSE'                // MIT (sapphi-red); a GTCRN és a pffft szövege a worklet fejlécében
 ];
 
 /** A transformers.js — a felismerő worker innen importálja (a címnek BETŰRE egyeznie kell, teszt). */

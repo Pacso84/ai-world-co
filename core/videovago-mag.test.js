@@ -7,7 +7,8 @@ import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
   rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg,
-  alapModell, szavakSzerkesztve, forrasIdo, mobilEszkoz, MODELL_MB, feliratElrendez
+  alapModell, szavakSzerkesztve, forrasIdo, mobilEszkoz, MODELL_MB, feliratElrendez,
+  TISZTITO_HZ, TISZTITO_KESES, TISZTITO_VARAKOZAS_MS, pcmRms, tisztitasNema, tisztitasHossz, tisztitasKesesLevag, tisztitasLepesek, tisztitasFutatas, pcmSzelet
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -334,6 +335,110 @@ t('⏪ forrasIdo: a vágott idővonal ideje → az eredeti videó ideje (az atsz
   assert.equal(forrasIdo(1, []), 0);
   for (const x of [0.4, 1.9, 2.6, 4.7]) kozel(atszamol(forrasIdo(x, megt), megt), x, 1e-9, 'oda-vissza');
 });
+
+// ── 12-07: a zajszűrő (GTCRN) tiszta logikája — a böngészős hang.js ezt hívja ──
+const hangos = (n, a) => Float32Array.from({ length: n }, (_, i) => a * Math.sin(i / 7));
+const AbortHiba = () => { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; return e; };
+
+t('🎧 a zajszűrő állandói: 48 kHz, 1536 minta késés (2×768), két várakozás növekvő sorrendben', () => {
+  assert.equal(TISZTITO_HZ, 48000);
+  assert.equal(TISZTITO_KESES, 1536);
+  assert.deepEqual(TISZTITO_VARAKOZAS_MS, [1000, 3000]);
+});
+
+t('🎧 pcmRms: nulla, állandó, szinusz, üres', () => {
+  assert.equal(pcmRms(new Float32Array(100)), 0);
+  assert.equal(pcmRms(new Float32Array(0)), 0);
+  kozel(pcmRms(new Float32Array(50).fill(0.5)), 0.5, 1e-7);
+  kozel(pcmRms(hangos(48000, 0.5)), 0.5 / Math.SQRT2, 0.01);
+});
+
+t('🎧 tisztitasNema: csak az „van bemenet, nincs kimenet” a néma-csapda', () => {
+  const be = hangos(48000, 0.3);
+  assert.equal(tisztitasNema(be, new Float32Array(48000)), true, 'a processzor nem indult: kimenet −180 dB');
+  assert.equal(tisztitasNema(be, hangos(48000, 0.05)), false, 'a szűrő halkít, de szól');
+  assert.equal(tisztitasNema(new Float32Array(48000), new Float32Array(48000)), false, 'néma bemenet → a néma kimenet rendben van');
+  assert.equal(tisztitasNema(hangos(48000, 0.0005), new Float32Array(48000)), false, 'a −60 dB alatti bemenetnél nincs mit ítélni');
+  assert.equal(tisztitasNema(be, hangos(48000, 0.00003)), false, 'a −100 dB feletti kimenet nem néma');
+  assert.equal(tisztitasNema(be, hangos(48000, 0.000005)), true, 'a −100 dB alatti kimenet néma');
+});
+
+t('🎧 tisztitasHossz: az eredeti hossz + a késés + legalább 50 ms csendes farok', () => {
+  const n = 48000 * 3;
+  const h = tisztitasHossz(n, 48000);
+  assert.ok(h - n >= TISZTITO_KESES + 0.05 * 48000, 'farok: ' + (h - n));
+  assert.ok(h > n && Number.isInteger(h));
+});
+
+t('🎧 tisztitasKesesLevag: az elejéről a késést eldobja, az eredeti hosszra vág; rövid kimenetet nullával tölt', () => {
+  const n = 5000, lag = TISZTITO_KESES;
+  const ki = Float32Array.from({ length: tisztitasHossz(n, TISZTITO_HZ) }, (_, i) => i + 1);
+  const v = tisztitasKesesLevag(ki, n, lag);
+  assert.equal(v.length, n);
+  assert.equal(v[0], lag + 1, 'a kimenet lag. mintája lesz az első');
+  assert.equal(v[n - 1], lag + n);
+  const rovid = tisztitasKesesLevag(Float32Array.from([1, 2, 3, 4, 5]), 6, 2);
+  assert.deepEqual(Array.from(rovid), [3, 4, 5, 0, 0, 0]);
+});
+
+t('🎧 pcmSzelet: tartomány, a vég utáni rész nulla, teljesen kívül csupa nulla; nem módosítja az eredetit', () => {
+  const p = Float32Array.from([1, 2, 3, 4, 5]);
+  assert.deepEqual(Array.from(pcmSzelet(p, 1, 3)), [2, 3]);
+  assert.deepEqual(Array.from(pcmSzelet(p, 3, 8)), [4, 5, 0, 0, 0]);
+  assert.deepEqual(Array.from(pcmSzelet(p, 9, 11)), [0, 0]);
+  assert.deepEqual(Array.from(p), [1, 2, 3, 4, 5]);
+});
+
+t('🎧 tisztitasLepesek: a haladás-szünetek növekvők, 128-as blokkra igazítottak, a hossz alattiak', () => {
+  const sr = 48000, hossz = sr * 10 + 777;
+  const l = tisztitasLepesek(hossz, sr, 2);
+  assert.ok(l.length >= 4 && l.length <= 5, JSON.stringify(l));
+  l.forEach((s, i) => {
+    assert.equal(Math.round(s * sr) % 128, 0, 'blokkra igazított: ' + s);
+    assert.ok(s * sr < hossz, 'a hossz alatt');
+    if (i) assert.ok(s > l[i - 1], 'szigorúan növekvő');
+  });
+  assert.deepEqual(tisztitasLepesek(sr, sr, 2), [], 'rövid hangnál nincs szünet');
+});
+
+await (async () => {
+  const futat = async (nev, fn) => { try { await fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
+  const be = hangos(4800, 0.3), jo = hangos(4800, 0.05), nema = new Float32Array(4800);
+
+  await futat('🎧 tisztitasFutatas: jó első próba → egy hívás, a rövidebb várakozással', async () => {
+    const var1 = [];
+    const r = await tisztitasFutatas(be, [1000, 3000], async (ms) => { var1.push(ms); return jo; });
+    assert.equal(r.ok, true); assert.equal(r.pcm, jo); assert.deepEqual(var1, [1000]);
+  });
+  await futat('🎧 tisztitasFutatas: néma első → egyszer újra, hosszabb várakozással; a második jó', async () => {
+    const var1 = [];
+    const r = await tisztitasFutatas(be, [1000, 3000], async (ms) => { var1.push(ms); return var1.length === 1 ? nema : jo; });
+    assert.equal(r.ok, true); assert.equal(r.pcm, jo); assert.deepEqual(var1, [1000, 3000]);
+  });
+  await futat('🎧 tisztitasFutatas: mindkettő néma → az EREDETI hang, ok:false, harmadik próba nincs', async () => {
+    let hiv = 0;
+    const r = await tisztitasFutatas(be, [1000, 3000], async () => { hiv++; return nema; });
+    assert.equal(r.ok, false); assert.equal(r.miert, 'nema'); assert.equal(r.pcm, be); assert.equal(hiv, 2);
+  });
+  await futat('🎧 tisztitasFutatas: néma bemenetnél nincs újrapróba (a néma kimenet helyes)', async () => {
+    let hiv = 0;
+    const r = await tisztitasFutatas(nema, [1000, 3000], async () => { hiv++; return nema; });
+    assert.equal(r.ok, true); assert.equal(hiv, 1);
+  });
+  await futat('🎧 tisztitasFutatas: kivétel → az eredeti hang, ok:false, nincs újrapróba', async () => {
+    let hiv = 0;
+    const r = await tisztitasFutatas(be, [1000, 3000], async () => { hiv++; throw new Error('nincs AudioWorklet'); });
+    assert.equal(r.ok, false); assert.equal(r.miert, 'hiba'); assert.equal(r.pcm, be); assert.equal(hiv, 1);
+  });
+  await futat('🎧 tisztitasFutatas: megszakítás (AbortError vagy előre megszakított jel) → továbbdobja, nem „hiba”', async () => {
+    await assert.rejects(tisztitasFutatas(be, [1000, 3000], async () => { throw AbortHiba(); }), { name: 'AbortError' });
+    await assert.rejects(tisztitasFutatas(be, [1000, 3000], async () => jo, { aborted: true }), { name: 'AbortError' });
+    let hiv = 0;
+    const jel = { aborted: false };
+    await assert.rejects(tisztitasFutatas(be, [1000, 3000], async () => { hiv++; jel.aborted = true; return nema; }, jel), { name: 'AbortError' });
+    assert.equal(hiv, 1, 'megszakítás után nincs újrapróba');
+  });
+})();
 
 t('🌐 a mag böngészőben is fut: nincs import/require/document/window/process', () => {
   const src = readFileSync(join(ROOT, 'core', 'videovago-mag.js'), 'utf-8').replace(/\/\/.*$/gm, '');

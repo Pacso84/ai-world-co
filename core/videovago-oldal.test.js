@@ -177,8 +177,8 @@ t('📜 az ígéret és az MI-jelölés SZÓ SZERINT nyelvenként (hu, es)', () 
   }
 });
 
-t('🧭 a műhely: pontosan 9 lépés, az 1. → Promptépítő, a 4. és 5. → videóvágó; nincs „később”/ár/összehasonlítás/kérés', () => {
-  const sorrend = ['pb', null, null, 'vago', 'vago', null, null, null, null];
+t('🧭 a műhely: pontosan 9 lépés, az 1. → Promptépítő, a 3. → hangtisztítás, a 4. és 5. → videóvágó; nincs „később”/ár/összehasonlítás/kérés', () => {
+  const sorrend = ['pb', null, 'tisztit', 'vago', 'vago', null, null, null, null];
   for (const ny of ['en', 'hu', 'es']) {
     const m = vagoSzoveg(ny).muhely;
     assert.equal(m.lepesek.length, 9, ny + ': 9 lépés');
@@ -201,7 +201,7 @@ t('🧭 a műhely: pontosan 9 lépés, az 1. → Promptépítő, a 4. és 5. →
   assert.ok(vagoSzoveg('hu').muhely.lepesek[7].szoveg.includes('A nagy platformok megkövetelhetik az MI-vel készült tartalom jelölését — nézd meg a platform súgóját, mielőtt posztolsz.'), 'hu 8. lépés rögzített mondata');
 });
 
-t('🧾 a műhely-lap: 1 H1, 1 hirdetés, az 1. lépés a Promptépítőre, a 4. és 5. a videóvágóra mutat; a CSS közös', () => {
+t('🧾 a műhely-lap: 1 H1, 1 hirdetés, az 1. lépés a Promptépítőre, a 3. a hangtisztításra, a 4. és 5. a videóvágóra mutat; a CSS közös', () => {
   for (const ny of ['en', 'hu', 'es']) {
     const sz = vagoSzoveg(ny);
     const h = muhelyHtml(sz, { lp: ny === 'en' ? '' : '/' + ny, hirdetes: HIRDETES, vagoHref: '/VAGO-HREF', pbHref: '/PB-HREF' });
@@ -211,7 +211,9 @@ t('🧾 a műhely-lap: 1 H1, 1 hirdetés, az 1. lépés a Promptépítőre, a 4.
     assert.equal(lepesek.length, 9, ny + ' lépés-elem');
     assert.ok(lepesek[3].includes('href="/VAGO-HREF"') && lepesek[4].includes('href="/VAGO-HREF"'), ny + ' 4–5. → vágó');
     assert.ok(lepesek[0].includes('href="/PB-HREF"'), ny + ' 1. → Promptépítő');
-    lepesek.forEach((l, i) => { if (![0, 3, 4].includes(i)) assert.equal(l.includes('href='), false, `${ny} ${i + 1}. lépésben nincs link`); });
+    assert.ok(lepesek[2].includes('href="/VAGO-HREF#vgTisztit"'), ny + ' 3. → a vágó hangtisztító kapcsolója (#vgTisztit)');
+    assert.ok(lepesek[2].includes(esc2(sz.muhely.tisztitBtn)), ny + ' 3. lépés gombja');
+    lepesek.forEach((l, i) => { if (![0, 2, 3, 4].includes(i)) assert.equal(l.includes('href='), false, `${ny} ${i + 1}. lépésben nincs link`); });
     assert.equal(db(/id="vgCss"/g, h), 1, ny + ' a közös CSS egyszer');
     assert.equal(/<script/i.test(h), false, ny + ' a műhely-lap nem tölt szkriptet');
     assert.equal(/[$€]|\bUSD\b/.test(h), false, ny + ' ár-jel');
@@ -365,10 +367,10 @@ t('🔆 képernyő ébren tartása munka közben (wakeLock), elengedés, újrak�
   assert.ok(VEZ.includes("'visibilitychange'"), 'újrakérés, ha a lap újra látszik');
 });
 t('🛑 megszakítható renderelés: AbortController, a jel a kódolóig megy; a régi kész videó eldobva; a fájlválasztó nem tiltott', () => {
-  assert.ok(VEZ.includes('new AbortController()') && /renderel\([\s\S]{0,400}?ctrl\.signal\)/.test(VEZ), 'a jel a renderel()-be megy');
+  assert.ok(VEZ.includes('new AbortController()') && /renderel\([\s\S]{0,400}?ctrl\.signal[,)]/.test(VEZ), 'a jel a renderel()-be megy');
   assert.ok(/renderAllapot\.kesz = null;[^\n]*\n[^\n]*renderel\(|renderAllapot\.kesz = null;\s*\n\s*const blob = await renderel\(/.test(VEZ) || /renderAllapot\.kesz = null;[\s\S]{0,200}await renderel\(/.test(VEZ), 'a renderelés előtt a régi kész videó eldobva');
   assert.equal(/el\.fajl\.disabled\s*=\s*dolgozik/.test(VEZ), false, 'a fájlválasztó munka közben is használható');
-  assert.ok(/export async function renderel\([^)]*jel\)/.test(KOD), 'a renderel() átveszi a jelet');
+  assert.ok(/export async function renderel\([^)]*jel(, tisztaHang)?\)/.test(KOD), 'a renderel() átveszi a jelet');
   assert.ok(KOD.includes('output.cancel()'), 'megszakításkor az Output leáll');
   assert.ok((KOD.match(/jel\s*&&\s*jel\.aborted|jel\.aborted/g) || []).length >= 2, 'a kép- és a hangszál is figyeli a jelet');
 });
@@ -379,6 +381,55 @@ t('🎚️ a csúszka: pointercancel és change is elengedi a húzást (M1)', ()
 });
 t('🏷️ az MP4 MI-megjegyzése csak felirattal kerül a fájlba (M3)', () => {
   assert.ok(/if \(sorok\.length\) output\.setMetadataTags\(/.test(KOD), 'csak ha van feliratsor');
+});
+
+// ── 12-07: 🎧 „Hang tisztítása” (GTCRN zajszűrő) ──
+t('🎧 a kapcsoló: #vgTisztit jelölőnégyzet, alapból KI, címke + egysoros magyarázat (aria-describedby), mindhárom nyelven', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const sz = vagoSzoveg(ny), v = sz.vago;
+    const h = vagoHtml(sz, { lp: ny === 'en' ? '' : '/' + ny, hirdetes: HIRDETES });
+    const be = h.match(/<input[^>]*id="vgTisztit"[^>]*>/);
+    assert.ok(be, ny + ' van #vgTisztit');
+    assert.ok(/type="checkbox"/.test(be[0]) && !/checked/.test(be[0]), ny + ' jelölőnégyzet, alapból kikapcsolva');
+    assert.ok(be[0].includes('aria-describedby="vgTisztitInfo"') && h.includes('id="vgTisztitInfo">' + esc2(v.tisztitInfo)), ny + ' magyarázat');
+    assert.ok(h.includes(esc2(v.tisztit)), ny + ' címke');
+    assert.ok(v.fazis.tisztit && v.hibak.tisztitHiba, ny + ' haladás- és hibaszöveg');
+    for (const [kulcs, s] of [['tisztit', v.tisztit], ['tisztitInfo', v.tisztitInfo], ['tisztitHiba', v.hibak.tisztitHiba], ['tisztitBtn', sz.muhely.tisztitBtn]]) {
+      assert.equal(/[$€£]|\bUSD\b|price|precio|\bár\b/i.test(s), false, ny + ' ' + kulcs + ': ár');
+      assert.equal(/better than|vs\.?|versus|unlike|jobb mint|mejor que|a diferencia de/i.test(s), false, ny + ' ' + kulcs + ': összehasonlítás');
+    }
+    assert.ok(db(/id="vgTisztit"/g, h) === 1, ny + ' egyetlen kapcsoló');
+    assert.ok(h.includes('"tisztit":"'), ny + ' a vezérlő megkapja a haladás-szöveget (fazis)');
+    assert.ok(h.includes('"tisztitHiba":"'), ny + ' a vezérlő megkapja a hibaüzenetet');
+  }
+  assert.equal(vagoSzoveg('hu').vago.tisztit, '🎧 Hang tisztítása');
+  assert.equal(vagoSzoveg('hu').vago.tisztitInfo, 'Halkítja a háttérzajt: zúgást, ventilátort, utcazajt.');
+});
+
+t('📄 a licenc-lábjegyzet: a GTCRN zajszűrő (MIT) is linkkel szerepel', () => {
+  assert.ok(/<a [^>]*href="https:\/\/[^"]+"[^>]*>GTCRN<\/a>[^<]*MIT/.test(html), 'GTCRN MIT linkkel');
+});
+
+t('🎧 a vezérlő: a tisztítás CSAK a kimeneti hangot érinti — a csendkeresés és az átírás az EREDETI hangon fut; a kapcsoló nem tárolódik', () => {
+  const kod = VEZ.replace(/\/\/.*$/gm, '');
+  assert.ok(kod.includes("$('vgTisztit')"), 'a kapcsolót a vezérlő olvassa');
+  assert.ok(/hangKinyer\(file, \{ teljes: tisztitas \}\)/.test(kod), 'a 48 kHz-es másolat csak kapcsolóra készül');
+  assert.ok(/csendek\(rmsAblakok\(h\.pcm,/.test(kod), 'a csendkeresés az eredeti (h.pcm) hangon');
+  assert.ok(/atir\(h\.pcm,/.test(kod), 'az átírás az eredeti (h.pcm) hangon');
+  assert.ok(/tisztit\(h\.teljes, TISZTITO_HZ, ctrl\.signal,/.test(kod), 'a tisztítás a 48 kHz-es teljes hangon, megszakítóval');
+  assert.ok(/renderel\([\s\S]{0,500}?ctrl\.signal, tiszta\)/.test(kod), 'a tisztított hang a kódolóba megy');
+  assert.ok(kod.includes("halad('tisztit'") && kod.includes('S.hibak.tisztitHiba'), 'haladás + hiba-állapotsor');
+  assert.ok(/st\.tisztitCtrl\.abort\(\)/.test(kod), 'új fájlnál / újraindításnál a tisztítás megszakad');
+  assert.equal(/\.checked\s*[,;]?\s*[\s\S]{0,20}(localStorage|sessionStorage)/.test(kod), false);
+  assert.equal(/addEventListener\('change'[^\n]*tisztit/.test(kod), false, 'a kapcsoló változása nem indít semmit (csak az Indításkor olvassuk)');
+});
+
+t('🎧 a kódoló: a tisztított hang a megtartott szakaszokból, a kumulatív kerekítéssel; a megszakítást figyeli', () => {
+  assert.ok(/export async function renderel\([^)]*jel, tisztaHang\)/.test(KOD), 'a renderel() átveszi a tisztított hangot');
+  assert.ok(KOD.includes('pcmSzelet(pcm, i, j)') && KOD.includes('tisztaHangSzal()'), 'a szeletek a tisztított PCM-ből');
+  const sz = KOD.slice(KOD.indexOf('async function tisztaHangSzal()'), KOD.indexOf('async function hangSzal()'));
+  assert.ok(sz.includes('jel.aborted') && sz.includes('aForras.close()'), 'megszakítás + lezárás');
+  assert.ok(sz.includes('Math.round((kum + d.end - d.start) * sr) - Math.round(kum * sr)'), 'ugyanaz a kumulatív kerekítés, mint az eredeti hangszálban');
 });
 
 await Promise.all(jobb);
