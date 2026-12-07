@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-12-07T21:19:45.955Z",
+  "feeds_total": 53,
+  "feeds_ok": 52,
+  "feeds_failed": 1,
+  "items_seen_before": 480,
+  "items_keyword_filtered": 1,
+  "candidates_for_ai": 3,
+  "ai_calls": 1,
+  "items_relevant": 1,
+  "items_saved": 1,
+  "ai_cost_usd": 0.0009279,
+  "failed_feeds": [
+    {
+      "id": "kimi-blog",
+      "error": "a listaoldalon nincs illeszkedő link"
+    }
+  ],
+  "finished_at": "2026-12-07T21:20:23.824Z",
+  "duration_seconds": 37.869
+}

@@ -1,0 +1,64 @@
+{
+  "ok": 3,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.008842019999999999,
+  "at": "2026-12-07T21:22:33.960Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 3,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "cim": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi az 1. forrás minden állítását az 5 napos AI Evaluation Intensive kurzusról, beleértve a nevet, dátumokat (2027. január 25-29.), hogy ingyenes, a Google kutatói és mérnökei tervezték a Kaggle-vel, segít szigorú,repeatálható tesztek építésében, bármilyen modellel/keretrendszerr"
+    },
+    {
+      "file": "ARTICLE_2026-09-02T12-08-15-636Z_picsart_Introducing_MiniMax_H3_Max__fast_AI_video_in_Picsa.json",
+      "cim": "Introducing MiniMax H3 Max: fast AI video in Picsart",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_plan-your-next-holiday-create-a-custom-travel-itinerary-with.json",
+      "cim": "Plan Your Next Holiday: Create a Custom Travel Itinerary with Meta AI",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-31T21-12-28-506Z_picsart_How_to_dub_a_video_with_AI_and_keep_the_original_v.json",
+      "cim": "How to dub a video with AI and keep the original voice",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_polish-your-emails-for-better-clarity-and-tone-using-chatgpt.json",
+      "cim": "Polish your emails for better clarity and tone using ChatGPT",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-20T16-22-15-024Z_openai-blog_How_ChatGPT_Work_helps_Stampli_move_ideas_to_marke.json",
+      "cim": "How ChatGPT Work helps Stampli move ideas to market",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás a forrásban nem szereplő állítást hozna be: „An image generation tool.** You can use DALL·E, Midjourney, Ideogram, or a similar service”",
+      "modell_hu": "A cikk konkrét állításokat tesz a Codex rolloutról, felületi utasításokról és a ChatGPT árkategóriákról, amelyeket a forrás nem tartalmaz. Emellett egy ötlépcsős munkafolyamatot mutat be úgy, mintha az a Stampli által használt módszer lenne, pedig a forrás egy esettanulmány, nem útmutató."
+    }
+  ]
+}

@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179648941806862",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-05T16:50:18.068Z",
-      "updated": "2026-12-05T16:50:40.159Z"
-    },
-    {
-      "id": "t179648944016191",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-05T16:50:40.161Z",
-      "updated": "2026-12-05T16:50:45.015Z"
-    },
-    {
-      "id": "t179648944501623",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-05T16:50:45.016Z",
-      "updated": "2026-12-05T16:50:56.889Z"
-    },
-    {
-      "id": "t179648945689177",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-05T16:50:56.891Z",
-      "updated": "2026-12-05T16:51:19.181Z"
-    },
-    {
-      "id": "t179653469942586",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-06T05:24:59.425Z",
-      "updated": "2026-12-06T05:24:59.588Z"
-    },
-    {
-      "id": "t179653469960424",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-06T05:24:59.604Z",
-      "updated": "2026-12-06T05:25:44.887Z"
-    },
-    {
-      "id": "t17965347448895",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-06T05:25:44.889Z",
-      "updated": "2026-12-06T05:25:45.048Z"
-    },
-    {
-      "id": "t179653474509487",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-06T05:25:45.094Z",
-      "updated": "2026-12-06T05:27:09.653Z"
-    },
-    {
-      "id": "t179653482965566",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-06T05:27:09.655Z",
-      "updated": "2026-12-06T05:27:31.488Z"
-    },
-    {
-      "id": "t179653485149162",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-06T05:27:31.491Z",
-      "updated": "2026-12-06T05:28:03.392Z"
-    },
-    {
-      "id": "t179653488343744",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-06T05:28:03.437Z",
-      "updated": "2026-12-06T05:28:57.981Z"
-    },
-    {
-      "id": "t179653493798268",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-06T05:28:57.982Z",
-      "updated": "2026-12-06T05:29:07.340Z"
-    },
-    {
-      "id": "t179653494737993",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-06T05:29:07.379Z",
-      "updated": "2026-12-06T05:29:07.562Z"
-    },
-    {
-      "id": "t179653494756336",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-06T05:29:07.563Z",
-      "updated": "2026-12-06T05:29:07.748Z"
-    },
-    {
       "id": "t179653494783493",
       "title": "Run designer",
       "status": "done",
@@ -479,41 +367,121 @@
       "agent": "publisher",
       "created": "2026-12-07T20:37:33.763Z",
       "updated": "2026-12-07T20:38:03.648Z"
+    },
+    {
+      "id": "t179667838569992",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-07T21:19:45.699Z",
+      "updated": "2026-12-07T21:19:45.821Z"
+    },
+    {
+      "id": "t179667838582272",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-07T21:19:45.822Z",
+      "updated": "2026-12-07T21:20:23.838Z"
+    },
+    {
+      "id": "t179667842383995",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-07T21:20:23.839Z",
+      "updated": "2026-12-07T21:20:23.962Z"
+    },
+    {
+      "id": "t179667842399573",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-07T21:20:23.995Z",
+      "updated": "2026-12-07T21:20:49.499Z"
+    },
+    {
+      "id": "t179667844950073",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-07T21:20:49.500Z",
+      "updated": "2026-12-07T21:20:49.624Z"
+    },
+    {
+      "id": "t179667844962525",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-07T21:20:49.625Z",
+      "updated": "2026-12-07T21:21:02.630Z"
+    },
+    {
+      "id": "t179667846263119",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-07T21:21:02.631Z",
+      "updated": "2026-12-07T21:21:06.383Z"
+    },
+    {
+      "id": "t179667846638595",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-07T21:21:06.385Z",
+      "updated": "2026-12-07T21:21:27.472Z"
+    },
+    {
+      "id": "t17966784875309",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-07T21:21:27.530Z",
+      "updated": "2026-12-07T21:21:27.674Z"
+    },
+    {
+      "id": "t179667848767665",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-07T21:21:27.676Z",
+      "updated": "2026-12-07T21:21:27.809Z"
+    },
+    {
+      "id": "t179667848783990",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-07T21:21:27.839Z",
+      "updated": "2026-12-07T21:21:44.270Z"
+    },
+    {
+      "id": "t179667850427250",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-07T21:21:44.272Z",
+      "updated": "2026-12-07T21:21:51.732Z"
+    },
+    {
+      "id": "t179667851173321",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-07T21:21:51.733Z",
+      "updated": "2026-12-07T21:22:06.623Z"
+    },
+    {
+      "id": "t179667852662581",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-07T21:22:06.625Z",
+      "updated": "2026-12-07T21:22:32.827Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179597043596658",
-      "level": "warn",
-      "text": "📨 guide → ceo: Kell még adat: \"How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words\" — az Ellenőrző tényt/forr",
-      "agent": "guide",
-      "at": "2026-11-29T16:40:35.966Z",
-      "loud": false
-    },
-    {
-      "id": "n179597050906319",
-      "level": "info",
-      "text": "SEO: 2 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-29T16:41:49.063Z",
-      "loud": false
-    },
-    {
-      "id": "n179597052839696",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid and practical—great mix of how-tos, privacy guidance, and real-world writing tasks that everyday people will actually use. Ready to publish, I think!\n\nOne small thing: Articles",
-      "agent": "publisher",
-      "at": "2026-11-29T16:42:08.396Z",
-      "loud": false
-    },
-    {
-      "id": "n17959705435584",
-      "level": "success",
-      "text": "1 hír + 1 útmutató publikálva (költség: $0.0218).",
-      "agent": "ceo",
-      "at": "2026-11-29T16:42:23.558Z",
-      "loud": false
-    },
     {
       "id": "n179597090580469",
       "level": "info",
@@ -1281,46 +1249,41 @@
       "agent": "ceo",
       "at": "2026-12-07T20:38:03.701Z",
       "loud": false
+    },
+    {
+      "id": "n179667851171842",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-07T21:21:51.718Z",
+      "loud": false
+    },
+    {
+      "id": "n179667854043299",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid — it's practical, approachable, and covers real everyday needs from privacy checks to writing help. A nice mix of general guides and tool-specific tutorials that should work we",
+      "agent": "publisher",
+      "at": "2026-12-07T21:22:20.432Z",
+      "loud": false
+    },
+    {
+      "id": "n17966785528617",
+      "level": "success",
+      "text": "1 hír + 0 útmutató publikálva (költség: $0.0072).",
+      "agent": "ceo",
+      "at": "2026-12-07T21:22:32.861Z",
+      "loud": false
+    },
+    {
+      "id": "n179667863363962",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „An image generation",
+      "agent": "fact-check",
+      "at": "2026-12-07T21:23:53.639Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179563099368564",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use Nano Banana 2.1 in Picsart for AI image\" — A \"Nano Banana 2.1\" nem tűnik valódi Picsart funkciónak - a cikk tartalmában nem szerepel, és a legújabb Picsart bejelentésekben sem szerepel, úgy tűnik, kitalált terméknév. (állítás: The title mentions \"Nano Banana 2.1\" but the guide content never references this at all - it appears to be a h",
-      "ref": "ARTICLE_GUIDE_how-to-use-nano-banana-2-1-in-picsart-for-ai-image-generatio.json",
-      "open": true,
-      "at": "2026-11-25T18:23:13.685Z"
-    },
-    {
-      "id": "m179563142433656",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-25T18:30:24.336Z"
-    },
-    {
-      "id": "m17956725756295",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"OpenAI Agent Builder is shutting down: How to export your workflows and move to Zapier\" — mi a baj: Step 3 vague on where to find the AI builder in Zapier's interface (no menu path); Step 5 doesn't say where to reconnect apps in Zapier; Step 4 says 'add a header in your message' but doesn't clarify this is a chat message to the AI builder",
-      "ref": "2026-11-24T19-14-23-106Z_zapier-blog_OpenAI_Agent_Builder_is_shutting_down__How_to_expo.json",
-      "at": "2026-11-26T05:56:15.629Z"
-    },
-    {
-      "id": "m179567260583765",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"OpenAI Agent Builder is shutting down: How to export your workflows and move to Zapier\" — javítva: Step 3 vague on where to find the AI builder in Zapier's interface (no menu path); Step 5 doesn't say where to reconnect apps in Zapier; újraküldöm.",
-      "ref": "2026-11-24T19-14-23-106Z_zapier-blog_OpenAI_Agent_Builder_is_shutting_down__How_to_expo.json",
-      "at": "2026-11-26T05:56:45.837Z"
-    },
     {
       "id": "m179567261049665",
       "from": "ellenorzo",
@@ -2684,6 +2647,43 @@
       "text": "1 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-07T20:49:33.770Z"
+    },
+    {
+      "id": "m179667846261931",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"Join Google and Kaggle’s new AI Evaluation Intensive\" — javítva: SOURCE MISMATCH: The URL provided is about Google and Kaggle's 'AI Evaluation Intensive' course, but the article is about OpenAI's customer stories. The source does not support this article's content.; Article appears to have been generated from unrelated source material rather than the actual URL provided.; újraküldöm.",
+      "ref": "2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "at": "2026-12-07T21:21:02.619Z"
+    },
+    {
+      "id": "m179667846636827",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"Join Google and Kaggle’s new AI Evaluation Intensive\" (?/10)",
+      "ref": "2026-12-07T20-35-01-505Z_google-ai-blog_Join_Google_and_Kaggle_s_new_AI_Evaluation_Intensi.json",
+      "at": "2026-12-07T21:21:06.368Z"
+    },
+    {
+      "id": "m17966785265906",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-07T21:22:06.590Z"
+    },
+    {
+      "id": "m17966786336395",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „An image generation tool.** You can use DALL·E, Midjourney, Ideogram, or a similar service”): \"How ChatGPT Work helps Stampli move ideas to marke\" — A cikk konkrét állításokat tesz a Codex rolloutról, felületi utasításokról és a ChatGPT árkategóriákról, amelyeket a forrás nem tartalmaz. Emellett eg",
+      "ref": "ARTICLE_2026-08-20T16-22-15-024Z_openai-blog_How_ChatGPT_Work_helps_Stampli_move_ideas_to_marke.json",
+      "open": true,
+      "at": "2026-12-07T21:23:53.639Z"
     }
   ]
 }
