@@ -30,7 +30,7 @@ import { remember } from '../../core/memory-manager.js';
 import { truthGate, logGate } from '../../core/truth-gate.js';
 import { message, resolveNeed } from '../../core/ops.js';
 import { lengthIssue, HOWTO_MIN, HOWTO_MAX, GATE_MAX } from '../../core/article-length.js';
-import { repetitionIssue, firstParagraph, WINDOW as OPENING_WINDOW } from '../../core/opening-variety.js';
+import { repetitionIssue, firstParagraph, frissNyitasokMappabol, WINDOW as OPENING_WINDOW } from '../../core/opening-variety.js';
 import { blockingIssues, advisoryIssues, lessonFor, autoCheckCimke } from '../../core/auto-check-codes.js';
 import { guideClaimIssues, sugoNelkuliFeluletJelzes, SUGO_NELKULI_FELULET_BE } from '../../core/guide-claims.js';
 import { forrasSzint } from '../../core/forras-szint.js';   // 🧯 11-12 (0c): melyik eszköznek van hivatalos súgója
@@ -139,23 +139,9 @@ let frissNyitasokCache = null;
 
 function frissNyitasok() {
   if (frissNyitasokCache) return frissNyitasokCache;
-  try {
-    frissNyitasokCache = readdirSync(ARTICLES_DIR)
-      .filter(f => f.startsWith('ARTICLE_') && f.endsWith('.json'))
-      .map(f => {
-        try {
-          const d = JSON.parse(readFileSync(join(ARTICLES_DIR, f), 'utf-8'));
-          return { pub: d._meta?.published_at || '', md: d.article_markdown || '' };
-        } catch { return null; }
-      })
-      .filter(x => x && x.pub && x.md)
-      .sort((a, b) => String(b.pub).localeCompare(String(a.pub)))
-      .slice(0, OPENING_WINDOW)
-      .map(x => firstParagraph(x.md))
-      .filter(Boolean);
-  } catch {
-    frissNyitasokCache = [];   // nem tudjuk beolvasni → nem ítélünk, de nem is bukunk
-  }
+  // 2026-12-08: ugyanaz a beolvasó, amiből az író a nyitó-szabályt kapja (core/opening-variety.js);
+  // hiba → [] (nem ítélünk, de nem is bukunk)
+  frissNyitasokCache = frissNyitasokMappabol(ARTICLES_DIR, { readdirSync, readFileSync, join }, OPENING_WINDOW);
   return frissNyitasokCache;
 }
 
@@ -378,7 +364,7 @@ function runAutoCheck(articleMarkdown, type, meta = {}) {
   try {
     const modor = repetitionIssue(articleMarkdown, frissNyitasok(), { window: OPENING_WINDOW });
     if (modor) {
-      issues.push(`OPENING_REPETITIVE: A legutóbbi ${modor.window} cikkből ${modor.count} kezdődik ugyanígy ("${modor.signature}…"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel.`);
+      issues.push(`OPENING_REPETITIVE: A legutóbbi ${modor.window} cikkből ${modor.count} kezdődik ugyanígy ("${modor.signature}…"). Kezdj másképp — egy konkrét ténnyel, számmal, azzal, hogy mi változott és kinek, vagy egy harmadik személyű apró jelenettel; NE az olvasóhoz intézett kérdéssel vagy „If you…” feltétellel.`);
     }
   } catch { /* ha nem tudjuk beolvasni a friss cikkeket, ettől nem bukik az ellenőrzés */ }
 

@@ -149,6 +149,7 @@ oldalon. Az ellenőrző ezt ma már azonnal elutasítja.)*
 | „not just X, but Y" | 39× | csak mondd meg, mi az |
 | „whether you're X or Y" | 31× | válaszd ki, kihez beszélsz |
 | „Imagine…" nyitás | 48 cikk | konkrét helyzet, ne felszólítás |
+| „If you…" / „Have you ever…" / „Think about…" nyitás | 30 / 60 cikk (12-08) | tény, szám, mi változott és kinek |
 
 ### Amitől emberi lesz
 
@@ -166,8 +167,11 @@ oldalon. Az ellenőrző ezt ma már azonnal elutasítja.)*
    hasonlítunk össze („X jobb, mint Y", „a legjobb MI") — user-szabály
    2026-09-26, lásd legal-rules-ai.md. (Korábban itt az állt példaként: „a kettő
    közül a második a jobb kezdés" — ez termék-összehasonlításra is bátorított.)
-5. **NE minden cikk induljon ugyanúgy.** Néha kérdés, néha egy tény, néha egy
-   apró jelenet. Ha az elmúlt cikkek „Imagine"-nel kezdtek, kezdj másképp.
+5. **NE minden cikk induljon ugyanúgy.** Néha egy tény vagy szám, néha az, hogy
+   mi változott és kinek, néha egy harmadik személyű apró jelenet. NE az
+   olvasóhoz intézett kérdéssel vagy feltétellel („Have you ever…", „If you…",
+   „Think about…") — 12-08-án a cikkek FELE így indult. Az író a promptjában
+   minden írás előtt megkapja a legutóbbi 20 cikk kopott kezdéseit is.
 
 ### Amit NE csinálj a hitelesség rovására
 

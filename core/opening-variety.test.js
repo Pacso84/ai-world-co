@@ -10,8 +10,10 @@
 // ===================================================================
 
 import assert from 'assert/strict';
+import { readFileSync } from 'fs';
 import {
   firstParagraph, openingSignature, repetitionIssue,
+  frissNyitasokMappabol, kopottKezdesek, nyitasSzabalyBlokk,
   WINDOW, MAX_SAME, SIGNATURE_WORDS
 } from './opening-variety.js';
 
@@ -169,6 +171,52 @@ t('a vízszintes vonal NEM nyitómondat', () => {
 
   assert.equal(firstParagraph('# Cím\n\n***\n\nCsillagos vonal után jön.'), 'Csillagos vonal után jön.');
   assert.notEqual(openingSignature(kulon), '', 'van értelmezhető ujjlenyomat');
+});
+
+// ===================================================================
+// ♻️ 2026-12-08 — ELŐRE SZÓLÓ SZABÁLY AZ ÍRÓNAK
+// MÉRVE: az utolsó 60 cikkből 30 „If you / Have you / Think about” nyitással
+// indult; az utólagos tanács 33× szólt 58 nap alatt, hatás nélkül.
+// ===================================================================
+t('♻️ a nyitó-szabály MINDIG tiltja a három olvasóhoz intézett formát', () => {
+  const b = nyitasSzabalyBlokk([]);
+  for (const s of ['"If you…"', '"Have you…"', '"Think about…"']) assert.ok(b.includes(s), s + ' benne van');
+  assert.ok(/HARD RULE/.test(b), 'kötelező szabályként megy');
+  assert.ok(!/Open instead[^\n]*question/i.test(b),'NEM javasol kérdést (az vitt a „Have you ever…” felé)');
+});
+
+t('♻️ az élő lista a KOPOTT kezdést tiltja, a ritkát nem', () => {
+  const regi = [
+    'Most of us type a question.', 'Most of us never check.', 'Every time you log in.',
+    'Have you ever wondered?', 'Have you ever used it?', 'Sheets now speaks 28 more languages.',
+  ];
+  assert.deepEqual(kopottKezdesek(regi), ['most of'], 'a 2× „most of” kopott; az 1× nem; az állandó nem duplázódik');
+  const b = nyitasSzabalyBlokk(regi);
+  assert.ok(b.includes('"Most of…"'), 'az élő tilalom bekerül a promptba');
+  assert.ok(!b.includes('"Every time…"'), 'az egyszeri kezdés szabad');
+  assert.ok(!/overused/.test(nyitasSzabalyBlokk(['Egy.', 'Kettő más.'])), 'kopott nélkül nincs élő sor');
+});
+
+t('♻️ a mappa-olvasó a PUBLIKÁLT cikkek nyitását adja, frissek elöl; hibán []', () => {
+  const fajlok = {
+    'ARTICLE_a.json': { _meta: { published_at: '2026-12-01' }, article_markdown: '# A\n\nRégebbi kezdés itt.' },
+    'ARTICLE_b.json': { _meta: { published_at: '2026-12-08' }, article_markdown: '# B\n\n> **In short:** x.\n\nFriss kezdés itt.' },
+    'ARTICLE_c.json': { _meta: {}, article_markdown: '# C\n\nNem publikált.' },
+    'REJECTED_d.json': { _meta: { published_at: '2026-12-09' }, article_markdown: '# D\n\nElutasított.' },
+  };
+  const fs = { readdirSync: () => Object.keys(fajlok), readFileSync: p => JSON.stringify(fajlok[p.split('/').pop()]), join: (a, b) => a + '/' + b };
+  assert.deepEqual(frissNyitasokMappabol('x', fs), ['Friss kezdés itt.', 'Régebbi kezdés itt.']);
+  assert.deepEqual(frissNyitasokMappabol('x', { ...fs, readdirSync: () => { throw new Error('nincs'); } }), []);
+});
+
+t('♻️ a hír- ÉS az útmutató-író promptja megkapja a szabályt (forrás-őr)', () => {
+  // agent-modult NEM importálunk (feltétel nélküli main()) — a forrásszöveget nézzük.
+  for (const f of ['../agents/iro/agent.js', '../agents/guide/agent.js']) {
+    const src = readFileSync(new URL(f, import.meta.url), 'utf-8');
+    const lecke = src.slice(src.indexOf('async function loadLessons'), src.indexOf('async function loadLessons') + 1200);
+    assert.ok(/nyitasSzabalyBlokk\(frissNyitasokMappabol\(/.test(lecke), f + ': a loadLessons fűzi a szabályt');
+    assert.ok(/if \(!hits\.length\) return nyitas;/.test(lecke), f + ': lecke nélkül is megy');
+  }
 });
 
 t('az alapértékek épek', () => {

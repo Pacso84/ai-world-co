@@ -135,8 +135,11 @@ const LESSON_TEXT = Object.freeze({
     'The title promised steps but the article was one merged block. '
     + 'Use 4-7 numbered sections ("## Step 1 — …"), each doing exactly one thing.',
   OPENING_REPETITIVE:
-    'Recent articles keep opening the same way. Start differently — with a question, '
-    + 'a concrete fact, or a specific situation. Do not reach for a stock opening formula.',
+    // 2026-12-08: a „with a question” tanács a „Have you ever…” sablon felé tolt (mérve: a cikkek fele
+    // „If you / Have you / Think about” nyitással indult) → kérdés KI a javaslatból.
+    'Recent articles keep opening the same way. Start differently — with a concrete fact '
+    + 'or number, what changed and for whom, or a short third-person scene. Do not open by '
+    + 'addressing the reader ("If you…", "Have you ever…", "Think about…").',
   // ---------------------------------------------------------------
   // 2026-08-17 — a FORRÁS NÉLKÜLI ÚTMUTATÓ három leckéje.
   // A szöveg SZÁM NÉLKÜL van megírva (nincs benne "4 felirat", "$10"),
