@@ -223,6 +223,14 @@ if (kozvetlenFuttatas(process.argv[1])) {
     if (h1) eredmeny.problems.unshift(h1);
     const alt = altEllenorzes(minden);
     if (alt) eredmeny.problems.unshift(alt);
+    // 🧹 12-08: szöveg-őr — nyers **, árva kettőspont, szóközepi útiterv-vágás, összeragadt címkék
+    // (minden en/hu/es cikk- és csalás-lapon; core/szoveg-or.js)
+    try {
+      const { szovegOrEllenorzes } = await import('./szoveg-or.js');
+      const cikkLapok = minden.filter(x => /^(?:(?:hu|es)\/)?(?:article|scams)\//.test(x.f));
+      eredmeny.szovegOrLap = cikkLapok.length;
+      for (const p of szovegOrEllenorzes(cikkLapok)) eredmeny.problems.unshift(p);
+    } catch (e) { eredmeny.problems.unshift({ code: 'SZOVEG_OR_HIBA', uzenet: `🧹 a szöveg-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
   }
 
   console.log('🧩 KIMENET-ŐR (a friss buildön)');

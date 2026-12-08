@@ -54,7 +54,7 @@ const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';
 import { elvegzesiIdo, GYIK_ISMETLO_BE } from '../core/faq-ido.js';   // 2026-12-04: a GYIK „Mennyi idő?” = az előkészület ideje, nem az olvasási idő
 import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';
-import { peldaFelkover, terkepCimke } from '../core/utmutato-doboz.js';   // 🧹 12-08: **…** a példa-dobozban, útiterv szóhatáron   // 🧩 2026-10-23
+import { peldaFelkover, terkepCimke, csillagSzokoz } from '../core/utmutato-doboz.js';   // 🧹 12-08: **…** a példa-dobozban, útiterv szóhatáron   // 🧩 2026-10-23
 import { regiBetolt, mezosites, promptKulcs } from '../core/kitoltheto-regi.js';   // 🧩 2026-10-29 régi promptok
 import { elakadasBetolt, elakadasHtml } from '../core/elakadas-html.js';   // 🔧 2026-10-26 „Ha elakadsz” doboz
 import { lepesKepKulcs, elsoMondat, elsoMondatKulcs, ismetlesTores } from '../core/lepes-kep.js';   // 🖼️ 2026-10-23/24
@@ -949,7 +949,10 @@ function localizeArticle(a, lang) {
   if (lang === 'en') return a;
   const md = a.forditas ? a.forditas?.[lang] : loadTranslation(a.file)[lang];   // 🗂️ archív: beépített fordítás
   if (!md) return a;   // fallback: angol
-  const { meta, body } = parseFrontmatter(md);
+  const { meta, body: nyersTorzs } = parseFrontmatter(md);
+  const body = csillagSzokoz(nyersTorzs);   // 🧹 12-08: fordítói „** szöveg**” → félkövér (core/utmutato-doboz.js)
+  // 🧹 12-08: a címben/alcímben a ** sosem szándékos (es fordítás: „**Claude Sonnet 5.5 ya está…**” → 8 lapon nyersen)
+  for (const k of ['title', 'subtitle']) meta[k] = String(meta[k] || '').replace(/\*\*/g, '').trim();
   return {
     ...a,
     title: meta.title || a.title,
@@ -1173,7 +1176,9 @@ function loadArticles(forras = null) {
   for (const { file, data: kesz } of tetelek) {
     try {
       const data = kesz || JSON.parse(readFileSync(join(ARTICLES_DIR, file), 'utf-8'));
-      const { meta, body } = parseFrontmatter(data.article_markdown);
+      const { meta, body: nyersTorzs } = parseFrontmatter(data.article_markdown);
+      const body = csillagSzokoz(nyersTorzs);   // 🧹 12-08: „** szöveg**” → félkövér (core/utmutato-doboz.js)
+      for (const k of ['title', 'subtitle']) meta[k] = String(meta[k] || '').replace(/\*\*/g, '').trim();   // 🧹 12-08: cím ** nélkül
       // ===================================================================
       // RÖGZÍTETT SLUG (2026-07-27) — a megjelent URL ÖRÖKRE ugyanaz marad.
       // ===================================================================
