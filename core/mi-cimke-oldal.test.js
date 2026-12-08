@@ -100,6 +100,14 @@ for (const ny of ['en', 'hu', 'es']) {
   });
 }
 
+t('❗ az ítélet előtt NINCS kérdőjelnek látszó ikon (user 12-08: „a nincs kimondva mért van a kérdőjel a mondat elején? ez így nem helyes!”)', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const html = miCimkeHtml(miCimkeSzoveg(ny), {});
+    assert.ok(!/[❓❔?¿]\s*<|[❓❔]/.test(html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').match(/<p class="mc-itelet">[^<]*<\/p>|<i>[^<]*<\/i>/g).join('')), ny + ': kérdőjeles ikon az ítéletben');
+    assert.ok(html.includes('⚠️ ' + miCimkeSzoveg(ny).itelet.kerdeses), ny + ': a „nincs kimondva” ítélet ⚠️-tel');
+  }
+});
+
 t('📜 a beágyazott szkript ES5 (régi FB-böngésző), és csak görget', () => {
   const html = miCimkeHtml(miCimkeSzoveg('en'), {});
   const szkript = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
