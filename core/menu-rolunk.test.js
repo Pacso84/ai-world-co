@@ -103,5 +103,19 @@ t('↔️ 10-24 (user: „a felső menü nagyon elcsúszott! nincs középen!”
   assert.match(nav, /margin:\s*0 auto/, 'a menü a jobb oldalra csúszik (margin-left: auto)');
 });
 
+// 🧰 12-08 (külső átnézés): a Rólunk-oldal „Mit találsz nálunk?” kártyája a saját eszközöket sorolja.
+// ŐR: csak ÉLŐ eszközt állíthat — ha valaki kikapcsolja a Videóvágót / Csalás-figyelőt, ez a teszt bukik,
+// és vele együtt a kártya szövegét is át kell írni (a Rólunk oldal ne ígérjen nem létező eszközt).
+t('🧰 „Mit találsz nálunk?” kártya: 3 nyelven, a Rólunk-oldalon, és csak bekapcsolt eszközt nevez meg', () => {
+  assert.ok(sablon('buildAboutPage').includes("'aboutToolsH', 'aboutToolsP'"), 'nincs eszköz-kártya a Rólunk oldalon');
+  for (const [kulcs, db] of [['aboutToolsH:', 3], ['aboutToolsP:', 3]]) assert.equal((src.match(new RegExp(kulcs, 'g')) || []).length, db, `${kulcs} nem 3 nyelven`);
+  const kapcsolo = (f, nev) => new RegExp(`export const ${nev} = true`).test(readFileSync(join(ROOT, 'core', f), 'utf-8'));
+  assert.ok(kapcsolo('videovago-oldal.js', 'KREATOR_MUHELY_BE'), 'a Videóvágó KI van kapcsolva → a Rólunk-kártyából (en/hu/es aboutToolsP) vedd ki!');
+  assert.ok(kapcsolo('csalas-figyelo.js', 'CSALAS_FIGYELO_BE'), 'a Csalás-figyelő KI van kapcsolva → a Rólunk-kártyából vedd ki!');
+  // ár nem lehet benne (core/ar-tilalom.js elve) — csak „free/ingyenes/gratis”
+  const p = src.match(/aboutToolsP: '[^']*'/g).join(' ');
+  assert.ok(!/[$€£]\s?\d|\d\s?(USD|EUR|Ft)\b/.test(p), 'ár került a kártyába');
+});
+
 if (hiba) { console.log(`\n❌ menu-rolunk.test: ${hiba} hiba`); process.exit(1); }
 console.log('✅ menu-rolunk.test: mind rendben');
