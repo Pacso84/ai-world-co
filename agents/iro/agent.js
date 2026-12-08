@@ -48,6 +48,7 @@ import { csalasIroUtasitas, csalasSzerkezetHiba, peldaBiztonsag, peldaBlokk, csa
 import { vedekezesCsatornara, BEJELENTES } from '../../core/csalas-vedekezes.js';
 import { atdolgozoMeta } from '../../core/biralo-forrasinfo.js';   // 🛟 2026-11-06 téves név-kifogás az átdolgozás elől
 import { hetiCikkE, hetiAtdolgozasSzabaly, hetiAtdolgozasJavit } from '../../core/heti-atdolgozas.js';   // 📰 2026-11-15 a heti összefoglaló formája átdolgozás után is marad
+import { nyitasSzabalyBlokk, frissNyitasokMappabol } from '../../core/opening-variety.js';   // ♻️ 2026-12-08 egyforma cikk-kezdések: előre szóló szabály
 
 // ===================================================================
 // SETUP
@@ -93,9 +94,11 @@ const MAX_REWORK_ATTEMPTS = 2;
 async function loadLessons() {
   // Szemantikus keresés (Gemini embeddings); ha nem elérhető, kulcsszóra esik vissza.
   const hits = await recallSemantic('rejection mistakes brand rules section missing tone quality', { scope: 'iro', limit: 8 });
-  if (!hits.length) return '';
+  // ♻️ 2026-12-08: a nyitó-szabály MINDIG megy (akkor is, ha nincs lecke) — core/opening-variety.js
+  const nyitas = nyitasSzabalyBlokk(frissNyitasokMappabol(join(PROJECT_ROOT, 'content', 'articles'), { readdirSync, readFileSync, join }));
+  if (!hits.length) return nyitas;
   const reasons = [...new Set(hits.map(h => h.text))].slice(0, 10);
-  return `\n\nLESSONS FROM PAST REJECTIONS (avoid these mistakes — they got articles rejected before):\n${reasons.map(r => `- ${r}`).join('\n')}`;
+  return `\n\nLESSONS FROM PAST REJECTIONS (avoid these mistakes — they got articles rejected before):\n${reasons.map(r => `- ${r}`).join('\n')}${nyitas}`;
 }
 
 // SKILL FACTORY használat: az Elemző által desztillált, bevált recepteket

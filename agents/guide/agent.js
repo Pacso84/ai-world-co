@@ -50,6 +50,7 @@ import { sugoBlokk, sugoForrasok } from '../../core/sugo-parositas.js';   // �
 import { sugoSzoveg } from '../../core/sugo-tar.js';
 import { horgonyKeres, horgonyVar, FUTAS_MAX_PROBA, HORGONY_BE } from '../../core/sugo-horgony.js';   // ⚓ 2026-11-14 (TÉNYKÖZPONT 1d): útmutató csak a hivatalos súgó egy cikkéhez rögzített témáról
 import { horgonyozottValasztas, horgonyAllapotIr } from '../../core/horgony-valasztas.js';
+import { nyitasSzabalyBlokk, frissNyitasokMappabol } from '../../core/opening-variety.js';   // ♻️ 2026-12-08 egyforma cikk-kezdések: előre szóló szabály
 import { kiegyenlitoFekCegek, PARKOLT_MAX } from '../../core/kiegyenlito-fek.js';   // ⚖️ 2026-12-07: horgony nélkül parkoló cégnek nincs új kiegyenlítő téma
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -684,9 +685,11 @@ async function loadLessons() {
   // kitaláltság-tanulságok (pl. paper/vállalati funkció ≠ fogyasztói termék)
   // is megbízhatóan előjöjjenek, ne csak a szerkezeti hibák (2026-07-18).
   const hits = await recallSemantic('guide structure clarity steps beginners common mistakes rejection; honesty do not invent tools products apps URLs prices UI; fabricated product from research paper or enterprise feature', { scope: 'guide', limit: 8 });
-  if (!hits.length) return '';
+  // ♻️ 2026-12-08: a nyitó-szabály MINDIG megy (akkor is, ha nincs lecke) — core/opening-variety.js
+  const nyitas = nyitasSzabalyBlokk(frissNyitasokMappabol(join(ROOT, 'content', 'articles'), { readdirSync, readFileSync, join }));
+  if (!hits.length) return nyitas;
   const reasons = [...new Set(hits.map(h => h.text))].slice(0, 8);
-  return `\n\nLESSONS FROM PAST FEEDBACK (avoid these):\n${reasons.map(r => `- ${r}`).join('\n')}`;
+  return `\n\nLESSONS FROM PAST FEEDBACK (avoid these):\n${reasons.map(r => `- ${r}`).join('\n')}${nyitas}`;
 }
 
 const GUIDE_SYSTEM_PROMPT = `You are the Guide Agent for AI World HQ, a site that teaches everyday people how to use AI in daily life. (Primary audience: the United States — but written so ANYONE, anywhere can read it; never address readers by nationality and never say "here in <country>".)
