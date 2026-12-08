@@ -24,7 +24,7 @@ export const MI_CIMKE_BE = false;   // ⏳ 12-08: előnézetre vár — BE: true
 export const MI_CIMKE_UT = 'ai-label';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const IKON = { igen: '✅', nem: '➖', kerdeses: '❓' };   // a ❔ (fehér) a próbán túl halvány volt
+const IKON = { igen: '✅', nem: '➖', kerdeses: '⚠️' };   // user 12-08: a ❔/❓ kérdőjelnek látszott a kijelentés elején („így nem helyes!”) → ⚠️ (bizonytalan szabály)
 /** A fejléc papírlapjának valódi példája (a tábla egy sora, nem dísz-ikonsor). */
 const PELDA = 'zene';
 
