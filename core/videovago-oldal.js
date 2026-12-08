@@ -301,14 +301,15 @@ function muhelyLap(m) {
  * @param {{lp?: string, hirdetes?: string, vagoHref: string, pbHref: string}} opts
  *   hirdetes: a kész hirdetés-blokk; vagoHref / pbHref: a két eszköz nyelvi előtaggal ellátott útvonala
  */
-export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref } = {}) {
+export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref, cimkeHref = '' } = {}) {
   const m = sz.muhely;
   // a 3. lépés (hang) a vágó „🎧 Hang tisztítása” kapcsolójához visz (#vgTisztit horgony)
-  const href = { vago: vagoHref, pb: pbHref, tisztit: vagoHref + '#vgTisztit' };
-  const gomb = { vago: m.vagoBtn, pb: m.pbBtn, tisztit: m.tisztitBtn };
+  // 🏷️ 2026-12-08: a 8. lépés (MI-címke) gombja CSAK, ha a build átadja a cimkeHref-et (MI_CIMKE_BE) — nélküle nincs gomb
+  const href = { vago: vagoHref, pb: pbHref, tisztit: vagoHref + '#vgTisztit', cimke: cimkeHref };
+  const gomb = { vago: m.vagoBtn, pb: m.pbBtn, tisztit: m.tisztitBtn, cimke: m.cimkeBtn };
   const lepes = (l, i) => `<li class="mh-lepes">
       <h2 class="mh-lepes-fej"><span class="fx-num">${i + 1}</span><span class="mh-ikon" aria-hidden="true">${l.ikon}</span>${esc(l.cim)}</h2>
-      <p>${esc(l.szoveg)}</p>${l.link ? `
+      <p>${esc(l.szoveg)}</p>${l.link && href[l.link] ? `
       <a class="fx-btn" href="${esc(href[l.link])}"><span class="fx-btn-l">${esc(gomb[l.link])}</span></a>` : ''}
     </li>`;
   return `<style id="vgCss">${CSS}</style>
