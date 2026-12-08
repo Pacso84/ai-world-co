@@ -840,7 +840,9 @@
     "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
     "https://blogs.nvidia.com/blog/grid-data-centers/",
     "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
-    "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/"
+    "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/",
+    "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+    "https://blogs.nvidia.com/blog/neurips-open-models-research/"
   ],
   "google-workspace": [
     "http://workspaceupdates.googleblog.com/2026/06/google-vault-now-supports-retention-rules-and-litigation-holds-for-Gemini-app.html",
@@ -1222,7 +1224,6 @@
     "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/manage-end-user-oauth-consent-for-ai-agents-with-amazon-bedrock-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/how-ninth-wave-built-ai-powered-open-finance-onboarding-on-amazon-bedrock/",
     "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
     "https://aws.amazon.com/blogs/machine-learning/automate-replenishment-with-mmf-databricks-genie-and-amazon-quick/",
@@ -1521,7 +1522,8 @@
     "https://aws.amazon.com/blogs/machine-learning/phoenix-aws-quick-user-group-gets-hands-on-with-agentic-ai/",
     "https://aws.amazon.com/blogs/machine-learning/bring-dashboards-datasets-and-agents-into-one-aws-quick-conversation/",
     "https://aws.amazon.com/blogs/machine-learning/migrate-your-microsoft-copilot-agents-to-aws-quick/",
-    "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/"
+    "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -2048,7 +2050,8 @@
     "https://news.sap.com/2026/12/rk-rosekrieger-product-lifecycle-sap-cloud-erp/",
     "https://news.sap.com/2026/12/build-india-future-inclusive-social-impact-investments/",
     "https://news.sap.com/2026/12/redwood-keeps-sap-background-processes-running/",
-    "https://news.sap.com/2026/12/sap-expands-finance-leadership-roles-of-sebastian-behrendt-and-alexandra-steiger/"
+    "https://news.sap.com/2026/12/sap-expands-finance-leadership-roles-of-sebastian-behrendt-and-alexandra-steiger/",
+    "https://news.sap.com/2026/12/pirelli-sap-business-network-enhance-vendor-managed-inventory-collaboration/"
   ],
   "databricks": [
     "https://www.databricks.com/blog/manufacturing-runs-capital-finance-protects-margin",
@@ -2557,7 +2560,8 @@
     "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
     "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
     "https://www.together.ai/blog/distilling-kimi-into-qwen",
-    "https://www.together.ai/blog/step-5-api"
+    "https://www.together.ai/blog/step-5-api",
+    "https://www.together.ai/blog/kimi-k3-1-pro-api"
   ],
   "pinecone": [
     "https://www.pinecone.io/blog/generating-test-data-for-pinecone/",
@@ -2680,7 +2684,8 @@
     "https://research.ibm.com/blog/a-lightweight-way-to-steer-ai-models-carries-a-hidden-safety-cost?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/ibm-is-open-sourcing-cofrnets?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/how-atomic-clocks-keep-time?utm_medium=rss&utm_source=rss",
-    "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers?utm_medium=rss&utm_source=rss"
+    "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers?utm_medium=rss&utm_source=rss",
+    "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running?utm_medium=rss&utm_source=rss"
   ],
   "ntt-research": [
     "https://ntt-research.com/ntt-researchers-contribute-17-papers-to-eurocrypt-2026/",
@@ -3128,7 +3133,8 @@
     "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdEZNTU1nTjRtX0UwNG9URmt2elFPNUZHcFVTY21sMlZjT2dSd01oMjRlY0dLR21HTjNXcE1HNUZsT0s2SllnRFF1TWpiNXdoOG1KTThyRlFHNXU1X3JRTmFJMk9LZFY1a2R1dU50V0hnVXpsSndNeEkxUXdxUnB3TUwyb3RXRm9sRkVVOGVCdw?oc=5",
     "https://news.google.com/rss/articles/CBMiekFVX3lxTE9BOGJCdWJQWkQ5dUJNS2hKa0lDUkZ5V0pIWUMyQVphcWJWV2FPeFRUbUx3dHVJWFhWTnB3YmFNeGJmaURSU3J5VXdlTTdBY3o2RGRjX0UwZUxnc0RHamxzUzBwcVhzWk9YeDBOMU9NakVabmFMeVZFT0F3?oc=5",
     "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8wdkVyQi16elRqdi1UdWxEWGtOQUlUZHlubm5tNzFkc3dTT3BVUUJqeGo2R1l1QXpDTlpWeUlVcm1ZdnFEM2dBUzNB?oc=5",
-    "https://news.google.com/rss/articles/CBMiUEFVX3lxTE04WW92OVI1Y3dLdkx0NlQyYy1VUlBnVTlQcHRsVk9mS3pzZkp0bDlRanZfd0VVOEttM0s4cml1bFRzdU1qME80cDVTa2YzNUhV?oc=5"
+    "https://news.google.com/rss/articles/CBMiUEFVX3lxTE04WW92OVI1Y3dLdkx0NlQyYy1VUlBnVTlQcHRsVk9mS3pzZkp0bDlRanZfd0VVOEttM0s4cml1bFRzdU1qME80cDVTa2YzNUhV?oc=5",
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE1SRGR5VWRhS21RaTBvUVhfV2RxVzIzY0otUmg4anVjXzgwRzdmSHpJM09HNlk4QmNmU1UwS0RvRnJETTFDX0RyRmFPSm5mVjNqcWdpb010Z0hla2U1aW9SODN2U2dpaXJucGwyb0hoTGh6MG9MQkt5MGdJYVpqSG8?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
@@ -4109,7 +4115,8 @@
     "https://www.minimax.io/blog/minimax-h3-family",
     "https://www.minimax.io/blog/m4",
     "https://www.minimax.io/blog/forge-v2",
-    "https://www.minimax.io/blog/finance-last-exam"
+    "https://www.minimax.io/blog/finance-last-exam",
+    "https://www.minimax.io/blog/mflashkv-open"
   ],
   "google-gemini": [
     "https://blog.google/products-and-platforms/platforms/android/xreal-aura/",
@@ -4498,7 +4505,8 @@
     "https://elevenlabs.io/blog/agentic-contact-center-report",
     "https://elevenlabs.io/blog/image-video-api",
     "https://elevenlabs.io/blog/whats-new-in-flows",
-    "https://elevenlabs.io/blog/introducing-audio-effects"
+    "https://elevenlabs.io/blog/introducing-audio-effects",
+    "https://elevenlabs.io/blog/ai-in-payments"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",

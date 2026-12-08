@@ -1,22 +1,4 @@
 {
-  "2026-10-24": [
-    {
-      "at": "2026-10-24T02:34:22.565Z",
-      "source": "guide-balance",
-      "rejected": "Plan a week of simple dinners and a shopping list with DeepSeek",
-      "closest": "Plan a week of family dinners with a shopping list using DeepSeek",
-      "score": 0.75,
-      "by": "jaccard"
-    },
-    {
-      "at": "2026-10-24T02:34:55.343Z",
-      "source": "guide-balance",
-      "rejected": "Practice job interview questions with DeepSeek",
-      "closest": "Practice Job Interview Questions with DeepSeek",
-      "score": 1,
-      "by": "exact"
-    }
-  ],
   "2026-11-12": [
     {
       "at": "2026-11-12T04:56:55.249Z",
@@ -587,6 +569,179 @@
       "source": "guide-ideas",
       "rejected": "How to Build a Reusable Job Search Prompt in Perplexity for Every New Posting",
       "closest": "How to Use Perplexity to Find Real Job Openings and Check Each Source",
+      "score": 0.822,
+      "by": "embedding",
+      "unresolved": 0
+    }
+  ],
+  "2026-12-08": [
+    {
+      "at": "2026-12-08T09:32:26.636Z",
+      "source": "guide-ideas",
+      "rejected": "How to Create Your First AI Image in Gemini by Describing What You Want",
+      "closest": "How to Write a Gemini Prompt for Image Generation That Gets Close to What You Pi",
+      "score": 0.871,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:32:27.338Z",
+      "source": "guide-ideas",
+      "rejected": "How to Edit a Photo You Already Have in Gemini by Describing the Change",
+      "closest": "How to Ask Gemini for a Trending Portrait-Style Look From Your Own Photo",
+      "score": 0.827,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:32:29.986Z",
+      "source": "guide-ideas",
+      "rejected": "How to Keep Gemini Images Looking Consistent Across a Set With One Reusable Prom",
+      "closest": "How to Write a Gemini Prompt for Image Generation That Gets Close to What You Pi",
+      "score": 0.845,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:32:30.618Z",
+      "source": "guide-ideas",
+      "rejected": "How to Check a Gemini-Made Image for Mistakes and Misleading Details Before Shar",
+      "closest": "How to fact-check a viral news story with Gemini before you share it",
+      "score": 0.843,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:32:32.434Z",
+      "source": "guide-ideas",
+      "rejected": "How to Move a Gemini Image Into Google Docs or Slides for a Class or Work Projec",
+      "closest": "How to generate images with Google Gemini",
+      "score": 0.824,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:32.078Z",
+      "source": "guide-balance",
+      "rejected": "Sort a week of customer feedback into happy, unhappy, and neutral with Hugging F",
+      "closest": "Spot the mood behind customer reviews with Hugging Face's free sentiment tool",
+      "score": 0.874,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:33.954Z",
+      "source": "guide-balance",
+      "rejected": "Write clear alt text for your photos with Hugging Face's image describer",
+      "closest": "Auto-write captions for your photos using Hugging Face's free image captioning t",
+      "score": 0.835,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:34.827Z",
+      "source": "guide-balance",
+      "rejected": "Turn a long recipe blog post into a clean shopping list with Hugging Face",
+      "closest": "Use Le Chat to turn a long recipe into a simple shopping list",
+      "score": 0.824,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:48.747Z",
+      "source": "guide-ideas",
+      "rejected": "How to Spot a Scam Text or Email Before You Tap Any Link",
+      "closest": "How to Spot a Phishing Email or Scam Text Before You Click",
+      "score": 0.945,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:49.623Z",
+      "source": "guide-ideas",
+      "rejected": "How to Write a Polite Complaint Letter That Gets a Real Response",
+      "closest": "How to write a polite but firm complaint email that actually gets a reply",
+      "score": 0.918,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:50.152Z",
+      "source": "guide-ideas",
+      "rejected": "How to Plan a Week of Simple Meals From What's Already in Your Fridge",
+      "closest": "How to Plan a Week's Meals from What's Already in Your Fridge",
+      "score": 0.979,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:51.089Z",
+      "source": "guide-ideas",
+      "rejected": "How to Have an AI Quiz You on Your Own Class Notes in Multiple Rounds",
+      "closest": "How to turn your class notes into practice questions with any AI assistant",
+      "score": 0.881,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:52.282Z",
+      "source": "guide-ideas",
+      "rejected": "How to Summarize a Long Report in Sections Without Losing Key Details",
+      "closest": "How to Summarize a Long Article or Report in 5 Minutes",
+      "score": 0.83,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:33:53.887Z",
+      "source": "guide-ideas",
+      "rejected": "How to Turn Scattered Meeting Notes Into a Clear Action List for Your Team",
+      "closest": "How to turn messy meeting notes into a clear action plan with Microsoft Copilot ",
+      "score": 0.866,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:34:13.165Z",
+      "source": "guide-ideas",
+      "rejected": "How to Spot Messages That Are Likely AI-Written Scams, Without Relying on Detect",
+      "closest": "How to Spot AI-Generated Scam Messages Before You Click or Reply",
+      "score": 0.892,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:34:13.756Z",
+      "source": "guide-ideas",
+      "rejected": "How to Plan a Week of Kid-Friendly Dinners From the Groceries You Already Have",
+      "closest": "How to Plan a Week's Meals from What's Already in Your Fridge",
+      "score": 0.869,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:34:14.327Z",
+      "source": "guide-ideas",
+      "rejected": "How to Turn Messy Meeting Notes Into an Action-Item List and a Follow-Up Email",
+      "closest": "Turning Messy Meeting Notes into a Follow-Up Email with Kimi",
+      "score": 0.868,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:34:15.159Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use Copilot in Word to Tighten a Paragraph Without Changing Its Meaning",
+      "closest": "How to Paraphrase a Paragraph with ChatGPT Without Changing Its Meaning",
+      "score": 0.841,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-08T09:34:16.501Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use Gemini in Gmail to Pull Action Items From a Long Email Thread",
+      "closest": "How to Search Years of Gmail with Plain-English Questions Using Gemini",
       "score": 0.822,
       "by": "embedding",
       "unresolved": 0

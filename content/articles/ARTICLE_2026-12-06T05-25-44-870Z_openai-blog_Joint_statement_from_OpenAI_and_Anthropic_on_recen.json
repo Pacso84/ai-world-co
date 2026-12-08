@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "written_at": "2026-12-08T09:30:54.703Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0043226,
+    "original_draft": "2026-12-06T05-25-44-870Z_openai-blog_Joint_statement_from_OpenAI_and_Anthropic_on_recen.json",
+    "source_id": "openai-blog",
+    "source_name": "OpenAI Blog (hivatalos)",
+    "source_link": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "source_links": [
+      "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    ],
+    "source_snippet_len": 155,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 2679,
+    "source_text_key": "d22e6ead488425a3",
+    "source_overlap_words": 11,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-08T09:31:26.173Z",
+    "slug": "openai-and-anthropic-find-weaknesses-in-internet-encryption-math",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 744
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured, plain-language explainer that explains technical terms (cryptography, post-quantum, lattice cryptography) for everyday readers, includes the required 'What this means for you' section with actionable steps, maintains a non-alarmist tone appropriate to the 'not an emergency' framing, and cites a credible expert (Turing Award winner Shafi Goldwasser) to support the companies' reasoning.",
+      "_aiCost": 0.0029724,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-08T09:31:52.001Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is about cryptographic research findings (vulnerabilities in encryption math), not a specific named product or feature that users can access or use",
+    "image_v": 2,
+    "image_at": "2026-12-08T09:35:01.129Z",
+    "seo": {
+      "keywords": [
+        "internet encryption weaknesses",
+        "OpenAI Anthropic encryption flaws",
+        "cryptography weaknesses AI models",
+        "post-quantum cryptography NIST",
+        "is my internet encryption safe",
+        "AI companies find encryption flaws"
+      ],
+      "seo_title": "OpenAI and Anthropic Find Internet Encryption Weaknesses",
+      "meta_description": "OpenAI and Anthropic report flaws in some internet encryption found while testing unreleased AI models, and say they pose no immediate threat.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-08T09:36:14.906Z"
+    },
+    "fact_verified_at": "2026-12-08T09:37:56.626Z"
+  },
+  "article_markdown": "---\ntitle: \"OpenAI and Anthropic Find Weaknesses in Internet Encryption Math\"\nsubtitle: \"Both companies say the flaws were found while testing unreleased models, reported to the US government, and pose no immediate public threat.\"\ncategory: \"ai-news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"cryptography\", \"security\", \"post-quantum\", \"openai\", \"anthropic\"]\n---\n\n# OpenAI and Anthropic Find Weaknesses in Internet Encryption Math\n\n> **In short:** OpenAI and Anthropic say their researchers separately found flaws in some internet encryption while testing unreleased AI models. The companies say the flaws have always existed and are not an emergency for the public right now.\n\nEvery time you log into a bank app or send a private message, your device relies on cryptography to keep that information unreadable to anyone else. So when two major AI companies report weak spots in that protection, it's worth knowing what they found and what they are doing about it.\n\n## What the companies reported\n\nCryptography (the math that scrambles information so only the intended reader can unscramble it) is what keeps much of the internet private. According to a joint statement from OpenAI and Anthropic, researchers at each company separately found weaknesses in some of this math while testing models that have not been released yet.\n\nThe companies say these weak spots sit in the underlying mathematics and have been there for a long time. Finding them is not the same as someone using them to break into anything. The companies also say the findings do not affect the post-quantum standards set by NIST (the US National Institute of Standards and Technology, the federal body that publishes technical standards).\n\n**Post-quantum cryptography** is a newer kind of encryption designed to hold up against future quantum computers, a different type of computer that could eventually challenge today's math.\n\n## Why the companies say it's not an emergency\n\nThe companies say they reported the weaknesses promptly to the US government. They have worked with officials since then on what to disclose and when, and they say they have tried to move both responsibly and quickly. The government referred to these discoveries in its own announcement on December 2.\n\nThe companies also say they support the government's call to speed up the switch to post-quantum cryptography. Their reasoning is that the new standards rely on different math, so they do not share these particular weaknesses. The statement adds that the flaws are unrelated to Anthropic's recent research papers on lattice cryptography (a family of math methods that some post-quantum designs use).\n\n## What the companies are doing about it\n\nAccording to the statement, the companies are taking several steps:\n\n- **Moving faster to new standards.** They are pulling forward the switch of their own systems to post-quantum cryptography, targeting the first half of 2027, with critical systems finishing earlier.\n- **Testing before release.** They test their models' cryptographic abilities before launch, because finding weaknesses early gives defenders time to respond.\n- **Keeping details private.** They have restricted access to the findings and are not publishing their methods or exact timelines.\n- **Adding safeguards.** Both companies say they are strengthening protections on their commercial and internal models so those models cannot help build new attacks on widely used cryptography.\n\nShafi Goldwasser, a cryptographer who has won the Turing Award (a top prize in computer science), wrote this week that slowing legitimate research would not stop others from making similar discoveries. The companies cite that view as part of their reasoning.\n\n## What this means for you\n\n- **In everyday life**: You do not need to change anything today. Keep your phone, computer, and apps updated, because updates are how security fixes reach you.\n- **For your business or work**: If your job involves customer or company data, ask your IT team or software vendors whether they have a plan for moving to post-quantum standards.\n- **If you're just getting started**: Read the official announcements directly from OpenAI, Anthropic, and the US government, rather than relying on summaries, including this one.\n\n## Wrap-up\n\nThe main takeaway is that the companies describe these flaws as long-standing weak spots in the math, not as a current attack, and they say they are working with the government to close the gap. The bigger story is the push toward post-quantum encryption, which the companies say is the path forward. Today, a good next step is to turn on automatic updates on your devices if you have not already, so your protection keeps improving without extra effort.",
+  "original_title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography"
+}

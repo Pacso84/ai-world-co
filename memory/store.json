@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-07T21:21:51.868Z"
+    "updated": "2026-12-08T09:36:30.026Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 993,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 997,
       "salience": 1,
       "tier": "hot"
     },
@@ -26,8 +26,8 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 1462,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 1466,
       "salience": 1,
       "tier": "hot"
     },
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-07T21:21:51.867Z",
-      "accessCount": 374,
+      "lastAccessed": "2026-12-08T09:36:30.026Z",
+      "accessCount": 375,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-07T21:21:51.867Z",
-      "accessCount": 371,
+      "lastAccessed": "2026-12-08T09:36:30.026Z",
+      "accessCount": 372,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-07T21:21:51.867Z",
-      "accessCount": 364,
+      "lastAccessed": "2026-12-08T09:36:30.026Z",
+      "accessCount": 365,
       "salience": 1,
       "tier": "hot"
     },
@@ -1595,12 +1595,12 @@
         "parse-fail"
       ],
       "created": "2026-07-18T16:43:38.198Z",
-      "lastAccessed": "2026-12-04T12:36:59.360Z",
-      "accessCount": 13,
-      "salience": 0.14344083703703706,
+      "lastAccessed": "2026-12-08T09:29:47.668Z",
+      "accessCount": 14,
+      "salience": 0.29344083703703705,
       "tier": "cold",
-      "repeats": 13,
-      "lastRepeat": "2026-12-04T12:36:59.360Z"
+      "repeats": 14,
+      "lastRepeat": "2026-12-08T09:29:47.668Z"
     },
     {
       "id": "m1784402595193346",
@@ -2059,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 321,
-      "salience": 0.9998048787037037,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 322,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,8 +2567,8 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 846,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 850,
       "salience": 1,
       "tier": "hot"
     },
@@ -3503,9 +3503,9 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 329,
-      "salience": 0.9998048787037037,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 330,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-12-06T05:29:07.322Z"
@@ -3950,8 +3950,8 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 546,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 550,
       "salience": 1,
       "tier": "hot"
     },
@@ -4543,8 +4543,8 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 545,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 549,
       "salience": 1,
       "tier": "hot"
     },
@@ -6098,8 +6098,8 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 80,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 84,
       "salience": 1,
       "tier": "hot",
       "repeats": 19,
@@ -6321,9 +6321,9 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 346,
-      "salience": 0.9998048782407407,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 347,
+      "salience": 1,
       "tier": "hot",
       "repeats": 50,
       "lastRepeat": "2026-12-06T16:49:27.255Z"
@@ -6717,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 327,
-      "salience": 0.9998048782407407,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 328,
+      "salience": 1,
       "tier": "hot",
       "repeats": 24,
       "lastRepeat": "2026-11-28T05:30:18.690Z"
@@ -10731,12 +10731,12 @@
         "article"
       ],
       "created": "2026-10-11T02:48:59.533Z",
-      "lastAccessed": "2026-12-07T20:12:34.238Z",
-      "accessCount": 32,
+      "lastAccessed": "2026-12-08T09:31:38.962Z",
+      "accessCount": 33,
       "salience": 1,
       "tier": "hot",
-      "repeats": 32,
-      "lastRepeat": "2026-12-07T20:12:34.238Z"
+      "repeats": 33,
+      "lastRepeat": "2026-12-08T09:31:38.962Z"
     },
     {
       "id": "m1791687166438564",
@@ -11718,8 +11718,8 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 58,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 62,
       "salience": 1,
       "tier": "hot"
     },
@@ -12134,9 +12134,9 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 50,
-      "salience": 0.9998048782407407,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 51,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12389,9 +12389,9 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 22,
-      "salience": 0.9998048782407407,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 23,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12419,9 +12419,9 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 22,
-      "salience": 0.9998048782407407,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 23,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12434,9 +12434,9 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-07T05:51:12.747Z",
-      "accessCount": 15,
-      "salience": 0.9998048782407407,
+      "lastAccessed": "2026-12-08T09:32:52.705Z",
+      "accessCount": 16,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12704,8 +12704,8 @@
         "article"
       ],
       "created": "2026-12-07T20:36:12.551Z",
-      "lastAccessed": "2026-12-07T21:20:51.445Z",
-      "accessCount": 2,
+      "lastAccessed": "2026-12-08T09:30:55.005Z",
+      "accessCount": 6,
       "salience": 1,
       "tier": "hot"
     },

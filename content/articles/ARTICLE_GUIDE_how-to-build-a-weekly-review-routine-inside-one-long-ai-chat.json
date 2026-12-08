@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-build-a-weekly-review-routine-inside-one-long-ai-chat",
+    "company": "",
+    "tool": "",
+    "icon": "🔁",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-08T09:33:13.355Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0046148,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-08T09:33:16.113Z",
+    "slug": "how-to-build-a-weekly-review-routine-inside-one-long-ai-chat-thread",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1648
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide with clear steps, beginner-friendly language, appropriate caveats about AI limitations, and a strong 'What this means for you' section. Tool-agnostic approach works well and no prohibited content detected.",
+      "_aiCost": 0.00070042,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-08T09:36:01.367Z",
+    "seo": {
+      "keywords": [
+        "weekly review routine with AI",
+        "AI chat weekly review",
+        "use AI chat for weekly planning",
+        "Friday review template for AI",
+        "AI chat thread weekly check-in",
+        "AI weekly planning routine"
+      ],
+      "seo_title": "How to Build a Weekly Review Routine in AI Chat",
+      "meta_description": "Keep one AI chat thread running all week, add your wins and open items each Friday, and ask the AI to spot patterns and draft next week's plan.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-08T09:36:29.873Z"
+    },
+    "fact_verified_at": "2026-12-08T09:37:13.069Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Build a Weekly Review Routine Inside One Long AI Chat Thread\"\nsubtitle: \"Keep one running conversation for your week, add wins and open items each Friday, and let AI help you spot patterns and plan ahead.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"ai-chat\", \"weekly-review\", \"prompting\", \"productivity\", \"intermediate\"]\n---\n\n# How to Build a Weekly Review Routine Inside One Long AI Chat Thread\n\n> **In short:** You will keep one AI chat going all week, add your wins and open items every Friday in a fixed format, and ask the AI to find patterns and draft next week's plan. The key limit: the AI only knows what you have typed into that thread, and very long threads can lose early details.\n\nThis guide is for people who already use an AI chat assistant to answer questions and draft text, and who want a simple weekly habit that builds on itself. By the end, you will have one thread that gets smarter about your week each time you add to it, plus a repeatable Friday routine that takes about 15 minutes.\n\n## Before you start\n- An account with any AI chat assistant you already use, and a way to start a new chat and send messages.\n- A notes app or a document on your phone or computer, where you will store one reusable message (the \"starter\" in Step 1).\n- About 15 minutes each Friday, plus 10 minutes to set things up the first time.\n- Free plans usually work for this, but they may have daily or length limits. If a reply stops or gets cut short, that is a plan or length limit, not a mistake on your part.\n\n## Step 1 — Write a starter message that explains your thread\nBefore adding any wins, tell the AI what this thread is for. Open a new chat with the message box at the bottom. Type a starter that describes your role, the format you will use, and what you want the AI to do each week. In your notes app, save this starter so you can reuse it if you ever start over. Send it, then read the reply. The assistant should confirm the plan in its own words, and its answer appears below your message. If it gives a generic lecture instead of confirming, reply with: \"Please just confirm the format and wait for my Friday entries.\"\n\n💬 Example: \"This chat is my weekly review. I work as a [job title] and my main goals are [goal one] and [goal two]. Each Friday I will send three parts: Wins, Open items, and Energy (1 to 5). Please remember this format, and when I send a Friday entry, point out patterns across all the weeks so far.\"\n\nYou'll know it worked when the reply restates your format and goals in its own words, and you can see the confirmation sitting in the thread above your next message.\n\n## Step 2 — Make your Friday entry a fixed template\nConsistency is what lets the AI compare weeks. Create one template in your notes app with the same headings every time: Wins, Open items, Energy (1 to 5), and Surprises. Keep each item to one line. Copy the blank template before each Friday, so you never have to remember the format from memory. This is the only \"tool\" you need outside the chat.\n\nIf your reply style is long, you can say so in the starter message, and the AI will usually keep the layout. If the AI drifts from your headings, paste the template again with a short reminder.\n\n💬 Example: \"Wins: [win one], [win two]. Open items: [open item one], [open item two]. Energy: [number from 1 to 5]. Surprises: [one surprise from the week].\"\n\nYou'll know it worked when your template fits on one screen and you can fill it in within about five minutes.\n\n## Step 3 — Send your Friday entry to the same thread\nEach Friday, open the same thread, not a new chat. Paste the filled-in template into the message box and send it. The AI should reply with a short acknowledgment and often a quick note comparing this week to the last one. Keep your sentences plain and specific, because vague entries like \"good week\" give the AI nothing to work with.\n\nIf the thread has become so long that the reply is slow or the AI seems to forget earlier weeks, do not panic. Go to Step 6, which explains how to carry your history into a fresh thread. For now, keep going.\n\n💬 Example: \"Friday entry, week of [date]. Wins: finished the [project name] draft, walked three mornings. Open items: send invoice to [client name], book dentist appointment. Energy: 3. Surprises: a meeting ran long and I skipped lunch.\"\n\nYou'll know it worked when the AI's reply mentions at least one detail from this week and ideally connects it to something you wrote before.\n\n## Step 4 — Ask the AI to find patterns across your weeks\nThis is where the single thread pays off. After three or four Fridays, ask for a pattern review. The AI can only see what is in this chat, so it can compare weeks you have already sent. Ask it to show its evidence, because you want to check its claims against your own notes. Treat the answer as a hypothesis to test, not a verdict.\n\nIf the answer is generic (\"you seem busy\"), ask a narrower question about one column, such as Energy. If it cites a week you never mentioned, that is a sign to check the thread, since the AI may be guessing.\n\n💬 Example: \"Look at my Energy numbers and Open items across all weeks so far. Which open items keep showing up without being finished? Quote the week numbers you used for each point so I can check them.\"\n\nYou'll know it worked when each pattern names specific weeks and items you can verify in your own entries.\n\n## Step 5 — Build next week's plan from the patterns\nNow use the same thread to plan. Ask the AI to draft next week's plan based on the patterns you just reviewed, and set limits so it stays realistic. Give it your fixed commitments and the number of hours you actually have. Then reply to its draft, changing anything that does not fit your life. The plan is a starting draft, and the AI cannot see your calendar, your energy on a given day, or anything outside this chat.\n\nWrite the plan into your own calendar or notes yourself. The AI will not send reminders or sync with your apps unless you use a separate tool built for that.\n\n💬 Example: \"Based on the patterns you found, draft a plan for next week. I have about [number] hours free for focused work, and I have fixed commitments on [day one] and [day two]. Keep it to five items. Flag anything you are unsure about instead of guessing.\"\n\nYou'll know it worked when the plan has five or fewer items, respects your fixed commitments, and includes a line of reasoning for at least one item.\n\n## Step 6 — Keep the thread healthy with a handoff summary\nLong threads get slower and can lose early details. Every two or three months, or whenever replies feel off, ask the AI for a compact summary: your goals, the format, the key patterns, and the open items that still matter. Copy that summary into your notes, then start a fresh chat and paste the summary as your new starter. Keep the old thread for reference.\n\nA useful side effect: writing the summary forces you to decide what really matters. Be honest that the AI does not truly remember the old chat once you leave it. What carries over is only what you paste in.\n\n💬 Example: \"Summarize this thread in under 200 words: my goals, the Friday format, the three strongest patterns so far, and the open items that are still unfinished. I will paste your summary into a new chat as my starter.\"\n\nYou'll know it worked when the summary is short enough to paste comfortably and still lets a fresh chat pick up your story.\n\n## Common mistakes\n- **Mixing formats.** Changing the template every week makes patterns impossible to see. Fix it by keeping the Step 2 headings unchanged and noting any change in the starter.\n- **Trusting the pattern without checking.** The AI can misread a week or overstate a trend. Fix it by asking for the week numbers behind each claim, then checking them against your notes.\n- **Expecting the AI to remember outside the thread.** A new chat or a closed app may not include the old history. Fix it by pasting your handoff summary from Step 6 whenever you start fresh.\n\n## What this means for you\n- **In everyday life:** A single Friday thread can show you which errands keep slipping, which weeks drain your energy, and which habits actually stick.\n- **For your business or work:** A running thread with wins and open items gives you a ready-made status summary for a weekly check-in with your manager or team.\n- **If you want to go further:** Add a second column to your template, such as \"Money spent\" or \"Time on priorities,\" and ask the AI to compare two numbers over several weeks. Read any money-related result as a rough pattern, not financial advice.\n\n## Try it now\nOpen a new chat with an AI assistant, paste the starter from Step 1 with your own job and two goals filled in, and send it. Then write your first Friday entry in the Step 2 template, even if this week is not over yet. You will have a working thread in under ten minutes.",
+  "original_title": "How to Build a Weekly Review Routine Inside One Long AI Chat Thread"
+}
