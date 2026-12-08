@@ -8727,7 +8727,7 @@
       "proposed_at": "2026-11-12T04:57:00.814Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-21T04:47:52.506Z",
+        "at": "2026-12-08T09:32:32.464Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -8843,7 +8843,7 @@
       "proposed_at": "2026-11-12T04:58:40.694Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-11-22T04:01:04.471Z",
+        "at": "2026-12-08T09:32:32.464Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -8861,7 +8861,7 @@
       "proposed_at": "2026-11-12T04:58:41.908Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-11-22T04:01:04.471Z",
+        "at": "2026-12-08T09:32:32.464Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -9114,7 +9114,7 @@
       "proposed_at": "2026-11-17T05:47:22.782Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-21T04:47:52.506Z",
+        "at": "2026-12-08T09:32:32.464Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9133,9 +9133,9 @@
       "proposed_at": "2026-11-17T05:47:23.463Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-21T04:47:52.506Z",
+        "at": "2026-12-08T09:32:32.464Z",
         "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
+        "ok_ok": "nincs illő súgócikk"
       }
     },
     {
@@ -9152,7 +9152,7 @@
       "proposed_at": "2026-11-17T05:47:24.214Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-21T04:47:52.506Z",
+        "at": "2026-12-08T09:32:32.464Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9372,7 +9372,7 @@
       "proposed_at": "2026-11-23T04:41:53.623Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-23T04:42:28.839Z",
+        "at": "2026-12-08T09:34:17.546Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9391,7 +9391,7 @@
       "proposed_at": "2026-11-23T04:41:55.320Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-23T04:42:28.839Z",
+        "at": "2026-12-08T09:34:17.546Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9410,7 +9410,7 @@
       "proposed_at": "2026-11-23T04:41:57.732Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T07:35:20.717Z",
+        "at": "2026-12-08T09:34:17.546Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9429,7 +9429,7 @@
       "proposed_at": "2026-11-23T04:41:58.482Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T07:35:20.717Z",
+        "at": "2026-12-08T09:34:17.546Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9475,7 +9475,7 @@
       "proposed_at": "2026-11-23T04:42:27.236Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-11-24T07:35:20.717Z",
+        "at": "2026-12-08T09:34:17.546Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -10495,10 +10495,11 @@
       "audience": "personal",
       "level": "intermediate",
       "angle": "Keep one running conversation for your week, adding wins and open items each Friday, so the AI can help you spot patterns and plan the next week.",
-      "status": "todo",
+      "status": "done",
       "icon": "🔁",
       "proposed_at": "2026-12-03T09:17:11.241Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-08T09:33:13.355Z"
     },
     {
       "id": "how-to-ask-claude-to-compare-two-versions-of-a-document-and-",
@@ -10642,6 +10643,76 @@
         "title": "Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults, giving schools and families better control over their AI experience"
       },
       "created_at": "2026-12-07T20:36:44.492Z"
+    },
+    {
+      "id": "how-to-create-promo-videos-from-your-photos-in-pomelli",
+      "company": "Google Labs",
+      "tool": "Pomelli",
+      "title": "How to create promo videos from your photos in Pomelli",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Step-by-step walkthrough of uploading photos/clips to Pomelli and generating each of the three video formats (promo video, highlight reel, animated still image)",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-07T20-35-01-507Z_google-labs_Pomelli_can_now_turn_your_photos_and_video_clips_i.json",
+        "title": "Pomelli can now turn your photos and video clips into short promo videos."
+      },
+      "created_at": "2026-12-08T09:32:03.428Z"
+    },
+    {
+      "id": "sort-your-to-do-list-into-work-home-and-errands-with-zero-sh",
+      "company": "Hugging Face",
+      "tool": "Hugging Face",
+      "title": "Sort your to-do list into work, home, and errands with zero-shot classification",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Use a Hugging Face text classifier to group a messy list of tasks into categories you name yourself, without training any model.",
+      "status": "todo",
+      "icon": "🗂️",
+      "priority": "balance",
+      "proposed_at": "2026-12-08T09:33:35.519Z",
+      "proposed_by": "guide-balance"
+    },
+    {
+      "id": "ask-a-question-about-a-long-company-policy-and-get-a-short-a",
+      "company": "Hugging Face",
+      "tool": "Hugging Face",
+      "title": "Ask a question about a long company policy and get a short answer with Hugging Face",
+      "audience": "business",
+      "level": "beginner",
+      "angle": "Paste a long policy or handbook section, ask a plain question like 'How many sick days do I get?', and learn to check the answer against the original text.",
+      "status": "todo",
+      "icon": "📋",
+      "priority": "balance",
+      "proposed_at": "2026-12-08T09:33:37.475Z",
+      "proposed_by": "guide-balance"
+    },
+    {
+      "id": "how-to-ask-chatgpt-questions-about-a-pdf-and-check-the-answe",
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "title": "How to Ask ChatGPT Questions About a PDF and Check the Answers Against the Page",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Upload a PDF, ask specific questions, and learn to verify each answer by finding the matching passage yourself, since the AI can still misread or invent details.",
+      "status": "todo",
+      "icon": "📄",
+      "proposed_at": "2026-12-08T09:34:12.242Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-turn-a-bank-statement-export-into-a-monthly-spending-",
+      "company": "",
+      "tool": "",
+      "title": "How to Turn a Bank Statement Export Into a Monthly Spending Summary With AI",
+      "audience": "personal",
+      "level": "intermediate",
+      "angle": "Remove account numbers and names before pasting a CSV export into an AI chatbot, then ask for spending grouped by category and compare its totals with the statement to catch errors.",
+      "status": "todo",
+      "icon": "💳",
+      "proposed_at": "2026-12-08T09:34:17.343Z",
+      "proposed_by": "guide-ideas"
     }
   ],
   "trend_proba": [
@@ -10796,6 +10867,10 @@
     {
       "kifejezes": "how to use perplexity for job search",
       "at": "2026-12-07T05:50:20.273Z"
+    },
+    {
+      "kifejezes": "ai image generator gemini",
+      "at": "2026-12-08T09:32:15.486Z"
     }
   ]
 }

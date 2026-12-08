@@ -1,6 +1,38 @@
 {
-  "at": "2026-12-07T05:50:46.654Z",
-  "probak": 2,
-  "sikeres": 2,
-  "sikertelen": []
+  "at": "2026-12-08T09:34:28.682Z",
+  "probak": 6,
+  "sikeres": 0,
+  "sikertelen": [
+    {
+      "cim": "How to Turn a Long Report into Five Plain-English Bullet Points",
+      "eszkoz": "Z.ai",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Write a Calm Reply to an Angry Customer Email",
+      "eszkoz": "Z.ai",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Use Brave Leo to Summarize a Long Article Without Leaving the Page",
+      "eszkoz": "Brave Leo",
+      "ok": "a súgó csak termékoldal — csak bevezető írható"
+    },
+    {
+      "cim": "How to Use Z.ai as a Study Partner Without Letting It Write Your Essay",
+      "eszkoz": "Z.ai",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Understand a Confusing Letter or Notice in Plain English",
+      "eszkoz": "Z.ai",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Check Permissions Before Adding the Grok Bot to Microsoft Teams",
+      "eszkoz": "Grok",
+      "ok": "a súgó cikklistája nem jött le",
+      "atmeneti": true
+    }
+  ]
 }

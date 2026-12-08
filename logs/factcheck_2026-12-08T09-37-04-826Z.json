@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00944814,
+  "at": "2026-12-08T09:37:04.826Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-build-a-weekly-review-routine-inside-one-long-ai-chat.json",
+      "cim": "How to Build a Weekly Review Routine Inside One Long AI Chat Thread",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-07T21-20-23-821Z_google-workspace_Sheets_canvas_is_now_available_in_28_additional_la.json",
+      "cim": "Sheets canvas is now available in 28 additional languages",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Minden tényállítás egyezik a forrással - a 28 további nyelv, a bevezetés dátuma (2026. december 2.), az elérhető csomagok, a nyelvi viselkedés (prompt nyelve = vászon nyelve, adatok nem fordítódnak, dátumok/pénznemek a locale beállítást követik) és a használati korlátok mind pontosan vannak jelentve"
+    },
+    {
+      "file": "ARTICLE_2026-12-07T20-35-01-507Z_google-labs_Pomelli_can_now_turn_your_photos_and_video_clips_i.json",
+      "cim": "Pomelli can now turn your photos and video clips into short promo videos.",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk minden állítása egyezik a forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-12-06T05-25-44-870Z_openai-blog_Joint_statement_from_OpenAI_and_Anthropic_on_recen.json",
+      "cim": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "The article accurately reflects all key claims from the source: weaknesses in underlying math, found during unreleased model testing, reported to US government, not an immediate threat, not affecting NIST post-quantum standards, unrelated to Anthropic's lattice cryptography papers, supporting faster"
+    },
+    {
+      "file": "ARTICLE_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_s_Rev_Lebaredian__America_s_Factory_Comebac.json",
+      "cim": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk minden tényszerű állítása egyezik a forrásanyaggal"
+    },
+    {
+      "file": "ARTICLE_2026-08-19T00-37-28-596Z_openai-blog_Asana_cleared_5_years_of_engineering_work_in_2_wee.json",
+      "cim": "Asana cleared 5 years of engineering work in 2 weeks with Codex",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrás tényét: az Asana a Codexszal körülbelül két hét alatt befejezte a munkát, ami egyébként körülbelül öt évbe telt volna, körülbelül 12 000 dolláros költséggel."
+    }
+  ]
+}

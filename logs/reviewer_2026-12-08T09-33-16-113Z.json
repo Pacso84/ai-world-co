@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-08T09:33:13.505Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.001573288,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-build-a-weekly-review-routine-inside-one-long-ai-chat.json",
+      "article": "ARTICLE_GUIDE_how-to-build-a-weekly-review-routine-inside-one-long-ai-chat.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.00070042
+    }
+  ],
+  "finished_at": "2026-12-08T09:33:16.113Z",
+  "duration_seconds": 2.608
+}

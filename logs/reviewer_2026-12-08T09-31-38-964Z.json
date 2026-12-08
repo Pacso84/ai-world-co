@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-08T09:31:13.389Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.013615799999999999,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_s_Rev_Lebaredian__America_s_Factory_Comebac.json",
+      "article": "ARTICLE_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_s_Rev_Lebaredian__America_s_Factory_Comebac.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0034548
+    },
+    {
+      "writer": "WRITER_2026-12-06T05-25-44-870Z_openai-blog_Joint_statement_from_OpenAI_and_Anthropic_on_recen.json",
+      "article": "ARTICLE_2026-12-06T05-25-44-870Z_openai-blog_Joint_statement_from_OpenAI_and_Anthropic_on_recen.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0029724
+    },
+    {
+      "writer": "WRITER_2026-12-07T20-35-01-507Z_google-labs_Pomelli_can_now_turn_your_photos_and_video_clips_i.json",
+      "article": "ARTICLE_2026-12-07T20-35-01-507Z_google-labs_Pomelli_can_now_turn_your_photos_and_video_clips_i.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0038634
+    },
+    {
+      "writer": "WRITER_2026-12-07T21-20-23-821Z_google-workspace_Sheets_canvas_is_now_available_in_28_additional_la.json",
+      "article": "ARTICLE_2026-12-07T21-20-23-821Z_google-workspace_Sheets_canvas_is_now_available_in_28_additional_la.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.00065948
+    }
+  ],
+  "finished_at": "2026-12-08T09:31:38.964Z",
+  "duration_seconds": 25.575
+}

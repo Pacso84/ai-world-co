@@ -1,0 +1,94 @@
+{
+  "started_at": "2026-12-08T09:29:47.845Z",
+  "drafts_total": 7,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 3,
+  "merged_total": 2,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 4,
+    "html": 3,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.017936399999999998,
+  "by_article": [
+    {
+      "draft": "2026-12-07T20-35-01-507Z_google-labs_Pomelli_can_now_turn_your_photos_and_video_clips_i.json",
+      "writer_output": "WRITER_2026-12-07T20-35-01-507Z_google-labs_Pomelli_can_now_turn_your_photos_and_video_clips_i.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "Google Labs Pomelli video creation tool",
+      "source_via": [
+        "html",
+        "html"
+      ],
+      "source_chars": 3223,
+      "source_overlap_words": 7,
+      "cost_usd": 0.0035099,
+      "duration_ms": 11544,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-07T21-20-23-821Z_google-workspace_Sheets_canvas_is_now_available_in_28_additional_la.json",
+      "writer_output": "WRITER_2026-12-07T21-20-23-821Z_google-workspace_Sheets_canvas_is_now_available_in_28_additional_la.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 2482,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0037096,
+      "duration_ms": 12896,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-06T05-25-44-870Z_openai-blog_Joint_statement_from_OpenAI_and_Anthropic_on_recen.json",
+      "writer_output": "WRITER_2026-12-06T05-25-44-870Z_openai-blog_Joint_statement_from_OpenAI_and_Anthropic_on_recen.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 2679,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0043226,
+      "duration_ms": 18533,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_s_Rev_Lebaredian__America_s_Factory_Comebac.json",
+      "writer_output": "WRITER_2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_s_Rev_Lebaredian__America_s_Factory_Comebac.json",
+      "success": true,
+      "merged_from": 3,
+      "merged_theme": "NVIDIA physical AI and industry applications",
+      "source_via": [
+        "hirfolyam",
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 9014,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0044332,
+      "duration_ms": 17888,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 2,
+  "termek_extra": 0,
+  "finished_at": "2026-12-08T09:31:13.241Z",
+  "duration_seconds": 85.396
+}
