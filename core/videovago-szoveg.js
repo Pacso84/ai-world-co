@@ -91,7 +91,7 @@ const EN = {
     h1: 'Creator workshop: from idea to finished video',
     lead: 'Whether you film with a phone or a camera, these nine steps take you from the first idea to posting. Each one has short, practical tips, and a few come with a free tool built right in.',
     lepesCim: 'The nine steps',
-    vagoBtn: 'Open the Video Cutter', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup',
+    vagoBtn: 'Open the Video Cutter', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup', cimkeBtn: 'Check if you need an AI label',
     lepesek: [
       { ikon: '💡', cim: 'Start with one idea', link: 'pb',
         szoveg: 'Pick one idea for one video. Write it as a few short sentences you can say out loud, with the main point first. If you want help shaping the script, the Prompt Builder turns a rough idea into a clear request for an AI assistant.' },
@@ -107,7 +107,7 @@ const EN = {
         szoveg: 'Hold the camera upright so the picture is tall. Keep the important part, such as your face or the object you show, near the middle. Leave a little space above and below it, because captions and on-screen buttons can cover the edges.' },
       { ikon: '🎙️', cim: 'Add a voice-over',
         szoveg: 'If you would rather not speak on camera, you can record only your voice and put it over footage or pictures. Write the words first and read them slowly in a quiet spot. Leave a short pause between sentences, which makes the editing easier.' },
-      { ikon: '🏷️', cim: 'Label AI honestly',
+      { ikon: '🏷️', cim: 'Label AI honestly', link: 'cimke',
         szoveg: 'Be honest about what AI did in your video, such as a voice, pictures, clips or captions. The big platforms may require content made with AI to be labeled — check the platform’s help page before you post. It takes a minute and spares you trouble afterwards.' },
       { ikon: '📤', cim: 'Check it, then post',
         szoveg: 'Make sure the main point comes in the first two seconds. Watch the finished video once with the sound off and once with it on, and check that the captions are easy to read. Then write a short, clear title and post it when you are happy with it.' }
@@ -195,7 +195,7 @@ const HU = {
     h1: 'Kreátor-műhely: az ötlettől a kész videóig',
     lead: 'Akár telefonnal, akár kamerával forgatsz, ez a kilenc lépés végigvezet az ötlettől a posztolásig. Mindegyikhez rövid, gyakorlati tippet kapsz, néhányhoz pedig ingyenes, beépített eszközt is.',
     lepesCim: 'A kilenc lépés',
-    vagoBtn: 'Megnyitom a Videóvágót', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást',
+    vagoBtn: 'Megnyitom a Videóvágót', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást', cimkeBtn: 'Megnézem, kell-e MI-címke',
     lepesek: [
       { ikon: '💡', cim: 'Indulj egyetlen ötlettel', link: 'pb',
         szoveg: 'Válassz egy ötletet egyetlen videóhoz. Írd le néhány rövid mondatban, amit hangosan is el tudsz mondani, és a lényeggel kezdj. Ha segítség kell a forgatókönyvhöz, a Promptépítő a nyers ötletedből világos kérést formál egy MI-asszisztensnek.' },
@@ -211,7 +211,7 @@ const HU = {
         szoveg: 'Tartsd álló helyzetben a kamerát, hogy a kép magas legyen. A fontos részt, például az arcodat vagy a bemutatott tárgyat, tartsd a kép közepe táján. Hagyj egy kis helyet fent és lent, mert a felirat és a képernyőn lévő gombok eltakarhatják a széleket.' },
       { ikon: '🎙️', cim: 'Mondd rá a narrációt',
         szoveg: 'Ha nem szeretnél kamera előtt beszélni, felvehetsz csak hangot, és ráteheted képekre vagy mozgóképre. Előbb írd meg a szöveget, aztán olvasd fel lassan, csendes helyen. Hagyj rövid szünetet a mondatok között, így könnyebb lesz a vágás.' },
-      { ikon: '🏷️', cim: 'Jelöld őszintén az MI-t',
+      { ikon: '🏷️', cim: 'Jelöld őszintén az MI-t', link: 'cimke',
         szoveg: 'Légy őszinte abban, mit csinált az MI a videódban: hangot, képeket, jeleneteket vagy feliratot. A nagy platformok megkövetelhetik az MI-vel készült tartalom jelölését — nézd meg a platform súgóját, mielőtt posztolsz. Egy perc az egész, és megkímél a kellemetlenségektől.' },
       { ikon: '📤', cim: 'Ellenőrizd, aztán posztolj',
         szoveg: 'Az első két másodpercben legyen ott a lényeg. Nézd meg a kész videót egyszer hang nélkül, egyszer hanggal, és ellenőrizd, hogy a felirat jól olvasható. Aztán írj rövid, érthető címet, és posztold, amikor elégedett vagy vele.' }
@@ -299,7 +299,7 @@ const ES = {
     h1: 'Taller para creadores: de la idea al vídeo terminado',
     lead: 'Ya sea que grabes con el teléfono o con una cámara, estos nueve pasos te acompañan desde la primera idea hasta la publicación. Cada uno trae consejos breves y prácticos, y algunos incluyen una herramienta gratuita integrada.',
     lepesCim: 'Los nueve pasos',
-    vagoBtn: 'Abrir el Cortador de vídeo', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio',
+    vagoBtn: 'Abrir el Cortador de vídeo', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio', cimkeBtn: 'Comprobar si necesito etiqueta de IA',
     lepesek: [
       { ikon: '💡', cim: 'Empieza con una sola idea', link: 'pb',
         szoveg: 'Elige una idea para un solo vídeo. Escríbela en unas frases cortas que puedas decir en voz alta, con lo más importante primero. Si quieres ayuda con el guion, el Creador de prompts convierte una idea sin pulir en una petición clara para un asistente de IA.' },
@@ -315,7 +315,7 @@ const ES = {
         szoveg: 'Sujeta la cámara en vertical para que la imagen sea alta. Mantén lo importante, como tu cara o el objeto que enseñas, cerca del centro. Deja un poco de espacio arriba y abajo, porque los subtítulos y los botones de la pantalla pueden tapar los bordes.' },
       { ikon: '🎙️', cim: 'Graba una locución',
         szoveg: 'Si prefieres no hablar a cámara, puedes grabar solo tu voz y ponerla sobre imágenes o vídeo. Escribe primero el texto y léelo despacio en un lugar tranquilo. Deja una pausa corta entre frases, así el montaje resulta más fácil.' },
-      { ikon: '🏷️', cim: 'Avisa del uso de IA',
+      { ikon: '🏷️', cim: 'Avisa del uso de IA', link: 'cimke',
         szoveg: 'Cuenta con honestidad lo que hizo la IA en tu vídeo: la voz, las imágenes, las escenas o los subtítulos. Las grandes plataformas pueden exigir que se señale el contenido creado con IA: consulta la ayuda de la plataforma antes de publicar. Solo lleva un minuto y te evita problemas.' },
       { ikon: '📤', cim: 'Revísalo y publícalo',
         szoveg: 'Haz que lo más importante llegue en los dos primeros segundos. Mira el vídeo terminado una vez sin sonido y otra con sonido, y comprueba que los subtítulos se leen bien. Después escribe un título breve y claro y publícalo cuando estés conforme.' }

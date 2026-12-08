@@ -68,6 +68,8 @@ import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '..
 import { vagoLibMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
 import { vagoSzoveg } from '../core/videovago-szoveg.js';
+import { MI_CIMKE_BE, MI_CIMKE_UT, miCimkeHtml } from '../core/mi-cimke-oldal.js';   // 🏷️ 2026-12-08: „Kell-e MI-címke?” segítő (a kapcsoló KI)
+import { miCimkeSzoveg } from '../core/mi-cimke-szoveg.js';
 import { eszkozSzoveg } from '../core/ingyenes-eszkozok-szoveg.js';
 import { pbDobozKell, pbDobozHtml } from '../core/pb-doboz.js';   // 🧩 2026-12-03
 import { fooldalHeroHtml, szotarOldalHtml, lapHeroHtml } from '../core/lap-hero.js';   // 📄 2026-10-28
@@ -3473,7 +3475,18 @@ function buildCreatorsPage() {
     pagePath: `${VAGO_UTAK.muhely}.html`,
     jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: sz.muhely.name, description: sz.muhely.meta,
       url: `${SITE.url}${lp}/${VAGO_UTAK.muhely}`, isAccessibleForFree: true, inLanguage: HTML_LANG[LANG] || LANG },
-    bodyContent: muhelyHtml(sz, { lp, hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref: `${lp}/${ESZKOZ_UTAK.pb}?cel=script` }) });
+    bodyContent: muhelyHtml(sz, { lp, hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref: `${lp}/${ESZKOZ_UTAK.pb}?cel=script`,
+      cimkeHref: MI_CIMKE_BE ? `${lp}/${MI_CIMKE_UT}` : '' }) });   // 🏷️ a 8. lépés gombja CSAK bekapcsolt segítővel
+}
+// 🏷️ „KELL-E MI-CÍMKE?” SEGÍTŐ (2026-12-08) — CSAK a MI_CIMKE_BE kapcsolóval készül el (alapból KI); EGY hirdetés, az eszköz alatt.
+function buildAiLabelPage() {
+  const sz = miCimkeSzoveg(LANG);
+  const lp = langPrefix(LANG);
+  return pageShell({ title: `${sz.title} — ${SITE.name}`, description: sz.meta, noIntro: true,
+    pagePath: `${MI_CIMKE_UT}.html`,
+    jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: sz.name, description: sz.meta,
+      url: `${SITE.url}${lp}/${MI_CIMKE_UT}`, isAccessibleForFree: true, inLanguage: HTML_LANG[LANG] || LANG },
+    bodyContent: miCimkeHtml(sz, { lp, hirdetes: hirdetesBlokk(HIRDETES, LANG), muhelyHref: KREATOR_MUHELY_BE ? `${lp}/${VAGO_UTAK.muhely}` : '' }) });
 }
 
 // ===================================================================
@@ -4027,6 +4040,7 @@ function main() {
     writeFileSync(join(outBase, ESZKOZ_UTAK.pb + '.html'), buildPromptBuilderPage(), 'utf-8');
     if (KREATOR_MUHELY_BE) writeFileSync(join(outBase, VAGO_UTAK.vago + '.html'), buildVideoCutterPage(), 'utf-8');   // 🎬 2026-12-06 (kapcsoló mögött)
     if (KREATOR_MUHELY_BE) writeFileSync(join(outBase, VAGO_UTAK.muhely + '.html'), buildCreatorsPage(), 'utf-8');
+    if (MI_CIMKE_BE) writeFileSync(join(outBase, MI_CIMKE_UT + '.html'), buildAiLabelPage(), 'utf-8');   // 🏷️ 2026-12-08 (kapcsoló mögött)
     writeFileSync(join(outBase, 'wizard.html'), buildWizardPage(), 'utf-8');       // Melyik AI való neked?
     writeFileSync(join(outBase, 'about.html'), buildAboutPage(loc), 'utf-8');      // Rólunk (fent a Kezdd itt, 2026-10-17)
     writeFileSync(join(outBase, 'privacy.html'), buildPrivacyPage(), 'utf-8');     // Adatvédelem (2026-10-01, AdSense-feltétel)
@@ -4115,6 +4129,7 @@ function main() {
       sitemapUrls.push({ loc: `${SITE.url}${lp}/wizard`, date: null });
       for (const ut of Object.values(ESZKOZ_UTAK)) sitemapUrls.push({ loc: `${SITE.url}${lp}/${ut}`, date: null });   // 🧰
       if (KREATOR_MUHELY_BE) for (const ut of Object.values(VAGO_UTAK)) sitemapUrls.push({ loc: `${SITE.url}${lp}/${ut}`, date: null });   // 🎬 2026-12-06 (kapcsoló mögött)
+      if (MI_CIMKE_BE) sitemapUrls.push({ loc: `${SITE.url}${lp}/${MI_CIMKE_UT}`, date: null });   // 🏷️ 2026-12-08 (kapcsoló mögött)
       sitemapUrls.push({ loc: `${SITE.url}${lp}/about`, date: null });
       sitemapUrls.push({ loc: `${SITE.url}${lp}/privacy`, date: null });
       sitemapUrls.push({ loc: `${SITE.url}${lp}/archive`, date: gyujtoLastmod(news) });

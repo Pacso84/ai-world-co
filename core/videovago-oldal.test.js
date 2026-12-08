@@ -187,8 +187,8 @@ t('📜 az ígéret és az MI-jelölés SZÓ SZERINT nyelvenként (hu, es)', () 
   }
 });
 
-t('🧭 a műhely: pontosan 9 lépés, az 1. → Promptépítő, a 3. → hangtisztítás, a 4. és 5. → videóvágó; nincs „később”/ár/összehasonlítás/kérés', () => {
-  const sorrend = ['pb', null, 'tisztit', 'vago', 'vago', null, null, null, null];
+t('🧭 a műhely: pontosan 9 lépés, az 1. → Promptépítő, a 3. → hangtisztítás, a 4. és 5. → videóvágó, a 8. → MI-címke segítő (a gomb csak MI_CIMKE_BE mellett); nincs „később”/ár/összehasonlítás/kérés', () => {
+  const sorrend = ['pb', null, 'tisztit', 'vago', 'vago', null, null, 'cimke', null];
   for (const ny of ['en', 'hu', 'es']) {
     const m = vagoSzoveg(ny).muhely;
     assert.equal(m.lepesek.length, 9, ny + ': 9 lépés');
