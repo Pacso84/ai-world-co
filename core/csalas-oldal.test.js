@@ -2,7 +2,7 @@
 // spec 8.6): papírlapos fejléc → legújabb csalás-hírek → átnézett útmutatók → bejelentő doboz → MI-címke.
 // Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
-import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt, csalasForrasHtml } from './csalas-oldal.js';
+import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, HELYI_BEJELENTES, helyiBejelentesHtml, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt, csalasForrasHtml } from './csalas-oldal.js';
 import { peldaBlokk } from './csalas-sablon.js';
 import { BEJELENTES, ORSZAGFUGGETLEN } from './csalas-vedekezes.js';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -238,6 +238,35 @@ t('📄 forrás-doboz: nem jóváhagyott (nem https) link → nincs doboz; ismer
 t('🔌 a build a csalás-archív oldalon kirajzolja a forrás-dobozt', () => {
   const src = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
   assert.match(src, /csalasForrasHtml\(/);
+});
+
+// 🇭🇺 12-08 (külső átnézés, user: „ezt kéne javítani!”): a fejléc ne ígérjen napi FRISSÍTÉST, amikor a friss
+// blokk üres (a figyelő naponta NÉZ, új hivatalos figyelmeztetés ritka); a /hu/scams-on hazai bejelentő blokk.
+t('🗓️ a fejléc-jelvény „ellenőrizzük”, nem „frissül” — és az üres-szöveg megmondja, miért üres', () => {
+  assert.ok(!/updated daily/i.test(CSALAS_UI.en.scHeroBadge) && /checked every day/.test(CSALAS_UI.en.scHeroBadge));
+  assert.ok(!/frissül/.test(CSALAS_UI.hu.scHeroBadge) && /naponta ellenőrizzük/.test(CSALAS_UI.hu.scHeroBadge));
+  assert.ok(!/actualiza/.test(CSALAS_UI.es.scHeroBadge) && /revisados cada día/.test(CSALAS_UI.es.scHeroBadge));
+  assert.match(CSALAS_UI.en.scEmpty, /every day/); assert.match(CSALAS_UI.hu.scEmpty, /naponta/); assert.match(CSALAS_UI.es.scEmpty, /cada día/);
+});
+t('🇭🇺 hazai bejelentő blokk: csak hu, a bejelentő doboz elején, hivatalos https forrásokkal', () => {
+  assert.equal(helyiBejelentesHtml('en'), ''); assert.equal(helyiBejelentesHtml('es'), ''); assert.equal(helyiBejelentesHtml('xx'), '');
+  const b = helyiBejelentesHtml('hu');
+  for (const s of ['Magyarországon', 'számlavezető bankodat', '112', '116-006', 'KiberPajzs']) assert.ok(b.includes(s), `hiányzik: ${s}`);
+  const linkek = [...b.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(linkek.length >= 4);
+  for (const u of linkek) assert.match(u, /^https:\/\/(kiberpajzs\.hu|www\.police\.hu)\//, `nem hivatalos forrás: ${u}`);
+  assert.ok(!/[A-Za-z]{3,} (the|and|your|report) /i.test(b.replace(/<[^>]+>/g, ' ')), 'angol mondat a hu blokkban');
+  const h = csalasOldalHtml({ hirek: [], utmutatok: UT, sz: sz('hu'), bejelentes: bejelentesNyelven('hu'), hirdetes: HIRDETES, fejlec: FEJLEC,
+    helyi: b, helyiUtana: HELYI_BEJELENTES.hu.masutt });
+  assert.ok(h.indexOf('sc-local') > h.indexOf('sc-report') && h.indexOf('sc-local') < h.indexOf('ic3.gov'), 'a hazai blokk az amerikai lista előtt');
+  assert.ok(h.includes('Az Egyesült Államokban itt jelentheted:'));
+  assert.match(CSALAS_UI.hu.scCountry, /^Más országban/);
+  // es/en: a régi felállás változatlan (nincs helyi blokk)
+  assert.ok(!oldal([], 'es').includes('sc-local') && !oldal([], 'en').includes('sc-local'));
+});
+t('🔌 a build a /scams lapon átadja a hazai blokkot', () => {
+  const src = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
+  assert.match(src, /helyi: helyiBejelentesHtml\(LANG\)/);
 });
 
 if (hiba) { console.log(`\n❌ csalas-oldal: ${hiba} hiba`); process.exit(1); }

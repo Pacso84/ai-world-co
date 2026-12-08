@@ -1740,4 +1740,11 @@ mark.csalas-jel sup { margin-left: 2px; font-weight: 800; color: var(--c-scam); 
 .sc-report__list { margin: 0 0 10px; padding-left: 20px; }
 .sc-report__list a { font-weight: 700; color: var(--c-scam); }
 .sc-report__country { color: var(--ink-soft); }
+.sc-local { margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+.sc-local h3 { margin: 0 0 8px; font-size: 18px; }
+.sc-local__list { margin: 0 0 10px; padding-left: 22px; }
+.sc-local__list li { margin: 0 0 6px; }
+.sc-local__list a, .sc-local__more a { color: var(--c-scam); font-weight: 700; text-decoration: none; }
+.sc-local__list .sc-local__src { font-size: .88em; font-weight: 600; white-space: nowrap; }
+.sc-local__types { color: var(--ink-soft); }
 @media (max-width: 520px) { .sc-cards { grid-template-columns: minmax(0, 1fr); } .sc-sec h2, .sc-report h2 { font-size: 21px; } }

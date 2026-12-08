@@ -84,7 +84,7 @@ import { kedvencForrasHtml } from '../core/preferred-source.js';
 import { CSALAS_FIGYELO_BE, csalasHir } from '../core/csalas-figyelo.js';   // 🛡️ 2026-11-27 csalás-figyelő 8. rész
 import { csalasArchivBetolt, csalasArchivAdat } from '../core/csalas-archiv.js';   // 🗂️ 2026-11-28 csalás-archív
 import { peldaBlokkCsere } from '../core/csalas-sablon.js';
-import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt, csalasForrasHtml } from '../core/csalas-oldal.js';
+import { csalasOldalHtml, csalasFejlecLap, CSALAS_UTMUTATOK, CSALAS_UI, HELYI_BEJELENTES, helyiBejelentesHtml, bejelentesNyelven, csalasBorito, csalasRovidMd, csalasTeljesUt, csalasForrasHtml } from '../core/csalas-oldal.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, '..');
@@ -3551,7 +3551,8 @@ function buildScamsPage(loc) {
     badge: tr('scHeroBadge'), badgeIkon: '🛡️', h1: tr('scTitle'), lead: tr('scTag'),
     lap: csalasFejlecLap({ hirek, sz, bejelentes })
   });
-  const body = csalasOldalHtml({ hirek, utmutatok, sz, bejelentes, hirdetes: hirdetesBlokk(HIRDETES, LANG), fejlec, datumSzoveg: formatDate });
+  const body = csalasOldalHtml({ hirek, utmutatok, sz, bejelentes, hirdetes: hirdetesBlokk(HIRDETES, LANG), fejlec, datumSzoveg: formatDate,
+    helyi: helyiBejelentesHtml(LANG), helyiUtana: HELYI_BEJELENTES[LANG]?.masutt || '' });   // 🇭🇺 12-08: hazai bejelentő (csak hu)
   return pageShell({
     title: `${tr('scTitle')} — ${SITE.name}`,
     description: tr('scTag'),
