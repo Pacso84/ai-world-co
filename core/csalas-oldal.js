@@ -28,11 +28,11 @@ export const CSALAS_UI = Object.freeze({
   en: {
     scNav: 'Scams', scTitle: 'Scam alerts', scBadge: 'Scam alert',
     scTag: 'New scams aimed at everyday people, taken from official warnings — each with a clearly labeled example, the warning signs, and what to do.',
-    scHeroBadge: 'From official warnings · updated daily',
+    scHeroBadge: 'From official warnings · checked every day',
     scLatest: 'Latest scam alerts', scSigns: 'Know the signs',
     scSignsLead: 'Step-by-step guides, checked against official consumer-protection advice.',
     scReport: 'Report a scam', scReportLead: 'In the US, report it here:', scCountry: ORSZAGFUGGETLEN,
-    scEmpty: 'No new scam alerts right now. The guides below show the most common tricks.',
+    scEmpty: 'No new official scam warning right now. We check official sources every day and post an alert here when one is issued — until then, the warnings and guides below show the most common tricks.',
     scMore: 'See all scam alerts', scImgAlt: 'example of a scam message, not real', scLapFej: 'Latest example',
     scAi: 'The scam alerts on this page are written by AI from official warnings. They passed automated fact and quality checks, and our editor spot-checks published articles every day.',
     scFull: 'Full details and how to protect yourself',
@@ -41,12 +41,12 @@ export const CSALAS_UI = Object.freeze({
   hu: {
     scNav: 'Csalások', scTitle: 'Csalás-figyelő', scBadge: 'Csalásriasztás',
     scTag: 'Új, hétköznapi embereket célzó csalások hivatalos figyelmeztetések alapján — mindegyikhez jelölt példa, a gyanús jelek és a teendők.',
-    scHeroBadge: 'Hivatalos figyelmeztetésekből · naponta frissül',
+    scHeroBadge: 'Hivatalos figyelmeztetésekből · naponta ellenőrizzük',
     scLatest: 'Legfrissebb csalásriasztások', scSigns: 'Ismerd fel a jeleket',
     scSignsLead: 'Lépésről lépésre útmutatók, hivatalos fogyasztóvédelmi tanácsok alapján átnézve.',
     scReport: 'Csalás bejelentése', scReportLead: 'Az Egyesült Államokban itt jelentheted:',
-    scCountry: 'Az Egyesült Államokon kívül fordulj a helyi rendőrséghez vagy a fogyasztóvédelmi hatósághoz.',
-    scEmpty: 'Most nincs új csalásriasztás. Az alábbi útmutatók a leggyakoribb trükköket mutatják be.',
+    scCountry: 'Más országban fordulj a helyi rendőrséghez vagy a fogyasztóvédelmi hatósághoz.',
+    scEmpty: 'Most nincs új hivatalos csalásfigyelmeztetés. A hivatalos forrásokat naponta átnézzük, és ha újat adnak ki, itt megjelenik — addig az alábbi figyelmeztetések és útmutatók mutatják be a leggyakoribb trükköket.',
     scMore: 'Az összes csalásriasztás', scImgAlt: 'példa egy csalóüzenetre, nem valódi', scLapFej: 'Legutóbbi példa',
     scAi: 'Az oldalon lévő csalásriasztásokat mesterséges intelligencia írta hivatalos figyelmeztetések alapján. Automatikus tény- és minőség-ellenőrzésen mentek át, és a szerkesztőnk naponta szúrópróbaszerűen átnézi a megjelent cikkeket.',
     scFull: 'Teljes leírás és védekezés',
@@ -55,18 +55,52 @@ export const CSALAS_UI = Object.freeze({
   es: {
     scNav: 'Estafas', scTitle: 'Alertas de estafas', scBadge: 'Alerta de estafa',
     scTag: 'Nuevas estafas dirigidas a personas comunes, a partir de avisos oficiales: cada una con un ejemplo señalado, las señales de alerta y qué hacer.',
-    scHeroBadge: 'De avisos oficiales · se actualiza cada día',
+    scHeroBadge: 'De avisos oficiales · revisados cada día',
     scLatest: 'Últimas alertas de estafas', scSigns: 'Aprende a reconocer las señales',
     scSignsLead: 'Guías paso a paso, revisadas con los consejos oficiales de protección al consumidor.',
     scReport: 'Denuncia una estafa', scReportLead: 'En EE. UU., denúnciala aquí:',
     scCountry: 'Fuera de EE. UU., contacta con la policía local o con la autoridad de protección al consumidor.',
-    scEmpty: 'Ahora no hay alertas nuevas. Las guías de abajo muestran los trucos más comunes.',
+    scEmpty: 'Ahora no hay avisos oficiales nuevos. Revisamos las fuentes oficiales cada día y publicamos aquí una alerta cuando se emite una; mientras tanto, los avisos y las guías de abajo muestran los trucos más comunes.',
     scMore: 'Ver todas las alertas de estafas', scImgAlt: 'ejemplo de un mensaje de estafa, no es real', scLapFej: 'Último ejemplo',
     scAi: 'Las alertas de esta página fueron escritas por IA a partir de avisos oficiales. Pasaron controles automáticos de datos y calidad, y nuestro editor comprueba cada día una muestra de los artículos publicados.',
     scFull: 'Descripción completa y cómo protegerte',
     scEarlier: 'Avisos oficiales anteriores de 2026', scWarnFrom: '{f} · aviso oficial',
   },
 });
+
+// 🇭🇺 HAZAI BEJELENTÉS (2026-12-08, user: „ezt kéne javítani!” — külső átnézés: a /hu/scams csak amerikai
+// bejelentőket mutatott). CSAK a hu lapon, a bejelentő doboz ELEJÉN. Minden mondat hivatalos oldalból, 12-08-án
+// elolvasva: KiberPajzs „Ezt tegye, ha online csalás áldozatául esett” (azonnal a bank, majd a rendőrség; kártya
+// felfüggesztése/letiltása) + „Bejelentés, áldozatsegítés” (112, Áldozatsegítő Vonal 116-006, ingyenes, 24 órás) +
+// a főoldal „Csalástípusok röviden” listája; police.hu „Mit tegyek” (112; bármelyik rendőrkapitányság; online e-Papír).
+// Az es lapon NINCS ilyen: a spanyol olvasók több országból jönnek (ott az országfüggetlen mondat marad).
+// Új mondat csak hivatalos forrásból + core/csalas-oldal.test.js.
+export const HELYI_BEJELENTES = Object.freeze({
+  hu: Object.freeze({
+    cim: 'Magyarországon',
+    lepesek: Object.freeze([
+      { kiemelt: 'Azonnal hívd a számlavezető bankodat,', szoveg: 'ha pénzt utaltál, vagy megadtad a kártya- vagy netbankadataidat — a bank felfüggesztheti vagy letilthatja a kártyát.', url: 'https://kiberpajzs.hu/visszaeles-aldozata-lettem' },
+      { kiemelt: 'Utána tegyél feljelentést a rendőrségen:', szoveg: 'sürgős esetben hívd a 112-t, egyébként bármelyik rendőrkapitányságon vagy online, az e-Papíron is megteheted.', url: 'https://www.police.hu/hu/ugyintezes/mit-tegyek' },
+      { kiemelt: 'Áldozatsegítő Vonal: 116-006', szoveg: '— ingyenes, éjjel-nappal hívható.', url: 'https://kiberpajzs.hu/bejelentes-aldozatsegites' },
+    ]),
+    tipusok: 'A leggyakoribb hazai trükkök: hamis banki telefonhívás és SMS, hamisított banki oldal és hívószám, kamu befektetés, eladók átverése az online piactereken.',
+    tobb: 'Részletek és teendők csalástípusonként: KiberPajzs',
+    tobbUrl: 'https://kiberpajzs.hu/',
+    tobbLeiras: '— a Magyar Nemzeti Bank, a rendőrség, a Bankszövetség és más intézmények közös oldala.',
+    forrasCimke: 'forrás',
+    masutt: 'Az Egyesült Államokban itt jelentheted:',
+  }),
+});
+
+/** A lap nyelvének hazai bejelentő blokkja (csak hu), különben üres. */
+export function helyiBejelentesHtml(lang) {
+  const h = Object.hasOwn(HELYI_BEJELENTES, String(lang)) ? HELYI_BEJELENTES[lang] : null;
+  if (!h) return '';
+  const lepes = l => `<li><strong>${esc(l.kiemelt)}</strong> ${esc(l.szoveg)} <a class="sc-local__src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(h.forrasCimke)} ↗</a></li>`;
+  return `<div class="sc-local"><h3>${esc(h.cim)}</h3><ol class="sc-local__list">${h.lepesek.map(lepes).join('')}</ol>
+    <p class="sc-local__types">${esc(h.tipusok)}</p>
+    <p class="sc-local__more"><a href="${esc(h.tobbUrl)}" target="_blank" rel="noopener">${esc(h.tobb)} ↗</a> ${esc(h.tobbLeiras)}</p></div>`;
+}
 
 // A bejelentő helyek neve a megjelenítés nyelvén (az URL ugyanaz — core/csalas-vedekezes.js BEJELENTES).
 const BEJELENTES_NEV = {
@@ -150,7 +184,7 @@ export function csalasFejlecLap({ hirek = [], sz, bejelentes }) {
 }
 
 /** A /scams oldal törzse (a pageShell bodyContent-je). `datumSzoveg` az ISO dátumot írja ki a lap nyelvén. */
-export function csalasOldalHtml({ hirek = [], utmutatok = [], sz, bejelentes, hirdetes = '', fejlec = '', datumSzoveg = iso => String(iso || '').slice(0, 10) }) {
+export function csalasOldalHtml({ hirek = [], utmutatok = [], sz, bejelentes, hirdetes = '', fejlec = '', helyi = '', helyiUtana = '', datumSzoveg = iso => String(iso || '').slice(0, 10) }) {
   // 🗂️ archív (2026-11-28, core/csalas-archiv.js): a `forras`-os elem a 2026-ban már közzétett figyelmeztetés —
   // külön szakaszba, a friss hírek alá, „FBI warning · <eredeti dátum>” címkével.
   const kartya = h => `<li class="sc-card"><a href="${esc(csalasTeljesUt(h.slug))}">
@@ -177,7 +211,7 @@ export function csalasOldalHtml({ hirek = [], utmutatok = [], sz, bejelentes, hi
   ${korabbiSzakasz}
   ${hirdetes}
   ${utm}
-  <section class="sc-report"><h2>${esc(sz.scReport)}</h2><p>${esc(sz.scReportLead)}</p>${bejelentoLista(bejelentes)}
+  <section class="sc-report"><h2>${esc(sz.scReport)}</h2>${helyi}<p>${esc(helyiUtana || sz.scReportLead)}</p>${bejelentoLista(bejelentes)}
     <p class="sc-report__country">${esc(sz.scCountry)}</p></section>
   <p class="ai-disclosure">${esc(sz.scAi)}</p>`;
 }
