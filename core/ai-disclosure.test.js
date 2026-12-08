@@ -254,15 +254,20 @@ t('🔴 a címke és az „AI"-jel kontrasztja ≥ 4,5:1 — világos ÉS söté
   }
 });
 
-t('🔴 a Rólunk oldalon a szerkesztő NYÍLTAN álnév (Sam Calder), és nem állít többet a napi szúrópróbánál (10-12)', () => {
+// 12-08 USER-DÖNTÉS (külső átnézés után): „ne legyen kiírva, hogy álnév, és ne is utaljuk rá!” — a 10-12-i
+// „(a pen name)” jelölés kikerült. Ami MARAD (és ezt őrzi a teszt): a név kint van, nincs kitalált szakértelem
+// vagy „független szakértői csapat” (a user maga vetette el 12-08-án), és nem ígér többet a napi szúrópróbánál.
+t('🔴 a Rólunk oldalon a szerkesztő Sam Calder, álnév-utalás NÉLKÜL, és nem állít többet a napi szúrópróbánál (12-08)', () => {
   assert.ok(sablonTest('buildAboutPage').includes("'aboutTeamH', 'aboutTeamP'"), '🔴 nincs „Ki áll mögötte" kártya');
-  const ALNEV = { en: /\(a pen name\)/, hu: /\(írói álnév\)/, es: /\(un seudónimo\)/ };
   const v = ertekek('aboutTeamP');
   assert.equal(v.length, 3, 'aboutTeamP: nem pontosan 3 nyelven');
+  // álnév-utalás sehol a látható feliratokban (a build.js idézőjeles szövegeiben; a // kommentek nem számítanak)
+  const latszo = src.split('\n').map(sor => sor.replace(/\s\/\/\s.*$/, '')).join('\n');   // sorvégi // kommentek nélkül
+  assert.ok(!/pen name|írói álnév|álnév|seudónimo|pseudonym/i.test(latszo), '🔴 álnév-utalás került egy látható szövegbe (user 12-08: „ne is utaljuk rá!”)');
   v.forEach((s, i) => {
     const l = NYELV[i];
     assert.ok(s.includes('Sam Calder'), `aboutTeamP/${l}: hiányzik a szerkesztő neve`);
-    assert.ok(ALNEV[l].test(s), `🔴 aboutTeamP/${l}: nem mondja ki, hogy álnév (kitalált szerző = megtévesztés)`);
+    assert.ok(!/independent (expert )?team|szakértői csapat|független csapat|equipo (de expertos|independiente)/i.test(s), `🔴 aboutTeamP/${l}: „független (szakértői) csapat” — a user 12-08-án elvetette`);
     assert.ok(!TULIGERES.test(s), `🔴 aboutTeamP/${l}: túlígér`);
     assert.ok(!/years of experience|expert|PhD|journalist|évnyi tapasztalat|szakértő|újságíró|años de experiencia|experto|periodista/i.test(s), `🔴 aboutTeamP/${l}: kitalált szakértelem`);
   });

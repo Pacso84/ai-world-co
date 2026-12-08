@@ -66,7 +66,7 @@ ${kbBlock}`;
 // (2026-07-27: .html NÉLKÜL — a Cloudflare a .html-es alakot átirányítja, a
 //  kanonikus cím a kiterjesztés nélküli; a kb.json is így adja a linkeket.)
 // (Enélkül az őr a saját promptunk által ajánlott /guides.html-t is kivágta.)
-const SITE_PAGES = ['', '/guides', '/tools', '/start', '/glossary', '/wizard', '/about', '/archive', '/support', '/feed.xml'];
+const SITE_PAGES = ['', '/guides', '/tools', '/start', '/glossary', '/about', '/archive', '/support', '/feed.xml'];
 
 // Egységes alak az összehasonlításhoz: kisbetű, záró írásjel/perjel nélkül,
 // www nélkül, hiányzó séma pótolva. (2026-07-21 audit: e nélkül a NAGYBETŰS
