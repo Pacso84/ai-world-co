@@ -79,9 +79,9 @@ function kiemel(md, rx, { utolso = false } = {}) {
 // a mondatból ezt levágjuk, hogy ne ismételje (09-27, élő kép: „If it looks
 // different / If it looks different: …"). Ha a levágás nem biztos, marad az egész.
 const SIKER_ELEJE = {
-  en: /^(?:\*\*)?you['’]ll know (?:it|this|that)(?:['’]s| has| is)? (?:worked|working|done|right)(?:\s+when|:)\s*/i,
+  en: /^(?:\*\*)?you['’]ll know (?:it|this|that)(?:['’]s| has| is)? (?:worked|working|done|right)(?:\s+when\s*:?|:)\s*/i,   // 12-08: „…when: The…" kettőspontja is
   hu: /^(?:\*\*)?akkor [^.!?]{0,60}?,?\s+ha\s+/i,   // a „…, ha" utáni rész marad (az „Akkor tudod, hogy működik, ha …" is)
-  es: /^(?:\*\*)?sabrás que (?:ha )?funcion(?:ó|a)(?:\s+cuando|:)\s*/i
+  es: /^(?:\*\*)?sabrás que (?:ha )?funcion(?:ó|a)(?:\s+cuando\s*:?|:)\s*/i
 };
 const MASKEPP_ELEJE = {
   en: /^(?:\*\*)?if (?:it|yours|your screen|things?) looks? different[:,—–-]?\s*/i,
@@ -94,7 +94,9 @@ function eleje(mondat, rx) {
   // Ilyenkor a teljes félkövér címke a doboz címe: levágjuk a ** párral együtt, a maradék sima szöveg.
   const cimke = String(mondat).match(/^\*\*([^*]+?)\*\*\s*/);
   if (cimke) {
-    const lbl = cimke[1].trim() + ' ';
+    // 12-08 (élő hiba, 19 en + 11 es útmutató): „**You'll know it worked when:**" — a címke végi kettőspontot a
+    // minta nem nyelte el, a tartalék ág „**:** You see…" árva kettőspontot hagyott a doboz elején.
+    const lbl = cimke[1].trim().replace(/\s*[:,—–-]+$/, '') + ' ';
     const lm = lbl.match(rx);
     if (lm && lm[0].length >= lbl.length) {
       const maradek = String(mondat).slice(cimke[0].length).replace(/^[:,—–-]\s*/, '').trim();

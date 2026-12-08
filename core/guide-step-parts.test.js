@@ -136,5 +136,22 @@ t('a honlap TÉNYLEG használja (lépéskártya + feliratok 3 nyelven + Másolá
   assert.match(app, /closest\('\.g-copy'\)/);
 });
 
+t('12-08: kettősponttal záró félkövér címke → nincs árva „**:**" a doboz elején (en + es, élő példák)', () => {
+  assert.equal(dobozSzoveg("**You'll know it worked when:** You see a clear, simple screen with a large empty box.", 'siker', 'en'),
+    'You see a clear, simple screen with a large empty box.');
+  assert.equal(dobozSzoveg('**Sabrás que funcionó cuando:** aparece la lista con tus tareas de hoy.', 'siker', 'es'),
+    'aparece la lista con tus tareas de hoy.');
+  assert.equal(dobozSzoveg('**If it looks different:** tap the menu icon at the top left instead.', 'maskepp', 'en'),
+    'tap the menu icon at the top left instead.');
+  // félkövér nélküli címke kettősponttal (8 en + 3 es élő lap)
+  assert.equal(dobozSzoveg("You'll know it worked when: A box or side panel appears where you can type your request.", 'siker', 'en'),
+    'A box or side panel appears where you can type your request.');
+  assert.equal(dobozSzoveg('Sabrás que funcionó cuando: El botón Install cambie a Manage.', 'siker', 'es'),
+    'El botón Install cambie a Manage.');
+  // a régi, kettőspont nélküli alak változatlan
+  assert.equal(dobozSzoveg("You'll know it worked when the chat box appears at the bottom.", 'siker', 'en'),
+    'the chat box appears at the bottom.');
+});
+
 console.log(`\n${bukott ? '❌' : '✅'} ${pass} sikeres, ${bukott} bukott`);
 process.exit(bukott ? 1 : 0);

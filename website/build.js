@@ -53,7 +53,8 @@ import { keresoForditott, szotarBetolt as seoSzotarBetolt } from '../core/seo-fo
 const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';
 import { elvegzesiIdo, GYIK_ISMETLO_BE } from '../core/faq-ido.js';   // 2026-12-04: a GYIK „Mennyi idő?” = az előkészület ideje, nem az olvasási idő
-import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';   // 🧩 2026-10-23
+import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';
+import { peldaFelkover, terkepCimke } from '../core/utmutato-doboz.js';   // 🧹 12-08: **…** a példa-dobozban, útiterv szóhatáron   // 🧩 2026-10-23
 import { regiBetolt, mezosites, promptKulcs } from '../core/kitoltheto-regi.js';   // 🧩 2026-10-29 régi promptok
 import { elakadasBetolt, elakadasHtml } from '../core/elakadas-html.js';   // 🔧 2026-10-26 „Ha elakadsz” doboz
 import { lepesKepKulcs, elsoMondat, elsoMondatKulcs, ismetlesTores } from '../core/lepes-kep.js';   // 🖼️ 2026-10-23/24
@@ -2284,7 +2285,7 @@ function buildArticlePage(a, { teljes = false } = {}) {
   // magyar/spanyol lapon NEM írjuk ki (2026-12-04, külső bírálat a /hu/ Flux 3.1 Picsart-hírről; szabály:
   // nem angol oldalon nincs angol szöveg). Őr: core/sablon-nyelv.test.js.
   const tagsHtml = a.tags.length && LANG === 'en'
-    ? `<div class="article__tags">${a.tags.map(t => `<span class="minitag">#${escapeHtml(t)}</span>`).join('')}</div>`
+    ? `<div class="article__tags">${a.tags.map(t => `<span class="minitag">#${escapeHtml(t)}</span>`).join(' ')}</div>`   // 12-08: szóköz → szövegként sem „#a#b”
     : '';
   const rovidCsalas = Boolean(CSALAS_FIGYELO_BE && a.csalas && !teljes && a.bodyHtmlRovid);
   const teljesCsalas = Boolean(CSALAS_FIGYELO_BE && a.csalas && teljes);
@@ -2532,8 +2533,7 @@ function guideMapHtml(headings, artKeys) {
     const img = key && existsSync(join(__dirname, 'assets', 'art', key + '.jpg'))
       ? `<img class="g-map__img" src="/assets/art/${key}.jpg" alt="${altSzoveg(h)}" loading="lazy" decoding="async" width="124" height="124">`
       : `<span class="g-map__img g-map__img--f" aria-hidden="true">${i + 1}</span>`;
-    let label = h;
-    if (label.length > 34) label = label.slice(0, 31).trimEnd() + '…';
+    const label = terkepCimke(h);   // 🧹 12-08: szóhatáron vág (core/utmutato-doboz.js)
     return `<a class="g-map__node" href="#step-${i + 1}">
       ${key ? `<span class="g-map__badge">${i + 1}</span>` : ''}${img}
       <span class="g-map__lbl">${escapeHtml(label)}</span></a>`;
@@ -2604,7 +2604,7 @@ function guideSectionHtml(bodyMd) {
       // KITÖLTHETŐ PROMPT + MÁSOLÁS (2026-10-23, core/kitoltheto-prompt.js): a 💬 utáni kódblokk az
       // író „másold be az egészet” blokkja — a Prompt-tár (core/prompt-library.js, 1. szabály) MINDIG
       // promptnak veszi, idézőjel nélkül is. Eddig itt csak az idézőjeles kapott gombot (mérve: 1 a 82-ből).
-      const content = mezosites(kitolthetoHtml(escapeHtml(body).replace(/\n/g, '<br>')), regiMezok(body), { escaped: true });
+      const content = peldaFelkover(mezosites(kitolthetoHtml(escapeHtml(body).replace(/\n/g, '<br>')), regiMezok(body), { escaped: true }));
       return '\n\n<div class="g-prompt"><span class="g-prompt__lbl">💬 ' + lbl + '</span>' + kitoltesTipp(content) + '<span class="g-prompt__box">' + content + send + '</span>' + masolGomb(true) + '</div>\n\n';
     });
   // (1) csak-címke 💬 sor ("💬 **Példa prompt:**") → fűzzük hozzá a következő
@@ -2618,7 +2618,7 @@ function guideSectionHtml(bodyMd) {
       const { prompt: isPrompt, szoveg: txt } = promptJelolt(eredeti);
       const lbl = isPrompt ? tr('tryTyping') : tr('exampleLabel');
       const send = isPrompt ? '<span class="g-prompt__send">➤</span>' : '';
-      const box = isPrompt ? mezosites(kitolthetoHtml(txt), regiMezok(txt), { escaped: false }) : txt;
+      const box = peldaFelkover(isPrompt ? mezosites(kitolthetoHtml(txt), regiMezok(txt), { escaped: false }) : txt);   // 🧹 12-08
       return '\n\n<div class="g-prompt"><span class="g-prompt__lbl">💬 ' + lbl + '</span>' + kitoltesTipp(box) + '<span class="g-prompt__box">' + box + send + '</span>' + masolGomb(isPrompt) + '</div>\n\n';
     });
   return wrapTables(nincsH1(marked.parse(pre)));   // 🔠 2026-11-05: útmutatóban sincs 2. H1
