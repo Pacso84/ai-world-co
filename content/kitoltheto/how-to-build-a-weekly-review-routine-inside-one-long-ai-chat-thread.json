@@ -1,0 +1,69 @@
+{
+  "slug": "how-to-build-a-weekly-review-routine-inside-one-long-ai-chat-thread",
+  "keszult": "2026-12-08T09:40:25.376Z",
+  "promptok": {
+    "1071229a8259": [
+      {
+        "eredeti": "Energy",
+        "hely": "your tracked metric"
+      },
+      {
+        "eredeti": "Open items",
+        "hely": "your open tasks"
+      }
+    ],
+    "a3ca24515bd2": [
+      {
+        "eredeti": "200",
+        "hely": "your word limit"
+      },
+      {
+        "eredeti": "Friday",
+        "hely": "your review day"
+      },
+      {
+        "eredeti": "three",
+        "hely": "your pattern count"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "776a30d47db9": [],
+    "54bd4aa044a8": [
+      {
+        "eredeti": "200 szónál",
+        "hely": "az összefoglalód hossza"
+      },
+      {
+        "eredeti": "pénteki",
+        "hely": "a választott napod"
+      },
+      {
+        "eredeti": "három",
+        "hely": "a mintáid száma"
+      }
+    ]
+  },
+  "promptok_es": {
+    "677cc8db7faa": [
+      {
+        "eredeti": "Energía",
+        "hely": "tu primera métrica"
+      },
+      {
+        "eredeti": "Asuntos pendientes",
+        "hely": "tu segunda métrica"
+      }
+    ],
+    "789b9b6bb69d": [
+      {
+        "eredeti": "200 palabras",
+        "hely": "tu límite de palabras"
+      },
+      {
+        "eredeti": "viernes",
+        "hely": "tu día de revisión"
+      }
+    ]
+  }
+}

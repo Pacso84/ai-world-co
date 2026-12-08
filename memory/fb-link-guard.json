@@ -2,10 +2,10 @@
   "_meta": {
     "note": "FB-linkkorlát-őr. Írja: core/fb-link-guard.js a CI-ban. Helyben CSAK olvasd."
   },
-  "at": "2026-12-07T21:33:09.797Z",
+  "at": "2026-12-08T09:49:12.207Z",
   "riasztva": null,
   "utolsoDontes": "rendben",
-  "alap": 58.5,
+  "alap": 56,
   "napok": {
     "2026-10-18": {
       "fb": 44,
@@ -263,6 +263,11 @@
       "fb": 59,
       "th": 0,
       "posztok": 8
+    },
+    "2026-12-07": {
+      "fb": 107,
+      "th": 0,
+      "posztok": 11
     }
   }
 }
