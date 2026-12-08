@@ -742,6 +742,9 @@ every step without getting lost or misled; the Reviewer rejects guides that fail
   "Alexa" (type "good morning", then say "Alexa, good morning").
 - "Before you start" lists EVERYTHING needed (account, app/website, device,
   free-or-paid plan, rough total time) so nobody hits a surprise blocker later.
+  Every other duration in the guide must fit inside that total time. If an OPTIONAL
+  extra or tip takes longer, say plainly that it is optional ADDITIONAL time (e.g.
+  "this optional extra takes about 15 more minutes") — never a second, different total.
 
 WORKED EXAMPLE — study this contrast, then write EVERY step like the ✅ version
 (this is the single most important thing; the Reviewer rejects vague steps):

@@ -1,0 +1,66 @@
+// 🧹 SZÖVEG-ŐR a kész cikk- és útmutató-lapokon (2026-12-08, user: „ezek a hibák ne forduljanak elő többet”).
+//
+// A 12-08-i külső átnézés négy, a látogató szemében „félkésznek” látszó hibát talált; mind a sablonból
+// jött, és mind javítva (3a960ddd). Ez az őr a CI-ban, a build UTÁN, a deploy ELŐTT nézi az összes en/hu/es
+// cikklapot (core/output-guard.js), és ha bármelyik visszatér, a napi Telegram-riport 🧩 KIMENET-ŐR sorában
+// MAGYARUL szól (lapszám + példa). Nem blokkol (a kimenet-őr `|| true`), de nem is néma.
+//
+//   ARVA_CSILLAG      nyers ** a látható szövegben (kódblokkon kívül) — pl. a 💬 Példa-dobozban (137 lap volt)
+//   ARVA_KETTOSPONT   a ✅/🔄 doboz szövege kettősponttal kezdődik („: You see…”) (41 lap volt)
+//   TERKEP_SZOKOZEP   az útiterv-címke szó közepén vágva („…action bet…”) (~1200 lap volt)
+//   CIMKE_OSSZEFOLY   a #címkék között nincs szóköz → szövegként „#a#b” (minden angol cikk volt)
+//
+// Tiszta függvény (fájlt nem olvas) → core/szoveg-or.test.js a VALÓDI 12-08-i hibás HTML-darabokkal.
+
+const ent = s => String(s ?? '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+const szoveg = h => ent(String(h ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+/** Egy lap hibái: { csillag, kettospont, terkep, cimke } — mindegyik az első példa szövege vagy ''. */
+export function lapSzovegHibak(h) {
+  const html = String(h ?? '');
+  const cikk = (html.match(/<article\b[\s\S]*?<\/article>/) || [''])[0];
+  const ki = { csillag: '', kettospont: '', terkep: '', cimke: '' };
+  if (!cikk) return ki;
+  // 1. árva ** — kód, űrlap, szkript nélkül
+  const lathato = szoveg(cikk.replace(/<(pre|code|textarea|script|style)\b[\s\S]*?<\/\1>/g, ' '));
+  const cs = lathato.match(/.{0,30}\*\*.{0,30}/);
+  if (cs) ki.csillag = cs[0].trim();
+  // 2. doboz-szöveg kettősponttal kezdődik
+  const kp = cikk.match(/class="g-(?:ok|diff)__lbl">[^<]*<\/span>\s*(?:<p>\s*)?(?:<strong>\s*)?:[\s\S]{0,60}/);
+  if (kp) ki.kettospont = szoveg(kp[0].replace(/^[^>]*>/, ''));
+  // 3. útiterv-címke szó közepén: a „…” előtti rész után a lépéscímben NEM szóköz jön
+  const cimkek = [...cikk.matchAll(/class="g-map__lbl">([\s\S]*?)<\/span>/g)].map(m => szoveg(m[1]));
+  const lepesek = [...cikk.matchAll(/class="g-step__h"[^>]*>([\s\S]*?)<\/h[2-4]>/g)].map(m => szoveg(m[1]));
+  cimkek.forEach((c, i) => {
+    if (ki.terkep || !c.endsWith('…') || !lepesek[i]) return;
+    const eleje = c.slice(0, -1);
+    const kov = lepesek[i].startsWith(eleje) ? lepesek[i].charAt(eleje.length) : ' ';
+    if (kov && /[\p{L}\p{N}]/u.test(kov) && !eleje.endsWith('-')) ki.terkep = c;   // „naptár-…” = kötőjelnél, jó
+  });
+  // 4. összeragadt címkék
+  if (/<\/span><span class="minitag">/.test(cikk)) ki.cimke = (cikk.match(/class="article__tags">[\s\S]{0,80}/) || [''])[0].replace(/<[^>]+>/g, '');
+  return ki;
+}
+
+const NEVEK = {
+  csillag: ['ARVA_CSILLAG', 'lapon nyers „**” csillag látszik a szövegben'],
+  kettospont: ['ARVA_KETTOSPONT', 'lapon kettősponttal kezdődik a ✅/🔄 doboz szövege'],
+  terkep: ['TERKEP_SZOKOZEP', 'útmutatóban szó közepén van elvágva az útiterv-címke'],
+  cimke: ['CIMKE_OSSZEFOLY', 'cikkben szóköz nélkül ragadnak össze a #címkék'],
+};
+
+/** @param {{f:string,h:string}[]} lapok  @returns {object[]} kimenet-őr leletek (üres = rendben) */
+export function szovegOrEllenorzes(lapok) {
+  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [] };
+  for (const { f, h } of lapok || []) {
+    const k = lapSzovegHibak(h);
+    for (const t of Object.keys(gyujt)) if (k[t]) gyujt[t].push({ f, pelda: k[t] });
+  }
+  return Object.entries(gyujt).filter(([, v]) => v.length).map(([t, v]) => ({
+    code: NEVEK[t][0],
+    uzenet: `🧹 ${v.length} ${NEVEK[t][1]} — pl. ${v[0].f.replace(/\.html$/, '')}: „${v[0].pelda.slice(0, 60)}”`,
+    db: v.length,
+    pelda: v.slice(0, 10).map(x => x.f),
+  }));
+}
