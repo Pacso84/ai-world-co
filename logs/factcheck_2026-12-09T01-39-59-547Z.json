@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 1,
+  "removed": 0,
+  "cost": 0.01095288,
+  "at": "2026-12-09T01:39:59.547Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 1,
+    "visszautasitva": 1,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-08-28T19-08-01-717Z_apple-ml_LLMs_Are_Not__Consistently__Bayesian__Quantifying_.json",
+      "cim": "LLMs Are Not (Consistently) Bayesian: Quantifying Internal (In)consistencies of LLMs’ Probabilistic Beliefs",
+      "tipus": "hir",
+      "eredmeny": "javitva",
+      "ok_hu": "A forrás általánosságban vizsgálja a nagy nyelvi modelleket, de nem nevezi meg konkrétan, mely modelleket tesztelték, vagy hogy a probléma konkrétan ezeket a kereskedelmi asszisztenseket érintené.",
+      "modell_hu": "Article claims the issue affects 'ChatGPT, Claude, and Gemini' specifically, but the source only discusses LLMs in general without naming these specific commercial assistants."
+    },
+    {
+      "file": "ARTICLE_GUIDE_practice-a-salary-negotiation-with-any-ai-assistant-before-t.json",
+      "cim": "Practice a salary negotiation with any AI assistant before the real talk",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-22T02-26-44-202Z_openai-blog_How_we_built_ChatGPT_s_novel_ad_stack_for_user_tru.json",
+      "cim": "How we built ChatGPT’s novel ad stack for user trust and relevance",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk csak általános állításokat tesz a hirdetési rendszerről, amelyeket a forrás alátámaszt. Helyesen írja le, hogy a nagy nyelvi modell értelmezi a beszélgetést, a hirdetések elkülönülnek a válaszoktól, és méretarányosan releváns hirdetéseket kézbesít - anélkül, hogy konkrét részleteket adna meg,"
+    },
+    {
+      "file": "ARTICLE_GUIDE_practice-answers-for-your-next-job-interview-with-meta-ai.json",
+      "cim": "Practice answers for your next job interview with Meta AI",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-10T03-15-36-180Z_openai-blog_Sophos_cuts_threat_investigation_time_by_96__with_.json",
+      "cim": "Sophos cuts threat investigation time by 96% with OpenAI Daybreak",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás a forrásban nem szereplő állítást hozna be: „An investigation that once took around 38 minutes might now wrap up in about 89 seconds.”",
+      "modell_hu": "a forrás 38 percet ad meg, nem órát"
+    },
+    {
+      "file": "ARTICLE_GUIDE_practice-common-job-interview-questions-with-deepseek.json",
+      "cim": "Practice common job interview questions with DeepSeek",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}

@@ -1,102 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179667578946144",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-07T20:36:29.461Z",
-      "updated": "2026-12-07T20:36:32.782Z"
-    },
-    {
-      "id": "t179667579278520",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-07T20:36:32.785Z",
-      "updated": "2026-12-07T20:36:44.535Z"
-    },
-    {
-      "id": "t179667580463863",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-07T20:36:44.638Z",
-      "updated": "2026-12-07T20:36:44.859Z"
-    },
-    {
-      "id": "t179667580486017",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-07T20:36:44.860Z",
-      "updated": "2026-12-07T20:36:45.071Z"
-    },
-    {
-      "id": "t179667580512363",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-07T20:36:45.123Z",
-      "updated": "2026-12-07T20:37:10.504Z"
-    },
-    {
-      "id": "t179667583050773",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-07T20:37:10.507Z",
-      "updated": "2026-12-07T20:37:13.879Z"
-    },
-    {
-      "id": "t179667583388069",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-07T20:37:13.880Z",
-      "updated": "2026-12-07T20:37:33.760Z"
-    },
-    {
-      "id": "t179667585376383",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-07T20:37:33.763Z",
-      "updated": "2026-12-07T20:38:03.648Z"
-    },
-    {
-      "id": "t179667838569992",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-07T21:19:45.699Z",
-      "updated": "2026-12-07T21:19:45.821Z"
-    },
-    {
-      "id": "t179667838582272",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-07T21:19:45.822Z",
-      "updated": "2026-12-07T21:20:23.838Z"
-    },
-    {
-      "id": "t179667842383995",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-07T21:20:23.839Z",
-      "updated": "2026-12-07T21:20:23.962Z"
-    },
-    {
-      "id": "t179667842399573",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-07T21:20:23.995Z",
-      "updated": "2026-12-07T21:20:49.499Z"
-    },
-    {
       "id": "t179667844950073",
       "title": "Run ellenorzo",
       "status": "done",
@@ -479,33 +383,105 @@
       "agent": "publisher",
       "created": "2026-12-09T00:19:21.124Z",
       "updated": "2026-12-09T00:19:43.433Z"
+    },
+    {
+      "id": "t17967802926408",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-09T01:38:12.640Z",
+      "updated": "2026-12-09T01:38:12.803Z"
+    },
+    {
+      "id": "t179678029280411",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-09T01:38:12.804Z",
+      "updated": "2026-12-09T01:38:46.247Z"
+    },
+    {
+      "id": "t179678032624941",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-09T01:38:46.249Z",
+      "updated": "2026-12-09T01:39:10.921Z"
+    },
+    {
+      "id": "t179678035096775",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-09T01:39:10.967Z",
+      "updated": "2026-12-09T01:39:19.197Z"
+    },
+    {
+      "id": "t179678035919941",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-09T01:39:19.199Z",
+      "updated": "2026-12-09T01:39:19.366Z"
+    },
+    {
+      "id": "t179678035936952",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-09T01:39:19.369Z",
+      "updated": "2026-12-09T01:39:19.565Z"
+    },
+    {
+      "id": "t17967803596454",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-09T01:39:19.645Z",
+      "updated": "2026-12-09T01:39:19.828Z"
+    },
+    {
+      "id": "t179678035983067",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-09T01:39:19.830Z",
+      "updated": "2026-12-09T01:39:20.010Z"
+    },
+    {
+      "id": "t179678036012263",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-09T01:39:20.122Z",
+      "updated": "2026-12-09T01:39:20.312Z"
+    },
+    {
+      "id": "t179678036031346",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-09T01:39:20.313Z",
+      "updated": "2026-12-09T01:39:20.528Z"
+    },
+    {
+      "id": "t179678036053095",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-09T01:39:20.530Z",
+      "updated": "2026-12-09T01:39:33.614Z"
+    },
+    {
+      "id": "t179678037361886",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-09T01:39:33.618Z",
+      "updated": "2026-12-09T01:39:58.093Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179606653009267",
-      "level": "info",
-      "text": "SEO: 4 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-11-30T19:22:10.092Z",
-      "loud": false
-    },
-    {
-      "id": "n179606655460833",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid — practical, varied, and well-balanced across useful everyday tasks. One quick note: double-check that \"Le Chat\" and \"Qwen Chat\" are using their exact current product names bef",
-      "agent": "publisher",
-      "at": "2026-11-30T19:22:34.608Z",
-      "loud": false
-    },
-    {
-      "id": "n179606657021831",
-      "level": "success",
-      "text": "4 hír + 0 útmutató publikálva (költség: $0.0342).",
-      "agent": "ceo",
-      "at": "2026-11-30T19:22:50.218Z",
-      "loud": false
-    },
     {
       "id": "n179606693354129",
       "level": "info",
@@ -1281,37 +1257,33 @@
       "agent": "ceo",
       "at": "2026-12-09T00:19:43.463Z",
       "loud": false
+    },
+    {
+      "id": "n179678038170940",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid — mix of practical how-tos, privacy awareness, and general explainers covers good ground for everyday readers. A couple of things to flag before publish: **Article 8 (Resume)**",
+      "agent": "publisher",
+      "at": "2026-12-09T01:39:41.709Z",
+      "loud": false
+    },
+    {
+      "id": "n179678039813815",
+      "level": "info",
+      "text": "Pipeline lefutott — ma nem volt publikálható új tartalom.",
+      "agent": "ceo",
+      "at": "2026-12-09T01:39:58.138Z",
+      "loud": false
+    },
+    {
+      "id": "n179678046841194",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „An investigation th",
+      "agent": "fact-check",
+      "at": "2026-12-09T01:41:08.411Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179576022436162",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "6 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-27T06:17:04.361Z"
-    },
-    {
-      "id": "m17958015572242",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-27T17:45:57.224Z"
-    },
-    {
-      "id": "m179580198823854",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanús állítás, de a javítás nem mehetett ki (túl nagy átírás (132 szó a 1370-ből)): \"Custom instructions for Gemini in Workspace now av\" — A forrás azt mondja, hogy az egyéni utasítások minden olyan Workspace ügyfél számára elérhetők, akik hozzáférnek a releváns Gemini funkciókhoz, nincs adminisztrátori vezérlés, és nem tesz különbséget ingyenes vs fizetős csomagok között — a cikk feltételezéseke",
-      "ref": "ARTICLE_2026-09-02T19-04-24-112Z_google-workspace_Custom_instructions_for_Gemini_in_Workspace_now_av.json",
-      "open": true,
-      "at": "2026-11-27T17:53:08.238Z"
-    },
     {
       "id": "m17958020246798",
       "from": "fact-check",
@@ -2680,6 +2652,34 @@
       "text": "6 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-09T00:29:46.784Z"
+    },
+    {
+      "id": "m179678037360511",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-09T01:39:33.605Z"
+    },
+    {
+      "id": "m179678041978829",
+      "from": "fact-check",
+      "to": "team",
+      "kind": "fix",
+      "text": "Valótlanná vált részt javítottam egy publikált cikkben: \"LLMs Are Not (Consistently) Bayesian: Quantifying \" — A forrás általánosságban vizsgálja a nagy nyelvi modelleket, de nem nevezi meg konkrétan, mely modelleket tesztelték, vagy hogy a probléma konkrétan ezeket a kereskedelmi asszisztenseket érintené.",
+      "ref": "ARTICLE_2026-08-28T19-08-01-717Z_apple-ml_LLMs_Are_Not__Consistently__Bayesian__Quantifying_.json",
+      "at": "2026-12-09T01:40:19.788Z"
+    },
+    {
+      "id": "m179678046841147",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „An investigation that once took around 38 minutes might now wrap up in about 89 seconds.”): \"Sophos cuts threat investigation time by 96% with \" — a forrás 38 percet ad meg, nem órát",
+      "ref": "ARTICLE_2026-10-10T03-15-36-180Z_openai-blog_Sophos_cuts_threat_investigation_time_by_96__with_.json",
+      "open": true,
+      "at": "2026-12-09T01:41:08.411Z"
     }
   ]
 }
