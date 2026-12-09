@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-09T00:13:06.150Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037208,
+    "original_draft": "2026-12-09T00-11-10-187Z_salesforce_SMB_Leaders_Say_AI_Helps_Them_Stay_Competitive_and.json",
+    "source_id": "salesforce",
+    "source_name": "Salesforce AI Blog (hivatalos)",
+    "source_link": "https://www.salesforce.com/news/stories/smb-ai-trends/",
+    "source_links": [
+      "https://www.salesforce.com/news/stories/smb-ai-trends/"
+    ],
+    "source_snippet_len": 145,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 5274,
+    "source_text_key": "419ef35480f5dcd7",
+    "source_overlap_words": 12,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-09T00:13:18.145Z",
+    "slug": "small-businesses-are-adding-ai-agents-but-many-lack-the-in-house-skill",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 763
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Strong explainer with clear structure, plain-language definitions of AI agents, useful survey data, and a practical What this means for you section. Friendly tone throughout, no prohibited content, no clichés, factual claims match the source report.",
+      "_aiCost": 0.0030252,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-09T00:14:00.891Z",
+    "guide_worthy": false,
+    "pairing_reason": "Survey report about AI agent adoption among SMBs, not an announcement of a specific named feature or tool for consumers to use",
+    "image_v": 2,
+    "image_at": "2026-12-09T00:17:15.977Z",
+    "seo": {
+      "keywords": [
+        "small business AI agents",
+        "AI agents for small business",
+        "small business adding employee",
+        "AI agent setup skills",
+        "small business AI survey",
+        "what is an AI agent"
+      ],
+      "seo_title": "Small Businesses Adding AI Agents, But Lack Skills",
+      "meta_description": "Salesforce's survey of 3,100 small and medium business leaders finds half use AI agents, and over half say setup takes more skill than their team has.",
+      "keresesek": [
+        "small business adding employee"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-09T00:18:46.701Z"
+    },
+    "fact_verified_at": "2026-12-09T00:20:45.735Z"
+  },
+  "article_markdown": "---\ntitle: \"Small Businesses Are Adding AI Agents, But Many Lack the In-House Skills to Set Them Up\"\nsubtitle: \"Salesforce's latest survey of 3,100 small and medium business leaders shows how AI is stretching lean teams, and where the hurdles are.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"ai-agents\", \"small-business\", \"productivity\", \"salesforce\", \"survey\"]\n---\n\n# Small Businesses Are Adding AI Agents, But Many Lack the In-House Skills to Set Them Up\n\n> **In short:** According to Salesforce's seventh Small and Medium Business Trends Report, half of small and medium businesses already use AI agents, and 94% expect to within two years. Over half say setting them up takes more technical skill than their team has, so the real challenge is expertise, not interest.\n\nMost owners and managers know the feeling: the to-do list keeps growing, and the team stays the same size. A growing number of small companies are turning to AI to close that gap, and a new survey shows just how far that trend has spread.\n\n## What the survey found\n\nSalesforce, a company that sells business software, published the findings. It surveyed 3,100 leaders of businesses with 300 or fewer employees across 18 markets. The survey ran from late July to early September 2026, and the answers were self-reported.\n\nHere are the headline numbers the company shared:\n\n- **Half of respondents** say their company uses AI agents today. An AI agent is an AI tool that can carry out a series of steps toward a goal, such as sorting requests or following up on a task, rather than only answering one question at a time.\n- **94% of AI users** say the technology lets their team take on work that used to require more staff.\n- **85% of those using AI** say it is critical for staying competitive without adding headcount, meaning without hiring more people.\n- **71% of small businesses** that already use AI still plan to grow their teams. Few seem to be trading people for software.\n- **89% of leaders** feel optimistic about their company's future, up from 81% in 2024, according to the report.\n\n## The expertise gap\n\nThe most useful finding for practical readers is the skills gap. Fifty-four percent of leaders say setting up AI agents takes more technical know-how than their company has in-house. Among businesses already using agents, that figure is 53%.\n\nIn other words, owners want the tools but often need someone to help set them up. The company's own executive quoted in the announcement described this as a real opportunity for providers that offer ready-to-run tools for lean teams.\n\n## Where the output is better\n\nThe report also looked at quality. Businesses using AI agents were 18% more likely than other AI users to say the output met their quality standards (93% versus 79%). Businesses that had connected their AI to collaboration tools, the chat and workspace apps like Slack and Teams that teams use every day, were 15% more likely to report the same (91% versus 79%).\n\nThe takeaway is simple: AI works better when it can see the information your team already works with. The survey also noted that 68% of AI users still say output usually needs editing, so a human check remains part of the process.\n\n## What this means for you\n\n- **In everyday life**: Notice how much of your week goes to repeat tasks. Those are the first places an AI tool can help, and they're worth reviewing before you add anything new.\n- **For your business or work**: Look at the areas where the survey's users reported the most value, such as customer service (75%) and advertising and campaigns (73%). Start there, and keep a person responsible for checking results.\n- **If you're just getting started**: Begin with one small process and one set of clear instructions. Write down what \"good\" looks like so you can judge the output.\n- **Security and compliance**: The survey found these concerns ranked first or tied for first in 17 of the 18 markets studied. Before you connect any tool to customer data or company accounts, confirm who can access it and what it stores.\n\n## Wrap-up\n\nSmall businesses are adding AI agents quickly, and many are doing it to stay competitive without growing payroll. The main obstacle is not enthusiasm but the know-how to set things up well. Pick one repetitive task this week, write down how you do it today, and check the provider's official documentation to see what their tool can do. Starting small is the fastest way to learn what works for you.",
+  "original_title": "SMB Leaders Say AI Helps Them Stay Competitive and Lean, Even as 54% Lack In-House Agent-Building Expertise"
+}
