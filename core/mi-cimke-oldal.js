@@ -39,21 +39,29 @@ const css = () => `
 .mc-csempe { display: flex; align-items: center; min-height: 64px; padding: 12px 14px; border: 2px solid var(--line, #ddd); border-radius: 14px; background: var(--card, #fff); color: var(--ink, #1c1c1c); font-size: 15.5px; font-weight: 700; line-height: 1.35; cursor: pointer; }
 .mc-csempe:hover { border-color: var(--line-strong, #bbb); }
 .mc-ered { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.mc-valassz { margin: 0; padding: 14px 16px; border: 2px dashed var(--line-strong, #bbb); border-radius: 14px; font-size: 16px; font-weight: 600; color: var(--muted, #666); }
-.mc-kartya { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px 18px; border: 1px solid var(--line, #ddd); border-top: 6px solid var(--muted, #888); border-radius: 14px; background: var(--card, #fff); }
-.mc-kartya--igen { border-top-color: var(--accent, #5f8a76); }
-.mc-kartya--kerdeses { border-top-color: var(--c-creative, #b7791f); }
+.mc-valassz { margin: 0; padding: 14px 16px; border: 2px dashed var(--line-strong, #bbb); border-radius: 14px; font-size: 16px; font-weight: 600; color: var(--ink-soft, #6f6a60); }
+/* 🎨 12-09 dizájn-átnézés: az ÍTÉLET a kártya legerősebb eleme (színezett sáv), a többi csendes. */
+.mc-kartya { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px 18px; border: 1px solid var(--line, #ddd); border-radius: 14px; background: var(--card, #fff); scroll-margin-top: 84px; }
+#mcS1, #mcEredmeny { scroll-margin-top: 72px; }
 .mc-kartya h3 { margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 18px; font-weight: 800; color: var(--ink, #1c1c1c); }
-.mc-itelet { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink, #1c1c1c); }
+.mc-kartya .mc-itelet { display: flex; align-items: center; gap: 8px; margin: 2px 0 4px; padding: 10px 12px; border-radius: 10px; font-size: 19px; font-weight: 800; line-height: 1.25; color: var(--ink, #1c1c1c); background: var(--paper-2, #eae3d6); }
+.mc-kartya .mc-itelet--igen, .mc-osszegzo .mc-o--igen { background: color-mix(in srgb, var(--accent, #5f8a76) 20%, var(--card, #fff)); }
+.mc-kartya .mc-itelet--kerdeses, .mc-osszegzo .mc-o--kerdeses { background: color-mix(in srgb, var(--c-creative, #b08a3e) 20%, var(--card, #fff)); }
 .mc-kartya p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink, #1c1c1c); }
-.mc-kartya h4 { margin: 6px 0 0; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #666); }
-.mc-kartya a { margin-top: auto; padding-top: 6px; font-size: 14.5px; font-weight: 700; color: var(--accent, #5f8a76); }
+.mc-kartya h4 { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink, #1c1c1c); }
+.mc-kartya a { margin-top: auto; padding-top: 6px; font-size: 14.5px; font-weight: 700; color: var(--mc-link); }
+.mc-page { --mc-link: color-mix(in srgb, var(--accent, #5f8a76) 65%, var(--ink, #1c1c1c)); }
+.mc-valasztas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink, #1c1c1c); }
+.mc-valasztas a { display: inline-block; padding: 6px 0; font-size: 15px; font-weight: 700; color: var(--mc-link); white-space: nowrap; }
+.mc-osszegzo { grid-column: 1 / -1; display: none; gap: 8px; }
+.mc-osszegzo a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border-radius: 10px; background: var(--paper-2, #eae3d6); color: var(--ink, #1c1c1c); font-size: 15px; font-weight: 700; text-decoration: none; }
+.mc-osszegzo i { font-style: normal; font-weight: 800; white-space: nowrap; }
 .mc-tipp { margin: 16px 0 0; }
-.mc-lab { margin: 26px 0 8px; font-size: 14px; line-height: 1.6; color: var(--muted, #666); }
+.mc-lab { margin: 26px 0 8px; font-size: 14px; line-height: 1.6; color: var(--ink-soft, #6f6a60); }
 .mc-lab a { color: inherit; }
 .mc-sor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 10px 0; padding: 8px 10px; border-radius: 10px; background: var(--paper-2, #f3f3ef); font-size: 14px; font-weight: 700; }
 .mc-sor i { font-style: normal; font-size: 13px; white-space: nowrap; }
-@media (max-width: 760px) { .mc-valaszto { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mc-ered { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .mc-valaszto { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mc-ered { grid-template-columns: 1fr; } .mc-osszegzo { display: grid; } }
 @media (max-width: 420px) { .mc-valaszto { grid-template-columns: 1fr; } }
 ${HELYZETEK.map(h => `#mcH-${h}:checked ~ .mc-l2 .mc-ered--${h} { display: grid; }
 #mcH-${h}:checked ~ .mc-l1 label[for="mcH-${h}"] { border-color: var(--accent, #5f8a76); background: color-mix(in srgb, var(--accent, #5f8a76) 14%, var(--card, #fff)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #5f8a76) 30%, transparent); }
@@ -83,12 +91,24 @@ function kartya(sz, h, p) {
   const tobb = it !== 'nem' ? `
         <h4>${esc(sz.hogyanCim)}</h4><p>${esc(sz.hogyan[p])}</p>
         <h4>${esc(sz.haCim)}</h4><p>${esc(sz.ha[p])}</p>` : '';
-  return `<article class="mc-kartya mc-kartya--${it}">
+  return `<article class="mc-kartya mc-kartya--${it}" id="mcK-${h}-${p}">
         <h3>${esc(sz.platform[p])}</h3>
-        <p class="mc-itelet">${IKON[it]} ${esc(sz.itelet[it])}</p>
+        <p class="mc-itelet mc-itelet--${it}">${IKON[it]} ${esc(sz.itelet[it])}</p>
         <p>${esc(sz.ok[h][p])}</p>${tobb}
         <a href="${esc(FORRASOK[p])}" target="_blank" rel="noopener">${esc(sz.forras)} ↗</a>
       </article>`;
+}
+
+/** 🎨 12-09: az eredmény eleje — mit választottál (+ vissza a választóhoz), mobilon a 3 ítélet egy pillantásra. */
+function fejresz(sz, h) {
+  const sorok = PLATFORMOK.map(p => {
+    const it = ITELET[h][p];
+    return `<a class="mc-o--${it}" href="#mcK-${h}-${p}"><span>${esc(sz.platform[p])}</span><i>${IKON[it]} ${esc(sz.itelet[it])}</i></a>`;
+  });
+  return `<p class="mc-valasztas"><span>${esc(sz.lapCim)}: <strong>${esc(sz.helyzet[h])}</strong></span><a href="#mcS1">${esc(sz.masik)}</a></p>
+      <nav class="mc-osszegzo" aria-label="${esc(sz.s2)}">
+        ${sorok.join('\n        ')}
+      </nav>`;
 }
 
 /**
@@ -122,6 +142,7 @@ export function miCimkeHtml(sz, { lp = '', hirdetes = '', muhelyHref = '' } = {}
       <div class="fx-lap-fej"><h2 class="fx-lap-h" id="mcS2"><span class="fx-num">2</span>${esc(sz.s2)}</h2></div>
       <p class="mc-valassz">${esc(sz.valassz)}</p>
       ${HELYZETEK.map(h => `<div class="mc-ered mc-ered--${h}">
+      ${fejresz(sz, h)}
       ${PLATFORMOK.map(p => kartya(sz, h, p)).join('\n      ')}
       </div>`).join('\n      ')}
       <p class="fx-warn mc-tipp"><span aria-hidden="true">💡</span> ${esc(sz.tipp)}</p>

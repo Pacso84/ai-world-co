@@ -16,6 +16,7 @@ let pass = 0;
 const t = (nev, fn) => { fn(); pass++; console.log('  ✅ ' + nev); };
 const HIRDETES = '<div class="ad">X</div>';
 const db = (re, s) => (s.match(re) || []).length;
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 console.log('\n🧪 mi-cimke-oldal');
 
@@ -103,7 +104,7 @@ for (const ny of ['en', 'hu', 'es']) {
 t('❗ az ítélet előtt NINCS kérdőjelnek látszó ikon (user 12-08: „a nincs kimondva mért van a kérdőjel a mondat elején? ez így nem helyes!”)', () => {
   for (const ny of ['en', 'hu', 'es']) {
     const html = miCimkeHtml(miCimkeSzoveg(ny), {});
-    assert.ok(!/[❓❔?¿]\s*<|[❓❔]/.test(html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').match(/<p class="mc-itelet">[^<]*<\/p>|<i>[^<]*<\/i>/g).join('')), ny + ': kérdőjeles ikon az ítéletben');
+    assert.ok(!/[❓❔?¿]\s*<|[❓❔]/.test(html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').match(/<p class="mc-itelet[^"]*">[^<]*<\/p>|<i>[^<]*<\/i>/g).join('')), ny + ': kérdőjeles ikon az ítéletben');
     assert.ok(html.includes('⚠️ ' + miCimkeSzoveg(ny).itelet.kerdeses), ny + ': a „nincs kimondva” ítélet ⚠️-tel');
   }
 });
@@ -131,6 +132,58 @@ t('🔌 a build a lapot, a sitemap-sort és a műhely-gombot CSAK a MI_CIMKE_BE 
   const sorok = BUILD.split('\n').filter(l => /MI_CIMKE_UT/.test(l) && /writeFileSync|sitemapUrls\.push|cimkeHref/.test(l));
   assert.ok(sorok.length >= 3, 'hiányzik egy bekötés: ' + sorok.length);
   for (const l of sorok) assert.ok(/MI_CIMKE_BE/.test(l), 'kapcsoló nélküli sor: ' + l.trim());
+});
+
+// 🎨 12-09 DIZÁJN-ÁTNÉZÉS (user: „használjunk dizájn tervezőt!”) — a mért hibák ne térhessenek vissza.
+const stilus = ny => miCimkeHtml(miCimkeSzoveg(ny), {}).match(/<style id="mcCss">([\s\S]*?)<\/style>/)[1];
+const blokkja = (html, h) => html.split(`<div class="mc-ered mc-ered--${h}">`)[1].split('<article')[0];
+
+t('🔤 nincs dupla pont a dátum után (hu: „2026. december 8.. Ezek” — valódi hiba az előnézetben)', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const txt = miCimkeHtml(miCimkeSzoveg(ny), {}).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/g, ' ');
+    assert.ok(!/[^.]\.\.(?!\.)/.test(txt), ny + ': dupla pont: ' + (txt.match(/.{30}[^.]\.\.(?!\.).{10}/) || [''])[0]);
+  }
+});
+
+t('🏷️ az ítélet a kártya legerősebb eleme: színezett sáv ítélet szerinti osztállyal, ≥ 19px', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const html = miCimkeHtml(miCimkeSzoveg(ny), {});
+    for (const h of HELYZETEK) for (const p of PLATFORMOK)
+      assert.ok(html.includes(`id="mcK-${h}-${p}"`), ny + ': kártya-azonosító ' + h + '/' + p);
+    assert.equal(db(/<p class="mc-itelet mc-itelet--(igen|nem|kerdeses)">/g, html), HELYZETEK.length * PLATFORMOK.length, ny);
+  }
+  const fs = Number((stilus('en').match(/\.mc-itelet \{[^}]*font-size: (\d+)px/) || [])[1]);
+  assert.ok(fs >= 19, 'az ítélet betűmérete ≥ 19px (most ' + fs + ')');
+});
+
+t('↩️ az eredmény megmondja, mit választottál, és visszavisz a választóhoz', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const sz = miCimkeSzoveg(ny);
+    const html = miCimkeHtml(sz, {});
+    assert.ok(sz.masik, ny + ': masik szöveg');
+    for (const h of HELYZETEK) {
+      const b = blokkja(html, h);
+      assert.ok(b.includes(esc(sz.helyzet[h])), ny + ': a választás nincs kiírva: ' + h);
+      assert.ok(b.includes('href="#mcS1"') && b.includes(esc(sz.masik)), ny + ': nincs vissza-link: ' + h);
+    }
+  }
+});
+
+t('📱 keskeny kijelzőn összefoglaló: a 3 ítélet egy pillantásra, soronként a részletekhez ugrik', () => {
+  const html = miCimkeHtml(miCimkeSzoveg('hu'), {});
+  for (const h of HELYZETEK) for (const p of PLATFORMOK)
+    assert.ok(blokkja(html, h).includes(`href="#mcK-${h}-${p}"`), 'összefoglaló-sor: ' + h + '/' + p);
+  const c = stilus('hu');
+  assert.ok(/\.mc-osszegzo \{[^}]*display: none/.test(c), 'asztalon rejtve');
+  assert.ok(/@media \(max-width: 760px\) \{[^\n]*\.mc-osszegzo \{ display: grid/.test(c), 'mobilon látszik');
+  assert.ok(/\.mc-osszegzo a \{[^}]*min-height: (4[4-9]|[5-9]\d)px/.test(c), 'koppintási cél ≥ 44px');
+});
+
+t('🌗 kontraszt: a halvány --muted nem szövegszín (2,6–2,9:1 volt), ALL CAPS címke nincs, a forráslink nem halvány zsálya', () => {
+  const c = stilus('en');
+  assert.ok(!/[;{ ]color: var\(--muted/.test(c), 'szöveg --muted színnel');
+  assert.ok(!/text-transform: uppercase/.test(c), 'csupa nagybetűs címke');
+  assert.ok(!/\.mc-kartya a \{[^}]*color: var\(--accent,/.test(c), 'a forráslink halvány zsályazöld (3,7:1)');
 });
 
 console.log('\n✅ mi-cimke-oldal.test: mind a ' + pass + ' eset rendben');
