@@ -1,15 +1,4 @@
 {
-  "2026-10-26": [
-    {
-      "at": "2026-10-26T02:16:57.011Z",
-      "file": "WRITER_2026-10-22T02-26-55-947Z_microsoft-ai_Before_the_ambulance_arrives__How_AI_is_helping_th.json",
-      "action": "block",
-      "reasons": [
-        "The article says the NHS published or issued the announcement and repeatedly calls it an “NHS announcement.” The supplied source identifies Microsoft AI/Microsoft Source—not the NHS—as the publisher of the post about the NHS."
-      ],
-      "confidence": 9
-    }
-  ],
   "2026-11-04": [
     {
       "at": "2026-11-04T03:55:04.838Z",
@@ -278,6 +267,17 @@
         "Step 6 implies users can use 'View backups to look at the chat's backups' — the help article does not mention a 'View backups' option in the chat."
       ],
       "confidence": 8
+    }
+  ],
+  "2026-12-09": [
+    {
+      "at": "2026-12-09T00:13:13.285Z",
+      "file": "WRITER_2026-12-09T00-11-10-186Z_google-workspace__Take_notes_for_me__and_meeting_transcripts_in_Goo.json",
+      "action": "block",
+      "reasons": [
+        "The article lists 'Hindi-free Indonesian' as one of the new languages added — this is a fabrication/garbled rendering. The official announcement lists 'Indonesian' as a new supported language; there is no 'Hindi-free Indonesian' language. This appears to be a confused insertion not supported by the source."
+      ],
+      "confidence": 9
     }
   ]
 }

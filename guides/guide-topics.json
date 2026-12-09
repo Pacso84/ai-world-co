@@ -9553,16 +9553,24 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Ask Duck.ai to act as an interviewer for your job, answer its questions in your own words, and then ask for feedback on how clear your answers were.",
-      "status": "todo",
+      "status": "done",
       "icon": "💼",
       "priority": "balance",
       "proposed_at": "2026-11-24T07:35:55.144Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T07:35:58.621Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
-      }
+        "at": "2026-12-09T00:14:30.522Z",
+        "ok": true,
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+          "title": "Duck.ai - DuckDuckGo Help Pages"
+        }
+      ],
+      "written_at": "2026-12-09T00:15:14.086Z"
     },
     {
       "id": "how-students-can-use-duck-ai-to-explain-hard-ideas-in-plain-",
@@ -9605,7 +9613,7 @@
       "proposed_at": "2026-11-24T07:35:58.329Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T07:35:58.621Z",
+        "at": "2026-12-09T00:14:30.522Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -9624,7 +9632,7 @@
       "proposed_at": "2026-11-24T19:17:09.012Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T19:17:13.213Z",
+        "at": "2026-12-09T00:14:30.522Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -10512,7 +10520,12 @@
       "status": "todo",
       "icon": "🔍",
       "proposed_at": "2026-12-03T09:17:13.287Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-09T00:14:30.522Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-draft-reply-templates-for-common-customer-questions-w",
@@ -10522,10 +10535,11 @@
       "audience": "business",
       "level": "intermediate",
       "angle": "Give an AI assistant your five most common customer questions and your real tone examples, then edit each draft so it still sounds like you.",
-      "status": "todo",
+      "status": "done",
       "icon": "💬",
       "proposed_at": "2026-12-03T09:17:14.569Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-09T00:16:39.165Z"
     },
     {
       "id": "how-to-check-what-personal-details-you-ve-shared-with-an-ai-",
@@ -10713,6 +10727,123 @@
       "icon": "💳",
       "proposed_at": "2026-12-08T09:34:17.343Z",
       "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-use-elevencreative-for-fast-video-voiceovers-like-rya",
+      "company": "ElevenLabs",
+      "tool": "ElevenCreative",
+      "title": "How to use ElevenCreative for fast video voiceovers like Ryanair",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Focus on the workflow: write script first, generate voiceover early to set timing, test different accents for regional markets, iterate quickly on rough versions",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+        "title": "Ryanair goes from script to voiceover in 10 minutes with ElevenCreative"
+      },
+      "created_at": "2026-12-09T00:14:15.444Z"
+    },
+    {
+      "id": "how-to-set-up-a-perplexity-space-for-a-recurring-project-and",
+      "company": "Perplexity",
+      "tool": "Perplexity",
+      "title": "How to Set Up a Perplexity Space for a Recurring Project and Keep Threads Together",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Group related searches into one Space, add standing instructions about tone and sources, and return to the same project without repeating yourself (if your account includes Spaces).",
+      "status": "todo",
+      "icon": "🗂️",
+      "proposed_at": "2026-12-09T00:14:30.491Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to use perplexity ai for free",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-09"
+      }
+    },
+    {
+      "id": "calm-your-lock-screen-using-apple-intelligence-notification-",
+      "company": "Apple",
+      "tool": "Apple Intelligence",
+      "title": "Calm Your Lock Screen: Using Apple Intelligence Notification Summaries",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Learn how Apple Intelligence can condense a pile of stacked notifications into short summaries, so you can see what matters without unlocking your phone every few minutes.",
+      "status": "todo",
+      "icon": "🔔",
+      "priority": "balance",
+      "proposed_at": "2026-12-09T00:15:36.437Z",
+      "proposed_by": "guide-balance"
+    },
+    {
+      "id": "identify-plants-signs-and-places-with-visual-intelligence",
+      "company": "Apple",
+      "tool": "Apple Intelligence",
+      "title": "Identify Plants, Signs and Places with Visual Intelligence",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Learn how to point your iPhone camera at something you don't recognize, like a plant, a restaurant sign or an event poster, and get helpful information about it.",
+      "status": "todo",
+      "icon": "📷",
+      "priority": "balance",
+      "proposed_at": "2026-12-09T00:15:39.328Z",
+      "proposed_by": "guide-balance"
+    },
+    {
+      "id": "how-to-spot-a-fake-job-offer-before-you-share-personal-detai",
+      "company": "",
+      "tool": "",
+      "title": "How to Spot a Fake Job Offer Before You Share Personal Details",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Paste a suspicious job email into an AI assistant to flag common scam signs, then verify the company yourself before sending any personal information.",
+      "status": "todo",
+      "icon": "🕵️",
+      "proposed_at": "2026-12-09T00:16:09.734Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-build-a-personal-prompt-library-you-can-reuse-in-any-",
+      "company": "",
+      "tool": "",
+      "title": "How to Build a Personal Prompt Library You Can Reuse in Any AI Chat",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Save your best prompts in one document with placeholders for the details that change, so you can paste a tested prompt in seconds instead of rewriting it.",
+      "status": "todo",
+      "icon": "🗂️",
+      "proposed_at": "2026-12-09T00:16:12.871Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calend",
+      "company": "",
+      "tool": "",
+      "title": "How to Turn an AI-Drafted Plan Into Reminders in Your Calendar App",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Ask an AI assistant to format a plan with dates and times, then copy it into your calendar app as events or reminders so the plan actually gets followed.",
+      "status": "todo",
+      "icon": "📅",
+      "proposed_at": "2026-12-09T00:16:13.915Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-run-a-two-pass-edit-fix-grammar-first-then-tighten-yo",
+      "company": "",
+      "tool": "",
+      "title": "How to Run a Two-Pass Edit: Fix Grammar First, Then Tighten Your Tone",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Separate the editing work into two prompts, one for mechanical fixes and one for tone, so you can compare each pass and keep only the changes you approve.",
+      "status": "todo",
+      "icon": "✏️",
+      "proposed_at": "2026-12-09T00:16:15.212Z",
+      "proposed_by": "guide-ideas"
     }
   ],
   "trend_proba": [
@@ -10871,6 +11002,10 @@
     {
       "kifejezes": "ai image generator gemini",
       "at": "2026-12-08T09:32:15.486Z"
+    },
+    {
+      "kifejezes": "how to use perplexity ai for free",
+      "at": "2026-12-09T00:14:15.634Z"
     }
   ]
 }

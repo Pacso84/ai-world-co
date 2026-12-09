@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "written_at": "2026-12-09T00:13:37.943Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0038887,
+    "original_draft": "2026-12-09T00-11-10-186Z_google-workspace__Take_notes_for_me__and_meeting_transcripts_in_Goo.json",
+    "source_id": "google-workspace",
+    "source_name": "Google Workspace Updates (hivatalos)",
+    "source_link": "http://workspaceupdates.googleblog.com/2026/12/take-notes-for-me-and-meeting-transcripts-in-Google-Meet-expand-to-25-languages.html",
+    "source_links": [
+      "http://workspaceupdates.googleblog.com/2026/12/take-notes-for-me-and-meeting-transcripts-in-Google-Meet-expand-to-25-languages.html"
+    ],
+    "source_snippet_len": 1500,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 4768,
+    "source_text_key": "8c34ce508d34a43a",
+    "source_overlap_words": 11,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "rejected_at": "2026-12-09T00:13:13.279Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 710
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer with clear hook, good term explanations, balanced 'What this means for you' section, and actionable wrap-up. Factual details track with the source; tone is friendly and respectful throughout.",
+      "_aiCost": 0.003054,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Hitelesség-kapu blokkolta: The article lists 'Hindi-free Indonesian' as one of the new languages added — this is a fabrication/garbled rendering. The official announcement lists 'Indonesian' as a new supported language; there i",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-09T00-11-10-186Z_google-workspace__Take_notes_for_me__and_meeting_transcripts_in_Goo.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-09T00:13:43.428Z",
+    "slug": "google-meet-s-ai-meeting-notes-now-cover-25-languages-what-changes-for",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-09T00:13:53.749Z",
+    "guide_worthy": true,
+    "pairing_reason": "near-duplicate of: How to turn a meeting into clear notes and action items with AI",
+    "image_v": 2,
+    "image_at": "2026-12-09T00:16:59.704Z",
+    "seo": {
+      "keywords": [
+        "google meet ai meeting notes",
+        "google meet ai meeting summary",
+        "google meet meeting ai",
+        "google meet meeting transcripts",
+        "google meet spoken languages",
+        "google meet ai captions"
+      ],
+      "seo_title": "Google Meet AI Meeting Notes Now Support 25 Languages",
+      "meta_description": "Google Meet's Take notes for me feature and meeting transcripts now work in 25 spoken languages, up from 8. Here is what changes for you.",
+      "keresesek": [
+        "google meet ai meeting notes",
+        "google meet ai meeting summary",
+        "google meet ai meeting minutes",
+        "google meet meeting ai",
+        "google meet read ai meeting notes",
+        "record meeting google meet ai"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-09T00:18:40.614Z"
+    },
+    "fact_verified_at": "2026-12-09T00:20:17.017Z"
+  },
+  "article_markdown": "---\ntitle: \"Google Meet's AI Meeting Notes Now Cover 25 Languages: What Changes for You\"\nsubtitle: \"Google says its meeting notes, transcripts and captions now work in many more spoken languages, starting with a December 2026 rollout.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"google-meet\", \"meeting-notes\", \"transcripts\", \"multilingual\", \"workplace-ai\"]\n---\n\n# Google Meet's AI Meeting Notes Now Cover 25 Languages: What Changes for You\n\n> **In short:** Google says its \"Take notes for me\" feature and meeting transcripts in Google Meet now support 25 spoken languages, up from 8. The rollout starts December 8, 2026 and can take up to 15 days to reach everyone on Rapid Release and Scheduled Release domains.\n\nGoogle Meet's AI notetaker used to work in eight spoken languages. Google now says it covers 25, which matters most when a meeting moves between languages and someone ends up typing notes by hand.\n\n## What's new\n\nGoogle is expanding spoken language support for three features:\n\n- **\"Take notes for me\"**: an AI notetaker (a tool that listens to a meeting and writes a summary for you) that works in both virtual and in-person meetings.\n- **Meeting transcripts**: a full, word-by-word written record of what was said, which you can search later.\n- **Captions in recordings**: the on-screen text Meet generates for recorded meetings.\n\nPreviously these worked in English, French, German, Italian, Japanese, Korean, Portuguese (Brazil) and Spanish. Google says 17 new spoken languages are being added, along with European Portuguese and regional versions of Arabic and Mandarin Chinese. The new additions include Czech, Danish, Dutch, Finnish, Greek, Hebrew, Indonesian, Malay, Norwegian (Bokmål), Polish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.\n\nGoogle points to global organizations across Europe, the Middle East, Africa (often shortened to EMEA) and the Asia-Pacific region (APAC) as the teams this helps most. Think regional syncs, client calls and project reviews that cross borders.\n\n## How it works in practice\n\nA few details from the announcement affect how you'll use this:\n\n- **One language per meeting.** Hosts and participants pick a single spoken language in Meet or Calendar settings. The automatic notes and transcripts then follow the host's chosen language.\n- **Shorter notes in the new languages.** The \"Quick notes\" summary tab and the \"Longer notes\" option stay limited to the original eight languages. Meetings in the newer languages get Standard-length notes.\n- **No recording from iPhone.** People can't start a recording on iOS, though speech is still captured and captioned when someone starts a recording on a supported device.\n\nGoogle also says there's no new admin control for these languages. Availability follows your organization's existing settings, and the new languages appear automatically in the spoken language menu once an admin has enabled the feature.\n\n## What this means for you\n\n- **In everyday life**: If you attend a community or school meeting held in one of the new languages, you may be able to get a written record without taking notes yourself. Check whether the feature is available through your account first.\n- **For your business or work**: Teams that span several countries can keep one shared record of a meeting, in the language people actually spoke. Google lists the eligible editions, including Business Standard and Plus, Enterprise Standard and Plus, and several education and add-on options. Confirm which one your organization has before you plan around it.\n- **If you're just getting started**: Ask your admin whether \"Take notes for me\" and transcripts are turned on for your account. Then, before an important meeting, check the spoken language setting in Meet or Calendar so the notes match the conversation.\n- **If you already use it**: Try running a short test meeting in a second language, then compare the Standard-length notes and the full transcript. Notice where the summary misses a name or a number, and plan to double-check those details before sharing notes with clients.\n\n## Wrap-up\n\nGoogle says the update lets global teams capture meetings in 25 spoken languages, with clear limits on which note formats are included. The main takeaway is simple: check your edition and your language setting before you rely on the feature. Your next step today is to open Google's Help Center article on \"Take notes for me\" in Google Meet and see whether your account is covered.",
+  "original_title": "“Take notes for me” and meeting transcripts in Google Meet expand to 25 languages"
+}

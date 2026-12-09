@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-09T00:12:52.091Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037503,
+    "original_draft": "2026-12-09T00-11-18-468Z_snowflake_How_Snowflake_Cut_Variance_Commentary_to_Minutes_w.json",
+    "source_id": "snowflake",
+    "source_name": "Snowflake Blog (hivatalos)",
+    "source_link": "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-variance-commentary",
+    "source_links": [
+      "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-variance-commentary"
+    ],
+    "source_snippet_len": 105,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "1097e8437af8ce3a",
+    "source_overlap_words": 11,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-09T00:13:22.369Z",
+    "slug": "snowflake-cut-month-end-variance-commentary-from-hours-to-minutes-with",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 765
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Strong explainer that teaches readers about AI in accounting without condescension. Technical terms are clearly defined, the rules-first approach is explained accessibly, and all claims are properly attributed to Snowflake. The three-audience What this means for you section is particularly well-tailored. No prohibited content, no invented facts, no clichés.",
+      "_aiCost": 0.0029196,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-09T00:14:06.204Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a case study about Snowflake's internal use of AI for its own finance team, not a product or feature offered to users",
+    "image_v": 2,
+    "image_at": "2026-12-09T00:17:40.665Z",
+    "seo": {
+      "keywords": [
+        "month-end variance commentary",
+        "flux analysis AI",
+        "AI for month-end close",
+        "variance analysis AI accounting",
+        "flux commentary automation",
+        "accountant review AI drafts",
+        "Snowflake AI accounting"
+      ],
+      "seo_title": "Snowflake Cuts Month-End Variance Commentary to Minutes",
+      "meta_description": "Snowflake says its AI drafts each month-end variance explanation in under 5 minutes, and accountants sign off on every one.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-09T00:18:53.824Z"
+    },
+    "fact_verified_at": "2026-12-09T00:20:38.070Z"
+  },
+  "article_markdown": "---\ntitle: \"Snowflake Cut Month-End Variance Commentary From Hours to Minutes With AI\"\nsubtitle: \"Snowflake says its AI-assisted flux analysis now drafts each account explanation in under 5 minutes, and accountants still sign off on every one.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"finance\", \"accounting\", \"month-end-close\", \"enterprise-ai\", \"workplace-ai\"]\n---\n\n# Snowflake Cut Month-End Variance Commentary From Hours to Minutes With AI\n\n> **In short:** Snowflake says a tool it built on its own data platform now drafts month-end variance commentary in under 5 minutes per account, down from 2 to 4 hours, across more than 450 ledger accounts. AI writes only the final wording, and an accountant reviews and signs off on every explanation.\n\nEvery month, finance teams have to explain why the numbers moved. For a company with hundreds of accounts, that explanation work can eat up a large share of the close. Snowflake's account of how it handled this shows what a careful, rules-first approach to AI in the back office can look like.\n\n## The problem: explaining every big number\n\nEach month, Snowflake's accountants write what the company calls variance commentary for every material account. A **variance** is the difference between one period and another, such as this month's travel spending versus last month's. **Commentary** is the written explanation of what caused that difference. A **material account** is one large enough that it must be explained. The process of hunting down these differences is called **flux analysis** (flux just means change).\n\nAccording to Snowflake, drafting one explanation used to take an accountant 2 to 4 hours. The work included pulling data from the company's **ERP** (enterprise resource planning, the main system that runs the company's books), building spreadsheets, finding the causes, and writing the text by hand. Each account followed its own rules, so there was no single shortcut.\n\n## How the work is split\n\nSnowflake describes a clear split between two kinds of work.\n\n- **The exact part** runs on rules-based **SQL** (a language for querying databases, here set up as fixed steps). This covers the materiality thresholds, which accounts link to which drivers, the calculations, and whether a reviewer has signed off. The same inputs always produce the same result, which matters for an audit.\n- **The readable part** is the final explanation. AI is used only here, and only after the rules have already found the causes.\n\nThe company also set a firm rule it calls \"no evidence, no sentence.\" If the rules don't find a real driver, the AI doesn't invent one. The gap gets flagged for a person to investigate.\n\n## What accountants still control\n\nSnowflake says the tool runs automatically at the start of the close, on business day 5. It drafts an explanation for every material account, and the accountants review the drafts in one place. They can accept, edit, or rewrite each one, and only the signed version is filed. The company also says it compares each signed version with the AI draft and uses the differences to improve future prompts and templates.\n\nSnowflake estimates that accountants will save hundreds of hours a year, and it reports a 60% cut in total time spent on flux commentary, including review. These are the company's own figures from its internal close, not independently checked results.\n\n## What this means for you\n\n- **If you work in finance or accounting**: the useful idea is the split between rules and writing. Ask which parts of your reports must be exact and repeatable, and keep those in a system you can audit. Let AI help only with drafting wording, and keep a person responsible for sign-off.\n- **If you lead a team**: Snowflake's \"no evidence, no sentence\" rule is worth copying in any setting. Tell your team that a missing explanation is better than a made-up one, and make flagging gaps part of the normal workflow.\n- **If you work outside finance**: the same pattern applies to weekly reports, sales summaries, or project updates. Tie each sentence in an AI draft back to a number or source you can point to.\n\n## Wrap-up\n\nSnowflake's example is a reminder that AI works best when it handles the readable last step, while rules and people handle the parts that must be exact and accountable. The company's own numbers suggest large time savings, but they come from its internal close, so treat them as one team's experience. If you work with recurring reports, try this today: list the sentences you write every month, mark which ones depend on a fixed calculation, and decide where a person must always check the result.",
+  "original_title": "How Snowflake Cut Variance Commentary to Minutes with AI"
+}

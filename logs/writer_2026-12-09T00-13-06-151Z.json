@@ -1,0 +1,91 @@
+{
+  "started_at": "2026-12-09T00:12:03.913Z",
+  "drafts_total": 4,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 0,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 3,
+    "html": 1,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0160606,
+  "by_article": [
+    {
+      "draft": "2026-12-09T00-11-10-186Z_google-workspace__Take_notes_for_me__and_meeting_transcripts_in_Goo.json",
+      "writer_output": "WRITER_2026-12-09T00-11-10-186Z_google-workspace__Take_notes_for_me__and_meeting_transcripts_in_Goo.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 4768,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0037592,
+      "duration_ms": 12260,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+      "writer_output": "WRITER_2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 5610,
+      "source_overlap_words": 13,
+      "cost_usd": 0.0036888,
+      "duration_ms": 11758,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-09T00-11-18-468Z_snowflake_How_Snowflake_Cut_Variance_Commentary_to_Minutes_w.json",
+      "writer_output": "WRITER_2026-12-09T00-11-18-468Z_snowflake_How_Snowflake_Cut_Variance_Commentary_to_Minutes_w.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0037503,
+      "duration_ms": 12194,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-09T00-11-10-187Z_salesforce_SMB_Leaders_Say_AI_Helps_Them_Stay_Competitive_and.json",
+      "writer_output": "WRITER_2026-12-09T00-11-10-187Z_salesforce_SMB_Leaders_Say_AI_Helps_Them_Stay_Competitive_and.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 5274,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0037208,
+      "duration_ms": 12165,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 1,
+  "termek_extra": 0,
+  "finished_at": "2026-12-09T00:13:06.151Z",
+  "duration_seconds": 62.238
+}

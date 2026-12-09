@@ -1,38 +1,34 @@
 {
-  "at": "2026-12-08T09:34:28.682Z",
+  "at": "2026-12-09T00:14:49.316Z",
   "probak": 6,
-  "sikeres": 0,
+  "sikeres": 1,
   "sikertelen": [
     {
-      "cim": "How to Turn a Long Report into Five Plain-English Bullet Points",
-      "eszkoz": "Z.ai",
+      "cim": "How to Ask Claude to Compare Two Versions of a Document and Explain Changes",
+      "eszkoz": "Claude",
       "ok": "nincs illő súgócikk"
     },
     {
-      "cim": "How to Write a Calm Reply to an Angry Customer Email",
-      "eszkoz": "Z.ai",
-      "ok": "nincs illő súgócikk"
+      "cim": "How to Set Up a Perplexity Space for a Recurring Project and Keep Threads Together",
+      "eszkoz": "Perplexity",
+      "ok": "a súgó cikklistája nem jött le",
+      "atmeneti": true
     },
     {
-      "cim": "How to Use Brave Leo to Summarize a Long Article Without Leaving the Page",
-      "eszkoz": "Brave Leo",
-      "ok": "a súgó csak termékoldal — csak bevezető írható"
-    },
-    {
-      "cim": "How to Use Z.ai as a Study Partner Without Letting It Write Your Essay",
-      "eszkoz": "Z.ai",
-      "ok": "nincs illő súgócikk"
-    },
-    {
-      "cim": "How to Understand a Confusing Letter or Notice in Plain English",
-      "eszkoz": "Z.ai",
-      "ok": "nincs illő súgócikk"
+      "cim": "Chatting Privately With Duck.ai: What to Share and What to Keep to Yourself",
+      "eszkoz": "Duck.ai",
+      "ok": "a cikkből nem írható útmutató"
     },
     {
       "cim": "How to Check Permissions Before Adding the Grok Bot to Microsoft Teams",
       "eszkoz": "Grok",
       "ok": "a súgó cikklistája nem jött le",
       "atmeneti": true
+    },
+    {
+      "cim": "How to Use Brave Leo to Rewrite an Email in a Friendlier Tone",
+      "eszkoz": "Brave Leo",
+      "ok": "a súgó csak termékoldal — csak bevezető írható"
     }
   ]
 }

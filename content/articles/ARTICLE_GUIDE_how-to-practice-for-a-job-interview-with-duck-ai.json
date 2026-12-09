@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-practice-for-a-job-interview-with-duck-ai",
+    "company": "DuckDuckGo",
+    "tool": "Duck.ai",
+    "icon": "💼",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+        "title": "Duck.ai - DuckDuckGo Help Pages"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-09T00:15:14.085Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0052217,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-09T00:15:23.182Z",
+    "slug": "how-to-practice-for-a-job-interview-with-duck-ai",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1550
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [
+        "Minor: The specific limit of 'up to five chats' for pinning lacks the same attribution given to other factual claims ('According to DuckDuckGo...') — consider adding attribution or softening to 'up to five chats, depending on your settings'"
+      ],
+      "verdict": "A well-structured, friendly guide that clearly explains a useful practice technique for everyday people. The step-by-step instructions are thorough and include helpful fallbacks for different devices. The writer correctly notes DuckDuckGo as the source for storage claims. One small attribution gap on the five-chat limit doesn't undermine the overall reliability of a guide that correctly directs readers to official help pages for the most current UI details.",
+      "_aiCost": 0.0040176,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-09T00:18:34.060Z",
+    "seo": {
+      "keywords": [
+        "practice for a job interview",
+        "practice questions for a job interview",
+        "Duck.ai job interview practice",
+        "practice interview with AI",
+        "mock job interview with AI",
+        "job interview practice chat"
+      ],
+      "seo_title": "How to Practice for a Job Interview With Duck.ai",
+      "meta_description": "Practice for a job interview by having Duck.ai play the interviewer, answer its questions in your own words, and ask for feedback on clarity.",
+      "keresesek": [
+        "practice for a job interview",
+        "practice questions for a job interview",
+        "practice job"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-09T00:19:08.526Z"
+    },
+    "fact_verified_at": "2026-12-09T00:20:00.399Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Practice for a Job Interview With Duck.ai\"\nsubtitle: \"Use Duck.ai as a practice interviewer, answer its questions in your own words, and get clear feedback on how you came across.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"DuckDuckGo\"\ntool: \"Duck.ai\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"duck-ai\", \"job-interview\", \"practice\"]\n---\n\n# How to Practice for a Job Interview With Duck.ai\n\n> **In short:** You can ask Duck.ai to play a job interviewer, answer its questions by typing, and then ask for feedback on how clear your answers were. Duck.ai can't replace a real hiring manager or a career coach, and it only knows what you tell it about the job.\n\nPracticing out loud, even alone, is one of the most useful ways to feel calmer before an interview. This guide is for anyone who has a job interview coming up and wants a low-pressure way to rehearse. You'll set up a practice session, answer questions in your own words, and ask for feedback you can act on. You don't need any technical background.\n\n## Before you start\n\n- **A device with internet and a web browser.** A computer, tablet or phone will work, though the exact layout will differ between them.\n- **Access to Duck.ai.** You can reach it directly or from DuckDuckGo search results. Free models are available, and the official help center lists which models come with DuckDuckGo subscription plans (Plus and Pro). Some advanced models may need a paid plan.\n- **The job title and a few details about the role.** Have the job posting open in another tab so you can copy key requirements.\n- **Total time: about 20 minutes.**\n\n## Step 1 — Open Duck.ai and start a fresh chat\n\nGo to Duck.ai directly in your browser. You can also get there from DuckDuckGo search results, where Duck.ai lets you move from a normal search into a follow-up conversation. Look for a way to start a new chat, usually a button or option that says something like \"new chat\" or a plus sign near the top or side of the page. Starting fresh keeps your practice session separate from any older conversations.\n\nWhat you should see is an empty conversation with a message box where you can type. Once you send a message, your text appears in the conversation and the AI's reply begins to appear beneath it. Duck.ai's own help center explains that each model responds differently, so your replies may vary a little from what's described here.\n\n**IF IT LOOKS DIFFERENT:** If you don't see a new-chat option, open the Duck.ai page and look for a message box you can type into. Layouts vary between phone and computer and change over time, so the official DuckDuckGo help pages have the most current details.\n\nYou'll know it worked when you have an empty conversation with a message box ready for your first message.\n\n## Step 2 — Ask Duck.ai to act as your interviewer\n\nType a clear setup message that tells Duck.ai exactly what you want. Be specific about the role and the format. Duck.ai works from the instructions you give it, so the more detail you provide, the more realistic the practice becomes. Keep the message short enough that you can read it again before you send it. Send it with the button next to the message box, or by pressing Enter on your keyboard.\n\nThe AI will usually respond with a first question, though it might also ask you a clarifying question about the role first. That's normal. Answer it briefly, then continue. Don't worry about being perfect at this stage.\n\n💬 Example: \"Act as a job interviewer for a [job title] role. Ask me one question at a time, and wait for my answer before you ask the next one.\"\n\n**IF IT LOOKS DIFFERENT:** If the first reply is a long list of questions, reply with: \"Please ask just one question at a time.\" This keeps the practice closer to a real conversation.\n\nYou'll know it worked when Duck.ai responds with an interview question for the role you named.\n\n## Step 3 — Answer in your own words\n\nType your answer to the question as you would say it out loud in a real interview. A good starting point is to describe a real example from your experience, what you did, and what happened as a result. Write in complete, natural sentences. Don't copy phrases from the job posting or from a sample answer you found somewhere else, because the goal is to sound like you.\n\nAfter you send your answer, Duck.ai will usually reply with either a follow-up question or a short comment before the next question. Treat that as the interviewer's next move. Keep going for four to six questions so you get a real feel for the rhythm of an interview.\n\n💬 Example: \"In my last role as a [your role], I handled customer complaints. I listened first, then I found a solution that made the customer happy and helped the team avoid the same issue.\"\n\n**IF IT LOOKS DIFFERENT:** If the reply moves on too fast or asks something unrelated, type \"Please stay on the same question and ask a follow-up.\" You can also pause and reread the reply before typing.\n\nYou'll know it worked when Duck.ai responds to your specific answer, not just with a generic new question.\n\n## Step 4 — Ask for feedback on how clear your answers were\n\nWhen you've answered several questions, ask Duck.ai to step out of the interviewer role and give you feedback. Be specific about what you want it to judge. Asking about clarity, structure and examples gives you more useful feedback than asking \"was that good?\" Ask for one or two things to keep and one or two things to improve, so you have a clear next step.\n\nThe feedback is an AI's opinion based on your typed text. It can point out where an answer was hard to follow, but it can't tell you how a real hiring panel will react, and it doesn't know the company's culture unless you tell it.\n\n💬 Example: \"Please stop the interview and give me feedback on how clear my last two answers were. Tell me one thing that worked well and two things I could make simpler.\"\n\n**IF IT LOOKS DIFFERENT:** If the feedback is vague, reply with: \"Give me one concrete sentence I could rewrite, and show me how.\" Specific feedback is more helpful than a general compliment.\n\nYou'll know it worked when Duck.ai gives you named points to keep and improve, and you can point to the exact sentence it means.\n\n## Step 5 — Keep your practice chat so you can return to it\n\nDuck.ai has a Recent Chats feature that lets you come back to earlier conversations. According to DuckDuckGo, these chats are stored on your device rather than on its servers. Find your recent chats list, usually from a menu or sidebar option on the Duck.ai page. Pinning your practice conversation keeps it at the top of the list. You can pin up to five chats, and pinned chats are protected from the Fire Button, the feature DuckDuckGo describes for clearing chats.\n\nPinning is optional, but it's useful if you plan to practice over several days. If you finish and no longer need the session, you can delete it individually from the list. Be careful with the Fire Button, because it can clear unpinned chats.\n\n**IF IT LOOKS DIFFERENT:** If you can't find the recent chats list, look for a history or sidebar option in the Duck.ai page. The official DuckDuckGo help pages describe these features in more detail.\n\nYou'll know it worked when your practice conversation appears in your recent chats list, and pinned chats stay at the top.\n\n## Common mistakes\n\n- **Expecting a real interview.** Duck.ai is useful for rehearsing wording and pacing, but it can't judge your body language or know what the real interviewer will ask. Fix this by using it as one practice tool and also rehearsing with a friend or family member.\n- **Asking for answers instead of feedback.** If you ask Duck.ai to write your answers, you'll sound rehearsed in the real interview. Fix this by drafting your own answer first, then asking for feedback on it.\n- **Losing a good practice session.** Unpinned chats can be cleared with the Fire Button. Fix this by pinning the conversation before you clear anything, and deleting only the chats you no longer need.\n\n## What this means for you\n\n- **In everyday life:** Practice a hard conversation, like asking for a raise or explaining a problem to a landlord, by setting up a role-play the same way.\n- **For your business or work:** Rehearse a presentation or a client call by asking Duck.ai to play the skeptical listener and give feedback on your clarity.\n- **If you're just getting started:** Start with Steps 1 and 2 today. Ask for just one question and answer it. That's enough to see how the practice feels.\n\n## Try it now\n\nOpen Duck.ai, start a new chat, and send the setup message from Step 2 with your job title filled in. Answer the first question in two or three sentences. You'll have your first practice answer done in under two minutes.",
+  "original_title": "How to Practice for a Job Interview With Duck.ai"
+}

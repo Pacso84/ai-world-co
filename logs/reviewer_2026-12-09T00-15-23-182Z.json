@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-09T00:15:14.235Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00469857,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-practice-for-a-job-interview-with-duck-ai.json",
+      "article": "ARTICLE_GUIDE_how-to-practice-for-a-job-interview-with-duck-ai.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0040176
+    }
+  ],
+  "finished_at": "2026-12-09T00:15:23.182Z",
+  "duration_seconds": 8.947
+}

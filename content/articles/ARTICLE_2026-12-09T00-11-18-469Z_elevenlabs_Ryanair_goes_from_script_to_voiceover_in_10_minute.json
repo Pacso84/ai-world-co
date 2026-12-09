@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "written_at": "2026-12-09T00:12:38.458Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0036888,
+    "original_draft": "2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+    "source_id": "elevenlabs",
+    "source_name": "ElevenLabs Blog (hivatalos)",
+    "source_link": "https://elevenlabs.io/blog/ryanair",
+    "source_links": [
+      "https://elevenlabs.io/blog/ryanair"
+    ],
+    "source_snippet_len": 135,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 5610,
+    "source_text_key": "6c9e3853b597ef99",
+    "source_overlap_words": 13,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-09T00:13:25.080Z",
+    "slug": "ryanair-says-ai-voiceovers-now-take-minutes-not-weeks-in-ad-work",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 747
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured case study that explains technical terms in plain language, maintains a respectful and encouraging tone, and provides actionable takeaways in the 'What this means for you' section. No prohibited content, no clichéd phrasing, and all quoted claims are attributed to Ryanair's own account rather than stated as universal facts.",
+      "_aiCost": 0.0025338,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-09T00:14:15.444Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-elevencreative-for-fast-video-voiceovers-like-rya",
+    "image_v": 2,
+    "image_at": "2026-12-09T00:17:56.556Z",
+    "seo": {
+      "keywords": [
+        "AI voiceover for video ads",
+        "ElevenCreative",
+        "Ryanair AI voiceover",
+        "text to speech for video",
+        "AI voice for Spanish ads",
+        "animatic for video ads"
+      ],
+      "seo_title": "Ryanair Says AI Voiceovers Take Minutes, Not Weeks",
+      "meta_description": "See how Ryanair's creative team writes a script, turns it into a voiceover in about 10 minutes with ElevenCreative, and tests ads faster.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-09T00:18:59.429Z"
+    },
+    "fact_verified_at": "2026-12-09T00:20:29.063Z"
+  },
+  "article_markdown": "---\ntitle: \"Ryanair Says AI Voiceovers Now Take Minutes, Not Weeks, in Ad Work\"\nsubtitle: \"How one airline's creative team writes, voices and tests ads and help videos with ElevenCreative, and what that pace means for anyone making video.\"\ncategory: \"creative\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"ai-voice\", \"text-to-speech\", \"video-production\", \"creative-workflow\", \"elevenlabs\"]\n---\n\n# Ryanair Says AI Voiceovers Now Take Minutes, Not Weeks, in Ad Work\n\n> **In short:** Ryanair, Europe's largest airline group by passenger numbers, says its in-house team now writes a script and turns it into a voiceover in about 10 minutes using ElevenCreative, the creative platform from ElevenLabs. The company says this lets it test ideas and update videos far faster than traditional recording.\n\nMost video projects stall at the same point: the words are written, but nobody can hear them yet. Ryanair's creative team is trying a different order, and its experience offers useful lessons for anyone who makes videos, presentations or training clips.\n\n## The old order and the new one\n\nRyanair's team writes, directs and animates the airline's ad campaigns and help center videos. According to the company, a traditional ad leaves the voiceover for last. The script goes through rounds of review, then casting, scheduling and recording. Richard Walsh, creative lead for video at Ryanair, says a script can reach its 25th version before a voice actor is even chosen.\n\nNow the voiceover comes first. Walsh writes the script, generates the voice with text to speech (software that turns written words into spoken audio) and adds music. That first rough pass sets the timing of the whole piece. He can then build a rough animated version, called an animatic, in an hour or two. Walsh says the team can produce work that is \"90% finished\" this way, and the last 10% is refinement.\n\n## Why hearing it early matters\n\nWalsh says that hearing an idea early changes how decisions get made. On one project, he had music and a voiceover before he had a storyboard (a panel-by-panel sketch of the scenes). The people deciding whether to make the ad could listen instead of imagining a script on paper.\n\nSpeed also changes which ideas get made at all. Ryanair used the tool for a short social spot about a single app feature, one that probably would never have had the budget for a full traditional production. Walsh describes the result as an idea he would otherwise have had to give up on.\n\n## Accents and late changes\n\nAccent matters too. Ryanair ran its winter seat sale campaign in several countries, and Walsh says a Spanish ad needs a voice from Spain, not one from Latin America. He says ElevenCreative lets him choose Spanish as spoken in Spain, and even regional languages such as Catalan.\n\nLate script changes used to mean re-recording in every market. Walsh says he can now work in a new line at almost any stage, which he describes as \"faster and more fluid.\"\n\n## What this means for you\n\n- **If you make ads or marketing videos**: Consider writing and hearing the script before you commit to filming. A rough voice track can show you the timing and rhythm early.\n- **If you run a team or a small business**: Think about where your slowest step is. For many teams, it is waiting for approvals, not making the content itself.\n- **If you make help or training videos**: Ryanair says its help center has more than 200 videos in nine languages, and that updating one video takes minutes. Keep your scripts editable so changes are cheap.\n- **If you're just getting started**: Write a 30-second script, read it aloud, then try generating a voice for it with any text-to-speech tool you can access. Notice where you pause and where the message gets lost.\n- **If you already use it**: Test the same script in two accents or two tones, then compare which version your viewers would understand faster. Keep notes on the changes that made the biggest difference.\n\n## Wrap-up\n\nRyanair's story is one company's experience, and the figures it shares, like the 10-minute script-to-voice pace, come from its own account. The main lesson is a change in order: hear your idea first, then decide what to film. To try this yourself today, pick one short piece of content you are planning, write its script, and read it aloud with a timer. If the rhythm feels off, you have just found the most useful edit you could make.",
+  "original_title": "Ryanair goes from script to voiceover in 10 minutes with ElevenCreative"
+}

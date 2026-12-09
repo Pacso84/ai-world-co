@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-12-09T00:13:06.309Z",
+  "total": 4,
+  "passed": 3,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01226214,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-09T00-11-10-187Z_salesforce_SMB_Leaders_Say_AI_Helps_Them_Stay_Competitive_and.json",
+      "article": "ARTICLE_2026-12-09T00-11-10-187Z_salesforce_SMB_Leaders_Say_AI_Helps_Them_Stay_Competitive_and.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0030252
+    },
+    {
+      "writer": "WRITER_2026-12-09T00-11-18-468Z_snowflake_How_Snowflake_Cut_Variance_Commentary_to_Minutes_w.json",
+      "article": "ARTICLE_2026-12-09T00-11-18-468Z_snowflake_How_Snowflake_Cut_Variance_Commentary_to_Minutes_w.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029196
+    },
+    {
+      "writer": "WRITER_2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+      "article": "ARTICLE_2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0025338
+    }
+  ],
+  "truth_blocked": 1,
+  "finished_at": "2026-12-09T00:13:25.080Z",
+  "duration_seconds": 18.771
+}

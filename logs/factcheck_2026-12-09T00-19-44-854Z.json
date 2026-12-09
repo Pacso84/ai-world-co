@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.009561179999999999,
+  "at": "2026-12-09T00:19:44.854Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-draft-reply-templates-for-common-customer-questions-w.json",
+      "cim": "How to Draft Reply Templates for Common Customer Questions Without Sounding Robotic",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-practice-for-a-job-interview-with-duck-ai.json",
+      "cim": "How to Practice for a Job Interview With Duck.ai",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-09T00-11-10-186Z_google-workspace__Take_notes_for_me__and_meeting_transcripts_in_Goo.json",
+      "cim": "“Take notes for me” and meeting transcripts in Google Meet expand to 25 languages",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Az összes ellenőrizhető ténybeli állítás egyezik a forrással: a nyelvek száma (25), a bevezetés dátuma (2026. december 8.), az eredeti 8 nyelv, az új nyelvek listája, egy nyelv per megbeszélés korlátozás, a Quick notes/Longer notes csak az eredeti 8 nyelven érhető el, iOS felvétel korlátozás, és nin"
+    },
+    {
+      "file": "ARTICLE_2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+      "cim": "Ryanair goes from script to voiceover in 10 minutes with ElevenCreative",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "a cikk pontosan tükrözi az összes állítást a hivatalos forrásból"
+    },
+    {
+      "file": "ARTICLE_2026-12-09T00-11-18-468Z_snowflake_How_Snowflake_Cut_Variance_Commentary_to_Minutes_w.json",
+      "cim": "How Snowflake Cut Variance Commentary to Minutes with AI",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "All claims in the article are supported by the source text - the time reductions (2-4 hours to under 5 minutes), the 450+ accounts, the rules-based SQL vs AI split, the business day 5 timing, the hundreds of hours saved, and the 60% reduction are all accurately stated."
+    },
+    {
+      "file": "ARTICLE_2026-12-09T00-11-10-187Z_salesforce_SMB_Leaders_Say_AI_Helps_Them_Stay_Competitive_and.json",
+      "cim": "SMB Leaders Say AI Helps Them Stay Competitive and Lean, Even as 54% Lack In-House Agent-Building Expertise",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása pontosan megfelel a forrásszövegnek"
+    }
+  ]
+}

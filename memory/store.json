@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-08T09:40:20.733Z"
+    "updated": "2026-12-09T00:19:08.689Z"
   },
   "items": [
     {
@@ -12,9 +12,9 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 997,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 1002,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -26,9 +26,9 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 1466,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 1471,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-08T09:36:30.026Z",
-      "accessCount": 375,
-      "salience": 0.9998931912037037,
+      "lastAccessed": "2026-12-09T00:19:08.689Z",
+      "accessCount": 376,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-08T09:36:30.026Z",
-      "accessCount": 372,
-      "salience": 0.9998931912037037,
+      "lastAccessed": "2026-12-09T00:19:08.689Z",
+      "accessCount": 373,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-08T09:36:30.026Z",
-      "accessCount": 365,
-      "salience": 0.9998931912037037,
+      "lastAccessed": "2026-12-09T00:19:08.689Z",
+      "accessCount": 366,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -1353,12 +1353,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T09:48:45.563Z",
-      "lastAccessed": "2026-11-29T16:39:11.951Z",
-      "accessCount": 104,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-09T00:13:13.291Z",
+      "accessCount": 105,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 102,
-      "lastRepeat": "2026-11-29T16:39:11.951Z"
+      "repeats": 103,
+      "lastRepeat": "2026-12-09T00:13:13.291Z"
     },
     {
       "id": "m1784307723565467",
@@ -1595,12 +1595,12 @@
         "parse-fail"
       ],
       "created": "2026-07-18T16:43:38.198Z",
-      "lastAccessed": "2026-12-08T09:29:47.668Z",
-      "accessCount": 14,
-      "salience": 0.2931477513888889,
-      "tier": "cold",
-      "repeats": 14,
-      "lastRepeat": "2026-12-08T09:29:47.668Z"
+      "lastAccessed": "2026-12-09T00:12:03.727Z",
+      "accessCount": 15,
+      "salience": 0.44314775138888884,
+      "tier": "warm",
+      "repeats": 15,
+      "lastRepeat": "2026-12-09T00:12:03.727Z"
     },
     {
       "id": "m1784402595193346",
@@ -2059,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 322,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 324,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,9 +2567,9 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 850,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 855,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3503,9 +3503,9 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 330,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 332,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-12-06T05:29:07.322Z"
@@ -3950,9 +3950,9 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 550,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 555,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -4543,9 +4543,9 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 549,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 554,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -6098,9 +6098,9 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 84,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 89,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -6220,12 +6220,12 @@
         "guide"
       ],
       "created": "2026-08-17T00:45:58.307Z",
-      "lastAccessed": "2026-12-01T11:13:50.387Z",
-      "accessCount": 314,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-09T00:16:42.720Z",
+      "accessCount": 315,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 63,
-      "lastRepeat": "2026-11-23T04:43:23.268Z"
+      "repeats": 64,
+      "lastRepeat": "2026-12-09T00:16:42.720Z"
     },
     {
       "id": "m1786927579866855",
@@ -6321,9 +6321,9 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 347,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 349,
+      "salience": 1,
       "tier": "hot",
       "repeats": 50,
       "lastRepeat": "2026-12-06T16:49:27.255Z"
@@ -6717,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 328,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 330,
+      "salience": 1,
       "tier": "hot",
       "repeats": 24,
       "lastRepeat": "2026-11-28T05:30:18.690Z"
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whichever comes first' and that users can find a 'View backups' option in the — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: The article lists 'Hindi-free Indonesian' as one of the new languages added — this is a fabrication/garbled rendering. The official announcement lists — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-05T16:49:50.218Z",
-      "accessCount": 62,
-      "salience": 0.8087843462962964,
+      "lastAccessed": "2026-12-09T00:13:13.287Z",
+      "accessCount": 63,
+      "salience": 0.9587843462962964,
       "tier": "hot",
-      "repeats": 62,
-      "lastRepeat": "2026-12-05T16:49:50.218Z"
+      "repeats": 63,
+      "lastRepeat": "2026-12-09T00:13:13.287Z"
     },
     {
       "id": "m1788833241347628",
@@ -11718,9 +11718,9 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 62,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 67,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12134,9 +12134,9 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 51,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 53,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12389,9 +12389,9 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 23,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 25,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12419,9 +12419,9 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 23,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 25,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12434,9 +12434,9 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-08T09:32:52.705Z",
-      "accessCount": 16,
-      "salience": 0.9997925796296296,
+      "lastAccessed": "2026-12-09T00:16:15.797Z",
+      "accessCount": 18,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12704,9 +12704,9 @@
         "article"
       ],
       "created": "2026-12-07T20:36:12.551Z",
-      "lastAccessed": "2026-12-08T09:30:55.005Z",
-      "accessCount": 6,
-      "salience": 0.9997380888888889,
+      "lastAccessed": "2026-12-09T00:13:25.993Z",
+      "accessCount": 11,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12752,6 +12752,21 @@
       "lastAccessed": "2026-12-07T20:36:32.765Z",
       "accessCount": 0,
       "salience": 0.9782277925925926,
+      "tier": "hot"
+    },
+    {
+      "id": "m1796775193281558",
+      "scope": "iro",
+      "text": "The article lists 'Hindi-free Indonesian' as one of the new languages added — this is a fabrication/garbled rendering. The official announcement lists 'Indonesian' as a new supported language; there is no 'Hindi-free Indonesian' language. This appears to be a confused insertion not supported by the source.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-09T00:13:13.281Z",
+      "lastAccessed": "2026-12-09T00:13:13.281Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],
