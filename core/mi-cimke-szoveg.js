@@ -135,6 +135,7 @@ const EN = {
   ellenorizve: d => `Checked against the platforms’ official pages on ${d}. These rules change often, so open the official source before you post. This is general information, not legal advice.`,
   datum: 'en-US',
   lapCim: 'Your post',
+  masik: 'Pick something else',
 };
 
 const HU = {
@@ -223,9 +224,10 @@ const HU = {
   },
   forras: 'Hivatalos forrás',
   tipp: 'Nem vagy biztos benne? Jelöld. A YouTube és a TikTok is azt mondja, hogy maga a címke nem csökkenti az elérést.',
-  ellenorizve: d => `A platformok hivatalos oldalaival egyeztetve: ${d}. Ezek a szabályok gyakran változnak, ezért posztolás előtt nyisd meg a hivatalos forrást. Ez általános tájékoztatás, nem jogi tanács.`,
+  ellenorizve: d => `A platformok hivatalos oldalaival egyeztetve: ${String(d).replace(/.$/, '')}. Ezek a szabályok gyakran változnak, ezért posztolás előtt nyisd meg a hivatalos forrást. Ez általános tájékoztatás, nem jogi tanács.`,
   datum: 'hu-HU',
   lapCim: 'A posztod',
+  masik: 'Másikat választok',
 };
 
 const ES = {
@@ -317,6 +319,7 @@ const ES = {
   ellenorizve: d => `Comprobado con las páginas oficiales de las plataformas el ${d}. Estas normas cambian a menudo, así que abre la fuente oficial antes de publicar. Esto es información general, no asesoramiento legal.`,
   datum: 'es-ES',
   lapCim: 'Tu publicación',
+  masik: 'Elegir otra opción',
 };
 
 export const MI_CIMKE_SZ = { en: EN, hu: HU, es: ES };
