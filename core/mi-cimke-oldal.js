@@ -18,7 +18,7 @@
 import { PLATFORMOK, HELYZETEK, ITELET, FORRASOK, ELLENORIZVE } from './mi-cimke-szoveg.js';
 
 /** 🔒 Kapcsoló: a segítő látható-e élesben (lap + sitemap + a műhely 8. lépésének gombja). Csak user-jóváhagyással `true`. */
-export const MI_CIMKE_BE = false;   // ⏳ 12-08: előnézetre vár — BE: true (a user „igen”-je után)
+export const MI_CIMKE_BE = true;   // ✅ 12-09: BE (user az előnézet után: „igen kapcsoljuk de tudod teszt verzió azt kell kiirni”) — a 🧪 próbaverzió-jelzés kötelező (teszt őrzi)
 
 /** A lap útvonala (nyelvi előtag nélkül). */
 export const MI_CIMKE_UT = 'ai-label';
