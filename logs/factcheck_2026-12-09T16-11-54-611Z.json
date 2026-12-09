@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.01158732,
+  "at": "2026-12-09T16:11:54.611Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-10-07T03-13-46-175Z_openai-blog_How_Jump_Trading_is_scaling_quant_research_with_Ch.json",
+      "cim": "How Jump Trading is scaling quant research with ChatGPT",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan visszaadja a forrás lényegét. A forrás konkrétan „GPT-6 Astra” modellt említ, a cikk „ChatGPT”-t mond, de ez elfogadható általánosítás, nem ellentmondás. A cikk helyesen írja le a hosszabb AI munkafolyamatokat, az emberi felügyelet fontosságát, és a kvantitatív kutatás kontextusát."
+    },
+    {
+      "file": "ARTICLE_GUIDE_practice-common-job-interview-questions-with-qwen-before-the.json",
+      "cim": "Practice common job interview questions with Qwen before the real interview",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-24T02-07-11-499Z_nvidia-blog_Sakeena_Fiza_Helps_NVIDIA_Hardware_Succeed_at_Scal.json",
+      "cim": "Sakeena Fiza Helps NVIDIA Hardware Succeed at Scale",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Nincs ellentmondás - a cikk pontosan tükrözi a forrás idézeteit és tényeket a validációs mérnök Sakeena Fiza munkájáról"
+    },
+    {
+      "file": "ARTICLE_GUIDE_prepare-talking-points-for-your-next-performance-review-with.json",
+      "cim": "Prepare talking points for your next performance review with Grok",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-24T02-07-11-499Z_meta-ai_Introducing_Ray-Ban_Meta_Audio_and_More_AI_Glasses.json",
+      "cim": "Introducing Ray-Ban Meta Audio and More AI Glasses Styles",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk egy magyarázó, amely helyesen írja le az általános koncepciókat anélkül, hogy konkrét tényállításokat tenne, amelyek ellentmondanak a forrásoknak. Pontosan jellemzi: a Ray-Ban Meta Audio hangra fókuszált szemüveget; az AI szemüveget hangasszisztenssel; a VR szemüveget körülbelül 100 grammos s"
+    },
+    {
+      "file": "ARTICLE_GUIDE_prompt-basics.json",
+      "cim": "How to write a clear prompt that gets better AI answers",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "Az útmutató időkapszszintelen általános tanácsokat ad a promptolásról, amelyek nem hivatkoznak olyan konkrét funkciókra, verziókra vagy termékekre, amelyek elavulhatnának."
+    }
+  ]
+}
