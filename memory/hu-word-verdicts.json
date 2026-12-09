@@ -133,6 +133,7 @@
     "amögött",
     "anamorphikus",
     "angolgyakorlásban",
+    "animatikot",
     "animátorokat",
     "annotátor",
     "annotátori",
@@ -1016,6 +1017,8 @@
     "fiókösszekapcsolást",
     "flashcardokat",
     "flashkártya",
+    "fluxelemzésnek",
+    "fluxmagyarázatokra",
     "foc-edzés",
     "fogalmatlan",
     "foley",
@@ -1178,6 +1181,7 @@
     "hangokra",
     "hangokról",
     "hangom",
+    "hangomat",
     "hangomon",
     "hangon",
     "hangosdeszkaként",
@@ -2885,6 +2889,7 @@
     "tankönyvet",
     "tanulságok",
     "tanulságokat",
+    "tanulságokkal",
     "tanulságokká",
     "tanulókártyacsomaggá",
     "tanárod",
@@ -3109,6 +3114,7 @@
     "udvatlanság",
     "ugrókötélgyakorlatba",
     "ugyanazhoz",
+    "ugyanezről",
     "ukat",
     "univerális",
     "unokahúgod",
@@ -6759,11 +6765,16 @@
       "correct": "kávéról",
       "at": "2026-12-08",
       "mondattal": true
+    },
+    "bokm": {
+      "correct": "bokmål",
+      "at": "2026-12-09",
+      "mondattal": true
     }
   },
   "scan": {
-    "at": "2026-12-08",
-    "files": 992,
-    "candidates": 12
+    "at": "2026-12-09",
+    "files": 998,
+    "candidates": 7
   }
 }

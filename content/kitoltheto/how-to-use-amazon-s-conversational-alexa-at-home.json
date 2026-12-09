@@ -1,6 +1,6 @@
 {
   "slug": "how-to-use-amazon-s-conversational-alexa-at-home",
-  "keszult": "2026-11-08T03:28:00.324Z",
+  "keszult": "2026-12-09T00:22:25.157Z",
   "promptok": {
     "ce95002ba490": [
       {
@@ -73,6 +73,16 @@
       {
         "eredeti": "tíz perc",
         "hely": "a főzési időd"
+      }
+    ],
+    "a0b427263908": [
+      {
+        "eredeti": "bevásárlólistámon",
+        "hely": "a listád neve"
+      },
+      {
+        "eredeti": "ma",
+        "hely": "a napod"
       }
     ]
   },

@@ -243,6 +243,7 @@
     "google-meet-can-now-translate-speech-in-63-languages-what-it-means-for",
     "google-meet-gets-a-new-after-meeting-helper-and-quantum-safe-encryptio",
     "google-meet-now-sends-1080p-video-on-the-web-by-default-what-it-means-",
+    "google-meet-s-ai-meeting-notes-now-cover-25-languages-what-changes-for",
     "google-meet-s-ai-notetaker-is-getting-screenshots-soon-what-changes-fo",
     "google-meet-s-ai-notetaker-now-works-for-in-person-meetings-here-s-wha",
     "google-s-ai-updates-keep-coming-here-s-what-to-do-about-it",
@@ -375,6 +376,7 @@
     "how-to-draft-a-short-kind-message-to-a-teacher-or-landlord-about-a-pro",
     "how-to-draft-a-simple-monthly-budget-when-your-income-is-irregular",
     "how-to-draft-a-wedding-speech-when-you-have-no-idea-where-to-start",
+    "how-to-draft-reply-templates-for-customer-questions-without-sounding-r",
     "how-to-edit-part-of-an-image-with-ai-without-changing-the-rest",
     "how-to-edit-your-phone-photos-with-simple-text-instructions-in-meta-ai",
     "how-to-explain-a-hard-topic-to-a-child-at-their-level-not-yours",
@@ -442,6 +444,7 @@
     "how-to-plan-and-build-a-product-demo-video-with-an-ai-avatar",
     "how-to-plan-meals-and-a-grocery-budget-with-ai",
     "how-to-practice-for-a-job-interview-with-an-ai-mock-interviewer-tonigh",
+    "how-to-practice-for-a-job-interview-with-duck-ai",
     "how-to-practise-a-salary-negotiation-out-loud-with-an-ai-coach",
     "how-to-prepare-for-a-job-interview-using-a-pasted-job-post",
     "how-to-prepare-for-your-next-job-interview-using-free-ai-tools",
@@ -684,7 +687,6 @@
     "plan-a-week-long-trip-itinerary-with-copilot-from-a-simple-destination",
     "plan-a-week-of-family-dinners-and-a-matching-grocery-list-with-qwen",
     "plan-a-weekend-getaway-itinerary-with-grok-in-10-minutes",
-    "plan-a-weekend-trip-from-a-one-line-idea-with-cohere",
     "plan-a-weekend-trip-with-le-chat-a-4-step-itinerary-for-any-city",
     "plan-your-next-holiday-create-a-custom-travel-itinerary-with-meta-ai",
     "planning-a-weekend-trip-with-kimi-one-question-at-a-time",
@@ -709,6 +711,7 @@
     "robotaxis-explained-what-s-real-what-s-hype-and-what-s-coming-to-your-",
     "rtx-spark-laptops-are-here-local-ai-power-in-a-premium-windows-pc",
     "running-ai-image-generators-on-your-own-computer-a-beginner-s-guide",
+    "ryanair-says-ai-voiceovers-now-take-minutes-not-weeks-in-ad-work",
     "safely-rename-a-batch-of-photos-with-a-github-copilot-script",
     "salesforce-and-aws-connect-business-data-to-the-ai-tools-teams-already",
     "salesforce-plans-to-acquire-cresta-to-expand-its-ai-phone-support",
@@ -735,9 +738,11 @@
     "sheets-canvas-now-works-in-28-more-languages-what-it-means-for-you",
     "sign-language-ai-how-computers-are-learning-to-read-hand-signs",
     "simplify-a-dense-paragraph-into-plain-english-with-cohere-today",
+    "small-businesses-are-adding-ai-agents-but-many-lack-the-in-house-skill",
     "small-language-models-explained-the-lighter-ai-on-your-phone",
     "snowflake-and-microsoft-bring-company-data-into-the-office-tools-you-a",
     "snowflake-coco-bots-what-the-always-on-data-agents-do-and-who-they-re-",
+    "snowflake-cut-month-end-variance-commentary-from-hours-to-minutes-with",
     "snowflake-s-audit-team-cut-fieldwork-time-in-half-with-ai",
     "snowflake-says-ai-cut-its-monthly-sales-forecast-from-a-week-to-hours",
     "southeast-asia-s-digital-economy-is-projected-to-reach-368-billion-in-",
@@ -788,7 +793,6 @@
     "triggers-agents-and-skills-how-amazon-quick-breaks-down-ai-tasks",
     "try-free-ai-demos-in-your-browser-with-hugging-face-spaces",
     "turn-a-casual-selfie-into-a-clean-linkedin-headshot-with-one-gemini-pr",
-    "turn-a-long-email-thread-into-a-3-bullet-summary-with-copilot-in-outlo",
     "turn-a-meeting-transcript-into-a-to-do-list-with-owners-and-deadlines-",
     "turn-a-messy-review-into-a-polished-testimonial-with-gemini",
     "turn-a-messy-spreadsheet-export-into-clean-data-with-copilot",
@@ -979,7 +983,6 @@
     "write-a-polite-refund-request-email-in-2-minutes-with-chatgpt",
     "write-a-quick-project-status-update-for-your-team-with-le-chat",
     "write-a-resume-from-scratch-even-with-no-work-experience",
-    "write-a-short-linkedin-bio-from-your-job-title-with-cohere",
     "write-marketing-emails-fast-with-cohere-s-text-generation",
     "writing-a-heartfelt-thank-you-speech-for-a-community-award-with-qwen-c",
     "writing-rubrics-faster-with-ai-what-google-classroom-gives-teachers-to",
@@ -1501,13 +1504,15 @@
     "kimi-k3-is-now-on-databricks-what-that-signals-about-the-ai-market": {
       "eltunt_at": "2026-12-01T11:33:53.706Z",
       "bejelentve": [
-        "2026-12-01T11:33:53.706Z"
+        "2026-12-01T11:33:53.706Z",
+        "2026-12-09T00:28:45.229Z"
       ]
     },
     "what-ai-capability-levels-mean-for-everyday-users": {
       "eltunt_at": "2026-12-01T11:33:53.706Z",
       "bejelentve": [
-        "2026-12-01T11:33:53.706Z"
+        "2026-12-01T11:33:53.706Z",
+        "2026-12-09T00:28:45.229Z"
       ]
     },
     "how-ai-is-helping-students-with-disabilities-plan-their-future": {
@@ -1550,6 +1555,24 @@
       "eltunt_at": "2026-12-06T05:40:29.639Z",
       "bejelentve": [
         "2026-12-06T05:40:29.639Z"
+      ]
+    },
+    "plan-a-weekend-trip-from-a-one-line-idea-with-cohere": {
+      "eltunt_at": "2026-12-09T00:28:45.229Z",
+      "bejelentve": [
+        "2026-12-09T00:28:45.229Z"
+      ]
+    },
+    "turn-a-long-email-thread-into-a-3-bullet-summary-with-copilot-in-outlo": {
+      "eltunt_at": "2026-12-09T00:28:45.229Z",
+      "bejelentve": [
+        "2026-12-09T00:28:45.229Z"
+      ]
+    },
+    "write-a-short-linkedin-bio-from-your-job-title-with-cohere": {
+      "eltunt_at": "2026-12-09T00:28:45.229Z",
+      "bejelentve": [
+        "2026-12-09T00:28:45.229Z"
       ]
     }
   }
