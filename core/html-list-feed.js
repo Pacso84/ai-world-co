@@ -26,19 +26,45 @@ import { nemLatinArany } from './sitemap-discovery.js';
 const DAY = 24 * 60 * 60 * 1000;
 const host = u => { try { return new URL(u).hostname.replace(/^www\./i, '').toLowerCase(); } catch { return ''; } };
 
+// 🌐 NYELVI ELŐTAG (2026-12-09): a Kimi 12-07 körül a blogcikkeit kimi.com/blog/<cím> helyett kimi.com/en/blog/<cím>
+// alatt listázza (a régi cím 302-vel oda visz) → a minta 0 linket talált. Az előtagot (csak valódi nyelvkód: en, zh-cn…)
+// a mintaillesztésnél és a „látott”-összevetésnél figyelmen kívül hagyjuk; a hír linkje a VALÓDI (új) cím marad.
+const NYELVKOD = /^(en|zh|ja|ko|de|fr|es|pt|it|ru|ar|hi|id|vi|th|tr|nl|pl|sv|uk|he|ms)(-[a-z]{2,4})?$/i;
+
+/** Az URL az első útvonal-szakasz nyelvkódja nélkül (pl. /en/blog/x → /blog/x), záró / nélkül. */
+export function nyelvElotagNelkul(url) {
+  try {
+    const u = new URL(url);
+    const reszek = u.pathname.split('/').filter(Boolean);
+    if (reszek.length > 1 && NYELVKOD.test(reszek[0])) reszek.shift();
+    return `${u.protocol}//${u.host}/${reszek.join('/')}`.replace(/\/+$/, '');
+  } catch { return String(url || '').replace(/\/+$/, ''); }
+}
+
+/**
+ * A hírgyűjtőnek: azok a linkek, amelyek MÁSIK nyelvi alakban (pl. /blog/x ↔ /en/blog/x) már látottak.
+ * Ezeket látottnak kell jelölni, különben a dátum nélküli régi bejegyzések (Kimi) új hírként zúdulnának be.
+ */
+export function latottNyelviValtozat(items, seenLinks) {
+  const latott = new Set([...(seenLinks || [])].map(nyelvElotagNelkul));
+  if (!latott.size) return [];
+  return (items || []).map(i => i && i.link).filter(l => l && !seenLinks.has(l) && latott.has(nyelvElotagNelkul(l)));
+}
+
 /** A listaoldal HTML-jéből az AZONOS domainű, mintára illő linkek (sorrendtartó, egyedi). */
 export function listaLinkek(html, listUrl, pathInclude) {
   const rx = pathInclude ? new RegExp(pathInclude, 'i') : null;
   const sajat = host(listUrl);
-  const lista = String(listUrl || '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+  const lista = nyelvElotagNelkul(String(listUrl || '').replace(/[?#].*$/, ''));
   const ki = [];
   const volt = new Set();
   for (const m of String(html || '').matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"'#]+)["']/gi)) {
     let abs;
     try { abs = new URL(m[1], listUrl).href.replace(/[?#].*$/, ''); } catch { continue; }
     if (host(abs) !== sajat) continue;                    // CSAK a cég saját domainje
-    if (abs.replace(/\/+$/, '') === lista) continue;       // maga a listaoldal nem hír
-    if (rx && !rx.test(abs)) continue;
+    const elotagNelkul = nyelvElotagNelkul(abs);
+    if (elotagNelkul === lista) continue;                  // maga a listaoldal (bármely nyelvi alakja) nem hír
+    if (rx && !rx.test(abs) && !rx.test(elotagNelkul)) continue;
     const kulcs = abs.replace(/\/+$/, '');
     if (volt.has(kulcs)) continue;
     volt.add(kulcs);
@@ -62,8 +88,17 @@ async function szoveg(url, fetchFn) {
  */
 export async function fetchHtmlListFeed(source, { fetchFn = fetch, limit = 10 } = {}) {
   try {
-    const linkek = listaLinkek(await szoveg(source.url, fetchFn), source.url, source.path_include);
-    if (!linkek.length) return { ok: false, items: [], stale: 0, error: 'a listaoldalon nincs illeszkedő link' };
+    const html = await szoveg(source.url, fetchFn);
+    const linkek = listaLinkek(html, source.url, source.path_include);
+    if (!linkek.length) {
+      // 🩺 2026-12-09: a hibaüzenet mutasson mintát a lap saját linkjeiből — a riportból/naplóból így kiderül,
+      // mire változott a cikkek címe (a Kiminél 2 napig csak annyi látszott: „nincs illeszkedő link”).
+      const minta = listaLinkek(html, source.url, null).map(u => { try { return new URL(u).pathname; } catch { return u; } });
+      const kulcs = (() => { try { return new URL(source.url).pathname.split('/').filter(Boolean).pop() || ''; } catch { return ''; } })();
+      const elol = kulcs ? [...minta.filter(p => p.includes(kulcs)), ...minta.filter(p => !p.includes(kulcs))] : minta;
+      const pelda = elol.slice(0, 3).join(', ');
+      return { ok: false, items: [], stale: 0, error: 'a listaoldalon nincs illeszkedő link' + (pelda ? ` (saját linkek pl.: ${pelda})` : ' (a lapon nincs saját link)') };
+    }
     const cutoff = Date.now() - (source.max_age_days ?? 30) * DAY;
     const items = [];
     let stale = 0;

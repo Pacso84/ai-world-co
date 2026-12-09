@@ -398,7 +398,11 @@ async function main() {
     // alapállapot — látottnak jelöljük őket, különben a teljes blog-archívum
     // „új hírként" zúdulna be. Utána minden ÚJ link hír.
     if (feedConfig.type === 'html-list') {
-      const { elsoFutas } = await import('../../core/html-list-feed.js');
+      const { elsoFutas, latottNyelviValtozat } = await import('../../core/html-list-feed.js');
+      // 🌐 2026-12-09: a régi /blog/x „látott” → az új /en/blog/x is az (a Kimi áthelyezte; a bejegyzéseken nincs dátum).
+      const valtozat = latottNyelviValtozat(recent, seenLinks);
+      for (const l of valtozat) { seen[feedConfig.id].push(l); seenLinks.add(l); }
+      if (valtozat.length) console.log(`   🌐 ${feedConfig.id}: ${valtozat.length} bejegyzés új (nyelvi előtagos) címen — már látott, nem hír`);
       const { uj, alap } = elsoFutas(recent, seenLinks);
       for (const it of alap) if (it.link) seen[feedConfig.id].push(it.link);
       if (alap.length) console.log(`   📌 ${feedConfig.id}: első futás — ${alap.length} dátum nélküli bejegyzés alapállapotnak jelölve`);

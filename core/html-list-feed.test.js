@@ -5,7 +5,10 @@ import assert from 'assert/strict';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { listaLinkek, fetchHtmlListFeed, elsoFutas, discoverHtmlListFeed } from './html-list-feed.js';
+import * as HLF from './html-list-feed.js';
+const { listaLinkek, fetchHtmlListFeed, elsoFutas, discoverHtmlListFeed } = HLF;
+const nyelvElotagNelkul = (...a) => HLF.nyelvElotagNelkul(...a);
+const latottNyelviValtozat = (...a) => HLF.latottNyelviValtozat(...a);
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let pass = 0, bukott = 0;
@@ -110,6 +113,49 @@ await t('a bekötött listaoldal-források helyesek (saját domain, dátumszűr�
     assert.ok(s.path_include && s.path_include.includes(h.replace(/\./g, '\\.')), s.id + ': a minta nem a saját domainre szűr');
     assert.ok(s.max_age_days > 0 && s.max_age_days <= 60, s.id + ': nincs ésszerű dátumszűrés');
   }
+});
+
+// 🌐 2026-12-09 VALÓDI HIBA: a Kimi a blogcikkeit a kimi.com/blog/<cím> helyett kimi.com/en/blog/<cím> alatt
+// listázza (a régi cím 302-vel oda visz). A minta (kimi\.com/blog/…) 0 linket talált → 12-07 óta „nincs illeszkedő
+// link". A cikkeken NINCS dátum → ha csak a mintát javítjuk, a 10 régi bejegyzés új linknek látszik és bezúdul.
+const KIMI_LISTA = `<html lang="zh-cn"><body>
+  <a href="/blog/">Blog</a><a href="/en/blog/">Blog EN</a>
+  <a href="/en/blog/kimi-k3-1-pro">K3.1 Pro</a><a href="/en/blog/kimi-k3">K3</a><a href="/en/blog/agent-swarm">Swarm</a>
+  <a href="/ai-models/kimi-k3">Model page</a><a href="/academy/kimi-work-getting-started">Academy</a>
+</body></html>`;
+const KIMI_MINTA = 'kimi\\.com/blog/[^/?#]+/?$';
+
+await t('🌐 nyelvi előtag (/en/blog/…): a régi minta is megtalálja; a listaoldal /en/ változata nem hír', async () => {
+  const l = listaLinkek(KIMI_LISTA, 'https://www.kimi.com/blog', KIMI_MINTA);
+  assert.deepEqual(l, ['https://www.kimi.com/en/blog/kimi-k3-1-pro', 'https://www.kimi.com/en/blog/kimi-k3', 'https://www.kimi.com/en/blog/agent-swarm']);
+});
+
+await t('🌐 nyelvi előtag levágása csak valódi nyelvkódnál (en, zh-cn), más útvonalnál nem', async () => {
+  assert.equal(nyelvElotagNelkul('https://www.kimi.com/en/blog/kimi-k3'), 'https://www.kimi.com/blog/kimi-k3');
+  assert.equal(nyelvElotagNelkul('https://x.com/zh-cn/blog/a/'), 'https://x.com/blog/a');
+  assert.equal(nyelvElotagNelkul('https://www.kimi.com/ai-models/kimi-k3'), 'https://www.kimi.com/ai-models/kimi-k3');
+  assert.equal(nyelvElotagNelkul('https://x.com/go/blog/a'), 'https://x.com/go/blog/a');
+});
+
+await t('🔑 a régi /blog/x „látott” → az új /en/blog/x is látott (nem zúdul be a 10 régi Kimi-bejegyzés)', async () => {
+  const seen = new Set(['https://www.kimi.com/blog/kimi-k3', 'https://www.kimi.com/blog/agent-swarm']);
+  const items = [{ link: 'https://www.kimi.com/en/blog/kimi-k3' }, { link: 'https://www.kimi.com/en/blog/agent-swarm/' }, { link: 'https://www.kimi.com/en/blog/kimi-k4' }];
+  assert.deepEqual(latottNyelviValtozat(items, seen), ['https://www.kimi.com/en/blog/kimi-k3', 'https://www.kimi.com/en/blog/agent-swarm/']);
+  assert.deepEqual(latottNyelviValtozat(items, new Set()), []);
+});
+
+await t('🩺 0 találatnál a hibaüzenet megmutatja, milyen saját linkek vannak a lapon (a riportból kiderül, mi változott)', async () => {
+  const r = await fetchHtmlListFeed({ url: 'https://q.com/blog', path_include: 'q\\.com/blog/[^/?#]+/?$' },
+    { fetchFn: hamisFetch({ 'https://q.com/blog': '<a href="/posts/2026/a">a</a><a href="/posts/2026/b">b</a><a href="/about">x</a><a href="https://other.com/blog/z">z</a>' }) });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /^a listaoldalon nincs illeszkedő link/);
+  assert.match(r.error, /\/posts\/2026\/a/);
+  assert.ok(!/other\.com/.test(r.error), 'idegen domain a mintában');
+});
+
+await t('a hírgyűjtő a nyelvi változatot az első-futás védelem ELŐTT látottnak jelöli', async () => {
+  const scraper = readFileSync(join(ROOT, 'agents', 'rss-scraper', 'agent.js'), 'utf-8');
+  assert.ok(/latottNyelviValtozat\(recent, seenLinks\)[\s\S]{0,600}elsoFutas\(recent, seenLinks\)/.test(scraper), 'a hírgyűjtő nem kezeli a /en/ áthelyezést');
 });
 
 console.log(`\n${bukott ? '❌' : '✅'} ${pass} sikeres, ${bukott} bukott`);
