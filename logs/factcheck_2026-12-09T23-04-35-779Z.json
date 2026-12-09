@@ -1,0 +1,62 @@
+{
+  "ok": 4,
+  "fixed": 1,
+  "removed": 0,
+  "cost": 0.011443620000000002,
+  "at": "2026-12-09T23:04:35.779Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 1,
+    "visszautasitva": 0,
+    "gyanu": 1,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-09-17T02-18-27-380Z_google-workspace_View_conference_room_and_meeting_location_details_.json",
+      "cim": "View conference room and meeting location details directly on the Google Meet homepage",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan írja le, hogyan lehet megbeszélés helyszínét megtalálni - helyesen magyarázza a Calendar események location mezőjét, a Meet kezdőlap megjelenítését, és azt, hogy a szervezőknek hogyan kell kitölteniük a helyszín információkat."
+    },
+    {
+      "file": "ARTICLE_GUIDE_pull-names-emails-and-phone-numbers-out-of-a-messy-block-of-.json",
+      "cim": "Pull names, emails, and phone numbers out of a messy block of text with Cohere",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-17T02-18-27-380Z_meta-ai_Canadian_Start-up_smartARM_Uses_AI_to_Create_Intui.json",
+      "cim": "Canadian Start-up smartARM Uses AI to Create Intuitive Bionic Prosthetics",
+      "tipus": "hir",
+      "eredmeny": "javitva",
+      "ok_hu": "A forrás kifejezetten azt mondja, hogy a kamera a tenyérbe van beágyazva, nem a csuklóba vagy a kéz hátuljába",
+      "modell_hu": "Article says camera is 'usually mounted on the wrist or the back of the hand', but source says smartARM's prosthetic arm 'sees' through a camera embedded in its palm"
+    },
+    {
+      "file": "ARTICLE_GUIDE_qwen-getting-started.json",
+      "cim": "Getting started with Alibaba's Qwen chatbot",
+      "tipus": "utmutato",
+      "eredmeny": "gyanu",
+      "ok_hu": "A 'Qwen chat' keresés nem feltétlenül vezet a hivatalos portálhoz; a hivatalos Qwen webes felület általában a qwen.ai címen vagy közvetlenül az Alibaba Cloud-on érhető el, nem pedig keresés útján."
+    },
+    {
+      "file": "ARTICLE_2026-09-15T02-21-21-008Z_nvidia-blog_Perplexity_Portable_Computer_Is_Now_Available_on_W.json",
+      "cim": "Perplexity Portable Computer Is Now Available on Windows, Powered by NVIDIA RTX",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk egy általános magyarázó anyag a helyi AI mint fogalomról, nem a Perplexity bejelentéséről szóló híradás. Nem tartalmaz olyan konkrét ténybeli állításokat (terméknevek, funkciók, hardverkövetelmények, időzítés, elérhetőség), amelyek ellentmondanának a forrásnak. Az általános előnyök (adatvédel"
+    },
+    {
+      "file": "ARTICLE_GUIDE_remove-distractions-from-photos-with-google-photos-magic-era.json",
+      "cim": "Remove Distractions from Photos with Google Photos Magic Eraser",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}
