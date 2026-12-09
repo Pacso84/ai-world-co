@@ -20,8 +20,14 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 
 console.log('\n🧪 mi-cimke-oldal');
 
-t('🔒 a kapcsoló KI (előnézetre vár, user „igen”-je után BE), az útvonal ai-label', () => {
-  assert.equal(MI_CIMKE_BE, false, 'élesítés csak a user előnézet utáni „igen”-jével');
+t('🔒 a kapcsoló BE (user 12-09: „igen kapcsoljuk de tudod teszt verzió azt kell kiirni”), az útvonal ai-label', () => {
+  assert.equal(MI_CIMKE_BE, true, 'a user 12-09-én jóváhagyta; kikapcsolni csak user-döntéssel');
+  // 🧪 a próbaverzió-jelzés élesben kötelező, mindhárom nyelven, a H1 felett
+  for (const ny of ['en', 'hu', 'es']) {
+    const sz = miCimkeSzoveg(ny), html = miCimkeHtml(sz, {});
+    assert.match(sz.beta, ny === 'hu' ? /Próbaverzió/ : ny === 'es' ? /Versión de prueba/ : /Beta/, ny + ': próbaverzió-szöveg');
+    assert.ok(html.indexOf('class="fx-beta"') > -1 && html.indexOf('class="fx-beta"') < html.indexOf('<h1'), ny + ': a jelzés a H1 felett');
+  }
   assert.equal(MI_CIMKE_UT, 'ai-label');
 });
 
