@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { rovidOsszefoglalo, trendRadar, trendRadarHtml, ujraFelkapott, hirdetesHely, HET_NAP } from './trend-radar.js';
+import { rovidOsszefoglalo, trendRadar, trendRadarHtml, ujraFelkapott, hirdetesHely, HET_NAP, ROVID_MIN } from './trend-radar.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NAP = 864e5;
@@ -34,6 +34,34 @@ t('📝 a kártyán az ELSŐ mondat elég, ha önmagában értelmes (10-18 előn
   const a = 'Gemini can turn a casual selfie into a clean professional headshot with one prompt.';
   assert.equal(rovidOsszefoglalo(`> **In short:** ${a} The result is AI-generated, so treat it as a starting point.`), a);
   assert.equal(rovidOsszefoglalo('> **In short:** Yes. You can.'), 'Yes. You can.', 'túl rövid első mondatnál marad az egész');
+});
+
+t('📝 RÖVID első mondat mellé jön a második (12-10, külső átnézés: „Gemini can generate images from a written prompt.”)', () => {
+  // VALÓDI „In short” (ARTICLE_GUIDE_how-to-turn-a-selfie-into-a-polaroid-style-portrait-with-a-g.json)
+  const md = "> **In short:** Gemini can generate images from a written prompt. By describing your subject, outfit, lighting, and frame in a four-part structure, you can get a Polaroid-style portrait. Results vary — you'll likely need two or three tries to get one that feels right.";
+  assert.equal(rovidOsszefoglalo(md), 'Gemini can generate images from a written prompt. By describing your subject, outfit, lighting, and frame in a four-part structure, you can get a Polaroid-style portrait.');
+});
+
+t('📝 VALÓDI ADAT: minden trend-útmutató kártya-összefoglalója (en/hu/es) legalább ROVID_MIN hosszú, ha a doboz ad ennyit', () => {
+  const dir = join(ROOT, 'content', 'articles');
+  let n = 0;
+  for (const f of readdirSync(dir).filter(x => x.startsWith('ARTICLE_GUIDE_'))) {
+    let d; try { d = JSON.parse(readFileSync(join(dir, f), 'utf-8')); } catch { continue; }
+    if (d?._meta?.status !== 'published' || !d._meta.trend) continue;
+    let tr = {}; try { tr = JSON.parse(readFileSync(join(ROOT, 'content', 'translations', f), 'utf-8')); } catch { /* nincs fordítás */ }
+    for (const md of [d.article_markdown, tr.hu, tr.es]) {
+      if (typeof md !== 'string') continue;
+      const r = rovidOsszefoglalo(md);
+      if (!r) continue;
+      // az ELSŐ idézet-blokk teljes szövege (mint a rovidOsszefoglalo-ban) — ha maga a doboz ilyen rövid, nincs több
+      const sorok = md.split(/\r?\n/), i = sorok.findIndex(x => /^>\s?\S/.test(x)), blokk = [];
+      for (let j = i; j < sorok.length && /^>/.test(sorok[j]); j++) blokk.push(sorok[j].replace(/^>\s?/, ''));
+      const teljes = blokk.join(' ').replace(/^\s*\*\*[^*]{1,40}:\*\*\s*/, '').replace(/\*\*|__/g, '').replace(/\s+/g, ' ').trim();
+      assert.ok(r.length >= ROVID_MIN || r === teljes, `${f}: túl rövid kártya-összefoglaló (${r.length}): ${r}`);
+      n++;
+    }
+  }
+  assert.ok(n >= 20, 'kevés trend-útmutatót mért: ' + n);
 });
 
 t('📅 CSAK A HÉT (user 10-18: „ha letelik a hét, kerüljön le végleg”): a 7 naptári nap tételei, legújabb elöl; régebbi NEM látszik', () => {

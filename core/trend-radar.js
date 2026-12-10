@@ -25,6 +25,9 @@ const NAP = 864e5;
 export const HET_NAP = 7;
 export const ROVID_MAX = 200;
 const ELSO_MONDAT = /^(.{40,220}?[.!?])(?=\s|$)/;   // a kártyára az első mondat elég, ha önálló
+/** Ennél rövidebb első mondat mellé a második is kell (12-10: 3 trend-útmutató 49–53 karakteres alapozó mondata). */
+export const ROVID_MIN = 80;
+const KET_MONDAT = /^(.{40,220}?[.!?]\s+.+?[.!?])(?=\s|$)/;
 
 /**
  * Az útmutató egymondatos összefoglalója: a markdown ELSŐ idézet-blokkja (a „> **In short:**”),
@@ -40,7 +43,12 @@ export function rovidOsszefoglalo(md) {
   for (let j = i; j < sorok.length && /^>/.test(sorok[j]); j++) blokk.push(sorok[j].replace(/^>\s?/, ''));
   let s = blokk.join(' ').replace(/^\s*\*\*[^*]{1,40}:\*\*\s*/, '').replace(/\*\*|__/g, '').replace(/\s+/g, ' ').trim();
   const elso = s.match(ELSO_MONDAT);
-  if (elso) s = elso[1];
+  if (elso) {
+    // 12-10 (külső átnézés, /trending): „Gemini can generate images from a written prompt.” — az első mondat
+    // önmagában üres alapozás, a lényeg a másodikban van. RÖVID első mondat mellé jön a második, ha belefér.
+    const ketto = elso[1].length < ROVID_MIN && s.match(KET_MONDAT);
+    s = ketto ? ketto[1] : elso[1];   // ha a kettő hosszabb a plafonnál, lent szóhatáron vágjuk („…”)
+  }
   if (s.length > ROVID_MAX) s = s.slice(0, ROVID_MAX).replace(/\s+\S*$/, '') + '…';
   return s;
 }

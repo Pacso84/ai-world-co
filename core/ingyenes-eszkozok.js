@@ -270,8 +270,8 @@ function csevegoMinta(sz) {
   return `<div class="fx-chat fx-chat--minta" aria-hidden="true">
       <div class="fx-chat-fej"><i></i><i></i><i></i><span>${esc(sz.pb.chatH)}</span></div>
       <div class="fx-chat-test">
-        <div class="fx-msg fx-msg--te"><div class="fx-msg-b"><p class="fx-text">${esc(g.feladat).replace(/\[([^\]]+)\]/g, '<span class="fx-fill">[$1]</span>')}\n\n${esc(sz.pb.rows.hangnem)}: ${esc(g.hangnem || '')}</p></div><span class="fx-avatar">${esc(sz.pb.te)}</span></div>
-        <div class="fx-msg fx-msg--ai"><span class="fx-avatar fx-avatar--ai">AI</span><span class="fx-typing"><i></i><i></i><i></i></span></div>
+        <div class="fx-msg fx-msg--te"><div class="fx-msg-b"><p class="fx-text">${esc(g.feladat).replace(/\[([^\]]+)\]/g, '<span class="fx-fill">[$1]</span>')}\n\n${esc(sz.pb.rows.hangnem)}: ${esc(g.hangnem || '')}</p></div><span class="fx-avatar" aria-hidden="true">${esc(sz.pb.te)}</span></div>
+        <div class="fx-msg fx-msg--ai"><span class="fx-avatar fx-avatar--ai" aria-hidden="true">AI</span><span class="fx-typing"><i></i><i></i><i></i></span></div>
       </div>
     </div>`;
 }
@@ -460,8 +460,8 @@ export function promptEpitoHtml(sz, { lp = '', hirdetes = '', kreator = false } 
       </div>
       <div class="fx-tippek"><span>${esc(p.hianyzik)}</span><ul class="fx-ings">${ing}</ul></div>
       <div class="fx-chat-test">
-        <div class="fx-msg fx-msg--te"><div class="fx-msg-b" id="pbOut" aria-live="polite"><p class="fx-empty">${esc(p.empty)}</p></div><span class="fx-avatar">${esc(p.te)}</span></div>
-        <div class="fx-msg fx-msg--ai"><span class="fx-avatar fx-avatar--ai">AI</span><span class="fx-typing"><i></i><i></i><i></i></span></div>
+        <div class="fx-msg fx-msg--te"><div class="fx-msg-b" id="pbOut" aria-live="polite"><p class="fx-empty">${esc(p.empty)}</p></div><span class="fx-avatar" aria-hidden="true">${esc(p.te)}</span></div>
+        <div class="fx-msg fx-msg--ai"><span class="fx-avatar fx-avatar--ai" aria-hidden="true">AI</span><span class="fx-typing"><i></i><i></i><i></i></span></div>
       </div>
       <div class="fx-chat-lab">
         ${gomb('pbCopy', p.copy)}
