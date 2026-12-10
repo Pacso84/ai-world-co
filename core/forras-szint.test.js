@@ -276,10 +276,10 @@ t('🔑 tábla-épség: minden kulcs létezik; a „nincs” szintnek nincs kulc
 });
 
 // 12-10 (user: „keressünk meg nem jelent útmutatóhoz súgókat” → „rád bízom”): a fékben várt témák eszközei — curl-lel mérve 12-10 ($0)
-t('🆕 12-10: Vids, ElevenCreative, Family Link, Google Search súgóval; Brave Search, Tabletop, Pomelli, Muse Charm továbbra sem', () => {
+t('🆕 12-10: Vids, ElevenCreative, Family Link, Google Search, Pomelli súgóval; Brave Search részleges; Tabletop, Muse Charm, Picsart továbbra sem', () => {
   // a 12-10-i fék-állapot (memory/fek-allapot.json) valódi tool/company párjai
   for (const [tool, ceg, nev, kulcs] of [['Vids', 'Google', 'Google Vids', 'googlevids'], ['Family Link', 'Google', 'Google Family Link', 'familylink'],
-    ['Search', 'Google', 'Google Search', 'googlesearch'], ['ElevenCreative', 'ElevenLabs', 'ElevenLabs', 'elevenlabs']]) {
+    ['Search', 'Google', 'Google Search', 'googlesearch'], ['ElevenCreative', 'ElevenLabs', 'ElevenLabs', 'elevenlabs'], ['Pomelli', 'Google Labs', 'Pomelli', 'pomelli']]) {
     const r = forrasSzint(tool, ceg);
     assert.equal(r.szint, SZINT.TELJES, tool);
     assert.equal(r.eszkoz, nev, tool);
@@ -288,12 +288,15 @@ t('🆕 12-10: Vids, ElevenCreative, Family Link, Google Search súgóval; Brave
   }
   // a Vids SAJÁT kulcsot kap (csak a Vids-témakör), nem a teljes Docs-súgót
   assert.notDeepEqual(ESZKOZ_SZINT['Google Vids'].kulcsok, ['googledocs']);
-  // a puszta „search” a cég szerint dől el: Brave (hiányos súgó, kihagyva 12-10) és cég nélküli → nincs
-  assert.equal(sz('Search', 'Brave'), 'nincs', 'Brave Search: nincs jóváhagyott súgó');
+  // a puszta „search” a cég szerint dől el: Brave → RÉSZLEGES (2. kör: Safe Search súgó + hivatalos blogcikk, gombnév nélkül); cég nélküli → nincs
+  assert.equal(sz('Search', 'Brave'), 'reszleges', 'Brave Search: részleges');
+  assert.equal(forrasSzint('Search', 'Brave').eszkoz, 'Brave Search');
+  assert.deepEqual(sugoKulcsok('Search', 'Brave'), ['bravesearch']);
   assert.equal(sz('Search', ''), 'nincs');
   for (const [nev, e] of Object.entries(ESZKOZ_SZINT)) assert.ok(!e.aliasok.includes('search'), nev + ': puszta search alias tilos');
   // 12-10 újramérve: nincs gépileg olvasható hivatalos súgó
-  for (const [tool, ceg] of [['Tabletop', 'Google'], ['Pomelli', 'Google Labs'], ['Muse Charm', 'Meta'], ['Picsart', 'Picsart']]) assert.equal(sz(tool, ceg), 'nincs', tool);
+  // 12-10 2. kör: Picsart = Cloudflare-ellenőrzés Node-lekérésre (nem kerüljük meg) · Tabletop csak JS · Muse Charm szövege JS-ből
+  for (const [tool, ceg] of [['Tabletop', 'Google'], ['Muse Charm', 'Meta'], ['Picsart', 'Picsart'], ['Flow', 'Picsart'], ['Picsart AI Playground', 'ByteDance']]) assert.equal(sz(tool, ceg), 'nincs', tool);
 });
 
 if (hiba) { console.log(`\n❌ forras-szint.test: ${hiba} hiba`); process.exit(1); }
