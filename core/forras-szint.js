@@ -17,6 +17,11 @@
 //                ÚJ 11-30 (user-jóváhagyás: „Mind a 8”): Microsoft Word (support.microsoft.com/en-us/word) · Google Docs / Meet / Flow
 //                (support.google.com/docs, /meet, /flow) ·
 //                Zapier (help.zapier.com, eddig NINCS) · Together AI (docs.together.ai/docs). A puszta „Flow” a CÉG szerint dől el (lásd CEG_SZERINTI).
+//                ÚJ 12-10 (user: „keressünk meg nem jelent útmutatóhoz súgókat” → „rád bízom”): Google Vids — a JÓVÁHAGYOTT Docs-súgó
+//                saját témaköre (support.google.com/docs/topic/14950067, 32 cikk; a 11-30-i „nincs olvasható súgó” TÉVES volt) ·
+//                ElevenCreative — a jóváhagyott elevenlabs.io/docs/eleven-creative/ alatt · ÚJ forrás: Google Family Link
+//                (support.google.com/families) · Google Search (support.google.com/websearch). A puszta „Search” is a CÉG szerint dől el
+//                (Google → Google Search; Brave → NINCS: a search.brave.com/help hiányos, cikklistája nincs — 12-10 mérve, kihagyva).
 //                11-30 javítás: Midjourney és Picsart MÉGIS NINCS — a cikklista letölthető, de a cikkoldal gépi lekérésre 403 (Cloudflare);
 //                a forrás-sor és az engedély marad (core/sugo-index.js), a CI súgó-próba (sugo-proba.yml) dönt.
 //   RÉSZLEGES  — csak a funkció LÉTEZÉSE igazolható, a felület nem → útmutató gomb-/menü-/ikonnév NÉLKÜL:
@@ -24,7 +29,7 @@
 //                Brave Leo (brave.com/leo)
 //                ÚJ 12-01: Suno (help.suno.com) · Ideogram (docs.ideogram.ai) · Recraft (recraft.ai/docs, llms.txt) · Upscayl (GitHub-wiki).
 //   NINCS      — gépileg nem olvasható → új eszköz-útmutató NEM készül: Meta AI, Midjourney, Picsart (11-30, Cloudflare 403),
-//                Qwen, Alibaba Cloud, Kling, Galaxy Ring, Project Genie (a táblában), továbbá (11-30) Google Vids, Tabletop — nincs
+//                Qwen, Alibaba Cloud, Kling, Galaxy Ring, Project Genie (a táblában), továbbá (11-30) Tabletop (12-10 újramérve: Tabletop, Pomelli [csak JS], Meta Muse Charm [JS-ből tölt] ma is NINCS) — nincs
 //                olvasható súgó, a táblán kívüliek —, és minden más jóváhagyás nélküli eszköz (a táblán kívüli név is ide esik).
 //                ℹ️ A Midjourney/Picsart ENGEDELY-előtagja (core/sugo-index.js) SZÁNDÉKOSAN marad: a CI súgó-próba ezzel méri,
 //                olvasható lett-e. Forrásként így sem csúszik át: a cikkoldal 403-at ad (nincs szöveg), és NINCS-szintű
@@ -65,7 +70,7 @@ export const ESZKOZ_SZINT = {
   'Duck.ai':           { szint: SZINT.TELJES, aliasok: ['duck.ai'], cegek: ['duckduckgo'], kulcsok: ['duckai'], sugo: ['https://duckduckgo.com/duckduckgo-help-pages/'] },
   'Lumo':              { szint: SZINT.TELJES, aliasok: ['lumo'], cegek: ['proton'], kulcsok: ['lumo'], sugo: ['https://proton.me/support/lumo'] },
   'Z.ai':              { szint: SZINT.TELJES, aliasok: ['z.ai'], cegek: ['z'], kulcsok: ['zai'], sugo: ['https://docs.z.ai/'] },
-  'ElevenLabs':        { szint: SZINT.TELJES, aliasok: ['elevenlabs', 'scribe', 'scribe v3'] /* Scribe = az ElevenLabs beszéd-szöveg modellje, az elevenlabs.io/docs leírja */, cegek: ['elevenlabs'], kulcsok: ['elevenlabs'], sugo: ['https://elevenlabs.io/docs/'] },
+  'ElevenLabs':        { szint: SZINT.TELJES, aliasok: ['elevenlabs', 'scribe', 'scribe v3', 'elevencreative', 'eleven creative'] /* Scribe = az ElevenLabs beszéd-szöveg modellje, az elevenlabs.io/docs leírja; ElevenCreative = az ElevenLabs alkotói felülete, elevenlabs.io/docs/eleven-creative/ (12-10) */, cegek: ['elevenlabs'], kulcsok: ['elevenlabs'], sugo: ['https://elevenlabs.io/docs/'] },
 
   // ── TELJES: új jóváhagyás 11-30 (user: „Mind a 8”; curl-lel mérve: HTTP 200, a cikkszöveg a HTML-ben van) ─────────
   'Microsoft Word':    { szint: SZINT.TELJES, aliasok: ['word', 'microsoft word'], cegek: [], kulcsok: ['word'], sugo: ['https://support.microsoft.com/en-us/word/'] },
@@ -74,6 +79,12 @@ export const ESZKOZ_SZINT = {
   'Google Flow':       { szint: SZINT.TELJES, aliasok: ['google flow'] /* a puszta „flow” NEM alias: CEG_SZERINTI */, cegek: [], kulcsok: ['googleflow'], sugo: ['https://support.google.com/flow/'] },
   'Zapier':            { szint: SZINT.TELJES, aliasok: ['zapier'], cegek: ['zapier'], kulcsok: ['zapier'], sugo: ['https://help.zapier.com/hc/en-us/articles/'] },
   'Together AI':       { szint: SZINT.TELJES, aliasok: ['together ai', 'together'], cegek: ['together'], kulcsok: ['together'], sugo: ['https://docs.together.ai/docs/'] },
+
+  // ── TELJES: 12-10 (user: „rád bízom”; curl-lel mérve: HTTP 200, a cikkszöveg a HTML-ben van) ──────────────────────────
+  // Vids: a jóváhagyott Docs-súgó (support.google.com/docs/) témaköre → SAJÁT kulcs, hogy Vids-útmutató ne kapjon Docs-cikket horgonynak
+  'Google Vids':       { szint: SZINT.TELJES, aliasok: ['google vids', 'vids'], cegek: [], kulcsok: ['googlevids'], sugo: ['https://support.google.com/docs/'] },
+  'Google Family Link': { szint: SZINT.TELJES, aliasok: ['family link', 'google family link', 'ask family link'], cegek: [], kulcsok: ['familylink'], sugo: ['https://support.google.com/families/'] },
+  'Google Search':     { szint: SZINT.TELJES, aliasok: ['google search'] /* a puszta „search” NEM alias: CEG_SZERINTI */, cegek: [], kulcsok: ['googlesearch'], sugo: ['https://support.google.com/websearch/'] },
 
   // ── RÉSZLEGES: csak a funkció léte igazolható — útmutató felület-név nélkül ────────────────────────
   'DeepSeek':          { szint: SZINT.RESZLEGES, aliasok: ['deepseek', 'deepseek chat'], cegek: ['deepseek'], kulcsok: ['deepseek'], sugo: ['https://api-docs.deepseek.com/'] },
@@ -108,7 +119,8 @@ const ures = s => s === '' || s === '-';
 
 // 11-30: ÉRTELMEZÉS CÉG SZERINT — ugyanaz a rövid eszköznév két cégnél két különböző termék (Picsart Flow ≠ Google Flow).
 // A puszta „flow” tehát SEMMILYEN sor aliasa; a kanonikus nevet a cég adja: Picsart → Picsart, Google → Google Flow, más/üres cég → nincs.
-const CEG_SZERINTI = { flow: { picsart: 'Picsart', google: 'Google Flow' } };
+// 12-10: a puszta „search” ugyanígy — Google → Google Search; Brave és más cég → nincs (a Brave Search súgója hiányos, nincs jóváhagyva).
+const CEG_SZERINTI = { flow: { picsart: 'Picsart', google: 'Google Flow' }, search: { google: 'Google Search' } };
 
 /**
  * Egy útmutató `tool`/`company` párjára: milyen forrásszintje van.

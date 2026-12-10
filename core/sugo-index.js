@@ -55,7 +55,9 @@ export const ENGEDELY = [
   'https://help.zapier.com/hc/en-us/articles/',
   'https://docs.together.ai/docs/',
   // 12-01 (user-jóváhagyás): Suno (csak az angol cikkek), Ideogram, Recraft (felhasználói doksi; az API/MCP a listából kimarad), Upscayl (a projekt saját wikije)
-  'https://help.suno.com/en/articles/', 'https://docs.ideogram.ai/', 'https://www.recraft.ai/docs/', 'https://github.com/upscayl/upscayl/wiki/'
+  'https://help.suno.com/en/articles/', 'https://docs.ideogram.ai/', 'https://www.recraft.ai/docs/', 'https://github.com/upscayl/upscayl/wiki/',
+  // 12-10 (user: „rád bízom”): Google Family Link és Google Search súgója (a Google Vids a már jóváhagyott /docs/ alatt van — nincs új előtag)
+  'https://support.google.com/families/', 'https://support.google.com/websearch/'
 ];
 
 // Szűkítés: az a jóváhagyott előtag, amely a spec-nél tágabb, csak az itt megadott útvonalmintára illő cikket engedi.
@@ -227,6 +229,10 @@ export const FORRASOK = {
   googledocs: [{ lap: 'https://support.google.com/docs/?hl=en', alap: 'https://support.google.com', minta: /^\/docs\/answer\/\d+$/, temak: /^\/docs\/topic\/\d+$/ }],
   googlemeet: [{ lap: 'https://support.google.com/meet/?hl=en', alap: 'https://support.google.com', minta: /^\/meet\/answer\/\d+$/, temak: /^\/meet\/topic\/\d+$/ }],
   googleflow: [{ lap: 'https://support.google.com/flow/?hl=en', alap: 'https://support.google.com', minta: /^\/flow\/answer\/\d+$/ }],   // 25
+  // 12-10: Vids = a Docs-súgó 14950067-es témaköre (csak annak cikkei; a Docs többi cikke a googledocs kulcsé) · Family Link · Google Search
+  googlevids: [{ lap: 'https://support.google.com/docs/topic/14950067?hl=en', alap: 'https://support.google.com', minta: /^\/docs\/answer\/\d+$/ }],   // 32 (12-10)
+  familylink: [{ lap: 'https://support.google.com/families/?hl=en', alap: 'https://support.google.com', minta: /^\/families\/answer\/\d+$/, temak: /^\/families\/topic\/\d+$/ }],
+  googlesearch: [{ lap: 'https://support.google.com/websearch/?hl=en', alap: 'https://support.google.com', minta: /^\/websearch\/answer\/\d+$/, temak: /^\/websearch\/topic\/\d+$/ }],
   // 11-30 javítás: a Midjourney és a Picsart cikkoldala gépi lekérésre 403 (Cloudflare) → az eszköz szintje NINCS (core/forras-szint.js);
   // a forrás-sor és az engedély MARAD, hogy a CI súgó-próba (sugo-proba.yml) mérhesse — a szint csak annak eredménye után változhat
   midjourney: [{ sitemap: 'https://docs.midjourney.com/hc/sitemap.xml', minta: /\/hc\/en-us\/articles\// }],                  // 105

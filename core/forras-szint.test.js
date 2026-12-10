@@ -68,7 +68,7 @@ t('🆕 11-30: Midjourney és Picsart (aliasokkal, Picsart Flow-val együtt) NIN
   assert.deepEqual(sugoKulcsok('Midjourney', 'Midjourney'), []);
 });
 
-t('🆕 11-30: a puszta „Flow” a CÉG szerint dől el (Picsart / Google / más → nincs); Vids, Tabletop, Qwen, Meta AI marad nincs', () => {
+t('🆕 11-30: a puszta „Flow” a CÉG szerint dől el (Picsart / Google / más → nincs); Tabletop, Qwen, Meta AI marad nincs (a Vids 12-10 óta teljes)', () => {
   assert.equal(forrasSzint('Flow', 'Picsart').eszkoz, 'Picsart');
   assert.equal(sz('Flow', 'Picsart'), 'nincs', 'a Picsart 11-30 óta NINCS (cikkoldal 403) — a Flow-szabály azonosít, a szint a Picsart soré');
   assert.equal(forrasSzint('Flow', 'Google').eszkoz, 'Google Flow');
@@ -79,7 +79,7 @@ t('🆕 11-30: a puszta „Flow” a CÉG szerint dől el (Picsart / Google / m�
   assert.equal(forrasSzint('Flow', '').eszkoz, null);
   // a puszta „flow” nem alias egyik soron sem
   for (const [nev, e] of Object.entries(ESZKOZ_SZINT)) assert.ok(!e.aliasok.includes('flow'), nev + ': puszta flow alias tilos');
-  for (const [tool, ceg] of [['Vids', 'Google'], ['Tabletop', 'Google'], ['Qwen', 'Alibaba'], ['Meta AI', 'Meta']]) assert.equal(sz(tool, ceg), 'nincs', tool);
+  for (const [tool, ceg] of [['Tabletop', 'Google'], ['Qwen', 'Alibaba'], ['Meta AI', 'Meta']]) assert.equal(sz(tool, ceg), 'nincs', tool);
   // a Flow-eset kulcsot is a cég szerint ad
   assert.deepEqual(sugoKulcsok('Flow', 'Picsart'), [], 'Picsart = NINCS → nincs kulcs');
   assert.deepEqual(sugoKulcsok('Flow', 'Google'), ['googleflow']);
@@ -112,7 +112,7 @@ t('🆕 12-01: Suno, Ideogram, Recraft, Upscayl: teljes — aliasokkal; a Kling 
     assert.ok(ESZKOZ_SZINT[nev].sugo.length, nev + ': súgó-előtag');
     assert.ok(FORRASOK[kulcs] && FORRASOK[kulcs].length, 'FORRASOK.' + kulcs);
   }
-  for (const [tool, ceg] of [['Kling', 'Kling'], ['Galaxy Ring', 'Samsung'], ['Vids', 'Google']]) assert.equal(sz(tool, ceg), 'nincs', tool);
+  for (const [tool, ceg] of [['Kling', 'Kling'], ['Galaxy Ring', 'Samsung'], ['Tabletop', 'Google']]) assert.equal(sz(tool, ceg), 'nincs', tool);
   assert.equal(forrasSzint('', 'Suno').eszkoz, 'Suno', 'csak cég: a Suno-sor');
 });
 
@@ -132,7 +132,7 @@ t('Kimi (11-18): a felhasználói súgó is a súgó-listán, a szint MARAD rés
 t('🧯 nincs jóváhagyott súgó: fék', () => {
   for (const [tool, ceg] of [['Meta AI', 'Meta'], ['Qwen', 'Alibaba'], ['Qwen Chat', 'Alibaba'], ['Alibaba Cloud', 'Alibaba'],
     ['Kling', 'Kling'], ['Galaxy Ring', 'Samsung'],   // 12-01: Suno, Recraft, Ideogram, Upscayl kapott súgót (lásd lent)
-    ['Vids', 'Google'], ['Tabletop', 'Google'],   // 11-30: nincs olvasható hivatalos súgó (mérve) → marad nincs
+    ['Tabletop', 'Google'],   // 11-30: nincs olvasható hivatalos súgó (mérve) → marad nincs; a Vids 12-10 óta teljes (a Docs-súgó témaköre)
     ['Project Genie', 'Google'], ['FooBot', 'Foo Inc']]) {
     const r = forrasSzint(tool, ceg);
     assert.equal(r.szint, 'nincs', tool);
@@ -273,6 +273,27 @@ t('🔑 tábla-épség: minden kulcs létezik; a „nincs” szintnek nincs kulc
   // 11-30: a Midjourney és a Picsart forrás-sora szándékosan marad (NINCS szint, de a sugo-proba.yml CI-próba teszteli) — ez az egyetlen megengedett „árva”
   const PROBARA_VARO = new Set(['midjourney', 'picsart']);
   for (const k of Object.keys(FORRASOK)) assert.ok(hasznalt.has(k) || PROBARA_VARO.has(k), 'árva FORRASOK-kulcs: ' + k);
+});
+
+// 12-10 (user: „keressünk meg nem jelent útmutatóhoz súgókat” → „rád bízom”): a fékben várt témák eszközei — curl-lel mérve 12-10 ($0)
+t('🆕 12-10: Vids, ElevenCreative, Family Link, Google Search súgóval; Brave Search, Tabletop, Pomelli, Muse Charm továbbra sem', () => {
+  // a 12-10-i fék-állapot (memory/fek-allapot.json) valódi tool/company párjai
+  for (const [tool, ceg, nev, kulcs] of [['Vids', 'Google', 'Google Vids', 'googlevids'], ['Family Link', 'Google', 'Google Family Link', 'familylink'],
+    ['Search', 'Google', 'Google Search', 'googlesearch'], ['ElevenCreative', 'ElevenLabs', 'ElevenLabs', 'elevenlabs']]) {
+    const r = forrasSzint(tool, ceg);
+    assert.equal(r.szint, SZINT.TELJES, tool);
+    assert.equal(r.eszkoz, nev, tool);
+    assert.deepEqual(sugoKulcsok(tool, ceg), [kulcs], tool);
+    assert.ok(FORRASOK[kulcs] && FORRASOK[kulcs].length, 'FORRASOK.' + kulcs);
+  }
+  // a Vids SAJÁT kulcsot kap (csak a Vids-témakör), nem a teljes Docs-súgót
+  assert.notDeepEqual(ESZKOZ_SZINT['Google Vids'].kulcsok, ['googledocs']);
+  // a puszta „search” a cég szerint dől el: Brave (hiányos súgó, kihagyva 12-10) és cég nélküli → nincs
+  assert.equal(sz('Search', 'Brave'), 'nincs', 'Brave Search: nincs jóváhagyott súgó');
+  assert.equal(sz('Search', ''), 'nincs');
+  for (const [nev, e] of Object.entries(ESZKOZ_SZINT)) assert.ok(!e.aliasok.includes('search'), nev + ': puszta search alias tilos');
+  // 12-10 újramérve: nincs gépileg olvasható hivatalos súgó
+  for (const [tool, ceg] of [['Tabletop', 'Google'], ['Pomelli', 'Google Labs'], ['Muse Charm', 'Meta'], ['Picsart', 'Picsart']]) assert.equal(sz(tool, ceg), 'nincs', tool);
 });
 
 if (hiba) { console.log(`\n❌ forras-szint.test: ${hiba} hiba`); process.exit(1); }

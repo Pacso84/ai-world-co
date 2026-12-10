@@ -357,4 +357,29 @@ for (const u of ['https://support.google.com/gemini/../accounts/x', 'https://sup
     ['https://github.com/upscayl/upscayl/wiki/Guide', 'https://github.com/upscayl/upscayl/wiki/Troubleshooting']);
 }
 
+// 12-10 (user: „rád bízom”): Google Family Link + Google Search új előtag; a Vids a jóváhagyott /docs/ alatt, saját témakör-forrással
+{
+  for (const u of ['https://support.google.com/families/answer/18882213', 'https://support.google.com/websearch/answer/17025248',
+    'https://support.google.com/docs/answer/16466593'])
+    assert.ok(engedelyezett(u), '12-10 jóváhagyott: ' + u);
+  for (const u of ['https://support.google.com/familiesx/answer/1', 'https://support.google.com/websearchx/answer/1', 'https://search.brave.com/help/safesearch',
+    'https://support.google.com/tabletop/answer/1', 'https://labs.google.com/pomelli/about', 'https://www.meta.com/help/muse-charm/3600515920108260/'])
+    assert.ok(!engedelyezett(u), '12-10: jóváhagyáson kívül: ' + u);
+  // valódi linkalak a 12-10-i letöltésből (support.google.com/docs/topic/14950067, /families, /websearch)
+  const v = FORRASOK.googlevids[0];
+  assert.equal(v.lap, 'https://support.google.com/docs/topic/14950067?hl=en');
+  assert.equal(v.temak, undefined, 'a Vids-forrás nem járja be a Docs többi témakörét');
+  assert.deepEqual(linkCikkek('<a class="article-link" href="/docs/answer/16466593?hl=en&amp;ref_topic=14950067">Edit videos stored in Google Drive with Google Vids</a>' +
+    '<a href="/meet/answer/1">Meet</a>', v.alap, v.minta, v.kizar),
+  [{ url: 'https://support.google.com/docs/answer/16466593', cim: 'Edit videos stored in Google Drive with Google Vids' }]);
+  for (const [k, t, cikk, cim] of [['familylink', 'families', '18882213', 'Ask questions in Family Link'],
+    ['googlesearch', 'websearch', '19017268', 'Manage how your Search Services History is used to train Google generative AI models']]) {
+    const f = FORRASOK[k][0];
+    assert.equal(f.lap, `https://support.google.com/${t}/?hl=en`);
+    assert.ok(f.temak && f.temak.test(`/${t}/topic/7336331`), k + ': témakör-bejárás');
+    assert.deepEqual(linkCikkek(`<a href="/${t}/answer/${cikk}?hl=en&amp;ref_topic=7336331">${cim}</a><a href="/docs/answer/2">Más</a>`, f.alap, f.minta, f.kizar),
+      [{ url: `https://support.google.com/${t}/answer/${cikk}`, cim }], k);
+  }
+}
+
 console.log('✅ sugo-index: rendben');
