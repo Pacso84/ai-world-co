@@ -88,11 +88,11 @@ export const CSOMAG_SZOVEG = {
   },
   all: {
     en: { cim: 'The Complete Everyday AI Collection',
-          igeret: 'All eight packs in one file: every subject, one download.' },
+          igeret: 'Every guide from all eight subjects in one file. The subject packs above hold up to 30 each; this one holds them all.' },
     hu: { cim: 'A teljes hétköznapi AI-gyűjtemény',
-          igeret: 'Mind a nyolc csomag egyetlen fájlban: minden téma, egy letöltés.' },
+          igeret: 'Mind a nyolc téma összes útmutatója egy fájlban. A fenti témacsomagokban témánként legfeljebb 30 van, ebben mind benne van.' },
     es: { cim: 'La colección completa de IA para el día a día',
-          igeret: 'Los ocho packs en un solo archivo: todos los temas, una descarga.' }
+          igeret: 'Todas las guías de los ocho temas en un solo archivo. Los packs de arriba recogen hasta 30 por tema; este, todas.' }
   }
 };
 
@@ -139,7 +139,7 @@ export const PACKS_UI = {
 
     packsFaqH: 'Questions',
     packsQ1: 'What do I get, exactly?',
-    packsA1: 'A PDF. A subject pack collects the guides on one theme — each card above shows exactly how many. The complete collection holds all eight packs in a single file with a clickable table of contents. Every pack ends with all its prompts in one list, ready to type, and a plain-language glossary of AI words. No subscription, no app, no sign-up.',
+    packsA1: 'A PDF. A subject pack collects the guides on one theme — each card above shows exactly how many. The complete collection holds every guide from all eight subjects (not just the up to 30 per subject in the packs) in a single file with a clickable table of contents. Every pack ends with all its prompts in one list, ready to type, and a plain-language glossary of AI words. No subscription, no app, no sign-up.',
     packsQ2: 'How do I get it?',
     packsA2: 'Click the download button. The PDF opens straight away — no account, no email address, no payment. The file is yours to keep, print and read offline.',
     packsQ3: 'Can I share it?',
@@ -180,7 +180,7 @@ export const PACKS_UI = {
 
     packsFaqH: 'Kérdések',
     packsQ1: 'Mit kapok pontosan?',
-    packsA1: 'Egy PDF-et. Egy téma-csomag egyetlen téma útmutatóit gyűjti össze — hogy pontosan hányat, az ott áll minden kártyán. A teljes gyűjteményben mind a nyolc csomag egyetlen fájlban, kattintható tartalomjegyzékkel. Minden csomag végén egy listában ott van az összes beírható prompt, és egy közérthető AI-szójegyzék. Nincs előfizetés, nincs alkalmazás, nincs regisztráció.',
+    packsA1: 'Egy PDF-et. Egy téma-csomag egyetlen téma útmutatóit gyűjti össze — hogy pontosan hányat, az ott áll minden kártyán. A teljes gyűjteményben mind a nyolc téma összes útmutatója benne van (nem csak a csomagokba válogatott, témánként legfeljebb 30), egyetlen fájlban, kattintható tartalomjegyzékkel. Minden csomag végén egy listában ott van az összes beírható prompt, és egy közérthető AI-szójegyzék. Nincs előfizetés, nincs alkalmazás, nincs regisztráció.',
     packsQ2: 'Hogyan kapom meg?',
     packsA2: 'Kattints a letöltés gombra. A PDF azonnal megnyílik — fiók, email-cím és fizetés nélkül. A fájl a tiéd: megtarthatod, kinyomtathatod, offline is olvashatod.',
     packsQ3: 'Megoszthatom?',
@@ -196,7 +196,7 @@ export const PACKS_UI = {
     packsFromSupportLink: 'Megnézem a csomagokat',
     packsFootPre: 'Egyben is jó lenne?',
     packsFootLink: 'Ez a téma ingyenes PDF-ben',
-    packsFootMore: '{name} ({n} útmutató, ingyenes, nyomtatható PDF)'
+    packsFootMore: '{name} ({n} útmutató, ingyenes, nyomtatható PDF angolul vagy spanyolul)'
   },
 
   es: {
@@ -221,7 +221,7 @@ export const PACKS_UI = {
 
     packsFaqH: 'Preguntas',
     packsQ1: '¿Qué recibo exactamente?',
-    packsA1: 'Un PDF. Un pack temático agrupa las guías de un mismo tema; cada tarjeta de arriba dice cuántas. La colección completa reúne los ocho packs en un solo archivo con índice interactivo. Cada pack termina con todos sus prompts en una lista, listos para escribir, y un glosario de IA en lenguaje sencillo. Sin suscripción, sin aplicación y sin registro.',
+    packsA1: 'Un PDF. Un pack temático agrupa las guías de un mismo tema; cada tarjeta de arriba dice cuántas. La colección completa reúne todas las guías de los ocho temas (no solo las hasta 30 por tema de los packs) en un solo archivo con índice interactivo. Cada pack termina con todos sus prompts en una lista, listos para escribir, y un glosario de IA en lenguaje sencillo. Sin suscripción, sin aplicación y sin registro.',
     packsQ2: '¿Cómo lo recibo?',
     packsA2: 'Pulsa el botón de descarga. El PDF se abre al momento: sin cuenta, sin correo y sin pago. El archivo es tuyo: puedes guardarlo, imprimirlo y leerlo sin conexión.',
     packsQ3: '¿Puedo compartirlo?',

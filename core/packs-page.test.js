@@ -31,6 +31,7 @@ import { dirname, join } from 'path';
 import { CSOMAG_SZOVEG, PACKS_UI, csomagSzoveg } from './packs-text.js';
 import { CSOMAG_IDK, NAGY_ID, ARAK, arOf, hianyok, BOLTI_SORREND } from './packs-data.js';
 import { TEMAK } from './topics.js';
+import { DB_MINI } from './ebook-pack.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NYELVEK = ['en', 'hu', 'es'];
@@ -250,6 +251,28 @@ t('🔑 a GY.I.K. nem mond MENNYISÉGET a téma-csomagról (a kártya írja ki a
     assert.ok(!MENNYISEG.test(PACKS_UI[ny].packsA1),
       ny + ': a GY.I.K. mennyiséget ígér, pedig a csomagok ' + Math.min(...mini) + '–' + Math.max(...mini) + ' útmutatót tartalmaznak');
   }
+});
+
+t('📘 a gyűjtemény szövege a VALÓDI számokhoz illik: több a témacsomagok összegénél → kimondja a plafont (12-10)', () => {
+  // VALÓDI HIBA (12-10, külső átnézés): 8 csomag = 190 útmutató, a gyűjtemény 370, a kártya mégis azt írta:
+  // „All eight packs in one file”. A gyűjtemény a minik + mélyítés DB_NAGY-ig (core/ebook-pack.js valogat).
+  const j = JSON.parse(readFileSync(packsUt, 'utf-8'));
+  for (const nyf of ['en', 'es']) {
+    const ossz = j.packs.filter(p => p.id !== NAGY_ID).reduce((s, p) => s + (p[nyf]?.guides || 0), 0);
+    const nagy = j.packs.find(p => p.id === NAGY_ID)?.[nyf]?.guides || 0;
+    assert.ok(nagy >= ossz, `${nyf}: a gyűjtemény (${nagy}) kevesebb, mint a csomagok összege (${ossz}) — a szöveg „összes útmutató” állítása hamis lenne`);
+  }
+  const egyenloseg = /all eight packs in one file|mind a nyolc csomag egy(etlen)? fájlban|los ocho packs en un solo archivo/i;
+  for (const ny of NYELVEK) {
+    const ig = CSOMAG_SZOVEG.all[ny].igeret, a1 = PACKS_UI[ny].packsA1;
+    assert.ok(!egyenloseg.test(ig) && !egyenloseg.test(a1), ny + ': a gyűjtemény újra „a nyolc csomag egy fájlban” (egyenlőséget állít)');
+    assert.ok(ig.includes(String(DB_MINI)) && a1.includes(String(DB_MINI)), ny + ': a gyűjtemény-szöveg nem mondja ki a témánkénti plafont (' + DB_MINI + ')');
+  }
+});
+
+t('📘 a magyar útmutatók csomag-sora megmondja, hogy a PDF angol/spanyol (magyar PDF nincs) (12-10)', () => {
+  const huPdf = existsSync(join(ROOT, 'website', 'assets', 'free', 'aiworldhq-all-hu.pdf'));
+  if (!huPdf) assert.ok(/angol/.test(PACKS_UI.hu.packsFootMore), 'magyar címmel ajánl PDF-et, nyelv nélkül: ' + PACKS_UI.hu.packsFootMore);
 });
 
 t('a magyar oldal kimondja, hogy a fájlok angolul és spanyolul vannak', () => {

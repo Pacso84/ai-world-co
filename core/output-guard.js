@@ -145,6 +145,39 @@ export function seoFejEllenorzes(lapok, elvart) {
 // ------------------------------------------------------------------
 /** Közvetlenül futtatták-e a modult? Külön függvény, hogy tesztelhető legyen:
  *  ha importkor lefutna, a `process.exit(0)` a TESZTET is zölden lelőné. */
+// ------------------------------------------------------------------
+// 📘 CSOMAG-SZÁMOK ÉS -NYELV (2026-12-10). Egy külső átnézés a /packs lapon „számszaki ellentmondást” látott:
+// a 8 témacsomag összesen 190 útmutató, a gyűjtemény 370 — és a kártyája azt írta: „All eight packs in one file”.
+// GYÖKÉROK: a gyűjtemény NEM a nyolc csomag összege (core/ebook-pack.js valogat 'all': a témánkénti DB_MINI
+// után körbe-körbe mélyít DB_NAGY-ig), a szöveg viszont egyenlőséget állított. Az őr: ha a gyűjtemény száma ≠ a
+// témacsomagok összege, a gyűjtemény-kártya ígérete mondja ki a témánkénti plafont (a DB_MINI számot).
+// 2. eset: a magyar útmutatók alján „…(20 útmutató, ingyenes, nyomtatható PDF)” állt magyar címmel, holott
+// magyar PDF nincs (a /hu/packs is ezt mondja) → magyar PDF hiányában a hu csomag-sor nevezze meg a nyelvet.
+// ------------------------------------------------------------------
+/** @param {{f:string, h:string}[]} lapok @param {{dbMini:number, huPdf:boolean}} o @returns {object[]} leletek */
+export function csomagEllenorzes(lapok, { dbMini, huPdf = false }) {
+  const szam = [], nyelv = [];
+  const db = k => Number((/<p class="packs__meta">(\d+)/.exec(k) || [])[1] || 0);
+  for (const { f, h } of lapok) {
+    if (/^(?:(?:hu|es)\/)?packs\.html$/.test(f)) {
+      const kartyak = [...String(h).matchAll(/<article class="packs__item( packs__item--big)?">([\s\S]*?)<\/article>/g)];
+      const nagy = kartyak.find(k => k[1]);
+      if (!nagy) continue;
+      const ossz = kartyak.filter(k => !k[1]).reduce((s, k) => s + db(k[2]), 0);
+      const igeret = (/<p class="packs__promise">([\s\S]*?)<\/p>/.exec(nagy[2]) || [])[1] || '';
+      if (db(nagy[2]) !== ossz && !new RegExp(`(^|\\D)${dbMini}(\\D|$)`).test(igeret)) szam.push(`${f} (${db(nagy[2])} ≠ ${ossz})`);
+    }
+    if (!huPdf && f.startsWith('hu/')) {
+      const sor = (/<p class="pack-foot">[\s\S]*?<\/p>/.exec(String(h)) || [])[0];
+      if (sor && !/angol/i.test(sor)) nyelv.push(f);
+    }
+  }
+  const out = [];
+  if (szam.length) out.push({ code: 'CSOMAG_GYUJTEMENY_SZAM', uzenet: `📘 a /packs gyűjtemény-kártyája nem mondja ki, hogy több, mint a témacsomagok összege: ${szam.join(', ')}`, pelda: szam });
+  if (nyelv.length) out.push({ code: 'CSOMAG_NYELV_HU', uzenet: `📘 ${nyelv.length} magyar lapon a csomag-sor nem mondja, hogy a PDF angol/spanyol (magyar PDF nincs), pl. ${nyelv.slice(0, 3).join(', ')}`, pelda: nyelv.slice(0, 10), db: nyelv.length });
+  return out;
+}
+
 export function kozvetlenFuttatas(arg) {
   return Boolean(arg) && String(arg).replace(/\\/g, '/').endsWith('core/output-guard.js');
 }
@@ -231,6 +264,12 @@ if (kozvetlenFuttatas(process.argv[1])) {
       eredmeny.szovegOrLap = cikkLapok.length;
       for (const p of szovegOrEllenorzes(cikkLapok)) eredmeny.problems.unshift(p);
     } catch (e) { eredmeny.problems.unshift({ code: 'SZOVEG_OR_HIBA', uzenet: `🧹 a szöveg-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
+    // 📘 12-10: a /packs gyűjtemény-száma és a magyar csomag-sor nyelve (csomagEllenorzes)
+    try {
+      const { DB_MINI } = await import('./ebook-pack.js');
+      const huPdf = existsSync(join(PUBLIC, 'assets', 'free')) && readdirSync(join(PUBLIC, 'assets', 'free')).some(n => /-hu\.pdf$/.test(n));
+      for (const p of csomagEllenorzes(minden, { dbMini: DB_MINI, huPdf })) eredmeny.problems.unshift(p);
+    } catch (e) { eredmeny.problems.unshift({ code: 'CSOMAG_OR_HIBA', uzenet: `📘 a csomag-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
   }
 
   console.log('🧩 KIMENET-ŐR (a friss buildön)');
