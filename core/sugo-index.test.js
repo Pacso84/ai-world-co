@@ -62,6 +62,8 @@ assert.deepEqual(await indexLetolt('braveleo', async () => { hivas++; throw new 
 assert.equal(hivas, 0);
 // minden FORRASOK-elem forrás-URL-je https, és minden elem mintája RegExp
 for (const [k, lista] of Object.entries(FORRASOK)) for (const f of lista) {
+  // 12-10: + rögzített cikklista (`cikkek`, Pomelli / Brave Search) — ott nincs minta, de minden tétel https + jóváhagyott (lent külön őr)
+  if (f.cikkek) { assert.ok(Array.isArray(f.cikkek) && f.cikkek.length && f.cikkek.every(c => String(c.url).startsWith('https://') && engedelyezett(c.url)), k); continue; }
   assert.ok(String(f.sitemap || f.lap || f.lista || f.llms || f.egy).startsWith('https://'), k);   // 12-01: + llms (Recraft)
   assert.ok(f.minta instanceof RegExp, k);
   if (f.egy) assert.ok(engedelyezett(f.egy), k + ': az egy-lapos forrás URL-je nincs az engedélylistán: ' + f.egy);   // 11-14
@@ -362,7 +364,7 @@ for (const u of ['https://support.google.com/gemini/../accounts/x', 'https://sup
   for (const u of ['https://support.google.com/families/answer/18882213', 'https://support.google.com/websearch/answer/17025248',
     'https://support.google.com/docs/answer/16466593'])
     assert.ok(engedelyezett(u), '12-10 jóváhagyott: ' + u);
-  for (const u of ['https://support.google.com/familiesx/answer/1', 'https://support.google.com/websearchx/answer/1', 'https://search.brave.com/help/safesearch',
+  for (const u of ['https://support.google.com/familiesx/answer/1', 'https://support.google.com/websearchx/answer/1',
     'https://support.google.com/tabletop/answer/1', 'https://labs.google.com/pomelli/about', 'https://www.meta.com/help/muse-charm/3600515920108260/'])
     assert.ok(!engedelyezett(u), '12-10: jóváhagyáson kívül: ' + u);
   // valódi linkalak a 12-10-i letöltésből (support.google.com/docs/topic/14950067, /families, /websearch)
@@ -380,6 +382,39 @@ for (const u of ['https://support.google.com/gemini/../accounts/x', 'https://sup
     assert.deepEqual(linkCikkek(`<a href="/${t}/answer/${cikk}?hl=en&amp;ref_topic=7336331">${cim}</a><a href="/docs/answer/2">Más</a>`, f.alap, f.minta, f.kizar),
       [{ url: `https://support.google.com/${t}/answer/${cikk}`, cim }], k);
   }
+}
+
+// 12-10 (2. kör): Google Labs (Pomelli) + Brave Search súgó + EGYETLEN Brave-blogcikk; rögzített cikklista (`cikkek`)
+{
+  for (const u of ['https://support.google.com/labs/answer/19039819', 'https://search.brave.com/help/safesearch', 'https://brave.com/blog/search-subdomains/'])
+    assert.ok(engedelyezett(u), '12-10/2 jóváhagyott: ' + u);
+  for (const u of ['https://brave.com/blog/other-post/', 'https://brave.com/blog/', 'https://support.google.com/labsx/answer/1', 'https://search.brave.com/search?q=x',
+    'https://support.picsart.com.evil.example/hc/en-us/articles/1'])
+    assert.ok(!engedelyezett(u), '12-10/2: jóváhagyáson kívül: ' + u);
+  // a rögzített lista letöltés NÉLKÜL ad cikkeket (nem termékoldal), és a nem jóváhagyott tételt kiszűri
+  let hivas = 0;
+  const pom = await indexLetolt('pomelli', async () => { hivas++; return { ok: false }; });
+  assert.equal(hivas, 0, 'rögzített lista: nincs hálózati hívás');
+  assert.equal(pom.length, 9);
+  assert.ok(pom.some(c => c.url === 'https://support.google.com/labs/answer/19039819' && c.cim === 'Create & manage Promo Videos in Pomelli'));
+  assert.ok(pom.every(c => !c.termekoldal && engedelyezett(c.url)));
+  const br = await indexLetolt('bravesearch', async () => ({ ok: false }));
+  assert.deepEqual(br.map(c => c.url), ['https://search.brave.com/help/safesearch', 'https://brave.com/blog/search-subdomains/']);
+  // őr: minden `cikkek`-tétel jóváhagyott címre mutat (különben csendben kiesne)
+  for (const [k, fs] of Object.entries(FORRASOK)) for (const f of fs) for (const c of f.cikkek || []) assert.ok(engedelyezett(c.url) && c.cim, k + ': ' + c.url);
+}
+
+// 12-10 GROK-KÖLTÖZÉS (őr): docs.x.ai → docs.grok.com 301; a régi minta az új címekre 0 cikket adott (CI súgó-próba „❌ grok: 0 cikk”)
+{
+  const g = FORRASOK.grok[0];
+  // valódi sorok a 12-10-i docs.grok.com/sitemap.xml-ből
+  const xml = ['grok-bot/microsoft-teams', 'grok/connectors/google-drive', 'x-subscription/premium', 'build/agents-window/x', 'developers/tools/web-search', 'cookbook/examples/a', 'console/faq/b']
+    .map(u => '<loc>https://docs.grok.com/' + u + '</loc>').join('') + '<loc>https://docs.x.ai/grok/regi</loc>';
+  assert.deepEqual(sitemapCikkek(xml, g.minta, g.kizar).map(c => c.url), ['https://docs.grok.com/grok-bot/microsoft-teams',
+    'https://docs.grok.com/grok/connectors/google-drive', 'https://docs.grok.com/x-subscription/premium', 'https://docs.x.ai/grok/regi']);
+  for (const u of ['https://docs.grok.com/build/x', 'https://docs.grok.com/developers/x', 'https://docs.grok.com/cookbook/x', 'https://docs.grok.com.evil.example/grok/x'])
+    assert.ok(!engedelyezett(u), 'grok fejlesztői/idegen: ' + u);
+  assert.equal(g.sitemap, 'https://docs.grok.com/sitemap.xml');
 }
 
 console.log('✅ sugo-index: rendben');

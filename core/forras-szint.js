@@ -21,7 +21,13 @@
 //                saját témaköre (support.google.com/docs/topic/14950067, 32 cikk; a 11-30-i „nincs olvasható súgó” TÉVES volt) ·
 //                ElevenCreative — a jóváhagyott elevenlabs.io/docs/eleven-creative/ alatt · ÚJ forrás: Google Family Link
 //                (support.google.com/families) · Google Search (support.google.com/websearch). A puszta „Search” is a CÉG szerint dől el
-//                (Google → Google Search; Brave → NINCS: a search.brave.com/help hiányos, cikklistája nincs — 12-10 mérve, kihagyva).
+//                (Google → Google Search; Brave → Brave Search, lásd lent).
+//                12-10 (2. kör, „keresünk még a maradék 6-hoz is”): Pomelli — Google Labs súgó (support.google.com/labs, 9 cikk, rögzített lista).
+//                RÉSZLEGES 12-10: Brave Search — search.brave.com/help (Safe Search) + a Brave hivatalos blogcikke az új no-AI / safe / school
+//                keresőoldalakról (brave.com/blog/search-subdomains/); a súgó cikklistája JS-ből jön → rögzített lista, gombnév nélkül.
+//                12-10 MÉRVE, továbbra is NINCS: Picsart (Node-lekérésre Cloudflare-ellenőrzés: 403 „Just a moment…”, cf-mitigated: challenge —
+//                curl-lel néha átjut, de a robotszűrőt NEM kerüljük meg) · Tabletop (tabletop.google csak JS, Labs-súgócikk nincs) ·
+//                Meta Muse Charm (a meta.com/help cikkek szövege JS-ből tölt, a HTML-ben csak a cím van).
 //                11-30 javítás: Midjourney és Picsart MÉGIS NINCS — a cikklista letölthető, de a cikkoldal gépi lekérésre 403 (Cloudflare);
 //                a forrás-sor és az engedély marad (core/sugo-index.js), a CI súgó-próba (sugo-proba.yml) dönt.
 //   RÉSZLEGES  — csak a funkció LÉTEZÉSE igazolható, a felület nem → útmutató gomb-/menü-/ikonnév NÉLKÜL:
@@ -62,7 +68,7 @@ export const ESZKOZ_SZINT = {
   'Alexa+':            { szint: SZINT.TELJES, aliasok: ['alexa+', 'amazon alexa+', 'alexa', 'amazon alexa'], cegek: ['amazon'], kulcsok: [], sugo: ['https://www.amazon.com/gp/help/'] },
 
   // ── TELJES: új jóváhagyás 11-12 ─────────────────────────────────────────────────────────────────
-  'Grok':              { szint: SZINT.TELJES, aliasok: ['grok'], cegek: ['xai'], kulcsok: ['grok'], sugo: ['https://docs.x.ai/'] },
+  'Grok':              { szint: SZINT.TELJES, aliasok: ['grok', 'grok bot'], cegek: ['xai'], kulcsok: ['grok'], sugo: ['https://docs.grok.com/', 'https://docs.x.ai/'] },   // 12-10: docs.x.ai → docs.grok.com (301)
   'Perplexity':        { szint: SZINT.TELJES, aliasok: ['perplexity', 'perplexity ai'], cegek: ['perplexity'], kulcsok: ['perplexity'], sugo: ['https://www.perplexity.ai/help-center/'] },
   'GitHub Copilot':    { szint: SZINT.TELJES, aliasok: ['github copilot'], cegek: ['github'], kulcsok: ['githubcopilot'], sugo: ['https://docs.github.com/en/copilot/'] },
   'Hugging Face':      { szint: SZINT.TELJES, aliasok: ['hugging face', 'hugging face spaces'], cegek: ['hugging face'], kulcsok: ['huggingface'], sugo: ['https://huggingface.co/docs/'] },
@@ -84,12 +90,14 @@ export const ESZKOZ_SZINT = {
   // Vids: a jóváhagyott Docs-súgó (support.google.com/docs/) témaköre → SAJÁT kulcs, hogy Vids-útmutató ne kapjon Docs-cikket horgonynak
   'Google Vids':       { szint: SZINT.TELJES, aliasok: ['google vids', 'vids'], cegek: [], kulcsok: ['googlevids'], sugo: ['https://support.google.com/docs/'] },
   'Google Family Link': { szint: SZINT.TELJES, aliasok: ['family link', 'google family link', 'ask family link'], cegek: [], kulcsok: ['familylink'], sugo: ['https://support.google.com/families/'] },
+  'Pomelli':           { szint: SZINT.TELJES, aliasok: ['pomelli', 'google pomelli'], cegek: [], kulcsok: ['pomelli'], sugo: ['https://support.google.com/labs/'] },
   'Google Search':     { szint: SZINT.TELJES, aliasok: ['google search'] /* a puszta „search” NEM alias: CEG_SZERINTI */, cegek: [], kulcsok: ['googlesearch'], sugo: ['https://support.google.com/websearch/'] },
 
   // ── RÉSZLEGES: csak a funkció léte igazolható — útmutató felület-név nélkül ────────────────────────
   'DeepSeek':          { szint: SZINT.RESZLEGES, aliasok: ['deepseek', 'deepseek chat'], cegek: ['deepseek'], kulcsok: ['deepseek'], sugo: ['https://api-docs.deepseek.com/'] },
   'Kimi':              { szint: SZINT.RESZLEGES, aliasok: ['kimi'], cegek: ['moonshot'], kulcsok: ['kimi'], sugo: ['https://platform.kimi.ai/docs', 'https://www.kimi.com/en/help'] },
   'MiniMax Code':      { szint: SZINT.RESZLEGES, aliasok: ['minimax code', 'minimax'], cegek: ['minimax'], kulcsok: ['minimax'], sugo: ['https://platform.minimax.io/docs'] },
+  'Brave Search':      { szint: SZINT.RESZLEGES, aliasok: ['brave search'] /* a puszta „search” NEM alias: CEG_SZERINTI */, cegek: [], kulcsok: ['bravesearch'], sugo: ['https://search.brave.com/help/', 'https://brave.com/blog/search-subdomains/'] },
   'Brave Leo':         { szint: SZINT.RESZLEGES, aliasok: ['brave leo'], cegek: ['brave'], kulcsok: ['braveleo'], sugo: ['https://brave.com/leo/'] },
 
   // ── NINCS: ismert, de jóváhagyott súgó nélküli eszközök (a táblán kívüli név is „nincs”) ───────────
@@ -119,8 +127,8 @@ const ures = s => s === '' || s === '-';
 
 // 11-30: ÉRTELMEZÉS CÉG SZERINT — ugyanaz a rövid eszköznév két cégnél két különböző termék (Picsart Flow ≠ Google Flow).
 // A puszta „flow” tehát SEMMILYEN sor aliasa; a kanonikus nevet a cég adja: Picsart → Picsart, Google → Google Flow, más/üres cég → nincs.
-// 12-10: a puszta „search” ugyanígy — Google → Google Search; Brave és más cég → nincs (a Brave Search súgója hiányos, nincs jóváhagyva).
-const CEG_SZERINTI = { flow: { picsart: 'Picsart', google: 'Google Flow' }, search: { google: 'Google Search' } };
+// 12-10: a puszta „search” ugyanígy — Google → Google Search; Brave → Brave Search (részleges); más vagy üres cég → nincs.
+const CEG_SZERINTI = { flow: { picsart: 'Picsart', google: 'Google Flow' }, search: { google: 'Google Search', brave: 'Brave Search' } };
 
 /**
  * Egy útmutató `tool`/`company` párjára: milyen forrásszintje van.

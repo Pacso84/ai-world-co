@@ -32,6 +32,10 @@ export const ENGEDELY = [
   // 11-12 (spec 4.1, user-jóváhagyás): 13 új hivatalos súgó
   'https://www.perplexity.ai/help-center/',
   'https://docs.x.ai/grok/', 'https://docs.x.ai/x-subscription/',
+  // 12-10: az xAI a dokumentációt a docs.grok.com-ra költöztette (docs.x.ai/sitemap.xml → 301 docs.grok.com) — UGYANAZ a jóváhagyott hivatalos súgó;
+  // a régi előtag marad (a régi útmutatók forráslinkjei 301-gyel élnek). + grok-bot/ = a Grok Bot (csapat-bot, Teams) felhasználói doksija, új rész.
+  // A fejlesztői részek (build/, developers/, cookbook/, console/) TOVÁBBRA SINCS jóváhagyva.
+  'https://docs.grok.com/grok/', 'https://docs.grok.com/x-subscription/', 'https://docs.grok.com/grok-bot/',
   'https://docs.github.com/en/copilot/',
   'https://huggingface.co/docs/',
   'https://docs.cohere.com/',
@@ -57,7 +61,10 @@ export const ENGEDELY = [
   // 12-01 (user-jóváhagyás): Suno (csak az angol cikkek), Ideogram, Recraft (felhasználói doksi; az API/MCP a listából kimarad), Upscayl (a projekt saját wikije)
   'https://help.suno.com/en/articles/', 'https://docs.ideogram.ai/', 'https://www.recraft.ai/docs/', 'https://github.com/upscayl/upscayl/wiki/',
   // 12-10 (user: „rád bízom”): Google Family Link és Google Search súgója (a Google Vids a már jóváhagyott /docs/ alatt van — nincs új előtag)
-  'https://support.google.com/families/', 'https://support.google.com/websearch/'
+  'https://support.google.com/families/', 'https://support.google.com/websearch/',
+  // 12-10 (2. kör, user: „keresünk még a maradék 6-hoz is”): Google Labs súgó (Pomelli; a Labs-súgónak nincs nyitólapja → rögzített cikklista) ·
+  // Brave Search súgó + a Brave hivatalos blogcikke az új keresőoldalakról (CSAK ez az egy blogcikk, a brave.com/blog/ többi része nincs jóváhagyva)
+  'https://support.google.com/labs/', 'https://search.brave.com/help/', 'https://brave.com/blog/search-subdomains/'
 ];
 
 // Szűkítés: az a jóváhagyott előtag, amely a spec-nél tágabb, csak az itt megadott útvonalmintára illő cikket engedi.
@@ -202,7 +209,9 @@ export const FORRASOK = {
   ],
   // 11-12 (spec 4.1) — a darabszám a 11-14-i helyi mérés; a CI-próba igazolja
   perplexity: [{ sitemap: 'https://www.perplexity.ai/help-center/sitemap.xml', minta: /\/help-center\/en\/articles\// }],      // 232
-  grok: [{ sitemap: 'https://docs.x.ai/sitemap.xml', minta: /docs\.x\.ai\/(grok|x-subscription)\// }],                         // 42
+  // 12-10 GYÖKÉROK: a régi minta csak docs.x.ai-t ismert, a sitemap 301 után docs.grok.com címeket ad → 0 cikk (CI súgó-próba ❌ grok,
+  // horgony: „a súgó cikklistája nem jött le”). Az új host + grok-bot/: 15 + 27 + 41 cikk (12-10 mérve).
+  grok: [{ sitemap: 'https://docs.grok.com/sitemap.xml', minta: /^https:\/\/docs\.(x\.ai|grok\.com)\/(grok|grok-bot|x-subscription)\// }],   // 83 (12-10)
   githubcopilot: [{ lista: 'https://docs.github.com/api/pagelist/en/free-pro-team@latest', alap: 'https://docs.github.com', minta: /^\/en\/copilot\// }], // 571
   huggingface: [{ lap: 'https://huggingface.co/docs', alap: 'https://huggingface.co', minta: /^\/docs\/[a-z0-9-]+$/ }],         // 31 gyűjtőlap
   cohere: [{ sitemap: 'https://docs.cohere.com/sitemap.xml', minta: /docs\.cohere\.com\/docs\//, kizar: /\/reference\// }],
@@ -231,6 +240,24 @@ export const FORRASOK = {
   googleflow: [{ lap: 'https://support.google.com/flow/?hl=en', alap: 'https://support.google.com', minta: /^\/flow\/answer\/\d+$/ }],   // 25
   // 12-10: Vids = a Docs-súgó 14950067-es témaköre (csak annak cikkei; a Docs többi cikke a googledocs kulcsé) · Family Link · Google Search
   googlevids: [{ lap: 'https://support.google.com/docs/topic/14950067?hl=en', alap: 'https://support.google.com', minta: /^\/docs\/answer\/\d+$/ }],   // 32 (12-10)
+  // 12-10 (2. kör): RÖGZÍTETT cikklista — a Labs-súgó témaköre a főoldalra irányít, a cikkek oldalsávja nem listáz megbízhatóan;
+  // a 9 cikk címe 12-10-én élőben ellenőrizve (support.google.com/labs/answer/<id> → <title>). Új Pomelli-cikk: kézzel ide.
+  pomelli: [{ cikkek: [
+    { url: 'https://support.google.com/labs/answer/16715058', cim: 'Get started with Pomelli' },
+    { url: 'https://support.google.com/labs/answer/16945066', cim: 'Where you can use Pomelli' },
+    { url: 'https://support.google.com/labs/answer/17090488', cim: 'Build your Business Profile & Catalog in Pomelli' },
+    { url: 'https://support.google.com/labs/answer/17090481', cim: 'Create Photoshoots in Pomelli' },
+    { url: 'https://support.google.com/labs/answer/17090961', cim: 'Create Campaigns in Pomelli' },
+    { url: 'https://support.google.com/labs/answer/17090489', cim: 'Create & manage websites in Pomelli' },
+    { url: 'https://support.google.com/labs/answer/17094292', cim: 'Create & manage Brand Books in Pomelli' },
+    { url: 'https://support.google.com/labs/answer/17106904', cim: 'Share assets to connected apps' },
+    { url: 'https://support.google.com/labs/answer/19039819', cim: 'Create & manage Promo Videos in Pomelli' }
+  ] }],
+  // Brave Search: a súgó cikklistája JS-ből jön (nincs sitemap) → rögzített lista; RÉSZLEGES szint (útmutató gombnév nélkül)
+  bravesearch: [{ cikkek: [
+    { url: 'https://search.brave.com/help/safesearch', cim: 'Safe Search' },
+    { url: 'https://brave.com/blog/search-subdomains/', cim: 'Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults' }
+  ] }],
   familylink: [{ lap: 'https://support.google.com/families/?hl=en', alap: 'https://support.google.com', minta: /^\/families\/answer\/\d+$/, temak: /^\/families\/topic\/\d+$/ }],
   googlesearch: [{ lap: 'https://support.google.com/websearch/?hl=en', alap: 'https://support.google.com', minta: /^\/websearch\/answer\/\d+$/, temak: /^\/websearch\/topic\/\d+$/ }],
   // 11-30 javítás: a Midjourney és a Picsart cikkoldala gépi lekérésre 403 (Cloudflare) → az eszköz szintje NINCS (core/forras-szint.js);
@@ -292,6 +319,8 @@ export async function indexLetolt(szolg, fetchFn = fetch) {
     // egy-lapos forrás: nincs mit letölteni. `termekoldal: true` = a lap a TERMÉK bemutatója, nem súgócikk: csak azt igazolja, hogy a funkció
     // létezik, használati esetet nem (core/sugo-horgony.js: ilyen forrásból csak „Getting started with …” bevezető horgonyozható; 11-17 mérés)
     if (f.egy) { ki.push({ url: f.egy, cim: f.cim, termekoldal: true }); continue; }
+    // 12-10: rögzített cikklista (nincs gépileg bejárható lista) — valódi súgócikkek, NEM termékoldal; csak jóváhagyott URL mehet át
+    if (f.cikkek) { for (const c of f.cikkek) if (engedelyezett(c.url) && !ki.some(k => k.url === c.url)) ki.push({ url: c.url, cim: c.cim }); continue; }
     try {
       const t = await letolt(f.sitemap || f.lap || f.lista || f.llms);
       if (t === null) continue;
