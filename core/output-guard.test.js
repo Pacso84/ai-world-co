@@ -195,5 +195,47 @@ t('🔌 SEO: a CLI a hu/es lapokat is olvassa, és ugyanazt a keresoForditott-d�
   assert.ok(og.includes("seoFejEllenorzes(seoLapok, elvart)"));
 });
 
+// --- 📘 CSOMAG-SZÁMOK ÉS -NYELV (2026-12-10) -------------------------
+// A VALÓDI hibás kimenet: az élő /packs lap két kártyája és egy élő magyar útmutató csomag-sora
+// (letöltve 12-10-én, a javítás előtt). A régi szövegre jeleznie KELL, az újra (a forrásból) nem.
+{
+  const { csomagEllenorzes } = await import('./output-guard.js');
+  const { csomagSzoveg, PACKS_UI } = await import('./packs-text.js');
+  const { DB_MINI } = await import('./ebook-pack.js');
+  const kartya = (big, igeret, meta) => `<article class="packs__item${big ? ' packs__item--big' : ''}">
+      <h2 class="packs__name">x</h2>
+      <p class="packs__promise">${igeret}</p>
+      <p class="packs__meta">${meta}</p>
+      <p class="packs__price">Free</p>
+    </article>`;
+  const MUNKA = kartya(false, 'Email replies, meeting notes, resumes, and interview practice, step by step.', '30 guides · 149 pages · PDF');
+  const REGI_NAGY = kartya(true, 'All eight packs in one file: every subject, one download.', '370 guides · 1698 pages · PDF');
+  const REGI_HU_SOR = '<p class="pack-foot">📘 Egyben is jó lenne? <a href="/hu/packs" title="Pénz és papírmunka — az AI-csomag">Pénz és papírmunka — az AI-csomag (20 útmutató, ingyenes, nyomtatható PDF)</a></p>';
+  const o = { dbMini: DB_MINI, huPdf: false };
+
+  t('📘 a régi (élő, 12-10) gyűjtemény-kártya → CSOMAG_GYUJTEMENY_SZAM', () => {
+    const l = csomagEllenorzes([{ f: 'packs.html', h: MUNKA + REGI_NAGY }], o);
+    assert.deepEqual(l.map(x => x.code), ['CSOMAG_GYUJTEMENY_SZAM']);
+  });
+  t('📘 az új szöveg (forrásból, 3 nyelv) → nincs lelet; egyenlő összegnél a régi szöveg sem lelet', () => {
+    for (const [ny, f] of [['en', 'packs.html'], ['hu', 'hu/packs.html'], ['es', 'es/packs.html']]) {
+      const uj = kartya(true, csomagSzoveg('all', ny).igeret, '370 guides · 1698 pages · PDF');
+      assert.deepEqual(csomagEllenorzes([{ f, h: MUNKA + uj }], o), [], ny);
+    }
+    assert.deepEqual(csomagEllenorzes([{ f: 'packs.html', h: MUNKA + REGI_NAGY.replace('370 guides', '30 guides') }], o), []);
+  });
+  t('📘 a régi (élő) magyar csomag-sor → CSOMAG_NYELV_HU; az új forrás-szöveg és a meglévő hu PDF → nincs', () => {
+    assert.deepEqual(csomagEllenorzes([{ f: 'hu/article/a.html', h: REGI_HU_SOR }], o).map(x => x.code), ['CSOMAG_NYELV_HU']);
+    const uj = REGI_HU_SOR.replace('(20 útmutató, ingyenes, nyomtatható PDF)', PACKS_UI.hu.packsFootMore.replace('{name}', '').replace('{n}', '20'));
+    assert.deepEqual(csomagEllenorzes([{ f: 'hu/article/a.html', h: uj }], o), []);
+    assert.deepEqual(csomagEllenorzes([{ f: 'hu/article/a.html', h: REGI_HU_SOR }], { ...o, huPdf: true }), []);
+    assert.deepEqual(csomagEllenorzes([{ f: 'article/a.html', h: REGI_HU_SOR }], o), [], 'angol lapon nem kell');
+  });
+  t('📘 a csomag-őr be van kötve a parancssori futásba (DB_MINI + hu PDF a lemezről)', () => {
+    const og = forras('core/output-guard.js');
+    assert.ok(og.includes('csomagEllenorzes(minden, { dbMini: DB_MINI, huPdf })'));
+  });
+}
+
 VEGE = true;
 console.log(`\n✅ ${pass} teszt rendben`);

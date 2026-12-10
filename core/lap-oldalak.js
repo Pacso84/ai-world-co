@@ -9,7 +9,7 @@ const NYIL = '<span aria-hidden="true">→</span>';
 
 export const LAPO_SZ = {
   en: {
-    pdfPecset: 'Free PDF', oldal: n => `${n} pp.`, egyFajl: 'All in one file', letolt: 'Download the full collection',
+    pdfPecset: 'Free PDF', oldal: n => `${n} pp.`, egyFajl: 'Full collection, every guide', letolt: 'Download the full collection',
     keresFej: 'What people searched this week', ma: 'Today', megvalaszolva: n => `${n} answered`, trendBadge: 'Updated every day · last 7 days',
     promptFej: 'A prompt to fill in', promptPecset: 'Copy-ready', utmutatobol: 'From the guide:',
     ujUtmutato: d => `Newest guide · ${d}`, ujMa: 'New today', ujFriss: 'Fresh', megnyit: 'Open the guide',
@@ -23,7 +23,7 @@ export const LAPO_SZ = {
     kviz: '1-minute quiz', kerdesek: n => `The ${n} questions`, perc: 'About 1 minute', valasz: n => `${n} answers to pick from`, kezdes: 'Start with question 1'
   },
   hu: {
-    pdfPecset: 'Ingyenes PDF', oldal: n => `${n} old.`, egyFajl: 'Mind egy fájlban', letolt: 'A teljes gyűjtemény letöltése',
+    pdfPecset: 'Ingyenes PDF', oldal: n => `${n} old.`, egyFajl: 'Teljes gyűjtemény, minden útmutató', letolt: 'A teljes gyűjtemény letöltése',
     keresFej: 'Amit a héten kerestek', ma: 'Ma', megvalaszolva: n => `${n} megválaszolva`, trendBadge: 'Naponta frissül · az elmúlt 7 nap',
     promptFej: 'Kitölthető prompt', promptPecset: 'Másolásra kész', utmutatobol: 'Az útmutatóból:',
     ujUtmutato: d => `Legújabb útmutató · ${d}`, ujMa: 'Ma új', ujFriss: 'Friss', megnyit: 'Az útmutató megnyitása',
@@ -37,7 +37,7 @@ export const LAPO_SZ = {
     kviz: '1 perces kvíz', kerdesek: n => `A kvíz ${n} kérdése`, perc: 'Kb. 1 perc', valasz: n => `${n} válasz közül választhatsz`, kezdes: 'Kezdd az 1. kérdéssel'
   },
   es: {
-    pdfPecset: 'PDF gratis', oldal: n => `${n} pág.`, egyFajl: 'Todo en un archivo', letolt: 'Descarga la colección completa',
+    pdfPecset: 'PDF gratis', oldal: n => `${n} pág.`, egyFajl: 'Colección completa, todas las guías', letolt: 'Descarga la colección completa',
     keresFej: 'Lo que se buscó esta semana', ma: 'Hoy', megvalaszolva: n => `${n} respondidas`, trendBadge: 'Se actualiza cada día · últimos 7 días',
     promptFej: 'Un prompt para completar', promptPecset: 'Listo para copiar', utmutatobol: 'De la guía:',
     ujUtmutato: d => `Guía más reciente · ${d}`, ujMa: 'Nueva hoy', ujFriss: 'Reciente', megnyit: 'Abrir la guía',
