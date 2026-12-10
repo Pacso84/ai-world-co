@@ -9651,7 +9651,7 @@
       "proposed_at": "2026-11-24T19:17:09.869Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T19:17:13.213Z",
+        "at": "2026-12-10T12:39:55.387Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -9670,7 +9670,7 @@
       "proposed_at": "2026-11-24T19:17:12.289Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T19:17:13.213Z",
+        "at": "2026-12-10T12:39:55.387Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -9689,7 +9689,7 @@
       "proposed_at": "2026-11-24T19:17:13.029Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-24T19:17:13.213Z",
+        "at": "2026-12-10T12:39:55.387Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -10082,9 +10082,9 @@
         "datum": "2026-11-26"
       },
       "horgony": {
-        "at": "2026-11-26T05:57:33.887Z",
+        "at": "2026-12-10T12:39:55.387Z",
         "ok": false,
-        "ok_ok": "nincs illő súgócikk"
+        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -10686,7 +10686,12 @@
       "icon": "🗂️",
       "priority": "balance",
       "proposed_at": "2026-12-08T09:33:35.519Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-12-10T12:41:37.575Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "ask-a-question-about-a-long-company-policy-and-get-a-short-a",
@@ -10700,7 +10705,12 @@
       "icon": "📋",
       "priority": "balance",
       "proposed_at": "2026-12-08T09:33:37.475Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-12-10T12:41:37.575Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-ask-chatgpt-questions-about-a-pdf-and-check-the-answe",
@@ -10723,10 +10733,11 @@
       "audience": "personal",
       "level": "intermediate",
       "angle": "Remove account numbers and names before pasting a CSV export into an AI chatbot, then ask for spending grouped by category and compare its totals with the statement to catch errors.",
-      "status": "todo",
+      "status": "done",
       "icon": "💳",
       "proposed_at": "2026-12-08T09:34:17.343Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-10T12:40:37.845Z"
     },
     {
       "id": "how-to-use-elevencreative-for-fast-video-voiceovers-like-rya",
@@ -10763,6 +10774,11 @@
           "google-javaslat"
         ],
         "datum": "2026-12-09"
+      },
+      "horgony": {
+        "at": "2026-12-10T12:41:37.575Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -10773,11 +10789,12 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Learn how Apple Intelligence can condense a pile of stacked notifications into short summaries, so you can see what matters without unlocking your phone every few minutes.",
-      "status": "todo",
+      "status": "done",
       "icon": "🔔",
       "priority": "balance",
       "proposed_at": "2026-12-09T00:15:36.437Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "written_at": "2026-12-10T12:42:09.202Z"
     },
     {
       "id": "identify-plants-signs-and-places-with-visual-intelligence",
@@ -10843,6 +10860,92 @@
       "status": "todo",
       "icon": "✏️",
       "proposed_at": "2026-12-09T00:16:15.212Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-use-gemini-for-stress-free-wedding-planning",
+      "company": "Google",
+      "tool": "Gemini",
+      "title": "How to use Gemini for stress-free wedding planning",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Focus on the 7 specific prompts for mood boards, budgets, venue searches, contract reviews, wording, guest lists, and playlists - give users the exact copy-paste prompts",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-09T23-03-05-288Z_google-gemini_7_ways_to_take_the_stress_out_of_wedding_planning_.json",
+        "title": "7 ways to take the stress out of wedding planning with Gemini"
+      },
+      "created_at": "2026-12-10T12:39:42.253Z",
+      "horgony": {
+        "at": "2026-12-10T12:39:55.387Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
+    },
+    {
+      "id": "how-to-ask-github-copilot-to-turn-your-notes-into-a-word-or-",
+      "company": "GitHub",
+      "tool": "GitHub Copilot",
+      "title": "How to Ask GitHub Copilot to Turn Your Notes Into a Word or Excel File",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Show how to describe a document or spreadsheet you need in plain words, check what Copilot created, and make small edits, noting the feature is in public preview and may not be available to everyone yet.",
+      "status": "todo",
+      "icon": "📄",
+      "proposed_at": "2026-12-10T12:41:29.739Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-use-claude-to-practice-a-job-interview-and-get-honest",
+      "company": "Anthropic",
+      "tool": "Claude",
+      "title": "How to Use Claude to Practice a Job Interview and Get Honest Feedback",
+      "audience": "personal",
+      "level": "intermediate",
+      "angle": "Set up a multi-round mock interview with a specific job description, ask Claude to score each answer against a checklist you define, and use the feedback to rewrite your weakest answers.",
+      "status": "todo",
+      "icon": "🎤",
+      "proposed_at": "2026-12-10T12:41:31.713Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-rewrite-hard-to-read-text-in-plain-language-with-ai",
+      "company": "",
+      "tool": "",
+      "title": "How to Rewrite Hard-to-Read Text in Plain Language With AI",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Show how to ask any AI assistant to rewrite dense notices, bills, or instructions at a simpler reading level while keeping every important date and number unchanged.",
+      "status": "todo",
+      "icon": "🔤",
+      "proposed_at": "2026-12-10T12:41:34.305Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-dictate-a-message-with-your-voice-instead-of-typing-i",
+      "company": "",
+      "tool": "",
+      "title": "How to Dictate a Message With Your Voice Instead of Typing It",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Walk through using built-in phone voice typing, then asking an AI assistant to clean up the spoken text into a tidy email or text message, and how to speak punctuation so the result reads correctly.",
+      "status": "todo",
+      "icon": "🎙️",
+      "proposed_at": "2026-12-10T12:41:35.726Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-use-ai-to-explain-a-confusing-school-email-to-your-ch",
+      "company": "",
+      "tool": "",
+      "title": "How to Use AI to Explain a Confusing School Email to Your Child",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Paste the school message into an AI chat, ask for a short plain-English summary of what is required and by when, and draft a question to send back if anything is still unclear.",
+      "status": "todo",
+      "icon": "🏫",
+      "proposed_at": "2026-12-10T12:41:37.328Z",
       "proposed_by": "guide-ideas"
     }
   ],

@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-turn-a-bank-statement-export-into-a-monthly-spending-",
+    "company": "",
+    "tool": "",
+    "icon": "💳",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-10T12:40:37.845Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0053485,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-10T12:40:43.308Z",
+    "slug": "how-to-turn-a-bank-statement-export-into-a-monthly-spending-summary-wi",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1428
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent guide that meets all criteria: teaches + friendly + explanatory tone with CSV defined in plain language, accessible for everyday people, correct US spelling, no prohibited content, strong structure with hook, steps, privacy warnings, 'What this means for you', and 'Try it now'. Step 5's repeated emphasis on verification is the guide's best feature. One minor note: Step 3 directs readers to check 'the app's settings' without naming a specific service, but this works because the guide wisely stays tool-agnostic.",
+      "_aiCost": 0.003534,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-10T12:44:36.674Z",
+    "seo": {
+      "keywords": [
+        "turn bank statement into csv",
+        "turn bank statement into spreadsheet",
+        "bank statement spending summary",
+        "categorize bank transactions with AI",
+        "download bank transactions csv",
+        "monthly spending summary AI"
+      ],
+      "seo_title": "Turn a Bank Statement Into a Monthly Spending Summary",
+      "meta_description": "Clean one month of bank transactions, let an AI sort spending into categories, and check its totals against your own math so errors don't slip through.",
+      "keresesek": [
+        "make a bank statement",
+        "turn bank statement into csv",
+        "turn bank statement into spreadsheet"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-10T12:45:10.708Z"
+    },
+    "fact_verified_at": "2026-12-10T12:46:22.039Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Turn a Bank Statement Export Into a Monthly Spending Summary With AI\"\nsubtitle: \"Clean your bank export, let an AI sort spending into categories, and check its totals against the statement so errors don't slip through.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"ai-chatbot\", \"personal-finance\", \"spreadsheets\", \"privacy\", \"prompts\"]\n---\n\n# How to Turn a Bank Statement Export Into a Monthly Spending Summary With AI\n\n> **In short:** You can paste or upload one month of bank transactions, with personal details removed, and ask an AI chatbot to group them into categories with totals. The key rule: always check its totals against your own spreadsheet math, because AI can miscount.\n\nMost banks let you download your transactions as a CSV file. A CSV (comma-separated values) is a plain text file that a spreadsheet app can open as rows and columns, a little like a sheet of paper with a line for each purchase. In this guide you will remove private details, ask an AI to sort one month of spending, and check its work. You should already know how to start a chat and send a message in an AI chatbot.\n\n## Before you start\n- An AI chatbot account you already use. Any assistant works, but check whether it accepts file uploads on your plan. Some features need a paid plan, and some devices show fewer options.\n- A spreadsheet app (any common one works) to clean and check the file.\n- One month of transactions downloaded from your bank's website or app.\n- Total time: about 30 to 40 minutes. This guide is general education, not financial or tax advice.\n\n## Step 1 — Download one month of transactions\nLog in to your bank's website or app and open the page that lists your account activity. Look for a button or link labeled something like \"Download,\" \"Export,\" or \"Statements,\" then choose CSV if you are offered a file type. Pick a single month, such as last month, rather than a full year. Keeping the range small makes the AI's job easier and your check simpler. Save the file to a place you can find again.\n\n💬 Example: name the file in a way you'll recognize, such as \"checking-[month]-export.csv,\" and keep the original untouched.\n\nYou'll know it worked when you can open the file in a spreadsheet app and see rows with dates, descriptions and amounts.\n\n## Step 2 — Remove private details from a copy\nOpen a copy of the file in your spreadsheet app, never the original. Delete any column that identifies you or your accounts: account numbers, routing numbers, card numbers, your name, your address, and any memo field that contains personal information. Keep only what the AI needs: the date, a description of each purchase, and the amount. Scroll through the descriptions too, since some contain a person's name or a phone number.\n\nIf your app's layout differs from this, look for column headers that match these ideas. The goal stays the same: nothing that identifies you should leave your computer.\n\nYou'll know it worked when your copy has only the date, description and amount columns, and you have scanned every row for names or numbers.\n\n## Step 3 — Choose how to share it, after checking privacy\nBefore you share bank data with any chatbot, open the app's settings and read its data and privacy section. Look for words like \"data controls\" or \"chat history,\" and note whether your conversations may be used to improve the service. Only share if you are comfortable with what the company says it does. The company's own policy is the authority here, not this guide.\n\nThen share the cleaned copy. If the app has an attachment button next to the message box, use it to upload the file. If you don't see one, copy the rows from your spreadsheet and paste them into the message box. Long lists may be cut off, so for a big month, paste half at a time.\n\n💬 Example: \"Here are the transactions from [month], with personal details removed. I'll paste them in two parts.\"\n\nYou'll know it worked when the AI responds by acknowledging your data, or when the first part of your rows appears in your message.\n\n## Step 4 — Write a reusable categories prompt\nNow give the AI clear rules. A vague request like \"summarize my spending\" gets vague results. Tell it your categories, the output you want, and what to do with items it can't place. Write the prompt once, then copy it.\n\n💬 Example: \"Group each transaction into these categories: [your category list]. Show the total for each category and a grand total for the month. Put anything you can't place into an 'Unclear' group and list those rows separately.\"\n\nYour category list might be groceries, dining out, transport, housing, utilities, subscriptions, and shopping. Keep it to about eight categories so nothing is lost in detail.\n\nYou'll know it worked when the AI returns a table or list with one total per category and a separate \"Unclear\" section.\n\n## Step 5 — Check its totals against your own math\nThis is the most important step. AI can misread amounts, skip a row, or put one purchase in two categories. Ask it to audit itself, then verify with your spreadsheet.\n\n💬 Example: \"Double-check your work. How many transactions did you count, and what is the sum of all amounts? Tell me the difference between that sum and [statement total].\"\n\nReplace [statement total] with the net figure you can see on your statement. Next, in your spreadsheet, use the sum function on the amount column and compare the result with the AI's grand total. Use the same check on the transaction count. If the numbers don't match, ask the AI to list every row in the category that's off, and check those rows by hand.\n\nYou'll know it worked when your spreadsheet total and the AI's grand total match, or you have identified the exact rows that differ.\n\n## Step 6 — Build on the summary and save the setup\nWith correct totals, you can ask follow-up questions in the same chat, since the AI keeps the earlier data in view while the conversation continues. Ask for something useful, such as which category grew most compared with the month before, or a short table you can paste into your spreadsheet. If your app lets you save a project or a set of custom instructions, store your categories prompt there so you can reuse it next month. If you don't see that option, paste the prompt into a notes app.\n\n💬 Example: \"Using only the totals above, list the three largest categories and one sentence about each. Don't guess about any purchase you can't see.\"\n\nYou'll know it worked when you have a short summary you can keep, and the same prompt is saved somewhere you can find next month.\n\n## Common mistakes\n- **Sharing the original file.** Always work from a copy, and delete identifying columns before you upload anything. The fix is the Step 2 scan.\n- **Trusting the AI's totals without checking.** The fix is the Step 5 comparison with your spreadsheet sum and your statement.\n- **Mixing months or including pending charges.** A range that spans two statements can double-count. The fix is to export one clean month and confirm the first and last dates match.\n\n## What this means for you\n- **In everyday life:** You can see where a month's money went, grouped by the categories you care about, without adding up receipts by hand.\n- **For your business or work:** A freelancer or small-business owner can sort expenses into categories before handing the list to a bookkeeper or accountant. The AI does not replace that professional's judgment.\n- **If you want to go further:** Repeat the same prompt for three months and ask the AI to compare the category totals side by side. Check each month's totals first, so you compare accurate numbers.\n\nIt cannot see your bank account, cannot confirm that a category is correct for a purchase, and cannot make money decisions for you. Treat its output as a draft you verify.\n\n## Try it now\nCopy ten rows from your cleaned file, remove any names, and paste them into an AI chatbot with this message: \"Group these into three categories: [your categories]. Show a total for each, and check that the sum matches the amounts I gave you.\" Then compare its answer with a quick sum in your spreadsheet.",
+  "original_title": "How to Turn a Bank Statement Export Into a Monthly Spending Summary With AI"
+}
