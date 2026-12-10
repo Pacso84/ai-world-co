@@ -151,6 +151,16 @@ t('🧪 „fejlesztés alatt” jelzés mindkét eszközön és a Prompt-tár s�
   }
 });
 
+t('♿ a csevegő-avatar (You/Te/Tú, AI) DÍSZ: képernyőolvasó elől rejtve (12-10, külső átnézés: „…as you type. You” félbevágott mondatnak látszott)', () => {
+  // VALÓDI régi jelölés (élő /prompt-builder, 12-10): <span class="fx-avatar">You</span>
+  const rejtett = h => [...h.matchAll(/<span class="fx-avatar[^"]*"[^>]*>/g)].every(m => m[0].includes('aria-hidden="true"'));
+  assert.equal(rejtett('<p class="fx-empty">Your prompt builds up here as you type.</p></div><span class="fx-avatar">You</span>'), false);
+  for (const ny of ['en', 'hu', 'es']) {
+    const h = promptEpitoHtml(ESZKOZ_SZ[ny], { lp: '/' + ny });
+    assert.ok(/class="fx-avatar/.test(h) && rejtett(h), ny + ': látható (felolvasott) avatar');
+  }
+});
+
 t('🔗 a Promptépítő a szöveget sessionStorage-ben adja át, NEM az URL-ben', () => {
   const h = promptEpitoHtml(ESZKOZ_SZ.hu, { lp: '/hu' });
   assert.match(h, /sessionStorage\.setItem\(S\.kulcs, utolso\)/);

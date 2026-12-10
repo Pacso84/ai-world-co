@@ -589,17 +589,17 @@ for (const l of SITE_LANGS) Object.assign(UI[l], UI_PROMPTS[l] || {});
 // Trend-radar (/trending, 2026-10-18) feliratok
 const UI_TREND = {
   en: { trNav: 'Trending', trTitle: 'What people are asking AI this week',
-        trTag: 'Every day we pick one thing people are searching for about AI and answer it with a step-by-step guide. This list only ever shows the last 7 days.',
+        trTag: 'Every day we pick one thing people are searching for about AI and answer it with a step-by-step guide. When an older question trends again, its guide comes back under today, marked “Trending again.” This list only ever shows the last 7 days.',
         trCount: 'Answered this week: {n}', trRead: 'Read the step-by-step guide',
         trWeek: 'This week', trAgain: 'Trending again', trSearched: 'People searched:', trEmpty: 'New trend guides appear here every day — check back tomorrow.',
         trBanner: 'Trending this week', trMore: 'See all of this week’s AI trends' },
   hu: { trNav: 'Felkapott', trTitle: 'Ezt kérdezik most az emberek az AI-tól',
-        trTag: 'Minden nap kiválasztunk egy dolgot, amire most sokan rákeresnek az AI-jal kapcsolatban, és lépésről lépésre útmutatóval válaszolunk rá. A lista mindig csak az elmúlt 7 napot mutatja.',
+        trTag: 'Minden nap kiválasztunk egy dolgot, amire most sokan rákeresnek az AI-jal kapcsolatban, és lépésről lépésre útmutatóval válaszolunk rá. Ha egy korábbi kérdés újra felkapott lesz, az útmutatója „Újra felkapott” jelöléssel a mai nap alá kerül vissza. A lista mindig csak az elmúlt 7 napot mutatja.',
         trCount: 'Ezen a héten megválaszolva: {n}', trRead: 'Lépésről lépésre útmutató',
         trWeek: 'Ezen a héten', trAgain: 'Újra felkapott', trSearched: 'Erre kerestek rá:', trEmpty: 'Ide naponta kerülnek új trend-útmutatók — nézz vissza holnap!',
         trBanner: 'A hét felkapott témái', trMore: 'Nézd meg a hét összes AI-trendjét' },
   es: { trNav: 'Tendencias', trTitle: 'Lo que la gente pregunta a la IA esta semana',
-        trTag: 'Cada día elegimos algo que la gente busca sobre la IA y lo respondemos con una guía paso a paso. La lista solo muestra los últimos 7 días.',
+        trTag: 'Cada día elegimos algo que la gente busca sobre la IA y lo respondemos con una guía paso a paso. Si una pregunta anterior vuelve a ser tendencia, su guía reaparece hoy con la etiqueta «De nuevo en tendencia». La lista solo muestra los últimos 7 días.',
         trCount: 'Respondidas esta semana: {n}', trRead: 'Leer la guía paso a paso',
         trWeek: 'Esta semana', trAgain: 'De nuevo en tendencia', trSearched: 'La gente buscó:', trEmpty: 'Aquí aparecen nuevas guías de tendencias cada día: vuelve mañana.',
         trBanner: 'Tendencias de la semana', trMore: 'Mira todas las tendencias de IA de la semana' }

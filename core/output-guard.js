@@ -178,6 +178,27 @@ export function csomagEllenorzes(lapok, { dbMini, huPdf = false }) {
   return out;
 }
 
+// ------------------------------------------------------------------
+// 🔥 /trending FEJLÉC (2026-12-10, külső átnézés): a vezetőszöveg „naponta egy” tételt ígért, a lapon viszont
+// egy napon 6 „Trending again” elem állt — a régi útmutatók visszatérését a fejléc nem magyarázta. Az őr: ha a
+// kész trend-lapon van újra-felkapott elem, a vezetőszöveg (lh-lead) nevezze meg a jelölést.
+// ------------------------------------------------------------------
+/** @param {{f:string, h:string}[]} lapok @returns {object|null} TREND_FEJLEC_UJRA lelet vagy null */
+export function trendFejlecEllenorzes(lapok) {
+  const rossz = [];
+  const sima = s => String(s).replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, ' ').toLowerCase();
+  for (const { f, h } of lapok) {
+    if (!/^(?:(?:hu|es)\/)?trending\.html$/.test(f)) continue;
+    const jel = (/<p class="tr-again">([\s\S]*?)<\/p>/.exec(h) || [])[1];
+    if (!jel) continue;
+    const lead = (/<p class="lh-lead"[^>]*>([\s\S]*?)<\/p>/.exec(h) || [])[1] || '';
+    if (!sima(lead).includes(sima(jel).trim())) rossz.push(f);
+  }
+  return rossz.length
+    ? { code: 'TREND_FEJLEC_UJRA', uzenet: `🔥 a /trending fejléce nem magyarázza az „újra felkapott” elemeket: ${rossz.join(', ')}`, pelda: rossz }
+    : null;
+}
+
 export function kozvetlenFuttatas(arg) {
   return Boolean(arg) && String(arg).replace(/\\/g, '/').endsWith('core/output-guard.js');
 }
@@ -269,6 +290,8 @@ if (kozvetlenFuttatas(process.argv[1])) {
       const { DB_MINI } = await import('./ebook-pack.js');
       const huPdf = existsSync(join(PUBLIC, 'assets', 'free')) && readdirSync(join(PUBLIC, 'assets', 'free')).some(n => /-hu\.pdf$/.test(n));
       for (const p of csomagEllenorzes(minden, { dbMini: DB_MINI, huPdf })) eredmeny.problems.unshift(p);
+      const trend = trendFejlecEllenorzes(minden);   // 🔥 12-10
+      if (trend) eredmeny.problems.unshift(trend);
     } catch (e) { eredmeny.problems.unshift({ code: 'CSOMAG_OR_HIBA', uzenet: `📘 a csomag-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
   }
 

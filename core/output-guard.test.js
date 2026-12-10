@@ -237,5 +237,28 @@ t('🔌 SEO: a CLI a hu/es lapokat is olvassa, és ugyanazt a keresoForditott-d�
   });
 }
 
+// --- 🔥 /trending FEJLÉC (2026-12-10) — a valódi élő lead (12-10, javítás előtt) -----------------
+{
+  const { trendFejlecEllenorzes } = await import('./output-guard.js');
+  const REGI_LEAD = '<p class="lh-lead">Every day we pick one thing people are searching for about AI and answer it with a step-by-step guide. This list only ever shows the last 7 days.</p>';
+  const UJRA = '<p class="tr-again">Trending again</p>';
+  const b = forras('website/build.js');
+  const trTag = ny => { const s = b.match(/trTag: '([^']+)'/g)[['en', 'hu', 'es'].indexOf(ny)]; return s.slice(8, -1); };
+  const trAgain = ny => b.match(/trAgain: '([^']+)'/g)[['en', 'hu', 'es'].indexOf(ny)].slice(10, -1);
+  t('🔥 a régi (élő) /trending lead + „Trending again” elem → TREND_FEJLEC_UJRA', () => {
+    assert.equal(trendFejlecEllenorzes([{ f: 'trending.html', h: REGI_LEAD + UJRA }])?.code, 'TREND_FEJLEC_UJRA');
+    assert.equal(trendFejlecEllenorzes([{ f: 'trending.html', h: REGI_LEAD }]), null, 'újra-felkapott elem nélkül nem lelet');
+  });
+  t('🔥 az új lead (build.js forrásból, 3 nyelv) megnevezi a jelölést → nincs lelet', () => {
+    for (const [ny, f] of [['en', 'trending.html'], ['hu', 'hu/trending.html'], ['es', 'es/trending.html']]) {
+      const h = `<p class="lh-lead">${trTag(ny)}</p><p class="tr-again">${trAgain(ny)}</p>`;
+      assert.equal(trendFejlecEllenorzes([{ f, h }]), null, ny + ': ' + trTag(ny));
+    }
+  });
+  t('🔥 a trend-fejléc őre be van kötve a parancssori futásba', () => {
+    assert.ok(forras('core/output-guard.js').includes('trendFejlecEllenorzes(minden)'));
+  });
+}
+
 VEGE = true;
 console.log(`\n✅ ${pass} teszt rendben`);
