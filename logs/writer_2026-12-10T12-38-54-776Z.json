@@ -1,0 +1,91 @@
+{
+  "started_at": "2026-12-10T12:37:25.903Z",
+  "drafts_total": 4,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 0,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 1,
+    "html": 3,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.018557399999999998,
+  "by_article": [
+    {
+      "draft": "2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json",
+      "writer_output": "WRITER_2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 5993,
+      "source_overlap_words": 9,
+      "cost_usd": 0.0044455,
+      "duration_ms": 18388,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-10T12-36-44-866Z_github-copilot-changelog_Work_with_Word__Excel_and_PowerPoint_files_in_the_.json",
+      "writer_output": "WRITER_2026-12-10T12-36-44-866Z_github-copilot-changelog_Work_with_Word__Excel_and_PowerPoint_files_in_the_.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 1440,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0036843,
+      "duration_ms": 12468,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-09T23-03-05-288Z_google-gemini_7_ways_to_take_the_stress_out_of_wedding_planning_.json",
+      "writer_output": "WRITER_2026-12-09T23-03-05-288Z_google-gemini_7_ways_to_take_the_stress_out_of_wedding_planning_.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 16,
+      "cost_usd": 0.005091,
+      "duration_ms": 24828,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-09T16-10-33-448Z_google-ai-blog_We_re_co-designing_an_AI_research_assistant_for_po.json",
+      "writer_output": "WRITER_2026-12-09T16-10-33-448Z_google-ai-blog_We_re_co-designing_an_AI_research_assistant_for_po.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 1495,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0036065,
+      "duration_ms": 12392,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 1,
+  "termek_extra": 0,
+  "finished_at": "2026-12-10T12:38:54.776Z",
+  "duration_seconds": 88.873
+}

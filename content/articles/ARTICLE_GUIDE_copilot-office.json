@@ -6,7 +6,10 @@
     "tool": "Copilot",
     "icon": "📎",
     "level": "beginner",
-    "source_news": null,
+    "source_news": {
+      "file": "ARTICLE_2026-12-10T12-36-44-866Z_github-copilot-changelog_Work_with_Word__Excel_and_PowerPoint_files_in_the_.json",
+      "title": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app"
+    },
     "written_at": "2026-07-03T19:54:41.786Z",
     "writer_provider": "google",
     "writer_model": "gemini-2.5-flash",

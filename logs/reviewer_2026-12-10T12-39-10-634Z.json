@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-10T12:38:54.969Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01582964,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-09T16-10-33-448Z_google-ai-blog_We_re_co-designing_an_AI_research_assistant_for_po.json",
+      "article": "ARTICLE_2026-12-09T16-10-33-448Z_google-ai-blog_We_re_co-designing_an_AI_research_assistant_for_po.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0034278
+    },
+    {
+      "writer": "WRITER_2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json",
+      "article": "ARTICLE_2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0028998
+    },
+    {
+      "writer": "WRITER_2026-12-09T23-03-05-288Z_google-gemini_7_ways_to_take_the_stress_out_of_wedding_planning_.json",
+      "article": "ARTICLE_2026-12-09T23-03-05-288Z_google-gemini_7_ways_to_take_the_stress_out_of_wedding_planning_.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.003654
+    },
+    {
+      "writer": "WRITER_2026-12-10T12-36-44-866Z_github-copilot-changelog_Work_with_Word__Excel_and_PowerPoint_files_in_the_.json",
+      "article": "ARTICLE_2026-12-10T12-36-44-866Z_github-copilot-changelog_Work_with_Word__Excel_and_PowerPoint_files_in_the_.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029034
+    }
+  ],
+  "finished_at": "2026-12-10T12:39:10.634Z",
+  "duration_seconds": 15.665
+}

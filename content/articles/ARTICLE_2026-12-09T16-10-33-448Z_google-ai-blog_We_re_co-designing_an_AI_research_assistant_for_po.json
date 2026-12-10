@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "written_at": "2026-12-10T12:38:54.775Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0036065,
+    "original_draft": "2026-12-09T16-10-33-448Z_google-ai-blog_We_re_co-designing_an_AI_research_assistant_for_po.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
+    ],
+    "source_snippet_len": 129,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 1495,
+    "source_text_key": "4e40d5db5c683371",
+    "source_overlap_words": 10,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-10T12:38:59.578Z",
+    "slug": "google-research-is-co-designing-an-ai-assistant-for-policymakers",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 777
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured, explains all technical terms in plain language, maintains the friendly teaching voice, and avoids prohibited content or company comparisons. The three safeguards and practical next-step takeaway make the early-stage nature of Policy Compass clear without dismissing its potential. Minor note: the second bullet in What this means for you reads slightly awkwardly with back-to-back 'your' words.",
+      "_aiCost": 0.0034278,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-10T12:39:17.671Z",
+    "guide_worthy": false,
+    "pairing_reason": "Policy Compass is an early-stage research tool with no public release plan; an ordinary person cannot use it today",
+    "image_v": 2,
+    "image_at": "2026-12-10T12:42:28.178Z",
+    "seo": {
+      "keywords": [
+        "Policy Compass",
+        "Google Research policy tool",
+        "AI assistant for policymakers",
+        "AI policy analysis tool",
+        "test draft policies with AI",
+        "Google Research South Africa"
+      ],
+      "seo_title": "Google Research Builds Policy Compass for Policymakers",
+      "meta_description": "Google Research and South African partners are testing Policy Compass, an early AI research assistant that checks draft policies against public data.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-10T12:44:41.243Z"
+    },
+    "fact_verified_at": "2026-12-10T12:47:14.104Z"
+  },
+  "article_markdown": "---\ntitle: \"Google Research Is Co-Designing an AI Assistant for Policymakers\"\nsubtitle: \"An early-stage research tool, built with South African government officials, aims to test draft policies against public data before they are decided.\"\ncategory: \"ai-news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"ai-policy\", \"google-research\", \"public-sector\", \"research-tools\", \"government\"]\n---\n\n# Google Research Is Co-Designing an AI Assistant for Policymakers\n\n> **In short:** Google Research, South Africa's Presidency and Stellenbosch University's Policy Innovation Lab are co-designing Policy Compass, an early-stage AI research assistant for policymakers. The two-year project is testing how draft policies can be checked against real public data before decisions are made.\n\nGovernments make decisions that touch almost every part of daily life, from jobs and housing to transport and local business. Before a new rule takes effect, someone has to predict what it will actually do. This announcement shows one way technology might help with that job.\n\n## What is being built\n\nGoogle says it is working with South Africa's Presidency and Stellenbosch University on Policy Compass. The team describes it as an early-stage \"research assistant,\" meaning a tool that gathers and organizes information so people can analyze it. The tool is not meant to make decisions. It is meant to help officials look at evidence more quickly.\n\nThe work is a two-year research partnership with a \"living lab\" launched in Pretoria. A living lab is a setup where researchers and officials test ideas on real problems in a real setting, instead of only in a lab. Google says its teams are working alongside Presidency officials on actual policy cases.\n\n## What the team is exploring\n\nAccording to the announcement, the project looks at three main questions:\n\n- **Testing draft policies against real-world public data.** A draft is an early version of a plan. Public data means information that governments and institutions already make available, such as statistics on employment or population.\n- **Estimating economic impact before a decision.** Economic impact is the likely effect a policy would have on money, jobs and prices. Seeing that early can help decision-makers spot problems sooner.\n- **Looking at geospatial data.** Geospatial means information tied to a physical place, like satellite images or maps. Google says its Earth AI geospatial models may pick up activity that official records often miss, such as parts of the informal economy. The informal economy is work and trade that happens outside of registered businesses and official paperwork, like a market stall or a day laborer's income.\n\nGoogle notes that this kind of activity can be hard to measure with traditional government data alone. That gap is part of why the team is exploring these tools.\n\n## The safeguards Google describes\n\nThe company lists three rules it says are built in from the start:\n\n1. **Public data only.** The tool is designed to work with information people can already access.\n2. **Traceable sources for every finding.** Each result should point back to where it came from, so someone can check it.\n3. **Every decision stays with people.** Google describes the AI as a guide that helps people see the way, not the one steering the ship.\n\nThose are Google's own descriptions of its design. The announcement does not give a launch date or a public release plan, so nothing here is confirmed for general use.\n\n## What this means for you\n\n- **In everyday life**: You will probably never use Policy Compass directly. Still, tools like this can shape the rules that affect your work, rent and commute. Knowing that governments are testing evidence-checking tools can help you read policy news with better questions in mind, such as \"What data is this based on?\"\n- **For your business or work**: If you work in public policy, research or local government, this is a clear example of how AI may be used to organize evidence. Start by learning what data your own organization already has and where it is kept, since any tool like this depends on that information.\n- **If you're just getting started**: Pay attention to where you see claims about AI and public decisions. Look for named sources, dates and whether the people making the decision are still the ones accountable.\n\n## Wrap-up\n\nPolicy Compass is an early research project, and the announcement describes it as a partnership still in progress. Its main idea is simple: test a plan against real evidence before it reaches the people who decide. Google's stated guardrails, public data, traceable sources and human decisions, are worth watching as the project develops. For a next step today, check whether a government policy you care about publishes its underlying data, and see how much of it you can trace yourself.",
+  "original_title": "We’re co-designing an AI research assistant for policymakers."
+}

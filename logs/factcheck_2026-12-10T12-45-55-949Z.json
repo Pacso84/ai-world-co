@@ -1,0 +1,61 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00904698,
+  "at": "2026-12-10T12:45:55.949Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 1,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_calm-your-lock-screen-using-apple-intelligence-notification-.json",
+      "cim": "Calm Your Lock Screen: Using Apple Intelligence Notification Summaries",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-turn-a-bank-statement-export-into-a-monthly-spending-.json",
+      "cim": "How to Turn a Bank Statement Export Into a Monthly Spending Summary With AI",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-10T12-36-44-866Z_github-copilot-changelog_Work_with_Word__Excel_and_PowerPoint_files_in_the_.json",
+      "cim": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "a cikk pontosan tükrözi az összes kulcsfontosságú részletet a forrásból"
+    },
+    {
+      "file": "ARTICLE_2026-12-09T23-03-05-288Z_google-gemini_7_ways_to_take_the_stress_out_of_wedding_planning_.json",
+      "cim": "7 ways to take the stress out of wedding planning with Gemini",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásban leílt hét módszert az esküvőtervezéshez, beleértve a konkrét utasításokat és azok céljait. Nem találtam ellentmondást."
+    },
+    {
+      "file": "ARTICLE_2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json",
+      "cim": "Introducing ElevenAI: Building for the hybrid workforce",
+      "tipus": "hir",
+      "eredmeny": "gyanu",
+      "ok_hu": "Újabb ellenőrzés szükséges."
+    },
+    {
+      "file": "ARTICLE_2026-12-09T16-10-33-448Z_google-ai-blog_We_re_co-designing_an_AI_research_assistant_for_po.json",
+      "cim": "We’re co-designing an AI research assistant for policymakers.",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásszöveget. A forrás dátuma (2026. december 9.) a jövőben van a jelenlegi dátumhoz képest, de a cikk korai stádiumú és folyamatban lévő projektként írja le, ami összhangban van a forrás bemutatásával. Nem találtam tényleges ellentmondásokat."
+    }
+  ]
+}

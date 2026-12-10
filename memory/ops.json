@@ -1,150 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t17967224688355",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-08T09:34:28.835Z",
-      "updated": "2026-12-08T09:36:01.392Z"
-    },
-    {
-      "id": "t179672256139354",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-08T09:36:01.393Z",
-      "updated": "2026-12-08T09:36:29.885Z"
-    },
-    {
-      "id": "t179672258989116",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-08T09:36:29.891Z",
-      "updated": "2026-12-08T09:36:39.538Z"
-    },
-    {
-      "id": "t179672259953972",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-08T09:36:39.539Z",
-      "updated": "2026-12-08T09:37:02.052Z"
-    },
-    {
-      "id": "t179677500821041",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-09T00:10:08.210Z",
-      "updated": "2026-12-09T00:10:08.345Z"
-    },
-    {
-      "id": "t179677500834649",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-09T00:10:08.346Z",
-      "updated": "2026-12-09T00:11:18.480Z"
-    },
-    {
-      "id": "t179677507848152",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-09T00:11:18.481Z",
-      "updated": "2026-12-09T00:12:03.735Z"
-    },
-    {
-      "id": "t179677512377282",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-09T00:12:03.772Z",
-      "updated": "2026-12-09T00:13:06.164Z"
-    },
-    {
-      "id": "t179677518616512",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-09T00:13:06.165Z",
-      "updated": "2026-12-09T00:13:25.090Z"
-    },
-    {
-      "id": "t179677520509293",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-09T00:13:25.092Z",
-      "updated": "2026-12-09T00:13:37.952Z"
-    },
-    {
-      "id": "t179677521795441",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-09T00:13:37.954Z",
-      "updated": "2026-12-09T00:13:43.441Z"
-    },
-    {
-      "id": "t179677522344262",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-09T00:13:43.442Z",
-      "updated": "2026-12-09T00:14:15.456Z"
-    },
-    {
-      "id": "t17967752554908",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-09T00:14:15.490Z",
-      "updated": "2026-12-09T00:15:14.097Z"
-    },
-    {
-      "id": "t179677531409876",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-09T00:15:14.098Z",
-      "updated": "2026-12-09T00:15:23.190Z"
-    },
-    {
-      "id": "t179677532321947",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-09T00:15:23.220Z",
-      "updated": "2026-12-09T00:15:23.377Z"
-    },
-    {
-      "id": "t179677532337815",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-09T00:15:23.378Z",
-      "updated": "2026-12-09T00:15:23.535Z"
-    },
-    {
-      "id": "t179677532359456",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-09T00:15:23.594Z",
-      "updated": "2026-12-09T00:15:39.903Z"
-    },
-    {
-      "id": "t179677533990655",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-09T00:15:39.906Z",
-      "updated": "2026-12-09T00:16:15.227Z"
-    },
-    {
       "id": "t179677537523116",
       "title": "Run guide",
       "status": "done",
@@ -479,49 +335,153 @@
       "agent": "publisher",
       "created": "2026-12-09T23:04:05.162Z",
       "updated": "2026-12-09T23:04:32.233Z"
+    },
+    {
+      "id": "t179690616205932",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-10T12:36:02.059Z",
+      "updated": "2026-12-10T12:36:02.226Z"
+    },
+    {
+      "id": "t179690616222870",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-10T12:36:02.228Z",
+      "updated": "2026-12-10T12:36:44.885Z"
+    },
+    {
+      "id": "t179690620488675",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-10T12:36:44.886Z",
+      "updated": "2026-12-10T12:37:25.674Z"
+    },
+    {
+      "id": "t179690624572348",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-10T12:37:25.723Z",
+      "updated": "2026-12-10T12:38:54.795Z"
+    },
+    {
+      "id": "t179690633479786",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-10T12:38:54.797Z",
+      "updated": "2026-12-10T12:39:10.646Z"
+    },
+    {
+      "id": "t179690635064869",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-10T12:39:10.648Z",
+      "updated": "2026-12-10T12:39:55.128Z"
+    },
+    {
+      "id": "t179690639517336",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-10T12:39:55.173Z",
+      "updated": "2026-12-10T12:40:37.860Z"
+    },
+    {
+      "id": "t179690643786185",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-10T12:40:37.861Z",
+      "updated": "2026-12-10T12:40:43.323Z"
+    },
+    {
+      "id": "t179690644336283",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-10T12:40:43.362Z",
+      "updated": "2026-12-10T12:40:43.548Z"
+    },
+    {
+      "id": "t179690644355079",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-10T12:40:43.550Z",
+      "updated": "2026-12-10T12:40:43.737Z"
+    },
+    {
+      "id": "t179690644381776",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-10T12:40:43.817Z",
+      "updated": "2026-12-10T12:40:59.312Z"
+    },
+    {
+      "id": "t179690645931714",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-10T12:40:59.317Z",
+      "updated": "2026-12-10T12:41:37.354Z"
+    },
+    {
+      "id": "t179690649735972",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-10T12:41:37.359Z",
+      "updated": "2026-12-10T12:42:09.216Z"
+    },
+    {
+      "id": "t17969065292175",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-10T12:42:09.217Z",
+      "updated": "2026-12-10T12:42:13.985Z"
+    },
+    {
+      "id": "t17969065339874",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-10T12:42:13.987Z",
+      "updated": "2026-12-10T12:44:36.698Z"
+    },
+    {
+      "id": "t179690667670040",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-10T12:44:36.700Z",
+      "updated": "2026-12-10T12:45:10.723Z"
+    },
+    {
+      "id": "t179690671072575",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-10T12:45:10.725Z",
+      "updated": "2026-12-10T12:45:23.872Z"
+    },
+    {
+      "id": "t179690672387397",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-10T12:45:23.873Z",
+      "updated": "2026-12-10T12:45:54.410Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179612378594758",
-      "level": "info",
-      "text": "SEO: 5 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-01T11:16:25.947Z",
-      "loud": false
-    },
-    {
-      "id": "n179612380473130",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid and ready — you've got a nice mix of practical how-tos, privacy awareness, and real-life writing tasks that everyday people can actually use. One note: a quick \"What is AI?\" in",
-      "agent": "publisher",
-      "at": "2026-12-01T11:16:44.731Z",
-      "loud": false
-    },
-    {
-      "id": "n179612381631288",
-      "level": "success",
-      "text": "4 hír + 1 útmutató publikálva (költség: $0.0513).",
-      "agent": "ceo",
-      "at": "2026-12-01T11:16:56.312Z",
-      "loud": false
-    },
-    {
-      "id": "n179612418245513",
-      "level": "info",
-      "text": "SEO: 50 cikk új keresőcímet kapott, 1 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-01T11:23:02.455Z",
-      "loud": false
-    },
-    {
-      "id": "n17961298308645",
-      "level": "warn",
-      "text": "📨 guide → ceo: Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást k",
-      "agent": "guide",
-      "at": "2026-12-01T12:57:10.864Z",
-      "loud": false
-    },
     {
       "id": "n179612985455242",
       "level": "warn",
@@ -1281,45 +1241,49 @@
       "agent": "fact-check",
       "at": "2026-12-09T23:05:55.270Z",
       "loud": false
+    },
+    {
+      "id": "n179690638225619",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Gemini for stress-free wedding planning\"",
+      "agent": "pairing",
+      "at": "2026-12-10T12:39:42.256Z",
+      "loud": false
+    },
+    {
+      "id": "n179690671070937",
+      "level": "info",
+      "text": "SEO: 6 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-10T12:45:10.710Z",
+      "loud": false
+    },
+    {
+      "id": "n17969067368135",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup covers solid practical ground — study help, writing tasks, privacy awareness, and real workplace uses. It's ready, but two quick fixes: articles 5 and 9 should use the shortest official too",
+      "agent": "publisher",
+      "at": "2026-12-10T12:45:36.813Z",
+      "loud": false
+    },
+    {
+      "id": "n179690675445061",
+      "level": "success",
+      "text": "4 hír + 2 útmutató publikálva (költség: $0.0619).",
+      "agent": "ceo",
+      "at": "2026-12-10T12:45:54.450Z",
+      "loud": false
+    },
+    {
+      "id": "n179690682127924",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Ellenőrizendő állítás: \"Introducing ElevenAI: Building for the hybrid work\" — Újabb ellenőrzés szükséges.",
+      "agent": "fact-check",
+      "at": "2026-12-10T12:47:01.279Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m17959267817138",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to Generate a Neon Glow Image with Gemini by Describing It in Plain Words\" — mi a baj: FACTUAL: 'Nano Banana' image model appears 3 times (intro, Step 4, Step 6) but is not a verified real Google product name — this appears to be an invented term that will mislead readers; FACTUAL: 'Nano Banana Pro' and 'Nano Banana 2' (Step 6) are also unverifiable invented product name",
-      "ref": "GUIDE_how-to-describe-a-neon-glow-look-in-plain-words-so-gemini-ge.json",
-      "at": "2026-11-29T04:33:01.713Z"
-    },
-    {
-      "id": "m179592687362415",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-11-29T04:34:33.624Z"
-    },
-    {
-      "id": "m179592779295086",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-11-29T04:49:52.950Z"
-    },
-    {
-      "id": "m179597035194250",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"This Week in AI: The 5 Stories That Matter (November 29, 2026)\" — mi a baj: Story 4 attributes AI avatar/digital person capabilities to 'D-ID, which makes AI avatars that look and sound like real people' — D-ID is not on the verified-real names list, and the article presents it as a real company making a specific product feature set. This is a fabricated company attribution.",
-      "ref": "2026-11-29T04-35-17-532Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-29T16:39:11.942Z"
-    },
     {
       "id": "m179597036888080",
       "from": "iro",
@@ -2680,6 +2644,44 @@
       "ref": "ARTICLE_GUIDE_qwen-getting-started.json",
       "open": true,
       "at": "2026-12-09T23:05:55.270Z"
+    },
+    {
+      "id": "m179690638225618",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Gemini for stress-free wedding planning\"",
+      "ref": "how-to-use-gemini-for-stress-free-wedding-planning",
+      "open": true,
+      "at": "2026-12-10T12:39:42.256Z"
+    },
+    {
+      "id": "m179690639511239",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"Work with Word, Excel and PowerPoint files in the GitHu\" hír a meglévő útmutatóra mutat: copilot-office",
+      "ref": "copilot-office",
+      "at": "2026-12-10T12:39:55.112Z"
+    },
+    {
+      "id": "m179690672386217",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-10T12:45:23.862Z"
+    },
+    {
+      "id": "m179690682127990",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Ellenőrizendő állítás: \"Introducing ElevenAI: Building for the hybrid work\" — Újabb ellenőrzés szükséges.",
+      "ref": "2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json",
+      "open": true,
+      "at": "2026-12-10T12:47:01.279Z"
     }
   ]
 }

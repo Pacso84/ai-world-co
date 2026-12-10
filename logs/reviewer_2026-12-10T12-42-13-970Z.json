@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-10T12:42:09.390Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00410977,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_calm-your-lock-screen-using-apple-intelligence-notification-.json",
+      "article": "ARTICLE_GUIDE_calm-your-lock-screen-using-apple-intelligence-notification-.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0035058
+    }
+  ],
+  "finished_at": "2026-12-10T12:42:13.970Z",
+  "duration_seconds": 4.58
+}

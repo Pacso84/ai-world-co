@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "calm-your-lock-screen-using-apple-intelligence-notification-",
+    "company": "Apple",
+    "tool": "Apple Intelligence",
+    "icon": "🔔",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-10T12:42:09.201Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0046389,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-10T12:42:13.969Z",
+    "slug": "calm-your-lock-screen-using-apple-intelligence-notification-summaries",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1164
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, friendly guide with well-structured steps, useful fallbacks when screens differ, and a practical What this means for you section. Minor note: Step 4 mentions both tap and press-and-hold as ways to expand summaries—pick one consistent interaction to avoid beginner confusion.",
+      "_aiCost": 0.0035058,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-10T12:43:50.945Z",
+    "seo": {
+      "keywords": [
+        "apple intelligence notification summaries",
+        "iphone lock screen notifications",
+        "turn on apple intelligence iphone",
+        "iphone notification summaries",
+        "apple intelligence lock screen",
+        "summarize iphone notifications"
+      ],
+      "seo_title": "How to Use Apple Intelligence Notification Summaries",
+      "meta_description": "Turn on Apple Intelligence on your iPhone, read stacked alerts as one-line summaries on the lock screen, and choose which apps get summarized.",
+      "keresesek": [
+        "keep calm and lock your screen",
+        "calm app turns off when phone locks"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-10T12:45:02.298Z"
+    },
+    "fact_verified_at": "2026-12-10T12:46:04.206Z"
+  },
+  "article_markdown": "---\ntitle: \"Calm Your Lock Screen: Using Apple Intelligence Notification Summaries\"\nsubtitle: \"Turn a pile of stacked alerts into short summaries, so you can check what matters without unlocking your phone every few minutes.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"Apple\"\ntool: \"Apple Intelligence\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"apple-intelligence\", \"notifications\", \"iphone\"]\n---\n\n# Calm Your Lock Screen: Using Apple Intelligence Notification Summaries\n\n> **In short:** Apple Intelligence can turn a stack of notifications on your iPhone lock screen into one-line summaries. It needs a compatible iPhone, Apple Intelligence turned on, and it may miss details, so check the original app for anything urgent.\n\nYour phone buzzes six times in ten minutes, and each buzz tempts you to unlock it. In this guide you'll turn on Apple Intelligence's notification summaries, read them on your lock screen, and decide which apps get summarized. It's for anyone who wants fewer interruptions without missing what matters.\n\n## Before you start\n- **A compatible iPhone.** Apple Intelligence works only on newer iPhone models and recent software versions. Apple's official support pages list the current requirements.\n- **A free Apple Account**, signed in on the phone. There is no extra fee for the basic feature.\n- **Language and region may matter.** Availability can vary by language and country, so the options you see may differ.\n- **Time needed:** about 10 minutes for setup, plus a few minutes of waiting for notifications to pile up.\n\n## Step 1 — Check that your iPhone supports Apple Intelligence\n\nOpen the **Settings** app (the gray gear icon on your home screen). Scroll down and look for a row with **Apple Intelligence** in its name; it may sit near Siri or the general settings. Tap it. You'll see a page that describes the features and offers a switch to turn them on. If you can't find this row, your phone may not support Apple Intelligence, or its software may be out of date. Go to **Settings**, then **General**, then **Software Update** (look for a row with that wording) and install any update available. Then check again. Some features also depend on your language, so if the option still isn't there, that is the likely reason.\n\nYou'll know it worked when the Apple Intelligence page opens and shows a switch you can turn on or off.\n\n## Step 2 — Turn on Apple Intelligence\n\nOn the Apple Intelligence page, tap the switch to turn it on. The phone may ask you to confirm, and it may download a few files, which can take a while on a slow connection. If it asks you to agree to terms, read the summary and tap the button that accepts them. You might also see a prompt about Siri or a request to sign in with your Apple Account. Follow the on-screen instructions and take your time. If the switch is grayed out, your phone may need more storage space or a software update, so check Settings again after a restart.\n\nYou'll know it worked when the switch stays in the on position after you leave the page and come back.\n\n## Step 3 — Find the notification summary settings\n\nGo back to **Settings** and look for **Notifications** in the list. Tap it. Somewhere on this page you should find a section about summaries, sometimes with words like \"Summarize\" in its name. Tap it. Here you can usually choose whether summaries are on, and which apps they cover. Apple may change where this lives between software versions, so if you can't find it, use the search field at the top of the Settings app and type the word \"summary.\" You don't need to type anything into the assistant for this step. The settings are just switches.\n\nYou'll know it worked when you see a list of apps with switches next to them, or a single switch for summaries overall.\n\n## Step 4 — Look at a summary on your lock screen\n\nLock your phone by pressing the side button, then wait until several notifications have arrived. Summaries need more than one or two alerts to be useful. Above the stacked notifications, you should see a short line that condenses them, often grouped by app, such as one line for messages and another for shopping alerts. Tap the summary or press and hold it to see the full notifications underneath. If summaries don't appear, the apps may be excluded in Step 3, or your phone may have too few alerts. Some apps may also show their notifications without a summary.\n\nYou'll know it worked when a one-line summary appears above your stacked alerts and expands when you tap it.\n\n## Step 5 — Decide which apps get summarized\n\nReturn to the notification settings from Step 3 and choose an app from the list, such as your messaging app or a shopping app. Turn its summary switch off if you want every one of its alerts to show in full. Keep the switch on for apps where a short summary is enough, like a store's delivery updates. Think of it like a mail sorter: you decide which envelopes get a quick summary and which ones you open yourself. Change a setting, then lock the phone and wait for new notifications to see how it looks. Adjust as you learn what works for you.\n\nYou'll know it worked when an app you turned off shows its alerts individually, while the others stay summarized.\n\n## Common mistakes\n\n- **Trusting a summary for urgent alerts.** A summary can shorten or leave out details. The fix: for bank alerts, medical reminders, or time-sensitive messages, tap the notification to open the original app.\n- **Expecting the assistant to act on your behalf.** Apple Intelligence can summarize, but it can't reply to messages or pay bills for you. The fix: treat summaries as a quick glance, then open the app to respond.\n- **Assuming it works the same on every phone.** Availability depends on your device, software version, and language. The fix: check Apple's official support pages for current requirements, and use the Settings search if a menu has moved.\n\n## What this means for you\n\n- **In everyday life:** Use summaries during meetings, dinner, or a long drive, when you want to know what came in without unlocking the phone every few minutes.\n- **For your business or work:** If you get many work alerts, turn summaries on for the noisy apps and keep the important ones, such as calendar reminders, shown in full.\n- **If you're just getting started:** Begin with Steps 1 and 2 only. Once you've seen one summary on your lock screen, the rest is simply choosing which apps you want condensed.\n\n## Try it now\n\nOpen **Settings**, search for \"summary,\" and see whether the notification summary option is there. If it is, look at which apps are on and off, and turn off one app you don't want summarized. Then lock your phone and watch how your next few alerts look.",
+  "original_title": "Calm Your Lock Screen: Using Apple Intelligence Notification Summaries"
+}
