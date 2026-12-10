@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179597036888080",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"This Week in AI: The 5 Stories That Matter (November 29, 2026)\" — javítva: Story 4 attributes AI avatar/digital person capabilities to 'D-ID, which makes AI avatars that look and sound like real people' — D-ID is not on the verified-real names list, and the article presents it as a real company making a specific product feature set. This is a fabricated company attribution.; Reviewer",
-      "ref": "2026-11-29T04-35-17-532Z_aiworld-editorial_This_Week_in_AI.json",
-      "at": "2026-11-29T16:39:28.880Z"
-    },
-    {
       "id": "m179597037744810",
       "from": "ellenorzo",
       "to": "iro",
@@ -2682,6 +2673,15 @@
       "ref": "2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json",
       "open": true,
       "at": "2026-12-10T12:47:01.279Z"
+    },
+    {
+      "id": "m179690740936852",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "6 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-10T12:56:49.368Z"
     }
   ]
 }
