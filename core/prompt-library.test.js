@@ -171,5 +171,98 @@ t('🎨 stílus: a kártya, a másolás-gomb és a kereső megvan a style.css-be
   for (const s of ['.pl-card', '.pl-copy', '.pl-search', '.pl-grid', '.pl-fill', '.pl-tip']) assert.ok(css.includes(s + ' {'), s + ' hiányzik');
 });
 
+// ===================================================================
+// 💬 12-10: AZ ÖSSZES ALAK (user: „a hibák ne csak javítva legyenek, hanem többet ne forduljanak elő!”)
+// Minden minta VALÓDI útmutatóból, betűhíven; a régi kinyerő mindegyiknél üres listát adott.
+// ===================================================================
+{
+  const { promptJeloltek, ismeretlenPromptForma, helyiPromptok, forditatlanSor, kepLeiras } = await import('./prompt-library.js');
+  const VALODI = {
+    // how-to-ask-chatgpt-to-explain-any-ai-news-headline-in-plain-: idézetblokk, ANYAG (hírcím) + KÉRÉS
+    hircim: '💬 Example full prompt to paste:\n> Anthropic\'s Claude gets a 1M-token context window with extended thinking mode\n> Explain this headline in plain English, like I\'m not a tech expert. Keep it under 100 words.\n',
+    // copilot-office: idézetblokk, első sora az OLVASÓNAK szól
+    copilot: '💬 Example:\n> In the Copilot box, type:\n> "Write a three-paragraph project proposal for a new staff wellness initiative, including a suggested timeline and a bulleted list of benefits."\n',
+    // how-to-turn-a-selfie-into-a-polaroid-style-portrait-with-a-g: KÉPLEÍRÁS (nem felszólítás)
+    polaroid: '💬 Example: *"Polaroid photo of a young woman with shoulder-length wavy hair and a small nose ring, soft half-smile. She is wearing a cream knit sweater and silver hoop earrings. Direct on-camera flash against a dark indoor background, slight red-eye, no fill light. White Polaroid 600 border with a handwritten caption \'spring break \'98\' in blue pen across the bottom. Soft focus, slightly overexposed, faded 90s film colors, square 1:1."*\n',
+    // land-your-dream-job-use-ai-for-resumes-and-interviews: BEHÚZOTT kódblokk
+    behuzott: '💬 **Example:**\n    ```\n    I’m preparing for an interview for a Customer Service Representative role. Ask me 5 common interview questions for this position, one at a time. After I answer each one, give me specific feedback on how I can improve, being encouraging.\n    ```\n',
+    // claude-getting-started: KÖVETKEZŐ sorban dőlt+idézőjeles
+    kovetkezo: '💬 Example:\n*"Please summarize the text above into three simple, easy-to-read bullet points. Highlight any action steps I need to take."*\n',
+    // use-qwen-to-write-a-short-clear-project-update-email-for-you: JELÖLÉS NÉLKÜLI sor
+    sima: '💬 Example:\nTurn these notes into a short project update email to my manager. Keep it under 120 words, friendly-professional tone, one short paragraph for each section (Done, Stuck, Next). No subject line needed.\n\nYou\'ll know it worked when…',
+    // ai-meeting-notes: FELSOROLÁS idézőjeles elemmel
+    lista: '💬 Example:\n- *"Can you make the action items list shorter and focus only on Dave\'s tasks, ignoring Sarah\'s for now?"*\n'
+  };
+  t('💬 12-10: mind a 7 valódi alakból kijön a prompt (a régi kinyerő mindegyiknél üres volt)', () => {
+    assert.equal(promptokCikkbol(VALODI.hircim)[0], 'Anthropic\'s Claude gets a 1M-token context window with extended thinking mode\nExplain this headline in plain English, like I\'m not a tech expert. Keep it under 100 words.');
+    assert.equal(promptokCikkbol(VALODI.copilot)[0], 'Write a three-paragraph project proposal for a new staff wellness initiative, including a suggested timeline and a bulleted list of benefits.', 'az olvasónak szóló sor nem lehet a prompt része');
+    assert.match(promptokCikkbol(VALODI.polaroid)[0] || '', /^Polaroid photo of a young woman/);
+    assert.match(promptokCikkbol(VALODI.behuzott)[0] || '', /^I’m preparing for an interview/);
+    assert.match(promptokCikkbol(VALODI.kovetkezo)[0] || '', /^Please summarize the text above/);
+    assert.match(promptokCikkbol(VALODI.sima)[0] || '', /^Turn these notes into a short project update/);
+    assert.match(promptokCikkbol(VALODI.lista)[0] || '', /^Can you make the action items list shorter/);
+  });
+  t('💬 12-10: ami NEM bemásolható, az kimarad (két alternatíva egybefolyva, menü-útvonal, mintaválasz, lista-adat)', () => {
+    // how-to-turn-your-notes-into-a-polished-…: „A?" or "B.” — egyben nem másolható; az ELSŐ alternatíva tisztán kijön
+    assert.deepEqual(promptokCikkbol('💬 Example:\n*"Can you make the executive summary shorter and focus only on the decisions?" or "Please add a section about budget implications using the figures I provided."*\n'),
+      ['Can you make the executive summary shorter and focus only on the decisions?']);
+    // set-up-a-family-photo-sorting-assistant: menü-útvonal
+    assert.deepEqual(promptokCikkbol('💬 Example:\n**Add** → **Album** → **Select people & pets** → tap **Select** on Mom, Dad, and Liam → **Confirm**.\n'), []);
+    // summarise-long-research-pdfs: MINTAVÁLASZ, nem prompt
+    assert.deepEqual(promptokCikkbol('💬 Example output:\n> **Key Findings:**\n> - The study tested 500 participants over twelve months.\n> - Using AI tools reduced administrative tasks by 40%.\n'), []);
+    // a sima „→” (beillesztett útiterv) MARAD — plan-a-budget-friendly-vacation
+    assert.equal(promptokCikkbol('💬 Example:\n```\nHere\'s the Day 2 plan you gave me: Alfama walking tour → Sé cathedral → lunch in Graça. Please add a rainy-day backup for each stop.\n```\n').length, 1);
+    assert.equal(kepLeiras('Project X Meeting - Oct 6 Attendees: Sarah, Ben, Chloe. Discussed: photo shoot, lighting budget, background music.'), false);
+  });
+  t('💬 12-10: a prompt BELSEJÉBEN idézett szöveg záró idézőjele megmarad (getting-started-cohere)', () => {
+    assert.equal(promptokCikkbol('💬 Example:\n```\nSummarize these three points of customer feedback: "The product was easy to use. Shipping took longer than expected. Customer service was helpful but slow to respond."\n```\n')[0],
+      'Summarize these three points of customer feedback: "The product was easy to use. Shipping took longer than expected. Customer service was helpful but slow to respond."');
+  });
+  t('🌐 12-10: hu/es — angolul maradt KÉRÉS-sor nem kerül ki; a bemásolandó ANYAG (hírcím, olasz szöveg) maradhat', () => {
+    const en = VALODI.hircim;
+    const es = '💬 Ejemplo de prompt completo para pegar:\n> Anthropic\'s Claude gets a 1M-token context window with extended thinking mode\n> Explain this headline in plain English, like I\'m not a tech expert. Keep it under 100 words.\n';
+    const hu = '💬 Példa a teljes beillesztendő promptra:\n> Anthropic\'s Claude gets a 1M-token context window with extended thinking mode\n> Magyarázd el ezt a címet közérthetően, mintha nem lennék tech-szakértő. Tartsd 100 szó alatt.\n';
+    assert.equal(helyiPromptok(en, es)[0].helyi, null, 'a spanyol oldalra angol kérés került volna');
+    assert.match(helyiPromptok(en, hu)[0].helyi || '', /Magyarázd el ezt a címet/);
+    assert.equal(forditatlanSor('Translate this into English:\nCiao! Come stai? Ci vediamo domani al bar.', 'Fordítsd le magyarra:\nCiao! Come stai? Ci vediamo domani al bar.'), false);
+  });
+  t('🛡️ 12-10: a figyelő szól az ismeretlen alakra (HTML-jel, ~~~ kerítés), de a README-minta tartalomra nem', () => {
+    assert.equal(ismeretlenPromptForma('💬 Example:\n<kbd>Write a polite note to my landlord about the broken heater in the kitchen.</kbd>\n').length, 1);
+    assert.equal(ismeretlenPromptForma('💬 Example:\n~~~\nWrite a polite note to my landlord about the broken heater in the kitchen.\n~~~\n').length, 1);
+    // how-to-write-your-first-github-readme…: a „1. Make sure…” a README TARTALMA, nem prompt
+    assert.equal(ismeretlenPromptForma('💬 Example:\n1. Make sure you have Python 3.8 or newer installed. Open your terminal or command prompt and run:\n').length, 0);
+    for (const md of Object.values(VALODI)) assert.equal(ismeretlenPromptForma(md).length, 0, 'ismert alakot ismeretlennek lát: ' + md.slice(0, 40));
+  });
+  t('🛡️ VALÓDI KORPUSZ: egyetlen megjelent útmutatóban sincs a kinyerő számára ismeretlen 💬-alak', () => {
+    const dir = join(ROOT, 'content', 'articles');
+    const rossz = [];
+    let n = 0;
+    for (const f of readdirSync(dir).filter(x => x.startsWith('ARTICLE_GUIDE_'))) {
+      let d; try { d = JSON.parse(readFileSync(join(dir, f), 'utf-8')); } catch { continue; }
+      if (d?._meta?.status !== 'published') continue;
+      n++;
+      for (const x of ismeretlenPromptForma(d.article_markdown)) rossz.push(`${f}: ${x.sor.slice(0, 60)}`);
+    }
+    assert.ok(n > 300, 'kevés útmutatót látott: ' + n);
+    assert.deepEqual(rossz, [], 'új, felismerhetetlen prompt-alak → vedd fel a promptJeloltek-be (core/prompt-library.js)');
+  });
+  t('🔗 EGY felsorolás: a hu/es párosítás is a promptJeloltek-et hívja (a két külön regex-lista volt a gyökérok)', () => {
+    const src = readFileSync(join(ROOT, 'core', 'prompt-library.js'), 'utf-8').replace(/\r\n/g, '\n');
+    assert.match(src, /const nyersTalalatok = md => promptJeloltek\(md, \{ helyi: true \}\);/);
+    const fv = src.slice(src.indexOf('export function promptokCikkbol'), src.indexOf('export function promptokCikkbol') + 400);
+    assert.ok(fv.includes('promptJeloltek(md)') && !fv.includes('matchAll'), 'a promptokCikkbol saját regexet használ');
+  });
+  t('🔌 bekötés: ellenőrző-lecke (PROMPT_FORMAT_UNKNOWN) + kimenet-őr (prompt-forma-or.js)', () => {
+    const ell = readFileSync(join(ROOT, 'agents', 'ellenorzo', 'agent.js'), 'utf-8');
+    assert.ok(ell.includes("import { ismeretlenPromptForma } from '../../core/prompt-library.js';") && ell.includes('PROMPT_FORMAT_UNKNOWN:'));
+    assert.ok(readFileSync(join(ROOT, 'core', 'output-guard.js'), 'utf-8').includes("promptFormaEllenorzes(join(ROOT, 'content', 'articles'))"));
+  });
+  const { promptFormaLelet } = await import('./prompt-forma-or.js');
+  t('📋 kimenet-őr döntés: ismeretlen alak → PROMPT_FORMA_ISMERETLEN, tiszta → null', () => {
+    assert.equal(promptFormaLelet([{ f: 'a.json', md: '💬 Example:\n<kbd>Write a polite note to my landlord about the broken heater in the kitchen.</kbd>\n' }])?.code, 'PROMPT_FORMA_ISMERETLEN');
+    assert.equal(promptFormaLelet([{ f: 'b.json', md: VALODI.hircim + VALODI.sima }]), null);
+  });
+}
+
 if (hiba) { console.log(`\n❌ prompt-library.test: ${hiba} hiba`); process.exit(1); }
 console.log('\n✅ prompt-library.test: mind rendben');

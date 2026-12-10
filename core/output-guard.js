@@ -293,6 +293,12 @@ if (kozvetlenFuttatas(process.argv[1])) {
       const trend = trendFejlecEllenorzes(minden);   // 🔥 12-10
       if (trend) eredmeny.problems.unshift(trend);
     } catch (e) { eredmeny.problems.unshift({ code: 'CSOMAG_OR_HIBA', uzenet: `📘 a csomag-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
+    // 📋 12-10: a megjelent útmutatók 💬-példái — ismeretlen alakú prompt némán kimaradna a Prompt-tárból
+    try {
+      const { promptFormaEllenorzes } = await import('./prompt-forma-or.js');
+      const pf = promptFormaEllenorzes(join(ROOT, 'content', 'articles'));
+      if (pf) eredmeny.problems.unshift(pf);
+    } catch (e) { eredmeny.problems.unshift({ code: 'PROMPT_FORMA_OR_HIBA', uzenet: `📋 a prompt-forma őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
   }
 
   console.log('🧩 KIMENET-ŐR (a friss buildön)');

@@ -80,25 +80,129 @@ function tordelesOsszefuz(s) {
   return ki;
 }
 
-function tisztit(s) {
-  return tordelesOsszefuz(String(s || '')
-    .replace(/^\s*\*{1,2}|\*{1,2}\s*$/g, '')
-    .replace(/^["“„]|["”]$/g, '')
-    .split('\n').map(l => l.replace(/\s+$/, '')).join('\n'))
+// A körülölelő idézőjel CSAK párban (vagy ha egyetlen idézőjel van) jön le — 12-10: a prompt BELSEJÉBEN
+// idézett szöveg záró „"”-je nem vész el („…feedback: "The product… slow to respond."”).
+function idezojelNelkul(s) {
+  const t = s.trim();
+  if (/^["“„«]/.test(t) && /["”»]$/.test(t) && t.length > 1) return t.slice(1, -1);
+  return (t.match(/["“”„«»]/g) || []).length === 1 ? t.replace(/^["“„«]|["”»]$/, '') : t;
+}
+function tisztit(s, { osszefuz = true } = {}) {
+  const t = idezojelNelkul(String(s || '').trim().replace(/^\*{1,2}|\*{1,2}$/g, ''))
+    .split('\n').map(l => l.replace(/\s+$/, '')).join('\n');
+  return (osszefuz ? tordelesOsszefuz(t) : t)
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
 
+// ===================================================================
+// 💬 JELÖLTEK — EGYETLEN FELSOROLÁS (2026-12-10, user: „a hibák ne csak javítva legyenek, hanem többet ne
+// forduljanak elő!”). GYÖKÉROK: a felismert formák KÉT helyen éltek külön regexekkel (promptokCikkbol az
+// angolnak, nyersTalalatok a hu/es párosításnak), és a „💬 Example:” + idézetblokk („> …”) forma egyikben
+// sem volt → 18 útmutató 36 promptja némán kimaradt a Prompt-tárból és a /trending-ről. Most MINDKÉT ág
+// ezt a függvényt hívja; ami 💬-címke után áll, de egyik forma sem fogja meg, azt a `ismeretlenPromptForma`
+// jelzi (kimenet-őr → riport, ellenőrző → lecke, teszt a valódi útmutatókon).
+// ===================================================================
+// 3) „💬 …:” sor UTÁN álló idézetblokk — a 10-es útmutatók egy része így adta a promptot.
+const IDEZET_BLOKK = /💬[^\n]*:\**[ \t]*\n+((?:>[^\n]*(?:\n|$))+)/g;
+const KOD_BLOKK = /💬[^\n]*\n+([ \t]*)```[a-z]*[ \t]*\n([\s\S]*?)\n[ \t]*```/g;
+const KOVETKEZO_SIMA = /💬[^\n]*:\**[ \t]*\n+(?![ \t]*(?:[#>|`*"“„«-]|💬|\d+[.)]|```))[ \t]*([^\n]{20,}?)[ \t]*$/gm;
+// 6) „💬 …:” címke, alatta FELSOROLÁS idézőjeles promptokkal („- "Can you make that recipe dairy-free?"”) — 12-10
+const LISTA_IDEZET = /💬[^\n]*:\**[ \t]*\n+((?:[ \t]*(?:[-*•]|\d+[.)])[ \t]+\*{0,2}["“„«][^\n]+(?:\n|$))+)/g;
+const LISTA_ELEM = /^[ \t]*(?:[-*•]|\d+[.)])[ \t]+/;
+const KOVETKEZO_SOR = /💬[^\n]*:\**[ \t]*\n+[ \t]*((?:\*{1,2}|["“„«`])[^\n]{18,}?)[ \t]*$/gm;
+// Az idézetblokk első sora gyakran az OLVASÓNAK szól („In the Copilot box, type:”) — az nem a prompt része.
+// (hu/es is: a fordított blokk ugyanígy kezdődik — a párosítás indexe így sem csúszik, mert csak a szöveg rövidül)
+const OLVASO_SOR = /^[^"“„«\n]{0,80}(\b(type|ask|say|enter|paste|send|write)\b|írd be|írj|kérdezd|mondd|illeszd be|escribe|pregunta|dile|pega|introduce)[^"“„«\n:]{0,40}:\s*$/i;
+
+/**
+ * 💬 ISMERETLEN FORMA — a megelőző őr. Egy „💬 …:” címke után (üres sorok után) álló tartalom, amit a
+ * `promptJeloltek` EGYIK formája sem fog meg (pl. kódblokk-jel nélküli, sor elején idézőjeles prompt).
+ * Visszaad: [{ at, sor }] — a hívó jelez (kimenet-őr / ellenőrző lecke / teszt), nem javít.
+ */
+export function ismeretlenPromptForma(md) {
+  if (typeof md !== 'string' || !md) return [];
+  // MÉRCE: a címke alatt KÉRÉSNEK látszó szöveg (a jelölés levágása után a promptE elfogadja), ami mégsem
+  // került be a promptok közé — vagyis az ALAKJA miatt esett ki, nem a tartalma miatt.
+  const elfogadott = new Set(promptJeloltek(md).filter(elfogadhato).map(x => x.at));
+  const ki = [];
+  for (const m of md.matchAll(/💬[^\n]*:\**[ \t]*\n+([^\n]+)(?:\n+([^\n]+))?/g)) {
+    // kódkerítés („```”, „~~~”) után a tartalom a következő sor
+    const sor = (/^\s*(```|~~~)/.test(m[1]) ? m[2] || '' : m[1]).trim();
+    if (elfogadott.has(m.index) || /^(#|💬|\*\*You'll know|\*\*If it looks|If it looks|You'll know)/i.test(sor)) continue;
+    // szándékosan kidobott alak (két alternatíva egybefolyva, menü-útvonal) — nem forma-hiba
+    if (NEM_BEMASOLHATO.test(sor)) continue;
+    // idézőjel NÉLKÜLI felsorolás-elem lehet minta-tartalom is („1. Make sure you have Python 3.8…” egy README-ből)
+    // (idézetblokkban is: „> - Keep your answers concise…” — ChatGPT egyéni utasítás, beállítás-szöveg)
+    const belso = sor.replace(/^>\s?/, '');
+    if (LISTA_SOR.test(belso) && !/^\*{0,2}["“„«`]/.test(belso.replace(LISTA_ELEM, ''))) continue;
+    const mag = tisztit(sor.replace(/^>\s?/, '').replace(LISTA_ELEM, '').replace(/<[^>]+>/g, '').replace(/^`+|`+$/g, ''));
+    // túl rövid ahhoz, hogy a tárba kerüljön („Hi”, „README.md”, „Can you make that recipe dairy-free?”)
+    if (mag.length < PROMPT_MIN || mag.length > PROMPT_MAX) continue;
+    if (promptE(mag)) ki.push({ at: m.index, sor: sor.slice(0, 120) });
+  }
+  return ki;
+}
+
+/**
+ * A markdown 💬-jelöltjei forrás-sorrendben: [{ at, s (tisztított), blokk, idezet }].
+ * `helyi`: fordított szöveg — a fordító „…”/«…» idézőjelet is tesz, és rövidebb lehet (40 vs 60).
+ */
+export function promptJeloltek(md, { helyi = false } = {}) {
+  if (typeof md !== 'string' || !md) return [];
+  const t = [];
+  // 1) kódblokk — behúzva és sorvégi szóközzel is (12-10: „    ```” és „```  ” alakban 6 prompt kimaradt)
+  for (const m of md.matchAll(KOD_BLOKK)) t.push({ at: m.index, s: tisztit(m[2].split('\n').map(l => l.startsWith(m[1]) ? l.slice(m[1].length) : l).join('\n')), blokk: true, idezet: false });
+  const idezojeles = helyi ? /💬[^\n:]*:\s*\*{0,2}["“„«]([^"”»\n]{40,})["”»]/g : /💬[^\n:]*:\s*\*{0,2}["“]([^"”\n]{60,})["”]/g;
+  for (const m of md.matchAll(idezojeles)) t.push({ at: m.index, s: tisztit(m[1]), blokk: false, idezet: false });
+  // 4) „💬 …:” címke, a KÖVETKEZŐ sorban egy idézőjeles / dőlt / `kód` jelölésű prompt (12-10, az őr találta: 39 db)
+  for (const m of md.matchAll(KOVETKEZO_SOR)) t.push({ at: m.index, s: tisztit(m[1].replace(/^`+|`+$/g, '')), blokk: false, idezet: false, kovetkezo: true });
+  // 5) „💬 …:” címke, a következő sor JELÖLÉS NÉLKÜLI szöveg — a szűrő (promptE) dönti el, kérés-e
+  for (const m of md.matchAll(KOVETKEZO_SIMA)) t.push({ at: m.index, s: tisztit(m[1]), blokk: false, idezet: false, kovetkezo: true });
+  for (const m of md.matchAll(LISTA_IDEZET)) {
+    let eltolas = 0;   // az elemek a címke helyén kezdődnek (az őr erre néz), a sorrend az elemek szerint
+    for (const sor of m[1].split('\n').filter(l => l.trim())) t.push({ at: m.index + (eltolas++ ? m[0].indexOf(sor) : 0), s: tisztit(sor.replace(LISTA_ELEM, '')), blokk: false, idezet: false, kovetkezo: true });
+  }
+  for (const m of md.matchAll(IDEZET_BLOKK)) {
+    const sorok = m[1].split('\n').map(l => l.replace(/^>\s?/, '')).filter((l, i, a) => l.trim() || (i > 0 && i < a.length - 1));
+    if (sorok.length > 1 && OLVASO_SOR.test(sorok[0].trim())) sorok.shift();
+    // a blokk sorai a szerző szándékos sorai (pl. hírcím, alatta a kérés) — NEM fűzzük össze
+    t.push({ at: m.index, s: tisztit(sorok.join('\n'), { osszefuz: false }), blokk: true, idezet: true });
+  }
+  return t.sort((a, b) => a.at - b.at);
+}
+
+// KÉPLEÍRÁS-PROMPT (12-10): a képkészítőnek LEÍRÁST adunk („Polaroid photo of a young woman…, soft flash,
+// white border…”), nem felszólítást — a `promptE` ezt kidobta. Elfogadjuk, ha legalább 3 KÜLÖNBÖZŐ
+// vizuális kulcsszó van benne, és nem személyes kijelentés. Mérve 12-10: 5 valódi képprompt jön be így.
+const KEP_SZO = /\b(photo|photograph|portrait|painting|watercolou?r|illustration|lighting|light|background|palette|texture|film|lens|close-up|tones?|border|flash|vintage|focus|pastel|vector|bouquet|overexposed)\b/gi;
+export function kepLeiras(s) {
+  const t = String(s || '').trim();
+  if (t.length < 60 || /^(i|i'm|you|we|my|our|project|meeting|shot)\b/i.test(t)) return false;
+  return new Set((t.match(KEP_SZO) || []).map(x => x.toLowerCase().replace(/s$/, ''))).size >= 3;
+}
+
+/** Bemásolható prompt-e a jelölt (angol forrás)? — EGY szabály mindkét ágnak. */
+// NEM bemásolható (12-10 átolvasás): két alternatíva egybefolyva („…decisions?" or "Please add…”) és
+// menü-útvonal („Add** → **Album** → …”).
+const NEM_BEMASOLHATO = /["”]\s+(or|and|vagy|és|o|y)\s+["“„]|\*\*\s*→|→\s*\*\*/i;   // a sima „→” maradhat (beillesztett útiterv)
+function elfogadhato(x) {
+  if (x.s.length < PROMPT_MIN || x.s.length > PROMPT_MAX || NEM_BEMASOLHATO.test(x.s)) return false;
+  if (promptE(x.s) || kepLeiras(x.s)) return true;
+  // ANYAG + KÉRÉS (idézetblokkban): „<hírcím>⏎Explain this headline in plain English…” — az utolsó sor a kérés
+  if (x.idezet) {
+    const sorok = x.s.split('\n').filter(l => l.trim());
+    return sorok.length > 1 && !LISTA_SOR.test(sorok[0]) && promptE(sorok.at(-1)) && !FOLYTATAS.test(sorok.at(-1));
+  }
+  return false;
+}
+
 /** Egy útmutató markdownjából a bemásolható promptok (sorrendben, ismétlés nélkül). */
 export function promptokCikkbol(md) {
-  if (typeof md !== 'string' || !md) return [];
-  const talalat = [];
-  for (const m of md.matchAll(/💬[^\n]*\n+```[a-z]*\n([\s\S]*?)```/g)) talalat.push({ at: m.index, s: m[1] });
-  for (const m of md.matchAll(/💬[^\n:]*:\s*\*{0,2}["“]([^"”\n]{60,})["”]/g)) talalat.push({ at: m.index, s: m[1] });
   const ki = [], latott = new Set();
-  for (const { s } of talalat.sort((a, b) => a.at - b.at)) {
-    const p = tisztit(s);
-    if (p.length < PROMPT_MIN || p.length > PROMPT_MAX || !promptE(p)) continue;
+  for (const x of promptJeloltek(md)) {
+    const p = x.s;
+    if (!elfogadhato(x)) continue;
     const kulcs = p.toLowerCase().replace(/[^a-z0-9]+/g, '');
     if (latott.has(kulcs)) continue;
     latott.add(kulcs);
@@ -124,12 +228,19 @@ export function angolNak(s) {
   return en >= 4 && en > helyi * 2;
 }
 
-function nyersTalalatok(md) {
-  const t = [];
-  for (const m of md.matchAll(/💬[^\n]*\n+```[a-z]*\n([\s\S]*?)```/g)) t.push({ at: m.index, s: m[1], blokk: true });
-  for (const m of md.matchAll(/💬[^\n:]*:\s*\*{0,2}["“„«]([^"”»\n]{40,})["”»]/g)) t.push({ at: m.index, s: m[1], blokk: false });
-  return t.sort((a, b) => a.at - b.at).map(x => ({ ...x, s: tisztit(x.s) }));
+/**
+ * FORDÍTATLAN SOR (12-10): a fordító a 💬-blokk egy sorát (vagy az egészet) angolul hagyta — pl. a hírcímes
+ * prompt spanyolul TELJESEN angol maradt, magyarul a hírcím-sor. Az `angolNak` szólistája erre vak
+ * („with”, „this” — 2 találat). Mérce: a helyi szöveg egy ≥20 karakteres KÉRÉS-sora SZÓ SZERINT az angolé.
+ */
+export function forditatlanSor(en, helyi) {
+  const enSorok = new Set(String(en || '').split('\n').map(l => l.trim()).filter(l => l.length >= 20));
+  // csak a KÉRÉS-sor számít: a bemásolandó ANYAG (olasz szöveg, nyers jegyzet, hírcím) szándékosan maradhat eredetiben
+  return String(helyi || '').split('\n').some(l => enSorok.has(l.trim()) && promptE(l.trim()));
 }
+
+// A hu/es párosítás UGYANAZT a jelölt-felsorolást használja (promptJeloltek), csak a fordítás idézőjeleivel.
+const nyersTalalatok = md => promptJeloltek(md, { helyi: true });
 
 /**
  * Az angol útmutató promptjai (ugyanaz a válogatás, mint a `promptokCikkbol`), mindegyik mellett a
@@ -143,12 +254,12 @@ export function helyiPromptok(mdEn, mdHelyi) {
   en.forEach((x, i) => {
     // az angol szabály: az idézőjeles (nem blokkos) prompt legalább 60 karakter
     if (!x.blokk && x.s.length < 60) return;
-    if (x.s.length < PROMPT_MIN || x.s.length > PROMPT_MAX || !promptE(x.s)) return;
+    if (!elfogadhato(x)) return;
     const kulcs = x.s.toLowerCase().replace(/[^a-z0-9]+/g, '');
     if (latott.has(kulcs)) return;
     latott.add(kulcs);
     const h = igazodik ? hu[i].s : '';
-    ki.push({ en: x.s, helyi: h && h.length >= 20 && h.length <= PROMPT_MAX * 1.6 && !angolNak(h) ? h : null });
+    ki.push({ en: x.s, helyi: h && h.length >= 20 && h.length <= PROMPT_MAX * 1.6 && !angolNak(h) && !forditatlanSor(x.s, h) ? h : null });
   });
   return ki;
 }
