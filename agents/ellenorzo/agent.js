@@ -32,6 +32,7 @@ import { message, resolveNeed } from '../../core/ops.js';
 import { lengthIssue, HOWTO_MIN, HOWTO_MAX, GATE_MAX } from '../../core/article-length.js';
 import { repetitionIssue, firstParagraph, frissNyitasokMappabol, WINDOW as OPENING_WINDOW } from '../../core/opening-variety.js';
 import { blockingIssues, advisoryIssues, lessonFor, autoCheckCimke } from '../../core/auto-check-codes.js';
+import { ismeretlenPromptForma } from '../../core/prompt-library.js';
 import { guideClaimIssues, sugoNelkuliFeluletJelzes, SUGO_NELKULI_FELULET_BE } from '../../core/guide-claims.js';
 import { forrasSzint } from '../../core/forras-szint.js';   // 🧯 11-12 (0c): melyik eszköznek van hivatalos súgója
 import { arJelzes } from '../../core/ar-tilalom.js';
@@ -217,6 +218,15 @@ function runAutoCheck(articleMarkdown, type, meta = {}) {
   // kódformázásban (backtick), nem élő linkként. Puha jelzés az AI-bírónak.
   if (/\]\(https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.)[^)]*\)|(?<!\`)https?:\/\/(localhost|127\.0\.0\.1)[:\/][^\s\`]*(?!\`)/.test(articleMarkdown)) {
     issues.push('LOCAL_URL: helyi/privát cím (localhost, 127.0.0.1…) él linkként a szövegben — példaként backtick-ek közé való, élő linkként a semmibe mutat.');
+  }
+
+  // 💬 ISMERETLEN PROMPT-FORMA (2026-12-10, user: „ne csak javítva legyen, hanem többet ne forduljon elő!”):
+  // a Prompt-tár és a /trending a 💬-példákból veszi a promptot (core/prompt-library.js promptJeloltek). Ha az
+  // író olyan alakban adja, amit egyik forma sem fog meg, a prompt NÉMÁN kimarad — 12-10-én 65 így veszett el.
+  // TANÁCSADÓ: nem buktat, csak leckét ír (core/auto-check-codes.js PROMPT_FORMAT_UNKNOWN).
+  const ismeretlenForma = ismeretlenPromptForma(articleMarkdown);
+  if (ismeretlenForma.length) {
+    issues.push(`PROMPT_FORMAT_UNKNOWN: ${ismeretlenForma.length} 💬-példa a Prompt-tár számára felismerhetetlen alakban (pl. „${ismeretlenForma[0].sor.slice(0, 50)}”) — 💬 Example: "…" vagy kódblokk kell.`);
   }
 
   // Kötelező frontmatter mezők

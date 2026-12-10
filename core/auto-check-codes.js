@@ -229,6 +229,9 @@ const LESSON_TEXT = Object.freeze({
   MISSING_FIELD:
     'A required frontmatter field was missing. Start the article with the complete YAML frontmatter block '
     + 'and fill in every field the template lists.',
+  PROMPT_FORMAT_UNKNOWN:
+    'A copy-ready prompt was written in a shape the prompt library cannot read, so it was silently left out. '
+    + 'Write every typed prompt as 💬 Example: "…" on one line, or as a 💬 line followed by a fenced code block.',
   NO_H1: 'The article had no H1 title line.',
   NO_FRONTMATTER: 'The article did not start with YAML frontmatter.'
 });
@@ -273,6 +276,7 @@ const HU_NEV = Object.freeze({
   MISSING_SECTION: 'hiányzó kötelező szakasz',
   MISSING_FIELD: 'hiányzó fejléc-mező',
   LOCAL_URL: 'helyi cím élő linkként',
+  PROMPT_FORMAT_UNKNOWN: 'a Prompt-tár számára felismerhetetlen prompt-forma',
   NO_H1: 'hiányzó főcím',
   NO_FRONTMATTER: 'hiányzó fejléc'
 });
