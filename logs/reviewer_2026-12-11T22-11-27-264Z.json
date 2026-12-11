@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-11T22:11:20.666Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.0053514999999999995,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-11T22-10-35-456Z_picsart_Ideogram_4_6_is_now_in_Picsart__precise_edits_at_u.json",
+      "article": "ARTICLE_2026-12-11T22-10-35-456Z_picsart_Ideogram_4_6_is_now_in_Picsart__precise_edits_at_u.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0042942
+    }
+  ],
+  "finished_at": "2026-12-11T22:11:27.264Z",
+  "duration_seconds": 6.598
+}

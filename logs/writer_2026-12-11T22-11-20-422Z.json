@@ -1,0 +1,45 @@
+{
+  "started_at": "2026-12-11T22:10:35.978Z",
+  "drafts_total": 3,
+  "articles_written": 1,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 5,
+  "merged_total": 1,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 3,
+    "html": 0,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0066993999999999995,
+  "by_article": [
+    {
+      "draft": "2026-12-11T22-10-35-456Z_picsart_Ideogram_4_6_is_now_in_Picsart__precise_edits_at_u.json",
+      "writer_output": "WRITER_2026-12-11T22-10-35-456Z_picsart_Ideogram_4_6_is_now_in_Picsart__precise_edits_at_u.json",
+      "success": true,
+      "merged_from": 3,
+      "merged_theme": "Picsart AI Playground new model releases",
+      "source_via": [
+        "hirfolyam",
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 9014,
+      "source_overlap_words": 15,
+      "cost_usd": 0.0040957,
+      "duration_ms": 13146,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 1,
+  "termek_extra": 1,
+  "finished_at": "2026-12-11T22:11:20.422Z",
+  "duration_seconds": 44.444
+}

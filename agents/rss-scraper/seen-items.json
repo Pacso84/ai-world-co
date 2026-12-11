@@ -1,7 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/apple-is-getting-this-wrong",
-    "https://openai.com/index/learn-teach-chatgpt-work-codex",
     "https://openai.com/index/third-party-cyber-evaluations-involving-openai-models",
     "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt",
     "https://openai.com/index/openai-and-apa-partner-to-advance-responsible-ai",
@@ -299,7 +297,9 @@
     "https://openai.com/index/investing-in-san-francisco-housing",
     "https://openai.com/index/honoring-human-rights-defenders",
     "https://openai.com/policies/au-privacy-information",
-    "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+    "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+    "https://openai.com/index/introducing-gpt-6-3-astra",
+    "https://openai.com/business/customer-stories/mozilla-firefox-security"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -371,7 +371,8 @@
     "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
     "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
     "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
-    "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+    "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
   ],
   "google-ai-blog": [
     "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-may-2026/",
@@ -1111,7 +1112,9 @@
     "http://workspaceupdates.googleblog.com/2026/12/shared-drives-in-google-drive-now-support-up-to-1-million-items.html",
     "http://workspaceupdates.googleblog.com/2026/12/edit-html-files-from-google-drive-in-google-sites.html",
     "http://workspaceupdates.googleblog.com/2026/12/preview-html-files-natively-in-google-drive.html",
-    "http://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html"
+    "http://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html",
+    "http://workspaceupdates.googleblog.com/2026/12/google-workspace-weekly-recap-december.html",
+    "http://workspaceupdates.googleblog.com/2026/12/more-filter-and-search-options-for-meeting-rooms-in-Google-Calendar.html"
   ],
   "google-research": [
     "https://research.google/blog/towards-passive-heart-health-monitoring-via-smartphone-camera/",
@@ -1250,7 +1253,6 @@
     "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/enhancing-industrial-safety-ai-with-synthetic-data-on-amazon-sagemaker-ai/",
     "https://aws.amazon.com/blogs/machine-learning/reduce-time-to-hire-for-quality-candidates-with-ai-powered-amazon-connect-talent/",
     "https://aws.amazon.com/blogs/machine-learning/how-mrh-trowe-enabled-secure-self-service-ai-agents-in-financial-services/",
     "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-year-to-date-launches-in-review/",
@@ -1549,7 +1551,8 @@
     "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
     "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
-    "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/"
+    "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -1882,7 +1885,8 @@
     "https://www.salesforce.com/news/linked-content/smallbusinessloans-launches-alto-an-ai-agent-powered-by-salesforce-to-modernize-small-business-marketplace-experiences/",
     "https://www.salesforce.com/news/stories/smb-ai-trends/",
     "https://www.salesforce.com/news/stories/geminiforce-announcement/",
-    "https://www.salesforce.com/news/stories/ai-shopping-brand-agents/"
+    "https://www.salesforce.com/news/stories/ai-shopping-brand-agents/",
+    "https://www.salesforce.com/news/linked-content/reimagining-workforce-forecasting-and-planning-with-moirai-time-series-model/"
   ],
   "sap": [
     "https://news.sap.com/2026/07/advanced-success-plan-for-sap-cx-offers-utilities/",
@@ -2092,12 +2096,10 @@
     "https://news.sap.com/2026/12/techem-sap-next-generation-ai-powered-building-energy-intelligence-solutions/",
     "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/",
     "https://news.sap.com/2026/12/angelini-technologies-fameccanica-selects-rise-with-sap-drive-future-growth/",
-    "https://news.sap.com/2026/12/enabling-enterprise-ai-at-scale-saps-research-at-neurips-2026/"
+    "https://news.sap.com/2026/12/enabling-enterprise-ai-at-scale-saps-research-at-neurips-2026/",
+    "https://news.sap.com/2026/12/sap-cx-wins-trustradius-buyers-choice-2027-unveiling-the-sap-autonomous-enterprise/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/new-monday-morning-report-how-generative-ai-can-deliver-insights-your-executives-need",
-    "https://www.databricks.com/blog/ingest-semi-structured-data-faster-and-more-efficiently-variant-now-generally-available",
-    "https://www.databricks.com/blog/databricks-joins-open-secure-ai-alliance-advance-ai-safety-and-security",
     "https://www.databricks.com/blog/unity-ai-gateway-generally-available",
     "https://www.databricks.com/blog/bigquery-databricks-strategic-framework-modern-migration",
     "https://www.databricks.com/blog/introducing-officeqa-pro-v2-new-benchmark-enterprise-grounded-reasoning",
@@ -2394,7 +2396,10 @@
     "https://www.databricks.com/blog/turn-usage-signals-answers-computer-devrev-genie-one",
     "https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies",
     "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
-    "https://www.databricks.com/blog/genie-for-financial-services"
+    "https://www.databricks.com/blog/genie-for-financial-services",
+    "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+    "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks",
+    "https://www.databricks.com/blog/bosch-and-databricks-shaping-intelligent-manufacturing-value-chain"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -2545,7 +2550,9 @@
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/medical-coding-workflow",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/code-bundles-generally-available-python-java-scala-spark-jobs",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-variance-commentary",
-    "https://www.snowflake.com/content/snowflake-site/global/en/blog/forrester-tei-observe-snowflake-roi"
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/forrester-tei-observe-snowflake-roi",
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/lower-ai-agent-costs-snowflake-aible",
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-advantage-starts-business-question"
   ],
   "together": [
     "https://www.together.ai/blog/announcing-our-series-c",
@@ -2646,7 +2653,8 @@
     "https://www.pinecone.io/blog/cost-usage-export/",
     "https://www.pinecone.io/blog/postgres-to-foundationdb/",
     "https://www.pinecone.io/blog/pg-pinecone-render/",
-    "https://www.pinecone.io/blog/pg-pinecone-dokploy-caprover/"
+    "https://www.pinecone.io/blog/pg-pinecone-dokploy-caprover/",
+    "https://www.pinecone.io/blog/materialized-writes/"
   ],
   "ibm": [
     "https://research.ibm.com/blog/ponder-this-july-2026?utm_medium=rss&utm_source=rss",
@@ -2767,7 +2775,17 @@
     "https://ntt-research.com/test-post-6f8fb96f-3488-435d-9c61-8732dbd2d01b-686381e1c59990df/",
     "https://ntt-research.com/what-pokies-tags-tell-you-about-a-game-catalogue/",
     "https://ntt-research.com/seeing-free-spins-as-a-game-design-term/",
-    "https://ntt-research.com/test-post-4e29f436-af01-4091-98b2-7a17108ea6af-686381e1c59990df/"
+    "https://ntt-research.com/test-post-4e29f436-af01-4091-98b2-7a17108ea6af-686381e1c59990df/",
+    "https://ntt-research.com/1win-bukmekerskaya-kontora-1vin/",
+    "https://ntt-research.com/free-spins-no-deposit-big-bass-bonanza-review-overview/",
+    "https://ntt-research.com/demo-big-bass-bonanza-app-and-mobile-guide/",
+    "https://ntt-research.com/the-big-bass-splash-account-verification-guide-uk-players/",
+    "https://ntt-research.com/big-bass-splash-free-spins-no-deposit-what-to-know/",
+    "https://ntt-research.com/a-casino-promotion-screenshot-becomes-clearer-when-the-caption-stays-with-it/",
+    "https://ntt-research.com/glorion-apuestas-deportivas-en-espana-mercados-y-apuestas-en-directo/",
+    "https://ntt-research.com/dudespin-casino-licensing-and-regulatory-status-in-canada/",
+    "https://ntt-research.com/digital-marketing-trends-that-still-matter-in-2026/",
+    "https://ntt-research.com/why-two-versions-of-a-casino-game-can-share-a-picture/"
   ],
   "deeparteffects": [
     "https://www.deeparteffects.com/blog/best-offline-ai-image-generators-2026/",
@@ -3011,7 +3029,8 @@
     "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBHS3hlVV80WVBjSGEtT3JNUUVGRGhVWW96a3c5ZTl2R1FoSTRKU3AxR2pDcW9FVTVDbFZYMmpHTDhBYi1fRXc?oc=5",
     "https://news.google.com/rss/articles/CBMiakFVX3lxTE9TTkJOOGFFUEhuQXNTSUtON0owVVVUQVI0UXkyeXBXbFgwQzNBOENuRFlybjdKbzRBWmZfcmgtU1RWdFotNjJDNk9NdFVFZTQtbDN2WVhxNGstbnJ1RXZxRTlEclQyUk5RWmc?oc=5",
     "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jNWJ2WXAyYl84T2ZOTW4wN3MwLWNpcThKRnRualJaOGVwaVJNc01jQ3dCeVlfdWotelpjUFVyM0hLcHFNM3pJRHVkeHVkVWJqWVE?oc=5",
-    "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB6UE52emwxZjVtVDUwVEdwaVJ2eDNLdkhOQjRNck5BZlFOdXM5TmZiQnNFczR3dWhKVmN3SmxlOFpWbGlUZ2xaSlRPTGR4ZHhsOWt3Umc3Wk1hT2lPT0Y0?oc=5"
+    "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB6UE52emwxZjVtVDUwVEdwaVJ2eDNLdkhOQjRNck5BZlFOdXM5TmZiQnNFczR3dWhKVmN3SmxlOFpWbGlUZ2xaSlRPTGR4ZHhsOWt3Umc3Wk1hT2lPT0Y0?oc=5",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkMFV0NGdsbUZHQjJrRHVpLW1VY1ZFSWdxR0FGRDQ0ZVZHZVA3SVJOVnlBSHo5TVc1UlBFclZtRzZWd21WMDI3VE9DUkYwaFBLQWtNM1VEQUE4Qko1aG9uLWRyOGw0bHZxcHpQdTlCbjJUOG05RnRQNHg0eWVyZw?oc=5"
   ],
   "perplexity-news": [
     "https://news.google.com/rss/articles/CBMiP0FVX3lxTE9YTkRwd0ZQU2VUZXRGVGJwWm0yRnJWaWw2WnlpeEp0MWFJZnJ0Y0s0VzFweHdUZUJXV0JCYVlacw?oc=5",
@@ -3722,11 +3741,18 @@
     "https://picsart.com/blog/flux-3-1-image-in-picsart/",
     "https://picsart.com/blog/how-to-make-money-on-twitter/",
     "https://picsart.com/blog/nano-banana-3-vs-nano-banana-2-1/",
-    "https://picsart.com/blog/nano-banana-3-now-in-picsart/"
+    "https://picsart.com/blog/nano-banana-3-now-in-picsart/",
+    "https://picsart.com/blog/bedtime-cartoon-ideas/",
+    "https://picsart.com/blog/1080p-vs-4k-video/",
+    "https://picsart.com/blog/how-to-upload-high-quality-video-to-instagram/",
+    "https://picsart.com/blog/make-a-christmas-cartoon-for-kids/",
+    "https://picsart.com/blog/how-to-remove-grain-from-video/",
+    "https://picsart.com/blog/how-to-make-a-blurry-video-clear/",
+    "https://picsart.com/blog/happywan-picsart-integration/",
+    "https://picsart.com/blog/ideogram-4-6-picsart-integration/",
+    "https://picsart.com/blog/flux-3-1-video-in-picsart/"
   ],
   "zapier-blog": [
-    "https://zapier.com/blog/ai-in-worflow-automation",
-    "https://zapier.com/blog/ai-model-flexibility",
     "https://zapier.com/blog/ai-models-on-zapier",
     "https://zapier.com/blog/best-slack-apps",
     "https://zapier.com/blog/drip-marketing",
@@ -4024,7 +4050,9 @@
     "https://zapier.com/blog/best-mcp-servers-claude-code",
     "https://zapier.com/blog/best-mcp-servers-codex",
     "https://zapier.com/blog/gemini-nano-banana",
-    "https://zapier.com/blog/fine-living-group-next-gen-zaps"
+    "https://zapier.com/blog/fine-living-group-next-gen-zaps",
+    "https://zapier.com/blog/best-email-client-for-mac",
+    "https://zapier.com/blog/best-ai-productivity-tools"
   ],
   "dropbox-blog": [
     "  https://blog.dropbox.com/topics/company/dropbox-announces-q1-2026-results ",
@@ -4259,7 +4287,8 @@
     "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/",
     "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
     "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "https://blog.google/products-and-platforms/products/gemini/nano-banana-trends-2026/"
   ],
   "google-photos": [
     "https://blog.google/products-and-platforms/products/photos/halloween-tricks-2026/",
@@ -4646,7 +4675,11 @@
     "https://elevenlabs.io/blog/migrate-voice-agent-or-stt-provider",
     "https://elevenlabs.io/blog/acorn-insurance",
     "https://elevenlabs.io/blog/spring-financial",
-    "https://elevenlabs.io/blog/ai-csm"
+    "https://elevenlabs.io/blog/ai-csm",
+    "https://elevenlabs.io/blog/llm-as-a-judge",
+    "https://elevenlabs.io/blog/sdks-rust-go-java-csharp-ruby-php",
+    "https://elevenlabs.io/blog/post-quantum",
+    "https://elevenlabs.io/blog/impact-album"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",

@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "written_at": "2026-12-11T22:11:20.420Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0040957,
+    "original_draft": "2026-12-11T22-10-35-456Z_picsart_Ideogram_4_6_is_now_in_Picsart__precise_edits_at_u.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/ideogram-4-6-picsart-integration/",
+    "source_links": [
+      "https://picsart.com/blog/ideogram-4-6-picsart-integration/",
+      "https://picsart.com/blog/happywan-picsart-integration/",
+      "https://picsart.com/blog/flux-3-1-video-in-picsart/"
+    ],
+    "source_snippet_len": 1131,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 9014,
+    "source_text_key": "7db4bb2ce84ae3d9",
+    "source_overlap_words": 15,
+    "merged_from": 3,
+    "merged_theme": "Picsart AI Playground new model releases",
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-11T22:11:27.263Z",
+    "slug": "picsart-ai-playground-adds-three-new-models-for-images-and-video",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 825
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid explainer that explains all key terms (prompt, reference images, mask), stays neutral by not ranking models, and provides clear \"What this means for you\" guidance for different reader levels. Uses US English throughout and ends with an encouraging, specific next step.",
+      "_aiCost": 0.0042942,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-11T22:11:35.520Z",
+    "guide_worthy": false,
+    "pairing_reason": "Article covers three separate models (Ideogram 4.6, HappyWAN, FLUX 3.1 Video) as a roundup rather than introducing one specific feature",
+    "image_v": 2,
+    "image_at": "2026-12-11T22:12:02.991Z",
+    "seo": {
+      "keywords": [
+        "Picsart AI Playground",
+        "Picsart new AI models",
+        "Ideogram 4.6",
+        "HappyWAN video model",
+        "FLUX 3.1 Video",
+        "AI image editing tool",
+        "AI video from reference images"
+      ],
+      "seo_title": "Picsart AI Playground Adds Three New Image and Video Models",
+      "meta_description": "Picsart's AI Playground adds Ideogram 4.6 for precise image edits, HappyWAN for 45-second videos, and FLUX 3.1 Video for clips from your own files.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-11T22:12:08.796Z"
+    },
+    "fact_verified_at": "2026-12-11T22:13:07.722Z"
+  },
+  "article_markdown": "---\ntitle: \"Picsart AI Playground Adds Three New Models for Images and Video\"\nsubtitle: \"Ideogram 4.6, HappyWAN and FLUX 3.1 Video each handle a different creative job, and knowing which one fits saves time.\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"picsart\", \"image-generation\", \"ai-video\", \"creative-tools\", \"getting-started\"]\n---\n\n# Picsart AI Playground Adds Three New Models for Images and Video\n\n> **In short:** Picsart's AI Playground now includes three newer models: Ideogram 4.6 for precise image edits, HappyWAN for videos up to 45 seconds, and FLUX 3.1 Video for clips built from up to 8 reference files. Each one is built for a different kind of creative job.\n\nA product photo that looks perfect on the first try can turn strange after the fifth tweak. The color drifts, a face changes, or a logo loses its edges. The new models in Picsart's AI Playground target exactly those problems, and they each take a different approach.\n\n## Ideogram 4.6: one change at a time\n\nIdeogram 4.6 is built to make a single, precise change while the rest of the image stays put. Ideogram released it on November 19, 2026, as a follow-up to Ideogram 4.5. The company says it focuses on the parts of editing that usually go wrong: shifting colors, faces that stop looking like the person, and product details that fade after several rounds.\n\nIn Picsart, it appears as two models:\n\n- **Ideogram 4.6** creates an image from a written prompt (the instruction you type to tell the AI what to make). You can add up to five reference images, which are pictures that show the AI what you want.\n- **Ideogram 4.6 Precise Edit** changes part of a picture you upload. You can paint an optional mask, which is a highlighted area that tells the AI where the change belongs. The rest of the image should stay the same.\n\nBoth can generate at up to 4K, which is very high resolution, and produce up to eight images per run. Ideogram also says exact colors hold better than before, so a brand color stays the brand color.\n\n## HappyWAN: a full scene in one go\n\nMost AI video tools produce short bursts, so a longer idea often gets split into several clips that then have to match. HappyWAN, from Alibaba Cloud's Qwen team, generates one continuous video of up to 45 seconds. Picsart says it can also take up to 50 images, 10 videos and 10 audio clips as references.\n\nIt can also edit or extend an existing clip inside the same model, and it can handle dialogue, music and on-screen text in many languages. That makes it a good fit for a short tutorial that runs from the first step to the last, or a product shown from several angles.\n\n## FLUX 3.1 Video: clips built from your own material\n\nFLUX 3.1 Video comes from Black Forest Labs. It can create a clip with sound from a text prompt, a single start frame, or a mix of up to 8 images, video clips and audio files. Each generation runs 5 to 20 seconds, and the company says output can reach 4K.\n\nNaming your files in the prompt helps a lot. For example, you can point to \"image 1\" as the product and \"audio 1\" as the music. The company also recommends giving a product 3 to 4 photos from different angles so it looks the same from every camera move.\n\nOne trade-off matters. FLUX 3.1 Video takes a start frame but no end frame. If your shot must finish on an exact closing image, Black Forest Labs points to its FLUX 3 Max model, which supports both start and end frames.\n\n## What this means for you\n\n- **In everyday life**: Use Ideogram 4.6 Precise Edit to change a background on a family photo or fix one detail without redoing the whole picture.\n- **For your business or work**: Use HappyWAN for a 30-second product demo, and FLUX 3.1 Video when you already have product photos and a music track you want to combine.\n- **If you're just getting started**: Pick one job, such as changing the color of one object, and try it on a single image before you move to video.\n- **If you already use it**: Run the same reference images through two models and compare which one keeps your product details steady. Ideogram says it tested its own 4.5 and 4.6 models on the same requests, so run your own images through both before you switch a workflow you already depend on.\n\n## Wrap-up\n\nThe main lesson is simple: match the model to the job. Use Ideogram 4.6 for careful edits, HappyWAN for longer single-take videos, and FLUX 3.1 Video when you want to build a clip from several reference files. For up-to-date settings, limits and plan details, check Picsart's official pages. Your next step is to pick one image you already have and try a single, small edit today.",
+  "original_title": "Ideogram 4.6 is now in Picsart: precise edits at up to 4K"
+}
