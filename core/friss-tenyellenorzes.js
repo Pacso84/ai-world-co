@@ -322,12 +322,41 @@ export function gyanuDontes(text) {
 // (későbbi rész) ebből olvas. A régi ok/fixed/removed/cost/at/claim mezők változatlanul megmaradnak.
 export const EREDMENYEK = ['ok', 'javitva', 'visszautasitva', 'gyanu', 'kihagyva', 'ertelmezhetetlen'];
 
-/** Egy napló-tétel. `status`: a kihagyott forrás HTTP-státusza (ha van). `jelolve`: kézi „levételre javasolt” jelölés. */
-export function naploTetel({ file, cim, hir, eredmeny, ok_hu, status, modell_hu, jelolve } = {}) {
+// ── KIFOGÁS NÉLKÜLI „GYANÚ” (2026-12-11) ─────────────────────────────────────────────
+// 12-10: az ElevenAI-hírre a modell „fix” ítéletet adott javított szöveg és KONKRÉT hiba nélkül, indoklásnak csak
+// „Újabb ellenőrzés szükséges.” → a riportban 🙋 gyanú lett belőle, pedig a cikk a forrással mondatról mondatra
+// egyezett (kézzel ellenőrizve; ugyanez a modell kétszer újrafuttatva: „ok”, 0 hiba). Gyanú CSAK akkor van, ha a
+// modell MEGNEVEZI a kifogásolt állítást; különben a válasz nem ítélet → a cikk a következő futásban újra sorra kerül.
+const KIFOGAS_MEZOK = ['errors', 'claims', 'removed_claims'];
+/** A modell konkrét kifogásai (errors | claims | removed_claims): csak nem üres szövegek, max 3, egyenként max 200 kar. */
+export function konkretKifogasok(decision) {
+  const d = decision && typeof decision === 'object' ? decision : {};
+  const lista = KIFOGAS_MEZOK.flatMap(k => (Array.isArray(d[k]) ? d[k] : []));
+  return [...new Set(lista.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 200)))].slice(0, 3);
+}
+/** Igaz, ha a válasz NEM „ok”, de se konkrét kifogást, se javított szöveget nem ad → ez nem ítélet, nem gyanú. */
+export function uresKifogas(decision) {
+  if (!decision || typeof decision !== 'object') return false;
+  if (String(decision.verdict || '').toLowerCase().trim() === 'ok') return false;
+  return !konkretKifogasok(decision).length && !String(decision.fixed_markdown || '').trim();
+}
+export const URES_KIFOGAS_HU = 'a gép „hibásnak” jelölte, de egyetlen konkrét hibát sem nevezett meg — nem gyanú, a következő futás újra átnézi';
+
+/**
+ * Egy napló-tétel. `status`: a kihagyott forrás HTTP-státusza (ha van). `jelolve`: kézi „levételre javasolt” jelölés.
+ * `allitas`: a modell által megnevezett kifogás(ok). 2026-12-11 — KIMENET-ŐR: „gyanu” tétel `allitas` nélkül (és nem
+ * kézi jelölés) NEM kerülhet a naplóba gyanúként: kifogás nélküli válaszként (`ertelmezhetetlen` + `ures_kifogas`) jegyződik,
+ * bármelyik ágból jön is (a riport ezt nem ⚠️-ként, hanem „újra sorra kerül”-ként mutatja).
+ */
+export function naploTetel({ file, cim, hir, eredmeny, ok_hu, status, modell_hu, jelolve, allitas } = {}) {
   if (!EREDMENYEK.includes(eredmeny)) throw new Error('ismeretlen eredmény: ' + eredmeny);
-  const t = { file: String(file || ''), cim: String(cim || '').slice(0, 120), tipus: hir ? 'hir' : 'utmutato', eredmeny, ok_hu: String(ok_hu || '').slice(0, 300) };
+  const all = String(Array.isArray(allitas) ? allitas.join('; ') : allitas || '').trim();
+  const ures = eredmeny === 'gyanu' && !jelolve && !all;
+  const t = { file: String(file || ''), cim: String(cim || '').slice(0, 120), tipus: hir ? 'hir' : 'utmutato', eredmeny: ures ? 'ertelmezhetetlen' : eredmeny, ok_hu: String(ures ? URES_KIFOGAS_HU : ok_hu || '').slice(0, 300) };
   if (status != null && status !== '') t.status = Number(status) || status;
-  if (modell_hu) t.modell_hu = String(modell_hu).slice(0, 300);
+  if (modell_hu || (ures && ok_hu)) t.modell_hu = String(modell_hu || ok_hu).slice(0, 300);
+  if (all) t.allitas = all.slice(0, 600);
+  if (ures) t.ures_kifogas = true;
   if (jelolve) t.jelolve = true;
   return t;
 }

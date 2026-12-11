@@ -52,7 +52,7 @@ import { nameLockObjection, jegyezNevZar } from '../../core/name-guard.js';
 import {
   ellenorzesiSor, forrasAlatamasztja, forrasbanNemSzereplo, frontmatterVissza, HIR_RENDSZER, hirCsereEp,
   UTMUTATO_GYANU_RENDSZER, gyanuDontes, jsonKivesz, atnezveMeta, kihagyasMeta, ertelmezhetetlenMeta, gyanuMeta,
-  SKIP_MAX, ERTELMEZHETETLEN_MAX, naploTetel, tenyNaplo, latogatasTerkep
+  SKIP_MAX, ERTELMEZHETETLEN_MAX, naploTetel, tenyNaplo, latogatasTerkep, konkretKifogasok, uresKifogas
 } from '../../core/friss-tenyellenorzes.js';
 import { hirForrasa } from '../../core/tenyellenorzo-forras.js';
 import { ujTevedesek, tevesLecke } from '../../core/ismert-tevedesek.js';
@@ -391,6 +391,19 @@ async function main() {
     }
     const indok = decision.reason_hu || decision.reason || '';
 
+    // 🔁 KIFOGÁS NÉLKÜLI „NEM OK” (2026-12-11): 12-10-én az ElevenAI-hírre „fix” jött javított szöveg és megnevezett hiba
+    // nélkül („Újabb ellenőrzés szükséges.”) → a riportban hamis 🙋 gyanú lett belőle (a cikk egyezett a forrással; két
+    // újrafuttatás: „ok”). Ez nem ítélet: az értelmezhetetlen válaszok számlálójára megy, a következő futás újra átnézi.
+    // A naploTetel ugyanezt kikényszeríti minden ágon (gyanú csak megnevezett állítással) — ez itt a meta miatt kell.
+    if (auto && uresKifogas(decision)) {
+      guide.data._meta = ertelmezhetetlenMeta(guide.data._meta);
+      const n = guide.data._meta.fact_check_parse_fail_count;
+      console.log(`🔁 ${title}… — „${decision.verdict}” ítélet konkrét hiba nélkül (${indok || 'indoklás nélkül'}) → nem gyanú (${n}/${ERTELMEZHETETLEN_MAX}. alkalom${n >= ERTELMEZHETETLEN_MAX ? ', lezárva' : ', a következő futás újra átnézi'})`);
+      ment();
+      tetel('gyanu', indok);   // allitas nélkül → a naploTetel kifogás nélküli válaszként jegyzi (ures_kifogas)
+      continue;
+    }
+
     // ── AUTOMATA ÚTMUTATÓ-KÖR (2026-11-01): csak „ok” vagy GYANÚ — a szöveg nem változik, nincs tanulság ──
     if (gyanuMod) {
       if (decision.verdict === 'ok') {
@@ -408,7 +421,7 @@ async function main() {
         saveGuide(guide);
         message('fact-check', 'ceo', 'need', `Gyanú (nem megerősített, a gép emlékezetből ítél): "${title}" — ${gyanu}${allitas ? ` (állítás: ${allitas})` : ''}. Nem nyúltam hozzá; ha valódi, forrással erősítsd meg.`, { ref: guide.file });
       }
-      tetel('gyanu', gyanu);
+      tetel('gyanu', gyanu, { allitas: decision.claims });
       continue;
     }
 
@@ -422,7 +435,7 @@ async function main() {
       continue;
     }
 
-    const claims = (decision.removed_claims || decision.errors || []).slice(0, 3).join('; ');   // hír-ág: errors
+    const claims = konkretKifogasok(decision).join('; ');   // hír-ág: errors · útmutató: removed_claims (12-11: üres elemek nélkül)
     // 🧑 2026-10-29: AUTOMATA KÖRBEN A „TÁRGYTALAN” ÍTÉLET CSAK GYANÚ. A modell a SAJÁT emlékezetéből ítél, az pedig
     // régebbi a termékeinknél: 10-29-én kiderült, hogy a „Le Chat megszűnt”, „a GPT Store bezárt”, „az OpenAI Playground
     // megszűnt”, „az Alexa+ még nincs kint” mind téves volt — a jelölés + a memóriába írt „Do not claim this exists”
@@ -436,7 +449,7 @@ async function main() {
         saveGuide(guide);
         message('fact-check', 'ceo', 'need', `Gyanú (nem megerősített, a gép emlékezetből ítél): "${title}" — ${indok}. Nem nyúltam hozzá; ha valódi, forrással erősítsd meg.`, { ref: guide.file });
       }
-      tetel('gyanu', indok);
+      tetel('gyanu', indok, { allitas: claims });
       continue;
     }
     if (decision.verdict === 'unpublish') {
@@ -449,7 +462,7 @@ async function main() {
         // 2026-11-01: tanulság CSAK bejelentett változásnál (--claim) — az emberi forrás, nem a modell emlékezete.
         if (args.claim) remember('guide', `Do not claim this exists (may be removed): ${decision.reason}`.slice(0, 200), { tags: ['fact-check', 'removed'] });
       }
-      tetel('gyanu', `levételre javasolva (megjelölve): ${indok}`, { jelolve: true });
+      tetel('gyanu', `levételre javasolva (megjelölve): ${indok}`, { jelolve: true, allitas: claims });
       continue;
     }
 
@@ -540,8 +553,8 @@ async function main() {
       // Talált gondot, de nincs jó javítás → jelez, nem törlünk vakon
       console.log(`🙋 JELZÉS: ${title}… — gyanús állítás, de nincs biztos javítás: ${indok}`);
       if (!args.dry) saveGuide(guide);
-      if (!args.dry) message('fact-check', 'ceo', 'need', `Ellenőrizendő állítás: "${title}" — ${indok}`, { ref: guide.file.replace(/^ARTICLE_/, '') });
-      tetel('gyanu', indok || 'gyanús állítás, de nincs biztos javítás');
+      if (!args.dry) message('fact-check', 'ceo', 'need', `Ellenőrizendő állítás: "${title}" — ${indok}${claims ? ` (állítás: ${claims})` : ''}`, { ref: guide.file.replace(/^ARTICLE_/, '') });
+      tetel('gyanu', indok || 'gyanús állítás, de nincs biztos javítás', { allitas: claims });
     }
   }
 
