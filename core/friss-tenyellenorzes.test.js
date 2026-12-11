@@ -8,9 +8,11 @@ import {
   ellenorzesiSor, forrasSzoveg, forrasLinkek, forrasAlatamasztja, MIN_FORRAS, hirCsereEp, HIR_RENDSZER,
   kesz, SKIP_MAX, ERTELMEZHETETLEN_MAX, atnezveMeta, kihagyasMeta, ertelmezhetetlenMeta, gyanuMeta,
   frontmatterVissza, forrasbanNemSzereplo, UTMUTATO_GYANU_RENDSZER, gyanuDontes, jsonKivesz,
+  konkretKifogasok, uresKifogas, URES_KIFOGAS_HU,
   EREDMENYEK, naploTetel, tenyNaplo, latogatasTerkep, cikkUtvonal
 } from './friss-tenyellenorzes.js';
 import { valodiModositas } from './sitemap-lastmod.js';
+import { tenyellenorzoLine } from './report-lines.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NAP = 86400e3;
@@ -134,7 +136,8 @@ t('🔌 a tény-ellenőrző a friss sorrendet (olvasottsággal) és a hír-ágat
   assert.match(src, /guide\.data\._meta = atnezveMeta\(guide\.data\._meta\)/);
   assert.match(src, /guide\.data\._meta = kihagyasMeta\(guide\.data\._meta, skip\)/, 'az olvashatatlan forrású hír számlálót kapjon, különben minden futásban elöl áll');
   assert.match(src, /guide\.data\._meta = ertelmezhetetlenMeta\(guide\.data\._meta\)/, 'az értelmezhetetlen válasz is jegyződjön');
-  assert.match(src, /decision\.removed_claims \|\| decision\.errors/, 'a hír-ág hibalistája (errors) is a jelentésbe kerüljön');
+  assert.match(src, /const claims = konkretKifogasok\(decision\)/, 'a hír-ág hibalistája (errors) is a jelentésbe kerüljön (12-11 óta a konkretKifogasok olvassa: errors | claims | removed_claims)');
+  assert.deepEqual(konkretKifogasok({ errors: ['x'] }), ['x']); assert.deepEqual(konkretKifogasok({ removed_claims: ['y'] }), ['y']);
   const yml = readFileSync(join(ROOT, '.github', 'workflows', 'auto.yml'), 'utf-8');
   assert.match(yml, /node agents\/fact-check\/agent\.js --limit 6/);
 });
@@ -312,7 +315,7 @@ t('🧩 gyanuDontes: rövid válasz feldolgozása (kódkerítés, régi ítélet
 t('📒 napló: stabil forma (tételek + darabszám eredményenként + régi mezők), ismeretlen eredmény hibát dob', () => {
   const items = [
     naploTetel({ file: 'a.json', cim: 'Hír A', hir: true, eredmeny: 'kihagyva', ok_hu: 'a forrás nem olvasható (0/1: HTTP 403)', status: 403 }),
-    naploTetel({ file: 'b.json', cim: 'Útmutató B', hir: false, eredmeny: 'gyanu', ok_hu: 'Lehet, hogy fizetős lett.' }),
+    naploTetel({ file: 'b.json', cim: 'Útmutató B', hir: false, eredmeny: 'gyanu', ok_hu: 'Lehet, hogy fizetős lett.', allitas: 'It is free.' }),
     naploTetel({ file: 'c.json', cim: 'Hír C', hir: true, eredmeny: 'javitva', ok_hu: 'A dátum 12-e, nem 21-e.' }),
     naploTetel({ file: 'd.json', cim: 'x'.repeat(300), hir: true, eredmeny: 'ok', ok_hu: '' }),
   ];
@@ -366,6 +369,67 @@ t('🚫 agent --dry: minden írás (cikk, ops-üzenet, memória, név-zár, napl
     if (ir && !dryBlokk.length && !/if \(!args\.dry\)/.test(l)) assert.fail('dry-védelem nélküli írás: ' + l.trim().slice(0, 90));
   }
   assert.match(main, /const ment = \(\) => \{ if \(!args\.dry\) saveGuide\(guide\); \};/);
+});
+
+// ── 🔁 KIFOGÁS NÉLKÜLI „GYANÚ” (2026-12-11) — a VALÓDI 12-10-i eset ─────────────────────────────
+// logs/factcheck_2026-12-10T12-45-55-949Z.json: az ElevenAI-hír (forrás: elevenlabs.io/blog/elevenai) „gyanu” lett
+// „Újabb ellenőrzés szükséges.” indokkal, megnevezett hiba nélkül; a cikk egyezett a forrással (kézzel + 2 újrafuttatás: ok).
+const VALODI_1210 = '{"verdict":"fix","errors":[],"reason":"Further verification needed.","reason_hu":"Újabb ellenőrzés szükséges.","fixed_markdown":""}';
+const VALODI_TETEL = { file: 'ARTICLE_2026-12-09T16-10-33-450Z_elevenlabs_Introducing_ElevenAI__Building_for_the_hybrid_work.json', cim: 'Introducing ElevenAI: Building for the hybrid workforce', hir: true, eredmeny: 'gyanu', ok_hu: 'Újabb ellenőrzés szükséges.' };
+
+t('🔁 kifogás nélküli „fix” (12-10, ElevenAI) NEM gyanú: se hiba, se javított szöveg → üres kifogás', () => {
+  const d = jsonKivesz(VALODI_1210);
+  assert.deepEqual(konkretKifogasok(d), []);
+  assert.equal(uresKifogas(d), true);
+  assert.equal(uresKifogas({ verdict: 'fix', errors: ['', '  ', 5], fixed_markdown: '  ' }), true, 'üres/nem-szöveg elem nem kifogás');
+  assert.equal(uresKifogas({ verdict: 'unpublish', removed_claims: [] }), true);
+  assert.equal(uresKifogas(gyanuDontes('{"verdict":"suspect","claims":[],"reason_hu":"Gyanús."}')), true, 'útmutató-kör: suspect állítás nélkül');
+  // ami VALÓDI ítélet, az marad
+  assert.equal(uresKifogas({ verdict: 'fix', errors: ['article says 50 languages, source says 102'], fixed_markdown: '' }), false);
+  assert.equal(uresKifogas({ verdict: 'fix', errors: [], fixed_markdown: '# javított' }), false, 'javított szöveggel a kód-őrök döntenek');
+  assert.equal(uresKifogas(gyanuDontes('{"verdict":"suspect","claims":["It is free."]}')), false);
+  assert.equal(uresKifogas({ verdict: 'ok', errors: [] }), false);
+  assert.equal(uresKifogas(null), false);
+  assert.deepEqual(konkretKifogasok({ errors: [' a ', 'a', 'b'], removed_claims: ['c', 'd'] }), ['a', 'b', 'c'], 'egyedi, vágott, max 3');
+});
+
+t('🔁 KIMENET-ŐR: a naploTetel megnevezett állítás nélkül nem ír gyanút (a valódi 12-10-i tétel) — kézi jelölés kivétel', () => {
+  const n = naploTetel(VALODI_TETEL);
+  assert.equal(n.eredmeny, 'ertelmezhetetlen');
+  assert.equal(n.ures_kifogas, true);
+  assert.equal(n.ok_hu, URES_KIFOGAS_HU);
+  assert.equal(n.modell_hu, 'Újabb ellenőrzés szükséges.', 'a modell szövege megmarad a nyomozáshoz');
+  const v = naploTetel({ ...VALODI_TETEL, allitas: ['article says 50 languages, source says 102'] });
+  assert.equal(v.eredmeny, 'gyanu'); assert.equal(v.allitas, 'article says 50 languages, source says 102'); assert.equal('ures_kifogas' in v, false);
+  assert.equal(naploTetel({ ...VALODI_TETEL, allitas: '   ' }).eredmeny, 'ertelmezhetetlen');
+  assert.equal(naploTetel({ eredmeny: 'gyanu', ok_hu: 'levételre javasolva', jelolve: true }).eredmeny, 'gyanu', 'kézi jelölés marad');
+  const naplo = tenyNaplo({ items: [n] });
+  assert.equal(naplo.darab.gyanu, 0); assert.equal(naplo.darab.ertelmezhetetlen, 1);
+});
+
+t('🔁 riport: a valódi 12-10-i napló nem ad 🙋 gyanút és ⚠️-et, hanem „újra sorra kerül” sort', () => {
+  const at = '2026-12-10T12:45:55.949Z', most = Date.parse('2026-12-11T07:53:00Z');
+  const items = [
+    naploTetel({ file: 'a.json', cim: 'Calm Your Lock Screen', hir: false, eredmeny: 'ok', ok_hu: 'rendben' }),
+    naploTetel(VALODI_TETEL),
+  ];
+  const sor = tenyellenorzoLine([tenyNaplo({ items, at, cost: 0.009 })], most);
+  assert.doesNotMatch(sor, /🙋|⚠️|ElevenAI/);
+  assert.match(sor, /🔁 1 újra sorra kerül \(a gép konkrét hiba nélkül kifogásolt\)/);
+  // valódi értelmezhetetlen válasz mellett a ⚠️ megmarad (csak a különbség)
+  const vegyes = tenyellenorzoLine([tenyNaplo({ items: [...items, naploTetel({ file: 'x.json', cim: 'X', hir: true, eredmeny: 'ertelmezhetetlen', ok_hu: 'csonka' })], at })], most);
+  assert.match(vegyes, /🔁 1 újra sorra kerül.*⚠️ 1 értelmezhetetlen válasz/);
+});
+
+t('🔁 agent-bekötés: a kifogás nélküli „nem ok” a gyanú-ágak ELŐTT áll, és minden gyanú-tétel az állítást is átadja', () => {
+  const src = readFileSync(join(ROOT, 'agents/fact-check/agent.js'), 'utf-8');
+  const ures = src.indexOf('if (auto && uresKifogas(decision))'), gyanuAg = src.indexOf('if (gyanuMod) {');
+  assert.ok(ures > 0 && ures < gyanuAg, 'az üres-kifogás ellenőrzés a gyanuMod ág előtt');
+  assert.match(src.slice(ures, gyanuAg), /ertelmezhetetlenMeta\(guide\.data\._meta\)[\s\S]*continue;/, 'újrapróba-számláló, nem átnézett');
+  const hivasok = [...src.matchAll(/tetel\('gyanu',[^\n]*/g)].map(m => m[0]);
+  assert.ok(hivasok.length >= 5, 'gyanú-hívások: ' + hivasok.length);
+  for (const h of hivasok) if (!/allitas/.test(h)) assert.match(h, /^tetel\('gyanu', indok\);/, 'állítás nélkül csak az üres-kifogás ág hívhatja: ' + h);
+  assert.match(src, /const claims = konkretKifogasok\(decision\)\.join/);
 });
 
 if (hiba) { console.log(`\n❌ friss-tenyellenorzes.test: ${hiba} hiba`); process.exit(1); }

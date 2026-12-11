@@ -378,7 +378,7 @@ export function tenyellenorzoLine(naplok, now = Date.now(), oraAblak = 24) {
 
   const szam = x => (Number.isFinite(Number(x)) ? Number(x) : 0);
   const d = { ok: 0, javitva: 0, gyanu: 0, visszautasitva: 0, kihagyva: 0, ertelmezhetetlen: 0 };
-  let osszes = 0, koltseg = 0;
+  let osszes = 0, koltseg = 0, ures = 0;
   const reszletek = [];
   for (const n of ablakban) {
     koltseg += szam(n.cost);
@@ -390,6 +390,8 @@ export function tenyellenorzoLine(naplok, now = Date.now(), oraAblak = 24) {
       d.ok += szam(n.ok); d.javitva += szam(n.fixed); osszes += szam(n.ok) + szam(n.fixed);
     }
     for (const it of Array.isArray(n.items) ? n.items : []) {
+      // 2026-12-11: kifogás nélküli „nem ok” válasz (a naploTetel jelöli, core/friss-tenyellenorzes.js) — külön számoljuk
+      if (it?.ures_kifogas) ures++;
       if (['javitva', 'gyanu', 'visszautasitva'].includes(it?.eredmeny)) reszletek.push(it);
     }
   }
@@ -406,7 +408,10 @@ export function tenyellenorzoLine(naplok, now = Date.now(), oraAblak = 24) {
   if (d.gyanu) tag.push(`🙋 ${d.gyanu} gyanú (nem javítottuk)`);
   if (d.visszautasitva) tag.push(`⛔ ${d.visszautasitva} javítás-javaslatot nem engedtünk át`);
   if (d.kihagyva) tag.push(`⏭️ ${d.kihagyva} forrás olvashatatlan`);
-  if (d.ertelmezhetetlen) tag.push(`⚠️ ${d.ertelmezhetetlen} értelmezhetetlen válasz`);
+  // 12-11: a kifogás nélküli „nem ok” válasz (ures_kifogas) nem hiba és nem gyanú — magától újra sorra kerül → nincs ⚠️
+  const rossz = Math.max(0, d.ertelmezhetetlen - ures);
+  if (ures) tag.push(`🔁 ${ures} újra sorra kerül (a gép konkrét hiba nélkül kifogásolt)`);
+  if (rossz) tag.push(`⚠️ ${rossz} értelmezhetetlen válasz`);
   tag.push(...zavar);
   tag.push(`$${koltseg.toFixed(2).replace('.', ',')}`);
 

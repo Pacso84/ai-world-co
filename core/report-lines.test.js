@@ -649,7 +649,8 @@ console.log('\n✅ report-lines.test: mind a ' + pass + ' eset rendben');
   const { tenyNaplo, naploTetel } = await import('./friss-tenyellenorzes.js');
   const NOW = Date.parse('2026-11-02T12:30:00Z');
   const ora = h => new Date(NOW - h * 3600e3).toISOString();
-  const tt = (eredmeny, cim, ok_hu, hir = true) => naploTetel({ file: cim + '.json', cim, hir, eredmeny, ok_hu });
+  // 12-11: a gyanú csak megnevezett állítással gyanú (naploTetel) → a tesztben a gyanúnak van állítása
+  const tt = (eredmeny, cim, ok_hu, hir = true) => naploTetel({ file: cim + '.json', cim, hir, eredmeny, ok_hu, allitas: eredmeny === 'gyanu' ? 'a kifogásolt mondat' : undefined });
   // VALÓDI forma: a naplót ugyanaz a tenyNaplo() építi, amit az agent ír
   const reggel = tenyNaplo({ at: ora(9), cost: 0.021, items: [
     tt('ok', 'A', 'rendben'), tt('ok', 'B', 'rendben'), tt('javitva', 'Gemini in Slides can now edit a whole *presentation* at once', 'a forrás szerint csak angolul indul'),
