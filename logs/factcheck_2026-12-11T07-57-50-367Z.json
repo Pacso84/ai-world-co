@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00652914,
+  "at": "2026-12-11T07:57:50.367Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-09-23T02-19-43-916Z_picsart_Score_ad_creative_with_Vera__an_AI_ad_strategist_p.json",
+      "cim": "Score ad creative with Vera, an AI ad strategist powered by Zappi",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_research-and-draft-short-social-media-captions-with-perplexi.json",
+      "cim": "Research and Draft Short Social Media Captions with Perplexity's Source-Backed AI",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-23T02-19-43-916Z_picsart_How_to_make_an_ad_campaign_with_Aura__an_AI_creati.json",
+      "cim": "How to make an ad campaign with Aura, an AI creative agent",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_safely-rename-a-batch-of-photos-with-a-github-copilot-script.json",
+      "cim": "Safely Rename a Batch of Photos with a GitHub Copilot Script",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-21T20-11-51-222Z_nvidia-blog_Why_Deploying_Physical_AI_at_Scale_Demands_Safety_.json",
+      "cim": "Why Deploying Physical AI at Scale Demands Safety at Every Layer",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk általános áttekintést nyújt az AI biztonsági koncepcióiról anélkül, hogy konkrét hamis tényállításokat tenne. A 'tízmillió nagyságrend' homályos állítása összhangban van az 1. forrás konkrét számaival (49M jármű, 60M robot). A prompt injection említése a 2. forrás rosszindulatú utasítások pél"
+    },
+    {
+      "file": "ARTICLE_GUIDE_set-up-a-family-photo-sorting-assistant-that-groups-your-pho.json",
+      "cim": "Set up a family photo sorting assistant that groups your phone pictures by person using NVIDIA ChatRTX",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "Az útmutató pontosan írja le a Face Groups és a live albums funkciókat mint meglévő Google Photos funkciókat."
+    }
+  ]
+}
