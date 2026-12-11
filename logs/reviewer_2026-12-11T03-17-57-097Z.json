@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-11T03:17:46.769Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00973735,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-build-a-personal-prompt-library-you-can-reuse-in-any-.json",
+      "article": "ARTICLE_GUIDE_how-to-build-a-personal-prompt-library-you-can-reuse-in-any-.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0036264
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-make-your-first-song-in-suno-studio-from-a-simple-ide.json",
+      "article": "ARTICLE_GUIDE_how-to-make-your-first-song-in-suno-studio-from-a-simple-ide.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.004446
+    }
+  ],
+  "finished_at": "2026-12-11T03:17:57.097Z",
+  "duration_seconds": 10.328
+}

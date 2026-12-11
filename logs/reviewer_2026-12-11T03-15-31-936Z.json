@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-11T03:15:13.412Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.015385489999999998,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-11T03-11-04-201Z_google-ai-blog_New_updates_to_SynthID_Detector.json",
+      "article": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_New_updates_to_SynthID_Detector.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0029262
+    },
+    {
+      "writer": "WRITER_2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
+      "article": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0031698
+    },
+    {
+      "writer": "WRITER_2026-12-11T03-11-04-202Z_google-gemini_Get_more_done_in_Chrome_with_3_updates_to_skills.json",
+      "article": "ARTICLE_2026-12-11T03-11-04-202Z_google-gemini_Get_more_done_in_Chrome_with_3_updates_to_skills.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0034716
+    },
+    {
+      "writer": "WRITER_2026-12-11T03-11-04-202Z_google-gemini_Hand_off_more_to-dos_with_new_connected_apps_in_Ge.json",
+      "article": "ARTICLE_2026-12-11T03-11-04-202Z_google-gemini_Hand_off_more_to-dos_with_new_connected_apps_in_Ge.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.003621
+    }
+  ],
+  "finished_at": "2026-12-11T03:15:31.936Z",
+  "duration_seconds": 18.524
+}

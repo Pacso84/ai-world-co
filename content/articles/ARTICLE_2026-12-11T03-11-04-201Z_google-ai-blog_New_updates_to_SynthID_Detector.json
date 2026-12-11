@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-11T03:15:13.204Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037255,
+    "original_draft": "2026-12-11T03-11-04-201Z_google-ai-blog_New_updates_to_SynthID_Detector.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+    ],
+    "source_snippet_len": 113,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 910,
+    "source_text_key": "705e6403e119afbe",
+    "source_overlap_words": 9,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-11T03:15:17.672Z",
+    "slug": "synthid-detector-now-checks-content-credentials-too-what-it-means-for-",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 641
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer that clearly distinguishes between two technical concepts (SynthID watermarks vs. C2PA Content Credentials) without condescension. All terms are defined in plain language, the 'What this means for you' section covers four distinct reader levels, and factual claims align with the Google source without overreach.",
+      "_aiCost": 0.0029262,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-11T03:15:41.118Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-check-if-an-image-video-or-audio-was-made-with-ai-usi",
+    "image_v": 2,
+    "image_at": "2026-12-11T03:18:12.699Z",
+    "seo": {
+      "keywords": [
+        "SynthID Detector",
+        "Content Credentials",
+        "C2PA Content Credentials",
+        "SynthID watermark",
+        "check if image is AI generated",
+        "how to check AI generated video",
+        "Verify AI API"
+      ],
+      "seo_title": "SynthID Detector Now Checks Content Credentials",
+      "meta_description": "Google's SynthID Detector can now check uploaded images, video and audio for C2PA Content Credentials as well as SynthID watermarks.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-11T03:20:39.875Z"
+    },
+    "fact_verified_at": "2026-12-11T03:23:01.437Z"
+  },
+  "article_markdown": "---\ntitle: \"SynthID Detector Now Checks Content Credentials Too: What It Means for You\"\nsubtitle: \"Google's update adds a second kind of label check to its AI detection tool, so you get more clues in one place.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"ai-detection\", \"synthid\", \"content-credentials\", \"deepfakes\", \"creative-ai\"]\n---\n\n# SynthID Detector Now Checks Content Credentials Too: What It Means for You\n\n> **In short:** Google says SynthID Detector can now check uploaded images, video and audio for C2PA Content Credentials, in addition to its hidden SynthID watermarks. The result is more context about whether a file was made or edited with AI.\n\nHave you ever scrolled past a photo or video and wondered whether a computer made it? You are not alone. As AI tools get better at producing realistic images, sound and video, it gets harder to tell by eye. Google's latest update to SynthID Detector is aimed at that problem.\n\n## Two kinds of clues\n\nBefore the update, the tool looked for one kind of signal. Now it looks for two.\n\n- **A SynthID watermark** is a hidden signal placed inside a file when it is made with a supported AI tool. Google describes it as imperceptible, which means you cannot see or hear it. Only a checking tool can find it.\n- **C2PA Content Credentials** are a different kind of record. C2PA is an industry standard, and a Content Credential is a set of information attached to a file that can describe where it came from and what tools touched it. Think of it as a note stapled to the photo, not a mark painted on it.\n\nA watermark lives inside the content. A Content Credential travels with the file's information. Checking both gives you two separate kinds of evidence.\n\n## What's new in this update\n\nGoogle says SynthID watermarks now come from Google and several partners, including OpenAI, NVIDIA, Kakao, Apple and the newer partner HeyGen. Because the detector checks for both watermarks and Content Credentials, you can get more context in one place.\n\nGoogle also says it is making its Verify AI API generally available for images. An API (a way for one piece of software to talk to another) lets developers build these checks into their own apps and services. According to Google, that single API brings together Content Credentials and broader AI image detection.\n\n## What this means for you\n\n- **In everyday life**: If a striking photo or voice clip comes across your feed, checking it gives you a second opinion before you share it. A clear result is useful, but it is one clue, not a final verdict.\n- **For your business or work**: If you publish or manage images, video or audio, knowing which files carry Content Credentials can help you keep track of their origin. Developers may find the Verify AI API useful for building checks into their own tools.\n- **If you're just getting started**: Learn the difference between a watermark and a Content Credential first. Then remember that a file with no label does not prove it is real, and a file with a label does not prove everything in it is accurate.\n- **If you already use it**: Compare what the detector reports for a file with what you know about its source, such as the original post or uploader. A file can be edited after it is made, so the credentials may not tell the whole story.\n\n## Wrap-up\n\nGoogle's update gives SynthID Detector a second way to read a file, using C2PA Content Credentials alongside its SynthID watermarks. That makes it easier to gather more than one clue about where a picture, video or sound clip came from. Your next step is simple: the next time you see a surprising image or clip, pause before sharing it, and ask where it first appeared.",
+  "original_title": "New updates to SynthID Detector"
+}

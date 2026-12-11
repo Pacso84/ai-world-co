@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00919044,
+  "at": "2026-12-11T03:21:54.840Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-make-your-first-song-in-suno-studio-from-a-simple-ide.json",
+      "cim": "How to Make Your First Song in Suno Studio From a Simple Idea",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-build-a-personal-prompt-library-you-can-reuse-in-any-.json",
+      "cim": "How to Build a Personal Prompt Library You Can Reuse in Any AI Chat",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "Az útmutató csak általános bevált gyakorlatokat tartalmaz az AI-asszisztenseknél továbbra is érvényes promptszervezésről. Nincs benne konkrét termékfunkció, ár vagy technikai állítás, ami elavultnak bizonyulhat."
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-04-202Z_google-gemini_Hand_off_more_to-dos_with_new_connected_apps_in_Ge.json",
+      "cim": "Hand off more to-dos with new connected apps in Gemini.",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a hivatalos forrás minden információját - az új kapcsolt alkalmazásokat, kategóriáikat, a hamarosan érkező Apple Health integrációt és a csevegésben való használatuk két módját."
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-04-202Z_google-gemini_Get_more_done_in_Chrome_with_3_updates_to_skills.json",
+      "cim": "Get more done in Chrome with 3 updates to skills",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a hivatalos forrás minden állítását: referencia fájlok, csevegés-alapú készségkészítés, automatikus készségalkalmazás, VirusTotal vizsgálat, / vagy + használata, érzékeny műveletek megerősítése, és elérhetőség minden régióban és nyelven."
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
+      "cim": "Search Live adds new visual responses for your voice conversations.",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi az összes állítást a hivatalos forrásból - dátum (2026. december 10.), globális elérhetőség, Gemini 4 Live modell, példák (gyömbés ház, velúr kabát javítása), használat (Live ikon, videó bekapcsolása, Android/iOS), és az elérhetőség az összes támogatott AI Mode helyen és nyel"
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_New_updates_to_SynthID_Detector.json",
+      "cim": "New updates to SynthID Detector",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi az összes állítást a hivatalos forrásból: a SynthID Detector képeket/videókat/hangokat ellenőriz C2PA tartalmi hitelesítő adatokra, partnerek: OpenAI/NVIDIA/Kakao/Apple/HeyGen, és a Verify AI API általánosan elérhető képekhez."
+    }
+  ]
+}
