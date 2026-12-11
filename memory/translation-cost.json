@@ -2,11 +2,6 @@
   "_comment": "Gördülő átlag egy fordítás árára (utolsó 20 futás). A core/daily-report.js ebből jelzi előre a hátralék várható költségét.",
   "runs": [
     {
-      "at": "2026-12-01T13:08:23.650Z",
-      "n": 2,
-      "usd": 0.031767
-    },
-    {
       "at": "2026-12-02T03:28:11.989Z",
       "n": 8,
       "usd": 0.041054
@@ -100,7 +95,12 @@
       "at": "2026-12-10T12:48:23.662Z",
       "n": 12,
       "usd": 0.035952
+    },
+    {
+      "at": "2026-12-11T03:24:01.459Z",
+      "n": 12,
+      "usd": 0.032701
     }
   ],
-  "avg_usd_per_translation": 0.004561
+  "avg_usd_per_translation": 0.004242
 }
