@@ -1,28 +1,6 @@
 {
-  "at": "2026-12-10T12:41:49.088Z",
-  "probak": 4,
-  "sikeres": 0,
-  "sikertelen": [
-    {
-      "cim": "How to Set Up a Perplexity Space for a Recurring Project and Keep Threads Together",
-      "eszkoz": "Perplexity",
-      "ok": "a cikkből nem írható útmutató"
-    },
-    {
-      "cim": "Sort your to-do list into work, home, and errands with zero-shot classification",
-      "eszkoz": "Hugging Face",
-      "ok": "nincs illő súgócikk"
-    },
-    {
-      "cim": "Ask a question about a long company policy and get a short answer with Hugging Face",
-      "eszkoz": "Hugging Face",
-      "ok": "nincs illő súgócikk"
-    },
-    {
-      "cim": "How to Check Permissions Before Adding the Grok Bot to Microsoft Teams",
-      "eszkoz": "Grok",
-      "ok": "a súgó cikklistája nem jött le",
-      "atmeneti": true
-    }
-  ]
+  "at": "2026-12-11T03:16:55.017Z",
+  "probak": 1,
+  "sikeres": 1,
+  "sikertelen": []
 }

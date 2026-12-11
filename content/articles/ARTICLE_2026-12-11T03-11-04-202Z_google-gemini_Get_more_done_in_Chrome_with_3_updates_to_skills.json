@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-11T03:14:45.783Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0045901,
+    "original_draft": "2026-12-11T03-11-04-202Z_google-gemini_Get_more_done_in_Chrome_with_3_updates_to_skills.json",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_link": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+    "source_links": [
+      "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/"
+    ],
+    "source_snippet_len": 112,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 4277,
+    "source_text_key": "c18bf4cc38a26fe8",
+    "source_overlap_words": 9,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-11T03:15:26.663Z",
+    "slug": "how-to-build-and-use-skills-in-gemini-in-chrome",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1521
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured how-to guide with clear explanations of all technical terms, friendly tone, and actionable steps that a non-technical reader can follow; passes all mandatory checks and is ready to publish.",
+      "_aiCost": 0.0034716,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-11T03:16:23.691Z",
+    "guide_worthy": false,
+    "pairing_reason": "This article IS already the how-to guide (category: how-to, with Step 1/2/3 structure) for the Skills feature announced in the news · súgó: The help article is about basic Gemini in Chrome functionality (chatting, tab sharing) and doesn't mention 'skills' at all, while the news announces new skill f",
+    "image_v": 2,
+    "image_at": "2026-12-11T03:19:08.577Z",
+    "seo": {
+      "keywords": [
+        "how to build a skill",
+        "gemini in chrome skills",
+        "gemini skills chrome",
+        "add reference files gemini chrome",
+        "gemini in chrome skill file",
+        "how to use skills in gemini chrome"
+      ],
+      "seo_title": "How to Build a Skill in Gemini in Chrome",
+      "meta_description": "Learn how to build a skill by chatting with Gemini, add reference files for context, and let Gemini in Chrome apply saved skills when they fit the page.",
+      "keresesek": [
+        "how to build a skill"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-11T03:20:51.879Z"
+    },
+    "fact_verified_at": "2026-12-11T03:22:37.321Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Build and Use Skills in Gemini in Chrome\"\nsubtitle: \"Create a skill by chatting with Gemini, add reference files, and let Chrome apply it when it fits.\"\ncategory: \"how-to\"\naudience: \"personal\"\nread_time_minutes: 6\ntags: [\"gemini\", \"chrome\", \"skills\", \"productivity\", \"getting-started\"]\n---\n\n# How to Build and Use Skills in Gemini in Chrome\n\n> **In short:** Google has updated skills in Gemini in Chrome. You can now add reference files to a skill, build one by chatting with Gemini, and let Gemini apply a saved skill on its own when it fits the page you're viewing. This guide shows you how to set one up.\n\nThink about the emails you write the same way every week, or the recipes you check against a family member's food restrictions. Those tasks repeat, and retyping the same instructions gets old fast. Skills are a way to save those instructions once and reuse them.\n\n## Before you start\n\nYou'll need a few things in place first:\n\n- **Chrome on a desktop computer.** Google says the updates are rolling out on Chrome desktop, so the phone version may not have them yet.\n- **Gemini in Chrome available to you.** It must be turned on for your account and offered in your region and language. Google says the update covers all regions and languages where Gemini in Chrome already works.\n- **Patience with the rollout.** Google describes this as a gradual release, so you may not see every option right away. If a step below doesn't match what you see, the feature may not have reached your browser yet.\n\nA quick definition: a **skill** is a saved set of instructions you give Gemini, so you don't have to type them into every new request. Think of it like a recipe card you keep in a drawer.\n\n## Step 1 — Build a skill by chatting with Gemini\n\nThis is the easiest route, and Google says it's the simplest way to start.\n\n1. Open Gemini in Chrome.\n2. Describe what you want the skill to do, in plain language.\n3. Answer any questions Gemini asks. Google says it will ask clarifying questions to make sure the skill works the way you intended.\n\n💬 Example prompt: *\"Build me a skill that checks any product page I'm viewing against my budget of a set amount and lists the three best-value options.\"* (Replace the amount with your own number.)\n\n**You'll know it worked when** Gemini confirms the skill is ready and it appears in your saved skills, so you can run it later.\n\n## Step 2 — Add reference files for context you'd otherwise repeat\n\nSome tasks depend on details that are awkward to fit into a short prompt, like a style guide, a checklist, or a sample of your writing. Google's update lets you attach reference files alongside your instructions, so Gemini can draw on that material without a long prompt every time.\n\nGoogle's examples include checking drafts against a team's style guide, turning a set of open tabs into a brief using your own template, and comparing products across tabs against your budget.\n\nBecause exact menu placement can change during a rollout, look for the option to add files in the skill's settings after you create it. If you can't find it, ask Gemini in Chrome directly: *\"How do I add a reference file to this skill?\"*\n\n💬 Example reference file: a one-page document titled \"My writing style,\" with three short paragraphs you've written and a note such as \"short sentences, friendly tone, no jargon.\"\n\n**You'll know it worked when** the file shows up as part of the skill, and Gemini's results start reflecting your style or template rather than generic wording.\n\n## Step 3 — Find and customize a ready-made skill\n\nYou don't have to start from scratch. Google says you can customize ready-made skills in Chrome's skills library.\n\n1. Open Chrome's three-dot menu.\n2. Select Extensions and skills, then Manage skills.\n3. Browse the library and open a skill that looks useful.\n4. Edit its instructions so they match your own situation.\n\n💬 Example edit: change a generic \"summarize this article\" instruction to \"summarize this article in five bullet points for a busy reader.\"\n\n**You'll know it worked when** your edited version appears in your list of skills, and it's the version Gemini uses when you run it.\n\n## Step 4 — Import or download a skill file\n\nIf you've got a skill from another source, you can import it. Google says skills can be imported and downloaded in the open **SKILL.md** format, which is a plain-text file that stores a skill's instructions. (Plain text means it's just words, with no special formatting.) Because the format is open, the same file can be used in other compatible tools too.\n\nOnly import skills from sources you trust. Google says every skill is scanned by VirusTotal, a service that checks files and links for malicious content, before it's saved. Google describes this scan as looking for things like **prompt injection**, which is hidden text that tries to trick an AI into doing something you didn't ask for, and for links to known malware or phishing sites.\n\n**You'll know it worked when** the imported skill appears in your list, and you can open it and read its instructions.\n\n## Step 5 — Decide when Gemini applies a skill automatically\n\nThis is the feature that surprises most people. Google says Gemini in Chrome can now apply your saved skills on its own when they're relevant to the page you're viewing and to what you're trying to get done.\n\nFor example, Google describes a writing skill built from your samples. Next time you ask Gemini to draft an email, it can use that skill so the draft sounds like you, without you mentioning it. A skill with your family's food restrictions can flag a recipe that won't work while you plan dinner.\n\nYou control this for each skill. Turn automatic use on or off in that skill's settings.\n\n**You'll know it worked when** a draft or suggestion reflects your skill without you naming it, and you can see the change you expected.\n\n## Step 6 — Run a skill yourself\n\nYou can always trigger a skill manually. Type a forward slash (/) in Gemini in Chrome, or click the plus sign (+), and choose the skill you want.\n\n💬 Example: type `/` and pick your product-budget skill while you're on a shopping page.\n\n**You'll know it worked when** the skill runs on the page you're viewing and gives you the output you asked for.\n\nGoogle also says Gemini asks for your confirmation before sensitive actions, such as sending an email or adding a calendar event. Don't skip those prompts. Read what Gemini is about to do, then approve or cancel.\n\n## Common mistakes\n\n- **Mistake: Expecting every option to appear on day one.** Because Google describes this as a rollout, some features may not show up yet. **Fix:** If you don't see a step, check again in a few days, and make sure Chrome is up to date on your desktop.\n- **Mistake: Leaving automatic use on for a skill you don't trust.** Automatic use can apply a skill without you asking, so a poorly written skill can cause odd results. **Fix:** Turn automatic use off for any new skill until you've tested it with a few pages.\n- **Mistake: Putting private or sensitive details in reference files without thinking.** Anything you attach becomes part of the skill. **Fix:** Attach only what the task needs, such as a style guide rather than your full personal records.\n- **Mistake: Approving a sensitive action without reading it.** Gemini asks first, but the approval is still yours. **Fix:** Read the email or calendar entry before you confirm it.\n\n## What this means for you\n\n- **In everyday life**: Save the repeat tasks you do on the web, like comparing products against a budget or checking a recipe against a family member's restrictions. Build them once, then let Gemini help when they're relevant.\n- **For your work or study**: Keep a style guide or a research template as a reference file, so drafts and summaries follow the same format each time. Students can attach a note-taking template to a research skill.\n- **If you're just getting started**: Build one simple skill by chatting with Gemini, run it with the / or + option, and keep automatic use off until you're comfortable with the results.\n- **If you already use it**: Import a SKILL.md file from a trusted source, then edit its instructions and add a reference file, so one skill draws on your own material. Test it on a few pages before you turn automatic use on.\n\n## Wrap-up\n\nSkills in Gemini in Chrome let you save instructions once, add reference files for the details that matter, and run a skill by hand or let Gemini apply it when it fits. Start small: open Gemini in Chrome today and describe one task you repeat every week. Answer its questions, run the skill once with / or +, and see whether it saves you time.",
+  "original_title": "Get more done in Chrome with 3 updates to skills"
+}

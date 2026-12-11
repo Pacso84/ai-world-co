@@ -1,9 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/disrupting-malicious-uses-of-ai-criminal-scam-operation",
-    "https://openai.com/index/ten-advances-in-mathematics",
-    "https://openai.com/index/continuous-voice-interaction-with-gpt-live",
-    "https://openai.com/index/circles",
     "https://openai.com/index/apple-is-getting-this-wrong",
     "https://openai.com/index/learn-teach-chatgpt-work-codex",
     "https://openai.com/index/third-party-cyber-evaluations-involving-openai-models",
@@ -299,7 +295,11 @@
     "https://openai.com/index/millennium-expands-openai-access",
     "https://openai.com/index/violence-interventions-in-chatgpt",
     "https://openai.com/index/mazda-openai-automotive-design-astra",
-    "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+    "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+    "https://openai.com/index/investing-in-san-francisco-housing",
+    "https://openai.com/index/honoring-human-rights-defenders",
+    "https://openai.com/policies/au-privacy-information",
+    "https://openai.com/index/reconstructing-molecular-structures-with-ai"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -369,7 +369,9 @@
     "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
     "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
     "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
-    "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+    "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+    "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
   ],
   "google-ai-blog": [
     "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-may-2026/",
@@ -449,7 +451,11 @@
     "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
     "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
     "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
-    "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+    "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+    "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+    "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
   ],
   "meta-ai": [
     "https://about.fb.com/news/2026/06/creator-assistant-more-languages-for-ai-translations-on-facebook/",
@@ -1101,7 +1107,11 @@
     "http://workspaceupdates.googleblog.com/2026/12/google-meet-now-supports-sending-1080p-HD-video-from-Android-based-meeting-room-hardware-by-Logitech.html",
     "http://workspaceupdates.googleblog.com/2026/12/take-notes-for-me-and-meeting-transcripts-in-Google-Meet-expand-to-25-languages.html",
     "http://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
-    "http://workspaceupdates.googleblog.com/2026/12/view-gemini-notebook-usage-metrics-in-the-Gemini-reports-dashboard-in-the-Admin-console.html"
+    "http://workspaceupdates.googleblog.com/2026/12/view-gemini-notebook-usage-metrics-in-the-Gemini-reports-dashboard-in-the-Admin-console.html",
+    "http://workspaceupdates.googleblog.com/2026/12/shared-drives-in-google-drive-now-support-up-to-1-million-items.html",
+    "http://workspaceupdates.googleblog.com/2026/12/edit-html-files-from-google-drive-in-google-sites.html",
+    "http://workspaceupdates.googleblog.com/2026/12/preview-html-files-natively-in-google-drive.html",
+    "http://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html"
   ],
   "google-research": [
     "https://research.google/blog/towards-passive-heart-health-monitoring-via-smartphone-camera/",
@@ -1164,7 +1174,8 @@
     "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
     "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
     "https://www.microsoft.com/en-us/research/podcast/can-ai-help-build-a-healthier-future/",
-    "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+    "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+    "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/"
   ],
   "github-ai": [
     "https://github.blog/security/making-secret-scanning-more-trustworthy-reducing-false-positives-at-scale/",
@@ -1235,17 +1246,10 @@
     "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
     "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
     "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
-    "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/"
+    "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+    "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/optimizing-agent-system-prompts-with-amazon-bedrock-agentcore/",
-    "https://aws.amazon.com/blogs/machine-learning/build-a-serverless-pii-redaction-pipeline-with-amazon-bedrock-data-automation/",
-    "https://aws.amazon.com/blogs/machine-learning/improving-hcls-ai-reasoning-with-open-source-agent-skills/",
-    "https://aws.amazon.com/blogs/machine-learning/fault-tolerant-distributed-training-on-amazon-eks-using-nvrx/",
-    "https://aws.amazon.com/blogs/machine-learning/selecting-a-vector-store-for-amazon-bedrock-knowledge-bases/",
-    "https://aws.amazon.com/blogs/machine-learning/a-serverless-data-driven-git-metrics-dashboard-using-amazon-quick-sight/",
-    "https://aws.amazon.com/blogs/machine-learning/a-shared-agentic-platform-for-wood-mackenzie-on-amazon-bedrock-agentcore/",
-    "https://aws.amazon.com/blogs/machine-learning/implementing-defense-in-depth-authorization-for-mcp-tools-on-amazon-quick/",
     "https://aws.amazon.com/blogs/machine-learning/enhancing-industrial-safety-ai-with-synthetic-data-on-amazon-sagemaker-ai/",
     "https://aws.amazon.com/blogs/machine-learning/reduce-time-to-hire-for-quality-candidates-with-ai-powered-amazon-connect-talent/",
     "https://aws.amazon.com/blogs/machine-learning/how-mrh-trowe-enabled-secure-self-service-ai-agents-in-financial-services/",
@@ -1537,7 +1541,15 @@
     "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
     "https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/",
     "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
-    "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/"
+    "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+    "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+    "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+    "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+    "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
+    "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -1725,7 +1737,10 @@
     "https://machinelearning.apple.com/research/informative-point-selection",
     "https://machinelearning.apple.com/research/core-contextual-representations",
     "https://machinelearning.apple.com/research/rubrics-privileged-information",
-    "https://machinelearning.apple.com/research/persistent-awareness-external-memory"
+    "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+    "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
+    "https://machinelearning.apple.com/research/knack-sample-efficient-learning",
+    "https://machinelearning.apple.com/research/astra-bench"
   ],
   "salesforce": [
     "https://www.salesforce.com/news/stories/salesforce-closing-ai-skills-gap/",
@@ -1866,7 +1881,8 @@
     "https://www.salesforce.com/news/stories/ask-slackbot-transition-to-slack-tips/",
     "https://www.salesforce.com/news/linked-content/smallbusinessloans-launches-alto-an-ai-agent-powered-by-salesforce-to-modernize-small-business-marketplace-experiences/",
     "https://www.salesforce.com/news/stories/smb-ai-trends/",
-    "https://www.salesforce.com/news/stories/geminiforce-announcement/"
+    "https://www.salesforce.com/news/stories/geminiforce-announcement/",
+    "https://www.salesforce.com/news/stories/ai-shopping-brand-agents/"
   ],
   "sap": [
     "https://news.sap.com/2026/07/advanced-success-plan-for-sap-cx-offers-utilities/",
@@ -2079,11 +2095,6 @@
     "https://news.sap.com/2026/12/enabling-enterprise-ai-at-scale-saps-research-at-neurips-2026/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/foundations-ai-forward-healthcare-organization",
-    "https://www.databricks.com/blog/agentic-media-buying-cannot-scale-without-right-foundation-see-how-buyers-and-sellers-get",
-    "https://www.databricks.com/blog/nbcuniversals-seamless-migration-unlocking-scalable-analytics-databricks",
-    "https://www.databricks.com/blog/backstage-lakebase-part-3",
-    "https://www.databricks.com/blog/databricks-completes-acquisition-panther-accelerating-security-lakehouse-era",
     "https://www.databricks.com/blog/new-monday-morning-report-how-generative-ai-can-deliver-insights-your-executives-need",
     "https://www.databricks.com/blog/ingest-semi-structured-data-faster-and-more-efficiently-variant-now-generally-available",
     "https://www.databricks.com/blog/databricks-joins-open-secure-ai-alliance-advance-ai-safety-and-security",
@@ -2378,7 +2389,12 @@
     "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing",
     "https://www.databricks.com/blog/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and-lakehouse",
     "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
-    "https://www.databricks.com/blog/running-real-time-analytics-directly-postgres-storage"
+    "https://www.databricks.com/blog/running-real-time-analytics-directly-postgres-storage",
+    "https://www.databricks.com/blog/surface-and-govern-cloud-secrets-unity-catalog",
+    "https://www.databricks.com/blog/turn-usage-signals-answers-computer-devrev-genie-one",
+    "https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies",
+    "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+    "https://www.databricks.com/blog/genie-for-financial-services"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -2528,7 +2544,8 @@
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/space-force-hydra-common-tactical-picture",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/medical-coding-workflow",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/code-bundles-generally-available-python-java-scala-spark-jobs",
-    "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-variance-commentary"
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-variance-commentary",
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/forrester-tei-observe-snowflake-roi"
   ],
   "together": [
     "https://www.together.ai/blog/announcing-our-series-c",
@@ -2628,7 +2645,8 @@
     "https://www.pinecone.io/blog/pg-pinecone-railway/",
     "https://www.pinecone.io/blog/cost-usage-export/",
     "https://www.pinecone.io/blog/postgres-to-foundationdb/",
-    "https://www.pinecone.io/blog/pg-pinecone-render/"
+    "https://www.pinecone.io/blog/pg-pinecone-render/",
+    "https://www.pinecone.io/blog/pg-pinecone-dokploy-caprover/"
   ],
   "ibm": [
     "https://research.ibm.com/blog/ponder-this-july-2026?utm_medium=rss&utm_source=rss",
@@ -2715,7 +2733,8 @@
     "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/making-3-d-nanostack-transistors-the-future-of-chip-scaling?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/remembering-paul-horn-who-helped-shape-the-future-of-computing?utm_medium=rss&utm_source=rss",
-    "https://research.ibm.com/blog/q4bio-2-0?utm_medium=rss&utm_source=rss"
+    "https://research.ibm.com/blog/q4bio-2-0?utm_medium=rss&utm_source=rss",
+    "https://research.ibm.com/blog/ai-peer-pressure-swarms-of-benevolent-agents-can-bend-a-rogue-agents-behavior?utm_medium=rss&utm_source=rss"
   ],
   "ntt-research": [
     "https://ntt-research.com/ntt-researchers-contribute-17-papers-to-eurocrypt-2026/",
@@ -2742,7 +2761,11 @@
     "https://ntt-research.com/post-quantum-attribute-based-encryption/",
     "https://ntt-research.com/what-a-flag-game-teaches-us-about-building-better-agent-teams/",
     "https://ntt-research.com/how-do-ai-systems-learn-reason-and-stay-stable-new-research-from-ntt-at-neurips-2026-advances-the-science-of-intelligence/",
-    "https://ntt-research.com/the-design-choices-that-make-casino-reviews-easier-to-read/"
+    "https://ntt-research.com/the-design-choices-that-make-casino-reviews-easier-to-read/",
+    "https://ntt-research.com/1xbet-application-guide-complet-pour-les-joueurs-algeriens/",
+    "https://ntt-research.com/connection-test-please-ignore/",
+    "https://ntt-research.com/test-post-6f8fb96f-3488-435d-9c61-8732dbd2d01b-686381e1c59990df/",
+    "https://ntt-research.com/what-pokies-tags-tell-you-about-a-game-catalogue/"
   ],
   "deeparteffects": [
     "https://www.deeparteffects.com/blog/best-offline-ai-image-generators-2026/",
@@ -2878,7 +2901,8 @@
     "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
     "https://www.anthropic.com/news/ipo-close",
     "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-    "https://www.anthropic.com/news/joint-statement-cryptography"
+    "https://www.anthropic.com/news/joint-statement-cryptography",
+    "https://www.anthropic.com/news/risk-report-updates"
   ],
   "midjourney-updates": [
     "https://updates.midjourney.com/hardware-announcement-livestream/",
@@ -2984,7 +3008,8 @@
     "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53T19ieC1zZ0Rob2I2cGtVbFpRY2lyeTFqSFNoa0p0QUhRZmhDWTJZRFQ4RE5xRkpYV0xRNkVzOUFtOE81blVSU0xMTVFfUkdFOGc?oc=5",
     "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBHS3hlVV80WVBjSGEtT3JNUUVGRGhVWW96a3c5ZTl2R1FoSTRKU3AxR2pDcW9FVTVDbFZYMmpHTDhBYi1fRXc?oc=5",
     "https://news.google.com/rss/articles/CBMiakFVX3lxTE9TTkJOOGFFUEhuQXNTSUtON0owVVVUQVI0UXkyeXBXbFgwQzNBOENuRFlybjdKbzRBWmZfcmgtU1RWdFotNjJDNk9NdFVFZTQtbDN2WVhxNGstbnJ1RXZxRTlEclQyUk5RWmc?oc=5",
-    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jNWJ2WXAyYl84T2ZOTW4wN3MwLWNpcThKRnRualJaOGVwaVJNc01jQ3dCeVlfdWotelpjUFVyM0hLcHFNM3pJRHVkeHVkVWJqWVE?oc=5"
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jNWJ2WXAyYl84T2ZOTW4wN3MwLWNpcThKRnRualJaOGVwaVJNc01jQ3dCeVlfdWotelpjUFVyM0hLcHFNM3pJRHVkeHVkVWJqWVE?oc=5",
+    "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB6UE52emwxZjVtVDUwVEdwaVJ2eDNLdkhOQjRNck5BZlFOdXM5TmZiQnNFczR3dWhKVmN3SmxlOFpWbGlUZ2xaSlRPTGR4ZHhsOWt3Umc3Wk1hT2lPT0Y0?oc=5"
   ],
   "perplexity-news": [
     "https://news.google.com/rss/articles/CBMiP0FVX3lxTE9YTkRwd0ZQU2VUZXRGVGJwWm0yRnJWaWw2WnlpeEp0MWFJZnJ0Y0s0VzFweHdUZUJXV0JCYVlacw?oc=5",
@@ -3245,7 +3270,9 @@
     "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4yUVRxU2xvWk9zdFpwVDdtb2UxRkZCRWMyNFk4aVRTM010MkRoQjJjMEx0NHo4YXNUQ3ZodTFRWkl6a3NoZ0FFMDE3Y3c?oc=5",
     "https://news.google.com/rss/articles/CBMiOEFVX3lxTE9Jd0dtOVJJbnBxbHdlemFXeDZFOF92WGQwRkNpdk5EVmQ0VU1YMVBrWldLM21jd3Vj?oc=5",
     "https://news.google.com/rss/articles/CBMiVkFVX3lxTE80c0E5TUMyNC1PNkx4SlMwTDEzXzZkZndOQVJlMmtQSXRsQmM0THJKdXNRYlZiNERBVkpvcS05bzFkOUQ3dnhlRm1BWGlCbjFydUxrTUJ3?oc=5",
-    "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBlRzdvbXcwQzNqamVpYXpFN0FwRDFZQ0M1M01OMTNpd3ZGWnRqc0JGVHVzTXdwYzRwQW5vdkV4WFV1RGI3RzZUTy1xZ1pGZw?oc=5"
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBlRzdvbXcwQzNqamVpYXpFN0FwRDFZQ0M1M01OMTNpd3ZGWnRqc0JGVHVzTXdwYzRwQW5vdkV4WFV1RGI3RzZUTy1xZ1pGZw?oc=5",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtdmlIdVRYQUFoVUhQM0FySy1OMzFlYWFVeWg5ZHNSNWtVbGYzNkZLTDhnaWx3WXk0MjJwaVpTUk5Mc0FPYURKM0xRYkR1RWt6eldjZE40S0NoWFU?oc=5",
+    "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5CbWN0enBUNElDbHgtSUVnenBFajk3RmhUTWNTQkhUZ3RTV1ZpRkJIYWNTalpmdVhER0NPXzhCcUVqeGtpVkcw?oc=5"
   ],
   "grammarly-blog": [
     "https://www.grammarly.com/blog/product/say-it-then-send-it-with-speech-to-text/",
@@ -3693,8 +3720,6 @@
     "https://picsart.com/blog/how-to-make-money-on-twitter/"
   ],
   "zapier-blog": [
-    "https://zapier.com/blog/automate-calendly",
-    "https://zapier.com/blog/how-does-chatgpt-work",
     "https://zapier.com/blog/ai-in-worflow-automation",
     "https://zapier.com/blog/ai-model-flexibility",
     "https://zapier.com/blog/ai-models-on-zapier",
@@ -3992,7 +4017,9 @@
     "https://zapier.com/blog/linkedin-banner-ideas",
     "https://zapier.com/blog/ios-home-screen-ideas",
     "https://zapier.com/blog/best-mcp-servers-claude-code",
-    "https://zapier.com/blog/best-mcp-servers-codex"
+    "https://zapier.com/blog/best-mcp-servers-codex",
+    "https://zapier.com/blog/gemini-nano-banana",
+    "https://zapier.com/blog/fine-living-group-next-gen-zaps"
   ],
   "dropbox-blog": [
     "  https://blog.dropbox.com/topics/company/dropbox-announces-q1-2026-results ",
@@ -4018,7 +4045,8 @@
     "  https://blog.dropbox.com/topics/company/an-update-on-organizational-changes-2026 ",
     "https://blog.dropbox.com/topics/company/fall-launch-2026-put-ai-to-work-in-dropbox",
     "https://blog.dropbox.com/topics/company/dropboxs-next-chapter",
-    "https://blog.dropbox.com/topics/company/dropbox-completes-acquisition-of-tigris-data"
+    "https://blog.dropbox.com/topics/company/dropbox-completes-acquisition-of-tigris-data",
+    "https://blog.dropbox.com/topics/company/dropbox-slack-integrations"
   ],
   "samsung-newsroom": [
     "https://news.samsung.com/global/video-samsung-ams-transforms-shared-classroom-displays-into-personalized-workspaces-for-teachers",
@@ -4133,7 +4161,9 @@
     "https://news.samsung.com/global/invitation-samsung-electronics-to-unveil-wide-range-of-new-products-for-2027-at-the-first-look",
     "https://news.samsung.com/global/infographic-european-masterpieces-from-kunsthistorisches-museum-vienna-come-to-life-on-samsung-art-tvs",
     "https://news.samsung.com/global/samsung-advances-ai-ran-in-korea-on-the-road-to-6g",
-    "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth"
+    "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
+    "https://news.samsung.com/global/samsung-expands-smart-home-savings-to-42-us-states",
+    "https://news.samsung.com/global/verizon-and-samsung-launch-sites-with-next-generation-vran"
   ],
   "deepseek-sitemap": [
     "https://www.deepseek.com/en/news/deepseek-v4-1-flash/"
@@ -4221,7 +4251,10 @@
     "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
     "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-    "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/"
+    "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/",
+    "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+    "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
   ],
   "google-photos": [
     "https://blog.google/products-and-platforms/products/photos/halloween-tricks-2026/",
@@ -4371,7 +4404,13 @@
     "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/",
     "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
     "https://blog.github.com/changelog/2026-12-07-github-copilot-in-visual-studio-november-update-2/",
-    "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/"
+    "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+    "https://blog.github.com/changelog/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview/",
+    "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+    "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/",
+    "https://blog.github.com/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/",
+    "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
+    "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
@@ -4507,7 +4546,8 @@
     "https://proton.me/business/blog/ransomware-as-a-service",
     "https://proton.me/blog/authenticator-apps-privacy-research",
     "https://proton.me/blog/eu-piracy-watch-list",
-    "https://proton.me/blog/lumo-code-api"
+    "https://proton.me/blog/lumo-code-api",
+    "https://proton.me/blog/no-caller-id"
   ],
   "elevenlabs": [
     "https://elevenlabs.io/blog/what-is-call-transcription",
@@ -4596,7 +4636,12 @@
     "https://elevenlabs.io/blog/great-learning",
     "https://elevenlabs.io/blog/cars24",
     "https://elevenlabs.io/blog/facile-it-agents",
-    "https://elevenlabs.io/blog/san-francisco-giants"
+    "https://elevenlabs.io/blog/san-francisco-giants",
+    "https://elevenlabs.io/blog/unicredit",
+    "https://elevenlabs.io/blog/migrate-voice-agent-or-stt-provider",
+    "https://elevenlabs.io/blog/acorn-insurance",
+    "https://elevenlabs.io/blog/spring-financial",
+    "https://elevenlabs.io/blog/ai-csm"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",
@@ -4635,6 +4680,7 @@
     "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/",
     "https://blog.google/products-and-platforms/platforms/google-pay/zero-knowledge-proof-library-linux-foundation/",
     "https://blog.google/products/ads-commerce/how-to-spot-scam-ads/",
-    "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/"
+    "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
+    "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/"
   ]
 }

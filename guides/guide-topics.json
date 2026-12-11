@@ -4663,7 +4663,11 @@
       "icon": "🗺️",
       "proposed_at": "2026-08-11T01:06:23.311Z",
       "proposed_by": "guide-ideas",
-      "written_at": "2026-08-18T00:55:01.696Z"
+      "written_at": "2026-08-18T00:55:01.696Z",
+      "source_news": {
+        "file": "ARTICLE_2026-12-11T03-11-04-202Z_google-gemini_Hand_off_more_to-dos_with_new_connected_apps_in_Ge.json",
+        "title": "Hand off more to-dos with new connected apps in Gemini."
+      }
     },
     {
       "id": "scale-a-recipe-up-or-down-using-an-ai-assistant",
@@ -10831,10 +10835,11 @@
       "audience": "both",
       "level": "intermediate",
       "angle": "Save your best prompts in one document with placeholders for the details that change, so you can paste a tested prompt in seconds instead of rewriting it.",
-      "status": "todo",
+      "status": "done",
       "icon": "🗂️",
       "proposed_at": "2026-12-09T00:16:12.871Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-11T03:17:24.357Z"
     },
     {
       "id": "how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calend",
@@ -10947,6 +10952,72 @@
       "icon": "🏫",
       "proposed_at": "2026-12-10T12:41:37.328Z",
       "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-check-if-an-image-video-or-audio-was-made-with-ai-usi",
+      "company": "Google",
+      "tool": "SynthID",
+      "title": "How to check if an image, video, or audio was made with AI using SynthID Detector",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Focus the guide on how to use SynthID Detector specifically for the new Content Credentials feature - uploading files and understanding both watermark and credential results",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_New_updates_to_SynthID_Detector.json",
+        "title": "New updates to SynthID Detector"
+      },
+      "created_at": "2026-12-11T03:15:41.118Z"
+    },
+    {
+      "id": "how-to-see-visual-answers-while-talking-to-google-search",
+      "company": "Google",
+      "tool": "Search",
+      "title": "How to see visual answers while talking to Google Search",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Focus on enabling Search Live with video, asking a question aloud, and viewing the visual responses that appear on screen",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
+        "title": "Search Live adds new visual responses for your voice conversations."
+      },
+      "created_at": "2026-12-11T03:15:50.228Z"
+    },
+    {
+      "id": "how-to-make-your-first-song-in-suno-studio-from-a-simple-ide",
+      "company": "Suno",
+      "tool": "Suno",
+      "title": "How to Make Your First Song in Suno Studio From a Simple Idea",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Describe a mood, a moment, or a story in plain sentences, generate a first version, and learn how to judge what to keep and what to try again.",
+      "status": "done",
+      "icon": "🎵",
+      "proposed_at": "2026-12-11T03:16:45.408Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to use suno studio",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-11"
+      },
+      "horgony": {
+        "at": "2026-12-11T03:16:45.458Z",
+        "ok": true,
+        "url": "https://help.suno.com/en/articles/13670529"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://help.suno.com/en/articles/13670529",
+          "title": "Introducing Suno Studio 2.0"
+        }
+      ],
+      "written_at": "2026-12-11T03:17:46.564Z"
     }
   ],
   "trend_proba": [
@@ -11109,6 +11180,10 @@
     {
       "kifejezes": "how to use perplexity ai for free",
       "at": "2026-12-09T00:14:15.634Z"
+    },
+    {
+      "kifejezes": "how to use suno studio",
+      "at": "2026-12-11T03:16:34.318Z"
     }
   ]
 }

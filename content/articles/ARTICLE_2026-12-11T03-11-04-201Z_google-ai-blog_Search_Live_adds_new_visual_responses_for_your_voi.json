@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-11T03:14:58.222Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0035024,
+    "original_draft": "2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+    "source_links": [
+      "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
+    ],
+    "source_snippet_len": 97,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 1505,
+    "source_text_key": "5903ac1081e7ea81",
+    "source_overlap_words": 10,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-11T03:15:21.733Z",
+    "slug": "search-live-now-shows-visual-answers-on-your-screen",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 677
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid explainer with friendly voice, clear explanations of terms (Search Live, glanceable, AI Mode), good structure including hook and What this means for you section, accurate to source, and actionable wrap-up. No clichés, US spelling throughout, and no prohibited content.",
+      "_aiCost": 0.0031698,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-11T03:15:50.228Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-see-visual-answers-while-talking-to-google-search",
+    "image_v": 2,
+    "image_at": "2026-12-11T03:18:41.298Z",
+    "seo": {
+      "keywords": [
+        "Google Search Live",
+        "Google voice search visual answers",
+        "Google Live search on phone",
+        "how to use Google Search Live",
+        "Google Search visual responses",
+        "Google app Live icon",
+        "Google AI Mode voice search"
+      ],
+      "seo_title": "Google Search Live Now Shows Visual Answers",
+      "meta_description": "Google's Search Live can now show key details, steps, and web links on your phone screen as you talk. See how to try it in the Google app.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-11T03:20:45.991Z"
+    },
+    "fact_verified_at": "2026-12-11T03:22:53.050Z"
+  },
+  "article_markdown": "---\ntitle: \"Search Live Now Shows Visual Answers on Your Screen\"\nsubtitle: \"Google's voice search can now show key details, steps, and links as you talk, so you can follow along without interrupting the conversation.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"google-search\", \"search-live\", \"voice-ai\", \"visual-search\", \"getting-started\"]\n---\n\n# Search Live Now Shows Visual Answers on Your Screen\n\n> **In short:** Google's Search Live can now show visual answers on your phone screen while you talk with it. Key details, step-by-step instructions, comparisons, and web links appear in real time. Google announced the update on December 10, 2026, and says it is available globally.\n\nPicture yourself at the kitchen table with a half-finished craft project, asking how to fix it. Hearing an answer is helpful, but you may also want to see the steps, a list, or a link you can tap later. Google's update is meant for exactly that moment.\n\n## What Search Live is\n\nSearch Live is a feature in the Google app that lets you have a spoken conversation with Google Search. You ask a question out loud, and the AI answers out loud. Think of it as talking with a knowledgeable friend who can also search the web for you.\n\nGoogle says the new update adds visual responses. Along with the spoken answer, you now see information on your screen. Google describes these as \"glanceable,\" which means you can take them in with a quick look and go back to the conversation.\n\n## What's new\n\nAccording to Google, the visual responses are powered by a new model called Gemini 4 Live. A live model is designed to handle back-and-forth conversation in real time, so the text and pictures on your screen can keep up with what you are saying.\n\nGoogle gives a few everyday examples:\n\n- **Step-by-step instructions**, such as building a gingerbread house\n- **Comparisons** that are easier to scan than a spoken list\n- **A list of local stores**, such as a shop that repairs suede jackets\n\nGoogle also says the on-screen content is tailored to your specific question, and that it appears without interrupting the voice conversation.\n\n## How to try it\n\nGoogle's announcement lists these basic steps:\n\n1. Open the Google app on Android or iOS.\n2. Tap the Live icon.\n3. Turn on video, so Search can see what you point the camera at.\n4. Ask your question out loud.\n\nYou'll know it's working when key details and web links start appearing on your screen as Search answers you.\n\nGoogle notes that visual responses are available in all supported AI Mode locations and languages. AI Mode is Google's AI-powered search experience. If you don't see the feature yet, your location or language may not be supported at the moment, and Google's help pages are the place to check for the latest details.\n\n## What this means for you\n\n- **In everyday life**: Use it when you're cooking, fixing something, or planning a trip. Ask your question aloud, then glance at the screen for the steps or the list.\n- **For your business or work**: If you run a small shop or handle customer questions, you can use visual answers to quickly pull up a list of options or steps you might share with a client.\n- **If you're just getting started**: Try one simple question you already have, such as a recipe or a nearby store. Watch how the screen fills in while you talk.\n- **If you already use it**: Keep the phone propped up with video on while you work through a multi-step task. You can scroll the links that appear and open the ones you need later, without losing your place in the conversation.\n\n## Wrap-up\n\nSearch Live's new visual responses let you hear an answer and see the details at the same time. Google says the on-screen content is designed for a quick glance, and the update is available now in supported locations and languages. Today, open the Google app, tap the Live icon, and ask one question you've been meaning to look up.",
+  "original_title": "Search Live adds new visual responses for your voice conversations."
+}

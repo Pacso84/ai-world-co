@@ -1,26 +1,17 @@
 {
-  "at": "2026-12-10T12:41:37.541Z",
-  "db": 12,
+  "at": "2026-12-11T03:16:45.421Z",
+  "db": 6,
   "eszkozok": {
     "Tabletop": 1,
-    "Vids": 1,
     "Picsart": 3,
-    "Search": 2,
-    "Family Link": 1,
     "Muse Charm": 1,
-    "ElevenCreative": 2,
-    "Pomelli": 1
+    "SynthID": 1
   },
   "minta": [
     {
       "id": "how-to-sign-up-for-google-tabletop-and-create-your-first-gro",
       "title": "How to sign up for Google Tabletop and create your first group plan",
       "eszkoz": "Tabletop"
-    },
-    {
-      "id": "how-to-use-the-assets-section-in-google-vids-to-reuse-your-m",
-      "title": "How to use the Assets section in Google Vids to reuse your media in AI videos",
-      "eszkoz": "Vids"
     },
     {
       "id": "how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
@@ -38,29 +29,14 @@
       "eszkoz": "Picsart"
     },
     {
-      "id": "how-to-opt-out-of-ai-training-on-your-google-search-activity",
-      "title": "How to opt out of AI training on your Google Search activity",
-      "eszkoz": "Search"
-    },
-    {
-      "id": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
-      "title": "How to use Ask Family Link to manage your child's screen time",
-      "eszkoz": "Family Link"
-    },
-    {
       "id": "how-to-get-and-set-up-your-muse-charm-device",
       "title": "How to Get and Set Up Your Muse Charm Device",
       "eszkoz": "Muse Charm"
     },
     {
-      "id": "how-to-add-audio-effects-to-voice-generations-in-elevencreat",
-      "title": "How to add audio effects to voice generations in ElevenCreative",
-      "eszkoz": "ElevenCreative"
-    },
-    {
-      "id": "how-to-use-brave-search-s-ai-free-safe-and-school-search-mod",
-      "title": "How to use Brave Search's AI-free, safe, and school search modes",
-      "eszkoz": "Search"
+      "id": "how-to-check-if-an-image-video-or-audio-was-made-with-ai-usi",
+      "title": "How to check if an image, video, or audio was made with AI using SynthID Detector",
+      "eszkoz": "SynthID"
     }
   ]
 }
