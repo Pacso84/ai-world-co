@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00923064,
+  "at": "2026-12-12T23:41:12.500Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 1,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-08-26T00-38-36-312Z_openai-blog_Introducing_the_Admin_plugin_for_ChatGPT_Work_and_.json",
+      "cim": "Introducing the Admin plugin for ChatGPT Work and Codex",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásokat: a Jalapeño chipet (egyedi következtetési chip a gyorsabb/olcsóbb következtetéshez), a ChatGPT Work/Codex Admin bővítményt (admin eszközök munkahelyeknek), és a befolyási műveletek leleplezését (AI-visszaélés észlelése). Nem találtam tényleges ellentmondást — az "
+    },
+    {
+      "file": "ARTICLE_GUIDE_summarise-a-long-chat-thread-into-3-bullet-points-with-copil.json",
+      "cim": "Summarise a long chat thread into 3 bullet points with Copilot",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-25T00-37-56-603Z_picsart_Flux_workflow_examples__build_a_matched_set_of_ima.json",
+      "cim": "Flux workflow examples: build a matched set of images in one canvas",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_summarise-a-long-news-article-into-key-bullet-points-using-g.json",
+      "cim": "Summarise a long news article into key bullet points using Grok on X",
+      "tipus": "utmutato",
+      "eredmeny": "gyanu",
+      "ok_hu": "Az xAI kiterjesztette a Grok elérését a Premium+ alatti szintekre is",
+      "allitas": "Grok is only available to X Premium+ subscribers (the highest tier)"
+    },
+    {
+      "file": "ARTICLE_2026-08-24T16-23-52-028Z_nvidia-blog_How_XPUs_Meet_a_World-Class_AI_Factory.json",
+      "cim": "How XPUs Meet a World-Class AI Factory",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásanyagot: bemutatja az AI gyárakat, XPU-kat, a token/másodperc és token/költség mutatókat, folyadékhűtést, nagy sebességű hálózatokat és a GPU-król egyedi chipekre való átállást. Nem találtam tényleges ellentmondást."
+    },
+    {
+      "file": "ARTICLE_GUIDE_summarise-documents-instantly-with-mistral-ai-s-tiny-model-s.json",
+      "cim": "Summarise documents instantly with Mistral AI’s tiny‑model summariser",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}
