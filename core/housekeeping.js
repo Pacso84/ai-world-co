@@ -44,6 +44,7 @@ import { utmutatoE } from './guide-kind.js';
 import { lejartCeluakNelkul } from './redirect-chain.js';
 import { pruneBeallitas, torlendok, linkekKi, toroltListaFrissit, maiToroltDb, toroltHalottak } from './guide-prune.js';
 import { hirTorlendok } from './news-prune.js';
+import { kepetHasznaloSlugok, arvaKepek } from './kep-slugok.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -384,14 +385,13 @@ function halottLinkUtotakaritas(slugs) {
 // ── 3. ÁRVA BORÍTÓKÉPEK ──────────────────────────────────────────────
 // A kép a cikk SLUGJÁHOZ tartozik (build.js: `${slug}.jpg`). Ami mögött
 // nincs élő cikk, az törölt vagy átnevezett cikk maradványa.
+// ⚠️ 2026-12-12: a csalás-archív (content/csalas-archiv) cikkei is borítót kapnak — a teljes
+// slug-listát a core/kep-slugok.js adja (enélkül minden futásban törölte a 7 csalás-borítót).
 function pruneImages(slugs) {
   if (!existsSync(IMAGES)) return;
   let n = 0, bytes = 0; const examples = [];
-  for (const f of readdirSync(IMAGES)) {
-    const m = f.match(/^(.+)\.(jpg|jpeg|png|webp)$/i);
-    if (!m) continue;
-    if (PROTECTED_IMAGES.has(f)) continue;
-    if (slugs.has(m[1])) continue;
+  const mindenSlug = kepetHasznaloSlugok(ROOT, slugs);
+  for (const f of arvaKepek(readdirSync(IMAGES), mindenSlug, PROTECTED_IMAGES)) {
     try { bytes += statSync(join(IMAGES, f)).size; } catch { continue; }
     n++; if (examples.length < 2) examples.push(f.slice(0, 44));
     if (!DRY) { try { unlinkSync(join(IMAGES, f)); } catch { /* jövő körben */ } }
