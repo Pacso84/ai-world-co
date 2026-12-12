@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00600804,
+  "at": "2026-12-12T15:10:46.388Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-09-23T02-19-43-916Z_picsart_Score_ad_creative_with_Vera__an_AI_ad_strategist_p.json",
+      "cim": "Score ad creative with Vera, an AI ad strategist powered by Zappi",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_set-up-the-reduce-interruptions-focus-mode-so-apple-intellig.json",
+      "cim": "Set up the Reduce Interruptions Focus mode so Apple Intelligence filters your notifications",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-23T02-19-43-916Z_picsart_How_to_make_an_ad_campaign_with_Aura__an_AI_creati.json",
+      "cim": "How to make an ad campaign with Aura, an AI creative agent",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_simplify-a-dense-paragraph-into-plain-english-with-cohere.json",
+      "cim": "Simplify a dense paragraph into plain English with Cohere",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-02T01-52-53-040Z_google-ai-blog_The_latest_AI_news_we_announced_in_August_2026.json",
+      "cim": "The latest AI news we announced in August 2026",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk egy gyakorlati útmutató arról, hogyan lehet lépést tartani a Google AI-frissítéseivel, nem pedig egy konkrét bejelentésekről szóló hírcikk. Nem tartalmaz olyan konkrét tényállításokat a modellek neveiről, funkcióiról vagy dátumairól, amelyek ellentmondanának a forrásnak."
+    },
+    {
+      "file": "ARTICLE_GUIDE_sort-and-clean-up-a-messy-phone-photo-library-with-gemini.json",
+      "cim": "Sort and Clean Up a Messy Phone Photo Library with Gemini",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}
