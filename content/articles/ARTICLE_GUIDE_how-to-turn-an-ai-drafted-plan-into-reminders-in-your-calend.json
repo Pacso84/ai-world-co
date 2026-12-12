@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calend",
+    "company": "",
+    "tool": "",
+    "icon": "📅",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-12T01:11:12.478Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0047877,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-12T01:11:46.115Z",
+    "slug": "how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calendar-app",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "HOWTO_TOO_LONG: 1706 szó (~8.5 perc olvasás) — a cél 1000-1400 szó, a felső kapu 1700. A Facebookról érkező mobilolvasó ennyit ritkán olvas végig."
+      ],
+      "wordCount": 1706
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "A well-structured guide that walks readers through a practical workflow with clear explanations, useful examples using placeholders, and an appropriate intermediate tone. No prohibited content, no factual fabrications, correct US English, and the step-by-step instructions are specific enough for readers to follow without guessing. The guidance to check dates manually against the real calendar is accurate and responsible. Ready to publish.",
+      "_aiCost": 0.0037476,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-12T01:13:16.525Z",
+    "seo": {
+      "keywords": [
+        "AI plan calendar reminders",
+        "turn AI plan into calendar",
+        "AI assistant dated plan",
+        "add AI plan to calendar app",
+        "check AI schedule dates",
+        "AI chat schedule reminders",
+        "calendar app reminders from AI"
+      ],
+      "seo_title": "Turn an AI-Drafted Plan Into Calendar Reminders",
+      "meta_description": "Ask an AI assistant for a dated, timed plan, check the dates yourself, then add each item to your calendar as an event or reminder.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-12T01:14:17.187Z"
+    },
+    "fact_verified_at": "2026-12-12T01:15:23.153Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Turn an AI-Drafted Plan Into Reminders in Your Calendar App\"\nsubtitle: \"Build a dated plan with an AI assistant, check it, and move it into your calendar so you actually follow through.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"\"\ntool: \"\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"calendar\", \"planning\", \"prompts\", \"productivity\", \"ai-assistant\"]\n---\n\n# How to Turn an AI-Drafted Plan Into Reminders in Your Calendar App\n\n> **In short:** Ask an AI assistant to turn a goal into a dated, timed plan, check the dates yourself, then add each item to your calendar app as an event or reminder. The assistant cannot place anything on your calendar by itself unless you connect it, so the copy step is yours.\n\nA good plan is easy to write and hard to follow. This guide shows you how to have an AI assistant build a plan with real dates and times, how to check it so nothing is off by a day, and how to move each item into your calendar app so it shows up when you need it. It is written for people who already use an AI chat tool and want a repeatable way to turn its output into action.\n\n## Before you start\n\n- **An AI assistant account.** Any chat-based assistant works, such as ChatGPT, Gemini, or Claude. You should already know how to start a chat and send a message.\n- **A calendar app you already use.** This could be Google Calendar, Apple Calendar, Outlook, or another app on your phone or computer. You should know how to open it and view a week.\n- **A paid plan is not required for this guide.** Some assistants offer features that connect directly to calendars, and those may need a paid plan. Check the official pricing page of your tool if you want to know what is included.\n- **About 25 minutes** for your first plan. Later plans will go faster.\n\n## Step 1 — Give the assistant the facts it needs\n\nBefore asking for a plan, write down the four things the assistant cannot guess: the goal, the deadline, your available days, and your start date. Type them into one message at the top of a new chat. The assistant only knows what you tell it, so a short, specific brief produces a far better plan than a vague request.\n\nWhen you send the message, the assistant usually replies with a draft plan under your message, often as a list or a few paragraphs. If it asks questions back, answer them in one go rather than one at a time. If the reply ignores something you said, simply repeat that detail in your next message.\n\nUse a clear brief so the assistant can calculate real dates.\n\n💬 Example: \"I want to finish a 40-page reading report by [deadline date]. Today is [today's date]. I can work on weekdays for about 45 minutes after dinner, and I want two rest days. Please draft a plan.\"\n\nYou'll know it worked when the assistant's answer mentions your deadline and a start date rather than only general advice.\n\n## Step 2 — Ask for the plan in a table with dates and times\n\nNow ask the assistant to reformat its plan into something a calendar can use. The key is to specify the structure: one row per task, with a date, a start time, a length, and a short title. Tables and simple lists are easier to copy than long paragraphs, and asking for the time zone keeps the times honest.\n\nMany assistants will show a table directly in the chat. If yours shows plain text with dashes or spacing instead, that is fine, as long as each line has all four pieces of information. If the dates come back as \"Week 1\" or \"Monday\" with no calendar date, ask again and include the exact start date.\n\nRequest a format that is easy to copy.\n\n💬 Example: \"Turn this plan into a table with four columns: date, start time, length in minutes, and task title. Use [your time zone] for all times and skip the rest days.\"\n\nYou'll know it worked when every row has a full calendar date and a start time you can read at a glance.\n\n## Step 3 — Check the dates before you copy anything\n\nThis step matters most, because AI assistants can make small date mistakes, such as putting a task on the wrong weekday or counting a holiday as a work day. Do not trust the table until you have checked it against your real calendar. Open your calendar app to the week of the first task and confirm that the first two or three dates match the days you expected.\n\nIf something is wrong, do not fix it by hand yet. Send a correction to the assistant so the rest of the plan updates consistently. This is an example of iterating: you keep refining the same conversation instead of starting over.\n\nAsk the assistant to recheck its own work.\n\n💬 Example: \"Check each date against this calendar. Today is [today's date], and [day name] is the first day of the plan. Tell me which rows fall on a weekend or on [holiday name] and fix them.\"\n\nYou'll know it worked when the assistant lists its corrections and your spot-checks in the calendar match.\n\n## Step 4 — Ask for reminder titles and notes that build on the table\n\nHere is a small multi-step technique: you use the corrected table as the base for a second request. Ask the assistant to add a short note to each row, such as what \"done\" looks like, and a reminder lead time, such as 15 minutes before. Because the assistant already has the verified table in the conversation, it can build on it rather than inventing new dates.\n\nReminders are useful only if they tell you what to do. A title like \"Read chapter 3\" is clear, while a note like \"Finish the summary of the chapter's main argument\" helps you start faster. Keep notes under two sentences so they fit in your calendar app.\n\nBuild on the verified table, not a new draft.\n\n💬 Example: \"Using the corrected table, add a one-sentence note to each row describing what finished looks like. Then suggest a reminder 15 minutes before each start time.\"\n\nYou'll know it worked when each row now has a title, a note, and a reminder time that all match the earlier dates.\n\n## Step 5 — Add the items to your calendar app\n\nNow move the plan into your calendar. Open your calendar app and look for a button like **+** or **Create** to add a new event. Enter the title, the date, the start time, and the length, then paste the note into the description or notes field. Repeat this for each row. It takes a few minutes for a short plan, and it is worth doing because a plan only in a chat window is easy to forget.\n\nSome assistants and calendar apps have their own import or export options, and those can save time, but they vary and change often. If you cannot find one, adding events by hand is completely reliable. Check your tool's help center if you want the exact import steps.\n\nAdd the first three events and confirm they look right before continuing.\n\n💬 Example: \"Read chapter 3 — finish the summary of its main argument (note: [your note here]).\"\n\nYou'll know it worked when your calendar shows the new events on the correct days and the notes appear when you open each one.\n\n## Step 6 — Turn on reminders and test one\n\nFinally, set a reminder on each event, usually in the event's settings or under a bell or alert option. Choose a lead time that gives you enough room to start, such as 10 or 15 minutes. Then test it: pick the event closest to now, or create a one-minute test event, and wait for the notification. Testing once tells you whether notifications are on for this calendar on this device.\n\nNotifications depend on your phone or computer settings too, so if nothing appears, check that calendar notifications are allowed for your calendar app. Keep the assistant conversation open, because you can return to it when the plan changes.\n\nConfirm one reminder fires before trusting the whole plan.\n\n💬 Example: \"Create a test event called 'Reminder check' for [time today], with an alert five minutes before.\"\n\nYou'll know it worked when your device shows the reminder at the time you set.\n\n## Common mistakes\n\n- **Trusting the first table without checking it.** Assistants can miscount weekdays or forget a holiday. The fix is to open your real calendar and compare the first few dates before you add anything.\n- **Asking for a plan with no start date or time zone.** Without these, the assistant guesses. The fix is to put today's date, your deadline, and your time zone in your first message.\n- **Expecting the assistant to add events for you.** It usually cannot reach your calendar unless you have connected it, and that connection may need a paid plan or extra permissions. The fix is to copy the verified table into your calendar yourself, or check your tool's official help for connection options.\n\n## What this means for you\n\n- **In everyday life:** Plan a home project, a study schedule, or a weekly errand routine, then add it to your calendar so the reminders do the remembering.\n- **For your business or work:** Turn a project brief into dated milestones and share the calendar events with your team if your calendar app supports sharing.\n- **If you want to go further:** Save your brief as a reusable template in a chat project or in your assistant's custom instructions, so each new plan starts with your deadlines, time zone, and working hours already included.\n\n## Try it now\n\nPick one goal due within the next month. Open a new chat, write your goal, deadline, available days, and today's date in one message, and ask for a table with date, start time, length, and title. Check the first two rows against your calendar. You will have a real plan in two minutes.",
+  "original_title": "How to Turn an AI-Drafted Plan Into Reminders in Your Calendar App"
+}

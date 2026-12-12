@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-12T01:08:23.374Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0035009,
+    "original_draft": "2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
+    "source_id": "google-workspace",
+    "source_name": "Google Workspace Updates (hivatalos)",
+    "source_link": "http://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html",
+    "source_links": [
+      "http://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html"
+    ],
+    "source_snippet_len": 1500,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 1871,
+    "source_text_key": "61520ad8db066495",
+    "source_overlap_words": 18,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-12T01:09:28.186Z",
+    "slug": "gemini-app-plugins-explained-what-they-are-and-who-can-use-them",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 663
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Article is well-structured with a friendly tone, explains plugin features accessibly, and follows the required template with hook, explanations, impact section, and wrap-up. Factual claims align with the Google Workspace source. Us English is correct. Passes all gate checks.",
+      "_aiCost": 0.0026472,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-12T01:10:12.856Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-enable-and-use-gemini-plugins",
+    "image_v": 2,
+    "image_at": "2026-12-12T01:12:28.903Z",
+    "seo": {
+      "keywords": [
+        "Gemini app plugins",
+        "what are Gemini plugins",
+        "Gemini plugins travel planning",
+        "Gemini plugins small business",
+        "how to use Gemini plugins",
+        "Gemini plugin @ mention",
+        "who can use Gemini plugins"
+      ],
+      "seo_title": "What Gemini App Plugins Are and Who Can Use Them",
+      "meta_description": "Gemini app plugins bundle skills and connected apps for productivity, travel, and business. See how to turn them on, call them with @, and who can use them.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-12T01:13:57.759Z"
+    },
+    "fact_verified_at": "2026-12-12T01:16:13.667Z"
+  },
+  "article_markdown": "---\ntitle: \"Gemini App Plugins Explained: What They Are and Who Can Use Them\"\nsubtitle: \"Google's new plugins bundle skills and apps for study, travel, work, and small business, so you get more help inside one chat.\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 3\ntags: [\"gemini\", \"plugins\", \"productivity\", \"getting-started\"]\n---\n\n# Gemini App Plugins Explained: What They Are and Who Can Use Them\n\n> **In short:** Google says plugins are now rolling out in the Gemini app. Each one bundles skills and recommended apps for a topic such as productivity, travel, or small business, so you can call on them in a chat. Three launch plugins are available to users 18 and older.\n\nHave you ever started a chat with an AI assistant, only to spend ten minutes explaining your situation before it could help? Plugins are Google's attempt to shorten that setup.\n\n## What a plugin is\n\nA plugin is a bundle. In Gemini, it packages two things together: a set of skills (ready-made abilities tuned for one kind of task) and connected apps (outside tools, such as a calendar or email account, that Gemini can read from or work with once you allow it). Google describes plugins as a way to get more done in categories like business and travel.\n\nThink of it like a toolbox for one job. Instead of hunting for each tool separately, you pick the box that fits the task.\n\n## The three launch plugins\n\nGoogle lists three plugins at launch:\n\n- **Productivity suite**: a morning brief of meetings, tasks, and missed emails, inbox sorting, action items pulled from email threads, focus time on your calendar, and a weekly summary.\n- **Travel planning and booking**: help with destination ideas, flight and hotel search, day-by-day itineraries, restaurant and activity bookings, price alerts, packing lists, and visa and passport checks.\n- **Business**: a toolkit for small business owners, including comparing your prices and reviews against competitors, reviewing last month's results, preparing for customer meetings, and drafting marketing posts.\n\nGoogle also points to everyday uses for students (organizing study schedules), teachers (planning lessons or coordinating school trips), and professionals (project planning and work travel).\n\n## How you use them\n\nAccording to Google, you install a plugin to activate its skills and connect its recommended apps. Then you call it inside a conversation by typing an @ mention, which tells Gemini to use that plugin for your request. Google's announcement doesn't describe the exact menu path for installing plugins, so check the Gemini Help Center for the current steps.\n\nTwo things to know before you start:\n\n- **Plugins must be turned on by you.** Google says they are not enabled automatically.\n- **Google says there is no admin control for this feature.** If you use a Google Workspace account at work or school, check the Help Center to see how Gemini can be turned on or off for users.\n\n## What this means for you\n\n- **In everyday life**: If you plan trips, the travel plugin could help you go from a rough idea to a packing list in one conversation.\n- **For your business or work**: If you run a small business or manage projects, the business and productivity plugins target daily tasks like meeting prep and inbox triage.\n- **If you're just getting started**: Begin with one plugin that matches a task you already do, and try it on a low-stakes request first.\n- **If you already use it**: Try chaining requests in one conversation, such as asking for a weekly digest and then using the same chat to plan follow-up actions from it.\n\n## Wrap-up\n\nPlugins give Gemini ready-made skills and connected apps for specific jobs, and you call them with an @ mention once they're turned on. Availability covers Google Workspace customers, Workspace Individual subscribers, and personal Google account holders who are 18 or older. Today, open the Gemini Help Center, read how to turn plugins on, and pick the one plugin that matches your most common task.",
+  "original_title": "Get more out of the Gemini app with new plugins"
+}

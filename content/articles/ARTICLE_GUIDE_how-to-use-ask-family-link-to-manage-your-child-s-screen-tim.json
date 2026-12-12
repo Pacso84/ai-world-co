@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
+    "company": "Google",
+    "tool": "Family Link",
+    "icon": "🆕",
+    "level": "beginner",
+    "source_news": {
+      "file": "ARTICLE_2026-12-02T03-10-45-698Z_google-gemini_Ask_Family_Link_makes_managing_parental_controls_e.json",
+      "title": "Ask Family Link makes managing parental controls easier"
+    },
+    "official_sources": [
+      {
+        "url": "https://support.google.com/families/answer/18882213",
+        "title": "Ask questions in Family Link - Computer"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-12T01:11:40.841Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0058481,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-12T01:11:50.678Z",
+    "slug": "how-to-ask-ask-family-link-about-your-child-s-screen-time",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"feedback\", \"more settings\", \"delete history\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\")."
+      ],
+      "wordCount": 1417
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide with friendly tone, clear step-by-step instructions, appropriate disclaimers where facts couldn't be confirmed, and a useful What this means for you section. Beginner-friendly explanations and fallback guidance for when screens look different.",
+      "_aiCost": 0.003507,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-12T01:13:47.223Z",
+    "seo": {
+      "keywords": [
+        "ask family link",
+        "family link screen time",
+        "check child's screen time family link",
+        "family link chat",
+        "google family link ask",
+        "family link screen time question",
+        "delete family link chat history"
+      ],
+      "seo_title": "How to Ask Family Link About Your Child's Screen Time",
+      "meta_description": "Type plain questions into Family Link's chat to check your child's screen time and adjust settings. Follow these steps on a computer at familylink.google.com.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-12T01:14:21.979Z"
+    },
+    "fact_verified_at": "2026-12-12T01:15:06.755Z"
+  },
+  "article_markdown": "---\ntitle: \"How to ask Ask Family Link about your child's screen time\"\nsubtitle: \"Type plain questions into Family Link's chat to check your child's screen time and adjust settings, without digging through menus.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"Google\"\ntool: \"Family Link\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"family-link\", \"parental-controls\"]\n---\n\n# How to ask Ask Family Link about your child's screen time\n\n> **In short:** Ask Family Link is a chat box inside Google's Family Link app. On a computer, go to familylink.google.com, select Ask at the top right, and type a question about your child's screen time. Google says it launched first in the U.S., in English.\n\nDigging through menus to find out how long your child spent on a game last week is tiring. Google's Ask Family Link lets you type that question instead, the way you would send a text. By the end of this guide, you'll be able to ask about your child's screen time, send a follow-up question, give feedback on an answer, and manage your chat history. This is written for parents and guardians who manage a child's Google account with Family Link.\n\n## Before you start\n- **A parent Google account** that manages your child's account through Family Link.\n- **A computer with a web browser.** This guide follows the computer version. The phone and tablet versions have their own steps, which the official help center covers.\n- **Your child's account set up in Family Link.** Ask Family Link can only answer about accounts you already manage.\n- **Plan details:** I can't confirm from my source whether any plan is required, so check Google's official help center before you start.\n- **Time needed:** about 15 minutes for the whole guide.\n\n## Step 1 — Open Family Link on your computer\nOpen your web browser and go to familylink.google.com. Sign in with the parent account you use to manage your child's Google account. You should land on the Family Link page, where your child's name or account appears. Look for the profile you want to check, and make sure it is the child whose screen time you care about, especially if you manage more than one child.\n\nIf the page looks different, don't worry. Google changes its layouts from time to time. Look for a way to pick your child's profile or account, and follow the general steps.\n\nYou'll know it worked when you see your child's Family Link page and the Ask option appears at the top right of the screen.\n\n## Step 2 — Open the Ask chat\nLook at the top right of the Family Link page and select **Ask**. A chat screen opens with a prompt box where you type your question. Nothing is changed by opening it, so you can explore safely.\n\nIf you don't see Ask, make sure you are on familylink.google.com on a computer, not a phone. If it still doesn't appear, your account may not have access to this feature yet, and Google's official help center has the latest availability details.\n\nYou'll know it worked when the prompt box is visible and waiting for your question.\n\n## Step 3 — Ask your first question about screen time\nClick inside the prompt box and type a question in plain words. Google's own examples use a weekly comparison, which is a good place to start. Replace the bracketed part with your child's first name, then select **Send**. Your question appears in the chat, and the answer appears below it after a short wait.\n\n💬 Example: \"How much screen time has [child's name] had this week on gaming apps compared to last week?\"\n\nRead the answer slowly. If it doesn't match what you expected, try asking the question again with more detail, such as naming the specific app. You're talking to an AI, so answers can be incomplete or occasionally wrong. Check important details in Family Link itself.\n\nYou'll know it worked when a written answer about your child's screen time appears below your question.\n\n## Step 4 — Send a follow-up question or request\nYou can keep chatting. Type a follow-up in the same prompt box and select **Send**. For example, you can ask how to set up an app for your child, or check which web filters are on. Google's examples also include a request to change a setting, such as giving more screen time on an app.\n\nBe careful with requests that change settings. Read the reply to see what the assistant says it did. The help article I'm working from doesn't describe a separate confirmation step, so after any change, open Family Link and check the setting yourself. Look for the setting that the chat mentioned. If you're unsure what changed, the official help center has the details.\n\n💬 Example: \"What web filters do I currently have on for [child's name]?\"\n\nYou'll know it worked when the reply answers your follow-up in the same chat, and you can see what it did when it changed anything.\n\n## Step 5 — Give feedback on an answer\nIf an answer is wrong or unhelpful, you can tell Google. Above the response, look for the **thumbs-down** button and select it. Choose a reason from the list, then type a short description of the problem in the text box. Select **Submit**.\n\nIf the answer is helpful, use the **thumbs-up** button instead. It opens a form where you can leave positive feedback or suggest a feature. To stop a response while it is still being written, select **Stop** from the Ask Family Link screen, then select **Feedback** and describe the issue.\n\nYou'll know it worked when the feedback form closes after you select Submit.\n\n## Step 6 — Delete your chat history\nIf you want to clear your past conversations, go back to familylink.google.com and select **Ask** at the top right. Then select **More Settings**. Under the section named Delete chat history, select **Delete history**.\n\nGoogle says your child's private content, such as search history or private messages, is not used by Ask Family Link, and your child's data is not used to train generative AI models. You can still delete your chats whenever you like.\n\nIf your screen looks different, look for a settings or more options button near the chat, then find the chat history section.\n\nYou'll know it worked when your old conversations no longer appear in the chat history.\n\n## Step 7 — Choose whether Google uses your questions\nBy default, Google uses the questions you ask Family Link to improve the experience. To turn this off, select **Ask** at the top right, then select **More Settings**. Turn off the setting named Improve Ask Family Link. You can switch it back on at any time using the same steps.\n\nTurning this off doesn't remove past chats. Use Step 6 to delete those.\n\nYou'll know it worked when the Improve Ask Family Link setting shows as off.\n\n## Common mistakes\n- **Asking about the wrong child.** If you manage more than one child, the answer may not match the one you meant. Name your child clearly in each question, and check the profile before you ask.\n- **Trusting an answer without checking.** The assistant can be wrong. Before you make a change, look at the setting in Family Link yourself.\n- **Using it on a phone and expecting the same steps.** The steps here are for a computer. Use the official help center for the phone version.\n\n## What this means for you\n- **In everyday life:** Ask a quick question like \"How much screen time has [child's name] had this week?\" instead of searching through several screens.\n- **For your business or work:** If you manage devices for a team, the same chat idea can help you check settings quickly, but Family Link is designed for families, so confirm what fits your situation in the official help center.\n- **If you're just getting started:** Open familylink.google.com on your computer, select Ask, and ask one simple question about screen time.\n\nAsk Family Link can answer questions and point you to settings, but it can't make decisions about your child for you, and it can't guarantee every answer is right. Use it as a helpful starting point, then confirm important choices yourself.\n\n## Try it now\nOpen familylink.google.com on your computer, select **Ask** at the top right, and type: \"How much screen time has [child's name] had this week on gaming apps compared to last week?\" Then select **Send** and read the answer.",
+  "original_title": "How to ask Ask Family Link about your child's screen time"
+}
