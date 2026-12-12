@@ -142,7 +142,10 @@ const OTHER_NAMES = [
   // cégnevet levágja, mint a Meetnél) → a tool-kinds.test.js őrszeme pirosra váltott. A regiszter PONTOS
   // névegyezésű (normalize + Map), így a köznév-alak nem okoz téves egyezést; a 'Word' ugyanezért előre bent.
   'Google Meet', 'Meet', 'Google Docs', 'Docs', 'Microsoft Word', 'Word',
-  'Hugging Face Spaces'
+  'Hugging Face Spaces',
+  // 2026-12-12: a 12-10-i új súgóból (support.google.com/families) megjelent az első Family Link-útmutató —
+  // szülői felügyeleti alkalmazás, nem chatbot; a canonicalChip a „Google ” előtagot levágja → mindkét alak.
+  'Google Family Link', 'Family Link'
 ];
 
 const REGISTRY = new Map();
