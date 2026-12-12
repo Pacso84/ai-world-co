@@ -1,96 +1,9 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-11T22:24:38.959Z"
+    "updated": "2026-12-12T01:29:48.345Z"
   },
   "days": {
-    "2026-08-13": [
-      {
-        "path": "/article/plan-a-week-long-trip-itinerary-with-copilot-from-a-simple-destination",
-        "visits": 13,
-        "views": 13
-      },
-      {
-        "path": "/article/amazon-q-comes-to-microsoft-365-what-it-does-and-who-it-s-for",
-        "visits": 12,
-        "views": 12
-      },
-      {
-        "path": "/article/how-to-turn-messy-voice-memos-into-clean-searchable-notes",
-        "visits": 7,
-        "views": 7
-      },
-      {
-        "path": "/article/turn-a-messy-spreadsheet-export-into-clean-data-with-copilot",
-        "visits": 6,
-        "views": 6
-      },
-      {
-        "path": "/hu/",
-        "visits": 0,
-        "views": 5
-      },
-      {
-        "path": "/",
-        "visits": 4,
-        "views": 4
-      },
-      {
-        "path": "/article/ask-alexa-to-read-your-calendar-aloud-and-get-a-heads-up-before-meetin",
-        "visits": 4,
-        "views": 4
-      },
-      {
-        "path": "/article/ai-and-your-teen-what-families-should-know-about-chatbots-and-mental-h",
-        "visits": 3,
-        "views": 3
-      },
-      {
-        "path": "/hu/tools",
-        "visits": 0,
-        "views": 2
-      },
-      {
-        "path": "/article/how-to-pick-the-right-ai-image-or-video-tool",
-        "visits": 2,
-        "views": 2
-      },
-      {
-        "path": "/hu/article/ai-and-your-teen-what-families-should-know-about-chatbots-and-mental-h",
-        "visits": 0,
-        "views": 1
-      },
-      {
-        "path": "/hu/article/how-to-write-your-first-prompt-in-the-github-copilot-app",
-        "visits": 0,
-        "views": 1
-      },
-      {
-        "path": "/article/what-is-an-ai-agent-really-a-plain-english-guide-for-the-curious",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/use-qwen-to-summarise-long-policy-documents-in-plain-english",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/hu/glossary",
-        "visits": 0,
-        "views": 1
-      },
-      {
-        "path": "/hu/guides",
-        "visits": 0,
-        "views": 1
-      },
-      {
-        "path": "/hu/article/what-is-an-ai-agent-really-a-plain-english-guide-for-the-curious",
-        "visits": 0,
-        "views": 1
-      }
-    ],
     "2026-08-14": [
       {
         "path": "/article/how-to-write-a-sympathy-note-when-you-don-t-know-what-to-say",
@@ -34360,12 +34273,12 @@
         "views": 1
       },
       {
-        "path": "/article/midjourney-s-new-live-style-preview-what-it-is-and-how-to-use-it-well",
+        "path": "/article/perplexity-just-published-a-guide-on-how-its-credits-work",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/perplexity-just-published-a-guide-on-how-its-credits-work",
+        "path": "/es/",
         "visits": 1,
         "views": 1
       },
@@ -34390,7 +34303,7 @@
         "views": 1
       },
       {
-        "path": "/es/",
+        "path": "/article/turn-off-ai-chat-history-and-data-saving-in-chatgpt-claude-and-gemini",
         "visits": 1,
         "views": 1
       },
@@ -34530,7 +34443,214 @@
         "views": 1
       },
       {
-        "path": "/article/turn-off-ai-chat-history-and-data-saving-in-chatgpt-claude-and-gemini",
+        "path": "/article/midjourney-s-new-live-style-preview-what-it-is-and-how-to-use-it-well",
+        "visits": 1,
+        "views": 1
+      }
+    ],
+    "2026-12-11": [
+      {
+        "path": "/article/picsart-ai-playground-adds-three-new-models-for-images-and-video",
+        "visits": 12,
+        "views": 12
+      },
+      {
+        "path": "/article/search-live-now-shows-visual-answers-on-your-screen",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/how-to-build-and-use-skills-in-gemini-in-chrome",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/synthid-detector-now-checks-content-credentials-too-what-it-means-for-",
+        "visits": 8,
+        "views": 8
+      },
+      {
+        "path": "/article/gemini-s-new-connected-apps-what-they-do-and-how-to-use-them",
+        "visits": 8,
+        "views": 8
+      },
+      {
+        "path": "/",
+        "visits": 7,
+        "views": 7
+      },
+      {
+        "path": "/article/how-to-build-a-personal-prompt-library-you-can-reuse-in-any-ai-chat",
+        "visits": 6,
+        "views": 6
+      },
+      {
+        "path": "/article/how-to-make-your-first-song-in-suno-studio-from-a-simple-idea",
+        "visits": 6,
+        "views": 6
+      },
+      {
+        "path": "/article/try-free-ai-demos-in-your-browser-with-hugging-face-spaces",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/es/article/draft-a-clear-project-status-update-for-your-team-with-deepseek",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/about",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-generate-images-with-google-gemini-a-beginner-s-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/tools",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/ai-made-simple-a-gentle-first-guide-for-beginners",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/build-a-simple-personal-budget-spreadsheet-using-any-ai-assistant",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/elevenai-what-elevenlabs-new-meeting-notes-and-dictation-app-does",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/claude-fable-5-2-now-in-github-copilot-and-aws-what-it-means-for-you",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/trending",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/article/practice-a-salary-negotiation-with-any-ai-assistant-before-the-real-ta",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/amazon-polly-voice-cloning-what-it-is-and-who-can-use-it",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/use-alexa-as-a-meeting-timer-and-pomodoro-helper-on-work-breaks",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/how-to-make-an-animated-cartoon-of-yourself-with-picsart-flow",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/use-gemini-on-your-phone-to-pull-editable-text-from-any-photo-or-scree",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/what-google-ai-mode-does-and-how-to-try-it-today",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/plan-a-weekend-getaway-itinerary-with-grok-in-10-minutes",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-spot-ai-generated-content-creators-and-use-them-wisely",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/getting-started-with-chatgpt-your-first-15-minutes",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/getting-started-with-minimax-code-a-beginner-s-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/digitise-handwritten-notes-into-editable-text-with-ai",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/ai-authorship-tracking-is-coming-to-classrooms-what-students-and-teach",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-use-perplexity-to-find-real-job-openings-and-check-each-source",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/tell-if-a-job-application-was-written-by-ai-using-hugging-face-s-free-",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/create-your-first-ai-image-with-midjourney-a-beginner-walkthrough",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-create-football-fan-images-with-ai-a-practical-prompt-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-build-or-improve-your-cv-with-ai",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/getting-started-with-alibaba-s-qwen-chatbot",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/ai-s-think-harder-button-what-reasoning-mode-does-and-when-you-need-it",
         "visits": 1,
         "views": 1
       }
