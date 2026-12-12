@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-12T01:09:50.281Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00391888,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+      "article": "ARTICLE_2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0031362
+    }
+  ],
+  "finished_at": "2026-12-12T01:09:54.928Z",
+  "duration_seconds": 4.647
+}

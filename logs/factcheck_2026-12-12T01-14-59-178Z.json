@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.0093918,
+  "at": "2026-12-12T01:14:59.178Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-use-ask-family-link-to-manage-your-child-s-screen-tim.json",
+      "cim": "How to ask Ask Family Link about your child's screen time",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calend.json",
+      "cim": "How to Turn an AI-Drafted Plan Into Reminders in Your Calendar App",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+      "cim": "Accurate, robust transcription for real-world audio",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása megegyezik a forrásszöveggel."
+    },
+    {
+      "file": "ARTICLE_2026-12-11T22-10-19-773Z_snowflake_The_AI_Advantage_Starts_With_a_Business_Question.json",
+      "cim": "The AI Advantage Starts With a Business Question",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása megegyezik a forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-27-574Z_salesforce_As_Shopping_Goes_AI__Brand_Agents_Step_up_as_Store.json",
+      "cim": "As Shopping Goes AI, Brand Agents Step up as Stores’ Star Associates",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben szereplő összes konkrét tényállítás megegyezik a forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
+      "cim": "Get more out of the Gemini app with new plugins",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása megegyezik a hivatalos forrással"
+    }
+  ]
+}

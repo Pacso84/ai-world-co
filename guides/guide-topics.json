@@ -9331,7 +9331,12 @@
         "file": "ARTICLE_2026-11-21T04-44-49-347Z_google-workspace_Google_Vids_now_lets_you_reuse_your_media_in_video.json",
         "title": "Google Vids now lets you reuse your media in video generation"
       },
-      "created_at": "2026-11-21T04:47:39.624Z"
+      "created_at": "2026-11-21T04:47:39.624Z",
+      "horgony": {
+        "at": "2026-12-12T01:10:25.176Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-enable-zero-data-retention-in-together-ai-to-protect-",
@@ -10128,7 +10133,7 @@
         "datum": "2026-11-27"
       },
       "horgony": {
-        "at": "2026-11-27T05:53:03.061Z",
+        "at": "2026-12-12T01:10:25.176Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -10229,7 +10234,12 @@
         "file": "ARTICLE_2026-11-30T19-10-32-966Z_google-ai-blog_We_re_rolling_out_a_new_model_training_control_for.json",
         "title": "We're rolling out a new model training control for Search Services History."
       },
-      "created_at": "2026-11-30T19:13:05.741Z"
+      "created_at": "2026-11-30T19:13:05.741Z",
+      "horgony": {
+        "at": "2026-12-12T01:10:25.176Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-save-a-repeated-request-as-a-template-you-can-reuse-i",
@@ -10308,17 +10318,30 @@
       "id": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
       "company": "Google",
       "tool": "Family Link",
-      "title": "How to use Ask Family Link to manage your child's screen time",
+      "title": "How to ask Ask Family Link about your child's screen time",
       "audience": "personal",
       "level": "beginner",
       "angle": "Step-by-step: opening Family Link, finding the chat, typing questions like 'how much screen time did my child have today' or 'set downtime to 8pm', and approving changes",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-12-02T03-10-45-698Z_google-gemini_Ask_Family_Link_makes_managing_parental_controls_e.json",
         "title": "Ask Family Link makes managing parental controls easier"
       },
-      "created_at": "2026-12-03T09:14:17.633Z"
+      "created_at": "2026-12-03T09:14:17.633Z",
+      "horgony": {
+        "at": "2026-12-12T01:10:25.176Z",
+        "ok": true,
+        "url": "https://support.google.com/families/answer/18882213"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/families/answer/18882213",
+          "title": "Ask questions in Family Link - Computer"
+        }
+      ],
+      "written_at": "2026-12-12T01:11:40.841Z"
     },
     {
       "id": "how-to-use-copilot-in-onenote-to-draft-an-email-from-your-bu",
@@ -10849,10 +10872,11 @@
       "audience": "both",
       "level": "intermediate",
       "angle": "Ask an AI assistant to format a plan with dates and times, then copy it into your calendar app as events or reminders so the plan actually gets followed.",
-      "status": "todo",
+      "status": "done",
       "icon": "📅",
       "proposed_at": "2026-12-09T00:16:13.915Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-12T01:11:12.478Z"
     },
     {
       "id": "how-to-run-a-two-pass-edit-fix-grammar-first-then-tighten-yo",
@@ -11018,6 +11042,22 @@
         }
       ],
       "written_at": "2026-12-11T03:17:46.564Z"
+    },
+    {
+      "id": "how-to-enable-and-use-gemini-plugins",
+      "company": "Google",
+      "tool": "Gemini",
+      "title": "How to enable and use Gemini plugins",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Focus on step-by-step plugin installation and how to trigger them with @ mentions in chat",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
+        "title": "Get more out of the Gemini app with new plugins"
+      },
+      "created_at": "2026-12-12T01:10:12.856Z"
     }
   ],
   "trend_proba": [

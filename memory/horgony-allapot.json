@@ -1,6 +1,22 @@
 {
-  "at": "2026-12-11T03:16:55.017Z",
-  "probak": 1,
+  "at": "2026-12-12T01:10:50.507Z",
+  "probak": 4,
   "sikeres": 1,
-  "sikertelen": []
+  "sikertelen": [
+    {
+      "cim": "How to Use Copilot Agents for a Simple Multi-Step Task Without Losing Track",
+      "eszkoz": "Microsoft Copilot",
+      "ok": "a cikkből nem írható útmutató"
+    },
+    {
+      "cim": "How to use the Assets section in Google Vids to reuse your media in AI videos",
+      "eszkoz": "Google Vids",
+      "ok": "a cikkből nem írható útmutató"
+    },
+    {
+      "cim": "How to opt out of AI training on your Google Search activity",
+      "eszkoz": "Google Search",
+      "ok": "a cikkből nem írható útmutató"
+    }
+  ]
 }

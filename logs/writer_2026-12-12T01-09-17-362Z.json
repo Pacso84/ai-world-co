@@ -1,0 +1,91 @@
+{
+  "started_at": "2026-12-12T01:07:27.440Z",
+  "drafts_total": 4,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 1,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 3,
+    "html": 1,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0196075,
+  "by_article": [
+    {
+      "draft": "2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
+      "writer_output": "WRITER_2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 1871,
+      "source_overlap_words": 18,
+      "cost_usd": 0.0035009,
+      "duration_ms": 10925,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+      "writer_output": "WRITER_2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0038255,
+      "duration_ms": 12530,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-11T03-11-27-574Z_salesforce_As_Shopping_Goes_AI__Brand_Agents_Step_up_as_Store.json",
+      "writer_output": "WRITER_2026-12-11T03-11-27-574Z_salesforce_As_Shopping_Goes_AI__Brand_Agents_Step_up_as_Store.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 6,
+      "cost_usd": 0.004153,
+      "duration_ms": 15811,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-11T22-10-19-773Z_snowflake_The_AI_Advantage_Starts_With_a_Business_Question.json",
+      "writer_output": "WRITER_2026-12-11T22-10-19-773Z_snowflake_The_AI_Advantage_Starts_With_a_Business_Question.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 4776,
+      "source_overlap_words": 18,
+      "cost_usd": 0.0044912,
+      "duration_ms": 19066,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 1,
+  "termek_extra": 0,
+  "finished_at": "2026-12-12T01:09:17.362Z",
+  "duration_seconds": 109.922
+}

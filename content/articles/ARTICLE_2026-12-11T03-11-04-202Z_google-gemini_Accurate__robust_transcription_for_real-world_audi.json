@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "written_at": "2026-12-12T01:09:50.054Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0041597,
+    "original_draft": "2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    ],
+    "source_snippet_len": 127,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "032de56ab6c8ed27",
+    "source_overlap_words": 12,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "rejected_at": "2026-12-12T01:09:24.055Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 679
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article is well-structured with a clear hook, good term explanations, and a useful 'What this means for you' section that addresses different reader types. Facts match the source metadata, the tone is friendly and non-judgmental, and there are no clichés or prohibited content.",
+      "_aiCost": 0.0031362,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "The article explains technical concepts clearly, follows the correct structure with hook, explanations, What this means for you, and wrap-up, and avoids prohibited content. The Google attribution on accuracy claims and the caveat to test independently are good journalism practices. Minor note: the content targets businesses and developers rather than everyday consumers, but given the topic (API access, voice agents), this is appropriate.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-12T01:09:54.925Z",
+    "slug": "google-s-new-gemini-transcribe-models-what-they-do-and-who-benefits",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-12T01:10:03.639Z",
+    "guide_worthy": false,
+    "pairing_reason": "No concrete action for everyday users - developers can access via API but regular people just wait for vague 'rolling out' to Gemini app and YouTube",
+    "image_v": 2,
+    "image_at": "2026-12-12T01:12:05.561Z",
+    "seo": {
+      "keywords": [
+        "Gemini Transcribe",
+        "Google speech-to-text model",
+        "Gemini Transcribe Live 1",
+        "Gemini Transcribe 1",
+        "real-time speech to text Google",
+        "batch transcription Gemini API",
+        "Google AI Studio transcription"
+      ],
+      "seo_title": "What Google's New Gemini Transcribe Models Do",
+      "meta_description": "Google's two new speech-to-text models, Gemini Transcribe Live 1 and Gemini Transcribe 1, target phone calls and long recordings. See who benefits.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-12T01:13:51.609Z"
+    },
+    "fact_verified_at": "2026-12-12T01:15:34.420Z"
+  },
+  "article_markdown": "---\ntitle: \"Google's New Gemini Transcribe Models: What They Do and Who Benefits\"\nsubtitle: \"Two new speech-to-text models promise better accuracy on phone calls, long recordings, and specialized words.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"speech-to-text\", \"gemini\", \"transcription\", \"voice-ai\", \"developers\"]\n---\n\n# Google's New Gemini Transcribe Models: What They Do and Who Benefits\n\n> **In short:** Google announced two speech-to-text models, Gemini Transcribe Live 1 and Gemini Transcribe 1, on December 10, 2026. Google says they are more accurate on phone calls, long recordings, and specialized terms, and developers and businesses can use them now through Google AI Studio and the Gemini API.\n\nGoogle has released two new speech-to-text models, and the company says they are built for the messiest audio: noisy phone calls, recordings that run for hours, and names or codes that are easy to mishear. Speech-to-text is software that turns spoken words into written text.\n\n## Two models, two jobs\n\nGoogle split the work between two models, each designed for a different kind of audio.\n\n- **Gemini Transcribe Live 1** handles speech as it happens. Google describes it as built for real-time streaming, which means text appears while someone is still talking. It targets live phone calls and voice agents (AI systems that hold spoken conversations). Google says it supports 88 languages.\n- **Gemini Transcribe 1** handles recordings that already exist. This is called batch transcription: you upload finished audio and get a transcript back. Google says it can process recordings up to eight hours long. It adds word-level timestamps (a time marker on every word, so you can jump to the exact moment something was said) and can separate up to eight speakers on recordings under 15 minutes. It supports 93 languages.\n\n## Why the hard cases matter\n\nGoogle says both models keep working when the audio is imperfect. Its examples include compressed 8kHz phone audio (the narrow sound band that traditional phone lines carry), background chatter, and short replies like \"yes.\" The company also says the models capture account codes and spelled-out letters and numbers more reliably, and that they spell specialized terms, such as medicine names, correctly.\n\nGoogle also says you can add up to 1,000 custom terms. A custom term is a word you tell the model to expect, such as a product name, a people's name, or internal jargon. That helps when your field uses words that a general model might guess wrong.\n\nGoogle reports accuracy gains over its previous transcription models, and it cites outside benchmark results (standardized tests that run different systems on the same audio). These numbers come from Google's own announcement and its chosen tests. Treat them as a starting point, and test the models on your own recordings before you rely on them.\n\n## What this means for you\n\n- **For your business**: If your team handles support calls, interviews, or training sessions, a transcript with timestamps can make review and search much faster. Google says the models are built for this kind of work.\n- **For developers building voice tools**: Google says both models are available today in Google AI Studio (its online tool for trying its AI models) and the Gemini API (the connection that lets your own software send audio and receive text).\n- **For everyday users**: Google says these updates are rolling out in the Gemini app and on YouTube. Check for app updates, and don't assume a feature is there until you see it.\n- **If you already use it**: Add your industry's key terms as custom terms, then run a short test with real recordings from your own calls. Compare the transcripts with a human-typed version to see where the model still struggles.\n\n## Wrap-up\n\nGemini Transcribe Live 1 focuses on live conversations, and Gemini Transcribe 1 focuses on long recordings. According to Google, both aim to handle background noise, different accents, and specialized vocabulary. Your next step is simple: pick one recording you already have and check how much of its transcript you would keep without editing. That small test will tell you more than any announcement can.",
+  "original_title": "Accurate, robust transcription for real-world audio"
+}

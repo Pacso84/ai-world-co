@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-12T01:09:17.597Z",
+  "total": 4,
+  "passed": 3,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01472066,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+      "rejected": "REJECTED_2026-12-11T03-11-04-202Z_google-gemini_Accurate__robust_transcription_for_real-world_audi.json",
+      "decision": "FAIL",
+      "score": 7,
+      "cost_usd": 0.0043368
+    },
+    {
+      "writer": "WRITER_2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
+      "article": "ARTICLE_2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0026472
+    },
+    {
+      "writer": "WRITER_2026-12-11T03-11-27-574Z_salesforce_As_Shopping_Goes_AI__Brand_Agents_Step_up_as_Store.json",
+      "article": "ARTICLE_2026-12-11T03-11-27-574Z_salesforce_As_Shopping_Goes_AI__Brand_Agents_Step_up_as_Store.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0026586
+    },
+    {
+      "writer": "WRITER_2026-12-11T22-10-19-773Z_snowflake_The_AI_Advantage_Starts_With_a_Business_Question.json",
+      "article": "ARTICLE_2026-12-11T22-10-19-773Z_snowflake_The_AI_Advantage_Starts_With_a_Business_Question.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0031974
+    }
+  ],
+  "finished_at": "2026-12-12T01:09:36.500Z",
+  "duration_seconds": 18.903
+}

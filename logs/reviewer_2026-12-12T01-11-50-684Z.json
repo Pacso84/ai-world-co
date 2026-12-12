@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-12T01:11:41.079Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00875577,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calend.json",
+      "article": "ARTICLE_GUIDE_how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calend.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0037476
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-use-ask-family-link-to-manage-your-child-s-screen-tim.json",
+      "article": "ARTICLE_GUIDE_how-to-use-ask-family-link-to-manage-your-child-s-screen-tim.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.003507
+    }
+  ],
+  "finished_at": "2026-12-12T01:11:50.684Z",
+  "duration_seconds": 9.605
+}
