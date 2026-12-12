@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "scraped_at": "2026-12-12T23:40:24.414Z",
+    "source_id": "github-copilot-changelog",
+    "source_name": "GitHub Changelog – Copilot (hivatalos)",
+    "source_country": "US",
+    "relevance": {
+      "index": 0,
+      "relevant": true,
+      "score": 7,
+      "category": "ai-news",
+      "reason": "New Copilot feature allowing programmatic decision models - valid AI tool news from official source"
+    }
+  },
+  "title": "Decision models in GitHub Copilot",
+  "link": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+  "pub_date": "Sat, 12 Dec 2026 20:14:56 +0000",
+  "author": null,
+  "content_snippet_len": 184,
+  "content_full_len": 2262,
+  "categories": [
+    {
+      "_": "Release",
+      "$": {
+        "domain": "changelog-type"
+      }
+    },
+    {
+      "_": "Copilot",
+      "$": {
+        "domain": "changelog-label"
+      }
+    },
+    {
+      "_": "CLI",
+      "$": {
+        "domain": "changelog-label"
+      }
+    },
+    {
+      "_": "Models",
+      "$": {
+        "domain": "changelog-label"
+      }
+    }
+  ]
+}
