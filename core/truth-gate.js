@@ -159,15 +159,28 @@ export async function aiTruthVerdict(markdown, meta = {}, askFn) {
       : `\n\n=== SOURCE (the official announcement this article rewrites) ===\nPublisher: ${meta.sourceName || '-'}\nOriginal headline: ${meta.originalTitle || '-'}\nURL: ${meta.sourceUrl || '-'}\nToday's date: ${meta.today || new Date().toISOString().slice(0, 10)}\nThis source is NEWER than your training data. Names, models, products and version numbers that appear in the original headline or the URL are REAL — never flag them as invented. Flag only specifics the article ADDS that the source does not support.${meta.sourceSnippet ? `\nWhat the official announcement says (excerpt):\n${meta.sourceSnippet}` : ''}`
     : '';
   const body = String(markdown || '').slice(0, 14000);
-  const response = await askFn(`${head}${knownBlock}${forrasBlock}\n\n=== ARTICLE MARKDOWN ===\n${body}`, {
+  const prompt = `${head}${knownBlock}${forrasBlock}\n\n=== ARTICLE MARKDOWN ===\n${body}`;
+  const opts = {
     agentName: 'truth',
     systemPrompt: JUDGE_SYSTEM,
     maxTokens: 6000,          // Gemini gondolkodási tokenjei is ebből fogynak!
     jsonMode: true
-  });
-  if (!response?.text) return { error: 'nincs AI-válasz', cost: response?.costUsd || 0 };
-  try { return { ...parseVerdict(response.text), cost: response.costUsd || 0 }; }
-  catch (e) { return { error: 'érthetetlen AI-válasz: ' + e.message.slice(0, 60), cost: response.costUsd || 0 }; }
+  };
+  // 🔁 CSONKA VÁLASZ → EGY AZONNALI ÚJRAKÉRDEZÉS (2026-12-13): a M3 bíró 5 hét alatt 4× adott 2 tokenes,
+  // ítélet nélküli választ („3627+2 tok”) → HOLD → a kész cikk egy egész futást (~12 óra) várt. Ha a válasz
+  // megjött, de nem értelmezhető (üres szöveg / nincs `credible`), még EGYSZER kérdezünk. A `null` (az AI
+  // elérhetetlen — a router már a tartalék modelleket is végigpróbálta) NEM ismétel: az marad HOLD.
+  let cost = 0, hiba = '';
+  for (let proba = 1; proba <= 2; proba++) {
+    const response = await askFn(prompt, opts);
+    if (!response) return { error: 'nincs AI-válasz', cost };
+    cost += response.costUsd || 0;
+    if (!response.text) { hiba = 'nincs AI-válasz'; continue; }
+    try { return { ...parseVerdict(response.text), cost }; }
+    catch (e) { hiba = 'érthetetlen AI-válasz: ' + e.message.slice(0, 60); }
+    if (proba === 1) console.log(`   🔁 hitelesség-bíró: ${hiba} — még egyszer kérdezem`);
+  }
+  return { error: hiba, cost };
 }
 
 // ---------------------------------------------------------------

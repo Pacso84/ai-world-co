@@ -249,4 +249,32 @@ assert.ok(/=== SOURCE/.test(latottPrompt) && latottPrompt.includes('Dropbox in C
   assert.equal(g2.pass, false, 'felületről szóló kifogást a kód sosem enged el, súgó mellett sem');
 }
 
-console.log('✅ truth-gate.test: mind a 12 blokk átment');
+// --- 13. CSONKA BÍRÓ-VÁLASZ → EGY AZONNALI ÚJRAKÉRDEZÉS (2026-12-13) ---
+// Valós eset: a M3 bíró 4× (11-06, 11-27, 12-05, 12-13) 2 tokenes választ adott („3627+2 tok”) →
+// „érthetetlen AI-válasz: credible mező hiányzik” → HOLD → a kész cikk egy egész futást (~12 óra)
+// várt, pedig a következő kérdésre rendes ítélet jött. Most: érthetetlen válasznál még EGY kérdés;
+// a valóban elérhetetlen AI (null — a router már a tartalékokat is végigpróbálta) NEM ismétel.
+{
+  const sor = (...valaszok) => { let n = 0; const f = async () => valaszok[Math.min(n++, valaszok.length - 1)]; f.hivasok = () => n; return f; };
+  const csonka = { text: '{}', costUsd: 0.0008 };
+  const jo = { text: '{"credible":true,"problems":[],"confidence":8}', costUsd: 0.0014 };
+  // (a) csonka, majd rendes → átmegy, 2 hívás, a költség összeadódik
+  const a1 = sor(csonka, jo);
+  const r1 = await truthGate(draft('Rendes cikk linkek nélkül.'), { ask: a1, fetcher: fakeFetch({}) });
+  assert.equal(r1.pass, true, 'a csonka válasz után a 2. kérdés rendes ítéletét nem használta');
+  assert.equal(r1.hold, false, 'a 2. kérdés sikere ellenére HOLD lett');
+  assert.equal(a1.hivasok(), 2, 'nem kérdezett újra a csonka válasz után: ' + a1.hivasok());
+  assert.ok(Math.abs(r1.cost - 0.0022) < 1e-9, 'az első (csonka) hívás költsége elveszett: ' + r1.cost);
+  // (b) kétszer csonka → HOLD (mint eddig), de legfeljebb 2 hívás
+  const a2 = sor(csonka, csonka, jo);
+  const r2 = await truthGate(draft('Rendes cikk linkek nélkül.'), { ask: a2, fetcher: fakeFetch({}) });
+  assert.equal(r2.hold, true, 'kétszeri érthetetlen válasz után nem HOLD');
+  assert.equal(a2.hivasok(), 2, 'kettőnél többször kérdezett: ' + a2.hivasok());
+  // (c) elérhetetlen AI (null) → nincs ismétlés, HOLD
+  const a3 = sor(null, jo);
+  const r3 = await truthGate(draft('Rendes cikk linkek nélkül.'), { ask: a3, fetcher: fakeFetch({}) });
+  assert.equal(r3.hold, true, 'elérhetetlen AI mellett nem HOLD');
+  assert.equal(a3.hivasok(), 1, 'elérhetetlen AI-t is újrakérdezett (a router már végigpróbálta a tartalékokat)');
+}
+
+console.log('✅ truth-gate.test: mind a 13 blokk átment');
