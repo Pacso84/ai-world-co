@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s",
+    "company": "Google",
+    "tool": "Gemini",
+    "icon": "📱",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://support.google.com/gemini/answer/16126339",
+        "title": "Generate videos with Gemini Apps - Computer"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": {
+      "kifejezes": "how to make ai videos",
+      "forras": [
+        "google-javaslat"
+      ],
+      "datum": "2026-12-13"
+    },
+    "extra_slot": null,
+    "written_at": "2026-12-13T11:20:40.922Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0060179,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "rejected",
+    "rejected_at": "2026-12-13T11:21:19.117Z",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"open sidebar\", \"create video\", \"add image\", \"download video\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\")."
+      ],
+      "wordCount": 1297
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "FAIL",
+      "issues": [
+        "The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video generates' — the official help article does not mention a 20-minute estimate; the time claim is an unsupported specific."
+      ],
+      "verdict": "Hitelesség-kapu blokkolta: The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video generates' — the official help article does not mention",
+      "_aiCost": 0.00077,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1,
+      "nev_felulbiralva": {
+        "nevek": [
+          "Gemini Omni 1.2 Flash"
+        ],
+        "kivett_kifogasok": [
+          "Guide mentions 'Gemini Omni 1.2 Flash' as the model name, which is not in the verified list and risks fabrication"
+        ]
+      }
+    },
+    "reason": "Hitelesség-kapu blokkolta: The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video generates' — the official help article does not mention",
+    "can_retry": true
+  },
+  "article_markdown": "---\ntitle: \"How to Make a Short AI Video with Gemini on Your Computer, Step by Step\"\nsubtitle: \"Turn one sentence into a short AI video with Gemini on your computer, plus what to check if the feature is missing and how to save your clip.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Google\"\ntool: \"Gemini\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"gemini\", \"ai-video\", \"computer\"]\n---\n\n# How to Make a Short AI Video with Gemini on Your Computer, Step by Step\n\n> **In short:** You can describe a short clip in plain words, have Gemini generate it on your computer, then edit and download it. Video creation needs a Google AI plan on a personal account (or a qualifying Workspace license on a work or school account), and users must be 18 or older.\n\nGemini can turn a written description into a short moving clip, usually between 3 and 10 seconds long. Google's help center describes the video feature as running on Gemini Omni 1.2 Flash, the company's latest video model. This guide walks you through the computer steps, from opening the feature to saving the finished file.\n\n## Before you start\n- **A Google account** that you can sign in to, plus a computer with a web browser. This guide covers the computer version only. For phone or tablet steps, check the official Gemini help center.\n- **The right plan or license.** A personal account needs a Google AI plan. A work or school account needs a qualifying Workspace license. The help center explains current plan options, and this guide doesn't list prices.\n- **Be 18 or older.** Google says the feature isn't available to users under 18 for now.\n- **Time:** about 20 minutes total, including a few minutes of waiting while the video generates.\n\n## Step 1 — Open Gemini and sign in\nIn your web browser, go to gemini.google.com and sign in with your Google account. You should see Gemini's chat page, with an empty chat and a message box at the bottom. Video creation only works when you're signed in to Gemini Apps, so if you see a sign-in prompt, complete it first. If your browser opens a different Google page, type the address again or look for a sign-in link on the screen. Make sure the account you're signed in with is the one that has the plan or license you need, since that decides whether video is available to you.\nYou'll know it worked when you see the Gemini chat page and your account is the one you intended to use.\n\n## Step 2 — Open the Create video option\nLook at the top left of the page and click **Open Sidebar**. In the sidebar, find and click **Create video**. A video screen opens with a text box where you describe your clip. If you don't see Create video at all, the feature may not be available on your plan, account type or device. Don't worry: this is a common situation, and the Common mistakes section below explains what to check. If the menu looks different on your screen, look for a button or icon that opens the side panel, then search it for a video option.\nYou'll know it worked when the video creation screen appears with a text box ready for your description.\n\n## Step 3 — Describe your video\nYou can optionally pick a template first. Templates are premade styles you apply in one tap, which helps if you don't know where to start. Then click the text box and type a description of the clip you want. Be specific about the subject, the setting and the camera movement. If you want to use your own pictures, click **Add image** or **Add video** and choose files from your computer; you can upload one video and up to five images, and you must have the rights to anything you upload. Uploading videos for editing may not be available in every region, including some US states.\n💬 Example: \"A [animal] running through a [place] at sunrise, filmed with a slow, smooth camera pan.\"\nKeep in mind that Gemini can create a clip from your words, but it can't promise the exact look you have in your head.\nYou'll know it worked when your description is in the text box and the video's shape (landscape by default for text-only prompts) looks right to you.\n\n## Step 4 — Submit and wait\nClick **Submit**. Gemini starts generating your clip, which the help center says can take a few minutes. While it works, you can't use that same chat, so you can start a new chat and come back to the video later. If the video takes much longer than expected, wait a little longer before trying again, and avoid resubmitting the same prompt over and over. If you see an error or nothing happens, try again with a shorter, simpler description.\nYou'll know it worked when the finished video appears in your chat and you can play it.\n\n## Step 5 — Edit the clip with a follow-up prompt\nAfter the video is generated, you can change it by typing another request in the same conversation. You can ask to remove or replace objects or characters, change the camera angle, modify the scene, or extend the video by up to another 10 seconds. Type one change at a time so you can see what each change does.\n💬 Example: \"Change the camera angle to a close-up of the [animal] and keep the same lighting.\"\nIf the edit misses what you wanted, rephrase it with more detail, such as which object to change and what it should look like instead.\nYou'll know it worked when a revised version of the clip appears and reflects the change you asked for.\n\n## Step 6 — Save your clip\nUnder the video, click **Share**. You'll see options to **Share on YouTube** or **Download video**. Click **Download video** to save the file to your computer, then find it in your downloads folder. If you don't see these options under the video, look for a share or download option close to it, or check the official Gemini help center for the current steps.\nYou'll know it worked when the video file appears in your downloads folder and plays on your computer.\n\n## Common mistakes\n- **Expecting video on a plan or account that doesn't include it.** Personal accounts need a Google AI plan, work or school accounts need a qualifying Workspace license, and users under 18 can't use it yet. Fix it by checking your plan or license first, then the official help center.\n- **Uploading pictures you don't have the right to use.** Only upload photos or videos you have rights to, and avoid anything that could violate someone else's rights or privacy. Fix it by using your own images or ones you have permission to use.\n- **Expecting the first result to be perfect.** Generated clips often need a second pass. Fix it by making one clear edit at a time, instead of rewriting everything.\n\n## What this means for you\n- **In everyday life:** Make a short clip for a birthday card, a family slideshow intro, or a silly animal scene to share with friends.\n- **For your business or work:** Create a quick concept video to show a team an idea before spending time on a full production, if your work account has the right license.\n- **If you're just getting started:** Begin with one simple, single-subject prompt and a short clip, then add one edit at a time.\n\n## Try it now\nGo to gemini.google.com on your computer, open **Create video** from the sidebar, and type a one-sentence description of something you'd like to see move. Submit it, and see what comes back.",
+  "original_title": "How to Make a Short AI Video with Gemini on Your Computer, Step by Step"
+}

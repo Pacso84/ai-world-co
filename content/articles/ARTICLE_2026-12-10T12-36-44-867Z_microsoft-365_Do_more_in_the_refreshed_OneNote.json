@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "written_at": "2026-12-13T11:18:53.731Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0040583,
+    "original_draft": "2026-12-10T12-36-44-867Z_microsoft-365_Do_more_in_the_refreshed_OneNote.json",
+    "source_id": "microsoft-365",
+    "source_name": "Microsoft 365 Insider (hivatalos)",
+    "source_link": "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/do-more-in-the-refreshed-onenote/ba-p/4580408",
+    "source_links": [
+      "https://techcommunity.microsoft.com/t5/microsoft-365-insider-blog/do-more-in-the-refreshed-onenote/ba-p/4580408"
+    ],
+    "source_snippet_len": 1500,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 5046,
+    "source_text_key": "867cfaa4ff1f5abb",
+    "source_overlap_words": 9,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-13T11:19:04.568Z",
+    "slug": "onenote-gets-a-fresh-look-and-new-copilot-features",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 824
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [
+        "The article refers to Copilot features generally without always making clear the licensing requirement upfront in the body text",
+        "The Aptos font claim and minimum versions are referenced vaguely without specifying versions, which is fine but slightly thin"
+      ],
+      "verdict": "Well-structured explainer with clear language, proper definitions, and a useful 'What this means for you' section. No prohibited content, no invented facts, and US spellings are correct. Minor caveat that the licensing nuance could be foregrounded slightly more, but overall ready to publish.",
+      "_aiCost": 0.000666672,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-13T11:19:34.988Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a general product refresh/update covering multiple changes (visual redesign, new font, new checkboxes, tag icons, Copilot integration) rather than introducing ONE specific named feature that users can go use",
+    "image_v": 2,
+    "image_at": "2026-12-13T11:22:22.264Z",
+    "seo": {
+      "keywords": [
+        "OneNote Copilot",
+        "OneNote new look",
+        "OneNote default font Aptos",
+        "Copilot in OneNote",
+        "OneNote Copilot license",
+        "turn OneNote notes into Word",
+        "OneNote visual refresh"
+      ],
+      "seo_title": "OneNote Adds Copilot Features and a Fresh Look",
+      "meta_description": "The OneNote update adds a cleaner look, a new default font, and Copilot tools that search notes and turn them into Word, Excel, or PowerPoint files.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-13T11:23:02.328Z"
+    },
+    "fact_verified_at": "2026-12-13T11:24:58.506Z"
+  },
+  "article_markdown": "---\ntitle: \"OneNote Gets a Fresh Look and New Copilot Features\"\nsubtitle: \"Microsoft's refresh brings a cleaner design, a new default font, and Copilot tools that can search, summarize, and organize your notes.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"onenote\", \"copilot\", \"microsoft-365\", \"note-taking\", \"productivity\"]\n---\n\n# OneNote Gets a Fresh Look and New Copilot Features\n\n> **In short:** Microsoft says OneNote now has a cleaner design and a new default font, plus Copilot features that can search your notebooks, draft content, and turn notes into Word, Excel, or PowerPoint files. The Copilot part needs a commercial license, and the rollout is staged.\n\nAfter a busy week of meetings, your notes can sprawl across several pages and notebooks, mixing handwritten reminders, to-do lists, and typed minutes. Microsoft's update aims to help you find what matters in that pile, without reading every page again.\n\n## What changed visually\n\nMicrosoft describes the update as a visual refresh for OneNote on Windows and iPad. The look is meant to feel cleaner and more modern. The default font is now Aptos, the typeface used across the rest of Microsoft 365, so your notes look more like your other Office files.\n\nThe company also changed two smaller things you will notice quickly:\n\n- **To-do checkboxes:** Microsoft says people found the old round to-do markers looked like radio buttons, and the purple fill felt too loud. The new version uses rounded squares, which read more clearly as checkboxes.\n- **Tag icons:** The icons for every tag type were refreshed to match the new checkboxes. (A tag is a small marker you attach to a line of text, such as \"to-do\" or \"important.\")\n\nThe Copilot button also moved to a consistent spot. According to Microsoft, it sits in the ribbon (the toolbar strip across the top of the window) at the top right, matching the other Microsoft 365 apps. If you prefer it at the bottom, Microsoft says you can right-click the Copilot icon and choose the option to move it there.\n\n## What Copilot can do with your notes\n\nCopilot is Microsoft's AI assistant. In OneNote, it can read your notebooks and answer questions about them. Microsoft says it understands handwritten ink, ink annotations (the marks you make on top of other content), printouts, and embedded PDF, Word, Excel, and PowerPoint files.\n\nMicrosoft separates two modes:\n\n- **Chat:** Use this when you want answers in the conversation and nothing changed on the page.\n- **Allow editing:** Use this when you want Copilot to change the notebook itself, such as refining a page, adding or renaming pages and sections, or reorganizing content.\n\nYou might ask Copilot to pull together a briefing from notes across several open notebooks before a client call. Or you might ask it to rename pages in a section based on what each page contains. Microsoft also says Copilot can turn notes into a Word document, an Excel sheet, or a PowerPoint presentation, and draft emails.\n\n## Know the limits first\n\nMicrosoft lists several known issues:\n\n- Copilot can only read and edit notebooks linked to the licensed account.\n- It can only edit the notebook that is open when you start the Copilot chat.\n- It may limit how many items you can change at once.\n- Some actions are not yet available inside OneNote.\n\nMicrosoft also notes that features on this rollout may be paused, adjusted, or removed while it watches quality and performance.\n\n## What this means for you\n\n- **In everyday life**: The visual refresh and new tag icons are useful for personal lists and journals, even without Copilot. You don't need an AI feature to enjoy the cleaner look.\n- **For your business or work**: If your company uses Microsoft 365 with a commercial Copilot license, the meeting-notes workflow is the main draw. Ask Copilot to summarize a notebook before a follow-up, not after.\n- **If you're just getting started**: Check whether the visual refresh has reached your app version before you look for it. Microsoft lists minimum versions for Windows and iPad, and says the Aptos font and tag icons are rolling out to more platforms.\n- **If you already use it**: Try asking Copilot to update a single page into a status update, then review every change it makes before you share it. Because Copilot can only edit the notebook you have open, plan your edits one notebook at a time.\n\nMicrosoft asks for feedback. For Copilot answers, use the thumbs-up or thumbs-down controls. On Windows, select Help, then Feedback. On iPad, open Settings and choose Send Feedback.\n\n## Wrap-up\n\nOneNote's update is mostly about a cleaner look and a Copilot that works directly with your notes, but access depends on your version and license. Check your app's version today, then open a notebook you use often and see whether the new Copilot button is there for you. For current pricing and plan details, visit the official Microsoft 365 pricing page.",
+  "original_title": "Do more in the refreshed OneNote"
+}

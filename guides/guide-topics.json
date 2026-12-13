@@ -9980,7 +9980,7 @@
       "proposed_at": "2026-11-25T06:06:03.711Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-11-29T04:31:52.005Z",
+        "at": "2026-12-13T11:19:48.358Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -10633,7 +10633,12 @@
         "file": "ARTICLE_2026-12-07T05-48-06-604Z_elevenlabs_Introducing_Audio_Effects_in_ElevenCreative.json",
         "title": "Introducing Audio Effects in ElevenCreative"
       },
-      "created_at": "2026-12-07T05:50:19.984Z"
+      "created_at": "2026-12-07T05:50:19.984Z",
+      "horgony": {
+        "at": "2026-12-13T11:19:48.358Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-upload-your-resume-to-perplexity-and-get-gap-feedback",
@@ -10677,13 +10682,26 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Explain the three specific subdomain URLs, what each does (no AI answers, strict safe search, or both), and how to switch to them as your default search engine",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-12-07T20-35-15-733Z_brave-leo_Brave_Search_now_offers_new_sites_with_no-AI__Safe.json",
         "title": "Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults, giving schools and families better control over their AI experience"
       },
-      "created_at": "2026-12-07T20:36:44.492Z"
+      "created_at": "2026-12-07T20:36:44.492Z",
+      "horgony": {
+        "at": "2026-12-13T11:19:48.358Z",
+        "ok": true,
+        "url": "https://brave.com/blog/search-subdomains/"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://brave.com/blog/search-subdomains/",
+          "title": "Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults, giving schools and families better control over their AI experience | Brave"
+        }
+      ],
+      "written_at": "2026-12-13T11:20:59.842Z"
     },
     {
       "id": "how-to-create-promo-videos-from-your-photos-in-pomelli",
@@ -11058,6 +11076,40 @@
         "title": "Get more out of the Gemini app with new plugins"
       },
       "created_at": "2026-12-12T01:10:12.856Z"
+    },
+    {
+      "id": "how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s",
+      "company": "Google",
+      "tool": "Gemini",
+      "title": "How to Make a Short AI Video with Gemini on Your Computer, Step by Step",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Explain how to ask Gemini for a short video, what to do if video creation isn't offered on your plan or device, and how to save the clip once it's ready.",
+      "status": "done",
+      "icon": "📱",
+      "proposed_at": "2026-12-13T11:19:48.319Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "how to make ai videos",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-13"
+      },
+      "horgony": {
+        "at": "2026-12-13T11:19:48.358Z",
+        "ok": true,
+        "url": "https://support.google.com/gemini/answer/16126339"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/16126339",
+          "title": "Generate videos with Gemini Apps - Computer"
+        }
+      ],
+      "written_at": "2026-12-13T11:20:40.922Z"
     }
   ],
   "trend_proba": [
@@ -11224,6 +11276,10 @@
     {
       "kifejezes": "how to use suno studio",
       "at": "2026-12-11T03:16:34.318Z"
+    },
+    {
+      "kifejezes": "how to make ai videos",
+      "at": "2026-12-13T11:19:35.213Z"
     }
   ]
 }

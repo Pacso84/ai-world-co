@@ -1,14 +1,4 @@
 {
-  "2026-11-04": [
-    {
-      "at": "2026-11-04T03:55:04.838Z",
-      "file": "WRITER_2026-11-04T03-51-29-898Z_samsung-newsroom_Upgraded_Sleep_Apnea_Feature_Now_Available_on_Gala.json",
-      "action": "hold",
-      "reasons": [
-        "AI-bíró nem elérhető (érthetetlen AI-válasz: credible mező hiányzik) — visszatartva a következő futásig"
-      ]
-    }
-  ],
   "2026-11-06": [
     {
       "at": "2026-11-06T04:08:55.626Z",
@@ -278,6 +268,25 @@
         "The article lists 'Hindi-free Indonesian' as one of the new languages added — this is a fabrication/garbled rendering. The official announcement lists 'Indonesian' as a new supported language; there is no 'Hindi-free Indonesian' language. This appears to be a confused insertion not supported by the source."
       ],
       "confidence": 9
+    }
+  ],
+  "2026-12-13": [
+    {
+      "at": "2026-12-13T11:19:08.134Z",
+      "file": "WRITER_2026-12-12T23-40-24-413Z_github-copilot-changelog_Decision_models_in_GitHub_Copilot.json",
+      "action": "hold",
+      "reasons": [
+        "AI-bíró nem elérhető (érthetetlen AI-válasz: credible mező hiányzik) — visszatartva a következő futásig"
+      ]
+    },
+    {
+      "at": "2026-12-13T11:21:19.129Z",
+      "file": "WRITER_GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "action": "block",
+      "reasons": [
+        "The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video generates' — the official help article does not mention a 20-minute estimate; the time claim is an unsupported specific."
+      ],
+      "confidence": 3
     }
   ]
 }

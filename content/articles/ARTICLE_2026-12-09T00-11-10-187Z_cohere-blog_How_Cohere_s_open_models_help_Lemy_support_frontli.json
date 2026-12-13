@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "written_at": "2026-12-13T11:18:37.940Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037256,
+    "original_draft": "2026-12-09T00-11-10-187Z_cohere-blog_How_Cohere_s_open_models_help_Lemy_support_frontli.json",
+    "source_id": "cohere-blog",
+    "source_name": "Cohere (hivatalos)",
+    "source_link": "https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers",
+    "source_links": [
+      "https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers"
+    ],
+    "source_snippet_len": 139,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "04e946bca687815a",
+    "source_overlap_words": 6,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-13T11:18:57.707Z",
+    "slug": "how-ai-search-helps-social-workers-find-local-services-faster",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 685
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer that explains technical terms (Embed, Rerank) in accessible language, attributes claims to the source, and includes all required sections including a useful 'What this means for you' with actionable advice for different reader types.",
+      "_aiCost": 0.0026592,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-13T11:19:17.127Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a company case study about how nuAmple built Lemy using Cohere's models - no new feature for everyday users to actually use",
+    "image_v": 2,
+    "image_at": "2026-12-13T11:21:46.612Z",
+    "seo": {
+      "keywords": [
+        "AI resource finder for social workers",
+        "find local services with AI",
+        "community resource search tool",
+        "Lemy nuAmple",
+        "plain language search community resources",
+        "211 Ontario search"
+      ],
+      "seo_title": "AI Search Helps Social Workers Find Local Services",
+      "meta_description": "See how Lemy, a tool built on Cohere's models, lets social workers describe a person's situation in one sentence and search several sources at once.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-13T11:22:44.585Z"
+    },
+    "fact_verified_at": "2026-12-13T11:25:32.323Z"
+  },
+  "article_markdown": "---\ntitle: \"How AI Search Helps Social Workers Find Local Services Faster\"\nsubtitle: \"A look at how Lemy, a tool built on Cohere's models, lets frontline staff search community resources in plain language.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"ai-search\", \"nonprofits\", \"social-services\", \"embeddings\", \"cohere\"]\n---\n\n# How AI Search Helps Social Workers Find Local Services Faster\n\n> **In short:** Lemy is an AI resource-finder built by nuAmple for social workers and nonprofit staff. Powered by Cohere's models, it lets a worker describe a person's situation in one sentence and searches several sources at once, so the right local service is easier to find.\n\nA frontline worker at a shelter or community center often hears a request like this: a mother with two kids was just evicted and needs food tonight. The answer might exist, but it could be buried in a directory under a different name. Here is how one organization is trying to close that gap.\n\n## The problem with keyword search\n\nMost local service directories work on keywords. You type a word, and the system looks for that exact word in a listing. If one listing says \"hygiene served\" and another says \"has showers,\" a search for showers may miss the first one entirely.\n\nThe announcement says Ontario alone has more than 60,000 community programs and services, many of them stored in systems like this. Those systems also tend to forget your previous searches, so every query starts from zero.\n\n## How Lemy approaches it\n\nAccording to the announcement, nuAmple's CEO, John Rademaker, built Lemy around a simple idea: let people describe the need in ordinary words. Lemy's name is short for \"let me help you.\"\n\nCohere's models do much of the behind-the-scenes work. Two of them matter most here:\n\n- **Embed** (a model that turns text into numbers that capture its meaning, so similar ideas land near each other). This is what lets \"needs a shower\" match \"hygiene served.\"\n- **Rerank** (a model that reorders search results so the most relevant ones appear first).\n\nThe announcement says Lemy can search an organization's own internal resources, public directories such as 211 Ontario, and partner lists together. The worker types one sentence instead of running several separate searches. Each organization's setup can also be tailored to its own workflows and trusted local partners.\n\n## Why this matters beyond one tool\n\nThe bigger lesson is about how people actually talk. Nobody describes a crisis in database field names. Natural language, meaning everyday wording, is what makes a tool like this usable on a busy shift.\n\nRademaker also makes a point that deserves attention: AI is not meant to replace human connection. In his words, the technology can give a worker more time for the real work. The announcement presents Lemy as a way to reduce burnout by cutting the time spent hunting for information.\n\n## What this means for you\n\n- **In everyday life**: Ask people you know who volunteer or work in community services how they look up help for others. Their workarounds show what a better search tool would need to do.\n- **For your business or work**: If you run a small nonprofit or help clients find services, list your local resources in plain, descriptive sentences. Clear wording helps both people and search systems find them.\n- **If you're just getting started**: Learn the difference between keyword search and meaning-based search. Try typing a real need in full sentences into any search tool you already use and notice what comes back.\n- **If your organization already uses Lemy**: Try describing a complex case in full detail, then compare it with a shorter version. Notice which wording returns the most useful options.\n\n## Wrap-up\n\nLemy shows how AI search can help people who serve others by letting them ask in their own words, while Cohere's Embed and Rerank models handle the matching behind the scenes. For your next step, pick one local resource you already know about and write a plain-language description of it, the way someone in crisis might describe the need it meets. Clear descriptions make help easier to find.",
+  "original_title": "How Cohere’s open models help Lemy support frontline workers"
+}

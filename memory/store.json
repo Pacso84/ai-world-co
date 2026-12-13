@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-12T23:40:42.291Z"
+    "updated": "2026-12-13T11:23:08.465Z"
   },
   "items": [
     {
@@ -12,9 +12,9 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 1016,
-      "salience": 0.9997720138888889,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 1020,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -26,9 +26,9 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 1485,
-      "salience": 0.9997720138888889,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 1489,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-12T23:40:42.291Z",
-      "accessCount": 386,
+      "lastAccessed": "2026-12-13T11:23:08.465Z",
+      "accessCount": 387,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-12T23:40:42.291Z",
-      "accessCount": 383,
+      "lastAccessed": "2026-12-13T11:23:08.465Z",
+      "accessCount": 384,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-12T23:40:42.291Z",
-      "accessCount": 376,
+      "lastAccessed": "2026-12-13T11:23:08.465Z",
+      "accessCount": 377,
       "salience": 1,
       "tier": "hot"
     },
@@ -1275,12 +1275,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T01:52:26.985Z",
-      "lastAccessed": "2026-12-05T16:49:50.221Z",
-      "accessCount": 48,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-13T11:21:19.135Z",
+      "accessCount": 49,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 46,
-      "lastRepeat": "2026-12-05T16:49:50.221Z"
+      "repeats": 47,
+      "lastRepeat": "2026-12-13T11:21:19.135Z"
     },
     {
       "id": "m1784253930864616",
@@ -2059,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-12T01:11:13.024Z",
-      "accessCount": 330,
-      "salience": 0.999815987037037,
+      "lastAccessed": "2026-12-13T11:20:41.360Z",
+      "accessCount": 332,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,9 +2567,9 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 869,
-      "salience": 0.9997720138888889,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 873,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3503,12 +3503,12 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-12T01:11:13.024Z",
-      "accessCount": 338,
-      "salience": 0.999815987037037,
+      "lastAccessed": "2026-12-13T11:21:22.137Z",
+      "accessCount": 341,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 19,
-      "lastRepeat": "2026-12-06T05:29:07.322Z"
+      "repeats": 20,
+      "lastRepeat": "2026-12-13T11:21:22.137Z"
     },
     {
       "id": "m1784858734295472",
@@ -3950,9 +3950,9 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 569,
-      "salience": 0.9997720138888889,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 573,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -4543,9 +4543,9 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 568,
-      "salience": 0.9997720138888889,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 572,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -6098,9 +6098,9 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 103,
-      "salience": 0.9997720138888889,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 107,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -6321,12 +6321,12 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-12T01:11:50.682Z",
-      "accessCount": 356,
-      "salience": 0.9998334212962963,
+      "lastAccessed": "2026-12-13T11:21:19.120Z",
+      "accessCount": 359,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 51,
-      "lastRepeat": "2026-12-12T01:11:50.682Z"
+      "repeats": 52,
+      "lastRepeat": "2026-12-13T11:21:19.120Z"
     },
     {
       "id": "m1787014595442513",
@@ -6717,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-12T01:11:13.024Z",
-      "accessCount": 336,
-      "salience": 0.999815987037037,
+      "lastAccessed": "2026-12-13T11:20:41.360Z",
+      "accessCount": 338,
+      "salience": 1,
       "tier": "hot",
       "repeats": 24,
       "lastRepeat": "2026-11-28T05:30:18.690Z"
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: The article lists 'Hindi-free Indonesian' as one of the new languages added — this is a fabrication/garbled rendering. The official announcement lists — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video gener — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-09T00:13:13.287Z",
-      "accessCount": 63,
-      "salience": 0.6904128902777777,
+      "lastAccessed": "2026-12-13T11:21:19.131Z",
+      "accessCount": 64,
+      "salience": 0.8404128902777778,
       "tier": "hot",
-      "repeats": 63,
-      "lastRepeat": "2026-12-09T00:13:13.287Z"
+      "repeats": 64,
+      "lastRepeat": "2026-12-13T11:21:19.131Z"
     },
     {
       "id": "m1788833241347628",
@@ -11718,9 +11718,9 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 81,
-      "salience": 0.9997720134259259,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 85,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12134,9 +12134,9 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-12T01:11:13.024Z",
-      "accessCount": 59,
-      "salience": 0.9998159865740741,
+      "lastAccessed": "2026-12-13T11:20:41.360Z",
+      "accessCount": 61,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12389,9 +12389,9 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-12T01:11:13.024Z",
-      "accessCount": 31,
-      "salience": 0.9998159865740741,
+      "lastAccessed": "2026-12-13T11:20:41.360Z",
+      "accessCount": 33,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12419,9 +12419,9 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-12T01:11:13.024Z",
-      "accessCount": 31,
-      "salience": 0.9998159865740741,
+      "lastAccessed": "2026-12-13T11:20:41.360Z",
+      "accessCount": 33,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12434,9 +12434,9 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-12T01:11:13.024Z",
-      "accessCount": 24,
-      "salience": 0.9998159865740741,
+      "lastAccessed": "2026-12-13T11:20:41.360Z",
+      "accessCount": 26,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12704,9 +12704,9 @@
         "article"
       ],
       "created": "2026-12-07T20:36:12.551Z",
-      "lastAccessed": "2026-12-12T01:09:38.042Z",
-      "accessCount": 25,
-      "salience": 0.9997720134259259,
+      "lastAccessed": "2026-12-13T11:18:38.410Z",
+      "accessCount": 29,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12782,6 +12782,51 @@
       "lastAccessed": "2026-12-12T01:09:24.062Z",
       "accessCount": 0,
       "salience": 0.9997655412037038,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797160879125205",
+      "scope": "guide",
+      "text": "The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video generates' — the official help article does not mention a 20-minute estimate; the time claim is an unsupported specific.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-13T11:21:19.125Z",
+      "lastAccessed": "2026-12-13T11:21:19.125Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797160882141677",
+      "scope": "guide",
+      "text": "Step 3 is thin: 'look for the settings menu on the page, usually a gear icon or a menu link near the search box' with no fallback or exact path for a beginner",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-13T11:21:22.141Z",
+      "lastAccessed": "2026-12-13T11:21:22.141Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797160882146455",
+      "scope": "guide",
+      "text": "Step 4 gives generic browser instructions ('look for a section about search engines') without naming specific browsers or fallbacks for differing layouts",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-13T11:21:22.146Z",
+      "lastAccessed": "2026-12-13T11:21:22.146Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],
