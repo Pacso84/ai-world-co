@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "written_at": "2026-12-13T11:17:57.693Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0040548,
+    "original_draft": "2026-12-12T23-40-24-413Z_github-copilot-changelog_Decision_models_in_GitHub_Copilot.json",
+    "source_id": "github-copilot-changelog",
+    "source_name": "GitHub Changelog – Copilot (hivatalos)",
+    "source_link": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+    "source_links": [
+      "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    ],
+    "source_snippet_len": 499,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 5808,
+    "source_text_key": "0ce448c3563196c2",
+    "source_overlap_words": 9,
+    "merged_from": 2,
+    "merged_theme": "GitHub Copilot product updates",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-13T11:21:10.181Z",
+    "slug": "github-copilot-s-new-decision-models-and-fusion-mode-explained",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 874
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [
+        "Effort level recommendations attributed to GitHub without confirming they appear in the source"
+      ],
+      "verdict": "Strong explainer with clear structure, accessible language, and a proper 'What this means for you' section. Model and product names match the verified source; minor concern is attributing the Standard/High/Max guidance to GitHub without source confirmation, but it is presented as a general suggestion.",
+      "_aiCost": 0.000631688,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1,
+      "nev_felulbiralva": {
+        "nevek": [
+          "gpt-6-luna-decisions",
+          "microsoft-decision-1-1"
+        ],
+        "kivett_kifogasok": [
+          "Factual risk: decision model names 'gpt-6-luna-decisions' and 'microsoft-decision-1-1' look fabricated and not supported by the source"
+        ]
+      }
+    },
+    "image_v": 2,
+    "image_at": "2026-12-13T11:22:39.827Z",
+    "seo": {
+      "keywords": [
+        "GitHub Copilot Fusion",
+        "GitHub Copilot decision models",
+        "Copilot Fusion mode explained",
+        "what is Copilot Fusion",
+        "GitHub Copilot SDK decision models",
+        "AI coding model selection GitHub"
+      ],
+      "seo_title": "GitHub Copilot Fusion Mode and Decision Models Explained",
+      "meta_description": "GitHub's new decision models and Copilot Fusion aim to make AI coding faster on simple steps and stronger on hard ones. Here's what each one does.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-13T11:23:08.283Z"
+    },
+    "fact_verified_at": "2026-12-13T11:24:24.485Z"
+  },
+  "article_markdown": "---\ntitle: \"GitHub Copilot's New Decision Models and Fusion Mode, Explained\"\nsubtitle: \"GitHub's two recent updates aim to make AI coding tools faster on simple steps and stronger on hard ones. Here's what that means for you.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"github-copilot\", \"ai-coding\", \"ai-agents\", \"developer-tools\", \"getting-started\"]\n---\n\n# GitHub Copilot's New Decision Models and Fusion Mode, Explained\n\n> **In short:** GitHub has released decision models in public preview for its Copilot SDK and clients, and made Copilot Fusion generally available on all Copilot plans. Fusion picks a mix of AI models for each step of a coding task, so routine steps stay cheap and hard ones get more power.\n\nAI coding helpers rarely do one thing at a time. They read files, run tests, and fix small errors over and over, sometimes hundreds of times for a single task. GitHub's two recent updates both focus on one question: how does the tool decide which steps need its most powerful thinking?\n\n## Decision models: quick yes-or-no answers for automated tools\n\nA **decision model** is a small AI model built to answer a narrow question, such as \"Does this issue need a human to look at it?\" or \"Which of these three workflows fits this request?\" It skips the long back-and-forth of a normal chat and returns a structured answer, along with a probability for each option.\n\nGitHub says these models are meant for programs and automated workflows, not for people typing into a chat window. They do not appear in the interactive model pickers. Developers can reach them in two main ways:\n\n- **Through the Copilot SDK.** An SDK (software development kit, a toolkit that lets programmers build their own tools) can send up to 32 structured questions in one request, sharing the same background information. A related call lists which decision models are available, such as the ones named gpt-6-luna-decisions and microsoft-decision-1-1.\n- **From the command line.** Using the `copilot -p` command with the `--decision` option, a script can pass in text and receive a short answer, either as plain text or as JSONL (JSON Lines, a format that stores one result per line, which scripts can read easily).\n\nThink of it like a receptionist who sorts incoming mail into piles before anyone reads it in full. The sorting is quick and inexpensive, and the detailed work happens later.\n\n## Copilot Fusion: choosing the right amount of thinking\n\nCopilot Fusion is GitHub's system for deciding, turn by turn, how a coding agent should work. GitHub explains that a single task can involve many model calls, and most of them are routine. If every call used the strongest model, the bill would climb for no real benefit. If every call used a lighter model, the hard steps could fail.\n\nAccording to GitHub, Fusion handles this by choosing a plan for each turn. A plan can be:\n\n- **Single:** one model handles the step. Most steps end here.\n- **Cascade:** a lighter model tries first, then a separate judge scores the result from 1 to 5. Scores of 3 or higher are accepted. Lower scores send the work to a stronger model.\n- **Critique:** one model drafts the work, several reviewers from a different model family check it, and the drafting model revises.\n\nYou choose an effort level: Standard, High, or Max. GitHub suggests Standard for quick edits and questions, High for most feature work and debugging, and Max for large refactors, migrations, or hard terminal tasks. Fusion still adapts within each level, so easy steps stay cheap.\n\nGitHub also notes a hidden cost. Switching models in the middle of a long session can be expensive, because the provider has to process the whole conversation again. For that reason, Fusion keeps one main model for a conversation unless the task has truly changed.\n\n## What this means for you\n\n- **In everyday life**: If you are not a developer, the main takeaway is that AI tools are being designed to spend effort where it counts. You do not need to manage that yourself, but it helps to know why a simple request and a complicated one may feel different.\n- **For your business or work**: If your team builds software or runs automated workflows, decision models could handle quick routing and yes-or-no checks, leaving the heavier work to the main coding agent. Ask your technical lead whether your SDK or command-line setup supports them.\n- **If you're just getting started**: Begin by reading the official Copilot SDK documentation. Learn what an SDK is and which tasks your team repeats most often. That list will show where automation could help.\n- **If you already use it**: Try a small script that sends a yes-or-no question through the `--decision` option, using piped text as shared background. Check whether the JSONL output is easy for your existing tools to read before you build anything bigger.\n\n## Wrap-up\n\nGitHub's updates describe two ideas working together: quick, cheap decisions for routine questions, and deeper, more careful work when a task is hard. You do not need to understand every detail to benefit. Start by reading the Copilot SDK documentation linked from GitHub's announcement, and note one repetitive task in your work that a quick yes-or-no check could handle.",
+  "original_title": "Decision models in GitHub Copilot"
+}

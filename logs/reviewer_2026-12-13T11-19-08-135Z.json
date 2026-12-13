@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-12-13T11:18:53.918Z",
+  "total": 4,
+  "passed": 3,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.009220252,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-09T00-11-10-187Z_cohere-blog_How_Cohere_s_open_models_help_Lemy_support_frontli.json",
+      "article": "ARTICLE_2026-12-09T00-11-10-187Z_cohere-blog_How_Cohere_s_open_models_help_Lemy_support_frontli.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0026592
+    },
+    {
+      "writer": "WRITER_2026-12-09T23-03-05-288Z_openai-blog_How_much_water_and_electricity_does_AI_use_.json",
+      "article": "ARTICLE_2026-12-09T23-03-05-288Z_openai-blog_How_much_water_and_electricity_does_AI_use_.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.000837508
+    },
+    {
+      "writer": "WRITER_2026-12-10T12-36-44-867Z_microsoft-365_Do_more_in_the_refreshed_OneNote.json",
+      "article": "ARTICLE_2026-12-10T12-36-44-867Z_microsoft-365_Do_more_in_the_refreshed_OneNote.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.000666672
+    }
+  ],
+  "truth_held": 1,
+  "finished_at": "2026-12-13T11:19:08.135Z",
+  "duration_seconds": 14.217
+}

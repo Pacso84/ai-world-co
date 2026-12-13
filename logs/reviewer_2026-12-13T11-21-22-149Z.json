@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-12-13T11:21:00.015Z",
+  "total": 3,
+  "passed": 1,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.005902138,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-12T23-40-24-413Z_github-copilot-changelog_Decision_models_in_GitHub_Copilot.json",
+      "article": "ARTICLE_2026-12-12T23-40-24-413Z_github-copilot-changelog_Decision_models_in_GitHub_Copilot.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.000631688
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+      "rejected": "REJECTED_GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+      "decision": "FAIL",
+      "score": 8,
+      "cost_usd": 0.000869196
+    }
+  ],
+  "nev_felulbiralva": [
+    {
+      "file": "WRITER_2026-12-12T23-40-24-413Z_github-copilot-changelog_Decision_models_in_GitHub_Copilot.json",
+      "cim": "Decision models in GitHub Copilot",
+      "nevek": [
+        "gpt-6-luna-decisions",
+        "microsoft-decision-1-1"
+      ],
+      "ujrabiralat": true,
+      "dontes": "PASS"
+    },
+    {
+      "file": "WRITER_GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "cim": "How to Make a Short AI Video with Gemini on Your Computer, Step by Step",
+      "nevek": [
+        "Gemini Omni 1.2 Flash"
+      ],
+      "ujrabiralat": true,
+      "dontes": "PASS"
+    }
+  ],
+  "truth_blocked": 1,
+  "finished_at": "2026-12-13T11:21:22.149Z",
+  "duration_seconds": 22.134
+}
