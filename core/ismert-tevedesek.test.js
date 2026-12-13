@@ -443,6 +443,22 @@ await t('🧭 11-11 (6b): Alexa „Household az appban” + Apple „mondatbefej
   nincs('**En resumen:** Apple Intelligence no termina por ti un mensaje nuevo mientras escribes la primera palabra.', 'es');
 });
 
+await t('🤖 12-13: „Grok csak X Premium+-szal” (ISMÉTLŐDŐ) — fogja mindhárom nyelven a valódi élő mondatokat; a javított, ingyenes szintet említő mondatot nem', () => {
+  // pozitív példa = a 12-13-i javítás előtti élő mondat (summarise-a-long-news-article-into-key-bullet-points-using-g; en/hu/es)
+  van('grok-csak-premium-plus', '- An active X Premium+ subscription, as Grok is only available to subscribers of X\'s highest tier.', 'en');
+  van('grok-csak-premium-plus', '- **No Grok access:** Grok is a premium feature, so if you can\'t find it or get an error, ensure your X subscription is the highest tier (X Premium+). The fix is to upgrade your X subscription.', 'en');
+  van('grok-csak-premium-plus', '- Aktív X Premium+ előfizetésre van szükséged, mivel Grok csak az X legmagasabb szintű előfizetői számára érhető el.', 'hu');
+  van('grok-csak-premium-plus', '- **Nincs Grok hozzáférés:** Grok prémium funkció, így ha nem találod, vagy hibaüzenetet kapsz, győződj meg róla, hogy az X előfizetésed a legmagasabb szintű (X Premium+).', 'hu');
+  van('grok-csak-premium-plus', '- Una suscripción activa a X Premium+, ya que Grok solo está disponible para los suscriptores del nivel más alto de X.', 'es');
+  van('grok-csak-premium-plus', '- **Sin acceso a Grok:** Grok es una función premium, así que si no puedes encontrarla o recibes un error, asegúrate de que tu suscripción a X sea del nivel más alto (X Premium+).', 'es');
+  nincs('- An X account. Grok works on a free X account with limited use; paid X Subscription plans add more.', 'en');
+  nincs('Grok is free to try on X; you don\'t need Premium+ to use it.', 'en');
+  nincs('If you have X Premium+ today, choose Premium or higher to keep your X Premium+ benefits on Grok.', 'en');
+  nincs('Use Premium+ only for the extra creator features.', 'en'); // „szovegben”: Grok nélküli szövegben nem szabály
+  nincs('- X-fiók. A Grok ingyenes X-fiókkal is működik, korlátozott használattal.', 'hu');
+  nincs('- Una cuenta de X. Grok funciona con una cuenta gratuita de X, con uso limitado.', 'es');
+});
+
 await t('📅 LEJÁRAT: a „GPT Store bezárt” 2026-12-11-ig téves, onnan igaz (OpenAI kivezeti az egyedi GPT-ket)', () => {
   const s = 'OpenAI shut down the GPT Store.';
   assert.deepEqual(tevedesekASzovegben(s, 'en', '2026-12-10').map(x => x.id), ['gpt-store-megszunt']);
