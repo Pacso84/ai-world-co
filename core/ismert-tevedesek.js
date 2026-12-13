@@ -479,6 +479,22 @@ export const TEVEDESEK = [
       hu: { mind: [], egyik: [/Apple Intelligence prediktív szövegbevitel/iu, /három (?:világos)?szürke buborék/iu, /Apple Intelligence[^.\n]{0,40}befejezz?e a mondat/iu], nem: [/nem fejez(?:i)? be/iu] },
       es: { mind: [], egyik: [/escritura predictiva de Apple Intelligence/iu, /tres burbujas (?:gris|grises)/iu, /Apple Intelligence[^.\n]{0,40}termin\w* (?:tus|las|la|tu) (?:frases?|oraci[oó]n(?:es)?)/iu], nem: [/no termina/iu] }
     }
+  },
+  {
+    // ISMÉTLŐDŐ tévedés: 11-02-án a grok-on-x útmutatóban kézzel javítva (fact_human_note), 12-13-án a
+    // summarise-a-long-news-article…-using-grok útmutatóban (en/hu/es) újra — a tény-ellenőrző 12-12-én jelezte.
+    id: 'grok-csak-premium-plus',
+    leiras: 'Grok: „csak X Premium+ előfizetőknek / az X legmagasabb szintjén érhető el”, „frissíts Premium+-ra” — a Grok ingyenes X-fiókkal is elérhető korlátozott használattal; a fizetős csomagok (ma The X Subscription: Plus, Premium, Super, Ultra) több használatot adnak (docs.grok.com/x-subscription/pricing és /x-premium, docs.grok.com/grok/faq: „Grok\'s free tier limits”; 11-02-án és 12-13-án javítva).',
+    javitas: 'Grok is not limited to X Premium+ or "the highest tier": a free X account includes Grok with limited use, and the paid plans of The X Subscription (Plus, Premium, Super, Ultra) add more usage (docs.grok.com/x-subscription). Never tell readers they need Premium+ or must upgrade to the top tier to use Grok.',
+    szovegben: /Grok/,
+    nyelvek: {
+      en: { mind: [alak(['Premium+', 'Premium Plus'])], egyik: [alak(['only', 'exclusively', 'highest tier', 'top tier', 'upgrade'])],
+        nem: [alak(['free']), /(?:don['’]t|do not|doesn['’]t|does not|isn['’]t|is not|not)\s+(?:need|require|only|limited)/iu] },
+      hu: { mind: [alak(['Premium+', 'Premium Plus'])], egyik: [alak(['csak', 'kizárólag', 'legmagasabb', 'legfelső', 'frissítése', 'frissítsd'])],
+        nem: [alak(['ingyenes', 'ingyen', 'nem kell', 'nincs szükség'])] },
+      es: { mind: [alak(['Premium+', 'Premium Plus'])], egyik: [alak(['solo', 'sólo', 'únicamente', 'exclusivamente', 'nivel más alto', 'actualizar'])],
+        nem: [alak(['gratis', 'gratuita', 'gratuito', 'no necesitas', 'no hace falta'])] }
+    }
   }
 ];
 
