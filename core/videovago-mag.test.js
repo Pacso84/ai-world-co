@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
   rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg,
-  alapModell, szavakSzerkesztve, forrasIdo, mobilEszkoz, MODELL_MB, feliratElrendez,
+  alapModell, alapEszkoz, szavakSzerkesztve, forrasIdo, mobilEszkoz, MODELL_MB, feliratElrendez,
   TISZTITO_HZ, TISZTITO_KESES, TISZTITO_VARAKOZAS_MS, pcmRms, tisztitasNema, tisztitasHossz, tisztitasKesesLevag, tisztitasLepesek, tisztitasFutatas, pcmSzelet
 } from './videovago-mag.js';
 
@@ -448,6 +448,24 @@ await (async () => {
 t('🌐 a mag böngészőben is fut: nincs import/require/document/window/process', () => {
   const src = readFileSync(join(ROOT, 'core', 'videovago-mag.js'), 'utf-8').replace(/\/\/.*$/gm, '');
   for (const sz of ['import ', 'require(', 'document.', 'window.', 'process.']) assert.equal(src.includes(sz), false, 'tiltott: ' + sz);
+});
+
+// ── 12-13: VALÓDI TELEFONOS MÉRÉS (a user Redmi Note 14 Pro 5G-je, Chrome 158, adb-n át vezérelve, saját 59 s-os
+// videóval, 2 futás): a telefon Chrome-jában VAN WebGPU-adapter, és azon a felirat ÜRES-közeli — tiny 16 szó, base
+// 10 szó, MINDKÉT futásban; ugyanaz a tiny CPU-n (wasm) 223 szó. Az élő vágó telefonon tiny-t kért, de az eszközt a
+// workerre hagyta → WebGPU-t választott → a telefonos felirat használhatatlan lett volna. Telefonon: MINDIG wasm.
+// (Idő a wasm-úttal: hang 0,8 s + átírás 34 s + render 37 s ≈ 72 s egy 59 s-os videóra.)
+t('📱 alapEszkoz: telefonon MINDIG wasm (a mobil WebGPU-felirat üres volt), asztalon a worker dönt', () => {
+  const REDMI = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36';
+  assert.equal(alapEszkoz({ webgpu: true, ua: REDMI }), 'wasm', 'a mért Redmi (WebGPU-val) nem wasm-ot kapott');
+  assert.equal(alapEszkoz({ webgpu: true, mobil: true, ua: 'Mozilla/5.0 (X11; Linux x86_64)' }), 'wasm');
+  assert.equal(alapEszkoz({ ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)' }), 'wasm');
+  assert.equal(alapEszkoz({ webgpu: true, mobil: false, ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/158.0' }), undefined);
+  assert.equal(alapEszkoz(), undefined);
+  // a vezérlő a döntést TÉNYLEGESEN átadja a workernek (különben a worker megint a WebGPU-t választaná)
+  const vez = readFileSync(join(ROOT, 'website/assets/free/vago/vago.js'), 'utf-8').replace(/\r\n/g, '\n').replace(/\/\/.*$/gm, '');
+  assert.match(vez, /alapEszkoz\(/, 'a vago.js nem hívja az alapEszkoz()-t');
+  assert.match(vez, /postMessage\(\{\s*tipus:\s*'indit'[^}]*\beszkoz\b/, 'a worker indító üzenetében nincs eszkoz mező');
 });
 
 if (hiba) { console.log(`\n❌ videovago-mag.test: ${hiba} hiba`); process.exit(1); }

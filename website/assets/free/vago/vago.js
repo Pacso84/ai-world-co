@@ -19,7 +19,7 @@ import { hangKinyer, tisztit, MINTA_HZ } from './hang.js';
 import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
 import {
   rmsAblakok, csendek, megtartott, atszamol, forrasIdo, szavakAt, szavakSzerkesztve, sorokba, srt,
-  beszedSzavak, aktivSor, korlatEllenor, alapModell, mobilEszkoz, MODELL_MB, RAHAGYAS_S, TISZTITO_HZ
+  beszedSzavak, aktivSor, korlatEllenor, alapModell, alapEszkoz, mobilEszkoz, MODELL_MB, RAHAGYAS_S, TISZTITO_HZ
 } from './mag.js';
 import { feliratRajzol } from './felirat-rajz.js';
 import { renderel } from './kodolo.js';
@@ -226,7 +226,9 @@ function atir(pcm, nyelv, modell, jelez) {
     };
     w.onerror = (e) => { lezar(); bukik(new Error((e && e.message) || 'worker-hiba')); };
     const masolat = pcm.slice();   // az eredetit a csendkeresés már használta
-    w.postMessage({ tipus: 'indit', pcm: masolat, nyelv, modell }, [masolat.buffer]);
+    // 12-13 valódi telefonos mérés: a mobil WebGPU-n a felirat üres-közeli lett → telefonon mindig CPU (wasm)
+    const eszkoz = alapEszkoz({ mobil: navigator.userAgentData ? navigator.userAgentData.mobile : undefined, ua: navigator.userAgent });
+    w.postMessage({ tipus: 'indit', pcm: masolat, nyelv, modell, eszkoz }, [masolat.buffer]);
   });
 }
 
