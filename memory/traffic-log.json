@@ -1,46 +1,9 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-12T23:47:16.971Z"
+    "updated": "2026-12-13T11:35:52.783Z"
   },
   "days": {
-    "2026-08-14": [
-      {
-        "path": "/article/how-to-write-a-sympathy-note-when-you-don-t-know-what-to-say",
-        "visits": 10,
-        "views": 10
-      },
-      {
-        "path": "/article/multimodal-ai-tools-when-one-prompt-makes-an-image-video-and-sound",
-        "visits": 8,
-        "views": 8
-      },
-      {
-        "path": "/article/generate-sql-queries-by-describing-what-you-want-in-plain-english",
-        "visits": 8,
-        "views": 8
-      },
-      {
-        "path": "/article/how-to-use-picsart-ai-playground-on-your-desktop",
-        "visits": 6,
-        "views": 7
-      },
-      {
-        "path": "/",
-        "visits": 7,
-        "views": 7
-      },
-      {
-        "path": "/hu/",
-        "visits": 0,
-        "views": 4
-      },
-      {
-        "path": "/es/article/building-an-ai-factory-scaling-ai-for-your-business-operations",
-        "visits": 1,
-        "views": 1
-      }
-    ],
     "2026-08-15": [
       {
         "path": "/article/brainstorm-birthday-gifts-with-meta-ai-from-a-vague-brief-to-ten-real-",
@@ -34465,12 +34428,12 @@
         "views": 10
       },
       {
-        "path": "/article/synthid-detector-now-checks-content-credentials-too-what-it-means-for-",
+        "path": "/article/gemini-s-new-connected-apps-what-they-do-and-how-to-use-them",
         "visits": 8,
         "views": 8
       },
       {
-        "path": "/article/gemini-s-new-connected-apps-what-they-do-and-how-to-use-them",
+        "path": "/article/synthid-detector-now-checks-content-credentials-too-what-it-means-for-",
         "visits": 8,
         "views": 8
       },
@@ -34500,7 +34463,7 @@
         "views": 2
       },
       {
-        "path": "/about",
+        "path": "/es/article/github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
         "visits": 1,
         "views": 1
       },
@@ -34550,7 +34513,7 @@
         "views": 1
       },
       {
-        "path": "/es/article/github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
+        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
         "visits": 1,
         "views": 1
       },
@@ -34575,7 +34538,7 @@
         "views": 1
       },
       {
-        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
+        "path": "/article/getting-started-with-chatgpt-your-first-15-minutes",
         "visits": 1,
         "views": 1
       },
@@ -34600,7 +34563,7 @@
         "views": 1
       },
       {
-        "path": "/article/getting-started-with-chatgpt-your-first-15-minutes",
+        "path": "/hu/article/tell-if-a-job-application-was-written-by-ai-using-hugging-face-s-free-",
         "visits": 1,
         "views": 1
       },
@@ -34625,12 +34588,12 @@
         "views": 1
       },
       {
-        "path": "/hu/article/tell-if-a-job-application-was-written-by-ai-using-hugging-face-s-free-",
+        "path": "/article/create-your-first-ai-image-with-midjourney-a-beginner-walkthrough",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/create-your-first-ai-image-with-midjourney-a-beginner-walkthrough",
+        "path": "/about",
         "visits": 1,
         "views": 1
       },
@@ -34651,6 +34614,288 @@
       },
       {
         "path": "/article/ai-s-think-harder-button-what-reasoning-mode-does-and-when-you-need-it",
+        "visits": 1,
+        "views": 1
+      }
+    ],
+    "2026-12-12": [
+      {
+        "path": "/article/what-brand-shopping-agents-are-and-why-stores-are-adding-them",
+        "visits": 12,
+        "views": 12
+      },
+      {
+        "path": "/article/how-to-turn-an-ai-drafted-plan-into-reminders-in-your-calendar-app",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/why-your-ai-plan-should-start-with-a-business-question",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/gemini-app-plugins-explained-what-they-are-and-who-can-use-them",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/google-s-new-gemini-transcribe-models-what-they-do-and-who-benefits",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/",
+        "visits": 8,
+        "views": 8
+      },
+      {
+        "path": "/article/how-to-ask-ask-family-link-about-your-child-s-screen-time",
+        "visits": 6,
+        "views": 6
+      },
+      {
+        "path": "/tools",
+        "visits": 1,
+        "views": 4
+      },
+      {
+        "path": "/article/organise-your-photos-with-apple-intelligence-smart-search-editing",
+        "visits": 4,
+        "views": 4
+      },
+      {
+        "path": "/article/how-to-triage-and-clean-up-an-overwhelming-inbox-with-copilot",
+        "visits": 2,
+        "views": 3
+      },
+      {
+        "path": "/hu/",
+        "visits": 1,
+        "views": 3
+      },
+      {
+        "path": "/es/article/using-claude-to-understand-complex-topics-for-study-or-work",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/picsart-ai-playground-adds-three-new-models-for-images-and-video",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/how-to-build-a-quiz-in-google-forms-with-gemini-what-it-can-and-can-t-",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/es/article/picsart-ai-playground-adds-three-new-models-for-images-and-video",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/es/article/how-to-make-an-animated-cartoon-of-yourself-with-picsart-flow",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/es/article/getting-started-with-google-gemini-for-everyday-life",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-spot-a-deepfake-video-or-voice-clone-before-you-share-it",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/scams",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/es/article/how-to-use-meta-ai-inside-whatsapp-step-by-step-for-beginners",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/how-to-use-copilot-in-word-to-turn-a-long-report-into-a-one-page-summa",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-create-a-custom-bedtime-story-starring-your-child-with-any-ai",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-set-up-gemini-as-your-default-helper-on-an-android-phone",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/guides",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/hu/prompts",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/es/tools",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/tools",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-translate-and-condense-foreign-language-articles-with-copilot",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/a-beginner-s-guide-to-using-chatgpt-voice-for-hands-free-tasks",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/getting-started-with-hugging-face-explore-ai-models-and-demos",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/scams",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-make-ai-images-with-stable-diffusion-no-installation-needed",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/tell-if-a-job-application-was-written-by-ai-using-hugging-face-s-free-",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-make-your-own-90s-ai-yearbook-photo-step-by-step-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-spot-ai-generated-content-creators-and-use-them-wisely",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/pull-names-emails-and-phone-numbers-out-of-messy-text-with-cohere",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/why-ai-starts-your-work-but-you-still-finish-it-and-what-to-do-about-i",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/picsart-s-ai-video-clipper-what-it-does-and-how-to-try-it",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/more-tools",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-use-perplexity-to-find-real-job-openings-and-check-each-source",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/trending",
+        "visits": 0,
+        "views": 1
+      },
+      {
+        "path": "/article/build-a-custom-morning-briefing-with-news-weather-and-calendar-in-alex",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/try-free-ai-demos-in-your-browser-with-hugging-face-spaces",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-use-ai-to-write-quick-polite-emails-and-replies",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/getting-started-with-lumo-a-beginner-s-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-practise-a-salary-negotiation-out-loud-with-an-ai-coach",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/generate-ai-powered-tweet-threads-on-x-with-grok",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/easy-daily-news-with-alexa-s-flash-briefing",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-get-faster-help-from-ai-powered-customer-service-tools",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/turn-one-sentence-into-a-ready-to-use-study-timetable-with-qwen-chat",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-find-your-google-meet-recordings-transcripts-and-notes",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-draft-reply-templates-for-customer-questions-without-sounding-r",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-quickly-fact-check-any-ai-answer-in-under-one-minute",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/",
         "visits": 1,
         "views": 1
       }

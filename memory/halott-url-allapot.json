@@ -30,7 +30,6 @@
     "ai-creative-playgrounds-making-video-and-art-without-the-skills",
     "ai-finished-5-years-of-coding-work-in-2-weeks-what-that-means-for-the-",
     "ai-generative-editing-on-the-canvas-what-it-means-for-everyday-photo-e",
-    "ai-governance-for-small-businesses-a-plain-english-starter-guide",
     "ai-image-prompts-for-iconic-horror-scenes-what-to-try",
     "ai-in-hiring-five-problems-teams-are-running-into-and-some-fixes-that-",
     "ai-in-public-services-turning-one-citizen-request-into-coordinated-act",
@@ -230,6 +229,7 @@
     "getting-started-with-z-ai-a-beginner-s-guide-to-the-free-chatbot",
     "github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
     "github-copilot-fusion-adds-new-models-and-wider-availability",
+    "github-copilot-s-new-decision-models-and-fusion-mode-explained",
     "github-names-the-three-skills-that-will-matter-most-with-ai",
     "gmail-s-ai-search-and-gemini-s-app-connections-what-they-mean-for-your",
     "google-adds-two-ai-features-to-paid-gmail-here-s-what-they-do",
@@ -295,6 +295,7 @@
     "how-ai-is-turning-raw-data-into-visual-reports-and-what-it-means-for-y",
     "how-ai-learned-to-play-games-and-why-it-matters-for-you",
     "how-ai-might-help-in-the-minutes-before-an-ambulance-arrives-what-micr",
+    "how-ai-search-helps-social-workers-find-local-services-faster",
     "how-ai-search-tools-are-changing-the-way-you-plan-a-trip",
     "how-ai-text-watermarks-will-work-and-why-it-matters",
     "how-ai-turns-audio-into-video-try-it-with-picsart",
@@ -316,6 +317,7 @@
     "how-jump-trading-uses-chatgpt-for-longer-running-ai-research",
     "how-microsoft-s-frontier-company-aims-to-turn-ai-pilots-into-business-",
     "how-much-should-an-ai-decide-without-asking-you-first",
+    "how-much-water-and-electricity-one-chatgpt-question-really-uses",
     "how-one-bank-uses-ai-for-both-customers-and-employees-and-why-it-matte",
     "how-openai-s-performance-factory-uses-ai-agents-to-keep-chatgpt-fast",
     "how-openai-says-it-guards-its-most-advanced-ai-models-explained",
@@ -652,6 +654,7 @@
     "nvidia-rtx-spark-compact-desktops-what-they-are-and-who-they-re-for",
     "nvidia-rtx-spark-laptops-what-the-new-thin-light-windows-models-mean-f",
     "nvidia-vera-rubin-is-now-generally-available-on-aws-what-it-means-for-",
+    "onenote-gets-a-fresh-look-and-new-copilot-features",
     "open-ai-in-your-browser-what-mozilla-and-mistral-are-building-together",
     "open-source-ai-models-are-moving-to-the-big-cloud-platforms",
     "open-source-voice-ai-just-got-a-major-upgrade-here-s-what-that-means-f",
@@ -660,7 +663,6 @@
     "openai-apologizes-over-incidents-on-australian-government-sites",
     "openai-disrupted-two-ai-disinformation-operations-here-s-what-that-mea",
     "openai-is-backing-a-california-bill-to-protect-teens-using-ai-here-s-w",
-    "openai-s-government-ai-push-what-it-means-for-your-daily-life",
     "openai-s-images-2-6-adds-short-animated-gifs-faster-images-and-steadie",
     "openai-s-lifeval-test-measures-how-well-ai-handles-everyday-tasks",
     "openai-s-new-business-tools-in-chatgpt-and-aws-what-they-mean-for-you",
@@ -794,7 +796,6 @@
     "this-week-in-ai-the-5-stories-that-matter-october-11-2026",
     "this-week-in-ai-the-5-stories-that-matter-october-25-2026",
     "this-week-in-ai-the-5-stories-that-matter-october-4-2026",
-    "this-week-in-ai-the-5-stories-that-matter-september-13-2026",
     "this-week-in-ai-the-5-stories-that-matter-september-27-2026",
     "this-week-in-ai-the-stories-that-matter-august-23-2026",
     "three-ai-creative-tools-in-picsart-what-each-one-does",
@@ -1402,13 +1403,15 @@
     "ai-is-now-helping-build-better-ai-and-it-is-moving-faster-than-you-thi": {
       "eltunt_at": "2026-12-06T05:40:29.639Z",
       "bejelentve": [
-        "2026-12-06T05:40:29.639Z"
+        "2026-12-06T05:40:29.639Z",
+        "2026-12-13T11:32:19.060Z"
       ]
     },
     "this-week-in-ai-the-5-stories-that-matter-september-6-2026": {
       "eltunt_at": "2026-12-06T05:40:29.639Z",
       "bejelentve": [
-        "2026-12-06T05:40:29.639Z"
+        "2026-12-06T05:40:29.639Z",
+        "2026-12-13T11:32:19.060Z"
       ]
     },
     "plan-a-weekend-trip-from-a-one-line-idea-with-cohere": {
@@ -1439,6 +1442,24 @@
       "eltunt_at": "2026-12-12T01:25:16.967Z",
       "bejelentve": [
         "2026-12-12T01:25:16.967Z"
+      ]
+    },
+    "ai-governance-for-small-businesses-a-plain-english-starter-guide": {
+      "eltunt_at": "2026-12-13T11:32:19.060Z",
+      "bejelentve": [
+        "2026-12-13T11:32:19.060Z"
+      ]
+    },
+    "openai-s-government-ai-push-what-it-means-for-your-daily-life": {
+      "eltunt_at": "2026-12-13T11:32:19.060Z",
+      "bejelentve": [
+        "2026-12-13T11:32:19.060Z"
+      ]
+    },
+    "this-week-in-ai-the-5-stories-that-matter-september-13-2026": {
+      "eltunt_at": "2026-12-13T11:32:19.060Z",
+      "bejelentve": [
+        "2026-12-13T11:32:19.060Z"
       ]
     }
   }

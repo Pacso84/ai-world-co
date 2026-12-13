@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m17961248862675",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "5 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-01T11:34:46.267Z"
-    },
-    {
       "id": "m17961298050066",
       "from": "guide",
       "to": "ellenorzo",
@@ -2679,6 +2670,15 @@
       "ref": "ARTICLE_2026-12-10T12-36-44-867Z_microsoft-365_Do_more_in_the_refreshed_OneNote.json",
       "open": true,
       "at": "2026-12-13T11:24:58.509Z"
+    },
+    {
+      "id": "m17971615716298",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "4 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-13T11:32:51.629Z"
     }
   ]
 }
