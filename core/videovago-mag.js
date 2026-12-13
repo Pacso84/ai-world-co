@@ -272,10 +272,12 @@ export function alapModell(g) {
 }
 
 /** A felismerő futtatási eszköze: telefonon MINDIG 'wasm' (CPU), máshol undefined (a worker dönt: WebGPU, ha van).
- *  12-13 VALÓDI TELEFONOS MÉRÉS (a user Redmi Note 14 Pro 5G-je, Chrome 158, saját 59 s-os videó, 2 futás): a
- *  telefon Chrome-jában VAN WebGPU, de azon a felirat üres-közeli lett (tiny 16, base 10 szó — mindkét futásban),
- *  ugyanaz a tiny CPU-n 223 szót adott. Az idő a CPU-úttal is bőven jó (átírás ~34 s, összesen ~72 s egy 59 s-os
- *  videóra). Asztali WebGPU-n a felirat helyes (12-05 próba: base 91 szó / 53 s) → ott marad a worker döntése.
+ *  12-13 VALÓDI TELEFONOS MÉRÉS (a user Redmi Note 14 Pro 5G-je, Chrome 158, adb-n át vezérelve), TISZTA beszéddel
+ *  (a heti MI-híradó 32 s-os videója): mind a 4 modell×eszköz változat helyes, 42 szavas feliratot adott, de a tiny
+ *  CPU-n (wasm) volt a LEGGYORSABB (19 s; tiny WebGPU 24 s, base wasm 27 s, base WebGPU 33 s), és pontosabb is
+ *  (a tiny WebGPU „we're”-t írt „were” helyett). → telefonon a CPU-út a jobb. (Egy korábbi, érthető beszéd nélküli
+ *  videón minden változat zagyvaságot hallucinált — az NEM a WebGPU hibája volt.) Asztali WebGPU-n a felirat helyes
+ *  és gyors (12-05 próba: base 91 szó / 53 s) → ott marad a worker döntése.
  *  @param {{webgpu?: boolean, mobil?: boolean, ua?: string}} [g] */
 export function alapEszkoz(g) {
   return mobilEszkoz(g) ? 'wasm' : undefined;

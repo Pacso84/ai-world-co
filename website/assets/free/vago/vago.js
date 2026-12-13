@@ -226,7 +226,7 @@ function atir(pcm, nyelv, modell, jelez) {
     };
     w.onerror = (e) => { lezar(); bukik(new Error((e && e.message) || 'worker-hiba')); };
     const masolat = pcm.slice();   // az eredetit a csendkeresés már használta
-    // 12-13 valódi telefonos mérés: a mobil WebGPU-n a felirat üres-közeli lett → telefonon mindig CPU (wasm)
+    // 12-13 valódi telefonos mérés (tiszta beszéd): telefonon a CPU (wasm) gyorsabb és pontosabb, mint a WebGPU → ott mindig wasm
     const eszkoz = alapEszkoz({ mobil: navigator.userAgentData ? navigator.userAgentData.mobile : undefined, ua: navigator.userAgent });
     w.postMessage({ tipus: 'indit', pcm: masolat, nyelv, modell, eszkoz }, [masolat.buffer]);
   });

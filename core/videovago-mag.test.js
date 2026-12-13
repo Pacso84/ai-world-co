@@ -450,12 +450,12 @@ t('🌐 a mag böngészőben is fut: nincs import/require/document/window/proces
   for (const sz of ['import ', 'require(', 'document.', 'window.', 'process.']) assert.equal(src.includes(sz), false, 'tiltott: ' + sz);
 });
 
-// ── 12-13: VALÓDI TELEFONOS MÉRÉS (a user Redmi Note 14 Pro 5G-je, Chrome 158, adb-n át vezérelve, saját 59 s-os
-// videóval, 2 futás): a telefon Chrome-jában VAN WebGPU-adapter, és azon a felirat ÜRES-közeli — tiny 16 szó, base
-// 10 szó, MINDKÉT futásban; ugyanaz a tiny CPU-n (wasm) 223 szó. Az élő vágó telefonon tiny-t kért, de az eszközt a
-// workerre hagyta → WebGPU-t választott → a telefonos felirat használhatatlan lett volna. Telefonon: MINDIG wasm.
-// (Idő a wasm-úttal: hang 0,8 s + átírás 34 s + render 37 s ≈ 72 s egy 59 s-os videóra.)
-t('📱 alapEszkoz: telefonon MINDIG wasm (a mobil WebGPU-felirat üres volt), asztalon a worker dönt', () => {
+// ── 12-13: VALÓDI TELEFONOS MÉRÉS (a user Redmi Note 14 Pro 5G-je, Chrome 158, adb-n át vezérelve), tiszta
+// beszéddel (heti MI-híradó, 32 s): mind a 4 változat helyes 42 szavas feliratot adott; a tiny CPU-n (wasm) 19 s,
+// WebGPU-n 24 s, és a WebGPU-s tiny egy szót elrontott („we're” a „were” helyett). Az élő vágó telefonon tiny-t
+// kért, de az eszközt a workerre hagyta → WebGPU-t választott → lassabb és pontatlanabb. Telefonon: MINDIG wasm.
+// (Egy érthető beszéd nélküli videón MINDEN változat hallucinált — az nem eszköz-kérdés.)
+t('📱 alapEszkoz: telefonon MINDIG wasm (ott gyorsabb és pontosabb), asztalon a worker dönt', () => {
   const REDMI = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36';
   assert.equal(alapEszkoz({ webgpu: true, ua: REDMI }), 'wasm', 'a mért Redmi (WebGPU-val) nem wasm-ot kapott');
   assert.equal(alapEszkoz({ webgpu: true, mobil: true, ua: 'Mozilla/5.0 (X11; Linux x86_64)' }), 'wasm');
