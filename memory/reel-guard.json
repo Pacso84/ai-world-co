@@ -1,22 +1,23 @@
 {
-  "at": "2026-12-14T06:14:48.215Z",
+  "at": "2026-12-14T20:26:07.838Z",
   "send": {
     "fazis": "send",
     "ok": true
   },
   "prepare": {
     "fazis": "prepare",
-    "ok": true,
+    "ok": false,
+    "hiba": "spawnSync ffmpeg ENOENT",
     "betu": {
       "ok": true,
       "reason": "",
       "nev": "Schibsted Grotesk"
-    },
-    "tiktokExtraOk": "nincs miből több videót gyártani: az elmúlt 7 nap minden videózható útmutatójából készült már videó"
+    }
   },
   "send_extra": {
     "fazis": "send_extra",
-    "ok": true
+    "ok": false,
+    "hiba": "A videó nem tölthető le (HTTP 404) — a Facebook ettől bukna el."
   },
   "send_csalas": {
     "fazis": "send_csalas",
