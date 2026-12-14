@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00914034,
+  "at": "2026-12-14T20:13:55.806Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-14T20-10-08-730Z_google-gemini_The_biggest_upgrade_to_Gemini_Live_yet.json",
+      "cim": "The biggest upgrade to Gemini Live yet",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásokat - közli, hogy a Gemini Live frissítések ingyenesek Android és iOS rendszeren, lefedi a párhuzamos feladatkezelést, a kamera/képernyőmegosztást, a telefon letétele utáni háttérbeli folytatást, a 30%-kal gyorsabb hangválasz és a megduplázódott napi felhasználók áll"
+    },
+    {
+      "file": "ARTICLE_2026-12-14T20-10-08-730Z_apple-newsroom_Apple_expands_Siri_AI_to_be_even_more_helpful_with.json",
+      "cim": "Apple expands Siri AI to be even more helpful with 27.3 software updates\n",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben található összes ténybeli állítást a forrásszöveg alátámasztja"
+    },
+    {
+      "file": "ARTICLE_2026-08-03T01-49-35-027Z_picsart_Seed_Audio_1_0_explained__one_prompt_for_voice__ef.json",
+      "cim": "Seed Audio 1.0 explained: one prompt for voice, effects and ambience",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_teach-alexa-to-read-bedtime-stories-to-kids.json",
+      "cim": "Teach Alexa+ to read bedtime stories to kids",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-16T02-09-57-159Z_google-workspace_Gmail_s_AI_Inbox_is_rolling_out_to_paid_Workspace_.json",
+      "cim": "Gmail’s AI Inbox is rolling out to paid Workspace users",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásokat - mindkét funkció (AI Inbox és Gmail Live) elérhetősége, képességei, bevezetési időzítése és korlátozásai helyesek."
+    },
+    {
+      "file": "ARTICLE_GUIDE_tell-whether-a-job-application-was-written-by-ai-using-huggi.json",
+      "cim": "Tell whether a job application was written by AI using Hugging Face's free detector",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}

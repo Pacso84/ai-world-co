@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-14T20:11:31.307Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00759814,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-14T20-10-08-730Z_apple-newsroom_Apple_expands_Siri_AI_to_be_even_more_helpful_with.json",
+      "article": "ARTICLE_2026-12-14T20-10-08-730Z_apple-newsroom_Apple_expands_Siri_AI_to_be_even_more_helpful_with.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029748
+    },
+    {
+      "writer": "WRITER_2026-12-14T20-10-08-730Z_google-gemini_The_biggest_upgrade_to_Gemini_Live_yet.json",
+      "article": "ARTICLE_2026-12-14T20-10-08-730Z_google-gemini_The_biggest_upgrade_to_Gemini_Live_yet.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0027576
+    }
+  ],
+  "finished_at": "2026-12-14T20:11:44.667Z",
+  "duration_seconds": 13.36
+}

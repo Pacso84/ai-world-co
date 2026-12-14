@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "written_at": "2026-12-14T20:11:31.162Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0040722,
+    "original_draft": "2026-12-14T20-10-08-730Z_apple-newsroom_Apple_expands_Siri_AI_to_be_even_more_helpful_with.json",
+    "source_id": "apple-newsroom",
+    "source_name": "Apple Newsroom (hivatalos)",
+    "source_link": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
+    "source_links": [
+      "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
+      "https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/"
+    ],
+    "source_snippet_len": 335,
+    "source_text_via": [
+      "html",
+      "html"
+    ],
+    "source_text_len": 9007,
+    "source_text_key": "669bb0164d992f38",
+    "source_overlap_words": 12,
+    "merged_from": 2,
+    "merged_theme": "Apple iOS 27.3 Siri AI updates",
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-14T20:11:37.854Z",
+    "slug": "what-apple-s-27-3-siri-ai-update-changes-for-everyday-iphone-users",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 695
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer with clear hook, plain-language definitions, practical examples, and a useful What this means for you section that serves different reader types. No prohibited content, no invented facts, no clichés, and respectful throughout.",
+      "_aiCost": 0.0029748,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-14T20:11:58.122Z",
+    "guide_worthy": false,
+    "pairing_reason": "The article describes general Siri improvements in a software update rather than introducing one specific named feature or tool that users can go use directly",
+    "image_v": 2,
+    "image_at": "2026-12-14T20:12:30.107Z",
+    "seo": {
+      "keywords": [
+        "Siri AI update",
+        "Apple 27.3 update",
+        "Siri multi-step tasks",
+        "Siri iPhone new features",
+        "Siri more languages",
+        "Siri Health app insights",
+        "Apple Intelligence Siri"
+      ],
+      "seo_title": "Apple's 27.3 Siri AI Update: What Changes for iPhone",
+      "meta_description": "Apple's 27.3 update lets Siri AI handle longer, multi-step requests across apps like Mail and Photos. See what it covers for everyday iPhone users.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-14T20:13:14.555Z"
+    },
+    "fact_verified_at": "2026-12-14T20:14:24.985Z"
+  },
+  "article_markdown": "---\ntitle: \"What Apple's 27.3 Siri AI Update Changes for Everyday iPhone Users\"\nsubtitle: \"Siri can now handle longer, multi-step requests across your apps, and it understands more languages.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"siri\", \"apple-intelligence\", \"iphone\", \"ios-27\", \"voice-assistant\", \"getting-started\"]\n---\n\n# What Apple's 27.3 Siri AI Update Changes for Everyday iPhone Users\n\n> **In short:** Apple's 27.3 software updates make Siri AI better at multi-step tasks across Apple apps, such as sorting email, organizing photos, and reading your health data. Apple also says it now supports more languages, and the update is available now.\n\nMost of us use Siri for quick jobs, like setting a timer. Apple says the 27.3 updates let it handle bigger requests, the kind you would otherwise tap through across several apps. Here is what the update covers and what it might mean for your day.\n\n## What \"Siri AI\" means\n\nApple calls its newer Siri Siri AI. It runs on Apple Intelligence, which is Apple's AI system built into its devices. Apple says Siri AI can draw on personal context, meaning it can look through your own messages, emails, and photos to find what you need. It can also use broad world knowledge, which is general information about almost any topic.\n\n## Tasks Siri can now handle\n\nApple says Siri AI works across Calendar, Messages, Mail, Safari, Photos, Notes, Maps, Weather, and Health. Some examples from the announcement:\n\n- **Photos:** Ask Siri to put photos from a trip into a new album, or to favorite the best shots from a party.\n- **Mail:** After you link an email account such as Gmail to the Mail app, you can ask Siri to file messages from your kid's school into a folder, or send messages from one sender to your junk folder. Apple says it can act on up to a thousand items at once.\n- **Calendar:** If a meeting clashes with another event, Siri can suggest a new time based on when you are next free.\n- **Safari:** You can ask Siri to move, sort, or close tabs. It can also answer questions using the whole page, including parts you have not scrolled to yet.\n- **Voicemail:** Siri can read the context of a voicemail, so you can ask about a doctor's updated appointment time and add it to your calendar.\n\nApple also says Siri can recall past conversations with it, so you can ask for a restaurant it recommended last week without scrolling back.\n\n## Health and privacy\n\nOn iPhone and iPad, the Health app has been redesigned. A new Insights tab highlights changes in areas like heart, sleep, and fitness. You can also ask Siri directly about things like your average sleep score or step count.\n\nApple says that for recognized Health questions, your personal data is processed on your device or through Private Cloud Compute, which is Apple's system for handling heavier AI work on its servers. According to Apple, that data is not stored or made accessible to anyone, not even Apple.\n\n## What this means for you\n\n- **In everyday life:** Try asking Siri to tidy one thing you usually handle by hand, like a crowded photo library or a busy calendar week.\n- **For your work:** If your job involves a lot of email or scheduling, Siri's new bulk and calendar features may save time on routine sorting.\n- **If you're just getting started:** Begin with a single, low-stakes request, such as asking about tomorrow's weather or a meeting time, and build from there.\n- **If you already use it:** Try chaining a request across apps, such as asking Siri to find a restaurant mentioned in a recent message and then add it to your calendar.\n\n## Wrap-up\n\nApple says the 27.3 updates make Siri AI more capable across your apps, more natural to talk to, and available in more languages. Apple also notes that Siri AI now supports Chinese (Traditional), Norwegian, Turkish, and Vietnamese on top of several existing languages. For the newest details on availability and device support, check Apple's official announcement. Your next step today: pick one small task you repeat every week and ask Siri to handle it.",
+  "original_title": "Apple expands Siri AI to be even more helpful with 27.3 software updates\n"
+}
