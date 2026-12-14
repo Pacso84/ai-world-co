@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-14T02:31:27.516Z"
+    "updated": "2026-12-14T06:15:16.615Z"
   },
   "days": {
     "2026-08-16": [
@@ -34663,7 +34663,7 @@
         "views": 1
       },
       {
-        "path": "/es/",
+        "path": "/es/article/how-to-use-meta-ai-inside-whatsapp-step-by-step-for-beginners",
         "visits": 1,
         "views": 1
       },
@@ -34688,13 +34688,13 @@
         "views": 1
       },
       {
-        "path": "/es/tools",
-        "visits": 1,
+        "path": "/hu/prompts",
+        "visits": 0,
         "views": 1
       },
       {
-        "path": "/hu/prompts",
-        "visits": 0,
+        "path": "/es/tools",
+        "visits": 1,
         "views": 1
       },
       {
@@ -34763,7 +34763,7 @@
         "views": 1
       },
       {
-        "path": "/article/easy-daily-news-with-alexa-s-flash-briefing",
+        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
         "visits": 1,
         "views": 1
       },
@@ -34808,7 +34808,7 @@
         "views": 1
       },
       {
-        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
+        "path": "/article/easy-daily-news-with-alexa-s-flash-briefing",
         "visits": 1,
         "views": 1
       },
@@ -34838,7 +34838,7 @@
         "views": 1
       },
       {
-        "path": "/es/article/how-to-use-meta-ai-inside-whatsapp-step-by-step-for-beginners",
+        "path": "/es/",
         "visits": 1,
         "views": 1
       }
