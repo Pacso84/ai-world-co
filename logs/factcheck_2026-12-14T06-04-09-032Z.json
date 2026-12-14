@@ -1,0 +1,64 @@
+{
+  "ok": 3,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00772404,
+  "at": "2026-12-14T06:04:09.032Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 3,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-08-03T01-49-35-027Z_picsart_Seed_Audio_1_0_explained__one_prompt_for_voice__ef.json",
+      "cim": "Seed Audio 1.0 explained: one prompt for voice, effects and ambience",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_summarize-long-articles-and-reports-from-the-web-or-document.json",
+      "cim": "Summarize long articles and reports from the web or documents using DeepSeek",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-25T00-37-56-603Z_picsart_Flux_workflow_examples__build_a_matched_set_of_ima.json",
+      "cim": "Flux workflow examples: build a matched set of images in one canvas",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_summarize-long-web-articles-in-safari-with-apple-intelligenc.json",
+      "cim": "Summarize long web articles in Safari with Apple Intelligence",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-02T01-46-09-061Z_microsoft-365_Microsoft_365_Copilot_app_learning_series__From_re.json",
+      "cim": "Microsoft 365 Copilot app learning series: From research to polished outputs",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „If you're a student or independent researcher**: Start with Notebooks.”",
+      "modell_hu": "A cikk ténybeli állítást tesz a SharePoint/web keresésről, ami túlmutat a forrás tartalmán, és a 'Copilot Notebooks' helyett csak 'Notebooks' nevet használ"
+    },
+    {
+      "file": "ARTICLE_GUIDE_talk-to-chatgpt-by-voice-on-your-phone-while-cooking-or-driv.json",
+      "cim": "Talk to ChatGPT by voice on your phone while cooking or driving",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}
