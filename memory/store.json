@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-14T20:13:19.770Z"
+    "updated": "2026-12-14T20:15:45.279Z"
   },
   "items": [
     {
@@ -7889,13 +7889,13 @@
     {
       "id": "m1788191776964548",
       "scope": "shared",
-      "text": "Csempe-szabály emlékeztető: a tool a legrövidebb hivatalos terméknév, DE a website/tool-links.json-ban álló teljes nevet (pl. \"MiniMax Code\", \"Brave Leo\", \"Microsoft 365 Copilot\") SOHA ne rövidítsd (ma 2 javítás kellett).",
+      "text": "Csempe-szabály emlékeztető: a tool a legrövidebb hivatalos terméknév, DE a website/tool-links.json-ban álló teljes nevet (pl. \"MiniMax Code\", \"Brave Leo\", \"Microsoft 365 Copilot\") SOHA ne rövidítsd (ma 1 javítás kellett).",
       "kulcs": "csempe-szabaly",
       "tags": [],
       "created": "2026-08-31T15:56:16.964Z",
-      "lastAccessed": "2026-12-04T00:28:10.724Z",
-      "accessCount": 11,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-14T20:15:45.279Z",
+      "accessCount": 12,
+      "salience": 0.2,
       "tier": "cold"
     },
     {
