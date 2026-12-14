@@ -75,6 +75,8 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a FRISS main-t, ne az indításkori commitot (12-07: kettős cikkek; core/ci-checkout-friss.test.js)
 
       # 🔒 PRIVÁT FORRÁS-TÁR (2026-11-03, JOGTISZTA FORRÁSOK; user 11-02: „igen holnap megcsináljuk!”)
       # A kiadói szöveg (letöltött forrás, hírfolyam teljes szövege, rövid kivonat) NEM lehet a nyilvános

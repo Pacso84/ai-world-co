@@ -151,3 +151,21 @@ export function shouldSendReport({
 export function sikeresKuldes(kuldesEredmeny) {
   return kuldesEredmeny?.ok === true;
 }
+
+/**
+ * 📅 MELYIK NAPRÓL SZÓL A NAPI JELENTÉS? — a lezárt TEGNAPI UTC-napról (2026-12-14, user-döntés).
+ *
+ * User: „ma kaptam jelentést mai dátummal, de nem telt le a nap!” A riport a nap első, KEZDES_ORA utáni
+ * futásával megy (12-14: 06:15 UTC = 07:15 magyar idő), és „Napi jelentés — <MA>” címmel a nap addig
+ * eltelt részét mutatta — a látogató- és költségszám viszont már akkor is a tegnapé volt. A user
+ * választása: reggel jön, a lezárt tegnapról; a cím és a számok is a tegnapé.
+ * ⚠️ A dedup kulcsa (`last_sent`) TOVÁBBRA IS a küldés napja (today) — naponta 1 riport.
+ */
+export function riportNap(now = Date.now()) {
+  return new Date(now - 86400000).toISOString().slice(0, 10);
+}
+
+/** A riport fejléce: a riport napja + „tegnap, lezárt nap”, hogy reggel se tűnjön félkész napnak. */
+export function riportFejlec(nap) {
+  return `📊 *Napi jelentés — ${nap} (tegnap, lezárt nap)*`;
+}
