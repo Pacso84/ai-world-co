@@ -43,6 +43,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a FRISS main-t, ne az indításkori commitot (12-07: kettős cikkek; core/ci-checkout-friss.test.js)
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

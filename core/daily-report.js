@@ -29,7 +29,7 @@ import { summarizeRuns, describeFailures } from './make-health.js';
 import { FB_SCENARIO_ID, REEL_SCENARIO_ID } from './make-budget.js';
 import { describePosts, describeRepeat, ismetlesSuru, describeTranslationGaps, mergeLine, termekHirLine,huSpellingLine, elakadasLine, kitolthetoRegiLine, tenyellenorzoLine, nevVedesLine, idezetVedesLine, repeatLine, visitorLine, orFutott, zaroSor, rovidCim, fonokiDontesSor, kimenetOrSor, fekLine, horgonyLine, felfedezettSzamok, deployLine, eloOrszemLine } from './report-lines.js';
 import { bodyLooksUntranslated } from './translation-guard.js';
-import { shouldSendReport, sikeresKuldes } from './report-window.js';
+import { shouldSendReport, sikeresKuldes, riportNap, riportFejlec } from './report-window.js';
 import { szurZajt, csendesSor } from './report-noise.js';
 import { elavultOrszemek, frissessegSor } from './guard-freshness.js';
 import { embedSor } from './embed-guard.js';
@@ -74,6 +74,9 @@ try {
 } catch { /* marad az alap */ }
 
 function today() { return new Date().toISOString().slice(0, 10); }
+// 📅 12-14 (user-döntés): a riport a LEZÁRT TEGNAPI napról szól — a napi számlálók ezt használják,
+// a `today()` csak a dedup-kulcshoz, a „ma eddig” költéshez és a pillanatnyi állapot-sorokhoz marad.
+const RIPORT_NAP = riportNap();
 
 // ── FORDÍTÁSI HÁTRALÉK VÁRHATÓ KÖLTSÉGE (2026-08-01) ────────────────
 // User kérdése: "miért volt tegnap a napi költés az átlaghoz képest drasztikus?"
@@ -199,7 +202,7 @@ function collect() {
   // eltelt részét fedi: egy 08:00-s jelentés kevesebbet lát, mint egy
   // 18:00-s. A napok EGYMÁSSAL való összevetésekor ezt vedd figyelembe —
   // a különbség lehet a kiküldés időpontja, nem a termelés.
-  const dayStr = today();
+  const dayStr = RIPORT_NAP;
   let news = 0, guides = 0; const titles = []; const maiCikkek = [];
   const artDir = join(ROOT, 'content', 'articles');
   if (existsSync(artDir)) {
@@ -229,14 +232,14 @@ function collect() {
     }
   }
 
-  // FB-posztok (24 óra)
+  // FB-posztok — a riport napján (12-14 óta a lezárt tegnapi nap; előtte gördülő 24 óra)
   let fbPosts = 0;
   const socDir = join(ROOT, 'content', 'social');
   if (existsSync(socDir)) {
     for (const f of readdirSync(socDir).filter(x => x.endsWith('.json'))) {
       try {
         const p = JSON.parse(readFileSync(join(socDir, f), 'utf-8'));
-        if (p.posted_fb === true && p.posted_at && (now - new Date(p.posted_at).getTime()) < h24) fbPosts++;
+        if (p.posted_fb === true && p.posted_at && String(p.posted_at).slice(0, 10) === RIPORT_NAP) fbPosts++;
       } catch { /* skip */ }
     }
   }
@@ -348,8 +351,9 @@ async function deliveredPosts(scenarioId) {
     });
     if (!r.ok) return null;
     const j = await r.json().catch(() => ({}));
-    const since = new Date(Date.now() - 24 * 3600e3).toISOString();
-    return summarizeRuns(j.scenarioLogs || j.logs || [], since).ok;
+    // 12-14: a riport napjának futásai (a lezárt tegnapi nap), nem a gördülő 24 óra
+    const sorok = (j.scenarioLogs || j.logs || []).filter(x => String(x?.timestamp || '').slice(0, 10) === RIPORT_NAP);
+    return summarizeRuns(sorok, RIPORT_NAP + 'T00:00:00Z').ok;
   } catch { return null; }
 }
 
@@ -381,9 +385,9 @@ async function main() {
   } catch { /* marad üres */ }
 
   const lines = [
-    `📊 *Napi jelentés — ${today()}*`,
+    riportFejlec(RIPORT_NAP),
     ``,
-    `📰 Új tartalom ma: ${r.news} hír + ${r.guides} útmutató`,
+    `📰 Új tartalom tegnap: ${r.news} hír + ${r.guides} útmutató`,
     // 11-05: szóhatáron vágva („…és mi mar” helyett „…és mi…”), és ha több cikk van, mint amennyit
     // felsorolunk, azt is kimondjuk (eddig 7 cikkből 3 cím látszott, megjegyzés nélkül).
     ...r.titles.map(t => `   • ${rovidCim(t, 70)}`),
@@ -401,7 +405,7 @@ async function main() {
     // tehát látnia kell, hol tart benne, ne csak akkor derüljön ki, ha betelt.
     // A keret a MAI költés mellé kerül, nem a tegnapi mellé: a "$2.51 / $1"
     // úgy olvasódna, mintha tegnap megsértettük volna a keretet.
-    `💰 Tegnap: $${r.spentYesterday.toFixed(2)} · ma: $${r.spentToday.toFixed(2)}${DAY_CAP ? ` / $${DAY_CAP}` : ''} · e havi: $${r.spentMonth.toFixed(2)} / $${HARD_CAP}`,
+    `💰 Tegnap: $${r.spentYesterday.toFixed(2)} · ma eddig: ${r.spentToday.toFixed(2)}${DAY_CAP ? ` / $${DAY_CAP}` : ''} · e havi: $${r.spentMonth.toFixed(2)} / $${HARD_CAP}`,
     // A hiányzó fordításokat MEGNEVEZZÜK (2026-08-10) — a puszta szám nem
     // mondja meg, mit kell megnézni, és így csúszott ki egy angol heti
     // összefoglaló a magyar főoldal tetejére.
@@ -422,8 +426,8 @@ async function main() {
   // beszámol — ehhez már nem kell emberi kéz.
   try {
     const flog = JSON.parse(readFileSync(join(ROOT, 'memory', 'quality-fix-log.json'), 'utf-8'));
-    const tf = flog[today()] || [];
-    if (tf.length) lines.push(`🔧 Önjavító: ${tf.length} hibát magamtól kijavítottam (pl. ${tf[0].slice(0, 60)}…)`);
+    const tf = flog[RIPORT_NAP] || [];
+    if (tf.length) lines.push(`🔧 Önjavító: tegnap ${tf.length} hibát magamtól kijavítottam (pl. ${tf[0].slice(0, 60)}…)`);
   } catch { /* még nincs javítás-napló */ }
   // HAVI VÉSZFÉK-ÁLLAPOT (2026-07-19, user-döntés: cap-nél tiszta szünet):
   // ha a havi keret betelt, a riport mondja meg, mi van és mikor indul újra.
@@ -447,8 +451,8 @@ async function main() {
   // szűrtünk ki, mielőtt megíródott volna.
   try {
     const dlog = JSON.parse(readFileSync(join(ROOT, 'memory', 'topic-dedup-log.json'), 'utf-8'));
-    const dd = dlog[today()] || [];
-    if (dd.length) lines.push(`🔁 Ismétlődő téma kiszűrve: ${dd.length} (pl. „${(dd[0].rejected || '').slice(0, 45)}” ≈ „${(dd[0].closest || '').slice(0, 45)}”)`);
+    const dd = dlog[RIPORT_NAP] || [];
+    if (dd.length) lines.push(`🔁 Ismétlődő téma kiszűrve tegnap: ${dd.length} (pl. „${(dd[0].rejected || '').slice(0, 45)}” ≈ „${(dd[0].closest || '').slice(0, 45)}”)`);
   } catch { /* még nincs dedup-napló */ }
   // 🔗 HÍR-ÖSSZEVONÁS (2026-08-18): AKKOR IS kimegy, ha nem volt összevonás —
   // a néma hiba pont az lenne, hogy az ítélet sosem csoportosít, és a hiányzó
@@ -467,7 +471,7 @@ async function main() {
   try {
     const napi = { skipped_repeat: 0, repeats: [] };
     let writerNaplok = 0;
-    const ma = today();
+    const ma = RIPORT_NAP;   // 12-14: a riport napja (a lezárt tegnap)
     for (const f of readdirSync(join(ROOT, 'logs'))) {
       if (!f.startsWith('writer_') || !f.endsWith('.json')) continue;
       if (!f.includes(ma)) continue;
@@ -547,7 +551,7 @@ async function main() {
   // hallucináció-szűrő — blokk = rejected-be ment, hold = bíró-hiba, várakozik.
   try {
     const tlog = JSON.parse(readFileSync(join(ROOT, 'memory', 'truth-gate-log.json'), 'utf-8'));
-    const tt = tlog[today()] || [];
+    const tt = tlog[RIPORT_NAP] || [];
     const blocked = tt.filter(x => x.action === 'block'), held = tt.filter(x => x.action === 'hold');
     if (blocked.length || held.length) {
       const sample = (blocked[0] || held[0])?.reasons?.[0] || '';
@@ -757,7 +761,7 @@ async function main() {
       const irasHibak = new Map();
       try {
         for (const f of readdirSync(join(ROOT, 'logs'))) {
-          if (!f.startsWith('writer_') || !f.endsWith('.json') || !f.includes(today())) continue;
+          if (!f.startsWith('writer_') || !f.endsWith('.json') || !f.includes(RIPORT_NAP)) continue;   // a maiCikkek is a riport napjáé
           try { for (const h of JSON.parse(readFileSync(join(ROOT, 'logs', f), 'utf-8')).csalas_hiba || []) irasHibak.set(h?.draft || String(irasHibak.size), h); } catch { /* sérült napló */ }
         }
       } catch { /* nincs logs mappa */ }
@@ -1228,14 +1232,14 @@ async function main() {
   } catch { /* iroda nélkül is megy */ }
   try {
     const dlog = JSON.parse(readFileSync(join(ROOT, 'memory', 'ceo-desk-log.json'), 'utf-8'));
-    const td = dlog[today()] || [];
+    const td = dlog[RIPORT_NAP] || [];
     const fsor = fonokiDontesSor(td);   // 11-05: „Újraindítva (rewrite-explainer, 1. főnöki kör)” → közérthető
     if (fsor) lines.push(fsor);
   } catch { /* még nincs asztal-napló */ }
   try {
     const store = JSON.parse(readFileSync(join(ROOT, 'memory', 'store.json'), 'utf-8'));
-    const todays = (store.items || []).filter(it => (it.created || '').startsWith(today())).length;
-    if (todays) lines.push(`📖 Új tanulság ma: ${todays} — a cég minden tagja látja a következő munkájánál`);
+    const todays = (store.items || []).filter(it => (it.created || '').startsWith(RIPORT_NAP)).length;
+    if (todays) lines.push(`📖 Új tanulság tegnap: ${todays} — a cég minden tagja látja a következő munkájánál`);
     // ♻️ ISMÉTLŐDŐ HIBA (2026-07-19, user: "ne forduljon elő még egyszer —
     // nem költséghatékony"): ha egy hiba a MÁR MEGLÉVŐ lecke ellenére ma újra
     // megtörtént, az a jel, hogy kemény kód-szabály kell — szólunk hangosan.

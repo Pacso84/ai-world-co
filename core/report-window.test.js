@@ -7,7 +7,8 @@
 // ===================================================================
 
 import assert from 'assert/strict';
-import { shouldSendReport, KEZDES_ORA, VEGE_ORA } from './report-window.js';
+import { shouldSendReport, KEZDES_ORA, VEGE_ORA, riportNap, riportFejlec } from './report-window.js';
+import { readFileSync } from 'fs';
 import { TURELEM_ORA } from './pipeline-watchdog.js';
 
 const MA = '2026-08-27';
@@ -203,6 +204,35 @@ t('az indoklás MINDIG mond valamit', () => {
     assert.ok(typeof r.reason === 'string' && r.reason.length > 5, JSON.stringify(be));
   }
   assert.equal(typeof shouldSendReport().reason, 'string', 'paraméter nélkül sem néma');
+});
+
+// ===================================================================
+// 📅 A NAPI JELENTÉS A LEZÁRT TEGNAPI NAPRÓL SZÓL (2026-12-14, user-döntés)
+// ===================================================================
+// User: „ma kaptam jelentést mai dátummal, de nem telt le a nap — akkor hogyan kaptam napi jelentést?”
+// A 12-14-i riport 06:15 UTC-kor (07:15 magyar idő) ment ki „Napi jelentés — 2026-12-14” címmel, a
+// „ma megjelent” cikkekkel, holott a látogató- és költségszám már akkor is a TEGNAPRÓL szólt.
+// User választása: reggel jön, a lezárt tegnapi napról — a cím és a számok is a tegnapé.
+t('📅 riportNap = a lezárt TEGNAPI UTC-nap (12-14 reggel → 12-13)', () => {
+  assert.equal(riportNap(Date.parse('2026-12-14T06:15:25Z')), '2026-12-13');
+  assert.equal(riportNap(Date.parse('2026-12-14T21:59:00Z')), '2026-12-13');
+  assert.equal(riportNap(Date.parse('2026-01-01T07:00:00Z')), '2025-12-31');   // év-határ
+});
+t('📅 a fejléc a riport napját írja, és kimondja, hogy tegnapi, lezárt nap', () => {
+  const f = riportFejlec('2026-12-13');
+  assert.ok(f.includes('2026-12-13') && /tegnap/.test(f) && /lezárt/.test(f), f);
+  assert.ok(!f.includes('2026-12-14'));
+});
+// 🔌 BEKÖTÉS-ŐR: a daily-report.js-t nem lehet importálni (feltétel nélkül hívja a main()-t), ezért
+// forrásszinten nézzük, hogy a fejléc és a napi számlálók a riportNap()-ot használják. A 12-14-i
+// hibás alak (`📊 *Napi jelentés — ${today()}*` + published_at === today()) ezen bukik.
+t('🔌 a daily-report.js fejléce és napi számlálói a riportNap()-ot használják', () => {
+  const src = readFileSync(new URL('./daily-report.js', import.meta.url), 'utf-8').replace(/\r\n/g, '\n');
+  assert.ok(!/Napi jelentés — \$\{today\(\)\}/.test(src), 'a fejléc még a MAI dátumot írja');
+  assert.ok(/riportFejlec\(RIPORT_NAP\)/.test(src), 'a fejléc nem a riportFejlec(RIPORT_NAP)');
+  assert.ok(/const dayStr = RIPORT_NAP;/.test(src), 'az „Új tartalom” nem a riport napját számolja');
+  assert.ok(!/Új tartalom ma:/.test(src), 'az „Új tartalom ma” felirat maradt');
+  assert.ok(/posted_at\)\.slice\(0, 10\) === RIPORT_NAP/.test(src), 'a FB-poszt-szám nem a riport napjáé');
 });
 
 console.log(`\n✅ ${pass} teszt rendben`);

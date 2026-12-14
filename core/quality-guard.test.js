@@ -9,7 +9,7 @@
 
 import assert from 'assert/strict';
 import { readFileSync } from 'fs';
-import { qualityFindings, FULLFORM_OK, chipKifogas } from './quality-guard.js';
+import { qualityFindings, FULLFORM_OK, chipKifogas, canonicalChip } from './quality-guard.js';
 
 let pass = 0, bukott = 0;
 const t = (name, fn) => {
@@ -118,6 +118,20 @@ t('🔌 a kifogás ELJUT a riport-sorig (bekötés-őr)', () => {
     'a cégnév-duplázás kifogásból nem lesz riport-sor');
   assert.ok(/kifogas === 'generikus'[\s\S]{0,120}CHIP generikus/.test(forras),
     'a generikus kifogásból nem lesz riport-sor');
+});
+
+// ===================================================================
+// 🔎 „BRAVE SEARCH” → „SEARCH” (2026-12-14, élő hiba)
+// ===================================================================
+// A 12-14-i Brave-útmutató frontmatterje helyesen „Brave Search”-öt írt, a cégnév-levágás viszont
+// „Search”-öt csinált belőle: élőben a borító-vázlaton „Search” állt, és a tool-kinds teszt piros lett
+// (BESOROLATLAN ESZKÖZ: Search). Ugyanaz a hibafajta, mint a „365 Copilot”: a maradék egy KÖZNÉV, nem
+// termék. A „Google Search” ugyanígy járt volna.
+t('🔎 a „<Cég> Search” NEM rövidül puszta „Search”-re (12-14 élő hiba)', () => {
+  assert.equal(canonicalChip('Brave Search', 'Brave'), 'Brave Search');
+  assert.equal(canonicalChip('Google Search', 'Google'), 'Google Search');
+  // a régi, jogos rövidítés marad
+  assert.equal(canonicalChip('NVIDIA ChatRTX', 'NVIDIA'), 'ChatRTX');
 });
 
 console.log(`\n${bukott === 0 ? '✅' : '❌'} quality-guard.test: ${pass} rendben, ${bukott} bukott`);

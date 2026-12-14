@@ -108,7 +108,9 @@ const NAME_ALIAS = {
   'notebooklm': 'Gemini Notebook', 'google notebooklm': 'Gemini Notebook',
   'alibaba cloud ai': 'Alibaba Cloud'
 };
-const GENERIC_REST_RX = /^(ai|llm|chat|app|api|bot|cloud|cloud ai|assistant|studio|models?)$/i;
+// 🔎 'search' (2026-12-14): a „Brave Search”-ből „Search” lett (élő borító-vázlat + piros tool-kinds teszt) —
+// a puszta „Search” köznév, nem termék (core/quality-guard.test.js őrzi).
+const GENERIC_REST_RX = /^(ai|llm|chat|app|api|bot|cloud|cloud ai|assistant|studio|models?|search)$/i;
 export function canonicalChip(tool, company) {
   tool = strip(tool); company = strip(company);
   if (!tool) return tool;
