@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-14T02:13:52.935Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.008739400000000001,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "article": "ARTICLE_GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "decision": "PASS",
+      "score": 10,
+      "cost_usd": 0.0035502
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+      "article": "ARTICLE_GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0033474
+    }
+  ],
+  "finished_at": "2026-12-14T02:14:00.652Z",
+  "duration_seconds": 7.717
+}

@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.01025622,
+  "at": "2026-12-14T02:17:48.607Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 1,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+      "cim": "How to use Brave Search's AI-free, safe, and school search modes",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "cim": "How to Make a Short AI Video with Gemini on Your Computer, Step by Step",
+      "tipus": "utmutato",
+      "eredmeny": "gyanu",
+      "ok_hu": "A Gemini video generálási felület és képességek megváltozhattak; a jelenlegi Gemini videó funkciók a Veo-n keresztül érhetők el a Gemini Advanced-ben, nem egy oldalsó panel 'Create video' gombján, és a szerkesztési lehetőségek és a letöltési folyamat eltérhet",
+      "allitas": "Click the top left button called **Open Sideface** and look for **Create video** in the side panel; You can upload one video and up to five images, and you must have the rights to anything you upload; extending the video by up to another 10 seconds"
+    },
+    {
+      "file": "ARTICLE_2026-12-13T11-24-06-641Z_aiworld-editorial_This_Week_in_AI.json",
+      "cim": "This Week in AI: The 5 Stories That Matter (December 13, 2026)",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Mind az öt történet pontosan megfelel a forrás címeinek és leírásainak - OneNote frissítés Copilot funkciókkal, ChatGPT környezeti hatás, márkák vásárlási ügynökei (Salesforce), Google új átírási modelljei és Lemy eszköz szociális munkásoknak."
+    },
+    {
+      "file": "ARTICLE_2026-12-11T22-10-35-455Z_picsart_How_to_make_a_blurry_video_clear__5_causes_and_the.json",
+      "cim": "How to make a blurry video clear: 5 causes and their fixes",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrást: leírja a Picsart Unblur Video eszközét az AI Playground-ban, a négy modellopciót (Topaz Video Upscale, Flux Video Upscale, Flux Video Edit, MiniMax H3 Max Relight), a HD/4K kimenetet, a képkockánkénti feldolgozást és az öt elmosódási okot. A kisebb kontextuális kie"
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-27-574Z_anthropic-blog_Updating_the_alignment_and_AI_R_D_risk_assessments.json",
+      "cim": "Updating the alignment and AI R&D risk assessments from our August Risk Report \\ Anthropic",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrás összes ténybeli állítását: a \"deszinkronizáció\" kockázati besorolása \"nagyon alacsonyról\" \"alacsonyra\" változott (augusztusban \"alacsony\" maradt óvintézkedésként), az automatizált AI K+F kockázata \"alacsonyról\" \"bizonytalanná\" vált, a Model 7 helyesen van megnevezve,"
+    },
+    {
+      "file": "ARTICLE_2026-12-11T03-11-04-199Z_openai-blog_Honoring_human_rights_defenders.json",
+      "cim": "Honoring human rights defenders",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a hivatalos forrásszöveget – minden dátum, eszközleírás, példa és állítás megfelel a forrásnak."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-14T02:10:14.187Z",
+  "feeds_total": 53,
+  "feeds_ok": 49,
+  "feeds_failed": 4,
+  "items_seen_before": 453,
+  "items_keyword_filtered": 2,
+  "candidates_for_ai": 1,
+  "ai_calls": 1,
+  "items_relevant": 0,
+  "items_saved": 0,
+  "ai_cost_usd": 0.0007419,
+  "failed_feeds": [
+    {
+      "id": "microsoft-ai",
+      "error": "Too many redirects"
+    },
+    {
+      "id": "xai-news",
+      "error": "Status code 503"
+    },
+    {
+      "id": "perplexity-news",
+      "error": "Status code 503"
+    },
+    {
+      "id": "qwen-news",
+      "error": "Status code 503"
+    }
+  ],
+  "finished_at": "2026-12-14T02:11:37.976Z",
+  "duration_seconds": 83.789
+}

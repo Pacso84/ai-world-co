@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179702709567490",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-11T22:11:35.674Z",
-      "updated": "2026-12-11T22:11:35.923Z"
-    },
-    {
-      "id": "t179702709592518",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-11T22:11:35.925Z",
-      "updated": "2026-12-11T22:11:36.162Z"
-    },
-    {
-      "id": "t17970270962100",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-11T22:11:36.210Z",
-      "updated": "2026-12-11T22:12:03.036Z"
-    },
-    {
-      "id": "t179702712303831",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-11T22:12:03.038Z",
-      "updated": "2026-12-11T22:12:08.817Z"
-    },
-    {
-      "id": "t179702712881897",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-11T22:12:08.818Z",
-      "updated": "2026-12-11T22:12:18.387Z"
-    },
-    {
-      "id": "t179702713838994",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-11T22:12:18.389Z",
-      "updated": "2026-12-11T22:12:51.421Z"
-    },
-    {
-      "id": "t179703760591759",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-12T01:06:45.917Z",
-      "updated": "2026-12-12T01:06:46.123Z"
-    },
-    {
-      "id": "t179703760612592",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-12T01:06:46.125Z",
-      "updated": "2026-12-12T01:07:26.955Z"
-    },
-    {
-      "id": "t179703764695749",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-12T01:07:26.957Z",
-      "updated": "2026-12-12T01:07:27.164Z"
-    },
-    {
-      "id": "t179703764722285",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-12T01:07:27.222Z",
-      "updated": "2026-12-12T01:09:17.383Z"
-    },
-    {
-      "id": "t179703775738435",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-12T01:09:17.384Z",
-      "updated": "2026-12-12T01:09:36.513Z"
-    },
-    {
-      "id": "t179703777651532",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-12T01:09:36.515Z",
-      "updated": "2026-12-12T01:09:50.068Z"
-    },
-    {
-      "id": "t179703779007074",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-12T01:09:50.070Z",
-      "updated": "2026-12-12T01:09:54.943Z"
-    },
-    {
-      "id": "t17970377949452",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-12T01:09:54.945Z",
-      "updated": "2026-12-12T01:10:24.851Z"
-    },
-    {
       "id": "t179703782490321",
       "title": "Run guide",
       "status": "done",
@@ -479,57 +367,121 @@
       "agent": "publisher",
       "created": "2026-12-13T11:23:19.895Z",
       "updated": "2026-12-13T11:23:48.080Z"
+    },
+    {
+      "id": "t17972142139210",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-14T02:10:13.921Z",
+      "updated": "2026-12-14T02:10:14.059Z"
+    },
+    {
+      "id": "t179721421406083",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-14T02:10:14.060Z",
+      "updated": "2026-12-14T02:11:37.985Z"
+    },
+    {
+      "id": "t179721429798632",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-14T02:11:37.986Z",
+      "updated": "2026-12-14T02:11:38.116Z"
+    },
+    {
+      "id": "t179721429815485",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-14T02:11:38.154Z",
+      "updated": "2026-12-14T02:13:01.203Z"
+    },
+    {
+      "id": "t17972143812044",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-14T02:13:01.204Z",
+      "updated": "2026-12-14T02:13:17.765Z"
+    },
+    {
+      "id": "t179721439776745",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-14T02:13:17.767Z",
+      "updated": "2026-12-14T02:13:52.789Z"
+    },
+    {
+      "id": "t179721443279118",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-14T02:13:52.791Z",
+      "updated": "2026-12-14T02:14:00.662Z"
+    },
+    {
+      "id": "t179721444066429",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-14T02:14:00.664Z",
+      "updated": "2026-12-14T02:14:36.145Z"
+    },
+    {
+      "id": "t179721447620768",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-14T02:14:36.207Z",
+      "updated": "2026-12-14T02:14:36.361Z"
+    },
+    {
+      "id": "t179721447636272",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-14T02:14:36.362Z",
+      "updated": "2026-12-14T02:14:36.511Z"
+    },
+    {
+      "id": "t179721447654295",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-14T02:14:36.542Z",
+      "updated": "2026-12-14T02:16:32.359Z"
+    },
+    {
+      "id": "t179721459236079",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-14T02:16:32.360Z",
+      "updated": "2026-12-14T02:17:15.953Z"
+    },
+    {
+      "id": "t179721463595418",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-14T02:17:15.954Z",
+      "updated": "2026-12-14T02:17:22.010Z"
+    },
+    {
+      "id": "t179721464201158",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-14T02:17:22.011Z",
+      "updated": "2026-12-14T02:17:44.156Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179623684899076",
-      "level": "success",
-      "text": "3 hír + 1 útmutató publikálva (költség: $0.0628).",
-      "agent": "ceo",
-      "at": "2026-12-02T18:40:48.990Z",
-      "loud": false
-    },
-    {
-      "id": "n179623721108361",
-      "level": "info",
-      "text": "SEO: 46 cikk új keresőcímet kapott, 1 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-02T18:46:51.083Z",
-      "loud": false
-    },
-    {
-      "id": "n179623724529834",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „Salesforce says it ",
-      "agent": "fact-check",
-      "at": "2026-12-02T18:47:25.298Z",
-      "loud": false
-    },
-    {
-      "id": "n179623730211133",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „According to OpenAI",
-      "agent": "fact-check",
-      "at": "2026-12-02T18:48:22.111Z",
-      "loud": false
-    },
-    {
-      "id": "n17962892576360",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Ask Family Link to manage your child's screen time\"",
-      "agent": "pairing",
-      "at": "2026-12-03T09:14:17.636Z",
-      "loud": false
-    },
-    {
-      "id": "n179628965644541",
-      "level": "info",
-      "text": "SEO: 6 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-03T09:20:56.445Z",
-      "loud": false
-    },
     {
       "id": "n179628967743761",
       "level": "success",
@@ -1281,83 +1233,57 @@
       "agent": "fact-check",
       "at": "2026-12-13T11:24:58.509Z",
       "loud": false
+    },
+    {
+      "id": "n179721441555111",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to Make a Short AI Video with Gemini on Your Computer, Step by Step\" — az Ellenőrző tényt/forrást ké",
+      "agent": "guide",
+      "at": "2026-12-14T02:13:35.551Z",
+      "loud": false
+    },
+    {
+      "id": "n179721446251274",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Picsart's Unblur Video tool to fix blurry footage\"",
+      "agent": "pairing",
+      "at": "2026-12-14T02:14:22.512Z",
+      "loud": false
+    },
+    {
+      "id": "n179721463594472",
+      "level": "info",
+      "text": "SEO: 6 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-14T02:17:15.944Z",
+      "loud": false
+    },
+    {
+      "id": "n17972146493424",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid—practical, varied, and strikes a nice balance between helpful use cases (studying, emails, resumes) and smart cautions (privacy, what to skip). You've got good tool coverage to",
+      "agent": "publisher",
+      "at": "2026-12-14T02:17:29.342Z",
+      "loud": false
+    },
+    {
+      "id": "n179721466419230",
+      "level": "success",
+      "text": "4 hír + 2 útmutató publikálva (költség: $0.0426).",
+      "agent": "ceo",
+      "at": "2026-12-14T02:17:44.192Z",
+      "loud": false
+    },
+    {
+      "id": "n179721468628131",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Make a Short AI Video with Gemini on Your C\" — A Gemini video",
+      "agent": "fact-check",
+      "at": "2026-12-14T02:18:06.281Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m17961298050066",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to enable zero data retention in Together AI to protect your prompts\" — javítva: Beginner clarity too low (6/10): steps are vague or could mislead a first-time user; Step 1 says 'Look for it in your account menu or settings area, usually in a corner of the screen. Some layouts use a gear icon' — vague location, no specific menu path; újraküldöm.",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "at": "2026-12-01T12:56:45.006Z"
-    },
-    {
-      "id": "m179612981294295",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to enable zero data retention in Together AI to protect your prompts\" — mi a baj: UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"organization settings\", \"privacy\", \"zdr\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article claims Together AI's Organization Settings contains a 'Privacy' section with",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "at": "2026-12-01T12:56:52.942Z"
-    },
-    {
-      "id": "m179612983086331",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to enable zero data retention in Together AI to protect your prompts\" — javítva: UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"organization settings\", \"privacy\", \"zdr\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article claims Together AI's Organization Settings contains a 'Privacy' section with a 'Prompt",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "at": "2026-12-01T12:57:10.863Z"
-    },
-    {
-      "id": "m179612983086490",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"organization settings\", \"privacy\", \"zdr\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "open": true,
-      "at": "2026-12-01T12:57:10.864Z"
-    },
-    {
-      "id": "m179612983737859",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to enable zero data retention in Together AI to protect your prompts\" — mi a baj: Privacy section with Prompt storage toggle description cannot be independently verified against Together AI's actual interface; risk of reader frustration if UI differs from described layout; contact email privacy@together.ai stated as fact without verification",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "at": "2026-12-01T12:57:17.378Z"
-    },
-    {
-      "id": "m179612985455177",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to enable zero data retention in Together AI to protect your prompts\" — javítva: Privacy section with Prompt storage toggle description cannot be independently verified against Together AI's actual interface; risk of reader frustration if UI differs from described layout; újraküldöm.",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "at": "2026-12-01T12:57:34.551Z"
-    },
-    {
-      "id": "m179612985455218",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to enable zero data retention in Together AI to protect your prompts\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: contact email privacy@together.ai stated as fact without verification",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "open": true,
-      "at": "2026-12-01T12:57:34.552Z"
-    },
-    {
-      "id": "m179612985855129",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to enable zero data retention in Together AI to protect your prompts\" — mi a baj: ACCESS_NOT_SELF_SERVE: 2 jel arra, hogy az olvasónak céges/IT-hozzáférés kell (\"your organization's account\", \"ask your administrator\") — a hétköznapi olvasónk el sem tud indulni.; Beginner clarity too low (3/10): steps are vague or could mislead a first-time user; Past mistake explicitly w",
-      "ref": "GUIDE_how-to-enable-zero-data-retention-in-together-ai-to-protect-.json",
-      "at": "2026-12-01T12:57:38.551Z"
-    },
     {
       "id": "m17961298776100",
       "from": "guide",
@@ -2679,6 +2605,82 @@
       "text": "4 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-13T11:32:51.629Z"
+    },
+    {
+      "id": "m179721441555038",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to Make a Short AI Video with Gemini on Your Computer, Step by Step\" — javítva: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"open sidebar\", \"create video\", \"add image\", \"download video\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article states 'This guide covers the computer version only' and 'about 20 ",
+      "ref": "GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "at": "2026-12-14T02:13:35.550Z"
+    },
+    {
+      "id": "m17972144155518",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to Make a Short AI Video with Gemini on Your Computer, Step by Step\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"open sidebar\", \"create video\", \"add image\", \"download video\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "open": false,
+      "at": "2026-12-14T02:13:35.551Z",
+      "resolved_at": "2026-12-14T02:13:57.249Z"
+    },
+    {
+      "id": "m179721443277926",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to use Brave Search's AI-free, safe, and school search modes\" — javítva: Beginner clarity too low (7/10): steps are vague or could mislead a first-time user; Step 3 is thin: 'look for the settings menu on the page, usually a gear icon or a menu link near the search box' with no fallback or exact path for a beginner; újraküldöm.",
+      "ref": "GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+      "at": "2026-12-14T02:13:52.779Z"
+    },
+    {
+      "id": "m179721443724838",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How to Make a Short AI Video with Gemini on Your Computer, Step by Step\" (?/10)",
+      "ref": "GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "at": "2026-12-14T02:13:57.248Z"
+    },
+    {
+      "id": "m179721444064465",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How to use Brave Search's AI-free, safe, and school search modes\" (?/10)",
+      "ref": "GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+      "at": "2026-12-14T02:14:00.644Z"
+    },
+    {
+      "id": "m179721446251267",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Picsart's Unblur Video tool to fix blurry footage\"",
+      "ref": "how-to-use-picsart-s-unblur-video-tool-to-fix-blurry-footage",
+      "open": true,
+      "at": "2026-12-14T02:14:22.512Z"
+    },
+    {
+      "id": "m179721464196921",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 32 → 4/4/2 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-14T02:17:21.969Z"
+    },
+    {
+      "id": "m179721468628163",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Make a Short AI Video with Gemini on Your C\" — A Gemini video generálási felület és képességek megváltozhattak; a jelenlegi Gemini videó funkciók a Veo-n keresztül érhetők el a Gemini Advanced-ben, nem egy oldalsó panel 'Create video' gombján, és a szerkesztési lehetőségek és a letöltési folyamat eltérhet (állítás: Click the top left butto",
+      "ref": "ARTICLE_GUIDE_how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s.json",
+      "open": true,
+      "at": "2026-12-14T02:18:06.281Z"
     }
   ]
 }

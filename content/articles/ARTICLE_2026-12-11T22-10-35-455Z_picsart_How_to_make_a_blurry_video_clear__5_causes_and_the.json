@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "written_at": "2026-12-14T02:13:01.190Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.005571,
+    "original_draft": "2026-12-11T22-10-35-455Z_picsart_How_to_make_a_blurry_video_clear__5_causes_and_the.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/how-to-make-a-blurry-video-clear/",
+    "source_links": [
+      "https://picsart.com/blog/how-to-make-a-blurry-video-clear/"
+    ],
+    "source_snippet_len": 391,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "4c1a21da19b2f90e",
+    "source_overlap_words": 13,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": {
+      "kifejezes": "how to make ai videos",
+      "datum": "2026-12-14"
+    },
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-14T02:13:13.668Z",
+    "slug": "how-to-make-a-blurry-video-clear-with-ai-step-by-step",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1447
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "This is a well-structured, friendly guide that explains technical terms (frame, prompt, AI model) for everyday readers and clearly walks them through diagnosing and fixing blurry video. The Step 1-5 format is easy to follow, common mistakes and prevention tips add real value, and the What this means for you section covers different reader situations appropriately. Minor vagueness around finding the AI Playground in Step 2 is acceptable since the article flags that menu names can change.",
+      "_aiCost": 0.0036372,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-14T02:14:22.510Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-picsart-s-unblur-video-tool-to-fix-blurry-footage",
+    "image_v": 2,
+    "image_at": "2026-12-14T02:15:21.099Z",
+    "seo": {
+      "keywords": [
+        "make a blurry video clear",
+        "make a blurry video 4k",
+        "unblur video with AI",
+        "how to sharpen a blurry video",
+        "fix blurry video with AI",
+        "why is my video blurry"
+      ],
+      "seo_title": "How to Make a Blurry Video Clear with AI",
+      "meta_description": "Find out why your video went soft, then use Picsart's Unblur Video tool to sharpen it in HD or 4K. Covers upload to download, one step at a time.",
+      "keresesek": [
+        "make a blurry video clear",
+        "make a blurry video 4k"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-14T02:16:51.577Z"
+    },
+    "fact_verified_at": "2026-12-14T02:18:28.852Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Make a Blurry Video Clear with AI, Step by Step\"\nsubtitle: \"Find out why your video went soft, then use Picsart's Unblur Video tool to sharpen it in HD or 4K.\"\ncategory: \"how-to\"\naudience: \"personal\"\nread_time_minutes: 6\ntags: [\"ai-video\", \"video-editing\", \"picsart\", \"getting-started\", \"photo-and-video\"]\n---\n\n# How to Make a Blurry Video Clear with AI, Step by Step\n\n> **In short:** Picsart's Unblur Video tool, found in its AI Playground, can sharpen a soft clip and export it in HD or 4K, according to the company. Work out why the video is blurry first, then upload it, choose a resolution, process it, and compare the result before you download.\n\nA birthday clip looks sweet on your phone, then turns into a smeary mess once it lands in the family group chat. Before you reach for any tool, it helps to know why the footage went soft, because the best fix depends on the cause.\n\n## What you need before you start\n\nGather these three things first, so you don't get stuck partway through:\n\n- **A Picsart account.** Picsart says downloading the finished result usually requires signing in.\n- **Picsart credits.** The Unblur Video tool uses credits. Check the official Picsart pricing page for current plans and what each one includes.\n- **The original video file.** Use the file straight from your phone or camera if you can. A copy that was downloaded and re-uploaded has already lost some detail.\n\nYou also need a rough idea of what AI video restoration is. It's a computer model (software that has learned patterns from lots of examples) that tries to rebuild fine detail in each frame. A frame is one still picture in the video. Picsart describes its tool as working on every frame one at a time, so the result is only as good as what the camera originally captured.\n\n## Step 1 — Work out why the clip is blurry\n\nThe announcement names five common causes: compression, low recording resolution, camera shake, missed focus, and low light. Each leaves a different fingerprint.\n\nPlay the clip full screen and pause on a busy frame. Then look closely at edges, text, and skin.\n\n- **Blocky skies or smeared hair** usually means compression, which happens when a video is squeezed to a smaller file size, often by a messaging app or social site.\n- **Even softness everywhere** with no smearing points to low recording resolution.\n- **Streaks in one direction** or double edges on still objects suggest camera shake.\n- **A sharp background with a soft subject** means the camera missed focus.\n- **Crawling grain and muddy shadows** point to low light.\n\n💬 Example: Write one word in your notes, such as \"compression\" or \"shake,\" so you remember your diagnosis when you choose settings later.\n\nYou'll know this step worked when you can name the most likely cause for your clip.\n\n## Step 2 — Upload the blurry clip\n\nAdd your footage to Picsart. According to the announcement, the clip loads straight into the AI Playground, which is where the restoration tools live. Look for the place in Picsart where you add a video to that area, since menu names can change over time.\n\nIf your video is long, consider using a shorter section for your first try. A 10- to 20-second excerpt that includes the blurry part lets you test the settings quickly without waiting on a full-length file.\n\n💬 Example: Name the uploaded file something clear, like \"birthday-party-original,\" so you never confuse it with a sharper copy you make later.\n\nYou'll know it worked when your clip appears in the AI Playground and is ready for the next step.\n\n## Step 3 — Pick a model and an output resolution\n\nThis is where you match the fix to the cause from Step 1. Picsart's announcement lists four options:\n\n- **Topaz Video Upscale** cleans up noise and compression artifacts (the blocky or smeared bits left by squeezing a video).\n- **Flux Video Upscale** enlarges a clip by 1.5x to 3x, which helps with low resolution.\n- **Flux Video Edit** fixes fuzzy on-screen text, using a written prompt (the instruction you type to the AI).\n- **MiniMax H3 Max Relight** brightens dark footage, using a reference image (a photo that shows the lighting you want).\n\nFor the output, pick **HD** for social posts and messaging, or **4K** for TVs and big screens. Higher resolution isn't always better for a small phone screen, so match the output to where people will watch it.\n\n💬 Example prompt for Flux Video Edit: \"Make the text on the sign sharp and readable, and keep everything else the same.\"\n\nYou'll know it worked when your model and resolution are set and you're ready to start the job.\n\n## Step 4 — Let the model process the video\n\nStart the job and wait while the model works through the clip one frame at a time. Picsart says the timing, camera movement, and colors stay as they were, so the scene should look like the same moment, just clearer.\n\nExpect a wait. Longer clips take longer, which is another good reason to test with a short excerpt first.\n\nDon't expect miracles. The announcement is clear that AI restores captured detail; it doesn't invent a sharp picture from nothing.\n\nYou'll know it worked when the job finishes and an output version appears that you can review.\n\n## Step 5 — Compare and download\n\nPlay the same few seconds from the original and the restored version, one after the other. Look at the faces, any text, and the edges of objects. Ask yourself whether the new version looks natural or whether the restoration has created odd textures.\n\nIf it looks right, download the sharper version. If you want to adjust it, you can keep editing in Picsart. Remember that downloading usually requires signing in.\n\n💬 Example: Save the finished file as \"birthday-party-HD\" so you can tell it apart from the original.\n\nYou'll know it worked when the downloaded file plays back sharper than the original and you can share it confidently.\n\n## Common mistakes\n\n**Mistake: Downloading the video from one app and re-uploading it to another.** Every round trip costs detail. **Fix:** Always start from the original file, and send that original when you share it with others.\n\n**Mistake: Expecting AI to rescue a badly out-of-focus clip.** Picsart's own description says heavily defocused footage gets cleaner, but missing information stays missing. **Fix:** Accept that limit. Use AI for mild softness, and reshoot the moment if you can.\n\n**Mistake: Choosing 4K for a video that will only be watched on a phone.** Extra resolution takes longer and doesn't add much on a small screen. **Fix:** Use HD for social posts and messaging, and save 4K for big screens.\n\n**Mistake: Picking a model without checking the cause.** A brightening tool won't fix motion blur, and a text fix won't help dark footage. **Fix:** Go back to Step 1 and match the model to the problem you actually spotted.\n\n## Prevention for next time\n\nA few habits go a long way. Wipe the lens before you record, because a fingerprint gives every clip a hazy glow. Tap your subject to set focus, then lock it if your phone allows. Face your subject toward a window or lamp, since more light helps the camera freeze movement. Brace your elbows against your body or lean on a wall. And send the original file, not a re-saved copy.\n\n## What this means for you\n\n- **In everyday life:** Family videos, school recitals, and holiday clips are the most common candidates. Start with the most important one, and test on a short excerpt first.\n- **For your business or work:** If you share short videos for a club, team, or small project, keep an original copy of every clip so you always have the best starting point.\n- **If you're just getting started:** Run the diagnosis in Step 1 on one clip and write down the cause. That habit alone will improve your next recording.\n- **If you already use it:** Keep your original as the untouched master, then run two short test passes on the same excerpt with different models. Compare the results side by side and keep the one whose faces and text look most natural to you.\n\n## Wrap-up\n\nBlurry video usually has a traceable cause, and Picsart's Unblur Video tool can help recover some of the lost detail, with HD or 4K output. Start by identifying the cause, match a model to it, and always compare before you download. Your next step today: pick one blurry clip, play it full screen, and see which of the five causes it matches.",
+  "original_title": "How to make a blurry video clear: 5 causes and their fixes"
+}

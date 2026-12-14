@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-14T02:13:01.347Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01697019,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-11T03-11-04-199Z_openai-blog_Honoring_human_rights_defenders.json",
+      "article": "ARTICLE_2026-12-11T03-11-04-199Z_openai-blog_Honoring_human_rights_defenders.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029154
+    },
+    {
+      "writer": "WRITER_2026-12-11T03-11-27-574Z_anthropic-blog_Updating_the_alignment_and_AI_R_D_risk_assessments.json",
+      "article": "ARTICLE_2026-12-11T03-11-27-574Z_anthropic-blog_Updating_the_alignment_and_AI_R_D_risk_assessments.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0039132
+    },
+    {
+      "writer": "WRITER_2026-12-11T22-10-35-455Z_picsart_How_to_make_a_blurry_video_clear__5_causes_and_the.json",
+      "article": "ARTICLE_2026-12-11T22-10-35-455Z_picsart_How_to_make_a_blurry_video_clear__5_causes_and_the.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0036372
+    },
+    {
+      "writer": "WRITER_2026-12-13T11-24-06-641Z_aiworld-editorial_This_Week_in_AI.json",
+      "article": "ARTICLE_2026-12-13T11-24-06-641Z_aiworld-editorial_This_Week_in_AI.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0036888
+    }
+  ],
+  "finished_at": "2026-12-14T02:13:17.757Z",
+  "duration_seconds": 16.41
+}

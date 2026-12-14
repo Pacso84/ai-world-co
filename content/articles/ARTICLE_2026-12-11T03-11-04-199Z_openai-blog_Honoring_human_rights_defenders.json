@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "written_at": "2026-12-14T02:12:05.566Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0046241,
+    "original_draft": "2026-12-11T03-11-04-199Z_openai-blog_Honoring_human_rights_defenders.json",
+    "source_id": "openai-blog",
+    "source_name": "OpenAI Blog (hivatalos)",
+    "source_link": "https://openai.com/index/honoring-human-rights-defenders",
+    "source_links": [
+      "https://openai.com/index/honoring-human-rights-defenders"
+    ],
+    "source_snippet_len": 151,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "8ceb5e0049cba216",
+    "source_overlap_words": 18,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-14T02:13:04.575Z",
+    "slug": "openai-shares-resources-for-human-rights-defenders-who-use-ai",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 854
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article meets all quality gate requirements: teaching tone with technical terms explained in plain language, accessible audience fit, correct US English throughout, proper structure with hook, main content, 'What this means for you' section, and actionable wrap-up, no prohibited content, no clichés, and factual claims attributed to the OpenAI source. Ready to publish.",
+      "_aiCost": 0.0029154,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-14T02:14:07.876Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a roundup/collection of existing security resources for human rights defenders, not introducing one specific new feature. No single named tool is being launched that users can go use.",
+    "image_v": 2,
+    "image_at": "2026-12-14T02:14:50.460Z",
+    "seo": {
+      "keywords": [
+        "OpenAI human rights defenders",
+        "AI tools for human rights defenders",
+        "OpenAI Lockdown Mode",
+        "passkeys and multi-factor authentication AI",
+        "OpenAI Temporary Chat",
+        "AI security for journalists"
+      ],
+      "seo_title": "OpenAI Resources for Human Rights Defenders Using AI",
+      "meta_description": "OpenAI's Human Rights Day page gathers security, privacy, and support resources for defenders who use its AI tools and explains how AI helps their work.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-14T02:16:38.313Z"
+    },
+    "fact_verified_at": "2026-12-14T02:18:48.327Z"
+  },
+  "article_markdown": "---\ntitle: \"OpenAI Shares Resources for Human Rights Defenders Who Use AI\"\nsubtitle: \"OpenAI's Human Rights Day post collects security, privacy, and support resources for defenders, and explains how AI is changing their work.\"\ncategory: \"news\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"ai-safety\", \"account-security\", \"human-rights\", \"privacy\", \"civil-society\"]\n---\n\n# OpenAI Shares Resources for Human Rights Defenders Who Use AI\n\n> **In short:** OpenAI's December 10, 2026 post for Human Rights Day collects security, privacy, and support resources for human rights defenders who use its AI tools. The company says the goal is to help defenders work more quickly while keeping sources and families safe.\n\nCommunity organizers, lawyers, journalists, and researchers often do some of the most careful work in their communities, and it is frequently done under pressure. On Human Rights Day, OpenAI published a page about these defenders and the new questions AI raises for them. Even if you are not a defender, the page is a useful guide to protecting your own accounts and conversations.\n\n## Who human rights defenders are\n\nOpenAI describes human rights defenders as people who work peacefully, alone or with others, to protect and advance human rights. That includes people who document abuses, support communities, and challenge institutions that fall short.\n\nThe company points to a concrete example. A team at Justicia Lab, part of Scale Justice, worked with the New York Legal Assistance Group to build Reclamo AI. According to the announcement, the tool helps workers understand wage theft in their own language and find legal help to protect their right to fair pay. It is a clear case of AI being used to make information easier to reach.\n\n## What OpenAI says AI can do for defenders\n\nDefenders often run small teams with limited budgets, and they cannot always travel to the places they investigate. OpenAI says AI can help them:\n\n- Review material from a distance\n- Translate across languages\n- Spot patterns and leads that might be missed\n- Organize evidence so it can be shared with journalists, lawyers, and public authorities\n\nThe company's view is that this speeds up the routine parts of the work. That leaves more time for the human side, such as building trust, judging whether evidence is credible, and talking with more sources.\n\n## The security tools the page covers\n\nBecause defenders often need to protect sources, colleagues, and their families, the page lists several safeguards. Here is what each one does, in plain terms:\n\n- **Passkeys and multi-factor authentication**: A passkey is a sign-in method that replaces a typed password. Multi-factor authentication (MFA) asks for a second check, such as a code, in addition to your password.\n- **Advanced Account Security**: OpenAI says this offers stronger protections to eligible accounts.\n- **Lockdown Mode**: This limits certain connections that could expose sensitive information if someone hid harmful instructions in content the AI reads.\n- **Data controls and Temporary Chat**: These explain your choices about whether conversations are used for training, kept in your history, and how long they are retained.\n- **Daybreak**: OpenAI says this gives qualified teams advanced tools for authorized defensive work, such as finding vulnerabilities. Access is limited to approved users because the same tools could be misused.\n\nOpenAI also notes that these safeguards have limits, and defenders should weigh those limits before using an AI tool with sensitive material.\n\n## Threats, reporting, and feedback\n\nThe announcement says AI has been misused to target people doing this work. OpenAI points to its public threat reports, which document surveillance and harassment of critics. It also says it banned accounts, likely originating in China, that used its models to generate content meant to harass Chinese dissidents.\n\nOpenAI says it is holding roundtables with defenders and practitioners from different regions, including critics of AI and of OpenAI itself. It plans to bring that feedback to the teams that work on safety and products. The company also says it is developing a pathway for defenders to raise issues unique to their work.\n\n## What this means for you\n\n- **In everyday life**: Turn on the strongest sign-in protection your account offers, and read the data controls page so you know what happens to your conversations.\n- **For your work**: If your job involves sensitive information, check your data settings and consider Temporary Chat before pasting in anything private. Ask your organization what its policy is.\n- **If you're just getting started**: Read OpenAI's account security guidance first. It is the simplest way to protect what you are about to create.\n- **If you already use it**: Review your Lockdown Mode and data control choices, then compare them with how sensitive your material really is. Organizations that qualify may also explore nonprofit access and OpenAI Academy learning resources.\n\n## Wrap-up\n\nOpenAI's Human Rights Day post is a reminder that AI can help people who protect others, and that those same people face real risks. The most useful takeaway is practical: strengthen your account security and understand your data choices before you work with sensitive material. Today, open OpenAI's account security guidance and turn on the strongest sign-in protection available to your account.",
+  "original_title": "Honoring human rights defenders"
+}
