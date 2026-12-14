@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-use-brave-search-s-ai-free-safe-and-school-search-mod",
+    "company": "Brave",
+    "tool": "Search",
+    "icon": "🆕",
+    "level": "beginner",
+    "source_news": {
+      "file": "ARTICLE_2026-12-07T20-35-15-733Z_brave-leo_Brave_Search_now_offers_new_sites_with_no-AI__Safe.json",
+      "title": "Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults, giving schools and families better control over their AI experience"
+    },
+    "official_sources": [
+      {
+        "url": "https://brave.com/blog/search-subdomains/",
+        "title": "Brave Search now offers new sites with no-AI, Safe Search, and school-safe defaults, giving schools and families better control over their AI experience | Brave"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-14T02:13:52.778Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0051631,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2026-12-13T11:21:22.132Z",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "LEDE_TOO_LONG: A RÖVIDEN-doboz 62 szó (max ~45) — ami hosszú, az már nem \"röviden\"."
+      ],
+      "wordCount": 1433
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide with clear steps, friendly tone, and good fallbacks. Minor vagueness in Step 3 about finding the settings menu is adequately covered by the fallback to official help pages.",
+      "_aiCost": 0.0033474,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Well-structured beginner guide with clear purpose, good What This Means For You section, and correct tool naming. Passes with minor clarity caveats around browser-specific UI navigation that could mislead beginners on different browsers.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_GUIDE_how-to-use-brave-search-s-ai-free-safe-and-school-search-mod.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-14T02:14:00.643Z",
+    "slug": "how-to-use-brave-search-s-ai-free-safe-and-school-search-modes",
+    "image_v": 2,
+    "image_at": "2026-12-14T02:16:32.342Z",
+    "seo": {
+      "keywords": [
+        "brave search no AI answers",
+        "brave search safe search strict",
+        "brave search school mode",
+        "brave search default search engine",
+        "brave search custom search engine",
+        "turn off AI answers brave search"
+      ],
+      "seo_title": "How to Use Brave Search's AI-Free and Safe Modes",
+      "meta_description": "Choose one of three Brave Search addresses to skip AI answers, filter explicit results, or both, and set it as your default search engine.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-14T02:17:15.942Z"
+    },
+    "fact_verified_at": "2026-12-14T02:17:56.237Z"
+  },
+  "article_markdown": "---\ntitle: \"How to use Brave Search's AI-free, safe, and school search modes\"\nsubtitle: \"Pick one of three Brave Search addresses to skip AI answers, filter explicit results, or both, and make it your browser's default.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"Brave\"\ntool: \"Brave Search\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"brave-search\", \"search-settings\", \"safe-search\"]\n---\n\n# How to use Brave Search's AI-free, safe, and school search modes\n\n> **In short:** Brave Search has three separate web addresses: one with AI answers turned off, one with Safe Search set to Strict, and one that does both for schools. Settings you change on these three sites stay locked, and you can make any of them your default search engine. Most of the steps below need only a browser and a few minutes.\n\nSome people want a search page that goes straight to the links, without an AI-written summary at the top. Parents and teachers often want results filtered more strictly. This guide walks you through choosing the right address, checking that it behaves the way you expect, and setting it as your default search engine. You do not need an account, because you are simply visiting web addresses.\n\n## Before you start\n\n- **What you need:** a web browser on a computer, phone, or tablet, and an internet connection.\n- **Account:** none is needed to search these sites.\n- **Cost:** the company's announcement doesn't mention any cost for these sites. If you have questions about that, check the official Brave Search help center.\n- **Total time:** about 10 to 15 minutes.\n\n## Step 1 — Choose the right address\n\nBrave Search now offers three addresses. Each one searches the web, but each comes with different settings:\n\n- **noai.search.brave.com** is for people who don't want AI answers in their results.\n- **safe.search.brave.com** has Safe Search set to Strict by default. Safe Search filters out explicit, adult, or potentially inappropriate content, and it applies to both links and images.\n- **school.search.brave.com** combines both: AI answers are off and Safe Search is set to Strict.\n\nThink of them as three doors into the same library, each with its own house rules. Pick the door that matches your goal, then type its address into your browser's address bar and press Enter. You'll know you're in the right place when the Brave Search page loads with a search box at the top.\n\n💬 Example: type `noai.search.brave.com` into the address bar, then search for \"[your favorite hobby] beginner tips\".\n\n## Step 2 — Run a test search\n\nType a simple question into the search box and press Enter. On the no-AI address, you should see a list of links without an AI-written answer block above them. On the Safe Search and school addresses, the results should follow the Strict filter. Safe Search reduces explicit content, but it cannot promise that every result is suitable for everyone, so stay involved if children are searching.\n\nIf you see an AI answer on the no-AI address, you may have typed the main Brave Search address by mistake. Check the address bar, correct it, and search again.\n\n💬 Example: \"How do plants get water from the soil?\"\n\nYou'll know it worked when your results appear as a list of links, and the address bar shows the address you chose.\n\n## Step 3 — Confirm the locked settings\n\nThe company says that on these three sites, the changed settings are locked. If you open the settings menu and try to turn off Safe Search or turn on AI answers, the change will not be applied. Other settings, such as your language preference, can still be changed as usual.\n\nTo test this, go to safe.search.brave.com and open the settings menu on the page. Look for a menu or a settings link near the search box, since that is where Brave Search keeps its options. Find the Safe Search option, try to switch it off, then run a new search. If the results still follow Strict filtering, the lock is working. If you can't find the settings menu, or the layout looks different from this description, the official Brave Search help center has current instructions.\n\nYou'll know it worked when the locked setting stays the same after you change it and run a new search.\n\n## Step 4 — Add the address as a custom search engine\n\nHere is the step that makes an address your everyday search. The company says you can add these sites as a custom search engine in most web browsers. Each address has its own setup page:\n\n- **No-AI:** noai.search.brave.com/default\n- **Safe:** safe.search.brave.com/default\n- **School:** school.search.brave.com/default\n\nVisit the page that matches your choice and follow the instructions there. Then open your browser's settings. Browsers organize these differently, so look for a section with a name like \"search engine,\" \"address bar,\" or \"search.\" Inside it, look for an option to add a new search engine, and enter the details the setup page gives you. Browsers such as Chrome, Firefox, Edge, and Safari each have their own layout, and the official help pages for your browser show the exact path. If you use the Brave browser, the company notes that Brave Search is already the default for most new users there.\n\n💬 Example: visit `safe.search.brave.com/default` and follow the steps shown on that page.\n\nYou'll know it worked when the new search engine appears in your browser's list of search engines.\n\n## Step 5 — Make it your default and test it\n\nOnce the new engine appears in your browser's list, set it as the default. Look for an option like \"make default\" or \"use as default\" next to its name. If you don't see one, your browser's help pages will show where it lives. Then close your browser, open it again, and type a search into the address bar. The results should open on the address you chose.\n\nThe company also says it plans to offer these sites as default choices in a future release of the Brave browser, so you may see them listed there later.\n\n💬 Example: \"Simple ways to save energy at home\"\n\nYou'll know it worked when a search typed into your address bar opens results on your chosen Brave Search address.\n\n## Step 6 — Optional: bring AI answers back\n\nThis step is optional and takes a few more minutes. If you want AI answers again, the main Brave Search site offers AI summaries and an AI answer feature. The company says you can turn them on or off in the Brave Search settings menu. Your default search engine does not change when you do this. You are simply choosing which page to visit.\n\n💬 Example: visit the main Brave Search site, open its settings menu, and look for the option that controls AI answers.\n\nYou'll know it worked when the AI answer option on the main site shows the setting you chose.\n\n## Common mistakes\n\n- **Mistake: Thinking the settings can be changed on these three sites.** The changed settings are locked, so you cannot turn Safe Search off or turn AI answers on there. **Fix:** if you want AI answers, use the main Brave Search site, where the company says you can toggle them in settings.\n- **Mistake: Expecting perfect filtering.** Safe Search reduces unwanted content, but it isn't a guarantee. **Fix:** for children, keep the school or safe address as their default and talk with them about what to do if something unexpected appears.\n- **Mistake: Searching on the wrong address.** Typing the main Brave Search address by accident gives you the standard experience. **Fix:** check the address bar before you search, and set your chosen address as your default so you don't have to think about it.\n\n## What this means for you\n\n- **In everyday life:** if you'd rather see plain links without an AI summary, set the no-AI address as your default and search as you always have.\n- **For your business or work:** if you manage a shared computer or office, the school address combines AI-free and Strict Safe Search settings in one place. The company says schools can email education@brave.com to learn how Brave works in the classroom.\n- **If you're just getting started:** the easiest first move is to visit one address, run one test search, and compare it with what you're used to.\n\n## Try it now\n\nOpen your browser, type `noai.search.brave.com` into the address bar, and search for something you're curious about. Notice whether an AI-written answer appears at the top of the results. That one comparison tells you whether this address fits the way you like to search.",
+  "original_title": "How to use Brave Search's AI-free, safe, and school search modes"
+}
