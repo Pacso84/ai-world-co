@@ -1,66 +1,9 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-13T11:35:52.783Z"
+    "updated": "2026-12-14T02:31:27.516Z"
   },
   "days": {
-    "2026-08-15": [
-      {
-        "path": "/article/brainstorm-birthday-gifts-with-meta-ai-from-a-vague-brief-to-ten-real-",
-        "visits": 10,
-        "views": 10
-      },
-      {
-        "path": "/article/turn-a-rough-brainstorm-into-a-clean-to-do-list-with-any-ai-assistant",
-        "visits": 4,
-        "views": 4
-      },
-      {
-        "path": "/article/why-ai-chatbots-are-about-to-get-much-faster",
-        "visits": 4,
-        "views": 4
-      },
-      {
-        "path": "/article/what-microsoft-365-copilot-can-do-in-powerpoint-and-how-to-find-it",
-        "visits": 2,
-        "views": 2
-      },
-      {
-        "path": "/article/translate-a-foreign-language-message-in-messenger-with-meta-ai",
-        "visits": 2,
-        "views": 2
-      },
-      {
-        "path": "/",
-        "visits": 2,
-        "views": 2
-      },
-      {
-        "path": "/article/plan-a-3-day-weekend-road-trip-with-meta-ai-in-15-minutes",
-        "visits": 2,
-        "views": 2
-      },
-      {
-        "path": "/article/catch-up-fast-summarise-long-chats-in-whatsapp-and-messenger-with-meta",
-        "visits": 2,
-        "views": 2
-      },
-      {
-        "path": "/article/turn-a-quick-voice-memo-into-a-structured-meeting-summary-with-copilot",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/how-to-manage-claude-ai-tools-on-aws-with-the-new-apps-gateway",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/hu/article/how-to-use-claude-to-draft-a-polite-work-email-in-5-minutes",
-        "visits": 1,
-        "views": 1
-      }
-    ],
     "2026-08-16": [
       {
         "path": "/article/picking-the-right-ai-model-for-your-automation-workflows",
@@ -34720,7 +34663,7 @@
         "views": 1
       },
       {
-        "path": "/es/article/how-to-use-meta-ai-inside-whatsapp-step-by-step-for-beginners",
+        "path": "/es/",
         "visits": 1,
         "views": 1
       },
@@ -34745,13 +34688,13 @@
         "views": 1
       },
       {
-        "path": "/hu/prompts",
-        "visits": 0,
+        "path": "/es/tools",
+        "visits": 1,
         "views": 1
       },
       {
-        "path": "/es/tools",
-        "visits": 1,
+        "path": "/hu/prompts",
+        "visits": 0,
         "views": 1
       },
       {
@@ -34820,7 +34763,7 @@
         "views": 1
       },
       {
-        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
+        "path": "/article/easy-daily-news-with-alexa-s-flash-briefing",
         "visits": 1,
         "views": 1
       },
@@ -34865,7 +34808,7 @@
         "views": 1
       },
       {
-        "path": "/article/easy-daily-news-with-alexa-s-flash-briefing",
+        "path": "/article/ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
         "visits": 1,
         "views": 1
       },
@@ -34895,7 +34838,284 @@
         "views": 1
       },
       {
-        "path": "/es/",
+        "path": "/es/article/how-to-use-meta-ai-inside-whatsapp-step-by-step-for-beginners",
+        "visits": 1,
+        "views": 1
+      }
+    ],
+    "2026-12-13": [
+      {
+        "path": "/article/onenote-gets-a-fresh-look-and-new-copilot-features",
+        "visits": 11,
+        "views": 11
+      },
+      {
+        "path": "/article/how-much-water-and-electricity-one-chatgpt-question-really-uses",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/article/github-copilot-s-new-decision-models-and-fusion-mode-explained",
+        "visits": 10,
+        "views": 10
+      },
+      {
+        "path": "/packs",
+        "visits": 8,
+        "views": 8
+      },
+      {
+        "path": "/article/how-ai-search-helps-social-workers-find-local-services-faster",
+        "visits": 8,
+        "views": 8
+      },
+      {
+        "path": "/",
+        "visits": 7,
+        "views": 7
+      },
+      {
+        "path": "/article/how-to-triage-and-clean-up-an-overwhelming-inbox-with-copilot",
+        "visits": 5,
+        "views": 5
+      },
+      {
+        "path": "/article/getting-started-with-alibaba-s-qwen-chatbot",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/how-to-generate-a-neon-glow-image-with-gemini-by-describing-it-in-plai",
+        "visits": 1,
+        "views": 2
+      },
+      {
+        "path": "/article/ask-alexa-to-play-rain-brown-noise-or-nature-sounds-for-focus-or-sleep",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/how-to-use-perplexity-to-find-real-job-openings-and-check-each-source",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/es/article/how-to-make-an-animated-cartoon-of-yourself-with-picsart-flow",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/how-to-sort-and-clean-up-a-messy-phone-photo-library-with-gemini",
+        "visits": 2,
+        "views": 2
+      },
+      {
+        "path": "/article/use-qwen-chat-to-create-a-simple-meal-plan-for-the-week-using-ingredie",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/translate-everyday-documents-with-deepseek-chat",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/what-salesforce-s-sales-cloud-agent-survey-says-about-time-saved-for-s",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/tools",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/a-social-club-reclaimed-10-15-hours-a-week-using-chatgpt-work",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/ai-made-simple-a-gentle-first-guide-for-beginners",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/use-qwen-to-translate-a-short-message-for-a-friend",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/turn-a-rough-brainstorm-into-a-clean-to-do-list-with-any-ai-assistant",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/why-ai-chatbots-are-about-to-get-much-faster",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-send-a-quick-voice-message-to-a-family-member-s-echo",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/draft-a-clear-project-status-update-for-your-team-with-deepseek",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/what-everyday-tasks-ai-is-actually-great-at-and-what-to-avoid",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/translate-everyday-documents-with-deepseek-chat",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/snowflake-says-ai-cut-its-monthly-sales-forecast-from-a-week-to-hours",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/github-copilot-can-now-work-with-word-excel-and-powerpoint-files",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/snowflake-says-ai-cut-its-monthly-sales-forecast-from-a-week-to-hours",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-start-learning-ai-for-free-a-practical-plan-for-beginners",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/picsart-ai-playground-adds-three-new-models-for-images-and-video",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/how-to-generate-images-with-google-gemini-a-beginner-s-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/getting-started-with-grok-your-guide-to-everyday-ai-answers",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/ai-creative-agents-for-ads-what-they-are-and-how-they-work",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/what-snowflake-s-coco-brings-to-excel-and-google-sheets",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/how-to-add-an-alibaba-cloud-ai-chatbot-to-your-wordpress-site",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/hu/article/snowflake-cut-month-end-variance-commentary-from-hours-to-minutes-with",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/getting-started-with-minimax-code-a-beginner-s-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/seed-audio-1-0-voice-effects-and-ambience-from-one-prompt",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/snowflake-cut-month-end-variance-commentary-from-hours-to-minutes-with",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/gemini-in-google-slides-can-now-edit-a-whole-presentation-at-once",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/build-a-personal-study-buddy-chatbot-in-15-minutes-using-hugging-face-",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-run-stable-diffusion-on-your-computer-without-the-tech-headache",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/create-a-smart-home-security-alert-with-alexa-routines",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/robotaxis-explained-what-s-real-what-s-hype-and-what-s-coming-to-your-",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/es/article/how-to-spot-a-phishing-email-or-scam-text-before-you-click",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/catch-up-fast-summarise-long-chats-in-whatsapp-and-messenger-with-meta",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/tools",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-use-alexa-for-hands-free-cooking",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/help-your-child-with-homework-using-ai-without-giving-the-answer",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-generate-images-with-google-gemini-a-beginner-s-guide",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-make-ai-images-without-uploading-anything-to-the-cloud",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-use-meta-ai-inside-whatsapp-step-by-step-for-beginners",
         "visits": 1,
         "views": 1
       }
