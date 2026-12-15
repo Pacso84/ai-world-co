@@ -1,13 +1,12 @@
 {
-  "at": "2026-12-14T20:26:07.838Z",
+  "at": "2026-12-15T04:40:58.362Z",
   "send": {
     "fazis": "send",
     "ok": true
   },
   "prepare": {
     "fazis": "prepare",
-    "ok": false,
-    "hiba": "spawnSync ffmpeg ENOENT",
+    "ok": true,
     "betu": {
       "ok": true,
       "reason": "",
@@ -16,8 +15,7 @@
   },
   "send_extra": {
     "fazis": "send_extra",
-    "ok": false,
-    "hiba": "A videó nem tölthető le (HTTP 404) — a Facebook ettől bukna el."
+    "ok": true
   },
   "send_csalas": {
     "fazis": "send_csalas",
