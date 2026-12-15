@@ -110,6 +110,7 @@ const IMAGE_NAMES = [
   'Project Genie',      // Google DeepMind világ-/videómodell — nem chat
   'Gemini Omni',        // Google videómodell (a Gemini appban a Veót váltja; gemini.google/overview/video-generation) — 2026-11-06
   'Stable Diffusion',   // Hugging Face-en futtatva, de képmodell
+  'Pomelli',            // Google Labs: termékfotóból reklámképet és promóvideót ÁLLÍT ELŐ — nem chat (2026-12-15)
   'Upscayl'             // AI-képfelnagyító
 ];
 
@@ -125,6 +126,7 @@ const DATA_NAMES = [
  */
 const OTHER_NAMES = [
   // cégek
+  'Google Labs',        // a Google kísérleti műhelye: termékei (Pomelli…) nem chatbotok; a szekciója a Google-é (COMPANY_ALIAS)
   'Hugging Face',       // modell- és adathalmaz-tárhely, nem chatbot
   'Suno.ai', 'Suno',    // zenegenerálás — se nem chat, se nem kép
   'ElevenLabs',         // MI-hang (felolvasás, hangeffekt, átírás) — 2026-11-03 új forrás, nem chatbot

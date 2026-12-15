@@ -360,6 +360,15 @@ export function maiTrendDb(metak, ma) {
   return (Array.isArray(metak) ? metak : []).filter(m => m && m.trend && String(m.written_at || '').startsWith(ma)).length;
 }
 
+/**
+ * A tulajdonos által KÉRT téma (priority: 'requested') — a trend ELÉ, a középszintű után (2026-12-15, user: „mehet” az öt
+ * kereső-alapú témára, hogy a sor elejére kerüljenek). Addig a napi 2 helyet a középszintű és a trend vitte el, a kért
+ * téma csak a maradékot kapta. A napi keret nem nő; ha nincs kért téma, minden a régi.
+ */
+export function kertTema(topics) {
+  return (Array.isArray(topics) ? topics : []).find(t => t && t.status === 'todo' && t.priority === 'requested' && t.level !== 'intermediate') || null;
+}
+
 /** A mai trend-téma — csak ha ma még nem készült trend-útmutató. */
 export function maiTrendTema(topics, metak, ma) {
   if (maiTrendDb(metak, ma) > 0) return null;

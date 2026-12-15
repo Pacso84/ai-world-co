@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   trendBeallitas, normal, eszkozBenne, marMegirt, szuro, rssTetelek, googleJavaslatok,
   googleFelkapott, sajatTopEszkozok, osszesit, frissE, aktivTrendek, rssAiE, mentendo,
-  trendTalalat, trendElore, maiTrendDb, maiTrendTema, kovetkezoTrendTema, trendFelvetelKell, trendProbaJegyez, trendPrompt,
+  trendTalalat, trendElore, maiTrendDb, kertTema, maiTrendTema, kovetkezoTrendTema, trendFelvetelKell, trendProbaJegyez, trendPrompt,
   rokonKifejezes, trendRiportSorok, trendMeres, trendekBetolt, bingListaBetolt
 } from './trend-kutato.js';
 
@@ -216,6 +216,10 @@ t('útmutató-hely: napi 1 trend-téma; ha ma már készült trend-útmutató, n
   assert.equal(maiTrendDb(metak, ma), 1);
   assert.equal(maiTrendTema(topics, metak, ma), null);
   assert.equal(maiTrendTema([{ id: 'k', status: 'todo' }], [], ma), null);
+  // a tulajdonos kért témája: csak 'todo' és nem középszintű; nincs ilyen → null (minden a régi)
+  const kertek = [{ id: 'a', status: 'todo', priority: 'trend' }, { id: 'b', status: 'done', priority: 'requested' }, { id: 'c', status: 'todo', priority: 'requested', level: 'intermediate' }, { id: 'd', status: 'todo', priority: 'requested', level: 'beginner' }];
+  assert.equal(kertTema(kertek).id, 'd');
+  assert.equal(kertTema(kertek.slice(0, 3)), null); assert.equal(kertTema(undefined), null);
 });
 
 t('🔴 Review Focus 5: téma-felvétel naponta egyszer — sikertelen ötletelés után sem próbál újra aznap; 30 napig nem ismétel', () => {
@@ -267,10 +271,10 @@ t('🔌 Író: a draftok trend szerint rendezve, a cikk _meta.trend-et kap', () 
 
 t('🔌 Útmutató-agent: felvétel naponta 1, a középszintű MARAD, a trend utána jön (az általános hely helyére)', () => {
   const s = forras('agents/guide/agent.js');
-  assert.match(s, /import \{ aktivTrendek, trendFelvetelKell, trendProbaJegyez, maiTrendTema, trendPrompt \} from '\.\.\/\.\.\/core\/trend-kutato\.js';/);
+  assert.match(s, /import \{ aktivTrendek, trendFelvetelKell, trendProbaJegyez, kertTema, maiTrendTema, trendPrompt \} from '\.\.\/\.\.\/core\/trend-kutato\.js';/);
   assert.match(s, /szintSorrend\(fk\.tobbi\.filter\(t => t\.priority !== 'trend'\), \{ maiKozep: fk\.maiKozep, be: kozepBe \}\)/,
     '🔴 a középszintű szabálya változott, vagy a nem választott trend-téma az általános sorba csúszna');
-  assert.match(s, /out\.push\(rendezett\.shift\(\)\);\n(?:\s*\/\/[^\n]*\n)*\s*const trendTema = out\.length < args\.limit \? maiTrendTema\(fk\.tobbi, metak, maNap\) : null;/,
+  assert.match(s, /out\.push\(rendezett\.shift\(\)\);\n(?:\s*\/\/[^\n]*\n)*\s*const kert = out\.length < args\.limit \? kertTema\(rendezett\) : null;\n\s*if \(kert\) out\.push\(kert\);\n(?:\s*\/\/[^\n]*\n)*\s*const trendTema = out\.length < args\.limit \? maiTrendTema\(fk\.tobbi, metak, maNap\) : null;/,
     '🔴 a trend nem a középszintű UTÁN jön (user 10-14: „a középszintű maradjon")');
   assert.ok(!/trendMa/.test(s), '🔴 a trend kiszorítaná a középszintűt');
   assert.match(s, /const tema = trendFelvetelKell\(store, aktivTrendek\(\), Date\.now\(\)\);/);

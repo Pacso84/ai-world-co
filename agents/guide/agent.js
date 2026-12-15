@@ -42,7 +42,7 @@ import { valasztHireket, hirBlokk, hirekBetolt, trendBlokk } from '../../core/gu
 import { utmutatoE } from '../../core/guide-kind.js';
 import { tartalomKapcsolok, maiKozepDb, szintSorrend } from '../../core/content-switches.js';
 import { fokuszConfigbol, maiFokuszDb, fokuszElsoHely, fokuszHiany, fokuszOtletPrompt, fokuszCimOk } from '../../core/guide-focus.js';
-import { aktivTrendek, trendFelvetelKell, trendProbaJegyez, maiTrendTema, trendPrompt } from '../../core/trend-kutato.js';
+import { aktivTrendek, trendFelvetelKell, trendProbaJegyez, kertTema, maiTrendTema, trendPrompt } from '../../core/trend-kutato.js';
 import { megszuntTema, MEGSZUNT_ESZKOZOK } from '../../core/megszunt-eszkozok.js';
 import { fekezett as fekezettE, fekSzuro, fekAllapotIr, fekOsszegzo } from '../../core/fek.js';   // 🧯 2026-11-12 FÉK: súgó nélküli eszközről nincs új/átírt útmutató
 import { cegLefedettseg } from '../../core/ceg-lefedettseg.js';   // 🏢 2026-11-05 őrszem
@@ -183,13 +183,16 @@ function pickTopics(store, args) {
   // A trend-téma CSAK a saját helyén íródhat (lent) — az általános sorba nem csúszhat be.
   const rendezett = szintSorrend(fk.tobbi.filter(t => t.priority !== 'trend'), { maiKozep: fk.maiKozep, be: kozepBe });
   if (out.length < args.limit && rendezett[0]?.level === 'intermediate') out.push(rendezett.shift());
+  // KÉRT TÉMA (2026-12-15): a tulajdonos kérése a trend ELÉ — core/trend-kutato.js kertTema.
+  const kert = out.length < args.limit ? kertTema(rendezett) : null;
+  if (kert) out.push(kert);
   // TREND (2026-10-14, user: „de a középszintű útmutató maradjon! a napi 1"): naponta 1
   // trend-téma a fókusz ÉS a középszintű UTÁN, az általános sor ELÉ — vagyis az általános
   // hely helyére. A napi 2-es keret nem nő: ha a fókusz és a középszintű kitölti, aznap nincs trend.
   const trendTema = out.length < args.limit ? maiTrendTema(fk.tobbi, metak, maNap) : null;
   if (trendTema) out.push(trendTema);
   const todo = rendezett.filter(t => t.level !== 'intermediate');   // egy futás legfeljebb 1 középszintűt ír
-  const fresh = todo.filter(isFresh);
+  const fresh = todo.filter(t => isFresh(t) && t !== kert);
   // a 0 útmutatós cégek („coverage”) a kiegyenlítők ELÉ (stabil rendezés; 2026-11-05)
   const balance = todo.filter(t => !isFresh(t) && isBalanceTopic(t))
     .sort((a, b) => (b.priority === 'coverage') - (a.priority === 'coverage'));
