@@ -9,6 +9,111 @@
   },
   "topics": [
     {
+      "id": "find-teams-meeting-recording-transcript-and-recap",
+      "company": "Microsoft",
+      "tool": "Copilot",
+      "icon": "📼",
+      "title": "How to find the recording, transcript and recap after a Microsoft Teams meeting",
+      "angle": "For someone who missed a Teams meeting, or needs to check what was said: open the recap from the event chat (View recap or Recap), pick the right date of a recurring meeting, share the recap link, and what to do when it is missing (a recap needs the meeting to have been recorded or transcribed). Say clearly which parts are available to everyone and which AI parts (AI summary, name mention markers, Copilot in Recap) need Teams Premium or a Microsoft Copilot license. AI summaries can be inaccurate, so check important points in the transcript. Focus on AFTER the meeting; do not explain how to start transcription during a meeting in detail. Use only what the help article says. No prices, no comparisons with other tools, no device names.",
+      "official_sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/teams/meetings/recap-in-microsoft-teams",
+          "title": "Recap in Microsoft Teams"
+        }
+      ],
+      "audience": "both",
+      "level": "beginner",
+      "status": "todo",
+      "priority": "requested",
+      "requested_at": "2026-12-15T19:28:05.698Z",
+      "proposed_by": "owner-chat-2026-12-15",
+      "sugo_alapu": true
+    },
+    {
+      "id": "turn-on-prioritize-my-inbox-copilot-outlook",
+      "company": "Microsoft",
+      "tool": "Copilot",
+      "icon": "📥",
+      "title": "How to turn on Prioritize my inbox with Copilot in Outlook",
+      "angle": "One feature only: let Copilot mark important emails as they arrive. Turn on Prioritize, give it at least one high-priority instruction in a phrase (for example \"It's from my manager\"), read the up arrow in the message list, sort or filter by priority, and fine-tune it in Settings > Copilot > Prioritize. Explain what it does NOT do: it ignores older messages, other folders and encrypted mail, and it never delays delivery. If the option is missing, it is still rolling out. Not a general inbox clean-up guide. Use only what the help article says. No prices, no comparisons with other tools, no device names.",
+      "official_sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox",
+          "title": "Prioritize my inbox"
+        }
+      ],
+      "audience": "both",
+      "level": "beginner",
+      "status": "todo",
+      "priority": "requested",
+      "requested_at": "2026-12-15T19:28:05.698Z",
+      "proposed_by": "owner-chat-2026-12-15",
+      "sugo_alapu": true
+    },
+    {
+      "id": "make-interactive-quiz-in-gemini-app",
+      "company": "Google",
+      "tool": "Gemini",
+      "icon": "🧩",
+      "title": "How to make an interactive quiz in the Gemini app",
+      "angle": "For students, parents and teachers: type a \"Create a quiz about ...\" prompt (optionally with your own notes added as a file), take the quiz in the Canvas panel, use Hint and More questions, then share it with a link and add the optional anonymous leaderboard. Mention that work or school accounts cannot share quizzes, and that answers should be checked against your own material. This is about the Gemini app itself, not Google Forms. Use only what the help article says. No prices, no comparisons with other tools, no device names.",
+      "official_sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/16275879",
+          "title": "Create quizzes, flashcards, practice tests & more in Gemini Apps"
+        }
+      ],
+      "audience": "both",
+      "level": "beginner",
+      "status": "todo",
+      "priority": "requested",
+      "requested_at": "2026-12-15T19:28:05.698Z",
+      "proposed_by": "owner-chat-2026-12-15",
+      "sugo_alapu": true
+    },
+    {
+      "id": "use-incognito-chat-in-claude",
+      "company": "Anthropic",
+      "tool": "Claude",
+      "icon": "👻",
+      "title": "How to use an incognito chat in Claude",
+      "angle": "When and how to start a conversation that is not saved to your chat history or to Claude's memory: the ghost icon in a new chat outside a project, the label that shows it is on, and how to close it. Be exact about privacy: the chat is not used for training but is still kept for 30 days by default, and on Team and Enterprise plans it is included in data exports. It cannot be reopened or turned into a regular chat, so copy what you need first. Also explain turning off Memory in the \"+\" menu as the option that keeps the chat. Use only what the help article says. No prices, no comparisons with other tools, no device names.",
+      "official_sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+          "title": "Use incognito chats"
+        }
+      ],
+      "audience": "both",
+      "level": "beginner",
+      "status": "todo",
+      "priority": "requested",
+      "requested_at": "2026-12-15T19:28:05.698Z",
+      "proposed_by": "owner-chat-2026-12-15",
+      "sugo_alapu": true
+    },
+    {
+      "id": "google-meet-take-notes-for-me-who-gets-notes",
+      "company": "Google",
+      "tool": "Google Meet",
+      "icon": "📝",
+      "title": "How to turn on \"Take notes for me\" in Google Meet and choose who gets the notes",
+      "angle": "For the person hosting a meeting: turn the feature on during the call or beforehand in the Calendar event (Video call options > Meeting records), then choose under \"Send notes to\" who receives the notes: all invited guests, invited guests in your organization, or hosts and co-hosts only. Explain that \"invited\" means everyone on the Calendar invite, not only those who attended, that everyone in the call is told notes are being taken, and where the notes document is saved. Say it needs an eligible Google Workspace edition or Google AI plan. Use only what the help article says. No prices, no comparisons with other tools, no device names.",
+      "official_sources": [
+        {
+          "url": "https://support.google.com/meet/answer/14754931",
+          "title": "\"Take notes for me\" in Google Meet"
+        }
+      ],
+      "audience": "both",
+      "level": "beginner",
+      "status": "todo",
+      "priority": "requested",
+      "requested_at": "2026-12-15T19:28:05.698Z",
+      "proposed_by": "owner-chat-2026-12-15",
+      "sugo_alapu": true
+    },
+    {
       "id": "prompt-basics",
       "company": "",
       "tool": "",
@@ -10089,11 +10194,6 @@
           "google-javaslat"
         ],
         "datum": "2026-11-26"
-      },
-      "horgony": {
-        "at": "2026-12-10T12:39:55.387Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -10131,11 +10231,6 @@
           "google-javaslat"
         ],
         "datum": "2026-11-27"
-      },
-      "horgony": {
-        "at": "2026-12-12T01:10:25.176Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -10286,11 +10381,6 @@
           "google-javaslat"
         ],
         "datum": "2026-12-02"
-      },
-      "horgony": {
-        "at": "2026-12-02T03:14:22.190Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -10362,11 +10452,6 @@
           "google-javaslat"
         ],
         "datum": "2026-12-03"
-      },
-      "horgony": {
-        "at": "2026-12-03T09:14:57.438Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
