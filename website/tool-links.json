@@ -64,6 +64,28 @@
     "Proton": "https://proton.me",
     "ElevenLabs": "https://elevenlabs.io"
   },
+  "_ceg_eszkozok_comment": "2026-12-15: CSAK a 'Hivatalos oldal' gombhoz (core/hivatalos-link.js), cégenként, a csempén álló rövid névvel. Külön a 'tools'-tól, mert azt hiteles termeknev-listakent olvassak az orok (Meet, Docs = kozneve). Minden cim eloben ellenorizve 12-15.",
+  "ceg_eszkozok": {
+    "Google": {
+      "Meet": "https://workspace.google.com/products/meet/",
+      "Google Meet": "https://workspace.google.com/products/meet/",
+      "Docs": "https://workspace.google.com/products/docs/",
+      "Vids": "https://workspace.google.com/products/vids/",
+      "Family Link": "https://families.google/familylink/",
+      "Project Genie": "https://labs.google/projectgenie",
+      "Pomelli": "https://labs.google.com/pomelli/about/"
+    },
+    "Google Labs": { "Pomelli": "https://labs.google.com/pomelli/about/" },
+    "Microsoft": { "Microsoft 365 Copilot": "https://www.microsoft.com/en-us/microsoft-365-copilot" },
+    "Apple": { "Image Playground": "https://www.apple.com/apple-intelligence/" },
+    "Samsung": { "Galaxy Ring": "https://www.samsung.com/us/rings/galaxy-ring/" },
+    "ElevenLabs": { "ElevenCreative": "https://elevenlabs.io/creative" },
+    "Picsart": { "Picsart": "https://picsart.com", "Flow": "https://picsart.com/flow/" },
+    "Recraft": { "Recraft": "https://www.recraft.ai" },
+    "Zapier": { "Zapier": "https://zapier.com" },
+    "Ideogram": { "Ideogram": "https://ideogram.ai" },
+    "Kling": { "Kling": "https://kling.ai" }
+  },
   "ignore": [
     "SkillOpt"
   ],

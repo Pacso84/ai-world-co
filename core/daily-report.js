@@ -22,6 +22,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { sendMessage } from './telegram.js';
 import { canonicalChip } from './quality-guard.js';
+import { sajatLinkHianyzik } from './hivatalos-link.js';
 import { utmutatoE } from './guide-kind.js';
 import { summarizeRuns, describeFailures } from './make-health.js';
 // A forgatókönyv-azonosítók EGY helyen élnek (ott a művelet-keret is őket
@@ -301,6 +302,7 @@ function collect() {
     }
   }
 
+  // 12-15 óta akkor is szól, ha csak a cég általános oldala van meg (core/hivatalos-link.js).
   // ÚJ eszköz/cég HIVATALOS LINK nélkül (2026-07-12, "model-bővítés legyen
   // automatikus"): ha egy guide tool-jához ÉS cégéhez sincs link a térképben,
   // a gomb nem jelenik meg — ilyenkor itt szólunk, hogy 1 sor bővítés kell.
@@ -318,8 +320,7 @@ function collect() {
         // keresünk linket, hogy ne legyen hamis "nincs link" riasztás (2026-07-13)
         const comp = strip((md.match(/^company:\s*(.*)$/m) || [])[1] || d._meta?.company);
         const tool = canonicalChip((md.match(/^tool:\s*(.*)$/m) || [])[1] || d._meta?.tool, comp);
-        if ((tl.ignore || []).includes(tool) || (tl.ignore || []).includes(comp)) continue;
-        if (!tl.tools[tool] && !tl.companies[comp]) {
+        if (sajatLinkHianyzik(tool, comp, tl)) {
           const key = tool || comp;
           if (key && !seen.has(key)) { seen.add(key); missingLinks.push(key); }
         }

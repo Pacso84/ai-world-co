@@ -19,6 +19,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { marked } from 'marked';
 import { canonicalChip } from '../core/quality-guard.js';
+import { hivatalosLink, sajatLink } from '../core/hivatalos-link.js';
 import { toolRegex } from '../core/tool-regex.js';
 import { toolLabel } from '../core/tool-label.js';
 import { absolutizeFeedLinks } from '../core/feed-links.js';
@@ -713,10 +714,10 @@ for (const l of SITE_LANGS) Object.assign(UI[l], UI_PRIV[l] || {});
 // oldal (pl. kutatási projekt), ott nincs link. Kitalált URL TILOS.
 // A térkép KÖZÖS fájlban (website/tool-links.json) — a napi jelentés is innen
 // olvassa, így az új, link nélküli eszközről a Főnök magától szól Telegramon.
-let TOOL_LINKS = {}, COMPANY_LINKS = {};
+let TOOL_TL = {}, COMPANY_LINKS = {};
 try {
   const tl = JSON.parse(readFileSync(join(__dirname, 'tool-links.json'), 'utf-8'));
-  TOOL_LINKS = tl.tools || {}; COMPANY_LINKS = tl.companies || {};
+  TOOL_TL = tl; COMPANY_LINKS = tl.companies || {};
 } catch { /* térkép nélkül nincs gomb — a build attól még fut */ }
 const UI_OFFICIAL = {
   en: { officialSite: 'Official site', officialRow: 'Official sites' },
@@ -2168,8 +2169,8 @@ function buildToolsPage(companyGuides, counts, mod = 'tools') {
     const seen = new Set();
     const links = [];
     const norm = (u) => u.replace(/\/+$/, '').toLowerCase();
-    for (const t of [...new Set(groups[c].map(g => g.tool).filter(Boolean))]) {
-      const u = TOOL_LINKS[t];
+    for (const { tool: t, company } of groups[c].filter(g => g.tool)) {
+      const u = sajatLink(t, company, TOOL_TL);
       if (!u || seen.has(norm(u))) continue;
       seen.add(norm(u));
       links.push({ href: u, felirat: t });
@@ -2772,9 +2773,9 @@ function buildGuidePage(a) {
     ? `<span class="g-tool">📘 ${escapeHtml(toolLabel(a.company, a.tool, ' · '))}</span>` : '';
   // Hivatalos oldal gomb (2026-07-12): eszköz-link, új eszköznél AUTOMATIKUSAN
   // a cég hivatalos oldala (kitalált URL soha)
-  const officialUrl = TOOL_LINKS[a.tool] || COMPANY_LINKS[a.company] || '';
-  const officialBtn = officialUrl
-    ? `<a class="g-official" href="${officialUrl}" target="_blank" rel="noopener">↗ ${escapeHtml(a.tool || a.company)} · ${tr('officialSite')}</a>` : '';
+  const hivatalos = hivatalosLink(a.tool, a.company, TOOL_TL);   // felirat = amire a link visz (core/hivatalos-link.js)
+  const officialBtn = hivatalos
+    ? `<a class="g-official" href="${hivatalos.href}" target="_blank" rel="noopener">↗ ${escapeHtml(hivatalos.felirat)} · ${tr('officialSite')}</a>` : '';
   // Szint-címke fordítva (lvl_beginner/intermediate/advanced — mint a csempéken)
   const levelChip = a.level ? `<span class="g-level">${escapeHtml(tr('lvl_' + a.level) || a.level)}</span>` : '';
   const stepsTotal = stepHeadings.length;   // többnyelvű STEP_RX-ből (régen csak "Step N"-t értett)
