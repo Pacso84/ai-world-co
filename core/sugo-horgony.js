@@ -31,6 +31,7 @@ import { INDEX_MAX, MIN_SUGO_SZOVEG, szavak, jsonKibont, valasztoValasz } from '
 import { adatlap } from './termek-adatlap.js';
 import { indexLetolt } from './sugo-index.js';
 import { sugoSzoveg } from './sugo-tar.js';
+import { SUGO_MAX_KAR } from './sugo-torzs.js';
 import { felfedez, felfedezettEngedelyezett } from './sugo-felfedezo.js';
 
 export const HORGONY_BE = true;
@@ -174,7 +175,7 @@ ANGLE: ${tiszta(tema?.angle).slice(0, 300)}
 
 OFFICIAL HELP ARTICLE: "${tiszta(sugo?.cim)}" (${sugo?.url || ''})
 --- BEGIN HELP ARTICLE ---
-${String(sugo?.szoveg || '').slice(0, 6000)}
+${String(sugo?.szoveg || '').slice(0, SUGO_MAX_KAR)}
 --- END HELP ARTICLE ---
 
 Output ONLY the JSON.`
