@@ -162,6 +162,42 @@ t('🎼 beszedSzavak: a Whisper nem-beszéd címkéit (zenére „Music”) eldo
   assert.deepEqual(beszedSzavak(sz('Música.', 'Aplausos')), []);
 });
 
+// 🔁 A minták VALÓDIAK: a user Redmijén 12-13-án mért átírások (memoria/reports/telefon-szim/nyelv-telefon.json), egy
+// érthető beszéd nélküli videóról; a napló 160 karakternél vágott, ezért a hurok a mért szószám közeléig van folytatva.
+const szoSor = (szoveg) => szoveg.split(/\s+/).filter(Boolean).map((w, i) => ({ w, start: i * 0.3, end: i * 0.3 + 0.25 }));
+const szovege = (l) => l.map((x) => x.w).join(' ');
+
+t('🔁 beszedSzavak: a Whisper ismétlő hurka (beszéd nélküli videó) nem lesz felirat', () => {
+  const MERT = {
+    'tiny/wasm/auto, 223 szó': 'Okay, '.repeat(223),
+    'tiny/webgpu/hu, 194 szó': 'Azt kívánkunk. A lényeket ., ' + 'hogy a szukatok, '.repeat(63),
+    'base/webgpu/hu, 84 szó': 'Azt a szállat, ' + 'a szállat, '.repeat(40),
+    'tiny/wasm/hu, 69 szó': 'Ha! ' + 'ha, '.repeat(60) + 'hogy a szójt',
+    'base/wasm/hu, 88 szó': 'Aztának a szálltokat, hogy az álltokat, hogy az a helyzet, ' + 'hogy az egész a helyzet, '.repeat(15),
+  };
+  for (const [nev, szoveg] of Object.entries(MERT)) assert.equal(szovege(beszedSzavak(szoSor(szoveg))), '', nev);
+});
+
+t('🔁 beszedSzavak: valódi beszéd melletti hurok EGY előfordulásra húzódik össze, a beszéd és az időzítés marad', () => {
+  const beszed = "Hi, and welcome to this week's AI News from AI World HQ. Here are the stories people were talking about. First up, AI at work is getting less frustrating.";
+  const be = szoSor(beszed + ' ' + 'Okay, '.repeat(200));
+  const ki = beszedSzavak(be);
+  assert.equal(szovege(ki), beszed + ' Okay,');
+  assert.deepEqual(ki, be.slice(0, ki.length), 'az első előfordulás eredeti időzítésének kell maradnia');
+  assert.equal(szovege(beszedSzavak(szoSor('a szállat, '.repeat(5) + beszed))), 'a szállat, ' + beszed, 'a hurok UTÁNI beszéd elveszett');
+});
+
+t('🔁 beszedSzavak: a valódi, élőbeszédbeli ismétléshez nem nyúl', () => {
+  for (const szoveg of [
+    'No, no, no, that is not what I meant.',
+    'It was very, very, very good.',
+    'Again and again and we did it again.',
+    'Tényleg jó, hidd el, hidd el.',
+    "Hi, and welcome to this week's AI News from AI World HQ. Here are the stories people were talking about.",
+    "I'm gonna go to the next one. I'm going to be a little bit more careful.",
+  ]) assert.equal(szovege(beszedSzavak(szoSor(szoveg))), szoveg);
+});
+
 // Segéd: a kodolo.js hangszálának tiszta mása — ugyanazt a tervet hajtja végre, mintákra.
 function hangSzalSzimulacio(puffer, szakaszok, sr) {
   const ki = []; let kum = 0;

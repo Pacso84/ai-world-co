@@ -220,7 +220,35 @@ export function beszedSzavak(szavak) {
   const csupaszCimke = marad.length > 0 && marad.every(function (s) {
     return NEM_BESZED.indexOf(String(s.w).trim().toLowerCase().replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu, '')) >= 0;
   });
-  return csupaszCimke ? [] : marad;
+  return csupaszCimke ? [] : hurokNelkul(marad);
+}
+
+/**
+ * 🔁 A Whisper érthető beszéd nélküli (zajos, zenés) hangra ISMÉTLŐ HURKOT ír, és az beégett a feliratba (12-13, a user
+ * Redmijén mérve: „Okay ×223”, „a szállat, a szállat, …”). A hurokból egy előfordulás marad, az eredeti időzítésével.
+ *  • egy szónál csak 4 ismétléstől: a „no, no, no” / „very, very, very good” valódi beszéd; kifejezésnél 3-tól;
+ *  • ha a szöveg nagyobb része hurok volt ÉS alig maradt valami, a maradék is találgatás → üres lista, így a látogató a
+ *    „nem találtunk beszédet” üzenetet kapja. Hosszabb maradék = valódi beszéd volt a zaj mellett → megmarad.
+ */
+const HUROK_MAX_SZO = 8;        // a leghosszabb figyelt kifejezés
+const HUROK_MARADEK_SZO = 15;   // a mért zagyvaságból legfeljebb ennyi szó maradt a hurok összehúzása után
+function hurokNelkul(szavak) {
+  const kulcs = szavak.map(function (s) { return String(s.w).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); });
+  const ki = [];
+  let i = 0;
+  while (i < szavak.length) {
+    let lepes = 1, marad = 1;
+    for (let p = 1; p <= HUROK_MAX_SZO && i + p < szavak.length; p++) {
+      let j = i + p;
+      while (j < szavak.length && kulcs[j] === kulcs[j - p]) j++;
+      const ismetles = Math.floor((j - i) / p);
+      if (ismetles >= (p === 1 ? 4 : 3)) { lepes = ismetles * p; marad = p; break; }
+    }
+    for (let k = 0; k < marad; k++) ki.push(szavak[i + k]);
+    i += lepes;
+  }
+  const foleg = szavak.length - ki.length > szavak.length / 2;
+  return foleg && ki.length <= HUROK_MARADEK_SZO ? [] : ki;
 }
 
 /**
