@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179623661131355",
-      "from": "ceo",
-      "to": "team",
-      "kind": "decision",
-      "text": "Visszatartottam emberi döntésre: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — The guide fabricates specific UI elements (Insert → Page elements → Inline caption, Table of captions, refresh-all option, side panel with caption type/numbering/display format) that do not exist in Google Docs — this is the company-level credibility block that must not be o",
-      "ref": "REJECTED_GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:36:51.313Z"
-    },
-    {
       "id": "m179623661131454",
       "from": "ceo",
       "to": "human",
@@ -2677,6 +2668,15 @@
       "ref": "ARTICLE_2026-10-08T03-29-26-575Z_aws-ml_Introducing_Claude_Haiku_5_5_on_AWS.json",
       "open": true,
       "at": "2026-12-15T19:15:48.938Z"
+    },
+    {
+      "id": "m179736268861140",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "3 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-15T19:24:48.611Z"
     }
   ]
 }
