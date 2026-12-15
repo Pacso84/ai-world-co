@@ -5,7 +5,7 @@
 // (jsDelivr, SHA-384-gyel ellenőrizve a workerben) jön le.
 // SEMMI nem tárolódik (se localStorage, se IndexedDB, se szerver) a modell böngésző-gyorsítótárán kívül.
 //
-// A lánc (a fejleszto.html szerint): hangKinyer → csendek → megtartott → worker → beszedSzavak →
+// A lánc: hangKinyer → csendek → megtartott → worker → beszedSzavak →
 // szavakAt → sorokba → renderel. Üres hang vagy nulla szó = „nincs beszéd” ág: a vágás és a letöltés
 // felirat nélkül is működik. A modell a mag `alapModell()` döntése (asztalon WebGPU-val base, telefonon és
 // WebGPU nélkül tiny) — egyetlen hely, a telefonos mérés (Task 4 kapu) egy sorban átállíthatja.
