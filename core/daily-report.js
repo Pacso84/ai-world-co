@@ -43,6 +43,7 @@ import { tesztSor } from './test-guard.js';
 import { pdfLetoltesSor } from './pdf-download.js';
 import { bevaltSor, EXPORT_HIBA } from './bevalt-jelzes.js';   // 👍 „Bevált?” 10-23
 import { partnerKattintasSor } from './affiliate.js';
+import { riportSor as kettosHirSor } from './hir-kettos.js';   // 🔁 2026-12-15
 import { cegLefedettsegSor } from './ceg-lefedettseg.js';   // 🏢 2026-11-05
 import { bingTerkepek, terkepAllapot, bingTerkepSor, ujrakuldesKell, ujrakuld, ELVART_TERKEPEK } from './bing-terkep.js';   // 🔍 2026-11-14
 import { kokoroRiportSor } from './kokoro-tts.js';   // 🤗 2026-11-19
@@ -1012,7 +1013,9 @@ async function main() {
       'housekeeping.json': 'házmester',
       // A csalás-kép lépés (2026-11-23, core/csalas-kepek.js) bekapcsolt csalás-figyelőnél MINDEN futásban ír `at`-et;
       // kikapcsolva a fájl nem létezik, és a hiányzó fájlt ez a térkép kihagyja.
-      'csalas-guard.json': 'csalás-kép'
+      'csalas-guard.json': 'csalás-kép',
+      // A kettős hírek őre (2026-12-15, core/hir-kettos.js) MINDEN futásban ír — megálló `at` = a lépés kimaradt.
+      'hir-kettos-guard.json': 'kettős hír'
     };
     const beolvasott = {};
     for (const [f, nev] of Object.entries(nevek)) {
@@ -1062,6 +1065,12 @@ async function main() {
     if (kor) lines.push(kor);
     if ((og.megjavult || []).length) lines.push(`🧩 Kimenet-őr: megjavult, a FOLYAMATBAN listából törölhető: ${og.megjavult.join(', ')}`);
   } catch { /* még nem futott — nem baj */ }
+
+  // 🔁 KETTŐS HÍREK (2026-12-15): csak akkor szól, ha kézi átnézés kell; az önműködő összevonásról külön üzenet megy.
+  try {
+    const sor = kettosHirSor(JSON.parse(readFileSync(join(ROOT, 'memory', 'hir-kettos-guard.json'), 'utf-8')));
+    if (sor) lines.push(sor);
+  } catch { /* még nem futott — a frissesség-őr jelzi, ha tartósan */ }
 
   // 🏢 CÉG-LEFEDETTSÉG (2026-11-05): témátlan cég vagy elakadt „Getting started” téma. Csendes, ha rendben.
   try {
