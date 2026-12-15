@@ -598,6 +598,15 @@ jobs:
       # script maga dönti el, esedékes-e), legfeljebb 5 valódi ismétlés → 301 a megmaradóra
       # (content/slug-history.json), a különböző eszközök változatai MARADNAK. A BUILD ELŐTT
       # fut, hogy a törölt útmutató ne épüljön meg; a záró visszacommit menti. $0, nincs AI.
+      # 🔁 (Előtte, MINDEN futásban) KETTŐS HÍREK ŐRE (2026-12-15, user: „hogy ne ismétlődjön meg ez a hiba!”): ha két kint
+      # lévő hír forrása pontosan ugyanaz, az egyik marad, a másik 301-gyel rá visz. A build ELŐTT, hogy ne épüljön meg. $0.
+      - name: Kettős hírek őre (azonos forrás → egy cikk)
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+        run: node core/hir-kettos.js --auto || true
+
       - name: Útmutató-összevonás (heti, automata)
         if: always()
         env:
