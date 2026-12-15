@@ -24,11 +24,18 @@ import { FORRAS_TAR_DIR } from './forras-cache.js';
 import { engedelyezett, UA } from './sugo-index.js';
 import { felfedezettEngedelyezett } from './sugo-felfedezo.js';
 import { cikkSzoveg } from './elakadas-gen.js';
+import { SUGO_MAX_KAR } from './sugo-torzs.js';
 
 /** Kill-switch: false → nincs tár, a súgószöveg mindig élőben jön (a config `enabled` mező NEM kapcsol ki semmit). */
 export const SUGO_TAR_BE = true;
 /** Ennyi napig számít frissnek a tárolt szöveg — addig nem töltjük le újra. */
 export const SUGO_FRISS_NAP = 7;
+/**
+ * A kinyerő verziója (a .json `kinyero` mezője). 2 = csak a cikk törzse (12-15, core/sugo-torzs.js). Ha a kinyerés vagy a
+ * hosszkorlát változik, EMELD: a régi verzióval tárolt szöveg nem számít frissnek (tartaléknak megmarad), és az emiatt
+ * eltérő lenyomat nem jelez kiadói változást (`valtozott`).
+ */
+export const KINYERO = 2;
 /**
  * Ennél rövidebb élő lap NEM súgócikk (JS-héj, süti- vagy ellenőrző lap, hibalap 200-as kóddal): nem írjuk a tárba,
  * mert felülírná a jó tárolt szöveget, hamis `valtozott`-at jelezne, és 7 napig „frissnek” számítana.
@@ -98,8 +105,8 @@ export function sugoTarIr(url, adat, opciok) {
     const hash = sha16(szoveg);
     let regi = null;
     try { regi = JSON.parse(readFileSync(u.json, 'utf-8')); } catch { /* nincs / sérült → nincs mihez hasonlítani */ }
-    const meta = { url: String(url), cim: String(cim || ''), letoltve: ido, hash, hossz: String(szoveg).length };
-    if (regi?.hash && regi.hash !== hash) meta.valtozott = ido;
+    const meta = { url: String(url), cim: String(cim || ''), letoltve: ido, hash, hossz: String(szoveg).length, kinyero: KINYERO };
+    if (regi?.hash && regi.hash !== hash && regi.kinyero === KINYERO) meta.valtozott = ido;
     else if (regi?.valtozott) meta.valtozott = regi.valtozott;
     mkdirSync(u.d, { recursive: true });
     writeFileSync(u.txt, String(szoveg), 'utf-8');
@@ -110,7 +117,7 @@ export function sugoTarIr(url, adat, opciok) {
 
 /**
  * A tárolt súgócikk. Nincs / sérült meta / hiányzó vagy a lenyomatnak nem megfelelő szöveg → null.
- * @returns {{szoveg: string, cim: string, letoltve: string, hash: string} | null}
+ * @returns {{szoveg: string, cim: string, letoltve: string, hash: string, kinyero: number} | null}
  */
 export function sugoTarOlvas(url, opciok) {
   try {
@@ -120,7 +127,7 @@ export function sugoTarOlvas(url, opciok) {
     const meta = JSON.parse(readFileSync(u.json, 'utf-8'));
     const szoveg = readFileSync(u.txt, 'utf-8');
     if (!szoveg.trim() || !meta?.hash || sha16(szoveg) !== meta.hash) return null;
-    return { szoveg, cim: String(meta.cim || ''), letoltve: String(meta.letoltve || ''), hash: meta.hash };
+    return { szoveg, cim: String(meta.cim || ''), letoltve: String(meta.letoltve || ''), hash: meta.hash, kinyero: Number(meta.kinyero) || 1 };
   } catch { return null; }
 }
 
@@ -162,7 +169,7 @@ async function markdownTartalek(url, fetchFn) {
     if (veg.protocol !== 'https:' || !azonosCeg(veg.hostname, n.hostname)) return null;
     const nyers = String(await r.text());
     if (/^\s*<(!doctype|html|head|body)\b/i.test(nyers)) return null;   // HTML, csak rossz fejléccel
-    const szoveg = nyers.replace(/\s+/g, ' ').trim().slice(0, 6000);
+    const szoveg = nyers.replace(/\s+/g, ' ').trim().slice(0, SUGO_MAX_KAR);
     if (szoveg.length < MIN_TAR_HOSSZ) return null;
     const cim = (nyers.match(/^#\s+(.+)$/m) || [])[1]?.replace(/\s+/g, ' ').trim();
     return { szoveg, cim };
@@ -172,7 +179,7 @@ async function markdownTartalek(url, fetchFn) {
 /**
  * A kinyert szöveg JSON-szennyezett-e: legalább 3 `{"kulcs":` kezdet. Mért eset (11-19): a Mintlify-oldalak (MiniMax Code docs) HTML-je
  * az olvasható szöveg után egy `<template data-mint="manifest">` JSON-blobot tartalmaz, amit a HTML→szöveg átalakítás nem hagy el —
- * így a szöveg NEM rövid (6000 karakter), mégis csak töredéke valódi szöveg, a többi konfig-JSON.
+ * így a szöveg NEM rövid (kitölti a keretet), mégis csak töredéke valódi szöveg, a többi konfig-JSON.
  */
 const JSON_KULCS = /\{"[A-Za-z$_][\w$]*":/g;
 export const jsonSzennyezett = szoveg => (String(szoveg || '').match(JSON_KULCS) || []).length >= 3;
@@ -208,7 +215,7 @@ export async function sugoSzoveg(url, opciok) {
     tarolt = sugoTarOlvas(url, { dir });
     const kor = tarolt ? most - Date.parse(tarolt.letoltve) : NaN;
     // kor >= 0: a jövőbeli `letoltve` (rossz óra, kézzel írt meta) nem lehet „örökké friss”
-    if (tarolt && kor >= 0 && kor <= frissNap * NAP_MS) return { szoveg: tarolt.szoveg, cim: tarolt.cim, honnan: 'tar' };
+    if (tarolt && tarolt.kinyero === KINYERO && kor >= 0 && kor <= frissNap * NAP_MS) return { szoveg: tarolt.szoveg, cim: tarolt.cim, honnan: 'tar' };
     const r = await eloLetoltes(url, fetchFn);
     if (r && String(r.szoveg || '').trim().length >= MIN_TAR_HOSSZ) {
       sugoTarIr(url, r, { dir, most, felfedezettEszkoz });

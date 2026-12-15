@@ -26,6 +26,7 @@ import { forrasEngedelyezett } from './sugo-felfedezo.js';
 import { forrasSzint } from './forras-szint.js';
 import { MIN_HIANYZO_FELIRAT } from './forras-tema.js';
 import { confidentUiClaims } from './guide-claims.js';
+import { SUGO_MAX_KAR } from './sugo-torzs.js';
 
 export const SUGO_PAROSITAS_BE = true;
 /** Naponta legfeljebb ennyi súgó-alapú útmutató-téma (a napi útmutató-kereten belül). */
@@ -128,7 +129,7 @@ Output ONLY JSON: {"ok": true|false, "reason": "one short sentence", "title": "H
 NEWS SUMMARY: ${tiszta(hir?.kivonat).slice(0, 700)}
 
 OFFICIAL HELP ARTICLE: "${tiszta(sugo?.cim)}" (${sugo?.url || ''})
-${String(sugo?.szoveg || '').slice(0, 6000)}
+${String(sugo?.szoveg || '').slice(0, SUGO_MAX_KAR)}
 
 Output ONLY the JSON.`
   };
@@ -182,7 +183,7 @@ export function meglevoTema(parsed, topics) {
 // 2. RÉSZ — az útmutató-író CSAK a súgóból ír, az Ellenőrző a súgón méri a gombneveket (2026-11-11)
 // ===================================================================
 // A súgó szövegét NEM tároljuk a gitben (kiadói szöveg, nyilvános repó) — az író és az Ellenőrző ugyanabban
-// a CI-futásban letölti (core/elakadas-gen.js cikkSzoveg, max 6000 karakter).
+// a CI-futásban letölti (core/elakadas-gen.js cikkSzoveg, max SUGO_MAX_KAR karakter).
 
 /**
  * A súgó-alapú téma / vázlat letöltendő súgócikkei [{url, title}]. CSAK a `sugo_alapu` jelölésűre (a régi, kézzel
@@ -208,7 +209,7 @@ export function sugoBlokk(sugok) {
   return `
 
 OFFICIAL HELP ARTICLE — the ONLY source for this guide (from the company's own help center):
-${l.map(s => `--- "${tiszta(s.cim)}" (${s.url}) ---\n${String(s.szoveg).slice(0, 6000)}`).join('\n\n')}
+${l.map(s => `--- "${tiszta(s.cim)}" (${s.url}) ---\n${String(s.szoveg).slice(0, SUGO_MAX_KAR)}`).join('\n\n')}
 
 STRICT RULES FOR THIS GUIDE:
 - Every step, button, menu, setting name, plan and availability statement must come from the help article above.

@@ -35,7 +35,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { szolgaltatok, indexLetolt } from './sugo-index.js';
 import { ELAKADAS_BE, jeloltCikkek, promptEpit, valaszErtelmez, dobozKeszit } from './elakadas.js';
-import { forrasSzoveg } from './friss-tenyellenorzes.js';
+import { cikkTorzs } from './sugo-torzs.js';
 import { latogatasok } from './guide-prune.js';
 import { utmutatoE } from './guide-kind.js';
 import { bodyLooksUntranslated } from './translation-guard.js';
@@ -91,14 +91,14 @@ export function utmutatoAdat(cikkJson) {
   };
 }
 
-/** A súgócikk olvasható szövege + címe (max 6000 karakter); hiba / nem 200 → null. */
+/** A súgócikk törzsének olvasható szövege + címe (max SUGO_MAX_KAR karakter, core/sugo-torzs.js); hiba / nem 200 → null. */
 export async function cikkSzoveg(url, fetchFn = fetch) {
   try {
     const r = await fetchFn(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(30000) });
     if (!r.ok) return null;
     const html = await r.text();
-    const cim = (html.match(/<title>([^<]*)<\/title>/i) || [])[1]?.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/\s*[|–-]\s*(OpenAI Help Center|Gemini Apps Help|Google .* Help|Microsoft Support|Claude Help Center|Mistral AI).*$/i, '').trim();
-    return { szoveg: forrasSzoveg(html, 6000), cim };
+    const cim = (html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1]?.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/\s*[|–-]\s*(OpenAI Help Center|Gemini Apps Help|Google .* Help|Microsoft Support|Claude Help Center|Mistral AI).*$/i, '').trim();
+    return { szoveg: cikkTorzs(html), cim };
   } catch { return null; }
 }
 

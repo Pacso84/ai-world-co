@@ -272,10 +272,10 @@ await t('.md-tartalék: a HTML-váz rövid → a `.md` (301 → code.minimax.io,
   assert.equal(JSON.parse(readFileSync(metaUtja(dir, UW), 'utf-8')).url, UW);
 });
 
-await t('.md-tartalék: HOSSZÚ, de JSON-szennyezett HTML-szöveg (Mintlify manifest, mért eset) → a `.md` tiszta szövege jön', async () => {
+await t('.md-tartalék: HOSSZÚ, de JSON-szennyezett HTML-szöveg (Mintlify manifest, jelölt <main> nélkül) → a `.md` tiszta szövege jön', async () => {
   const UMF = 'https://agent.minimax.io/docs/code/mintlify';
   const manifest = '<template data-mint="manifest">{"docsConfig":{"theme":"mint","name":"Docs","colors":{"primary":"#181E25"},"logo":{"light":"x.svg"}}}</template>';
-  const hosszuHtml = '<html><title>Welcome</title><body><main>' + 'Olvasható, saját tesztmondat. '.repeat(15) + '</main>' + manifest.repeat(30) + '</body></html>';
+  const hosszuHtml = '<html><title>Welcome</title><body><div>' + 'Olvasható, saját tesztmondat. '.repeat(15) + '</div>' + manifest.repeat(30) + '</body></html>';
   const naplo = [];
   const f = utasFetch({ [UMF]: { ct: 'text/html', text: hosszuHtml }, [UMF + '.md']: { ct: 'text/markdown', text: MD } }, naplo);
   const r = await sugoSzoveg(UMF, { fetchFn: f, dir, most, felfedezettEszkoz: 'MiniMax Code' });
@@ -285,6 +285,11 @@ await t('.md-tartalék: HOSSZÚ, de JSON-szennyezett HTML-szöveg (Mintlify mani
   const UMG = 'https://agent.minimax.io/docs/code/mintlify2';
   const r2 = await sugoSzoveg(UMG, { fetchFn: utasFetch({ [UMG]: { ct: 'text/html', text: hosszuHtml } }, []), dir, most, felfedezettEszkoz: 'MiniMax Code' });
   assert.ok(r2.szoveg.includes('Olvasható, saját tesztmondat.'));
+  // 12-15: ha a lap <main>-nel jelöli a cikket (a mai MiniMax-oldal), a törzs tiszta → a `.md` fölösleges
+  const UMH = 'https://agent.minimax.io/docs/code/mintlify3', naplo3 = [];
+  const r3 = await sugoSzoveg(UMH, { fetchFn: utasFetch({ [UMH]: { ct: 'text/html', text: hosszuHtml.replace('<div>', '<main>').replace('</div>', '</main>') } }, naplo3), dir, most, felfedezettEszkoz: 'MiniMax Code' });
+  assert.ok(r3.szoveg.startsWith('Olvasható') && !r3.szoveg.includes('docsConfig'));
+  assert.deepEqual(naplo3, [UMH]);
   // a jsonSzennyezett küszöbe: 1–2 JSON-példa egy cikkben még nem szennyezés
   assert.equal(jsonSzennyezett('Példa: {"name": "x"} és {"id": 1}'), false);
   assert.equal(jsonSzennyezett('{"a":1} {"b":2} {"c":3}'), true);
