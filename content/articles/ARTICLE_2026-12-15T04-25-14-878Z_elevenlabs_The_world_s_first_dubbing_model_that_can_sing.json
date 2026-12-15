@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-15T04:26:35.806Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0036229,
+    "original_draft": "2026-12-15T04-25-14-878Z_elevenlabs_The_world_s_first_dubbing_model_that_can_sing.json",
+    "source_id": "elevenlabs",
+    "source_name": "ElevenLabs Blog (hivatalos)",
+    "source_link": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+    "source_links": [
+      "https://elevenlabs.io/blog/eleven-dubbing-v2-5"
+    ],
+    "source_snippet_len": 147,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 5451,
+    "source_text_key": "863757ec97cd3377",
+    "source_overlap_words": 9,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-15T04:26:58.222Z",
+    "slug": "elevenlabs-dubbing-v2-5-can-dub-songs-what-the-update-means-for-you",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 613
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article meets all core criteria: explanatory tone with defined terms, proper structure including What this means for you, factual attribution for company claims, no prohibited content or rankings, and accessible language for business readers. Slight awkwardness in subtitle word order is minor and does not warrant rejection.",
+      "_aiCost": 0.0029844,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-15T04:28:02.386Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-dub-songs-with-elevenlabs-dubbing-v2-5",
+    "image_v": 2,
+    "image_at": "2026-12-15T04:29:48.538Z",
+    "seo": {
+      "keywords": [
+        "ElevenLabs Dubbing v2.5",
+        "ElevenLabs song dubbing",
+        "AI dubbing songs",
+        "ElevenLabs dubbing 90 languages",
+        "voice cloning dubbing",
+        "AI video dubbing tool",
+        "ElevenLabs dubbing update"
+      ],
+      "seo_title": "ElevenLabs Dubbing v2.5 Now Dubs Full Songs",
+      "meta_description": "ElevenLabs' Dubbing v2.5 keeps a speaker's voice and performance across 90+ languages and can dub full songs. It explains what this means for you.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-15T04:30:20.388Z"
+    },
+    "fact_verified_at": "2026-12-15T04:31:27.548Z"
+  },
+  "article_markdown": "---\ntitle: \"ElevenLabs Dubbing v2.5 Can Dub Songs: What the Update Means for You\"\nsubtitle: \"ElevenLabs' new dubbing model keeps the speaker's voice and performance across 90+ languages, including music.\"\ncategory: \"news\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"dubbing\", \"voice-ai\", \"elevenlabs\", \"video\", \"localization\"]\n---\n\n# ElevenLabs Dubbing v2.5 Can Dub Songs: What the Update Means for You\n\n> **In short:** ElevenLabs has launched Eleven Dubbing v2.5, which it says keeps a speaker's emotion and performance when their voice is translated into more than 90 languages. It can also dub full songs, which the company says is a first for a dubbing model. Vimeo, monday.com, and eToro are launch partners.\n\nDubbing, the process of replacing someone's speech in a video with a translated version, has always been tricky. The new voice often sounds flat, and music usually gets left in the original language. ElevenLabs now says it has a model that tackles both problems.\n\n## What dubbing v2.5 does\n\nDubbing v2.5 is a voice model that translates and re-voices spoken content. The key idea is **voice cloning** (creating a synthetic copy of a real person's voice). Your dubbed video still sounds like the original person, just speaking another language.\n\nAccording to ElevenLabs, the model is built for:\n\n- Films and video content\n- Brand ads and social campaigns\n- Training videos and narration\n\nElevenLabs also says it compared v2.5 with its previous model, v2, in internal tests. The company reports that word error rate (how often the spoken words are wrong or missing) fell by 60%, and that duplicated voiceover dropped by 96%. These are the company's own numbers, so treat them as its claims rather than independent results.\n\n## Songs and accents\n\nThe more striking update is music. Usually, a song needs to be split into separate tracks, with the vocals pulled out, before a tool can translate them. ElevenLabs says v2.5 takes a complete mix, meaning the vocals and instruments together, and returns it with the singing translated. The instrumental parts stay the same.\n\nThe company also says the model reduces **accent leakage**, which is when the original speaker's accent carries over into the new language. A Spanish dub, for example, should sound more like a native Spanish speaker while still sounding like the same person.\n\n## What this means for you\n\n- **In everyday life**: If you make videos for family, a club, or a hobby channel, this kind of tool could eventually help you share them in another language. Keep in mind that dubbing your own content is a different task from dubbing a stranger's content, and you should respect the rights of anyone who appears in it.\n- **For your business or work**: Marketing teams and video producers can review whether v2.5 fits a localization plan. ElevenLabs says enterprise API customers get transcript editing, audio regeneration, cloning-strength control, and multi-speaker handling. Check the official pricing page for current plan details.\n- **If you're just getting started**: Start by reading the official announcement and the product pages on ElevenLabs' site. Learn what \"dubbing\" and \"voice cloning\" mean for your work before you test anything.\n- **If you already use it**: Test v2.5 on a short clip with a song in it, then compare it against your current workflow. Note how the vocals line up with the music and whether any words were missed.\n\n## Wrap-up\n\nElevenLabs says Eleven Dubbing v2.5 is available now in ElevenCreative, ElevenAPI, and ElevenMusic. If you make video content for any audience, the next step is simple: pick one short clip you already have and think about which language would reach the most people. Then check the official ElevenLabs site for what is available to you.\n\n---",
+  "original_title": "The world's first dubbing model that can sing"
+}

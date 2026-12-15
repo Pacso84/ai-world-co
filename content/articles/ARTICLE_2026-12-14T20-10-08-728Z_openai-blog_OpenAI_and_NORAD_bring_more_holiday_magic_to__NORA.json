@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "written_at": "2026-12-15T04:26:02.120Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.003588,
+    "original_draft": "2026-12-14T20-10-08-728Z_openai-blog_OpenAI_and_NORAD_bring_more_holiday_magic_to__NORA.json",
+    "source_id": "openai-blog",
+    "source_name": "OpenAI Blog (hivatalos)",
+    "source_link": "https://openai.com/index/norad-tracks-santa-2026",
+    "source_links": [
+      "https://openai.com/index/norad-tracks-santa-2026"
+    ],
+    "source_snippet_len": 166,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 2178,
+    "source_text_key": "66023d6a75104cb2",
+    "source_overlap_words": 10,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-15T04:26:39.993Z",
+    "slug": "openai-and-norad-s-holiday-activities-in-chatgpt-what-families-can-cre",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 700
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured article that explains what NORAD is, what generative AI means, and presents three activities clearly. The 'What this means for you' section provides actionable advice for different reader types. Friendly and non-judgmental tone throughout. The disclaimer about checking the website for current access steps is appropriate since the article doesn't have those details.",
+      "_aiCost": 0.00303,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-15T04:27:49.181Z",
+    "guide_worthy": true,
+    "related_guide_topic": "chatgpt-images",
+    "image_v": 2,
+    "image_at": "2026-12-15T04:29:23.935Z",
+    "seo": {
+      "keywords": [
+        "ChatGPT holiday activities",
+        "NORAD Holiday Workshop",
+        "ChatGPT Santa activities",
+        "OpenAI NORAD ChatGPT",
+        "ChatGPT elf coloring page",
+        "ChatGPT bedtime story for kids",
+        "ChatGPT family activities",
+        "NORADSanta.org ChatGPT"
+      ],
+      "seo_title": "ChatGPT holiday activities with OpenAI and NORAD",
+      "meta_description": "OpenAI and NORAD added three holiday activities to ChatGPT: design an elf, customize a toy, or write a bedtime story through the NORAD Holiday Workshop.",
+      "keresesek": [],
+      "v": 2,
+      "eles": false,
+      "kapu_hibak": [
+        "KATTINTASVADASZ: kattintásvadász elem (CSUPA NAGY: NORAD)"
+      ],
+      "optimised_at": "2026-12-15T04:30:08.900Z"
+    },
+    "fact_verified_at": "2026-12-15T04:31:47.902Z"
+  },
+  "article_markdown": "---\ntitle: \"OpenAI and NORAD's Holiday Activities in ChatGPT: What Families Can Create\"\nsubtitle: \"Three playful holiday projects, from elf outfits to bedtime stories, now sit inside the NORAD Holiday Workshop.\"\ncategory: \"news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"chatgpt\", \"holidays\", \"family\", \"creative-ai\", \"kids\"]\n---\n\n# OpenAI and NORAD's Holiday Activities in ChatGPT: What Families Can Create\n\n> **In short:** OpenAI and NORAD have added three holiday activities to ChatGPT, the AI chatbot you type or talk to. Families can design an elf, customize a toy, or write a bedtime story together. The activities are reached through the NORAD Holiday Workshop on www.NORADSanta.org.\n\nEvery December, many families follow along as NORAD, the North American Aerospace Defense Command (a joint US and Canadian military organization), tracks Santa's journey around the world. It's a tradition that gets kids and grown-ups looking at the same map. This year, OpenAI says it has teamed up with NORAD again to add something new to the fun.\n\n## What's new this year\n\nOpenAI and NORAD built on last year's collaboration and brought three holiday activities together in one experience inside ChatGPT. OpenAI describes them as simple, playful projects that give parents and kids a reason to make something side by side.\n\nHere's what each one offers, in OpenAI's own description:\n\n- **Dress Your Elf**: Families design a North Pole elf by picking outfits, hairstyles, festive colors, and accessories. ChatGPT can then turn the elf into a printable coloring page, so the finished design doesn't have to stay on the screen.\n- **Toy Workshop**: Families customize a dream toy, add touches like wings or a festive glow, and choose how it gets packaged. ChatGPT can also show what the creation might look like in real life, which is a fun way to see an imaginary toy take shape.\n- **Story Creator**: Families fill in the blanks to put their own spin on classics such as *The Nutcracker* and *A Christmas Carol*. ChatGPT then continues the story, giving you something new to read aloud at bedtime.\n\nThe activities live in the NORAD Holiday Workshop, which sits among the other holiday activities on www.NORADSanta.org. The announcement doesn't spell out sign-in steps or device details, so check that page for the current way to get in.\n\n## Why this matters for everyday families\n\nA generative AI tool (software that creates new text or pictures from your instructions) is often pitched for work tasks. This is a lighter example: the AI is a creative partner for a kid's drawing idea or a bedtime story, not a replacement for the family doing the activity. The most useful part is the back-and-forth. Your child picks the hairstyle, and the AI adds the detail. You choose the twist for the story, and the AI writes the next page.\n\nOpenAI says it hopes these activities bring \"a few more moments\" of creativity and togetherness to the season. That's the company's own goal, and you can judge for yourself whether it fits your household.\n\n## What this means for you\n\n- **In everyday life**: Try the Story Creator at bedtime. Let each person pick one blank to fill in, then read the AI's continuation together and decide what happens next.\n- **For your work or business**: If you run a family-oriented shop, classroom, or community group, the printable elf coloring page idea could make a simple holiday handout. Check the activity's terms before you share anything publicly.\n- **If you're just getting started**: Begin with Dress Your Elf. It's the quickest of the three, and it gives you a finished picture to print and show off.\n- **If you already use it**: Print the elf coloring page, then ask ChatGPT to help you write a short caption or story to go with it. Keep the story and the picture together in a holiday scrapbook.\n\n## Wrap-up\n\nOpenAI and NORAD's three holiday activities give families a low-pressure way to make something together during the holidays: an elf, a toy, or a story. You don't need to be a writer or an artist to enjoy them. Your next step is simple: visit the NORAD Holiday Workshop on www.NORADSanta.org, pick one activity, and let your family make the first choice.",
+  "original_title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”"
+}
