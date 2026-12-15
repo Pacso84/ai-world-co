@@ -1,9 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/how-the-world-is-putting-chatgpt-to-work",
-    "https://openai.com/index/responding-next-frontier-critical-cyber-capabilities",
-    "https://openai.com/index/hsp-gruppe",
-    "https://openai.com/index/responsible-ai-infrastructure-texas",
     "https://openai.com/index/model-ml",
     "https://openai.com/index/building-an-ai-native-finance-function",
     "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows",
@@ -299,7 +295,11 @@
     "https://openai.com/business/customer-stories/mozilla-firefox-security",
     "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
     "https://openai.com/index/norad-tracks-santa-2026",
-    "https://openai.com/index/meet-skydive"
+    "https://openai.com/index/meet-skydive",
+    "https://openai.com/index/preserving-human-understanding",
+    "https://openai.com/index/is-insurance-the-answer",
+    "https://openai.com/business/customer-stories/mixi-codex",
+    "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -1117,7 +1117,8 @@
     "http://workspaceupdates.googleblog.com/2026/12/google-workspace-weekly-recap-december.html",
     "http://workspaceupdates.googleblog.com/2026/12/more-filter-and-search-options-for-meeting-rooms-in-Google-Calendar.html",
     "http://workspaceupdates.googleblog.com/2026/12/find-your-next-meeting-faster-customize-your-theme-with-dark-mode-and-connect-with-guests-from-the-Google-Meet-homepage.html",
-    "http://workspaceupdates.googleblog.com/2026/12/easily-view-your-google-calendar-in-another-time-zone.html"
+    "http://workspaceupdates.googleblog.com/2026/12/easily-view-your-google-calendar-in-another-time-zone.html",
+    "http://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html"
   ],
   "google-research": [
     "https://research.google/blog/towards-passive-heart-health-monitoring-via-smartphone-camera/",
@@ -2108,9 +2109,6 @@
     "https://news.sap.com/2026/12/ceec-moves-to-sap-cloud-erp-sap-grow-fast/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/introducing-officeqa-pro-v2-new-benchmark-enterprise-grounded-reasoning",
-    "https://www.databricks.com/blog/agentic-workflows",
-    "https://www.databricks.com/blog/kimi-k3-moonshot-ai-now-available-databricks-through-unity-ai-gateway",
     "https://www.databricks.com/blog/managing-ai-coding-costs-scale",
     "https://www.databricks.com/blog/introducing-file-type-native-column-type-multimodal-data",
     "https://www.databricks.com/blog/how-ground-genie-agents-both-structured-data-and-documents-without-losing-governance",
@@ -2407,7 +2405,10 @@
     "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks",
     "https://www.databricks.com/blog/bosch-and-databricks-shaping-intelligent-manufacturing-value-chain",
     "https://www.databricks.com/blog/placerai-goes-real-time-databricks",
-    "https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks"
+    "https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks",
+    "https://www.databricks.com/blog/how-implement-data-retention-policies-auto-ttl",
+    "https://www.databricks.com/blog/guide-real-time-data-processing-tools-2027",
+    "https://www.databricks.com/blog/real-time-speed-real-world-results-whats-new-lakehousert"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -3250,7 +3251,8 @@
     "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ZaVRLMTViS1ZyQzJoWTJ6b0dqNFRKanNnZ2xsbmZjeXl2bDVOSU1rMWZXZ01aQ0YxVTR6T3R6ZS1ITjFjTy16TnNYbHI2WGZ6YnBzb3J2WklReUJOQmp2WXdEbFZKQUs3OE5MeGMwelNEeFEwQmZ2QjB3?oc=5",
     "https://news.google.com/rss/articles/CBMiekFVX3lxTFBPR2dhTlAzRVZGYnY3c1EtNU5zTXZtWVplTFRmeVRWMzlsam1BS0dIZzBYd3dVVGNFUEZ6d0hBeVFWODJJdVgzOW9nN251VXNhQ3VNaWF5RVVFaHNzX3RyQmVQRWU2ay0xbzVvX3JqbVNuRmZlNG5uTEZR?oc=5",
     "https://news.google.com/rss/articles/CBMiekFVX3lxTE05MEZIc0JOQ1FFV2ZsMm1LRmpBSjBWMTd2aUJ2bzhvYU50TmoyNnZDdENoTHQ3MUgydk9Wam1ibElCTng3cktlOUoxUVdHcnNiS0FsV2FqVXNNWERFTm9yRS12NFRoLTU1ckt4SE5xNUFXNC1CVS1ISGtB?oc=5",
-    "https://news.google.com/rss/articles/CBMiekFVX3lxTE52Rkg4cGZhSThZWnV6a0g5Sk9CTm1VSklsaE0tZW1ad20wZlBpT1lKVlJVR3VTMWZVb2dpZW5UNERRdFZjR0hmUHZmMi1LNUFhT1VMQ1hXX2syV0puYVBvaFpIY2hXRXFkNWtNbXdDRkJXa2xkVHBMdkpB?oc=5"
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE52Rkg4cGZhSThZWnV6a0g5Sk9CTm1VSklsaE0tZW1ad20wZlBpT1lKVlJVR3VTMWZVb2dpZW5UNERRdFZjR0hmUHZmMi1LNUFhT1VMQ1hXX2syV0puYVBvaFpIY2hXRXFkNWtNbXdDRkJXa2xkVHBMdkpB?oc=5",
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTE8ySFlHbjFkTmpualpxeGhLc2hnVlVwQWMxUURpNVNqRE9wTDV3NXFLaFVjYTZ0Y1VBNXJKczZQVkp0UFZFVk9namxwSUU4S3daYnFFdzFrR2JHdnplQ0ZORnRRNjZNY3hOdWtNd29tNA?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
@@ -3790,9 +3792,6 @@
     "https://picsart.com/blog/meet-kling-4-5-preview/"
   ],
   "zapier-blog": [
-    "https://zapier.com/blog/audit-linkedin-conversion-tracking-setup",
-    "https://zapier.com/blog/linkedin-capi-for-marketers",
-    "https://zapier.com/blog/inspect-element-tutorial",
     "https://zapier.com/blog/zapier-mcp-guide",
     "https://zapier.com/blog/best-android-calendar-apps",
     "https://zapier.com/blog/customer-data-platform",
@@ -4089,7 +4088,10 @@
     "https://zapier.com/blog/calendly-vs-acuity",
     "https://zapier.com/blog/google-local-service-ads",
     "https://zapier.com/blog/best-instagram-scheduling-app",
-    "https://zapier.com/blog/migrate-zaps"
+    "https://zapier.com/blog/migrate-zaps",
+    "https://zapier.com/blog/automate-antigravity",
+    "https://zapier.com/blog/automate-microsoft-copilot-zapier-mcp",
+    "https://zapier.com/blog/ai-models-on-zapier"
   ],
   "dropbox-blog": [
     "  https://blog.dropbox.com/topics/company/dropbox-announces-q1-2026-results ",
@@ -4116,7 +4118,8 @@
     "https://blog.dropbox.com/topics/company/fall-launch-2026-put-ai-to-work-in-dropbox",
     "https://blog.dropbox.com/topics/company/dropboxs-next-chapter",
     "https://blog.dropbox.com/topics/company/dropbox-completes-acquisition-of-tigris-data",
-    "https://blog.dropbox.com/topics/company/dropbox-slack-integrations"
+    "https://blog.dropbox.com/topics/company/dropbox-slack-integrations",
+    "https://blog.dropbox.com/topics/work-culture/2026-dropbox-trends-report-project-information-in-aec"
   ],
   "samsung-newsroom": [
     "https://news.samsung.com/global/video-samsung-ams-transforms-shared-classroom-displays-into-personalized-workspaces-for-teachers",
@@ -4234,7 +4237,8 @@
     "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
     "https://news.samsung.com/global/samsung-expands-smart-home-savings-to-42-us-states",
     "https://news.samsung.com/global/verizon-and-samsung-launch-sites-with-next-generation-vran",
-    "https://news.samsung.com/global/interview-making-tv-viewing-more-inclusive-for-everyone-how-sensory-friendly-mode-is-transforming-the-viewing-experience"
+    "https://news.samsung.com/global/interview-making-tv-viewing-more-inclusive-for-everyone-how-sensory-friendly-mode-is-transforming-the-viewing-experience",
+    "https://news.samsung.com/global/samsungs-approach-to-smart-tv-accessibility-earns-gaad-foundation-recognition"
   ],
   "deepseek-sitemap": [
     "https://www.deepseek.com/en/news/deepseek-v4-1-flash/"
@@ -4489,7 +4493,8 @@
     "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
     "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
     "https://blog.github.com/changelog/2026-12-14-new-webhook-event-for-sarif-processing-completion/",
-    "https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/"
+    "https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/",
+    "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
@@ -4734,7 +4739,8 @@
     "https://elevenlabs.io/blog/call-center-metrics",
     "https://elevenlabs.io/blog/new-in-elevenagents-architect",
     "https://elevenlabs.io/blog/elevenlabs-bengaluru-office-karnataka-mou",
-    "https://elevenlabs.io/blog/qida"
+    "https://elevenlabs.io/blog/qida",
+    "https://elevenlabs.io/blog/eleven-dubbing-v2-5"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",

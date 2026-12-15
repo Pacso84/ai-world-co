@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-15T04:26:36.008Z",
+  "total": 4,
+  "passed": 3,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01706546,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-14T20-10-08-728Z_openai-blog_OpenAI_and_NORAD_bring_more_holiday_magic_to__NORA.json",
+      "article": "ARTICLE_2026-12-14T20-10-08-728Z_openai-blog_OpenAI_and_NORAD_bring_more_holiday_magic_to__NORA.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.00303
+    },
+    {
+      "writer": "WRITER_2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "rejected": "REJECTED_2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "decision": "FAIL",
+      "score": 6,
+      "cost_usd": 0.0046074
+    },
+    {
+      "writer": "WRITER_2026-12-14T20-10-32-678Z_picsart_Kling_4_5_Preview_is_coming_to_Picsart_with_45-sec.json",
+      "article": "ARTICLE_2026-12-14T20-10-32-678Z_picsart_Kling_4_5_Preview_is_coming_to_Picsart_with_45-sec.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0035556
+    },
+    {
+      "writer": "WRITER_2026-12-15T04-25-14-878Z_elevenlabs_The_world_s_first_dubbing_model_that_can_sing.json",
+      "article": "ARTICLE_2026-12-15T04-25-14-878Z_elevenlabs_The_world_s_first_dubbing_model_that_can_sing.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0029844
+    }
+  ],
+  "finished_at": "2026-12-15T04:26:58.223Z",
+  "duration_seconds": 22.215
+}

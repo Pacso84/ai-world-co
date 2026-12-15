@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-15T04:28:54.318Z",
+  "total": 2,
+  "passed": 1,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.010495959999999999,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "rejected": "REJECTED_GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "decision": "FAIL",
+      "score": 7,
+      "cost_usd": 0.0064296
+    },
+    {
+      "writer": "WRITER_GUIDE_how-to-run-a-two-pass-edit-fix-grammar-first-then-tighten-yo.json",
+      "article": "ARTICLE_GUIDE_how-to-run-a-two-pass-edit-fix-grammar-first-then-tighten-yo.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0034272
+    }
+  ],
+  "finished_at": "2026-12-15T04:29:07.614Z",
+  "duration_seconds": 13.296
+}

@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00672006,
+  "at": "2026-12-15T04:31:10.611Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-run-a-two-pass-edit-fix-grammar-first-then-tighten-yo.json",
+      "cim": "How to Run a Two-Pass Edit: Fix Grammar First, Then Tighten Your Tone",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T04-25-14-878Z_elevenlabs_The_world_s_first_dubbing_model_that_can_sing.json",
+      "cim": "The world's first dubbing model that can sing",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrást - minden konkrét állítás (90+ nyelv, partnerek Vimeo/monday.com/eToro, statisztikák a szóhibákról/duplikált hangfelvételről, akcentus-szivárgás csökkentése, elérhetőség az ElevenCreative/ElevenAPI/ElevenMusic szolgáltatásokban, vállalati API funkciók) megfelel a for"
+    },
+    {
+      "file": "ARTICLE_2026-12-14T20-10-32-678Z_picsart_Kling_4_5_Preview_is_coming_to_Picsart_with_45-sec.json",
+      "cim": "Kling 4.5 Preview is coming to Picsart with 45-second video",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Nincs ellentmondás a cikk és a forrás között"
+    },
+    {
+      "file": "ARTICLE_2026-12-14T20-10-08-728Z_openai-blog_OpenAI_and_NORAD_bring_more_holiday_magic_to__NORA.json",
+      "cim": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Nincs tényleges ellentmondás a cikk és a forrás között"
+    },
+    {
+      "file": "ARTICLE_2026-08-03T01-49-35-027Z_picsart_Seed_Audio_1_0_explained__one_prompt_for_voice__ef.json",
+      "cim": "Seed Audio 1.0 explained: one prompt for voice, effects and ambience",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_track-your-household-budget-with-ai-simple-steps-for-beginne.json",
+      "cim": "Track your household budget with AI: simple steps for beginners",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "Az útmutató pontos, általános tanácsokat ad a közös AI asszisztensek (ChatGPT, Claude, Gemini) költségvetés-kezeléshez használatáról. Az összes említett eszköz ingyenes szinttel elérhető, és a leírt funkciók (kategóriákba sorolás, megtakarítási tippek, sablonok létrehozása) a jelenlegi képességeket "
+    }
+  ]
+}

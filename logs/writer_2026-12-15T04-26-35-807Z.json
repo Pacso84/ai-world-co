@@ -1,0 +1,91 @@
+{
+  "started_at": "2026-12-15T04:25:15.352Z",
+  "drafts_total": 4,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 1,
+  "clusters_found": 0,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 1,
+    "html": 3,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0183533,
+  "by_article": [
+    {
+      "draft": "2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "writer_output": "WRITER_2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 5999,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0049975,
+      "duration_ms": 23949,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-14T20-10-08-728Z_openai-blog_OpenAI_and_NORAD_bring_more_holiday_magic_to__NORA.json",
+      "writer_output": "WRITER_2026-12-14T20-10-08-728Z_openai-blog_OpenAI_and_NORAD_bring_more_holiday_magic_to__NORA.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 2178,
+      "source_overlap_words": 10,
+      "cost_usd": 0.003588,
+      "duration_ms": 11847,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-14T20-10-32-678Z_picsart_Kling_4_5_Preview_is_coming_to_Picsart_with_45-sec.json",
+      "writer_output": "WRITER_2026-12-14T20-10-32-678Z_picsart_Kling_4_5_Preview_is_coming_to_Picsart_with_45-sec.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 5999,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0048486,
+      "duration_ms": 20761,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T04-25-14-878Z_elevenlabs_The_world_s_first_dubbing_model_that_can_sing.json",
+      "writer_output": "WRITER_2026-12-15T04-25-14-878Z_elevenlabs_The_world_s_first_dubbing_model_that_can_sing.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 5451,
+      "source_overlap_words": 9,
+      "cost_usd": 0.0036229,
+      "duration_ms": 10920,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 3,
+  "termek_extra": 0,
+  "finished_at": "2026-12-15T04:26:35.807Z",
+  "duration_seconds": 80.455
+}

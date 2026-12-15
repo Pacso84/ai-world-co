@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-13T11:19:48.329Z",
-  "db": 6,
+  "at": "2026-12-15T04:28:02.655Z",
+  "db": 7,
   "eszkozok": {
     "Tabletop": 1,
-    "Picsart": 3,
+    "Picsart": 4,
     "Muse Charm": 1,
     "SynthID": 1
   },
@@ -37,6 +37,11 @@
       "id": "how-to-check-if-an-image-video-or-audio-was-made-with-ai-usi",
       "title": "How to check if an image, video, or audio was made with AI using SynthID Detector",
       "eszkoz": "SynthID"
+    },
+    {
+      "id": "how-to-use-picsart-s-unblur-video-tool-to-fix-blurry-footage",
+      "title": "How to use Picsart's Unblur Video tool to fix blurry footage",
+      "eszkoz": "Picsart"
     }
   ]
 }
