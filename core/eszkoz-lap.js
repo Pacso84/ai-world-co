@@ -22,7 +22,7 @@ import { kindOf, KINDS } from './tool-kinds.js';
 export const MORE_UT = 'more-tools';
 
 /** Ugyanaz a cég két néven ne adjon két szekciót. */
-export const COMPANY_ALIAS = Object.freeze({ 'Perplexity AI': 'Perplexity', 'Suno': 'Suno.ai' });
+export const COMPANY_ALIAS = Object.freeze({ 'Perplexity AI': 'Perplexity', 'Google Labs': 'Google', 'Suno': 'Suno.ai' });
 
 const tiszta = (s) => String(s == null ? '' : s).trim();
 

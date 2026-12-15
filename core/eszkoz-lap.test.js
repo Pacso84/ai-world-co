@@ -50,6 +50,8 @@ t('cég és eszköz nélkül → /guides; ismeretlen eszköz SOHA nem /tools', (
 
 t('lapKulcs: /tools-on a cég (aliasszal), /more-tools-on az eszköz (üresnél a cég)', () => {
   assert.equal(lapKulcs({ company: 'Perplexity AI', tool: 'Perplexity' }, 'tools'), 'Perplexity');
+  assert.equal(lapKulcs({ company: 'Google Labs', tool: '' }, 'more'), 'Google');   // 12-15, Pomelli-útmutató: nem külön cég
+  assert.equal(lapKulcs({ company: 'Google Labs', tool: 'Pomelli' }, 'more'), 'Pomelli');
   assert.equal(lapKulcs({ company: 'OpenAI', tool: 'ChatGPT' }, 'tools'), 'OpenAI');
   assert.equal(lapKulcs({ company: 'Google', tool: 'Google Photos' }, 'more'), 'Google Photos');
   assert.equal(lapKulcs({ company: 'Hugging Face', tool: '' }, 'more'), 'Hugging Face');
