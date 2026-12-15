@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-15T19:11:46.932Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00664326,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-15T19-10-18-292Z_github-copilot-changelog_Copilot_Automations__easier_sharing_and_new_tools.json",
+      "article": "ARTICLE_2026-12-15T19-10-18-292Z_github-copilot-changelog_Copilot_Automations__easier_sharing_and_new_tools.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0025554
+    },
+    {
+      "writer": "WRITER_2026-12-15T19-10-18-292Z_github-copilot-changelog_GitHub_Copilot_now_supports_computer_use_in_cloud_.json",
+      "article": "ARTICLE_2026-12-15T19-10-18-292Z_github-copilot-changelog_GitHub_Copilot_now_supports_computer_use_in_cloud_.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0030108
+    }
+  ],
+  "finished_at": "2026-12-15T19:11:57.538Z",
+  "duration_seconds": 10.606
+}

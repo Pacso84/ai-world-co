@@ -1,0 +1,64 @@
+{
+  "ok": 3,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.0083061,
+  "at": "2026-12-15T19:14:50.532Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 3,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 1,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "cim": "How to create a promo video in Pomelli",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-18-292Z_github-copilot-changelog_GitHub_Copilot_now_supports_computer_use_in_cloud_.json",
+      "cim": "GitHub Copilot now supports computer use in cloud sessions",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "a cikk pontosan tükrözi az összes állítást a forrásból"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-18-292Z_github-copilot-changelog_Copilot_Automations__easier_sharing_and_new_tools.json",
+      "cim": "Copilot Automations: easier sharing and new tools",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása alátámasztja a forrásszöveg"
+    },
+    {
+      "file": "ARTICLE_2026-08-18T00-36-50-106Z_picsart_WAN_3_0_is_coming_to_Picsart_with_30-second_video.json",
+      "cim": "WAN 3.0 is coming to Picsart with 30-second video",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_transcribe-spoken-meetings-or-interviews-into-text-with-ai-f.json",
+      "cim": "Transcribe spoken meetings or interviews into text with AI for notes",
+      "tipus": "utmutato",
+      "eredmeny": "gyanu",
+      "ok_hu": "A ChatGPT küldő gombja most egy egyszerű nyíl/ küldés ikon, nem a régi papírrepülő-grafika",
+      "allitas": "Step 4: Click the 'Send' button (often a paper airplane icon)"
+    },
+    {
+      "file": "ARTICLE_2026-10-08T03-29-26-575Z_aws-ml_Introducing_Claude_Haiku_5_5_on_AWS.json",
+      "cim": "Introducing Claude Haiku 5.5 on AWS",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás a forrásban nem szereplő állítást hozna be: „Haiku 5.5 also supports high-resolution images, making it suitable for visual tasks alongs”",
+      "modell_hu": "A forrás szerint a Haiku 5.5 MÁR ELÉRHETŐ, nem pedig 'a következő hetekben és hónapokban' jelenik meg; emellett hiányzik a nagy felbontású képek támogatásának említése"
+    }
+  ]
+}

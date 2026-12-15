@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-15T19:12:36.719Z",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.0019026,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "rejected": "REJECTED_GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "decision": "FAIL",
+      "score": 6,
+      "cost_usd": 0.0019026
+    }
+  ],
+  "finished_at": "2026-12-15T19:12:38.755Z",
+  "duration_seconds": 2.036
+}

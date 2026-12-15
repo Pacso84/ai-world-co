@@ -1,150 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179716088219946",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-13T11:21:22.199Z",
-      "updated": "2026-12-13T11:21:22.381Z"
-    },
-    {
-      "id": "t179716088238237",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-13T11:21:22.382Z",
-      "updated": "2026-12-13T11:21:22.560Z"
-    },
-    {
-      "id": "t179716088264473",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-13T11:21:22.644Z",
-      "updated": "2026-12-13T11:22:39.864Z"
-    },
-    {
-      "id": "t179716095986517",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-13T11:22:39.865Z",
-      "updated": "2026-12-13T11:23:08.296Z"
-    },
-    {
-      "id": "t179716098829856",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-13T11:23:08.298Z",
-      "updated": "2026-12-13T11:23:19.893Z"
-    },
-    {
-      "id": "t179716099989546",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-13T11:23:19.895Z",
-      "updated": "2026-12-13T11:23:48.080Z"
-    },
-    {
-      "id": "t17972142139210",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-14T02:10:13.921Z",
-      "updated": "2026-12-14T02:10:14.059Z"
-    },
-    {
-      "id": "t179721421406083",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-14T02:10:14.060Z",
-      "updated": "2026-12-14T02:11:37.985Z"
-    },
-    {
-      "id": "t179721429798632",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-14T02:11:37.986Z",
-      "updated": "2026-12-14T02:11:38.116Z"
-    },
-    {
-      "id": "t179721429815485",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-14T02:11:38.154Z",
-      "updated": "2026-12-14T02:13:01.203Z"
-    },
-    {
-      "id": "t17972143812044",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-14T02:13:01.204Z",
-      "updated": "2026-12-14T02:13:17.765Z"
-    },
-    {
-      "id": "t179721439776745",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-14T02:13:17.767Z",
-      "updated": "2026-12-14T02:13:52.789Z"
-    },
-    {
-      "id": "t179721443279118",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-14T02:13:52.791Z",
-      "updated": "2026-12-14T02:14:00.662Z"
-    },
-    {
-      "id": "t179721444066429",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-14T02:14:00.664Z",
-      "updated": "2026-12-14T02:14:36.145Z"
-    },
-    {
-      "id": "t179721447620768",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-14T02:14:36.207Z",
-      "updated": "2026-12-14T02:14:36.361Z"
-    },
-    {
-      "id": "t179721447636272",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-14T02:14:36.362Z",
-      "updated": "2026-12-14T02:14:36.511Z"
-    },
-    {
-      "id": "t179721447654295",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-14T02:14:36.542Z",
-      "updated": "2026-12-14T02:16:32.359Z"
-    },
-    {
-      "id": "t179721459236079",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-14T02:16:32.360Z",
-      "updated": "2026-12-14T02:17:15.953Z"
-    },
-    {
       "id": "t179721463595418",
       "title": "Run designer",
       "status": "done",
@@ -479,65 +335,153 @@
       "agent": "publisher",
       "created": "2026-12-15T04:30:37.406Z",
       "updated": "2026-12-15T04:31:08.909Z"
+    },
+    {
+      "id": "t179736176036975",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-15T19:09:20.369Z",
+      "updated": "2026-12-15T19:09:20.524Z"
+    },
+    {
+      "id": "t179736176052536",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-15T19:09:20.525Z",
+      "updated": "2026-12-15T19:10:47.386Z"
+    },
+    {
+      "id": "t179736184738747",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-15T19:10:47.387Z",
+      "updated": "2026-12-15T19:10:47.596Z"
+    },
+    {
+      "id": "t179736184764356",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-15T19:10:47.643Z",
+      "updated": "2026-12-15T19:11:46.774Z"
+    },
+    {
+      "id": "t179736190677553",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-15T19:11:46.775Z",
+      "updated": "2026-12-15T19:11:57.552Z"
+    },
+    {
+      "id": "t179736191755444",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-15T19:11:57.554Z",
+      "updated": "2026-12-15T19:12:14.723Z"
+    },
+    {
+      "id": "t179736193472564",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-15T19:12:14.725Z",
+      "updated": "2026-12-15T19:12:17.025Z"
+    },
+    {
+      "id": "t179736193702866",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-15T19:12:17.028Z",
+      "updated": "2026-12-15T19:12:36.560Z"
+    },
+    {
+      "id": "t179736195656227",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-15T19:12:36.562Z",
+      "updated": "2026-12-15T19:12:38.778Z"
+    },
+    {
+      "id": "t179736195878048",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-15T19:12:38.780Z",
+      "updated": "2026-12-15T19:12:55.920Z"
+    },
+    {
+      "id": "t179736197592111",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-15T19:12:55.921Z",
+      "updated": "2026-12-15T19:12:58.789Z"
+    },
+    {
+      "id": "t179736197879175",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-15T19:12:58.791Z",
+      "updated": "2026-12-15T19:13:15.677Z"
+    },
+    {
+      "id": "t179736199575794",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-15T19:13:15.757Z",
+      "updated": "2026-12-15T19:13:15.935Z"
+    },
+    {
+      "id": "t179736199593760",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-15T19:13:15.937Z",
+      "updated": "2026-12-15T19:13:16.192Z"
+    },
+    {
+      "id": "t179736199623313",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-15T19:13:16.233Z",
+      "updated": "2026-12-15T19:13:48.709Z"
+    },
+    {
+      "id": "t179736202871038",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-15T19:13:48.710Z",
+      "updated": "2026-12-15T19:14:06.686Z"
+    },
+    {
+      "id": "t179736204668717",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-15T19:14:06.687Z",
+      "updated": "2026-12-15T19:14:23.310Z"
+    },
+    {
+      "id": "t17973620633116",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-15T19:14:23.311Z",
+      "updated": "2026-12-15T19:14:49.013Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179638794645622",
-      "level": "success",
-      "text": "1 hír + 0 útmutató publikálva (költség: $0.0117).",
-      "agent": "ceo",
-      "at": "2026-12-04T12:39:06.456Z",
-      "loud": false
-    },
-    {
-      "id": "n179638830770160",
-      "level": "info",
-      "text": "SEO: 43 cikk új keresőcímet kapott, 1 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-04T12:45:07.701Z",
-      "loud": false
-    },
-    {
-      "id": "n179638854936052",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The top things peop",
-      "agent": "fact-check",
-      "at": "2026-12-04T12:49:09.360Z",
-      "loud": false
-    },
-    {
-      "id": "n179642536719142",
-      "level": "info",
-      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-04T23:02:47.191Z",
-      "loud": false
-    },
-    {
-      "id": "n179642539457869",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup is solid — practical, varied, and clearly focused on helping everyday people get real tasks done with AI. There's good balance between tool-specific tutorials (DeepSeek, ChatGPT, Cohere, Pe",
-      "agent": "publisher",
-      "at": "2026-12-04T23:03:14.578Z",
-      "loud": false
-    },
-    {
-      "id": "n179642541022313",
-      "level": "success",
-      "text": "1 hír + 0 útmutató publikálva (költség: $0.0145).",
-      "agent": "ceo",
-      "at": "2026-12-04T23:03:30.223Z",
-      "loud": false
-    },
-    {
-      "id": "n179642577294216",
-      "level": "info",
-      "text": "SEO: 43 cikk új keresőcímet kapott, 2 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-04T23:09:32.942Z",
-      "loud": false
-    },
     {
       "id": "n179644970782688",
       "level": "info",
@@ -1281,116 +1225,65 @@
       "agent": "ceo",
       "at": "2026-12-15T04:31:08.959Z",
       "loud": false
+    },
+    {
+      "id": "n179736195655045",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to create a promo video in Pomelli\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: read_t",
+      "agent": "guide",
+      "at": "2026-12-15T19:12:36.550Z",
+      "loud": false
+    },
+    {
+      "id": "n17973619759093",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to create a promo video in Pomelli\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLA",
+      "agent": "guide",
+      "at": "2026-12-15T19:12:55.909Z",
+      "loud": false
+    },
+    {
+      "id": "n179736204667486",
+      "level": "info",
+      "text": "SEO: 3 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-15T19:14:06.674Z",
+      "loud": false
+    },
+    {
+      "id": "n17973620719031",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid — practical, varied, and covers real everyday needs from study help to privacy awareness. A few quick checks recommended: confirm tool names match your official links file (esp",
+      "agent": "publisher",
+      "at": "2026-12-15T19:14:31.903Z",
+      "loud": false
+    },
+    {
+      "id": "n179736208906074",
+      "level": "success",
+      "text": "2 hír + 1 útmutató publikálva (költség: $0.0284).",
+      "agent": "ceo",
+      "at": "2026-12-15T19:14:49.060Z",
+      "loud": false
+    },
+    {
+      "id": "n17973621249962",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"Transcribe spoken meetings or interviews into text\" — A ChatGPT küld",
+      "agent": "fact-check",
+      "at": "2026-12-15T19:15:24.996Z",
+      "loud": false
+    },
+    {
+      "id": "n179736214893838",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „Haiku 5.5 also supp",
+      "agent": "fact-check",
+      "at": "2026-12-15T19:15:48.938Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179623652823986",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 11 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"add custom label\", \"cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": false,
-      "at": "2026-12-02T18:35:28.239Z",
-      "resolved_at": "2026-12-04T00:13:56.160Z"
-    },
-    {
-      "id": "m179623653623599",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"cross reference\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page ",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:35:36.235Z"
-    },
-    {
-      "id": "m179623655501450",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — javítva: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"cross reference\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page elements →",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:35:55.014Z"
-    },
-    {
-      "id": "m179623655501562",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"inline caption\", \"cross reference\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": false,
-      "at": "2026-12-02T18:35:55.015Z",
-      "resolved_at": "2026-12-04T00:13:56.160Z"
-    },
-    {
-      "id": "m179623656166088",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: UI_CLAIMS_UNSOURCED: 9 konkrét képernyő-feliratot állít tényként forrás nélkül (\"inline caption\", \"add custom label\", \"insert\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:36:01.660Z"
-    },
-    {
-      "id": "m179623658062312",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — javítva: UI_CLAIMS_UNSOURCED: 9 konkrét képernyő-feliratot állít tényként forrás nélkül (\"inline caption\", \"add custom label\", \"insert\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes an 'Insert → Page elements ",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:36:20.623Z"
-    },
-    {
-      "id": "m179623658062575",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 9 konkrét képernyő-feliratot állít tényként forrás nélkül (\"inline caption\", \"add custom label\", \"insert\", \"insert cross reference\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": false,
-      "at": "2026-12-02T18:36:20.625Z",
-      "resolved_at": "2026-12-04T00:13:56.160Z"
-    },
-    {
-      "id": "m179623658753549",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"insert cross reference\", \"refresh all\", \"table of captions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes a specific UI flow — I",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:36:27.535Z"
-    },
-    {
-      "id": "m179623660188331",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — javítva: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"insert cross reference\", \"refresh all\", \"table of captions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The article describes a specific UI flow — Insert → Pa",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:36:41.883Z"
-    },
-    {
-      "id": "m179623660188456",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"insert\", \"insert cross reference\", \"refresh all\", \"table of captions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "open": false,
-      "at": "2026-12-02T18:36:41.884Z",
-      "resolved_at": "2026-12-04T00:13:56.160Z"
-    },
-    {
-      "id": "m179623660872254",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" — mi a baj: The article describes a specific UI flow — Insert → Page elements → Inline caption / Cross reference / Table of captions, with a side panel containing caption type, numbering style, display format and refresh options. These menu paths, panel options and refresh-all option are",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-02T18:36:48.722Z"
-    },
     {
       "id": "m179623661131355",
       "from": "ceo",
@@ -2679,6 +2572,111 @@
       "text": "4 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-15T04:41:37.414Z"
+    },
+    {
+      "id": "m179736193471350",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"Meet Skydive\" — javítva: Usage hours (5, 10, 25, 2.7 hours) attributed to OpenAI appear invented — plan names 'Pro 100/200/500' don't match OpenAI's known pricing (Pro, Team, Enterprise) and exact hour splits per speed seem fabricated; Step 1: 'Look at the bottom-left corner' and 'spot this icon' provides zero visual or textual description — reader cannot verify what they're looking ",
+      "ref": "2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "at": "2026-12-15T19:12:14.713Z"
+    },
+    {
+      "id": "m179736193700363",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"Meet Skydive\" — mi a baj: Step 1 vague: 'small new button' without describing what it looks like or what screen follows; reader cannot identify it; Step 2 vague: says 'click the same icon in your Dock' without explaining it appears there after first-time setup; Step 6 vague: 'on-screen stop button' location not described; reader may not see it",
+      "ref": "2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "at": "2026-12-15T19:12:17.003Z"
+    },
+    {
+      "id": "m179736195654914",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to create a promo video in Pomelli\" — javítva: read_time_minutes metadata says 6 but article says allow about 30 minutes — these must match; title spells Pomelli but metadata spells Pomeli — consistent spelling required; újraküldöm.",
+      "ref": "GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "at": "2026-12-15T19:12:36.549Z"
+    },
+    {
+      "id": "m179736195655022",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to create a promo video in Pomelli\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: read_time_minutes metadata says 6 but article says allow about 30 minutes — these must match",
+      "ref": "GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "open": false,
+      "at": "2026-12-15T19:12:36.550Z",
+      "resolved_at": "2026-12-15T19:12:58.775Z"
+    },
+    {
+      "id": "m179736195875436",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How to create a promo video in Pomelli\" — mi a baj: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"promo video\", \"generate video\", \"apply changes\", \"delete video\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Beginner clarity too low (5/10): steps are vague or could mislead a first-time user; Step 1 is vagu",
+      "ref": "GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "at": "2026-12-15T19:12:38.754Z"
+    },
+    {
+      "id": "m179736197590895",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to create a promo video in Pomelli\" — javítva: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"promo video\", \"generate video\", \"apply changes\", \"delete video\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Beginner clarity too low (5/10): steps are vague or could mislead a first-time user; újraküldöm.",
+      "ref": "GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "at": "2026-12-15T19:12:55.908Z"
+    },
+    {
+      "id": "m179736197590969",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to create a promo video in Pomelli\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"promo video\", \"generate video\", \"apply changes\", \"delete video\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "open": false,
+      "at": "2026-12-15T19:12:55.909Z",
+      "resolved_at": "2026-12-15T19:12:58.775Z"
+    },
+    {
+      "id": "m179736197877412",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How to create a promo video in Pomelli\" (?/10)",
+      "ref": "GUIDE_how-to-create-promo-videos-from-your-photos-in-pomelli.json",
+      "at": "2026-12-15T19:12:58.774Z"
+    },
+    {
+      "id": "m179736206330160",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-15T19:14:23.301Z"
+    },
+    {
+      "id": "m179736212499692",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"Transcribe spoken meetings or interviews into text\" — A ChatGPT küldő gombja most egy egyszerű nyíl/ küldés ikon, nem a régi papírrepülő-grafika (állítás: Step 4: Click the 'Send' button (often a paper airplane icon)). Nem nyúltam hozzá; ha valódi, forrással erősítsd meg.",
+      "ref": "ARTICLE_GUIDE_transcribe-spoken-meetings-or-interviews-into-text-with-ai-f.json",
+      "open": true,
+      "at": "2026-12-15T19:15:24.996Z"
+    },
+    {
+      "id": "m179736214893847",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „Haiku 5.5 also supports high-resolution images, making it suitable for visual tasks alongs”): \"Introducing Claude Haiku 5.5 on AWS\" — A forrás szerint a Haiku 5.5 MÁR ELÉRHETŐ, nem pedig 'a következő hetekben és hónapokban' jelenik meg; emellett hiányzik a nagy felbontású képek támogatásának említé",
+      "ref": "ARTICLE_2026-10-08T03-29-26-575Z_aws-ml_Introducing_Claude_Haiku_5_5_on_AWS.json",
+      "open": true,
+      "at": "2026-12-15T19:15:48.938Z"
     }
   ]
 }

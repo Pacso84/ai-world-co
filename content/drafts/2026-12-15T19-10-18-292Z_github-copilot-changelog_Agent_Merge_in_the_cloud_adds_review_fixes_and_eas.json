@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "scraped_at": "2026-12-15T19:10:18.292Z",
+    "source_id": "github-copilot-changelog",
+    "source_name": "GitHub Changelog – Copilot (hivatalos)",
+    "source_country": "US",
+    "relevance": {
+      "index": 8,
+      "relevant": true,
+      "score": 7,
+      "category": "work",
+      "reason": "AI-assisted coding workflow tool for developers"
+    }
+  },
+  "title": "Agent Merge in the cloud adds review fixes and easier rollout",
+  "link": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+  "pub_date": "Tue, 15 Dec 2026 15:42:40 +0000",
+  "author": null,
+  "content_snippet_len": 305,
+  "content_full_len": 4635,
+  "categories": [
+    {
+      "_": "Improvement",
+      "$": {
+        "domain": "changelog-type"
+      }
+    },
+    {
+      "_": "Copilot",
+      "$": {
+        "domain": "changelog-label"
+      }
+    }
+  ]
+}
