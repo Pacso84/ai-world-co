@@ -55,20 +55,22 @@ body {
   /* 10-21: a fejléc SZÉLESEBB lehet a tartalomnál (9 menüpont; a hu/es sor már 1159/1189 px volt az 1080-as dobozban, túllógott).
      10-24 (user: „a felső menü nagyon elcsúszott! nincs középen!”): 1400 px-nél 1536-os képernyőn a logó és a gombok messze
      a tartalom (1080) mellé kerültek → 1200 px + 16 px köz; élőben mérve mindhárom nyelven egy sorban fér el (es: ~19 px tartalék). */
-  max-width: 1200px; margin: 0 auto; padding: 15px 24px;
-  display: flex; align-items: center; gap: 16px;
+  /* 12-16 (user: „a fő menüben legyen” — 🎬 10. pont): 1200 px-ben a hu sor 161, az es 177 px-szel kilógott jobbra (a 11-27-i
+     Csalások óta a 🎬 nélkül is) → 1280 px, 12 px köz; Chrome-ban mérve, őrzi: core/menu-rolunk.test.js */
+  max-width: 1280px; margin: 0 auto; padding: 15px 20px;
+  display: flex; align-items: center; gap: 12px;
 }
 .navbar__logo {
   font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800;
-  font-size: 21px; letter-spacing: -0.02em; color: var(--ink);
+  font-size: 19px; letter-spacing: -0.02em; color: var(--ink);
   text-decoration: none; white-space: nowrap;
   display: flex; align-items: center; gap: 9px;
 }
 .navbar__mark { width: 30px; height: 30px; display: block; }
 .navbar__dot { color: var(--accent); }
-.navbar__nav { display: flex; gap: clamp(10px, 1.1vw, 22px); margin: 0 auto; align-items: center; }   /* 10-18: 8 menüpont → szűkebb köz · 10-24 (user: „az egész jobbra van csúsztatva”): középen, nem a jobb gombokhoz tapadva */
+.navbar__nav { display: flex; gap: 11px; margin: 0 auto; align-items: center; }   /* 10-18: 8 menüpont → szűkebb köz · 10-24 (user: „az egész jobbra van csúsztatva”): középen, nem a jobb gombokhoz tapadva */
 .navbar__nav a {
-  font-size: 14px; font-weight: 600; color: var(--ink-soft);
+  font-size: 13.5px; font-weight: 600; color: var(--ink-soft);
   text-decoration: none; position: relative; padding: 4px 0;
   transition: color .15s ease; white-space: nowrap; line-height: 1;
 }
@@ -95,6 +97,8 @@ body {
 
 /* 10-18: 8 menüpont → hamburger 1300 px alatt. 10-21: 9 menüpont (🧰 Ingyenes eszközök) → 1420 px alatt;
    a leghosszabb (spanyol) sor ~1380 px, a fejléc legfeljebb 1400 px széles. */
+/* laptop/tablet: a nyelvválasztó és a gombok a jobb szélen (760 px alatt ezt a web-designer mobil CSS-e intézi) */
+@media (min-width: 761px) and (max-width: 1420px) { .navbar .lang-select { margin-left: auto; } }
 @media (max-width: 1420px) {
   .navbar__inner { gap: 12px; padding: 13px 18px; }
   .navbar__logo { font-size: 18px; }
