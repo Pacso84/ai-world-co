@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "written_at": "2026-12-16T18:39:19.952Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0038144,
+    "original_draft": "2026-12-16T18-38-44-134Z_google-workspace_Bringing_the_Gemini_agent_and_new_admin_controls_t.json",
+    "source_id": "google-workspace",
+    "source_name": "Google Workspace Updates (hivatalos)",
+    "source_link": "http://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
+    "source_links": [
+      "http://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html"
+    ],
+    "source_snippet_len": 1500,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 4167,
+    "source_text_key": "482f91328e72675e",
+    "source_overlap_words": 15,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": {
+      "kifejezes": "how to use gemini agent",
+      "datum": "2026-12-16"
+    },
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-16T18:39:24.501Z",
+    "slug": "gemini-for-business-comes-to-google-workspace-business-plans-what-your",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 822
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured, informative article that explains Gemini for business clearly with a helpful 'What this means for you' section tailored to different reader types. Technical terms are defined, facts come from Google's official announcement, and the wrap-up gives a practical immediate next step. Passes all quality gates.",
+      "_aiCost": 0.0029562,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-16T18:40:04.615Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a business admin/IT rollout announcement - regular employees cannot independently enable or use Gemini for business, it requires their organization/admin to enable it · súgó: The help article covers general Gemini Apps usage in Workspace but doesn't specifically address the new 'Gemini for B",
+    "image_v": 2,
+    "image_at": "2026-12-16T18:40:27.427Z",
+    "seo": {
+      "keywords": [
+        "Gemini for business",
+        "Google Workspace Gemini",
+        "Gemini agent Google Workspace",
+        "Gemini admin controls",
+        "Gemini connectors Google Workspace",
+        "Google Workspace Business plans Gemini"
+      ],
+      "seo_title": "Gemini for Business on Google Workspace Business Plans",
+      "meta_description": "Gemini for business is rolling out to eligible Google Workspace Business plans. Admins decide who gets access and which outside tools it can reach.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-16T18:40:33.214Z"
+    },
+    "fact_verified_at": "2026-12-16T18:41:55.189Z"
+  },
+  "article_markdown": "---\ntitle: \"Gemini for Business Comes to Google Workspace Business Plans: What Your Team Needs to Know\"\nsubtitle: \"Google's AI assistant and agent is rolling out to eligible Business plans, with admin controls that decide who gets access.\"\ncategory: \"ai-news\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"google-workspace\", \"gemini\", \"ai-agents\", \"admin-controls\", \"small-business\"]\n---\n\n# Gemini for Business Comes to Google Workspace Business Plans: What Your Team Needs to Know\n\n> **In short:** Google is adding Gemini for business, its AI assistant and agent, to eligible Google Workspace Business plans. Google says it can work across Gmail, Docs, Drive, and Calendar, and that admins decide who gets access and which outside tools it can reach.\n\nIf your team already lives in Gmail, Docs, and Drive, you may soon see a new option at the top of your Google apps. Google has announced that Gemini for business is arriving in eligible Workspace Business plans, and the rollout is phased, so not every organization will see it at the same time.\n\n## What the new Gemini agent can do\n\nGoogle describes Gemini as an AI assistant that can also act as an agent. An agent (an AI that carries out a series of steps for you, not just answers one question) can take on multi-step work. According to Google, a team can turn a long Gmail thread or a set of Drive files into a written report, and can run Deep Research, a mode that gathers and organizes information from multiple sources.\n\nGoogle also mentions reusable skills. Think of a skill as a saved routine: a set of instructions you build once so you don't have to retype them every time you need the same kind of task done.\n\nOn Business Standard and Business Plus, Google says the same agent works inside Gmail, Docs, Drive, Calendar, one-on-one Chat messages, and Workspace Studio. It can carry context from one app to another, and it can run tasks on a schedule. Business Starter gets Gemini for business on web and mobile.\n\n## How admins stay in control\n\nThe most important part for most organizations is who decides what. Google says admins can:\n\n- **Turn access on for the whole organization**, or adjust it by organizational unit (a department or group inside your company) or by group afterward.\n- **Approve connectors**, which are links to outside services the agent can reach. Admins manage these in the Gemini Admin console.\n- **Keep third-party models and prepaid pay-as-you-go credits off** by default. Admins must turn these on explicitly.\n- **Keep the classic Gemini app available** for opted-in accounts, so past chats and Gems (saved custom versions of Gemini) stay accessible.\n\nGoogle also says your Workspace content is not reviewed by humans or used to train Google's generative AI models without your permission. Google adds that Gemini for business is offered under the Google Cloud Platform Terms of Service, and that super administrators should read those terms before opting in.\n\nSome features do not apply at launch, according to Google. Google Vault, Data Regions, and self-serve Google Takeout are not available yet, though Google Workspace Support can handle manual exports.\n\n## Timing and how to check\n\nGoogle says the rollout has two tracks. New Business Starter, Standard, or Plus customers began seeing it on December 11, 2026, with expansion through January 2027. Existing customers turn it on through an admin opt-in that began December 16, 2026, also expanding through January 2027.\n\nAdmins can sign in at admin.google.com and check the AI and agents settings for Gemini for business. Google says that if neither an opt-in option nor a \"Manage service\" option appears, the rollout has not reached your domain yet, or your domain is not eligible.\n\n## What this means for you\n\n- **In everyday life**: If you use a work Google account at home for shared family planning or school projects, expect Gemini to appear only if your organization enables it.\n- **For your business or work**: Admins should decide before rollout reaches them which groups get access, which connectors are approved, and whether to leave third-party models off. Review the terms first.\n- **If you're just getting started**: Ask your admin whether Gemini for business is on, and ask for a quick walkthrough of what data it can reach.\n- **If you already use it**: Try saving a repeated task, such as a weekly summary built from a Gmail thread and a Drive folder, as a reusable skill, then check the output against the original files before you share it.\n\n## Wrap-up\n\nGemini for business brings an AI agent into the Google apps many teams already use, with admins deciding how far it reaches. Google says your content stays out of human review and out of model training without permission, but it still recommends reading the terms before opting in. Today, check whether your admin has the Gemini for business settings open, and if not, ask who will own the decision.",
+  "original_title": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans"
+}
