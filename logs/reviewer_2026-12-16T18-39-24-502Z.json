@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-16T18:39:20.470Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.0036905799999999997,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-16T18-38-44-134Z_google-workspace_Bringing_the_Gemini_agent_and_new_admin_controls_t.json",
+      "article": "ARTICLE_2026-12-16T18-38-44-134Z_google-workspace_Bringing_the_Gemini_agent_and_new_admin_controls_t.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029562
+    }
+  ],
+  "finished_at": "2026-12-16T18:39:24.502Z",
+  "duration_seconds": 4.032
+}

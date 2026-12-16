@@ -1,102 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179730871489498",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-15T04:25:14.894Z",
-      "updated": "2026-12-15T04:25:15.075Z"
-    },
-    {
-      "id": "t179730871513376",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-15T04:25:15.133Z",
-      "updated": "2026-12-15T04:26:35.823Z"
-    },
-    {
-      "id": "t179730879582519",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-15T04:26:35.825Z",
-      "updated": "2026-12-15T04:26:58.235Z"
-    },
-    {
-      "id": "t17973088182378",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-15T04:26:58.237Z",
-      "updated": "2026-12-15T04:27:32.887Z"
-    },
-    {
-      "id": "t179730885288937",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-15T04:27:32.889Z",
-      "updated": "2026-12-15T04:27:39.436Z"
-    },
-    {
-      "id": "t179730885943930",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-15T04:27:39.439Z",
-      "updated": "2026-12-15T04:28:02.401Z"
-    },
-    {
-      "id": "t179730888245651",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-15T04:28:02.456Z",
-      "updated": "2026-12-15T04:28:54.126Z"
-    },
-    {
-      "id": "t179730893412828",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-15T04:28:54.128Z",
-      "updated": "2026-12-15T04:29:07.624Z"
-    },
-    {
-      "id": "t17973089476744",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-15T04:29:07.674Z",
-      "updated": "2026-12-15T04:29:07.892Z"
-    },
-    {
-      "id": "t179730894789483",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-15T04:29:07.894Z",
-      "updated": "2026-12-15T04:29:08.112Z"
-    },
-    {
-      "id": "t17973089482102",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-15T04:29:08.210Z",
-      "updated": "2026-12-15T04:29:58.765Z"
-    },
-    {
-      "id": "t17973089987681",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-15T04:29:58.768Z",
-      "updated": "2026-12-15T04:30:25.237Z"
-    },
-    {
       "id": "t179730902523990",
       "title": "Run designer",
       "status": "done",
@@ -479,33 +383,105 @@
       "agent": "publisher",
       "created": "2026-12-16T18:12:47.014Z",
       "updated": "2026-12-16T18:13:20.876Z"
+    },
+    {
+      "id": "t179744628802117",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-16T18:38:08.021Z",
+      "updated": "2026-12-16T18:38:08.184Z"
+    },
+    {
+      "id": "t179744628820448",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-16T18:38:08.204Z",
+      "updated": "2026-12-16T18:38:44.152Z"
+    },
+    {
+      "id": "t179744632415429",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-16T18:38:44.154Z",
+      "updated": "2026-12-16T18:38:44.311Z"
+    },
+    {
+      "id": "t17974463243609",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-16T18:38:44.360Z",
+      "updated": "2026-12-16T18:39:19.969Z"
+    },
+    {
+      "id": "t179744635997170",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-16T18:39:19.971Z",
+      "updated": "2026-12-16T18:39:24.517Z"
+    },
+    {
+      "id": "t179744636451965",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-16T18:39:24.519Z",
+      "updated": "2026-12-16T18:40:04.629Z"
+    },
+    {
+      "id": "t179744640471418",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-16T18:40:04.714Z",
+      "updated": "2026-12-16T18:40:04.904Z"
+    },
+    {
+      "id": "t179744640490692",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-16T18:40:04.906Z",
+      "updated": "2026-12-16T18:40:05.094Z"
+    },
+    {
+      "id": "t179744640513617",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-16T18:40:05.136Z",
+      "updated": "2026-12-16T18:40:27.464Z"
+    },
+    {
+      "id": "t17974464274651",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-16T18:40:27.465Z",
+      "updated": "2026-12-16T18:40:33.229Z"
+    },
+    {
+      "id": "t17974464332318",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-16T18:40:33.231Z",
+      "updated": "2026-12-16T18:40:52.963Z"
+    },
+    {
+      "id": "t17974464529655",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-16T18:40:52.965Z",
+      "updated": "2026-12-16T18:41:24.790Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179648947921440",
-      "level": "success",
-      "text": "0 hír + 1 útmutató publikálva (költség: $0.0271).",
-      "agent": "ceo",
-      "at": "2026-12-05T16:51:19.214Z",
-      "loud": false
-    },
-    {
-      "id": "n179648982511916",
-      "level": "info",
-      "text": "SEO: 50 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-05T16:57:05.119Z",
-      "loud": false
-    },
-    {
-      "id": "n179648983839055",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use Gemini's computer use feature on your M\" — A(z) 4. lépés ",
-      "agent": "fact-check",
-      "at": "2026-12-05T16:57:18.390Z",
-      "loud": false
-    },
     {
       "id": "n179648984717237",
       "level": "warn",
@@ -1281,18 +1257,33 @@
       "agent": "fact-check",
       "at": "2026-12-16T18:14:12.086Z",
       "loud": false
+    },
+    {
+      "id": "n179744643321525",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-16T18:40:33.215Z",
+      "loud": false
+    },
+    {
+      "id": "n179744646750896",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks strong and ready — you've got a nice mix of practical how-tos (emails, resumes, speeches), smart use cases (studying, fact-checking), and responsible content (privacy guide, knowing A",
+      "agent": "publisher",
+      "at": "2026-12-16T18:41:07.508Z",
+      "loud": false
+    },
+    {
+      "id": "n179744648483669",
+      "level": "success",
+      "text": "1 hír + 0 útmutató publikálva (költség: $0.0102).",
+      "agent": "ceo",
+      "at": "2026-12-16T18:41:24.836Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m17962892388437",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI\" (?/10)",
-      "ref": "2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
-      "at": "2026-12-03T09:13:58.843Z"
-    },
     {
       "id": "m17962892576361",
       "from": "pairing",
@@ -2676,6 +2667,15 @@
       "text": "1 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-16T18:25:38.753Z"
+    },
+    {
+      "id": "m179744645295524",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-16T18:40:52.955Z"
     }
   ]
 }

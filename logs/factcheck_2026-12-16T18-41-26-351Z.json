@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.010157939999999999,
+  "at": "2026-12-16T18:41:26.351Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-16T18-38-44-134Z_google-workspace_Bringing_the_Gemini_agent_and_new_admin_controls_t.json",
+      "cim": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a hivatalos forrásszöveget. Az összes állítás a Gemini for business funkcióiról, a Business csomagokról (Business Starter, Standard, Plus), az adminisztrátori vezérlőkről, a bevezetési időzítésről (2026. december 11. új ügyfeleknek, 2026. december 16. meglévő ügyfeleknek), az"
+    },
+    {
+      "file": "ARTICLE_2026-08-18T00-36-50-106Z_picsart_WAN_3_0_is_coming_to_Picsart_with_30-second_video.json",
+      "cim": "WAN 3.0 is coming to Picsart with 30-second video",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_translate-everyday-documents-with-deepseek-s-multilingual-ch.json",
+      "cim": "Translate everyday documents with DeepSeek’s multilingual chat",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-06T03-46-23-235Z_cohere-blog_North_2__Enterprise_AI_Without_Compromises.json",
+      "cim": "North 2: Enterprise AI Without Compromises",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásanyagot. Helyesen írja le a North 2-t mint a Cohere eddigi legnagyobb frissítését, egy agentic AI platformot, amely biztonságot, intelligenciát, költségkormányzást és teljes kontrollt egyesít. A telepítési rugalmassági lehetőségek (saját szerver, privát felhő, helyszí"
+    },
+    {
+      "file": "ARTICLE_GUIDE_try-free-ai-demos-in-your-browser-with-hugging-face-spaces.json",
+      "cim": "Try Free AI Demos in Your Browser with Hugging Face Spaces",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-03T02-49-44-933Z_openai-blog_A_model_guide_for_the_GPT-6_family.json",
+      "cim": "A model guide for the GPT-6 family",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrásanyagot a GPT-6 modell kiválasztásáról, a gondolkodási erőfeszítés beállításairól, a promptok javításáról és az eszközök használatáról. Nem találtam tényleges eltéréseket."
+    }
+  ]
+}
