@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179628923373357",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI\" — javítva: Reviewer verdict: The article passes all gate checks: brand voice remains teaching and accessible, substituting plain language (a chip originally built for graphics that turned out to be excellent at the math AI needs) for jargon; the \"What this means for you\" section ",
-      "ref": "2026-12-02T03-10-45-699Z_nvidia-blog_NVIDIA_and_AWS_Bring_Vera_Rubin_to_General_Availab.json",
-      "at": "2026-12-03T09:13:53.733Z"
-    },
-    {
       "id": "m17962892388437",
       "from": "ellenorzo",
       "to": "iro",
@@ -2676,6 +2667,15 @@
       "ref": "ARTICLE_2026-10-01T03-00-56-728Z_d-id-news_AI_Video_Agents__How_They_Automate_Video_Content_C.json",
       "open": true,
       "at": "2026-12-16T18:14:12.086Z"
+    },
+    {
+      "id": "m179744553875312",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-16T18:25:38.753Z"
     }
   ]
 }
