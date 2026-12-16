@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "find-teams-meeting-recording-transcript-and-recap",
+    "company": "Microsoft",
+    "tool": "Copilot",
+    "icon": "📼",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://support.microsoft.com/en-us/teams/meetings/recap-in-microsoft-teams",
+        "title": "Recap in Microsoft Teams"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-16T03:31:12.710Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0056984,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-16T03:32:37.683Z",
+    "slug": "how-to-find-the-recording-transcript-and-recap-after-a-microsoft-teams",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "HOWTO_TOO_LONG: 1714 szó (~8.6 perc olvasás) — a cél 1000-1400 szó, a felső kapu 1700. A Facebookról érkező mobilolvasó ennyit ritkán olvas végig.",
+        "ACCESS_NOT_SELF_SERVE: 2 jel arra, hogy az olvasónak céges/IT-hozzáférés kell (\"your it admin\", \"ask your it\") — a hétköznapi olvasónk el sem tud indulni."
+      ],
+      "wordCount": 1714
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent guide with clear explanations, appropriate caveats about AI features, and a strong structure that includes all required sections. The writer correctly flags that AI summaries need Teams Premium or Copilot licenses and reminds readers to verify AI-generated information against the transcript. No factual concerns detected.",
+      "_aiCost": 0.0032526,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-16T03:34:03.774Z",
+    "seo": {
+      "keywords": [
+        "find Microsoft Teams meeting recording",
+        "Teams meeting recap",
+        "get recording transcript",
+        "how to get a transcript from a teams recording",
+        "Teams event chat recap",
+        "share Teams meeting recap link"
+      ],
+      "seo_title": "How to Find a Microsoft Teams Meeting Recording",
+      "meta_description": "Find the recording, transcript and recap of a Microsoft Teams meeting in the event chat, pick the right date in a recurring meeting, and share the link.",
+      "keresesek": [
+        "get recording transcript",
+        "what is a transcript of a recording",
+        "how to get a transcript from a teams recording"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-16T03:35:16.456Z"
+    },
+    "fact_verified_at": "2026-12-16T03:37:23.954Z"
+  },
+  "article_markdown": "---\ntitle: \"How to find the recording, transcript and recap after a Microsoft Teams meeting\"\nsubtitle: \"Catch up on a meeting you missed, find the right date in a recurring series, and share the recap link with your team.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Microsoft\"\ntool: \"Copilot\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"copilot\", \"microsoft-teams\", \"meetings\"]\n---\n\n# How to find the recording, transcript and recap after a Microsoft Teams meeting\n\n> **In short:** After a Teams meeting, the recap in the event chat gathers the recording, transcript, shared files and notes in one place. Recaps only exist if the meeting was recorded or transcribed, and the AI parts need Teams Premium or a Microsoft Copilot license.\n\nYou missed a meeting on Tuesday, and now your manager asks what was decided. Instead of asking around, you can open the recap that Teams keeps for the event. This guide shows you how to find it, how to pick the right session of a recurring meeting, how to share it, and what to do when it isn't there.\n\n## Before you start\n- **A Microsoft Teams account** with access to the meeting. You can only see recaps for events you were invited to or have permission to view.\n- **A meeting that was recorded or transcribed.** A recap is built from these, so nothing is available without one.\n- **A plan check.** The recording, transcript, shared files and notes are available to people with access. The AI features (AI summary, intelligent recap, Copilot in Recap, speaker markers and the AI-based timeline markers) need Teams Premium or a Microsoft Copilot license. Ask your IT admin which one you have.\n- **Total time:** about 15 minutes, including a short look at a recording.\n\n## Step 1 — Open the event chat and find the meeting\n\nOpen Teams and go to **Chat**. Find the chat for the meeting, which Teams calls the event chat. Look for a thumbnail or card for the event, and inside it a link or button named **View recap**. You can also select **Recap** in the event chat once the event has ended.\n\nThe screen should change to show the recap, with the recording, transcript and other materials listed. If you don't see **View recap**, scroll up in the event chat to find the card for the meeting, or search for its title in the chat search. If you still can't find it, the recap may not exist yet, or the meeting may not have been recorded or transcribed. Step 6 explains what to check.\n\n💬 Example: type \"Meeting recap for [meeting name] from [date]\" into the search box, but only if you want to find it by name.\n\nYou'll know it worked when the recap opens and you can see at least one of the recording, transcript, shared files or notes.\n\n## Step 2 — Look at what the recap includes\n\nOnce the recap is open, look through the parts it can hold. According to the help article, a recap can include the event recording, transcript, shared files, notes, a custom summary, the agenda and follow-up tasks. Not every meeting has every item, so check each one.\n\nTo read what was said, open the **transcript**. In the transcript pane, you can see the words of the meeting and who said them. To watch the recording, select it and play it. Hover over the progress bar to see timeline markers, which are small points that show parts of the meeting that may matter to you, such as when someone shared their screen or when you joined or left.\n\nIf you don't see the transcript, the meeting may have been recorded without transcription, or the item may not be available. The recording and files can still be there even when a transcript is missing.\n\n💬 Example: \"Summarize the decisions in this meeting from the transcript in a short list.\" (Only use this with Copilot, and only if you have a license, as explained in Step 4.)\n\nYou'll know it worked when you can open the transcript pane or play the recording from the recap.\n\n## Step 3 — Pick the right date in a recurring meeting\n\nRecurring meetings, like a weekly team check-in, create a separate session each time. Open the recap, then look for a **dropdown menu** that lists the occurrences. Select it and choose the date you need. Teams says you can view recaps from any occurrence this way.\n\nIf the date you want isn't in the list, select **Load more meetings** at the bottom of the list. Keep loading until you see the session you're looking for. Some older sessions may take a moment to appear, so give it a few seconds before you give up.\n\nIf the dropdown looks different on your device, look for any menu near the top of the recap that lists past sessions by date. Your IT admin or the official Microsoft help center can confirm the exact layout.\n\n💬 Example: \"Find last Thursday's session of [team name] weekly check-in and show me the follow-up tasks.\"\n\nYou'll know it worked when the recap title and content change to match the date you picked.\n\n## Step 4 — Check the AI summary, then confirm the key points\n\nIf your account includes the AI features, the recap may show an **AI summary**. The help article says it lists AI-generated notes and follow-up tasks, and it only appears for events transcribed in a supported language that run five minutes or longer. Select **AI summary** to open it.\n\nRead the summary, then check anything important against the transcript. The article itself warns that AI-generated content is based on the transcript and that some of it might be inaccurate, incomplete or inappropriate. A deadline, a name or a number is worth a quick check before you act on it.\n\nIf you don't see AI summary, the feature may need Teams Premium or a Microsoft Copilot license, or the meeting may not meet the language or length requirements. Copilot can summarize a meeting you can view, but it can't remember details the transcript never captured.\n\n💬 Example: \"Check this AI summary against the transcript and tell me whether the deadline for [project name] is correct.\"\n\nYou'll know it worked when the summary appears, and you have matched at least one key point to the transcript.\n\n## Step 5 — Share the recap link\n\nTo send the recap to a colleague, open the recap and select **Share**. Type the names, emails, groups or tags of the people who should see it, then select **Share**. Those people get recap access when you share.\n\nYou can also copy the link. Open the recap, select **Share**, then select **Copy link**. Paste the link into a chat or channel so others can open it. The help article says anyone without access can request it, so you don't need to know who has permission in advance.\n\nIf you're an organizer, co-organizer or presenter, you can also send an AI summary by email. Select **Chat** in Teams, open the event chat, select **Recap**, then **Share** and **Share to email**. Edit the draft for accuracy before you select **Send**. The email is sent from your own address.\n\n💬 Example: \"Here is the recap for [meeting name]. Please check the follow-up tasks before Friday.\"\n\nYou'll know it worked when the people you added can open the recap, or the link appears in the chat or channel you pasted it into.\n\n## Step 6 — Check what to do when the recap is missing\n\nIf the recap doesn't show up, check three things. First, the meeting must have been recorded or transcribed, since recaps depend on one of those. Second, recap notifications, notes and content aren't currently available for ad-hoc events, which are meetings set up on the spot rather than scheduled. Third, access to recordings and transcripts can be limited to organizers or specific people, so you might not see them even if the meeting happened.\n\nIf one of these applies, ask the meeting organizer. They can see whether the recording or transcript exists and whether you have access. Organizers and co-organizers can also delete a recap, which permanently removes its contents, so a missing recap may have been removed on purpose.\n\nBe honest with yourself about the limit here: Copilot and the recap can only work from what was recorded or transcribed. If nobody recorded the meeting, there is no transcript for an AI to read.\n\n💬 Example: \"Did anyone record or transcribe the [meeting name] on [date]? If so, can you give me access?\"\n\nYou'll know it worked when you know whether the recap is missing for a reason you can fix, and you have asked the right person.\n\n## Common mistakes\n- **Looking in the wrong session.** In a recurring meeting, every date has its own recap. Fix: open the dropdown in the recap and pick the exact date, using Load more meetings if you need an older one.\n- **Trusting the AI summary without checking.** The summary can be wrong or leave things out. Fix: compare each important point, like a deadline or a name, with the transcript before you act on it.\n- **Expecting AI features on every account.** Summaries and Copilot features need Teams Premium or a Microsoft Copilot license. Fix: if you don't see them, ask your IT admin which license you have rather than searching for workarounds.\n\n## What this means for you\n- **In everyday life:** If you're in a family group or club that uses Teams, a recap lets you catch up on a meeting you missed without asking everyone to repeat it.\n- **For your business or work:** Sharing the recap link in a channel lets your team check decisions and follow-up tasks from a meeting, so fewer details get lost between people.\n- **If you're just getting started:** Start with the recording and transcript, which are the basics. The AI summary is a helpful extra when your account includes it.\n\n## Try it now\nOpen Teams, go to Chat, and find the event chat for your most recent meeting. Look for the card with **View recap**, open it, and open the transcript. Read the first few lines. You'll know this worked when you can see who spoke and what they said.",
+  "original_title": "How to find the recording, transcript and recap after a Microsoft Teams meeting"
+}
