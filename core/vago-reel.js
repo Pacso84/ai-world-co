@@ -23,9 +23,9 @@ export const VAGO_REEL_UT = '/video-cutter';
 
 const ZARO = { nagy: 'aiworldhq.com\n/video-cutter', kicsi: 'Free · stays on your device', kep: 'oldal', kesz: true,
   mond: 'It is free, and your video never leaves your device. Try it at aiworldhq dot com.' };
-const VAGAS = { nagy: 'Cut the silences', kicsi: 'The tool finds and trims the pauses', kep: 'vagva',
+const VAGAS = { nagy: 'Cut the silences', kicsi: 'It finds the pauses for you', kep: 'vagva',
   mond: 'The Video Cutter finds the pauses and trims them for you.' };
-const FELIRAT = { nagy: 'Add captions', kicsi: 'Written by AI. Tap a word to fix it', kep: 'felirat',
+const FELIRAT = { nagy: 'Add captions', kicsi: 'Written by AI, easy to fix', kep: 'felirat',
   mond: 'It writes the captions too. Tap any word to fix it.' };
 
 /** Három nyitás, hogy ne ugyanaz a videó menjen újra (egy nyitás ~2 hetente ismétlődik). */

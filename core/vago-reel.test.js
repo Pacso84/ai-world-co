@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { VAGO_CELOK, VAGO_REEL_UT, VAGO_SLUG, vagoCel, vagoCaption, vagoKartyak, vagoKepUtak, reklamReel } from './vago-reel.js';
 import { PB_CELOK, pbCaption, pbKartyak } from './pb-reel.js';
 import { pbBufferSzoveg } from './pb-buffer.js';
-import { becsultHossz } from './short-video.js';
+import { becsultHossz, tablaSvg } from './short-video.js';
 import { KREATOR_MUHELY_BE, VAGO_UTAK } from './videovago-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
 
@@ -46,7 +46,9 @@ t('táblák: 4 db, kitöltve, legfeljebb 3 sor, záró a /video-cutter címmel, 
   for (let i = 0; i < 3; i++) {
     const { cards } = vagoKartyak(i);
     assert.equal(cards.length, 4);
-    for (const c of cards) { assert.ok(c.nagy && c.kicsi && c.mond); assert.ok(c.nagy.split('\n').length <= 3, c.nagy); }
+    for (const c of cards) { assert.ok(c.nagy && c.kicsi && c.mond); assert.ok(c.nagy.split('\n').length <= 3, c.nagy);
+      // 12-16, az első mintán: a 35+ karakteres alcímet a táblarajzoló némán elhagyta → a KÉSZ táblán nézzük, hogy ott van-e
+      assert.ok(tablaSvg(c, 0, 4, { kartya: true }).toString().includes('>' + c.kicsi + '</text>'), '🔴 az alcím nem fér ki, lemarad a tábláról: ' + c.kicsi); }
     assert.match(cards.at(-1).nagy, /\/video-cutter$/);
     const mp = becsultHossz(cards);
     assert.ok(mp >= 8 && mp <= 22, vagoCel(i).id + ': ' + mp.toFixed(1) + ' mp');
