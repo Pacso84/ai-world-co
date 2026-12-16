@@ -15,7 +15,7 @@ import { tordel } from './short-video.js';
 import { AI_JELOLES } from './social-text.js';
 import { PB_CELOK, PB_SLUG, PB_UT, pbCel, pbKartyak, pbKepUtak, pbTemak, pbCaption } from './pb-reel.js';
 
-export const VAGO_REEL_BE = false;   // ⏸️ a mintavideók user-jóváhagyásáig KI
+export const VAGO_REEL_BE = true;   // ✅ BE 2026-12-16 (user a három mintavideó után: „legyen!”) — KI: false
 
 /** A videó fájlneve (website/assets/video/shorts/video-cutter.mp4) és az eszköz oldala. */
 export const VAGO_SLUG = 'video-cutter';

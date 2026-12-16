@@ -31,7 +31,7 @@ const ideig = () => { const d = mkdtempSync(join(tmpdir(), 'pbb-')); return { d,
 
 t('szövegek: TikTokon begépelhető cím, Threadsen link, mindkettőn MI-jelölés, ár nincs', () => {
   for (let n = 0; n < 6; n++) {
-    const tk = pbBufferSzoveg('tiktok', n), th = pbBufferSzoveg('threads', n);
+    const tk = pbBufferSzoveg('tiktok', n, { be: false }), th = pbBufferSzoveg('threads', n, { be: false });
     assert.match(tk, /aiworldhq\.com\/prompt-builder/); assert.match(tk, /Written by AI/);
     assert.match(th, /https:\/\/aiworldhq\.com\/prompt-builder/); assert.match(th, /Written by AI/);
     assert.ok(th.length <= 500, 'Threads 500 fölött');
