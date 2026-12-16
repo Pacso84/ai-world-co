@@ -578,6 +578,24 @@ async function main() {
       } catch (e) { hiba++; console.log('💥 pb-minta: ' + e.message.slice(0, 300)); }
       continue;
     }
+    // ✂️ Videóvágó-reklám minta (2026-12-16): „vago-minta:0…2” = a három nyitás, ugyanazon az úton, mint élesben
+    if (kulcs === 'vago-minta') {
+      try {
+        const fs = await import('node:fs');
+        const { reklamReel } = await import('./vago-reel.js');
+        const sv = await import('./short-video.js');
+        const i = Number.parseInt(sab, 10) || 0;
+        const rk = reklamReel(2 * i + 1, { be: true });
+        console.log(`✂️ vago-minta [${i}: ${rk.cel}] — ${rk.cards.length} tábla`);
+        for (const c of rk.cards) console.log('   «' + c.mond + '»');
+        console.log('📝 leírás:\n' + rk.caption);
+        if (dry) continue;
+        const r = await sv.renderVideo(rk.cards, { out: join(kiDir, `vago-minta-${i}-${rk.cel}.mp4`), workDir: join(kiDir, '.munka-' + n), kepUtak: rk.kepUtak({ ROOT, join, existsSync: fs.existsSync }) });
+        rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
+        console.log(`✅ vago-minta-${i}-${rk.cel}.mp4 — ${r.seconds.toFixed(1)} mp`);
+      } catch (e) { hiba++; console.log('💥 vago-minta: ' + e.message.slice(0, 300)); }
+      continue;
+    }
     const sablon = SABLONOK.includes(sab) ? sab : SABLONOK[n % SABLONOK.length];
     const talalt = findArticleBySlug(join(ROOT, 'content', 'articles'), kulcs);
     if (!talalt) { console.log('❌ nincs ilyen cikk: ' + kulcs); hiba++; continue; }

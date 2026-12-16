@@ -11,18 +11,17 @@
 // (memory/pb-reel.json `buffer`). SOHA nem dob: a Facebook-ág eredményét nem ronthatja el.
 // ===================================================================
 import { readFileSync, writeFileSync } from 'node:fs';
-import { pbCel, PB_UT } from './pb-reel.js';
+import { reklamReel } from './vago-reel.js';   // ✂️ 12-16: a sáv felváltva a Promptépítőé és a Videóvágóé
 import { composePost, AI_JELOLES, THREADS_VIDEO_BE } from './social-text.js';
 
 const SITE = 'https://aiworldhq.com';
 
 /** A csatorna szövege. TikTok: begépelhető cím; Threads: kattintható link (composePost, 500 karakteren belül). */
-export function pbBufferSzoveg(csatorna, n = 0) {
-  const c = pbCel(n);
-  const torzs = `${c.mond} Our free Prompt Builder turns a few quick answers into a clear prompt you can copy into ChatGPT, Gemini or Claude. No sign-up, and it runs in your browser.`;
-  if (csatorna === 'tiktok') return `${torzs}\n\nTry it free: aiworldhq.com${PB_UT}\n\n${AI_JELOLES}`;
+export function pbBufferSzoveg(csatorna, n = 0, opts = {}) {
+  const { torzs, ut } = reklamReel(n, opts);
+  if (csatorna === 'tiktok') return `${torzs}\n\nTry it free: aiworldhq.com${ut}\n\n${AI_JELOLES}`;
   if (csatorna === 'threads') {
-    const p = composePost({ text: torzs, url: SITE + PB_UT, channel: 'threads' });
+    const p = composePost({ text: torzs, url: SITE + ut, channel: 'threads' });
     return p ? p.body : '';
   }
   return '';

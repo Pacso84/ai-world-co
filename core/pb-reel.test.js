@@ -92,7 +92,7 @@ t('pbAllapot: hiányzó / hibás fájl → üres; jó fájl → last + n', () =>
 t('🔌 bekötés: a gyártó ág a csomag-reklám UTÁN, csak ha az nem lépett működésbe; a küldő ág a cikk-ág ELŐTT', () => {
   const b = olvas('core/reel-post.js');
   const packsGyart = b.indexOf("kind: 'packs', slug: PROMO_SLUG");
-  const pbGyart = b.indexOf("kind: 'pb', slug: pbMod.PB_SLUG");
+  const pbGyart = b.indexOf("kind: 'pb', slug: rk.slug");
   assert.ok(packsGyart > 0 && pbGyart > packsGyart, 'a pb-gyártás nem a csomag-reklám után van');
   assert.ok(b.includes('if (!(kellPromo.kell || maMarPromo)) {'), 'nincs csomag-reklám-őr');
   const pbKuld = b.indexOf("if (pending?.kind === 'pb')");
