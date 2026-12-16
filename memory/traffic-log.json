@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-16T18:27:39.406Z"
+    "updated": "2026-12-16T18:53:39.608Z"
   },
   "days": {
     "2026-08-18": [
@@ -35078,12 +35078,12 @@
         "views": 1
       },
       {
-        "path": "/article/what-nvidia-says-physical-ai-means-for-factories-hospitals-and-your-jo",
+        "path": "/article/how-ai-helps-businesses-plan-around-supply-chain-uncertainty",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/how-ai-helps-businesses-plan-around-supply-chain-uncertainty",
+        "path": "/article/what-nvidia-says-physical-ai-means-for-factories-hospitals-and-your-jo",
         "visits": 1,
         "views": 1
       },
@@ -35158,12 +35158,12 @@
         "views": 1
       },
       {
-        "path": "/article/digitise-handwritten-notes-into-editable-text-with-ai",
+        "path": "/article/what-brand-shopping-agents-are-and-why-stores-are-adding-them",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/what-brand-shopping-agents-are-and-why-stores-are-adding-them",
+        "path": "/article/digitise-handwritten-notes-into-editable-text-with-ai",
         "visits": 1,
         "views": 1
       },
@@ -35223,11 +35223,6 @@
         "views": 1
       },
       {
-        "path": "/article/writing-rubrics-faster-with-ai-what-google-classroom-gives-teachers-to",
-        "visits": 1,
-        "views": 1
-      },
-      {
         "path": "/article/small-businesses-are-adding-ai-agents-but-many-lack-the-in-house-skill",
         "visits": 1,
         "views": 1
@@ -35238,12 +35233,12 @@
         "views": 1
       },
       {
-        "path": "/article/three-ai-creative-tools-in-picsart-what-each-one-does",
+        "path": "/article/writing-rubrics-faster-with-ai-what-google-classroom-gives-teachers-to",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/google-vids-new-point-in-time-editing-explained",
+        "path": "/article/three-ai-creative-tools-in-picsart-what-each-one-does",
         "visits": 1,
         "views": 1
       },
@@ -35259,6 +35254,11 @@
       },
       {
         "path": "/article/why-meta-is-building-its-own-ai-chips-and-what-that-means-for-you",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/google-vids-new-point-in-time-editing-explained",
         "visits": 1,
         "views": 1
       },
@@ -35298,7 +35298,7 @@
         "views": 1
       },
       {
-        "path": "/article/how-ai-can-help-you-actually-see-your-spreadsheet-data",
+        "path": "/article/ai-agents-explained-what-they-are-and-how-they-actually-work",
         "visits": 1,
         "views": 1
       },
@@ -35308,17 +35308,17 @@
         "views": 1
       },
       {
-        "path": "/article/ai-agents-explained-what-they-are-and-how-they-actually-work",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/from-storage-to-action-what-dropbox-s-new-ai-can-do-with-your-files",
+        "path": "/article/how-ai-can-help-you-actually-see-your-spreadsheet-data",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/article/grok-explained-what-xai-s-chatbot-does-and-how-to-try-it",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/from-storage-to-action-what-dropbox-s-new-ai-can-do-with-your-files",
         "visits": 1,
         "views": 1
       },
@@ -35383,12 +35383,12 @@
         "views": 1
       },
       {
-        "path": "/article/how-one-bank-uses-ai-for-both-customers-and-employees-and-why-it-matte",
+        "path": "/article/recraft-v4-1-for-ai-logo-design-what-the-workflow-looks-like",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/recraft-v4-1-for-ai-logo-design-what-the-workflow-looks-like",
+        "path": "/article/how-one-bank-uses-ai-for-both-customers-and-employees-and-why-it-matte",
         "visits": 1,
         "views": 1
       },
@@ -35433,7 +35433,7 @@
         "views": 1
       },
       {
-        "path": "/article/agentic-ai-is-doing-real-work-now-what-that-means-for-you",
+        "path": "/article/how-to-build-and-use-skills-in-gemini-in-chrome",
         "visits": 1,
         "views": 1
       },
@@ -35448,7 +35448,7 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-build-and-use-skills-in-gemini-in-chrome",
+        "path": "/article/agentic-ai-is-doing-real-work-now-what-that-means-for-you",
         "visits": 1,
         "views": 1
       },
@@ -35488,12 +35488,12 @@
         "views": 1
       },
       {
-        "path": "/article/small-language-models-explained-the-lighter-ai-on-your-phone",
+        "path": "/article/how-openai-tools-are-changing-work-in-three-very-different-industries",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/how-openai-tools-are-changing-work-in-three-very-different-industries",
+        "path": "/article/small-language-models-explained-the-lighter-ai-on-your-phone",
         "visits": 1,
         "views": 1
       },
@@ -35643,17 +35643,17 @@
         "views": 1
       },
       {
+        "path": "/article/what-a-halloween-video-invitation-is-and-how-one-template-works",
+        "visits": 1,
+        "views": 1
+      },
+      {
         "path": "/article/github-names-the-three-skills-that-will-matter-most-with-ai",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/article/how-ai-is-learning-to-watch-videos-more-like-humans-do",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/what-a-halloween-video-invitation-is-and-how-one-template-works",
         "visits": 1,
         "views": 1
       },
@@ -35713,7 +35713,7 @@
         "views": 1
       },
       {
-        "path": "/article/what-ai-pdf-analysis-does-and-5-practical-ways-to-use-it",
+        "path": "/article/this-week-in-ai-the-5-stories-that-matter-november-1-2026",
         "visits": 1,
         "views": 1
       },
@@ -35723,7 +35723,7 @@
         "views": 1
       },
       {
-        "path": "/article/this-week-in-ai-the-5-stories-that-matter-november-1-2026",
+        "path": "/article/what-ai-pdf-analysis-does-and-5-practical-ways-to-use-it",
         "visits": 1,
         "views": 1
       },
@@ -35758,17 +35758,17 @@
         "views": 1
       },
       {
-        "path": "/article/why-company-ai-projects-stall-and-four-practical-fixes-to-try",
-        "visits": 1,
-        "views": 1
-      },
-      {
         "path": "/article/claude-fable-5-2-now-in-github-copilot-and-aws-what-it-means-for-you",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/hu/article/how-to-compare-phone-plans-and-pick-the-right-one-without-the-jargon",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/why-company-ai-projects-stall-and-four-practical-fixes-to-try",
         "visits": 1,
         "views": 1
       },
@@ -35818,7 +35818,7 @@
         "views": 1
       },
       {
-        "path": "/article/ai-music-generators-that-write-complete-songs-from-a-single-prompt",
+        "path": "/article/why-draft-first-ai-video-works-and-how-to-plan-your-next-clip",
         "visits": 1,
         "views": 1
       },
@@ -35833,12 +35833,12 @@
         "views": 1
       },
       {
-        "path": "/article/github-copilot-fusion-adds-new-models-and-wider-availability",
+        "path": "/article/ai-music-generators-that-write-complete-songs-from-a-single-prompt",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/why-draft-first-ai-video-works-and-how-to-plan-your-next-clip",
+        "path": "/article/github-copilot-fusion-adds-new-models-and-wider-availability",
         "visits": 1,
         "views": 1
       },
@@ -35943,12 +35943,12 @@
         "views": 1
       },
       {
-        "path": "/article/ai-agents-at-work-what-holiday-extras-and-block-show-us",
+        "path": "/article/deepseek-s-v4-1-flash-what-the-new-compact-ai-model-is-for",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/deepseek-s-v4-1-flash-what-the-new-compact-ai-model-is-for",
+        "path": "/article/ai-agents-at-work-what-holiday-extras-and-block-show-us",
         "visits": 1,
         "views": 1
       },
@@ -35983,12 +35983,12 @@
         "views": 1
       },
       {
-        "path": "/article/what-the-google-and-adobe-tie-up-could-mean-for-your-pdfs-photos-and-s",
+        "path": "/article/writing-a-heartfelt-thank-you-speech-for-a-community-award-with-qwen-c",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/writing-a-heartfelt-thank-you-speech-for-a-community-award-with-qwen-c",
+        "path": "/article/what-the-google-and-adobe-tie-up-could-mean-for-your-pdfs-photos-and-s",
         "visits": 1,
         "views": 1
       },
@@ -36118,12 +36118,12 @@
         "views": 1
       },
       {
-        "path": "/article/how-ai-is-turning-raw-data-into-visual-reports-and-what-it-means-for-y",
+        "path": "/article/grok-text-to-speech-explained-how-ai-voices-with-inline-tags-work",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/grok-text-to-speech-explained-how-ai-voices-with-inline-tags-work",
+        "path": "/article/how-ai-is-turning-raw-data-into-visual-reports-and-what-it-means-for-y",
         "visits": 1,
         "views": 1
       },
@@ -36173,17 +36173,17 @@
         "views": 1
       },
       {
-        "path": "/article/practice-job-interview-questions-with-qwen-before-the-real-interview",
-        "visits": 1,
-        "views": 1
-      },
-      {
         "path": "/article/perplexity-just-published-a-guide-on-how-its-credits-work",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/article/why-salesforce-says-building-your-own-crm-with-ai-has-hidden-costs",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/practice-job-interview-questions-with-qwen-before-the-real-interview",
         "visits": 1,
         "views": 1
       },
@@ -36233,12 +36233,12 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-train-chatgpt-to-write-like-you-5-practical-steps",
+        "path": "/article/why-chatgpt-is-getting-faster-and-more-reliable-right-now",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/why-chatgpt-is-getting-faster-and-more-reliable-right-now",
+        "path": "/article/how-to-auto-add-animated-captions-in-picsart-flow",
         "visits": 1,
         "views": 1
       },
@@ -36248,7 +36248,7 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-auto-add-animated-captions-in-picsart-flow",
+        "path": "/article/how-to-train-chatgpt-to-write-like-you-5-practical-steps",
         "visits": 1,
         "views": 1
       },
@@ -36703,12 +36703,12 @@
         "views": 1
       },
       {
-        "path": "/article/gemini-s-latest-updates-what-s-new-and-who-can-use-each-one",
+        "path": "/article/what-the-grok-bot-in-microsoft-teams-is-and-what-to-check-before-you-t",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/what-the-grok-bot-in-microsoft-teams-is-and-what-to-check-before-you-t",
+        "path": "/article/gemini-s-latest-updates-what-s-new-and-who-can-use-each-one",
         "visits": 1,
         "views": 1
       },
@@ -36748,12 +36748,12 @@
         "views": 1
       },
       {
-        "path": "/article/google-labs-tabletop-lets-groups-plan-together-in-one-shared-space",
+        "path": "/article/salesforce-predicts-ai-will-influence-75-8b-in-cyber-week-sales",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/salesforce-predicts-ai-will-influence-75-8b-in-cyber-week-sales",
+        "path": "/article/google-labs-tabletop-lets-groups-plan-together-in-one-shared-space",
         "visits": 1,
         "views": 1
       },
@@ -36885,7 +36885,7 @@
         "views": 1
       },
       {
-        "path": "/article/turn-a-quick-voice-memo-into-a-structured-meeting-summary-with-copilot",
+        "path": "/article/how-to-get-interactive-simulations-from-gemini-with-example-prompts",
         "visits": 1,
         "views": 1
       },
@@ -36920,17 +36920,17 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-control-microsoft-s-text-predictions-in-word-and-outlook",
-        "visits": 1,
-        "views": 1
-      },
-      {
         "path": "/es/article/salesforce-s-new-ai-agent-tools-what-they-mean-for-business-teams",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/es/article/copilotforce-how-salesforce-data-could-reach-your-microsoft-work-tools",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/how-to-control-microsoft-s-text-predictions-in-word-and-outlook",
         "visits": 1,
         "views": 1
       },
@@ -36980,12 +36980,12 @@
         "views": 1
       },
       {
-        "path": "/hu/article/what",
+        "path": "/article/ai-agents-are-showing-up-in-holiday-shopping-government-work-and-nonpr",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/ai-agents-are-showing-up-in-holiday-shopping-government-work-and-nonpr",
+        "path": "/hu/article/what",
         "visits": 1,
         "views": 1
       },
@@ -37060,7 +37060,7 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-get-interactive-simulations-from-gemini-with-example-prompts",
+        "path": "/article/turn-a-quick-voice-memo-into-a-structured-meeting-summary-with-copilot",
         "visits": 1,
         "views": 1
       },
@@ -37150,17 +37150,17 @@
         "views": 1
       },
       {
+        "path": "/hu/article/when-ai-learns-to-play-table-tennis-what-it-means-for-everyday-life",
+        "visits": 1,
+        "views": 1
+      },
+      {
         "path": "/article/how-to-use-gemini-deep-research-to-plan-a-big-purchase-decision",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/article/this-week-in-ai-the-5-stories-that-matter-august-30-2026",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/hu/article/when-ai-learns-to-play-table-tennis-what-it-means-for-everyday-life",
         "visits": 1,
         "views": 1
       },
@@ -37180,7 +37180,7 @@
         "views": 1
       },
       {
-        "path": "/es/article/how-to-make-longer-ai-videos-with-the-same-character-step-by-step",
+        "path": "/es/article/google-workspace-ai-just-got-more-useful-here-s-what-s-new",
         "visits": 1,
         "views": 1
       },
@@ -37230,7 +37230,7 @@
         "views": 1
       },
       {
-        "path": "/es/article/google-workspace-ai-just-got-more-useful-here-s-what-s-new",
+        "path": "/es/article/how-to-make-longer-ai-videos-with-the-same-character-step-by-step",
         "visits": 1,
         "views": 1
       },
@@ -37460,12 +37460,12 @@
         "views": 1
       },
       {
-        "path": "/hu/article/how-to-use-ai-to-get-more-tiktok-views-even-with-a-small-account",
+        "path": "/es/article/what-gemini-4-hydrogen-builders-are-making-and-4-ideas-for-gemini-canv",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/es/article/what-gemini-4-hydrogen-builders-are-making-and-4-ideas-for-gemini-canv",
+        "path": "/hu/article/how-to-use-ai-to-get-more-tiktok-views-even-with-a-small-account",
         "visits": 1,
         "views": 1
       },

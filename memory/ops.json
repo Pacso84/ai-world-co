@@ -1285,16 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m17962892576361",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Ask Family Link to manage your child's screen time\"",
-      "ref": "how-to-use-ask-family-link-to-manage-your-child-s-screen-tim",
-      "open": true,
-      "at": "2026-12-03T09:14:17.636Z"
-    },
-    {
       "id": "m179628966812648",
       "from": "designer",
       "to": "team",
@@ -2676,6 +2666,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
       "ref": "mobile",
       "at": "2026-12-16T18:40:52.955Z"
+    },
+    {
+      "id": "m179744710553681",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-16T18:51:45.536Z"
     }
   ]
 }
