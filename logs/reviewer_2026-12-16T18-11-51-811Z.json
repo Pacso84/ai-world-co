@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-16T18:11:40.381Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00469848,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-16T18-10-56-021Z_elevenlabs_Introducing_Voice_Design_v4.json",
+      "article": "ARTICLE_2026-12-16T18-10-56-021Z_elevenlabs_Introducing_Voice_Design_v4.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.003096
+    }
+  ],
+  "finished_at": "2026-12-16T18:11:51.811Z",
+  "duration_seconds": 11.43
+}

@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00950598,
+  "at": "2026-12-16T18:13:24.959Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-16T18-10-56-021Z_elevenlabs_Introducing_Voice_Design_v4.json",
+      "cim": "Introducing Voice Design v4",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi az összes tényszerű állítást a hivatalos forrásból."
+    },
+    {
+      "file": "ARTICLE_2026-10-01T03-00-56-728Z_d-id-news_AI_Video_Agents__How_They_Automate_Video_Content_C.json",
+      "cim": "AI Video Agents: How They Automate Video Content Creation",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „A short audio sample — even a minute or two of someone speaking — can now produce a copy c”",
+      "modell_hu": "A forrás kifejezetten azt mondja, hogy a jelenlegi zero-shot rendszerekhez 10-30 másodpercnyi audió elegendő, de a cikk azt állítja, hogy 'egy perc vagy kettő' - ez ellentmond a hivatalos forrásnak"
+    },
+    {
+      "file": "ARTICLE_GUIDE_translate-a-foreign-language-message-in-messenger-with-meta-.json",
+      "cim": "Translate a foreign‑language message in Messenger with Meta AI",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-09-02T19-04-28-483Z_microsoft-365_Text_predictions_off_by_default_in_Word_and_Outloo.json",
+      "cim": "Text predictions off by default in Word and Outlook",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrást: a szöveg-előrejelzéseket alapértelmezés szerint kikapcsolják a Word és az Outlook alkalmazásokban a megnevezett platformokon (Windows, Mac, web, iOS, Android), és a beállítás továbbra is elérhető az egyes alkalmazások beállításaiban. A hogyan-útmutató utasításai me"
+    },
+    {
+      "file": "ARTICLE_GUIDE_translate-a-french-or-spanish-email-into-english-in-seconds-.json",
+      "cim": "Translate a French or Spanish email into English in seconds with Hugging Face",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "Az útmutató általánosságban pontosan írja le a Hugging Face működését, megfelelő felületi variációkkal. Nem találtam konkrét hamis állítást."
+    },
+    {
+      "file": "ARTICLE_2026-08-18T00-36-50-106Z_picsart_WAN_3_0_is_coming_to_Picsart_with_30-second_video.json",
+      "cim": "WAN 3.0 is coming to Picsart with 30-second video",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    }
+  ]
+}
