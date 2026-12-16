@@ -2049,7 +2049,9 @@
     "naptérv",
     "narrál",
     "narrálhatod",
+    "narrálsz",
     "narrált",
+    "narrálásakor",
     "narrálásához",
     "nasisdobozokat",
     "nassolnivaló",
@@ -3032,6 +3034,7 @@
     "termékszöveget",
     "terméktulajdonságokat",
     "termékvizuált",
+    "természetességet",
     "természethangok",
     "természethangokat",
     "természethangokra",
@@ -5021,6 +5024,11 @@
       "correct": "töltened",
       "at": "2026-12-05",
       "mondattal": true
+    },
+    "pöszeséget": {
+      "correct": "pöszéséget",
+      "at": "2026-12-16",
+      "mondattal": true
     }
   },
   "review": {
@@ -6829,7 +6837,7 @@
   },
   "scan": {
     "at": "2026-12-16",
-    "files": 1028,
-    "candidates": 16
+    "files": 1027,
+    "candidates": 4
   }
 }
