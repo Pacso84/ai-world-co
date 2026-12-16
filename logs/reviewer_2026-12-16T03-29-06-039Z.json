@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-12-16T03:28:55.532Z",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01089653,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-15T19-10-18-290Z_google-gemini_How_Gemini_4_is_helping_scientists_accelerate_thei.json",
+      "article": "ARTICLE_2026-12-15T19-10-18-290Z_google-gemini_How_Gemini_4_is_helping_scientists_accelerate_thei.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0028116
+    },
+    {
+      "writer": "WRITER_2026-12-15T19-10-18-292Z_github-copilot-changelog_Agent_Merge_in_the_cloud_adds_review_fixes_and_eas.json",
+      "article": "ARTICLE_2026-12-15T19-10-18-292Z_github-copilot-changelog_Agent_Merge_in_the_cloud_adds_review_fixes_and_eas.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0027288
+    },
+    {
+      "writer": "WRITER_2026-12-15T19-10-47-370Z_picsart_PixVerse_V7_is_now_in_Picsart_with_minute-long_vid.json",
+      "article": "ARTICLE_2026-12-15T19-10-47-370Z_picsart_PixVerse_V7_is_now_in_Picsart_with_minute-long_vid.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.003153
+    }
+  ],
+  "finished_at": "2026-12-16T03:29:06.039Z",
+  "duration_seconds": 10.507
+}

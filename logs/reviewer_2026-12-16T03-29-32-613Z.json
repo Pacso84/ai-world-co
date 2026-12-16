@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-16T03:29:26.393Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00566523,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "article": "ARTICLE_2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0045042
+    }
+  ],
+  "finished_at": "2026-12-16T03:29:32.613Z",
+  "duration_seconds": 6.22
+}

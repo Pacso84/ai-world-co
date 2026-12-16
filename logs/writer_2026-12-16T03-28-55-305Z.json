@@ -1,0 +1,75 @@
+{
+  "started_at": "2026-12-16T03:27:42.325Z",
+  "drafts_total": 3,
+  "articles_written": 3,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 4,
+  "merged_total": 0,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 2,
+    "html": 1,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0153887,
+  "by_article": [
+    {
+      "draft": "2026-12-15T19-10-18-292Z_github-copilot-changelog_Agent_Merge_in_the_cloud_adds_review_fixes_and_eas.json",
+      "writer_output": "WRITER_2026-12-15T19-10-18-292Z_github-copilot-changelog_Agent_Merge_in_the_cloud_adds_review_fixes_and_eas.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 2410,
+      "source_overlap_words": 23,
+      "cost_usd": 0.0041738,
+      "duration_ms": 17948,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T19-10-47-370Z_picsart_PixVerse_V7_is_now_in_Picsart_with_minute-long_vid.json",
+      "writer_output": "WRITER_2026-12-15T19-10-47-370Z_picsart_PixVerse_V7_is_now_in_Picsart_with_minute-long_vid.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 21,
+      "cost_usd": 0.004364,
+      "duration_ms": 17485,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T19-10-18-290Z_google-gemini_How_Gemini_4_is_helping_scientists_accelerate_thei.json",
+      "writer_output": "WRITER_2026-12-15T19-10-18-290Z_google-gemini_How_Gemini_4_is_helping_scientists_accelerate_thei.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 7,
+      "cost_usd": 0.0043897,
+      "duration_ms": 17676,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 2,
+  "termek_extra": 0,
+  "finished_at": "2026-12-16T03:28:55.304Z",
+  "duration_seconds": 72.979
+}

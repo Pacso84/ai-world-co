@@ -23,11 +23,12 @@
       ],
       "audience": "both",
       "level": "beginner",
-      "status": "todo",
+      "status": "done",
       "priority": "requested",
       "requested_at": "2026-12-15T19:28:05.698Z",
       "proposed_by": "owner-chat-2026-12-15",
-      "sugo_alapu": true
+      "sugo_alapu": true,
+      "written_at": "2026-12-16T03:31:12.710Z"
     },
     {
       "id": "turn-on-prioritize-my-inbox-copilot-outlook",
@@ -44,11 +45,12 @@
       ],
       "audience": "both",
       "level": "beginner",
-      "status": "todo",
+      "status": "done",
       "priority": "requested",
       "requested_at": "2026-12-15T19:28:05.698Z",
       "proposed_by": "owner-chat-2026-12-15",
-      "sugo_alapu": true
+      "sugo_alapu": true,
+      "written_at": "2026-12-16T03:31:38.759Z"
     },
     {
       "id": "make-interactive-quiz-in-gemini-app",
@@ -10154,7 +10156,7 @@
       },
       "created_at": "2026-11-26T05:57:01.423Z",
       "horgony": {
-        "at": "2026-12-01T11:13:08.800Z",
+        "at": "2026-12-16T03:30:40.694Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10194,6 +10196,11 @@
           "google-javaslat"
         ],
         "datum": "2026-11-26"
+      },
+      "horgony": {
+        "at": "2026-12-16T03:30:40.694Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
       }
     },
     {
@@ -11241,6 +11248,22 @@
         "title": "The world's first dubbing model that can sing"
       },
       "created_at": "2026-12-15T04:28:02.386Z"
+    },
+    {
+      "id": "how-to-generate-videos-with-timestamp-control-using-pixverse",
+      "company": "Picsart",
+      "tool": "PixVerse",
+      "title": "How to generate videos with timestamp control using PixVerse V7 in Picsart",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Focus on how to use timestamps in prompts to control exactly when actions happen in your generated video",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-15T19-10-47-370Z_picsart_PixVerse_V7_is_now_in_Picsart_with_minute-long_vid.json",
+        "title": "PixVerse V7 is now in Picsart with minute-long video and sound"
+      },
+      "created_at": "2026-12-16T03:30:40.345Z"
     }
   ],
   "trend_proba": [

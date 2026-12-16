@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "turn-on-prioritize-my-inbox-copilot-outlook",
+    "company": "Microsoft",
+    "tool": "Copilot",
+    "icon": "📥",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox",
+        "title": "Prioritize my inbox"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-16T03:31:38.758Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0057995,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-16T03:32:42.034Z",
+    "slug": "how-to-turn-on-prioritize-my-inbox-with-copilot-in-outlook-step-by-ste",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1245
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, beginner-friendly guide with accurate UI references, helpful fallbacks in Step 1, explicit 'what to expect' checks for each step, and practical examples. No invented facts, UI elements match documented Microsoft products, and the structure includes hook, steps, common mistakes, 'What this means for you', and wrap-up.",
+      "_aiCost": 0.0036738,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-16T03:34:46.644Z",
+    "seo": {
+      "keywords": [
+        "turn on Copilot Prioritize Outlook",
+        "Outlook Copilot priority inbox",
+        "Copilot prioritize emails Outlook",
+        "how to prioritize emails in Outlook",
+        "Outlook priority inbox setup",
+        "Copilot high priority emails",
+        "Outlook priority arrow in inbox"
+      ],
+      "seo_title": "How to Turn On Copilot Prioritize My Inbox in Outlook",
+      "meta_description": "Learn how to turn on Copilot's Prioritize feature in Outlook, give it a priority phrase, and spot high, normal or low priority markers in your inbox.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-16T03:35:23.280Z"
+    },
+    "fact_verified_at": "2026-12-16T03:37:16.299Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Turn On Prioritize My Inbox with Copilot in Outlook, Step by Step\"\nsubtitle: \"Learn how to let Copilot flag your important emails as they arrive, then sort and fine-tune them so the right messages reach you first.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Microsoft\"\ntool: \"Copilot\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"copilot\", \"outlook\", \"email\", \"prioritize\"]\n---\n\n# How to Turn On Prioritize My Inbox with Copilot in Outlook, Step by Step\n\n> **In short:** Prioritize is a Copilot feature in Outlook that marks new emails as high, normal or low priority. You turn it on, give it at least one priority phrase, and look for an up arrow in your message list. It only looks at mail that arrives after you turn it on.\n\nEmail piles up fast, and the message you need most can sit three screens down. Prioritize helps by letting Copilot sort incoming mail so the important messages stand out. This guide is for anyone who uses Outlook and wants a quick way to spot what matters. It covers the computer version of Outlook only.\n\n## Before you start\n\n- **An Outlook account:** The help article this guide is based on says the feature applies to Outlook for Microsoft 365. Check that your Outlook is that version.\n- **Copilot in your Outlook:** You need to see the Copilot button in the computer version. If you can't find it, the feature may not have reached your account yet.\n- **Time:** About 15 minutes for setup. You don't need to do anything else to start.\n- **Plan:** The help article doesn't describe a paid plan for this feature. If you're unsure whether your account has it, check Microsoft's official help center for Copilot in Outlook.\n\n## Step 1 — Find the Prioritize option\n\nOpen the computer version of Outlook and look at the top right of the window for the **Copilot button**. Select the small arrow right next to it. A menu should open, and you'll choose **Prioritize** from that list. In some versions, you may instead see a **What's New** tab in the side pane with a Prioritize option and a Try it button. Either way, you're looking for the same feature.\n\nIf you don't see Prioritize at all, don't worry. Microsoft says this feature is rolling out gradually, so it may appear in a few days. Try again later.\n\nYou'll know it worked when Copilot starts walking you through a short setup after you select Prioritize.\n\n## Step 2 — Give Copilot your first priority instruction\n\nCopilot guides you through the setup, and it needs at least one high-priority instruction to start. Think of it like telling a new assistant who matters most: you describe the kind of email that deserves attention, and Copilot uses that as a starting point. Describe the sender or topic in a full phrase, not a single word.\n\nWhen asked for an instruction, type a phrase that describes your most important emails. Replace the bracketed part with your own details.\n\n💬 Example: \"It's from [manager name].\"\n\nOther phrases that work the same way include \"It's about a customer complaint\" or \"It mentions the quarterly budget.\" If the setup asks for more, add them now or later.\n\nYou'll know it worked when the setup finishes and Copilot confirms that Prioritize is on for your mail.\n\n## Step 3 — Fine-tune the rules in Settings\n\nOnce Prioritize is on, you can teach Copilot more. Open **Settings**, then select **Copilot**, then **Prioritize**. This is where you add or change your instructions. Keep each one as a phrase, such as \"It's from...\" or \"It contains...\". Phrases work better than single words.\n\nYou can also turn on the low-priority marker here. It's off by default, and when it's on, Copilot can mark less urgent emails with a down arrow.\n\n💬 Example: \"It's an external email from a partner company.\"\n\nIf you're not sure what to write, start with one or two rules and watch how the results look over a day or two. Then adjust. You can always change or remove an instruction later, and it will apply to mail you receive from that point on.\n\nYou'll know it worked when your new instruction appears in the Prioritize settings list.\n\n## Step 4 — Read the priority markers in your inbox\n\nNow look at your message list when new mail arrives. Emails Copilot considers high priority get an **up arrow**. It may take a little while for new emails to be marked, so don't worry if the first one is unmarked.\n\nCopilot also replaces the first line of each message with a brief summary. When you select a message, the reading pane shows a few lines explaining why Copilot thinks it matters to you. Select the box to expand the explanation and read more.\n\nIf the explanation seems wrong, that's useful information. Go back to the Prioritize settings and adjust your phrases.\n\nYou'll know it worked when a new high-priority email shows an up arrow, and selecting it reveals Copilot's short explanation.\n\n## Step 5 — Sort or filter by priority\n\nThe priority markers are most helpful when you use them to reorganize your list. Look at the **filter** or **sort** controls at the top of your message list. Use them to show only high-priority messages, or to group your inbox into high, normal and low priority sections.\n\nIf you only want to see the urgent items, choose the high-priority filter. When you're done, switch back to your regular view.\n\nYou'll know it worked when your message list shows only high-priority emails, or groups them by priority after you choose sort.\n\n## Common mistakes\n\n- **Expecting old emails to be sorted.** Prioritize only evaluates mail that arrives after you turn it on. Older messages keep their current state. Fix: give it a day or two of new mail, then check the markers.\n- **Assuming it covers every message.** Mail delivered to folders other than your Inbox isn't evaluated, and neither are meeting invites, Out-of-Office messages, encrypted mail whose content can't be seen, or mail you send to yourself. Fix: check those separately, the way you do now.\n- **Thinking it holds mail back.** Microsoft says Prioritize never delays delivery, since it works alongside mail delivery. Fix: keep checking your inbox as usual. The markers are labels, not a filter that hides anything unless you choose the filter yourself.\n\n## What this means for you\n\n- **In everyday life:** Use Prioritize to spot the emails from family, your child's school or your doctor's office first. Remember, this guide doesn't cover medical advice; the marker only tells you which mail stands out.\n- **For your business or work:** Add phrases like \"It's from my manager\" or \"It's about a customer complaint\" so urgent client messages rise to the top of your list.\n- **If you're just getting started:** Turn on Prioritize, add one phrase, and watch the up arrows for a day. That's enough to learn how it works.\n\nCopilot can mark and sort your mail, but it can't reply to messages, delete them or decide what you need to do next. Those choices remain yours.\n\n## Try it now\n\nOpen Outlook, find the Copilot button at the top right of the window, and see whether Prioritize appears in the menu. If it does, select it and type one phrase: \"It's from [manager name].\" If it doesn't, come back in a few days, because the feature is rolling out gradually.",
+  "original_title": "How to turn on Prioritize my inbox with Copilot in Outlook"
+}

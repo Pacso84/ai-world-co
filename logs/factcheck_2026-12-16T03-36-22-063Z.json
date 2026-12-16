@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.009710759999999999,
+  "at": "2026-12-16T03:36:22.063Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_turn-on-prioritize-my-inbox-copilot-outlook.json",
+      "cim": "How to turn on Prioritize my inbox with Copilot in Outlook",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_find-teams-meeting-recording-transcript-and-recap.json",
+      "cim": "How to find the recording, transcript and recap after a Microsoft Teams meeting",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-14T20-10-08-729Z_openai-blog_Meet_Skydive.json",
+      "cim": "Meet Skydive",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikkben szereplő összes tényállítás megegyezik a hivatalos forrással - dátumok, funkciók, jogosultsági követelmények, funkcióleírások és használati korlátok mind megfelelően vannak ábrázolva."
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-47-370Z_picsart_PixVerse_V7_is_now_in_Picsart_with_minute-long_vid.json",
+      "cim": "PixVerse V7 is now in Picsart with minute-long video and sound",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítását a forrásszöveg alátámasztja: kliphossz (3-60 másodperc), felbontás (480p-2K), időbélyeg-pontosság (100 ms), V7 Fusion képességek (akár 30 kép, videó és hang egyenként 30 másodpercig), generációnként akár 40 felvétel, a 60 másodperces mód béta státusza, és hogy a Pix"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-18-292Z_github-copilot-changelog_Agent_Merge_in_the_cloud_adds_review_fixes_and_eas.json",
+      "cim": "Agent Merge in the cloud adds review fixes and easier rollout",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes állítása megegyezik a hivatalos forrásszöveggel"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-18-290Z_google-gemini_How_Gemini_4_is_helping_scientists_accelerate_thei.json",
+      "cim": "How Gemini 4 is helping scientists accelerate their research",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "a cikk pontosan tükrözi a hivatalos forrást"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-16T03:28:35.964Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.004364,
+    "original_draft": "2026-12-15T19-10-47-370Z_picsart_PixVerse_V7_is_now_in_Picsart_with_minute-long_vid.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/pixverse-v7-in-picsart/",
+    "source_links": [
+      "https://picsart.com/blog/pixverse-v7-in-picsart/"
+    ],
+    "source_snippet_len": 405,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "6363fd2fbe717966",
+    "source_overlap_words": 21,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-16T03:29:06.039Z",
+    "slug": "what-pixverse-v7-in-picsart-can-do-and-why-timestamps-matter",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 808
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, friendly explainer that teaches everyday readers what PixVerse V7 does and why timestamp control matters. Technical terms are defined in plain language, the structure is complete with a hook, explanations, a solid 'What this means for you' section tailored to four reader types, and a practical next step. No prohibited content, no rankings, no invented facts — all specifics trace back to the PicsArt source.",
+      "_aiCost": 0.003153,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-16T03:30:40.345Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-generate-videos-with-timestamp-control-using-pixverse",
+    "image_v": 2,
+    "image_at": "2026-12-16T03:33:49.855Z",
+    "seo": {
+      "keywords": [
+        "PixVerse V7 Picsart",
+        "PixVerse V7",
+        "Picsart AI Playground video",
+        "AI video timestamps prompt",
+        "PixVerse V7 Fusion",
+        "Picsart AI video model",
+        "AI video with sound clips",
+        "how to use timestamps in AI video prompts"
+      ],
+      "seo_title": "PixVerse V7 in Picsart and How Timestamps Work",
+      "meta_description": "PixVerse V7 in Picsart AI Playground makes clips from 3 to 60 seconds with sound. Timestamps in your prompt place each action at the moment you choose.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-16T03:35:10.564Z"
+    },
+    "fact_verified_at": "2026-12-16T03:38:11.154Z"
+  },
+  "article_markdown": "---\ntitle: \"What PixVerse V7 in Picsart Can Do and Why Timestamps Matter\"\nsubtitle: \"PixVerse V7 makes clips from 3 to 60 seconds with sound, and timestamps let you place each action exactly where you want it.\"\ncategory: \"ai-news\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"video-generation\", \"picsart\", \"pixverse\", \"ai-video\", \"prompts\"]\n---\n\n# What PixVerse V7 in Picsart Can Do and Why Timestamps Matter\n\n> **In short:** PixVerse V7 is a video model now in Picsart AI Playground. It makes clips from 3 to 60 seconds with sound, and timestamps in your prompt place each action at a moment you choose.\n\nMaybe you have wanted a short product video, a social clip, or a silly birthday animation, but filming it feels like too much work. A new AI video model in Picsart may cover a lot of that ground, and the most interesting part is how you control the timing.\n\n## What PixVerse V7 is\n\nPixVerse V7 is the newest flagship video model from PixVerse, the company that also makes V6 and C1. A model is the trained AI system that does the actual work, and here its job is to turn your input into a video clip.\n\nYou can give it a text prompt (the written instruction you type), a still image to bring to life, or a set of reference images, clips, and audio. The result is one continuous video with dialogue, sound effects, and background sound generated along with the picture. You do not need to record anything separately.\n\nPixVerse says it built V7 for production work such as ads, music videos, and short dramas. It also says a single clip can contain up to 40 shots, which are individual camera angles or scenes joined together.\n\n## Timestamps work like a shot list\n\nThe feature that stands out most is timestamp control. You add a time marker to your prompt, such as [3s], or a time range, such as [5s-8s], and describe what should happen then. That could be an action, a camera move, a cut, a sound effect, or a spoken line.\n\nPicsart's announcement says the model places each beat within 100 milliseconds (a tenth of a second). Sound follows the same timing, so a door slam or a punchline can land with the picture.\n\nHere is a simple example you can adapt:\n\n> 💬 A potter in a sunlit studio, warm light, handheld camera. [0s-3s] her hands shape a bowl on the wheel. [3s] cut to a close-up of the glaze. [5s] she says \"Almost there.\" Soft clay sounds in the background.\n\nThink of it as writing a short script with a stopwatch. Set the scene first, then give each beat its own time.\n\n## Two models, two starting points\n\nPicsart lists two versions in AI Playground:\n\n- **PixVerse V7** starts from a prompt, and you can add an optional start frame to animate.\n- **PixVerse V7 Fusion** starts from references: up to 30 images, plus video and audio clips totaling up to 30 seconds for each type. It can swap a person, product, location, or voice while keeping the original movement and timing, which Picsart describes as useful for making several local versions of one product video.\n\n## Length, resolution, and a beta warning\n\nPicsart says you can choose a length between 3 and 60 seconds, with resolutions from 480p up to 2K, and aspect ratios including 9:16 for vertical social video. PixVerse describes the 60-second mode as a beta, which means it is still being refined. If you need a clip for a final edit, shorter clips are the safer choice for now.\n\nPixVerse V6 and C1 remain available in Picsart for quicker, shorter clips, according to the announcement.\n\n## What this means for you\n\n- **In everyday life**: Try a short clip for a family event, a hobby project, or a silly animation for a group chat. Keep it to 5 to 10 seconds at first.\n- **For your business or work**: Product shots with readable labels, or a few local versions of one ad, could save a reshoot. Check the official PixVerse V7 model page in Picsart for every setting before you plan a campaign.\n- **If you're just getting started**: Write a three-beat prompt with one time marker each, and generate a 3-second clip. Small tests teach you how the timing responds.\n- **If you already use it**: Try a Fusion prompt with one product image and one timed voiceover, then change only the reference person to see whether the timing holds.\n\n## Wrap-up\n\nPixVerse V7 in Picsart turns a written shot list into a clip with sound, and timestamps are the key to controlling when things happen. Open AI Playground, choose PixVerse V7, and write a three-beat prompt about something from your own week. Then generate a short clip and see how closely the timing matches what you wrote.",
+  "original_title": "PixVerse V7 is now in Picsart with minute-long video and sound"
+}

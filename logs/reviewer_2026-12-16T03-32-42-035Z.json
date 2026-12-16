@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-16T03:31:39.007Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00903547,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_find-teams-meeting-recording-transcript-and-recap.json",
+      "article": "ARTICLE_GUIDE_find-teams-meeting-recording-transcript-and-recap.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0032526
+    },
+    {
+      "writer": "WRITER_GUIDE_turn-on-prioritize-my-inbox-copilot-outlook.json",
+      "article": "ARTICLE_GUIDE_turn-on-prioritize-my-inbox-copilot-outlook.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0036738
+    }
+  ],
+  "finished_at": "2026-12-16T03:32:42.034Z",
+  "duration_seconds": 63.027
+}

@@ -374,7 +374,8 @@
     "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
     "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
     "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-    "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+    "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   ],
   "google-ai-blog": [
     "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-may-2026/",
@@ -1126,7 +1127,8 @@
     "http://workspaceupdates.googleblog.com/2026/12/easily-view-your-google-calendar-in-another-time-zone.html",
     "http://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html",
     "http://workspaceupdates.googleblog.com/2026/12/make-and-receive-1-1-calls-across-google-meet-in-gmail.html",
-    "http://workspaceupdates.googleblog.com/2026/12/expanded-nested-filtering-across-google-Workspace-log-events-in-the-Admin-console.html"
+    "http://workspaceupdates.googleblog.com/2026/12/expanded-nested-filtering-across-google-Workspace-log-events-in-the-Admin-console.html",
+    "http://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html"
   ],
   "google-research": [
     "https://research.google/blog/towards-passive-heart-health-monitoring-via-smartphone-camera/",
@@ -1267,9 +1269,6 @@
     "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/the-new-agentcore-runtime-elastic-optimized-and-consistently-fast-starts/",
-    "https://aws.amazon.com/blogs/machine-learning/deploy-hugging-face-models-on-amazon-sagemaker-ai-with-coding-agents/",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-inference-gateway/",
     "https://aws.amazon.com/blogs/machine-learning/xais-grok-4-6-is-now-available-in-amazon-bedrock/",
     "https://aws.amazon.com/blogs/machine-learning/run-positron-on-amazon-sagemaker-ai-for-data-science-workflows/",
     "https://aws.amazon.com/blogs/machine-learning/how-benchling-secured-multi-tenant-ai-agents-with-amazon-bedrock-agentcore/",
@@ -1566,7 +1565,10 @@
     "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
     "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/",
-    "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/"
+    "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+    "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+    "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -1904,7 +1906,8 @@
     "https://www.salesforce.com/news/stories/rapid-innovation-squad-learnings/",
     "https://www.salesforce.com/news/linked-content/darl-training-forecasting-models-to-cut-operational-costs-not-just-error/",
     "https://www.salesforce.com/news/stories/sharkninja-agentforce-live-video-voice-guidance/",
-    "https://www.salesforce.com/news/stories/video/prebuilt-ai-agents/"
+    "https://www.salesforce.com/news/stories/video/prebuilt-ai-agents/",
+    "https://www.salesforce.com/news/stories/salesforce-in-claude-ga-announcement/"
   ],
   "sap": [
     "https://news.sap.com/2026/07/advanced-success-plan-for-sap-cx-offers-utilities/",
@@ -2121,7 +2124,6 @@
     "https://news.sap.com/2026/12/meyer-turku-sets-course-for-sap-cloud-erp/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/how-ground-genie-agents-both-structured-data-and-documents-without-losing-governance",
     "https://www.databricks.com/blog/innocent-until-combined-blocking-lethal-trifecta-omnigent-contextual-policies",
     "https://www.databricks.com/blog/modern-risk-demands-real-time-foundation-cros-mandate",
     "https://www.databricks.com/blog/electric-joins-databricks-bring-wasm-postgres-ai-agent-sandboxes",
@@ -2420,7 +2422,8 @@
     "https://www.databricks.com/blog/guide-real-time-data-processing-tools-2027",
     "https://www.databricks.com/blog/real-time-speed-real-world-results-whats-new-lakehousert",
     "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
-    "https://www.databricks.com/blog/ask-dont-wait-four-ways-organizations-are-putting-databricks-genie-work"
+    "https://www.databricks.com/blog/ask-dont-wait-four-ways-organizations-are-putting-databricks-genie-work",
+    "https://www.databricks.com/blog/how-eos-built-ai-agent-field-service"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -2576,7 +2579,8 @@
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-advantage-starts-business-question",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/etl-vs-elt-vs-zero-etl-sap",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-in-travel-data-foundation",
-    "https://www.snowflake.com/content/snowflake-site/global/en/blog/iceberg-tables-snowflake-storage"
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/iceberg-tables-snowflake-storage",
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-core42-sovereign-ai-uae"
   ],
   "together": [
     "https://www.together.ai/blog/announcing-our-series-c",
@@ -2968,7 +2972,8 @@
     "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
     "https://www.anthropic.com/news/joint-statement-cryptography",
     "https://www.anthropic.com/news/risk-report-updates",
-    "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+    "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
   ],
   "midjourney-updates": [
     "https://updates.midjourney.com/hardware-announcement-livestream/",
@@ -3271,7 +3276,15 @@
     "https://news.google.com/rss/articles/CBMiekFVX3lxTE05MEZIc0JOQ1FFV2ZsMm1LRmpBSjBWMTd2aUJ2bzhvYU50TmoyNnZDdENoTHQ3MUgydk9Wam1ibElCTng3cktlOUoxUVdHcnNiS0FsV2FqVXNNWERFTm9yRS12NFRoLTU1ckt4SE5xNUFXNC1CVS1ISGtB?oc=5",
     "https://news.google.com/rss/articles/CBMiekFVX3lxTE52Rkg4cGZhSThZWnV6a0g5Sk9CTm1VSklsaE0tZW1ad20wZlBpT1lKVlJVR3VTMWZVb2dpZW5UNERRdFZjR0hmUHZmMi1LNUFhT1VMQ1hXX2syV0puYVBvaFpIY2hXRXFkNWtNbXdDRkJXa2xkVHBMdkpB?oc=5",
     "https://news.google.com/rss/articles/CBMib0FVX3lxTE8ySFlHbjFkTmpualpxeGhLc2hnVlVwQWMxUURpNVNqRE9wTDV3NXFLaFVjYTZ0Y1VBNXJKczZQVkp0UFZFVk9namxwSUU4S3daYnFFdzFrR2JHdnplQ0ZORnRRNjZNY3hOdWtNd29tNA?oc=5",
-    "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNk0tbER4VmpKYWRHVHV0UXVwTE0wUDVpb2tDdUlUd3MzM25iTVRMbEZUek9IQTVFdXpVclVQM1haMUZKcHBpaWJEVXgwR25rWENGd2RSelB0U1Z3S1A4dy1WTEwwN0FXUS1xb2Zycjg4Uk5zSkllV0I0S0dSZHlRQw?oc=5"
+    "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNk0tbER4VmpKYWRHVHV0UXVwTE0wUDVpb2tDdUlUd3MzM25iTVRMbEZUek9IQTVFdXpVclVQM1haMUZKcHBpaWJEVXgwR25rWENGd2RSelB0U1Z3S1A4dy1WTEwwN0FXUS1xb2Zycjg4Uk5zSkllV0I0S0dSZHlRQw?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTFB1bXJ2UVZsSHhyRlpJTkdkdW00RVVwNXBoYVF2Q1N1U19TT0dhRkoyUnhtVzJZN3RfZDZYald4SWlROG5CTUxaRW8zLXlSNkRjVGdDWThvSXJpX1lFcGFGcFY3MjNtczBZTzRnWUh2bnVYa0hCWHF3cXh3?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE8tb1BYVm9vekVqbmJGV0U2d2dRdFRFYWx3aDN6TXZFN2x2TXRlZlpldU83N2FSUFF0anYydmpVZU5oNzFKaWFXWWNsMlZ2Mjl1bXZaMFVEZlM4THNwOHpEWF9Ibi1oT3JLYmN0MjZodlBVTzVxSEk0bU53?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE0wa2hfMGY5endPdnN5aDgtUDZOYjl3RG9PRnJXLUo3MXFGeDFwUXJmMXhjQ2paYzVkaElObFBtNldiZ2dGVmZkTExDNmVfSWtwcG9LcnFzX29HM1VaRWY1MmhfMlRqUmFjX1ppbWh6bXNFNkF4OHRwQXVn?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wQW9scVdhNGIwamN0ekwtV3lHRXZQcGQtTF9jd2EtbGVlbXdLVWRPb0JVTGJWRWYxSllIeVo5YkdhdjB5a3NmVWNlMWIzcjlXTjh4TGk3S3ZzNnVGWFZ4dW9ab2xRRFphQVMyY29taDZvU2lDWFYzakNR?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE12dUtJLW9hSEFZZ2tleVRzT2NxU25xZU4teFFKQWhDT003N2dkbHFYZnpRNVFzLWx1VDY5eXJGNUlPd0liVHlBT3dfZENQbkNzVGtLZjItRTJBVTd0YmFGbDdZbDIwcnFLT01WS0VOLTVzOHY4YmFOZDdB?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTYkd2X0Z3dFpkQ2pkX0V2amtZN05xckU1SFZPSGpyMnBQZDFzaEhDSXNiUFM3U003THoxdVAyVV9oRWo3V0lVVlNWbDdMSVhvcWZNY2stZTQ4Nzl4NWNPUlZRWkUwRG4yME5MSUt5R1ZGZ08ycU8xMHhR?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTFBfNmN2SDcwUThnMGhaZXdFOWptbFc1N3RRUlNLcU9Zd2lxaDkwdUk3MWRNZDFCZ0ViZmU1RTlUeE5VVG9WSXNheV9Uam8zVTcwcGdrUEkzMzhzQ3ZWcmhtUVdfcVFSOUVFV3J1U3RkcVo2dVoyeWs2cjJR?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE1CdzRyV2c4b1AwajloYklRbmRVa1RQZHlGbFU2TzQ1MVZvV0lHc2FhTzI0YXN2SWZBbHZVeS1LTjZEb285SVNwTk1aX09ZSnZLX3VBLXM4ekFJMFRIM1lPQWZmdXJGaERIREJjX3EzVkx5OHI2LVBPVk5R?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
@@ -4268,7 +4281,9 @@
     "https://news.samsung.com/global/interview-making-tv-viewing-more-inclusive-for-everyone-how-sensory-friendly-mode-is-transforming-the-viewing-experience",
     "https://news.samsung.com/global/samsungs-approach-to-smart-tv-accessibility-earns-gaad-foundation-recognition",
     "https://news.samsung.com/global/beyond-the-global-goals-app-young-leaders-turn-galaxy-users-support-into-real-world-change",
-    "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-ufs-5-0-the-industrys-first-next-generation-storage-solution-optimized-for-on-device-ai"
+    "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-ufs-5-0-the-industrys-first-next-generation-storage-solution-optimized-for-on-device-ai",
+    "https://news.samsung.com/global/samsung-researchers-named-ieee-fellows-for-contributions-to-multimedia-and-imaging-technologies",
+    "https://news.samsung.com/global/samsung-and-meritage-homes-partner-to-bring-samsung-appliances-to-new-homes-in-select-us-markets"
   ],
   "deepseek-sitemap": [
     "https://www.deepseek.com/en/news/deepseek-v4-1-flash/"
@@ -4365,7 +4380,8 @@
     "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
     "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
     "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-    "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+    "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
   ],
   "google-photos": [
     "https://blog.google/products-and-platforms/products/photos/halloween-tricks-2026/",
@@ -4537,7 +4553,13 @@
     "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
     "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
     "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
-    "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+    "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
+    "https://blog.github.com/changelog/2026-12-15-new-secret-scanning-alerts-for-datadog-and-siemens-ga/",
+    "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/",
+    "https://blog.github.com/changelog/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available/",
+    "https://blog.github.com/changelog/2026-12-15-github-enterprise-server-3-23-ga/",
+    "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+    "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",

@@ -1,11 +1,12 @@
 {
-  "at": "2026-12-15T04:28:02.655Z",
-  "db": 7,
+  "at": "2026-12-16T03:30:40.653Z",
+  "db": 8,
   "eszkozok": {
     "Tabletop": 1,
     "Picsart": 4,
     "Muse Charm": 1,
-    "SynthID": 1
+    "SynthID": 1,
+    "PixVerse": 1
   },
   "minta": [
     {
@@ -42,6 +43,11 @@
       "id": "how-to-use-picsart-s-unblur-video-tool-to-fix-blurry-footage",
       "title": "How to use Picsart's Unblur Video tool to fix blurry footage",
       "eszkoz": "Picsart"
+    },
+    {
+      "id": "how-to-generate-videos-with-timestamp-control-using-pixverse",
+      "title": "How to generate videos with timestamp control using PixVerse V7 in Picsart",
+      "eszkoz": "PixVerse"
     }
   ]
 }
