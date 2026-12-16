@@ -1679,7 +1679,7 @@ function pageShell({ title, description, bodyContent, isArticle = false, noIntro
         <a href="${homePath}">${T.news}</a>
         <a href="${LP}/trending">🔥 ${tr('trNav')}</a>${CSALAS_FIGYELO_BE ? `<a href="${LP}/scams">🛡️ ${tr('scNav')}</a>` : ''}
         <a href="${guidesPath}">${T.guides}</a>
-        <a href="${LP}/prompts">📋 ${tr('plNavS')}</a>
+        <a href="${LP}/prompts">📋 ${tr('plNavS')}</a>${KREATOR_MUHELY_BE ? `<a href="${LP}/${VAGO_UTAK.muhely}">🎬 ${escapeHtml(vagoSzoveg(LANG).muhely.menu)}</a>` : ''}
         <a href="${toolsPath}">${T.tools}</a>
         <a href="${glossaryPath}">${tr('glossNav')}</a>
         ${PACKS.enabled ? `<a href="${packsPath}">${tr('packsNav')}</a>` : ''}

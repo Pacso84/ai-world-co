@@ -53,7 +53,8 @@ const DEFAULT_RULES = [
 // ===================================================================
 const RESPONSIVE_CSS = `
 /* ===== MOBILE-FIRST (web-designer agent) ===== */
-.navbar__burger{ display:none; }
+/* A menügombot ITT feltétel nélkül elrejteni TILOS: ez a blokk a style.css UTÁN jön, és 761–1420 px között
+   se menüsor, se menügomb nem látszott (2026-12-16). Az alap display:none a style.css-ben van. */
 
 @media (max-width:760px){
   /* Navbar → hamburger (a linkek sosem csordulnak túl) */

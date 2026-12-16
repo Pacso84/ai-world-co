@@ -84,7 +84,7 @@ const EN = {
   // A Kreátor-műhely (/creators): 9 lépés, CSAK általános, platformfüggetlen gyakorlati tipp (terv 9/b 2.).
   // link: 'pb' = Promptépítő, 'vago' = Videóvágó. Lépésenként 2–4 mondat (nem vékony tartalom).
   muhely: {
-    name: 'Creator Workshop', emoji: '🎬',
+    name: 'Creator Workshop', emoji: '🎬', menu: 'Make Videos',
     card: 'Nine simple steps from idea to finished video, with a free video cutter built in.',
     title: 'Creator Workshop: 9 Simple Steps From Idea to Finished Video',
     meta: 'Nine steps from idea to finished video: idea, recording, sound, cutting, captions, upright format, voice-over, AI label and posting — with practical tips.',
@@ -188,7 +188,7 @@ const HU = {
     lic: 'Az itt használt nyílt forráskódú részek:'
   },
   muhely: {
-    name: 'Kreátor-műhely', emoji: '🎬',
+    name: 'Kreátor-műhely', emoji: '🎬', menu: 'Videókészítés',
     card: 'Kilenc egyszerű lépés az ötlettől a kész videóig, beépített ingyenes videóvágóval.',
     title: 'Kreátor-műhely: 9 lépés az ötlettől a kész videóig',
     meta: 'Kilenc lépés az ötlettől a kész videóig: ötlet, felvétel, hang, vágás, felirat, álló formátum, narráció, MI-jelölés és posztolás — gyakorlati tippekkel.',
@@ -292,7 +292,7 @@ const ES = {
     lic: 'Partes de código abierto que se usan aquí:'
   },
   muhely: {
-    name: 'Taller para creadores', emoji: '🎬',
+    name: 'Taller para creadores', emoji: '🎬', menu: 'Crear vídeos',
     card: 'Nueve pasos sencillos de la idea al vídeo terminado, con un cortador de vídeo gratuito incluido.',
     title: 'Taller para creadores: 9 pasos de la idea al vídeo terminado',
     meta: 'Nueve pasos de la idea al vídeo terminado: idea, grabación, sonido, corte, subtítulos, formato vertical, locución, aviso de IA y publicación, con consejos prácticos.',
