@@ -859,24 +859,26 @@ async function prepareReel(ROOT, join) {
   // (egy napon egy reklám-Reel) — ezért csak akkor nézzük, ha a fenti ág nem lépett működésbe.
   if (!(kellPromo.kell || maMarPromo)) {
     const pbMod = await import('./pb-reel.js');
+    const { reklamReel } = await import('./vago-reel.js');   // ✂️ 12-16: felváltva Promptépítő / Videóvágó
     const pbA = pbAllapot(ROOT, join, readFileSync);
     const kellPb = pbMod.pbReelKell({ now: Date.now(), utolso: pbA.utolso, packsUtolso: promoA.utolso });
     const maMarPb = pbMod.PB_REEL_BE && maiPromo(pbA.utolso);
     if (!kellPb.kell && !maMarPb) console.log('💤 Promptépítő-reklám: ' + kellPb.ok);
     if (kellPb.kell || maMarPb) {
       const kiDirB = join(ROOT, 'website', 'assets', 'video', 'shorts');
-      const utvonalB = join(kiDirB, pbMod.PB_SLUG + '.mp4');
+      // a ma kiküldött videó sorszáma n−1 (a küldés lépteti) → az újragyártás ugyanazt a videót adja
+      const nB = maMarPb ? Math.max(0, pbA.n - 1) : pbA.n;
+      const rk = reklamReel(nB);
+      const utvonalB = join(kiDirB, rk.slug + '.mp4');
       if (maMarPb && existsSync(utvonalB)) {
-        console.log('💤 Promptépítő-reklám: ma már ment, a videó megvan.');
+        console.log('💤 ' + rk.nev + ': ma már ment, a videó megvan.');
       } else {
-        // a ma kiküldött videó sorszáma n−1 (a küldés lépteti) → az újragyártás ugyanazt a videót adja
-        const nB = maMarPb ? Math.max(0, pbA.n - 1) : pbA.n;
-        const { cards, cel } = pbMod.pbKartyak(nB);
-        console.log((maMarPb ? '♻️  Promptépítő-reklám újragyártása' : '🧩 Promptépítő-reklám készül')
+        const { cards, cel } = rk;
+        console.log((maMarPb ? '♻️  ' + rk.nev + ' újragyártása' : '🧩 ' + rk.nev + ' készül')
           + ' — cél: ' + cel + ', ' + cards.length + ' tábla');
         mkdirSync(kiDirB, { recursive: true });
-        const kepUtakB = pbMod.pbKepUtak({ ROOT, join, existsSync, n: nB })   // az eszköz saját képernyői; tartalék: borítók
-          || promoKepUtak({ ROOT, join, fs: { readdirSync, readFileSync, existsSync }, db: cards.length, temak: pbMod.pbTemak(nB) });
+        const kepUtakB = rk.kepUtak({ ROOT, join, existsSync })   // az eszköz saját képernyői; tartalék: borítók
+          || promoKepUtak({ ROOT, join, fs: { readdirSync, readFileSync, existsSync }, db: cards.length, temak: rk.temak });
         const rb = await renderVideo(cards, { out: utvonalB, workDir: join(ROOT, '.video-munka'), kepUtak: kepUtakB });
         try { rmSync(join(ROOT, '.video-munka'), { recursive: true, force: true }); } catch { /* */ }
         console.log('   ✅ ' + rb.seconds.toFixed(1) + ' mp');
@@ -884,7 +886,7 @@ async function prepareReel(ROOT, join) {
           const memDirB = join(ROOT, 'memory');
           if (!existsSync(memDirB)) mkdirSync(memDirB, { recursive: true });
           writeFileSync(join(memDirB, 'reel-pending.json'),
-            JSON.stringify({ kind: 'pb', slug: pbMod.PB_SLUG, n: nB, cel, at: new Date().toISOString() }, null, 2), 'utf-8');
+            JSON.stringify({ kind: 'pb', slug: rk.slug, n: nB, cel, at: new Date().toISOString() }, null, 2), 'utf-8');
           return { betu: rb.betu };
         }
       }
@@ -1047,12 +1049,13 @@ export async function send(ROOT, join, dry) {
   // ── 🧩 PROMPTÉPÍTŐ-REKLÁM (2026-12-03) — mint a csomag-reklám fent; a sikeres (vagy bizonytalan)
   // küldés lépteti a cél-sorszámot, így a következő videó MÁS céllal nyit.
   if (pending?.kind === 'pb') {
-    const { pbCaption, PB_SLUG } = await import('./pb-reel.js');
-    const videoB = reelVideoUrl(PB_SLUG);
     const hookB = (process.env.MAKE_REEL_WEBHOOK_URL || '').trim();
     const nB = Number.isInteger(pending.n) ? pending.n : 0;
-    console.log('🧩 Promptépítő-reklám küldése (cél: ' + (pending.cel || '?') + ')');
-    const rb = await sendReel({ video: videoB, caption: pbCaption({ n: nB }), hook: hookB, dry });
+    const { reklamReel } = await import('./vago-reel.js');
+    const rk = reklamReel(nB);
+    const videoB = reelVideoUrl(rk.slug);
+    console.log('🧩 ' + rk.nev + ' küldése (cél: ' + (pending.cel || '?') + ')');
+    const rb = await sendReel({ video: videoB, caption: rk.caption, hook: hookB, dry });
     const memB = join(ROOT, 'memory', 'pb-reel.json');
     if (rb.ok || rb.sent === 'unknown') {
       if (!rb.dry) {
@@ -1071,7 +1074,7 @@ export async function send(ROOT, join, dry) {
       const bapi = await import('./buffer-api.js');
       const ccap = await import('./channel-cap.js');
       let config = {}; try { config = JSON.parse(readFileSync(join(ROOT, 'config.json'), 'utf-8')); } catch { /* */ }
-      console.log('🎵 Promptépítő-reklám → TikTok (videó) + Threads (link-poszt)');
+      console.log('🎵 ' + rk.nev + ' → TikTok (videó) + Threads (link-poszt)');
       await pbB.pbBufferKuld({ memUt: memB, video: videoB, n: nB, dry: Boolean(dry || rb.dry), token: (process.env.BUFFER_ACCESS_TOKEN || '').trim(), config,
         api: { lekerSzervezet: bapi.lekerSzervezet, lekerCsatornak: bapi.lekerCsatornak, lekerPosztok: bapi.lekerPosztok, createPost: bapi.createPost,
           capFor: ccap.capFor, allowedNow: ccap.allowedNow, countSentToday: ccap.countSentToday } });
