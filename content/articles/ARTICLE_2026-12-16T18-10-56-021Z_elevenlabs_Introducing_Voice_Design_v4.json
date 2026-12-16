@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-16T18:11:40.131Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0038635,
+    "original_draft": "2026-12-16T18-10-56-021Z_elevenlabs_Introducing_Voice_Design_v4.json",
+    "source_id": "elevenlabs",
+    "source_name": "ElevenLabs Blog (hivatalos)",
+    "source_link": "https://elevenlabs.io/blog/voice-design-v4",
+    "source_links": [
+      "https://elevenlabs.io/blog/voice-design-v4"
+    ],
+    "source_snippet_len": 140,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 4674,
+    "source_text_key": "ca16975c6d4c334b",
+    "source_overlap_words": 11,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-16T18:11:51.810Z",
+    "slug": "elevenlabs-voice-design-v4-explained-what-the-new-voice-tool-does",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 742
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article is well-structured with clear explanations of technical terms, a useful 'What this means for you' section, and actionable next steps. It correctly attributes ElevenLabs' claims as company-reported results rather than presenting comparisons as facts, and uses accessible language for everyday readers.",
+      "_aiCost": 0.003096,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-16T18:12:07.990Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-create-custom-ai-voices-with-elevenlabs-voice-design-",
+    "image_v": 2,
+    "image_at": "2026-12-16T18:12:23.275Z",
+    "seo": {
+      "keywords": [
+        "ElevenLabs Voice Design v4",
+        "ElevenLabs new voice model",
+        "how to create AI voice from description",
+        "ElevenLabs voice design",
+        "AI voice with regional accent",
+        "ElevenLabs remix voice",
+        "ElevenCreative voice tool"
+      ],
+      "seo_title": "ElevenLabs Voice Design v4: What the New Tool Does",
+      "meta_description": "ElevenLabs' Voice Design v4 builds a new synthetic voice from a written description, with finer control over accents, character and consistency.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-16T18:12:27.758Z"
+    },
+    "fact_verified_at": "2026-12-16T18:13:38.523Z"
+  },
+  "article_markdown": "---\ntitle: \"ElevenLabs Voice Design v4 Explained: What the New Voice Tool Does\"\nsubtitle: \"ElevenLabs says its newest voice model gives creators finer control over accents, character and vocal details, and keeps each voice consistent.\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"voice-ai\", \"text-to-speech\", \"creative-tools\", \"elevenlabs\"]\n---\n\n# ElevenLabs Voice Design v4 Explained: What the New Voice Tool Does\n\n> **In short:** ElevenLabs has launched Voice Design v4, a tool that builds a new synthetic voice from a written description. The company says it handles regional accents and vocal details more precisely than the previous version, and that the voice stays recognizable across lines. It is available now in ElevenCreative and through the ElevenAPI.\n\nMany people now hear AI-generated voices in audiobooks, game characters, video narration, and ads. Getting one that sounds right for a specific role used to mean a lot of trial and error. ElevenLabs' new release aims to shorten that process.\n\n## What Voice Design v4 is\n\nA **voice model** is the system that turns written text into spoken audio. **Voice Design** is the part of ElevenLabs' tools where you create a brand-new voice instead of picking one from a library. You describe the voice in plain words, and the tool builds it.\n\nAccording to the company, Voice Design v4 is built on its Eleven v4 model and produces more natural results than Voice Design v3. ElevenLabs says it also captures regional accents with more nuance. Instead of settling for a broad label like \"British,\" you can ask for a specific style, and the company says the model is built to follow those details across many languages and accents.\n\n## What you can ask for\n\nThe announcement highlights three areas where you can add detail:\n\n- **Accent:** The company gives examples such as an Australian voice or a Yorkshire voice, where the local flavor matters.\n- **Character:** You can ask for a whisper, a slight lisp, or a rough, gravelly tone. The company says these traits stay part of the voice's overall personality.\n- **Consistency:** ElevenLabs says the voice should still sound like the same character when you generate another line later. That matters if you are narrating a whole book or voicing one character across a series of videos.\n\nA **remix** means starting from a voice you already have and changing it. You might try a different accent, an older or younger version, or a completely new character. ElevenLabs also describes a \"studio quality\" remix option that removes background noise, so the result sounds closer to a professional recording.\n\n## How ElevenLabs tested it\n\nThe company ran a **blind listening test**, which means the people rating the clips did not know which model made each one. They compared Voice Design v4 with its own previous version and with two other voice tools, Inworld and Qwen. Raters judged clips on six qualities, including fluency, naturalness, and how well the voice matched the requested accent and role.\n\nElevenLabs reports 2,646 comparisons across seven languages. For example, it says raters preferred v4 over v3 for naturalness 77 times out of every 100 ratings. These are the company's own results, not an independent review, so treat them as its claims.\n\n## What this means for you\n\n- **In everyday life:** If you make family videos, read bedtime stories, or narrate a hobby project, you can describe the voice you want instead of recording yourself every time.\n- **For your business or work:** If you produce marketing clips, training videos, or podcasts, the consistency focus may help keep one brand voice across many pieces of content. Check the usage terms for your project before publishing.\n- **If you're just getting started:** Begin with one simple description, such as a calm, warm narrator with a specific accent. Listen to the result, then adjust one detail at a time.\n- **If you already use it:** Try remixing a voice you already built. Change only the accent or only the age, and compare the two clips side by side to hear exactly what changed.\n\n## Wrap-up\n\nVoice Design v4 lets you describe a voice in words and then refine the accent, character, and vocal details. ElevenLabs says it is available now in the Voice Creation tab of ElevenCreative and through its API. For current pricing and plan details, check ElevenLabs' official pricing page. Your next step: write a two-sentence description of a voice you need for a real project, and listen to what the tool produces.",
+  "original_title": "Introducing Voice Design v4"
+}
