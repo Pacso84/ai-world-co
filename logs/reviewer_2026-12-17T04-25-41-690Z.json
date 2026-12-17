@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-17T04:25:32.377Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00930905,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-ask-github-copilot-to-turn-your-notes-into-a-word-or-.json",
+      "article": "ARTICLE_GUIDE_how-to-ask-github-copilot-to-turn-your-notes-into-a-word-or-.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0036024
+    },
+    {
+      "writer": "WRITER_GUIDE_make-interactive-quiz-in-gemini-app.json",
+      "article": "ARTICLE_GUIDE_make-interactive-quiz-in-gemini-app.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0038706
+    }
+  ],
+  "finished_at": "2026-12-17T04:25:41.690Z",
+  "duration_seconds": 9.313
+}

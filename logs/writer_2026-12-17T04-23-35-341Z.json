@@ -1,0 +1,93 @@
+{
+  "started_at": "2026-12-17T04:22:05.974Z",
+  "drafts_total": 6,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 7,
+  "merged_total": 2,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 2,
+    "html": 4,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.019724,
+  "by_article": [
+    {
+      "draft": "2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "writer_output": "WRITER_2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "Gemini Live 1 and Gemini Live Duplex 1 launch",
+      "source_via": [
+        "html",
+        "html"
+      ],
+      "source_chars": 9005,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0039431,
+      "duration_ms": 12680,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T19-10-47-371Z_zapier-blog_Gemini_Canvas__What_it_is_and_how_to_use_it.json",
+      "writer_output": "WRITER_2026-12-15T19-10-47-371Z_zapier-blog_Gemini_Canvas__What_it_is_and_how_to_use_it.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0047483,
+      "duration_ms": 21493,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-16T18-10-56-021Z_salesforce_Agents_at_Work__at_Home__and_the_Human_Premium__Sa.json",
+      "writer_output": "WRITER_2026-12-16T18-10-56-021Z_salesforce_Agents_at_Work__at_Home__and_the_Human_Premium__Sa.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "Salesforce Agentforce AI pilots and predictions",
+      "source_via": [
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 9006,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0046571,
+      "duration_ms": 18517,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T19-10-06-718Z_google-ai-blog_3_things_we_learned_from_60_million_AI_interaction.json",
+      "writer_output": "WRITER_2026-12-15T19-10-06-718Z_google-ai-blog_3_things_we_learned_from_60_million_AI_interaction.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0037316,
+      "duration_ms": 11940,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 0,
+  "termek_extra": 0,
+  "finished_at": "2026-12-17T04:23:35.341Z",
+  "duration_seconds": 89.367
+}

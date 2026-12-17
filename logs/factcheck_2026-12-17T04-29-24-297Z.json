@@ -1,0 +1,61 @@
+{
+  "ok": 6,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.01082646,
+  "at": "2026-12-17T04:29:24.297Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 6,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 0,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_make-interactive-quiz-in-gemini-app.json",
+      "cim": "How to make an interactive quiz in the Gemini app",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_GUIDE_how-to-ask-github-copilot-to-turn-your-notes-into-a-word-or-.json",
+      "cim": "How to Ask GitHub Copilot to Turn Your Notes Into a Word or Excel File",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "cim": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása megegyezik a forrásszöveggel."
+    },
+    {
+      "file": "ARTICLE_2026-12-16T18-10-56-021Z_salesforce_Agents_at_Work__at_Home__and_the_Human_Premium__Sa.json",
+      "cim": "Agents at Work, at Home, and the Human Premium: Salesforce Leaders’ 2027 Predictions",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "a cikk pontosan tükrözi az összes forrásállítást"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-47-371Z_zapier-blog_Gemini_Canvas__What_it_is_and_how_to_use_it.json",
+      "cim": "Gemini Canvas: What it is and how to use it",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi az összes tényszerű állítást a forrásból - a Canvas elérése a Plus ikon/Menün keresztül, a két tartalomtípus (dokumentum/alkalmazás), mindhárom szerkesztési mód, az összes megosztási és exportálási lehetőség"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-06-718Z_google-ai-blog_3_things_we_learned_from_60_million_AI_interaction.json",
+      "cim": "3 things we learned from 60 million AI interactions",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényállítása egyezik a forrásszöveggel: 60 millió interakció, források (Gemini app, AI Mode in Search, Gemini API), 151 ország, 1500+ régió, 4x ATLAS 1.0, 18-34 évesek 2x arányban, 16% = korai többség, közel 100 ország éri el, 90%+ foglalkoztatás, megosztott feladatok = közel 3/4, szak"
+    }
+  ]
+}

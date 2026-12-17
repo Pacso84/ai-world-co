@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-17T04:23:35.562Z",
+  "total": 4,
+  "passed": 3,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01490993,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-15T19-10-06-718Z_google-ai-blog_3_things_we_learned_from_60_million_AI_interaction.json",
+      "article": "ARTICLE_2026-12-15T19-10-06-718Z_google-ai-blog_3_things_we_learned_from_60_million_AI_interaction.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0024942
+    },
+    {
+      "writer": "WRITER_2026-12-15T19-10-47-371Z_zapier-blog_Gemini_Canvas__What_it_is_and_how_to_use_it.json",
+      "article": "ARTICLE_2026-12-15T19-10-47-371Z_zapier-blog_Gemini_Canvas__What_it_is_and_how_to_use_it.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0037764
+    },
+    {
+      "writer": "WRITER_2026-12-16T18-10-56-021Z_salesforce_Agents_at_Work__at_Home__and_the_Human_Premium__Sa.json",
+      "article": "ARTICLE_2026-12-16T18-10-56-021Z_salesforce_Agents_at_Work__at_Home__and_the_Human_Premium__Sa.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0030066
+    },
+    {
+      "writer": "WRITER_2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "rejected": "REJECTED_2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "decision": "FAIL",
+      "score": 6,
+      "cost_usd": 0.002847
+    }
+  ],
+  "finished_at": "2026-12-17T04:23:49.387Z",
+  "duration_seconds": 13.825
+}

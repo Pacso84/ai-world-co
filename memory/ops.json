@@ -1,134 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179730902523990",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-15T04:30:25.239Z",
-      "updated": "2026-12-15T04:30:37.404Z"
-    },
-    {
-      "id": "t179730903740671",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-15T04:30:37.406Z",
-      "updated": "2026-12-15T04:31:08.909Z"
-    },
-    {
-      "id": "t179736176036975",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-15T19:09:20.369Z",
-      "updated": "2026-12-15T19:09:20.524Z"
-    },
-    {
-      "id": "t179736176052536",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-15T19:09:20.525Z",
-      "updated": "2026-12-15T19:10:47.386Z"
-    },
-    {
-      "id": "t179736184738747",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-15T19:10:47.387Z",
-      "updated": "2026-12-15T19:10:47.596Z"
-    },
-    {
-      "id": "t179736184764356",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-15T19:10:47.643Z",
-      "updated": "2026-12-15T19:11:46.774Z"
-    },
-    {
-      "id": "t179736190677553",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-15T19:11:46.775Z",
-      "updated": "2026-12-15T19:11:57.552Z"
-    },
-    {
-      "id": "t179736191755444",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-15T19:11:57.554Z",
-      "updated": "2026-12-15T19:12:14.723Z"
-    },
-    {
-      "id": "t179736193472564",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-15T19:12:14.725Z",
-      "updated": "2026-12-15T19:12:17.025Z"
-    },
-    {
-      "id": "t179736193702866",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-15T19:12:17.028Z",
-      "updated": "2026-12-15T19:12:36.560Z"
-    },
-    {
-      "id": "t179736195656227",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-15T19:12:36.562Z",
-      "updated": "2026-12-15T19:12:38.778Z"
-    },
-    {
-      "id": "t179736195878048",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-15T19:12:38.780Z",
-      "updated": "2026-12-15T19:12:55.920Z"
-    },
-    {
-      "id": "t179736197592111",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-15T19:12:55.921Z",
-      "updated": "2026-12-15T19:12:58.789Z"
-    },
-    {
-      "id": "t179736197879175",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-15T19:12:58.791Z",
-      "updated": "2026-12-15T19:13:15.677Z"
-    },
-    {
-      "id": "t179736199575794",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-15T19:13:15.757Z",
-      "updated": "2026-12-15T19:13:15.935Z"
-    },
-    {
-      "id": "t179736199593760",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-15T19:13:15.937Z",
-      "updated": "2026-12-15T19:13:16.192Z"
-    },
-    {
       "id": "t179736199623313",
       "title": "Run designer",
       "status": "done",
@@ -479,33 +351,137 @@
       "agent": "publisher",
       "created": "2026-12-16T18:40:52.965Z",
       "updated": "2026-12-16T18:41:24.790Z"
+    },
+    {
+      "id": "t179748127091798",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-17T04:21:10.917Z",
+      "updated": "2026-12-17T04:21:11.121Z"
+    },
+    {
+      "id": "t179748127112394",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-17T04:21:11.123Z",
+      "updated": "2026-12-17T04:22:05.513Z"
+    },
+    {
+      "id": "t179748132551573",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-17T04:22:05.515Z",
+      "updated": "2026-12-17T04:22:05.708Z"
+    },
+    {
+      "id": "t179748132576740",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-17T04:22:05.767Z",
+      "updated": "2026-12-17T04:23:35.359Z"
+    },
+    {
+      "id": "t179748141536179",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-17T04:23:35.361Z",
+      "updated": "2026-12-17T04:23:49.399Z"
+    },
+    {
+      "id": "t179748142940251",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-17T04:23:49.402Z",
+      "updated": "2026-12-17T04:24:01.618Z"
+    },
+    {
+      "id": "t17974814416213",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-17T04:24:01.621Z",
+      "updated": "2026-12-17T04:24:05.418Z"
+    },
+    {
+      "id": "t179748144542117",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-17T04:24:05.421Z",
+      "updated": "2026-12-17T04:24:40.788Z"
+    },
+    {
+      "id": "t179748148084950",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-17T04:24:40.849Z",
+      "updated": "2026-12-17T04:25:32.166Z"
+    },
+    {
+      "id": "t179748153216862",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-17T04:25:32.168Z",
+      "updated": "2026-12-17T04:25:41.700Z"
+    },
+    {
+      "id": "t179748154175331",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-17T04:25:41.753Z",
+      "updated": "2026-12-17T04:25:41.983Z"
+    },
+    {
+      "id": "t179748154198558",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-17T04:25:41.985Z",
+      "updated": "2026-12-17T04:25:42.215Z"
+    },
+    {
+      "id": "t179748154232728",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-17T04:25:42.327Z",
+      "updated": "2026-12-17T04:27:41.477Z"
+    },
+    {
+      "id": "t17974816614798",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-17T04:27:41.479Z",
+      "updated": "2026-12-17T04:28:23.176Z"
+    },
+    {
+      "id": "t179748170317978",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-17T04:28:23.179Z",
+      "updated": "2026-12-17T04:28:49.949Z"
+    },
+    {
+      "id": "t179748172995167",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-17T04:28:49.951Z",
+      "updated": "2026-12-17T04:29:22.516Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179648984717237",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"Plan a home renovation budget using Perplexity’s d\" — Santa Monica K",
-      "agent": "fact-check",
-      "at": "2026-12-05T16:57:27.172Z",
-      "loud": false
-    },
-    {
-      "id": "n17965350672417",
-      "level": "info",
-      "text": "SEO: 5 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-06T05:31:07.241Z",
-      "loud": false
-    },
-    {
-      "id": "n179653508973918",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid and ready to publish — you've got a practical mix of how-to guides with specific AI tools, beginner-friendly advice pieces, and helpful templates that everyday people can actual",
-      "agent": "publisher",
-      "at": "2026-12-06T05:31:29.739Z",
-      "loud": false
-    },
     {
       "id": "n179653510556829",
       "level": "success",
@@ -1281,63 +1257,33 @@
       "agent": "ceo",
       "at": "2026-12-16T18:41:24.836Z",
       "loud": false
+    },
+    {
+      "id": "n179748170316565",
+      "level": "info",
+      "text": "SEO: 5 cikk új keresőcímet kapott, 1 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-17T04:28:23.165Z",
+      "loud": false
+    },
+    {
+      "id": "n179748174005019",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The line-up looks solid and practical — you've got a nice mix of learning, productivity, privacy, and writing tasks across 10 different AI tools. It feels ready to go and should appeal to everyday peo",
+      "agent": "publisher",
+      "at": "2026-12-17T04:29:00.050Z",
+      "loud": false
+    },
+    {
+      "id": "n179748176256898",
+      "level": "success",
+      "text": "4 hír + 2 útmutató publikálva (költség: $0.0628).",
+      "agent": "ceo",
+      "at": "2026-12-17T04:29:22.568Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179628966812648",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-12-03T09:21:08.126Z"
-    },
-    {
-      "id": "m179629064760431",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "6 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-03T09:37:27.604Z"
-    },
-    {
-      "id": "m179634322455573",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"Meet Muse Charm, the First Device Made Just for Your Muse\" — mi a baj: PRICE_IN_ARTICLE: 1 termékár a szövegben (\"Meta says it costs $299 in its first limited run, is sold at Meta Lab stores in the US whi\"). Árat NEM közlünk: nevezd meg a csomagot, és küldd az olvasót a hivatalos árlapra.",
-      "ref": "2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
-      "at": "2026-12-04T00:13:44.555Z"
-    },
-    {
-      "id": "m179634323184963",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research\" — mi a baj: Parameter counts (2.74T, 66B) and context window (1M) appear without attribution to MiniMax — reader may think they're verified facts; MSA2 and MFlashKV technical names lack clear attribution to company claims in the article text; For your business section is very short — only 2 s",
-      "ref": "2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
-      "at": "2026-12-04T00:13:51.849Z"
-    },
-    {
-      "id": "m179634323615995",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"How to use Add inline captions, cross-references, and tables of captions in Google Docs\" (?/10)",
-      "ref": "GUIDE_add-inline-captions-cross-references-and-tables-of-captions-.json",
-      "at": "2026-12-04T00:13:56.159Z"
-    },
-    {
-      "id": "m179634324739788",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"Meet Muse Charm, the First Device Made Just for Your Muse\" — javítva: PRICE_IN_ARTICLE: 1 termékár a szövegben (\"Meta says it costs $299 in its first limited run, is sold at Meta Lab stores in the US whi\"). Árat NEM közlünk: nevezd meg a csomagot, és küldd az olvasót a hivatalos árlapra.; Reviewer verdict: Critical auto-check failures: PRICE_IN_ARTICLE: 1 termékár a szövegben (\"Meta ",
-      "ref": "2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
-      "at": "2026-12-04T00:14:07.397Z"
-    },
     {
       "id": "m179634326135961",
       "from": "iro",
@@ -2675,6 +2621,60 @@
       "text": "1 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-16T18:51:45.536Z"
+    },
+    {
+      "id": "m179748142938587",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1\" — mi a baj: Ranking comparison: 'ranked first overall' and 'placed third' for the two models violates the no-rankings rule — even attributed statements about relative standings between products/models are prohibited; Vague instruction: 'look around the Gemini app on your phone for its ",
+      "ref": "2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "at": "2026-12-17T04:23:49.385Z"
+    },
+    {
+      "id": "m179748144160894",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1\" — javítva: Ranking comparison: 'ranked first overall' and 'placed third' for the two models violates the no-rankings rule — even attributed statements about relative standings between products/models are prohibited; Vague instruction: 'look around the Gemini app on your phone for its live voice",
+      "ref": "2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "at": "2026-12-17T04:24:01.608Z"
+    },
+    {
+      "id": "m179748144540112",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1\" (?/10)",
+      "ref": "2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "at": "2026-12-17T04:24:05.401Z"
+    },
+    {
+      "id": "m179748146570782",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"Gemini Canvas: What it is and how to use it\" hír a meglévő útmutatóra mutat: how-to-build-a-simple-weekly-schedule-in-google-sheets-with-",
+      "ref": "how-to-build-a-simple-weekly-schedule-in-google-sheets-with-",
+      "at": "2026-12-17T04:24:25.707Z"
+    },
+    {
+      "id": "m179748148077376",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"Pushing the frontier of natural conversations with Gemi\" hír a meglévő útmutatóra mutat: gemini-phone",
+      "ref": "gemini-phone",
+      "at": "2026-12-17T04:24:40.773Z"
+    },
+    {
+      "id": "m179748172993840",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-17T04:28:49.938Z"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-17T04:24:01.827Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00358069,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "article": "ARTICLE_2026-12-17T04-21-56-958Z_google-gemini_Pushing_the_frontier_of_natural_conversations_with.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.002781
+    }
+  ],
+  "finished_at": "2026-12-17T04:24:05.404Z",
+  "duration_seconds": 3.577
+}
