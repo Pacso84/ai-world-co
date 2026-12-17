@@ -8,6 +8,7 @@ import {
 } from './lib/mediabunny.min.mjs';
 import { feliratRajzol, aktivSor } from './felirat-rajz.js';
 import { hangIllesztes, hangVeg, pcmSzelet } from './mag.js';
+import { eqRender } from './eq.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
@@ -38,7 +39,9 @@ function csendPuffer(n, csatorna, sr) {
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
  * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
- *   helye (nélküle a régi kinézet); `eq` a hang hangszínszabályzója — a Task 3-ban él, itt még nincs használva.
+ *   helye (nélküle a régi kinézet); `eq` = a hang 5 sávos hangszíne (dB-értékek);
+ *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az eqRender (darabhatáron nem kattan).
+ *   Nélküle / üresen / csupa 0 dB-nél a hangút változatlan.
  * @returns {Promise<Blob>} video/mp4
  */
 export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
@@ -95,6 +98,40 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     vForras.close();
   }
 
+  // 12-17 (hangszín): a két hangszál (eredeti / tisztított) EGY közös kimeneten át ír az aForras-ba.
+  // EQ nélkül a hangKi azonnal továbbad (a régi út, változatlanul); EQ-val egy AudioBuffer-be gyűjt,
+  // és a hangLezar fut le egyszer az eqRender-rel — mindkét ág ugyanazon a ponton, nem csak az egyiken.
+  const eqDb = Array.isArray(extra.eq) && extra.eq.some(function (v) { return Number.isFinite(Number(v)) && Number(v) !== 0; }) ? extra.eq : null;
+  const eqGyujto = [];
+  async function hangKi(buf) {
+    if (!eqDb) { await aForras.add(buf); return; }
+    eqGyujto.push(buf);
+  }
+  async function hangLezar() {
+    if (eqDb && eqGyujto.length) {
+      let hossz = 0;
+      eqGyujto.forEach(function (b) { hossz += b.length; });
+      const elso = eqGyujto[0];
+      let egy = elso;   // ha a hang már egyetlen buffer, nem másoljuk újra
+      if (eqGyujto.length > 1) {
+        egy = new AudioBuffer({ length: hossz, numberOfChannels: elso.numberOfChannels, sampleRate: elso.sampleRate });
+        let eltol = 0;
+        for (const b of eqGyujto) {
+          for (let c = 0; c < egy.numberOfChannels; c++) egy.copyToChannel(b.getChannelData(c), c, eltol);
+          eltol += b.length;
+        }
+      }
+      eqGyujto.length = 0;   // a darabok elengedődnek (GC), mielőtt a szűrt hang elkészül
+      const szurt = await eqRender(egy, eqDb);
+      const sr = szurt.sampleRate;
+      for (let i = 0; i < szurt.length; i += sr) {   // 1 s-os szeletek, mint a tisztított hangnál
+        if (jel && jel.aborted) throw megszakitva();
+        await aForras.add(hangSzelet(szurt, i, Math.min(szurt.length, i + sr)));
+      }
+    }
+    aForras.close();
+  }
+
   // A tisztított hang: a megtartott szakaszok mintái közvetlenül a tisztított PCM-ből (1 s-os darabokban).
   async function tisztaHangSzal() {
     const sr = tisztaHang.sampleRate, pcm = tisztaHang.pcm;
@@ -108,10 +145,10 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
         const j = Math.min(S + n, i + sr);
         const buf = new AudioBuffer({ length: j - i, numberOfChannels: 1, sampleRate: sr });
         buf.copyToChannel(pcmSzelet(pcm, i, j), 0);
-        await aForras.add(buf);
+        await hangKi(buf);
       }
     }
-    aForras.close();
+    await hangLezar();
   }
 
   async function hangSzal() {
@@ -131,14 +168,14 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
       for await (const b of sink.buffers(d.start, d.end)) {
         if (jel && jel.aborted) throw megszakitva();
         const p = hangIllesztes(kurzor, Math.round(b.timestamp * sr), b.buffer.length, S, E);
-        if (p.nulla > 0) await aForras.add(csendPuffer(p.nulla, csat, sr));
-        if (p.ig > p.tol) await aForras.add(hangSzelet(b.buffer, p.tol, p.ig));
+        if (p.nulla > 0) await hangKi(csendPuffer(p.nulla, csat, sr));
+        if (p.ig > p.tol) await hangKi(hangSzelet(b.buffer, p.tol, p.ig));
         kurzor = p.kurzor;
       }
       const hiany = hangVeg(kurzor, E);
-      if (hiany > 0) await aForras.add(csendPuffer(hiany, csat, sr));
+      if (hiany > 0) await hangKi(csendPuffer(hiany, csat, sr));
     }
-    aForras.close();
+    await hangLezar();
   }
 
   try {

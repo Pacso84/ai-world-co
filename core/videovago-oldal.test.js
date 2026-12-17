@@ -442,7 +442,9 @@ t('🎧 a kódoló: a tisztított hang a megtartott szakaszokból, a kumulatív 
   assert.ok(/export async function renderel\([^)]*jel, tisztaHang(, extra = \{\})?\)/.test(KOD), 'a renderel() átveszi a tisztított hangot');
   assert.ok(KOD.includes('pcmSzelet(pcm, i, j)') && KOD.includes('tisztaHangSzal()'), 'a szeletek a tisztított PCM-ből');
   const sz = KOD.slice(KOD.indexOf('async function tisztaHangSzal()'), KOD.indexOf('async function hangSzal()'));
-  assert.ok(sz.includes('jel.aborted') && sz.includes('aForras.close()'), 'megszakítás + lezárás');
+  // 12-17: a lezárás a közös hangLezar()-ban él (EQ-val ott fut az eqRender); a szál ezt hívja, és ott zárul az aForras
+  assert.ok(sz.includes('jel.aborted') && /aForras\.close\(\)|hangLezar\(\)/.test(sz), 'megszakítás + lezárás');
+  assert.ok(/async function hangLezar\(\)[\s\S]*?aForras\.close\(\)/.test(KOD), 'a közös hangLezar() zárja az aForras-t');
   assert.ok(sz.includes('Math.round((kum + d.end - d.start) * sr) - Math.round(kum * sr)'), 'ugyanaz a kumulatív kerekítés, mint az eredeti hangszálban');
 });
 
