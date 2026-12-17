@@ -1,6 +1,6 @@
 # Kreátor-szerkesztő (videó + fotó, szerkesztőablakos felület) — terv
 
-Dátum: 2026-12-17 · Állapot: TERVEZET v2 (3 agent-ellenőrzés beépítve: építő, licenc-kutatás, kezdőbarát-kritika; user-jóváhagyásra vár) · Előzmény: `2026-12-04-kreator-muhely-vago-design.md`
+Dátum: 2026-12-17 · Állapot: JÓVÁHAGYVA (user, 12-17: „csináljuk! bízok benned!”) — v2 (3 agent-ellenőrzés beépítve: építő, licenc-kutatás, kezdőbarát-kritika) · Előzmény: `2026-12-04-kreator-muhely-vago-design.md`
 (a mostani /video-cutter terve — minden ott rögzített megkötés érvényes, ha itt nincs másként).
 Vázlat (a user látta 12-17-én): `.superpowers/brainstorm/1182-1797529670/content/vago-felepites.html`.
 
