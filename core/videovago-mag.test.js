@@ -8,7 +8,7 @@ import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
   rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg,
   alapModell, alapEszkoz, szavakSzerkesztve, forrasIdo, mobilEszkoz, MODELL_MB, feliratElrendez,
-  TISZTITO_HZ, TISZTITO_KESES, TISZTITO_VARAKOZAS_MS, pcmRms, tisztitasNema, tisztitasHossz, tisztitasKesesLevag, tisztitasLepesek, tisztitasFutatas, pcmSzelet
+  feliratAlja, TISZTITO_HZ, TISZTITO_KESES, TISZTITO_VARAKOZAS_MS, pcmRms, tisztitasNema, tisztitasHossz, tisztitasKesesLevag, tisztitasLepesek, tisztitasFutatas, pcmSzelet
 } from './videovago-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -502,6 +502,15 @@ t('📱 alapEszkoz: telefonon MINDIG wasm (ott gyorsabb és pontosabb), asztalon
   const vez = readFileSync(join(ROOT, 'website/assets/free/vago/vago.js'), 'utf-8').replace(/\r\n/g, '\n').replace(/\/\/.*$/gm, '');
   assert.match(vez, /alapEszkoz\(/, 'a vago.js nem hívja az alapEszkoz()-t');
   assert.match(vez, /postMessage\(\{\s*tipus:\s*'indit'[^}]*\beszkoz\b/, 'a worker indító üzenetében nincs eszkoz mező');
+});
+
+t('🎬 feliratAlja: a felirat helye (lent/közép/fent); hely nélkül a MOSTANI kinézet (a régi lap nem változik)', () => {
+  assert.equal(feliratAlja(undefined, 'nagy', 1000, 1, 50), 500, 'nagy hely nélkül: közép');
+  assert.equal(feliratAlja(undefined, 'klasszikus', 1000, 2, 50), 860, 'más stílus hely nélkül: lent');
+  assert.equal(feliratAlja('fent', 'klasszikus', 1000, 2, 50), 190);
+  assert.equal(feliratAlja('kozep', 'doboz', 1000, 3, 50), 550);
+  assert.equal(feliratAlja('lent', 'nagy', 1000, 2, 50), 860, 'a kifejezett „lent” a nagy stílusnál is lent');
+  assert.equal(feliratAlja('ismeretlen', 'doboz', 1000, 1, 50), 860, 'ismeretlen hely = lent');
 });
 
 if (hiba) { console.log(`\n❌ videovago-mag.test: ${hiba} hiba`); process.exit(1); }

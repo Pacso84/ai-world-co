@@ -416,6 +416,22 @@ export function feliratElrendez(szel, ter, maxW, maxSor, minArany) {
   }
 }
 
+/**
+ * A felirat LEGALSÓ sorának függőleges közepe (px) — a szerkesztőablak „felirat helye” választója (2026-12-17).
+ * hely nélkül (a régi vágólap hívása) a MOSTANI kinézet: a „nagy” stílus középen, a többi lent.
+ * @param {'lent'|'kozep'|'fent'|undefined} hely
+ * @param {string} stilus  'klasszikus' | 'doboz' | 'nagy'
+ * @param {number} h  a kép magassága (px)
+ * @param {number} sorDb  hány sorban áll a felirat
+ * @param {number} sorMag  egy sor magassága (px)
+ */
+export function feliratAlja(hely, stilus, h, sorDb, sorMag) {
+  if (hely === undefined) hely = stilus === 'nagy' ? 'kozep' : 'lent';
+  if (hely === 'fent') return h * 0.14 + (sorDb - 1) * sorMag;
+  if (hely === 'kozep') return h * 0.5 + (sorDb - 1) * sorMag / 2;
+  return h * (1 - 0.14);
+}
+
 // ===================================================================
 // 🎧 ZAJSZŰRŐ (GTCRN) — a tiszta logika (2026-12-07). A böngészős rész: website/assets/free/vago/hang.js
 // ===================================================================
