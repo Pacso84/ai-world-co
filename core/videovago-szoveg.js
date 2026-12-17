@@ -7,7 +7,7 @@
 // website/assets/free/vago/vago.js (a szövegeket JSON-ként kapja az oldalból).
 // Terv: docs/superpowers/specs/2026-12-04-kreator-muhely-vago-design.md
 //
-// ÁLLAPOT: Task 6 — mindhárom nyelv teljes (`vago`, `muhely`, `priv`). A /hu és /es lap addig nincs
+// ÁLLAPOT: Task 6 — mindhárom nyelv teljes (`vago`, `muhely`, `priv`); 12-17 óta + `szerk` (a szerkesztőablak, 1. rész). A /hu és /es lap addig nincs
 // kint, amíg KREATOR_MUHELY_BE = false.
 // NYELV: hu = tegező, rövid mondatok, helyes ékezetek; es = semleges spanyol (tú), ¿¡; en = amerikai.
 // A hu/es szövegben NINCS angol mondat — a videovago-oldal.test.js őrzi (kivétel: MP4, SRT, Whisper,
@@ -117,6 +117,77 @@ const EN = {
       szoveg: 'With AI agents, a whole video can be produced: the script, the voice, the pictures and the editing, all from a single idea. It takes more setup than the steps above, but it shows how far the process can go.'
     }
   },
+  // 🖼️ A szerkesztőablak (12-17, user: a régi vágó „bántja a szememet”, kezdőknek használhatatlan). 1. rész: csak VIDEÓ —
+  // fotó-szerkesztést NEM ígérünk (az a 2. résszel jön). A hibák/ígéret/MI-jelölés a `vago` részből újrahasznosulnak.
+  // Terv: docs/superpowers/plans/2026-12-17-kreator-szerkeszto-1-resz.md (Task 4)
+  szerk: {
+    title: 'Video Editor in Your Browser: Cut Silences, Add Captions',
+    h1: 'Edit your video right in your browser',
+    lead: 'Pick a video, then choose what you want with the icons. Everything happens on this page, and your video never leaves your device.',
+    meta: 'Edit a video in your browser: cut silent pauses, add AI captions, turn down background noise and shape the sound. Your video never leaves your device.',
+    ujFajl: 'New file',
+    ujFajlKerdes: 'Start with a new file? Your edits to this video will be lost.',
+    ujFajlIgen: 'Yes, new file',
+    ujFajlNem: 'No, keep editing',
+    valassz: 'Choose a video',
+    huzd: 'or drag a video here',
+    sor1: '✂ Cut silences and add captions',
+    sor2: '🎧 Turn down noise and shape the sound',
+    sor3: '🔒 Nothing is uploaded',
+    rav1: '1 Choose what you want (icons)',
+    rav2: '2 Take a look',
+    rav3: '3 Download it',
+    ravBezar: 'Got it',
+    sugo: 'Help',
+    sugoSzoveg: '1 Add your video. 2 Turn on what you want with the icons. 3 Download the result. Everything stays on your device.',
+    letolt: 'Download',
+    varj: 'Wait, working… {p}%',
+    keszul: 'Working… {p}%',
+    megoszt: 'Share',
+    srtLetolt: 'Download captions only (.srt)',
+    elotte: 'Hold to see the original',
+    vissza: 'Undo',
+    elore: 'Redo',
+    play: 'Play',
+    pause: 'Pause',
+    mitKersz: 'Choose what you want with the icons.',
+    allapotKesz: 'Done',
+    csendInfo: '{n} parts cut · {a} → {b}',
+    ki: 'Off',
+    eszk: {
+      csend: {
+        nev: 'Silences',
+        magyaraz: 'Cuts out the quiet pauses so your video moves along.',
+        opc: { ki: 'Off', enyhe: 'Gentle', kozepes: 'Medium', eros: 'Strong' }
+      },
+      felirat: {
+        nev: 'Captions',
+        magyaraz: 'Writes what is said as text on your video. An AI makes it, so read it through.',
+        opc: { ki: 'Off', beegetve: 'On the video', srt: 'Only a .srt file' },
+        meret: 'The first time, about {mb} MB downloads, then it is faster. Your video goes nowhere.',
+        ful: { szoveg: 'Text', kinezet: 'Look', nyelv: 'Language' },
+        uresMondat: 'No captions yet.',
+        hely: { lent: 'Bottom', kozep: 'Middle', fent: 'Top' }
+      },
+      zaj: {
+        nev: 'Noise filter',
+        magyaraz: 'Turns down background noise such as hum, fans and street sound.',
+        opc: { ki: 'Off', be: 'On' },
+        eredeti: '▶ Play original',
+        szurve: '▶ Play filtered'
+      },
+      eq: {
+        nev: 'Sound tone',
+        magyaraz: 'Makes the sound clearer or deeper. You can also set it yourself.',
+        opc: { ki: 'Off', tiszta: 'Clearer speech', mely: 'Deeper voice', sajat: 'Custom' },
+        savNev: ['Low', 'Low-mid', 'Mid', 'High-mid', 'High'],
+        sajatTipp: 'Drag a slider up to raise that part of the sound, or down to lower it.',
+        hibaHossz: 'This video is longer than 20 minutes, so the sound tone was skipped. Your video was saved with its original sound.',
+        hibaHiba: "The sound tone couldn't be applied, so your video was saved with its original sound."
+      }
+    },
+    inAppLetolt: "If it doesn't download: ⋯ → Open in Chrome."
+  },
   priv: {
     h: 'Video cutter',
     p: 'Your video is processed on your own device and is never uploaded. The first time you use it, your browser downloads a speech-recognition model from Hugging Face and the processing code from jsDelivr; like any website you visit, these services can see your IP address.'
@@ -221,6 +292,74 @@ const HU = {
       szoveg: 'MI-ügynökökkel akár egy egész videót elkészíthetsz: a forgatókönyvet, a hangot, a képeket és a vágást is, egyetlen ötletből kiindulva. Ez több beállítást kér, mint a fenti lépések, de megmutatja, meddig mehet el a folyamat.'
     }
   },
+  szerk: {
+    title: 'Videószerkesztő a böngészőben: csendek kivágása, felirat',
+    h1: 'Szerkeszd a videódat egyenesen a böngészőben',
+    lead: 'Válassz egy videót, aztán az ikonokkal válaszd ki, mit kérsz. Minden ezen az oldalon történik, a videód nem hagyja el a gépedet.',
+    meta: 'Szerkeszd a videódat a böngészőben: vágd ki a néma szüneteket, tegyél rá MI-feliratot, halkítsd a háttérzajt, és formáld a hangszínt. A videód nem hagyja el a gépedet.',
+    ujFajl: 'Új fájl',
+    ujFajlKerdes: 'Új fájllal kezded? Az ezen a videón végzett módosításaid elvesznek.',
+    ujFajlIgen: 'Igen, új fájl',
+    ujFajlNem: 'Nem, folytatom',
+    valassz: 'Videó választása',
+    huzd: 'vagy húzd ide a videót',
+    sor1: '✂ Csendek kivágása és felirat',
+    sor2: '🎧 Zaj halkítása és hangszín',
+    sor3: '🔒 Semmi nem töltődik fel',
+    rav1: '1 Válaszd ki, mit kérsz (ikonok)',
+    rav2: '2 Nézd meg',
+    rav3: '3 Töltsd le',
+    ravBezar: 'Értem',
+    sugo: 'Súgó',
+    sugoSzoveg: '1 Add hozzá a videódat. 2 Az ikonokkal kapcsold be, amit kérsz. 3 Töltsd le az eredményt. Minden a gépeden marad.',
+    letolt: 'Letöltés',
+    varj: 'Várj, készül… {p}%',
+    keszul: 'Készül… {p}%',
+    megoszt: 'Megosztás',
+    srtLetolt: 'Csak a felirat letöltése (.srt)',
+    elotte: 'Tartsd nyomva az eredetiért',
+    vissza: 'Visszavonás',
+    elore: 'Újra',
+    play: 'Lejátszás',
+    pause: 'Megállítás',
+    mitKersz: 'Az ikonokkal válaszd ki, mit kérsz.',
+    allapotKesz: 'Kész',
+    csendInfo: '{n} rész kivágva · {a} → {b}',
+    ki: 'Ki',
+    eszk: {
+      csend: {
+        nev: 'Csendek',
+        magyaraz: 'Kivágja a néma szüneteket, hogy a videó lendületesebb legyen.',
+        opc: { ki: 'Ki', enyhe: 'Enyhe', kozepes: 'Közepes', eros: 'Erős' }
+      },
+      felirat: {
+        nev: 'Felirat',
+        magyaraz: 'Szövegként ráírja a videóra, ami elhangzik. MI készíti, ezért olvasd át.',
+        opc: { ki: 'Ki', beegetve: 'Beleégetve', srt: 'Csak .srt fájl' },
+        meret: 'Első alkalommal kb. {mb} MB-ot tölt le, utána gyorsabb. A videód nem megy sehova.',
+        ful: { szoveg: 'Szöveg', kinezet: 'Kinézet', nyelv: 'Nyelv' },
+        uresMondat: 'Még nincs felirat.',
+        hely: { lent: 'Lent', kozep: 'Középen', fent: 'Fent' }
+      },
+      zaj: {
+        nev: 'Zajszűrés',
+        magyaraz: 'Halkítja a háttérzajt: zúgást, ventilátort, utcazajt.',
+        opc: { ki: 'Ki', be: 'Be' },
+        eredeti: '▶ Eredeti hang',
+        szurve: '▶ Szűrt hang'
+      },
+      eq: {
+        nev: 'Hangszín',
+        magyaraz: 'Tisztábbá vagy mélyebbé teszi a hangot. Magad is beállíthatod.',
+        opc: { ki: 'Ki', tiszta: 'Tisztább beszéd', mely: 'Mélyebb hang', sajat: 'Saját' },
+        savNev: ['Mély', 'Mély-közép', 'Közép', 'Magas-közép', 'Magas'],
+        sajatTipp: 'Húzd följebb a csúszkát, ha erősíteni szeretnéd a hang azon részét, vagy lejjebb, ha halkítani.',
+        hibaHossz: 'Ez a videó 20 percnél hosszabb, ezért a hangszínt kihagytuk. A videót az eredeti hanggal mentettük el.',
+        hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videót az eredeti hanggal mentettük el.'
+      }
+    },
+    inAppLetolt: 'Ha nem töltődik le: ⋯ → Megnyitás Chrome-ban.'
+  },
   priv: {
     h: 'Videóvágó',
     p: 'A videódat a saját eszközöd dolgozza fel, és soha nem töltődik fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások — mint minden meglátogatott weboldal — látják az IP-címedet.'
@@ -324,6 +463,74 @@ const ES = {
       cim: 'Para usuarios avanzados',
       szoveg: 'Con agentes de IA se puede producir un vídeo entero: el guion, la voz, las imágenes y el montaje, a partir de una sola idea. Requiere más preparación que los pasos de arriba, pero muestra hasta dónde puede llegar el proceso.'
     }
+  },
+  szerk: {
+    title: 'Editor de video en tu navegador: quita silencios y añade subtítulos',
+    h1: 'Edita tu video directamente en tu navegador',
+    lead: 'Elige un video y, con los iconos, escoge lo que quieres. Todo ocurre en esta página y tu video nunca sale de tu dispositivo.',
+    meta: 'Edita un video en tu navegador: quita las pausas en silencio, añade subtítulos con IA, baja el ruido de fondo y ajusta el tono del sonido. Tu video nunca sale de tu dispositivo.',
+    ujFajl: 'Archivo nuevo',
+    ujFajlKerdes: '¿Empezar con un archivo nuevo? Los cambios que hiciste en este video se perderán.',
+    ujFajlIgen: 'Sí, archivo nuevo',
+    ujFajlNem: 'No, seguir editando',
+    valassz: 'Elegir un video',
+    huzd: 'o arrastra un video aquí',
+    sor1: '✂ Quita silencios y añade subtítulos',
+    sor2: '🎧 Baja el ruido y ajusta el sonido',
+    sor3: '🔒 No se sube nada',
+    rav1: '1 Elige lo que quieres (iconos)',
+    rav2: '2 Míralo',
+    rav3: '3 Descárgalo',
+    ravBezar: 'Entendido',
+    sugo: 'Ayuda',
+    sugoSzoveg: '1 Añade tu video. 2 Activa lo que quieras con los iconos. 3 Descarga el resultado. Todo se queda en tu dispositivo.',
+    letolt: 'Descargar',
+    varj: 'Espera, se está creando… {p}%',
+    keszul: 'Creando… {p}%',
+    megoszt: 'Compartir',
+    srtLetolt: 'Descargar solo los subtítulos (.srt)',
+    elotte: 'Mantén pulsado para ver el original',
+    vissza: 'Deshacer',
+    elore: 'Rehacer',
+    play: 'Reproducir',
+    pause: 'Pausar',
+    mitKersz: 'Elige lo que quieres con los iconos.',
+    allapotKesz: 'Listo',
+    csendInfo: '{n} partes cortadas · {a} → {b}',
+    ki: 'Desactivado',
+    eszk: {
+      csend: {
+        nev: 'Silencios',
+        magyaraz: 'Corta las pausas en silencio para que tu video avance con más ritmo.',
+        opc: { ki: 'Desactivado', enyhe: 'Suave', kozepes: 'Medio', eros: 'Fuerte' }
+      },
+      felirat: {
+        nev: 'Subtítulos',
+        magyaraz: 'Escribe sobre tu video lo que se dice. Los crea una IA, así que léelos con calma.',
+        opc: { ki: 'Desactivado', beegetve: 'Incrustados en el video', srt: 'Solo un archivo .srt' },
+        meret: 'La primera vez se descargan unos {mb} MB y después va más rápido. Tu video no va a ninguna parte.',
+        ful: { szoveg: 'Texto', kinezet: 'Aspecto', nyelv: 'Idioma' },
+        uresMondat: 'Todavía no hay subtítulos.',
+        hely: { lent: 'Abajo', kozep: 'En el centro', fent: 'Arriba' }
+      },
+      zaj: {
+        nev: 'Filtro de ruido',
+        magyaraz: 'Reduce el ruido de fondo: zumbidos, ventiladores y ruido de la calle.',
+        opc: { ki: 'Desactivado', be: 'Activado' },
+        eredeti: '▶ Oír el original',
+        szurve: '▶ Oír el filtrado'
+      },
+      eq: {
+        nev: 'Tono del sonido',
+        magyaraz: 'Hace el sonido más claro o más grave. También puedes ajustarlo tú.',
+        opc: { ki: 'Desactivado', tiszta: 'Voz más clara', mely: 'Voz más grave', sajat: 'Personalizado' },
+        savNev: ['Graves', 'Medios-graves', 'Medios', 'Medios-agudos', 'Agudos'],
+        sajatTipp: 'Sube el control deslizante para realzar esa parte del sonido, o bájalo para reducirla.',
+        hibaHossz: 'Este video dura más de 20 minutos, así que se omitió el tono del sonido. Tu video se guardó con su sonido original.',
+        hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu video se guardó con su sonido original.'
+      }
+    },
+    inAppLetolt: 'Si no se descarga: ⋯ → Abrir en Chrome.'
   },
   priv: {
     h: 'Cortador de vídeo',
