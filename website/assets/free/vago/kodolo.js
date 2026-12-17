@@ -8,7 +8,7 @@ import {
 } from './lib/mediabunny.min.mjs';
 import { feliratRajzol, aktivSor } from './felirat-rajz.js';
 import { hangIllesztes, hangVeg, pcmSzelet } from './mag.js';
-import { eqRender } from './eq.js';
+import { eqAlkalmaz } from './eq.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
@@ -38,9 +38,10 @@ function csendPuffer(n, csatorna, sr) {
  * @param {{pcm: Float32Array, sampleRate: number}|null} [tisztaHang]  12-07 (zajszűrő): a TISZTÍTOTT hang (monó, az
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
- * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
+ * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hossz'|'hiba') => void}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
  *   helye (nélküle a régi kinézet); `eq` = a hang 5 sávos hangszíne (dB-értékek);
- *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az eqRender (darabhatáron nem kattan).
+ *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az EQ (eq.js eqAlkalmaz → eqRender; darabhatáron nem kattan). 20 percnél hosszabb hangnál vagy hibánál
+ *   a SZŰRETLEN hang megy tovább (az export nem bukik), és `extra.eqHiba('hossz'|'hiba')` szól a felületnek.
  *   Nélküle / üresen / csupa 0 dB-nél a hangút változatlan.
  * @returns {Promise<Blob>} video/mp4
  */
@@ -100,34 +101,28 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
 
   // 12-17 (hangszín): a két hangszál (eredeti / tisztított) EGY közös kimeneten át ír az aForras-ba.
   // EQ nélkül a hangKi azonnal továbbad (a régi út, változatlanul); EQ-val egy AudioBuffer-be gyűjt,
-  // és a hangLezar fut le egyszer az eqRender-rel — mindkét ág ugyanazon a ponton, nem csak az egyiken.
+  // és a hangLezar fut le egyszer az EQ-val (eqAlkalmaz) — mindkét ág ugyanazon a ponton, nem csak az egyiken.
   const eqDb = Array.isArray(extra.eq) && extra.eq.some(function (v) { return Number.isFinite(Number(v)) && Number(v) !== 0; }) ? extra.eq : null;
   const eqGyujto = [];
   async function hangKi(buf) {
     if (!eqDb) { await aForras.add(buf); return; }
     eqGyujto.push(buf);
   }
+  // Egy puffer 1 s-os szeletekben az aForras-ba (megszakítható).
+  async function szeletKi(buf) {
+    const sr = buf.sampleRate;
+    for (let i = 0; i < buf.length; i += sr) {   // 1 s-os szeletek, mint a tisztított hangnál
+      if (jel && jel.aborted) throw megszakitva();
+      await aForras.add(hangSzelet(buf, i, Math.min(buf.length, i + sr)));
+    }
+  }
   async function hangLezar() {
     if (eqDb && eqGyujto.length) {
-      let hossz = 0;
-      eqGyujto.forEach(function (b) { hossz += b.length; });
-      const elso = eqGyujto[0];
-      let egy = elso;   // ha a hang már egyetlen buffer, nem másoljuk újra
-      if (eqGyujto.length > 1) {
-        egy = new AudioBuffer({ length: hossz, numberOfChannels: elso.numberOfChannels, sampleRate: elso.sampleRate });
-        let eltol = 0;
-        for (const b of eqGyujto) {
-          for (let c = 0; c < egy.numberOfChannels; c++) egy.copyToChannel(b.getChannelData(c), c, eltol);
-          eltol += b.length;
-        }
-      }
-      eqGyujto.length = 0;   // a darabok elengedődnek (GC), mielőtt a szűrt hang elkészül
-      const szurt = await eqRender(egy, eqDb);
-      const sr = szurt.sampleRate;
-      for (let i = 0; i < szurt.length; i += sr) {   // 1 s-os szeletek, mint a tisztított hangnál
-        if (jel && jel.aborted) throw megszakitva();
-        await aForras.add(hangSzelet(szurt, i, Math.min(szurt.length, i + sr)));
-      }
+      // az EQ SOSE buktathatja az exportot: túl hosszú hangnál vagy hibánál a szűretlen hang megy tovább,
+      // az okot az extra.eqHiba('hossz'|'hiba') jelzi a felületnek (a megszakítás viszont megszakít)
+      const r = await eqAlkalmaz(eqGyujto, eqDb, jel);
+      if (r.ok && typeof extra.eqHiba === 'function') { try { extra.eqHiba(r.ok); } catch (e) { /* a jelzés hibája nem állítja meg az exportot */ } }
+      for (const b of r.lista) await szeletKi(b);
     }
     aForras.close();
   }
