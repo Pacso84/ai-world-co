@@ -15,8 +15,8 @@ const SARGA = '#FFD400', ZOLD = '#2BD576';
 const NAGYITAS = 1.15;
 
 /** Egy feliratsor rárajzolása; az épp elhangzó szó kiemelve.
- *  `hely` (12-17, szerkesztőablak): 'lent' | 'kozep' | 'fent'; nélküle a régi kinézet (nagy: közép, más: lent). */
-export function feliratRajzol(ctx, sor, t, stilus, w, h, hely) {
+ *  `helyNev` (12-17, szerkesztőablak): 'lent' | 'kozep' | 'fent'; nélküle a régi kinézet (nagy: közép, más: lent). */
+export function feliratRajzol(ctx, sor, t, stilus, w, h, helyNev) {
   if (!sor || !sor.szavak.length) return;
   const nagy = stilus === 'nagy';
   const alapPx = Math.round(Math.min(w, h) * (nagy ? 0.075 : 0.06));
@@ -35,7 +35,7 @@ export function feliratRajzol(ctx, sor, t, stilus, w, h, hely) {
   ctx.lineJoin = 'round';
   const sorok = elr.sorok;
   const sorMag = px * 1.25;
-  const alja = feliratAlja(hely, stilus, h, sorok.length, sorMag);
+  const alja = feliratAlja(helyNev, stilus, h, sorok.length, sorMag);
   sorok.forEach(function (idxek, si) {
     const y = alja - (sorok.length - 1 - si) * sorMag;
     const ossz = idxek.reduce(function (a, i) { return a + hely[i]; }, 0) + ter * (idxek.length - 1);
