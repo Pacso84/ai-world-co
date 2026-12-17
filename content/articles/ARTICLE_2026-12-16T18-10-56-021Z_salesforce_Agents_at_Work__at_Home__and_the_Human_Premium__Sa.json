@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "written_at": "2026-12-17T04:23:22.334Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0046571,
+    "original_draft": "2026-12-16T18-10-56-021Z_salesforce_Agents_at_Work__at_Home__and_the_Human_Premium__Sa.json",
+    "source_id": "salesforce",
+    "source_name": "Salesforce AI Blog (hivatalos)",
+    "source_link": "https://www.salesforce.com/news/stories/future-of-salesforce/",
+    "source_links": [
+      "https://www.salesforce.com/news/stories/future-of-salesforce/",
+      "https://www.salesforce.com/news/stories/sharkninja-agentforce-live-video-voice-guidance/"
+    ],
+    "source_snippet_len": 343,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 9006,
+    "source_text_key": "f728820c89104059",
+    "source_overlap_words": 8,
+    "merged_from": 2,
+    "merged_theme": "Salesforce Agentforce AI pilots and predictions",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-17T04:23:46.904Z",
+    "slug": "what-salesforce-says-ai-agents-will-mean-for-work-shopping-and-setup",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 763
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-crafted article that meets all quality standards. Friendly and explanatory tone throughout, with key terms like AI agents and QR codes defined for everyday readers. Structure is complete with hook, main content, 'What this means for you' section, and wrap-up with a practical next step. Predictions are clearly framed as predictions, not guarantees. No prohibited content, no company rankings, no clichés, no invented facts. US English maintained throughout.",
+      "_aiCost": 0.0030066,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-17T04:24:33.471Z",
+    "guide_worthy": false,
+    "pairing_reason": "Article covers future predictions (2027) and a limited pilot not available to the public",
+    "image_v": 2,
+    "image_at": "2026-12-17T04:26:33.539Z",
+    "seo": {
+      "keywords": [
+        "Salesforce AI agents",
+        "what are AI agents",
+        "AI agents at work",
+        "Salesforce predictions 2027",
+        "SharkNinja AI setup assistant",
+        "AI agents for shopping",
+        "SharkNinja Glimpse pilot"
+      ],
+      "seo_title": "What Salesforce Says AI Agents Will Mean for You",
+      "meta_description": "Salesforce's 2027 predictions cover AI agents as coworkers and personal helpers. A limited SharkNinja pilot shows a phone camera guiding appliance setup.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-17T04:28:03.952Z"
+    },
+    "fact_verified_at": "2026-12-17T04:30:15.099Z"
+  },
+  "article_markdown": "---\ntitle: \"What Salesforce Says AI Agents Will Mean for Work, Shopping and Setup\"\nsubtitle: \"Salesforce's predictions for 2027 and a limited SharkNinja pilot show how AI agents may move from background tools into everyday helpers.\"\ncategory: \"ai-news\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"ai-agents\", \"salesforce\", \"future-of-work\", \"personal-agents\"]\n---\n\n# What Salesforce Says AI Agents Will Mean for Work, Shopping and Setup\n\n> **In short:** Salesforce says AI agents, programs that can carry out tasks for you, are moving from tools to colleagues and personal helpers. A limited SharkNinja pilot shows one example: a phone camera that guides you through setting up a new appliance.\n\nThe first few minutes with a new appliance can decide whether you enjoy it or give up on it. SharkNinja, which makes kitchen, beauty and home care products, has been testing a way to help customers through that moment. The test is also a window into where Salesforce thinks AI is heading.\n\n## What Salesforce expects next\n\nSalesforce's leaders, along with its Futures team, which studies where technology and customers are going, shared their predictions for 2027. A few themes stand out:\n\n- **Agents as coworkers.** Salesforce expects companies to write more for AI agents than for people. Policies and instructions may matter more than memos, because if work isn't visible to an agent, it may barely count.\n- **New jobs around agents.** The company predicts \"managers of agents\" will become a real career path, with newer employees learning judgment by working alongside experienced leaders.\n- **Personal agents as middlemen.** Salesforce says more people will hand purchasing, booking and support tasks to their own AI agents. Businesses will then need information that those agents can read easily.\n- **A premium on human-made work.** As AI-generated content fills more channels, Salesforce expects people to value work made by humans more.\n- **Talking to AI.** Salesforce expects voice to become as natural as typing when you work with an agent.\n\nThese are predictions, not guarantees. Think of them as a map of where the company is watching, not a schedule.\n\n## The SharkNinja pilot, in plain terms\n\nSharkNinja and the Salesforce AI Research team built Glimpse, the next version of SharkNinja's Unboxing Agent. The idea is simple: instead of searching a paper manual, you show the product to an assistant and ask.\n\nIn the limited pilot, customers with an AutoBarista machine can:\n\n- **Scan a QR code** (a square code you scan with your phone camera) on the box to open the support assistant.\n- **Opt in** to live camera and voice guidance.\n- **Point their phone** at the machine and ask questions out loud, such as \"What is this part?\"\n- **Follow step-by-step help**, with spoken answers and on-screen cards.\n\nSalesforce says the assistant can recognize casual names. A customer who says \"the bean thingy\" gets directed to the bean hopper. It can also notice a leftover piece of packaging tape that would stop the machine from running.\n\nSalesforce and SharkNinja say every answer is based on SharkNinja's official product documentation. The pilot includes explicit consent, AI disclosures, verified access and active quality monitoring. Customers can also turn off video while keeping the standard support assistant. The companies hope the approach will resolve common setup questions quickly, reduce routine support calls, and free human support staff for harder problems.\n\n## What this means for you\n\n- **In everyday life**: The pattern to watch is \"show it, then ask.\" Whether it is an appliance, a recipe or a bill, an assistant that can see your situation may save you from hunting through a manual.\n- **For your business or work**: If your company sells products or services, Salesforce's predictions suggest that clear, machine-readable information, such as accurate product details and written policies, may matter more over time.\n- **If you're just getting started**: Begin by noticing where you lose time. Is it reading long instructions, searching for a policy, or waiting on support? Those are the moments where agents are likely to help first.\n\n## Wrap-up\n\nSalesforce's view is that AI agents will increasingly act for us, whether as colleagues at work or as personal helpers that shop, book and ask questions on our behalf. The SharkNinja pilot is a small, real example of that idea: an assistant that sees what you see and answers in plain language. Since the pilot is limited, don't expect it everywhere yet. Today, pick one task you repeat often, like setting up a new gadget, and write down the three questions you usually ask. Those questions are a good test for any assistant you try.",
+  "original_title": "Agents at Work, at Home, and the Human Premium: Salesforce Leaders’ 2027 Predictions"
+}

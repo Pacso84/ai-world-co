@@ -1,12 +1,13 @@
 {
-  "at": "2026-12-16T03:30:40.653Z",
-  "db": 8,
+  "at": "2026-12-17T04:24:41.074Z",
+  "db": 9,
   "eszkozok": {
     "Tabletop": 1,
     "Picsart": 4,
     "Muse Charm": 1,
     "SynthID": 1,
-    "PixVerse": 1
+    "PixVerse": 1,
+    "Voice Design": 1
   },
   "minta": [
     {
@@ -48,6 +49,11 @@
       "id": "how-to-generate-videos-with-timestamp-control-using-pixverse",
       "title": "How to generate videos with timestamp control using PixVerse V7 in Picsart",
       "eszkoz": "PixVerse"
+    },
+    {
+      "id": "how-to-create-custom-ai-voices-with-elevenlabs-voice-design-",
+      "title": "How to Create Custom AI Voices with ElevenLabs Voice Design v4",
+      "eszkoz": "Voice Design"
     }
   ]
 }

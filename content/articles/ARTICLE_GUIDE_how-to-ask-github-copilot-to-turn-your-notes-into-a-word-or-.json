@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-ask-github-copilot-to-turn-your-notes-into-a-word-or-",
+    "company": "GitHub",
+    "tool": "GitHub Copilot",
+    "icon": "📄",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files",
+        "title": "Creating and editing Office files in the GitHub Copilot app - GitHub Docs"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-17T04:25:09.069Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0054494,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-17T04:25:37.361Z",
+    "slug": "how-to-ask-github-copilot-to-turn-your-notes-into-a-word-or-excel-file",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1388
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [
+        "Step 1 says 'look for a sign-in option for Microsoft 365' — this name may not match the current UI; the 'official GitHub Docs' link should be emphasized as the primary reference for current UI paths",
+        "The '12 MiB' file size limit in the common mistakes section is a hard factual claim that should be verified or hedged with 'up to' language"
+      ],
+      "verdict": "Strong guide with clear 6-step flow, good use of examples and Youll know it worked checkpoints, and appropriate caveats about the public preview status. The only concerns are a possible invented detail on the file size limit and UI terminology in Step 1 that may become outdated; both are minor enough not to block publication.",
+      "_aiCost": 0.0036024,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-17T04:27:15.833Z",
+    "seo": {
+      "keywords": [
+        "ask github copilot",
+        "github copilot word excel",
+        "create word document with github copilot",
+        "github copilot excel file",
+        "github copilot microsoft 365 files",
+        "github copilot public preview"
+      ],
+      "seo_title": "Ask GitHub Copilot to Build a Word or Excel File",
+      "meta_description": "Describe a Word or Excel file in plain words, review what GitHub Copilot builds, and refine it with small edits. The feature is in public preview.",
+      "keresesek": [
+        "github ask copilot to review",
+        "github copilot ask tool"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-17T04:28:18.693Z"
+    },
+    "fact_verified_at": "2026-12-17T04:29:41.699Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Ask GitHub Copilot to Turn Your Notes Into a Word or Excel File\"\nsubtitle: \"Describe a document or spreadsheet in plain words, check what GitHub Copilot builds, and refine it with small edits while the feature is in public preview.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"GitHub\"\ntool: \"GitHub Copilot\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"github-copilot\", \"word\", \"excel\", \"office-files\", \"public-preview\"]\n---\n\n# How to Ask GitHub Copilot to Turn Your Notes Into a Word or Excel File\n\n> **In short:** GitHub Copilot can create and edit Word and Excel files from a plain-language request, inside its app. The feature is in public preview, and creating or changing files needs a paid Microsoft 365 Copilot license.\n\nBy the end of this guide, you will be able to describe a document or spreadsheet you need, check what Copilot built, and make small changes to it. This is for anyone who already uses GitHub Copilot for basic chats and now has notes, numbers or plans that should live in a Word document or an Excel workbook.\n\n## Before you start\n- **An account and the app:** a GitHub Copilot account and the GitHub Copilot app, installed and signed in. You already know how to start a chat, so we'll skip that.\n- **A Microsoft 365 account:** with access to the files you want to work with. Files must be stored in OneDrive or SharePoint.\n- **A paid Microsoft 365 Copilot license:** needed for Copilot to create or change files for you. Without it, you can still open and edit files yourself.\n- **Time:** about 20 minutes, plus the time Copilot takes to build the file.\n\n## Step 1 — Connect your Microsoft 365 account\nOpen the GitHub Copilot app and find the Accounts area in its settings. Look for a sign-in option for Microsoft 365, and choose it. A Microsoft sign-in page should open in your browser. Sign in with the account that holds your files, and approve any permission requests you see.\n\nIf you don't see Accounts, look for a settings or profile menu in the app. The exact location can change, so the official GitHub Docs page about Office files in the GitHub Copilot app has the current details.\n\nYou'll know it worked when the app shows your Microsoft 365 account as connected, and you can return to your chat without being asked to sign in again.\n\n## Step 2 — Check the Office add-on policy\nBefore you rely on this feature, confirm that the Built-in Office plugins for the GitHub Copilot app policy is turned on. In the GitHub settings for Copilot, look for a policy with that name. During the public preview, it is turned on by default for Copilot Individual plans and turned off by default for Copilot Business and Copilot Enterprise.\n\nIf you use a work or organization account, your administrator may control this setting. Ask them before you start, rather than guessing whether the feature is allowed.\n\nYou'll know it worked when the policy shows as enabled for your account. If it is off and you can't change it, the feature won't be available to you yet.\n\n## Step 3 — Describe the file you want, in plain words\nStart a new chat or agent session. Type what you need, and say what kind of file it should be: a Word document, an Excel workbook or a PowerPoint presentation. Include the structure, the content and any formatting you care about. If you have notes, you can paste the key points into your message.\n\nCopilot will create the file in your OneDrive and open it in a panel on the right side of the app. Be aware that the conversation you send can be shared with Microsoft 365 to do this work, so keep private or sensitive notes out unless your organization allows it.\n\n💬 Example: \"Create an Excel workbook to track a [project name] budget. Include columns for category, budget, actual spending and remaining amount. Add formulas to calculate the remaining amount.\"\n\nYou'll know it worked when a file opens in the right-hand panel, and it shows the columns or sections you asked for.\n\n## Step 4 — Review what Copilot built\nRead through the file in the right-hand panel before you trust it. Check the headings, the column names, and any numbers or formulas Copilot generated. Click into a few cells or paragraphs and compare them against your original notes. Copilot can misread notes or invent details that you didn't provide, so your review matters.\n\nIf the panel stays blank, wait a moment, then check whether the app asks you to approve something. If it still shows nothing, ask Copilot in the chat what it created and where the file is saved.\n\n💬 Example: \"List the sections you added to this document, and tell me which details came from my notes.\"\n\nYou'll know it worked when you can point to each section and say whether it matches what you meant.\n\n## Step 5 — Make a small change by asking\nAsk Copilot to change one specific thing at a time. Small requests are easier to check, and if something goes wrong, you know exactly which change caused it. Keep your wording clear about what should stay the same.\n\n💬 Example: \"Add a totals row to this workbook. Keep the existing formulas and formatting.\"\n\nIf the result isn't what you wanted, ask Copilot in the chat to reverse the change. Be aware that a failed or unclear operation can leave a duplicate file, so check your OneDrive before asking Copilot to repeat it.\n\nYou'll know it worked when the new row or section appears in the panel, and the rest of the file looks the same as before.\n\n## Step 6 — Edit it yourself, and know how to undo\nYou can also edit the file directly in the right-hand panel, the same way you would in Word or Excel. Change a sentence, fix a number, or adjust a heading. Wait for your changes to save before you close the panel.\n\nTo undo, use the Undo control in the Office canvas when it is available. For a bigger rollback, use OneDrive or SharePoint version history to restore an earlier copy of the file.\n\nYou'll know it worked when your manual edit shows up in the file, and after you reopen it later, the change is still there.\n\n## Common mistakes\n- **Expecting Copilot to build files without a license.** Creating and changing files for you requires a paid Microsoft 365 Copilot license. Without one, you can still open and edit files yourself. Check your license first.\n- **Trying to open a file from your computer.** The Office panel only works with files in OneDrive or SharePoint. For a local file, the app can upload a separate copy, which has a 12 MiB limit. Your original stays unchanged, so edit the cloud copy.\n- **Trusting the first draft without checking it.** Copilot can misread your notes or make up details. Review every number and formula before you share the file, and fix anything that's wrong.\n\n## What this means for you\n- **In everyday life:** turn meeting notes or a household budget into a clean spreadsheet, then adjust the categories as you go.\n- **For your business or work:** draft a project plan or report in Word from scattered notes, then ask for small edits before you share it with your team.\n- **If you want to go further:** keep one long conversation for a single project, so each new request builds on the file you already have. Ask for one change at a time, and review each result before you move on.\n\nGitHub's official help center has the full details, and this feature can change, since it is still in public preview. Copilot can draft and organize the file, but it can't decide what your notes mean, and it can't send the file for you.\n\n## Try it now\nOpen a chat in the GitHub Copilot app and type one sentence describing a short Word document or Excel table you need for this week. Then check whether a file appears in the right-hand panel. If you don't have a Microsoft 365 Copilot license yet, you can still practice by opening an existing file from your OneDrive and making one edit yourself.",
+  "original_title": "How to Ask GitHub Copilot to Turn Your Notes Into a Word or Excel File"
+}

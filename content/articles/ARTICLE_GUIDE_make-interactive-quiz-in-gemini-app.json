@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "make-interactive-quiz-in-gemini-app",
+    "company": "Google",
+    "tool": "Gemini",
+    "icon": "🧩",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://support.google.com/gemini/answer/16275879",
+        "title": "Create quizzes, flashcards, practice tests & more in Gemini Apps"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-17T04:25:32.150Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0053589,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-17T04:25:41.681Z",
+    "slug": "how-to-make-an-interactive-quiz-in-the-gemini-app-step-by-step",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"canvas\", \"hint\", \"more questions\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\")."
+      ],
+      "wordCount": 1482
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide with friendly tone and clear step-by-step instructions. The What this means for you section is present and practical, beginner-level terms are explained, and the content is suitable for everyday people. Minor opportunity to describe the Add files option screen for readers who may not see it immediately.",
+      "_aiCost": 0.0038706,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-17T04:27:41.453Z",
+    "seo": {
+      "keywords": [
+        "make an interactive quiz in gemini",
+        "create a quiz with gemini",
+        "gemini app quiz",
+        "share gemini quiz by link",
+        "gemini quiz prompt",
+        "gemini quiz for students",
+        "gemini quiz follow-up questions"
+      ],
+      "seo_title": "How to Make an Interactive Quiz in the Gemini App",
+      "meta_description": "Type a short prompt in the Gemini app to get a quiz you take on screen, with hints and follow-up questions, then share it by link.",
+      "keresesek": [
+        "make an interactive quiz in canva"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-17T04:28:23.163Z"
+    },
+    "fact_verified_at": "2026-12-17T04:29:32.226Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Make an Interactive Quiz in the Gemini App — Step by Step\"\nsubtitle: \"Type one prompt, take the quiz with hints and follow-up questions, then share it by link. Works for students, parents and teachers alike.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Google\"\ntool: \"Gemini\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"gemini\", \"quiz\", \"studying\"]\n---\n\n# How to Make an Interactive Quiz in the Gemini App — Step by Step\n\n> **In short:** You can type a short prompt in the Gemini app, get a quiz you take right on screen, and share it by link. Work or school Google Accounts cannot share quizzes, and you should check the answers against your own material.\n\nQuizzes are one of the fastest ways to find out what you actually remember. Students use them before a test, parents use them for homework review, and teachers use them to check understanding. This guide shows you how to create a quiz in Gemini, take it, get more questions, and share it with someone else.\n\n## Before you start\n\n- **A Google Account that can sign in to Gemini.** Work or school accounts can create quizzes but cannot share them, so a personal account is the safer choice for sharing.\n- **A computer with a web browser.** This guide follows the computer version at gemini.google.com. For other versions, the official Gemini help center has the details.\n- **Time:** about 15 minutes for the whole guide, including taking one quiz.\n\n## Step 1 — Open Gemini and sign in\n\nGo to gemini.google.com in your browser and sign in with your Google Account. You should see an empty chat with a message box at the bottom of the page. That message box is where you type everything in this guide. If you are asked to sign in, follow the on-screen prompts. The official Gemini help center has step-by-step sign-in instructions if you get stuck.\n\nOnce you are signed in, Gemini is ready for your first request. Nothing has been created yet, so there is nothing to undo if you make a mistake here.\n\n💬 Example: \"Create a quiz about the planets in our solar system.\"\n\nYou'll know it worked when you are signed in and the message box is visible at the bottom of the chat.\n\n## Step 2 — Type a quiz prompt\n\nClick inside the **text box** at the bottom of the chat. Start your prompt with what you want Gemini to create, then add the topic or material you want to study. Starting with \"Create a quiz about\" is the simplest pattern, and it works well for most topics. Be specific: a topic like \"the American Revolution for a 7th grade test\" gives better questions than just \"history.\"\n\nAfter you type, press Enter or click the send option that appears next to the text box. Gemini will read your request and begin building the quiz. This can take a moment, so wait before typing anything else.\n\n💬 Example: \"Create a quiz about [your topic] with [number] multiple-choice questions for [grade level] students.\"\n\nYou'll know it worked when your message appears in the chat and Gemini starts preparing a response.\n\n## Step 3 — Add your own notes (optional)\n\nIf you want the quiz to match your class notes or a textbook chapter, upload that material first. Look for the **Add files** option near the text box and click it. Then pick the file you want from your computer. The file gives Gemini context, so the questions come from your material instead of general knowledge.\n\nAttach the file, then type your prompt as in Step 2 and click Submit. Your quiz will open in the **Canvas panel** on the right side of the screen. If the file does not attach, check that it is in a format Gemini supports; the official help center lists the file types.\n\n💬 Example: \"Create a quiz about the attached chapter on photosynthesis with [number] questions.\"\n\nYou'll know it worked when the quiz opens in the Canvas panel and its questions reflect the file you attached.\n\n**Important:** Gemini can make mistakes, and it cannot know exactly what your teacher will test. Always check the answers against your own notes before you rely on them.\n\n## Step 4 — Take the quiz\n\nRead the first question in the Canvas panel and choose your answer. Once you have answered, move forward with **Next**. If you need to revisit an earlier question, use **Back**.\n\nIf you are stuck, click **Hint** for a clue without the full answer. You can also ask about the topic yourself. Type your question in the **text box on the left** and click Submit. Gemini answers in the chat, so you can keep learning without leaving the quiz.\n\n💬 Example: \"Can you explain why plants need sunlight, in simpler words?\"\n\nYou'll know it worked when your answers move you from question to question and a hint appears when you click Hint.\n\n## Step 5 — Get more questions and review your results\n\nWhen you finish the quiz, click **More questions** to generate a fresh set on the same topic. This is useful when you want more practice before a test. After you complete a quiz, wait a moment: Gemini shares your strengths and the areas you should focus on.\n\nRead those focus areas carefully. They show you where to spend your next study session. Then take the new set of questions and compare how you do.\n\n💬 Example: \"Make a harder version of this quiz, focusing on the topics I got wrong.\"\n\nYou'll know it worked when a new set of questions appears and, after your last answer, you see a short summary of your strengths and focus areas.\n\n## Step 6 — Share the quiz with a link\n\nOpen the chat that contains your quiz. Click the quiz to open it in the Canvas panel. At the top, click **Share**. You will see a link that starts with g.co/gemini/share. Click **Copy link**, then paste it into a messaging app, an email draft or a forum thread. Anyone with the link can take the quiz.\n\nYou can also use the sharing options for a social platform. At the bottom, click the platform you want and follow the on-screen instructions. If you see an option you do not recognize, skip it; the official help center explains each one.\n\n💬 Example: Paste the copied link into a message with: \"Here's a practice quiz on our chapter. Take it once and tell me your score.\"\n\nYou'll know it worked when the person you sent it to can open the link and start the quiz.\n\n**Remember:** If you are signed in with a work or school Google Account, the Share option will not work for quizzes.\n\n## Step 7 — Add a leaderboard (optional)\n\nLeaderboards are optional and add a bit of friendly competition. When you share the quiz, look for the **toggle** that adds a leaderboard and switch it on. Anonymous scores are then visible to everyone who takes the quiz and to you as the creator, but no names appear. Each person sees where their score ranks compared with others.\n\nOnly each person's first score appears on the leaderboard. Anyone can retake the quiz, but later attempts will not change the ranking. This optional extra takes about 5 more minutes to set up and check.\n\n💬 Example: Turn on the leaderboard toggle, then share the link with your study group.\n\nYou'll know it worked when the leaderboard appears for the quiz and shows scores without names.\n\n## Common mistakes\n\n- **Using a work or school account to share.** These accounts cannot share practice tests or quizzes. Fix it by using a personal Google Account for anything you want to send to others.\n- **Trusting every answer without checking.** Gemini may get facts wrong or miss your teacher's exact focus. Fix it by comparing the answers with your notes or textbook before studying from them.\n- **Writing a vague prompt.** \"Quiz on science\" gives generic questions. Fix it by naming the topic, number of questions and level, as in the examples above.\n\n## What this means for you\n\n- **In everyday life:** A parent can upload a chapter from a child's homework and get a quick quiz for the car ride to school.\n- **For your business or work:** A teacher can create a short review quiz from lesson notes and share the link with a class, if the teacher uses a personal account for sharing.\n- **If you're just getting started:** Begin with one topic you know well. A small quiz helps you learn the buttons without pressure.\n\n## Try it now\n\nOpen gemini.google.com and type: \"Create a quiz about [your topic] with [number] questions.\" Take the quiz, click Hint once, and see how the results look. That is the whole process, and you have now made your first interactive quiz.",
+  "original_title": "How to make an interactive quiz in the Gemini app"
+}

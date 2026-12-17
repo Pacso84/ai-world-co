@@ -67,11 +67,12 @@
       ],
       "audience": "both",
       "level": "beginner",
-      "status": "todo",
+      "status": "done",
       "priority": "requested",
       "requested_at": "2026-12-15T19:28:05.698Z",
       "proposed_by": "owner-chat-2026-12-15",
-      "sugo_alapu": true
+      "sugo_alapu": true,
+      "written_at": "2026-12-17T04:25:32.151Z"
     },
     {
       "id": "use-incognito-chat-in-claude",
@@ -11044,10 +11045,23 @@
       "audience": "both",
       "level": "intermediate",
       "angle": "Show how to describe a document or spreadsheet you need in plain words, check what Copilot created, and make small edits, noting the feature is in public preview and may not be available to everyone yet.",
-      "status": "todo",
+      "status": "done",
       "icon": "📄",
       "proposed_at": "2026-12-10T12:41:29.739Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-17T04:24:41.119Z",
+        "ok": true,
+        "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files",
+          "title": "Creating and editing Office files in the GitHub Copilot app - GitHub Docs"
+        }
+      ],
+      "written_at": "2026-12-17T04:25:09.070Z"
     },
     {
       "id": "how-to-use-claude-to-practice-a-job-interview-and-get-honest",
