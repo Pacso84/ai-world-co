@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-17T14:52:08.269Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0035918,
+    "original_draft": "2026-12-17T14-51-40-076Z_elevenlabs_Introducing_Eleven_Lipsync__our_first_lip_sync_mod.json",
+    "source_id": "elevenlabs",
+    "source_name": "ElevenLabs Blog (hivatalos)",
+    "source_link": "https://elevenlabs.io/blog/eleven-lipsync",
+    "source_links": [
+      "https://elevenlabs.io/blog/eleven-lipsync"
+    ],
+    "source_snippet_len": 111,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 3012,
+    "source_text_key": "f214f333d05c519f",
+    "source_overlap_words": 9,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-17T14:52:13.069Z",
+    "slug": "what-elevenlabs-eleven-lipsync-does-for-dubbed-videos",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 665
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer with clear explanations of technical terms, proper attribution of company claims, a helpful audience-segmented 'What this means for you' section, and a wrap-up that gives readers a concrete next step. No prohibited content, no invented facts or quotes, friendly and accessible tone throughout.",
+      "_aiCost": 0.002898,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-17T14:52:24.195Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-eleven-lipsync-to-add-lip-synced-translations-to-",
+    "image_v": 2,
+    "image_at": "2026-12-17T14:52:36.376Z",
+    "seo": {
+      "keywords": [
+        "ElevenLabs Eleven Lipsync",
+        "lip sync AI for dubbed videos",
+        "AI lip sync model",
+        "dubbed video mouth movements AI",
+        "ElevenLabs lip sync tool",
+        "localize videos with AI lip sync",
+        "Eleven Dubbing v2.5"
+      ],
+      "seo_title": "ElevenLabs' Eleven Lipsync Explained for Dubbed Videos",
+      "meta_description": "Eleven Lipsync rewrites on-screen mouths to match a translated audio track. Learn what it does, who it is aimed at, and what it means for you.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-17T14:52:42.598Z"
+    },
+    "fact_verified_at": "2026-12-17T14:53:37.666Z"
+  },
+  "article_markdown": "---\ntitle: \"What ElevenLabs' Eleven Lipsync Does for Dubbed Videos\"\nsubtitle: \"A plain-English look at a new tool that changes the mouths on screen so they match a translated voice track.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"ai-video\", \"dubbing\", \"voice-ai\", \"localization\", \"creators\"]\n---\n\n# What ElevenLabs' Eleven Lipsync Does for Dubbed Videos\n\n> **In short:** ElevenLabs has launched Eleven Lipsync, its first lip sync model. It rewrites the mouths of on-screen speakers so they match a new audio track, which means a translated video can look as well as sound local. It is available now in ElevenAPI, ElevenCreative, and ElevenLabs' hosted MCP.\n\nYou have probably watched a dubbed show where the voice is in your language but the speaker's mouth keeps forming the original words. It is a small mismatch, and it is distracting. ElevenLabs is aiming at that gap with a new tool.\n\n## The problem it tries to solve\n\nDubbing has improved on the audio side. A good dub can carry the speaker's voice, emotion, and timing into a new language. The picture, though, still shows the original words. Until now, ElevenLabs says, the usual fixes were expensive: reshoot the scene with local actors, or pay for computer-generated visuals for every market.\n\n## What Eleven Lipsync does\n\nA **lip sync model** is an AI that adjusts a person's mouth movements so they line up with a sound track. Eleven Lipsync works in a simple loop:\n\n- You give it a source video and a new audio track.\n- It changes the mouth of each active speaker so the lips match the new audio.\n- You get back a new video.\n\nElevenLabs says the model is trained to leave everyone else as they were filmed. A listener in a two-shot (a frame showing two people) or a person in a reaction shot keeps their original expression, even when the new audio has speech in it.\n\nIt also works alongside Eleven Dubbing v2.5, a separate model that handles the translated voice. The company describes Eleven Lipsync as the video layer, so the picture matches what viewers hear.\n\n## Who it is aimed at\n\nAccording to ElevenLabs, the tool is built for several groups:\n\n- **Video and creator platforms** that want to offer lip-synced localization inside their own products.\n- **Media and short-drama teams** who want to localize a catalog without reshoots.\n- **Brands and agencies** who want one spot that speaks each language on camera.\n- **Creators** dubbing face-to-camera videos for international viewers.\n- **Enterprise teams** localizing training, webinars, and executive messages.\n\nThe company also says it works beyond translation. As long as each speaker's new lines keep roughly the original length, you could re-voice an ad opening or swap one line in finished footage without a reshoot.\n\n## What this means for you\n\n- **If you make videos for an audience**: think about which clips would work better in other languages, such as a short face-to-camera message. Keep the lines close in length to the original.\n- **If you run a business or manage marketing**: a single campaign could reach several markets without a full reshoot per country. Check with your team on approvals and brand standards before publishing anything localized.\n- **If you're just getting started**: you don't need to build anything. Read the announcement and watch for how other creators use lip-synced dubs, so you know what the result looks like.\n- **If you already use it**: test one short clip with a single speaker first. Once that looks right, try a two-person scene and compare how the listener's expression stays unchanged.\n\n## Wrap-up\n\nEleven Lipsync is ElevenLabs' first attempt to fix the mismatch between a dubbed voice and the mouth on screen. It targets creators, media teams, and enterprises, and it is available today through ElevenAPI and ElevenCreative. For the next step, pick one short video you already have, think about who in another language would watch it, and read ElevenLabs' announcement to see whether the tool fits your project.",
+  "original_title": "Introducing Eleven Lipsync, our first lip sync model"
+}
