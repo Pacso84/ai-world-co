@@ -40,11 +40,12 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
 const VAGO_VEZERLO = '/assets/free/vago/vago.js';
-const STILUSOK = ['klasszikus', 'doboz', 'nagy'];
+// 🪟 2026-12-17: a szerkesztőablak (core/szerkeszto-oldal.js) is ezeket használja — exportálva, a kimenet változatlan
+export const STILUSOK = ['klasszikus', 'doboz', 'nagy'];
 const EROK = ['enyhe', 'kozepes', 'eros'];
-const NYELVEK = ['auto', 'en', 'hu', 'es'];
+export const NYELVEK = ['auto', 'en', 'hu', 'es'];
 // A nyílt forrású részek és licenceik (a lábjegyzet linkkel)
-const LICENCEK = [
+export const LICENCEK = [
   ['Mediabunny', 'https://mediabunny.dev', 'MPL-2.0'],
   ['transformers.js', 'https://github.com/huggingface/transformers.js', 'Apache-2.0'],
   ['Whisper', 'https://github.com/openai/whisper', 'MIT'],
@@ -59,7 +60,11 @@ const LICENCEK = [
 // 12-06 (záró átnézés I1): a Facebook/Instagram app belső böngészőjében (UA: FBAN/FBAV/FB_IAB/Instagram) a
 // kész videó letöltése sokszor nem működik → előbb a #vgInApp doboz („nyisd meg a böngésződben”) látszik,
 // a „Kipróbálom itt is” gombbal mégis indul (NEM tiltás — a user FB-appos mérése dönt majd).
-const BETOLTO = `(function () {
+// 🪟 2026-12-17 (szerkesztő, Task 5): függvénnyé emelve, hogy a szerkesztőablak (core/szerkeszto-oldal.js) a SAJÁT
+// vezérlőjét tölthesse ugyanezzel a betöltővel; a régi lap a VAGO_VEZERLO-val bájtra ugyanazt kapja, mint eddig.
+// A rejtett eszköz-doboz mindkét lapon a #vgApp (a szerkesztőben a #szApp köré tett burok).
+export function betoltoJs(vezerlo) {
+  return `(function () {
   var kell = ['VideoDecoder', 'VideoEncoder', 'AudioDecoder', 'AudioEncoder', 'WebAssembly', 'Worker'];
   var doboz = document.getElementById('vgHiany');
   var app = document.getElementById('vgApp');
@@ -73,7 +78,7 @@ const BETOLTO = `(function () {
   }
   function indit() {
     try {
-      new Function('u', 'return import(u)')('${VAGO_VEZERLO}').then(null, hiba);
+      new Function('u', 'return import(u)')('${vezerlo}').then(null, hiba);
     } catch (e) { hiba(); }
   }
   var ua = (window.navigator && window.navigator.userAgent) || '';
@@ -87,6 +92,7 @@ const BETOLTO = `(function () {
   }
   indit();
 })();`;
+}
 
 // ── A LAP SAJÁT KINEZETE ─────────────────────────────────────────────────────
 // A közös `fx-` osztályok (fejléc, gomb, jelvény, papírlap, számozott sáv) a style.css-ből jönnek;
@@ -283,7 +289,7 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
   <p class="vg-lab">${esc(v.lic)} ${LICENCEK.map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
 </div>
 <script type="application/json" id="vgSz">${jsonBe(adat)}</script>
-<script>${BETOLTO}</script>`;
+<script>${betoltoJs(VAGO_VEZERLO)}</script>`;
 }
 
 /** A Kreátor-műhely papírlapja: a kilenc lépés ikonjai egy sorban (dísz, a szöveg a lépéslistában van). */

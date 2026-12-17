@@ -69,6 +69,7 @@ import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
 import { vagoLibMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
+import { SZERKESZTO_BE, szerkesztoHtml } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
 import { vagoSzoveg } from '../core/videovago-szoveg.js';
 import { KVIZ_BE, KVIZ_ATIRANYITAS } from '../core/kviz.js';   // 🧭 2026-12-08: a kvíz megszűnt (user) → 301 /tools
 import { MI_CIMKE_BE, MI_CIMKE_UT, miCimkeHtml } from '../core/mi-cimke-oldal.js';   // 🏷️ 2026-12-08: „Kell-e MI-címke?” segítő (a kapcsoló KI)
@@ -3486,11 +3487,17 @@ function buildPromptBuilderPage() {
 
 // 🎬 VIDEÓVÁGÓ + KREÁTOR-MŰHELY (2026-12-06, Task 7) — CSAK a KREATOR_MUHELY_BE kapcsolóval készül el (alapból KI).
 // A szöveg a core/videovago-szoveg.js-ből jön (három nyelven); oldalanként EGY hirdetés, az eszköz ALATT.
+// 🪟 2026-12-17 (szerkesztő, Task 5): SZERKESZTO_BE → az új szerkesztőablak (core/szerkeszto-oldal.js), a cím, a leírás és a
+// JSON-LD név a sz.szerk-ből (a név a cím kettőspont előtti része: „Video Editor in Your Browser”); KI → a régi lap, változatlanul.
 function buildVideoCutterPage() {
   const sz = vagoSzoveg(LANG);
-  return pageShell({ title: `${sz.vago.title} — ${SITE.name}`, description: sz.vago.meta, noIntro: true,
-    pagePath: `${VAGO_UTAK.vago}.html`, jsonld: eszkozJsonLd(sz.vago.name, sz.vago.meta, VAGO_UTAK.vago),
-    bodyContent: vagoHtml(sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG) }) });
+  const opts = { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG) };
+  const cim = SZERKESZTO_BE ? sz.szerk.title : sz.vago.title;
+  const leiras = SZERKESZTO_BE ? sz.szerk.meta : sz.vago.meta;
+  const nev = SZERKESZTO_BE ? sz.szerk.title.split(':')[0] : sz.vago.name;
+  return pageShell({ title: `${cim} — ${SITE.name}`, description: leiras, noIntro: true,
+    pagePath: `${VAGO_UTAK.vago}.html`, jsonld: eszkozJsonLd(nev, leiras, VAGO_UTAK.vago),
+    bodyContent: SZERKESZTO_BE ? szerkesztoHtml(sz, opts) : vagoHtml(sz, opts) });
 }
 function buildCreatorsPage() {
   const sz = vagoSzoveg(LANG);
