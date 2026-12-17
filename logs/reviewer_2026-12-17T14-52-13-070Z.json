@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-17T14:52:08.506Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00355487,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-17T14-51-40-076Z_elevenlabs_Introducing_Eleven_Lipsync__our_first_lip_sync_mod.json",
+      "article": "ARTICLE_2026-12-17T14-51-40-076Z_elevenlabs_Introducing_Eleven_Lipsync__our_first_lip_sync_mod.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.002898
+    }
+  ],
+  "finished_at": "2026-12-17T14:52:13.070Z",
+  "duration_seconds": 4.564
+}

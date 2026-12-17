@@ -1,102 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179736199623313",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-15T19:13:16.233Z",
-      "updated": "2026-12-15T19:13:48.709Z"
-    },
-    {
-      "id": "t179736202871038",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-15T19:13:48.710Z",
-      "updated": "2026-12-15T19:14:06.686Z"
-    },
-    {
-      "id": "t179736204668717",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-15T19:14:06.687Z",
-      "updated": "2026-12-15T19:14:23.310Z"
-    },
-    {
-      "id": "t17973620633116",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-15T19:14:23.311Z",
-      "updated": "2026-12-15T19:14:49.013Z"
-    },
-    {
-      "id": "t179739160076552",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-16T03:26:40.765Z",
-      "updated": "2026-12-16T03:26:52.810Z"
-    },
-    {
-      "id": "t179739161281293",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-16T03:26:52.812Z",
-      "updated": "2026-12-16T03:27:41.845Z"
-    },
-    {
-      "id": "t179739166184793",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-16T03:27:41.847Z",
-      "updated": "2026-12-16T03:27:42.045Z"
-    },
-    {
-      "id": "t179739166210572",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-16T03:27:42.105Z",
-      "updated": "2026-12-16T03:28:55.326Z"
-    },
-    {
-      "id": "t179739173532789",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-16T03:28:55.327Z",
-      "updated": "2026-12-16T03:29:06.054Z"
-    },
-    {
-      "id": "t179739174605848",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-16T03:29:06.058Z",
-      "updated": "2026-12-16T03:29:26.185Z"
-    },
-    {
-      "id": "t179739176618674",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-16T03:29:26.186Z",
-      "updated": "2026-12-16T03:29:32.627Z"
-    },
-    {
-      "id": "t179739177262990",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-16T03:29:32.629Z",
-      "updated": "2026-12-16T03:30:40.369Z"
-    },
-    {
       "id": "t179739184042362",
       "title": "Run guide",
       "status": "done",
@@ -479,41 +383,105 @@
       "agent": "publisher",
       "created": "2026-12-17T04:28:49.951Z",
       "updated": "2026-12-17T04:29:22.516Z"
+    },
+    {
+      "id": "t179751905719447",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-17T14:50:57.194Z",
+      "updated": "2026-12-17T14:50:57.404Z"
+    },
+    {
+      "id": "t179751905740656",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-17T14:50:57.406Z",
+      "updated": "2026-12-17T14:51:40.093Z"
+    },
+    {
+      "id": "t179751910009584",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-17T14:51:40.095Z",
+      "updated": "2026-12-17T14:51:40.296Z"
+    },
+    {
+      "id": "t17975191003523",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-17T14:51:40.352Z",
+      "updated": "2026-12-17T14:52:08.291Z"
+    },
+    {
+      "id": "t179751912829355",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-17T14:52:08.293Z",
+      "updated": "2026-12-17T14:52:13.084Z"
+    },
+    {
+      "id": "t179751913308678",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-17T14:52:13.086Z",
+      "updated": "2026-12-17T14:52:24.210Z"
+    },
+    {
+      "id": "t179751914430583",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-17T14:52:24.305Z",
+      "updated": "2026-12-17T14:52:24.536Z"
+    },
+    {
+      "id": "t179751914453783",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-17T14:52:24.537Z",
+      "updated": "2026-12-17T14:52:24.776Z"
+    },
+    {
+      "id": "t179751914482587",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-17T14:52:24.825Z",
+      "updated": "2026-12-17T14:52:36.423Z"
+    },
+    {
+      "id": "t179751915642591",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-17T14:52:36.425Z",
+      "updated": "2026-12-17T14:52:42.615Z"
+    },
+    {
+      "id": "t179751916261754",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-17T14:52:42.617Z",
+      "updated": "2026-12-17T14:52:52.398Z"
+    },
+    {
+      "id": "t17975191724003",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-17T14:52:52.400Z",
+      "updated": "2026-12-17T14:53:24.089Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179653510556829",
-      "level": "success",
-      "text": "4 hír + 1 útmutató publikálva (költség: $0.0580).",
-      "agent": "ceo",
-      "at": "2026-12-06T05:31:45.568Z",
-      "loud": false
-    },
-    {
-      "id": "n17965757631891",
-      "level": "warn",
-      "text": "📨 guide → ceo: Kell még adat: \"How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\" — az Ellenőrző tényt/forrást kér",
-      "agent": "guide",
-      "at": "2026-12-06T16:49:23.189Z",
-      "loud": false
-    },
-    {
-      "id": "n179657582073227",
-      "level": "info",
-      "text": "SEO: 2 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-06T16:50:20.732Z",
-      "loud": false
-    },
-    {
-      "id": "n179657584036013",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid — you've got a nice mix of practical how-tos (writing emails, resumes, bios) and helpful explainers (what AI is good at, privacy tips, fact-checking). One small note: articles 4",
-      "agent": "publisher",
-      "at": "2026-12-06T16:50:40.360Z",
-      "loud": false
-    },
     {
       "id": "n179657586040825",
       "level": "success",
@@ -1281,27 +1249,41 @@
       "agent": "ceo",
       "at": "2026-12-17T04:29:22.568Z",
       "loud": false
+    },
+    {
+      "id": "n179751914419640",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Eleven Lipsync to add lip-synced translations to your videos\"",
+      "agent": "pairing",
+      "at": "2026-12-17T14:52:24.196Z",
+      "loud": false
+    },
+    {
+      "id": "n17975191626001",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-17T14:52:42.600Z",
+      "loud": false
+    },
+    {
+      "id": "n179751918273863",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). Your 10-article launch lineup covers real, useful ground—study help, writing tasks, privacy awareness, workplace templates, and everyday know-how. That's a solid, people-first mix that matches your \"A",
+      "agent": "publisher",
+      "at": "2026-12-17T14:53:02.738Z",
+      "loud": false
+    },
+    {
+      "id": "n179751920413636",
+      "level": "success",
+      "text": "1 hír + 0 útmutató publikálva (költség: $0.0110).",
+      "agent": "ceo",
+      "at": "2026-12-17T14:53:24.136Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179634326530983",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"Meet Muse Charm, the First Device Made Just for Your Muse\" (?/10)",
-      "ref": "2026-12-04T00-10-23-913Z_meta-ai_Meet_Muse_Charm__the_First_Device_Made_Just_for_Yo.json",
-      "at": "2026-12-04T00:14:25.309Z"
-    },
-    {
-      "id": "m179634326883926",
-      "from": "ellenorzo",
-      "to": "iro",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research\" (?/10)",
-      "ref": "2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
-      "at": "2026-12-04T00:14:28.839Z"
-    },
     {
       "id": "m179634328883649",
       "from": "pairing",
@@ -2675,6 +2657,25 @@
       "text": "6 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-17T04:41:26.233Z"
+    },
+    {
+      "id": "m179751914419634",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use Eleven Lipsync to add lip-synced translations to your videos\"",
+      "ref": "how-to-use-eleven-lipsync-to-add-lip-synced-translations-to-",
+      "open": true,
+      "at": "2026-12-17T14:52:24.196Z"
+    },
+    {
+      "id": "m179751917234473",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-17T14:52:52.344Z"
     }
   ]
 }

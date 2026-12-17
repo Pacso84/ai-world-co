@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.0079314,
+  "at": "2026-12-17T14:53:25.931Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-17T14-51-40-076Z_elevenlabs_Introducing_Eleven_Lipsync__our_first_lip_sync_mod.json",
+      "cim": "Introducing Eleven Lipsync, our first lip sync model",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrást: az Eleven Lipsync elérhető az ElevenAPI-ban, ElevenCreative-ban és az ElevenLabs hosted MCP-ben; az Eleven Dubbing v2.5-tel együtt működik; a beszélők ajkait szinkronizálja, miközben a hallgatókét változatlanul hagyja; video platformokat, médiacsapatokat, márkákat,"
+    },
+    {
+      "file": "ARTICLE_2026-09-02T12-33-35-117Z_picsart_Qwen_Image_3_0_Pro_is_now_in_Picsart__what_it_does.json",
+      "cim": "Qwen Image 3.0 Pro is now in Picsart: what it does and how to use it",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-a-meeting-transcript-into-a-to-do-list-with-owners-and-.json",
+      "cim": "Turn a meeting transcript into a to-do list with owners and deadlines using Cohere",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-27T04-21-27-239Z_openai-blog_Learning_never_stops__How_AI_makes_learning_contin.json",
+      "cim": "Learning never stops: How AI makes learning continuous",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk egy útmutató a ChatGPT napi tanulási szokásokhoz. Nem tartalmaz konkrét ténybeli állításokat a ChatGPT funkcióiról vagy statisztikáiról, amelyek közvetlenül ellentmondanának a forrásnak. A forrás az aggregált tanulási mintákról szól, míg a cikk általános tanácsokat ad."
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-a-messy-product-review-into-a-polished-testimonial-with.json",
+      "cim": "Turn a messy product review into a polished testimonial with Gemini",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-06T03-46-23-235Z_cohere-blog_Cohere_and_PwC_partnership_announcement.json",
+      "cim": "Cohere and PwC partnership announcement",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása alátámasztott: a globális szövetség első indítása Kanadában, a North mint a Cohere biztonságos ügynöki AI platformja, telepítési lehetőségek (privát felhő, helyszíni, légmentesen elszigetelt), és felhasználási esetek (vállalati keresés, tudáshozzáférés, mély kutatás,"
+    }
+  ]
+}
