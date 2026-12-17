@@ -1285,16 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179634328883649",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to Get and Set Up Your Muse Charm Device\"",
-      "ref": "how-to-get-and-set-up-your-muse-charm-device",
-      "open": true,
-      "at": "2026-12-04T00:14:48.836Z"
-    },
-    {
       "id": "m179634353752831",
       "from": "designer",
       "to": "team",
@@ -2676,6 +2666,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
       "ref": "mobile",
       "at": "2026-12-17T14:52:52.344Z"
+    },
+    {
+      "id": "m179751991102062",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-17T15:05:11.020Z"
     }
   ]
 }
