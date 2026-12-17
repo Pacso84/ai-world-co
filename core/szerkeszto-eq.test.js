@@ -34,10 +34,13 @@ t('🔒 az eq.js semmit nem tárol, és Node-importja sincs', () => {
 });
 
 t('🎧 a kódolóban az eqRender a két hangszál KÖZÖS kimenetén fut (nem csak az eredeti ágon)', () => {
-  assert.ok(/import \{ eqRender \} from '\.\/eq\.js'/.test(KOD), 'az eqRender be van importálva');
-  assert.equal(KOD.split('eqRender(').length - 1, 1, 'az eqRender egyetlen helyen hívódik');
+  assert.ok(/import \{ eqAlkalmaz \} from '\.\/eq\.js'/.test(KOD), 'az eqAlkalmaz be van importálva');
+  assert.equal(KOD.split('eqAlkalmaz(').length - 1, 1, 'az EQ egyetlen helyen hívódik');
+  assert.ok(!KOD.includes('eqRender('), 'a kódoló nem hív közvetlenül eqRender-t (a hibakezelő eqAlkalmaz-on át megy)');
   const hangLezar = KOD.slice(KOD.indexOf('async function hangLezar()'), KOD.indexOf('async function tisztaHangSzal()'));
-  assert.ok(hangLezar.includes('await eqRender('), 'az eqRender a közös hangLezar()-ban fut');
+  assert.ok(hangLezar.includes('await eqAlkalmaz('), 'az EQ a közös hangLezar()-ban fut');
+  assert.ok(hangLezar.includes('extra.eqHiba'), 'a hibát a felületnek jelzi');
+  assert.ok(EQ.includes('await eqRender(egy, dbk)'), 'az eqRender az eqAlkalmaz-ban, try/catch-csel fut');
   const tisztaSzal = KOD.slice(KOD.indexOf('async function tisztaHangSzal()'), KOD.indexOf('async function hangSzal()'));
   const eredetiSzal = KOD.slice(KOD.indexOf('async function hangSzal()'), KOD.indexOf('try {\n    await Promise.all'));
   for (const [nev, sz] of [['tisztaHangSzal', tisztaSzal], ['hangSzal', eredetiSzal]]) {
@@ -70,11 +73,13 @@ function hamisCtx(nev, naplo) {
       const f = { type: null, frequency: hamisParam(0), gain: hamisParam(0), Q: hamisParam(1), kotesek: [], connect(x) { f.kotesek.push(x); }, disconnect() { f.kotesek = []; } };
       naplo.szurok.push(f); return f;
     }
-    createMediaElementSource(m) { naplo.elemek.push(m); const s = { kotesek: [], connect(x) { s.kotesek.push(x); }, disconnect() { s.kotesek = []; } }; naplo.forrasok.push(s); return s; }
+    createMediaElementSource(m) {
+      if (naplo.forrasHiba || m.forrasVan) { const e = new Error('InvalidStateError'); e.name = 'InvalidStateError'; throw e; }
+      m.forrasVan = true; naplo.elemek.push(m); const s = { kotesek: [], connect(x) { s.kotesek.push(x); }, disconnect() { s.kotesek = []; } }; naplo.forrasok.push(s); return s; }
     createBufferSource() { const s = { buffer: null, kotesek: [], connect(x) { s.kotesek.push(x); }, start() { s.inditva = true; } }; naplo.bufferForrasok.push(s); return s; }
     async resume() { this.state = 'running'; }
     async close() { this.state = 'closed'; }
-    async startRendering() { return { kiment: true, arg: this.arg }; }
+    async startRendering() { if (naplo.renderHiba) throw new Error('render'); return { kiment: true, arg: this.arg }; }
   };
 }
 function hamisMedia() {
@@ -139,7 +144,9 @@ t('↔️ eqElo: megkerul(true) a forrást a kimenetre köti, megkerul(false) vi
     e.megkerul(false);
     assert.deepEqual(src.kotesek, [naplo.szurok[0]], 'vissza a szűrőkre');
     e.bezar();
-    assert.equal(ctx.state, 'closed');
+    assert.notEqual(ctx.state, 'closed', 'a kontextus él: az elem hangja csak rajta át szól, zárva néma maradna');
+    assert.deepEqual(src.kotesek, [ctx.destination], 'bezár után a forrás közvetlenül a kimenetre köt — az elem HALLHATÓ');
+    assert.ok(naplo.szurok.every(f => f.kotesek.length === 0), 'a szűrők leválasztva');
     assert.equal(m.figyelok.play, undefined, 'a lejátszás-figyelő leszedve');
     e.beallit([1, 1, 1, 1, 1]);   // bezárás után nem épül újra
     assert.equal(naplo.kontextusok.length, 1);
@@ -165,6 +172,143 @@ t('💾 eqRender: OfflineAudioContext ugyanazzal a lánccal, a puffer méretéve
     const ures = { length: 0, numberOfChannels: 1, sampleRate: 16000 };
     assert.equal(await eqRender(ures, [1, 0, 0, 0, 0]), ures);
   });
+});
+
+t('♻️ eqElo: ugyanazzal az elemmel második példány NEM dob, újrahasználja a forrást; a bezár után is hallható marad', async () => {
+  await kornyezet(async (naplo, { eqElo }) => {
+    const m = hamisMedia();
+    const e1 = eqElo(m);
+    e1.beallit([3, 0, 0, 0, 0]);
+    const src = naplo.forrasok[0], ctx = naplo.kontextusok[0];
+    e1.bezar();
+    const e2 = eqElo(m);
+    assert.doesNotThrow(() => e2.beallit([0, 0, 5, 0, 0]), 'a második eqElo nem dob InvalidStateError-t');
+    assert.equal(naplo.kontextusok.length, 1, 'ugyanaz a kontextus');
+    assert.equal(naplo.forrasok.length, 1, 'nincs második createMediaElementSource');
+    assert.equal(naplo.szurok.length, 10, 'az új példány saját 5 szűrőt épít');
+    assert.deepEqual(src.kotesek, [naplo.szurok[5]], 'a forrás az ÚJ lánc első szűrőjére megy');
+    assert.equal(naplo.szurok[7].gain.value, 5, 'a második példány értékei élnek');
+    e2.bezar();
+    assert.deepEqual(src.kotesek, [ctx.destination], 'a végén is hallható');
+    assert.notEqual(ctx.state, 'closed');
+  });
+});
+
+t('🛟 eqElo: ha a createMediaElementSource elbukik, nem dob, az elem érintetlen marad, a beállítások üres műveletek', async () => {
+  await kornyezet(async (naplo, { eqElo }) => {
+    naplo.forrasHiba = true;
+    const m = hamisMedia();
+    const e = eqElo(m);
+    assert.doesNotThrow(() => { e.beallit([4, 2, 0, -1, -2]); m.jatsz(); e.megkerul(true); e.beallit(null); e.megkerul(false); });
+    assert.equal(naplo.szurok.length, 0, 'nem épült szűrő');
+    assert.equal(naplo.forrasok.length, 0, 'nincs forrás: az elem a megszokott módon szól');
+    assert.equal(naplo.kontextusok[0].state, 'closed', 'a félig kész kontextus eldobva');
+    assert.doesNotThrow(() => e.bezar());
+    // a hiba után a második példány sem dob, és nem is épít (nincs létrehozott forrás)
+    naplo.forrasHiba = false;
+    const e2 = eqElo(m);
+    assert.doesNotThrow(() => e2.beallit([1, 1, 1, 1, 1]));
+  });
+});
+
+t('🪟 eqRender: OfflineAudioContext híján a webkitOfflineAudioContext-et használja; egyik sincs → hiba (az eqAlkalmaz elkapja)', async () => {
+  await kornyezet(async (naplo, { eqRender }) => {
+    const regiO = globalThis.OfflineAudioContext;
+    globalThis.webkitOfflineAudioContext = regiO; delete globalThis.OfflineAudioContext;
+    try {
+      const ki = await eqRender({ length: 10, numberOfChannels: 1, sampleRate: 16000 }, [1, 0, 0, 0, 0]);
+      assert.ok(ki.kiment, 'a webkit-es osztály futott');
+      delete globalThis.webkitOfflineAudioContext;
+      await assert.rejects(() => eqRender({ length: 10, numberOfChannels: 1, sampleRate: 16000 }, [1, 0, 0, 0, 0]), /NINCS_OFFLINE_AUDIO/);
+    } finally { delete globalThis.webkitOfflineAudioContext; globalThis.OfflineAudioContext = regiO; }
+  });
+});
+
+// ---------- eqAlkalmaz: az export SOSE bukik az EQ miatt ----------
+class HamisPuffer {
+  constructor({ length, numberOfChannels, sampleRate }) {
+    HamisPuffer.db++;
+    this.length = length; this.numberOfChannels = numberOfChannels; this.sampleRate = sampleRate;
+    this.csat = Array.from({ length: numberOfChannels }, () => new Float32Array(length));
+  }
+  getChannelData(c) { return this.csat[c]; }
+  copyToChannel(src, c, eltol = 0) { this.csat[c].set(src, eltol); }
+}
+HamisPuffer.db = 0;
+const darab = (n, ertek, sr = 1000) => { const b = new HamisPuffer({ length: n, numberOfChannels: 1, sampleRate: sr }); b.csat[0].fill(ertek); return b; };
+
+async function alkalmazKornyezet(fn) {
+  const regi = globalThis.AudioBuffer;
+  globalThis.AudioBuffer = HamisPuffer;
+  try { await kornyezet(fn); } finally { if (regi === undefined) delete globalThis.AudioBuffer; else globalThis.AudioBuffer = regi; }
+}
+
+t('✅ eqAlkalmaz: rendben → egy szűrt puffer, ok = null; a darabok kiürülnek', async () => {
+  await alkalmazKornyezet(async (naplo, { eqAlkalmaz }) => {
+    const darabok = [darab(1000, 0.1), darab(500, 0.2)];
+    const r = await eqAlkalmaz(darabok, [3, 0, 0, 0, 0]);
+    assert.equal(r.ok, null);
+    assert.equal(r.lista.length, 1);
+    assert.ok(r.lista[0].kiment, 'az eqRender eredménye megy tovább');
+    assert.deepEqual(naplo.kontextusok[0].arg, [1, 1500, 1000], 'az összefűzött hossz renderelődik');
+    assert.equal(darabok.length, 0);
+  });
+});
+
+t('💥 eqAlkalmaz: ha az eqRender elbukik → szűretlen összefűzött hang + ok = "hiba" (az export megy tovább)', async () => {
+  await alkalmazKornyezet(async (naplo, { eqAlkalmaz }) => {
+    naplo.renderHiba = true;
+    const r = await eqAlkalmaz([darab(1000, 0.1), darab(500, 0.2)], [3, 0, 0, 0, 0]);
+    assert.equal(r.ok, 'hiba');
+    assert.equal(r.lista.length, 1);
+    const egy = r.lista[0];
+    assert.equal(egy.length, 1500, 'a teljes szűretlen hang megvan');
+    assert.equal(egy.csat[0][0], Math.fround(0.1)); assert.equal(egy.csat[0][999], Math.fround(0.1)); assert.equal(egy.csat[0][1000], Math.fround(0.2), 'a darabhatár helyén, érintetlenül');
+  });
+});
+
+t('🙅 eqAlkalmaz: nincs OfflineAudioContext sem webkit-es → ok = "hiba", szűretlen hang', async () => {
+  await alkalmazKornyezet(async (naplo, { eqAlkalmaz }) => {
+    const regiO = globalThis.OfflineAudioContext; delete globalThis.OfflineAudioContext;
+    try {
+      const egyetlen = darab(800, 0.3);
+      const r = await eqAlkalmaz([egyetlen], [1, 0, 0, 0, 0]);
+      assert.equal(r.ok, 'hiba');
+      assert.equal(r.lista[0], egyetlen, 'egyetlen darabnál nincs másolás, ugyanaz a puffer megy tovább');
+    } finally { globalThis.OfflineAudioContext = regiO; }
+  });
+});
+
+t('⏳ eqAlkalmaz: 20 percnél hosszabb hang → ok = "hossz", nem renderel és nem is fűz össze; a darabok érintetlenek', async () => {
+  await alkalmazKornyezet(async (naplo, { eqAlkalmaz, EQ_MAX_MP }) => {
+    assert.equal(EQ_MAX_MP, 1200);
+    const darabok = [darab(1000 * 700, 0.1), darab(1000 * 600, 0.2)];   // 1300 mp @ 1 kHz
+    HamisPuffer.db = 0;
+    const r = await eqAlkalmaz(darabok, [3, 0, 0, 0, 0]);
+    assert.equal(r.ok, 'hossz');
+    assert.equal(naplo.kontextusok.length, 0, 'nincs OfflineAudioContext');
+    assert.equal(HamisPuffer.db, 0, 'nincs összefűzött (nagy) puffer');
+    assert.deepEqual(r.lista, darabok, 'a szűretlen darabok mennek tovább');
+    // pont a határon még renderel
+    const hatar = await eqAlkalmaz([darab(1000 * 1200, 0.1)], [3, 0, 0, 0, 0]);
+    assert.equal(hatar.ok, null);
+  });
+});
+
+t('🛑 eqAlkalmaz: megszakításnál a render hibája továbbdobódik (nem nyeli el)', async () => {
+  await alkalmazKornyezet(async (naplo, { eqAlkalmaz }) => {
+    naplo.renderHiba = true;
+    const jel = { aborted: true };
+    await assert.rejects(() => eqAlkalmaz([darab(1000, 0.1)], [3, 0, 0, 0, 0], jel), /render/);
+  });
+});
+
+t('🔔 a kódolóban a „hossz”/„hiba” jelzés és a szűretlen tartalék 1 s-os szeletekben megy, a jelzés hibája nem állítja meg az exportot', () => {
+  const hl = KOD.slice(KOD.indexOf('async function szeletKi('), KOD.indexOf('async function tisztaHangSzal()'));
+  assert.ok(/for \(const b of r\.lista\) await szeletKi\(b\)/.test(hl), 'a szűrt VAGY szűretlen lista is a szeletKi-n át megy');
+  assert.ok(/i \+= sr\)/.test(hl) && hl.includes('jel.aborted'), '1 s-os szeletek, megszakítható');
+  assert.ok(/try \{ extra\.eqHiba\(r\.ok\); \} catch/.test(hl), 'az eqHiba-hívás védett');
+  assert.ok(/if \(r\.ok && typeof extra\.eqHiba === 'function'\)/.test(hl), 'az eqHiba opcionális');
 });
 
 await sor;
