@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179634326135961",
-      "from": "iro",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research\" — javítva: Parameter counts (2.74T, 66B) and context window (1M) appear without attribution to MiniMax — reader may think they're verified facts; MSA2 and MFlashKV technical names lack clear attribution to company claims in the article text; újraküldöm.",
-      "ref": "2026-12-04T00-11-14-079Z_minimax-blog_MiniMax_M4__The_Intelligence_Frontier_Under_Comput.json",
-      "at": "2026-12-04T00:14:21.359Z"
-    },
-    {
       "id": "m179634326530983",
       "from": "ellenorzo",
       "to": "iro",
@@ -2675,6 +2666,15 @@
       "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
       "ref": "mobile",
       "at": "2026-12-17T04:28:49.938Z"
+    },
+    {
+      "id": "m179748248623391",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "6 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-17T04:41:26.233Z"
     }
   ]
 }

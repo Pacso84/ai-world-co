@@ -2,17 +2,13 @@
   "_meta": {
     "note": "FB-linkkorlát-őr. Írja: core/fb-link-guard.js a CI-ban. Helyben CSAK olvasd."
   },
-  "at": "2026-12-16T18:53:41.047Z",
+  "at": "2026-12-17T04:45:04.740Z",
   "riasztva": null,
   "utolsoDontes": "rendben",
   "alap": 50,
   "napok": {
     "2026-10-18": {
       "fb": 44,
-      "posztok": 8
-    },
-    "2026-10-17": {
-      "fb": 31,
       "posztok": 8
     },
     "2026-10-19": {
@@ -304,6 +300,11 @@
       "fb": 55,
       "th": 0,
       "posztok": 8
+    },
+    "2026-12-16": {
+      "fb": 77,
+      "th": 0,
+      "posztok": 10
     }
   }
 }
