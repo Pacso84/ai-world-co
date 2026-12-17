@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-17T20:19:12.534Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.0041306,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-17T20-16-59-902Z_google-ai-blog_Try_the_new_Google_Finance_app_on_iOS_for_real-tim.json",
+      "article": "ARTICLE_2026-12-17T20-16-59-902Z_google-ai-blog_Try_the_new_Google_Finance_app_on_iOS_for_real-tim.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0035448
+    }
+  ],
+  "finished_at": "2026-12-17T20:19:18.315Z",
+  "duration_seconds": 5.781
+}

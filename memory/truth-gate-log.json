@@ -1,23 +1,4 @@
 {
-  "2026-11-06": [
-    {
-      "at": "2026-11-06T04:08:55.626Z",
-      "file": "WRITER_2026-11-06T04-06-30-395Z_nvidia-blog_More_Performance_From_Every_Byte__How_Full-Stack_C.json",
-      "action": "block",
-      "reasons": [
-        "The article describes Nemotron sub-models \"Nemotron 3.5 Lightning\" and \"Nemotron Ultra\" as distinct products suited for different jobs, but the source only references \"NVIDIA Nemotron 3.5 Super VL\" and describes the Nemotron family in general terms — \"Nemotron 3.5 Lightning\" and \"Nemotron Ultra\" appear to be fabricated specific product names attributed to NVIDIA."
-      ],
-      "confidence": 7
-    },
-    {
-      "at": "2026-11-06T15:37:07.873Z",
-      "file": "WRITER_2026-11-06T04-06-30-395Z_nvidia-blog_More_Performance_From_Every_Byte__How_Full-Stack_C.json",
-      "action": "hold",
-      "reasons": [
-        "AI-bíró nem elérhető (érthetetlen AI-válasz: credible mező hiányzik) — visszatartva a következő futásig"
-      ]
-    }
-  ],
   "2026-11-10": [
     {
       "at": "2026-11-10T21:36:39.469Z",
@@ -287,6 +268,17 @@
         "The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video generates' — the official help article does not mention a 20-minute estimate; the time claim is an unsupported specific."
       ],
       "confidence": 3
+    }
+  ],
+  "2026-12-17": [
+    {
+      "at": "2026-12-17T20:19:03.255Z",
+      "file": "WRITER_2026-12-17T20-16-59-902Z_google-ai-blog_Try_the_new_Google_Finance_app_on_iOS_for_real-tim.json",
+      "action": "block",
+      "reasons": [
+        "The article claims the Google Finance app is available on iPhones and iPads, but the official announcement states only a global launch on iOS and does not identify iPad availability or iPadOS support."
+      ],
+      "confidence": 8
     }
   ]
 }

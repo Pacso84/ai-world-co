@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-17T14:52:42.842Z"
+    "updated": "2026-12-17T20:20:15.264Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 1045,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 1047,
       "salience": 1,
       "tier": "hot"
     },
@@ -26,8 +26,8 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 1514,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 1516,
       "salience": 1,
       "tier": "hot"
     },
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-17T14:52:42.842Z",
-      "accessCount": 397,
+      "lastAccessed": "2026-12-17T20:20:15.263Z",
+      "accessCount": 398,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-17T14:52:42.842Z",
-      "accessCount": 394,
+      "lastAccessed": "2026-12-17T20:20:15.263Z",
+      "accessCount": 395,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-17T14:52:42.842Z",
-      "accessCount": 387,
+      "lastAccessed": "2026-12-17T20:20:15.263Z",
+      "accessCount": 388,
       "salience": 1,
       "tier": "hot"
     },
@@ -1353,12 +1353,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T09:48:45.563Z",
-      "lastAccessed": "2026-12-09T00:13:13.291Z",
-      "accessCount": 105,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-17T20:19:03.263Z",
+      "accessCount": 106,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 103,
-      "lastRepeat": "2026-12-09T00:13:13.291Z"
+      "repeats": 104,
+      "lastRepeat": "2026-12-17T20:19:03.263Z"
     },
     {
       "id": "m1784307723565467",
@@ -2567,8 +2567,8 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 898,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 900,
       "salience": 1,
       "tier": "hot"
     },
@@ -3950,8 +3950,8 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 598,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 600,
       "salience": 1,
       "tier": "hot"
     },
@@ -4543,8 +4543,8 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 597,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 599,
       "salience": 1,
       "tier": "hot"
     },
@@ -6098,8 +6098,8 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 132,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 134,
       "salience": 1,
       "tier": "hot",
       "repeats": 19,
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: The article states 'This guide covers the computer version only' and 'about 20 minutes total, including a few minutes of waiting while the video gener — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: The article claims the Google Finance app is available on iPhones and iPads, but the official announcement states only a global launch on iOS and does — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-13T11:21:19.131Z",
-      "accessCount": 64,
-      "salience": 0.4907354250000001,
-      "tier": "warm",
-      "repeats": 64,
-      "lastRepeat": "2026-12-13T11:21:19.131Z"
+      "lastAccessed": "2026-12-17T20:19:03.258Z",
+      "accessCount": 65,
+      "salience": 0.6407354250000001,
+      "tier": "hot",
+      "repeats": 65,
+      "lastRepeat": "2026-12-17T20:19:03.258Z"
     },
     {
       "id": "m1788833241347628",
@@ -11718,8 +11718,8 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 110,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 112,
       "salience": 1,
       "tier": "hot"
     },
@@ -12974,8 +12974,8 @@
         "article"
       ],
       "created": "2026-12-15T19:12:17.000Z",
-      "lastAccessed": "2026-12-17T14:51:56.542Z",
-      "accessCount": 12,
+      "lastAccessed": "2026-12-17T20:19:04.354Z",
+      "accessCount": 14,
       "salience": 1,
       "tier": "hot"
     },
@@ -13037,6 +13037,21 @@
       "lastAccessed": "2026-12-17T04:23:49.382Z",
       "accessCount": 0,
       "salience": 0.9997542527777777,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797538743249667",
+      "scope": "iro",
+      "text": "The article claims the Google Finance app is available on iPhones and iPads, but the official announcement states only a global launch on iOS and does not identify iPad availability or iPadOS support.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-17T20:19:03.249Z",
+      "lastAccessed": "2026-12-17T20:19:03.249Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

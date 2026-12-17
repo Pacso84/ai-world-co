@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "written_at": "2026-12-17T20:19:12.302Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0035299,
+    "original_draft": "2026-12-17T20-16-59-902Z_google-ai-blog_Try_the_new_Google_Finance_app_on_iOS_for_real-tim.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "source_links": [
+      "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
+    ],
+    "source_snippet_len": 131,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 1423,
+    "source_text_key": "88b276cbd439d985",
+    "source_overlap_words": 7,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "rejected_at": "2026-12-17T20:19:03.242Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 711
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article meets all quality standards with clear explanations of financial terms, appropriate use of Google attribution, and a well-structured format including hook, plain-language explanations, What this means for you section, and actionable wrap-up. No prohibited content, clichés, or invented facts detected.",
+      "_aiCost": 0.0035448,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Hitelesség-kapu blokkolta: The article claims the Google Finance app is available on iPhones and iPads, but the official announcement states only a global launch on iOS and does not identify iPad availability or iPadOS support.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-17T20-16-59-902Z_google-ai-blog_Try_the_new_Google_Finance_app_on_iOS_for_real-tim.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-17T20:19:18.312Z",
+    "slug": "what-the-new-google-finance-app-on-ios-offers-and-who-it-s-for",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-17T20:19:41.264Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is an explainer about the Google Finance app's multiple features (portfolio tracking, market data, AI answers), not ONE specific named feature/tool introduced in the article. · súgó: nincs illő súgócikk",
+    "image_v": 2,
+    "image_at": "2026-12-17T20:20:10.182Z",
+    "seo": {
+      "keywords": [
+        "google finance app",
+        "google finance ios",
+        "google finance app download",
+        "google finance portfolio tracking",
+        "google finance watchlist",
+        "google finance ai answers"
+      ],
+      "seo_title": "Google Finance App Now on iOS: What It Offers",
+      "meta_description": "Google says its Finance app is now launching worldwide on iOS, with real-time market data, portfolio tracking, and AI-written answers to market questions.",
+      "keresesek": [
+        "what's the new google phone",
+        "google news",
+        "what's the new google ai",
+        "what's the new google update"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-17T20:20:15.023Z"
+    },
+    "fact_verified_at": "2026-12-17T20:21:31.395Z"
+  },
+  "article_markdown": "---\ntitle: \"What the New Google Finance App on iOS Offers and Who It's For\"\nsubtitle: \"Google's finance app is now launching worldwide on iOS, with live market data, portfolio tracking, and AI-written answers to market questions.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"google-finance\", \"ai-tools\", \"ios\", \"personal-finance\", \"market-news\"]\n---\n\n# What the New Google Finance App on iOS Offers and Who It's For\n\n> **In short:** Google says its Google Finance app is launching worldwide on iOS, after its Android debut earlier this year. It offers real-time market data, portfolio tracking, and AI-written answers to market questions. You can download it from the App Store or Google Play.\n\nChecking stock prices during a commute or a lunch break is easier when your money tools live on your phone. Google has now brought its Google Finance app to iOS worldwide, and it is worth a look if you like keeping an eye on the market.\n\n## What the app does\n\nGoogle describes three main areas. Here is what each one means in plain terms.\n\n- **Real-time market data.** \"Real-time\" means prices update as the market moves, not after a delay. Google says you also get breaking financial news and **custom watchlists** (lists of stocks you want to follow without owning them).\n- **Interactive charts.** Google says the charts point out \"key moments,\" which are events that help explain why a stock rose or fell.\n- **Portfolio tracking.** A **portfolio** is the full set of investments you hold. According to Google, you can create or change one in the app, view your holdings in one place, and have those changes sync automatically between the mobile app and the web.\n\n## Understanding your holdings\n\nGoogle mentions a few finance terms that can sound intimidating, so here they are in everyday language.\n\n- **Asset allocation** is how your money is split across kinds of investments, such as stocks, bonds, or cash. Think of it like a fruit bowl: how many apples, oranges, and bananas you have.\n- **Concentration risk** means too much of your money depends on one company or one area. If everything sits in one basket, a single bad day hits hard.\n- **Daily moves** show how much each holding went up or down in a day.\n\nGoogle says the app shows these breakdowns together. Seeing them in one place can help you notice patterns that are easy to miss when you check each stock on its own.\n\n## Asking the AI\n\nGoogle's app includes an **AI-powered response** feature. AI-powered means the app uses an artificial intelligence system (software trained on large amounts of text) to write an answer to your question. You type a question in plain language, and the app replies with an explanation plus links to related information on the web.\n\nGoogle says you can use it to:\n\n- Unpack market trends\n- Compare stocks\n- Get context on your portfolio\n\n💬 *Example question you could type:* \"Why did this company's stock move so much this week?\" Then check the linked sources yourself before you trust the answer.\n\n## What this means for you\n\n- **In everyday life**: Use a watchlist to follow companies you're curious about, and read the news links to learn how markets move over time.\n- **For your money matters**: Use the portfolio view as a clear summary of what you own. The app shows information, not advice. Decisions about buying or selling are yours to make, and a licensed financial professional can help you with them.\n- **If you're just getting started**: Install the app, add one or two companies to a watchlist, and spend a few minutes each week reading the news links.\n- **If you already use it**: Compare your asset allocation with your daily moves over several weeks. Notice which holdings move most, and ask the AI to explain why.\n\n## Wrap-up\n\nGoogle says its Google Finance app is now launching worldwide on iOS, following its Android debut earlier this year. It brings live market data, a single view of your holdings, and AI-written answers with links you can check. Your next step: download the app from the App Store or Google Play, create a watchlist with three companies you already know, and ask the AI one question about them today.",
+  "original_title": "Try the new Google Finance app on iOS for real-time market data and instant insights."
+}
