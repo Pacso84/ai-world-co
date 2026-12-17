@@ -159,7 +159,7 @@ t('🌍 hu/es: minden szöveg-levél eltér az angoltól és nincs benne angol s
   const en = vagoSzoveg('en');
   for (const ny of ['hu', 'es']) {
     const x = vagoSzoveg(ny);
-    for (const resz of ['vago', 'muhely', 'priv']) {
+    for (const resz of ['vago', 'muhely', 'priv', 'szerk']) {
       const enL = Object.fromEntries(levelek(en[resz]));
       const xL = Object.fromEntries(levelek(x[resz]));
       assert.deepEqual(Object.keys(xL).sort(), Object.keys(enL).sort(), ny + '.' + resz + ' kulcsok');
