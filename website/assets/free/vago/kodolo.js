@@ -37,9 +37,11 @@ function csendPuffer(n, csatorna, sr) {
  * @param {{pcm: Float32Array, sampleRate: number}|null} [tisztaHang]  12-07 (zajszűrő): a TISZTÍTOTT hang (monó, az
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
+ * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
+ *   helye (nélküle a régi kinézet); `eq` a hang hangszínszabályzója — a Task 3-ban él, itt még nincs használva.
  * @returns {Promise<Blob>} video/mp4
  */
-export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang) {
+export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
   const megszakitva = () => { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; return e; };
   if (jel && jel.aborted) throw megszakitva();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -83,7 +85,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
         if (t <= utolso) t = utolso + 1e-4;          // szigorúan növekvő időbélyeg
         const tartam = Math.max(1 / 240, Math.min(k.duration, d.end - k.timestamp));
         ctx.drawImage(k.canvas, 0, 0, w, h);
-        if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h);
+        if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h, extra.hely);
         await vForras.add(t, tartam);
         utolso = t;
         onHalad(Math.min(0.999, (t + tartam) / osszHossz));

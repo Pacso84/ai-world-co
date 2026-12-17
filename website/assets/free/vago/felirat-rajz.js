@@ -1,6 +1,6 @@
 // 🎬 Videóvágó — a felirat rajzolása egy képkockára (2026-12-04). Ugyanez rajzol az előnézetben
 // és a kész videóban, így amit a látogató lát, az kerül a fájlba.
-import { aktivIndex, aktivSor, feliratElrendez } from './mag.js';
+import { aktivIndex, aktivSor, feliratElrendez, feliratAlja } from './mag.js';
 export { aktivSor };   // a kodolo.js innen veszi (a logika a magban, Node-teszttel)
 
 export const FELIRAT_STILUSOK = ['klasszikus', 'doboz', 'nagy'];
@@ -14,8 +14,9 @@ const SARGA = '#FFD400', ZOLD = '#2BD576';
 // közepére kerül: a kiemelés nem lóg rá a szomszédra, és a sor sem ugrál, ahogy a kiemelés halad.
 const NAGYITAS = 1.15;
 
-/** Egy feliratsor rárajzolása; az épp elhangzó szó kiemelve. */
-export function feliratRajzol(ctx, sor, t, stilus, w, h) {
+/** Egy feliratsor rárajzolása; az épp elhangzó szó kiemelve.
+ *  `hely` (12-17, szerkesztőablak): 'lent' | 'kozep' | 'fent'; nélküle a régi kinézet (nagy: közép, más: lent). */
+export function feliratRajzol(ctx, sor, t, stilus, w, h, hely) {
   if (!sor || !sor.szavak.length) return;
   const nagy = stilus === 'nagy';
   const alapPx = Math.round(Math.min(w, h) * (nagy ? 0.075 : 0.06));
@@ -34,7 +35,7 @@ export function feliratRajzol(ctx, sor, t, stilus, w, h) {
   ctx.lineJoin = 'round';
   const sorok = elr.sorok;
   const sorMag = px * 1.25;
-  const alja = nagy ? h * 0.5 + (sorok.length - 1) * sorMag / 2 : h * (1 - 0.14);
+  const alja = feliratAlja(hely, stilus, h, sorok.length, sorMag);
   sorok.forEach(function (idxek, si) {
     const y = alja - (sorok.length - 1 - si) * sorMag;
     const ossz = idxek.reduce(function (a, i) { return a + hely[i]; }, 0) + ter * (idxek.length - 1);

@@ -377,7 +377,7 @@ t('🛑 megszakítható renderelés: AbortController, a jel a kódolóig megy; a
   assert.ok(VEZ.includes('new AbortController()') && /renderel\([\s\S]{0,400}?ctrl\.signal[,)]/.test(VEZ), 'a jel a renderel()-be megy');
   assert.ok(/renderAllapot\.kesz = null;[^\n]*\n[^\n]*renderel\(|renderAllapot\.kesz = null;\s*\n\s*const blob = await renderel\(/.test(VEZ) || /renderAllapot\.kesz = null;[\s\S]{0,200}await renderel\(/.test(VEZ), 'a renderelés előtt a régi kész videó eldobva');
   assert.equal(/el\.fajl\.disabled\s*=\s*dolgozik/.test(VEZ), false, 'a fájlválasztó munka közben is használható');
-  assert.ok(/export async function renderel\([^)]*jel(, tisztaHang)?\)/.test(KOD), 'a renderel() átveszi a jelet');
+  assert.ok(/export async function renderel\([^)]*jel(, tisztaHang)?(, extra = \{\})?\)/.test(KOD), 'a renderel() átveszi a jelet');
   assert.ok(KOD.includes('output.cancel()'), 'megszakításkor az Output leáll');
   assert.ok((KOD.match(/jel\s*&&\s*jel\.aborted|jel\.aborted/g) || []).length >= 2, 'a kép- és a hangszál is figyeli a jelet');
 });
@@ -439,7 +439,7 @@ t('🧹 a tisztítás után a 48 kHz-es teljes hang elengedődik (GC), mielőtt 
 });
 
 t('🎧 a kódoló: a tisztított hang a megtartott szakaszokból, a kumulatív kerekítéssel; a megszakítást figyeli', () => {
-  assert.ok(/export async function renderel\([^)]*jel, tisztaHang\)/.test(KOD), 'a renderel() átveszi a tisztított hangot');
+  assert.ok(/export async function renderel\([^)]*jel, tisztaHang(, extra = \{\})?\)/.test(KOD), 'a renderel() átveszi a tisztított hangot');
   assert.ok(KOD.includes('pcmSzelet(pcm, i, j)') && KOD.includes('tisztaHangSzal()'), 'a szeletek a tisztított PCM-ből');
   const sz = KOD.slice(KOD.indexOf('async function tisztaHangSzal()'), KOD.indexOf('async function hangSzal()'));
   assert.ok(sz.includes('jel.aborted') && sz.includes('aForras.close()'), 'megszakítás + lezárás');
