@@ -1,0 +1,167 @@
+// ===================================================================
+// 🪟 SZERKESZTŐABLAK — a tiszta számítási mag (2026-12-17)
+// ===================================================================
+//
+// MIÉRT VAN: a user 12-17-én: a régi vágó „bántja a szememet”, kezdőknek nem használható →
+// helyette szerkesztőablak (idősáv, ↶/↷ történet, hangszín-EQ, letöltés-gomb állapot, AA kontraszt).
+// Spec: docs/superpowers/specs/2026-12-17-kreator-szerkeszto-design.md
+// Terv: docs/superpowers/plans/2026-12-17-kreator-szerkeszto-1-resz.md (Task 1)
+//
+// MIT CSINÁL: csak számol — nincs benne DOM, fájl- és hálózatkezelés, semmit nem tárol.
+//
+// ⚠️ KÉT HELYEN FUT UGYANAZ A FÁJL: a Node-tesztben (core/szerkeszto-mag.test.js) ÉS a böngészőben —
+// a build `/assets/free/vago/szerkeszto-mag.js`-ként másolja ki (core/videovago-lib.js), a böngészős
+// modulok `./szerkeszto-mag.js`-ként töltik be. Ezért semmit nem tölthet be kívülről, és nem
+// hivatkozhat böngésző- vagy Node-objektumra (a teszt ezt szövegesen őrzi).
+// ===================================================================
+
+// ---------- ↶/↷ történet ----------
+export const TORTENET_MAX = 50;
+
+/** Új történet egyetlen (kezdő) állapotból. T = { mult, most, jovo }. */
+export function tortenetUj(allapot) {
+  return { mult: [], most: allapot, jovo: [] };
+}
+
+/** Új állapot a történetbe. Azonos (JSON-egyenlő) állapotnál UGYANAZT az objektumot adja vissza.
+ *  A jövő törlődik; a múlt max TORTENET_MAX, a legrégebbi esik ki. A bemenetet nem módosítja. */
+export function tortenetLep(t, uj) {
+  if (JSON.stringify(t.most) === JSON.stringify(uj)) return t;
+  const mult = t.mult.concat([t.most]);
+  while (mult.length > TORTENET_MAX) mult.shift();
+  return { mult, most: uj, jovo: [] };
+}
+
+export function vanVissza(t) { return t.mult.length > 0; }
+export function vanElore(t) { return t.jovo.length > 0; }
+
+/** Egy lépés vissza; ha nincs hova, ugyanazt a történetet adja (nem dob). */
+export function tortenetVissza(t) {
+  if (!vanVissza(t)) return t;
+  return { mult: t.mult.slice(0, -1), most: t.mult[t.mult.length - 1], jovo: [t.most].concat(t.jovo) };
+}
+
+/** Egy lépés előre; ha nincs hova, ugyanazt a történetet adja. */
+export function tortenetElore(t) {
+  if (!vanElore(t)) return t;
+  return { mult: t.mult.concat([t.most]), most: t.jovo[0], jovo: t.jovo.slice(1) };
+}
+
+// ---------- 🎚️ hangszín-EQ (5 sáv) ----------
+export const EQ_SAVOK = [
+  { tipus: 'lowshelf', f: 120 },
+  { tipus: 'peaking', f: 400, q: 1 },
+  { tipus: 'peaking', f: 1200, q: 1 },
+  { tipus: 'peaking', f: 3500, q: 1 },
+  { tipus: 'highshelf', f: 9000 }
+];
+export const EQ_KESZ = { tiszta: [-4, -1, 0, 3, 2], mely: [4, 2, 0, -1, -2] };
+export const EQ_MAX_DB = 12;
+
+/** A mód dB-értékei: ki → null; tiszta/mely → kész lista; sajat → 5 szám ±EQ_MAX_DB-re vágva (NaN → 0). */
+export function eqErtekek(mod, sajat) {
+  if (mod === 'tiszta' || mod === 'mely') return EQ_KESZ[mod].slice();
+  if (mod !== 'sajat') return null;
+  const forras = Array.isArray(sajat) ? sajat : [];
+  return EQ_SAVOK.map((_, i) => {
+    const v = Number(forras[i]);
+    if (!Number.isFinite(v)) return 0;
+    return Math.max(-EQ_MAX_DB, Math.min(EQ_MAX_DB, v));
+  });
+}
+
+/** A BiquadFilter-beállítások (type, frequency, gain, peaking-nél Q). null → nincs szűrő. */
+export function eqParameterek(dbk) {
+  if (!Array.isArray(dbk)) return [];
+  return EQ_SAVOK.map((s, i) => {
+    const p = { type: s.tipus, frequency: s.f, gain: Number(dbk[i]) || 0 };
+    if (s.q != null) p.Q = s.q;
+    return p;
+  });
+}
+
+// ---------- ⏱️ idősáv-geometria ----------
+const korlat = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/** Idő (mp) → x (0…szel); a széleken vágva. */
+export function idoX(t, hosszS, szel) {
+  if (!(hosszS > 0) || !(szel > 0)) return 0;
+  return korlat(t / hosszS * szel, 0, szel);
+}
+
+/** x (0…szel) → idő (mp); a széleken vágva. */
+export function xIdo(x, hosszS, szel) {
+  if (!(hosszS > 0) || !(szel > 0)) return 0;
+  return korlat(x / szel * hosszS, 0, hosszS);
+}
+
+/** A csíkok (vágatlan szakaszok) érintési célterülete: a vékony csík a közepe körül minPx-re bővül
+ *  (az idővonalon belül maradva), a szomszédokat a köztük lévő rés közepén vágjuk el, így nem fednek át.
+ *  Visszaadja: [{ i (az eredeti index), x0, x1 }] az eredeti sorrendben. */
+export function csikCelpontok(cs, hosszS, szel, minPx = 44) {
+  const lista = (cs || []).map((c, i) => {
+    const r0 = idoX(c.start, hosszS, szel), r1 = idoX(c.end, hosszS, szel);
+    let x0 = r0, x1 = r1;
+    if (r1 - r0 < minPx) {
+      if (szel <= minPx) { x0 = 0; x1 = szel; }
+      else {
+        const kozep = (r0 + r1) / 2;
+        x0 = korlat(kozep - minPx / 2, 0, szel - minPx);
+        x1 = x0 + minPx;
+      }
+    }
+    return { i, x0, x1, r0, r1 };
+  });
+  const sor = lista.slice().sort((a, b) => a.r0 - b.r0 || a.i - b.i);
+  for (let k = 1; k < sor.length; k++) {
+    const a = sor[k - 1], b = sor[k];
+    if (a.x1 > b.x0) {
+      // a határ a két valódi csík közti rés közepe (nem a bővített területeké), hogy egyik se vesszen el
+      const hatar = korlat((Math.min(a.r1, b.r0) + Math.max(a.r1, b.r0)) / 2, 0, szel);
+      a.x1 = Math.max(a.x0, Math.min(a.x1, hatar));
+      b.x0 = Math.min(b.x1, Math.max(b.x0, hatar));
+    }
+  }
+  return lista.map(({ i, x0, x1 }) => ({ i, x0, x1 }));
+}
+
+// ---------- 〰️ hullámforma ----------
+/** Oszloponként a csúcsérték (0…1). Üres pcm → csupa 0. */
+export function hullam(pcm, oszlop) {
+  const n = pcm ? pcm.length : 0;
+  const ki = new Array(Math.max(0, oszlop | 0)).fill(0);
+  if (!n) return ki;
+  for (let o = 0; o < ki.length; o++) {
+    const a = Math.floor(o * n / ki.length);
+    const b = Math.min(n, Math.max(a + 1, Math.floor((o + 1) * n / ki.length)));
+    let m = 0;
+    for (let k = a; k < b; k++) { const v = Math.abs(pcm[k]); if (v > m) m = v; }
+    ki[o] = Math.min(1, m);
+  }
+  return ki;
+}
+
+// ---------- ⬇ letöltés-gomb állapota ----------
+/** A gomb állapota: futó felismerés/zajszűrés → 'var' (a futó %-a); különben fut a render → 'keszul';
+ *  különben ha kész → 'kesz'; különben 'keszul' 0%. */
+export function letoltesGomb({ felismeres, zaj, render, kesz }) {
+  if (felismeres != null) return { kulcs: 'var', szazalek: felismeres };
+  if (zaj != null) return { kulcs: 'var', szazalek: zaj };
+  if (render != null) return { kulcs: 'keszul', szazalek: render };
+  if (kesz) return { kulcs: 'kesz', szazalek: null };
+  return { kulcs: 'keszul', szazalek: 0 };
+}
+
+// ---------- 🎨 kontraszt (WCAG 2.1) ----------
+function fenyesseg(szin) {
+  let h = String(szin).trim().replace(/^#/, '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const rgb = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+
+/** A két #rrggbb szín kontrasztaránya (1…21), kerekítés nélkül. */
+export function kontraszt(a, b) {
+  const la = fenyesseg(a), lb = fenyesseg(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
