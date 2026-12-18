@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-18T04:05:05.297Z"
+    "updated": "2026-12-18T14:57:08.746Z"
   },
   "days": {
     "2026-08-20": [
@@ -37483,17 +37483,17 @@
         "views": 12
       },
       {
+        "path": "/article/google-says-gemini-4-is-helping-scientists-work-faster",
+        "visits": 11,
+        "views": 11
+      },
+      {
         "path": "/article/elevenlabs-voice-design-v4-explained-what-the-new-voice-tool-does",
         "visits": 11,
         "views": 11
       },
       {
         "path": "/article/what-pixverse-v7-in-picsart-can-do-and-why-timestamps-matter",
-        "visits": 10,
-        "views": 10
-      },
-      {
-        "path": "/article/google-says-gemini-4-is-helping-scientists-work-faster",
         "visits": 10,
         "views": 10
       },
@@ -37528,11 +37528,6 @@
         "views": 5
       },
       {
-        "path": "/hu/article/how-to-plan-meals-and-a-grocery-budget-with-ai",
-        "visits": 4,
-        "views": 4
-      },
-      {
         "path": "/article/draft-a-clear-project-status-update-for-your-team-with-deepseek",
         "visits": 4,
         "views": 4
@@ -37543,13 +37538,13 @@
         "views": 4
       },
       {
-        "path": "/es/article/draft-a-clear-project-status-update-for-your-team-with-deepseek",
-        "visits": 4,
+        "path": "/hu/",
+        "visits": 2,
         "views": 4
       },
       {
-        "path": "/hu/",
-        "visits": 2,
+        "path": "/hu/article/how-to-plan-meals-and-a-grocery-budget-with-ai",
+        "visits": 4,
         "views": 4
       },
       {
@@ -37558,12 +37553,12 @@
         "views": 4
       },
       {
-        "path": "/article/try-free-ai-demos-in-your-browser-with-hugging-face-spaces",
-        "visits": 3,
-        "views": 3
+        "path": "/es/article/draft-a-clear-project-status-update-for-your-team-with-deepseek",
+        "visits": 4,
+        "views": 4
       },
       {
-        "path": "/es/article/how-to-use-chatgpt-to-build-a-daily-learning-habit-that-actually-stick",
+        "path": "/article/try-free-ai-demos-in-your-browser-with-hugging-face-spaces",
         "visits": 3,
         "views": 3
       },
@@ -37578,18 +37573,18 @@
         "views": 3
       },
       {
-        "path": "/hu/more-tools",
-        "visits": 1,
-        "views": 2
+        "path": "/es/article/how-to-use-chatgpt-to-build-a-daily-learning-habit-that-actually-stick",
+        "visits": 3,
+        "views": 3
       },
       {
-        "path": "/article/this-week-in-ai-the-5-stories-that-matter-december-13-2026",
+        "path": "/hu/article/how-to-get-interactive-simulations-from-gemini-with-example-prompts",
         "visits": 2,
         "views": 2
       },
       {
-        "path": "/hu/tools",
-        "visits": 0,
+        "path": "/hu/more-tools",
+        "visits": 1,
         "views": 2
       },
       {
@@ -37598,12 +37593,17 @@
         "views": 2
       },
       {
-        "path": "/article/generate-unique-profile-pictures-for-social-media-with-midjourney",
+        "path": "/hu/tools",
+        "visits": 0,
+        "views": 2
+      },
+      {
+        "path": "/article/this-week-in-ai-the-5-stories-that-matter-december-13-2026",
         "visits": 2,
         "views": 2
       },
       {
-        "path": "/hu/article/how-to-get-interactive-simulations-from-gemini-with-example-prompts",
+        "path": "/article/generate-unique-profile-pictures-for-social-media-with-midjourney",
         "visits": 2,
         "views": 2
       },
@@ -37678,12 +37678,12 @@
         "views": 1
       },
       {
-        "path": "/article/use-qwen-chat-to-create-a-simple-meal-plan-for-the-week-using-ingredie",
+        "path": "/article/how-to-remove-a-photo-background-cleanly-with-meta-ai-on-your-phone",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/how-to-remove-a-photo-background-cleanly-with-meta-ai-on-your-phone",
+        "path": "/article/use-qwen-chat-to-create-a-simple-meal-plan-for-the-week-using-ingredie",
         "visits": 1,
         "views": 1
       },
@@ -37873,7 +37873,7 @@
         "views": 1
       },
       {
-        "path": "/hu/article/plan-a-weekend-trip-with-le-chat-a-4-step-itinerary-for-any-city",
+        "path": "/article/use-gemini-on-your-phone-to-pull-editable-text-from-any-photo-or-scree",
         "visits": 1,
         "views": 1
       },
@@ -37938,12 +37938,12 @@
         "views": 1
       },
       {
-        "path": "/es/article/gemini-s-new-connected-apps-what-they-do-and-how-to-use-them",
+        "path": "/hu/article/what-are-ai-customer-service-agents-a-plain-english-guide",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/hu/article/what-are-ai-customer-service-agents-a-plain-english-guide",
+        "path": "/es/article/gemini-s-new-connected-apps-what-they-do-and-how-to-use-them",
         "visits": 1,
         "views": 1
       },
@@ -37963,7 +37963,7 @@
         "views": 1
       },
       {
-        "path": "/article/use-gemini-on-your-phone-to-pull-editable-text-from-any-photo-or-scree",
+        "path": "/article/turn-a-quick-brainstorm-into-a-clear-meeting-agenda-with-deepseek",
         "visits": 1,
         "views": 1
       },
@@ -38003,17 +38003,17 @@
         "views": 1
       },
       {
+        "path": "/article/ai-made-simple-a-gentle-first-guide-for-beginners",
+        "visits": 1,
+        "views": 1
+      },
+      {
         "path": "/hu/article/what-brand-shopping-agents-are-and-why-stores-are-adding-them",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/es/article/anthropic-raises-two-ai-risk-ratings-what-changed-and-why-it-matters",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/ai-made-simple-a-gentle-first-guide-for-beginners",
         "visits": 1,
         "views": 1
       },
@@ -38048,12 +38048,12 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-write-better-prompts-for-ai-video-tools-with-sound-and-dialogue",
+        "path": "/hu/article/ai-agents-are-already-working-in-cities-hospitals-and-sports",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/hu/article/ai-agents-are-already-working-in-cities-hospitals-and-sports",
+        "path": "/article/how-to-write-better-prompts-for-ai-video-tools-with-sound-and-dialogue",
         "visits": 1,
         "views": 1
       },
@@ -38163,12 +38163,12 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-use-perplexity-to-find-real-job-openings-and-check-each-source",
+        "path": "/hu/article/how-to-use-chatgpt-without-losing-your-critical-thinking-skills",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/hu/article/how-to-use-chatgpt-without-losing-your-critical-thinking-skills",
+        "path": "/article/how-to-use-perplexity-to-find-real-job-openings-and-check-each-source",
         "visits": 1,
         "views": 1
       },
@@ -38453,7 +38453,7 @@
         "views": 1
       },
       {
-        "path": "/article/turn-a-quick-brainstorm-into-a-clear-meeting-agenda-with-deepseek",
+        "path": "/hu/article/plan-a-weekend-trip-with-le-chat-a-4-step-itinerary-for-any-city",
         "visits": 1,
         "views": 1
       }
