@@ -1850,6 +1850,7 @@ h1 + .pbu-kerd { margin-top: 22px; }
 .pbu-jelz { margin: 6px 0 0; font-size: 15px; }
 .pbu-megj { margin: 0 0 8px; padding: 12px 16px; border-radius: 14px; background: var(--pbu-b); }
 .pbu-allap { min-height: 24px; margin: 10px 0 0; font-weight: 600; color: var(--pbu-a); }
+#pbuPii:not(:empty) { margin: 6px 0 14px; }
 .pbu-hogy { margin-top: 8px; }
 .pbu-hogy summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
 .pbu-hogy ol { margin: 0; padding-left: 22px; }
