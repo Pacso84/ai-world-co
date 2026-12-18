@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pbDobozKell, pbDobozHtml, KIZART_ESZKOZOK } from './pb-doboz.js';
+import { pbDobozKell, pbDobozHtml, pbDobozFajta, pbDobozUjHtml, KIZART_ESZKOZOK } from './pb-doboz.js';
+import { pbDobozAdat, pbAdat, pbMag } from './promptepito.js';
 import { ESZKOZ_SZ } from './ingyenes-eszkozok-szoveg.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,6 +83,46 @@ t('🔌 bekötés: a jelölő az autolinkek UTÁN cserélődik, csak a buildGuid
   const auto = g.indexOf('guideAutolink(glossAutolink(blocks');
   assert.ok(auto > 0 && csere > auto, 'a csere nem az autolinkek után van');
   assert.equal((b.match(/pbDobozHtml\(/g) || []).length, 1, 'pbDobozHtml csak egyszer hívható');
+});
+
+// ---- ÚJ DOBOZ (2026-12-18) ----
+t('új doboz: a fajta valódi slugokból — levélírás, képkészítés, minden más; a többi semmi', () => {
+  const F = (slug, tool = 'ChatGPT') => pbDobozFajta({ slug, tool });
+  for (const s of ['how-to-use-claude-to-draft-a-polite-work-email-in-5-minutes', 'write-a-polite-refund-request-email-in-2-minutes-with-chatgpt', 'polish-your-emails-for-better-clarity-and-tone-using-chatgpt']) assert.equal(F(s), 'email', s);
+  for (const s of ['how-to-write-a-gemini-image-prompt-that-gets-close-to-what-you-picture', 'how-to-create-custom-images-with-copilot-for-invites-and-social-posts']) assert.equal(F(s, 'Gemini'), 'image', s);
+  assert.equal(F('how-to-make-images-in-ideogram', 'Ideogram'), 'image', 'képkészítő eszköz');
+  for (const s of ['pull-names-emails-and-phone-numbers-out-of-messy-text-with-cohere', 'how-to-triage-and-clean-up-an-overwhelming-inbox-with-copilot', 'chatgpt-custom-instructions']) assert.equal(F(s), 'goals', s);
+  for (const s of ['turn-a-photo-of-your-fridge-into-two-simple-dinner-ideas-with-meta-ai', 'how-to-make-a-short-ai-video-with-gemini-on-your-computer-step-by-step', 'create-a-multi-room-music-playlist-with-alexa', 'how-to-remove-an-image-background', 'talk-to-chatgpt-by-voice-on-your-phone-while-cooking-or-driving']) assert.equal(F(s), '', s);
+  assert.equal(pbDobozFajta({ slug: 'create-custom-genmoji-and-images-with-apple-intelligence', tool: 'Apple Intelligence' }), '');
+  assert.equal(pbDobozFajta({ tool: 'ChatGPT', slug: 'x' }, false), ''); assert.equal(pbDobozFajta(null), '');
+});
+
+t('új doboz HTML: 6 csempe + 1 link, csak g- osztály, van alt, escape, nincs angol a másik két nyelven', () => {
+  for (const fajta of ['email', 'image', 'goals']) {
+    const en = pbDobozAdat('en', fajta);
+    for (const ny of ['en', 'hu', 'es']) {
+      const d = pbDobozAdat(ny, fajta), h = pbDobozUjHtml(d, '../prompt-builder');
+      assert.equal((h.match(/<a /g) || []).length, 7); assert.equal((h.match(/<img [^>]*alt="[^"]+"/g) || []).length, 6);
+      assert.ok(!/class="(?!g-)/.test(h), 'minden osztály g- előtagú (sablon-paritás)'); assert.ok(!/<h\d|<script|undefined/.test(h));
+      if (ny !== 'en') for (const k of ['kicker', 'h', 'p', 'more', 'meta']) assert.notEqual(d[k], en[k], ny + '.' + k);
+    }
+  }
+  const d = pbDobozAdat('en', 'goals'); assert.ok(!pbDobozUjHtml({ ...d, h: '<script>x' }, '../p').includes('<script>'));
+  assert.equal(pbDobozUjHtml(null, '../p'), ''); assert.equal(pbDobozUjHtml(d, ''), '');
+});
+
+t('új doboz: minden csempe linkje élő mélylink, és ugyanazt a választást nyitja meg, amit a csempe ír', () => {
+  const M = pbMag();
+  for (const ny of ['en', 'hu', 'es']) { const D = pbAdat(ny); for (const fajta of ['email', 'image', 'goals']) for (const x of pbDobozAdat(ny, fajta).l) {
+    const S = M.uj(false); assert.equal(M.melylink(D, S, x.q), true, x.q);
+    assert.equal(fajta === 'goals' ? D.cel[S.cel].n : M.ertek(D, S, M.cel(D, S).k[0], 0), x.n, x.q);
+  } }
+});
+
+t('🔌 a doboz csak a bekapcsolt új oldallal él, különben a régi', () => {
+  const b = olvas('website/build.js');
+  assert.equal((b.match(/PB_UJ_BE && PB_DOBOZ_UJ_BE \?/g) || []).length, 2);
+  assert.equal((b.match(/pbDobozUjHtml\(/g) || []).length, 1);
 });
 
 if (hiba) { console.log(`\n❌ pb-doboz.test: ${hiba} hiba`); process.exit(1); }
