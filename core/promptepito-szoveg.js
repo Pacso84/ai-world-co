@@ -77,7 +77,7 @@ export const PB_SZ = {
       "more": "See all 12 options",
       "meta": "Free · no sign-up · runs in your browser"
     },
-    "aj": "Recommended",
+    "aj": "Our pick",
     "seg": "Not sure how to start? Tap one:",
     "rov": {"Recipient":"To","Situation":"Context","What I want":"Request","What I’m canceling":"Cancel","Works for me":"Times","My strength":"Strength","Description":"Describe","Type of text":"Type","What matters to me":"Focus","Timeframe":"Time","Help with":"Task","The name":"Name","Translation style":"Style","Type of post":"Post"}
   },
@@ -159,7 +159,7 @@ export const PB_SZ = {
     },
     "aj": "Ajánlott",
     "seg": "Nem tudod, hogyan kezdd? Koppints:",
-    "rov": {"Hangnem":"Hang","Amit kérek":"Kérés","Amit lemondok":"Lemondás","Erősségem":"Erősség","Változtatás":"Javítás","Részletek":"Részlet","Szövegfajta":"Fajta","Ami érdekel":"Érdekel","Tananyag":"Anyag","Fordítás módja":"Módja","Poszt fajtája":"Poszt"}
+    "rov": {"Hangnem":"Hang","Hangulat":"Légkör","Amit kérek":"Kérés","Amit lemondok":"Lemondás","Erősségem":"Erősség","Változtatás":"Javítás","Részletek":"Részlet","Szövegfajta":"Fajta","Ami érdekel":"Érdekel","Tananyag":"Anyag","Fordítás módja":"Módja","Poszt fajtája":"Poszt"}
   },
   "es": {
     "h1": "¿En qué quieres que te ayude la IA?",
@@ -183,7 +183,7 @@ export const PB_SZ = {
     ],
     "toStep": "Prefiero paso a paso",
     "allDone": "Listo, muéstrame el prompt",
-    "own": "¿Otra cosa? Escríbela aquí",
+    "own": "¿Otra? Escríbela",
     "ownA": "Tu propia respuesta",
     "ex": "Por ejemplo: ",
     "build": "Así va tu prompt",
@@ -237,9 +237,9 @@ export const PB_SZ = {
       "more": "Ver las 12 opciones",
       "meta": "Gratis · sin registro · funciona en tu navegador"
     },
-    "aj": "Recomendado",
+    "aj": "Sugerido",
     "seg": "¿No sabes cómo empezar? Toca una:",
-    "rov": {"Destinatario":"Para","Situación":"Caso","Lo que pido":"Petición","Lo que cancelo":"Cancelo","Me viene bien":"Horario","Mi punto fuerte":"Ventaja","Descripción":"Describe","Tipo de texto":"Tipo","Lo que me interesa":"Interés","Corrección":"Cambio","El nombre":"Nombre","Ayuda con":"Tarea","Asignatura":"Curso","Tipo de traducción":"Estilo","Grabación":"Grabar","Tipo de publicación":"Post"}
+    "rov": {"Destinatario":"Para","Ambiente":"Aire","Situación":"Caso","Lo que pido":"Petición","Lo que cancelo":"Cancelo","Me viene bien":"Horario","Mi punto fuerte":"Ventaja","Descripción":"Describe","Tipo de texto":"Tipo","Lo que me interesa":"Interés","Corrección":"Cambio","El nombre":"Nombre","Ayuda con":"Tarea","Asignatura":"Curso","Tipo de traducción":"Estilo","Grabación":"Grabar","Tipo de publicación":"Post"}
   }
 };
 export const pbSzoveg = ny => PB_SZ[ny] || PB_SZ.en;

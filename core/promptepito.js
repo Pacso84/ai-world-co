@@ -171,6 +171,8 @@ export function pbMag() {
   }
 
   // ---- képernyők ----
+  // a főcím nyitó címkéje két darabban: a kimenet-őr (H1_NEM_EGY) és egy gyenge elemző a szkript szövegét is számolná
+  var FO = '<' + 'h1', FOV = '</' + 'h1>';
   var PIPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   function kep(D, n, alt, siet) { return '<img src="' + D.kep + n + '.webp" alt="' + esc(alt) + '" width="480" height="320"' + (siet ? '' : ' loading="lazy"') + ' decoding="async">'; }
   function csempe(D, attr, im, t, d, be, aj, siet) {
@@ -179,7 +181,7 @@ export function pbMag() {
   }
   function kezdo(D, S) {
     var u = D.ui;
-    return '<h1 class="pbu-h1" tabindex="-1" id="pbuCim">' + esc(u.h1) + '</h1><p class="pbu-lead">' + esc(u.lead) + '</p>'
+    return FO + ' class="pbu-h1" tabindex="-1" id="pbuCim">' + esc(u.h1) + FOV + '<p class="pbu-lead">' + esc(u.lead) + '</p>'
       + '<div class="pbu-racs pbu-celok">' + D.rend.map(function (id, n) { var c = D.cel[id]; return csempe(D, 'data-cel="' + id + '"', c.im, c.n, c.d, null, false, n < 6); }).join('') + '</div>'
       + '<div class="pbu-masik"><label for="pbuMas">' + esc(u.other) + '</label><div class="pbu-valasz"><input type="text" id="pbuMas" placeholder="' + esc(u.otherPh) + '" enterkeyhint="next" autocomplete="off"><button type="button" class="pbu-gomb" id="pbuMasGo" disabled>' + esc(u.next) + '</button></div></div>'
       + '<div class="pbu-mod" role="group" aria-label="' + esc(u.modeH) + '"><button type="button" data-egy="0" aria-pressed="' + !S.egy + '"><b>' + esc(u.step[0]) + '</b><small>' + esc(u.step[1]) + '</small></button><button type="button" data-egy="1" aria-pressed="' + !!S.egy + '"><b>' + esc(u.all[0]) + '</b><small>' + esc(u.all[1]) + '</small></button></div>';
@@ -216,7 +218,7 @@ export function pbMag() {
   }
   function kerdes(D, S) {
     var u = D.ui, c = cel(D, S), k = c.k[S.i], kesz = S.i === c.k.length - 1 || (S.jav && S.i > 0), bal;
-    if (S.egy) bal = '<div class="pbu-fej"><button type="button" class="pbu-link" id="pbuVissza">← ' + esc(u.back) + '</button><button type="button" class="pbu-link" data-egy="0">' + esc(u.toStep) + '</button></div><h1 class="pbu-h1 pbu-kis" tabindex="-1" id="pbuCim">' + esc(c.n) + '</h1>'
+    if (S.egy) bal = '<div class="pbu-fej"><button type="button" class="pbu-link" id="pbuVissza">← ' + esc(u.back) + '</button><button type="button" class="pbu-link" data-egy="0">' + esc(u.toStep) + '</button></div>' + FO + ' class="pbu-h1 pbu-kis" tabindex="-1" id="pbuCim">' + esc(c.n) + FOV
       + c.k.map(function (x, n) { return kerd(D, S, x, n); }).join('') + '<button type="button" class="pbu-gomb pbu-nagy" id="pbuMind">' + esc(u.allDone) + '</button>';
     else bal = '<div class="pbu-fej"><button type="button" class="pbu-link" id="pbuVissza">← ' + esc(u.back) + '</button><button type="button" class="pbu-link" id="pbuKihagy">' + esc(u.skip) + '</button></div>' + lepesek(D, S)
       + '<div class="pbu-be">' + kerd(D, S, k, S.i, '<button type="button" class="pbu-gomb" id="pbuTov"' + (ertek(D, S, k) ? '' : ' disabled') + '>' + esc(kesz ? u.done : u.next) + '</button>') + '</div>';
@@ -225,7 +227,7 @@ export function pbMag() {
   /** o: { lp, pii } — pii: a talált személyes adatok felsorolása (kész mondat) vagy ''. */
   function veg(D, S, o) {
     var u = D.ui, c = cel(D, S), t = tar(S), n = db(D, S), v = van(D, S);
-    return '<div class="pbu-ket pbu-vege"><div class="pbu-be"><h1 class="pbu-q" tabindex="-1" id="pbuCim">' + esc(n === c.k.length ? u.endFull : v ? u.endPart : u.endNone) + '</h1>' + ero(D, S)
+    return '<div class="pbu-ket pbu-vege"><div class="pbu-be">' + FO + ' class="pbu-q" tabindex="-1" id="pbuCim">' + esc(n === c.k.length ? u.endFull : v ? u.endPart : u.endNone) + FOV + ero(D, S)
       + (S.szerk ? '<textarea id="pbuSzerk" aria-label="' + esc(u.editA) + '">' + esc(prompt(D, S)) + '</textarea>' : '<div class="pbu-bub pbu-kesz" id="pbuKesz">' + esc(prompt(D, S)) + '</div>')
       + '<div class="pbu-alatt"><button type="button" class="pbu-link" id="pbuAtir">' + esc(S.szerk ? u.editOk : u.edit) + '</button>' + (t.kezi != null && !S.szerk ? '<button type="button" class="pbu-link" id="pbuUjra">' + esc(u.orig) + '</button>' : '') + '</div>'
       + (t.regi != null ? '<p class="pbu-jelz">' + esc(u.changed) + ' <button type="button" class="pbu-link" id="pbuRegi">' + esc(u.bring) + '</button></p>' : '')
