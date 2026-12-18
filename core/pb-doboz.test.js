@@ -104,6 +104,7 @@ t('új doboz HTML: 6 csempe + 1 link, csak g- osztály, van alt, escape, nincs a
       const d = pbDobozAdat(ny, fajta), h = pbDobozUjHtml(d, '../prompt-builder');
       assert.equal((h.match(/<a /g) || []).length, 7); assert.equal((h.match(/<img [^>]*alt="[^"]+"/g) || []).length, 6);
       assert.ok(!/class="(?!g-)/.test(h), 'minden osztály g- előtagú (sablon-paritás)'); assert.ok(!/<h\d|<script|undefined/.test(h));
+      assert.ok(!/<a (?!class=)/.test(h), 'osztály nélküli link az útmutató link-színét kapná (.article.guide a:not([class]))');
       if (ny !== 'en') for (const k of ['kicker', 'h', 'p', 'more', 'meta']) assert.notEqual(d[k], en[k], ny + '.' + k);
     }
   }

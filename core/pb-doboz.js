@@ -96,7 +96,7 @@ export function pbDobozFajta(g, be = PB_DOBOZ_BE) {
 /** d = pbDobozAdat(LANG, fajta) (core/promptepito.js): { kicker, h, p, more, meta, kep, l: [{ n, im, q }] } */
 export function pbDobozUjHtml(d, href) {
   if (!d || !href || !d.l || !d.l.length) return '';
-  const csempe = x => `<a href="${esc(href + x.q)}"><span class="g-pbu__i" aria-hidden="true"><img src="${esc(d.kep + x.im)}.webp" alt="${esc(x.n)}" width="480" height="320" loading="lazy" decoding="async"></span>${esc(x.n)}</a>`;
+  const csempe = x => `<a class="g-pbu__a" href="${esc(href + x.q)}"><span class="g-pbu__i" aria-hidden="true"><img src="${esc(d.kep + x.im)}.webp" alt="${esc(x.n)}" width="480" height="320" loading="lazy" decoding="async"></span>${esc(x.n)}</a>`;
   return `<div class="g-pbu"><span class="g-pbu__k">🧩 ${esc(d.kicker)}</span><strong class="g-pbu__h">${esc(d.h)}</strong><span class="g-pbu__p">${esc(d.p)}</span>`
     + `<div class="g-pbu__r">${d.l.map(csempe).join('')}</div>`
     + `<a class="g-pbu__m" href="${esc(href)}">${esc(d.more)}</a><span class="g-pbu__l">${esc(d.meta)}</span></div>`;

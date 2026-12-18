@@ -137,7 +137,7 @@ t('oldal: egy H1, 12 csempe, minden képnek van alt, béta-jelzés, egy hirdeté
   for (const ny of NYELV) {
     const h = promptEpitoUjHtml(ny, ESZKOZ_SZ[ny], { lp: ny === 'en' ? '' : '/' + ny, hirdetes: '<ins id="hird"></ins>', kreator: true });
     const test = h.replace(/<script>[\s\S]*<\/script>/, '');
-    assert.equal((test.match(/<h1\b/g) || []).length, 1); assert.equal((test.match(/data-cel="/g) || []).length, 12);
+    assert.equal((h.match(/<h1\b/g) || []).length, 1, 'egy főcím, a szkript szövegét is számolva (kimenet-őr: H1_NEM_EGY)'); assert.equal((test.match(/data-cel="/g) || []).length, 12);
     assert.equal((test.match(/id="hird"/g) || []).length, 1); assert.ok(test.includes('🧪 '));
     for (const kep of test.match(/<img [^>]*>/g)) assert.match(kep, / alt="[^"]+"/);
     assert.equal((h.match(/<\/script>/g) || []).length, 1, 'a beágyazott adat lezárja a szkriptet');
