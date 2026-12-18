@@ -1895,7 +1895,7 @@ h1 + .pbu-kerd { margin-top: 22px; }
 .g-pbu__h { display: block; margin-top: 2px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
 .g-pbu__p { display: block; margin-top: 6px; font-size: 15.5px; color: var(--ink-soft); }
 .g-pbu__r { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px 10px; margin-top: 14px; }
-.g-pbu .g-pbu__a { display: block; min-width: 0; border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.22; overflow-wrap: break-word; hyphens: manual; }
+.g-pbu .g-pbu__a { display: block; min-width: 0; border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.22; overflow-wrap: break-word; hyphens: auto; }
 .g-pbu__i { display: block; aspect-ratio: 4 / 3; margin-bottom: 6px; border-radius: 12px; overflow: hidden; background: var(--line); }
 .g-pbu .g-pbu__i img { display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: cover; transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
 .g-pbu .g-pbu__a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -1903,5 +1903,5 @@ h1 + .pbu-kerd { margin-top: 22px; }
 .g-pbu a:focus-visible { outline: 3px solid var(--pbu-a); outline-offset: 3px; }
 .g-pbu .g-pbu__m { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--pbu-a); font-weight: 700; text-underline-offset: 4px; }
 .g-pbu__l { display: block; font-size: 14px; color: var(--ink-soft); }
-@media (max-width: 640px) { .g-pbu { margin-left: -54px; padding: 16px 14px; } .g-pbu .g-pbu__a { font-size: 14.5px; } }
+@media (max-width: 640px) { .g-pbu { margin-left: -54px; padding: 16px 14px; } .g-pbu .g-pbu__a { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .g-pbu .g-pbu__i img { transition: none; } }
