@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "scraped_at": "2026-12-18T20:18:56.842Z",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_country": "US",
+    "relevance": {
+      "index": 5,
+      "relevant": true,
+      "score": 6,
+      "category": "ai-news",
+      "reason": "Google's annual review of AI breakthroughs - good overview of practical AI advances"
+    }
+  },
+  "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+  "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+  "pub_date": "Fri, 18 Dec 2026 16:00:00 +0000",
+  "author": {
+    "$": {
+      "xmlns:author": "http://www.w3.org/2005/Atom"
+    },
+    "name": [
+      "James Manyika"
+    ],
+    "title": [
+      "SVP, Research, Labs, Technology & Society, Google & Alphabet"
+    ],
+    "department": [
+      ""
+    ],
+    "company": [
+      ""
+    ]
+  },
+  "content_snippet_len": 103,
+  "content_full_len": 224,
+  "categories": [
+    "AI",
+    "Google DeepMind",
+    "Google Research"
+  ]
+}
