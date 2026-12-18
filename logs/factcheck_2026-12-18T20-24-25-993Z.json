@@ -1,0 +1,64 @@
+{
+  "ok": 3,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00740892,
+  "at": "2026-12-18T20:24:25.993Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 3,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-18T20-18-56-842Z_google-gemini_Introducing_Gemini_Helium.json",
+      "cim": "Introducing Gemini Helium",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „The Gemini app and Google Search.** Google says you can try Helium directly in both.”",
+      "modell_hu": "A cikkben szereplő Google Search elérhetőségre vonatkozó állítás nem található meg a fő forrásszövegben"
+    },
+    {
+      "file": "ARTICLE_2026-12-18T20-18-56-839Z_openai-blog_Introducing_GPT-Live-1_2_with_full-duplex_video.json",
+      "cim": "Introducing GPT-Live-1.2 with full-duplex video",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Nincs ellentmondás - a cikk pontosan tükrözi a forrás összes fő állítását."
+    },
+    {
+      "file": "ARTICLE_2026-10-10T03-15-36-181Z_picsart_HeyGen_Video_explained__give_it_a_photo__a_clip__a.json",
+      "cim": "HeyGen Video explained: give it a photo, a clip, and a song",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-a-rough-brainstorm-into-a-clean-to-do-list.json",
+      "cim": "Turn a rough brainstorm into a clean to-do list",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-05T16-35-24-551Z_picsart_Flux_3_Image_in_Picsart__layout_control__precise_e.json",
+      "cim": "Flux 3 Image in Picsart: layout control, precise edits, 4K",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-a-voice-memo-into-a-polished-meeting-summary-with-huggi.json",
+      "cim": "Turn a voice memo into a polished meeting summary with Hugging Face’s free speech-to-text",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    }
+  ]
+}

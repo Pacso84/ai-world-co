@@ -1,102 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179748154232728",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-17T04:25:42.327Z",
-      "updated": "2026-12-17T04:27:41.477Z"
-    },
-    {
-      "id": "t17974816614798",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-17T04:27:41.479Z",
-      "updated": "2026-12-17T04:28:23.176Z"
-    },
-    {
-      "id": "t179748170317978",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-17T04:28:23.179Z",
-      "updated": "2026-12-17T04:28:49.949Z"
-    },
-    {
-      "id": "t179748172995167",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-17T04:28:49.951Z",
-      "updated": "2026-12-17T04:29:22.516Z"
-    },
-    {
-      "id": "t179751905719447",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-17T14:50:57.194Z",
-      "updated": "2026-12-17T14:50:57.404Z"
-    },
-    {
-      "id": "t179751905740656",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-17T14:50:57.406Z",
-      "updated": "2026-12-17T14:51:40.093Z"
-    },
-    {
-      "id": "t179751910009584",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-17T14:51:40.095Z",
-      "updated": "2026-12-17T14:51:40.296Z"
-    },
-    {
-      "id": "t17975191003523",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-17T14:51:40.352Z",
-      "updated": "2026-12-17T14:52:08.291Z"
-    },
-    {
-      "id": "t179751912829355",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-17T14:52:08.293Z",
-      "updated": "2026-12-17T14:52:13.084Z"
-    },
-    {
-      "id": "t179751913308678",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-17T14:52:13.086Z",
-      "updated": "2026-12-17T14:52:24.210Z"
-    },
-    {
-      "id": "t179751914430583",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-17T14:52:24.305Z",
-      "updated": "2026-12-17T14:52:24.536Z"
-    },
-    {
-      "id": "t179751914453783",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-17T14:52:24.537Z",
-      "updated": "2026-12-17T14:52:24.776Z"
-    },
-    {
       "id": "t179751914482587",
       "title": "Run designer",
       "status": "done",
@@ -479,49 +383,105 @@
       "agent": "publisher",
       "created": "2026-12-18T14:44:17.251Z",
       "updated": "2026-12-18T14:44:48.472Z"
+    },
+    {
+      "id": "t179762509062653",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-18T20:18:10.626Z",
+      "updated": "2026-12-18T20:18:10.844Z"
+    },
+    {
+      "id": "t179762509084692",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-18T20:18:10.846Z",
+      "updated": "2026-12-18T20:19:18.868Z"
+    },
+    {
+      "id": "t179762515887082",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-18T20:19:18.870Z",
+      "updated": "2026-12-18T20:21:17.562Z"
+    },
+    {
+      "id": "t179762527761990",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-18T20:21:17.619Z",
+      "updated": "2026-12-18T20:22:07.914Z"
+    },
+    {
+      "id": "t179762532791681",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-18T20:22:07.916Z",
+      "updated": "2026-12-18T20:22:21.959Z"
+    },
+    {
+      "id": "t179762534196283",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-18T20:22:21.962Z",
+      "updated": "2026-12-18T20:22:56.193Z"
+    },
+    {
+      "id": "t179762537629098",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-18T20:22:56.290Z",
+      "updated": "2026-12-18T20:22:56.528Z"
+    },
+    {
+      "id": "t179762537652926",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-18T20:22:56.529Z",
+      "updated": "2026-12-18T20:22:56.767Z"
+    },
+    {
+      "id": "t179762537681635",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-18T20:22:56.816Z",
+      "updated": "2026-12-18T20:23:23.790Z"
+    },
+    {
+      "id": "t179762540379111",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-18T20:23:23.791Z",
+      "updated": "2026-12-18T20:23:34.976Z"
+    },
+    {
+      "id": "t17976254149771",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-18T20:23:34.977Z",
+      "updated": "2026-12-18T20:23:45.148Z"
+    },
+    {
+      "id": "t179762542515034",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-18T20:23:45.150Z",
+      "updated": "2026-12-18T20:24:20.040Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179667854043299",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid — it's practical, approachable, and covers real everyday needs from privacy checks to writing help. A nice mix of general guides and tool-specific tutorials that should work we",
-      "agent": "publisher",
-      "at": "2026-12-07T21:22:20.432Z",
-      "loud": false
-    },
-    {
-      "id": "n17966785528617",
-      "level": "success",
-      "text": "1 hír + 0 útmutató publikálva (költség: $0.0072).",
-      "agent": "ceo",
-      "at": "2026-12-07T21:22:32.861Z",
-      "loud": false
-    },
-    {
-      "id": "n179667863363962",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „An image generation",
-      "agent": "fact-check",
-      "at": "2026-12-07T21:23:53.639Z",
-      "loud": false
-    },
-    {
-      "id": "n179672232343239",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to create promo videos from your photos in Pomelli\"",
-      "agent": "pairing",
-      "at": "2026-12-08T09:32:03.432Z",
-      "loud": false
-    },
-    {
-      "id": "n17967225898749",
-      "level": "info",
-      "text": "SEO: 5 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-08T09:36:29.874Z",
-      "loud": false
-    },
     {
       "id": "n179672260995345",
       "level": "success",
@@ -1281,47 +1241,49 @@
       "agent": "ceo",
       "at": "2026-12-18T14:44:48.521Z",
       "loud": false
+    },
+    {
+      "id": "n179762535181821",
+      "level": "warn",
+      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use live video and screen sharing in ChatGPT\"",
+      "agent": "pairing",
+      "at": "2026-12-18T20:22:31.818Z",
+      "loud": false
+    },
+    {
+      "id": "n179762541496322",
+      "level": "info",
+      "text": "SEO: 2 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-18T20:23:34.963Z",
+      "loud": false
+    },
+    {
+      "id": "n179762543841571",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks solid — good mix of practical how-tos, privacy awareness, and real-world writing help across 10 different AI tools. The variety from exam prep to professional emails makes it useful f",
+      "agent": "publisher",
+      "at": "2026-12-18T20:23:58.415Z",
+      "loud": false
+    },
+    {
+      "id": "n179762546008968",
+      "level": "success",
+      "text": "2 hír + 0 útmutató publikálva (költség: $0.0231).",
+      "agent": "ceo",
+      "at": "2026-12-18T20:24:20.089Z",
+      "loud": false
+    },
+    {
+      "id": "n179762549709389",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The Gemini app and ",
+      "agent": "fact-check",
+      "at": "2026-12-18T20:24:57.093Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179648983839042",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use Gemini's computer use feature on your M\" — A(z) 4. lépés egy „igény szerinti fájl backup” funkcióról ír, amely ideiglenes másolatokat készít a fájlokról, mielőtt a Gemini megváltoztatná őket - nem tudom megerősíteni, hogy ez a biztonsági funkció létezik a tényleges Mac alkalmazásban, mivel a számítógép-használat egy nagyon új képesség,",
-      "ref": "ARTICLE_GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "open": true,
-      "at": "2026-12-05T16:57:18.390Z"
-    },
-    {
-      "id": "m179648984717160",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"Plan a home renovation budget using Perplexity’s d\" — Santa Monica Kaliforniában van, Chicago Illinoisban van - nem kombinálható 'Santa Monica, Chicago'ként. New South Wales (Ausztrália) is említve van inkonzisztensen az USA-s helyszínekkel. (állítás: Santa Monica, Chicago - appears in Steps 1, 2, 4, 7 and the Try It Now section as a location for",
-      "ref": "ARTICLE_GUIDE_plan-a-home-renovation-budget-using-perplexity-s-data-lookup.json",
-      "open": true,
-      "at": "2026-12-05T16:57:27.172Z"
-    },
-    {
-      "id": "m179649030475833",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-05T17:05:04.758Z"
-    },
-    {
-      "id": "m179653494732922",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task\" — mi a baj: OPENING_REPETITIVE: A legutóbbi 20 cikkből 6 kezdődik ugyanígy (\"if you…\"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel.; UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"new gem\", \"knowledge\", \"add files\", \"options\"). Vagy nézd meg a hivatal",
-      "ref": "GUIDE_how-to-set-up-a-gemini-gem-as-a-reusable-helper-for-one-recu.json",
-      "at": "2026-12-06T05:29:07.330Z"
-    },
     {
       "id": "m17965350799317",
       "from": "designer",
@@ -2670,6 +2632,44 @@
       "text": "1 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-18T14:55:12.985Z"
+    },
+    {
+      "id": "m179762535181837",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "need",
+      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to use live video and screen sharing in ChatGPT\"",
+      "ref": "how-to-use-live-video-and-screen-sharing-in-chatgpt",
+      "open": true,
+      "at": "2026-12-18T20:22:31.818Z"
+    },
+    {
+      "id": "m179762537617616",
+      "from": "pairing",
+      "to": "guide",
+      "kind": "info",
+      "text": "A \"Introducing Gemini Helium\" hír a meglévő útmutatóra mutat: use-gemini-to-plan-a-trip-across-multiple-google-apps",
+      "ref": "use-gemini-to-plan-a-trip-across-multiple-google-apps",
+      "at": "2026-12-18T20:22:56.176Z"
+    },
+    {
+      "id": "m179762542513676",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-18T20:23:45.136Z"
+    },
+    {
+      "id": "m179762549709350",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „The Gemini app and Google Search.** Google says you can try Helium directly in both.”): \"Introducing Gemini Helium\" — A cikkben szereplő Google Search elérhetőségre vonatkozó állítás nem található meg a fő forrásszövegben",
+      "ref": "ARTICLE_2026-12-18T20-18-56-842Z_google-gemini_Introducing_Gemini_Helium.json",
+      "open": true,
+      "at": "2026-12-18T20:24:57.093Z"
     }
   ]
 }

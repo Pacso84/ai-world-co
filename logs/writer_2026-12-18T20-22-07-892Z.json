@@ -1,0 +1,62 @@
+{
+  "started_at": "2026-12-18T20:21:17.843Z",
+  "drafts_total": 5,
+  "articles_written": 2,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 4,
+  "merged_total": 1,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 3,
+    "html": 2,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0108685,
+  "by_article": [
+    {
+      "draft": "2026-12-18T20-18-56-842Z_google-gemini_Introducing_Gemini_Helium.json",
+      "writer_output": "WRITER_2026-12-18T20-18-56-842Z_google-gemini_Introducing_Gemini_Helium.json",
+      "success": true,
+      "merged_from": 4,
+      "merged_theme": "Google Gemini Helium model launch across products",
+      "source_via": [
+        "html",
+        "hirfolyam",
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 7407,
+      "source_overlap_words": 7,
+      "cost_usd": 0.0043233,
+      "duration_ms": 15875,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-18T20-18-56-839Z_openai-blog_Introducing_GPT-Live-1_2_with_full-duplex_video.json",
+      "writer_output": "WRITER_2026-12-18T20-18-56-839Z_openai-blog_Introducing_GPT-Live-1_2_with_full-duplex_video.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "html"
+      ],
+      "source_chars": 6000,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0039637,
+      "duration_ms": 13647,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 2,
+  "termek_extra": 2,
+  "finished_at": "2026-12-18T20:22:07.892Z",
+  "duration_seconds": 50.049
+}

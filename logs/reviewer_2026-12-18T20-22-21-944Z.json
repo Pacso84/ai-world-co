@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-18T20:22:08.130Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00790762,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-18T20-18-56-839Z_openai-blog_Introducing_GPT-Live-1_2_with_full-duplex_video.json",
+      "article": "ARTICLE_2026-12-18T20-18-56-839Z_openai-blog_Introducing_GPT-Live-1_2_with_full-duplex_video.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.003681
+    },
+    {
+      "writer": "WRITER_2026-12-18T20-18-56-842Z_google-gemini_Introducing_Gemini_Helium.json",
+      "article": "ARTICLE_2026-12-18T20-18-56-842Z_google-gemini_Introducing_Gemini_Helium.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0026316
+    }
+  ],
+  "finished_at": "2026-12-18T20:22:21.944Z",
+  "duration_seconds": 13.814
+}
