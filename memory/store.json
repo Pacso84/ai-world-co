@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-17T20:20:15.264Z"
+    "updated": "2026-12-18T03:49:45.449Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 1047,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 1054,
       "salience": 1,
       "tier": "hot"
     },
@@ -26,8 +26,8 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 1516,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 1523,
       "salience": 1,
       "tier": "hot"
     },
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-17T20:20:15.263Z",
-      "accessCount": 398,
+      "lastAccessed": "2026-12-18T03:49:45.449Z",
+      "accessCount": 399,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-17T20:20:15.263Z",
-      "accessCount": 395,
+      "lastAccessed": "2026-12-18T03:49:45.449Z",
+      "accessCount": 396,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-17T20:20:15.263Z",
-      "accessCount": 388,
+      "lastAccessed": "2026-12-18T03:49:45.449Z",
+      "accessCount": 389,
       "salience": 1,
       "tier": "hot"
     },
@@ -1353,12 +1353,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T09:48:45.563Z",
-      "lastAccessed": "2026-12-17T20:19:03.263Z",
-      "accessCount": 106,
-      "salience": 0.2,
-      "tier": "cold",
-      "repeats": 104,
-      "lastRepeat": "2026-12-17T20:19:03.263Z"
+      "lastAccessed": "2026-12-18T03:46:24.966Z",
+      "accessCount": 109,
+      "salience": 0.65,
+      "tier": "hot",
+      "repeats": 107,
+      "lastRepeat": "2026-12-18T03:46:24.966Z"
     },
     {
       "id": "m1784307723565467",
@@ -2059,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-17T04:25:09.948Z",
-      "accessCount": 342,
-      "salience": 0.9997915518518519,
+      "lastAccessed": "2026-12-18T03:47:27.199Z",
+      "accessCount": 344,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,8 +2567,8 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 900,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 907,
       "salience": 1,
       "tier": "hot"
     },
@@ -3503,9 +3503,9 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-17T04:25:09.948Z",
-      "accessCount": 351,
-      "salience": 0.9997915518518519,
+      "lastAccessed": "2026-12-18T03:47:27.199Z",
+      "accessCount": 353,
+      "salience": 1,
       "tier": "hot",
       "repeats": 20,
       "lastRepeat": "2026-12-13T11:21:22.137Z"
@@ -3950,8 +3950,8 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 600,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 607,
       "salience": 1,
       "tier": "hot"
     },
@@ -4543,8 +4543,8 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 599,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 606,
       "salience": 1,
       "tier": "hot"
     },
@@ -6098,8 +6098,8 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 134,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 141,
       "salience": 1,
       "tier": "hot",
       "repeats": 19,
@@ -6321,12 +6321,12 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-17T04:25:41.686Z",
-      "accessCount": 371,
-      "salience": 0.9998062453703703,
+      "lastAccessed": "2026-12-18T03:47:55.352Z",
+      "accessCount": 374,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 54,
-      "lastRepeat": "2026-12-17T04:25:41.686Z"
+      "repeats": 55,
+      "lastRepeat": "2026-12-18T03:47:55.352Z"
     },
     {
       "id": "m1787014595442513",
@@ -6717,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-17T04:25:09.948Z",
-      "accessCount": 348,
-      "salience": 0.9997915518518519,
+      "lastAccessed": "2026-12-18T03:47:27.199Z",
+      "accessCount": 350,
+      "salience": 1,
       "tier": "hot",
       "repeats": 24,
       "lastRepeat": "2026-11-28T05:30:18.690Z"
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: The article claims the Google Finance app is available on iPhones and iPads, but the official announcement states only a global launch on iOS and does — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions a — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-17T20:19:03.258Z",
-      "accessCount": 65,
-      "salience": 0.6407354250000001,
+      "lastAccessed": "2026-12-18T03:46:24.961Z",
+      "accessCount": 68,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 65,
-      "lastRepeat": "2026-12-17T20:19:03.258Z"
+      "repeats": 68,
+      "lastRepeat": "2026-12-18T03:46:24.961Z"
     },
     {
       "id": "m1788833241347628",
@@ -11718,8 +11718,8 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 112,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 119,
       "salience": 1,
       "tier": "hot"
     },
@@ -12134,9 +12134,9 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-17T04:25:09.948Z",
-      "accessCount": 71,
-      "salience": 0.9997915518518519,
+      "lastAccessed": "2026-12-18T03:47:27.199Z",
+      "accessCount": 73,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12389,9 +12389,9 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-17T04:25:09.948Z",
-      "accessCount": 43,
-      "salience": 0.9997915518518519,
+      "lastAccessed": "2026-12-18T03:47:27.199Z",
+      "accessCount": 45,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12419,9 +12419,9 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-17T04:25:09.948Z",
-      "accessCount": 43,
-      "salience": 0.9997915518518519,
+      "lastAccessed": "2026-12-18T03:47:27.199Z",
+      "accessCount": 45,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12434,9 +12434,9 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-17T04:25:09.948Z",
-      "accessCount": 36,
-      "salience": 0.9997915518518519,
+      "lastAccessed": "2026-12-18T03:47:27.199Z",
+      "accessCount": 38,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12974,8 +12974,8 @@
         "article"
       ],
       "created": "2026-12-15T19:12:17.000Z",
-      "lastAccessed": "2026-12-17T20:19:04.354Z",
-      "accessCount": 14,
+      "lastAccessed": "2026-12-18T03:44:54.474Z",
+      "accessCount": 21,
       "salience": 1,
       "tier": "hot"
     },
@@ -13050,6 +13050,66 @@
       ],
       "created": "2026-12-17T20:19:03.249Z",
       "lastAccessed": "2026-12-17T20:19:03.249Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797565450507930",
+      "scope": "iro",
+      "text": "The claim that the gap between frontier and typical firms “doubled in six months” is incorrect. OpenAI’s figures show the gap widening from 4.9× in May to 8.1× in November—an increase of about 65%, not a doubling.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-18T03:44:10.507Z",
+      "lastAccessed": "2026-12-18T03:44:10.507Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797565465368129",
+      "scope": "iro",
+      "text": "The summary claims “Most now say the bottleneck has moved to physical experiments and checking results,” but the source reports that only 36% said their main bottleneck shifted downstream; 50% reported spending over a quarter of saved time verifying outputs. Neither finding supports “most.”",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-18T03:44:25.368Z",
+      "lastAccessed": "2026-12-18T03:44:25.368Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797565584950627",
+      "scope": "iro",
+      "text": "The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions as de-identified, while saying the broader data collection used privacy-preserving methods.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-18T03:46:24.950Z",
+      "lastAccessed": "2026-12-18T03:46:24.950Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797565584955699",
+      "scope": "iro",
+      "text": "The article changes the reported metric from nearly 12% of Antigravity science workflows that “mention” specialized tools to workflows that “used” them, overstating what the source establishes.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-18T03:46:24.955Z",
+      "lastAccessed": "2026-12-18T03:46:24.955Z",
       "accessCount": 0,
       "salience": 1,
       "tier": "hot"

@@ -1140,7 +1140,8 @@
     "http://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
     "http://workspaceupdates.googleblog.com/2026/12/filter-data-to-single-value-in-one-click-in-Google-Sheets.html",
     "http://workspaceupdates.googleblog.com/2026/12/stream-google-workspace-audit-log-events-directly-to-Google-Cloud-Logging.html",
-    "http://workspaceupdates.googleblog.com/2026/12/turn-google-docs-and-pdfs-into-higher-quality-customizable-videos-with-Google-Vids.html"
+    "http://workspaceupdates.googleblog.com/2026/12/turn-google-docs-and-pdfs-into-higher-quality-customizable-videos-with-Google-Vids.html",
+    "http://workspaceupdates.googleblog.com/2026/12/view-edit-and-collaborate-on-markdown-files-natively-on-Google-Docs-and-Drive-mobile-apps.html"
   ],
   "google-research": [
     "https://research.google/blog/towards-passive-heart-health-monitoring-via-smartphone-camera/",
@@ -1279,10 +1280,10 @@
     "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
     "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
     "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-    "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/"
+    "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+    "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/right-size-generative-ai-endpoints-with-concurrency-sweeps-on-amazon-sagemaker-ai/",
     "https://aws.amazon.com/blogs/machine-learning/how-trane-gets-building-insights-60x-faster-with-amazon-bedrock-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/claude-opus-5-5-is-now-available-on-aws/",
     "https://aws.amazon.com/blogs/machine-learning/how-tata-elxsi-detects-industrial-safety-risks-in-seconds-on-aws/",
@@ -1581,7 +1582,8 @@
     "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
     "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
     "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
-    "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/"
+    "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+    "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -1774,7 +1776,9 @@
     "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
     "https://machinelearning.apple.com/research/knack-sample-efficient-learning",
     "https://machinelearning.apple.com/research/astra-bench",
-    "https://machinelearning.apple.com/research/photopeel-layer-decomposition"
+    "https://machinelearning.apple.com/research/photopeel-layer-decomposition",
+    "https://machinelearning.apple.com/research/relevance-gated-personalization",
+    "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding"
   ],
   "salesforce": [
     "https://www.salesforce.com/news/stories/salesforce-closing-ai-skills-gap/",
@@ -2144,7 +2148,6 @@
     "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/ai-hallucinations",
     "https://www.databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task",
     "https://www.databricks.com/blog/using-aifunctions-your-data-warehouse-top-use-cases",
     "https://www.databricks.com/blog/how-databricks-feature-store-serves-features-sub-second-freshness",
@@ -2443,7 +2446,8 @@
     "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
     "https://www.databricks.com/blog/ai-investment-research-built-your-own-data",
     "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate",
-    "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent"
+    "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+    "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -2711,7 +2715,12 @@
     "https://www.pinecone.io/blog/disk-caching-cold-starts/",
     "https://www.pinecone.io/blog/nexus-okf/",
     "https://www.pinecone.io/customers/unblocked/",
-    "https://www.pinecone.io/blog/pg-pinecone-v0-15/"
+    "https://www.pinecone.io/blog/pg-pinecone-v0-15/",
+    "https://www.pinecone.io/learn/product-search/",
+    "https://www.pinecone.io/compare/best-vector-databases-for-multi-tenant-apps/",
+    "https://www.pinecone.io/compare/best-vector-databases/",
+    "https://www.pinecone.io/blog/naughty-nice-next-2026/",
+    "https://www.pinecone.io/learn/code-search/"
   ],
   "ibm": [
     "https://research.ibm.com/blog/ponder-this-july-2026?utm_medium=rss&utm_source=rss",
@@ -3326,7 +3335,8 @@
     "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNXBjNTZCczZJb1A2YnEzRGdLbTAwTHAtaHhaYWRBNnREaDF1YnJMM3hpLThzTHVhMWpFQWdEdnNSX2ZTQ1h2ZDVFWjJ1ZjF0cGxoQy1rTC1vOW1EZE1waC1ISWJGLXBYZVFtbHU3akpwWi1uWEV3WWNmRjB6cTFXcGZMbw?oc=5",
     "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVVpiZEpGNTZURWs5SXE2Mkg4M0xzeUJnM0djRjhYeTlxcDdvc0NnZEhROUFqWGV5RGlCbG4yT1BScDdDV1pMUXlPNlZDQnRObFRSN0hydkJWeXNUQ0c1OGVMSnlKajdOQU1WVURFbWpPR1ZJNDcydXNHZ0o1N216ejJBRlBJdG1yZFE?oc=5",
     "https://news.google.com/rss/articles/CBMid0FVX3lxTE54MG5KSVFCVW9JeU1nelBKNDhvd1Z3ckttTEkyWjlkcEtKOURNalJTT1J5RGlPSmxKVnZrOG5wODhBY1JnQXpiOXJZTldJSGprc3lJNzNBX0JDOVc4RWdPVlMwSmR3d25MYzJJUkNPZ09reXZEc3Y4?oc=5",
-    "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKMjM5MHVSTWZRSTBWVF92cVJDUjFFMHNhYWRoTFJBSURRaVhaNWlCbGtPcXZMeWkxWmx6T2s5d1VDcnZ1TFJxN0xBZjlFb1oyaW96NzdMTWVZd3N3aHJPUS1fY2hJTkFSSk0w?oc=5"
+    "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKMjM5MHVSTWZRSTBWVF92cVJDUjFFMHNhYWRoTFJBSURRaVhaNWlCbGtPcXZMeWkxWmx6T2s5d1VDcnZ1TFJxN0xBZjlFb1oyaW96NzdMTWVZd3N3aHJPUS1fY2hJTkFSSk0w?oc=5",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTE5aSkliVjBVaHRoNEVvSVpTUWI1LWxIaHppM2g2R3EtUENoRWh5bHdPY25nc0V6SjlJeGo3akZ4dF9wZDk0eGZGMXczYnE1ZGN3YU92dWd1MEV2NFdEa0psbFpRNDYtc2g2ajJhV0hfbEktMmVIMjRDZDFDOThtZw?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
@@ -4332,7 +4342,9 @@
     "https://news.samsung.com/global/samsung-and-meritage-homes-partner-to-bring-samsung-appliances-to-new-homes-in-select-us-markets",
     "https://news.samsung.com/global/samsung-and-kddi-deepen-strategic-partnership-to-advance-ai-driven-network-evolution",
     "https://news.samsung.com/global/new-study-finds-samsung-galaxy-watch-helped-detect-signs-of-moderate-to-severe-sleep-apnea",
-    "https://news.samsung.com/global/samsung-to-showcase-new-kitchen-lineup-aimed-at-easing-everyday-tasks-at-ces-2027"
+    "https://news.samsung.com/global/samsung-to-showcase-new-kitchen-lineup-aimed-at-easing-everyday-tasks-at-ces-2027",
+    "https://news.samsung.com/global/samsung-brings-grand-theft-auto-vito-smart-tvs-via-xbox-cloud-gaming",
+    "https://news.samsung.com/global/samsung-and-nvidia-collaborate-to-bring-hdr10-gaming-to-nvidia-geforce-now"
   ],
   "deepseek-sitemap": [
     "https://www.deepseek.com/en/news/deepseek-v4-1-flash/"
@@ -4625,7 +4637,11 @@
     "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
     "https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
     "https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
-    "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"
+    "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+    "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+    "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+    "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+    "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
@@ -4892,7 +4908,9 @@
     "https://elevenlabs.io/blog/after-hours-answering-guide",
     "https://elevenlabs.io/blog/elevenapi-wrapped",
     "https://elevenlabs.io/blog/eleven-lipsync",
-    "https://elevenlabs.io/blog/voice-agent-downtime"
+    "https://elevenlabs.io/blog/voice-agent-downtime",
+    "https://elevenlabs.io/blog/ai-agent-use-cases-banking",
+    "https://elevenlabs.io/blog/elevencreative-apps"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",
@@ -4920,7 +4938,8 @@
     "https://www.ic3.gov/PSA/2026/PSA261015-3",
     "https://www.ic3.gov/PSA/2026/PSA261015-2",
     "https://www.ic3.gov/PSA/2026/PSA261201",
-    "https://www.ic3.gov/PSA/2026/PSA261205"
+    "https://www.ic3.gov/PSA/2026/PSA261205",
+    "https://www.ic3.gov/PSA/2026/PSA261217"
   ],
   "google-safety": [
     "https://blog.google/innovation-and-ai/technology/safety-security/cybersecurity-tips/",

@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-17T04:24:41.074Z",
-  "db": 9,
+  "at": "2026-12-18T03:46:58.354Z",
+  "db": 10,
   "eszkozok": {
     "Tabletop": 1,
     "Picsart": 4,
     "Muse Charm": 1,
     "SynthID": 1,
     "PixVerse": 1,
-    "Voice Design": 1
+    "Voice Design": 1,
+    "Eleven Lipsync": 1
   },
   "minta": [
     {
@@ -54,6 +55,11 @@
       "id": "how-to-create-custom-ai-voices-with-elevenlabs-voice-design-",
       "title": "How to Create Custom AI Voices with ElevenLabs Voice Design v4",
       "eszkoz": "Voice Design"
+    },
+    {
+      "id": "how-to-use-eleven-lipsync-to-add-lip-synced-translations-to-",
+      "title": "How to use Eleven Lipsync to add lip-synced translations to your videos",
+      "eszkoz": "Eleven Lipsync"
     }
   ]
 }
