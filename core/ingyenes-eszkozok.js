@@ -226,13 +226,13 @@ export function eszkozMag() {
 // ===================================================================
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // <script>-be ágyazott JSON: a „</” nem zárhatja le idő előtt a szkriptet
-const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');
+export const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');
 export const ESZKOZ_UTAK = { sp: 'safe-paste', pb: 'prompt-builder' };   // a gyűjtő = a Prompt-tár (/prompts)
-const ATADAS_KULCS = 'aiw-safe-paste';   // Promptépítő → Biztonságos bemásolás (sessionStorage, NEM URL)
+export const ATADAS_KULCS = 'aiw-safe-paste';   // Promptépítő → Biztonságos bemásolás (sessionStorage, NEM URL)
 const MASOL_IKON = '<svg class="fx-btn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
 // Közös szkript-darabok: kiírás, másolás (a Facebook-böngészőben a clipboard API hiányozhat → tartalék)
-const KOZOS_JS = `
+export const KOZOS_JS = `
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function masol(text, btn, ok){

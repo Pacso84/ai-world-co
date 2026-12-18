@@ -70,4 +70,36 @@ export function pbDobozHtml(sz, href) {
     + `</div>`;
 }
 
-export default { PB_DOBOZ_BE, KIZART_ESZKOZOK, pbDobozKell, pbDobozHtml };
+// ===================================================================
+// ÚJ DOBOZ (2026-12-18, kapcsoló: PB_DOBOZ_UJ_BE a core/promptepito.js-ben)
+// ===================================================================
+// MÉRVE 12-03 → 12-17: a fenti doboz ~900 megnyitásból 4 kattintást hozott — egy gomb, és nem látszik, mit kap
+// az olvasó. Az új dobozban az ELSŐ kérdésre helyben lehet válaszolni: 6 képes csempe, sima link (nincs szkript).
+// • LEVÉLÍRÓ útmutató → mit szeretnél elérni (a levél-feladat első kérdése);
+// • KÉPKÉSZÍTŐ útmutató → mi legyen a képen (eddig nem kapott dobozt, mert nem volt képes feladat);
+// • minden más, ami a régit is megkapta → mihez kell prompt.
+// Csak a slug dönt, szándékosan szűken: a „photo” többnyire nem képkészítés (hűtőfotó, szöveg kiolvasása),
+// az „inbox/gmail” pedig rendezés, nem levélírás.
+const LEVEL_RX = /(?:^|-)e?mails?(?:-|$)/i, LEVELIRO_RX = /(?:^|-)(?:write|writing|draft|reply|replies|rewrite|polish|refund|follow-up)(?:-|$)/i;
+const KEP_RX = /(?:^|-)(?:image|images|picture|pictures)(?:-|$)/i, NEM_KEP_RX = /(?:^|-)(?:video|videos|music|song|songs|voice|photo|photos|background|logo)(?:-|$)/i;
+
+/** 'email' | 'image' | 'goals' | '' (= nincs doboz) */
+export function pbDobozFajta(g, be = PB_DOBOZ_BE) {
+  if (!be || !g) return '';
+  const slug = String(g.slug || ''), nev = String(g.tool || g.company || '').trim();
+  if (KIZART_ESZKOZOK.has(nev)) return '';
+  if (KEP_RX.test(slug) && !NEM_KEP_RX.test(slug)) return 'image';
+  if (!pbDobozKell(g, be)) return '';
+  return LEVEL_RX.test(slug) && LEVELIRO_RX.test(slug) ? 'email' : 'goals';
+}
+
+/** d = pbDobozAdat(LANG, fajta) (core/promptepito.js): { kicker, h, p, more, meta, kep, l: [{ n, im, q }] } */
+export function pbDobozUjHtml(d, href) {
+  if (!d || !href || !d.l || !d.l.length) return '';
+  const csempe = x => `<a href="${esc(href + x.q)}"><span class="g-pbu__i" aria-hidden="true"><img src="${esc(d.kep + x.im)}.webp" alt="${esc(x.n)}" width="480" height="320" loading="lazy" decoding="async"></span>${esc(x.n)}</a>`;
+  return `<div class="g-pbu"><span class="g-pbu__k">🧩 ${esc(d.kicker)}</span><strong class="g-pbu__h">${esc(d.h)}</strong><span class="g-pbu__p">${esc(d.p)}</span>`
+    + `<div class="g-pbu__r">${d.l.map(csempe).join('')}</div>`
+    + `<a class="g-pbu__m" href="${esc(href)}">${esc(d.more)}</a><span class="g-pbu__l">${esc(d.meta)}</span></div>`;
+}
+
+export default { PB_DOBOZ_BE, KIZART_ESZKOZOK, pbDobozKell, pbDobozHtml, pbDobozFajta, pbDobozUjHtml };

@@ -74,7 +74,9 @@ import { KVIZ_BE, KVIZ_ATIRANYITAS } from '../core/kviz.js';   // 🧭 2026-12-0
 import { MI_CIMKE_BE, MI_CIMKE_UT, miCimkeHtml } from '../core/mi-cimke-oldal.js';   // 🏷️ 2026-12-08: „Kell-e MI-címke?” segítő (a kapcsoló KI)
 import { miCimkeSzoveg } from '../core/mi-cimke-szoveg.js';
 import { eszkozSzoveg } from '../core/ingyenes-eszkozok-szoveg.js';
-import { pbDobozKell, pbDobozHtml } from '../core/pb-doboz.js';   // 🧩 2026-12-03
+import { pbDobozKell, pbDobozHtml, pbDobozFajta, pbDobozUjHtml } from '../core/pb-doboz.js';   // 🧩 2026-12-03
+import { PB_UJ_BE, PB_DOBOZ_UJ_BE, promptEpitoUjHtml, pbDobozAdat } from '../core/promptepito.js';   // 🧩 2026-12-18: képes csempés Promptépítő (a kapcsolók a fájl tetején)
+import { pbSzoveg } from '../core/promptepito-szoveg.js';
 import { fooldalHeroHtml, szotarOldalHtml, lapHeroHtml } from '../core/lap-hero.js';   // 📄 2026-10-28
 import { lapoSz, utmutatoLapHtml, eszkozLapHtml, honapLapHtml, honapId, kerdesLapHtml, szovegLapHtml, napIndex, TEMA_IKON, nagyKezdo,
   pdfLapHtml, csomagRovid, keresesLapHtml, promptLapHtml } from '../core/lap-oldalak.js';
@@ -2661,7 +2663,8 @@ function buildGuidePage(a) {
   // ne a doboz szövegébe essen (és ne vegye el a cikk egyetlen szótár-linkjét).
   const PB_JEL = '<!--PBDOBOZ-->';
   const tovVago = KREATOR_MUHELY_BE && videoUtmutatoE(a) ? `<a class="g-tovabb__a" href="../${VAGO_UTAK.vago}">✂️ ${escapeHtml(vagoSzoveg(LANG).vago.tov)}</a>` : '';   // 🎬 videós útmutató → videóvágó (kapcsoló mögött)
-  const pbDoboz = pbDobozKell({ tool: a.tool, company: a.company, slug: a.slug }) ? pbDobozHtml(eszkozSzoveg(LANG).pb, '../' + ESZKOZ_UTAK.pb) : '';
+  const pbUjFajta = PB_UJ_BE && PB_DOBOZ_UJ_BE ? pbDobozFajta({ tool: a.tool, company: a.company, slug: a.slug }) : '';
+  const pbDoboz = PB_UJ_BE && PB_DOBOZ_UJ_BE ? (pbUjFajta ? pbDobozUjHtml(pbDobozAdat(LANG, pbUjFajta), '../' + ESZKOZ_UTAK.pb) : '') : pbDobozKell({ tool: a.tool, company: a.company, slug: a.slug }) ? pbDobozHtml(eszkozSzoveg(LANG).pb, '../' + ESZKOZ_UTAK.pb) : '';
   let pbKesz = false;
   const blocks = sections.map(s => {
     const t = s.title;
@@ -3438,7 +3441,7 @@ function buildPromptsPage(alap, loc) {
     temaNev: id => temaSzoveg(TEMAK.find(t => t.id === id), LANG).cim || id,
     nyelvTipp: '',   // a promptok már a megjelenítés nyelvén vannak
     // 🧰 2026-10-21 (user: „a prompttárral vond össze! … az eszközök felül, a promptok alul”)
-    eszkozok: KREATOR_MUHELY_BE ? eszkozSavHtml(eszkozSzoveg(LANG), { lp: langPrefix(LANG), muhelyHref: `${langPrefix(LANG)}/${VAGO_UTAK.muhely}`, muhely: vagoSzoveg(LANG).muhely }) : eszkozSavHtml(eszkozSzoveg(LANG), { lp: langPrefix(LANG) }), promptokCim: eszkozSzoveg(LANG).promptokH,
+    eszkozok: KREATOR_MUHELY_BE ? eszkozSavHtml(pbSavSzoveg(), { lp: langPrefix(LANG), muhelyHref: `${langPrefix(LANG)}/${VAGO_UTAK.muhely}`, muhely: vagoSzoveg(LANG).muhely }) : eszkozSavHtml(pbSavSzoveg(), { lp: langPrefix(LANG) }), promptokCim: eszkozSzoveg(LANG).promptokH,
     hirdetes: hirdetesBlokk(HIRDETES, LANG)   // 📢 EGY, a témagombok ALATT, a „Felkapott és új” ELŐTT (11-01, e4408a62: ~1300 px; előtte ~3600 px-en senki nem látta) — user 10-21: „ide is rakjunk reklámot!”
   });
   return pageShell({
@@ -3463,8 +3466,19 @@ function buildSafePastePage() {
     pagePath: `${ESZKOZ_UTAK.sp}.html`, jsonld: eszkozJsonLd(sz.sp.name, sz.sp.meta, ESZKOZ_UTAK.sp),
     bodyContent: biztonsagosHtml(sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG) }) });
 }
+// 🧩 Bekapcsolt új Promptépítőnél az eszközsáv kártyája is márkafüggetlen (2026-12-18)
+function pbSavSzoveg() {
+  const sz = eszkozSzoveg(LANG);
+  return PB_UJ_BE ? { ...sz, pb: { ...sz.pb, card: pbSzoveg(LANG).card } } : sz;
+}
 function buildPromptBuilderPage() {
   const sz = eszkozSzoveg(LANG);
+  if (PB_UJ_BE) {
+    const uj = pbSzoveg(LANG);
+    return pageShell({ title: `${sz.pb.name}: ${uj.h1} — ${SITE.name}`, description: uj.meta, noIntro: true,
+      pagePath: `${ESZKOZ_UTAK.pb}.html`, jsonld: eszkozJsonLd(sz.pb.name, uj.meta, ESZKOZ_UTAK.pb),
+      bodyContent: promptEpitoUjHtml(LANG, sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG), kreator: KREATOR_MUHELY_BE }) });
+  }
   return pageShell({ title: `${sz.pb.name}: ${sz.pb.h1} — ${SITE.name}`, description: sz.pb.meta, noIntro: true,
     pagePath: `${ESZKOZ_UTAK.pb}.html`, jsonld: eszkozJsonLd(sz.pb.name, sz.pb.meta, ESZKOZ_UTAK.pb),
     bodyContent: promptEpitoHtml(sz, { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG), kreator: KREATOR_MUHELY_BE }) });   // 🎬 2026-12-06: kreátor-sablonok (kapcsoló mögött)
@@ -3909,6 +3923,10 @@ function main() {
       console.log(`✅ ${dir}/ másolva`);
     }
   }
+
+  // 🧩 A Promptépítő képei (131 db, ~0,9 MB) — csak a bekapcsolt új változathoz
+  const pbKepek = join(ASSETS_SRC, 'pb');
+  if (PB_UJ_BE && existsSync(pbKepek)) { cpSync(pbKepek, join(OUT_ASSETS_DIR, 'pb'), { recursive: true }); console.log('✅ pb/ (Promptépítő-képek) másolva'); }
 
   // Lépés-illusztrációk mappa másolása (ha van)
   const artSrc = join(ASSETS_SRC, 'art');
