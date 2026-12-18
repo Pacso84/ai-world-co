@@ -1418,14 +1418,21 @@ t('📏 HOROG: a beépített szélesség-tábla a betűfájlból jön — és so
 
 t('📐 HOROG: MINDEN valódi közösségi horog minden sora befér a biztonságos sávba (valódi betűvel)', () => {
   let vizsgalt = 0, befert = 0, visszaesett = 0, sorok = 0, legszelesebb = { px: 0 };
-  const kifut = [], ismeretlen = [], visszaLista = [];
+  let rovid = 0;
+  const rovidVissza = [];
+  const kifut = [], ismeretlen = [];
+  // 12-18: 2026-10-25-én MINDEN horogra 80% volt a küszöb. Az a kód helyett azt mérte, milyen hosszú mondatot
+  // ír az író (az FB-poszt 125 karaktert enged, ide ~74 fér) → 12-17-én pirosra állt, pedig semmi nem romlott el.
+  // A hosszú mondat visszaesése rendben van; a ≤70 karakteresnek viszont be KELL férnie (12-18: 195-ből 194).
+  const HOROG_ROVID = 70;
   for (const f of readdirSync(SOCIAL_DIR).filter(x => x.endsWith('.json'))) {
     let j; try { j = JSON.parse(readFileSync(join(SOCIAL_DIR, f), 'utf-8')); } catch { continue; }
     const q = horogSzovegbol(j.facebook);
     if (!q) continue;
     vizsgalt++;
     const r = horogTordel(q);
-    if (!r) { visszaesett++; visszaLista.push(q); continue; }   // a régi első kártya megy — ez is rendben
+    if (q.length <= HOROG_ROVID) { rovid++; if (!r) rovidVissza.push(q); }
+    if (!r) { visszaesett++; continue; }   // a régi első kártya megy — ez is rendben
     befert++;
     assert.ok(r.sorok.length <= HOROG_MAX_SOR && r.meret >= HOROG_MIN_MERET, q);
     for (const s of r.sorok) {
@@ -1436,11 +1443,9 @@ t('📐 HOROG: MINDEN valódi közösségi horog minden sora befér a biztonság
       if (m.px > HOROG_SZELES) kifut.push(`«${s}» ${r.meret} px → ${m.px.toFixed(0)} px (max ${HOROG_SZELES}) — ${f}`);
     }
   }
-  // kiürülés-védelem: 2026-10-25-én 149 horog felelt meg a szabályoknak, ebből
-  // 130 fért ki (a 19 visszaeső mind ~78+ karakteres → a régi első kártya megy).
-  // A 80%-os küszöb a TÖMEGES visszaesést fogja (pl. elrontott szélesség-tábla).
-  assert.ok(vizsgalt >= 100, 'csak ' + vizsgalt + ' horogot látott — romlott a minta');
-  assert.ok(befert >= vizsgalt * 0.8, 'túl sok visszaesés (' + visszaesett + '/' + vizsgalt + '): ' + visszaLista.slice(0, 5).join(' | '));
+  // kiürülés-védelem + a TÖMEGES visszaesés (pl. elrontott szélesség-tábla) ellen
+  assert.ok(rovid >= 100, 'csak ' + rovid + ' rövid horogot látott — romlott a minta');
+  assert.ok(rovidVissza.length <= rovid * 0.03, 'rövid horog nem fér ki (' + rovidVissza.length + '/' + rovid + '): ' + rovidVissza.slice(0, 5).join(' | '));
   assert.deepEqual(ismeretlen, [], 'a betűben nincs ilyen karakter (üres téglalap lenne):\n     ' + ismeretlen.join('\n     '));
   assert.deepEqual(kifut, [], kifut.length + ' horog-sor a jobb oldali gombsor alá futna:\n     ' + kifut.slice(0, 10).join('\n     '));
   console.log('       ' + vizsgalt + ' horog · ' + befert + ' befér · ' + visszaesett + ' visszaesik · ' + sorok

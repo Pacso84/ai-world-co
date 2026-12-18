@@ -10,7 +10,7 @@ import {
   kimondottDb, nyers, vagasHatarok, sablonCikkhez, motionLepesDb, MOTION_REEL_BE, AKTIV_SABLONOK, CEL_MIN_MP, CEL_MAX_MP, HUROK_MP, LEPES_DB, SABLONOK, SZOVEG_SZELES,
   SZOVEG_ELRENDEZES, ABLAK_TETO, ABLAK_MAG, SOR_TAV
 } from './motion-reel.js';
-import { horogSzeles, SAV_FELSO } from './short-video.js';
+import { horogSzeles, nagybetusHorog, SAV_FELSO } from './short-video.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let hiba = 0;
@@ -52,6 +52,39 @@ t('a szkript: horog + 3 lépés + webcím; a lépés sorszáma se kimondva, se a
       assert.equal(s.mond, s.kep + '.', m.slug);
     }
     assert.match(szegmensek.at(-1).mond, /aiworldhq dot com/);
+  }
+});
+
+t('🔴 12-18 éles eset: az aposztrófok közé tett cím nyitásán nincs idézőjel-maradék, és a „How to” is lekerül', () => {
+  // Szó szerint az élő útmutató fejléce; a TikTok-videó „'How to turn on …” nyitással készült el.
+  const md = '---\ntitle: \'How to turn on "Take notes for me" in Google Meet and choose who gets the notes\'\nsubtitle: "x"\n---\n\n'
+    + '## Step 1 — Open Meet\n\n## Step 2 — Click it\n\n## Step 3 — Choose\n';
+  const { szegmensek } = trukkSzkript(md);
+  assert.equal(szegmensek[0].kep, 'Turn on "Take notes for me" in Google Meet and choose who gets the notes');
+  assert.equal(szegmensek[0].mond, szegmensek[0].kep + ". Here's how.");
+  const esc = md.replace(/^title: .*$/m, 'title: "How to use \\"Ask\\" in Chrome"');
+  assert.equal(trukkSzkript(esc).szegmensek[0].kep, 'Use "Ask" in Chrome');
+});
+
+t('🔴 MINDEN valódi útmutató nyitása nagybetűvel kezdődik (kivéve a védett nevet), és nem fejléc-idézőjellel', () => {
+  const D = join(ROOT, 'content', 'articles'), baj = []; let n = 0;
+  for (const f of readdirSync(D).filter(x => x.endsWith('.json'))) {
+    let md = ''; try { md = JSON.parse(readFileSync(join(D, f), 'utf-8')).article_markdown || ''; } catch { continue; }
+    const { szegmensek } = trukkSzkript(md);
+    if (!szegmensek) continue;
+    n++;
+    const k = szegmensek[0].kep;
+    if (k !== nagybetusHorog(k) || /^'|\\"/.test(k)) baj.push(f + ': ' + k);
+  }
+  assert.ok(n >= 300, 'csak ' + n + ' útmutatót látott');
+  assert.deepEqual(baj.slice(0, 5), [], baj.length + ' hibás nyitás');
+});
+
+t('🔌 őr: a videó-gyártók a közös cím-olvasót használják (core/frontmatter.js), nincs saját másolat', () => {
+  for (const f of ['motion-reel.js', 'csalas-reel.js', 'short-video.js']) {
+    const src = readFileSync(join(ROOT, 'core', f), 'utf-8');
+    assert.match(src, /import \{[^}]*\bfm\b[^}]*\} from '\.\/frontmatter\.js'/, f + ': nem a közös olvasót importálja');
+    assert.ok(!src.includes('/^title:'), f + ': saját cím-olvasó');
   }
 });
 
