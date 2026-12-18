@@ -362,7 +362,7 @@ export const PB_FORD = {
   "Ne vágd le és ne nagyítsd ki a képet.": ["Don’t crop or zoom the image.","No recortes ni amplíes la imagen."],
   "Adjon 2 változatot": ["Give me 2 versions","Dame 2 versiones"],
   "Készíts két változatot: egy visszafogottat és egy erősebbet.": ["Make two versions: one subtle and one stronger.","Haz dos versiones: una discreta y otra más marcada."],
-  "Összefoglalás": ["Summarize","Resumir"],
+  "Össze\u00adfoglalás": ["Summarize","Resumir"],
   "Hosszú levél, cikk, irat": ["Long letter, article, document","Carta larga, artículo, documento"],
   "Foglald össze az alábbi szöveget.": ["Summarize the text below.","Resume el texto de abajo."],
   "Csak azt írd le, ami a szövegben szerepel. Ha valami hiányzik belőle vagy nem egyértelmű, azt külön jelezd.": ["Include only what the text says. If something is missing or unclear, point it out separately.","Escribe solo lo que dice el texto. Si falta algo o no queda claro, indícalo aparte."],
