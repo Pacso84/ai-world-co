@@ -12,6 +12,7 @@
 // ===================================================================
 import { readFileSync, writeFileSync } from 'node:fs';
 import { reklamReel } from './vago-reel.js';   // ✂️ 12-16: a sáv felváltva a Promptépítőé és a Videóvágóé
+import { kuldUjraprobaval } from './buffer-ujraproba.js';
 import { composePost, AI_JELOLES, THREADS_VIDEO_BE } from './social-text.js';
 
 const SITE = 'https://aiworldhq.com';
@@ -41,7 +42,7 @@ export function pbMemIr(ut, frissit) {
  * TikTok + Threads kiküldés. api = { lekerSzervezet, lekerCsatornak, lekerPosztok, createPost, capFor, allowedNow, countSentToday }
  * (a hívó adja — így a teszt hálózat nélkül fut). Visszaad: { [csatorna]: 'kiment' | 'már kint' | 'plafon' | 'hiba: …' | 'próba' }.
  */
-export async function pbBufferKuld({ memUt, video, n = 0, dry = false, token = '', config = {}, api, naplo = console.log }) {
+export async function pbBufferKuld({ memUt, video, n = 0, dry = false, token = '', config = {}, api, naplo = console.log, alvas }) {
   const ki = {};
   if (!token) { naplo('   ⏭️  Nincs BUFFER_ACCESS_TOKEN — TikTok/Threads kimarad.'); return ki; }
   try {
@@ -67,7 +68,7 @@ export async function pbBufferKuld({ memUt, video, n = 0, dry = false, token = '
       if (!text) { ki[kulcs] = 'hiba: a szöveg nem fér ki'; continue; }
       const vid = (kulcs === 'tiktok' || (kulcs === 'threads' && THREADS_VIDEO_BE)) ? video : '';
       if (dry) { ki[kulcs] = 'próba'; naplo(`   🧪 ${kulcs} (${vid ? 'videó' : 'link-poszt'}) — próba, nem küldtem el:\n` + text.replace(/^/gm, '      │ ')); continue; }
-      const r = await api.createPost({ channelId: c.id, channelKey: kulcs, text, video: vid || undefined }, opts);
+      const r = await kuldUjraprobaval(() => api.createPost({ channelId: c.id, channelKey: kulcs, text, video: vid || undefined }, opts), { naplo, alvas });
       if (r.error) { ki[kulcs] = 'hiba: ' + r.error; naplo(`   ❌ ${kulcs}: ${r.error}`); continue; }
       pbMemIr(memUt, { buffer: { ...(pbMemOlvas(memUt).buffer || {}), [kulcs]: n } });
       ki[kulcs] = 'kiment'; naplo(`   ✅ ${kulcs}: kiküldve (${vid ? 'videó' : 'link-poszt'})`);

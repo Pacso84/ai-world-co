@@ -443,8 +443,8 @@ t('🔴 10-13: új Reel mellett a nap KORÁBBI Reelje is újragyártódik; a Buf
   assert.ok(uj > 0 && vege > uj, 'nem találom az új-Reel ágat');
   assert.match(rp.slice(uj, vege), /for \(const mai of maiReelCikkek\(cikkek\)\)[\s\S]*renderVideo/, '🔴 az új-Reel ág nem tartja életben a reggeli videót');
   const buf = readFileSync(new URL('../agents/social/buffer-poster.js', import.meta.url), 'utf-8');
-  assert.match(buf, /VIDEO_NEM_OLVASHATO = \/could not be read from its URL\/i/);
-  assert.match(buf, /VIDEO_NEM_OLVASHATO\.test\(r\.error\) && ujra <= 2/, '🔴 a Buffer-hibára nincs újrapróba');
+  // 12-18: az újrapróba közös helyen él (core/buffer-ujraproba.js, saját teszttel) — itt csak a bekötés
+  assert.match(buf, /kuldUjraprobaval\(\(\) => createPost\(/, '🔴 a Buffer-hibára nincs újrapróba');
 });
 
 // ── 10-13 + 10-14: a délutáni Reel MINDKÉT nap a tegnapi TikTok-extra volt → TikTok csak 2/3 ──
