@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Forrás-bizonyítvány: frissesség + termés + megbízhatóság forrásonként. Gyártja: core/source-report-card.js",
-    "updated": "2026-12-17T20:33:47.863Z",
+    "updated": "2026-12-18T04:04:53.876Z",
     "thresholds": {
       "DEAD_FEED_DAYS": 365,
       "MIN_SAMPLE": 8,
@@ -12,9 +12,9 @@
     },
     "truth_log": {
       "days": 14,
-      "from": "2026-11-10",
-      "to": "2026-12-17",
-      "blocks": 22
+      "from": "2026-11-12",
+      "to": "2026-12-18",
+      "blocks": 24
     }
   },
   "sources": {
@@ -23,11 +23,11 @@
       "feedAgeDays": 0,
       "published30d": 14,
       "published30dAfterAgeGuard": 14,
-      "truthBlocks": 0,
+      "truthBlocks": 1,
       "truthUnfixed": 0,
-      "totalAttempts": 7,
+      "totalAttempts": 8,
       "alreadyDisabled": false,
-      "lastArticle": "2026-12-16",
+      "lastArticle": "2026-12-18",
       "verdict": "ok",
       "reason": ""
     },
@@ -62,7 +62,7 @@
       "feedAgeDays": 0,
       "published30d": 12,
       "published30dAfterAgeGuard": 12,
-      "truthBlocks": 0,
+      "truthBlocks": 1,
       "truthUnfixed": 0,
       "totalAttempts": 8,
       "alreadyDisabled": false,
@@ -72,7 +72,7 @@
     },
     "google-photos": {
       "name": "Google Fotók termékhírek (hivatalos, blog.google)",
-      "feedAgeDays": 10,
+      "feedAgeDays": 11,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -98,7 +98,7 @@
     },
     "amazon-alexa": {
       "name": "Amazon hírek – Alexa (hivatalos)",
-      "feedAgeDays": 1,
+      "feedAgeDays": 2,
       "published30d": 0,
       "published30dAfterAgeGuard": 0,
       "truthBlocks": 0,
@@ -111,7 +111,7 @@
     },
     "microsoft-blog": {
       "name": "Official Microsoft Blog (hivatalos)",
-      "feedAgeDays": 9,
+      "feedAgeDays": 10,
       "published30d": 0,
       "published30dAfterAgeGuard": 0,
       "truthBlocks": 0,
@@ -124,7 +124,7 @@
     },
     "meta-ai": {
       "name": "Meta Newsroom (hivatalos)",
-      "feedAgeDays": 1,
+      "feedAgeDays": 2,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -167,7 +167,7 @@
       "published30dAfterAgeGuard": 3,
       "truthBlocks": 0,
       "truthUnfixed": 0,
-      "totalAttempts": 2,
+      "totalAttempts": 1,
       "alreadyDisabled": false,
       "lastArticle": "2026-12-08",
       "verdict": "ok",
@@ -180,9 +180,9 @@
       "published30dAfterAgeGuard": 12,
       "truthBlocks": 1,
       "truthUnfixed": 0,
-      "totalAttempts": 5,
+      "totalAttempts": 6,
       "alreadyDisabled": false,
-      "lastArticle": "2026-12-16",
+      "lastArticle": "2026-12-18",
       "verdict": "ok",
       "reason": ""
     },
@@ -213,7 +213,7 @@
     },
     "github-ai": {
       "name": "GitHub AI & ML (hivatalos)",
-      "feedAgeDays": 1,
+      "feedAgeDays": 0,
       "published30d": 0,
       "published30dAfterAgeGuard": 0,
       "truthBlocks": 0,
@@ -252,7 +252,7 @@
     },
     "mistral-ai": {
       "name": "Mistral AI (hivatalos)",
-      "feedAgeDays": 0,
+      "feedAgeDays": 1,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -522,7 +522,7 @@
     },
     "salesforce": {
       "name": "Salesforce AI Blog (hivatalos)",
-      "feedAgeDays": 0,
+      "feedAgeDays": 1,
       "published30d": 8,
       "published30dAfterAgeGuard": 8,
       "truthBlocks": 0,
@@ -535,7 +535,7 @@
     },
     "sap": {
       "name": "SAP Innovation Blog (hivatalos)",
-      "feedAgeDays": 0,
+      "feedAgeDays": 1,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -553,7 +553,7 @@
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
       "truthUnfixed": 0,
-      "totalAttempts": 1,
+      "totalAttempts": 0,
       "alreadyDisabled": false,
       "lastArticle": "2026-12-03",
       "verdict": "ok",
@@ -613,7 +613,7 @@
     },
     "ntt-research": {
       "name": "NTT Research (hivatalos)",
-      "feedAgeDays": 12,
+      "feedAgeDays": 13,
       "published30d": 0,
       "published30dAfterAgeGuard": 0,
       "truthBlocks": 0,
@@ -729,7 +729,7 @@
     },
     "zai-release-notes": {
       "name": "Z.ai / Zhipu GLM (hivatalos változásnapló)",
-      "feedAgeDays": 113,
+      "feedAgeDays": 114,
       "published30d": 0,
       "truthBlocks": 0,
       "truthUnfixed": 0,
@@ -817,7 +817,7 @@
     },
     "d-id-news": {
       "name": "D-ID (hivatalos)",
-      "feedAgeDays": 0,
+      "feedAgeDays": 1,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -830,7 +830,7 @@
     },
     "sony-ai": {
       "name": "Sony AI (hivatalos)",
-      "feedAgeDays": 1,
+      "feedAgeDays": 2,
       "published30d": 0,
       "published30dAfterAgeGuard": 0,
       "truthBlocks": 0,
@@ -855,7 +855,7 @@
     },
     "microsoft-365": {
       "name": "Microsoft 365 Insider (hivatalos)",
-      "feedAgeDays": 1,
+      "feedAgeDays": 0,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -881,7 +881,7 @@
     },
     "picsart": {
       "name": "PicsArt Blog (hivatalos)",
-      "feedAgeDays": 0,
+      "feedAgeDays": 1,
       "published30d": 11,
       "published30dAfterAgeGuard": 11,
       "truthBlocks": 0,
@@ -901,13 +901,13 @@
       "truthUnfixed": 0,
       "totalAttempts": 4,
       "alreadyDisabled": false,
-      "lastArticle": "2026-12-17",
+      "lastArticle": "2026-12-18",
       "verdict": "ok",
       "reason": ""
     },
     "dropbox-blog": {
       "name": "Dropbox Blog (hivatalos)",
-      "feedAgeDays": 1,
+      "feedAgeDays": 2,
       "published30d": 0,
       "published30dAfterAgeGuard": 0,
       "truthBlocks": 0,
@@ -946,7 +946,7 @@
     },
     "ic3-psa": {
       "name": "FBI IC3 nyilvános figyelmeztetések (hivatalos, csalás-figyelő)",
-      "feedAgeDays": 12,
+      "feedAgeDays": 0,
       "published30d": 0,
       "truthBlocks": 0,
       "truthUnfixed": 0,
@@ -958,7 +958,7 @@
     },
     "google-safety": {
       "name": "Google Safety & Security blog (hivatalos, csalás-figyelő)",
-      "feedAgeDays": 7,
+      "feedAgeDays": 8,
       "published30d": 0,
       "truthBlocks": 0,
       "truthUnfixed": 0,
