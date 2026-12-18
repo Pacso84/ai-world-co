@@ -1,0 +1,100 @@
+{
+  "slug": "how-to-use-an-incognito-chat-in-claude-and-keep-it-out-of-your-history",
+  "keszult": "2026-12-18T03:53:47.312Z",
+  "promptok": {
+    "ea2842b58e18": [
+      {
+        "eredeti": "landlord",
+        "hely": "recipient role"
+      },
+      {
+        "eredeti": "broken heater",
+        "hely": "your issue"
+      }
+    ],
+    "39ca917fc2ed": [
+      {
+        "eredeti": "landlord",
+        "hely": "recipient role"
+      },
+      {
+        "eredeti": "the heater",
+        "hely": "your issue"
+      }
+    ],
+    "22d7ed78ce5e": [
+      {
+        "eredeti": "this article",
+        "hely": "your document"
+      },
+      {
+        "eredeti": "five",
+        "hely": "number of points"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "708e4136c9a2": [
+      {
+        "eredeti": "főbérlőmnek",
+        "hely": "a címzetted"
+      },
+      {
+        "eredeti": "fűtésről",
+        "hely": "a problémád"
+      }
+    ],
+    "51432878dce3": [
+      {
+        "eredeti": "hárommondatos",
+        "hely": "a kívánt terjedelem"
+      },
+      {
+        "eredeti": "főbérlőmnek",
+        "hely": "a címzetted"
+      },
+      {
+        "eredeti": "fűtésről",
+        "hely": "a problémád"
+      }
+    ],
+    "e9fcd2f88d77": [
+      {
+        "eredeti": "cikknek",
+        "hely": "a forrásod"
+      },
+      {
+        "eredeti": "öt",
+        "hely": "a pontok száma"
+      }
+    ]
+  },
+  "promptok_es": {
+    "6e86821a35ba": [
+      {
+        "eredeti": "mi casero",
+        "hely": "tu contacto"
+      },
+      {
+        "eredeti": "calefacción averiada",
+        "hely": "tu problema"
+      }
+    ],
+    "93fe0f2569aa": [
+      {
+        "eredeti": "mi casero",
+        "hely": "tu contacto"
+      },
+      {
+        "eredeti": "la calefacción",
+        "hely": "tu tema"
+      }
+    ],
+    "a0c60bf4ef63": [
+      {
+        "eredeti": "este artículo",
+        "hely": "tu texto"
+      }
+    ]
+  }
+}

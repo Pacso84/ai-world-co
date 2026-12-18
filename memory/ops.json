@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179648939021412",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Gemini's computer use feature on your Mac\" — mi a baj: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"use on-demand file backups\", \"full screen\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whiche",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:49:50.214Z"
-    },
-    {
       "id": "m179648940719726",
       "from": "guide",
       "to": "ellenorzo",
@@ -2672,6 +2663,15 @@
       "ref": "ARTICLE_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
       "open": true,
       "at": "2026-12-18T03:51:56.113Z"
+    },
+    {
+      "id": "m179756650689032",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "5 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-18T04:01:46.890Z"
     }
   ]
 }
