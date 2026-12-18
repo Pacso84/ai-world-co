@@ -239,7 +239,7 @@ export const PB_SZ = {
     },
     "aj": "Recomendado",
     "seg": "¿No sabes cómo empezar? Toca una:",
-    "rov": {"Destinatario":"Para","Situación":"Caso","Lo que pido":"Petición","Lo que cancelo":"Cancelo","Me viene bien":"Horario","Mi punto fuerte":"Ventaja","Descripción":"Describe","Tipo de texto":"Tipo","Lo que me interesa":"Interés","Corrección":"Cambio","El nombre":"Nombre","Ayuda con":"Tarea","Asignatura":"Materia","Tipo de traducción":"Estilo","Grabación":"Grabar","Tipo de publicación":"Post"}
+    "rov": {"Destinatario":"Para","Situación":"Caso","Lo que pido":"Petición","Lo que cancelo":"Cancelo","Me viene bien":"Horario","Mi punto fuerte":"Ventaja","Descripción":"Describe","Tipo de texto":"Tipo","Lo que me interesa":"Interés","Corrección":"Cambio","El nombre":"Nombre","Ayuda con":"Tarea","Asignatura":"Curso","Tipo de traducción":"Estilo","Grabación":"Grabar","Tipo de publicación":"Post"}
   }
 };
 export const pbSzoveg = ny => PB_SZ[ny] || PB_SZ.en;
