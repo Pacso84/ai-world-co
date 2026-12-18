@@ -23,6 +23,7 @@
 // ===================================================================
 
 import { peldaBlokk } from './csalas-sablon.js';
+import { fm } from './frontmatter.js';
 import { CSALAS_FIGYELO_BE, csalasHir } from './csalas-figyelo.js';
 import { trimToWords, AI_JELOLES } from './social-text.js';
 
@@ -38,11 +39,6 @@ const szavak = s => String(s || '').replace(/\s+/g, ' ').trim().split(' ').filte
 const tiszta = s => String(s || '').replace(/\*\*|__|`/g, '').replace(/\[\[\d\|(.+?)\]\]/g, '$1').replace(/\s+/g, ' ').trim();
 const nagyKezdo = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const pontVeg = s => /[.!?]$/.test(s) ? s : s + '.';
-
-function cimFm(md) {
-  const m = String(md || '').match(/^title:\s*"?(.*?)"?\s*$/m);
-  return m ? m[1].replace(/\\"/g, '"').trim() : '';
-}
 
 /** A jel magyarázatának első tagmondata — ha MAGYARAZAT_MAX_SZO-nál hosszabb, üres (csak a címke hangzik el). */
 export function rovidMagyarazat(szoveg) {
@@ -75,7 +71,7 @@ export function elsoVedekezes(md) {
  */
 export function csalasReelSzkript(md) {
   if (typeof md !== 'string' || !md.trim()) return { szegmensek: null, reason: 'nincs szöveg', pelda: null };
-  const cim = tiszta(cimFm(md));
+  const cim = tiszta(fm(md, 'title'));
   if (!cim) return { szegmensek: null, reason: 'nincs cím', pelda: null };
   const pelda = peldaBlokk(md);
   if (!pelda) return { szegmensek: null, reason: 'nincs példaüzenet', pelda: null };

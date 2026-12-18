@@ -23,7 +23,8 @@ import { readFileSync, readdirSync } from 'fs';
 export function fm(md, kulcs) {
   const m = String(md == null ? '' : md)
     .match(new RegExp('^' + String(kulcs) + ':\\s*["\']?(.*?)["\']?\\s*$', 'm'));
-  return m ? m[1].trim() : '';
+  // a fejléc „\"” jele sima idézőjel (12-18: a Reel-képre és a leírásba perjellel került volna)
+  return m ? m[1].replace(/\\"/g, '"').trim() : '';
 }
 
 /**

@@ -27,7 +27,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { BETU_CSALAD, betuRendben } from './video-font.js';
-import { horogCimbol, horogSzeles, W, H, SAV_FELSO } from './short-video.js';
+import { horogCimbol, horogSzeles, nagybetusHorog, W, H, SAV_FELSO } from './short-video.js';
+import { fm } from './frontmatter.js';
 
 // ✅ BE (user, 11-15, az előnézet után: „rád bízom, de úgy válassz, hogy amelyik a legtöbb nézőt hozhatja!”).
 // A döntés: mindhárom sablon váltakozva ment, mérés után a győztes marad (cikkenként _meta.video_sablon) → 12-05: papír (AKTIV_SABLONOK).
@@ -72,11 +73,6 @@ const szavak = s => String(s || '').replace(/\s+/g, ' ').trim().split(' ').filte
 /** Hány szót mond ki a felolvasó (a csak írásjelből álló „szó” nem számít). */
 export const kimondottDb = s => szavak(s).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
 
-function cimFm(md) {
-  const m = String(md).match(/^title:\s*"?(.*?)"?\s*$/m);
-  return m ? m[1].replace(/\\"/g, '"').trim() : '';
-}
-
 /** A lépés-fejléc rövid alakja: legfeljebb 8 szó (a „—”/„:” utáni magyarázat nélkül). */
 const LOGO_VEG = /^(a|an|the|and|or|for|to|of|in|on|with|by|from|your|any)$/i;
 export const LEPES_MAX_SZO = 7;
@@ -102,12 +98,13 @@ export function lepesRovid(l) {
  */
 export function trukkSzkript(md) {
   if (typeof md !== 'string' || !md.trim()) return { szegmensek: null, reason: 'nincs szöveg' };
-  const cim = cimFm(md);
+  const cim = fm(md, 'title');   // 12-18: a saját másolat az aposztrófos címen („'How to turn on…'”) bent hagyta az idézőjelet
   if (!cim) return { szegmensek: null, reason: 'nincs cím' };
   const lepesek = [...md.matchAll(/^##\s*Step\s*\d+\s*[—–:-]\s*(.+)$/gim)].map(m => m[1].trim());
   if (lepesek.length < LEPES_DB) return { szegmensek: null, reason: `csak ${lepesek.length} lépés` };
 
-  const horog = horogCimbol(cim).replace(/[.:]\s*$/, '').trim();
+  // nagy kezdőbetű, mint a régi Reelen: a „How to” levágása után kisbetűs ige maradhat elöl
+  const horog = nagybetusHorog(horogCimbol(cim).replace(/[.:]\s*$/, '').trim());
   const db = LEPES_DB;
   const szegmensek = [{
     tipus: 'horog', kep: horog, elotag: 0,
