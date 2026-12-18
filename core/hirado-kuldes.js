@@ -22,6 +22,7 @@ import { fileURLToPath } from 'url';
 import { sendReel, reelVideoUrl, reelArticleUrl, MOBIL_VAGAS } from './reel-post.js';
 import { composePost, followCta, trimToWords, AI_JELOLES } from './social-text.js';
 import { lekerSzervezet, lekerCsatornak, lekerPosztok, createPost } from './buffer-api.js';
+import { kuldUjraprobaval } from './buffer-ujraproba.js';
 import { capFor, allowedNow, countSentToday } from './channel-cap.js';
 // 📺 2026-12-03 (user): a heti összefoglaló csak videóként — a Threadsre csak akkor megy videó, ha ott a videó BE
 // (THREADS_VIDEO_BE); különben a heti cikk link-posztja marad ott (core/heti-csak-video.js).
@@ -138,7 +139,7 @@ async function main() {
         if (!text) { console.log(`   ⏭️ ${kulcs}: a szöveg nem fér ki`); continue; }
         console.log(`\n🎵 ${kulcs} — szöveg:\n` + text.replace(/^/gm, '   │ '));
         if (dry) { console.log('   🧪 próba — nem küldtem el.'); continue; }
-        const r = await createPost({ channelId: c.id, channelKey: kulcs, text, video }, api);
+        const r = await kuldUjraprobaval(() => createPost({ channelId: c.id, channelKey: kulcs, text, video }, api));
         if (r.error) { hiba++; console.log('   ❌ ' + r.error); continue; }
         h[mezo] = new Date().toISOString(); ment();
         console.log('   ✅ kiküldve');

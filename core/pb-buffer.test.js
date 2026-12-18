@@ -84,6 +84,18 @@ t('betelt napi plafon → kimarad, jelölés nélkül; kulcs nélkül semmi; API
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
+t('🔴 12-17 éles eset: a TikTok elsőre „Video could not be read from its URL” → újrapróba, és a jelölés is megvan', async () => {
+  const { d, ut } = ideig();
+  try {
+    const { kuldott, api } = alApi(); const jo = api.createPost; let db = 0; const varasok = [];
+    api.createPost = async a => (a.channelKey === 'tiktok' && ++db === 1) ? { error: 'InvalidInputError: Invalid post: Video could not be read from its URL.' } : jo(a);
+    const ki = await pbBufferKuld({ memUt: ut, video: 'https://aiworldhq.com/assets/video/shorts/video-cutter.mp4', n: 5, token: 't', api, naplo: () => {}, alvas: async ms => { varasok.push(ms); } });
+    assert.deepEqual(ki, { tiktok: 'kiment', threads: 'kiment' }); assert.equal(db, 2); assert.deepEqual(varasok, [60000]);
+    assert.equal(kuldott.filter(k => k.channelKey === 'tiktok').length, 1);
+    assert.deepEqual(pbMemOlvas(ut).buffer, { tiktok: 5, threads: 5 });
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
 t('próba (dry): semmit nem küld, nem jelöl', async () => {
   const { d, ut } = ideig();
   try {
