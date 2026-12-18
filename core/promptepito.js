@@ -20,8 +20,8 @@ import { PB_FORD } from './promptepito-ford.js';
 import { pbSzoveg } from './promptepito-szoveg.js';
 import { eszkozMag, KOZOS_JS, jsonBe, ATADAS_KULCS, ESZKOZ_UTAK } from './ingyenes-eszkozok.js';
 
-export const PB_UJ_BE = false;
-export const PB_DOBOZ_UJ_BE = false;
+export const PB_UJ_BE = true;    // ✅ BE 2026-12-18 (user: „igen, mehet élesbe mindhárom nyelven!”)
+export const PB_DOBOZ_UJ_BE = true;   // ✅ BE 2026-12-18 (user)
 
 /** Az adatfájl belső neve → nyilvános azonosító (?cel=…). A régi linkek azonosítói NEM változhatnak. */
 export const PB_CEL = { email: 'email', kep: 'image', ossz: 'summary', magy: 'explain', fix: 'fix', otl: 'ideas', terv: 'plan', tan: 'learn', ford: 'translate', vid: 'script', nyi: 'hooks', posz: 'caption', egyeb: 'other' };
