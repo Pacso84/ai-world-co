@@ -1,0 +1,63 @@
+{
+  "ok": 4,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00597708,
+  "at": "2026-12-18T14:44:50.452Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 4,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "cim": "How scientists really use AI, according to new data",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Az összes tényállítás egyezik a forrásszöveggel: számok (1M+ interakció, 185K munkafolyamat, 22K eszköz, 1600+ tudós, 8 óra/hét megtakarítás, 74%/69%/66% a nyereségekre, 50% ellenőrzési idő, 36% szűk keresztmetszet), terminológia (de-identified, Gemini App, Google AI Mode, Gemini API), és a tudósok "
+    },
+    {
+      "file": "ARTICLE_2026-08-14T01-01-26-376Z_grammarly-blog_Grammarly_Authorship_Is_Now_Available_in_Blackboar.json",
+      "cim": "Grammarly Authorship Is Now Available in Blackboard",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Minden konkrét állítás összhangban van a forrásanyaggal - a Grammarly Authorship valóban követi a kézzel írt, beillesztett és AI által generált tartalmat; integrálja a Blackboardkal; és az szerzőség-követés általános leírása megfelel a forrásnak."
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-a-quick-brainstorm-into-a-clear-meeting-agenda-with-dee.json",
+      "cim": "Turn a quick brainstorm into a clear meeting agenda with DeepSeek",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-10T03-15-36-181Z_picsart_HeyGen_Video_explained__give_it_a_photo__a_clip__a.json",
+      "cim": "HeyGen Video explained: give it a photo, a clip, and a song",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-a-quick-voice-memo-into-a-structured-meeting-summary-wi.json",
+      "cim": "Turn a quick voice memo into a structured meeting summary with Copilot",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-05T16-35-24-551Z_picsart_Flux_3_Image_in_Picsart__layout_control__precise_e.json",
+      "cim": "Flux 3 Image in Picsart: layout control, precise edits, 4K",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    }
+  ]
+}

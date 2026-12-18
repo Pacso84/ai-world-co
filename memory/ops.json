@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t17974464332318",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-16T18:40:33.231Z",
-      "updated": "2026-12-16T18:40:52.963Z"
-    },
-    {
-      "id": "t17974464529655",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-16T18:40:52.965Z",
-      "updated": "2026-12-16T18:41:24.790Z"
-    },
-    {
-      "id": "t179748127091798",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-17T04:21:10.917Z",
-      "updated": "2026-12-17T04:21:11.121Z"
-    },
-    {
-      "id": "t179748127112394",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-17T04:21:11.123Z",
-      "updated": "2026-12-17T04:22:05.513Z"
-    },
-    {
-      "id": "t179748132551573",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-17T04:22:05.515Z",
-      "updated": "2026-12-17T04:22:05.708Z"
-    },
-    {
-      "id": "t179748132576740",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-17T04:22:05.767Z",
-      "updated": "2026-12-17T04:23:35.359Z"
-    },
-    {
-      "id": "t179748141536179",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-17T04:23:35.361Z",
-      "updated": "2026-12-17T04:23:49.399Z"
-    },
-    {
-      "id": "t179748142940251",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-17T04:23:49.402Z",
-      "updated": "2026-12-17T04:24:01.618Z"
-    },
-    {
-      "id": "t17974814416213",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-17T04:24:01.621Z",
-      "updated": "2026-12-17T04:24:05.418Z"
-    },
-    {
-      "id": "t179748144542117",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-17T04:24:05.421Z",
-      "updated": "2026-12-17T04:24:40.788Z"
-    },
-    {
-      "id": "t179748148084950",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-17T04:24:40.849Z",
-      "updated": "2026-12-17T04:25:32.166Z"
-    },
-    {
-      "id": "t179748153216862",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-17T04:25:32.168Z",
-      "updated": "2026-12-17T04:25:41.700Z"
-    },
-    {
-      "id": "t179748154175331",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-17T04:25:41.753Z",
-      "updated": "2026-12-17T04:25:41.983Z"
-    },
-    {
-      "id": "t179748154198558",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-17T04:25:41.985Z",
-      "updated": "2026-12-17T04:25:42.215Z"
-    },
-    {
       "id": "t179748154232728",
       "title": "Run designer",
       "status": "done",
@@ -479,33 +367,121 @@
       "agent": "publisher",
       "created": "2026-12-18T03:50:04.987Z",
       "updated": "2026-12-18T03:50:39.463Z"
+    },
+    {
+      "id": "t179760476585115",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-18T14:39:25.851Z",
+      "updated": "2026-12-18T14:39:26.092Z"
+    },
+    {
+      "id": "t17976047661008",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-18T14:39:26.100Z",
+      "updated": "2026-12-18T14:40:14.421Z"
+    },
+    {
+      "id": "t179760481442367",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-18T14:40:14.423Z",
+      "updated": "2026-12-18T14:43:12.669Z"
+    },
+    {
+      "id": "t179760499272670",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-18T14:43:12.726Z",
+      "updated": "2026-12-18T14:43:28.564Z"
+    },
+    {
+      "id": "t179760500856678",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-18T14:43:28.566Z",
+      "updated": "2026-12-18T14:43:28.810Z"
+    },
+    {
+      "id": "t179760500881255",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-18T14:43:28.812Z",
+      "updated": "2026-12-18T14:43:39.917Z"
+    },
+    {
+      "id": "t179760501992042",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-18T14:43:39.920Z",
+      "updated": "2026-12-18T14:43:45.499Z"
+    },
+    {
+      "id": "t17976050255024",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-18T14:43:45.502Z",
+      "updated": "2026-12-18T14:43:52.319Z"
+    },
+    {
+      "id": "t179760503241762",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-18T14:43:52.417Z",
+      "updated": "2026-12-18T14:43:52.668Z"
+    },
+    {
+      "id": "t179760503266927",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-18T14:43:52.669Z",
+      "updated": "2026-12-18T14:43:52.926Z"
+    },
+    {
+      "id": "t179760503297584",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-18T14:43:52.975Z",
+      "updated": "2026-12-18T14:44:00.719Z"
+    },
+    {
+      "id": "t179760504072140",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-18T14:44:00.721Z",
+      "updated": "2026-12-18T14:44:07.197Z"
+    },
+    {
+      "id": "t179760504719977",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-18T14:44:07.199Z",
+      "updated": "2026-12-18T14:44:17.249Z"
+    },
+    {
+      "id": "t179760505725119",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-18T14:44:17.251Z",
+      "updated": "2026-12-18T14:44:48.472Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179667586422732",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid—practical, varied, and covers real everyday needs from resume writing to privacy awareness. One note: I'd quickly double-check that \"Le Chat\" and \"Qwen Chat\" are using their sh",
-      "agent": "publisher",
-      "at": "2026-12-07T20:37:44.227Z",
-      "loud": false
-    },
-    {
-      "id": "n179667588370125",
-      "level": "success",
-      "text": "1 hír + 0 útmutató publikálva (költség: $0.0221).",
-      "agent": "ceo",
-      "at": "2026-12-07T20:38:03.701Z",
-      "loud": false
-    },
-    {
-      "id": "n179667851171842",
-      "level": "info",
-      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-07T21:21:51.718Z",
-      "loud": false
-    },
     {
       "id": "n179667854043299",
       "level": "success",
@@ -1281,38 +1257,33 @@
       "agent": "fact-check",
       "at": "2026-12-18T03:51:56.113Z",
       "loud": false
+    },
+    {
+      "id": "n17976050471818",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-18T14:44:07.181Z",
+      "loud": false
+    },
+    {
+      "id": "n179760506543067",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). Hi there! The lineup looks solid and practical — you have a nice mix of helpful use cases (studying, writing, privacy tips) that everyday people can really use. Quick check: I'd verify that all tool n",
+      "agent": "publisher",
+      "at": "2026-12-18T14:44:25.430Z",
+      "loud": false
+    },
+    {
+      "id": "n179760508852183",
+      "level": "success",
+      "text": "1 hír + 0 útmutató publikálva (költség: $0.0066).",
+      "agent": "ceo",
+      "at": "2026-12-18T14:44:48.521Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179648940719726",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"use on-demand file backups\", \"full screen\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Step 4 claims backups are 'kept for 24 hours, or until your next prompt, whichever comes ",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:50:07.197Z"
-    },
-    {
-      "id": "m179648940719872",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"use on-demand file backups\", \"full screen\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "open": false,
-      "at": "2026-12-05T16:50:07.198Z",
-      "resolved_at": "2026-12-05T16:50:11.303Z"
-    },
-    {
-      "id": "m179648941130223",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "info",
-      "text": "Rendben ✓ átment: \"How to use Gemini's computer use feature on your Mac\" (?/10)",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:50:11.302Z"
-    },
     {
       "id": "m179648945686827",
       "from": "designer",
@@ -2672,6 +2643,33 @@
       "text": "5 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-18T04:01:46.890Z"
+    },
+    {
+      "id": "m179760501990437",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How scientists really use AI, according to new data\" — javítva: The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions as de-identified, while saying the broader data collection used privacy-preserving methods.; The article changes the reported metric from nearly 12% of Antigravity science w",
+      "ref": "2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "at": "2026-12-18T14:43:39.904Z"
+    },
+    {
+      "id": "m179760502548166",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How scientists really use AI, according to new data\" (?/10)",
+      "ref": "2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "at": "2026-12-18T14:43:45.481Z"
+    },
+    {
+      "id": "m179760505723733",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-18T14:44:17.237Z"
     }
   ]
 }
