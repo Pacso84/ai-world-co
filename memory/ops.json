@@ -1,134 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t17974447281083",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-16T18:12:08.108Z",
-      "updated": "2026-12-16T18:12:08.336Z"
-    },
-    {
-      "id": "t179744472833785",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-16T18:12:08.337Z",
-      "updated": "2026-12-16T18:12:08.578Z"
-    },
-    {
-      "id": "t179744472862833",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-16T18:12:08.628Z",
-      "updated": "2026-12-16T18:12:23.324Z"
-    },
-    {
-      "id": "t179744474332672",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-16T18:12:23.326Z",
-      "updated": "2026-12-16T18:12:27.776Z"
-    },
-    {
-      "id": "t179744474777899",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-16T18:12:27.778Z",
-      "updated": "2026-12-16T18:12:47.012Z"
-    },
-    {
-      "id": "t179744476701451",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-16T18:12:47.014Z",
-      "updated": "2026-12-16T18:13:20.876Z"
-    },
-    {
-      "id": "t179744628802117",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-16T18:38:08.021Z",
-      "updated": "2026-12-16T18:38:08.184Z"
-    },
-    {
-      "id": "t179744628820448",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-16T18:38:08.204Z",
-      "updated": "2026-12-16T18:38:44.152Z"
-    },
-    {
-      "id": "t179744632415429",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-16T18:38:44.154Z",
-      "updated": "2026-12-16T18:38:44.311Z"
-    },
-    {
-      "id": "t17974463243609",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-16T18:38:44.360Z",
-      "updated": "2026-12-16T18:39:19.969Z"
-    },
-    {
-      "id": "t179744635997170",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-16T18:39:19.971Z",
-      "updated": "2026-12-16T18:39:24.517Z"
-    },
-    {
-      "id": "t179744636451965",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-16T18:39:24.519Z",
-      "updated": "2026-12-16T18:40:04.629Z"
-    },
-    {
-      "id": "t179744640471418",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-16T18:40:04.714Z",
-      "updated": "2026-12-16T18:40:04.904Z"
-    },
-    {
-      "id": "t179744640490692",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-16T18:40:04.906Z",
-      "updated": "2026-12-16T18:40:05.094Z"
-    },
-    {
-      "id": "t179744640513617",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-16T18:40:05.136Z",
-      "updated": "2026-12-16T18:40:27.464Z"
-    },
-    {
-      "id": "t17974464274651",
-      "title": "Run seo",
-      "status": "done",
-      "agent": "seo",
-      "created": "2026-12-16T18:40:27.465Z",
-      "updated": "2026-12-16T18:40:33.229Z"
-    },
-    {
       "id": "t17974464332318",
       "title": "Run designer",
       "status": "done",
@@ -479,49 +351,137 @@
       "agent": "publisher",
       "created": "2026-12-17T20:20:38.671Z",
       "updated": "2026-12-17T20:21:14.158Z"
+    },
+    {
+      "id": "t179756526440594",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-18T03:41:04.405Z",
+      "updated": "2026-12-18T03:41:04.564Z"
+    },
+    {
+      "id": "t179756526456559",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-18T03:41:04.565Z",
+      "updated": "2026-12-18T03:42:14.052Z"
+    },
+    {
+      "id": "t17975653340536",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-18T03:42:14.053Z",
+      "updated": "2026-12-18T03:42:14.211Z"
+    },
+    {
+      "id": "t179756533426037",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-18T03:42:14.260Z",
+      "updated": "2026-12-18T03:43:51.876Z"
+    },
+    {
+      "id": "t179756543187761",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-18T03:43:51.877Z",
+      "updated": "2026-12-18T03:44:33.208Z"
+    },
+    {
+      "id": "t179756547321076",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-18T03:44:33.210Z",
+      "updated": "2026-12-18T03:45:06.307Z"
+    },
+    {
+      "id": "t179756550630868",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-18T03:45:06.309Z",
+      "updated": "2026-12-18T03:46:24.977Z"
+    },
+    {
+      "id": "t179756558497960",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-18T03:46:24.979Z",
+      "updated": "2026-12-18T03:46:58.137Z"
+    },
+    {
+      "id": "t179756561818423",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-18T03:46:58.184Z",
+      "updated": "2026-12-18T03:47:48.974Z"
+    },
+    {
+      "id": "t179756566897549",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-18T03:47:48.975Z",
+      "updated": "2026-12-18T03:48:04.502Z"
+    },
+    {
+      "id": "t179756568454256",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-18T03:48:04.542Z",
+      "updated": "2026-12-18T03:48:04.733Z"
+    },
+    {
+      "id": "t17975656847345",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-18T03:48:04.734Z",
+      "updated": "2026-12-18T03:48:04.916Z"
+    },
+    {
+      "id": "t179756568500871",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-18T03:48:05.008Z",
+      "updated": "2026-12-18T03:49:19.906Z"
+    },
+    {
+      "id": "t179756575990823",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-18T03:49:19.908Z",
+      "updated": "2026-12-18T03:49:45.277Z"
+    },
+    {
+      "id": "t179756578527810",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-18T03:49:45.278Z",
+      "updated": "2026-12-18T03:50:04.986Z"
+    },
+    {
+      "id": "t179756580498778",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-18T03:50:04.987Z",
+      "updated": "2026-12-18T03:50:39.463Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n179662286661524",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The lineup looks solid — mix of practical tutorials, helpful guides, and privacy info, all using clear everyday language. One quick check: article 9 mentions \"Cohere's text generation\" but Cohere is p",
-      "agent": "publisher",
-      "at": "2026-12-07T05:54:26.615Z",
-      "loud": false
-    },
-    {
-      "id": "n179662288688210",
-      "level": "success",
-      "text": "4 hír + 2 útmutató publikálva (költség: $0.0589).",
-      "agent": "ceo",
-      "at": "2026-12-07T05:54:46.882Z",
-      "loud": false
-    },
-    {
-      "id": "n179662290800921",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Describe a Simple Automation in Plain Words\" — A legfrissebb ",
-      "agent": "fact-check",
-      "at": "2026-12-07T05:55:08.009Z",
-      "loud": false
-    },
-    {
-      "id": "n179667580449397",
-      "level": "warn",
-      "text": "📨 pairing → guide: Új funkció-hír → kéne hozzá útmutató: \"How to use Brave Search's AI-free, safe, and school search modes\"",
-      "agent": "pairing",
-      "at": "2026-12-07T20:36:44.493Z",
-      "loud": false
-    },
-    {
-      "id": "n179667583383796",
-      "level": "info",
-      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
-      "agent": "seo",
-      "at": "2026-12-07T20:37:13.837Z",
-      "loud": false
-    },
     {
       "id": "n179667586422732",
       "level": "success",
@@ -1281,121 +1241,49 @@
       "agent": "ceo",
       "at": "2026-12-17T20:21:14.211Z",
       "loud": false
+    },
+    {
+      "id": "n179756578526597",
+      "level": "info",
+      "text": "SEO: 5 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-18T03:49:45.265Z",
+      "loud": false
+    },
+    {
+      "id": "n179756582214925",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup looks strong — practical, varied, and beginner-friendly with a nice mix of study help, workplace tasks, and privacy awareness. Quick note: Articles 1-2 say \"Perplexity AI\" but the product i",
+      "agent": "publisher",
+      "at": "2026-12-18T03:50:22.149Z",
+      "loud": false
+    },
+    {
+      "id": "n179756583950490",
+      "level": "success",
+      "text": "3 hír + 2 útmutató publikálva (költség: $0.0902).",
+      "agent": "ceo",
+      "at": "2026-12-18T03:50:39.504Z",
+      "loud": false
+    },
+    {
+      "id": "n179756585660599",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use an incognito chat in Claude\" — Anthropic csomagajánlatai ",
+      "agent": "fact-check",
+      "at": "2026-12-18T03:50:56.605Z",
+      "loud": false
+    },
+    {
+      "id": "n179756591611396",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „In short:** Zapier ",
+      "agent": "fact-check",
+      "at": "2026-12-18T03:51:56.113Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179642538240318",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-12-04T23:03:02.403Z"
-    },
-    {
-      "id": "m179642628373047",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "1 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-04T23:18:03.730Z"
-    },
-    {
-      "id": "m179644959124482",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Gemini's computer use feature on your Mac\" — mi a baj: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"task\", \"full screen\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Beginner clarity too low (7/10): steps are vague or could mislead a first-time user; Subscription ",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T05:46:31.244Z"
-    },
-    {
-      "id": "m17964497224819",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-12-05T05:48:42.481Z"
-    },
-    {
-      "id": "m17964506932021",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "5 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-05T06:04:53.202Z"
-    },
-    {
-      "id": "m179648933706194",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"task\", \"full screen\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; Beginner clarity too low (7/10): steps are vague or could mislead a first-time user; újraküldöm.",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:48:57.061Z"
-    },
-    {
-      "id": "m179648933706381",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 8 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"add app\", \"task\", \"full screen\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "open": false,
-      "at": "2026-12-05T16:48:57.063Z",
-      "resolved_at": "2026-12-05T16:50:11.303Z"
-    },
-    {
-      "id": "m179648934513421",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Gemini's computer use feature on your Mac\" — mi a baj: UI_CLAIMS_UNSOURCED: 10 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"allow gemini to work with your mac\", \"add app\", \"use on-demand file backups\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The guide mentions a \"Task\" button below the chat bo",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:49:05.134Z"
-    },
-    {
-      "id": "m179648936073656",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: UI_CLAIMS_UNSOURCED: 10 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"allow gemini to work with your mac\", \"add app\", \"use on-demand file backups\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").; The guide mentions a \"Task\" button below the chat box (\"Google",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:49:20.736Z"
-    },
-    {
-      "id": "m17964893607374",
-      "from": "guide",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Kell még adat: \"How to use Gemini's computer use feature on your Mac\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 10 konkrét képernyő-feliratot állít tényként forrás nélkül (\"computer use\", \"allow gemini to work with your mac\", \"add app\", \"use on-demand file backups\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "open": false,
-      "at": "2026-12-05T16:49:20.737Z",
-      "resolved_at": "2026-12-05T16:50:11.303Z"
-    },
-    {
-      "id": "m179648936640281",
-      "from": "ellenorzo",
-      "to": "guide",
-      "kind": "problem",
-      "text": "Visszaadva javításra: \"How to use Gemini's computer use feature on your Mac\" — mi a baj: Step 5 claims \"Look for a Task option below the chat box, and click it\" and that requests use \"@Computer use\" — the help article does not mention a Task button or @Computer use syntax, only describes typing requests in the chat.",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:49:26.402Z"
-    },
-    {
-      "id": "m179648938458531",
-      "from": "guide",
-      "to": "ellenorzo",
-      "kind": "fix",
-      "text": "Átdolgoztam: \"How to use Gemini's computer use feature on your Mac\" — javítva: Step 5 claims \"Look for a Task option below the chat box, and click it\" and that requests use \"@Computer use\" — the help article does not mention a Task button or @Computer use syntax, only describes typing requests in the chat.; Reviewer verdict: Hitelesség-kapu blokkolta: Step 5 claims \"Look for a Task option below th",
-      "ref": "GUIDE_how-to-use-gemini-s-computer-use-feature-on-your-mac.json",
-      "at": "2026-12-05T16:49:44.585Z"
-    },
     {
       "id": "m179648939021412",
       "from": "ellenorzo",
@@ -2674,6 +2562,116 @@
       "text": "1 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-17T20:32:00.603Z"
+    },
+    {
+      "id": "m179756544066058",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"Microsoft Copilot automation: How to connect Copilot Studio to Zapier MCP\" — mi a baj: Google Antigravity appears to be an invented product name — not in our verified list and no such Google product is known; only use verified Google AI product names if describing a Google tool",
+      "ref": "2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "at": "2026-12-18T03:44:00.660Z"
+    },
+    {
+      "id": "m179756545051096",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"AI use is accelerating. So is the gap between companies.\" — mi a baj: The claim that the gap between frontier and typical firms “doubled in six months” is incorrect. OpenAI’s figures show the gap widening from 4.9× in May to 8.1× in November—an increase of about 65%, not a doubling.",
+      "ref": "2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "at": "2026-12-18T03:44:10.510Z"
+    },
+    {
+      "id": "m179756546537288",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How scientists really use AI, according to new data\" — mi a baj: The summary claims “Most now say the bottleneck has moved to physical experiments and checking results,” but the source reports that only 36% said their main bottleneck shifted downstream; 50% reported spending over a quarter of saved time verifying outputs. Neither finding supports “most.”",
+      "ref": "2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "at": "2026-12-18T03:44:25.372Z"
+    },
+    {
+      "id": "m17975654837275",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"Microsoft Copilot automation: How to connect Copilot Studio to Zapier MCP\" — javítva: Google Antigravity appears to be an invented product name — not in our verified list and no such Google product is known; only use verified Google AI product names if describing a Google tool; Reviewer verdict: The article is well-structured with friendly, plain-language explanations and a useful 'W",
+      "ref": "2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "at": "2026-12-18T03:44:43.727Z"
+    },
+    {
+      "id": "m179756549421213",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"AI use is accelerating. So is the gap between companies.\" — javítva: The claim that the gap between frontier and typical firms “doubled in six months” is incorrect. OpenAI’s figures show the gap widening from 4.9× in May to 8.1× in November—an increase of about 65%, not a doubling.; Reviewer verdict: Hitelesség-kapu blokkolta: The claim that the gap between frontier and typical firms",
+      "ref": "2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "at": "2026-12-18T03:44:54.212Z"
+    },
+    {
+      "id": "m179756550629053",
+      "from": "iro",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How scientists really use AI, according to new data\" — javítva: The summary claims “Most now say the bottleneck has moved to physical experiments and checking results,” but the source reports that only 36% said their main bottleneck shifted downstream; 50% reported spending over a quarter of saved time verifying outputs. Neither finding supports “most.”; Reviewer verdict: Hitelesség-",
+      "ref": "2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "at": "2026-12-18T03:45:06.290Z"
+    },
+    {
+      "id": "m17975655196452",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"Microsoft Copilot automation: How to connect Copilot Studio to Zapier MCP\" (?/10)",
+      "ref": "2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "at": "2026-12-18T03:45:19.645Z"
+    },
+    {
+      "id": "m179756552432120",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"AI use is accelerating. So is the gap between companies.\" (?/10)",
+      "ref": "2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "at": "2026-12-18T03:45:24.321Z"
+    },
+    {
+      "id": "m17975655849584",
+      "from": "ellenorzo",
+      "to": "iro",
+      "kind": "problem",
+      "text": "Visszaadva javításra: \"How scientists really use AI, according to new data\" — mi a baj: The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions as de-identified, while saying the broader data collection used privacy-preserving methods.; The article changes the reported metric from nearly 12% of Antigravity",
+      "ref": "2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "at": "2026-12-18T03:46:24.958Z"
+    },
+    {
+      "id": "m17975658049767",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-18T03:50:04.976Z"
+    },
+    {
+      "id": "m17975658566056",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to use an incognito chat in Claude\" — Anthropic csomagajánlatai és az incognito funkció elérhetősége megváltozhattak. Csak a Claude Max csomagot ismerem meglévőként, nem az Ultraint; és a 30 napos adatmegőrzés részlet egy konkrét szabályzat, amelyet nem tudok ellenőrizni, hogy naprakész-e. (állítás: incognito chats are available on every plan",
+      "ref": "ARTICLE_GUIDE_use-incognito-chat-in-claude.json",
+      "open": true,
+      "at": "2026-12-18T03:50:56.605Z"
+    },
+    {
+      "id": "m179756591611371",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Gyanús állítás, de a javítás nem mehetett ki (a javítás törölne egy mondatot, amit a forrás igazol: „In short:** Zapier says that connecting it to AI tools such as Claude and Microsoft Copilo”): \"Microsoft Copilot automation: How to connect Copil\" — A cikk csak a Claude-t és a Microsoft Copilot Studiót említi, de a 2. forrás a Google Antigravity-t is bemutatja egy másik AI eszközként, amelyhez a Z",
+      "ref": "ARTICLE_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "open": true,
+      "at": "2026-12-18T03:51:56.113Z"
     }
   ]
 }

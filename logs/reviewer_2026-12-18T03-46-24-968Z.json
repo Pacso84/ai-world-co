@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-18T03:45:06.469Z",
+  "total": 3,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.018341648,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "article": "ARTICLE_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0030978
+    },
+    {
+      "writer": "WRITER_2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "article": "ARTICLE_2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0035898
+    }
+  ],
+  "truth_blocked": 1,
+  "finished_at": "2026-12-18T03:46:24.968Z",
+  "duration_seconds": 78.499
+}

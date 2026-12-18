@@ -1,0 +1,64 @@
+{
+  "ok": 3,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00969036,
+  "at": "2026-12-18T03:50:40.969Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 3,
+    "javitva": 0,
+    "visszautasitva": 1,
+    "gyanu": 1,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_use-incognito-chat-in-claude.json",
+      "cim": "How to use an incognito chat in Claude",
+      "tipus": "utmutato",
+      "eredmeny": "gyanu",
+      "ok_hu": "Anthropic csomagajánlatai és az incognito funkció elérhetősége megváltozhattak. Csak a Claude Max csomagot ismerem meglévőként, nem az Ultraint; és a 30 napos adatmegőrzés részlet egy konkrét szabályzat, amelyet nem tudok ellenőrizni, hogy naprakész-e.",
+      "allitas": "incognito chats are available on every plan, including Free, Pro, Max, Ultra, Team, and Enterprise; incognito chats are retained for 30 days by default"
+    },
+    {
+      "file": "ARTICLE_GUIDE_google-meet-take-notes-for-me-who-gets-notes.json",
+      "cim": "How to turn on \"Take notes for me\" in Google Meet and choose who gets the notes",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "cim": "AI use is accelerating. So is the gap between companies.",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása forrásokkal alátámasztott"
+    },
+    {
+      "file": "ARTICLE_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "cim": "Microsoft Copilot automation: How to connect Copilot Studio to Zapier MCP",
+      "tipus": "hir",
+      "eredmeny": "visszautasitva",
+      "ok_hu": "a javítás törölne egy mondatot, amit a forrás igazol: „In short:** Zapier says that connecting it to AI tools such as Claude and Microsoft Copilo”",
+      "modell_hu": "A cikk csak a Claude-t és a Microsoft Copilot Studiót említi, de a 2. forrás a Google Antigravity-t is bemutatja egy másik AI eszközként, amelyhez a Zapier csatlakozik"
+    },
+    {
+      "file": "ARTICLE_2026-12-17T20-16-59-903Z_google-workspace_Turn_Google_Docs_and_PDFs_into_higher-quality__cus.json",
+      "cim": "Turn Google Docs and PDFs into higher-quality, customizable videos with Google Vids",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "Minden tényállítás egyezik a forrásokkal: videótípus-opciók (összefoglaló, bemutató, lépésről lépésre útmutató, dokumentum szövegének használata), hosszopciók (30 másodperc, 1 perc, 2-3 perc), vizuális stílusok (3D illusztráció, grafikus pop, mid-century minimalizmus, referencia kép feltöltése), aut"
+    },
+    {
+      "file": "ARTICLE_2026-09-02T12-33-35-117Z_picsart_Qwen_Image_3_0_Pro_is_now_in_Picsart__what_it_does.json",
+      "cim": "Qwen Image 3.0 Pro is now in Picsart: what it does and how to use it",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    }
+  ]
+}

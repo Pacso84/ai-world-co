@@ -1,0 +1,97 @@
+{
+  "started_at": "2026-12-18T03:42:14.426Z",
+  "drafts_total": 10,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 9,
+  "merged_total": 4,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 3,
+    "html": 7,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.0199378,
+  "by_article": [
+    {
+      "draft": "2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "writer_output": "WRITER_2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "Scientists using AI research study",
+      "source_via": [
+        "html",
+        "html"
+      ],
+      "source_chars": 9007,
+      "source_overlap_words": 7,
+      "cost_usd": 0.0040691,
+      "duration_ms": 13671,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "writer_output": "WRITER_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "success": true,
+      "merged_from": 4,
+      "merged_theme": "Zapier integrations and automation",
+      "source_via": [
+        "html",
+        "html",
+        "html",
+        "html"
+      ],
+      "source_chars": 9019,
+      "source_overlap_words": 17,
+      "cost_usd": 0.0047668,
+      "duration_ms": 19367,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "writer_output": "WRITER_2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "Enterprise AI adoption studies",
+      "source_via": [
+        "html",
+        "hirfolyam"
+      ],
+      "source_chars": 9006,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0042137,
+      "duration_ms": 15476,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-17T20-16-59-903Z_google-workspace_Turn_Google_Docs_and_PDFs_into_higher-quality__cus.json",
+      "writer_output": "WRITER_2026-12-17T20-16-59-903Z_google-workspace_Turn_Google_Docs_and_PDFs_into_higher-quality__cus.json",
+      "success": true,
+      "merged_from": 2,
+      "merged_theme": "Google Workspace updates",
+      "source_via": [
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 3185,
+      "source_overlap_words": 15,
+      "cost_usd": 0.0038471,
+      "duration_ms": 13553,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 0,
+  "termek_extra": 0,
+  "finished_at": "2026-12-18T03:43:51.858Z",
+  "duration_seconds": 97.432
+}

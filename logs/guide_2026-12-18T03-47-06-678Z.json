@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-18T03:47:06.678Z",
+  "written": 2,
+  "failed": 0,
+  "total_cost_usd": 0.014345799999999999,
+  "by_guide": [
+    {
+      "id": "use-incognito-chat-in-claude",
+      "file": "WRITER_GUIDE_use-incognito-chat-in-claude.json",
+      "cost": 0.0050347
+    },
+    {
+      "id": "google-meet-take-notes-for-me-who-gets-notes",
+      "file": "WRITER_GUIDE_google-meet-take-notes-for-me-who-gets-notes.json",
+      "cost": 0.0054954
+    }
+  ],
+  "finished_at": "2026-12-18T03:47:48.960Z"
+}

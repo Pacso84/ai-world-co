@@ -1,15 +1,4 @@
 {
-  "2026-11-10": [
-    {
-      "at": "2026-11-10T21:36:39.469Z",
-      "file": "WRITER_2026-11-10T21-35-05-523Z_google-gemini_Gemini_4_Carbon_is_now_available.json",
-      "action": "block",
-      "reasons": [
-        "Az AI-bíró kitalált állítást talált (részletek nélkül)"
-      ],
-      "confidence": null
-    }
-  ],
   "2026-11-12": [
     {
       "at": "2026-11-12T05:00:45.081Z",
@@ -277,6 +266,36 @@
       "action": "block",
       "reasons": [
         "The article claims the Google Finance app is available on iPhones and iPads, but the official announcement states only a global launch on iOS and does not identify iPad availability or iPadOS support."
+      ],
+      "confidence": 8
+    }
+  ],
+  "2026-12-18": [
+    {
+      "at": "2026-12-18T03:44:10.511Z",
+      "file": "WRITER_2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+      "action": "block",
+      "reasons": [
+        "The claim that the gap between frontier and typical firms “doubled in six months” is incorrect. OpenAI’s figures show the gap widening from 4.9× in May to 8.1× in November—an increase of about 65%, not a doubling."
+      ],
+      "confidence": 10
+    },
+    {
+      "at": "2026-12-18T03:44:25.373Z",
+      "file": "WRITER_2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "action": "block",
+      "reasons": [
+        "The summary claims “Most now say the bottleneck has moved to physical experiments and checking results,” but the source reports that only 36% said their main bottleneck shifted downstream; 50% reported spending over a quarter of saved time verifying outputs. Neither finding supports “most.”"
+      ],
+      "confidence": 10
+    },
+    {
+      "at": "2026-12-18T03:46:24.959Z",
+      "file": "WRITER_2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+      "action": "block",
+      "reasons": [
+        "The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions as de-identified, while saying the broader data collection used privacy-preserving methods.",
+        "The article changes the reported metric from nearly 12% of Antigravity science workflows that “mention” specialized tools to workflows that “used” them, overstating what the source establishes."
       ],
       "confidence": 8
     }

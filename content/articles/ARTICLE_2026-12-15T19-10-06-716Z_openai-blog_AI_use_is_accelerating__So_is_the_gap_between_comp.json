@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "written_at": "2026-12-18T03:44:54.210Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0042486,
+    "original_draft": "2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+    "source_id": "openai-blog",
+    "source_name": "OpenAI Blog (hivatalos)",
+    "source_link": "https://openai.com/index/enterprise-ai-in-2027",
+    "source_links": [
+      "https://openai.com/index/enterprise-ai-in-2027",
+      "https://www.salesforce.com/news/stories/headless-ai-sales-readiness/"
+    ],
+    "source_snippet_len": 351,
+    "source_text_via": [
+      "html",
+      "hirfolyam"
+    ],
+    "source_text_len": 9006,
+    "source_text_key": "aa7424a6c030faa2",
+    "source_overlap_words": 10,
+    "merged_from": 2,
+    "merged_theme": "Enterprise AI adoption studies",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "rejected_at": "2026-12-18T03:44:10.504Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 853
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer that covers the gap widening between AI-using companies with clear definitions, properly attributed company claims, and practical advice for readers at different levels. No prohibited content, US English used correctly, and the tone is encouraging without condescension. Passes all gates.",
+      "_aiCost": 0.0035898,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Hitelesség-kapu blokkolta: The claim that the gap between frontier and typical firms “doubled in six months” is incorrect. OpenAI’s figures show the gap widening from 4.9× in May to 8.1× in November—an increase of about 65%, no",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-15T19-10-06-716Z_openai-blog_AI_use_is_accelerating__So_is_the_gap_between_comp.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-18T03:45:24.320Z",
+    "slug": "why-the-gap-between-companies-using-ai-is-widening-and-what-it-means-f",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-18T03:46:44.505Z",
+    "guide_worthy": false,
+    "pairing_reason": "Article is an enterprise trend analysis about AI adoption gaps, not introducing a specific named tool for everyday use",
+    "image_v": 2,
+    "image_at": "2026-12-18T03:48:32.078Z",
+    "seo": {
+      "keywords": [
+        "AI gap between companies",
+        "what are AI agents",
+        "companies using AI agents",
+        "OpenAI frontier firms",
+        "AI use in the workplace",
+        "AI agents and jobs",
+        "OpenAI enterprise AI data"
+      ],
+      "seo_title": "Why the Gap Between Companies Using AI Is Widening",
+      "meta_description": "New OpenAI and Salesforce figures suggest the AI use gap between top companies and typical ones is growing, and what it means for your job.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-18T03:49:30.182Z"
+    },
+    "fact_verified_at": "2026-12-18T03:51:23.307Z"
+  },
+  "article_markdown": "---\ntitle: \"Why the Gap Between Companies Using AI Is Widening, and What It Means for You\"\nsubtitle: \"New enterprise data shows AI use growing fast, with the most advanced companies handing real work to AI agents. Here is what that means for your job.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"enterprise-ai\", \"ai-agents\", \"workplace\", \"productivity\", \"business-ai\"]\n---\n\n# Why the Gap Between Companies Using AI Is Widening, and What It Means for You\n\n> **In short:** OpenAI says the gap in AI use between the top 10% of companies and typical ones grew from 4.9 times in May to 8.1 times in November. Leaders are letting AI agents handle multi-step work, which matters for anyone whose job is changing.\n\nYour company may be using AI for emails and summaries, while other organizations are handing whole projects to software. New figures from OpenAI and Salesforce suggest that difference is growing, and it helps to know what the numbers actually show.\n\n## What the numbers say\n\nOpenAI reports that typical companies, meaning those near the middle of the pack, more than doubled their AI use over the past year. The top 10% of companies, which OpenAI calls \"frontier firms,\" pulled further ahead. OpenAI measures this using output tokens, the small pieces of text an AI produces as it works. By its count, frontier firms generated 8.1 times as many output tokens per active user as typical firms in November, up from 4.9 times in May.\n\nOpenAI describes that change as the gap widening by almost two-thirds in six months. Those are the company's own measurements, so treat them as one company's view of the market. The direction, though, matches what many workplaces are seeing: a growing split between teams that use AI occasionally and teams that build it into their routines.\n\n## The shift from chatting to delegating\n\nThe biggest change is the rise of agents. A chatbot answers when you ask. An agent (an AI that can use tools and take multi-step actions, such as working through a website or software on your behalf) can carry a task from start to finish.\n\nOpenAI says agentic products made up 76% of enterprise output tokens by the end of November, up from 38% six months earlier. A year before that, the share was just 3%. The company also says agents produced more than half of output tokens in every industry it studied, from 62% in finance and insurance to 82% in manufacturing.\n\nHere is how that plays out in practice. A typical team might ask AI to explain a piece of code. A frontier team might coordinate several agents on a job that used to be too time-consuming to attempt at all.\n\n## Real examples from the announcements\n\n- **Asana**, a work management software company, says it used up to four Codex agents (OpenAI's agent product) at once to replace an old testing system. It estimated the switch would take about five years at its previous pace, and says it finished in roughly two weeks.\n- **BNY**, a bank, uses an AI agent in its legal team to check contract terms against company policy and regulatory requirements. According to OpenAI, the bank cut legal review time by 75% across more than 3,000 vendor agreements a year.\n- **Salesforce** says it prepared its sales team for 11 newly acquired products in 36 working hours. Its team built AI tools that let sellers ask questions and get source-checked answers inside Slack, the team messaging app. Salesforce says more than 30% of engaged sellers had their first live customer conversation about the new products within 24 hours.\n\n## What this means for you\n\n- **In everyday life**: The lesson applies outside work, too. Start by listing one repetitive task you do each week, such as sorting a folder of receipts or summarizing meeting notes. That is the kind of job agents are starting to handle.\n- **For your business or work**: Ask which steps in your team's workflow are fixed, rule-based, and easy to check. Those are usually the best candidates for AI support. Bring your manager or IT team in before you test anything with company data.\n- **If you're just getting started**: Use an AI chat tool for one real task this week, like drafting a status update. Notice where you had to correct it. Those corrections show you where AI needs your judgment.\n- **If you already use it**: Break one multi-step process into a sequence of smaller requests, and check the output at each stage. Your results will be more reliable, and you will learn exactly where an agent needs human review.\n\n## Wrap-up\n\nThe main message from these announcements is that AI is moving from answering questions to doing work, and the organizations furthest along are redesigning their processes around that. You do not need to match their numbers to benefit. Pick one routine task today, write down each step, and ask yourself which parts an AI could handle while you check the result. That small exercise is a good first step toward being ready for what your workplace looks like next year.",
+  "original_title": "AI use is accelerating. So is the gap between companies."
+}

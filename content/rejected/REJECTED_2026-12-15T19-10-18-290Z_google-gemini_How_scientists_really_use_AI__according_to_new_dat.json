@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "written_at": "2026-12-18T03:45:06.289Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.004328,
+    "original_draft": "2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+    ],
+    "source_snippet_len": 253,
+    "source_text_via": [
+      "html",
+      "html"
+    ],
+    "source_text_len": 9007,
+    "source_text_key": "7c983a450132e2b7",
+    "source_overlap_words": 7,
+    "merged_from": 2,
+    "merged_theme": "Scientists using AI research study",
+    "trend": null,
+    "termek_hir": false,
+    "status": "rejected",
+    "rejected_at": "2026-12-18T03:46:24.946Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 725
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "FAIL",
+      "issues": [
+        "The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions as de-identified, while saying the broader data collection used privacy-preserving methods.",
+        "The article changes the reported metric from nearly 12% of Antigravity science workflows that “mention” specialized tools to workflows that “used” them, overstating what the source establishes."
+      ],
+      "verdict": "Hitelesség-kapu blokkolta: The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions as de-identified, while saying the broader data col",
+      "_aiCost": 0.003321,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Hitelesség-kapu blokkolta: The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions as de-identified, while saying the broader data col",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-15T19-10-18-290Z_google-gemini_How_scientists_really_use_AI__according_to_new_dat.json",
+    "requeued_unchanged": false
+  },
+  "article_markdown": "---\ntitle: \"How Scientists Really Use AI, According to Google's New Research\"\nsubtitle: \"Google and its research partners surveyed over 1,600 scientists. Here is what they found, and what it means for everyday readers.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"ai-in-science\", \"research\", \"google-deepmind\", \"ai-basics\", \"productivity\"]\n---\n\n# How Scientists Really Use AI, According to Google's New Research\n\n> **In short:** Google's survey of more than 1,600 scientists found that nearly 4 in 5 AI users save about 8 hours a week, but half spend over a quarter of that saved time checking AI's output.\n\nImagine a researcher who saves a full workday each week by asking an AI tool to sort through data. That sounds like a win, and the research suggests it often is. It also raises a question: what happens to all the checking?\n\nGoogle, Google DeepMind and MIT FutureTech set out to answer that question with numbers instead of opinions. They published their findings in a research paper called \"AI in Science: Early Insights.\"\n\n## What the researchers looked at\n\nThe team combined three kinds of information, all de-identified, meaning personal details were removed:\n\n- More than 1 million science-related conversations with Gemini, Google's AI model, across its app, Google AI Mode and its developer interface\n- About 185,000 workflows run through Google Antigravity, which uses agents to carry out multi-step tasks\n- Information on more than 22,000 specialized AI tools built for science\n\nThey also surveyed more than 1,600 active scientists around the world.\n\nTwo terms are worth knowing. A **chatbot** is an AI you talk to in plain language. An **agent** (think of it as an assistant that can work through several steps toward a goal) does more of the work on its own.\n\n## What scientists say AI does for them\n\nAccording to the survey, nearly 4 in 5 scientists who use AI report saving time. Google estimates the average at 8 hours a week for AI users, and most say they put that time back into research. Two-thirds say AI lets them take on questions they once considered impractical or impossible.\n\nScientists also reported gains in three areas:\n\n- **Cross-disciplinary insights** (connecting ideas from different fields): 74%\n- **More ambitious goals**: 69%\n- **Wider research scope**: 66%\n\nScientists are not using one tool for everything. Chatbots and agents help with brainstorming hypotheses (a hypothesis is a testable guess about why something happens), writing code, analyzing data and drafting text. Specialized tools handle narrower jobs, such as predicting protein structures or forecasting weather. The paper notes that about 12% of Antigravity science workflows used specialized tools, including AlphaFold, a tool for predicting protein shapes.\n\n## The catch: checking the work takes time\n\nThe same survey shows a less glamorous side. Half of the scientists said they spend more than a quarter of their saved time verifying what AI produces. About 36% said their main bottleneck (the step that slows everything else down) has moved to physical experiments, validation and writing. Many also worried about a growing backlog of untested ideas and about a rise in low-quality papers.\n\nThe researchers say scientists would most like better benchmarks (standard tests that measure how well a tool performs), better auditing tools, hands-on training in evaluating AI, and reform of peer review (the process where experts check a paper before it is published).\n\n## What this means for you\n\n- **In everyday life**: If you use AI for a school project, a health question you plan to take to a doctor, or a home repair, treat its answer as a first draft. Check it against a trusted source before you act on it.\n- **For your work**: If AI speeds up your research or writing, plan time for checking. The survey suggests verification is where a good share of the effort now goes.\n- **If you're just getting started**: Ask an AI chatbot to explain a topic you know well. You will quickly see where its explanation is clear and where it misses something important.\n\n## Wrap-up\n\nScientists in this survey report real time savings with AI, but many say the harder part now is confirming the results. That lesson applies to anyone who uses these tools. Today, pick one task where you already use AI, and add one step: check its answer against a second source before you rely on it.",
+  "original_title": "How scientists really use AI, according to new data"
+}

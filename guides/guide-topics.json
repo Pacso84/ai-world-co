@@ -89,11 +89,12 @@
       ],
       "audience": "both",
       "level": "beginner",
-      "status": "todo",
+      "status": "done",
       "priority": "requested",
       "requested_at": "2026-12-15T19:28:05.698Z",
       "proposed_by": "owner-chat-2026-12-15",
-      "sugo_alapu": true
+      "sugo_alapu": true,
+      "written_at": "2026-12-18T03:47:26.585Z"
     },
     {
       "id": "google-meet-take-notes-for-me-who-gets-notes",
@@ -110,11 +111,12 @@
       ],
       "audience": "both",
       "level": "beginner",
-      "status": "todo",
+      "status": "done",
       "priority": "requested",
       "requested_at": "2026-12-15T19:28:05.698Z",
       "proposed_by": "owner-chat-2026-12-15",
-      "sugo_alapu": true
+      "sugo_alapu": true,
+      "written_at": "2026-12-18T03:47:48.958Z"
     },
     {
       "id": "prompt-basics",
@@ -10239,6 +10241,11 @@
           "google-javaslat"
         ],
         "datum": "2026-11-27"
+      },
+      "horgony": {
+        "at": "2026-12-18T03:46:58.388Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -11074,7 +11081,12 @@
       "status": "todo",
       "icon": "🎤",
       "proposed_at": "2026-12-10T12:41:31.713Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-18T03:46:58.388Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-rewrite-hard-to-read-text-in-plain-language-with-ai",

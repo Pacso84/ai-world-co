@@ -1,6 +1,17 @@
 {
-  "at": "2026-12-17T04:24:47.401Z",
-  "probak": 1,
-  "sikeres": 1,
-  "sikertelen": []
+  "at": "2026-12-18T03:47:06.677Z",
+  "probak": 2,
+  "sikeres": 0,
+  "sikertelen": [
+    {
+      "cim": "How to Use Claude to Practice a Job Interview and Get Honest Feedback",
+      "eszkoz": "Claude",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Use Copilot Agents for a Simple Multi-Step Task Without Losing Track",
+      "eszkoz": "Microsoft Copilot",
+      "ok": "a cikkből nem írható útmutató"
+    }
+  ]
 }

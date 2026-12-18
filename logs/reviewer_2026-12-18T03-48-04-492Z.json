@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-18T03:47:49.143Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.011597028,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_google-meet-take-notes-for-me-who-gets-notes.json",
+      "article": "ARTICLE_GUIDE_google-meet-take-notes-for-me-who-gets-notes.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0044424
+    },
+    {
+      "writer": "WRITER_GUIDE_use-incognito-chat-in-claude.json",
+      "article": "ARTICLE_GUIDE_use-incognito-chat-in-claude.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0034656
+    }
+  ],
+  "finished_at": "2026-12-18T03:48:04.492Z",
+  "duration_seconds": 15.349
+}

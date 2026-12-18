@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "use-incognito-chat-in-claude",
+    "company": "Anthropic",
+    "tool": "Claude",
+    "icon": "👻",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        "title": "Use incognito chats"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-18T03:47:26.584Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0050347,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-18T03:48:04.491Z",
+    "slug": "how-to-use-an-incognito-chat-in-claude-and-keep-it-out-of-your-history",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1506
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "This is a well-structured beginner guide with clear step-by-step instructions, helpful \"you'll know it worked when\" checkpoints, and important caveats in the common mistakes section. The writing is friendly, explanatory, and avoids cliches. One minor note: if the Memory toggle in Step 5 is a paid feature, a brief \"(available on paid plans)\" flag would prevent reader frustration, though this doesn't warrant a hold.",
+      "_aiCost": 0.0034656,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-18T03:49:19.892Z",
+    "seo": {
+      "keywords": [
+        "Claude incognito chat",
+        "how to use incognito chat in Claude",
+        "Claude ghost icon",
+        "Claude incognito mode",
+        "Claude chat history privacy",
+        "Claude temporary chat",
+        "turn off Claude memory"
+      ],
+      "seo_title": "How to Use an Incognito Chat in Claude",
+      "meta_description": "Learn how to start an incognito chat in Claude that stays out of your history and memory, plus what it does not protect and how long it is kept.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-18T03:49:45.263Z"
+    },
+    "fact_verified_at": "2026-12-18T03:50:56.604Z",
+    "fact_check_suspect": "Anthropic csomagajánlatai és az incognito funkció elérhetősége megváltozhattak. Csak a Claude Max csomagot ismerem meglévőként, nem az Ultraint; és a 30 napos adatmegőrzés részlet egy konkrét szabályzat, amelyet nem tudok ellenőrizni, hogy naprakész-e.",
+    "fact_check_suspect_at": "2026-12-18T03:50:56.604Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Use an Incognito Chat in Claude and Keep It Out of Your History\"\nsubtitle: \"Start a temporary Claude conversation that stays out of your chat history and memory, and learn exactly what privacy it does and does not give you.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Anthropic\"\ntool: \"Claude\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"claude\", \"privacy\", \"incognito-chat\"]\n---\n\n# How to Use an Incognito Chat in Claude and Keep It Out of Your History\n\n> **In short:** In Claude, you can start an incognito chat from a new chat outside a project, using the ghost icon in the upper right corner. It stays out of your chat history and Claude's memory, but it is kept for 30 days by default and cannot be reopened, so copy anything you need first.\n\nSome conversations are better kept out of your regular chat list: a rough draft of a hard letter, a question about a personal money decision, or a topic you only want to explore once. This guide walks you through starting an incognito chat in Claude, using it safely, and closing it. By the end, you will know how to start one, how to tell it is on, and what it does and does not protect.\n\n## Before you start\n\n- **An account:** You need a Claude account. Anthropic's help center says incognito chats are available on every plan, including Free, Pro, Max, Ultra, Team, and Enterprise, so you do not need an upgrade to try this.\n- **Access to Claude:** Use Claude in a web browser or in the Claude app, whichever you already have set up. The exact layout varies by device.\n- **Time:** About 10 minutes for the full walkthrough, including a short practice chat.\n\n## Step 1 — Start a new chat outside a project\n\nOpen Claude and start a new chat. Make sure it is a regular chat, not one inside a project. Anthropic's help center says incognito mode only works for chats outside of projects, so if you open a chat from within a project, the ghost icon will not appear.\n\nWhat you should see: a fresh, empty conversation with a message box at the bottom of the screen. Look in the upper right corner for a **ghost icon**. It is the icon that turns on incognito mode.\n\nWhat happens next: nothing yet. You have only opened a normal chat, and it will be saved to your history once you send a message.\n\nIf it looks different: if you do not see a ghost icon, check that you are not inside a project. If you are, go back to the main chat area and start a new chat there. If you still cannot find it, the Anthropic help center has the current layout.\n\nYou'll know it worked when you have an empty chat open and the upper right corner shows the ghost icon.\n\n## Step 2 — Turn on incognito mode\n\nClick the ghost icon in the upper right corner. The help center says this turns on incognito mode for the chat. Once it is on, the screen changes so you can tell you are in a different kind of conversation. The help center describes a dark border around the chat, and a label that reads \"Incognito chat\" in the upper left corner.\n\nBefore you type anything, confirm that label is there. If you do not see it, click the ghost icon again or start a fresh chat and repeat this step. Remember that incognito mode applies to the chat you turned it on for, so each new conversation needs its own check.\n\n💬 Example: \"I want to draft a short, polite message to my landlord about a broken heater.\" Type that into the message box only after you see the label.\n\nYou'll know it worked when the \"Incognito chat\" label is visible in the upper left corner before you send your first message.\n\n## Step 3 — Have your conversation, then copy what you need\n\nType your first message and send it, then continue the conversation as you normally would. Claude answers in the same chat, and the conversation behaves like any other chat for the length of this session. Incognito mode simply means the chat is not saved to your history or to Claude's memory.\n\nBecause the chat cannot be turned back into a regular chat later, make a copy of anything you want to keep before you close it. Paste the useful parts into a notes app or a document on your own device. Do this now, not after you close the window.\n\n💬 Example: \"Help me write a three-sentence reminder to my landlord about the heater, with a polite tone and a request for a repair date.\"\n\nYou'll know it worked when Claude's replies appear below your messages in the same chat, and you have copied the parts you want to keep somewhere safe.\n\n## Step 4 — Close the incognito chat\n\nWhen you are finished, click the \"x\" in the upper right corner to close the incognito chat. The help center notes that once an incognito chat is closed, it cannot be reopened. Make sure you have copied anything important first.\n\nWhat happens next: the chat closes and will not appear in your chat history. You cannot bring it back from the list later.\n\nIf it looks different: if you cannot find the \"x\", look for a close button in the upper right corner of the chat. If you still cannot find it, the Anthropic help center explains the current controls.\n\nYou'll know it worked when the incognito chat is gone from the screen and does not show up in your regular chat list afterward.\n\n## Step 5 — Optional: turn off Memory and keep the chat\n\nSometimes you want Claude to skip its memory for one conversation but still keep that conversation in your history. Anthropic's help center covers this as a different option. In a new chat, open the \"+\" menu and turn off \"Memory\" before you send your first message. Claude will not use or add to its memory in that chat, and the chat stays in your history. Claude can still find it when you search past chats from other conversations.\n\nThis option is also the one to use inside a project, since incognito mode is not available there. Remember that turning off Memory is not the same as incognito. The chat is still saved.\n\n💬 Example: \"Summarize the main points of this article in five bullet points, so I can find them later in my history.\"\n\nYou'll know it worked when the chat appears in your chat history after you finish, and Claude does not reference it in future memory.\n\n## Common mistakes\n\n- **Expecting incognito to hide the chat from the company.** Anthropic's help center says incognito chats are not used for training, but they are still retained for 30 days by default. On Team and Enterprise plans, they are also included in organizational data exports available to account Owners. The fix is simple: don't type anything you would not want stored for that period, and check your organization's policy if you use a work account.\n- **Closing the chat before copying what you need.** Once an incognito chat is closed, it cannot be reopened or converted into a regular chat. The fix is to paste anything you want to keep into your own notes before you click the \"x\".\n- **Assuming Claude forgets your profile details inside the chat.** Anthropic's help center says Claude can still access your profile information, such as custom styles and personal preferences, in an incognito chat. Incognito mode keeps the conversation out of history and memory, but it does not hide those settings. Also, the help center notes that incognito chats are not included in the monthly recap's content, though the time you spend with Claude open still counts in the \"Time spent\" chart.\n\n## What this means for you\n\n- **In everyday life:** Use an incognito chat for a one-time question you do not want in your history, such as a draft of a personal message you want to write once and then delete.\n- **For your business or work:** If you use a Team or Enterprise plan, remember that incognito chats are still included in organizational data exports and are retained for 30 days by default. Check your organization's data policy before using them for sensitive work.\n- **If you're just getting started:** Begin with a low-stakes question in an incognito chat, copy the answer, and close it. Doing this once will show you exactly how the label, the ghost icon, and the \"x\" work.\n\n## Try it now\n\nOpen a new chat outside any project, click the ghost icon in the upper right corner, and confirm the \"Incognito chat\" label appears in the upper left. Type one short question, such as \"Give me three ideas for a quick weeknight dinner using eggs and spinach,\" then copy the answer somewhere safe before you click the \"x\" to close.",
+  "original_title": "How to use an incognito chat in Claude"
+}

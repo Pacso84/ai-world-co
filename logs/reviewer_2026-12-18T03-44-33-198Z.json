@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-18T03:43:52.039Z",
+  "total": 4,
+  "passed": 1,
+  "failed": 1,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.02264106,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "rejected": "REJECTED_2026-12-15T04-25-14-879Z_zapier-blog_Microsoft_Copilot_automation__How_to_connect_Copil.json",
+      "decision": "FAIL",
+      "score": 5,
+      "cost_usd": 0.006177
+    },
+    {
+      "writer": "WRITER_2026-12-17T20-16-59-903Z_google-workspace_Turn_Google_Docs_and_PDFs_into_higher-quality__cus.json",
+      "article": "ARTICLE_2026-12-17T20-16-59-903Z_google-workspace_Turn_Google_Docs_and_PDFs_into_higher-quality__cus.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0030504
+    }
+  ],
+  "truth_blocked": 2,
+  "finished_at": "2026-12-18T03:44:33.198Z",
+  "duration_seconds": 41.159
+}
