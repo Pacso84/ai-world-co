@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "written_at": "2026-12-19T03:37:39.495Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0050341,
+    "original_draft": "2026-12-18T20-19-08-808Z_picsart_Seedance_2_6_is_now_in_Picsart__sharper_motion__cl.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/seedance-2-6-integration/",
+    "source_links": [
+      "https://picsart.com/blog/seedance-2-6-integration/",
+      "https://picsart.com/blog/make-a-cinematic-short-film-with-chatgpt/",
+      "https://picsart.com/blog/how-to-create-a-restaurant-menu-with-ai/",
+      "https://picsart.com/blog/how-to-make-a-christmas-ad/",
+      "https://picsart.com/blog/how-to-make-a-christmas-short-drama/"
+    ],
+    "source_snippet_len": 1991,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 9027,
+    "source_text_key": "643202cabba7f6d5",
+    "source_overlap_words": 12,
+    "merged_from": 5,
+    "merged_theme": "PicsArt AI video/content creation tutorials",
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-19T03:38:19.454Z",
+    "slug": "making-ai-videos-and-pictures-with-picsart-what-the-new-tools-can-do",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 772
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer that clearly defines technical terms (video model, connector, credits) for everyday readers, attributes all claims appropriately, and ends with a concrete next step. The holiday ad and film template content is sourced directly from PicsArt's official blog as the meta indicates, so the article is factually grounded.",
+      "_aiCost": 0.0032394,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-19T03:38:47.307Z",
+    "guide_worthy": false,
+    "pairing_reason": "Article covers multiple distinct features (Seedance 2.6 video model, ChatGPT plugin, Claude connector, holiday templates) without focusing on one specific named tool that ordinary users can directly access and use today",
+    "image_v": 2,
+    "image_at": "2026-12-19T03:41:18.895Z",
+    "seo": {
+      "keywords": [
+        "making ai videos",
+        "picsart ai video",
+        "seedance 2.6",
+        "ai movie with chatgpt",
+        "picsart chatgpt plugin",
+        "ai christmas ad"
+      ],
+      "seo_title": "Making AI Videos with Picsart and Seedance 2.6",
+      "meta_description": "A plain-English look at Picsart's new Seedance 2.6 video model, chat workflows for films and menus, and holiday ad guides, and who each suits.",
+      "keresesek": [
+        "making ai videos",
+        "making ai videos free",
+        "making ai videos from photos",
+        "making ai videos for tiktok",
+        "making ai videos app",
+        "making ai videos of people"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-19T03:41:59.440Z"
+    },
+    "fact_verified_at": "2026-12-19T03:43:47.649Z"
+  },
+  "article_markdown": "---\ntitle: \"Making AI Videos and Pictures with Picsart: What the New Tools Can Do\"\nsubtitle: \"A plain-English tour of Picsart's new video model, chat-based workflows and holiday ad and film templates, and who each one suits.\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"picsart\", \"ai-video\", \"creative-tools\", \"getting-started\"]\n---\n\n# Making AI Videos and Pictures with Picsart: What the New Tools Can Do\n\n> **In short:** Picsart has added ByteDance's Seedance 2.6 video model to its AI Playground and published guides for making films, restaurant menus and holiday ads inside ChatGPT or Claude.\n\nPicsart's recent announcements share one idea: you describe what you want in plain words, and the tool produces the finished piece. A video, a menu or an ad that once needed several specialists can now start from a single conversation.\n\n## The video model: Seedance 2.6\n\nA video model is an AI that generates moving pictures from your description. Seedance 2.6 is the newest one from ByteDance Seed, and Picsart says it is now live in its AI Playground. ByteDance describes it as its all-around model for video creation.\n\nPicsart and ByteDance highlight a few strengths:\n\n- **Closer prompt following.** The model sticks more closely to your instructions than the previous version, and you can write a sequence of actions and have it play out in order.\n- **Sharp fast action.** Sprints, dance moves and chases are where older models often blur, and ByteDance says this one keeps bodies and detail steadier.\n- **Native 4K.** \"Native\" means the video is rendered at full resolution, rather than stretched up afterward. Picsart also offers 720p and 1080p.\n- **Sound included.** Dialogue, effects and background ambience are generated along with the picture.\n- **Editing and extending.** You can change a clip at a chosen moment, or grow a scene over several rounds.\n\nByteDance says that in its own blind tests, the model beat the previous version in all six areas it measured. That is the company's own claim, so treat it as a sign of direction rather than proof. Clips run from 4 to 30 seconds, according to ByteDance's listing.\n\n## Making films and menus through chat\n\nPicsart also works inside chat tools. Its ChatGPT plugin walks you through an AI movie: you choose a format, genre and visual style, describe your story in a few sentences, and approve a shot list before the scenes are rendered with sound. Picsart says you see the credit cost before any paid step. Credits are Picsart's usage units, and they are billed separately from your ChatGPT subscription.\n\nFor menus, Picsart's guide uses a restaurant example. Claude lays out a one-page menu, while Picsart creates matching dish photos and a wide homepage image, all from one brief. Once Picsart is connected to Claude, including the word \"generate\" in a prompt tells Claude to call Picsart. (A connector is a link that lets one app use another app's tools.)\n\n## Holiday ads and short dramas\n\nPicsart's Christmas ad guide suggests starting with one belief people hold about your product, then letting a holiday character prove it wrong in a warm or funny scene. Picsart also advises three rules for AI ads: avoid close-ups of fake faces, say openly that the ad is AI, and choose footage where small flaws look natural. Its example was built in Picsart Flow, a template-based builder, and is free to copy as a template.\n\nFor a holiday short drama, you can upload a photo of each lead and start from one of five templates. The result is a vertical clip of about 30 seconds, made for Reels and TikTok, with a warm, grainy film look.\n\n## What this means for you\n\n- **In everyday life**: Turn a few sentences and your own photos into a holiday clip for family. Only use photos of people who have agreed to appear.\n- **For your business or work**: Test a seasonal ad idea before spending on a full campaign, and keep Picsart's disclosure advice in mind.\n- **If you're just getting started**: Begin with one scene of three or four sentences, check the result, then build out a longer story.\n- **If you already use it**: Use an image reference to guide the look, then extend a clip in rounds rather than asking for one long take.\n\n## Wrap-up\n\nPicsart's tools cover video, menus and ads, and they all follow the same pattern: a clear description, a short review of the plan, then the finished result. Your next step is to open the Seedance 2.6 model page on Picsart, which lists examples and settings, and check the official pricing page before you generate anything paid.",
+  "original_title": "Seedance 2.6 is now in Picsart: sharper motion, closer prompts and native 4K"
+}

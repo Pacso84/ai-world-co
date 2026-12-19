@@ -9052,7 +9052,7 @@
       },
       "created_at": "2026-11-13T15:53:23.199Z",
       "horgony": {
-        "at": "2026-12-01T11:13:08.800Z",
+        "at": "2026-12-19T03:38:55.855Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9603,19 +9603,27 @@
       "id": "how-to-check-permissions-before-adding-the-grok-bot-to-micro",
       "company": "xAI",
       "tool": "Grok",
-      "title": "How to Check Permissions Before Adding the Grok Bot to Microsoft Teams",
+      "title": "How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams",
       "audience": "business",
       "level": "beginner",
       "angle": "Walks through the official xAI documentation for the Grok Teams bot and lists what to confirm with your IT admin, such as access, data sharing and which chats it can join, before anyone tries it.",
-      "status": "todo",
+      "status": "done",
       "icon": "🛡️",
       "proposed_at": "2026-11-23T04:42:27.904Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-11-24T07:35:20.717Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
-      }
+        "at": "2026-12-19T03:40:09.375Z",
+        "ok": true,
+        "url": "https://docs.grok.com/grok-bot/microsoft-teams"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://docs.grok.com/grok-bot/microsoft-teams",
+          "title": "Use Grok Bot in Microsoft Teams | SpaceXSI Docs"
+        }
+      ],
+      "written_at": "2026-12-19T03:40:43.860Z"
     },
     {
       "id": "how-to-use-proton-lumo-to-rewrite-a-sensitive-message-before",
@@ -10372,7 +10380,7 @@
         "datum": "2026-12-01"
       },
       "horgony": {
-        "at": "2026-12-01T11:13:08.800Z",
+        "at": "2026-12-19T03:38:55.855Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10414,7 +10422,7 @@
       },
       "created_at": "2026-12-02T18:37:01.754Z",
       "horgony": {
-        "at": "2026-12-02T18:37:22.627Z",
+        "at": "2026-12-19T03:38:55.855Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -10901,17 +10909,30 @@
       "id": "how-to-use-elevencreative-for-fast-video-voiceovers-like-rya",
       "company": "ElevenLabs",
       "tool": "ElevenCreative",
-      "title": "How to use ElevenCreative for fast video voiceovers like Ryanair",
+      "title": "How to create a voiceover for your video in ElevenCreative Studio",
       "audience": "both",
       "level": "beginner",
       "angle": "Focus on the workflow: write script first, generate voiceover early to set timing, test different accents for regional markets, iterate quickly on rough versions",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
         "title": "Ryanair goes from script to voiceover in 10 minutes with ElevenCreative"
       },
-      "created_at": "2026-12-09T00:14:15.444Z"
+      "created_at": "2026-12-09T00:14:15.444Z",
+      "horgony": {
+        "at": "2026-12-19T03:38:55.855Z",
+        "ok": true,
+        "url": "https://elevenlabs.io/docs/help-center/product/studio/studio/how-can-i-create-a-voiceover-for-my-video-using-studio"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://elevenlabs.io/docs/help-center/product/studio/studio/how-can-i-create-a-voiceover-for-my-video-using-studio",
+          "title": "How can I create a voiceover for my video using Studio? | ElevenLabs Documentation"
+        }
+      ],
+      "written_at": "2026-12-19T03:39:52.347Z"
     },
     {
       "id": "how-to-set-up-a-perplexity-space-for-a-recurring-project-and",
@@ -11157,7 +11178,12 @@
         "file": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
         "title": "Search Live adds new visual responses for your voice conversations."
       },
-      "created_at": "2026-12-11T03:15:50.228Z"
+      "created_at": "2026-12-11T03:15:50.228Z",
+      "horgony": {
+        "at": "2026-12-19T03:38:55.855Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-make-your-first-song-in-suno-studio-from-a-simple-ide",
@@ -11207,7 +11233,12 @@
         "file": "ARTICLE_2026-12-11T03-11-16-300Z_google-workspace_Get_more_out_of_the_Gemini_app_with_new_plugins.json",
         "title": "Get more out of the Gemini app with new plugins"
       },
-      "created_at": "2026-12-12T01:10:12.856Z"
+      "created_at": "2026-12-12T01:10:12.856Z",
+      "horgony": {
+        "at": "2026-12-19T03:38:55.855Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-make-a-short-ai-video-inside-the-gemini-app-step-by-s",
@@ -11338,6 +11369,36 @@
         "title": "Introducing GPT-Live-1.2 with full-duplex video"
       },
       "created_at": "2026-12-18T20:22:31.817Z"
+    },
+    {
+      "id": "how-to-find-and-organize-your-ai-agents-in-google-chat-s-new",
+      "company": "Google",
+      "tool": "Google Chat",
+      "title": "How to find and organize your AI agents in Google Chat's new Agents section",
+      "audience": "business",
+      "level": "beginner",
+      "angle": "How to locate the Agents section on desktop and mobile, pin your most-used agents, and organize the section",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
+        "title": "Find and organize your AI agents in the new Agents section in Google Chat"
+      },
+      "created_at": "2026-12-19T03:38:39.369Z"
+    },
+    {
+      "id": "draft-a-part-time-job-listing-from-a-few-bullet-points-with-",
+      "company": "Cohere",
+      "tool": "Cohere",
+      "title": "Draft a part-time job listing from a few bullet points with Cohere",
+      "audience": "business",
+      "level": "beginner",
+      "angle": "Write a few bullet points about the role and let Cohere turn them into a short, readable job ad you can review and edit before posting.",
+      "status": "todo",
+      "icon": "🧾",
+      "priority": "balance",
+      "proposed_at": "2026-12-19T03:40:07.989Z",
+      "proposed_by": "guide-balance"
     }
   ],
   "trend_proba": [

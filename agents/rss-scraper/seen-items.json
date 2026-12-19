@@ -1,8 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/builders-guide-to-gpt-5-6",
-    "https://openai.com/index/previewing-ultrafast",
-    "https://openai.com/index/openai-joins-ports-pike-project",
     "https://openai.com/index/new-policy-ideas-for-the-intelligence-age",
     "https://openai.com/index/partnering-with-codeai",
     "https://openai.com/index/chatgpt-for-teens",
@@ -299,7 +296,10 @@
     "https://openai.com/index/human-oversight-of-ai-research",
     "https://openai.com/index/how-we-built-intelligent-ui",
     "https://openai.com/index/introducing-gpt-live-1-2",
-    "https://openai.com/index/market-beyond-your-means"
+    "https://openai.com/index/market-beyond-your-means",
+    "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+    "https://openai.com/business/customer-stories/qodo",
+    "https://openai.com/index/faster-inference-with-etched"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -1148,7 +1148,10 @@
     "http://workspaceupdates.googleblog.com/2026/12/choose-from-200-regional-voices-for-voiceovers-in-Google-Vids.html",
     "http://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
     "http://workspaceupdates.googleblog.com/2026/12/find-and-organize-your-ai-agents-in-new-Agents-section-in-Google-Chat.html",
-    "http://workspaceupdates.googleblog.com/2026/12/more-reliable-refreshes-for-complex-BigQuery-queries-in-Connected-Sheets.html"
+    "http://workspaceupdates.googleblog.com/2026/12/more-reliable-refreshes-for-complex-BigQuery-queries-in-Connected-Sheets.html",
+    "http://workspaceupdates.googleblog.com/2026/12/weekly-recap-12-18-2026.html",
+    "http://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html",
+    "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html"
   ],
   "google-research": [
     "https://research.google/blog/towards-passive-heart-health-monitoring-via-smartphone-camera/",
@@ -3034,7 +3037,8 @@
     "https://www.anthropic.com/news/risk-report-updates",
     "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
     "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
-    "https://www.anthropic.com/news/model-hardware-standard-arm"
+    "https://www.anthropic.com/news/model-hardware-standard-arm",
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
   ],
   "midjourney-updates": [
     "https://updates.midjourney.com/hardware-announcement-livestream/",
@@ -3352,7 +3356,8 @@
     "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKMjM5MHVSTWZRSTBWVF92cVJDUjFFMHNhYWRoTFJBSURRaVhaNWlCbGtPcXZMeWkxWmx6T2s5d1VDcnZ1TFJxN0xBZjlFb1oyaW96NzdMTWVZd3N3aHJPUS1fY2hJTkFSSk0w?oc=5",
     "https://news.google.com/rss/articles/CBMifkFVX3lxTE5aSkliVjBVaHRoNEVvSVpTUWI1LWxIaHppM2g2R3EtUENoRWh5bHdPY25nc0V6SjlJeGo3akZ4dF9wZDk0eGZGMXczYnE1ZGN3YU92dWd1MEV2NFdEa0psbFpRNDYtc2g2ajJhV0hfbEktMmVIMjRDZDFDOThtZw?oc=5",
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBHd2RDemtRS0UwaTE2LVRpb3lPWWg4aUFWbWFqajRNRlpsQko0ZFc1b3FpcDlWT0g3YWFkRTN3S1ZfSWlKUTRnMldUdVQ2UHJid2ZyaXNVZDJIMTR1WDNBcg?oc=5",
-    "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2bGN6Rm1Sbkg0UDc1RlY3ZEJsS1ZRU0pYR0R0RUVrMWZPSFRzblZ5XzVTTE9RX1IxN256Ukh3SG9LMHZzQldKY21LdXBhbnZxbDdrWW0wZEJhSUJOVV90dWdsemRMb3Z4ZXY5Qg?oc=5"
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2bGN6Rm1Sbkg0UDc1RlY3ZEJsS1ZRU0pYR0R0RUVrMWZPSFRzblZ5XzVTTE9RX1IxN256Ukh3SG9LMHZzQldKY21LdXBhbnZxbDdrWW0wZEJhSUJOVV90dWdsemRMb3Z4ZXY5Qg?oc=5",
+    "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBPTWNjWE0xanhhcVdjSms2eHNGYVBvMzR6TEdlTHJ0OUhneXFVSDZyWHZySnQ3OWxESEJneTE4d1p2dkV5U2h3NVVCZFQyTGtDeTJDcm1wdFo?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
