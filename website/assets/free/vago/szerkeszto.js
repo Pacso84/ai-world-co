@@ -63,6 +63,7 @@ const st = {
   cs: [], megt: [],       // a csendek a mostani erősséggel; a megtartott szakaszok (mp, eredeti idő)
   szavak: null, szerk: {}, sorok: [],   // Task 7: a felismert szavak (null = még nem futott), a javítások; a képre kerülő sorok
   tiszta: null,           // Task 8: a szűrt hang { pcm, sampleRate }
+  varni: false,           // a felirat / a zajszűrés még dolgozik: a régi beállítással készült fájl sem tölthető le
   figy: {},               // figyelmeztetések kulcs szerint (figyelmeztet)
   beall: ujBeall(), tort: null
 };
@@ -80,11 +81,19 @@ function beallitas(uj) {
 }
 
 function tortenetre(t) {
-  if (t === st.tort) return;
-  st.tort = t;
-  st.beall = t.most;
-  st.figy.fajl = '';      // a „nem videó” jelzés a következő lépésnél okafogyott
-  alkalmaz();
+  if (t !== st.tort) {
+    st.tort = t;
+    st.beall = t.most;
+    st.figy.fajl = '';    // a „nem videó” jelzés a következő lépésnél okafogyott
+    alkalmaz();
+  }
+  ujraProba();
+}
+
+/** „Próbáld újra”: hiba után a Letöltés gomb vagy bármelyik opció (az is, ami már be van állítva) újraindítja, ami elakadt. */
+function ujraProba() {
+  if (st.elemzes === 'hiba') elemzesIndit();
+  else if (render.hiba) { renderKer(); allapotFrissit(); }
 }
 
 /** A beállításokból mindent újraszámol: vágások, felület, háttérmunkák, renderelés. */
@@ -96,8 +105,8 @@ function alkalmaz() {
   feluletFrissit();
   eloPoziciora();
   // mindkét kampó lefut; amíg bármelyik dolgozik, a renderelés vár (a munka végén újra alkalmaz() jön)
-  const varni = [feliratKell(), zajKell()].includes(true);
-  if (varni) renderLeallit(); else renderKer();
+  st.varni = [feliratKell(), zajKell()].includes(true);
+  if (st.varni) renderLeallit(); else renderKer();
   allapotFrissit();
 }
 
@@ -172,10 +181,14 @@ function munkaVege(nev) { munka.delete(nev); allapotFrissit(); }
 function figyelmeztet(kulcs, szoveg) { st.figy[kulcs] = szoveg; allapotFrissit(); }
 
 function allapotFrissit() {
-  const fut = munka.size ? munka.values().next().value : (render.fuggo ? { szoveg: S.vago.fazis.render, szazalek: render.szazalek } : null);
-  let szoveg = Object.values(st.figy).filter(Boolean).join(' ');
+  let fut = null;
+  if (vizsgal) fut = { szoveg: S.vago.fazis.hang, szazalek: null };
+  else if (munka.size) fut = munka.values().next().value;
+  else if (render.fuggo) fut = { szoveg: S.vago.fazis.render, szazalek: render.szazalek };
+  // az új fájl vizsgálata és hibája elsőbb a nyitott videó régi jelzéseinél (azok a következő lépésnél visszajönnek)
+  let szoveg = vizsgal || st.figy.fajl ? st.figy.fajl : Object.values(st.figy).filter(Boolean).join(' ');
   if (!szoveg && fut) szoveg = fut.szoveg + (fut.szazalek === null ? '' : ' ' + fut.szazalek + '%');
-  if (!szoveg && st.file) szoveg = keszFriss() ? S.szerk.allapotKesz : S.szerk.mitKersz;
+  if (!szoveg && st.file) szoveg = letoltheto() ? S.szerk.allapotKesz : S.szerk.mitKersz;
   if (el.allapot.textContent !== szoveg) el.allapot.textContent = szoveg;
   allapotsor.toggleAttribute('data-uzenet', szoveg !== '');   // üres állapotban csak üzenettel látszik (nincs magányos pont)
   const szaz = fut && fut.szazalek !== null ? fut.szazalek : null;
@@ -188,13 +201,14 @@ function allapotFrissit() {
 
 function letoltesFrissit() {
   const szaz = (nev) => (munka.has(nev) ? munka.get(nev).szazalek || 0 : null);
-  const g = letoltesGomb({ felismeres: szaz('felirat'), zaj: szaz('zaj'), render: render.fuggo ? render.szazalek : null, kesz: keszFriss() });
-  const all = !st.file || st.elemzes === 'hiba' || render.hiba;   // nincs mi készüljön → nem „Készül… 0%”
+  const g = letoltesGomb({ felismeres: szaz('felirat'), zaj: szaz('zaj'), render: render.fuggo ? render.szazalek : null, kesz: letoltheto() });
+  const ujra = st.elemzes === 'hiba' || render.hiba;   // hiba után a gomb az újrapróba
+  const all = !st.file || ujra;                         // nincs mi készüljön → nem „Készül… 0%”
   let felirat = S.szerk.letolt;
   if (!all && g.kulcs === 'var') felirat = tolt(S.szerk.varj, { p: g.szazalek });
   if (!all && g.kulcs === 'keszul') felirat = tolt(S.szerk.keszul, { p: g.szazalek });
   letoltFelirat.textContent = felirat;
-  el.letolt.disabled = g.kulcs !== 'kesz';
+  el.letolt.disabled = g.kulcs !== 'kesz' && !ujra;
   el.megoszt.hidden = g.kulcs !== 'kesz' || !(navigator.canShare && navigator.canShare({ files: [render.kesz.fajl] }));
 }
 
@@ -251,9 +265,14 @@ async function fajlHiba(file) {
   return { hiba: '', hossz: v.hossz };
 }
 
+let valasztas = 0;     // a legutóbbi fájlválasztás sorszáma: több gyors választásból a legutolsó győz
+let vizsgal = false;   // épp egy új fájlt vizsgálunk (a nyitott videó addig érintetlen)
+
 /** Minden a kezdő állapotba: futó munkák leállítva, a régi videó minden nyoma felszabadítva. */
 function reset(beall = ujBeall()) {
   st.gen++;
+  valasztas++;
+  vizsgal = false;
   munka.forEach((m) => { if (m.leallit) m.leallit(); });
   munka.clear();
   renderLeallit();
@@ -270,21 +289,30 @@ function reset(beall = ujBeall()) {
 
 let ravZarva = false;   // a rávezető sáv az első videótól a bezárásáig látszik (nem tárolódik)
 async function fajlBetolt(file) {
-  reset(st.file ? ujBeall() : st.beall);   // amit a látogató fájl ELŐTT állított be, az megmarad
-  const gen = st.gen;
+  const ez = ++valasztas;
+  vizsgal = true;
+  figyelmeztet('fajl', '');
   const v = await fajlHiba(file);
-  if (gen !== st.gen) return;               // közben másik fájlt választott
-  if (v.hiba) { figyelmeztet('fajl', v.hiba); return; }
-  Object.assign(st, { file, hosszS: v.hossz, elemzes: 'fut', figy: {} });
+  if (ez !== valasztas) return;             // közben másik fájlt választott
+  vizsgal = false;
+  if (v.hiba) { figyelmeztet('fajl', v.hiba); return; }   // a nyitott videó és a szerkesztés megmarad
+  reset(st.file ? ujBeall() : st.beall);    // amit a látogató fájl ELŐTT állított be, az megmarad
+  Object.assign(st, { file, hosszS: v.hossz });
   el.app.dataset.allapot = 'kesz';
   el.nev.textContent = file.name;
   el.nev.title = file.name;
   el.rav.hidden = ravZarva;
   eloKeszit(file);
-  munkaIndit('hang', S.vago.fazis.hang);
+  elemzesIndit();
   alkalmaz();
   if (telefon.matches) el.app.scrollIntoView({ block: 'start' });
-  elemez(file, gen);
+}
+
+function elemzesIndit() {
+  st.elemzes = 'fut';
+  st.figy.hang = '';
+  munkaIndit('hang', S.vago.fazis.hang);
+  elemez(st.file, st.gen);
 }
 
 async function elemez(file, gen) {
@@ -329,6 +357,10 @@ function eloKeszit(file) {
   });
   ['loadeddata', 'seeked'].forEach((n) => video.addEventListener(n, () => { if (enyem()) eloRajzol(); }));
   video.addEventListener('ended', () => { if (enyem()) eloMegall(); });
+  // a böngésző maga is megállíthatja vagy folytathatja (hívás, fülhallgató-gomb, másik hang) — a gomb kövesse;
+  // a `paused` a most érvényes állapot: egy későn érkező esemény így nem zavar bele
+  video.addEventListener('pause', () => { if (enyem() && video.paused) eloMegall(); });
+  video.addEventListener('play', () => { if (enyem() && !video.paused) eloFut(); });
   video.addEventListener('error', () => {
     if (!enyem()) return;
     elo.hiba = true;
@@ -416,6 +448,10 @@ function eloIndit() {
   const p = v.play();
   // a böngésző nem engedte (vagy közben megállították) — a gomb visszaáll, a következő koppintás újra próbálja
   if (p && p.catch) p.catch(() => { if (elo.video === v && v.paused) eloMegall(); });
+  eloFut();
+}
+
+function eloFut() {
   playGomb(true);
   cancelAnimationFrame(elo.raf);
   elo.raf = requestAnimationFrame(eloLep);
@@ -480,6 +516,8 @@ function kimenetiHang() { return st.beall.zaj === 'be' ? st.tiszta : null; }
 function renderExtra() { return { hely: st.beall.hely }; }
 
 function keszFriss() { return !!render.kesz && render.kesz.kulcs === renderKulcs(); }
+/** A kész fájl a mostani beállításokkal készült, ÉS semmi nincs folyamatban, ami megváltoztatná. */
+function letoltheto() { return !st.varni && keszFriss(); }
 
 function renderLeallit() {
   render.kor++;
@@ -497,8 +535,11 @@ function renderKer() {
   Object.assign(render, { fuggo: true, kulcs });
   const kor = render.kor;
   // a leállított renderelés még kiléphet → láncban, egyszerre egy fut (telefonon kettő nem férne a memóriába)
-  render.idozito = setTimeout(() => { render.sor = render.sor.then(() => renderMenet(kor)); }, RENDER_KESES_MS);
+  render.idozito = setTimeout(() => { render.sor = render.sor.then(() => renderMenet(kor)).catch(lancHiba); }, RENDER_KESES_MS);
 }
+
+/** Egy váratlan kivétel ne szakítsa meg a láncot — különben soha többé nem indulna renderelés. */
+function lancHiba(e) { console.warn('[szerkeszto] renderelés-lánc:', e); }
 
 async function renderMenet(kor) {
   if (kor !== render.kor) return;
@@ -527,9 +568,9 @@ async function renderMenet(kor) {
 // ── letöltés, megosztás ─────────────────────────────────────────────────────────
 function letoltesNev() { return (st.file.name.replace(/\.[^.]+$/, '') || 'video') + '-cut.mp4'; }
 
-el.letolt.addEventListener('click', () => { if (keszFriss()) mentes(render.kesz.blob, letoltesNev()); });
+el.letolt.addEventListener('click', () => { if (letoltheto()) mentes(render.kesz.blob, letoltesNev()); else ujraProba(); });
 el.megoszt.addEventListener('click', () => {
-  if (keszFriss()) navigator.share({ files: [render.kesz.fajl] }).catch(() => { /* a látogató megszakította vagy a böngésző nem engedte */ });
+  if (letoltheto()) navigator.share({ files: [render.kesz.fajl] }).catch(() => { /* a látogató megszakította vagy a böngésző nem engedte */ });
 });
 
 // ── fájlválasztás, új fájl, behúzás ─────────────────────────────────────────────────
@@ -555,22 +596,24 @@ el.kerdes.addEventListener('click', (e) => {
   const g = e.target.closest('[data-valasz]');
   if (!g) return;
   const file = fuggoFajl;
-  if (g.dataset.valasz === 'nem') { el.kerdes.hidden = true; fuggoFajl = null; return; }
-  reset();
-  if (file) fajlBetolt(file); else valasztoNyit();
+  el.kerdes.hidden = true;
+  fuggoFajl = null;
+  if (g.dataset.valasz === 'nem') return;
+  if (file) fajlBetolt(file); else { reset(); valasztoNyit(); }
 });
 
+const huzasJel = (be) => [el.huzd, el.app].forEach((x) => x.toggleAttribute('data-huzas', be));   // nyitott videónál az egész ablakon
 const fajlHuzas = (e) => !!e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
 el.app.addEventListener('dragover', (e) => {
   if (!fajlHuzas(e)) return;
   e.preventDefault();
-  el.huzd.setAttribute('data-huzas', '');
+  huzasJel(true);
 });
-el.app.addEventListener('dragleave', (e) => { if (!el.app.contains(e.relatedTarget)) el.huzd.removeAttribute('data-huzas'); });
+el.app.addEventListener('dragleave', (e) => { if (!el.app.contains(e.relatedTarget)) huzasJel(false); });
 el.app.addEventListener('drop', (e) => {
   if (!fajlHuzas(e)) return;
   e.preventDefault();
-  el.huzd.removeAttribute('data-huzas');
+  huzasJel(false);
   const file = Array.from(e.dataTransfer.files).find((f) => f.type.startsWith('video/'));
   if (file) ujFajlKer(file); else figyelmeztet('fajl', S.vago.hibak.nemVideo);
 });
@@ -636,6 +679,6 @@ addEventListener('beforeunload', (e) => {
 const idosav = idosavLetrehoz(el.idosav, { ugras, vagasValt, szoKattint() { /* Task 7: a szó mondatának szerkesztője */ } },
   Object.assign({ felirat: S.szerk.eszk.felirat.nev, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.ido));
 el.inApp.hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
-telefon.addEventListener('change', feluletFrissit);   // elforgatás / ablakméret: 3 sor ↔ 1 sor
+telefon.addEventListener('change', () => { feluletFrissit(); eloRajzol(); });   // elforgatás / ablakméret: 3 sor ↔ 1 sor; az óra marad
 alkalmaz();
 fajlValasztva();   // a böngésző visszatöltötte az előző választást

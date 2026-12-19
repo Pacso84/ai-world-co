@@ -236,6 +236,12 @@ function telefonCss() {
 }
 const szabaly = (c, szelektor) => [...c.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => m[1].split(',').some(x => x.trim() === szelektor)).map(m => m[2]).join(' ');
 
+// 🐛 12-19 (átnézés): telefonon a magyar Hangszín panel „Ki” gombja 44 px-nél keskenyebb volt.
+t('👆 a választógombok magassága ÉS szélessége is ≥ 44 px', () => {
+  const v = szabaly(css(html).replace(/\/\*[\s\S]*?\*\//g, ''), '.sz-valaszto button');
+  assert.ok(/min-height: 44px/.test(v) && /min-width: 44px/.test(v), v);
+});
+
 // 🐛 12-19 (átnézés, Chrome-ban mérve): 390×660-on nyitott lapnál a .sz-szinpad a saját tartalma ALÁ zsugorodott
 // (min-height: 0), a tartalma kilógott, és az idősáv a ▶ gombra festett (a közepén az elementFromPoint = #szIdosav).
 t('📱 telefonon a színpad nem mehet a tartalma alá (a ▶ mindig szabad): csak a panel zsugorodik és görget', () => {

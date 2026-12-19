@@ -196,6 +196,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     if (a.hosszS > 0 && !e.button) huzas = { id: e.pointerId, x: e.clientX };
   });
   ter.addEventListener('pointermove', (e) => {
+    if (e.buttons === 0) { huzas = null; return; }   // a sávon kívül engedték el: oda a pointerup nem jön meg
     if (!huzas || e.pointerId !== huzas.id) return;
     if (!huzasVolt) {
       if (Math.abs(e.clientX - huzas.x) < HUZAS_PX) return;

@@ -192,6 +192,7 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 .sz-szinpad { grid-area: szinpad; position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; min-height: 0; padding: 14px 16px; }
 .sz-huzd { flex: 1; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; border: 2px dashed var(--line-strong); border-radius: 16px; text-align: center; }
 .sz-huzd[data-huzas] { border-color: var(--sz-akc); background: color-mix(in srgb, var(--sz-akc) 8%, var(--paper)); }
+#szApp[data-allapot="kesz"][data-huzas] { outline: 3px dashed var(--sz-akc); outline-offset: -3px; }   /* nyitott videónál a húzómező nem látszik */
 .sz-valassz { min-height: 56px; padding: 0 28px; font-size: 17px; }
 .sz-huzd-sz { margin: 0; font-size: 14.5px; color: var(--sz-halvany); }
 .sz-sorok { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--sz-halvany); }
@@ -220,7 +221,7 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 .sz-p-fej { display: flex; align-items: center; gap: 10px; margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 17px; font-weight: 800; color: var(--ink); }
 .sz-p-ik { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--sz-akc); color: var(--sz-feher); }
 .sz-valaszto { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--paper-2); }
-.sz-valaszto button { flex: 1 1 auto; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; cursor: pointer; }
+.sz-valaszto button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; cursor: pointer; }
 .sz-valaszto button[aria-checked="true"] { background: var(--card); color: var(--sz-akc-szoveg); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
 .sz-valaszto button[data-opc="ki"][aria-checked="true"] { color: var(--ink); }
 .sz-mag { margin: 0; font-size: 14px; line-height: 1.5; color: var(--sz-halvany); }
