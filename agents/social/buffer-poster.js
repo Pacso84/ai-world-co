@@ -41,7 +41,7 @@ import 'dotenv/config';
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { selectSocialBatch, aznapiKeret } from '../../core/social-queue.js';
+import { selectSocialBatch, aznapiKeret, AZNAP_FUTAS_MAX } from '../../core/social-queue.js';
 import { composePost, followCta, CHANNELS, videoMezo } from '../../core/social-text.js';
 // A SOR KÖZÖS DÖNTÉSE (2026-09-12) — ugyanaz, mint a Facebook-poszterben.
 // Eddig karakterre lemásolva élt itt; most egy példány: core/social-published.js.
@@ -53,7 +53,7 @@ import { videoCsatornaMai } from '../../core/reel-queue.js';
 // 2026-10-15 (user): a TikTokra a Facebookra kiment cikkek FOTÓ-posztként is mennek (napi max 3),
 // a Threads pedig a napi videókat is megkapja. A döntés a core-ban (tesztelhető): core/tiktok-foto.js.
 import { tiktokFotoSor, fotoKeret, maiMarkaDb, fotoLepes } from '../../core/tiktok-foto.js';
-import { potlandoFotok, fotoUzemzavar, potlasSorrend, potlasAllapot, varjKimenetre, visszavesz, BUKAS_MEZO, ID_MEZO } from '../../core/tiktok-potlas.js';
+import { FAJTAK, CSATORNA_FAJTAI, fajtaMezobol, potlando, uzemzavar, potlasSorrend, varakozo, potlasAllapot, kulonKezelt, allapotKod, varjKimenetre, visszavesz, sorbaAllit } from '../../core/buffer-potlas.js';
 // 2026-10-15 (review I2): a jelölés MINDIG a friss fájlba megy (a tételek ugyanannak a fájlnak külön parse-jai).
 import { jelolMezo } from '../../core/social-mark.js';
 // ⚠️ AZ ŐRSZEM (2026-08-30). Enélkül ez a modul NÉMÁN áll le: lejárt token,
@@ -258,18 +258,18 @@ function queueFor(field, pub, now) {
 }
 
 /**
- * A TikTok FOTÓ-posztok nyersanyaga (2026-10-15): az ÖSSZES közösségi bejegyzés a cikk korával.
+ * A TikTok FOTÓ-posztok (2026-10-15) és a pótlás (2026-12-19) nyersanyaga: az ÖSSZES közösségi bejegyzés a cikk korával.
  * NEM ír semmit (a queueFor 'skipped-stale' jelölést tenne száz fájlra — ide az nem kell), és a
  * kiválasztás (FB-n kint, friss, nincs TikTok-videó/-fotó, napi max) a core/tiktok-foto.js dolga.
  */
-function fotoNyersanyag(pub, now) {
+function nyersanyag(pub, now, csatorna = 'tiktok') {
   const out = [];
   for (const f of readdirSync(SOCIAL_DIR).filter(x => x.endsWith('.json'))) {
     const path = join(SOCIAL_DIR, f);
     let post; try { post = JSON.parse(readFileSync(path, 'utf-8')); } catch { continue; }
     if (!post.facebook || !post.url) continue;
     // 📺 a heti összefoglaló TikTok-fotóként sem megy: a TikTokra a heti híradó videója viszi (2026-12-03)
-    if (hetiCsakVideo(realSlug(post), 'tiktok')) continue;
+    if (hetiCsakVideo(realSlug(post), csatorna)) continue;
     const st = queueStatus(pub, post, now);
     out.push({ path, post, pubAt: st ? st.pubAt : '', isGuide: !!st?.isGuide, isFresh: !!st?.isFresh });
   }
@@ -372,6 +372,31 @@ async function maiVideok(field, cikkLista) {
   }
 }
 
+// A TikTok videós sora: a mai videók + a korábbi napról visszavett (a Buffernél elbukott) videók, ha a fájl megint
+// kint van (a Reel-gyártás készíti újra: core/reel-post.js prepareVideoPotlas). Feladott videó nem megy.
+async function videoSor(field, cikkLista, ny) {
+  const sor = await maiVideok(field, cikkLista);
+  const { reelVideoUrl } = await import('../../core/reel-post.js');
+  for (const x of varakozo(ny, 'video')) {
+    if (sor.some(y => y.path === x.path)) continue;
+    const video = reelVideoUrl(realSlug(x.post));
+    if (await imageExists(video)) sor.push({ path: x.path, post: x.post, video });
+    else console.log(`   ⏳ ${realSlug(x.post).slice(0, 40)} — pótlásra vár, a videót a következő futás gyártja újra`);
+  }
+  return potlasSorrend(sor, 'video');
+}
+
+// A heti híradó és a reklám-Reel elbukott, de automatikusan kezelt posztjainak azonosítói (core/hirado-kuldes.js,
+// core/pb-buffer.js írja) — ezekre a riport ne írjon „küldd újra”-t.
+function kulonBukottak() {
+  const idk = [];
+  const olvas = (...ut) => { try { idk.push(...(JSON.parse(readFileSync(join(ROOT, ...ut), 'utf-8')).buffer_bukott || [])); } catch { /* nincs ilyen fájl */ } };
+  olvas('memory', 'pb-reel.json');
+  const dir = join(ROOT, 'content', 'hirado');
+  if (existsSync(dir)) { const f = readdirSync(dir).filter(x => /^\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort().at(-1); if (f) olvas('content', 'hirado', f); }
+  return idk;
+}
+
 // A poszt-küldés ÉS a válasz értékelése a core/buffer-api.js-ben lakik —
 // ott áll teszt alatt, hogy a HTTP 200-ban érkező hibaüzenet (MutationError)
 // HIBÁNAK számít, nem sikernek. Itt már csak a tokent adjuk hozzá.
@@ -469,7 +494,7 @@ async function main() {
   // ha van egyáltalán plafonos csatorna. Fölösleges kérés nem terheli a
   // napi 250-es Buffer-keretet.
   let ORG = null;
-  if (token() && channels.some(c => capFor(CONFIG, c.key) !== null)) {
+  if (token() && channels.some(c => capFor(CONFIG, c.key) !== null || CSATORNA_FAJTAI[c.key])) {
     const o = await orgId();
     if (o.error) console.log('   ⚠️ a szervezet-azonosító nem jött meg — a plafonos csatornák kimaradnak');
     else ORG = o.id;
@@ -479,7 +504,7 @@ async function main() {
   const pub = buildPublishedMap(cikkLista);
   const now = Date.now();
   let kikuldve = 0, keres = 0;
-  let potlas = null;   // a TikTok-fotó pótlás állapota az őrfájlnak (core/tiktok-potlas.js)
+  const potlas = {};   // a pótlás állapota fajtánként (foto/video/threads) az őrfájlnak (core/buffer-potlas.js)
 
   for (const ch of channels) {
     const cfg = CHANNELS[ch.key];
@@ -497,7 +522,23 @@ async function main() {
     //
     // Ha egy nap nincs Reel (elfogytak az útmutatók, hibázott a gyártás), a
     // TikTok videó nélkül marad — szándékosan; a bukást a 🎬 REEL-ŐRSZEM jelzi.
-    const q = cfg.videoOnly ? await maiVideok(cfg.field, cikkLista) : queueFor(cfg.field, pub, now);
+    // 🔁 PÓTLÁS (2026-12-19) — a sorok ELŐTT: amit a Buffer átvett, de a hálózat visszadobott, annak a jelölését
+    // levesszük, és a rendes sor újra viszi (TikTok-videó, TikTok-fotó, Threads).
+    const ny = CSATORNA_FAJTAI[ch.key] ? nyersanyag(pub, now, ch.key) : [];
+    const zavar = {};   // fajta → a legutóbbi lezárt poszt elbukott: előbb EGY próbaposzt megy
+    if (CSATORNA_FAJTAI[ch.key] && ORG) {
+      const b = await lekerReszletes({ organizationId: ORG, channelId: ch.id }, api());
+      if (b.error) console.log(`   ⚠️ a(z) ${cfg.label}-posztok állapota nem jött meg — a pótlás most kimarad: ${String(b.error).slice(0, 80)}`);
+      else for (const f of CSATORNA_FAJTAI[ch.key]) {
+        zavar[f] = uzemzavar(b.nodes, f);
+        const elbukott = potlando(ny, b.nodes, f);
+        for (const x of elbukott) console.log(`   🔁 ${FAJTAK[f].nev} elbukott a Buffernél, újra sorba áll: ${realSlug(x.post).slice(0, 50)}`);
+        if (!DRY) for (const x of elbukott) visszavesz(x, f);
+        potlas[f] = { ujrakuldve: 0 };
+      }
+    }
+    const q = cfg.videoOnly ? await videoSor(cfg.field, cikkLista, ny)
+      : ch.key === 'threads' ? potlasSorrend(queueFor(cfg.field, pub, now), 'threads') : queueFor(cfg.field, pub, now);
     // THREADS-VIDEÓK (2026-10-15): a link-posztok UTÁN a mai videók is, saját jelölővel
     // (posted_threads_video) — a cikk link-posztja napokkal korábban kimehetett. Ugyanaz a
     // videó-készlet, mint a TikToké (maiVideok), ugyanaz a 404-védelem és újrapróba.
@@ -505,20 +546,7 @@ async function main() {
     const vMezo = videoMezo(ch.key);
     const vq = vMezo ? (await maiVideok(vMezo, cikkLista)).map(x => ({ ...x, markField: vMezo })) : [];
     // TIKTOK-FOTÓK (2026-10-15): jelöltek a core-ból; a keretet a videók után számoljuk.
-    const fotoNy = cfg.photoField ? fotoNyersanyag(pub, now) : [];
-    // 🔁 PÓTLÁS (2026-12-19): a Buffer átvette, de a TikTok visszadobta → a jelölést levesszük, a rendes sor újra viszi.
-    let uzemzavar = false;
-    if (cfg.photoField && ORG) {
-      const b = await lekerReszletes({ organizationId: ORG, channelId: ch.id }, api());
-      if (b.error) console.log('   ⚠️ a TikTok-fotók állapota nem jött meg — a pótlás most kimarad: ' + String(b.error).slice(0, 80));
-      else {
-        uzemzavar = fotoUzemzavar(b.nodes);
-        const elbukott = potlandoFotok(fotoNy, b.nodes);
-        for (const x of elbukott) console.log(`   🔁 elbukott a Buffernél, újra sorba áll: ${realSlug(x.post).slice(0, 50)}`);
-        if (!DRY) for (const x of elbukott) visszavesz(x);
-        potlas = { ujrakuldve: 0 };
-      }
-    }
+    const fotoNy = cfg.photoField ? ny : [];
     const fotoLehet = cfg.photoField ? tiktokFotoSor(fotoNy, { now, keret: Infinity }) : { sor: [], hely: 0 };
     if (!q.length && !vq.length && !(fotoLehet.sor.length && fotoLehet.hely > 0)) {
       console.log(`\n💤 ${cfg.label}: nincs kiküldendő.` + (cfg.videoOnly ? ' (videó: a mai Reel · fotó: friss, FB-n kint lévő cikk)' : ''));
@@ -533,7 +561,11 @@ async function main() {
     // AMI AZNAP KÉSZÜLT, MIND MENJEN KI (2026-11-10, user): a link-posztos csatornán (Threads) a
     // `--limit` csak alsó határ — ha több mai/tegnapi cikk vár, annyi megy (legfeljebb 8/futás).
     // A videós sor (TikTok) a napi videókból áll, ott marad a `--limit`.
-    const futasKeret = cfg.videoOnly ? LIMIT : aznapiKeret({ items: q, alap: LIMIT, now });
+    // 🔁 12-19: a pótlásra várók a mai cikkek MELLÉ jönnek (különben egy több napos leállás posztjai a frissek mögött
+    // öregednének ki) — a futásonkénti felső határ változatlan.
+    const potlasVar = ch.key === 'threads' ? varakozo(ny, 'threads').length : 0;
+    const maiKeret = cfg.videoOnly ? LIMIT : aznapiKeret({ items: q, alap: LIMIT, now });
+    const futasKeret = Math.max(maiKeret, potlasVar ? Math.min(AZNAP_FUTAS_MAX, maiKeret + potlasVar) : 0);
     let keret = futasKeret;
     let maiDb = null;          // a fotó-keret is ebből számol (2026-10-15)
     if (plafon !== null) {
@@ -561,7 +593,9 @@ async function main() {
     const linkBatch = cfg.videoOnly ? q.slice(0, keret) : selectSocialBatch(q, keret, { csakFriss: true, now });
     // A Threads: a link-posztok UTÁN a mai videók (vq) — a --limit a link-posztokra számol, a videókat
     // a saját napi készletük (és a posted_threads_video jelölő) korlátozza.
-    const batch = [...linkBatch, ...vq];
+    // 🔁 üzemzavarnál a legkevesebbszer elbukott megy próbaposztnak (ugyanaz a cikk ne égesse el a próbáit)
+    const fajta = fajtaMezobol(cfg.field);
+    const batch = [...(fajta ? potlasSorrend(linkBatch, fajta) : linkBatch), ...vq];
     console.log(`\n📨 ${cfg.label} (@${ch.user}) — ${q.length + vq.length} várakozóból ${batch.length} megy ki`
       + (cfg.videoOnly ? '  🎬 (a mai Reel)' : '') + (vq.length ? `  🎬 (+${vq.length} videó-poszt)` : ''));
 
@@ -618,17 +652,37 @@ async function main() {
       // ⚠️ Nem az item.post-ot írjuk vissza (az elavult: a link-poszt, a videó és a fotó külön parse-ok
       // ugyanabból a fájlból) — a core/social-mark.js újraolvas, és csak ezt az egy mezőt állítja.
       item.post = jelolMezo(item.path, markField, new Date().toISOString(), { fallback: item.post });
-      if (markField === cfg.photoField && r.data?.id) item.post = jelolMezo(item.path, ID_MEZO, r.data.id, { fallback: item.post });
+      const fajta = fajtaMezobol(markField);   // a Buffer-azonosító a pótláshoz (core/buffer-potlas.js)
+      if (fajta && r.data?.id) item.post = jelolMezo(item.path, FAJTAK[fajta].id, r.data.id, { fallback: item.post });
       kikuldve++;
       console.log(`   ✅ ${slug.slice(0, 44)}`);
       return true;
     };
 
+    // 🔁 Üzemzavarnál megvárja a most küldött poszt kimenetelét. true = mehet a következő.
+    const probaRendben = async (tetel, f) => {
+      if (zavar[f]) {
+        const ki = await varjKimenetre(async () => allapotKod(await lekerAllapot(tetel.post[FAJTAK[f].id], api())));
+        console.log(`   🔎 a próbaposzt (${FAJTAK[f].nev}) kimenetele: ${ki}`);
+        if (ki === 'error') { visszavesz(tetel, f); kikuldve--; }
+        if (ki !== 'sent') return false;
+        zavar[f] = false;
+      }
+      if (potlas[f] && tetel.post[FAJTAK[f].bukas] > 0) potlas[f].ujrakuldve++;
+      return true;
+    };
+    const zavarSor = f => zavar[f] && console.log(`   ⏳ a legutóbbi ${FAJTAK[f].nev} elbukott → előbb EGY próbaposzt megy, a többi csak utána`);
+
     let videoKikuldve = 0;
     const videoUtak = new Set();   // a futásban VIDEÓKÉNT kiment cikkek — a fotó-sor ezeket kihagyja (review I1)
+    if (fajta && batch.length) zavarSor(fajta);
+    let all = false;   // a próbaposzt elbukott → ebből a fajtából most több nem megy
     for (const item of batch) {
+      const itemFajta = fajtaMezobol(item.markField || cfg.field);
+      if (all && itemFajta) { sorbaAllit(item, itemFajta); continue; }
       const ok = await kuldTetel(item);
       if (ok && (item.video || cfg.videoOnly)) { videoKikuldve++; videoUtak.add(item.path); }
+      if (ok && itemFajta && !(await probaRendben(item, itemFajta))) all = true;
     }
 
     // ── TIKTOK FOTÓ-POSZTOK (2026-10-15, user: „minden közösségi médiában ugyanazok jelenjenek meg") ──
@@ -640,9 +694,11 @@ async function main() {
       let fk = fotoKeret({ plafon, maiDb, videoKikuldve });
       // Próbában a plafon nem némítja el, mi menne (lásd fent) — de a napi 3-nál így is megáll.
       if (DRY && fk <= 0) fk = 1;
+      // a videóként újraküldésre váró cikk fotóként nem megy (különben kétszer lenne kint)
+      for (const ut of varakozo(ny, 'video').map(x => x.path)) videoUtak.add(ut);
       const { sor: nyersSor, hely } = tiktokFotoSor(fotoNy, { now, keret: fk, kizar: videoUtak });
-      const sor = potlasSorrend(nyersSor);
-      if (uzemzavar) console.log('   ⏳ a legutóbbi TikTok-fotó elbukott → előbb EGY próbaposzt megy, a többi csak utána');
+      const sor = potlasSorrend(nyersSor, 'foto');
+      zavarSor('foto');
       console.log(`\n🖼️ ${cfg.label} FOTÓ-posztok: ${sor.length} jelölt (FB-n kint, friss, nincs videó/fotó) · hely most: ${hely}`);
       let elkuldve = 0;
       for (const j of sor) {
@@ -659,14 +715,7 @@ async function main() {
         if (lepes.hely) elkuldve++;
         if (lepes.megall) { console.log('   ⛔ a Buffer elutasította a fotót — a többit nem próbálom ebben a futásban'); break; }
         if (!ok) continue;
-        if (uzemzavar) {
-          const ki = await varjKimenetre(() => lekerAllapot(tetel.post[ID_MEZO], api()));
-          console.log(`   🔎 a próbaposzt kimenetele: ${ki}`);
-          if (ki === 'error') { visszavesz(tetel); kikuldve--; }
-          if (ki !== 'sent') break;
-          uzemzavar = false;
-        }
-        if (potlas && tetel.post[BUKAS_MEZO] > 0) potlas.ujrakuldve++;
+        if (!(await probaRendben(tetel, 'foto'))) break;
       }
     }
   }
@@ -681,15 +730,25 @@ async function main() {
   const ttCsat = channels.find(c => c.key === 'tiktok');
   if (ttCsat && ORG && !DRY) {
     // A külön videó- és fotó-szám a SAJÁT mai jelölésekből (friss olvasás) — a fotó nem takarhatja el a hiányzó videót.
-    const jelolesek = fotoNyersanyag(pub, Date.now());
+    const jelolesek = nyersanyag(pub, Date.now());
     tiktokMa = { nap: new Date().toISOString().slice(0, 10), db: await maiTiktokDb(ORG, ttCsat.id), plafon: capFor(CONFIG, 'tiktok'),
       video: maiMarkaDb(jelolesek, 'posted_tiktok'), foto: maiMarkaDb(jelolesek, 'posted_tiktok_photo') };
-    if (potlas) {
-      const b = await lekerReszletes({ organizationId: ORG, channelId: ttCsat.id }, api());
-      potlas = b.error ? null : potlasAllapot(jelolesek, b.nodes, potlas);
-      if (potlas) console.log(`🔁 TikTok-pótlás: ${JSON.stringify(potlas)}`);
-    }
     console.log(`🎵 TikTok ma összesen: ${tiktokMa.db === null ? '?' : tiktokMa.db}/${tiktokMa.plafon}`);
+  }
+
+  // 🔁 A pótlás futás végi állapota (friss jelölések + friss Buffer-lista) → őrfájl → riport.
+  if (ORG && !DRY) {
+    const idk = kulonBukottak();
+    potlas.kulon = {};
+    for (const c of channels) {
+      const fajtak = (CSATORNA_FAJTAI[c.key] || []).filter(f => potlas[f]);
+      if (!fajtak.length) continue;
+      const b = await lekerReszletes({ organizationId: ORG, channelId: c.id }, api());
+      const ny = nyersanyag(pub, Date.now(), c.key);
+      for (const f of fajtak) { if (b.error) delete potlas[f]; else potlas[f] = potlasAllapot(ny, b.nodes, f, potlas[f]); }
+      if (!b.error) potlas.kulon[c.key] = kulonKezelt(idk, b.nodes);
+    }
+    console.log(`🔁 Pótlás: ${JSON.stringify(potlas)}`);
   }
 
   // 🔎 KÖZZÉTÉTEL-ÁLLAPOT (2026-11-26): a createPost sikere csak annyi, hogy a Buffer ÁTVETTE a posztot.

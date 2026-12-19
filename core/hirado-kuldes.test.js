@@ -1,7 +1,7 @@
 // core/hirado-kuldes.js — az MI-híradó kiküldésének szövegei és jelölései. Hálózat nélkül.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'fs';
-import { fbFelirat, bufferSzoveg, hatravan, automataMehet, BUFFER_MEZO, HIRADO_DIR } from './hirado-kuldes.js';
+import { fbFelirat, bufferSzoveg, hatravan, automataMehet, hiradoPotlas, BUFFER_MEZO, HIRADO_DIR } from './hirado-kuldes.js';
 import { BIO_LINE, AI_JELOLES, THREADS_VIDEO_BE } from './social-text.js';
 import { hiradoVideoCsatornak } from './heti-csak-video.js';
 
@@ -66,6 +66,26 @@ t('🤖 AUTOMATA (user 10-19: „mehet ki automatikusan!"): csak friss HETI hír
   const lepes = yml.slice(yml.lastIndexOf('- name:', i), i);
   assert.ok(lepes.includes('MAKE_REEL_WEBHOOK_URL') && lepes.includes('BUFFER_ACCESS_TOKEN'), 'hiányzó kulcs');
 });
+
+// 🔁 PÓTLÁS (2026-12-19): a Buffernél biztosan elbukott híradó-videó újra küldhető lesz (a t() szinkron → előre futtatjuk)
+{
+  const ma = Date.parse('2026-12-14T03:00:00Z');
+  const alap = { datum: '2026-12-13', video_slug: 'this-week-in-ai-2026-12-13', cikk_slug: 'x', posted_fb: 'a', posted_tiktok: '2026-12-13T14:00:00Z', buffer_id_tiktok: 'b1' };
+  const elbukott = { status: 'error', error: { rawError: 'Failed to post tiktok video: The request parameter type is incorrect.' } };
+  const eset = async (node, felul = {}) => { const h = { ...alap, ...felul }; return { vissza: await hiradoPotlas(h, async () => node, ma), h }; };
+  const a = await eset(elbukott), kint = await eset({ status: 'sent', error: null }), ido = await eset({ status: 'error', error: { rawError: 'timeout of 30000ms exceeded' } });
+  const regi = await eset(elbukott, { datum: '2026-12-01' }), feladva = await eset(elbukott, { buffer_bukas_tiktok: 5 }), nincsId = await eset(elbukott, { buffer_id_tiktok: '' }), semmi = await eset(null);
+  t('🔁 pótlás: a biztosan elbukott híradó-videó újra küldhető; a kint lévő, bizonytalan, régi, feladott nem', () => {
+    assert.deepEqual(a.vissza, ['tiktok']);
+    assert.equal(a.h.posted_tiktok, ''); assert.equal(a.h.buffer_bukas_tiktok, 1); assert.deepEqual(a.h.buffer_bukott, ['b1']);
+    assert.equal(a.h.posted_fb, 'a', 'a Facebook-jelölés nem sérülhet');
+    assert.equal(automataMehet(a.h, ma).mehet, true, 'a visszavett híradót a rendes automata nem küldené újra');
+    for (const x of [kint, ido, regi, feladva, nincsId, semmi]) { assert.deepEqual(x.vissza, []); assert.equal(x.h.posted_tiktok, alap.posted_tiktok); }
+    const src = readFileSync('core/hirado-kuldes.js', 'utf-8');
+    assert.ok(src.indexOf('await hiradoPotlas(h,') > 0 && src.indexOf('await hiradoPotlas(h,') < src.indexOf('const d = automataMehet(h)'), 'a pótlás az automata döntése után futna');
+    assert.ok(src.includes('h[ID(kulcs)] = r.data.id'), 'azonosító nélkül nincs mit ellenőrizni');
+  });
+}
 
 if (hiba) { console.log(`\n❌ hirado-kuldes.test: ${hiba} hiba`); process.exit(1); }
 console.log('\n✅ hirado-kuldes.test: mind rendben');

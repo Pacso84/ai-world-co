@@ -609,6 +609,9 @@ async function prepare(ROOT, join) {
   try { extra = await prepareTiktokExtra(ROOT, join); }
   catch (e) { console.log('⚠️  TikTok-extra videó kimaradt: ' + String(e?.message || e).slice(0, 160)); }
   // 🛡️ CSALÁS-REEL (13. rész, 11-28): szintén független ág — a hibája a rendes Reelt és a TikTok-extrát nem rontja el
+  // 🔁 PÓTLÁS (12-19): a TikTokon elbukott, újraküldésre váró videók újragyártása — szintén független ág
+  try { await prepareVideoPotlas(ROOT, join); }
+  catch (e) { console.log('⚠️  Videó-pótlás: az újragyártás kimaradt: ' + String(e?.message || e).slice(0, 160)); }
   let csalas = null;
   try { csalas = await prepareCsalasReel(ROOT, join); }
   catch (e) { csalas = { csalasHiba: String(e?.message || e).slice(0, 200) }; console.log('⚠️  Csalás-Reel kimaradt: ' + csalas.csalasHiba); }
@@ -714,6 +717,46 @@ export async function sendCsalasReel(ROOT, join, dry) {
   const hiba = new Error(r.reason || 'A csalás-Reel kiküldése nem sikerült.');
   hiba.sent = r.sent;
   throw hiba;
+}
+
+/**
+ * 🔁 VIDEÓ-PÓTLÁS (2026-12-19, user: „csináld meg a pótlást a videókra … is”). A TikTokon elbukott videó jelölését a
+ * Buffer-poszter visszavette (tiktok_video_bukas, core/buffer-potlas.js), de a fájl csak a saját napján van kint
+ * (shorts/ gitignore-olt; mérve 12-19: a tegnapi videók mind 404) → itt újra elkészül, a deploy után a poszter küldi.
+ */
+export async function potlandoVideoCikkek(ROOT, join, now = Date.now()) {
+  const { readFileSync } = await import('fs');
+  const { videoUjraKell } = await import('./buffer-potlas.js');
+  return (await cikkekBetolt(ROOT, join)).filter(c => {
+    if (!c.slug) return false;
+    let post; try { post = JSON.parse(readFileSync(join(ROOT, 'content', 'social', c.slug + '.json'), 'utf-8')); } catch { return false; }
+    return videoUjraKell(post, c.published_at, now, REEL_FRISS_NAP);
+  });
+}
+
+export async function prepareVideoPotlas(ROOT, join) {
+  const { existsSync, mkdirSync, rmSync } = await import('fs');
+  const kellenek = await potlandoVideoCikkek(ROOT, join);
+  if (!kellenek.length) return;
+  const sv = await import('./short-video.js');
+  const renderVideo = utmutatoRenderelo({ cikkek: await cikkekBetolt(ROOT, join), regi: sv.renderVideo, motion: await import('./motion-reel.js') });
+  const kiDir = join(ROOT, 'website', 'assets', 'video', 'shorts');
+  mkdirSync(kiDir, { recursive: true });
+  for (const c of kellenek) {
+    const out = join(kiDir, c.slug + '.mp4');
+    if (existsSync(out)) continue;
+    try {
+      let r;
+      if (c.csalas) r = await csalasVideoGyart(ROOT, join, c, out);
+      else {
+        const { cards } = sv.cardsFromGuide(c.md, { horog: sv.horogSlugbol(ROOT, c.slug) });
+        if (!cards) { console.log('🔁 Videó-pótlás: nem gyártható újra — ' + c.slug); continue; }
+        r = await renderVideo(cards, { out, kepUt: boritoUt(ROOT, join, c.slug), workDir: join(ROOT, '.video-munka') });
+        try { rmSync(join(ROOT, '.video-munka'), { recursive: true, force: true }); } catch { /* */ }
+      }
+      console.log('🔁 Videó-pótlás: újragyártva (' + c.slug + ') — ' + r.seconds.toFixed(1) + ' mp');
+    } catch (e) { console.log('⚠️  Videó-pótlás: ' + c.slug + ' — ' + String(e?.message || e).slice(0, 160)); }   // a többi mehet; a következő futás újrapróbálja
+  }
 }
 
 /**
@@ -1015,6 +1058,13 @@ export async function send(ROOT, join, dry) {
   const { readFileSync, writeFileSync, existsSync, unlinkSync } = await import('fs');
   const { guideMeta } = await import('./frontmatter.js');
   const { cardsFromGuide } = await import('./short-video.js');
+
+  // 🔁 A reklám-Reel TikTok-videója / Threads-linkje, ha a Buffernél elbukott (core/pb-buffer.js, 12-19). A napi
+  // Reeltől független: a hibája nem állíthatja meg a küldést.
+  if (!dry) {
+    try { await (await import('./pb-buffer.js')).pbPotlasFuttat(ROOT); }
+    catch (e) { console.log('   ⚠️ reklám-pótlás kimaradt: ' + String(e?.message || e).slice(0, 160)); }
+  }
 
   const P = join(ROOT, 'memory', 'reel-pending.json');
   if (!existsSync(P)) { console.log('💤 Reel: nincs előkészített videó — kihagyom.'); return; }

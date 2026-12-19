@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { pbBufferSzoveg, pbBufferKuld, pbMemOlvas, pbMemIr } from './pb-buffer.js';
+import { pbBufferSzoveg, pbBufferKuld, pbBufferPotlas, pbMemOlvas, pbMemIr } from './pb-buffer.js';
 import { THREADS_VIDEO_BE } from './social-text.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -96,6 +96,31 @@ t('🔴 12-17 éles eset: a TikTok elsőre „Video could not be read from its U
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
+t('🔁 PÓTLÁS: a Buffernél biztosan elbukott reklám újra kimegy; ami kint van, bizonytalan vagy régi, az nem', async () => {
+  const FOTO = 'Failed to post tiktok photos: The request parameter type is incorrect.';
+  const futtat = async ({ allapot, at = new Date().toISOString(), videoVan = true, bukas }) => {
+    const { d, ut } = ideig();
+    try {
+      pbMemIr(ut, { last: 'x', n: 6, buffer: { tiktok: 5, threads: 5 }, buffer_id: { tiktok: 'tk1', threads: 'th1' }, buffer_at: { tiktok: at, threads: at }, ...(bukas ? { buffer_bukas: bukas } : {}) });
+      const { kuldott, api } = alApi(); api.lekerAllapot = async id => allapot[id] || null;
+      api.createPost = (jo => async a => { await jo(a); return { data: { id: 'uj-' + a.channelKey } }; })(api.createPost);
+      const ki = await pbBufferPotlas({ memUt: ut, token: 't', api, videoUrl: n => 'https://x/' + n + '.mp4', videoEl: async () => videoVan, naplo: () => {} });
+      return { ki, kuldott, mem: pbMemOlvas(ut) };
+    } finally { rmSync(d, { recursive: true, force: true }); }
+  };
+  const hiba = { status: 'error', error: { rawError: FOTO } }, sent = { status: 'sent', error: null };
+  const a = await futtat({ allapot: { tk1: hiba, th1: sent } });
+  assert.deepEqual(a.ki, { tiktok: 'kiment' }); assert.equal(a.kuldott.length, 1); assert.equal(a.kuldott[0].video, 'https://x/5.mp4');
+  assert.deepEqual(a.mem.buffer, { tiktok: 5, threads: 5 }); assert.equal(a.mem.buffer_id.tiktok, 'uj-tiktok'); assert.deepEqual(a.mem.buffer_bukott, ['tk1']); assert.equal(a.mem.n, 6);
+  assert.deepEqual((await futtat({ allapot: { tk1: hiba, th1: hiba } })).ki, { tiktok: 'kiment', threads: 'kiment' });
+  assert.deepEqual((await futtat({ allapot: { tk1: hiba }, videoVan: false })).kuldott, [], 'nincs kint a videó → nem küldünk 404-es címet');
+  assert.deepEqual((await futtat({ allapot: { tk1: { status: 'error', error: { rawError: 'timeout of 30000ms exceeded' } } } })).kuldott, [], 'bizonytalan → dupla lehetne');
+  assert.deepEqual((await futtat({ allapot: { tk1: hiba }, at: '2026-12-01T00:00:00Z' })).kuldott, [], 'régi reklám');
+  assert.deepEqual((await futtat({ allapot: { tk1: hiba }, bukas: { tiktok: { n: 5, db: 5 } } })).kuldott, [], '5 bukás után feladjuk');
+  assert.equal((await futtat({ allapot: { tk1: hiba }, bukas: { tiktok: { n: 3, db: 5 } } })).kuldott.length, 1, 'egy másik reklám bukásai nem számítanak');
+  assert.deepEqual((await futtat({ allapot: {} })).kuldott, [], 'ismeretlen állapot');
+});
+
 t('próba (dry): semmit nem küld, nem jelöl', async () => {
   const { d, ut } = ideig();
   try {
@@ -109,6 +134,7 @@ t('🔌 bekötés: a reel-post pb-küldése hívja a Buffer-ágat; a CI-lépés 
   const rp = readFileSync(join(ROOT, 'core', 'reel-post.js'), 'utf-8');
   const ag = rp.slice(rp.indexOf("if (pending?.kind === 'pb')"), rp.indexOf("if (!pending?.file)"));
   assert.ok(ag.includes('pbB.pbBufferKuld('), 'nincs Buffer-hívás');
+  assert.ok(rp.indexOf('.pbPotlasFuttat(ROOT)') > 0 && rp.indexOf('.pbPotlasFuttat(ROOT)') < rp.indexOf("Reel: nincs előkészített videó"), 'a reklám-pótlás csak új Reelnél futna');
   assert.ok(ag.includes('...regi, last:'), 'a Facebook-jelölés felülírná a Buffer-jelölést');
   const yml = readFileSync(join(ROOT, '.github', 'workflows', 'auto.yml'), 'utf-8').replace(/\r\n/g, '\n');
   const lepes = yml.slice(yml.indexOf('- name: Reel — kiküldés (a deploy UTÁN)'), yml.indexOf('run: node core/reel-post.js --send'));

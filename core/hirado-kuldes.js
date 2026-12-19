@@ -21,12 +21,13 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { sendReel, reelVideoUrl, reelArticleUrl, MOBIL_VAGAS } from './reel-post.js';
 import { composePost, followCta, trimToWords, AI_JELOLES } from './social-text.js';
-import { lekerSzervezet, lekerCsatornak, lekerPosztok, createPost } from './buffer-api.js';
+import { lekerSzervezet, lekerCsatornak, lekerPosztok, lekerAllapot, createPost } from './buffer-api.js';
 import { kuldUjraprobaval } from './buffer-ujraproba.js';
 import { capFor, allowedNow, countSentToday } from './channel-cap.js';
 // 📺 2026-12-03 (user): a heti összefoglaló csak videóként — a Threadsre csak akkor megy videó, ha ott a videó BE
 // (THREADS_VIDEO_BE); különben a heti cikk link-posztja marad ott (core/heti-csak-video.js).
 import { hiradoVideoCsatornak } from './heti-csak-video.js';
+import { kulonPotolhato } from './buffer-potlas.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const HIRADO_DIR = join(ROOT, 'content', 'hirado');
@@ -69,6 +70,28 @@ export function automataMehet(h, ma = Date.now()) {
   return { mehet: true, ok: 'mehet' };
 }
 
+/** A csatorna Buffer-azonosítója és bukás-számlálója a híradó fájljában. */
+const ID = c => `buffer_id_${c}`, BUKAS = c => `buffer_bukas_${c}`;
+
+/**
+ * 🔁 PÓTLÁS (2026-12-19): a Buffer átvette, de a hálózat BIZTOSAN visszadobta → levesszük a jelölést, és a rendes
+ * küldés újra viszi (a videó a gitben van, tehát kint marad). Bizonytalan bukásnál nem (dupla poszt lehetne).
+ * @param {(id: string) => Promise<object|null>} allapot  a Buffer-poszt { status, error }
+ * @returns {Promise<string[]>} a visszavett csatornák
+ */
+export async function hiradoPotlas(h, allapot, ma = Date.now()) {
+  const ki = [];
+  if (!((ma - Date.parse(h?.datum + 'T00:00:00Z')) / 864e5 <= AUTOMATA_NAP)) return ki;
+  for (const [c, mezo] of Object.entries(BUFFER_MEZO)) {
+    const id = h[ID(c)];
+    if (!h[mezo] || !id || !kulonPotolhato(await allapot(id), h[BUKAS(c)])) continue;
+    h[mezo] = ''; h[ID(c)] = ''; h[BUKAS(c)] = (Number(h[BUKAS(c)]) || 0) + 1;
+    h.buffer_bukott = [...(h.buffer_bukott || []), id].slice(-10);
+    ki.push(c);
+  }
+  return ki;
+}
+
 function betolt(datum) {
   if (!existsSync(HIRADO_DIR)) return null;
   const fajlok = readdirSync(HIRADO_DIR).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
@@ -87,6 +110,12 @@ async function main() {
   const { ut, h } = b;
   const video = reelVideoUrl(h.video_slug);
   if (args.includes('--auto')) {
+    const tk = (process.env.BUFFER_ACCESS_TOKEN || '').trim();
+    const vissza = tk ? await hiradoPotlas(h, id => lekerAllapot(id, { token: tk })) : [];
+    if (vissza.length) {
+      console.log(`🔁 Heti híradó: a Buffernél elbukott, újra megy — ${vissza.join(', ')}`);
+      if (!dry) writeFileSync(ut, JSON.stringify(h, null, 2) + '\n', 'utf-8');
+    }
     const d = automataMehet(h);
     if (!d.mehet) { console.log(`💤 Heti híradó automata: ${h.datum} — ${d.ok}`); return; }
     // A videónak már élnie kell a honlapon (a Buffer és a Make is URL-ről tölti le).
@@ -141,7 +170,7 @@ async function main() {
         if (dry) { console.log('   🧪 próba — nem küldtem el.'); continue; }
         const r = await kuldUjraprobaval(() => createPost({ channelId: c.id, channelKey: kulcs, text, video }, api));
         if (r.error) { hiba++; console.log('   ❌ ' + r.error); continue; }
-        h[mezo] = new Date().toISOString(); ment();
+        h[mezo] = new Date().toISOString(); if (r.data?.id) h[ID(kulcs)] = r.data.id; ment();
         console.log('   ✅ kiküldve');
       }
     }

@@ -275,7 +275,7 @@ try {
 
 t('őr: a reel-post.js mindkét gyártó fázisa a váltón át renderel, a küldés rögzíti a sablont', () => {
   const rp = readFileSync(join(ROOT, 'core', 'reel-post.js'), 'utf-8');
-  assert.equal((rp.match(/const renderVideo = utmutatoRenderelo\(/g) || []).length, 2, 'prepareReel + prepareTiktokExtra');
+  assert.equal((rp.match(/const renderVideo = utmutatoRenderelo\(/g) || []).length, 3, 'prepareReel + prepareTiktokExtra + prepareVideoPotlas (12-19)');
   assert.equal((rp.match(/videoSteps: await videoLepesDb\(/g) || []).length, 2, 'send + sendTiktokExtraFb');
   assert.match(rp, /cikk\._meta\.video_sablon = /);
 });

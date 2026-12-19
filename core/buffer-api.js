@@ -195,8 +195,8 @@ export async function lekerPosztok({ organizationId, channelId }, opts = {}) {
 
 /** Az utolsó ~100 poszt részletesen, ill. egy poszt állapota — a TikTok-fotó pótláshoz (core/tiktok-potlas.js, 2026-12-19). */
 export const RESZLETES_QUERY =
-  `query($i: PostsInput!, $n: Int){ posts(input:$i, first:$n){ edges { node { id status createdAt text assets { __typename } } } } }`;
-export const ALLAPOT_QUERY = `query($i: PostInput!){ post(input:$i){ status } }`;
+  `query($i: PostsInput!, $n: Int){ posts(input:$i, first:$n){ edges { node { id status createdAt text error { message rawError } assets { __typename } } } } }`;
+export const ALLAPOT_QUERY = `query($i: PostInput!){ post(input:$i){ id status error { message rawError } } }`;
 
 export async function lekerReszletes({ organizationId, channelId, db = 100 }, opts = {}) {
   const r = await bufferGql(RESZLETES_QUERY, { i: { organizationId, filter: { channelIds: [channelId] } }, n: db }, opts);
@@ -206,10 +206,10 @@ export async function lekerReszletes({ organizationId, channelId, db = 100 }, op
   return { nodes: edges.map(e => e?.node).filter(Boolean) };
 }
 
-/** Egy poszt állapota ('sent' | 'error' | 'sending' …), vagy null, ha nem derült ki. */
+/** Egy poszt állapota ({ id, status, error } — status: 'sent' | 'error' | 'sending' …), vagy null, ha nem derült ki. */
 export async function lekerAllapot(id, opts = {}) {
   const r = await bufferGql(ALLAPOT_QUERY, { i: { id } }, opts);
-  return r.error ? null : r.data?.post?.status || null;
+  return r.error ? null : r.data?.post || null;
 }
 
 /**

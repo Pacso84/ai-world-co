@@ -297,13 +297,13 @@ t('horogSlugbol: a valódi közösségi fájlból olvas; hiányzó fájl / üres
 const kodbol = f => readFileSync(join(ROOT, 'core', f), 'utf-8')
   .split('\n').filter(s => !s.trim().startsWith('//')).join('\n');
 
-t('a reel-post MINDEN útmutató-videó gyártásánál átadja a horgot (4 hely)', () => {
+t('a reel-post MINDEN útmutató-videó gyártásánál átadja a horgot (5 hely)', () => {
   const rp = kodbol('reel-post.js');
-  const db = (rp.match(/horog: horogSlugbol\(ROOT, /g) || []).length;
-  assert.equal(db, 4, db + ' helyen (4 kell: TikTok-extra + újragyártás + fő ág + a nap korábbi Reelje)');
+  const db = (rp.match(/horog: (?:sv\.)?horogSlugbol\(ROOT, /g) || []).length;
+  assert.equal(db, 5, db + ' helyen (5 kell: TikTok-extra + újragyártás + fő ág + a nap korábbi Reelje + videó-pótlás)');
   // minden renderVideo-hívás előtt közvetlenül horgos kártya készül (a csomag- és a 🧩 Promptépítő-reklám kivétel — nincs mögöttük cikk)
   const renderek = (rp.match(/await renderVideo\(/g) || []).length;
-  assert.equal(renderek, 6, 'a renderVideo-hívások száma megváltozott — nézd át a horog-bekötést');
+  assert.equal(renderek, 7, 'a renderVideo-hívások száma megváltozott — nézd át a horog-bekötést');
 });
 
 t('a short-video parancssora (CI „csak_render" / reel-test.yml) is horgot ad', () => {

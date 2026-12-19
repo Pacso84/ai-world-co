@@ -54,7 +54,7 @@ t('🔌 bekötés: FB-poszter, Buffer-poszter (sor + TikTok-fotó) és a hírad�
   const bp = olvas('agents/social/buffer-poster.js');
   assert.ok(bp.includes("hetiCsakVideo(realSlug(post), field.replace(/^posted_/, ''))"), 'a Buffer-sor nem szűr');
   assert.ok(bp.includes("jelolMezo(path, field, 'skipped-heti-video'"), 'a Buffer-sor nem jelöl');
-  assert.ok(bp.includes("hetiCsakVideo(realSlug(post), 'tiktok')) continue;"), 'a TikTok-fotó nyersanyag nem szűr');
+  assert.ok(bp.includes("hetiCsakVideo(realSlug(post), csatorna)) continue;") && bp.includes("csatorna = 'tiktok'"), 'a TikTok-fotó / pótlás nyersanyag nem szűr');
   const hk = olvas('core/hirado-kuldes.js');
   assert.ok(hk.includes('csatornak = hiradoVideoCsatornak()'), 'a híradó hátralévő-listája nem a kapcsolót követi');
   assert.ok(hk.includes('if (!hiradoVideoCsatornak().includes(kulcs))'), 'a híradó Threadsre is küldene videót');

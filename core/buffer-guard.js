@@ -31,6 +31,7 @@
 // ===================================================================
 
 import { writeFileSync, mkdirSync } from 'fs';
+import { kezeltDb } from './buffer-potlas.js';
 
 /** A `memory/` alatti fájlnév — EGY helyen, mert a riport is hivatkozik rá. */
 export const GUARD_FAJL = 'buffer-guard.json';
@@ -119,8 +120,8 @@ export function bufferProblemak(allapot = {}) {
   // A Threads 11-25-én így tűnt el 3 napra: a createPost sikeres volt, a poszt mégsem jelent meg.
   if (Array.isArray(a.kozzetetel)) {
     for (const k of a.kozzetetel) {
-      // 12-19: az elbukott TikTok-fotókat a pótlás viszi (core/tiktok-potlas.js), a riportban saját sora van.
-      const kezelt = k?.csatorna === 'tiktok' ? Number(a.potlas?.kezelt) || 0 : 0;
+      // 12-19: az elbukott TikTok- és Threads-posztokat a pótlás viszi (core/buffer-potlas.js), a riportban saját soruk van.
+      const kezelt = kezeltDb(a.potlas, k?.csatorna);
       if (!k || !(k.hibas - kezelt > 0)) continue;
       ki.push({
         code: 'KOZZETETEL_BUKOTT',
