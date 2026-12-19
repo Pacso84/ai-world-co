@@ -1,0 +1,64 @@
+{
+  "ok": 3,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.00598344,
+  "at": "2026-12-19T13:51:00.439Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 3,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 1,
+    "kihagyva": 2,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-check-permissions-before-adding-the-grok-bot-to-micro.json",
+      "cim": "How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-08-19T00-37-28-597Z_picsart_How_to_animate_a_logo_with_AI_in_one_workflow.json",
+      "cim": "How to animate a logo with AI in one workflow",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-any-article-into-a-listenable-audio-file-with-hugging-f.json",
+      "cim": "Turn any article into a listenable audio file with Hugging Face's free text-to-speech tool",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-05T16-35-24-551Z_picsart_Flux_3_Image_in_Picsart__layout_control__precise_e.json",
+      "cim": "Flux 3 Image in Picsart: layout control, precise edits, 4K",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    },
+    {
+      "file": "ARTICLE_GUIDE_turn-any-messy-meeting-notes-into-a-clear-summary-with-claud.json",
+      "cim": "Turn any messy meeting notes into a clear summary with Claude",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-10-04T03-29-26-917Z_aiworld-editorial_This_Week_in_AI.json",
+      "cim": "This Week in AI: The 5 Stories That Matter (October 4, 2026)",
+      "tipus": "hir",
+      "eredmeny": "gyanu",
+      "ok_hu": "Az öt kiemelt történet és a dátum (2026. október 4.) nem létezik a forrásban — a forrás csak 2026. decemberi cikkeket mutat eltérő címekkel",
+      "allitas": "Article date is October 4, 2026 but source shows only December 2026 articles (December 13-19, 2026); First story claims 'GitHub Names the Three Skills That Will Matter Most With AI' but no such article appears in the source; Second story claims 'A Small Social Club Cut 10-15 Hours of Work a Week With ChatGPT' but no such article appears in the source"
+    }
+  ]
+}

@@ -1,118 +1,6 @@
 {
   "tasks": [
     {
-      "id": "t179753883867160",
-      "title": "Run publisher",
-      "status": "done",
-      "agent": "publisher",
-      "created": "2026-12-17T20:20:38.671Z",
-      "updated": "2026-12-17T20:21:14.158Z"
-    },
-    {
-      "id": "t179756526440594",
-      "title": "Run ceo",
-      "status": "done",
-      "agent": "ceo",
-      "created": "2026-12-18T03:41:04.405Z",
-      "updated": "2026-12-18T03:41:04.564Z"
-    },
-    {
-      "id": "t179756526456559",
-      "title": "Run rss-scraper",
-      "status": "done",
-      "agent": "rss-scraper",
-      "created": "2026-12-18T03:41:04.565Z",
-      "updated": "2026-12-18T03:42:14.052Z"
-    },
-    {
-      "id": "t17975653340536",
-      "title": "Run source-scout",
-      "status": "done",
-      "agent": "source-scout",
-      "created": "2026-12-18T03:42:14.053Z",
-      "updated": "2026-12-18T03:42:14.211Z"
-    },
-    {
-      "id": "t179756533426037",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-18T03:42:14.260Z",
-      "updated": "2026-12-18T03:43:51.876Z"
-    },
-    {
-      "id": "t179756543187761",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-18T03:43:51.877Z",
-      "updated": "2026-12-18T03:44:33.208Z"
-    },
-    {
-      "id": "t179756547321076",
-      "title": "Run iro",
-      "status": "done",
-      "agent": "iro",
-      "created": "2026-12-18T03:44:33.210Z",
-      "updated": "2026-12-18T03:45:06.307Z"
-    },
-    {
-      "id": "t179756550630868",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-18T03:45:06.309Z",
-      "updated": "2026-12-18T03:46:24.977Z"
-    },
-    {
-      "id": "t179756558497960",
-      "title": "Run pairing",
-      "status": "done",
-      "agent": "pairing",
-      "created": "2026-12-18T03:46:24.979Z",
-      "updated": "2026-12-18T03:46:58.137Z"
-    },
-    {
-      "id": "t179756561818423",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-18T03:46:58.184Z",
-      "updated": "2026-12-18T03:47:48.974Z"
-    },
-    {
-      "id": "t179756566897549",
-      "title": "Run ellenorzo",
-      "status": "done",
-      "agent": "ellenorzo",
-      "created": "2026-12-18T03:47:48.975Z",
-      "updated": "2026-12-18T03:48:04.502Z"
-    },
-    {
-      "id": "t179756568454256",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-18T03:48:04.542Z",
-      "updated": "2026-12-18T03:48:04.733Z"
-    },
-    {
-      "id": "t17975656847345",
-      "title": "Run guide",
-      "status": "done",
-      "agent": "guide",
-      "created": "2026-12-18T03:48:04.734Z",
-      "updated": "2026-12-18T03:48:04.916Z"
-    },
-    {
-      "id": "t179756568500871",
-      "title": "Run designer",
-      "status": "done",
-      "agent": "designer",
-      "created": "2026-12-18T03:48:05.008Z",
-      "updated": "2026-12-18T03:49:19.906Z"
-    },
-    {
       "id": "t179756575990823",
       "title": "Run seo",
       "status": "done",
@@ -479,49 +367,121 @@
       "agent": "publisher",
       "created": "2026-12-19T03:42:22.619Z",
       "updated": "2026-12-19T03:42:48.273Z"
+    },
+    {
+      "id": "t179768810083640",
+      "title": "Run ceo",
+      "status": "done",
+      "agent": "ceo",
+      "created": "2026-12-19T13:48:20.836Z",
+      "updated": "2026-12-19T13:48:21.069Z"
+    },
+    {
+      "id": "t179768810107052",
+      "title": "Run rss-scraper",
+      "status": "done",
+      "agent": "rss-scraper",
+      "created": "2026-12-19T13:48:21.070Z",
+      "updated": "2026-12-19T13:48:58.161Z"
+    },
+    {
+      "id": "t179768813816349",
+      "title": "Run source-scout",
+      "status": "done",
+      "agent": "source-scout",
+      "created": "2026-12-19T13:48:58.163Z",
+      "updated": "2026-12-19T13:48:58.368Z"
+    },
+    {
+      "id": "t179768813842588",
+      "title": "Run iro",
+      "status": "done",
+      "agent": "iro",
+      "created": "2026-12-19T13:48:58.425Z",
+      "updated": "2026-12-19T13:49:23.129Z"
+    },
+    {
+      "id": "t179768816313095",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-19T13:49:23.130Z",
+      "updated": "2026-12-19T13:49:23.367Z"
+    },
+    {
+      "id": "t179768816337015",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-19T13:49:23.370Z",
+      "updated": "2026-12-19T13:49:45.176Z"
+    },
+    {
+      "id": "t179768818517868",
+      "title": "Run ellenorzo",
+      "status": "done",
+      "agent": "ellenorzo",
+      "created": "2026-12-19T13:49:45.178Z",
+      "updated": "2026-12-19T13:49:51.734Z"
+    },
+    {
+      "id": "t179768819173662",
+      "title": "Run pairing",
+      "status": "done",
+      "agent": "pairing",
+      "created": "2026-12-19T13:49:51.736Z",
+      "updated": "2026-12-19T13:49:51.993Z"
+    },
+    {
+      "id": "t179768819208989",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-19T13:49:52.089Z",
+      "updated": "2026-12-19T13:49:52.327Z"
+    },
+    {
+      "id": "t179768819232917",
+      "title": "Run guide",
+      "status": "done",
+      "agent": "guide",
+      "created": "2026-12-19T13:49:52.329Z",
+      "updated": "2026-12-19T13:49:52.569Z"
+    },
+    {
+      "id": "t179768819261815",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-19T13:49:52.618Z",
+      "updated": "2026-12-19T13:50:08.565Z"
+    },
+    {
+      "id": "t179768820856752",
+      "title": "Run seo",
+      "status": "done",
+      "agent": "seo",
+      "created": "2026-12-19T13:50:08.567Z",
+      "updated": "2026-12-19T13:50:12.997Z"
+    },
+    {
+      "id": "t179768821299954",
+      "title": "Run designer",
+      "status": "done",
+      "agent": "designer",
+      "created": "2026-12-19T13:50:12.999Z",
+      "updated": "2026-12-19T13:50:25.125Z"
+    },
+    {
+      "id": "t179768822512788",
+      "title": "Run publisher",
+      "status": "done",
+      "agent": "publisher",
+      "created": "2026-12-19T13:50:25.127Z",
+      "updated": "2026-12-19T13:50:58.527Z"
     }
   ],
   "notifications": [
-    {
-      "id": "n17967755690942",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid and ready — practical, everyday use cases that match your \"AI for everyone\" mission. One small note: Article 7 (resume writing) doesn't name a specific tool like the others do,",
-      "agent": "publisher",
-      "at": "2026-12-09T00:19:29.094Z",
-      "loud": false
-    },
-    {
-      "id": "n179677558346319",
-      "level": "success",
-      "text": "4 hír + 2 útmutató publikálva (költség: $0.0579).",
-      "agent": "ceo",
-      "at": "2026-12-09T00:19:43.463Z",
-      "loud": false
-    },
-    {
-      "id": "n179678038170940",
-      "level": "success",
-      "text": "Kiadás kész (10 cikk). The line-up looks solid — mix of practical how-tos, privacy awareness, and general explainers covers good ground for everyday readers. A couple of things to flag before publish: **Article 8 (Resume)**",
-      "agent": "publisher",
-      "at": "2026-12-09T01:39:41.709Z",
-      "loud": false
-    },
-    {
-      "id": "n179678039813815",
-      "level": "info",
-      "text": "Pipeline lefutott — ma nem volt publikálható új tartalom.",
-      "agent": "ceo",
-      "at": "2026-12-09T01:39:58.138Z",
-      "loud": false
-    },
-    {
-      "id": "n179678046841194",
-      "level": "warn",
-      "text": "📨 fact-check → ceo: Gyanús állítás, de a javítás nem mehetett ki (a javítás a forrásban nem szereplő állítást hozna be: „An investigation th",
-      "agent": "fact-check",
-      "at": "2026-12-09T01:41:08.411Z",
-      "loud": false
-    },
     {
       "id": "n179683269108337",
       "level": "success",
@@ -1281,56 +1241,49 @@
       "agent": "ceo",
       "at": "2026-12-19T03:42:48.315Z",
       "loud": false
+    },
+    {
+      "id": "n179768818516596",
+      "level": "warn",
+      "text": "📨 guide → ceo: Kell még adat: \"How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams\" — az Ellenőrző tényt/fo",
+      "agent": "guide",
+      "at": "2026-12-19T13:49:45.165Z",
+      "loud": false
+    },
+    {
+      "id": "n179768821297974",
+      "level": "info",
+      "text": "SEO: 1 cikk új keresőcímet kapott, 0 kapun elbukott.",
+      "agent": "seo",
+      "at": "2026-12-19T13:50:12.979Z",
+      "loud": false
+    },
+    {
+      "id": "n179768823617236",
+      "level": "success",
+      "text": "Kiadás kész (10 cikk). The lineup is solid — practical, varied, and hits real needs (studying, privacy, workplace writing). It's ready to publish. One note: a couple of articles (DeepSeek, Cohere, Le Chat) could use quick c",
+      "agent": "publisher",
+      "at": "2026-12-19T13:50:36.172Z",
+      "loud": false
+    },
+    {
+      "id": "n179768825857615",
+      "level": "success",
+      "text": "0 hír + 1 útmutató publikálva (költség: $0.0084).",
+      "agent": "ceo",
+      "at": "2026-12-19T13:50:58.576Z",
+      "loud": false
+    },
+    {
+      "id": "n179768830020172",
+      "level": "warn",
+      "text": "📨 fact-check → ceo: Ellenőrizendő állítás: \"This Week in AI: The 5 Stories That Matter (Octobe\" — Az öt kiemelt történet és a dátum (2026. o",
+      "agent": "fact-check",
+      "at": "2026-12-19T13:51:40.201Z",
+      "loud": false
     }
   ],
   "messages": [
-    {
-      "id": "m179657647782250",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "2 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-06T17:01:17.822Z"
-    },
-    {
-      "id": "m179662260040154",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "info",
-      "text": "A \"How to make a classroom poster with AI, from one theme\" hír a meglévő útmutatóra mutat: how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
-      "ref": "how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
-      "at": "2026-12-07T05:50:00.401Z"
-    },
-    {
-      "id": "m179662262000599",
-      "from": "pairing",
-      "to": "guide",
-      "kind": "need",
-      "text": "Új funkció-hír → kéne hozzá útmutató: \"How to add audio effects to voice generations in ElevenCreative\"",
-      "ref": "how-to-add-audio-effects-to-voice-generations-in-elevencreat",
-      "open": true,
-      "at": "2026-12-07T05:50:20.005Z"
-    },
-    {
-      "id": "m179662285716121",
-      "from": "designer",
-      "to": "team",
-      "kind": "fix",
-      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 31 → 8/4/4 oszlop.",
-      "ref": "mobile",
-      "at": "2026-12-07T05:54:17.161Z"
-    },
-    {
-      "id": "m17966229080093",
-      "from": "fact-check",
-      "to": "ceo",
-      "kind": "need",
-      "text": "Gyanú (nem megerősített, a gép emlékezetből ítél): \"How to Describe a Simple Automation in Plain Words\" — A legfrissebb bejelentések szerint a Zapier Agents mostantól „AI by Zapier” – a „Copilot” nem szerepel az aktuális anyagokban, és a béta státusz megváltozhatott a közzététel óta (állítás: Zapier's AI tools now include a chat assistant called Copilot; Zapier describes this builder as a beta fea",
-      "ref": "ARTICLE_GUIDE_how-to-describe-a-simple-automation-in-plain-words-with-zapi.json",
-      "open": true,
-      "at": "2026-12-07T05:55:08.009Z"
-    },
     {
       "id": "m179662356495971",
       "from": "social",
@@ -2669,6 +2622,54 @@
       "text": "5 közösségi poszt megírva (Facebook)",
       "ref": null,
       "at": "2026-12-19T03:51:59.379Z"
+    },
+    {
+      "id": "m179768818516393",
+      "from": "guide",
+      "to": "ellenorzo",
+      "kind": "fix",
+      "text": "Átdolgoztam: \"How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams\" — javítva: HOWTO_TOO_LONG: 1782 szó (~8.9 perc olvasás) — a cél 1000-1400 szó, a felső kapu 1700. A Facebookról érkező mobilolvasó ennyit ritkán olvas végig.; UI_CLAIMS_UNSOURCED: 6 konkrét képernyő-feliratot állít tényként forrás nélkül (\"publish\", \"connect microsoft teams\", \"check again\", \"cancel reque",
+      "ref": "GUIDE_how-to-check-permissions-before-adding-the-grok-bot-to-micro.json",
+      "at": "2026-12-19T13:49:45.163Z"
+    },
+    {
+      "id": "m179768818516542",
+      "from": "guide",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Kell még adat: \"How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams\" — az Ellenőrző tényt/forrást kér, amit nem találhatok ki: UI_CLAIMS_UNSOURCED: 6 konkrét képernyő-feliratot állít tényként forrás nélkül (\"publish\", \"connect microsoft teams\", \"check again\", \"cancel request\", …). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\").",
+      "ref": "GUIDE_how-to-check-permissions-before-adding-the-grok-bot-to-micro.json",
+      "open": false,
+      "at": "2026-12-19T13:49:45.165Z",
+      "resolved_at": "2026-12-19T13:49:51.719Z"
+    },
+    {
+      "id": "m17976881917189",
+      "from": "ellenorzo",
+      "to": "guide",
+      "kind": "info",
+      "text": "Rendben ✓ átment: \"How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams\" (?/10)",
+      "ref": "GUIDE_how-to-check-permissions-before-adding-the-grok-bot-to-micro.json",
+      "at": "2026-12-19T13:49:51.718Z"
+    },
+    {
+      "id": "m179768822511662",
+      "from": "designer",
+      "to": "team",
+      "kind": "fix",
+      "text": "Mobilra optimalizáltam: hamburger-menü (<760px), 2-oszlopos csempék, borító-fix, nincs vízszintes görgetés. Cég-csempék: 33 → 7/3/3 oszlop.",
+      "ref": "mobile",
+      "at": "2026-12-19T13:50:25.116Z"
+    },
+    {
+      "id": "m17976883002015",
+      "from": "fact-check",
+      "to": "ceo",
+      "kind": "need",
+      "text": "Ellenőrizendő állítás: \"This Week in AI: The 5 Stories That Matter (Octobe\" — Az öt kiemelt történet és a dátum (2026. október 4.) nem létezik a forrásban — a forrás csak 2026. decemberi cikkeket mutat eltérő címekkel (állítás: Article date is October 4, 2026 but source shows only December 2026 articles (December 13-19, 2026); First story claims 'GitHub Names the Three Skills That Will Matter Most",
+      "ref": "2026-10-04T03-29-26-917Z_aiworld-editorial_This_Week_in_AI.json",
+      "open": true,
+      "at": "2026-12-19T13:51:40.201Z"
     }
   ]
 }

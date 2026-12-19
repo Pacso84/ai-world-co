@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-19T13:49:45.397Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00549194,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-check-permissions-before-adding-the-grok-bot-to-micro.json",
+      "article": "ARTICLE_GUIDE_how-to-check-permissions-before-adding-the-grok-bot-to-micro.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0045156
+    }
+  ],
+  "finished_at": "2026-12-19T13:49:51.720Z",
+  "duration_seconds": 6.323
+}
