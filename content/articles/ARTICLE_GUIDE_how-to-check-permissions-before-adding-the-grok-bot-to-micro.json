@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-check-permissions-before-adding-the-grok-bot-to-micro",
+    "company": "xAI",
+    "tool": "Grok",
+    "icon": "🛡️",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://docs.grok.com/grok-bot/microsoft-teams",
+        "title": "Use Grok Bot in Microsoft Teams | SpaceXSI Docs"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-19T13:49:45.162Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0055763,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2026-12-19T03:40:49.999Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1399
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [
+        "UI-specific terms like 'Shared Bots' and 'Link Account card' should be verified against Grok's actual interface — phrases framed as 'the help article says' are fine, but 'look for a line that mentions Microsoft Teams' describes something the reader must find on screen, so accuracy matters"
+      ],
+      "verdict": "Strong intermediate guide with a clear hook, well-paced steps, helpful examples, and a solid 'What this means for you' section; the tone is friendly and non-judgmental throughout. Pass for publication; the Writer should just double-check UI path names against Grok's live help center before final copy.",
+      "_aiCost": 0.0045156,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "The article has strong structure, friendly tone, and useful example messages, but it fails the clarity check because multiple steps present uncertain UI names and navigation paths as fact. A beginner could not reliably complete Step 1 (finding the bot), Step 2 (locating Shared Bots), or Step 5 (navigating to admin approvals in Teams) without guessing. Recommend rewriting with confirmed, tested navigation and fallback language for differing interfaces.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_GUIDE_how-to-check-permissions-before-adding-the-grok-bot-to-micro.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-19T13:49:51.717Z",
+    "slug": "how-to-check-access-and-approvals-before-adding-the-grok-bot-to-micros",
+    "image_v": 2,
+    "image_at": "2026-12-19T13:50:08.532Z",
+    "seo": {
+      "keywords": [
+        "Grok bot Microsoft Teams",
+        "add Grok bot to Teams",
+        "Grok Teams integration",
+        "Grok bot setup",
+        "Microsoft Teams admin approval Grok",
+        "enable Microsoft Teams for Grok team",
+        "publish Grok bot"
+      ],
+      "seo_title": "How to Add a Grok Bot to Microsoft Teams",
+      "meta_description": "Learn which Grok and Teams settings you can check yourself and which need a Teams admin before a bot joins your team. The bot must be published first.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-19T13:50:12.977Z"
+    },
+    "fact_verified_at": "2026-12-19T13:51:12.155Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams\"\nsubtitle: \"Learn which Grok and Teams settings to check yourself, and which ones need a Teams admin, before a bot joins your team.\"\ncategory: \"guide\"\naudience: \"business\"\ncompany: \"xAI\"\ntool: \"Grok\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"grok\", \"microsoft-teams\", \"admin\", \"approvals\", \"workplace-ai\"]\n---\n\n# How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams\n\n> **In short:** Grok's help center describes a way to bring a Grok bot into Microsoft Teams. Before you start, check four things: a published bot, your role on it, Teams being turned on for your team, and a Teams admin's approval. Approval is the step you can't do alone.\n\nGrok's official help article explains that a bot can answer in Teams channels, join group chats, and reply to direct messages. Because it works in shared spaces, several checks come first. This guide helps you do the checks you can make yourself, and prepare the request for the people who make the rest.\n\n## Before you start\n- A **Grok account** where you own the bot, or are a **Manager** on its team. The bot must be **published** first.\n- A **Microsoft account** in the organization that uses Teams.\n- Someone with **Microsoft Teams admin** rights in your organization. You don't need that role yourself, but a few approvals depend on it.\n- Time: about 30 minutes for your own checks, plus approval time. The official article says setup can take up to an hour after approval.\n\n## Step 1 — Check your role and the bot's status\nFind the Grok bot you want to add and open its details. The help article calls this the bot's details page. Confirm two things: you are the owner or a Manager, and the bot is published. A draft bot won't connect to Teams.\n\nIf you see a Publish option, the bot is still a draft. Publish it, then come back to this check. If you can't find a details page, look for a list of your bots in your Grok account, then open the one you want. The exact layout may differ on your screen, and Grok's official help center has the current steps.\n\nYou'll know it worked when you can confirm your role and the bot shows as published. If your role is not owner or Manager, ask the person who owns the bot to make the connection instead.\n\n## Step 2 — Confirm Microsoft Teams is turned on for your team\nTeams has to be switched on for your Grok team before any bot can connect. The help article says this happens on the Grok Bot page of the team dashboard, under a section called Shared Bots. Look there for an Enable option next to a line that mentions Microsoft Teams.\n\nEnabling it requires signing in with a Microsoft Teams or Global administrator account and accepting the permissions Microsoft shows. If you don't have that role, you can't do this yourself, so note the setting and ask the person who does. If you can't find the Grok Bot page, look for a Microsoft Teams option on your team's dashboard, or check Grok's official help center.\n\n💬 Example: \"Could you check whether Microsoft Teams is enabled for our [team name] Grok team?\"\n\nYou'll know it worked when the row on the dashboard shows that Microsoft Teams is enabled for your organization.\n\n## Step 3 — Link your own Microsoft account\nThe bot acts for the person who asked it something, so it needs to know who you are. The help article describes two ways to link your account. The first time you message the bot in Teams, it may show a Link Account card that only you can see. Choose it and sign in with your Microsoft account.\n\nYou can also link ahead of time. The article points to Settings, then General, then Team Bots, and a Link option next to the Microsoft Teams account. If your screen uses different names, look for a Team Bots section in your account settings. If your organization hasn't turned on Teams yet, the bot will tell you, and you'll go back to Step 2.\n\n💬 Example: \"Please message the bot directly with the words [your test question] and tell me whether it asks you to link your account.\"\n\nYou'll know it worked when your Microsoft account shows as linked, and the bot answers your direct message without asking you to sign in again.\n\n## Step 4 — Agree on where the bot may be used\nBefore you connect anything, decide where the bot is allowed to work. According to the help article, it can answer in channels, be mentioned in channels of teams it has joined, join group chats, and be messaged directly. It reads the thread it's in and the channels of the teams it has joined. It can read files attached to posts, and it sends files through OneDrive. If someone asks it for a file in a channel or group chat, it will ask them to message it directly instead.\n\nWrite a short list: which teams, which group chats, and whether direct messages are allowed. Share the list with whoever approves apps for your organization. Meetings are a separate feature, covered on another page of the official help center.\n\n💬 Example: \"The bot can read threads in channels of teams it joins. Which of these teams may we add it to: [team names]?\"\n\nYou'll know it worked when you have a written list of teams and chats, and the approver has agreed to it.\n\n## Step 5 — Connect the bot and wait for approval\nOpen the bot's details and look for an option like Bring to your team's Microsoft Teams. The help article also mentions a Manage menu, then something called Channels, so check there if you don't see it right away. Choose Connect Microsoft Teams, finish signing in with Microsoft in the browser window that opens, and confirm the account is correct. If you belong to more than one organization, pick the right one.\n\nThe dialog will likely say Waiting on admin approval. That is normal. A Microsoft Teams admin must approve the bot in the Teams admin center, which the article places under Teams apps, then Manage apps, then pending approval. Microsoft doesn't notify the approver, so send them the link the dialog shows. After they approve, come back and choose Check again. If you want to stop, look for Cancel request.\n\n💬 Example: \"Please approve our Grok bot in the Teams admin center. It is waiting for approval, and the link is [paste the link here].\"\n\nYou'll know it worked when the dialog says the bot is in Microsoft Teams, with an option to open it in Teams.\n\n## Common mistakes\n- **Connecting before the bot is published.** The bot stays a draft and won't connect. The fix: check for a Publish option in Step 1, publish first, then connect.\n- **Assuming Teams is already enabled.** The connection stalls without that setting. The fix: confirm it on the team dashboard in Step 2, and ask the person with admin rights if you can't see it.\n- **Removing access the wrong way.** The help article says disconnecting your Microsoft account affects every bot you own in that organization. The fix: check the bot's options first, and remove only the bot you intend to take out.\n\n## What this means for you\n- **In everyday life:** The same checks apply to family or community groups on Teams. Before a bot joins, ask who manages the group and what the bot may read.\n- **For your business or work:** Use Steps 1 through 4 as a checklist before any AI bot joins a shared channel. Record who approved it, which teams it joined, and who owns it.\n- **If you're just getting started:** Read the official Grok help center's pages on Teams and on approvals and privacy. They describe the current steps and any limits in more detail than this guide can.\n\n## Try it now\nOpen your Grok account and find the bot you'd like to add. Check whether it is published and whether you are its owner or a Manager. Then send one message to the person who manages Microsoft Teams for your organization, asking whether Microsoft Teams is enabled for your Grok team.",
+  "original_title": "How to Check Access and Approvals Before Adding the Grok Bot to Microsoft Teams"
+}
