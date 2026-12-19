@@ -210,7 +210,7 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 .sz-lejatszo { display: flex; align-items: center; gap: 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .sz-play { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--sz-akc); color: var(--sz-feher); cursor: pointer; }
 .sz-play svg.sz-i { width: 18px; height: 18px; }
-#szApp[data-allapot="ures"] .sz-video, #szApp[data-allapot="ures"] .sz-lejatszo, #szApp[data-allapot="ures"] .sz-allapotsor { display: none; }
+#szApp[data-allapot="ures"] .sz-video, #szApp[data-allapot="ures"] .sz-lejatszo, #szApp[data-allapot="ures"] .sz-allapotsor:not([data-uzenet]) { display: none; }   /* üzenettel (rossz fájl) üres állapotban is látszik */
 #szApp[data-allapot="kesz"] .sz-huzd { display: none; }
 
 /* panel (jobb) */

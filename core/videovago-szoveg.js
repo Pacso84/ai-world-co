@@ -153,6 +153,8 @@ const EN = {
     mitKersz: 'Choose what you want with the icons.',
     allapotKesz: 'Done',
     csendInfo: '{n} parts cut · {a} → {b}',
+    // az idősáv (website/assets/free/vago/idosav.js): sornevek + a kivágott csíkok felolvasott szövege
+    ido: { video: 'Video', hang: 'Sound', poz: 'Position in the video', kivagva: '{a}–{b} cut — tap to keep it', megtartva: '{a}–{b} kept — tap to cut it' },
     ki: 'Off',
     eszk: {
       csend: {
@@ -325,6 +327,7 @@ const HU = {
     mitKersz: 'Az ikonokkal válaszd ki, mit kérsz.',
     allapotKesz: 'Kész',
     csendInfo: '{n} rész kivágva · {a} → {b}',
+    ido: { video: 'Videó', hang: 'Hang', poz: 'Pozíció a videóban', kivagva: '{a}–{b} kivágva — koppints, ha maradjon', megtartva: '{a}–{b} megtartva — koppints, ha mégis kivágnád' },
     ki: 'Ki',
     eszk: {
       csend: {
@@ -497,6 +500,7 @@ const ES = {
     mitKersz: 'Elige lo que quieres con los iconos.',
     allapotKesz: 'Listo',
     csendInfo: '{n} partes cortadas · {a} → {b}',
+    ido: { video: 'Imagen', hang: 'Sonido', poz: 'Posición en el video', kivagva: '{a}–{b} cortado: toca para conservarlo', megtartva: '{a}–{b} conservado: toca para cortarlo' },
     ki: 'Desactivado',
     eszk: {
       csend: {

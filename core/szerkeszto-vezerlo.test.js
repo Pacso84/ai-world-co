@@ -1,0 +1,556 @@
+// 🪟 Szerkesztőablak — a vezérlő (szerkeszto.js) és az idősáv (idosav.js) tesztjei (2026-12-19, Task 6). Ingyenes, hálózat nélküli.
+// MIÉRT: a user 12-17: a régi vágó „bántja a szememet”, kezdőknek nem használható → szerkesztőablak.
+// Terv: docs/superpowers/plans/2026-12-17-kreator-szerkeszto-1-resz.md (Task 6)
+// Két fajta őr: (1) forráskód-ellenőrzés; (2) a két modul TÉNYLEGES futtatása a valódi lap (szerkesztoHtml) elemeiből
+// épített apró ál-DOM-ban, ál-kódolóval és kézzel léptetett időzítővel — így a „csak az utolsó állapot fájlja tölthető le”
+// és az „új fájl munka közben” viselkedést minden CI-futás ellenőrzi, nem csak a kézi böngészős próba.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath, pathToFileURL } from 'url';
+import { szerkesztoHtml, ESZKOZOK } from './szerkeszto-oldal.js';
+import { vagoSzoveg } from './videovago-szoveg.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const VAGO = join(ROOT, 'website/assets/free/vago');
+const olvas = f => readFileSync(join(VAGO, f), 'utf-8').replace(/\r\n/g, '\n');
+const VEZ = olvas('szerkeszto.js'), IDO = olvas('idosav.js');
+const kodja = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');   // megjegyzések nélkül
+const V = kodja(VEZ);
+const fv = nev => {   // egy felső szintű függvény törzse (a sor eleji záró kapcsosig)
+  const i = V.search(new RegExp('^(async )?function ' + nev + '\\(', 'm'));
+  assert.ok(i >= 0, 'nincs ilyen függvény: ' + nev);
+  return V.slice(i, V.indexOf('}\n\n', i) + 1);
+};
+let hiba = 0, sor = Promise.resolve();   // sorban futnak: az ál-DOM a globalThis-en ül
+const t = (nev, fn) => {
+  sor = sor.then(async () => {
+    try { await fn(); console.log('  ✅ ' + nev); }
+    catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + (e.stack || e.message).replace(/data:text[^\s)]*?(:\d+:\d+)/g, '(modul)$1').split('\n').slice(0, 8).join('\n     ')); }
+  });
+};
+
+console.log('\n🧪 szerkeszto-vezerlo');
+const SZ = vagoSzoveg('hu');
+const LAP = szerkesztoHtml(SZ, { lp: '/hu', hirdetes: '<div class="ad">X</div>' });
+
+// ===== 1. forráskód =====
+t('📦 a szerkeszto.js a magból és az idősávból épül; semmit nem tárol, nincs Node-import', () => {
+  assert.ok(/import \{[^}]*\bletoltesGomb\b[^}]*\} from '\.\/szerkeszto-mag\.js'/.test(VEZ), './szerkeszto-mag.js');
+  assert.ok(/import \{[^}]*\bidosavLetrehoz\b[^}]*\} from '\.\/idosav\.js'/.test(VEZ), './idosav.js');
+  for (const s of [VEZ, IDO]) {
+    assert.equal(/localStorage|sessionStorage|indexedDB/.test(s), false, 'tárolás');
+    assert.equal(/from 'node:|from 'fs'|require\(/.test(s), false, 'Node-import');
+  }
+});
+
+t('🪪 a vezérlő minden azonosítója a lapon van (a szerkesztoHtml kimenetéből)', () => {
+  const lapon = new Set([...LAP.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  const kert = [...V.matchAll(/(?:\$|getElementById)\('([^']+)'\)/g)].map(m => m[1]);
+  assert.ok(kert.length > 20, 'a vezérlő $(\'…\')-tal kéri az elemeket: ' + kert.length);
+  for (const id of kert) assert.ok(lapon.has(id), 'nincs a lapon: #' + id);
+});
+
+t('🔑 a renderKulcs-ban minden benne van, ami a kész fájlt megváltoztatja', () => {
+  const k = fv('renderKulcs');
+  for (const r of ['megt', 'sorok', 'stilus', 'hely', 'felirat', 'eq', 'tiszta']) assert.ok(k.toLowerCase().includes(r), r);
+});
+
+t('⬇️ a letöltés gomb felirata a letoltesGomb-ból jön, a helyőrzők kitöltve', () => {
+  const f = fv('letoltesFrissit');
+  assert.ok(/letoltesGomb\(\{/.test(f) && /S\.szerk\.varj/.test(f) && /S\.szerk\.keszul/.test(f) && /S\.szerk\.letolt/.test(f));
+  assert.ok(/tolt\(/.test(f), 'a {p} a tolt()-tel');
+});
+
+t('◫ az #szElotte pointercancel-re is elenged; a beforeunload a vanVissza-hoz kötve', () => {
+  assert.ok(V.includes("el.elotte.addEventListener('pointerdown'"), 'pointerdown');
+  assert.ok(/'pointerup', 'pointercancel'[^\n]*el\.elotte\.addEventListener/.test(V), 'pointerup + pointercancel');
+  const i = V.indexOf("'beforeunload'");
+  assert.ok(i > 0 && /if \(vanVissza\(st\.tort\)\)/.test(V.slice(i, i + 160)), 'beforeunload');
+});
+
+t('🧠 felismerő worker CSAK a felirat-kampóban indulhat (Task 6-ban sehol); az alap csak a csendvágás', () => {
+  const db = s => (s.match(/new Worker\(/g) || []).length;
+  assert.equal(db(V), db(fv('feliratKell')), 'new Worker a feliratKell-en kívül');
+  fv('zajKell');
+  const alap = fv('ujBeall');
+  for (const e of ESZKOZOK) assert.ok(alap.includes(`${e.id}: '${e.alap}'`), 'alap: ' + e.id + ' = ' + e.alap);
+});
+
+// ===== 2. ál-DOM (csak annyi, amennyit a két modul használ) =====
+const kebab = k => 'data-' + String(k).replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+class Elem {
+  constructor(tag) {
+    this.tagName = tag.toUpperCase(); this.attr = {}; this.gyerek = []; this.szulo = null; this.szov = ''; this.figy = {};
+    this.style = {}; this.files = []; this.clientWidth = 440; this.scrollTop = 0;
+    const en = this;
+    this.dataset = new Proxy({}, {
+      get: (_, k) => en.attr[kebab(k)], set: (_, k, v) => { en.attr[kebab(k)] = String(v); return true; },
+      deleteProperty: (_, k) => { delete en.attr[kebab(k)]; return true; }
+    });
+  }
+  get id() { return this.attr.id; }
+  set id(v) { this.attr.id = v; }
+  get hidden() { return 'hidden' in this.attr; }
+  set hidden(v) { this.toggleAttribute('hidden', !!v); }
+  get disabled() { return 'disabled' in this.attr; }
+  set disabled(v) { this.toggleAttribute('disabled', !!v); }
+  get className() { return this.attr.class || ''; }
+  set className(v) { this.attr.class = v; }
+  get textContent() { return this.szov + this.gyerek.map(g => g.textContent).join(''); }
+  set textContent(v) { this.gyerek = []; this.szov = String(v); }
+  get innerHTML() { return this.html || ''; }
+  set innerHTML(v) { this.gyerek = []; this.html = v; }
+  get firstElementChild() { return this.gyerek[0] || null; }
+  getAttribute(n) { return n in this.attr ? this.attr[n] : null; }
+  setAttribute(n, v) { this.attr[n] = String(v); }
+  removeAttribute(n) { delete this.attr[n]; }
+  hasAttribute(n) { return n in this.attr; }
+  toggleAttribute(n, be) { if (be) this.attr[n] = ''; else delete this.attr[n]; }
+  append(...g) { for (const x of g) { x.szulo = this; this.gyerek.push(x); } }
+  appendChild(g) { this.append(g); return g; }
+  remove() { if (this.szulo) this.szulo.gyerek = this.szulo.gyerek.filter(x => x !== this); this.szulo = null; }
+  replaceChildren(...g) { this.gyerek = []; this.szov = ''; this.append(...g); }
+  mind() { return this.gyerek.flatMap(g => [g, ...g.mind()]); }
+  matches(s) {
+    return s.split(',').some(r => {
+      const m = r.trim().match(/^([a-z0-9]*)((?:\.[\w-]+)*)((?:\[[^\]]+\])*)$/i);
+      if (!m) throw new Error('ál-DOM: ismeretlen szelektor ' + r);
+      return (!m[1] || this.tagName === m[1].toUpperCase())
+        && m[2].split('.').filter(Boolean).every(c => this.className.split(' ').includes(c))
+        && [...m[3].matchAll(/\[([\w-]+)(?:="([^"]*)")?\]/g)].every(a => a[1] in this.attr && (a[2] === undefined || this.attr[a[1]] === a[2]));
+    });
+  }
+  querySelectorAll(s) { return this.mind().filter(e => e.matches(s)); }
+  querySelector(s) { return this.querySelectorAll(s)[0] || null; }
+  closest(s) { for (let e = this; e; e = e.szulo) if (e.matches(s)) return e; return null; }
+  contains(x) { for (let e = x; e; e = e.szulo) if (e === this) return true; return false; }
+  addEventListener(n, f) { (this.figy[n] = this.figy[n] || []).push(f); }
+  esemeny(n, ad = {}) {
+    const e = Object.assign({ type: n, target: this, preventDefault() { this.defaultPrevented = true; }, stopPropagation() { this.all = true; } }, ad);
+    for (let x = this; x && !e.all; x = x.szulo) for (const f of x.figy[n] || []) f.call(x, e);
+    return e;
+  }
+  click() { if (!this.disabled) this.esemeny('click', { detail: 1 }); }
+  focus() {}
+  scrollIntoView() { this.gorgetve = true; }
+  setPointerCapture() {}
+  getBoundingClientRect() { return { left: 0, width: 440 }; }
+  getContext() { return { fillRect() {}, drawImage() {} }; }
+  play() { this.paused = false; return Promise.resolve(); }
+  pause() { this.paused = true; }
+  load() {}
+}
+
+/** A valódi lap HTML-jéből elemfa (stílus és szkript nélkül; a beágyazott JSON külön elemként). */
+function lapDom() {
+  const gyoker = new Elem('body');
+  const h = LAP.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '');
+  const json = h.match(/<script type="application\/json" id="szSz">([\s\S]*?)<\/script>/)[1];
+  const URES = new Set(['input', 'br', 'img']);
+  const nyers = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  let itt = gyoker;
+  for (const m of h.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<(\/?)([a-z0-9]+)((?:\s[^<>]*?)?)(\/?)>|([^<]+)/gi)) {
+    if (m[5] !== undefined) {
+      if (m[5].trim()) { const e = new Elem('span'); e.szov = nyers(m[5]); itt.append(e); }
+      continue;
+    }
+    if (m[1]) { itt = itt.szulo || itt; continue; }
+    const e = new Elem(m[2]);
+    for (const a of (m[3] || '').matchAll(/([\w-]+)(?:="([^"]*)")?/g)) e.attr[a[1]] = nyers(a[2] || '');
+    itt.append(e);
+    if (!URES.has(m[2].toLowerCase()) && !m[4]) itt = e;
+  }
+  const s = new Elem('script');
+  s.attr.id = 'szSz'; s.szov = json;
+  gyoker.append(s);
+  return gyoker;
+}
+
+// a tesztek végén visszaállítjuk; a modul saját időzítőit kézzel léptetjük (v.lep)
+const VALODI = { setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout };
+const nyugszik = async () => { for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r)); };
+let peldany = 0;
+const adat = s => 'data:text/javascript;charset=utf-8,' + encodeURIComponent(s + '\n//' + peldany);
+const corebol = f => pathToFileURL(join(ROOT, 'core', f)).href;
+
+/** A szerkeszto.js friss példánya az ál-lapon. Vissza: fogantyúk az ál-kódolóhoz, az időzítőkhöz, az idősávhoz. */
+async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false } = {}) {
+  peldany++;
+  const v = { body: lapDom(), idok: [], renderek: [], mentesek: [], ido: [], hang: [], url: 0, zarak: 0, ablak: {} };
+  v.$ = id => v.body.mind().find(e => e.id === id);
+  v.ker = s => v.body.querySelector(s);
+  Object.assign(globalThis, {
+    __v: v,
+    document: {
+      body: v.body, visibilityState: 'visible', getElementById: v.$, addEventListener() {},
+      querySelectorAll: s => v.body.querySelectorAll(s), querySelector: s => v.body.querySelector(s),
+      createElement: tag => {
+        const e = new Elem(tag);
+        if (tag === 'video') { Object.assign(e, { paused: true, currentTime: 0, videoWidth: 720, videoHeight: 1280 }); v.video = e; }
+        return e;
+      }
+    },
+    window: globalThis,
+    matchMedia: () => ({ matches: mobil, addEventListener() {} }),
+    requestAnimationFrame: () => 0, cancelAnimationFrame() {},
+    addEventListener: (n, f) => { v.ablak[n] = f; },
+    setTimeout: (f, ms) => v.idok.push({ f, ms }),
+    clearTimeout: id => { if (id) v.idok[id - 1].f = null; }
+  });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {
+    userAgent: ua, canShare: () => true, share: async () => {},
+    wakeLock: { request: async () => { v.zarak++; return { addEventListener() {}, release: async () => { v.zarak--; } }; } }
+  } });
+  URL.createObjectURL = () => 'blob:x' + (++v.url);
+  URL.revokeObjectURL = () => { v.url--; };
+  const csere = {
+    './mag.js': corebol('videovago-mag.js'),
+    './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
+    './idosav.js': adat(`export const mmss = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+      export function idosavLetrehoz(gy, cb) { __v.cb = cb; return { frissit(a) { __v.ido.push(a); }, fej(t) { __v.fej = t; } }; }`),
+    './hang.js': adat('export const MINTA_HZ = 16000; export function hangKinyer(f) { return new Promise((ok, bukik) => __v.hang.push({ f, ok, bukik })); }'),
+    './kodolo.js': adat(`export function renderel(file, megt, sorok, stilus, onHalad, jel, tiszta, extra) {
+      return new Promise((ok, bukik) => {
+        __v.renderek.push({ file, megt, sorok, stilus, onHalad, jel, tiszta, extra, ok, bukik });
+        jel.addEventListener('abort', () => { if (!__v.nemAllLe) bukik(Object.assign(new Error('MEGSZAKITVA'), { name: 'AbortError' })); });
+      }); }`),
+    './mentes.js': adat('export function mentes(blob, nev) { __v.mentesek.push({ blob, nev }); }'),
+    './felirat-rajz.js': adat('export function feliratRajzol() {}'),
+    './lib/mediabunny.min.mjs': adat(`export const ALL_FORMATS = []; export class BlobSource { constructor(f) { this.f = f; } }
+      export class Input { constructor(o) { this.f = o.source.f; }
+        async getPrimaryVideoTrack() { if (this.f.rossz) throw new Error('x'); return this.f.nincsVideo ? null : { canDecode: async () => !this.f.kodek }; }
+        async computeDuration() { return this.f.hossz; } async getPrimaryAudioTrack() { return null; } dispose() {} }`)
+  };
+  const forras = VEZ.replace(/from '(\.[^']+)'/g, (m, u) => {
+    if (!csere[u]) throw new Error('a teszt nem ismeri ezt az importot: ' + u);
+    return 'from ' + JSON.stringify(csere[u]);
+  });
+  await import(adat(forras));
+  v.lep = async () => {   // az élő (nem törölt) időzítők lefuttatása
+    for (const i of v.idok.filter(x => x.f)) { const f = i.f; i.f = null; f(); }
+    await nyugszik();
+  };
+  v.valaszt = async f => { v.$('szFajl').files = [f]; v.$('szFajl').esemeny('change'); await nyugszik(); };
+  v.panel = id => v.body.querySelectorAll('section').find(s => s.dataset.panel === id);
+  v.opc = (id, o) => v.panel(id).querySelector(`[data-opc="${o}"]`).click();
+  v.letolt = () => ({ felirat: v.$('szLetolt').querySelector('.sz-gomb-l').textContent, tilt: v.$('szLetolt').disabled });
+  v.allapot = () => v.$('szAllapot').textContent;
+  return v;
+}
+
+const fajl = (nev, ad = {}) => Object.assign(new File(['x'], nev, { type: 'video/mp4' }), { hossz: 6 }, ad);
+/** 6 s „beszéd”: 1,5–2,5 s és 4–5 s csend (halk zajpadlóval) + egy 0,45 s-os szünet, amit csak az „Erős” vág ki. */
+function beszed() {
+  const pcm = new Float32Array(6 * 16000);
+  for (let i = 0; i < pcm.length; i++) {
+    const s = i / 16000, csend = (s > 1.5 && s < 2.5) || (s > 4 && s < 5) || (s > 3 && s < 3.45);
+    pcm[i] = (csend ? 0.0003 : 0.5) * Math.sin(i * 0.2);
+  }
+  return { pcm, sampleRate: 16000, hosszS: 6 };
+}
+const kesz = async (v, i, tartalom = 'kesz') => { v.renderek[i].ok(new Blob([tartalom])); await nyugszik(); };
+async function betoltve(opc) {
+  const v = await indit(opc);
+  await v.valaszt(fajl('elso.mp4'));
+  v.hang[0].ok(beszed());
+  await nyugszik();
+  return v;
+}
+const LETOLTES = { felirat: 'Letöltés', tilt: false }, LETOLTES_TILTVA = { felirat: 'Letöltés', tilt: true };
+
+t('🎬 fájl → kész állapot azonnal, csendek az idősávon, haladás a gombon, majd letölthető', async () => {
+  const v = await indit();
+  assert.deepEqual(v.letolt(), LETOLTES_TILTVA);
+  await v.valaszt(fajl('sajat.video.mp4'));
+  assert.equal(v.$('szApp').dataset.allapot, 'kesz', 'az előnézet a hangelemzés ELŐTT látszik');
+  assert.ok(v.video && v.url === 1, 'előnézeti videó');
+  assert.equal(v.$('szNev').textContent, 'sajat.video.mp4');
+  assert.equal(v.$('szRav').hidden, false, 'rávezető');
+  assert.equal(v.allapot(), SZ.vago.fazis.hang);
+  assert.equal(v.zarak, 1, 'ébren tartás munka közben');
+  v.hang[0].ok(beszed()); await nyugszik();
+  assert.equal(v.ido.at(-1).cs.length, 2, 'két csend az idősávon');
+  assert.ok(v.ido.at(-1).hullam.some(x => x > 0.3), 'hullámforma');
+  assert.equal(v.ker('[data-info="csend"]').textContent, '2 rész kivágva · 0:06 → 0:04');
+  assert.deepEqual(v.letolt(), { felirat: 'Készül… 0%', tilt: true });
+  await v.lep();
+  assert.equal(v.renderek.length, 1);
+  assert.equal(v.renderek[0].megt.length, 3);
+  assert.equal(v.renderek[0].extra.hely, 'lent');
+  v.renderek[0].onHalad(0.4);
+  assert.equal(v.letolt().felirat, 'Készül… 40%');
+  assert.equal(v.allapot(), SZ.vago.fazis.render + ' 40%');
+  assert.equal(v.$('szMegoszt').hidden, true);
+  await kesz(v, 0);
+  assert.deepEqual(v.letolt(), LETOLTES);
+  assert.equal(v.allapot(), 'Kész');
+  assert.equal(v.$('szMegoszt').hidden, false);
+  assert.equal(v.zarak, 0, 'kész: a képernyő-zár elengedve');
+  v.$('szLetolt').click();
+  assert.equal(v.mentesek[0].nev, 'sajat.video-cut.mp4');
+  v.ablak.beforeunload({ preventDefault() { assert.fail('szerkesztés nélkül nem kérdez'); } });
+});
+
+t('⏱️ Erős → Ki → Közepes gyorsan: a futó renderelés leáll, csak az utolsó állapot fájlja tölthető le', async () => {
+  const v = await betoltve(); await v.lep();
+  v.opc('csend', 'eros');
+  assert.equal(v.renderek[0].jel.aborted, true, 'az elavult renderelés megszakítva');
+  await nyugszik(); await v.lep();
+  assert.equal(v.renderek.length, 2);
+  assert.equal(v.renderek[1].megt.length, 4);
+  v.nemAllLe = true;   // a legrosszabb eset: a kódoló a leállítás után is végigfut
+  v.opc('csend', 'ki'); v.opc('csend', 'kozepes');
+  assert.equal(v.letolt().tilt, true);
+  await v.lep();
+  assert.equal(v.renderek.length, 2, 'egyszerre csak egy renderelés (telefon-memória)');
+  await kesz(v, 1, 'elavult');
+  assert.equal(v.letolt().tilt, true, 'az elavult eredmény eldobva');
+  assert.equal(v.renderek.length, 3, 'a köztes „Ki” állapotra nem indult renderelés');
+  assert.equal(v.renderek[2].megt.length, 3, 'a Közepes vágásai');
+  await kesz(v, 2, 'utolso');
+  v.$('szLetolt').click();
+  assert.equal(await v.mentesek[0].blob.text(), 'utolso');
+  v.opc('csend', 'ki');
+  assert.equal(v.letolt().tilt, true);
+  v.opc('csend', 'kozepes');
+  assert.equal(v.letolt().tilt, false, 'visszaváltva a kész fájl állapotára nem renderel újra');
+  await v.lep();
+  assert.equal(v.renderek.length, 3);
+});
+
+t('✂️ csík-koppintás → visszakerül, ↶ → újra kivágva, ↷ → megint bent; erősség-váltás nullázza, ↶ visszahozza', async () => {
+  const v = await betoltve(); await v.lep();
+  const vissza = () => [...v.ido.at(-1).visszavont];
+  assert.equal(v.$('szVissza').disabled, true);
+  v.cb.vagasValt(0);
+  assert.deepEqual(vissza(), [0]);
+  await nyugszik(); await v.lep();
+  assert.equal(v.renderek.at(-1).megt.length, 2);
+  const kerdez = { preventDefault() { this.ker = true; } };
+  v.ablak.beforeunload(kerdez);
+  assert.equal(kerdez.ker, true, 'szerkesztés után a böngésző rákérdez');
+  v.$('szVissza').click();
+  assert.deepEqual(vissza(), []);
+  assert.equal(v.$('szVissza').disabled, true);
+  assert.equal(v.$('szElore').disabled, false);
+  v.$('szElore').click();
+  assert.deepEqual(vissza(), [0]);
+  v.opc('csend', 'eros');
+  assert.deepEqual(vissza(), [], 'más erősségnél más a csendek sorszáma');
+  v.$('szVissza').click();
+  assert.deepEqual(vissza(), [0]);
+  assert.equal(v.ker('button[data-eszk="csend"]').querySelector('.sz-allapot').textContent, 'Közepes');
+});
+
+t('📂 új fájl elemzés és renderelés közben: a régi eredmény nem szivárog át, a régi előnézet felszabadul', async () => {
+  const v = await indit();
+  await v.valaszt(fajl('regi.mp4'));
+  await v.valaszt(fajl('uj.mp4', { hossz: 3 }));
+  assert.equal(v.url, 1, 'a régi előnézet URL-je visszavonva');
+  v.hang[0].ok(beszed()); await nyugszik();   // a RÉGI fájl hangja most fut be
+  assert.equal(v.ido.at(-1).hosszS, 3);
+  assert.equal(v.ido.at(-1).cs.length, 0);
+  assert.equal(v.allapot(), SZ.vago.fazis.hang, 'az új fájl elemzése még fut');
+  v.hang[1].ok({ pcm: new Float32Array(3 * 16000).fill(0.4), sampleRate: 16000, hosszS: 3 });
+  await nyugszik(); await v.lep();
+  assert.equal(v.renderek.length, 1);
+  assert.equal(v.renderek[0].file.name, 'uj.mp4');
+  v.nemAllLe = true;
+  await v.valaszt(fajl('harmadik.mp4'));
+  assert.equal(v.renderek[0].jel.aborted, true);
+  await kesz(v, 0, 'uj');
+  assert.equal(v.letolt().tilt, true);
+  assert.equal(v.zarak, 1);
+});
+
+t('❓ Új fájl: szerkesztés nélkül kérdés nélkül; szerkesztés után oldalon belüli kérdés, Igen → üres állapot + választó', async () => {
+  const v = await betoltve();
+  let valaszto = 0;
+  v.$('szFajl').addEventListener('click', () => valaszto++);
+  v.$('szUjFajl').click();
+  assert.equal(valaszto, 1);
+  assert.equal(v.$('szApp').dataset.allapot, 'kesz', 'a választó bezárása után megmarad a videó');
+  v.opc('csend', 'enyhe');
+  v.$('szUjFajl').click();
+  assert.equal(v.$('szUjFajlKerdes').hidden, false);
+  assert.equal(valaszto, 1);
+  v.ker('[data-valasz="nem"]').click();
+  assert.equal(v.$('szUjFajlKerdes').hidden, true);
+  assert.equal(v.$('szApp').dataset.allapot, 'kesz');
+  v.$('szUjFajl').click(); v.ker('[data-valasz="igen"]').click();
+  await nyugszik();
+  assert.equal(valaszto, 2);
+  assert.equal(v.$('szApp').dataset.allapot, 'ures');
+  assert.equal(v.url, 0); assert.equal(v.zarak, 0);
+  assert.equal(v.$('szVissza').disabled, true);
+  assert.equal(v.ker('button[data-eszk="csend"]').querySelector('.sz-allapot').textContent, 'Közepes', 'az alapbeállítások');
+  assert.deepEqual(v.letolt(), LETOLTES_TILTVA);
+  assert.equal(v.$('szRav').hidden, true, 'üres állapotban nincs rávezető');
+  await v.lep();
+  assert.equal(v.renderek.length, 0);
+  await v.valaszt(fajl('b.mp4'));
+  assert.equal(v.$('szRav').hidden, false);
+  v.$('szRav').querySelector('[data-bezar]').click();
+  await v.valaszt(fajl('c.mp4'));
+  assert.equal(v.$('szRav').hidden, true, 'bezárva marad');
+});
+
+t('🚫 hibák az állapotsorban, sosem néma: túl hosszú, túl nagy, nem videó, ismeretlen kodek, elemzési és renderelési hiba', async () => {
+  const H = SZ.vago.hibak;
+  const nagy = Object.defineProperty(fajl('d.mp4'), 'size', { value: 400 * 1024 * 1024 });
+  const esetek = [[fajl('a.mp4', { hossz: 181 }), H.hosszu], [fajl('b.mp4', { rossz: true }), H.nemVideo],
+    [fajl('b2.mp4', { nincsVideo: true }), H.nemVideo], [fajl('c.mov', { kodek: true }), H.kodek], [nagy, H.nagy]];
+  for (const [f, szoveg] of esetek) {
+    const v = await indit();
+    assert.equal(v.ker('.sz-allapotsor').hasAttribute('data-uzenet'), false, 'üzenet nélkül nincs üres állapotsor');
+    await v.valaszt(f);
+    assert.equal(v.allapot(), szoveg, f.name);
+    assert.equal(v.$('szApp').dataset.allapot, 'ures');
+    assert.ok(v.ker('.sz-allapotsor').hasAttribute('data-uzenet'), 'üres állapotban is látszik');
+    assert.equal(v.url, 0); assert.equal(v.zarak, 0);
+  }
+  const v = await indit();
+  await v.valaszt(fajl('e.mp4')); v.hang[0].bukik(new Error('x')); await nyugszik();
+  assert.equal(v.allapot(), H.hiba);
+  assert.deepEqual(v.letolt(), LETOLTES_TILTVA);
+  assert.equal(v.zarak, 0);
+  const r = await betoltve(); await r.lep();
+  r.renderek[0].bukik(new Error('kódoló')); await nyugszik();
+  assert.equal(r.allapot(), H.hiba);
+  assert.deepEqual(r.letolt(), LETOLTES_TILTVA);
+  r.opc('csend', 'ki'); await r.lep(); await kesz(r, 1);
+  assert.equal(r.allapot(), 'Kész', 'a következő próba után a hiba eltűnik');
+});
+
+t('🎨 a hibasor üres állapotban is látszik: a lap CSS-e csak az ÜZENET NÉLKÜLI állapotsort rejti', () => {
+  assert.ok(LAP.includes('#szApp[data-allapot="ures"] .sz-allapotsor:not([data-uzenet])'), 'a data-uzenet kivétel');
+  assert.equal(/\[data-allapot="ures"\] \.sz-allapotsor\s*[,{]/.test(LAP), false);
+});
+
+t('🔇 hang nélküli videó: a nincsHang szöveg az állapotsorban, a letöltés működik', async () => {
+  const v = await indit();
+  await v.valaszt(fajl('nema.mp4'));
+  v.hang[0].ok({ pcm: new Float32Array(0), sampleRate: 16000, hosszS: 6 }); await nyugszik(); await v.lep();
+  assert.deepEqual(v.renderek[0].megt, [{ start: 0, end: 6 }]);
+  await kesz(v, 0);
+  assert.equal(v.allapot(), SZ.vago.hibak.nincsHang);
+  assert.deepEqual(v.letolt(), LETOLTES);
+});
+
+t('🖱️ behúzás: az első videó megy; más típus → nemVideo, a nyitott videó megmarad; szerkesztés után rákérdez', async () => {
+  const v = await indit(), app = v.$('szApp'), kep = new File(['x'], 'k.png', { type: 'image/png' });
+  const huz = async (n, files) => { const e = app.esemeny(n, { dataTransfer: { types: ['Files'], files }, relatedTarget: null }); await nyugszik(); return e; };
+  assert.equal((await huz('dragover', [])).defaultPrevented, true);
+  assert.ok(v.$('szHuzd').hasAttribute('data-huzas'));
+  await huz('drop', [kep]);
+  assert.equal(v.allapot(), SZ.vago.hibak.nemVideo);
+  assert.equal(v.$('szHuzd').hasAttribute('data-huzas'), false);
+  await huz('drop', [kep, fajl('huzott.mp4')]);
+  assert.equal(v.$('szNev').textContent, 'huzott.mp4');
+  v.hang[0].ok(beszed()); await nyugszik();
+  await huz('drop', [kep]);
+  assert.equal(app.dataset.allapot, 'kesz');
+  assert.equal(v.allapot(), SZ.vago.hibak.nemVideo);
+  v.opc('csend', 'ki');
+  assert.notEqual(v.allapot(), SZ.vago.hibak.nemVideo, 'a következő lépésnél eltűnik');
+  await huz('drop', [fajl('masik.mp4')]);
+  assert.equal(v.$('szUjFajlKerdes').hidden, false);
+  assert.equal(v.$('szNev').textContent, 'huzott.mp4');
+  v.ker('[data-valasz="igen"]').click(); await nyugszik();
+  assert.equal(v.$('szNev').textContent, 'masik.mp4');
+});
+
+t('◫ nyomva tartva az eredeti fut (vágás-átugrás nélkül), elengedéskor minden visszaáll; ugrás kivágott részre', async () => {
+  const v = await betoltve(), e = v.$('szElotte'), vid = v.video;
+  vid.esemeny('loadedmetadata'); vid.currentTime = 1;
+  e.esemeny('pointerdown', { button: 0, pointerId: 1 });
+  assert.equal(vid.paused, false, 'az eredeti fut');
+  assert.equal(e.getAttribute('aria-pressed'), 'true');
+  vid.currentTime = 2; vid.esemeny('seeked');
+  assert.equal(vid.currentTime, 2, 'a kivágott rész is látszik');
+  assert.equal(v.$('szIdo').textContent, '0:02 / 0:06');
+  e.esemeny('pointercancel');
+  assert.equal(vid.paused, true);
+  assert.equal(vid.currentTime, 1, 'oda áll vissza, ahol volt');
+  assert.equal(e.getAttribute('aria-pressed'), 'false');
+  assert.equal(v.$('szIdo').textContent, '0:01 / 0:04');
+  e.esemeny('keydown', { key: ' ' });
+  assert.equal(vid.paused, false);
+  e.esemeny('keyup', { key: ' ' });
+  assert.equal(vid.paused, true);
+  v.cb.ugras(2);
+  assert.ok(vid.currentTime > 2.3 && vid.currentTime < 2.5, 'kivágott részre → a következő megtartott eleje: ' + vid.currentTime);
+  v.cb.ugras(2);
+  assert.ok(vid.currentTime > 1 && vid.currentTime < 1.7, 'visszafelé → az előző megtartott vége: ' + vid.currentTime);
+});
+
+t('📱 telefon: az ikon nyitja/zárja a lapot, odagörget, lehúzás zár; FB-appban látszik a letöltés-sor; asztalon panelt vált', async () => {
+  const v = await indit({ mobil: true, ua: 'Mozilla/5.0 [FBAN/FBIOS;FBAV/1]' });
+  assert.equal(v.$('szInAppLetolt').hidden, false);
+  await v.valaszt(fajl('a.mp4'));
+  assert.equal(v.$('szApp').gorgetve, true);
+  const ikon = id => v.$('szIkonsor').querySelector(`[data-eszk="${id}"]`), p = v.$('szPanel'), nyitva = id => ikon(id).getAttribute('aria-expanded');
+  assert.equal(p.dataset.lap, 'zart');
+  ikon('eq').click();
+  assert.deepEqual([p.dataset.lap, nyitva('eq')], ['nyitott', 'true']);
+  ikon('csend').click();
+  assert.deepEqual([p.dataset.lap, nyitva('eq'), nyitva('csend')], ['nyitott', 'false', 'true']);
+  ikon('csend').click();
+  assert.deepEqual([p.dataset.lap, nyitva('csend')], ['zart', 'false']);
+  ikon('csend').click();
+  p.esemeny('touchstart', { touches: [{ clientX: 50, clientY: 400 }] });
+  p.esemeny('touchmove', { touches: [{ clientX: 52, clientY: 480 }], cancelable: true });
+  p.esemeny('touchend');
+  assert.equal(p.dataset.lap, 'zart', 'lehúzás zár');
+  const asztal = await indit();
+  assert.equal(asztal.$('szInAppLetolt').hidden, true);
+  asztal.$('szEszkozok').querySelector('[data-eszk="zaj"]').click();
+  assert.deepEqual(asztal.body.querySelectorAll('section').filter(s => s.dataset.panel && !s.hidden).map(s => s.dataset.panel), ['zaj']);
+});
+
+t('⏱️ idősáv: a csík felolvasható gomb, koppintásra szól, az elem megmarad; húzás = ugrás, nem koppintás; billentyűk; szavak', async () => {
+  globalThis.document = { head: new Elem('head'), getElementById: () => null, createElement: tag => new Elem(tag) };
+  const { idosavLetrehoz } = await import(adat(IDO.replace("'./szerkeszto-mag.js'", JSON.stringify(corebol('szerkeszto-mag.js')))));
+  const gy = new Elem('div'), n = [];
+  const cb = { ugras: x => n.push(['u', Math.round(x * 10) / 10]), vagasValt: i => n.push(['v', i]), szoKattint: i => n.push(['s', i]) };
+  const s = idosavLetrehoz(gy, cb, Object.assign({ felirat: 'Felirat', ures: '' }, SZ.szerk.ido));
+  const a = { hosszS: 44, cs: [{ start: 12.3, end: 12.9 }, { start: 20, end: 30 }], visszavont: new Set(), hullam: [0, 0.5, 1], szavak: [], mobil: false };
+  s.frissit(a);
+  const gombok = () => gy.querySelectorAll('button');
+  assert.equal(gombok().length, 2);
+  const elso = gombok()[0];
+  assert.equal(elso.getAttribute('aria-label'), '0:12–0:13 kivágva — koppints, ha maradjon');
+  assert.ok(parseFloat(elso.style.width) >= 44, 'ujjnyi célterület');
+  elso.click();
+  assert.deepEqual(n.splice(0), [['v', 0]]);
+  s.frissit(Object.assign({}, a, { visszavont: new Set([0]) }));
+  assert.equal(gombok()[0], elso, 'ugyanaz az elem (a billentyűzet-fókusz nem vész el)');
+  assert.ok(/megtartva/.test(elso.getAttribute('aria-label')));
+  const ter = gy.querySelector('.ids-ter');
+  ter.esemeny('click', { detail: 1, clientX: 50 });
+  assert.deepEqual(n.splice(0), [['u', 5]]);
+  elso.esemeny('pointerdown', { pointerId: 1, clientX: 120, button: 0 });
+  ter.esemeny('pointermove', { pointerId: 1, clientX: 200 });
+  ter.esemeny('pointerup', { pointerId: 1, clientX: 200 });
+  assert.deepEqual(n.splice(0), [['u', 20]]);
+  elso.esemeny('click', { detail: 1, clientX: 200 });
+  assert.equal(n.length, 0, 'húzás után a kattintás nem vált vágást');
+  s.fej(22);
+  const fej = gy.querySelector('.ids-fej');
+  assert.equal(fej.style.left, '50%');
+  assert.equal(fej.getAttribute('aria-valuetext'), '0:22');
+  fej.esemeny('keydown', { key: 'ArrowRight' });
+  assert.deepEqual(n.splice(0), [['u', 23]]);
+  s.frissit(Object.assign({}, a, { szavak: [{ id: 7, w: 'helló', start: 5, end: 6 }, { id: 8, w: 'világ', start: 6, end: 7 }] }));
+  elso.esemeny('pointerdown', { pointerId: 2, clientX: 66, button: 0 }); ter.esemeny('pointerup', { pointerId: 2, clientX: 66 });
+  gy.querySelector('.ids-sor--felirat').esemeny('click', { detail: 1, clientX: 66 });
+  assert.deepEqual(n.splice(0), [['s', 8]]);
+  s.frissit({ hosszS: 0, cs: [], visszavont: new Set(), hullam: [], szavak: [], mobil: true });
+  assert.equal(gombok().length, 0);
+});
+
+await sor;
+Object.assign(globalThis, VALODI);
+if (hiba) { console.log(`\n❌ szerkeszto-vezerlo.test: ${hiba} hiba`); process.exit(1); }
+console.log('✅ szerkeszto-vezerlo.test: mind rendben');
