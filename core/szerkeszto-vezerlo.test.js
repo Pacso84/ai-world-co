@@ -14,9 +14,9 @@ import { vagoSzoveg } from './videovago-szoveg.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VAGO = join(ROOT, 'website/assets/free/vago');
 const olvas = f => readFileSync(join(VAGO, f), 'utf-8').replace(/\r\n/g, '\n');
-const VEZ = olvas('szerkeszto.js'), IDO = olvas('idosav.js');
+const VEZ = olvas('szerkeszto.js'), ELO = olvas('elonezet.js'), IDO = olvas('idosav.js');
 const kodja = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');   // megjegyzések nélkül
-const V = kodja(VEZ);
+const V = kodja(VEZ + '\n' + ELO);   // a vezérlő és a belőle kiemelt előnézet együtt
 const fv = nev => {   // egy felső szintű függvény törzse (a sor eleji záró kapcsosig)
   const i = V.search(new RegExp('^(async )?function ' + nev + '\\(', 'm'));
   assert.ok(i >= 0, 'nincs ilyen függvény: ' + nev);
@@ -38,7 +38,7 @@ const LAP = szerkesztoHtml(SZ, { lp: '/hu', hirdetes: '<div class="ad">X</div>' 
 t('📦 a szerkeszto.js a magból és az idősávból épül; semmit nem tárol, nincs Node-import', () => {
   assert.ok(/import \{[^}]*\bletoltesGomb\b[^}]*\} from '\.\/szerkeszto-mag\.js'/.test(VEZ), './szerkeszto-mag.js');
   assert.ok(/import \{[^}]*\bidosavLetrehoz\b[^}]*\} from '\.\/idosav\.js'/.test(VEZ), './idosav.js');
-  for (const s of [VEZ, IDO]) {
+  for (const s of [VEZ, ELO, IDO]) {
     assert.equal(/localStorage|sessionStorage|indexedDB/.test(s), false, 'tárolás');
     assert.equal(/from 'node:|from 'fs'|require\(/.test(s), false, 'Node-import');
   }
@@ -225,11 +225,12 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, atir = (s) 
         async getPrimaryVideoTrack() { await this.f.vizsgalat; if (this.f.rossz) throw new Error('x'); return this.f.nincsVideo ? null : { canDecode: async () => !this.f.kodek }; }
         async computeDuration() { return this.f.hossz; } async getPrimaryAudioTrack() { return null; } dispose() {} }`)
   };
-  const forras = atir(VEZ).replace(/from '(\.[^']+)'/g, (m, u) => {
+  const importok = s => s.replace(/from '(\.[^']+)'/g, (m, u) => {
     if (!csere[u]) throw new Error('a teszt nem ismeri ezt az importot: ' + u);
     return 'from ' + JSON.stringify(csere[u]);
   });
-  await import(adat(forras));
+  csere['./elonezet.js'] = adat(importok(ELO));
+  await import(adat(importok(atir(VEZ))));
   v.lep = async () => {   // az élő (nem törölt) időzítők lefuttatása
     for (const i of v.idok.filter(x => x.f)) { const f = i.f; i.f = null; f(); }
     await nyugszik();

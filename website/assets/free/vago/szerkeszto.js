@@ -17,20 +17,19 @@
 import { hangKinyer, MINTA_HZ } from './hang.js';
 import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
 import {
-  rmsAblakok, csendek, megtartott, atszamol, szavakAt, szavakSzerkesztve, sorokba, aktivSor, korlatEllenor, RAHAGYAS_S
+  rmsAblakok, csendek, megtartott, szavakAt, szavakSzerkesztve, sorokba, korlatEllenor, RAHAGYAS_S
 } from './mag.js';
 import {
   tortenetUj, tortenetLep, tortenetVissza, tortenetElore, vanVissza, vanElore, hullam, letoltesGomb, eqErtekek
 } from './szerkeszto-mag.js';
-import { feliratRajzol } from './felirat-rajz.js';
 import { renderel } from './kodolo.js';
 import { mentes } from './mentes.js';
 import { idosavLetrehoz, mmss } from './idosav.js';
+import { elonezetLetrehoz } from './elonezet.js';
 
 const $ = (id) => document.getElementById(id);
 const S = JSON.parse($('szSz').textContent);   // a lap szövegei (nyelvenként az oldal adja): S.szerk, S.vago, S.lp
 const ABLAK_S = 0.02;
-const ELO_MAX = 720;                // az előnézet-vászon hosszabbik oldala (a kész videó felbontásától független)
 const HULLAM_OSZLOP = 400;
 const RENDER_KESES_MS = 900;        // ennyi nyugalom után indul a renderelés (gyors egymás utáni kapcsolgatásnál csak az utolsóra)
 const LEHUZAS_PX = 50;
@@ -103,7 +102,7 @@ function alkalmaz() {
   st.megt = megtartottSzakaszok();
   st.sorok = kepreSorok();
   feluletFrissit();
-  eloPoziciora();
+  elonezet.poziciora();
   // mindkét kampó lefut; amíg bármelyik dolgozik, a renderelés vár (a munka végén újra alkalmaz() jön)
   st.varni = [feliratKell(), zajKell()].includes(true);
   if (st.varni) renderLeallit(); else renderKer();
@@ -155,7 +154,7 @@ function feluletFrissit() {
   el.vissza.disabled = !vanVissza(st.tort);
   el.elore.disabled = !vanElore(st.tort);
   idosav.frissit({ hosszS: st.hosszS, cs: st.cs, visszavont: new Set(b.visszavont), hullam: st.hullam, szavak: st.szavak || [], mobil: telefon.matches });
-  idoKiir(0);
+  elonezet.idoKiir(0);
 }
 
 function csendInfoSzoveg() {
@@ -277,7 +276,7 @@ function reset(beall = ujBeall()) {
   munka.clear();
   renderLeallit();
   render.kesz = null;
-  eloLeallit();
+  elonezet.leallit();
   Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], szavak: null, szerk: {}, tiszta: null, figy: {}, beall, tort: tortenetUj(beall) });
   el.app.dataset.allapot = 'ures';
   el.nev.textContent = '';
@@ -302,7 +301,7 @@ async function fajlBetolt(file) {
   el.nev.textContent = file.name;
   el.nev.title = file.name;
   el.rav.hidden = ravZarva;
-  eloKeszit(file);
+  elonezet.keszit(file);
   elemzesIndit();
   alkalmaz();
   if (telefon.matches) el.app.scrollIntoView({ block: 'start' });
@@ -332,173 +331,8 @@ async function elemez(file, gen) {
   alkalmaz();
 }
 
-// ── az előnézet: a forrásvideó + a felirat a vásznon, a kivágott részek átugrásával ─────────────
-// eredeti: amíg a ◫ nyomva van: { t, allt } (hol tartott, állt-e) — ilyenkor nincs átugrás és felirat
-const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null };
-const PLAY_IKON = el.play.innerHTML;
-const PAUSE_IKON = '<svg class="sz-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></svg>';
-
-function eloKeszit(file) {
-  const video = document.createElement('video');
-  const enyem = () => elo.video === video;   // a leváltott videó késői eseményei már nem számítanak
-  video.playsInline = true; video.preload = 'auto';
-  video.setAttribute('playsinline', '');
-  video.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
-  Object.assign(elo, { video, url: URL.createObjectURL(file), hiba: false });
-  video.src = elo.url;
-  video.addEventListener('loadedmetadata', () => {
-    if (!enyem()) return;
-    const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
-    const k = Math.min(1, ELO_MAX / Math.max(vw, vh));
-    elo.w = Math.max(2, Math.round(vw * k)); elo.h = Math.max(2, Math.round(vh * k));
-    el.vaszon.width = elo.w; el.vaszon.height = elo.h;
-    elo.ctx = el.vaszon.getContext('2d');
-    eloPoziciora();
-  });
-  ['loadeddata', 'seeked'].forEach((n) => video.addEventListener(n, () => { if (enyem()) eloRajzol(); }));
-  video.addEventListener('ended', () => { if (enyem()) eloMegall(); });
-  // a böngésző maga is megállíthatja vagy folytathatja (hívás, fülhallgató-gomb, másik hang) — a gomb kövesse;
-  // a `paused` a most érvényes állapot: egy későn érkező esemény így nem zavar bele
-  video.addEventListener('pause', () => { if (enyem() && video.paused) eloMegall(); });
-  video.addEventListener('play', () => { if (enyem() && !video.paused) eloFut(); });
-  video.addEventListener('error', () => {
-    if (!enyem()) return;
-    elo.hiba = true;
-    el.vaszon.hidden = true; el.play.disabled = true; el.elotte.disabled = true;
-    figyelmeztet('elonezet', S.vago.hibak.nincsElonezet);
-  });
-  document.body.appendChild(video);
-}
-
-function eloLeallit() {
-  const v = elo.video;
-  eloMegall();
-  Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null });
-  el.elotte.setAttribute('aria-pressed', 'false');
-  if (v) { v.removeAttribute('src'); v.load(); v.remove(); }
-  if (elo.url) URL.revokeObjectURL(elo.url);
-  elo.url = '';
-  el.vaszon.width = 640; el.vaszon.height = 360;   // az átméretezés a régi kockát is letörli
-  el.vaszon.hidden = false; el.play.disabled = false; el.elotte.disabled = false;
-}
-
-const megtartottban = (t) => st.megt.some((d) => t >= d.start && t < d.end);
-
-/** Ha a fej kivágott részen áll, a következő megtartott elejére megy (a végén túl: az elejére). */
-function eloPoziciora() {
-  const v = elo.video;
-  if (!v || elo.hiba) return;
-  if (!elo.eredeti && !megtartottban(v.currentTime)) v.currentTime = (st.megt.find((d) => d.start >= v.currentTime) || st.megt[0]).start;
-  eloRajzol();
-}
-
-/** Ugrás az idősávról (eredeti idő). Kivágott részre esve a mozgás irányába eső megtartott rész a cél — különben
- *  a balra lépegetés sosem jutna át egy vágáson. */
-function ugras(t) {
-  const v = elo.video;
-  if (!v || elo.hiba) return;
-  let cel = t;
-  if (!megtartottban(t)) {
-    const elozo = st.megt.filter((d) => d.end <= t).pop(), kov = st.megt.find((d) => d.start > t);
-    if (elozo && (t < v.currentTime || !kov)) cel = Math.max(elozo.start, elozo.end - 0.05);
-    else if (kov) cel = kov.start;
-  }
-  v.currentTime = cel;
-  idosav.fej(cel);
-}
-
-function eloRajzol() {
-  const v = elo.video;
-  if (!v || !elo.ctx || elo.hiba || !v.videoWidth) return;
-  const c = elo.ctx;
-  c.fillStyle = '#000'; c.fillRect(0, 0, elo.w, elo.h);
-  try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
-  const t = atszamol(v.currentTime, st.megt);
-  if (!elo.eredeti && t !== null && st.sorok.length) feliratRajzol(c, aktivSor(st.sorok, t), t, st.beall.stilus, elo.w, elo.h, st.beall.hely);
-  idosav.fej(v.currentTime);
-  idoKiir(t === null ? 0 : t);
-}
-
-/** Az óra: a vágott videó ideje; amíg az eredeti fut, az eredetié. */
-function idoKiir(t) {
-  el.ido.textContent = elo.eredeti ? mmss(elo.video.currentTime) + ' / ' + mmss(st.hosszS) : mmss(t) + ' / ' + mmss(vagottHossz());
-}
-
-function eloLep() {
-  const v = elo.video;
-  if (!v || v.paused) return;
-  if (!elo.eredeti && !megtartottban(v.currentTime)) {
-    const kov = st.megt.find((d) => d.start >= v.currentTime);
-    if (kov) v.currentTime = kov.start;       // a kivágott részt átugorjuk
-    else { eloMegall(); v.currentTime = st.megt[0].start; eloRajzol(); return; }
-  }
-  eloRajzol();
-  elo.raf = requestAnimationFrame(eloLep);
-}
-
-function playGomb(fut) {
-  el.play.innerHTML = fut ? PAUSE_IKON : PLAY_IKON;
-  const nev = fut ? S.szerk.pause : S.szerk.play;
-  el.play.setAttribute('aria-label', nev);
-  el.play.title = nev;
-}
-
-function eloIndit() {
-  const v = elo.video;
-  const p = v.play();
-  // a böngésző nem engedte (vagy közben megállították) — a gomb visszaáll, a következő koppintás újra próbálja
-  if (p && p.catch) p.catch(() => { if (elo.video === v && v.paused) eloMegall(); });
-  eloFut();
-}
-
-function eloFut() {
-  playGomb(true);
-  cancelAnimationFrame(elo.raf);
-  elo.raf = requestAnimationFrame(eloLep);
-}
-
-function eloMegall() {
-  cancelAnimationFrame(elo.raf);
-  if (elo.video) elo.video.pause();
-  playGomb(false);
-}
-
-el.play.addEventListener('click', () => {
-  if (!elo.video || elo.hiba) return;
-  if (!elo.video.paused) { eloMegall(); return; }
-  eloPoziciora();
-  eloIndit();
-});
-
-// ◫ nyomva tartva: az eredeti (vágás-átugrás és felirat nélkül) fut; elengedve minden visszaáll. (Task 8: az EQ-t is itt kell megkerülni.)
-function eredetiBe() {
-  const v = elo.video;
-  if (!v || elo.hiba || elo.eredeti) return;
-  elo.eredeti = { t: v.currentTime, allt: v.paused };
-  el.elotte.setAttribute('aria-pressed', 'true');
-  if (elo.eredeti.allt) eloIndit();
-  eloRajzol();
-}
-
-function eredetiKi() {
-  const volt = elo.eredeti;
-  if (!volt) return;
-  elo.eredeti = null;
-  el.elotte.setAttribute('aria-pressed', 'false');
-  if (volt.allt) { eloMegall(); elo.video.currentTime = volt.t; }
-  eloPoziciora();
-}
-
-el.elotte.style.touchAction = 'none';   // hosszú nyomásnál a böngésző ne vegye görgetésnek
-el.elotte.addEventListener('pointerdown', (e) => {
-  if (e.button) return;
-  el.elotte.setPointerCapture(e.pointerId);   // az elengedés akkor is ide jön, ha az ujj lecsúszott a gombról
-  eredetiBe();
-});
-['pointerup', 'pointercancel', 'lostpointercapture', 'blur', 'keyup'].forEach((n) => el.elotte.addEventListener(n, eredetiKi));
-el.elotte.addEventListener('contextmenu', (e) => e.preventDefault());   // Androidon a hosszú nyomás menüje
-el.elotte.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); eredetiBe(); } });
-addEventListener('blur', eredetiKi);
+// ── az előnézet (elonezet.js): a `st`-t csak olvassa ─────────────────────────────────────
+const elonezet = elonezetLetrehoz(el, S, st, { fej: (t) => idosav.fej(t), vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet) });
 
 // ── a kész videó: a háttérben készül, minden változás után újra ──────────────────────────
 /** Minden, ami a kész fájlt megváltoztatja — a Letöltés CSAK az ezzel egyező fájlra aktív. */
@@ -676,9 +510,9 @@ addEventListener('beforeunload', (e) => {
 });
 
 // ── indulás ──────────────────────────────────────────────────────────────────────
-const idosav = idosavLetrehoz(el.idosav, { ugras, vagasValt, szoKattint() { /* Task 7: a szó mondatának szerkesztője */ } },
+const idosav = idosavLetrehoz(el.idosav, { ugras: elonezet.ugras, vagasValt, szoKattint() { /* Task 7: a szó mondatának szerkesztője */ } },
   Object.assign({ felirat: S.szerk.eszk.felirat.nev, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.ido));
 el.inApp.hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
-telefon.addEventListener('change', () => { feluletFrissit(); eloRajzol(); });   // elforgatás / ablakméret: 3 sor ↔ 1 sor; az óra marad
+telefon.addEventListener('change', () => { feluletFrissit(); elonezet.rajzol(); });   // elforgatás / ablakméret: 3 sor ↔ 1 sor; az óra marad
 alkalmaz();
 fajlValasztva();   // a böngésző visszatöltötte az előző választást
