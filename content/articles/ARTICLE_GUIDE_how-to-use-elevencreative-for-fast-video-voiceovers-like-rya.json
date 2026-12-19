@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-use-elevencreative-for-fast-video-voiceovers-like-rya",
+    "company": "ElevenLabs",
+    "tool": "ElevenCreative",
+    "icon": "🆕",
+    "level": "beginner",
+    "source_news": {
+      "file": "ARTICLE_2026-12-09T00-11-18-469Z_elevenlabs_Ryanair_goes_from_script_to_voiceover_in_10_minute.json",
+      "title": "Ryanair goes from script to voiceover in 10 minutes with ElevenCreative"
+    },
+    "official_sources": [
+      {
+        "url": "https://elevenlabs.io/docs/help-center/product/studio/studio/how-can-i-create-a-voiceover-for-my-video-using-studio",
+        "title": "How can I create a voiceover for my video using Studio? | ElevenLabs Documentation"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-19T03:39:52.347Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0051308,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-19T03:39:57.666Z",
+    "slug": "how-to-create-a-voiceover-for-your-video-in-elevencreative-studio",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "UI_CLAIMS_UNSOURCED: 3 konkrét képernyő-feliratot állít tényként forrás nélkül (\"create +\", \"library\", \"speech\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\")."
+      ],
+      "wordCount": 1664
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent guide with clear structure, helpful examples, honest limitations, and appropriate fallback guidance when screens may differ. Passes all quality checks.",
+      "_aiCost": 0.0038034,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-19T03:41:43.742Z",
+    "seo": {
+      "keywords": [
+        "create a voiceover for video",
+        "create voice over for video ai",
+        "create ai voiceover for video",
+        "create a voiceover for your video",
+        "ElevenCreative Studio voiceover",
+        "video voiceover tutorial"
+      ],
+      "seo_title": "How to Create a Voiceover for Video in ElevenCreative Studio",
+      "meta_description": "Build a narrated video step by step in ElevenCreative Studio: add your footage, generate a voiceover from your script, line up the audio, and export.",
+      "keresesek": [
+        "create a voiceover for free",
+        "create a voiceover for video",
+        "create a voice over for me",
+        "create voice over for video free",
+        "create voice over for video ai",
+        "create ai voiceover for video"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-19T03:42:14.169Z"
+    },
+    "fact_verified_at": "2026-12-19T03:43:00.115Z"
+  },
+  "article_markdown": "---\ntitle: \"How to create a voiceover for your video in ElevenCreative Studio\"\nsubtitle: \"Build a narrated video step by step, and try several voices before you commit to one.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"ElevenLabs\"\ntool: \"ElevenCreative\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"elevencreative\", \"voiceover\", \"video\"]\n---\n\n# How to create a voiceover for your video in ElevenCreative Studio\n\n> **In short:** In ElevenCreative Studio you build a video project, add your footage, generate a spoken voiceover from your script, line the audio up on a timeline, then export the finished video. Plan on a free-or-paid question: check the official help center for which features need a paid plan.\n\nA voiceover is the spoken narration that plays over your pictures. In this guide you will learn the order that works well for beginners: write a rough script, generate the voice early so you can hear the timing, then refine the words and try different voices until the video feels right. This is for anyone making a short video, a presentation, a training clip or a product demo.\n\n## Before you start\n- **An ElevenLabs account** and access to **ElevenCreative Studio**, the video and audio workspace inside ElevenCreative. Sign in on a computer with a current web browser; a larger screen makes the timeline much easier to use.\n- **A video file on your computer**, or a plan to generate one inside Studio. Short clips of 30 to 60 seconds are easiest for a first try.\n- **A plan:** some features may need a paid plan. The official help center and pricing pages explain what each plan includes, so check them before you rely on a feature.\n- **Time:** about 30 to 40 minutes for your first video. Before you begin, type your script in a plain notes app, around 3 to 6 short sentences.\n\n## Step 1 — Start a new video project\nOpen ElevenCreative Studio and go to the Studio home page. You will see a way to type a prompt, choose an Inspiration (a starting idea), or start from scratch. Choose the option for a blank project, which appears as a new video project.\n\nOnce the project opens, you should see an empty workspace with a Library panel, a timeline along the bottom and a Script panel. Your project name usually appears at the top. Name it something clear, like \"Store tour voiceover,\" so you can find it later.\n\nIf it looks different: the layout changes over time. If you cannot find a blank project option, look for a button like \"New\" on the home page. The official help center has the current screens.\n\nYou'll know it worked when you see an empty project with a Library panel and a timeline ready to receive clips.\n\n## Step 2 — Add your video to the Library\nIn the Library panel, select the **Create +** button. A menu appears with two choices: **Upload**, which adds a video from your computer, and **Video**, which generates a new one inside Studio. For a first try, choose **Upload** and pick a short clip you already have.\n\nAfter the upload finishes, the video appears as a thumbnail in the Library. Tiny delays are normal for larger files. If the upload stalls, try a shorter or smaller file, since upload limits depend on your plan and file size.\n\nIf it looks different: look for an add-media or plus-sign button near the Library heading. If you do not see Upload, the Video option may be named differently in your version, so check the help center.\n\n💬 Example: name your clip \"[your clip name]\" so you can spot it in the Library, for example \"store-tour-main.\"\n\nYou'll know it worked when the video thumbnail appears in your Library panel.\n\n## Step 3 — Generate a rough voiceover early\nNow create the audio. In the Library, select **Create +** again and choose **Speech**. A text box opens where you paste your script. Paste the rough script from your notes, then generate the speech. The voiceover is created as a clip and appears in the Library next to your video.\n\nGenerating early is the key idea here. You can hear how long your sentences really take, which tells you how long each part of the video must last. Wait for the audio to finish generating, then play it once to listen. Expect a short wait for longer scripts.\n\nIf it looks different: if you cannot find Speech, look for a sound-wave or voice option in the same Create menu. An AI voice is generated from written text, so it reads exactly what you give it and does not hear your footage.\n\n💬 Example: \"Welcome to [your business name]. Today I'll show you the [number] areas where [your main product] is made.\"\n\nYou'll know it worked when a speech clip appears in your Library and plays back in full.\n\n## Step 4 — Line up the voice with the video\nDrag your video clip from the Library onto the timeline, then drag the speech clip onto a track beneath it. Use the timeline to slide the audio so the words start when the picture you want to show begins. You can trim the ends of clips by dragging their edges.\n\nPlay the project from the start and watch the two clips together. If a sentence finishes after the scene has changed, shorten the video clip or move the audio left. Note any spot that feels rushed, because you will fix it in the next step.\n\nIf it looks different: the timeline may use a different track layout or zoom control. Look for a zoom slider or a magnifier icon if the clips look too small to adjust. The help center shows the current timeline controls.\n\n💬 Example: after aligning, a good check is to say to yourself, \"When I hear [key phrase], I should see [the product on screen].\"\n\nYou'll know it worked when the first spoken word starts over the right picture and the last sentence ends before the video does.\n\n## Step 5 — Refine the script and try different voices\nOpen the **Script panel** to edit the narration. Change a word or sentence, shorten anything that runs long, and then change the voice or model if you want to compare options. Look for a voice selector in the panel, where you can preview or choose a different voice.\n\nHere is the important part for regional audiences. Voices differ in accent and tone, and what sounds natural in one region may sound off in another. Pick two or three voices, generate the same short line with each, and listen. Note which one fits the audience you have in mind. The available voices and accents depend on what the library offers, so check the list in the app rather than assuming a particular accent exists.\n\nRemember that any change to the text or the voice needs regeneration. Select the option to regenerate the speech after each edit, then listen again. This is the fast loop: small edit, regenerate, listen, adjust.\n\nIf it looks different: if you cannot find a voice selector, look for a settings icon in the Script panel. Some voices may require a paid plan, so check the help center if one is locked.\n\n💬 Example: \"Here is how to [task] in three quick steps. First, [first action]. Then, [second action].\"\n\nYou'll know it worked when the regenerated speech reflects your edit and the voice you picked sounds right when you play it.\n\n## Step 6 — Add captions and export\nCaptions are the on-screen text that matches the narration, useful for people watching without sound. Open the **Captions panel** and choose the voiceover track as the caption source. The transcript appears, so read it through and fix any word the system heard or wrote differently. You can also adjust the caption style to suit your video.\n\nWhen the video, voice and captions all look right, select **Export**. Studio renders the finished file, which can take a few minutes for a longer video. Then download it to your computer.\n\nIf it looks different: if Captions is not visible, look for a captions or subtitles option in the side or top menus. Export is usually in a prominent corner of the screen.\n\nHonest note: Studio creates the voice from your text, so it cannot check whether your facts are correct or whether a voice suits a particular culture perfectly. Listen to the final version yourself before you share it.\n\n💬 Example: name the export \"[your video name]-final\" so you can tell it apart from drafts.\n\nYou'll know it worked when the downloaded video plays on your computer with the voiceover and captions in sync.\n\n## Common mistakes\n- **Writing the whole script before generating any audio.** Long scripts often run longer than you expect. Fix: generate a rough version early, as in Step 3, and cut the text to fit the video.\n- **Editing the text and forgetting to regenerate.** Your new words will not be heard until you regenerate. Fix: after every change, regenerate the speech and listen again.\n- **Choosing the first voice and never comparing.** A voice that sounds fine to you may not suit listeners in another region. Fix: test two or three voices with the same sentence, as in Step 5.\n\n## What this means for you\n- **In everyday life:** narrate a family slideshow, a recipe video or a holiday montage without recording your own voice.\n- **For your business or work:** turn a product demo or training clip into a narrated video, and update the wording quickly when something changes.\n- **If you're just getting started:** start with one short clip and a three-sentence script. Get through the whole workflow once before you try a longer project.\n\n## Try it now\nOpen ElevenCreative Studio, start a blank project, and paste in a three-sentence script of your own. Generate the speech, then listen to it once. You will know quickly whether your script fits your video.",
+  "original_title": "How to create a voiceover for your video in ElevenCreative Studio"
+}

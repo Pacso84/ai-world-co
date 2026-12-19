@@ -1,0 +1,62 @@
+{
+  "ok": 5,
+  "fixed": 0,
+  "removed": 0,
+  "cost": 0.011024520000000001,
+  "at": "2026-12-19T03:42:51.672Z",
+  "claim": null,
+  "osszes": 6,
+  "darab": {
+    "ok": 5,
+    "javitva": 0,
+    "visszautasitva": 0,
+    "gyanu": 0,
+    "kihagyva": 1,
+    "ertelmezhetetlen": 0
+  },
+  "items": [
+    {
+      "file": "ARTICLE_GUIDE_how-to-use-elevencreative-for-fast-video-voiceovers-like-rya.json",
+      "cim": "How to create a voiceover for your video in ElevenCreative Studio",
+      "tipus": "utmutato",
+      "eredmeny": "ok",
+      "ok_hu": "rendben"
+    },
+    {
+      "file": "ARTICLE_2026-12-18T20-19-18-853Z_dropbox-blog__Take_your_next_campaign_from_concept_to_launch_wi.json",
+      "cim": " Take your next campaign from concept to launch with Dropbox in ChatGPT ",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes ténybeli állítását a forrásszöveg támogatja: a Dropbox csatlakozása az OpenAI-hoz a ChatGPT for Marketing indításához, a bővítmény funkcionalitása (briefek, márkaeszközök, korábbi kampanyeredmények), a három használati eset, az engedélyen alapuló fájelhozzáférés, a playbook funkció és "
+    },
+    {
+      "file": "ARTICLE_2026-12-18T20-19-08-808Z_picsart_Seedance_2_6_is_now_in_Picsart__sharper_motion__cl.json",
+      "cim": "Seedance 2.6 is now in Picsart: sharper motion, closer prompts and native 4K",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes konkrét ténymegállapítását források támasztják alá"
+    },
+    {
+      "file": "ARTICLE_2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
+      "cim": "Find and organize your AI agents in the new Agents section in Google Chat",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk összes tényszerű állítása alátámasztja a hivatalos forrás."
+    },
+    {
+      "file": "ARTICLE_2026-12-15T19-10-06-719Z_google-gemini_A_more_helpful_creative_agent_in_Google_Flow.json",
+      "cim": "A more helpful creative agent in Google Flow",
+      "tipus": "hir",
+      "eredmeny": "ok",
+      "ok_hu": "A cikk pontosan tükrözi a forrás összes konkrét állítását: 60 másodperces videókorlát, asztali webes platform, jogosult Google AI Ultra-előfizetők, Standard és Deep Thinking módok, felvétellista-tervezés, vizuális elemek, narráció, motion graphics, zene szinkronizálása, célzott javítások kép feltölt"
+    },
+    {
+      "file": "ARTICLE_2026-10-10T03-15-36-181Z_picsart_HeyGen_Video_explained__give_it_a_photo__a_clip__a.json",
+      "cim": "HeyGen Video explained: give it a photo, a clip, and a song",
+      "tipus": "hir",
+      "eredmeny": "kihagyva",
+      "ok_hu": "a forrás nem olvasható (0/1: HTTP 403)",
+      "status": 403
+    }
+  ]
+}

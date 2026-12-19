@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-19T03:38:06.734Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.01522576,
+  "by_article": [
+    {
+      "writer": "WRITER_2026-12-15T19-10-06-719Z_google-gemini_A_more_helpful_creative_agent_in_Google_Flow.json",
+      "article": "ARTICLE_2026-12-15T19-10-06-719Z_google-gemini_A_more_helpful_creative_agent_in_Google_Flow.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0029856
+    },
+    {
+      "writer": "WRITER_2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
+      "article": "ARTICLE_2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.002712
+    },
+    {
+      "writer": "WRITER_2026-12-18T20-19-08-808Z_picsart_Seedance_2_6_is_now_in_Picsart__sharper_motion__cl.json",
+      "article": "ARTICLE_2026-12-18T20-19-08-808Z_picsart_Seedance_2_6_is_now_in_Picsart__sharper_motion__cl.json",
+      "decision": "PASS",
+      "score": 8,
+      "cost_usd": 0.0032394
+    },
+    {
+      "writer": "WRITER_2026-12-18T20-19-18-853Z_dropbox-blog__Take_your_next_campaign_from_concept_to_launch_wi.json",
+      "article": "ARTICLE_2026-12-18T20-19-18-853Z_dropbox-blog__Take_your_next_campaign_from_concept_to_launch_wi.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0024354
+    }
+  ],
+  "finished_at": "2026-12-19T03:38:21.943Z",
+  "duration_seconds": 15.209
+}

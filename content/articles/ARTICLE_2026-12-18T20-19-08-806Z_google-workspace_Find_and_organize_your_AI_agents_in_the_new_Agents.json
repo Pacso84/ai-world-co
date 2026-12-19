@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-19T03:37:16.816Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0034465,
+    "original_draft": "2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
+    "source_id": "google-workspace",
+    "source_name": "Google Workspace Updates (hivatalos)",
+    "source_link": "http://workspaceupdates.googleblog.com/2026/12/find-and-organize-your-ai-agents-in-new-Agents-section-in-Google-Chat.html",
+    "source_links": [
+      "http://workspaceupdates.googleblog.com/2026/12/find-and-organize-your-ai-agents-in-new-Agents-section-in-Google-Chat.html"
+    ],
+    "source_snippet_len": 1500,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 2780,
+    "source_text_key": "231ae6744c66a840",
+    "source_overlap_words": 11,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-19T03:38:15.700Z",
+    "slug": "google-chat-adds-an-agents-section-to-keep-your-ai-helpers-in-one-plac",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 679
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, well-structured explainer that meets all quality gates: explains AI agents in plain language, follows mandatory structure with hook and impact section, uses no clichés, stays factual with no prohibited content, and ends with a simple actionable next step.",
+      "_aiCost": 0.002712,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-19T03:38:39.369Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-find-and-organize-your-ai-agents-in-google-chat-s-new",
+    "image_v": 2,
+    "image_at": "2026-12-19T03:41:09.351Z",
+    "seo": {
+      "keywords": [
+        "Google Chat agents section",
+        "Google Chat AI agents",
+        "find AI agent chats Google Chat",
+        "Gemini agent Google Chat",
+        "pin agents Google Chat",
+        "Google Chat conversation list",
+        "Google Chat Agents section mobile"
+      ],
+      "seo_title": "Google Chat Adds an Agents Section for AI Helpers",
+      "meta_description": "Google Chat now has an Agents section that gathers your AI agent chats in one spot. Find Gemini, team, and custom agents on desktop, Android, and iOS.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-19T03:41:53.958Z"
+    },
+    "fact_verified_at": "2026-12-19T03:43:54.814Z"
+  },
+  "article_markdown": "---\ntitle: \"Google Chat Adds an Agents Section to Keep Your AI Helpers in One Place\"\nsubtitle: \"A new section in the Google Chat conversation list gathers your AI agent chats, so you can find them without digging through other menus.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"google-chat\", \"ai-agents\", \"google-workspace\", \"workplace-ai\", \"productivity\"]\n---\n\n# Google Chat Adds an Agents Section to Keep Your AI Helpers in One Place\n\n> **In short:** Google Chat now has a dedicated Agents section that gathers all your conversations with AI agents in one spot. Google says it appears automatically once you have at least one agent available, on desktop, Android, and iOS.\n\nIf you use AI helpers at work, you may already have a few chats going at once. Finding them again can take more effort than it should. Google's new Agents section aims to fix that by giving those conversations a home in your Chat app.\n\n## What an AI agent is, and why it matters here\n\nAn AI agent (a program that can carry out tasks for you, not just answer questions) works a bit like a helpful coworker you message. You ask it for something, and it responds or does the job. Google says agents are becoming a normal part of how teams and individuals get work done, so it makes sense for them to be easy to find.\n\n## What the new section includes\n\nAccording to Google's announcement, the Agents section can hold three kinds of agents:\n\n- **The Gemini agent:** This is your main personal agent. It used to sit in the shortcuts area, and now it lives in this new section.\n- **Team minis:** These are dedicated coworker agents that work across your team. Google says they will also show up here as you gain access to the new Gemini agent in Workspace.\n- **Custom and third-party agents:** Agents your organization or you create, along with agents from outside companies, appear here too.\n\n## Where to find it and how to organize it\n\n- **On desktop:** The section sits below your shortcuts in the conversation list.\n- **On mobile:** It appears at the top of your sections tab.\n- **Organizing:** You can pin your favorite agents. You can also reorder, sort, resize, and filter the section, just as you would any other section in the list.\n\nGoogle also notes that the section is on by default, and end users have no setting to turn it off. To see it on a phone, you need the latest version of the Google Chat or Gmail app.\n\n## What this means for you\n\n- **If you work on a team:** Team minis are meant to collaborate across your group, so having them in one section can make it easier to spot which helper is handling which project.\n- **If you work alone or run a small business:** Pinning the agents you use most keeps your go-to helpers at the top, so you spend less time hunting.\n- **If you're an admin:** Google says there is no separate admin control for this feature. Your existing Gemini and agent installation settings still decide which agents people can access.\n- **If you're just getting started:** Check whether the Agents section already appears in your Chat app. If it doesn't, Google says it appears once you have one or more agents available.\n- **If you already use it:** Pin your two or three most-used agents, then sort the section so the ones you use daily stay on top.\n\nGoogle also notes a name change: as people gain access to the new Gemini agent, \"Ask Gemini\" will be displayed as \"Gemini.\" Google's Help Center has more details on the Agents section for anyone who wants to read further.\n\n## Wrap-up\n\nThe Agents section gives your AI helpers one clear place in Google Chat, whether they are your personal agent, a team mini, or a custom tool. Open Google Chat today and look for the Agents section. If you have an agent available, pin your most-used one first so it's the first thing you see.",
+  "original_title": "Find and organize your AI agents in the new Agents section in Google Chat"
+}

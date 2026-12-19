@@ -1,0 +1,97 @@
+{
+  "started_at": "2026-12-19T03:36:45.821Z",
+  "drafts_total": 10,
+  "articles_written": 4,
+  "articles_failed": 0,
+  "skipped_duplicate": 0,
+  "clusters_found": 6,
+  "merged_total": 2,
+  "skipped_repeat": 0,
+  "repeats": [],
+  "source_via": {
+    "hirfolyam": 7,
+    "html": 3,
+    "rss": 0,
+    "kivonat": 0
+  },
+  "source_fail": [],
+  "total_cost_usd": 0.019052,
+  "by_article": [
+    {
+      "draft": "2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
+      "writer_output": "WRITER_2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 2780,
+      "source_overlap_words": 11,
+      "cost_usd": 0.0034465,
+      "duration_ms": 10240,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-18T20-19-08-808Z_picsart_Seedance_2_6_is_now_in_Picsart__sharper_motion__cl.json",
+      "writer_output": "WRITER_2026-12-18T20-19-08-808Z_picsart_Seedance_2_6_is_now_in_Picsart__sharper_motion__cl.json",
+      "success": true,
+      "merged_from": 5,
+      "merged_theme": "PicsArt AI video/content creation tutorials",
+      "source_via": [
+        "hirfolyam",
+        "hirfolyam",
+        "hirfolyam",
+        "hirfolyam",
+        "hirfolyam"
+      ],
+      "source_chars": 9027,
+      "source_overlap_words": 12,
+      "cost_usd": 0.0050341,
+      "duration_ms": 21942,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-18T20-19-18-853Z_dropbox-blog__Take_your_next_campaign_from_concept_to_launch_wi.json",
+      "writer_output": "WRITER_2026-12-18T20-19-18-853Z_dropbox-blog__Take_your_next_campaign_from_concept_to_launch_wi.json",
+      "success": true,
+      "merged_from": 1,
+      "merged_theme": null,
+      "source_via": [
+        "hirfolyam"
+      ],
+      "source_chars": 5541,
+      "source_overlap_words": 10,
+      "cost_usd": 0.0034942,
+      "duration_ms": 10349,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "draft": "2026-12-15T19-10-06-719Z_google-gemini_A_more_helpful_creative_agent_in_Google_Flow.json",
+      "writer_output": "WRITER_2026-12-15T19-10-06-719Z_google-gemini_A_more_helpful_creative_agent_in_Google_Flow.json",
+      "success": true,
+      "merged_from": 3,
+      "merged_theme": "Google Flow creative agent preview",
+      "source_via": [
+        "html",
+        "html",
+        "html"
+      ],
+      "source_chars": 9011,
+      "source_overlap_words": 8,
+      "cost_usd": 0.0040901,
+      "duration_ms": 14035,
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    }
+  ],
+  "csalas_irt": 0,
+  "csalas_hiba": [],
+  "termek_hir": 3,
+  "termek_extra": 0,
+  "finished_at": "2026-12-19T03:38:06.556Z",
+  "duration_seconds": 80.735
+}

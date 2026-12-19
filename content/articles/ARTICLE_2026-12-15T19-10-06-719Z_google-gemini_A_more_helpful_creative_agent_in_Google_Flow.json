@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "written_at": "2026-12-19T03:38:06.555Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0040901,
+    "original_draft": "2026-12-15T19-10-06-719Z_google-gemini_A_more_helpful_creative_agent_in_Google_Flow.json",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+    ],
+    "source_snippet_len": 401,
+    "source_text_via": [
+      "html",
+      "html",
+      "html"
+    ],
+    "source_text_len": 9011,
+    "source_text_key": "6807a695ac801283",
+    "source_overlap_words": 8,
+    "merged_from": 3,
+    "merged_theme": "Google Flow creative agent preview",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-19T03:38:12.684Z",
+    "slug": "google-flow-s-creative-agent-can-now-build-a-60-second-video-in-chat",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 720
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article is well-structured with a clear hook, explains all technical terms accessibly, maintains a friendly teaching voice throughout, and includes a useful 'What this means for you' section with actionable advice. No factual concerns, no prohibited content, no clichés. Minor note: while the editor might gently flag 'Deep Thinking' as a capitalized feature name that Google should clarify, it's correctly attributed as coming from Google's own naming. Strong pass.",
+      "_aiCost": 0.0029856,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-19T03:38:29.488Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-create-a-thanksgiving-invitation-with-picsart-flow-te",
+    "image_v": 2,
+    "image_at": "2026-12-19T03:41:00.717Z",
+    "seo": {
+      "keywords": [
+        "Google Flow agent",
+        "Google Flow video creator",
+        "make 60-second video with AI",
+        "AI video editing in chat",
+        "Google Flow early access",
+        "edit one shot AI video",
+        "Google AI Ultra video tools",
+        "AI storyboard video generator"
+      ],
+      "seo_title": "Google Flow Agent Builds 60-Second Videos in Chat",
+      "meta_description": "Google's early-access Flow agent plans, generates, and edits videos up to 60 seconds through chat, so you can fix one shot without starting over.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-19T03:41:48.386Z"
+    },
+    "fact_verified_at": "2026-12-19T03:44:05.978Z"
+  },
+  "article_markdown": "---\ntitle: \"Google Flow's Creative Agent Can Now Build a 60-Second Video in Chat\"\nsubtitle: \"Google's early-access agent in Flow plans, generates, and edits multi-shot videos through conversation, so you can fix one shot without starting over.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"google-flow\", \"ai-video\", \"creative-tools\", \"early-access\"]\n---\n\n# Google Flow's Creative Agent Can Now Build a 60-Second Video in Chat\n\n> **In short:** Google has opened early access to a redesigned agent in Google Flow, its AI creative tool. Eligible Google AI Ultra subscribers on desktop web can now use it to plan, generate, and edit videos up to 60 seconds long through a chat conversation, and fix individual pieces without rebuilding the whole project.\n\nMaking a short video used to mean juggling several tools: one for the script, one for the footage, one for the voice, and one for the music. Google says its new Flow agent aims to bring those steps into one conversation, so the idea you type can turn into a finished clip without you switching apps.\n\n## What the agent does\n\nAn agent is an AI that can carry out a series of steps for you, instead of answering one question at a time. Here, the agent works on a full project. Google says it can:\n\n- **Plan a shot list**: a numbered outline of each scene, similar to the storyboard a film crew uses before filming.\n- **Create visuals**: the moving pictures for each shot.\n- **Generate voiceovers**: spoken narration (the voice that talks over your video).\n- **Add motion graphics**: animated text and shapes, such as a title that slides onto the screen.\n- **Sync background music**: a soundtrack timed to match the cuts between shots.\n\nGoogle describes the goal as taking a project from idea to finished asset, which means the finished video file you can download and use.\n\n## Why keeping it in one chat matters\n\nThe most useful detail for everyday creators is the editing part. Google says you can make targeted fixes to a single frame or adjust the timing of a voiceover without remaking the entire video. In practice, that means if shot three looks wrong, you describe the change and leave the other shots alone.\n\nGoogle also says you can upload your own reference images and even your exact logo straight into the chat. That helps the visuals stay closer to what you already have, such as a product photo or brand colors.\n\nThe agent has two working modes, Standard and Deep Thinking. Google describes them as helping the agent handle longer, multi-step productions across a whole project. Google has not published detailed differences between the two in this announcement, so check the Flow interface at flow.google.com for current options.\n\nGoogle's own note also matters: it says generative AI is experimental, so expect some results to need a second try.\n\n## What this means for you\n\n- **In everyday life**: If you want a short family slideshow, a birthday clip, or a school project with narration, you can describe the scenes in plain language and adjust only the parts that miss.\n- **For your business or work**: A small team can sketch a 60-second product or campaign video, upload its logo and reference pictures, and refine the cut before deciding whether to produce it further.\n- **If you're just getting started**: Begin with a single idea and a three-scene outline. Ask for a short shot list first, so you can see how the agent thinks before you ask for the full video.\n- **If you already use it**: Keep a running list of the prompts that worked, and reuse your reference images across projects so your characters and branding stay consistent.\n\nEarly access is limited to eligible Google AI Ultra subscribers on desktop web, so if you don't have that plan, check Google's official pricing page for the options that are available to you.\n\n## Wrap-up\n\nGoogle's redesigned Flow agent aims to turn a conversation into a 60-second video with a plan, visuals, voice, and music, and it lets you fix individual parts instead of starting from scratch. If you have access, open flow.google.com on your computer and describe one short scene you'd like to make. Then ask the agent for a shot list before generating anything, and see how it handles your first idea.",
+  "original_title": "A more helpful creative agent in Google Flow"
+}

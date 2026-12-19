@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-19T03:39:52.524Z",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "auto_check_failed": 0,
+  "ai_review_failed": 0,
+  "total_cost_usd": 0.00476432,
+  "by_article": [
+    {
+      "writer": "WRITER_GUIDE_how-to-use-elevencreative-for-fast-video-voiceovers-like-rya.json",
+      "article": "ARTICLE_GUIDE_how-to-use-elevencreative-for-fast-video-voiceovers-like-rya.json",
+      "decision": "PASS",
+      "score": 9,
+      "cost_usd": 0.0038034
+    }
+  ],
+  "finished_at": "2026-12-19T03:39:57.672Z",
+  "duration_seconds": 5.148
+}
