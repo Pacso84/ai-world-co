@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-19T14:01:15.855Z",
-  "kikuldve": 2,
-  "keres": 2,
+  "at": "2026-12-19T19:40:56.737Z",
+  "kikuldve": 0,
+  "keres": 0,
   "csatornak": [
     "tiktok",
     "threads"
@@ -9,7 +9,7 @@
   "problems": [
     {
       "code": "KOZZETETEL_BUKOTT",
-      "detail": "tiktok: a Buffer 4 posztot NEM tudott közzétenni az utolsó 48 órában (sending 1, error 4, sent 5) · pl. „Dropbox's new plugin for ChatGPT lets ma” — TikTok is currently experiencing issues with publishing photo posts, please see status.buffer.com fo — nézd meg a Bufferben (Sent → hibás), és küldd újra"
+      "detail": "tiktok: a Buffer 4 posztot NEM tudott közzétenni az utolsó 48 órában (sent 6, error 4) · pl. „Dropbox's new plugin for ChatGPT lets ma” — TikTok is currently experiencing issues with publishing photo posts, please see status.buffer.com fo — nézd meg a Bufferben (Sent → hibás), és küldd újra"
     }
   ],
   "tiktokMa": {
