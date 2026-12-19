@@ -39,6 +39,7 @@ import { latenciaSor } from './ai-latency-guard.js';
 import { futasokLekerdez, sodrodasVizsgalat, sodrodasSor } from './watchdog-drift.js';
 import { linkSor } from './internal-link-guard.js';
 import { bufferSor, tiktokSor, tiktokHianyOk } from './buffer-guard.js';
+import { potlasSor } from './tiktok-potlas.js';
 import { riportSor as fbRiportSor } from './fb-link-guard.js';
 import { tesztSor } from './test-guard.js';
 import { pdfLetoltesSor } from './pdf-download.js';
@@ -820,6 +821,8 @@ async function main() {
     } catch { /* nincs feljegyzés → a sor kimondja, hogy az ok ismeretlen */ }
     const tt = tiktokSor(bufg, Date.now(), { ok });   // 10-13: hány TikTok-videó ment ki ma a 3-ból
     if (tt) lines.push(tt);
+    const potlas = potlasSor(bufg);   // 12-19: az elbukott TikTok-fotók pótlása
+    if (potlas) lines.push(potlas);
   } catch { /* még nem futott — nem baj */ }
 
   // 📘 FACEBOOK-LINKKORLÁT-ŐR (2026-10-19). A forgalom ~82%-a a Facebookról jön; a

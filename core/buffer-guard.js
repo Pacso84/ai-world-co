@@ -119,7 +119,9 @@ export function bufferProblemak(allapot = {}) {
   // A Threads 11-25-én így tűnt el 3 napra: a createPost sikeres volt, a poszt mégsem jelent meg.
   if (Array.isArray(a.kozzetetel)) {
     for (const k of a.kozzetetel) {
-      if (!k || !(k.hibas > 0)) continue;
+      // 12-19: az elbukott TikTok-fotókat a pótlás viszi (core/tiktok-potlas.js), a riportban saját sora van.
+      const kezelt = k?.csatorna === 'tiktok' ? Number(a.potlas?.kezelt) || 0 : 0;
+      if (!k || !(k.hibas - kezelt > 0)) continue;
       ki.push({
         code: 'KOZZETETEL_BUKOTT',
         detail: `${rovid(k.csatorna, 20) || '?'}: a Buffer ${k.hibas} posztot NEM tudott közzétenni az utolsó ${KOZZETETEL_ORA} órában `
@@ -258,6 +260,7 @@ export function irBufferGuard(ROOT, join, allapot = {}) {
       // 2026-10-15: külön videó/fotó darabszám (a saját mai jelölésekből) — a riport ebből látja a hiányzó videót.
       if (Number.isFinite(tt.video) && Number.isFinite(tt.foto)) { rec.tiktokMa.video = tt.video; rec.tiktokMa.foto = tt.foto; }
     }
+    if (allapot?.potlas) rec.potlas = allapot.potlas;   // 12-19: TikTok-fotó pótlás (core/tiktok-potlas.js)
     writeFileSync(join(dir, GUARD_FAJL), JSON.stringify(rec, null, 2), 'utf-8');
     return rec;
   } catch (e) {

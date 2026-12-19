@@ -53,6 +53,7 @@ import { videoCsatornaMai } from '../../core/reel-queue.js';
 // 2026-10-15 (user): a TikTokra a Facebookra kiment cikkek FOTÓ-posztként is mennek (napi max 3),
 // a Threads pedig a napi videókat is megkapja. A döntés a core-ban (tesztelhető): core/tiktok-foto.js.
 import { tiktokFotoSor, fotoKeret, maiMarkaDb, fotoLepes } from '../../core/tiktok-foto.js';
+import { potlandoFotok, fotoUzemzavar, potlasSorrend, potlasAllapot, varjKimenetre, visszavesz, BUKAS_MEZO, ID_MEZO } from '../../core/tiktok-potlas.js';
 // 2026-10-15 (review I2): a jelölés MINDIG a friss fájlba megy (a tételek ugyanannak a fájlnak külön parse-jai).
 import { jelolMezo } from '../../core/social-mark.js';
 // ⚠️ AZ ŐRSZEM (2026-08-30). Enélkül ez a modul NÉMÁN áll le: lejárt token,
@@ -68,7 +69,7 @@ import { futtatBuffer, kozzetetelHibak, KOZZETETEL_ORA } from '../../core/buffer
 // `fetch`-csel, teszt alatt: core/buffer-api.test.js.
 import {
   BUFFER_ENDPOINT, REEL_CSEMPE_MS,
-  bufferGql, lekerSzervezet, lekerCsatornak, lekerPosztok, createPost as createPostApi
+  bufferGql, lekerSzervezet, lekerCsatornak, lekerPosztok, lekerReszletes, lekerAllapot, createPost as createPostApi
 } from '../../core/buffer-api.js';
 import { kuldUjraprobaval } from '../../core/buffer-ujraproba.js';
 
@@ -478,6 +479,7 @@ async function main() {
   const pub = buildPublishedMap(cikkLista);
   const now = Date.now();
   let kikuldve = 0, keres = 0;
+  let potlas = null;   // a TikTok-fotó pótlás állapota az őrfájlnak (core/tiktok-potlas.js)
 
   for (const ch of channels) {
     const cfg = CHANNELS[ch.key];
@@ -504,6 +506,19 @@ async function main() {
     const vq = vMezo ? (await maiVideok(vMezo, cikkLista)).map(x => ({ ...x, markField: vMezo })) : [];
     // TIKTOK-FOTÓK (2026-10-15): jelöltek a core-ból; a keretet a videók után számoljuk.
     const fotoNy = cfg.photoField ? fotoNyersanyag(pub, now) : [];
+    // 🔁 PÓTLÁS (2026-12-19): a Buffer átvette, de a TikTok visszadobta → a jelölést levesszük, a rendes sor újra viszi.
+    let uzemzavar = false;
+    if (cfg.photoField && ORG) {
+      const b = await lekerReszletes({ organizationId: ORG, channelId: ch.id }, api());
+      if (b.error) console.log('   ⚠️ a TikTok-fotók állapota nem jött meg — a pótlás most kimarad: ' + String(b.error).slice(0, 80));
+      else {
+        uzemzavar = fotoUzemzavar(b.nodes);
+        const elbukott = potlandoFotok(fotoNy, b.nodes);
+        for (const x of elbukott) console.log(`   🔁 elbukott a Buffernél, újra sorba áll: ${realSlug(x.post).slice(0, 50)}`);
+        if (!DRY) for (const x of elbukott) visszavesz(x);
+        potlas = { ujrakuldve: 0 };
+      }
+    }
     const fotoLehet = cfg.photoField ? tiktokFotoSor(fotoNy, { now, keret: Infinity }) : { sor: [], hely: 0 };
     if (!q.length && !vq.length && !(fotoLehet.sor.length && fotoLehet.hely > 0)) {
       console.log(`\n💤 ${cfg.label}: nincs kiküldendő.` + (cfg.videoOnly ? ' (videó: a mai Reel · fotó: friss, FB-n kint lévő cikk)' : ''));
@@ -603,6 +618,7 @@ async function main() {
       // ⚠️ Nem az item.post-ot írjuk vissza (az elavult: a link-poszt, a videó és a fotó külön parse-ok
       // ugyanabból a fájlból) — a core/social-mark.js újraolvas, és csak ezt az egy mezőt állítja.
       item.post = jelolMezo(item.path, markField, new Date().toISOString(), { fallback: item.post });
+      if (markField === cfg.photoField && r.data?.id) item.post = jelolMezo(item.path, ID_MEZO, r.data.id, { fallback: item.post });
       kikuldve++;
       console.log(`   ✅ ${slug.slice(0, 44)}`);
       return true;
@@ -624,7 +640,9 @@ async function main() {
       let fk = fotoKeret({ plafon, maiDb, videoKikuldve });
       // Próbában a plafon nem némítja el, mi menne (lásd fent) — de a napi 3-nál így is megáll.
       if (DRY && fk <= 0) fk = 1;
-      const { sor, hely } = tiktokFotoSor(fotoNy, { now, keret: fk, kizar: videoUtak });
+      const { sor: nyersSor, hely } = tiktokFotoSor(fotoNy, { now, keret: fk, kizar: videoUtak });
+      const sor = potlasSorrend(nyersSor);
+      if (uzemzavar) console.log('   ⏳ a legutóbbi TikTok-fotó elbukott → előbb EGY próbaposzt megy, a többi csak utána');
       console.log(`\n🖼️ ${cfg.label} FOTÓ-posztok: ${sor.length} jelölt (FB-n kint, friss, nincs videó/fotó) · hely most: ${hely}`);
       let elkuldve = 0;
       for (const j of sor) {
@@ -635,10 +653,20 @@ async function main() {
         // Buffer-hibánál megállunk — különben egy elutasító Buffer mellett minden futás a teljes
         // jelölt-listán égetné a kvótát. A döntés a core/tiktok-foto.js fotoLepes-ében (tesztelt).
         const keresElotte = keres;
-        const ok = await kuldTetel({ ...j, kep, markField: cfg.photoField });
+        const tetel = { ...j, kep, markField: cfg.photoField };
+        const ok = await kuldTetel(tetel);
         const lepes = fotoLepes({ keresElotte, keresUtana: keres, ok, dry: DRY });
         if (lepes.hely) elkuldve++;
         if (lepes.megall) { console.log('   ⛔ a Buffer elutasította a fotót — a többit nem próbálom ebben a futásban'); break; }
+        if (!ok) continue;
+        if (uzemzavar) {
+          const ki = await varjKimenetre(() => lekerAllapot(tetel.post[ID_MEZO], api()));
+          console.log(`   🔎 a próbaposzt kimenetele: ${ki}`);
+          if (ki === 'error') { visszavesz(tetel); kikuldve--; }
+          if (ki !== 'sent') break;
+          uzemzavar = false;
+        }
+        if (potlas && tetel.post[BUKAS_MEZO] > 0) potlas.ujrakuldve++;
       }
     }
   }
@@ -656,6 +684,11 @@ async function main() {
     const jelolesek = fotoNyersanyag(pub, Date.now());
     tiktokMa = { nap: new Date().toISOString().slice(0, 10), db: await maiTiktokDb(ORG, ttCsat.id), plafon: capFor(CONFIG, 'tiktok'),
       video: maiMarkaDb(jelolesek, 'posted_tiktok'), foto: maiMarkaDb(jelolesek, 'posted_tiktok_photo') };
+    if (potlas) {
+      const b = await lekerReszletes({ organizationId: ORG, channelId: ttCsat.id }, api());
+      potlas = b.error ? null : potlasAllapot(jelolesek, b.nodes, potlas);
+      if (potlas) console.log(`🔁 TikTok-pótlás: ${JSON.stringify(potlas)}`);
+    }
     console.log(`🎵 TikTok ma összesen: ${tiktokMa.db === null ? '?' : tiktokMa.db}/${tiktokMa.plafon}`);
   }
 
@@ -681,6 +714,7 @@ async function main() {
 
   return {
     kozzetetel,
+    potlas,
     tiktokMa,
     tokenVan: !!token(),
     socialMappa: true,
