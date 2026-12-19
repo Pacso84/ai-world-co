@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Cikkenkénti napi forgalom. Írja: core/traffic-log.js a CI-ban. Helyben CSAK olvasd.",
-    "updated": "2026-12-19T03:54:29.880Z"
+    "updated": "2026-12-19T14:01:47.566Z"
   },
   "days": {
     "2026-08-21": [
@@ -41345,12 +41345,12 @@
         "views": 17
       },
       {
-        "path": "/article/zapier-and-ai-assistants-what-connecting-them-does-for-everyday-tasks",
+        "path": "/article/how-scientists-really-use-ai-according-to-google-s-new-research",
         "visits": 14,
         "views": 14
       },
       {
-        "path": "/article/how-scientists-really-use-ai-according-to-google-s-new-research",
+        "path": "/article/zapier-and-ai-assistants-what-connecting-them-does-for-everyday-tasks",
         "visits": 14,
         "views": 14
       },
@@ -41360,17 +41360,17 @@
         "views": 12
       },
       {
-        "path": "/article/why-the-gap-between-companies-using-ai-is-widening-and-what-it-means-f",
-        "visits": 9,
-        "views": 9
-      },
-      {
         "path": "/article/how-to-turn-on-take-notes-for-me-in-google-meet-and-choose-who-gets-th",
         "visits": 9,
         "views": 9
       },
       {
         "path": "/article/how-to-use-an-incognito-chat-in-claude-and-keep-it-out-of-your-history",
+        "visits": 9,
+        "views": 9
+      },
+      {
+        "path": "/article/why-the-gap-between-companies-using-ai-is-widening-and-what-it-means-f",
         "visits": 9,
         "views": 9
       },
@@ -41440,7 +41440,7 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-generate-images-with-google-gemini-a-beginner-s-guide",
+        "path": "/article/how-to-find-your-google-meet-recordings-transcripts-and-notes",
         "visits": 1,
         "views": 1
       },
@@ -41455,12 +41455,12 @@
         "views": 1
       },
       {
-        "path": "/article/use-qwen-to-draft-a-polite-refund-request-when-a-product-arrives-damag",
+        "path": "/es/article/getting-started-with-kimi-a-beginner-s-guide",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/es/article/getting-started-with-kimi-a-beginner-s-guide",
+        "path": "/article/use-qwen-to-draft-a-polite-refund-request-when-a-product-arrives-damag",
         "visits": 1,
         "views": 1
       },
@@ -41485,22 +41485,22 @@
         "views": 1
       },
       {
-        "path": "/article/set-up-alexa-voice-profiles-so-each-family-member-gets-their-own-brief",
-        "visits": 1,
-        "views": 1
-      },
-      {
         "path": "/article/ai-made-simple-a-gentle-first-guide-for-beginners",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/turning-messy-meeting-notes-into-a-follow-up-email-with-kimi",
+        "path": "/article/set-up-alexa-voice-profiles-so-each-family-member-gets-their-own-brief",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/article/how-to-turn-on-prioritize-my-inbox-with-copilot-in-outlook-step-by-ste",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/turning-messy-meeting-notes-into-a-follow-up-email-with-kimi",
         "visits": 1,
         "views": 1
       },
@@ -41565,7 +41565,7 @@
         "views": 1
       },
       {
-        "path": "/hu/article/how-to-run-your-first-viral-chatgpt-trend-prompt-from-start-to-finish",
+        "path": "/article/how-to-set-up-gemini-as-your-default-helper-on-an-android-phone",
         "visits": 1,
         "views": 1
       },
@@ -41575,17 +41575,17 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-set-up-gemini-as-your-default-helper-on-an-android-phone",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/article/generate-creative-story-ideas-using-deepseek-s-chat-interface",
+        "path": "/hu/article/how-to-run-your-first-viral-chatgpt-trend-prompt-from-start-to-finish",
         "visits": 1,
         "views": 1
       },
       {
         "path": "/article/use-alexa-as-a-meeting-timer-and-pomodoro-helper-on-work-breaks",
+        "visits": 1,
+        "views": 1
+      },
+      {
+        "path": "/article/generate-creative-story-ideas-using-deepseek-s-chat-interface",
         "visits": 1,
         "views": 1
       },
@@ -41625,12 +41625,12 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-use-minimax-for-a-reusable-writing-prompt-you-can-save",
+        "path": "/article/plan-a-family-weekend-getaway-with-deepseek-a-step-by-step-guide",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/plan-a-family-weekend-getaway-with-deepseek-a-step-by-step-guide",
+        "path": "/article/how-to-use-minimax-for-a-reusable-writing-prompt-you-can-save",
         "visits": 1,
         "views": 1
       },
@@ -41650,12 +41650,12 @@
         "views": 1
       },
       {
-        "path": "/article/how-to-plan-a-family-road-trip-with-kid-friendly-stops-and-breaks",
+        "path": "/article/how-to-summarize-a-long-youtube-video-in-60-seconds-with-any-ai",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/how-to-summarize-a-long-youtube-video-in-60-seconds-with-any-ai",
+        "path": "/article/how-to-plan-a-family-road-trip-with-kid-friendly-stops-and-breaks",
         "visits": 1,
         "views": 1
       },
@@ -41790,17 +41790,17 @@
         "views": 1
       },
       {
+        "path": "/es/article/using-perplexity-ai-for-quick-study-summaries-and-exam-prep",
+        "visits": 1,
+        "views": 1
+      },
+      {
         "path": "/article/practice-job-interview-questions-with-deepseek",
         "visits": 1,
         "views": 1
       },
       {
-        "path": "/article/how-to-find-your-google-meet-recordings-transcripts-and-notes",
-        "visits": 1,
-        "views": 1
-      },
-      {
-        "path": "/es/article/using-perplexity-ai-for-quick-study-summaries-and-exam-prep",
+        "path": "/article/how-to-generate-images-with-google-gemini-a-beginner-s-guide",
         "visits": 1,
         "views": 1
       },

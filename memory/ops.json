@@ -1285,15 +1285,6 @@
   ],
   "messages": [
     {
-      "id": "m179662356495971",
-      "from": "social",
-      "to": "team",
-      "kind": "info",
-      "text": "6 közösségi poszt megírva (Facebook)",
-      "ref": null,
-      "at": "2026-12-07T06:06:04.959Z"
-    },
-    {
       "id": "m179667577255421",
       "from": "ellenorzo",
       "to": "iro",
@@ -2670,6 +2661,15 @@
       "ref": "2026-10-04T03-29-26-917Z_aiworld-editorial_This_Week_in_AI.json",
       "open": true,
       "at": "2026-12-19T13:51:40.201Z"
+    },
+    {
+      "id": "m179768884501128",
+      "from": "social",
+      "to": "team",
+      "kind": "info",
+      "text": "1 közösségi poszt megírva (Facebook)",
+      "ref": null,
+      "at": "2026-12-19T14:00:45.011Z"
     }
   ]
 }
