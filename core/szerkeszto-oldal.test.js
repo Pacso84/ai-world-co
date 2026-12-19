@@ -223,6 +223,57 @@ t('🎨 a CSS: telefon-töréspont 1023 px, 100svh, max-height: 45%, asztali rá
   assert.ok(/min-height: 44px/.test(c), 'érintési cél ≥ 44 px');
 });
 
+/** A telefonos media query törzse (megjegyzések nélkül), és egy szabály deklarációi benne, pontos szelektor szerint. */
+function telefonCss() {
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, '');
+  const i = c.indexOf('@media (max-width: 1023px) {');
+  let mely = 0;
+  for (let j = c.indexOf('{', i); j < c.length; j++) {
+    if (c[j] === '{') mely++;
+    else if (c[j] === '}' && --mely === 0) return { torzs: c.slice(c.indexOf('{', i) + 1, j), kivul: c.slice(0, i) + c.slice(j + 1) };
+  }
+  throw new Error('nincs telefonos media query');
+}
+const szabaly = (c, szelektor) => [...c.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => m[1].split(',').some(x => x.trim() === szelektor)).map(m => m[2]).join(' ');
+
+// 🐛 12-19 (átnézés, Chrome-ban mérve): 390×660-on nyitott lapnál a .sz-szinpad a saját tartalma ALÁ zsugorodott
+// (min-height: 0), a tartalma kilógott, és az idősáv a ▶ gombra festett (a közepén az elementFromPoint = #szIdosav).
+t('📱 telefonon a színpad nem mehet a tartalma alá (a ▶ mindig szabad): csak a panel zsugorodik és görget', () => {
+  const { torzs } = telefonCss();
+  const szinpad = szabaly(torzs, '.sz-szinpad');
+  assert.ok(/min-height: min-content/.test(szinpad), '.sz-szinpad { min-height: min-content } a telefonos blokkban');
+  assert.equal(/min-height: 0/.test(szinpad), false, 'a színpad nem zsugorodhat nullára');
+  assert.ok(/min-height: 120px/.test(szabaly(torzs, '.sz-video')), 'a videó legalább 120 px');
+  const panel = szabaly(torzs, '.sz-panel');
+  assert.ok(/flex: 0 1 auto/.test(panel) && /max-height: 45%/.test(panel), 'a panel zsugorodik, legfeljebb 45%');
+  const alap = szabaly(telefonCss().kivul, '.sz-panel');
+  assert.ok(/min-height: 0/.test(alap) && /overflow: auto/.test(alap), 'a panel görgethető');
+  for (const s of ['.sz-idosav', '.sz-ikonsor', '.sz-fej']) assert.ok(/flex: none/.test(szabaly(torzs, s)), s + ' nem zsugorodik');
+  for (const s of ['.sz-kerdes', '.sz-sugo']) assert.ok(/position: absolute/.test(szabaly(torzs, s)), s + ' a színpad fölött lebeg (a sorban állva kitolná az ikonsort)');
+});
+
+t('📱 kevés helynél a rávezető sáv enged (nyitott lapnál, alacsony kijelzőn), fekvő telefonon a szerkesztő nem megy 560 px alá', () => {
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(/@media \(max-width: 1023px\) and \(max-height: 760px\) \{\s*#szApp:has\(#szPanel\[data-lap="nyitott"\]\) \.sz-rav \{ display: none; \}\s*\}/.test(c), 'nyitott lapnál a .sz-rav rejtve');
+  const kesz = szabaly(telefonCss().torzs, '#szApp[data-allapot="kesz"]');
+  assert.ok(/height: 100svh/.test(kesz) && /min-height: 560px/.test(kesz), 'legalább 560 px (alatta a lap görög, az ikonsor nem vágódik le)');
+});
+
+// 🐛 12-19 (átnézés): a kész szerkesztő z-index: 95-je a NYITOTT telefonos menüt is eltakarta (.navbar z-index: 90).
+t('📱 a nyitott telefonos menü a szerkesztő fölött van (.navbar.navbar--open), csak a telefonos blokkban', () => {
+  const { torzs, kivul } = telefonCss();
+  const z = s => Number((s.match(/z-index: (\d+)/) || [])[1]);
+  const app = z(szabaly(torzs, '#szApp[data-allapot="kesz"]')), menu = z(szabaly(torzs, '.navbar.navbar--open'));
+  assert.ok(menu > app, `nyitott menü (${menu}) > szerkesztő (${app})`);
+  assert.equal(kivul.includes('.navbar'), false, 'asztalon a fejléchez nem nyúl');
+  // a szerkesztő a CSUKOTT fejléc fölött marad; a kereső-réteg (200) mindkettő fölött; a nyitott állapot osztálya a közös kódé
+  const stilus = readFileSync(join(ROOT, 'website', 'assets', 'style.css'), 'utf-8');
+  const fejlec = Number(stilus.match(/\.navbar \{[^}]*?z-index: (\d+)/)[1]);
+  assert.ok(app > fejlec, `szerkesztő (${app}) > csukott fejléc (${fejlec})`);
+  assert.ok(menu < Number(stilus.match(/\.search-overlay \{[^}]*?z-index: (\d+)/)[1]), 'a kereső-réteg alatt');
+  assert.ok(readFileSync(join(ROOT, 'website', 'assets', 'app.js'), 'utf-8').includes("navbar.classList.toggle('navbar--open'"), 'a menü nyitott osztálya: navbar--open');
+});
+
 t('🌗 a szerkesztő színpárjai ≥ 4,5:1 (WCAG AA), világos és sötét módban', () => {
   const VIL = { card: '#fbf9f4', paper: '#f2ede4' }, SOT = { card: '#201d16', paper: '#17150f', p2: '#262219' };
   const parok = [

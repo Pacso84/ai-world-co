@@ -265,16 +265,21 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 @media (max-width: 1023px) {
   .sz-app { display: flex; flex-direction: column; height: auto; min-height: 0; margin: 14px 0; }
   /* kész állapot: a teljes képernyő; a ragadós menüsor (z 90) és a csevegő-gomb (z 60) fölé, hogy semmi ne takarja */
-  #szApp[data-allapot="kesz"] { height: 100svh; position: relative; z-index: 95; border-radius: 0; scroll-margin-top: 0; }
+  /* (min-height: fekvő telefonon a lap görög, különben az ikonsor vágódna le alul) */
+  #szApp[data-allapot="kesz"] { height: 100svh; min-height: 560px; position: relative; z-index: 95; border-radius: 0; scroll-margin-top: 0; }
+  /* …de a NYITOTT menü (app.js: .navbar--open) a szerkesztő fölé kerül, különben kilátszó fejlécnél eltakarná */
+  .navbar.navbar--open { z-index: 96; }
   .sz-fej { order: 1; flex: none; flex-wrap: wrap; gap: 6px; min-height: 56px; padding: 6px 8px; }
   .sz-gomb--tel-ikon { width: 44px; padding: 0; }
   .sz-gomb--tel-ikon .sz-gomb-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .sz-fej .sz-gomb--fo { min-width: 0; max-width: 62%; padding: 0 12px; font-size: 14px; }
   .sz-fej .sz-gomb--fo .sz-gomb-l { overflow: hidden; text-overflow: ellipsis; }
   .sz-inapp { flex-basis: 100%; max-width: none; }
-  .sz-kerdes, .sz-sugo { order: 2; flex: none; align-self: stretch; width: auto; margin: 8px; }
+  /* a kérdés és a súgó a színpad FÖLÖTT lebeg (mint asztalon): a sorban állva kitolná alul az ikonsort */
+  .sz-kerdes, .sz-sugo { position: absolute; top: 57px; left: 8px; right: 8px; width: auto; margin: 0; }
   .sz-oldal { display: none; }
-  .sz-szinpad { order: 3; flex: 1 1 auto; gap: 8px; padding: 8px; }
+  /* a színpad NEM mehet a tartalma alá (különben az idősáv a ▶ gombra fest): helyszűkében csak a .sz-panel zsugorodik, az görget */
+  .sz-szinpad { order: 3; flex: 1 1 auto; min-height: min-content; gap: 8px; padding: 8px; }
   .sz-rav { order: -1; }
   .sz-video { min-height: 120px; }
   .sz-allapotsor { order: 1; max-width: none; padding: 0 4px; }
@@ -301,6 +306,10 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
   #szApp[data-allapot="ures"] .sz-fej, #szApp[data-allapot="ures"] .sz-idosav, #szApp[data-allapot="ures"] .sz-panel,
   #szApp[data-allapot="ures"] .sz-ikonsor, #szApp[data-allapot="ures"] .sz-huzd-sz { display: none; }
   .sz-huzd { min-height: 260px; }
+}
+/* alacsony telefonon nyitott lapnál a rávezető sáv enged: a ▶, a videó és az ikonsor marad, a lapnak is jut hely (csukva visszajön) */
+@media (max-width: 1023px) and (max-height: 760px) {
+  #szApp:has(#szPanel[data-lap="nyitott"]) .sz-rav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sz-sav > i { transition: none; } }
 `;
