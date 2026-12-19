@@ -18,6 +18,7 @@
 // ===================================================================
 
 import assert from 'assert/strict';
+import { readFileSync } from 'fs';
 import {
   KINDS, KIND_ORDER, DEFAULT_KIND, TOOL_KINDS,
   kindOf, isClassified, isAssistant, unclassified, scanGuideToolNames
@@ -119,6 +120,18 @@ t('🔒 MINDEN megjelent útmutató cége/eszköze BE VAN SOROLVA', () => {
   const hianyzoEszkoz = unclassified(tools);
   assert.deepEqual(hianyzoEszkoz, [],
     'BESOROLATLAN ESZKÖZ egy megjelent útmutatóban → vedd fel a core/tool-kinds.js-be: ' + hianyzoEszkoz.join(', '));
+});
+
+t('🔒 MINDEN ismert eszköznév (website/tool-links.json) be van sorolva — MÉG a megjelenés ELŐTT', () => {
+  // 2026-12-19: az ElevenCreative 12-10 óta ott állt a tool-links.json-ban, de itt senki nem sorolta be —
+  // a hiány csak akkor derült ki, amikor az első útmutatója már kint volt (ugyanígy járt a Docs, a Meet
+  // és a Family Link). Új eszköz felvételekor ez a teszt azonnal szól, nem az első cikknél.
+  const l = JSON.parse(readFileSync(new URL('../website/tool-links.json', import.meta.url), 'utf-8'));
+  const nevek = [...Object.keys(l.tools), ...Object.keys(l.companies),
+    ...Object.entries(l.ceg_eszkozok).flatMap(([ceg, m]) => [ceg, ...Object.keys(m)])];
+  assert.ok(nevek.length > 60, 'gyanúsan kevés név a tool-links.json-ban: ' + nevek.length);
+  const hianyzo = unclassified(nevek);
+  assert.deepEqual(hianyzo, [], 'ISMERT, DE BESOROLATLAN ESZKÖZ → core/tool-kinds.js: ' + hianyzo.join(', '));
 });
 
 t('📌 a cég-besorolás a /tools csoportosítását adja — és tartja a user szabályát', () => {

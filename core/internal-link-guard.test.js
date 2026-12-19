@@ -56,6 +56,16 @@ t('🔑 a belső hivatkozásokat kiszedi, a KÜLSŐKET nem', () => {
   assert.deepEqual([...l].sort(), ['/guides', '/tools']);
 });
 
+t('🔑 a <script>-ben álló kódrészlet NEM link (2026-12-19: 3 hamis riasztás a Promptépítőről)', () => {
+  // A VALÓDI minta: core/promptepito.js böngészős kódja összefűzéssel rak össze egy linket, és az őr a
+  // nyers kódot vette címnek → „HALOTT BELSŐ LINK: /'%20+%20esc((o%20&&…" ment a userhez naponta.
+  const l = belsoLinkek(`<a href="/guides">x</a>
+    <script>h += '<a href="' + esc((o && o.lp) || '') + '/tools">' + esc(u.noneL) + '</a>';</script>
+    <SCRIPT type="module">k = '<a href="/nincs-ilyen">';</SCRIPT >
+    <a href="/prompts">y</a>`, '/hu/prompt-builder');
+  assert.deepEqual([...l].sort(), ['/guides', '/prompts'], 'a szkript UTÁNI valódi linknek meg kell maradnia');
+});
+
 t('🔑 a RELATÍV linket is feloldja (ez az első változatomból KIMARADT)', () => {
   // A főoldal kártyái `href="article/…"` alakúak, vezető `/` NÉLKÜL. Az első
   // szűrőm ezeket eldobta, és a főoldalról NULLA cikk-linket látott — az őr

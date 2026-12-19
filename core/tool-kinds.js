@@ -77,6 +77,7 @@ const ASSISTANT_NAMES = [
   'Google', 'Meta', 'Microsoft', 'Mistral', 'NVIDIA', 'OpenAI', 'Perplexity',
   'Perplexity AI', 'xAI',
   // eszközök
+  'GPT-5.6',            // a ChatGPT modellje (tool-links.json: chatgpt.com) — 2026-12-19
   'Alexa', 'Alexa+', 'Apple Intelligence', 'ChatGPT', 'ChatRTX', 'Claude',
   'Copilot', 'DeepSeek Chat', 'Gemini', 'GitHub Copilot', 'Grok', 'Le Chat',
   // KÜLÖN a 'Copilot'-tól (2026-08-29): a Microsoft 365 Copilot FIZETŐS,
@@ -111,12 +112,16 @@ const IMAGE_NAMES = [
   'Gemini Omni',        // Google videómodell (a Gemini appban a Veót váltja; gemini.google/overview/video-generation) — 2026-11-06
   'Stable Diffusion',   // Hugging Face-en futtatva, de képmodell
   'Pomelli',            // Google Labs: termékfotóból reklámképet és promóvideót ÁLLÍT ELŐ — nem chat (2026-12-15)
+  'Google Flow', 'Flow',   // Google videókészítő (Veo) — videót ÁLLÍT ELŐ (2026-12-19)
+  'Google Vids', 'Vids',   // Google videókészítő alkalmazás — videót ÁLLÍT ELŐ (2026-12-19)
   'Upscayl'             // AI-képfelnagyító
 ];
 
 /** Vállalati adat / BI. Ma NINCS élő útmutatónk ide — szándékosan bent marad. */
 const DATA_NAMES = [
-  'Databricks'          // az egyetlen útmutatóját 2026-08-17-én visszavontuk
+  'Databricks',         // az egyetlen útmutatóját 2026-08-17-én visszavontuk
+  'Genie One',          // a Databricks adat-asszisztense, céges előfizetéssel
+  'Snowflake'           // vállalati adatplatform (2026-12-19)
 ];
 
 /**
@@ -130,6 +135,7 @@ const OTHER_NAMES = [
   'Hugging Face',       // modell- és adathalmaz-tárhely, nem chatbot
   'Suno.ai', 'Suno',    // zenegenerálás — se nem chat, se nem kép
   'ElevenLabs',         // MI-hang (felolvasás, hangeffekt, átírás) — 2026-11-03 új forrás, nem chatbot
+  'ElevenCreative',     // az ElevenLabs hang- és videóműhelye, nem chatbot — 2026-12-19-i útmutató
   'Zapier',             // munkafolyamat-automatizálás (AI by Zapier), nem chatbot — 2026-10-07-i hír
   'Samsung',            // készülékgyártó (telefon, óra, gyűrű) — a fő terméke nem chatbot; 2026-11-04-i alvási apnoé útmutató
   'Galaxy Ring', 'Galaxy Watch',      // a Samsung viselhető eszközei (egészség-funkciók), nem chatbot

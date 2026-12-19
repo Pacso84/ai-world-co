@@ -49,7 +49,10 @@ export function belsoLinkek(html, oldalUt = '/') {
   const ki = new Set();
   if (typeof html !== 'string' || !html) return ki;
   const alap = 'https://aiworldhq.com' + (String(oldalUt || '/').startsWith('/') ? oldalUt : '/' + oldalUt);
-  for (const m of html.matchAll(/href="([^"]+)"/g)) {
+  // ⚠️ A <script> TARTALMA KÓD, NEM LINK (2026-12-19): a Promptépítő böngészős kódjában összefűzött
+  // `href="' + … + '/tools"` három hamis „halott linket" adott. A lap HTML-jében álló linkek maradnak.
+  const lap = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
+  for (const m of lap.matchAll(/href="([^"]+)"/g)) {
     const nyers = String(m[1]).trim();
     if (!nyers || /^(mailto:|tel:|javascript:|data:|#)/i.test(nyers)) continue;
     let u;
