@@ -5,7 +5,7 @@ import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
-  TORTENET_MAX, tortenetUj, tortenetLep, tortenetVissza, tortenetElore, vanVissza, vanElore,
+  TORTENET_MAX, tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore,
   EQ_SAVOK, EQ_KESZ, EQ_MAX_DB, eqErtekek, eqParameterek,
   idoX, xIdo, csikCelpontok, hullam, letoltesGomb, kontraszt,
   sorSzerkesztes, szavakJavitva
@@ -27,6 +27,16 @@ t('↶ történet: lép, vissza, előre; új lépés törli a jövőt; 50 a plaf
   assert.equal(h.mult.length, 50);
   assert.equal(TORTENET_MAX, 50);
   assert.equal(tortenetVissza(tortenetUj({ a: 0 })).most.a, 0, 'üres történetből a vissza nem dob');
+});
+t('↶ történet átírása (tortenetAtir): minden állapotban, az egymás mellé került azonosak összeolvadnak, a bemenet érintetlen', () => {
+  const ki = x => Object.assign({}, x, { zaj: 'ki' });
+  let h = tortenetUj({ zaj: 'ki', b: 1 });
+  h = tortenetLep(h, { zaj: 'be', b: 1 }); h = tortenetLep(h, { zaj: 'be', b: 2 }); h = tortenetLep(h, { zaj: 'ki', b: 2 }); h = tortenetLep(h, { zaj: 'ki', b: 3 });
+  h = tortenetVissza(tortenetVissza(h));   // most: { be, 2 }, jövő: { ki, 2 }, { ki, 3 }
+  const elotte = JSON.stringify(h);
+  assert.deepEqual(tortenetAtir(h, ki), { mult: [{ zaj: 'ki', b: 1 }], most: { zaj: 'ki', b: 2 }, jovo: [{ zaj: 'ki', b: 3 }] });
+  assert.equal(JSON.stringify(h), elotte);
+  assert.deepEqual(tortenetAtir(tortenetLep(tortenetUj({ zaj: 'ki' }), { zaj: 'be' }), ki), tortenetUj({ zaj: 'ki' }), 'nem marad hatástalan ↶');
 });
 t('↶ történet: előre-vissza oda-vissza, a vanVissza/vanElore jelez, nem módosít a bemeneten', () => {
   const h0 = tortenetUj({ a: 0 });

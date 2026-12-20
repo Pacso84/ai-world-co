@@ -107,15 +107,16 @@ export function feliratLetrehoz(el, S, st, cb) {
     cb.kesz();
   }
 
-  /** A vezérlő minden változásnál hívja: elindítja vagy leállítja a felismerést. true = a beleégetendő felirat készül, a renderelés várjon. */
-  function kell() {
+  /** A vezérlő minden változásnál hívja: elindítja vagy leállítja a felismerést. `foglalt`: előbb a zajszűrés fut le (a kettő együtt
+   *  telefonon sok), utána újra hív. true = a beleégetendő felirat készül vagy sorra vár, a renderelés várjon. */
+  function kell(foglalt) {
     const b = st.beall;
     const be = b.felirat !== 'ki' && st.elemzes === 'kesz' && st.pcm16.length > 0;
     if (!be || hibas !== b.nyelv) hibas = '';
     const induljon = be && !kesz.has(b.nyelv);
     if (fut && (!induljon || fut.nyelv !== b.nyelv)) leallit();
-    if (induljon && !fut && !hibas) indit(b.nyelv);
-    return !!fut && b.felirat === 'beegetve';
+    if (induljon && !fut && !hibas && !foglalt) indit(b.nyelv);
+    return induljon && !hibas && b.felirat === 'beegetve';
   }
 
   // ── szavak, sorok ────────────────────────────────────────────────────────────
@@ -312,6 +313,7 @@ export function feliratLetrehoz(el, S, st, cb) {
       return f && !f.szavak.length ? S.vago.hibak.nincsBeszed : '';
     },
     elbukott: () => !!hibas,
+    dolgozik: () => !!fut,
     /** Hiba után: a következő kell() újra megpróbálja. */
     ujra() { hibas = ''; },
     /** Új fájl: a futó felismerés leáll, a régi videó szavai elfelejtve. */

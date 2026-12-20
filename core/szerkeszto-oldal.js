@@ -130,7 +130,7 @@ function panelTorzs(id, sz, v) {
         <div class="sz-eq" id="szEqSajat" hidden>
           <p class="sz-mag">${esc(s.sajatTipp)}</p>
           <div class="sz-eq-savok">${EQ_SAVOK.map((sav, i) =>
-            `<label class="sz-eq-sav"><input type="range" min="-${EQ_MAX_DB}" max="${EQ_MAX_DB}" step="1" value="0" data-sav="${i}" aria-label="${esc(s.savNev[i])}"><span>${esc(s.savNev[i])}</span><small>${hz(sav.f)}</small></label>`).join('')}</div>
+            `<label class="sz-eq-sav"><input type="range" min="-${EQ_MAX_DB}" max="${EQ_MAX_DB}" step="1" value="0" data-sav="${i}" aria-label="${esc(s.savNev[i])}"><span>${esc(s.savNev[i])}</span><small>${hz(sav.f)}</small><b class="sz-eq-db" aria-hidden="true">0 dB</b></label>`).join('')}</div>
         </div>`;
 }
 
@@ -252,11 +252,13 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 .sz-select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
 .sz-figy { margin: 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--c-creative, #b7791f) 13%, var(--card)); font-size: 13px; line-height: 1.45; color: var(--ink); }
 .sz-hallgat { display: flex; flex-wrap: wrap; gap: 8px; }
+.sz-hallgat button[aria-pressed="true"] { border-color: var(--sz-akc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sz-akc) 35%, transparent); }
 .sz-eq { display: flex; flex-direction: column; gap: 10px; }
 .sz-eq-savok { display: flex; justify-content: space-between; gap: 4px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
 .sz-eq-sav { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 4px; min-width: 0; font-size: 11.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--ink); overflow-wrap: anywhere; }
 .sz-eq-sav input { width: 44px; height: 130px; margin: 0; writing-mode: vertical-lr; direction: rtl; accent-color: var(--sz-akc); }
 .sz-eq-sav small { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sz-halvany); }
+.sz-eq-db { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* idősáv (alul) — a tartalmát a vezérlő rajzolja (Task 6, idosav.js) */
 .sz-idosav { grid-area: ido; position: relative; min-width: 0; min-height: 0; padding: 10px 16px 12px; overflow: hidden; background: var(--card); border-top: 1px solid var(--line); }
@@ -301,10 +303,11 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
   .sz-ib[aria-expanded="true"] .sz-ik { outline: 3px solid color-mix(in srgb, var(--sz-akc) 45%, transparent); outline-offset: 2px; }
   /* EQ telefonon: vízszintes csúszkák soronként (görgethető lapban a függőleges csúszka a görgetéssel ütközne) */
   .sz-eq-savok { flex-direction: column; gap: 2px; padding: 6px 10px; }
-  .sz-eq-sav { flex-direction: row; gap: 10px; text-align: left; font-size: 12.5px; }
-  .sz-eq-sav span { order: -2; flex: none; width: 7.5em; }
-  .sz-eq-sav small { order: -1; flex: none; width: 4.5em; }
-  .sz-eq-sav input { flex: 1; width: auto; height: 44px; writing-mode: horizontal-tb; direction: ltr; }
+  .sz-eq-sav { flex-direction: row; gap: 8px; text-align: left; font-size: 12.5px; }
+  .sz-eq-sav span { order: -1; flex: none; width: 7.5em; }
+  .sz-eq-sav small { display: none; }   /* a Hz helyett a csúszka kap helyet */
+  .sz-eq-db { flex: none; width: 3.8em; text-align: right; }
+  .sz-eq-sav input { flex: 1; min-width: 0; width: auto; height: 44px; writing-mode: horizontal-tb; direction: ltr; }
   /* üres állapot telefonon: csak a nagy választó gomb (a fejsor, idősáv, lap és ikonsor fájl nélkül nem kell) */
   #szApp[data-allapot="ures"] .sz-fej, #szApp[data-allapot="ures"] .sz-idosav, #szApp[data-allapot="ures"] .sz-panel,
   #szApp[data-allapot="ures"] .sz-ikonsor, #szApp[data-allapot="ures"] .sz-huzd-sz { display: none; }

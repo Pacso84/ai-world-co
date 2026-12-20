@@ -41,6 +41,18 @@ export function tortenetVissza(t) {
   return { mult: t.mult.slice(0, -1), most: t.mult[t.mult.length - 1], jovo: [t.most].concat(t.jovo) };
 }
 
+/** Minden állapot átírása `fv`-vel (a múlté és a jövőé is), új lépés NÉLKÜL; az így egymás mellé került azonos állapotok
+ *  összeolvadnak, hogy ne maradjon hatástalan ↶. A bemenetet nem módosítja. */
+export function tortenetAtir(t, fv) {
+  const egyezik = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const mult = t.mult.map(fv), most = fv(t.most), jovo = t.jovo.map(fv);
+  return {
+    mult: mult.filter((x, i) => !egyezik(x, i + 1 < mult.length ? mult[i + 1] : most)),
+    most,
+    jovo: jovo.filter((x, i) => !egyezik(x, i ? jovo[i - 1] : most))
+  };
+}
+
 /** Egy lépés előre; ha nincs hova, ugyanazt a történetet adja. */
 export function tortenetElore(t) {
   if (!vanElore(t)) return t;

@@ -244,6 +244,17 @@ t('👆 a választógombok magassága ÉS szélessége is ≥ 44 px', () => {
 
 // 🐛 12-19 (átnézés, Chrome-ban mérve): 390×660-on nyitott lapnál a .sz-szinpad a saját tartalma ALÁ zsugorodott
 // (min-height: 0), a tartalma kilógott, és az idősáv a ▶ gombra festett (a közepén az elementFromPoint = #szIdosav).
+t('🎚️ minden csúszkának látható dB-értéke van (a felolvasó a csúszkától kapja); telefonon 44 px magas, és a Hz nem veszi el a helyét', () => {
+  for (const ny of NYELVEK) {
+    const eq = elem(LAP[ny], 'szEqSajat').html;
+    assert.equal(db(/<b class="sz-eq-db" aria-hidden="true">0 dB<\/b>/g, eq), 5, ny);
+  }
+  const { torzs } = telefonCss();
+  assert.ok(/height: 44px/.test(szabaly(torzs, '.sz-eq-sav input')));
+  assert.ok(/display: none/.test(szabaly(torzs, '.sz-eq-sav small')));
+  assert.ok(css(html).includes('.sz-hallgat button[aria-pressed="true"]'), 'látszik, melyik részlet szól');
+});
+
 t('📱 telefonon a színpad nem mehet a tartalma alá (a ▶ mindig szabad): csak a panel zsugorodik és görget', () => {
   const { torzs } = telefonCss();
   const szinpad = szabaly(torzs, '.sz-szinpad');

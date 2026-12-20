@@ -68,7 +68,7 @@ async function eqBetolt() {
 function hamisParam(v) { return { value: v }; }
 function hamisCtx(nev, naplo) {
   return class {
-    constructor(...arg) { this.arg = arg; this.nev = nev; this.state = 'suspended'; this.destination = { nev: 'cel' }; naplo.kontextusok.push(this); }
+    constructor(...arg) { this.arg = arg; this.nev = nev; this.state = 'suspended'; this.currentTime = 0; this.destination = { nev: 'cel' }; naplo.kontextusok.push(this); }
     createBiquadFilter() {
       const f = { type: null, frequency: hamisParam(0), gain: hamisParam(0), Q: hamisParam(1), kotesek: [], connect(x) { f.kotesek.push(x); }, disconnect() { f.kotesek = []; } };
       naplo.szurok.push(f); return f;
@@ -76,7 +76,8 @@ function hamisCtx(nev, naplo) {
     createMediaElementSource(m) {
       if (naplo.forrasHiba || m.forrasVan) { const e = new Error('InvalidStateError'); e.name = 'InvalidStateError'; throw e; }
       m.forrasVan = true; naplo.elemek.push(m); const s = { kotesek: [], connect(x) { s.kotesek.push(x); }, disconnect() { s.kotesek = []; } }; naplo.forrasok.push(s); return s; }
-    createBufferSource() { const s = { buffer: null, kotesek: [], connect(x) { s.kotesek.push(x); }, start() { s.inditva = true; } }; naplo.bufferForrasok.push(s); return s; }
+    createBufferSource() { const s = { buffer: null, kotesek: [], connect(x) { s.kotesek.push(x); }, disconnect() { s.kotesek = []; }, start(m, tol) { s.inditva = true; s.tol = tol; }, stop() { s.inditva = false; } }; naplo.bufferForrasok.push(s); return s; }
+    createGain() { const g = { gain: hamisParam(1), kotesek: [], connect(x) { g.kotesek.push(x); }, disconnect() { g.kotesek = []; } }; naplo.nemitok.push(g); return g; }
     async resume() { this.state = 'running'; }
     async close() { this.state = 'closed'; }
     async startRendering() { if (naplo.renderHiba) throw new Error('render'); return { kiment: true, arg: this.arg }; }
@@ -84,13 +85,14 @@ function hamisCtx(nev, naplo) {
 }
 function hamisMedia() {
   const figyelok = {};
-  return { addEventListener(n, f) { figyelok[n] = f; }, removeEventListener(n) { delete figyelok[n]; }, jatsz() { if (figyelok.play) figyelok.play(); }, figyelok };
+  return { paused: true, seeking: false, currentTime: 0, addEventListener(n, f) { figyelok[n] = f; }, removeEventListener(n) { delete figyelok[n]; }, jatsz() { if (figyelok.play) figyelok.play(); }, figyelok };
 }
 async function kornyezet(fn) {
-  const naplo = { kontextusok: [], szurok: [], elemek: [], forrasok: [], bufferForrasok: [] };
+  const naplo = { kontextusok: [], szurok: [], elemek: [], forrasok: [], bufferForrasok: [], nemitok: [] };
   const regi = { AudioContext: globalThis.AudioContext, OfflineAudioContext: globalThis.OfflineAudioContext };
   globalThis.AudioContext = hamisCtx('elo', naplo);
   globalThis.OfflineAudioContext = hamisCtx('offline', naplo);
+  globalThis.requestAnimationFrame ??= () => 0; globalThis.cancelAnimationFrame ??= () => {};   // Node-ban nincs
   try { await fn(naplo, await eqBetolt()); }
   finally { globalThis.AudioContext = regi.AudioContext; globalThis.OfflineAudioContext = regi.OfflineAudioContext; }
 }
@@ -300,6 +302,63 @@ t('🛑 eqAlkalmaz: megszakításnál a render hibája továbbdobódik (nem nyel
     naplo.renderHiba = true;
     const jel = { aborted: true };
     await assert.rejects(() => eqAlkalmaz([darab(1000, 0.1)], [3, 0, 0, 0, 0], jel), /render/);
+  });
+});
+
+// ---------- eqElo.csere: a videó saját hangja helyett a zajszűrt hang (12-20, Task 8) ----------
+t('🔊 eqElo.csere: a szűrt hang a szűrőkön át szól, a videó saját hangja elnémul (de köt: különben a kép megállna); null = vissza', async () => {
+  await alkalmazKornyezet(async (naplo, { eqElo }) => {
+    const m = hamisMedia(), e = eqElo(m);
+    e.csere({ pcm: new Float32Array(3000).fill(0.5), sampleRate: 1000 });   // EQ nélkül is
+    e.beallit(null);
+    const src = naplo.forrasok[0];
+    assert.equal(src.kotesek.length, 1); assert.equal(src.kotesek[0], naplo.nemitok[0]); assert.equal(naplo.nemitok[0].gain.value, 0);
+    assert.equal(naplo.bufferForrasok.length, 0, 'álló videónál nem szól');
+    m.paused = false; m.currentTime = 1.5; m.figyelok.playing();
+    const b = naplo.bufferForrasok[0];
+    assert.deepEqual([b.inditva, b.tol, b.kotesek[0] === naplo.szurok[0]], [true, 1.5, true]);
+    e.megkerul(false); e.beallit(null); assert.equal(naplo.nemitok.length, 1, 'változás nélkül nem köt újra (lejátszás közben kattanna)');
+    naplo.kontextusok[0].currentTime = 1; m.currentTime = 2.51; m.figyelok.timeupdate();
+    assert.equal(naplo.bufferForrasok.length, 1, 'amíg együtt fut a képpel, nem indul újra');
+    m.currentTime = 2.8; m.figyelok.timeupdate();
+    assert.equal(b.inditva, false, 'elcsúszva a régi leáll'); assert.equal(naplo.bufferForrasok[1].tol, 2.8, 'és a képhez igazítva folytatja');
+    e.megkerul(true);
+    assert.equal(naplo.bufferForrasok[1].inditva, false); assert.deepEqual(src.kotesek, [naplo.kontextusok[0].destination], '◫: az eredeti szól');
+    m.currentTime = 2.9; e.megkerul(false); assert.equal(naplo.bufferForrasok[2].inditva, true);
+    m.seeking = true; m.figyelok.seeking(); assert.equal(naplo.bufferForrasok[2].inditva, false, 'ugrás közben csend');
+    m.seeking = false; m.figyelok.seeked(); m.currentTime = 2.92; m.figyelok.timeupdate(); assert.equal(naplo.bufferForrasok[3].inditva, true);
+    e.csere(null); assert.equal(naplo.bufferForrasok[3].inditva, false); assert.deepEqual(src.kotesek, [naplo.szurok[0]]);
+    e.csere({ pcm: new Float32Array(3000), sampleRate: 1000 }); e.bezar();
+    assert.ok(naplo.bufferForrasok.every(x => !x.inditva), 'bezárva nem szól tovább');
+  });
+});
+
+// 🐛 12-20 (Chrome-ban mérve): ugrás után a kép még 100–300 ms-ig állt, a hang közben háromszor is elölről indult (dadogás a vágásnál)
+t('🐛 eqElo.csere: ugrás után a hang megvárja, hogy a kép tényleg haladjon, és EGYSZER indul; a megakadt kép alatt sem ismétel', async () => {
+  await alkalmazKornyezet(async (naplo, { eqElo }) => {
+    const regi = [globalThis.requestAnimationFrame, globalThis.cancelAnimationFrame]; let keret = null;
+    globalThis.requestAnimationFrame = f => { keret = f; return 1; }; globalThis.cancelAnimationFrame = () => { keret = null; };
+    try {
+      const m = hamisMedia(), e = eqElo(m), kep = () => { const f = keret; keret = null; if (f) f(); };
+      e.csere({ pcm: new Float32Array(9000), sampleRate: 1000 });
+      const ctx = naplo.kontextusok[0], db = () => naplo.bufferForrasok.length;
+      m.paused = false; m.currentTime = 4; m.seeking = true; m.figyelok.seeking(); m.seeking = false; m.figyelok.seeked(); m.figyelok.playing();
+      for (let i = 1; i <= 10; i++) { ctx.currentTime = i * 0.03; kep(); }
+      assert.equal(db(), 0, 'a kép még áll');
+      m.currentTime = 4.016; kep();
+      assert.equal(db(), 1, 'a következő képkockánál indul, nem a 250 ms-os timeupdate-nél'); assert.equal(naplo.bufferForrasok[0].tol, 4.016);
+      for (let i = 1; i <= 10; i++) { ctx.currentTime += 0.03; m.figyelok.timeupdate(); kep(); }   // a kép megakadt
+      assert.equal(db(), 1, 'megakadt képnél nem ismétel'); assert.equal(naplo.bufferForrasok[0].inditva, false);
+      m.currentTime = 4.03; kep(); assert.equal(db(), 2); assert.equal(keret, null, 'ha szól, nem kér több képkockát');
+    } finally { [globalThis.requestAnimationFrame, globalThis.cancelAnimationFrame] = regi; }
+  });
+});
+
+t('📞 eqElo: a megszakított (iOS: „interrupted”) hangkimenet a következő lejátszásra újraindul', async () => {
+  await kornyezet(async (naplo, { eqElo }) => {
+    const m = hamisMedia(), e = eqElo(m); e.beallit([1, 0, 0, 0, 0]);
+    naplo.kontextusok[0].state = 'interrupted'; m.jatsz(); await Promise.resolve();
+    assert.equal(naplo.kontextusok[0].state, 'running');
   });
 });
 
