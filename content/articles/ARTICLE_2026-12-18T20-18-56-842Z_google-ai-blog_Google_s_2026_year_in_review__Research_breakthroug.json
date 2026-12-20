@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "written_at": "2026-12-20T03:19:47.103Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0042612,
+    "original_draft": "2026-12-18T20-18-56-842Z_google-ai-blog_Google_s_2026_year_in_review__Research_breakthroug.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/"
+    ],
+    "source_snippet_len": 547,
+    "source_text_via": [
+      "html",
+      "html"
+    ],
+    "source_text_len": 9007,
+    "source_text_key": "81f3b93fd8df97af",
+    "source_overlap_words": 10,
+    "merged_from": 2,
+    "merged_theme": "AI company year-end reviews for 2026",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-20T03:20:19.308Z",
+    "slug": "what-google-and-meta-say-happened-in-ai-in-2026",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 725
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent article that clearly explains Google and Meta's year-end reviews, defines technical terms in plain language (agent, world model, dexterity), maintains balanced and non-comparative framing throughout, includes a thorough 'What this means for you' section with differentiated advice for different reader levels, and ends with a concrete next step.",
+      "_aiCost": 0.0033102,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-20T03:20:41.235Z",
+    "guide_worthy": false,
+    "pairing_reason": "Year-end review roundup covering multiple companies and features, not a single specific tool",
+    "image_v": 2,
+    "image_at": "2026-12-20T03:23:19.711Z",
+    "seo": {
+      "keywords": [
+        "google and meta ai 2026",
+        "google ai year in review 2026",
+        "google gemini models 2026",
+        "meta muse app",
+        "meta ai glasses 2026",
+        "meta teen accounts ai",
+        "google gemini robotics 2.5"
+      ],
+      "seo_title": "Google and Meta's AI Year in Review for 2026",
+      "meta_description": "Google and Meta each published 2026 year-end reviews. See their highlights, from new Gemini models to AI glasses and teen protections.",
+      "keresesek": [
+        "what is google and meta",
+        "what is google and meta ai"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-20T03:24:55.901Z"
+    },
+    "fact_verified_at": "2026-12-20T03:27:34.633Z"
+  },
+  "article_markdown": "---\ntitle: \"What Google and Meta Say Happened in AI in 2026\"\nsubtitle: \"Two year-end reviews show where the big AI companies are heading, and what the changes could mean for your everyday life\"\ncategory: \"ai-news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"ai-news\", \"gemini\", \"meta-ai\", \"year-in-review\", \"getting-started\"]\n---\n\n# What Google and Meta Say Happened in AI in 2026\n\n> **In short:** Google and Meta have each published a 2026 year-end review. Google highlights new Gemini models, robotics and science tools. Meta highlights its Muse app, AI glasses and new teen protections. Both are the companies' own summaries, so treat them as a map of what to watch.\n\nEvery December, the biggest AI companies look back and tell the story of their year. The reviews can read like a press release, but they also show which tools are about to reach your phone, your glasses or your workplace.\n\n## What Google says it worked on\n\nGoogle's review focuses on research. It describes its latest Gemini models, which are the AI models behind many of its products. The company says these models come in different sizes, so developers and businesses can pick a model for the job: a fast, lighter one for high-volume tasks, or a heavier one for complex work.\n\nGoogle also mentions a few areas beyond chat:\n\n- **Robotics**: Gemini Robotics 2.5, which Google says gives robots more dexterity (the ability to handle objects with precision) and better reliability.\n- **World models**: Genie 4, which Google describes as a model that simulates interactive environments in real time. A world model is an AI that learns how a space or scene behaves, so it can predict what happens next.\n- **Cybersecurity**: a model called Gemini Titanium, which Google says will help defenders find and fix software weaknesses. It is rolling out to select partners, not to everyone.\n- **Science and safety**: Google says its work is helping researchers speed up medical discoveries and improve disaster alerts for communities.\n\nGoogle calls this the \"agentic era.\" An agent is an AI that does more than answer questions. It works toward a goal, such as booking a task or sorting a list, with less step-by-step help from you.\n\n## What Meta says it worked on\n\nMeta's review is more focused on products you can touch. Its highlights include:\n\n- **Muse app updates**: Meta says voice and expressive avatars now give you a more natural way to talk with your Muse, its AI assistant.\n- **AI glasses**: Meta says Ray-Ban Meta glasses are helping blind veterans in America regain some independence, and it introduced new glasses and VR glasses at its Connect event.\n- **Business tools**: Meta says Muse can connect to dozens of tools that small businesses already use.\n- **Teen safety**: Meta says it is using AI to remove people under 13 from its services. Parents who supervise Teen Accounts can now see the topics their teen asked Meta AI about in the last seven days.\n- **Sharing**: a feature called Instants, which lets you share photos in the moment with close friends or mutual followers.\n\n## What this means for you\n\n- **In everyday life**: If you use a voice or chat assistant, the trend is toward more natural conversation and tools that handle multi-step tasks. Notice which features reach your app first.\n- **For your business or work**: Google's review points to agents and specialized models, and Meta's points to business connections. Both are worth a look if you already rely on software tools every day.\n- **If you're just getting started**: You do not need to follow every announcement. Pick one feature that matches a real task you have this week, and try it for 10 minutes.\n- **If you already use it**: Compare the features each review lists with what your app actually shows. Rollouts often happen in stages, so a feature described in a review may not appear for everyone at the same time.\n\n## Wrap-up\n\nGoogle and Meta are describing a year of faster models, smarter glasses and stronger teen protections. Because these reviews are the companies' own accounts, they tell you what to look for, not how well each feature works for you. Your next step: open the review that matches the tools you already use, pick one feature it mentions, and check whether it is available in your app today.",
+  "original_title": "Google’s 2026 year in review: Research breakthroughs for the agentic era"
+}

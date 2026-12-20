@@ -1,42 +1,4 @@
 {
-  "2026-11-24": [
-    {
-      "at": "2026-11-24T07:35:52.369Z",
-      "source": "guide-balance",
-      "rejected": "How to Plan a Week of Simple Dinners With Duck.ai",
-      "closest": "Plan a Week's Worth of Family Dinners With One Simple AI Prompt",
-      "score": 0.885,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-11-24T07:35:54.215Z",
-      "source": "guide-balance",
-      "rejected": "Using Duck.ai to Write a Polite Email You've Been Putting Off",
-      "closest": "How to use AI to write quick, polite emails and replies",
-      "score": 0.89,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-11-24T07:35:56.493Z",
-      "source": "guide-balance",
-      "rejected": "Turning Messy Meeting Notes Into a Clear Action List With Duck.ai",
-      "closest": "How to turn a meeting into clear notes and action items with AI",
-      "score": 0.914,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-11-24T19:17:11.560Z",
-      "source": "guide-balance",
-      "rejected": "How to Use Brave Leo to Get a Plain-English Explanation of a Word You Don't Know",
-      "closest": "How to Use Brave Leo to Summarize a Long Article Without Leaving the Page",
-      "score": 0.889,
-      "by": "embedding",
-      "unresolved": 0
-    }
-  ],
   "2026-11-25": [
     {
       "at": "2026-11-25T06:04:49.048Z",
@@ -959,6 +921,44 @@
       "rejected": "Sort a pile of customer emails into complaints, questions, and praise with Coher",
       "closest": "Sort customer feedback into positive, negative, or neutral buckets with Cohere",
       "score": 0.858,
+      "by": "embedding",
+      "unresolved": 0
+    }
+  ],
+  "2026-12-20": [
+    {
+      "at": "2026-12-20T03:22:14.573Z",
+      "source": "guide-balance",
+      "rejected": "Plan a week of dinners from what's already in your fridge using Grok",
+      "closest": "Build a simple weekly meal plan with Grok based on what's in your fridge",
+      "score": 0.892,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-20T03:22:15.109Z",
+      "source": "guide-balance",
+      "rejected": "Turn a confusing letter or bill into plain English with Grok",
+      "closest": "Make sense of a confusing phone, internet, or medical bill in plain English",
+      "score": 0.839,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-20T03:22:16.882Z",
+      "source": "guide-balance",
+      "rejected": "Understand a spreadsheet formula in plain English with Grok",
+      "closest": "How to Explain a Spreadsheet Formula in Plain English and Fix It When It Breaks",
+      "score": 0.832,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-20T03:22:18.394Z",
+      "source": "guide-balance",
+      "rejected": "Plan a weekend trip itinerary with Grok in under ten minutes",
+      "closest": "Plan a weekend getaway itinerary with Grok in 10 minutes",
+      "score": 0.977,
       "by": "embedding",
       "unresolved": 0
     }

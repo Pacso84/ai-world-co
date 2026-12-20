@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "written_at": "2026-12-20T03:19:29.149Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0043147,
+    "original_draft": "2026-12-18T20-19-18-852Z_zapier-blog_ChatGPT_connectors__How_to_connect_ChatGPT_to_othe.json",
+    "source_id": "zapier-blog",
+    "source_name": "Zapier Blog (hivatalos)",
+    "source_link": "https://zapier.com/blog/chatgpt-connectors",
+    "source_links": [
+      "https://zapier.com/blog/chatgpt-connectors",
+      "https://zapier.com/blog/ai-workflows",
+      "https://zapier.com/blog/claude-connectors"
+    ],
+    "source_snippet_len": 1512,
+    "source_text_via": [
+      "html",
+      "html",
+      "html"
+    ],
+    "source_text_len": 9013,
+    "source_text_key": "3454d2123d859d31",
+    "source_overlap_words": 8,
+    "merged_from": 3,
+    "merged_theme": "Zapier AI connector and automation guides",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-20T03:20:35.458Z",
+    "slug": "ai-connectors-explained-how-chatgpt-and-claude-can-work-with-your-othe",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 814
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid explainer with clear structure, friendly tone, good use of analogies (house-sitter/key), and no prohibited content. The vocabulary breakdown section is especially helpful for readers new to this topic.",
+      "_aiCost": 0.0029004,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-20T03:21:11.313Z",
+    "guide_worthy": false,
+    "pairing_reason": "General explainer article about connector concepts, not a specific named feature announcement",
+    "image_v": 2,
+    "image_at": "2026-12-20T03:24:19.440Z",
+    "seo": {
+      "keywords": [
+        "AI connectors explained",
+        "ChatGPT connectors",
+        "Claude connectors",
+        "AI plugins vs connectors",
+        "what is MCP AI",
+        "connect ChatGPT to Google Drive",
+        "connect Claude to Slack",
+        "AI workflow automation"
+      ],
+      "seo_title": "Connectors for ChatGPT and Claude Explained",
+      "meta_description": "Learn how AI connectors, plugins, and MCP let ChatGPT and Claude search and act inside apps like Google Drive, Slack, and GitHub.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-20T03:25:12.526Z"
+    },
+    "fact_verified_at": "2026-12-20T03:27:06.915Z"
+  },
+  "article_markdown": "---\ntitle: \"AI Connectors Explained: How ChatGPT and Claude Can Work With Your Other Apps\"\nsubtitle: \"A plain-language guide to connectors, plugins, and MCP, and why they let an AI chatbot do tasks, not just talk about them.\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"connectors\", \"chatgpt\", \"claude\", \"automation\", \"getting-started\"]\n---\n\n# AI Connectors Explained: How ChatGPT and Claude Can Work With Your Other Apps\n\n> **In short:** AI connectors are links that let ChatGPT and Claude search and act inside apps like Google Drive, Slack, and GitHub. Zapier says the naming has shifted over time, but the idea stays the same: the chatbot can do tasks, not just talk about them.\n\nYou've probably asked a chatbot to draft an email, then copied the result into another app yourself. Connectors are meant to remove that back-and-forth. Once one is set up, the AI can look at your files or messages and, in some cases, take action in the app directly from the chat window.\n\n## What a connector actually is\n\nA connector is a built-in integration, which is a bridge between two pieces of software. Think of it like giving a house sitter a key to specific rooms. The sitter can get what they need from those rooms, and nothing else.\n\nIn Zapier's description, a connector gives the chatbot access to an outside service, such as Google Workspace, GitHub, or Dropbox. The connector also handles sign-in, so you grant permission once instead of pasting passwords into a chat. After that, the AI can search your files, retrieve content, and carry out actions the connector allows.\n\n## The terms that cause the confusion\n\nThe vocabulary is messy, so here is a simple map:\n\n- **Connector**: a single link to one service, like Gmail or Notion.\n- **Plugin**: a bundle. It can contain connectors plus pre-built commands (called skills) and helper agents (called sub-agents). OpenAI now uses \"plugin\" as its official term for ChatGPT, and Anthropic uses it for Claude.\n- **MCP (Model Context Protocol)**: an open standard, meaning a shared set of rules, that lets AI tools talk to outside services. Most official connectors run on it under the hood.\n\nAccording to Zapier, you will still hear \"connectors\" used as a catch-all word, which is why the terms often blur together.\n\n## Who can use them\n\nZapier's guides note that Claude connectors are available on all plans, including free ones, though a free plan allows only one connector at a time. Plugins for Claude require a paid plan. For ChatGPT, check the official help pages to see which features your account includes, because access can change. Pricing details belong on each company's official pricing page.\n\n## Where automation comes in\n\nConnectors let you talk to an AI about your apps. AI workflow automation goes a step further: it builds AI into a repeatable process that runs without you typing a prompt each time. A prompt is simply the instruction you give an AI.\n\nZapier describes the difference this way: standard automation follows if-then rules, while AI can handle messy, judgment-heavy steps. Examples include deciding whether an incoming email is a customer problem or a sales lead, drafting a reply when a new lead enters your contact system, or summarizing a long document and posting the summary to a team chat.\n\nZapier also reports, based on its own analysis of 375 mid-market and enterprise companies, that AI handled about 18% of workflow steps. The rest ran on ordinary rules. That mix is a useful reminder: AI works best on the steps that need reading and reasoning, and simple rules handle the rest.\n\n## What this means for you\n\n- **In everyday life**: If you keep a shared calendar, a file folder, or a message thread, a connector can help you find things faster. Ask the chatbot to pull together what it finds, then check the results yourself.\n- **For your work**: If your team repeats the same sorting or summarizing tasks, look for steps that need judgment. Those are the best candidates for AI, while fixed rules can stay as they are.\n- **If you're just getting started**: Begin with one read-only connection, such as searching your own documents. Watch what the AI does before you allow anything that changes data.\n- **If you already use it**: Try combining a connector with a saved plugin workflow for a task you repeat each week, and review its output before you trust it.\n\n## Wrap-up\n\nConnectors turn a chatbot from a conversation partner into something that can reach your files and apps, and MCP is the shared standard that makes this possible. The names differ between ChatGPT and Claude, but the core idea is the same. Today, open the connector or app settings in the AI tool you already use and look at what it can access. Then decide which single connection would save you the most time.",
+  "original_title": "ChatGPT connectors: How to connect ChatGPT to other apps"
+}

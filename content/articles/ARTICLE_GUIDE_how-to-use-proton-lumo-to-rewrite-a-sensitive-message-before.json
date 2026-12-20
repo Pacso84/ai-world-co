@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-use-proton-lumo-to-rewrite-a-sensitive-message-before",
+    "company": "Proton",
+    "tool": "Lumo",
+    "icon": "🔒",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://proton.me/support/lumo",
+        "title": "Proton Lumo support | Proton"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-20T03:23:06.366Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.004824,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-20T03:23:12.103Z",
+    "slug": "how-to-ask-proton-lumo-to-help-you-write-a-calmer-message",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "LEDE_TOO_LONG: A RÖVIDEN-doboz 62 szó (max ~45) — ami hosszú, az már nem \"röviden\".",
+        "PRICE_CLAIM_UNSOURCED: lejáró pénz-állítás forrás és árlap-hivatkozás nélkül (\"$300\"). A Midjourney-próba 2023 márciusa óta nem létezik, mégis kiment egy cikkünkben."
+      ],
+      "wordCount": 1357
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent beginner guide with warm, instructive tone, clear actionable steps with concrete examples, appropriate privacy warnings, and fallback guidance when screens may differ. Factual claims are properly attributed to Proton. No prohibited content, no invented details, no cliches.",
+      "_aiCost": 0.0035604,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-20T03:24:49.486Z",
+    "seo": {
+      "keywords": [
+        "Proton Lumo",
+        "how to use Proton Lumo",
+        "make a message sound calmer",
+        "rewrite an angry email with AI",
+        "Proton Lumo tutorial",
+        "remove private details before using AI",
+        "calmer message AI tool"
+      ],
+      "seo_title": "How to Ask Proton Lumo to Write a Calmer Message",
+      "meta_description": "Learn how to paste a tense draft into Proton Lumo, ask for a calmer version, and remove private details before you share anything.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-20T03:25:23.391Z"
+    },
+    "fact_verified_at": "2026-12-20T03:26:46.034Z",
+    "fact_check_suspect": "Nem tudom ellenőrizni, hogy a Protonnak van-e Lumo nevű terméke — a Proton ismert MI-assisztense a \"Proton AI\", korábbi verziói pedig más neveket kaptak. Anélkül, hogy megerősíteném a Lumo létezését, nem kezelhetem megbízhatóan ezeket a leírásokat.",
+    "fact_check_suspect_at": "2026-12-20T03:26:46.034Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Ask Proton Lumo to Help You Write a Calmer Message\"\nsubtitle: \"Learn how to paste a tense draft into Lumo, ask for a calmer version, and remove private details first.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"Proton\"\ntool: \"Lumo\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"lumo\", \"writing\", \"privacy\"]\n---\n\n# How to Ask Proton Lumo to Help You Write a Calmer Message\n\n> **In short:** You can paste a tense or personal draft into Lumo, ask for a calmer version, and then check the result before you use it. Before you paste anything, remove private details, because the tool can only work with what you give it. Proton says Lumo is designed to help with messages and that your chats are stored with zero-access encryption.\n\nWhen a message is written in anger, it often reads harsher than you meant it. This guide is for anyone who wants a second pair of eyes on a difficult email, text, or note, without sharing more personal information than needed. You will learn how to prepare the draft, ask Lumo for a gentler version, and review the result before you send anything yourself.\n\n## Before you start\n\n- **A Proton Account.** Proton says you access your Lumo conversations by logging in to your Proton Account, so you need one first.\n- **Access to Lumo.** Find Lumo through Proton's own app or website. The official Proton help center has the setup details, since this guide does not describe the screens.\n- **A device with internet access** and a draft message you want to improve.\n- **Time:** about 15 minutes for your first try. Plan details are not covered here, so check Proton's official site before you commit to anything.\n\n## Step 1 — Sign in and open Lumo\n\nStart by logging in to your Proton Account, then open Lumo from wherever Proton makes it available to you. Once you are in, you should see an empty chat area with a message box where you type your requests. If you can't find Lumo right away, look for it inside Proton's own website or app, and check the official Proton help center for the exact path, because menus change over time. Lumo is designed to help with messages, summaries, and simple explanations, so this is the right place to bring a difficult draft. Keep in mind that Lumo's job is to rewrite text you give it, not to know the history between you and the other person.\n\n💬 Example: Open a new chat and type \"Hi Lumo, I need help with a message I wrote while I was upset.\"\n\nYou'll know it worked when your message appears in the chat and a reply starts appearing below it.\n\n## Step 2 — Remove private details from your draft\n\nBefore you paste anything, read your draft once and remove anything you would not want stored in a chat. That means full names, home addresses, phone numbers, account or card numbers, passwords, and sensitive health or money details. Replace them with general words, such as \"my coworker\" or \"the landlord,\" so the message still makes sense. Proton says Lumo does not use your chats to train its models and does not keep logs of your conversations, and that your chats use zero-access encryption. Those are Proton's own statements about its service. Even so, the safest habit is to share only what the rewrite actually needs.\n\n💬 Example: Change \"Jordan Smith at 42 Elm Street still owes me $300\" to \"my roommate still owes me money from last month.\"\n\nYou'll know it worked when your draft no longer includes names, addresses, or account numbers, and the message still explains what happened.\n\n## Step 3 — Ask for a calmer version\n\nNow paste your cleaned-up draft into the message box and add a clear request above it. A short, specific request works better than a vague one. Say who the message is for, what you want the reader to understand, and what tone you want. Lumo will usually produce a rewritten version, and it is normal for the first answer to still need small changes. If the reply appears but looks too long or off-topic, that's not a failure; you can simply ask again in the next step.\n\n💬 Example: \"Rewrite this message to [person's role] so it sounds calmer and keeps the same request: [paste your draft here].\"\n\nYou'll know it worked when a new version of your message appears below your request and its tone feels steadier than the original.\n\n## Step 4 — Check facts and keep your meaning\n\nRead Lumo's version slowly and compare it with your original. Look for any changed facts, such as dates, amounts, or promises, and make sure the request is still clear. A calmer message should not quietly drop the point you need the other person to act on. If something is missing, say so in the chat. Lumo can explain its changes in plain words, but you are the one who knows the real situation, so you make the final call.\n\n💬 Example: \"Keep the deadline of Friday and the request to return the tools, but remove the sentence about their character.\"\n\nYou'll know it worked when the new version still contains the facts and request you care about, with the harsh wording softened.\n\n## Step 5 — Ask for one more adjustment if needed\n\nIf the tone is still too stiff, too soft, or too long, ask for one specific change instead of starting over. Name the single thing you want different, such as shorter sentences or a warmer opening. Short follow-up requests usually give you a clearer result than a long list of demands. Keep the conversation focused, because each new request builds on the chat so far.\n\n💬 Example: \"Make this shorter, keep the friendly opening, and end with a clear question.\"\n\nYou'll know it worked when the revised version matches the tone you want and you can read it without wincing.\n\n## Step 6 — Use the message yourself\n\nLumo does not send your message for you, and it cannot know how the other person will react. Copy the version you like into your own email, text, or note app, read it once more, and add any personal details that you removed earlier, using your own judgment. Then send it yourself, or decide to wait a day before sending. If the situation involves money, health, or legal questions, talk with a qualified professional before you act on the message.\n\n💬 Example: Copy the final version and paste it into your email app, then replace \"my roommate\" with the name you actually use.\n\nYou'll know it worked when the message is in your own app, ready for you to review, and you have decided for yourself whether and when to send it.\n\n## Common mistakes\n\n- **Pasting everything, including private details.** Fix it by removing names, addresses, and account numbers first, and replacing them with general words.\n- **Accepting the first version without reading it.** Fix it by checking facts, dates, and requests against your original draft before you use anything.\n- **Expecting Lumo to send or understand the whole situation.** Fix it by remembering that Lumo only rewrites the text you give it, and that you are responsible for sending and deciding.\n\n## What this means for you\n\n- **In everyday life:** Use Lumo to soften a hard text to a family member or a frustrated note to a neighbor, then decide what to send.\n- **For your business or work:** Use it to calm a tense client or coworker email, while keeping names, figures, and contract details out of the chat.\n- **If you're just getting started:** Begin with a low-stakes draft, such as a slightly annoyed message to a friend, so you can practice the steps before using them on something important.\n\n## Try it now\n\nPick one unsent message that you wrote while frustrated. Remove any names or numbers, open Lumo, and type: \"Rewrite this message so it sounds calmer and keeps the same request: [paste your draft here].\" Then read the result and compare it with your original.",
+  "original_title": "How to Ask Proton Lumo to Help You Write a Calmer Message"
+}

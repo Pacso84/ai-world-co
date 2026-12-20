@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "written_at": "2026-12-20T03:20:13.774Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.003726,
+    "original_draft": "2026-12-18T20-18-56-843Z_google-workspace_Choose_from_200__regional_voices_for_voiceovers_in.json",
+    "source_id": "google-workspace",
+    "source_name": "Google Workspace Updates (hivatalos)",
+    "source_link": "http://workspaceupdates.googleblog.com/2026/12/choose-from-200-regional-voices-for-voiceovers-in-Google-Vids.html",
+    "source_links": [
+      "http://workspaceupdates.googleblog.com/2026/12/choose-from-200-regional-voices-for-voiceovers-in-Google-Vids.html",
+      "http://workspaceupdates.googleblog.com/2026/12/weekly-recap-12-18-2026.html"
+    ],
+    "source_snippet_len": 3000,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 6177,
+    "source_text_key": "07b4c55ab04a35c2",
+    "source_overlap_words": 9,
+    "merged_from": 2,
+    "merged_theme": "Google Workspace regional voice features for Google Vids",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-20T03:20:24.405Z",
+    "slug": "google-vids-adds-186-regional-voices-what-accents-mean-for-your-videos",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 725
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [
+        "Minor number mismatch: article says 186 new voices totaling 216, but source title says 200+ regional voices — clarify whether regional voices and total preset voices are different counts"
+      ],
+      "verdict": "Well-written, friendly explainer that defines technical terms clearly, includes actionable advice for different user levels, and guides readers through using the feature step by step. The brand voice is warm and encouraging throughout.",
+      "_aiCost": 0.003378,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-20T03:20:48.649Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-regional-voiceovers-in-google-vids",
+    "image_v": 2,
+    "image_at": "2026-12-20T03:23:37.662Z",
+    "seo": {
+      "keywords": [
+        "Google Vids regional voices",
+        "Google Vids voiceover voices",
+        "Google Vids accents",
+        "Google Vids preset voices",
+        "Gemini text-to-speech Google Vids",
+        "Google Vids narration voices"
+      ],
+      "seo_title": "Google Vids Adds 186 Regional Voices for Narration",
+      "meta_description": "Google Vids now has 216 preset voiceover voices in 84 languages and 47 regions. Learn how to filter, preview, and pick a voice that sounds local.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-20T03:25:00.623Z"
+    },
+    "fact_verified_at": "2026-12-20T03:27:23.579Z"
+  },
+  "article_markdown": "---\ntitle: \"Google Vids Adds 186 Regional Voices: What Accents Mean for Your Videos\"\nsubtitle: \"Google Vids now offers 216 preset voiceover voices across 84 languages and 47 regions, so your narration can sound local to your audience.\"\ncategory: \"creative\"\naudience: \"both\"\nread_time_minutes: 3\ntags: [\"google-vids\", \"voiceover\", \"text-to-speech\", \"video-creation\", \"localization\"]\n---\n\n# Google Vids Adds 186 Regional Voices: What Accents Mean for Your Videos\n\n> **In short:** Google Vids has added 186 regional preset voices for voiceovers, bringing the total to 216 voices across 84 languages and 47 regions. Google says the voices are powered by Gemini text-to-speech, so you can pick narration that sounds local to the people watching.\n\nIf you have ever made a video for people in another city or country, you know that the words matter less than how they sound. A voice from one region can feel distant to viewers somewhere else, even when the language is the same. Google's update gives you more choices for that.\n\n## What changed\n\nGoogle Vids is Google's video creation app, and its voiceovers are the spoken narration you add over your slides or scenes. The company says it has added 186 new regional voices. Vids now offers 216 preset voices, which are ready-made voices you choose from a list rather than recording yourself.\n\nGoogle describes the range as covering 84 languages and 47 regions. Its examples include Dallas English, Montreal French, and Tokyo Japanese. In other words, the same language can now come in several accents and dialects. (An accent is how a language sounds in a particular place, and a dialect is a regional form of the language with its own word choices and rhythm.)\n\nGoogle says the voices use Gemini text-to-speech. That term means an AI system that turns written text into spoken audio. Google says the result is natural-sounding narration that is easy to follow.\n\n## Finding the right voice\n\nWith this many options, Google says you can narrow the list in a few ways:\n\n- **Filter by language, region, or pitch.** Pitch is how high or low a voice sounds. A deeper voice can feel calm and authoritative, while a lighter one can feel friendly and quick.\n- **Voices that match your account's language appear first.** This means the list starts with options that fit your setup, so you don't have to scroll past everything.\n- **Preview before you insert.** You can listen to a sample before the voice goes into your video.\n\nRegional voices also work in voiceovers, Docs-to-Vids, and Slides-to-Vids. Those last two are features that build a video from a Google Doc or a Google Slides presentation.\n\n## What this means for you\n\n- **In everyday life**: If you make family videos, a school project, or a hobby channel, a voice that matches your listeners' accent can make your narration feel more personal.\n- **For your business or work**: Google suggests two uses: training and onboarding videos for global teams, and localized promos for different markets. If your team speaks a particular accent, a regional voice can help the video feel familiar.\n- **If you're just getting started**: Pick a short project, such as a two-slide intro, and try two or three voices from the same language. Listening side by side is the fastest way to hear the difference.\n- **If you already use it**: Filter by region first, then compare pitch. Try the same script with a few voices, and ask someone from your target audience which one sounds most natural to them.\n\nAvailability depends on your Google Workspace edition or account type. Google says the feature is available now on Rapid Release and Scheduled Release domains, and it lists which plans include it. Admins and end users have no separate setting for this feature, so there is nothing extra to switch on. For the full list of plans and any details that may change, check Google's Help Center article \"Get started with Google Vids.\"\n\n## Wrap-up\n\nRegional voices are a small change with a real benefit: your narration can sound like it belongs to the people who will hear it. Google says the choice is now much wider, with 216 voices in 84 languages. Open Google Vids, find a voiceover, and filter by a region that matches your audience. Preview two or three voices, then pick the one that feels right for your video.",
+  "original_title": "Choose from 200+ regional voices for voiceovers in Google Vids"
+}

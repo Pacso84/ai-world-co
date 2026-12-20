@@ -8803,7 +8803,7 @@
       "proposed_at": "2026-11-12T04:56:59.426Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-05T05:45:05.098Z",
+        "at": "2026-12-20T03:21:11.572Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -8822,7 +8822,7 @@
       "proposed_at": "2026-11-12T04:57:00.138Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-05T05:45:05.098Z",
+        "at": "2026-12-20T03:22:18.638Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9422,7 +9422,7 @@
         "datum": "2026-11-20"
       },
       "horgony": {
-        "at": "2026-12-05T05:45:05.098Z",
+        "at": "2026-12-20T03:21:11.572Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9629,19 +9629,27 @@
       "id": "how-to-use-proton-lumo-to-rewrite-a-sensitive-message-before",
       "company": "Proton",
       "tool": "Lumo",
-      "title": "How to Use Proton Lumo to Rewrite a Sensitive Message Before You Send It",
+      "title": "How to Ask Proton Lumo to Help You Write a Calmer Message",
       "audience": "personal",
       "level": "beginner",
       "angle": "Shows how to paste a tense or personal draft into Lumo, ask for a calmer version, and decide what details to remove first so you keep your private information out of the text.",
-      "status": "todo",
+      "status": "done",
       "icon": "🔒",
       "proposed_at": "2026-11-23T04:42:28.547Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-11-24T07:35:20.717Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
-      }
+        "at": "2026-12-20T03:22:18.638Z",
+        "ok": true,
+        "url": "https://proton.me/support/lumo"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://proton.me/support/lumo",
+          "title": "Proton Lumo support | Proton"
+        }
+      ],
+      "written_at": "2026-12-20T03:23:06.367Z"
     },
     {
       "id": "how-to-enable-or-adjust-1080p-video-quality-in-google-meet-o",
@@ -9878,7 +9886,7 @@
       "proposed_at": "2026-11-25T06:04:51.881Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-27T05:53:03.061Z",
+        "at": "2026-12-20T03:22:18.638Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9897,7 +9905,7 @@
       "proposed_at": "2026-11-25T06:04:52.620Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-11-27T05:53:03.061Z",
+        "at": "2026-12-20T03:22:18.638Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10404,6 +10412,11 @@
           "google-javaslat"
         ],
         "datum": "2026-12-02"
+      },
+      "horgony": {
+        "at": "2026-12-20T03:22:18.638Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -11298,13 +11311,26 @@
       "audience": "both",
       "level": "beginner",
       "angle": "Step-by-step: how to upload a video with a song, select target language, and get a dubbed output that keeps the music while translating vocals",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-12-15T04-25-14-878Z_elevenlabs_The_world_s_first_dubbing_model_that_can_sing.json",
         "title": "The world's first dubbing model that can sing"
       },
-      "created_at": "2026-12-15T04:28:02.386Z"
+      "created_at": "2026-12-15T04:28:02.386Z",
+      "horgony": {
+        "at": "2026-12-20T03:21:11.572Z",
+        "ok": true,
+        "url": "https://elevenlabs.io/docs/eleven-creative/products/dubbing"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://elevenlabs.io/docs/eleven-creative/products/dubbing",
+          "title": "Dubbing Overview | ElevenLabs Documentation"
+        }
+      ],
+      "written_at": "2026-12-20T03:22:02.097Z"
     },
     {
       "id": "how-to-generate-videos-with-timestamp-control-using-pixverse",
@@ -11368,7 +11394,12 @@
         "file": "ARTICLE_2026-12-18T20-18-56-839Z_openai-blog_Introducing_GPT-Live-1_2_with_full-duplex_video.json",
         "title": "Introducing GPT-Live-1.2 with full-duplex video"
       },
-      "created_at": "2026-12-18T20:22:31.817Z"
+      "created_at": "2026-12-18T20:22:31.817Z",
+      "horgony": {
+        "at": "2026-12-20T03:21:11.572Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-find-and-organize-your-ai-agents-in-google-chat-s-new",
@@ -11384,7 +11415,12 @@
         "file": "ARTICLE_2026-12-18T20-19-08-806Z_google-workspace_Find_and_organize_your_AI_agents_in_the_new_Agents.json",
         "title": "Find and organize your AI agents in the new Agents section in Google Chat"
       },
-      "created_at": "2026-12-19T03:38:39.369Z"
+      "created_at": "2026-12-19T03:38:39.369Z",
+      "horgony": {
+        "at": "2026-12-20T03:21:11.572Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "draft-a-part-time-job-listing-from-a-few-bullet-points-with-",
@@ -11398,6 +11434,41 @@
       "icon": "🧾",
       "priority": "balance",
       "proposed_at": "2026-12-19T03:40:07.989Z",
+      "proposed_by": "guide-balance"
+    },
+    {
+      "id": "how-to-use-regional-voiceovers-in-google-vids",
+      "company": "Google",
+      "tool": "Vids",
+      "title": "How to use regional voiceovers in Google Vids",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "How to select, preview, and insert regional voices for video narration - filtering by language, region, and pitch",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-18T20-18-56-843Z_google-workspace_Choose_from_200__regional_voices_for_voiceovers_in.json",
+        "title": "Choose from 200+ regional voices for voiceovers in Google Vids"
+      },
+      "created_at": "2026-12-20T03:20:48.649Z",
+      "horgony": {
+        "at": "2026-12-20T03:21:11.572Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
+    },
+    {
+      "id": "shrink-a-long-report-into-a-one-page-brief-with-grok",
+      "company": "xAI",
+      "tool": "Grok",
+      "title": "Shrink a long report into a one-page brief with Grok",
+      "audience": "business",
+      "level": "beginner",
+      "angle": "Paste the text of a long document, ask for a five-bullet summary plus the three decisions it implies, and then check the key numbers against the original.",
+      "status": "todo",
+      "icon": "📄",
+      "priority": "balance",
+      "proposed_at": "2026-12-20T03:22:16.050Z",
       "proposed_by": "guide-balance"
     }
   ],

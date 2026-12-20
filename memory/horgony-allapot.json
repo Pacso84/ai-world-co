@@ -1,6 +1,27 @@
 {
-  "at": "2026-12-19T03:40:15.422Z",
-  "probak": 1,
+  "at": "2026-12-20T03:22:45.057Z",
+  "probak": 5,
   "sikeres": 1,
-  "sikertelen": []
+  "sikertelen": [
+    {
+      "cim": "Reading Long Terms of Service with Kimi: Plain-English Summaries",
+      "eszkoz": "Kimi",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Save Your Favorite Copilot Outlook Prompts as a Reusable Email Library",
+      "eszkoz": "Microsoft Copilot",
+      "ok": "a cikkből nem írható útmutató"
+    },
+    {
+      "cim": "Using Lumo to Build a 7-Day Study Plan for a Test",
+      "eszkoz": "Lumo",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Practice Job Interview Answers With Lumo",
+      "eszkoz": "Lumo",
+      "ok": "nincs illő súgócikk"
+    }
+  ]
 }
