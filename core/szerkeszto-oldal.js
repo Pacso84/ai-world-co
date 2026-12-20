@@ -157,7 +157,7 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 .sz-gomb--fo { background: var(--sz-akc); color: var(--sz-feher); }
 .sz-gomb--mas { background: var(--paper-2); color: var(--ink); }
 .sz-gomb:disabled { cursor: default; opacity: .6; }
-.sz-page button:focus-visible, .sz-page select:focus-visible, .sz-page input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sz-page button:focus-visible, .sz-page select:focus-visible, .sz-page input:focus-visible, .sz-page textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* ── a szerkesztőablak (asztal) ── */
 .sz-app { position: relative; display: grid; grid-template-columns: 240px 1fr 320px; grid-template-rows: 60px 1fr 168px;
@@ -236,6 +236,8 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 .sz-ures { margin: 0; font-size: 14px; color: var(--sz-halvany); }
 .sz-mondat { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14.5px; line-height: 1.4; text-align: left; cursor: pointer; }
 .sz-mondat small { display: block; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--sz-halvany); }
+/* 16 px: kisebb betűnél az iPhone a mezőbe koppintva ránagyít a lapra */
+.sz-mondat-be { display: block; box-sizing: border-box; width: 100%; min-height: 64px; margin: 0; padding: 8px 12px; border: 2px solid var(--sz-akc); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.4; resize: none; }
 .sz-cimke { display: block; margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .sz-stilus, .sz-hely { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .sz-csempe { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 76px; padding: 8px 4px; border: 2px solid var(--line); border-radius: 12px; background: var(--sz-csempe); color: var(--sz-feher); font: inherit; cursor: pointer; }

@@ -7,7 +7,8 @@ import { fileURLToPath } from 'url';
 import {
   TORTENET_MAX, tortenetUj, tortenetLep, tortenetVissza, tortenetElore, vanVissza, vanElore,
   EQ_SAVOK, EQ_KESZ, EQ_MAX_DB, eqErtekek, eqParameterek,
-  idoX, xIdo, csikCelpontok, hullam, letoltesGomb, kontraszt
+  idoX, xIdo, csikCelpontok, hullam, letoltesGomb, kontraszt,
+  sorSzerkesztes, szavakJavitva
 } from './szerkeszto-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -121,6 +122,44 @@ t('🎨 kontraszt: ismert végértékek (WCAG 2.1) és szimmetria', () => {
   kozel(kontraszt('#777777', '#ffffff'), 4.478, 0.01);
   kozel(kontraszt('#123456', '#fedcba'), kontraszt('#fedcba', '#123456'), 1e-12);
 });
+// ===== 💬 a felirat javítása (2026-12-20, Task 7) =====
+const ket = [{ id: 1, w: 'helo', start: 0, end: 1 }, { id: 2, w: 'world', start: 1, end: 2 }];
+t('💬 sorSzerkesztes: több szó → az első kettő id-je megmarad, a harmadik a 2. idejéből osztozik', () => {
+  assert.deepEqual(sorSzerkesztes(ket, 'hello there world'), [
+    { id: 1, w: 'hello', start: 0, end: 1 }, { id: 2, w: 'there', start: 1, end: 1.5 }, { id: 2, w: 'world', start: 1.5, end: 2 }]);
+});
+t('💬 sorSzerkesztes: üres (vagy csak szóköz) szöveg → minden szó \'\'', () => {
+  for (const u of ['', '  \n ']) assert.deepEqual(sorSzerkesztes(ket, u).map(x => [x.id, x.w]), [[1, ''], [2, '']]);
+});
+t('💬 sorSzerkesztes: azonos szószámnál minden szó a saját idejét tartja; a fölös szóköz és sortörés nem számít', () => {
+  assert.deepEqual(sorSzerkesztes(ket, ' Hello \n  világ! '), [{ id: 1, w: 'Hello', start: 0, end: 1 }, { id: 2, w: 'világ!', start: 1, end: 2 }]);
+});
+const het = 'a b c d e f g'.split(' ').map((w, i) => ({ id: i + 10, w, start: i, end: i + 0.8 }));
+t('💬 sorSzerkesztes: kevesebb szó → a javítás ELŐTTI szavak a helyükön, a többi arányosan osztozik; a kimaradó id \'\'', () => {
+  const r = sorSzerkesztes(het, 'a b c efg');   // d e f g → egy szó
+  assert.deepEqual(r.filter(x => x.w), [...het.slice(0, 3), { id: 13, w: 'efg', start: 3, end: 6.8 }]);
+  assert.deepEqual(r.filter(x => !x.w).map(x => x.id), [14, 15, 16]);
+});
+t('💬 sorSzerkesztes: bármilyen szószámnál minden új szó megvan sorrendben, a sor eredeti idején belül, minden régi id szerepel', () => {
+  for (let n = 1; n <= 7; n++) for (let m = 1; m <= 16; m++) {
+    const regi = het.slice(0, n), szoveg = Array.from({ length: m }, (_, i) => 'x' + i).join(' ');
+    const r = sorSzerkesztes(regi, szoveg), el = r.filter(x => x.w);
+    const hol = n + '→' + m;
+    assert.equal(el.map(x => x.w).join(' '), szoveg, hol);
+    assert.deepEqual([...new Set(r.map(x => x.id))].sort(), regi.map(x => x.id), hol);
+    kozel(el[0].start, regi[0].start, 1e-9, hol); kozel(el.at(-1).end, regi.at(-1).end, 1e-9, hol);
+    el.forEach((x, i) => assert.ok(x.end > x.start && (!i || x.start >= el[i - 1].end - 1e-9), hol + ': átfedő vagy üres idő'));
+  }
+});
+t('💬 szavakJavitva: a javított id helyére a javított szavak (egyedi kulccsal), üres lista = kimarad, a többi változatlan', () => {
+  const szavak = ket.concat({ id: 3, w: 'vége', start: 2, end: 3 });
+  const r = szavakJavitva(szavak, { 2: [{ w: 'there', start: 1, end: 1.5 }, { w: 'world', start: 1.5, end: 2 }], 3: [] });
+  assert.deepEqual(r, [{ id: 1, w: 'helo', start: 0, end: 1, kulcs: '1.0' },
+    { id: 2, w: 'there', start: 1, end: 1.5, kulcs: '2.0' }, { id: 2, w: 'world', start: 1.5, end: 2, kulcs: '2.1' }]);
+  assert.equal(szavakJavitva(szavak, undefined).length, 3, 'javítás nélkül is megy');
+  assert.equal('kulcs' in szavak[0], false, 'a felismerés eredménye érintetlen');
+});
+
 t('🧱 a mag nem hivatkozik böngészőre/Node-ra (a böngészőben is fut)', () => {
   const src = readFileSync(join(ROOT, 'core', 'szerkeszto-mag.js'), 'utf-8');
   for (const sz of ['import ', 'require(', 'document.', 'window.', 'process.', 'localStorage', 'indexedDB'])

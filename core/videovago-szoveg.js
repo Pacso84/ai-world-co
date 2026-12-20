@@ -169,6 +169,9 @@ const EN = {
         meret: 'The first time, about {mb} MB downloads, then it is faster. Your video goes nowhere.',
         ful: { szoveg: 'Text', kinezet: 'Look', nyelv: 'Language' },
         uresMondat: 'No captions yet.',
+        mondatTipp: 'Tap a sentence to fix it. If you clear its text, it stays out of the captions.',
+        mondatSzerk: 'Fix the sentence',
+        hiba: 'The captions were not made because the speech recognition model did not load. Choose the caption option again to retry, or “Off” to go without captions.',
         hely: { lent: 'Bottom', kozep: 'Middle', fent: 'Top' }
       },
       zaj: {
@@ -342,6 +345,9 @@ const HU = {
         meret: 'Első alkalommal kb. {mb} MB-ot tölt le, utána gyorsabb. A videód nem megy sehova.',
         ful: { szoveg: 'Szöveg', kinezet: 'Kinézet', nyelv: 'Nyelv' },
         uresMondat: 'Még nincs felirat.',
+        mondatTipp: 'Koppints egy mondatra, ha kijavítanád. Ha kitörlöd a szövegét, kimarad a feliratból.',
+        mondatSzerk: 'Mondat javítása',
+        hiba: 'A felirat nem készült el, mert a beszédfelismerő modell nem töltődött be. Válaszd ki újra a felirat módját, ha megpróbálnád még egyszer, vagy a „Ki”-t, ha felirat nélkül is jó.',
         hely: { lent: 'Lent', kozep: 'Középen', fent: 'Fent' }
       },
       zaj: {
@@ -515,6 +521,9 @@ const ES = {
         meret: 'La primera vez se descargan unos {mb} MB y después va más rápido. Tu video no va a ninguna parte.',
         ful: { szoveg: 'Texto', kinezet: 'Aspecto', nyelv: 'Idioma' },
         uresMondat: 'Todavía no hay subtítulos.',
+        mondatTipp: 'Toca una frase para corregirla. Si borras su texto, no aparecerá en los subtítulos.',
+        mondatSzerk: 'Corregir la frase',
+        hiba: 'No se crearon los subtítulos porque no se pudo cargar el modelo de reconocimiento de voz. Vuelve a elegir la opción de subtítulos para intentarlo de nuevo, o «Desactivado» si no los necesitas.',
         hely: { lent: 'Abajo', kozep: 'En el centro', fent: 'Arriba' }
       },
       zaj: {

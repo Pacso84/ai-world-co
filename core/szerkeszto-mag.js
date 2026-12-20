@@ -141,6 +141,44 @@ export function hullam(pcm, oszlop) {
   return ki;
 }
 
+// ---------- 💬 a felirat javítása (Task 7) ----------
+/**
+ * Egy feliratsor átírása: a régi szavak ideje az új szavakra osztva. A javítás ELŐTTI, változatlan szavak a helyükön maradnak;
+ * a többi új szó arányosan oszlik el a többi régi szón: több szónál egy régi szó idején többen osztoznak (egyenlően), kevesebbnél
+ * egy új szó több régi szó idejét kapja, és a kimaradó régi szó '' lesz. Üres szöveg → minden szó ''.
+ * @param {{id:number, w:string, start:number, end:number}[]} sorSzavak
+ * @param {string} ujSzoveg
+ * @returns {{id:number, w:string, start:number, end:number}[]}  id = annak a régi szónak az id-je, amelyiknek a helyére került
+ */
+export function sorSzerkesztes(sorSzavak, ujSzoveg) {
+  const uj = String(ujSzoveg).split(/\s+/).filter(Boolean);
+  const kimarad = (sz) => ({ id: sz.id, w: '', start: sz.start, end: sz.end });
+  if (!uj.length) return sorSzavak.map(kimarad);
+  let elso = 0;
+  while (elso < Math.min(uj.length, sorSzavak.length) - 1 && uj[elso] === sorSzavak[elso].w) elso++;
+  const n = sorSzavak.length - elso, m = uj.length - elso;
+  const regi = (j) => elso + Math.min(n - 1, Math.round(j * n / m));   // a j. új szó helye a régiek közt
+  const csoport = new Map();   // régi szó indexe → az új szavak, amik a helyére kerülnek
+  for (let j = 0; j < m; j++) csoport.set(regi(j), (csoport.get(regi(j)) || []).concat(uj[elso + j]));
+  const ki = [];
+  sorSzavak.forEach((sz, i) => {
+    if (i < elso) { ki.push({ id: sz.id, w: sz.w, start: sz.start, end: sz.end }); return; }
+    const szavak = csoport.get(i);
+    if (!szavak) { ki.push(kimarad(sz)); return; }
+    let veg = i;               // a kimaradó szomszédok ideje is ezeké
+    while (veg + 1 < sorSzavak.length && !csoport.has(veg + 1)) veg++;
+    const lepes = (sorSzavak[veg].end - sz.start) / szavak.length;
+    szavak.forEach((w, k) => ki.push({ id: sz.id, w, start: sz.start + k * lepes, end: k === szavak.length - 1 ? sorSzavak[veg].end : sz.start + (k + 1) * lepes }));
+  });
+  return ki;
+}
+
+/** A felismert szavak a látogató javításaival: javitas = { [id]: [{ w, start, end }] } ([] = a szó kimarad). Minden szó egyedi
+ *  `kulcs`-ot kap („id.sorszám”), mert egy régi szó helyén több új is állhat. A bemenetet nem módosítja. */
+export function szavakJavitva(szavak, javitas) {
+  return szavak.flatMap((sz) => ((javitas && javitas[sz.id]) || [sz]).map((x, i) => Object.assign({}, sz, x, { kulcs: sz.id + '.' + i })));
+}
+
 // ---------- ⬇ letöltés-gomb állapota ----------
 /** A gomb állapota: futó felismerés/zajszűrés → 'var' (a futó %-a); különben fut a render → 'keszul';
  *  különben ha kész → 'kesz'; különben 'keszul' 0%. */

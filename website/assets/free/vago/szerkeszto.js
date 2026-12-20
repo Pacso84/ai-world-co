@@ -12,12 +12,12 @@
 // megy: az EGY történet-lépés, utána `alkalmaz()` számol újra mindent. Ha egy aszinkron munka közben új fájl jött, a
 // `st.gen` (elemzés), ill. a `render.kor` (renderelés) már más → az eredmény eldobva.
 //
-// KAMPÓK a Task 7–8-nak: feliratKell() / zajKell() · munkaIndit / munkaHalad / munkaVege (háttérmunka az állapotsoron, a
+// KAMPÓK: felirat.kell() (felirat.js) / zajKell() (Task 8) · munkaIndit / munkaHalad / munkaVege (háttérmunka az állapotsoron, a
 // Letöltés gombon és a képernyő-záron) · figyelmeztet(kulcs, szöveg) · renderExtra() (a kódoló bővíthető paraméterei).
 import { hangKinyer, MINTA_HZ } from './hang.js';
 import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
 import {
-  rmsAblakok, csendek, megtartott, szavakAt, szavakSzerkesztve, sorokba, korlatEllenor, RAHAGYAS_S
+  rmsAblakok, csendek, megtartott, korlatEllenor, RAHAGYAS_S
 } from './mag.js';
 import {
   tortenetUj, tortenetLep, tortenetVissza, tortenetElore, vanVissza, vanElore, hullam, letoltesGomb, eqErtekek
@@ -26,6 +26,7 @@ import { renderel } from './kodolo.js';
 import { mentes } from './mentes.js';
 import { idosavLetrehoz, mmss } from './idosav.js';
 import { elonezetLetrehoz } from './elonezet.js';
+import { feliratLetrehoz } from './felirat.js';
 
 const $ = (id) => document.getElementById(id);
 const S = JSON.parse($('szSz').textContent);   // a lap szövegei (nyelvenként az oldal adja): S.szerk, S.vago, S.lp
@@ -51,7 +52,7 @@ const tolt = (szoveg, ertekek) => Object.entries(ertekek).reduce((s, [k, v]) => 
 // ── állapot ──────────────────────────────────────────────────────────────────
 /** A kezdő beállítások (= az ESZKOZOK alapértékei): CSAK a csendvágás BE. */
 function ujBeall() {
-  return { csend: 'kozepes', felirat: 'ki', stilus: 'klasszikus', hely: 'lent', nyelv: S.vago.nyelvAlap, zaj: 'ki', eq: 'ki', eqSajat: [0, 0, 0, 0, 0], visszavont: [] };
+  return { csend: 'kozepes', felirat: 'ki', stilus: 'klasszikus', hely: 'lent', nyelv: S.vago.nyelvAlap, javitas: {}, zaj: 'ki', eq: 'ki', eqSajat: [0, 0, 0, 0, 0], visszavont: [] };
 }
 
 const st = {
@@ -60,7 +61,7 @@ const st = {
   elemzes: '',            // a hang elemzése: '' (nincs fájl) | 'fut' | 'kesz' | 'hiba'
   pcm16: null, rms: null, hullam: [],
   cs: [], megt: [],       // a csendek a mostani erősséggel; a megtartott szakaszok (mp, eredeti idő)
-  szavak: null, szerk: {}, sorok: [],   // Task 7: a felismert szavak (null = még nem futott), a javítások; a képre kerülő sorok
+  szavak: null, sorok: [],   // a felismert, javított szavak (eredeti idő; null = nincs); a képre kerülő sorok
   tiszta: null,           // Task 8: a szűrt hang { pcm, sampleRate }
   varni: false,           // a felirat / a zajszűrés még dolgozik: a régi beállítással készült fájl sem tölthető le
   figy: {},               // figyelmeztetések kulcs szerint (figyelmeztet)
@@ -92,6 +93,7 @@ function tortenetre(t) {
 /** „Próbáld újra”: hiba után a Letöltés gomb vagy bármelyik opció (az is, ami már be van állítva) újraindítja, ami elakadt. */
 function ujraProba() {
   if (st.elemzes === 'hiba') elemzesIndit();
+  else if (felirat.elbukott()) { felirat.ujra(); alkalmaz(); }
   else if (render.hiba) { renderKer(); allapotFrissit(); }
 }
 
@@ -100,19 +102,15 @@ function alkalmaz() {
   const b = st.beall;
   st.cs = st.rms && b.csend !== 'ki' ? csendek(st.rms, ABLAK_S, b.csend) : [];
   st.megt = megtartottSzakaszok();
-  st.sorok = kepreSorok();
+  st.szavak = felirat.szavak();
+  st.sorok = b.felirat === 'beegetve' ? felirat.sorok() : [];
   feluletFrissit();
   elonezet.poziciora();
   // mindkét kampó lefut; amíg bármelyik dolgozik, a renderelés vár (a munka végén újra alkalmaz() jön)
-  st.varni = [feliratKell(), zajKell()].includes(true);
+  st.varni = [felirat.kell(), zajKell()].includes(true);
+  st.figy.felirat = felirat.uzenet();
   if (st.varni) renderLeallit(); else renderKer();
   allapotFrissit();
-}
-
-// Task 7: ha a Felirat be van kapcsolva és még nincs st.szavak, elindítja a felismerést. true = dolgozik, a renderelés várjon.
-// (Csak st.elemzes === 'kesz' után indulhat; a felismerő worker KIZÁRÓLAG innen.)
-function feliratKell() {
-  return false;
 }
 
 // Task 8: ha a Zajszűrés be van kapcsolva és még nincs st.tiszta, elindítja a szűrést. true = dolgozik, a renderelés várjon.
@@ -124,12 +122,6 @@ function zajKell() {
 function megtartottSzakaszok() {
   const m = megtartott(st.cs.filter((_, i) => !st.beall.visszavont.includes(i)), st.hosszS, RAHAGYAS_S);
   return m.length ? m : [{ start: 0, end: st.hosszS }];
-}
-
-/** A képre kerülő feliratsorok a VÁGOTT idővonalon ([] = nincs beégetett felirat). */
-function kepreSorok() {
-  if (st.beall.felirat !== 'beegetve' || !st.szavak) return [];
-  return sorokba(szavakAt(szavakSzerkesztve(st.szavak, st.szerk), st.megt));
 }
 
 function vagottHossz() { return st.megt.reduce((s, d) => s + d.end - d.start, 0); }
@@ -154,6 +146,7 @@ function feluletFrissit() {
   el.vissza.disabled = !vanVissza(st.tort);
   el.elore.disabled = !vanElore(st.tort);
   idosav.frissit({ hosszS: st.hosszS, cs: st.cs, visszavont: new Set(b.visszavont), hullam: st.hullam, szavak: st.szavak || [], mobil: telefon.matches });
+  felirat.frissit();
   elonezet.idoKiir(0);
 }
 
@@ -200,13 +193,14 @@ function allapotFrissit() {
 
 function letoltesFrissit() {
   const szaz = (nev) => (munka.has(nev) ? munka.get(nev).szazalek || 0 : null);
-  const g = letoltesGomb({ felismeres: szaz('felirat'), zaj: szaz('zaj'), render: render.fuggo ? render.szazalek : null, kesz: letoltheto() });
-  const ujra = st.elemzes === 'hiba' || render.hiba;   // hiba után a gomb az újrapróba
+  // „Csak .srt” módban a felismerés nem tartja fel az MP4-et
+  const g = letoltesGomb({ felismeres: st.beall.felirat === 'beegetve' ? szaz('felirat') : null, zaj: szaz('zaj'), render: render.fuggo ? render.szazalek : null, kesz: letoltheto() });
+  const ujra = st.elemzes === 'hiba' || render.hiba || feliratHianyzik();   // hiba után a gomb az újrapróba
   const all = !st.file || ujra;                         // nincs mi készüljön → nem „Készül… 0%”
-  let felirat = S.szerk.letolt;
-  if (!all && g.kulcs === 'var') felirat = tolt(S.szerk.varj, { p: g.szazalek });
-  if (!all && g.kulcs === 'keszul') felirat = tolt(S.szerk.keszul, { p: g.szazalek });
-  letoltFelirat.textContent = felirat;
+  let gombSzoveg = S.szerk.letolt;
+  if (!all && g.kulcs === 'var') gombSzoveg = tolt(S.szerk.varj, { p: g.szazalek });
+  if (!all && g.kulcs === 'keszul') gombSzoveg = tolt(S.szerk.keszul, { p: g.szazalek });
+  letoltFelirat.textContent = gombSzoveg;
   el.letolt.disabled = g.kulcs !== 'kesz' && !ujra;
   el.megoszt.hidden = g.kulcs !== 'kesz' || !(navigator.canShare && navigator.canShare({ files: [render.kesz.fajl] }));
 }
@@ -274,10 +268,11 @@ function reset(beall = ujBeall()) {
   vizsgal = false;
   munka.forEach((m) => { if (m.leallit) m.leallit(); });
   munka.clear();
+  felirat.torol();
   renderLeallit();
   render.kesz = null;
   elonezet.leallit();
-  Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], szavak: null, szerk: {}, tiszta: null, figy: {}, beall, tort: tortenetUj(beall) });
+  Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], tiszta: null, figy: {}, beall, tort: tortenetUj(beall) });
   el.app.dataset.allapot = 'ures';
   el.nev.textContent = '';
   el.kerdes.hidden = true;
@@ -334,13 +329,21 @@ async function elemez(file, gen) {
 // ── az előnézet (elonezet.js): a `st`-t csak olvassa ─────────────────────────────────────
 const elonezet = elonezetLetrehoz(el, S, st, { fej: (t) => idosav.fej(t), vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet) });
 
+// ── a felirat (felirat.js): a felismerő worker és a mondatlista ott él; a javítás is történet-lépés ──────────
+const felirat = feliratLetrehoz(
+  { meret: $('szMeret'), fulek: el.panel.querySelector('.sz-fulek'), mondatok: $('szMondatok'), stilus: $('szStilus'), hely: $('szHely'), nyelv: $('szNyelv'), srt: $('szSrt') },
+  S, st, { beallitas, munkaIndit, munkaHalad, munkaVege, kesz: alkalmaz, nev: alapNev });
+/** A beleégetendő felirat elbukott: ilyenkor a Letöltés az újrapróba, nem a felirat nélküli videó. */
+function feliratHianyzik() { return st.beall.felirat === 'beegetve' && felirat.elbukott(); }
+
 // ── a kész videó: a háttérben készül, minden változás után újra ──────────────────────────
 /** Minden, ami a kész fájlt megváltoztatja — a Letöltés CSAK az ezzel egyező fájlra aktív. */
 function renderKulcs() {
   const b = st.beall;
-  const sorok = st.sorok.map((s) => [s.start, s.end, s.szavak.map((x) => x.w)]);
+  // a felirat kinézete csak akkor számít, ha van mit a képre írni — különben fölöslegesen kódolna újra
+  const sorok = st.sorok.map((s) => [s.start, s.end, s.szavak.map((x) => [x.w, x.start, x.end])]);
   const tiszta = !!kimenetiHang();
-  return JSON.stringify([st.megt, sorok, b.stilus, b.hely, b.felirat, eqErtekek(b.eq, b.eqSajat), tiszta]);
+  return JSON.stringify([st.megt, sorok.length ? [sorok, b.stilus, b.hely] : null, eqErtekek(b.eq, b.eqSajat), tiszta]);
 }
 
 /** A szűrt hang, ha a Zajszűrés be van kapcsolva és elkészült (Task 8); null = az eredeti hang. */
@@ -351,7 +354,7 @@ function renderExtra() { return { hely: st.beall.hely }; }
 
 function keszFriss() { return !!render.kesz && render.kesz.kulcs === renderKulcs(); }
 /** A kész fájl a mostani beállításokkal készült, ÉS semmi nincs folyamatban, ami megváltoztatná. */
-function letoltheto() { return !st.varni && keszFriss(); }
+function letoltheto() { return !st.varni && !feliratHianyzik() && keszFriss(); }
 
 function renderLeallit() {
   render.kor++;
@@ -400,7 +403,8 @@ async function renderMenet(kor) {
 }
 
 // ── letöltés, megosztás ─────────────────────────────────────────────────────────
-function letoltesNev() { return (st.file.name.replace(/\.[^.]+$/, '') || 'video') + '-cut.mp4'; }
+function alapNev() { return st.file.name.replace(/\.[^.]+$/, '') || 'video'; }
+function letoltesNev() { return alapNev() + '-cut.mp4'; }
 
 el.letolt.addEventListener('click', () => { if (letoltheto()) mentes(render.kesz.blob, letoltesNev()); else ujraProba(); });
 el.megoszt.addEventListener('click', () => {
@@ -474,10 +478,10 @@ el.panel.addEventListener('click', (e) => {
   if (g) beallitas({ [g.closest('[data-panel]').dataset.panel]: g.dataset.opc });
 });
 
-// telefonon a lap lehúzással is zárható — csak a tetejére görgetve, és a csúszkákon nem
+// telefonon a lap lehúzással is zárható — csak a tetejére görgetve, és a csúszkákon, szövegmezőn nem
 let lehuzas = null;
 el.panel.addEventListener('touchstart', (e) => {
-  const kezd = telefon.matches && el.panel.scrollTop <= 0 && !e.target.closest('input,select');
+  const kezd = telefon.matches && el.panel.scrollTop <= 0 && !e.target.closest('input,select,textarea');
   lehuzas = kezd ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0 } : null;
 }, { passive: true });
 el.panel.addEventListener('touchmove', (e) => {
@@ -510,7 +514,7 @@ addEventListener('beforeunload', (e) => {
 });
 
 // ── indulás ──────────────────────────────────────────────────────────────────────
-const idosav = idosavLetrehoz(el.idosav, { ugras: elonezet.ugras, vagasValt, szoKattint() { /* Task 7: a szó mondatának szerkesztője */ } },
+const idosav = idosavLetrehoz(el.idosav, { ugras: elonezet.ugras, vagasValt, szoKattint(id) { panelMutat('felirat', false); felirat.szoNyit(id); } },
   Object.assign({ felirat: S.szerk.eszk.felirat.nev, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.ido));
 el.inApp.hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 telefon.addEventListener('change', () => { feluletFrissit(); elonezet.rajzol(); });   // elforgatás / ablakméret: 3 sor ↔ 1 sor; az óra marad
