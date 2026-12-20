@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-20T03:29:11.429Z"
+    "updated": "2026-12-20T14:05:00.440Z"
   },
   "items": [
     {
@@ -12,9 +12,9 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 1065,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 1067,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -26,9 +26,9 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 1534,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 1536,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-20T03:25:23.559Z",
-      "accessCount": 405,
-      "salience": 0.9998945046296296,
+      "lastAccessed": "2026-12-20T14:05:00.440Z",
+      "accessCount": 406,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-20T03:25:23.559Z",
-      "accessCount": 402,
-      "salience": 0.9998945046296296,
+      "lastAccessed": "2026-12-20T14:05:00.440Z",
+      "accessCount": 403,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-20T03:25:23.559Z",
-      "accessCount": 395,
-      "salience": 0.9998945046296296,
+      "lastAccessed": "2026-12-20T14:05:00.440Z",
+      "accessCount": 396,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -1353,12 +1353,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T09:48:45.563Z",
-      "lastAccessed": "2026-12-18T03:46:24.966Z",
-      "accessCount": 109,
-      "salience": 0.5302942101851852,
-      "tier": "warm",
-      "repeats": 107,
-      "lastRepeat": "2026-12-18T03:46:24.966Z"
+      "lastAccessed": "2026-12-20T14:04:26.720Z",
+      "accessCount": 111,
+      "salience": 0.8302942101851852,
+      "tier": "hot",
+      "repeats": 109,
+      "lastRepeat": "2026-12-20T14:04:26.720Z"
     },
     {
       "id": "m1784307723565467",
@@ -2567,9 +2567,9 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 918,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 920,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3950,9 +3950,9 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 618,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 620,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -4543,9 +4543,9 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 617,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 619,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -6098,9 +6098,9 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 152,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 154,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: The claim that all three information sources were “de-identified” is unsupported: the announcement explicitly describes only the Gemini interactions a — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: The article names OpenAI's voice product as 'GPT Realtime' (e.g., 'OpenAI says its voice product, GPT Realtime, can now take in live video...'), but t — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-18T03:46:24.961Z",
-      "accessCount": 68,
-      "salience": 0.8802942023148148,
+      "lastAccessed": "2026-12-20T14:04:26.716Z",
+      "accessCount": 69,
+      "salience": 1,
       "tier": "hot",
-      "repeats": 68,
-      "lastRepeat": "2026-12-18T03:46:24.961Z"
+      "repeats": 69,
+      "lastRepeat": "2026-12-20T14:04:26.716Z"
     },
     {
       "id": "m1788833241347628",
@@ -11718,9 +11718,9 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 130,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 132,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12974,9 +12974,9 @@
         "article"
       ],
       "created": "2026-12-15T19:12:17.000Z",
-      "lastAccessed": "2026-12-20T03:20:00.802Z",
-      "accessCount": 32,
-      "salience": 0.9997450800925926,
+      "lastAccessed": "2026-12-20T14:03:49.918Z",
+      "accessCount": 34,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -13112,6 +13112,21 @@
       "lastAccessed": "2026-12-18T03:46:24.955Z",
       "accessCount": 0,
       "salience": 0.8802941939814815,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797775424123321",
+      "scope": "iro",
+      "text": "\"Snowflake\" claim of \"three new safeguards specifically for AI agents\" with invented feature descriptions (data leak prevention, backup protection, admin visibility) is stated as a specific product update with no support in the source.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-20T14:03:44.123Z",
+      "lastAccessed": "2026-12-20T14:03:44.123Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

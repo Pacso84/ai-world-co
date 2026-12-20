@@ -1,15 +1,4 @@
 {
-  "2026-11-12": [
-    {
-      "at": "2026-11-12T05:00:45.081Z",
-      "file": "WRITER_GUIDE_plan-a-weekend-trip-itinerary-with-deepseek.json",
-      "action": "block",
-      "reasons": [
-        "The repeated claim that DeepSeek cannot look up live information or check current opening hours and prices is inaccurate: DeepSeek's web and mobile apps include a web-search mode that can retrieve current web information. The warning should apply only when that mode is not enabled."
-      ],
-      "confidence": 9
-    }
-  ],
   "2026-11-15": [
     {
       "at": "2026-11-15T15:09:21.141Z",
@@ -298,6 +287,30 @@
         "The article changes the reported metric from nearly 12% of Antigravity science workflows that “mention” specialized tools to workflows that “used” them, overstating what the source establishes."
       ],
       "confidence": 8
+    }
+  ],
+  "2026-12-20": [
+    {
+      "at": "2026-12-20T14:03:44.127Z",
+      "file": "WRITER_2026-12-20T03-26-32-442Z_aiworld-editorial_This_Week_in_AI.json",
+      "action": "block",
+      "reasons": [
+        "\"GPT-Live-1.2\" is an invented model name/version; OpenAI's voice product is called \"GPT Realtime\" (or formerly Advanced Voice Mode) — no such model version \"GPT-Live-1.2\" exists in OpenAI's lineup.",
+        "\"Google Vids\" claim of \"186 regional voice options, bringing the total to 216 voices across 84 languages and 47 regions\" is a fabricated specific statistic presented as fact, with no support in the source.",
+        "\"Snowflake\" claim of \"three new safeguards specifically for AI agents\" with invented feature descriptions (data leak prevention, backup protection, admin visibility) is stated as a specific product update with no support in the source.",
+        "\"Dropbox\" direct integration with ChatGPT for marketing teams to search past campaigns is a fabricated product integration not supported by the source.",
+        "Article contains a garbled character sequence \"机器\" (Chinese for \"machine\") that appears to be a rendering artifact or translation error, undermining credibility of the text."
+      ],
+      "confidence": 8
+    },
+    {
+      "at": "2026-12-20T14:04:26.713Z",
+      "file": "WRITER_2026-12-20T03-26-32-442Z_aiworld-editorial_This_Week_in_AI.json",
+      "action": "block",
+      "reasons": [
+        "The article names OpenAI's voice product as 'GPT Realtime' (e.g., 'OpenAI says its voice product, GPT Realtime, can now take in live video...'), but the article's own image filename and URL slug reference 'GPT Live 1.2' (gpt-live-1-2-adds-live-video-to-chatgpt-voice-chats). This internal inconsistency indicates 'GPT Realtime' is a fabricated/wrong product name being attributed to OpenAI."
+      ],
+      "confidence": 7
     }
   ]
 }
