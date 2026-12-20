@@ -1,22 +1,47 @@
 {
-  "at": "2026-12-19T19:40:56.737Z",
-  "kikuldve": 0,
-  "keres": 0,
+  "at": "2026-12-20T03:38:35.658Z",
+  "kikuldve": 7,
+  "keres": 8,
   "csatornak": [
     "tiktok",
     "threads"
   ],
-  "problems": [
-    {
-      "code": "KOZZETETEL_BUKOTT",
-      "detail": "tiktok: a Buffer 4 posztot NEM tudott közzétenni az utolsó 48 órában (sent 6, error 4) · pl. „Dropbox's new plugin for ChatGPT lets ma” — TikTok is currently experiencing issues with publishing photo posts, please see status.buffer.com fo — nézd meg a Bufferben (Sent → hibás), és küldd újra"
-    }
-  ],
+  "problems": [],
   "tiktokMa": {
-    "nap": "2026-12-19",
-    "db": 2,
+    "nap": "2026-12-20",
+    "db": 1,
     "plafon": 12,
-    "video": 2,
-    "foto": 4
+    "video": 1,
+    "foto": 0
+  },
+  "potlas": {
+    "video": {
+      "var": 0,
+      "uzemzavar": false,
+      "ujrakuldve": 0,
+      "feladva": 0,
+      "kezelt": 0,
+      "bizonytalan": []
+    },
+    "foto": {
+      "var": 5,
+      "uzemzavar": true,
+      "ujrakuldve": 0,
+      "feladva": 0,
+      "kezelt": 5,
+      "bizonytalan": []
+    },
+    "threads": {
+      "var": 0,
+      "uzemzavar": false,
+      "ujrakuldve": 0,
+      "feladva": 0,
+      "kezelt": 0,
+      "bizonytalan": []
+    },
+    "kulon": {
+      "tiktok": 0,
+      "threads": 0
+    }
   }
 }
