@@ -187,7 +187,8 @@ function allapotFrissit() {
   else if (munka.size) fut = munka.values().next().value;
   else if (render.fuggo) fut = { szoveg: S.vago.fazis.render, szazalek: render.szazalek };
   // az új fájl vizsgálata és hibája elsőbb a nyitott videó régi jelzéseinél (azok a következő lépésnél visszajönnek)
-  let szoveg = vizsgal || st.figy.fajl ? st.figy.fajl : Object.values(st.figy).filter(Boolean).join(' ');
+  let szoveg = vizsgal || st.figy.fajl ? st.figy.fajl : Object.entries(st.figy)
+    .filter(([k, x]) => x && !(k === 'eloHang' && st.figy.eq)).map((x) => x[1]).join(' ');   // ha a fájlból is kimaradt a hangszín, azt nem ígérjük
   if (!szoveg && fut) szoveg = fut.szoveg + (fut.szazalek === null ? '' : ' ' + fut.szazalek + '%');
   if (!szoveg && st.file) szoveg = letoltheto() ? S.szerk.allapotKesz : S.szerk.mitKersz;
   if (el.allapot.textContent !== szoveg) el.allapot.textContent = szoveg;
@@ -339,7 +340,9 @@ async function elemez(file, gen) {
 // ── az előnézet (elonezet.js): a `st`-t csak olvassa ─────────────────────────────────────
 const elonezet = elonezetLetrehoz(el, S, st, {
   fej: (t) => idosav.fej(t), vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet),
-  indul: () => hang.hallgatStop(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang
+  indul: () => hang.hallgatStop(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang,
+  hangKell: () => st.beall.zaj !== 'ki' || st.beall.eq !== 'ki',
+  hangElter: (igen) => figyelmeztet('eloHang', igen ? S.szerk.eloHang : '')
 });
 
 // ── a felirat (felirat.js): a felismerő worker és a mondatlista ott él; a javítás is történet-lépés ──────────
@@ -349,7 +352,7 @@ const felirat = feliratLetrehoz(
 
 // ── a hang (hangpanel.js): zajszűrés, meghallgatás, a Hangszín csúszkái ────────────────────────────
 const hang = hangpanelLetrehoz({ eredeti: $('szZajEredeti'), szurt: $('szZajSzurt'), sajat: $('szEqSajat') }, S, st, {
-  beallitas, munkaIndit, munkaHalad, munkaVege, zajHiba,
+  beallitas, munkaIndit, munkaHalad, munkaVege, zajHiba, hallgatHiba: (szoveg) => figyelmeztet('hallgat', szoveg),
   zajKesz(tiszta) { st.tiszta = tiszta; alkalmaz(); },
   csuszik: elonezet.hangIgazit, fej: elonezet.most, videoAll: elonezet.megall
 });

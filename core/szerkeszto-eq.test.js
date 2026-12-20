@@ -70,6 +70,7 @@ function hamisCtx(nev, naplo) {
   return class {
     constructor(...arg) { this.arg = arg; this.nev = nev; this.state = 'suspended'; this.currentTime = 0; this.destination = { nev: 'cel' }; naplo.kontextusok.push(this); }
     createBiquadFilter() {
+      if (naplo.szuroHiba) throw new Error('szűrő');
       const f = { type: null, frequency: hamisParam(0), gain: hamisParam(0), Q: hamisParam(1), kotesek: [], connect(x) { f.kotesek.push(x); }, disconnect() { f.kotesek = []; } };
       naplo.szurok.push(f); return f;
     }
@@ -78,10 +79,19 @@ function hamisCtx(nev, naplo) {
       m.forrasVan = true; naplo.elemek.push(m); const s = { kotesek: [], connect(x) { s.kotesek.push(x); }, disconnect() { s.kotesek = []; } }; naplo.forrasok.push(s); return s; }
     createBufferSource() { const s = { buffer: null, kotesek: [], connect(x) { s.kotesek.push(x); }, disconnect() { s.kotesek = []; }, start(m, tol) { s.inditva = true; s.tol = tol; }, stop() { s.inditva = false; } }; naplo.bufferForrasok.push(s); return s; }
     createGain() { const g = { gain: hamisParam(1), kotesek: [], connect(x) { g.kotesek.push(x); }, disconnect() { g.kotesek = []; } }; naplo.nemitok.push(g); return g; }
-    async resume() { this.state = 'running'; }
+    resume() {   // naplo.all: gesztuson kívül / iPhone-on a kérés ellenére sem indul el
+      if (naplo.all) return new Promise(() => {});
+      this.state = 'running'; if (this.onstatechange) this.onstatechange(); return Promise.resolve();
+    }
     async close() { this.state = 'closed'; }
     async startRendering() { if (naplo.renderHiba) throw new Error('render'); return { kiment: true, arg: this.arg }; }
   };
+}
+/** A szándékos hiba figyelmeztetése ne szemetelje a kimenetet, de jöjjön meg. */
+async function csendben(fn) {
+  const eredeti = console.warn; let db = 0; console.warn = () => { db++; };
+  try { await fn(); } finally { console.warn = eredeti; }
+  assert.equal(db, 1, 'egy figyelmeztetés a konzolon');
 }
 function hamisMedia() {
   const figyelok = {};
@@ -97,13 +107,13 @@ async function kornyezet(fn) {
   finally { globalThis.AudioContext = regi.AudioContext; globalThis.OfflineAudioContext = regi.OfflineAudioContext; }
 }
 
-t('▶️ eqElo: ki (null) állapotban a lejátszás nem épít láncot; az első valódi érték létrehozza, 5 szűrővel', async () => {
+t('▶️ eqElo: se a beállítás, se a lejátszás nem épít láncot, csak a gesztus(); 5 szűrővel', async () => {
   await kornyezet(async (naplo, { eqElo }) => {
     const m = hamisMedia();
     const e = eqElo(m);
-    e.beallit(null); m.jatsz();
-    assert.equal(naplo.kontextusok.length, 0, 'ki állapotban nincs AudioContext, az elem hangja érintetlen');
-    e.beallit([4, 2, 0, -1, -2]);
+    e.beallit([4, 2, 0, -1, -2]); e.csere({ pcm: new Float32Array(9), sampleRate: 1000 }); m.jatsz(); e.megkerul(true); e.megkerul(false); e.csere(null);
+    assert.equal(naplo.kontextusok.length, 0, 'gesztus nélkül nincs AudioContext, az elem hangja érintetlen');
+    e.gesztus();
     assert.equal(naplo.kontextusok.length, 1);
     assert.equal(naplo.elemek.length, 1, 'createMediaElementSource egyszer');
     assert.equal(naplo.szurok.length, 5);
@@ -122,16 +132,23 @@ t('▶️ eqElo: ki (null) állapotban a lejátszás nem épít láncot; az els�
   });
 });
 
-t('⏯️ eqElo: a felfüggesztett kontextus a lejátszásra indul; a lejátszás is építhet, ha már van kért EQ', async () => {
+t('⏯️ eqElo: az elem hangját csak FUTÓ kontextus veszi át; amíg áll, az elem érintetlen, a következő gesztus újra próbálja', async () => {
   await kornyezet(async (naplo, { eqElo }) => {
     const m = hamisMedia();
     const e = eqElo(m);
-    e.beallit([1, 0, 0, 0, 0]);
-    assert.equal(naplo.kontextusok[0].state, 'running', 'a beállítás után a kontextus indul');
-    naplo.kontextusok[0].state = 'suspended';
-    m.jatsz();
-    await Promise.resolve();
-    assert.equal(naplo.kontextusok[0].state, 'running', 'a lejátszás-gesztus felébreszti');
+    naplo.all = true; e.beallit([1, 0, 0, 0, 0]); e.gesztus(); m.jatsz(); await Promise.resolve();
+    assert.equal(naplo.kontextusok.length, 1); assert.equal(naplo.elemek.length, 0, 'álló kontextus: nincs átirányítás');
+    naplo.all = false; e.gesztus();
+    assert.equal(naplo.kontextusok.length, 1, 'ugyanaz a kontextus'); assert.equal(naplo.elemek.length, 1);
+    assert.equal(naplo.szurok[0].gain.value, 1, 'a közben kért érték él');
+    naplo.kontextusok[0].state = 'suspended'; m.jatsz();
+    assert.equal(naplo.kontextusok[0].state, 'running', 'a kész láncot a lejátszás is felébreszti');
+    // a rendszer magától indítja el később: az állapotváltásra vált át
+    const m2 = hamisMedia(), e2 = eqElo(m2); naplo.all = true; e2.beallit([2, 0, 0, 0, 0]); e2.gesztus();
+    const c = naplo.kontextusok[1]; c.state = 'running'; c.onstatechange(); assert.equal(m2.forrasVan, true);
+    // bezárva, mielőtt elindult volna: az elem érintetlen, a kontextus eldobva
+    const m3 = hamisMedia(), e3 = eqElo(m3); e3.beallit([2, 0, 0, 0, 0]); e3.gesztus(); e3.bezar();
+    assert.deepEqual([naplo.kontextusok[2].state, m3.forrasVan, m3.figyelok.play], ['closed', undefined, undefined]);
   });
 });
 
@@ -139,7 +156,7 @@ t('↔️ eqElo: megkerul(true) a forrást a kimenetre köti, megkerul(false) vi
   await kornyezet(async (naplo, { eqElo }) => {
     const m = hamisMedia();
     const e = eqElo(m);
-    e.beallit([3, 0, 0, 0, 0]);
+    e.beallit([3, 0, 0, 0, 0]); e.gesztus();
     const ctx = naplo.kontextusok[0], src = naplo.forrasok[0];
     e.megkerul(true);
     assert.deepEqual(src.kotesek, [ctx.destination], 'megkerülve közvetlenül a kimenet');
@@ -150,7 +167,7 @@ t('↔️ eqElo: megkerul(true) a forrást a kimenetre köti, megkerul(false) vi
     assert.deepEqual(src.kotesek, [ctx.destination], 'bezár után a forrás közvetlenül a kimenetre köt — az elem HALLHATÓ');
     assert.ok(naplo.szurok.every(f => f.kotesek.length === 0), 'a szűrők leválasztva');
     assert.equal(m.figyelok.play, undefined, 'a lejátszás-figyelő leszedve');
-    e.beallit([1, 1, 1, 1, 1]);   // bezárás után nem épül újra
+    e.beallit([1, 1, 1, 1, 1]); e.gesztus();   // bezárás után nem épül újra
     assert.equal(naplo.kontextusok.length, 1);
   });
 });
@@ -180,11 +197,11 @@ t('♻️ eqElo: ugyanazzal az elemmel második példány NEM dob, újrahasznál
   await kornyezet(async (naplo, { eqElo }) => {
     const m = hamisMedia();
     const e1 = eqElo(m);
-    e1.beallit([3, 0, 0, 0, 0]);
+    e1.beallit([3, 0, 0, 0, 0]); e1.gesztus();
     const src = naplo.forrasok[0], ctx = naplo.kontextusok[0];
     e1.bezar();
     const e2 = eqElo(m);
-    assert.doesNotThrow(() => e2.beallit([0, 0, 5, 0, 0]), 'a második eqElo nem dob InvalidStateError-t');
+    assert.doesNotThrow(() => { e2.beallit([0, 0, 5, 0, 0]); e2.gesztus(); }, 'a második eqElo nem dob InvalidStateError-t');
     assert.equal(naplo.kontextusok.length, 1, 'ugyanaz a kontextus');
     assert.equal(naplo.forrasok.length, 1, 'nincs második createMediaElementSource');
     assert.equal(naplo.szurok.length, 10, 'az új példány saját 5 szűrőt épít');
@@ -201,8 +218,7 @@ t('🛟 eqElo: ha a createMediaElementSource elbukik, nem dob, az elem érintetl
     naplo.forrasHiba = true;
     const m = hamisMedia();
     const e = eqElo(m);
-    assert.doesNotThrow(() => { e.beallit([4, 2, 0, -1, -2]); m.jatsz(); e.megkerul(true); e.beallit(null); e.megkerul(false); });
-    assert.equal(naplo.szurok.length, 0, 'nem épült szűrő');
+    await csendben(() => { e.beallit([4, 2, 0, -1, -2]); e.gesztus(); m.jatsz(); e.megkerul(true); e.beallit(null); e.megkerul(false); e.gesztus(); });
     assert.equal(naplo.forrasok.length, 0, 'nincs forrás: az elem a megszokott módon szól');
     assert.equal(naplo.kontextusok[0].state, 'closed', 'a félig kész kontextus eldobva');
     assert.doesNotThrow(() => e.bezar());
@@ -210,6 +226,10 @@ t('🛟 eqElo: ha a createMediaElementSource elbukik, nem dob, az elem érintetl
     naplo.forrasHiba = false;
     const e2 = eqElo(m);
     assert.doesNotThrow(() => e2.beallit([1, 1, 1, 1, 1]));
+    // a szűrők nem épülnek fel: az elem hangjához hozzá sem nyúl
+    const m3 = hamisMedia(), e3 = eqElo(m3); naplo.szuroHiba = true;
+    await csendben(() => { e3.beallit([1, 0, 0, 0, 0]); e3.gesztus(); });
+    assert.equal(m3.forrasVan, undefined); assert.equal(naplo.kontextusok.at(-1).state, 'closed');
   });
 });
 
@@ -310,7 +330,7 @@ t('🔊 eqElo.csere: a szűrt hang a szűrőkön át szól, a videó saját hang
   await alkalmazKornyezet(async (naplo, { eqElo }) => {
     const m = hamisMedia(), e = eqElo(m);
     e.csere({ pcm: new Float32Array(3000).fill(0.5), sampleRate: 1000 });   // EQ nélkül is
-    e.beallit(null);
+    e.beallit(null); e.gesztus();
     const src = naplo.forrasok[0];
     assert.equal(src.kotesek.length, 1); assert.equal(src.kotesek[0], naplo.nemitok[0]); assert.equal(naplo.nemitok[0].gain.value, 0);
     assert.equal(naplo.bufferForrasok.length, 0, 'álló videónál nem szól');
@@ -340,7 +360,7 @@ t('🐛 eqElo.csere: ugrás után a hang megvárja, hogy a kép tényleg haladjo
     globalThis.requestAnimationFrame = f => { keret = f; return 1; }; globalThis.cancelAnimationFrame = () => { keret = null; };
     try {
       const m = hamisMedia(), e = eqElo(m), kep = () => { const f = keret; keret = null; if (f) f(); };
-      e.csere({ pcm: new Float32Array(9000), sampleRate: 1000 });
+      e.csere({ pcm: new Float32Array(9000), sampleRate: 1000 }); e.gesztus();
       const ctx = naplo.kontextusok[0], db = () => naplo.bufferForrasok.length;
       m.paused = false; m.currentTime = 4; m.seeking = true; m.figyelok.seeking(); m.seeking = false; m.figyelok.seeked(); m.figyelok.playing();
       for (let i = 1; i <= 10; i++) { ctx.currentTime = i * 0.03; kep(); }
@@ -356,7 +376,7 @@ t('🐛 eqElo.csere: ugrás után a hang megvárja, hogy a kép tényleg haladjo
 
 t('📞 eqElo: a megszakított (iOS: „interrupted”) hangkimenet a következő lejátszásra újraindul', async () => {
   await kornyezet(async (naplo, { eqElo }) => {
-    const m = hamisMedia(), e = eqElo(m); e.beallit([1, 0, 0, 0, 0]);
+    const m = hamisMedia(), e = eqElo(m); e.beallit([1, 0, 0, 0, 0]); e.gesztus();
     naplo.kontextusok[0].state = 'interrupted'; m.jatsz(); await Promise.resolve();
     assert.equal(naplo.kontextusok[0].state, 'running');
   });

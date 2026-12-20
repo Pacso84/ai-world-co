@@ -152,6 +152,7 @@ const EN = {
     pause: 'Pause',
     mitKersz: 'Choose what you want with the icons.',
     allapotKesz: 'Done',
+    eloHang: 'The preview sounds different right now. Your downloaded video will have the sound you set.',
     csendInfo: '{n} parts cut · {a} → {b}',
     // az idősáv (website/assets/free/vago/idosav.js): sornevek + a kivágott csíkok felolvasott szövege
     ido: { video: 'Video', hang: 'Sound', poz: 'Position in the video', kivagva: '{a}–{b} cut — tap to keep it', megtartva: '{a}–{b} kept — tap to cut it' },
@@ -179,7 +180,8 @@ const EN = {
         magyaraz: 'Turns down background noise such as hum, fans and street sound.',
         opc: { ki: 'Off', be: 'On' },
         eredeti: '▶ Play original',
-        szurve: '▶ Play filtered'
+        szurve: '▶ Play filtered',
+        hallgatHiba: "The clip couldn't be played this time. Tap the button again to retry."
       },
       eq: {
         nev: 'Sound tone',
@@ -187,8 +189,8 @@ const EN = {
         opc: { ki: 'Off', tiszta: 'Clearer speech', mely: 'Deeper voice', sajat: 'Custom' },
         savNev: ['Low', 'Low-mid', 'Mid', 'High-mid', 'High'],
         sajatTipp: 'Drag a slider up to raise that part of the sound, or down to lower it.',
-        hibaHossz: 'This video is longer than 20 minutes, so the sound tone was skipped. Your video was saved with its original sound.',
-        hibaHiba: "The sound tone couldn't be applied, so your video was saved with its original sound."
+        hibaHossz: 'This video is longer than 20 minutes, so it was saved without the sound tone. Your other settings are included.',
+        hibaHiba: "The sound tone couldn't be applied, so your video was saved without it."
       }
     },
     inAppLetolt: "If it doesn't download: ⋯ → Open in Chrome."
@@ -329,6 +331,7 @@ const HU = {
     pause: 'Megállítás',
     mitKersz: 'Az ikonokkal válaszd ki, mit kérsz.',
     allapotKesz: 'Kész',
+    eloHang: 'Az előnézet hangja most eltér attól, amit beállítottál. A letöltött videó a beállított hangot kapja.',
     csendInfo: '{n} rész kivágva · {a} → {b}',
     ido: { video: 'Videó', hang: 'Hang', poz: 'Pozíció a videóban', kivagva: '{a}–{b} kivágva — koppints, ha maradjon', megtartva: '{a}–{b} megtartva — koppints, ha mégis kivágnád' },
     ki: 'Ki',
@@ -355,7 +358,8 @@ const HU = {
         magyaraz: 'Halkítja a háttérzajt: zúgást, ventilátort, utcazajt.',
         opc: { ki: 'Ki', be: 'Be' },
         eredeti: '▶ Eredeti hang',
-        szurve: '▶ Szűrt hang'
+        szurve: '▶ Szűrt hang',
+        hallgatHiba: 'A részletet most nem sikerült lejátszani. Koppints újra a gombra, ha megpróbálnád még egyszer.'
       },
       eq: {
         nev: 'Hangszín',
@@ -363,8 +367,8 @@ const HU = {
         opc: { ki: 'Ki', tiszta: 'Tisztább beszéd', mely: 'Mélyebb hang', sajat: 'Saját' },
         savNev: ['Mély', 'Mély-közép', 'Közép', 'Magas-közép', 'Magas'],
         sajatTipp: 'Húzd följebb a csúszkát, ha erősíteni szeretnéd a hang azon részét, vagy lejjebb, ha halkítani.',
-        hibaHossz: 'Ez a videó 20 percnél hosszabb, ezért a hangszínt kihagytuk. A videót az eredeti hanggal mentettük el.',
-        hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videót az eredeti hanggal mentettük el.'
+        hibaHossz: 'Ez a videó 20 percnél hosszabb, ezért hangszín nélkül mentettük el. A többi beállításod benne van.',
+        hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videót hangszín nélkül mentettük el.'
       }
     },
     inAppLetolt: 'Ha nem töltődik le: ⋯ → Megnyitás Chrome-ban.'
@@ -505,6 +509,7 @@ const ES = {
     pause: 'Pausar',
     mitKersz: 'Elige lo que quieres con los iconos.',
     allapotKesz: 'Listo',
+    eloHang: 'Ahora mismo la vista previa suena diferente. El video descargado tendrá el sonido que elegiste.',
     csendInfo: '{n} partes cortadas · {a} → {b}',
     ido: { video: 'Imagen', hang: 'Sonido', poz: 'Posición en el video', kivagva: '{a}–{b} cortado: toca para conservarlo', megtartva: '{a}–{b} conservado: toca para cortarlo' },
     ki: 'Desactivado',
@@ -531,7 +536,8 @@ const ES = {
         magyaraz: 'Reduce el ruido de fondo: zumbidos, ventiladores y ruido de la calle.',
         opc: { ki: 'Desactivado', be: 'Activado' },
         eredeti: '▶ Oír el original',
-        szurve: '▶ Oír el filtrado'
+        szurve: '▶ Oír el filtrado',
+        hallgatHiba: 'Esta vez no se pudo reproducir el fragmento. Toca el botón otra vez para volver a intentarlo.'
       },
       eq: {
         nev: 'Tono del sonido',
@@ -539,8 +545,8 @@ const ES = {
         opc: { ki: 'Desactivado', tiszta: 'Voz más clara', mely: 'Voz más grave', sajat: 'Personalizado' },
         savNev: ['Graves', 'Medios-graves', 'Medios', 'Medios-agudos', 'Agudos'],
         sajatTipp: 'Sube el control deslizante para realzar esa parte del sonido, o bájalo para reducirla.',
-        hibaHossz: 'Este video dura más de 20 minutos, así que se omitió el tono del sonido. Tu video se guardó con su sonido original.',
-        hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu video se guardó con su sonido original.'
+        hibaHossz: 'Este video dura más de 20 minutos, así que se guardó sin el tono del sonido. Tus demás ajustes sí están incluidos.',
+        hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu video se guardó sin él.'
       }
     },
     inAppLetolt: 'Si no se descarga: ⋯ → Abrir en Chrome.'

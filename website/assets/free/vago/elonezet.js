@@ -19,9 +19,10 @@ const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész vide�
  * @param {{vaszon:HTMLCanvasElement, play:HTMLElement, elotte:HTMLElement, ido:HTMLElement}} el
  * @param {object} S   a lap szövegei (S.szerk.play, S.szerk.pause)
  * @param {object} st  a szerkesztő élő állapota
- * @param {{fej(t:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null}} cb
+ * @param {{fej(t:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, hangKell():boolean, hangElter(igen:boolean):void}} cb
  *   fej: a lejátszófej az idősávon · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
- *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs)
+ *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj vagy a Hangszín
+ *   hangElter: az előnézetben most nem a beállított hang hallatszik (igen), vagy már rendben van
  * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(t:number):void, idoKiir(t:number):void,
  *   hangIgazit():void, megall():void, most():number}}
  */
@@ -59,7 +60,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     // a böngésző maga is megállíthatja vagy folytathatja (hívás, fülhallgató-gomb, másik hang) — a gomb kövesse;
     // a `paused` a most érvényes állapot: egy későn érkező esemény így nem zavar bele
     video.addEventListener('pause', () => { if (enyem() && video.paused) eloMegall(); });
-    video.addEventListener('play', () => { if (enyem() && !video.paused) { cb.indul(); hangIgazit(true); eloFut(); } });
+    video.addEventListener('play', () => { if (enyem() && !video.paused) { cb.indul(); eloFut(); } });
     video.addEventListener('error', () => {
       if (!enyem()) return;
       elo.hiba = true;
@@ -67,6 +68,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
       cb.hiba();
     });
     document.body.appendChild(video);
+    eq = eqElo(video, cb.hangElter);
     return video;
   }
 
@@ -75,7 +77,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     eloMegall();
     Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null });
     el.elotte.setAttribute('aria-pressed', 'false');
-    if (eq) eq.csere(null);   // a régi fájl szűrt hangja felszabadul
+    if (eq) { eq.csere(null); eq.beallit(null); }   // a régi fájl szűrt hangja felszabadul
     if (v) { v.removeAttribute('src'); v.load(); }
     if (elo.url) URL.revokeObjectURL(elo.url);
     elo.url = '';
@@ -144,25 +146,25 @@ export function elonezetLetrehoz(el, S, st, cb) {
     el.play.title = nev;
   }
 
-  /** Az szóljon, ami a kész fájlba kerül. A hanglánc az első lejátszás-gesztusnál jön létre (gesztus nélkül a böngésző némán hagyná);
-   *  hangszín és szűrt hang nélkül nincs is rá szükség. */
-  function hangIgazit(gesztus) {
-    const v = elo.video;
-    if (!v) return;
-    const db = cb.eq(), tiszta = cb.tiszta();
-    if (!eq) {
-      if (!(gesztus || !v.paused) || !(db || tiszta)) return;
-      eq = eqElo(v);
-    }
+  /** Az szóljon, ami a kész fájlba kerül. Háttérmunkából és csúszkáról is hívható: hangkimenetet nem nyit, csak a beállítást adja át. */
+  function hangIgazit() {
+    if (!elo.video) return;
     eq.megkerul(!!elo.eredeti);
-    eq.csere(tiszta);
-    eq.beallit(db);
+    eq.csere(cb.tiszta());
+    eq.beallit(cb.eq());
   }
+
+  /** A hanglánc EGYETLEN indítója: egy koppintás vagy billentyű a szerkesztőben, ha a videó játszik és a hang be van állítva (a ▶ is ide jut,
+   *  a saját kezelője után). Már a Zaj „Be” és a „Saját” koppintása előkészíti: a szűrés vége és a csúszka húzása nem számít gesztusnak. */
+  function hangGesztus() {
+    if (elo.video && !elo.video.paused && cb.hangKell()) eq.gesztus();
+  }
+  ['pointerdown', 'pointerup', 'click', 'keydown'].forEach((n) => el.app.addEventListener(n, hangGesztus));
 
   function eloIndit() {
     const v = elo.video;
     cb.indul();
-    hangIgazit(true);
+    hangIgazit();
     const p = v.play();
     // a böngésző nem engedte (vagy közben megállították) — a gomb visszaáll, a következő koppintás újra próbálja
     if (p && p.catch) p.catch(() => { if (elo.video === v && v.paused) eloMegall(); });
@@ -220,7 +222,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   addEventListener('blur', eredetiKi);
 
   return { keszit: eloKeszit, leallit: eloLeallit, poziciora: eloPoziciora, rajzol: eloRajzol, ugras, idoKiir,
-    hangIgazit: () => hangIgazit(),
+    hangIgazit,
     megall: eloMegall,
     /** A lejátszófej (eredeti idő). */
     most: () => (elo.video ? elo.video.currentTime : 0)

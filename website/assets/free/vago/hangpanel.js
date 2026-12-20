@@ -17,8 +17,9 @@ const RESZLET_S = 5;
  * @param {object} st  a szerkesztő élő állapota (file, elemzes, pcm16, tiszta, beall)
  * @param {{beallitas(uj:object):void, munkaIndit(nev:string, szoveg:string, leallit:()=>void):void, munkaHalad(nev:string, szazalek:number):void,
  *   munkaVege(nev:string):void, zajKesz(tiszta:{pcm:Float32Array, sampleRate:number}):void, zajHiba():void,
- *   csuszik():void, fej():number, videoAll():void}} cb
- *   csuszik: egy csúszka húzás közben mozdult · fej: a lejátszófej (eredeti idő) · videoAll: a videó álljon meg
+ *   hallgatHiba(szoveg:string):void, csuszik():void, fej():number, videoAll():void}} cb
+ *   hallgatHiba: a részlet nem játszható le (üres = a jelzés okafogyott) · csuszik: egy csúszka húzás közben mozdult
+ *   fej: a lejátszófej (eredeti idő) · videoAll: a videó álljon meg
  */
 export function hangpanelLetrehoz(el, S, st, cb) {
   // ── zajszűrés ───────────────────────────────────────────────────────────────
@@ -77,8 +78,10 @@ export function hangpanelLetrehoz(el, S, st, cb) {
   // ── meghallgatás: 5 mp a lejátszófejtől ───────────────────────────────────────────
   let ctx = null;    // az első koppintáskor jön létre (a böngésző csak gesztusra enged hangot)
   let szol = null;   // { node, gomb }: a most szóló részlet
+  let hibas = false; // a „nem sikerült lejátszani” jelzés kint van
 
   function hallgatStop() {
+    if (hibas) { hibas = false; cb.hallgatHiba(''); }
     const volt = szol;
     szol = null;
     if (!volt) return;
@@ -92,6 +95,15 @@ export function hangpanelLetrehoz(el, S, st, cb) {
     hallgatStop();
     if (ujra) return;   // újra koppintva leáll
     cb.videoAll();
+    try { indul(gomb, pcm, hz); }
+    catch (e) {   // nincs hangkimenet, vagy a részlet nem fért a memóriába
+      console.warn('[szerkeszto] részlet:', e);
+      hibas = true;
+      cb.hallgatHiba(S.szerk.eszk.zaj.hallgatHiba);
+    }
+  }
+
+  function indul(gomb, pcm, hz) {
     if (!ctx) ctx = new AudioContext();
     if (ctx.state !== 'running') ctx.resume().catch(() => { /* a következő koppintás újra próbálja */ });
     const kezd = Math.round(Math.max(0, Math.min(cb.fej(), pcm.length / hz - RESZLET_S)) * hz);   // a videó végén is legyen mit hallgatni
