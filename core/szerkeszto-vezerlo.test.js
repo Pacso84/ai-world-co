@@ -929,6 +929,146 @@ t('🔇 beszéd nélküli videó → nincsBeszed, a videó letölthető, nem pr�
   assert.equal(n.allapot(), SZ.vago.hibak.nincsHang); assert.deepEqual(n.letolt(), LETOLTES);
 });
 
+// ===== 12-20, a Task 7 átnézése utáni javító kör =====
+const osszes = v => mondatok(v).map(x => x.replace(/^\d+:\d\d/, '')).join(' ');
+/** Gépelés a nyitott mezőbe úgy, hogy a mezőt semmi nem hagyja el (iOS Safari: a gomb nem veszi el a fókuszt → nincs blur). */
+const gepel = (v, i, szoveg) => { sorGombok(v)[i].click(); mezo(v).value = szoveg; };
+
+t('🐛 a beírt szavak a kivágott szünetet átfogó sorban sem vesznek el: egy és két javítás után, és a csendvágás átállításakor sem', async () => {
+  const alapok = [
+    [['Helo', 0.9, 1.3], ['vilag.', 1.3, 2.7]],                                     // egy szó vége átnyúlik a szüneten
+    [['Helo', 0.2, 1.3], ['kedves', 2.6, 2.9], ['vilag.', 3.5, 3.9]],
+    [['Egy', 1.4, 2.5], ['ketto', 2.5, 3.5], ['harom', 3.5, 5.1]]];
+  const x = (m, b) => Array.from({ length: m }, (_, i) => b + i).join(' ');
+  let eset = 0; const rossz = [];
+  const nez = (v, vart, hol) => { eset++; if (osszes(v) !== vart) rossz.push(hol + ': „' + osszes(v) + '” ≠ „' + vart + '”'); };
+  for (const [ai, alap] of alapok.entries()) {
+    const uj = async () => { const v = await feliratos(); await szoBe(v, 0, alap.map(([w, start, end]) => ({ w, start, end }))); return v; };
+    const v = await uj();
+    const fokozatok = (vart, hol) => ['eros', 'enyhe', 'ki'].forEach(o => { v.opc('csend', o); nez(v, vart, hol + ' ' + o); v.$('szVissza').click(); });
+    if (!ai) { atir(v, 0, 'Helo nagyon szep vilag.'); nez(v, 'Helo nagyon szep vilag.', 'az átnézés példája'); v.$('szVissza').click(); }
+    for (let m = 1; m <= 8; m++) {
+      const elso = osszes(v);
+      atir(v, 0, x(m, 'a')); nez(v, x(m, 'a'), ai + '/' + m); fokozatok(x(m, 'a'), ai + '/' + m);
+      for (let n = 1; n <= 8; n++) {
+        const tobbi = mondatok(v).slice(1).map(s => s.replace(/^\d+:\d\d/, ''));
+        const vart = [x(n, 'b'), ...tobbi].join(' ');
+        atir(v, 0, x(n, 'b')); nez(v, vart, ai + '/' + m + '/' + n); fokozatok(vart, ai + '/' + m + '/' + n);
+        v.$('szVissza').click();
+      }
+      v.$('szVissza').click();
+      nez(v, elso, 'visszavonva');
+    }
+    // Erős fokozaton vagy vágás nélkül javítva, utána minden más fokozat (kevesebb és több vágás)
+    for (const [jel, honnan, m] of [['c', 'eros', 6], ['d', 'eros', 12], ['e', 'ki', 6], ['f', 'ki', 12]]) {
+      const v = await uj();
+      v.opc('csend', honnan); atir(v, 0, x(m, jel));
+      for (const o of ['kozepes', 'enyhe', 'eros', 'ki']) {
+        v.opc('csend', o); eset++;
+        const van = osszes(v).split(' ').filter(w => w[0] === jel).join(' ');
+        if (van !== x(m, jel)) rossz.push(ai + ' ' + honnan + '→' + o + ': „' + van + '” ≠ „' + x(m, jel) + '”');
+      }
+    }
+  }
+  assert.deepEqual(rossz.slice(0, 4), [], rossz.length + ' / ' + eset + ' esetben veszett el szó');
+});
+
+t('🐛 a beírt szavak ideje a megtartott részekre oszlik (nem a kivágott szünetre); a változatlan szó megtartja az eredeti idejét', async () => {
+  const v = await feliratos();
+  await szoBe(v, 0, [{ w: 'Helo', start: 0.9, end: 1.3 }, { w: 'vilag.', start: 1.3, end: 2.7 }]);
+  atir(v, 0, 'Helo a b c d e f g.');
+  const { szavak, cs } = v.ido.at(-1);
+  assert.deepEqual([szavak[0].w, szavak[0].start, szavak[0].end], ['Helo', 0.9, 1.3]);
+  szavak.forEach((sz, i) => {
+    assert.ok(!cs.some(c => sz.start >= c.start + 0.12 && sz.end <= c.end - 0.12), sz.w + ' a kivágott szünetben: ' + sz.start + '–' + sz.end);
+    assert.ok(!i || sz.start >= szavak[i - 1].end - 1e-9, sz.w + ' sorrendben');
+  });
+});
+
+t('🐛 blur NÉLKÜL sem vész el a beírt szöveg: minden más gomb előbb ment, és az EGY lépés; a késői blur nem ment újra', async () => {
+  const ide = {
+    'másik sor': v => sorGombok(v)[0].click(),
+    'stílus': v => v.ker('[data-stilus="nagy"]').click(), 'hely': v => v.ker('[data-hely="fent"]').click(),
+    'felirat-opció': v => v.opc('felirat', 'srt'), 'ugyanaz az opció': v => v.opc('felirat', 'beegetve'), 'másik eszköz opciója': v => v.opc('csend', 'eros'),
+    'csík': v => v.cb.vagasValt(0), 'fül': v => v.ker('[data-ful="nyelv"]').click(),
+    'eszközváltás': v => v.$('szEszkozok').querySelector('[data-eszk="zaj"]').click(), 'új fájl': v => { v.$('szUjFajl').click(); v.ker('[data-valasz="nem"]').click(); },
+    'idősáv szava': v => v.cb.szoKattint(2), 'ablak bezárása': v => v.ablak.beforeunload({ preventDefault() {} })
+  };
+  const rossz = [];
+  for (const [nev, fn] of Object.entries(ide)) {
+    const v = await feliratos(); await szoBe(v, 0); await v.lep(); await kesz(v, 1);
+    gepel(v, 0, 'Beírt mondat.'); const be = mezo(v);
+    fn(v);
+    const van = v.ido.at(-1).szavak.map(x => x.w).join(' ');   // még a blur ELŐTT
+    be.esemeny('blur');
+    if (van !== 'Beírt mondat. Ez jó.') { rossz.push(nev + ': „' + van + '”'); continue; }
+    if (mezo(v)) mezo(v).esemeny('keydown', { key: 'Escape' });
+    const onallo = ['stílus', 'hely', 'felirat-opció', 'másik eszköz opciója', 'csík'].includes(nev);   // ezek maguk is lépések
+    for (let i = 0; i < (onallo ? 2 : 1); i++) v.$('szVissza').click();
+    if (mondatok(v)[0] !== '0:00Helo világ.') rossz.push(nev + ': nem egy lépés, ↶ után „' + mondatok(v)[0] + '”');
+    if (v.ker('button[data-eszk="felirat"]').querySelector('.sz-allapot').textContent !== 'Beleégetve') rossz.push(nev + ': a ↶ túl sokat vont vissza');
+  }
+  assert.deepEqual(rossz, []);
+});
+
+t('🐛 blur NÉLKÜL: a Letöltés, a Megosztás és a .srt sem a régi szöveget adja; a ↶ a most beírtat vonja vissza, a ↷ visszahozza', async () => {
+  const uj = async () => { const v = await feliratos(); await szoBe(v, 0); await v.lep(); await kesz(v, 1, 'regi'); gepel(v, 0, 'Beírt mondat.'); return v; };
+  const v = await uj();
+  v.$('szLetolt').click();
+  assert.equal(v.mentesek.length, 0, 'a régi szövegű MP4 nem megy ki');
+  assert.equal(v.letolt().tilt, true);
+  await v.lep(); assert.deepEqual(kepen(v.renderek.at(-1)), ['Beírt mondat.', 'Ez jó.']);
+  await kesz(v, 2, 'uj'); v.$('szLetolt').click();
+  assert.equal(await v.mentesek[0].blob.text(), 'uj');
+  const m = await uj(); let megosztva = 0; navigator.share = async () => { megosztva++; };
+  m.$('szMegoszt').click();
+  assert.equal(megosztva, 0); assert.equal(mondatok(m)[0], '0:00Beírt mondat.');
+  const s = await uj(); s.$('szSrt').click();
+  assert.ok((await s.mentesek[0].blob.text()).includes('Beírt mondat.'));
+  const h = await uj(); h.$('szVissza').click();
+  assert.equal(mondatok(h)[0], '0:00Helo világ.'); assert.equal(mezo(h), null);
+  h.$('szElore').click();
+  assert.equal(mondatok(h)[0], '0:00Beírt mondat.');
+  h.$('szVissza').click(); gepel(h, 0, 'Még egyszer.'); h.$('szElore').click();   // van mit visszahozni, de a frissen beírt szöveg az erősebb
+  assert.equal(mondatok(h)[0], '0:00Még egyszer.');
+});
+
+t('📱 blur NÉLKÜL: a lap becsukása (ikon, lehúzás) is ment', async () => {
+  for (const csuk of [v => v.$('szIkonsor').querySelector('[data-eszk="felirat"]').click(), v => {
+    const p = v.$('szPanel');
+    p.esemeny('touchstart', { touches: [{ clientX: 50, clientY: 400 }] }); p.esemeny('touchmove', { touches: [{ clientX: 52, clientY: 480 }], cancelable: true }); p.esemeny('touchend');
+  }]) {
+    const v = await feliratos('beegetve', { mobil: true }); await szoBe(v, 0);
+    v.$('szIkonsor').querySelector('[data-eszk="felirat"]').click();
+    gepel(v, 0, 'Beírt mondat.'); csuk(v);
+    assert.equal(v.$('szPanel').dataset.lap, 'zart');
+    assert.equal(mondatok(v)[0], '0:00Beírt mondat.');
+  }
+});
+
+t('🐛 ha a mentés összeolvasztja a megkoppintott sort az előzővel, a szavait tartalmazó új sor nyílik (blurrel és anélkül is)', async () => {
+  const szavak = [['Helo', 0.1, 0.4], ['te.', 0.4, 0.7], ['Ez', 0.7, 0.9], ['jó.', 0.9, 1.2]].map(([w, start, end]) => ({ w, start, end }));
+  const uj = async () => { const v = await feliratos(); await szoBe(v, 0, szavak); gepel(v, 0, 'Helo te'); return v; };   // a pont kitörölve
+  const a = await uj(); sorGombok(a)[0].click();   // a második sor gombja (az elsőé rejtve): blur nélkül a kattintás ment
+  assert.equal(mezo(a) && mezo(a).value, 'Helo te Ez jó.');
+  const b = await uj(), g = sorGombok(b)[0];       // Chrome: lenyomás → blur → a sor eltűnik → kattintás már nem jön, csak a felengedés
+  g.esemeny('mousedown', { button: 0 }); mezo(b).esemeny('blur');
+  assert.deepEqual(mondatok(b), ['0:00Helo te Ez jó.']);
+  b.ablak.mouseup({});
+  assert.equal(mezo(b) && mezo(b).value, 'Helo te Ez jó.');
+  mezo(b).esemeny('keydown', { key: 'Escape' }); b.ablak.mouseup({});
+  assert.equal(mezo(b), null, 'egy későbbi felengedés nem nyit semmit');
+});
+
+t('🖱️ az idősáv szó-dobozai nem fogják meg az egeret: mentéskor újrarajzolódnak, és a lenyomott elem eltűnésével a kattintás elveszne', () => {
+  const szabaly = IDO.match(/^\.ids-szo \{[^}]*\}/m)[0];
+  assert.ok(/pointer-events: none/.test(szabaly), szabaly);
+});
+
+t('📝 a felirat-hiba szövege nem állít okot (időtúllépésnél sem a modell letöltése a hibás), három nyelven', () => {
+  for (const ny of ['en', 'hu', 'es']) assert.equal(/model|download|betöltőd|letöltőd|carg/i.test(vagoSzoveg(ny).szerk.eszk.felirat.hiba), false, ny);
+});
+
 t('⏱️ idősáv: a csík felolvasható gomb, koppintásra szól, az elem megmarad; húzás = ugrás, nem koppintás; billentyűk; szavak', async () => {
   globalThis.document = { head: new Elem('head'), getElementById: () => null, createElement: tag => new Elem(tag) };
   const { idosavLetrehoz } = await import(adat(IDO.replace("'./szerkeszto-mag.js'", JSON.stringify(corebol('szerkeszto-mag.js')))));

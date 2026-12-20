@@ -11,9 +11,9 @@
 // st.beall.javitas = { [a felismerés sorszáma]: { [szó id]: [{ w, start, end }] } } → soha nem kerülhet egy másik felismerés
 // szavaira, és a ↶ a régi nyelvhez a régi, javított szavakat hozza vissza. Ha egy nyelvnek nincs kész felismerése, újraindul.
 import {
-  beszedSzavak, szavakAt, sorokba, srt, alapModell, alapEszkoz, mobilEszkoz, MODELL_MB
+  beszedSzavak, szavakAt, sorokba, srt, forrasIdo, alapModell, alapEszkoz, mobilEszkoz, MODELL_MB
 } from './mag.js';
-import { sorSzerkesztes, szavakJavitva } from './szerkeszto-mag.js';
+import { sorSzerkesztes, szavakJavitva, javitottakPotlasa } from './szerkeszto-mag.js';
 import { mentes } from './mentes.js';
 import { mmss } from './idosav.js';
 
@@ -132,7 +132,10 @@ export function feliratLetrehoz(el, S, st, cb) {
   }
 
   /** A feliratsorok a VÁGOTT idővonalon. */
-  function sorok() { return sorokba(szavakAt(szavak() || [], st.megt)); }
+  function sorok() {
+    const mind = szavak() || [];
+    return sorokba(javitottakPotlasa(mind, szavakAt(mind, st.megt), st.megt));
+  }
 
   const szoveg = (sor) => sor.szavak.map((x) => x.w).join(' ');
   const sorKulcs = (sor) => aktiv().sorszam + ':' + sor.szavak[0].kulcs;
@@ -143,7 +146,11 @@ export function feliratLetrehoz(el, S, st, cb) {
     const f = aktiv(), mind = szavak();
     const benne = new Set(sor.szavak.map((x) => x.kulcs));
     const regi = mind.filter((x) => benne.has(x.kulcs));          // a sor szavai az EREDETI idővel
-    const ujak = sorSzerkesztes(regi, uj).filter((x) => x.w);
+    // az idő a VÁGOTT idővonalon oszlik el: a sor közepén kivágott szünetre így nem kerülhet beírt szó
+    const ujak = sorSzerkesztes(sor.szavak, uj).filter((x) => x.w).map((x) => {
+      const i = sor.szavak.findIndex((y) => y.start === x.start && y.end === x.end);   // az ideje nem változott → marad az eredeti
+      return Object.assign(x, i < 0 ? { start: forrasIdo(x.start, st.megt), end: forrasIdo(x.end, st.megt) } : { start: regi[i].start, end: regi[i].end });
+    });
     // egy id-hez a szomszéd sorban is tartozhat szó (egy szóból több lett) → az érintett id-k teljes listája újraépül
     const lista = mind.flatMap((x) => (x === regi[0] ? ujak : benne.has(x.kulcs) ? [] : [x]));
     const jav = Object.assign({}, st.beall.javitas[f.sorszam]);
@@ -163,14 +170,16 @@ export function feliratLetrehoz(el, S, st, cb) {
   tipp.textContent = T.mondatTipp;
   const lista = uj('div', 'sz-mondatok', el.mondatok);
   const elemek = new Map();   // sorKulcs → { doboz, gomb, ido, sz, sor }: a megmaradó sor eleme ugyanaz marad (koppintás, fókusz)
-  let mezo = null;            // a nyitott szerkesztő: { kulcs, eredeti, be }
+  let mezo = null;            // a nyitott szerkesztő: { kulcs, eredeti, be, vege }
+  let lenyomva = null;        // nyitott mező mellett egy másik soron lenyomott egér: { szo, x, y }
 
   function ujElem(kulcs) {
     const doboz = document.createElement('div');
     const gomb = uj('button', 'sz-mondat', doboz);
     gomb.setAttribute('type', 'button');
     const e = { doboz, gomb, ido: uj('small', '', gomb), sz: uj('span', '', gomb), sor: null };
-    gomb.addEventListener('click', () => nyit(kulcs));
+    gomb.addEventListener('click', () => szoraNyit(e.sor.szavak[0]));
+    gomb.addEventListener('mousedown', (ev) => { lenyomva = mezo && !ev.button ? { szo: e.sor.szavak[0], x: ev.clientX, y: ev.clientY } : null; });
     elemek.set(kulcs, e);
     return e;
   }
@@ -199,8 +208,29 @@ export function feliratLetrehoz(el, S, st, cb) {
     m.be.remove();
   }
 
+  /** A nyitott mező mentése (egy lépés); nyitott mező nélkül semmi. MINDEN más művelet ezzel kezd: az iOS Safari gombra koppintva
+   *  nem veszi el a fókuszt a mezőtől, ezért a `blur`-re nem lehet számítani. Az utána érkező blur már nem ment újra. */
+  function lezar() { if (mezo) mezo.vege(true, false); }
+
+  /** A szót MOST tartalmazó sor nyílik: a nyitott mező mentése összeolvaszthatta a megkoppintott sort az előzővel. */
+  function szoraNyit(szo) {
+    lezar();
+    const most = sorok(), ahol = (mi) => most.find((s) => s.szavak.some((x) => x[mi] === szo[mi]));
+    const sor = ahol('kulcs') || ahol('id');
+    if (sor) nyit(sorKulcs(sor));
+  }
+
+  // a lenyomás blurje ment és átrajzolja a listát: ha a sor eltűnt vagy elcsúszott az egér alól, kattintás már nem jön
+  addEventListener('mouseup', (ev) => {
+    const l = lenyomva;
+    lenyomva = null;
+    if (!l || mezo || Math.abs(ev.clientX - l.x) > 10 || Math.abs(ev.clientY - l.y) > 10) return;
+    const e = [...elemek.values()].find((x) => x.sor.szavak[0].kulcs === l.szo.kulcs);
+    if (!e || !e.gomb.contains(ev.target)) szoraNyit(l.szo);
+  });
+
+  /** Csak lezar() után hívható (szoraNyit, szoNyit): egyszerre egy mező van nyitva. */
   function nyit(kulcs) {
-    if (mezo) bezar();
     const e = elemek.get(kulcs), be = uj('textarea', 'sz-mondat-be', e.doboz);
     const m = mezo = { kulcs, eredeti: szoveg(e.sor), be };
     const vege = (mentsd, fokusz) => {
@@ -210,6 +240,7 @@ export function feliratLetrehoz(el, S, st, cb) {
       if (mentsd) ment(sor, ertek);
       if (fokusz && elemek.has(kulcs)) e.gomb.focus();   // billentyűzetről a sorra tér vissza (ha nem törölték)
     };
+    m.vege = vege;
     be.setAttribute('rows', '2');
     be.setAttribute('aria-label', T.mondatSzerk);
     be.setAttribute('autocomplete', 'off');
@@ -228,6 +259,7 @@ export function feliratLetrehoz(el, S, st, cb) {
 
   /** Az idősáv egy szavára koppintottak: a szó sora nyílik (kivágott szónál az előtte lévő). */
   function szoNyit(id) {
+    lezar();
     const most = sorok();
     if (!most.length) return;
     fulre('szoveg');
@@ -262,16 +294,17 @@ export function feliratLetrehoz(el, S, st, cb) {
   el.nyelv.addEventListener('change', () => cb.beallitas({ nyelv: el.nyelv.value }));
   el.fulek.addEventListener('click', (e) => {
     const g = e.target.closest('[data-ful]');
-    if (g) fulre(g.dataset.ful);
+    if (g) { lezar(); fulre(g.dataset.ful); }
   });
   el.srt.addEventListener('click', () => {
+    lezar();
     const most = sorok();
     if (most.length) mentes(new Blob([srt(most)], { type: 'application/x-subrip;charset=utf-8' }), cb.nev() + '.srt');
   });
   modellValaszt().then((m) => { el.meret.textContent = T.meret.replace('{mb}', String(MODELL_MB[m])); });
 
   return {
-    kell, szavak, sorok, frissit, szoNyit,
+    kell, szavak, sorok, frissit, szoNyit, lezar,
     /** Az állapotsorba való jelzés: a felismerés hibája, vagy hogy nem volt beszéd; '' = nincs mit mondani. */
     uzenet() {
       if (hibas) return T.hiba;

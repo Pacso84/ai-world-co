@@ -10,6 +10,7 @@ import {
   idoX, xIdo, csikCelpontok, hullam, letoltesGomb, kontraszt,
   sorSzerkesztes, szavakJavitva
 } from './szerkeszto-mag.js';
+import * as MAG from './szerkeszto-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let hiba = 0;
@@ -155,9 +156,28 @@ t('💬 szavakJavitva: a javított id helyére a javított szavak (egyedi kulccs
   const szavak = ket.concat({ id: 3, w: 'vége', start: 2, end: 3 });
   const r = szavakJavitva(szavak, { 2: [{ w: 'there', start: 1, end: 1.5 }, { w: 'world', start: 1.5, end: 2 }], 3: [] });
   assert.deepEqual(r, [{ id: 1, w: 'helo', start: 0, end: 1, kulcs: '1.0' },
-    { id: 2, w: 'there', start: 1, end: 1.5, kulcs: '2.0' }, { id: 2, w: 'world', start: 1.5, end: 2, kulcs: '2.1' }]);
+    { id: 2, w: 'there', start: 1, end: 1.5, kulcs: '2.0', javitott: true }, { id: 2, w: 'world', start: 1.5, end: 2, kulcs: '2.1', javitott: true }]);
   assert.equal(szavakJavitva(szavak, undefined).length, 3, 'javítás nélkül is megy');
   assert.equal('kulcs' in szavak[0], false, 'a felismerés eredménye érintetlen');
+});
+
+// 🐛 12-20 (átnézés): a kivágott szünetre eső beírt szót a szavakAt nyom nélkül eldobta
+t('💬 javitottakPotlasa: a kivágás miatt kiesett JAVÍTOTT szó visszakerül a sorrendi helyére, látható idővel; a nem javított kiesett marad', () => {
+  const megt = [{ start: 0, end: 2 }, { start: 5, end: 8 }];   // 2–5 kivágva, a vágott videó 5 mp
+  const sz = (kulcs, start, end, javitott) => Object.assign({ id: 1, kulcs, w: kulcs, start, end }, javitott ? { javitott } : {});
+  const rend = (mind, vagott) => {
+    const r = MAG.javitottakPotlasa(mind, vagott, megt);
+    r.forEach((x, i) => assert.ok(x.end - x.start > 0.01 && x.start >= 0 && x.end <= 5 + 1e-9 && (!i || x.start >= r[i - 1].end - 1e-9), x.kulcs + ': ' + x.start + '–' + x.end));
+    return r.map(x => x.kulcs).join(' ');
+  };
+  const a = sz('a', 0, 1), b = sz('b', 2.5, 3, true), c = sz('c', 3, 4, true), d = sz('d', 4, 4.5), e = sz('e', 5, 6);
+  const va = sz('a', 0, 1), ve = sz('e', 2, 3);
+  assert.equal(rend([a, b, c, d, e], [va, ve]), 'a b c e', 'van szabad hely: oda');
+  assert.equal(rend([sz('a', 0, 2), b, c, e], [sz('a', 0, 2), ve]), 'a b c e', 'nincs hely: az előzővel osztozik');
+  assert.equal(rend([b, e], [sz('e', 0, 3)]), 'b e', 'elöl nincs hely: a következővel osztozik');
+  assert.equal(rend([b, c], []), 'b c', 'minden szó kiesett');
+  assert.equal(rend([sz('a', 7, 8), sz('z', 8, 9, true)], [sz('a', 4, 5)]), 'a z', 'a videó legvégén');
+  const v = [va, ve]; assert.equal(MAG.javitottakPotlasa([a, d, e], v, megt), v, 'nincs mit pótolni → ugyanaz a lista');
 });
 
 t('🧱 a mag nem hivatkozik böngészőre/Node-ra (a böngészőben is fut)', () => {

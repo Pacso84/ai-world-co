@@ -28,7 +28,7 @@ const CSS = `
 .ids-arny { position: absolute; top: 0; bottom: 0; background: var(--card); opacity: .72; pointer-events: none; }
 .ids-sor--felirat { display: flex; align-items: center; overflow: hidden; border-radius: 8px; background: var(--paper-2); }
 .ids-nincs { padding: 0 10px; font-size: 13px; color: var(--sz-halvany); }
-.ids-szo { position: absolute; top: 8px; bottom: 8px; box-sizing: border-box; padding: 0 3px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--card); color: var(--ink); font-size: 12px; line-height: 26px; white-space: nowrap; }
+.ids-szo { position: absolute; top: 8px; bottom: 8px; box-sizing: border-box; padding: 0 3px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--card); color: var(--ink); font-size: 12px; line-height: 26px; white-space: nowrap; pointer-events: none; }
 .ids-fej { position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--sz-fej); pointer-events: none; }
 .ids-fej::before { content: ""; position: absolute; top: 0; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--sz-fej); }
 .ids-fej:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

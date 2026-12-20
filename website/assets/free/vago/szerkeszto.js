@@ -74,6 +74,7 @@ const render = { kor: 0, idozito: 0, sor: Promise.resolve(), ctrl: null, kulcs: 
 
 /** A beállítások EGYETLEN írási útja: egy hívás = egy lépés a történetben. Fájl nélkül nincs mit visszavonni. */
 function beallitas(uj) {
+  felirat.lezar();   // a félbehagyott felirat-javítás előbb, külön lépésként
   const b = Object.assign({}, st.beall, uj);
   // a visszatett csíkok sorszáma csak az adott erősség csend-listájára igaz
   if (b.csend !== st.beall.csend && !uj.visszavont) b.visszavont = [];
@@ -406,8 +407,9 @@ async function renderMenet(kor) {
 function alapNev() { return st.file.name.replace(/\.[^.]+$/, '') || 'video'; }
 function letoltesNev() { return alapNev() + '-cut.mp4'; }
 
-el.letolt.addEventListener('click', () => { if (letoltheto()) mentes(render.kesz.blob, letoltesNev()); else ujraProba(); });
+el.letolt.addEventListener('click', () => { felirat.lezar(); if (letoltheto()) mentes(render.kesz.blob, letoltesNev()); else ujraProba(); });
 el.megoszt.addEventListener('click', () => {
+  felirat.lezar();
   if (letoltheto()) navigator.share({ files: [render.kesz.fajl] }).catch(() => { /* a látogató megszakította vagy a böngésző nem engedte */ });
 });
 
@@ -420,6 +422,7 @@ function fajlValasztva() { if (el.fajl.files && el.fajl.files[0]) fajlBetolt(el.
 
 let fuggoFajl = null;   // a behúzott fájl, amíg a látogató az „új fájl?” kérdésre válaszol
 function ujFajlKer(file) {
+  felirat.lezar();   // a beírt szöveg is szerkesztés: e nélkül kérdés nélkül cserélődne a videó
   if (!vanVissza(st.tort)) { if (file) fajlBetolt(file); else valasztoNyit(); return; }
   fuggoFajl = file;
   sugoNyit(false);
@@ -459,6 +462,7 @@ el.app.addEventListener('drop', (e) => {
 // ── eszközök, panel, felcsúszó lap ────────────────────────────────────────────────
 let nyitottPanel = 'csend';
 function panelMutat(id, lapNyitva) {
+  felirat.lezar();
   nyitottPanel = id;
   el.panel.dataset.lap = lapNyitva ? 'nyitott' : 'zart';
   el.panel.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== id; });
@@ -498,8 +502,8 @@ el.panel.addEventListener('touchend', () => {
 el.panel.addEventListener('touchcancel', () => { lehuzas = null; });
 
 // ── történet, súgó, rávezető, kilépés ──────────────────────────────────────────────
-el.vissza.addEventListener('click', () => tortenetre(tortenetVissza(st.tort)));
-el.elore.addEventListener('click', () => tortenetre(tortenetElore(st.tort)));
+el.vissza.addEventListener('click', () => { felirat.lezar(); tortenetre(tortenetVissza(st.tort)); });
+el.elore.addEventListener('click', () => { felirat.lezar(); tortenetre(tortenetElore(st.tort)); });
 
 function sugoNyit(nyitva) {
   el.sugoPanel.hidden = !nyitva;
@@ -510,6 +514,7 @@ el.sugoPanel.querySelector('[data-bezar]').addEventListener('click', () => { sug
 el.rav.querySelector('[data-bezar]').addEventListener('click', () => { ravZarva = true; el.rav.hidden = true; });
 
 addEventListener('beforeunload', (e) => {
+  felirat.lezar();
   if (vanVissza(st.tort)) { e.preventDefault(); e.returnValue = ''; }
 });
 

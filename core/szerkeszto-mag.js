@@ -174,9 +174,56 @@ export function sorSzerkesztes(sorSzavak, ujSzoveg) {
 }
 
 /** A felismert szavak a látogató javításaival: javitas = { [id]: [{ w, start, end }] } ([] = a szó kimarad). Minden szó egyedi
- *  `kulcs`-ot kap („id.sorszám”), mert egy régi szó helyén több új is állhat. A bemenetet nem módosítja. */
+ *  `kulcs`-ot kap („id.sorszám”), mert egy régi szó helyén több új is állhat; `javitott` = a látogató mentette. A bemenetet nem módosítja. */
 export function szavakJavitva(szavak, javitas) {
-  return szavak.flatMap((sz) => ((javitas && javitas[sz.id]) || [sz]).map((x, i) => Object.assign({}, sz, x, { kulcs: sz.id + '.' + i })));
+  return szavak.flatMap((sz) => {
+    const jav = javitas && javitas[sz.id];
+    return (jav || [sz]).map((x, i) => Object.assign({}, sz, x, { kulcs: sz.id + '.' + i }, jav ? { javitott: true } : {}));
+  });
+}
+
+const POTOLT_SZO_S = 0.4;       // a visszatett szó ideje, ha van hely
+const POTOLT_SZO_MIN_S = 0.15;  // ennél rövidebb hely már nem olvasható: inkább a szomszéddal osztozik
+
+/**
+ * 🐛 12-20: a szavakAt a teljesen kivágott szót eldobja. Egy felismert szónál ez helyes, a látogató által BEÍRT szó viszont nem
+ * tűnhet el attól, hogy az ideje egy (akár később bekapcsolt) kivágásba esik → visszakerül a sorrendi helyére, a vágás pontjához.
+ * @param mind a javított szavak eredeti idővel (szavakJavitva)  @param vagott ugyanezek a vágott idővonalon (szavakAt)
+ * @returns a vágott idővonal szavai a kiesett javított szavakkal együtt; ha nincs mit pótolni, maga a `vagott`
+ */
+export function javitottakPotlasa(mind, vagott, megt) {
+  const megvan = new Map(vagott.map((x) => [x.kulcs, x]));
+  if (!mind.some((x) => x.javitott && !megvan.has(x.kulcs))) return vagott;
+  const teljes = megt.reduce((s, d) => s + d.end - d.start, 0);
+  const vagasPont = (t) => megt.reduce((s, d) => s + Math.max(0, Math.min(t, d.end) - d.start), 0);
+  const ki = [];
+  let varo = [];
+  const oszt = (szavak, a, b) => szavak.map((x, i) => Object.assign({}, x, { start: a + (b - a) * i / szavak.length, end: a + (b - a) * (i + 1) / szavak.length }));
+  /** A várakozó kiesett szavak az utolsó kész szó és a `kov` közé; a `kov`-ot adja vissza (osztozásnál rövidebbet). */
+  const betesz = (kov) => {
+    if (!varo.length) return kov;
+    const elozo = ki[ki.length - 1];
+    const a = elozo ? elozo.end : 0, b = kov ? kov.start : teljes, hely = b - a, n = varo.length;
+    if (hely / n >= POTOLT_SZO_MIN_S) {
+      const h = n * Math.min(POTOLT_SZO_S, hely / n);
+      const kezd = Math.max(a, Math.min(b - h, vagasPont(varo[0].start) - h / 2));
+      ki.push(...oszt(varo, kezd, kezd + h));
+    } else if (elozo && (!kov || elozo.end - elozo.start >= kov.end - kov.start)) {
+      ki.push(...oszt([ki.pop(), ...varo], elozo.start, b));
+    } else if (kov) {
+      const uj = oszt([...varo, kov], a, kov.end);
+      kov = uj.pop();
+      ki.push(...uj);
+    } else ki.push(...oszt(varo, a, b));
+    varo = [];
+    return kov;
+  };
+  for (const x of mind) {
+    if (megvan.has(x.kulcs)) ki.push(betesz(megvan.get(x.kulcs)));
+    else if (x.javitott) varo.push(x);
+  }
+  betesz(null);
+  return ki;
 }
 
 // ---------- ⬇ letöltés-gomb állapota ----------
