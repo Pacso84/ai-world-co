@@ -40,6 +40,8 @@ import { tevedesJelzes } from '../../core/ismert-tevedesek.js';
 import { biraloForrasInfo, tevesNevKifogas, nevJavitoMegjegyzes, utmutatoNevForras } from '../../core/biralo-forrasinfo.js';
 import { nemLetezoIdezetKifogas, idezetJavitoMegjegyzes, biraloKulcsok } from '../../core/biralo-idezet.js';   // 🛟 12-03: kifogás a cikkben nem szereplő szövegre
 import { cikkForrasSzovege, cikkKivonat } from '../../core/forras-cache.js';
+import { hetiForras } from '../../core/heti-forras.js';   // 📰 2026-12-20 a heti cikk forrása: a belinkelt saját cikkeink
+import { idegenIrasJelzes } from '../../core/idegen-iras.js';   // 🈲 2026-12-20 kínai/japán/koreai írásjel az angol cikkben
 import { forrasHirJelzesek } from '../../core/forras-tema.js';   // 11-10: a hír a forrásáról szóljon (eszköz + gombnevek)
 import { csalasHir } from '../../core/csalas-figyelo.js';   // 🛡️ 11-24 csalás-figyelő 7. rész
 import { csalasSzerkezetHiba, peldaBlokk, peldaBiztonsag, peldaBlokkNelkul, csalasBiroKiegeszites } from '../../core/csalas-sablon.js';
@@ -414,6 +416,13 @@ function runAutoCheck(articleMarkdown, type, meta = {}) {
   try {
     const tev = tevedesJelzes(articleMarkdown, 'en');
     if (tev) issues.push(tev);
+  } catch { /* a felismerő hibája ne buktassa el az ellenőrzést */ }
+
+  // 🈲 IDEGEN ÍRÁSJEL (2026-12-20) — ELUTASÍT: „feel less like机器 (machine-made)” (heti vázlat), „hours of活动 time”
+  // (élő útmutató). A bíráló látta, mégis átengedte. Idézett eredeti név (dalcím) nem hiba. core/idegen-iras.js
+  try {
+    const idegen = idegenIrasJelzes(articleMarkdown);
+    if (idegen) issues.push(idegen);
   } catch { /* a felismerő hibája ne buktassa el az ellenőrzést */ }
 
   return { passed: issues.length === 0, issues, wordCount };
@@ -947,7 +956,7 @@ async function main() {
       // Hírnél a régi összeállítás, változatlanul.
       const nevForras = writerData._meta?.type === 'guide'
         ? utmutatoNevForras(writerData._meta, { sugoSzovegek: szovegek })
-        : {
+        : hetiForras(writerData) || {
           originalTitle: writerData.original_title || '',
           sourceUrl: String(writerData._meta?.source_link || '').trim(),
           sourceText: String(cikkForrasSzovege(writerData._meta) || cikkKivonat(writerData._meta) || '')

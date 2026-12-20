@@ -71,7 +71,10 @@ export const BLOCKING_CODES = Object.freeze([
   // csalás-hírnél (_meta.csalas) fut. Hiányos sablonnal a kép nem rajzolható, nem biztonságos példával (valódi cég,
   // nem example.com link, nem 555-01xx szám) pedig egy valódi céget vagy számot mutatnánk csalónak.
   'SCAM_TEMPLATE_MISSING',
-  'SCAM_EXAMPLE_UNSAFE'
+  'SCAM_EXAMPLE_UNSAFE',
+  // FOREIGN_SCRIPT (2026-12-20): kínai/japán/koreai írásjel az angol szövegben (core/idegen-iras.js). ~900 cikkből 1 élő
+  // eset volt → az újraírás ára elhanyagolható, a látogatónak viszont feltűnő hiba.
+  'FOREIGN_SCRIPT'
 ]);
 
 /** A "KÓD: emberi szöveg" alakú jelzésből a puszta kód. */
@@ -188,6 +191,9 @@ const LESSON_TEXT = Object.freeze({
     "A scam alert must have the five sections (What's happening, Warning signs, How to protect yourself, If it already happened, What this means for you) and one example block in the exact 🧪 format with three [[n|…]] marks and three numbered explanations.",
   SCAM_EXAMPLE_UNSAFE:
     'The example scam message may only use example.com links, 555-01xx phone numbers and no real company, brand or agency names.',
+  FOREIGN_SCRIPT:
+    'A Chinese, Japanese or Korean word slipped into an English sentence. Write every word in English; '
+    + 'an original name in another script is fine only inside quotation marks or parentheses.',
   UI_NOT_IN_SOURCE:
     'The news article named buttons, menus or screens that its official source never mentions — the steps were written '
     + 'from memory. In a news article, describe only what the source shows. If the source gives no click-by-click steps, '
@@ -265,6 +271,7 @@ const HU_NEV = Object.freeze({
   UI_NOT_IN_SOURCE: 'a forrásban nem szereplő gomb- és menünevek',
   SCAM_TEMPLATE_MISSING: 'hiányos csalás-sablon',
   SCAM_EXAMPLE_UNSAFE: 'nem biztonságos csalás-példa',
+  FOREIGN_SCRIPT: 'kínai, japán vagy koreai írásjel az angol szövegben',
   GUIDE_UI_NOT_IN_HELP: 'a súgócikkben nem szereplő gomb- és menünevek',
   GUIDE_UI_NO_HELP: 'súgó nélkül leírt gomb- és menünevek',
   ACCESS_NOT_SELF_SERVE: 'céges hozzáférést igénylő eszköz',

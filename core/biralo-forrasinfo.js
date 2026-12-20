@@ -22,6 +22,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join, basename } from 'path';
 import { knownRealNames, LETEZES_RX, ARAS_RX, FELULET_RX, norm, idezettNevek } from './truth-gate.js';
 import { cikkForrasSzovege, cikkKivonat } from './forras-cache.js';
+import { hetiForras } from './heti-forras.js';   // 📰 2026-12-20 a heti cikk forrása
 
 const ARTICLES_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'articles');
 
@@ -270,7 +271,13 @@ URL: ${url}
 Original title: ${writerData?.original_title}
 Today's date: ${today}
 `;
-  if (/^https?:\/\//i.test(url)) {
+  const heti = hetiForras(writerData, { hetiCikkek: opt.hetiCikkek });
+  if (heti) {
+    s += `This is our WEEKLY ROUNDUP. Its source is the articles below from our own site: each was already fact-checked against the official announcement and is NEWER than your training data. Names, versions, figures and features that appear in them are REAL — never flag them as invented or unverified. Flag only specifics the roundup ADDS or CHANGES.
+
+${heti.sourceText}
+`;
+  } else if (/^https?:\/\//i.test(url)) {
     s += `This source is NEWER than your training data. Names, models, products and version numbers that appear in the original title or the URL are REAL — never flag them as invented. Flag only specifics the article ADDS that the source does not support.
 `;
   }

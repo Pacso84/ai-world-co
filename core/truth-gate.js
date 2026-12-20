@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { cikkForrasSzovege, cikkKivonat } from './forras-cache.js';   // 🔎 2026-11-01 a forrásszöveg git-en KÍVÜL
 import { peldaBlokkNelkul, csalasTenyTar } from './csalas-sablon.js';   // 🛡️ 2026-11-24 csalás-hír
+import { hetiForras } from './heti-forras.js';   // 📰 2026-12-20 a heti cikk forrása: a belinkelt saját cikkeink
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
@@ -153,7 +154,11 @@ export async function aiTruthVerdict(markdown, meta = {}, askFn) {
   // 📘 SÚGÓ-ALAPÚ ÚTMUTATÓ (2026-12-02): a forrás a cég hivatalos súgócikke — a benne leírt menük, gombok, panelek
   // VALÓDIAK (a Google Docs „Insert > Page elements > Inline caption” útmutatót a bíró enélkül kitaláltnak hitte).
   const sugo = meta.forrasFajta === 'sugo';
-  const forrasBlock = /^https?:\/\//i.test(meta.sourceUrl || '')
+  // 📰 HETI ÖSSZEFOGLALÓ (2026-12-20): a forrás a belinkelt, már ellenőrzött saját cikkeink szövege (core/heti-forras.js)
+  const heti = meta.forrasFajta === 'heti';
+  const forrasBlock = heti
+    ? `\n\n=== SOURCE (this is our WEEKLY ROUNDUP; its source is the articles below) ===\nToday's date: ${meta.today || new Date().toISOString().slice(0, 10)}\nThe roundup summarizes these articles from our own site. Each was already fact-checked against the company's official announcement before it was published, and they are NEWER than your training data. Names, models, version numbers, figures and features that appear in them are REAL — never flag them as invented, even if you have never seen them. Flag only specifics the roundup ADDS or CHANGES that these articles do not support.\nOfficial headlines: ${meta.originalTitle || '-'}\n\n${meta.sourceSnippet}`
+    : /^https?:\/\//i.test(meta.sourceUrl || '')
     ? sugo
       ? `\n\n=== SOURCE (the official help-center article this guide is based on) ===\nHelp article title: ${meta.originalTitle || '-'}\nURL: ${meta.sourceUrl || '-'}\nToday's date: ${meta.today || new Date().toISOString().slice(0, 10)}\nThis help article is the company's own documentation and is NEWER than your training data. Features, menu paths, buttons, panels, settings and names that the help article describes are REAL — never flag them as invented, even if you have never seen them. Flag only specifics the guide ADDS that the help article does not support.${meta.sourceSnippet ? `\nWhat the official help article says:\n${meta.sourceSnippet}` : ''}`
       : `\n\n=== SOURCE (the official announcement this article rewrites) ===\nPublisher: ${meta.sourceName || '-'}\nOriginal headline: ${meta.originalTitle || '-'}\nURL: ${meta.sourceUrl || '-'}\nToday's date: ${meta.today || new Date().toISOString().slice(0, 10)}\nThis source is NEWER than your training data. Names, models, products and version numbers that appear in the original headline or the URL are REAL — never flag them as invented. Flag only specifics the article ADDS that the source does not support.${meta.sourceSnippet ? `\nWhat the official announcement says (excerpt):\n${meta.sourceSnippet}` : ''}`
@@ -269,7 +274,7 @@ async function sugoUtmutatoForras(meta, { sugoSzovegek, sugoSzovegFn } = {}) {
   } catch { return null; }
 }
 
-export async function truthGate(writerData, { ask, fetcher = fetch, sugoSzovegek, sugoSzovegFn } = {}) {
+export async function truthGate(writerData, { ask, fetcher = fetch, sugoSzovegek, sugoSzovegFn, hetiCikkek } = {}) {
   // 🛡️ CSALÁS-HÍR (2026-11-24, csalás-figyelő 7. rész): a kitalált példaüzenet helyett a jelölő sort látja a bíró (nem
   // tényállítás), a forrás MELLÉ pedig a kézzel ellenőrzött védekezés-/bejelentés-tárat kapja (core/csalas-sablon.js).
   const csalas = writerData._meta?.csalas;
@@ -292,6 +297,9 @@ export async function truthGate(writerData, { ask, fetcher = fetch, sugoSzovegek
       + (csalas ? `\n\n${csalasTenyTar(csalas.csatorna)}` : ''),
     today: new Date().toISOString().slice(0, 10)
   };
+  // 📰 heti összefoglaló: a belinkelt saját cikkek TELJES szövege a forrás (a BIRO_FORRAS_MAX itt nem vág: 5 cikk)
+  const hf = hetiForras(writerData, { hetiCikkek });
+  if (hf) Object.assign(meta, { originalTitle: hf.originalTitle, sourceUrl: hf.sourceUrl, sourceSnippet: hf.sourceText, forrasFajta: 'heti' });
   // 📘 súgó-alapú útmutató: a hivatalos súgócikk a forrás (csak ha nincs külső forrás-link, és a csalás-hír kimarad)
   if (!csalas && !/^https?:\/\//i.test(meta.sourceUrl)) {
     const sf = await sugoUtmutatoForras(writerData._meta, { sugoSzovegek, sugoSzovegFn });

@@ -31,7 +31,8 @@ t('a "KÓD: szöveg" alakból kiszedi a kódot', () => {
   assert.equal(issueCode(null), '');
 });
 
-t('🚧 a TIZENKÉT blokkoló kód utasít el — más semmi', () => {
+t('🚧 a TIZENHÁROM blokkoló kód utasít el — más semmi', () => {
+  // 2026-12-20: +FOREIGN_SCRIPT (kínai szó az angol mondatban — core/idegen-iras.js)
   // 2026-11-24: +SCAM_TEMPLATE_MISSING, +SCAM_EXAMPLE_UNSAFE (csalás-figyelő 7. rész — core/csalas-sablon.js)
   // 2026-11-12: +GUIDE_UI_NO_HELP (TÉNYKÖZPONT 0c: súgó nélküli útmutató nem nevez meg gombot/menüt — core/guide-claims.js)
   // 2026-11-11: +GUIDE_UI_NOT_IN_HELP (hír-elsőbbség 3. rész: a súgóból írt útmutató a súgóban nem szereplő gombneveket állít — core/sugo-parositas.js)
@@ -39,7 +40,7 @@ t('🚧 a TIZENKÉT blokkoló kód utasít el — más semmi', () => {
   // 2026-11-10: +SOURCE_TOPIC_MISMATCH (user: „többször ne forduljanak elő” — a hír a forrásban nem szereplő eszközről szól, core/forras-tema.js)
   // 2026-11-01: +PRICE_IN_ARTICLE (user: „árakat nem közlünk!” — user-tilalom, ~1%-on tüzel, core/ar-tilalom.js)
   // 2026-11-04: +KNOWN_FALSE_CLAIM (user: „ne forduljanak elő még egyszer” — hivatalos forrással cáfolt állítás, core/ismert-tevedesek.js)
-  for (const kod of ['NO_FRONTMATTER', 'NO_H1', 'MISSING_SECTION', 'GUIDE_TOO_SHORT', 'PRICE_IN_ARTICLE', 'KNOWN_FALSE_CLAIM', 'SOURCE_TOPIC_MISMATCH', 'UI_NOT_IN_SOURCE', 'GUIDE_UI_NOT_IN_HELP', 'GUIDE_UI_NO_HELP', 'SCAM_TEMPLATE_MISSING', 'SCAM_EXAMPLE_UNSAFE']) {
+  for (const kod of ['NO_FRONTMATTER', 'NO_H1', 'MISSING_SECTION', 'GUIDE_TOO_SHORT', 'PRICE_IN_ARTICLE', 'KNOWN_FALSE_CLAIM', 'SOURCE_TOPIC_MISMATCH', 'UI_NOT_IN_SOURCE', 'GUIDE_UI_NOT_IN_HELP', 'GUIDE_UI_NO_HELP', 'SCAM_TEMPLATE_MISSING', 'SCAM_EXAMPLE_UNSAFE', 'FOREIGN_SCRIPT']) {
     assert.ok(isBlocking(kod + ': valami'), kod + ' blokkol');
   }
   // A 2026-08-16-i ÚJ jelzések SZÁNDÉKOSAN tanácsadók: a user döntése szerint
@@ -47,7 +48,7 @@ t('🚧 a TIZENKÉT blokkoló kód utasít el — más semmi', () => {
   for (const kod of ['HOWTO_TOO_LONG', 'OPENING_REPETITIVE', 'HOWTO_TOO_THIN', 'CLICHE']) {
     assert.ok(!isBlocking(kod + ': valami'), kod + ' NEM blokkolhat');
   }
-  assert.equal(BLOCKING_CODES.length, 12, 'a lista nem nőhet észrevétlenül');
+  assert.equal(BLOCKING_CODES.length, 13, 'a lista nem nőhet észrevétlenül');
 });
 
 t('🛡️ csalás-kódok: a terv szerinti angol lecke és magyar név', () => {

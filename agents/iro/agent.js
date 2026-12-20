@@ -48,6 +48,7 @@ import { csalasIroUtasitas, csalasSzerkezetHiba, peldaBiztonsag, peldaBlokk, csa
 import { vedekezesCsatornara, BEJELENTES } from '../../core/csalas-vedekezes.js';
 import { atdolgozoMeta } from '../../core/biralo-forrasinfo.js';   // 🛟 2026-11-06 téves név-kifogás az átdolgozás elől
 import { hetiCikkE, hetiAtdolgozasSzabaly, hetiAtdolgozasJavit } from '../../core/heti-atdolgozas.js';   // 📰 2026-11-15 a heti összefoglaló formája átdolgozás után is marad
+import { hetiForras } from '../../core/heti-forras.js';   // 📰 2026-12-20 a heti cikk átdolgozása a belinkelt cikkeink alapján
 import { nyitasSzabalyBlokk, frissNyitasokMappabol } from '../../core/opening-variety.js';   // ♻️ 2026-12-08 egyforma cikk-kezdések: előre szóló szabály
 
 // ===================================================================
@@ -721,8 +722,13 @@ async function reworkArticle(rejectedData, brandContext) {
   // eddig magát a forrást nem kapta meg, így a bírált tényt nem tudta a forráshoz mérni. Ugyanaz a szöveg,
   // amit az író és a bíró látott — a git-en kívüli gyorsítótárból (core/forras-cache.js); ha ott nincs
   // (régi cikk / másik futás), a rövid kivonat.
-  const forras = String(cikkForrasSzovege(rejectedData._meta) || cikkKivonat(rejectedData._meta) || '').trim().slice(0, OSSZEVONT_FORRAS_MAX);
-  const forrasBlokk = forras
+  // 📰 A heti összefoglaló forrása a belinkelt saját cikkek teljes szövege (12-20: forrás nélkül a „GPT-Live-1.2”-t
+  // a modell rossz névre cserélte) — a saját cikkeknél a „ne másold a mondatait” helyett a tények egyezése a lényeg.
+  const heti = hetiForras(rejectedData);
+  const forras = heti ? '' : String(cikkForrasSzovege(rejectedData._meta) || cikkKivonat(rejectedData._meta) || '').trim().slice(0, OSSZEVONT_FORRAS_MAX);
+  const forrasBlokk = heti
+    ? `\nFACT BASE — the articles from our own site that this roundup summarizes (already fact-checked; use their exact product names, versions and figures, and never replace a name with one that is not here; if the reviewer calls something invented but it appears below, KEEP it):\n${heti.sourceText}\n`
+    : forras
     ? `\nOFFICIAL SOURCE (your fact base — keep what it supports, fix or remove what it does not; never copy its sentences):\n${forras}\n`
     : '';
 
