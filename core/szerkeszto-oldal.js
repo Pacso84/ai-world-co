@@ -22,6 +22,12 @@
 // vago.promise) · semmit nem tárolunk · alapból CSAK a csendvágás BE (semmi nem töltődik le kérés nélkül) · minden
 // érintési cél ≥ 44 px · színek: akcentus #43705d (fehér betűvel 5,65:1), halvány szöveg #6b6454; sötét módban
 // halvány #9a9388, akcentus-szöveg #7fb39b — a lap --accent-je (#5f8a76, fehérrel 3,9:1) a szerkesztőben NEM.
+//
+// DIZÁJN-KÖR 1 (2026-12-21): a user az előnézetre: „az ikonok pl zajszűrő, felirat stb… nagyon gagyi! kéne jobb dizájn!”
+// → a jóváhagyott „D” irány (.superpowers/sdd/2026-12-17-kreator-szerkeszto-1-resz/dizajn-D-minta.html, „Mind a három
+// együtt”): új vonalas eszköz-ikonok (24-es rács, vonal 1,75), eszközönként saját szín (ESZK_SZIN: okker, palakék,
+// szilva, agyag), asztalon a listában 80×50-es mini-előkép, a panel fején telt színes csempe. Az akcentus (#43705d:
+// Letöltés, ▶, idősáv) marad; az eszközszín csak az eszköz saját elemein jelenik meg.
 // ===================================================================
 
 import { betoltoJs, VAGO_UTAK, STILUSOK, NYELVEK, LICENCEK } from './videovago-oldal.js';
@@ -36,7 +42,8 @@ export const SZERK_VEZERLO = '/assets/free/vago/szerkeszto.js';
 /**
  * Az 1. rész eszközei (sorrend = a lista és az ikonsor sorrendje). `alap`: a kezdő állapot — CSAK a csendvágás BE,
  * a Felirat (41–77 MB-os modell), a Zajszűrés és a Hangszín KI. `opc`: a panel első sora (az első mindig a „Ki”).
- * Új eszköz = új bejegyzés itt + ikon (IKON) + szöveg (szerk.eszk.<id>) + panel-tartalom (panelTorzs).
+ * Új eszköz = új bejegyzés itt + ikon (IKON) + szín (ESZK_SZIN) + mini-előkép (ELOKEP) + szöveg (szerk.eszk.<id>)
+ * + panel-tartalom (panelTorzs).
  */
 export const ESZKOZOK = [
   { id: 'csend', alap: 'kozepes', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },
@@ -45,17 +52,35 @@ export const ESZKOZOK = [
   { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] }
 ];
 
+/**
+ * 🎨 Eszközszínek (dizájn-kör 1, a jóváhagyott „D” minta értékei). `vil`/`sot`: a felület-szín (ikon, csempe, előkép)
+ * világos / sötét módban — ez nem szöveg, maradhat a minta színe. `vilSz`/`sotSz`: ha a szín SZÖVEG (a BE eszköz
+ * állapota, a választó kijelölt gombja, a telefonos kijelölt felirat): a minta színe az ink felé keverve, amíg MINDEN
+ * háttéren (kártya, paper-2, papír, 9 és 16 %-os eszköz-árnyalat) ≥ 4,5:1 — számolva, nem becsülve (a teszt újraszámolja).
+ * Sötét módban a minta színe magában is átmegy (≥ 5,0:1), ott nincs külön szöveg-változat.
+ */
+export const ESZK_SZIN = {
+  csend: { vil: '#a07a2c', vilSz: '#7c6026', sot: '#d2ad62', sotSz: '#d2ad62' },   // okker
+  felirat: { vil: '#4f6f93', vilSz: '#496685', sot: '#8fb0d4', sotSz: '#8fb0d4' }, // palakék
+  zaj: { vil: '#7d5d87', vilSz: '#76587f', sot: '#bb9bc4', sotSz: '#bb9bc4' },     // szilva
+  eq: { vil: '#a85c3e', vilSz: '#935238', sot: '#dc8f6f', sotSz: '#dc8f6f' }       // agyag
+};
+/** Telt eszköz-csempén (panel-fej, BE ikon telefonon, ✓) az ikon/jel színe: világosban fehér, sötétben a sötét papír. */
+export const ESZK_RA = { vil: '#ffffff', sot: '#17150f' };
+
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // <script>-be ágyazott JSON: a „</” nem zárhatja le idő előtt a szkriptet
 const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
 // ── Ikonok: saját vonalas SVG (currentColor), a vázlat rajzai szerint; mindig felirat mellett, aria-hidden ──
 const svg = (d, extra = '') => `<svg class="sz-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"${extra}>${d}</svg>`;
+// az eszköz-ikonok (dizájn-kör 1): a „D” minta i-csend / i-felirat / i-zaj / i-eq rajza — 24-es rács, vonal 1,75 (.sz-i--e)
+const eszkSvg = d => `<svg class="sz-i sz-i--e" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">${d}</svg>`;
 const IKON = {
-  csend: svg('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>'),
-  felirat: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 100 3M17 10.5a2 2 0 100 3"/>'),
-  zaj: svg('<path d="M3 12h2l2-5 3 10 3-8 2 6 2-3h4"/><path d="M4 4l16 16"/>'),
-  eq: svg('<path d="M6 4v6M6 14v6M12 4v2M12 10v10M18 4v10M18 18v2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="16" r="2"/>'),
+  csend: eszkSvg('<path d="M3 9.5v5M6 7v10M9 10v4"/><path d="M15 8v8M18 10.5v3M21 9v6"/><path d="M12 4v2.2M12 10.9v2.2M12 17.8V20"/>'),
+  felirat: eszkSvg('<rect x="2.8" y="4.5" width="18.4" height="15" rx="3.2"/><path d="M7 12.5h6.5M15.8 12.5H17M7 16h3M12.3 16H17"/>'),
+  zaj: eszkSvg('<path d="M3 10.5v3M6.5 8v8M10 5.5v13M13.5 9v6"/><path d="M18.5 3.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M18 14.5v4"/>'),
+  eq: eszkSvg('<path d="M6 3.5v6M6 14.5v6M12 3.5v1.5M12 9.5v11M18 3.5v8.5M18 16.5v4"/><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="7.2" r="2.4"/><circle cx="18" cy="14.2" r="2.4"/>'),
   uj: svg('<path d="M12 5v14M5 12h14"/>'),
   sugo: svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/>'),
   letolt: svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
@@ -69,6 +94,17 @@ const IKON = {
 };
 const HELYEK = [['lent', 16], ['kozep', 12], ['fent', 8]];   // a felirat helye (core/videovago-mag.js feliratAlja) + a jel magassága
 
+// ── Mini-előképek (dizájn-kör 1, a „D” minta rajzai): asztalon a lista-sorban az ikon helyett egy kis kép arról, mit csinál
+// az eszköz a videóddal. A Csendek néma része NEM SVG-minta, hanem egy <i class="sz-kep-vag">, ami UGYANAZT a csíkozást kapja,
+// mint az idősáv kivágott része (idosav.js .ids-vag i) — a teszt a két deklarációt összeveti.
+const kepSvg = d => `<svg class="sz-kep-svg" viewBox="0 0 74 46" aria-hidden="true" focusable="false">${d}</svg>`;
+const ELOKEP = {
+  csend: '<i class="sz-kep-vag"></i>' + kepSvg('<g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M8 20v6M13 15v16M18 18v10M23 21v4"/><path d="M51 17v12M56 13v20M61 19v8M66 21v4"/></g>'),
+  felirat: kepSvg('<rect x="9" y="6" width="56" height="34" rx="4" fill="currentColor" opacity=".16"/><rect x="19" y="26" width="23" height="5" rx="2.5" fill="currentColor"/><rect x="45" y="26" width="10" height="5" rx="2.5" fill="currentColor" opacity=".55"/><rect x="25" y="33" width="24" height="3.6" rx="1.8" fill="currentColor" opacity=".55"/>'),
+  zaj: kepSvg('<g stroke="currentColor" stroke-linecap="round" fill="none"><path stroke-width="1.4" opacity=".55" d="M6 21v4M9 18v9M12 20v6M15 16v13M18 19v7M21 17v11M24 20v5M27 18v9M30 21v4"/><path stroke-width="2.6" d="M42 21v4M48 14v18M54 18v10M60 12v22M66 20v6"/></g><path d="M33.5 23h4.5m-2-2.2 2.2 2.2-2.2 2.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  eq: kepSvg('<g fill="currentColor"><rect x="11" y="24" width="7" height="14" rx="2" opacity=".35"/><rect x="22" y="16" width="7" height="22" rx="2" opacity=".35"/><rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/><rect x="44" y="18" width="7" height="20" rx="2" opacity=".35"/><rect x="55" y="26" width="7" height="12" rx="2" opacity=".35"/></g><path d="M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
+};
+
 /** Egy eszköz gombja (asztalon lista-sor, telefonon ikon). Az ikon/sor CSAK a panelt nyitja, állapotot nem vált (spec 5.3). */
 function eszkozGomb(e, sz, fajta) {
   const s = sz.eszk[e.id];
@@ -76,8 +112,11 @@ function eszkozGomb(e, sz, fajta) {
   const nyitva = fajta === 'lista' && e.id === 'csend';   // asztalon a Csend panelje látszik induláskor
   const allId = (fajta === 'lista' ? 'szL-' : 'szI-') + e.id;
   const osztaly = fajta === 'lista' ? 'sz-eszk' : 'sz-ib';
-  return `<button type="button" class="${osztaly}" data-eszk="${e.id}"${be ? ' data-be' : ''} aria-expanded="${nyitva}" aria-controls="szPanel" aria-label="${esc(s.nev)}" aria-describedby="${allId}" title="${esc(s.nev)}">`
-    + `<span class="sz-ik">${IKON[e.id]}<span class="sz-pipa" aria-hidden="true">✓</span></span>`
+  const pipa = '<span class="sz-pipa" aria-hidden="true">✓</span>';   // a BE állapot jele (a [data-be] mutatja)
+  // asztalon a mini-előkép, telefonon (ott nem fér el) az ikon-csempe
+  const kep = fajta === 'lista' ? `<span class="sz-kep">${ELOKEP[e.id]}${pipa}</span>` : `<span class="sz-ik">${IKON[e.id]}${pipa}</span>`;
+  return `<button type="button" class="${osztaly} sz-t-${e.id}" data-eszk="${e.id}"${be ? ' data-be' : ''} aria-expanded="${nyitva}" aria-controls="szPanel" aria-label="${esc(s.nev)}" aria-describedby="${allId}" title="${esc(s.nev)}">`
+    + kep
     + `<span class="sz-eszk-sz"><b>${esc(s.nev)}</b><small class="sz-allapot" id="${allId}">${esc(s.opc[e.alap])}</small></span></button>`;
 }
 
@@ -138,9 +177,16 @@ function panelTorzs(id, sz, v) {
 // A közös fx- osztályok (fejléc, jelvény, papírlap) a style.css-ből jönnek; minden más itt. A színek a lap változóiból
 // (--paper, --card, --paper-2, --ink, --line…, sötét módban maguktól sötétek) + a szerkesztő saját változói (--sz-…).
 // Asztal (≥ 1024 px): rács; telefon (< 1024 px): oszlop, a kész állapot 100svh magas, a panel alulról felcsúszó lap.
+// Eszközszín (dizájn-kör 1): az eszköz elemein (lista-sor, ikon, panel, bemutató-kártya) a .sz-t-<id> osztály adja a
+// --sz-c (felület), --sz-c-szoveg (szöveg, ≥ 4,5:1) és --sz-c-ra (telt csempén az ikon) változót — az ESZK_SZIN-ből.
+const szinSzabaly = (sel, c, sz, ra) => `${sel} { --sz-c: ${c}; --sz-c-szoveg: ${sz}; --sz-c-ra: ${ra}; }`;
+const SZIN_CSS = Object.entries(ESZK_SZIN).map(([id, c]) => szinSzabaly('.sz-t-' + id, c.vil, c.vilSz, ESZK_RA.vil) + '\n'
+  + szinSzabaly('[data-theme="dark"] .sz-t-' + id, c.sot, c.sotSz, ESZK_RA.sot)).join('\n');
 const CSS = `
-.sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-vaszon: #000; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e; }
+.sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-vaszon: #000; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e;
+  --sz-c: var(--sz-akc); --sz-c-szoveg: var(--sz-akc-szoveg); --sz-c-ra: var(--sz-feher); }
 [data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; }
+${SZIN_CSS}
 .sz-page [hidden] { display: none !important; }
 .sz-top { padding-bottom: 4px; }
 .sz-top .fx-h1 { font-size: clamp(28px, 3.8vw, 44px); }
@@ -151,6 +197,7 @@ const CSS = `
 .sz-hiany p { margin: 0 0 12px; }
 .sz-rejtett { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.sz-i--e { width: 25px; height: 25px; stroke-width: 1.75; }   /* az eszköz-ikonok a „D” minta szerint */
 
 /* gombok — a saját akcentussal (fehér betűvel 5,65:1) */
 .sz-gomb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; }
@@ -175,16 +222,25 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 /* eszközlista (bal) */
 .sz-oldal { grid-area: oldal; display: flex; flex-direction: column; gap: 4px; min-height: 0; padding: 14px 10px; overflow: auto; background: var(--card); border-right: 1px solid var(--line); }
 .sz-oldal-fej { margin: 2px 8px 8px; font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--sz-halvany); }
-.sz-eszk { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 10px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.sz-eszk { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .sz-eszk:hover { background: var(--paper-2); }
-.sz-eszk[aria-expanded="true"] { background: color-mix(in srgb, var(--sz-akc) 10%, var(--card)); border-color: color-mix(in srgb, var(--sz-akc) 45%, transparent); }
-.sz-ik { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--paper-2); color: var(--ink); }
-[data-be] > .sz-ik { background: var(--sz-akc); color: var(--sz-feher); }
-.sz-pipa { position: absolute; right: -5px; top: -5px; display: none; place-items: center; width: 18px; height: 18px; border: 2px solid var(--card); border-radius: 50%; background: var(--sz-akc); color: var(--sz-feher); font-size: 11px; font-weight: 900; line-height: 1; }
+.sz-eszk[aria-expanded="true"] { background: color-mix(in srgb, var(--sz-c) 9%, var(--card)); border-color: color-mix(in srgb, var(--sz-c) 38%, transparent); }
+/* mini-előkép (asztal): halvány az eszköz színében; kijelölve vagy BE kapcsolva telt */
+.sz-kep { position: relative; display: grid; place-items: center; flex: none; width: 80px; height: 50px; border: 1px solid color-mix(in srgb, var(--sz-c) 18%, var(--line)); border-radius: 10px;
+  background: color-mix(in srgb, var(--sz-c) 9%, var(--card)); color: color-mix(in srgb, var(--sz-c) 70%, var(--ink-soft)); }
+.sz-eszk[aria-expanded="true"] .sz-kep, .sz-eszk[data-be] .sz-kep { background: color-mix(in srgb, var(--sz-c) 16%, var(--card)); border-color: color-mix(in srgb, var(--sz-c) 40%, transparent); color: var(--sz-c); }
+svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es keret belseje (1 px szegély, border-box) */
+/* a Csendek néma része: UGYANAZ a csíkozás, mint az idősáv kivágott része (idosav.js .ids-vag i) */
+.sz-kep-vag { position: absolute; left: 50%; top: 50%; width: 17px; height: 31px; transform: translate(-50%, -50%); box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 3px; background: repeating-linear-gradient(135deg, var(--card) 0 4px, var(--line-strong) 4px 7px); }
+/* ikon-csempe (bemutató-kártya, telefonos ikonsor): halvány az eszköz színében; BE kapcsolva telt, rajta fehér (sötétben sötét) ikon */
+.sz-ik { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--sz-c) 15%, var(--card)); color: var(--sz-c); }
+[data-be] > .sz-ik { background: var(--sz-c); color: var(--sz-c-ra); }
+.sz-pipa { position: absolute; right: -5px; top: -5px; display: none; place-items: center; width: 18px; height: 18px; border: 2px solid var(--card); border-radius: 50%; background: var(--sz-c-szoveg); color: var(--sz-c-ra); font-size: 11px; font-weight: 900; line-height: 1; }
 [data-be] .sz-pipa { display: grid; }
 .sz-eszk-sz { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .sz-eszk-sz b { font-size: 15px; }
 .sz-allapot { font-size: 13px; font-weight: 600; color: var(--sz-halvany); }
+[data-be] .sz-allapot { color: var(--sz-c-szoveg); }   /* a BE eszköz állapota („Közepes”) az eszköz szöveg-színében */
 .sz-also { margin-top: auto; padding: 10px 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.45; color: var(--sz-halvany); }
 .sz-also p { margin: 0 0 6px; }
 
@@ -218,11 +274,12 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
 .sz-panel { grid-area: panel; display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 16px; overflow: auto; background: var(--card); border-left: 1px solid var(--line); }
 .sz-fogo { display: none; }
 .sz-p { display: flex; flex-direction: column; gap: 12px; }
-.sz-p-fej { display: flex; align-items: center; gap: 10px; margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 17px; font-weight: 800; color: var(--ink); }
-.sz-p-ik { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--sz-akc); color: var(--sz-feher); }
+/* a panel feje a „D” minta .panelfej-e: telt csempe az eszköz színében + vonalas ikon + név */
+.sz-p-fej { display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: var(--ink); }
+.sz-p-ik { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--sz-c); color: var(--sz-c-ra); }
 .sz-valaszto { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--paper-2); }
 .sz-valaszto button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; cursor: pointer; }
-.sz-valaszto button[aria-checked="true"] { background: var(--card); color: var(--sz-akc-szoveg); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.sz-valaszto button[aria-checked="true"] { background: var(--card); color: var(--sz-c-szoveg); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
 .sz-valaszto button[data-opc="ki"][aria-checked="true"] { color: var(--ink); }
 .sz-mag { margin: 0; font-size: 14px; line-height: 1.5; color: var(--sz-halvany); }
 .sz-info { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
@@ -293,14 +350,17 @@ svg.sz-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-w
   .sz-panel { order: 5; flex: 0 1 auto; max-height: 45%; gap: 10px; padding: 8px 14px 12px; border-left: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, .14); }
   #szPanel[data-lap="zart"] { display: none; }
   .sz-fogo { display: block; flex: none; width: 40px; height: 5px; margin: 0 auto; border-radius: 99px; background: var(--line-strong); }
-  .sz-p-fej { font-size: 16px; }
+  .sz-p-fej { gap: 10px; font-size: 16px; }
+  .sz-p-ik { width: 36px; height: 36px; border-radius: 10px; }   /* a felcsúszó lapban a csempe kisebb: a lapnak minden pixel kell */
   .sz-ikonsor { order: 6; display: flex; flex: none; gap: 4px; padding: 6px 6px 8px; background: var(--card); border-top: 1px solid var(--line); }
   .sz-ib { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 44px; padding: 2px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; }
   .sz-ib .sz-ik { width: 46px; height: 46px; border-radius: 13px; }
   .sz-ib .sz-eszk-sz { align-items: center; }
   .sz-ib .sz-eszk-sz b { font-size: 12.5px; }
   .sz-ib .sz-allapot { font-size: 12px; }
-  .sz-ib[aria-expanded="true"] .sz-ik { outline: 3px solid color-mix(in srgb, var(--sz-akc) 45%, transparent); outline-offset: 2px; }
+  /* a kijelölt (nyitott lapú) ikon + felirata az eszköz színében */
+  .sz-ib[aria-expanded="true"] .sz-ik { outline: 3px solid color-mix(in srgb, var(--sz-c) 55%, transparent); outline-offset: 2px; }
+  .sz-ib[aria-expanded="true"] .sz-eszk-sz b, .sz-ib[aria-expanded="true"] .sz-allapot { color: var(--sz-c-szoveg); }
   /* EQ telefonon: vízszintes csúszkák soronként (görgethető lapban a függőleges csúszka a görgetéssel ütközne) */
   .sz-eq-savok { flex-direction: column; gap: 2px; padding: 6px 10px; }
   .sz-eq-sav { flex-direction: row; gap: 8px; text-align: left; font-size: 12.5px; }
@@ -338,7 +398,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
     }
   };
   const cimNev = s.title.split(':')[0];
-  const panel = e => `<section class="sz-p" data-panel="${e.id}" aria-labelledby="szP-${e.id}"${e.id === 'csend' ? '' : ' hidden'}>
+  const panel = e => `<section class="sz-p sz-t-${e.id}" data-panel="${e.id}" aria-labelledby="szP-${e.id}"${e.id === 'csend' ? '' : ' hidden'}>
         <h2 class="sz-p-fej" id="szP-${e.id}"><span class="sz-p-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</h2>
         ${valaszto(e, s, 'szP-' + e.id)}
         ${panelTorzs(e.id, s, v)}
@@ -354,7 +414,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
     </div>
     <div class="fx-akta" aria-hidden="true">
       <span class="fx-akta-fej"><span class="fx-akta-ai">AI</span>${esc(cimNev)}</span>
-      <ul class="sz-akta-sor">${ESZKOZOK.map(e => `<li><span class="sz-ik"${e.alap !== 'ki' ? ' data-be' : ''}>${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>
+      <ul class="sz-akta-sor">${ESZKOZOK.map(e => `<li class="sz-t-${e.id}"><span class="sz-ik"${e.alap !== 'ki' ? ' data-be' : ''}>${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>
     </div>
   </section>
   <p class="sz-hiany" id="vgHiany" role="alert" hidden data-betoltes="${esc(v.betoltesHiba)}">${esc(v.hiany)}</p>

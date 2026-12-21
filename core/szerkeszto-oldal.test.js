@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, szerkesztoHtml } from './szerkeszto-oldal.js';
+import { SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, ESZK_SZIN, ESZK_RA, szerkesztoHtml } from './szerkeszto-oldal.js';
 import { vagoHtml, betoltoJs } from './videovago-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
 import { kontraszt, EQ_MAX_DB } from './szerkeszto-mag.js';
@@ -306,6 +306,132 @@ t('🌗 a szerkesztő színpárjai ≥ 4,5:1 (WCAG AA), világos és sötét mó
   for (const [nev, a, b] of parok) assert.ok(kontraszt(a, b) >= 4.5, `${nev}: ${kontraszt(a, b).toFixed(2)}:1`);
   // a világos akcentus-szöveg a paper-2-n csak 4,43:1 → ott a CSS nem használhatja
   assert.equal(/background: var\(--paper-2\)[^}]*color: var\(--sz-akc-szoveg\)/.test(css(html)), false);
+});
+
+// ── DIZÁJN-KÖR 1 (2026-12-21): a user az előnézetre: „az ikonok … nagyon gagyi! kéne jobb dizájn!” → a jóváhagyott „D” minta
+// (.superpowers/sdd/2026-12-17-kreator-szerkeszto-1-resz/dizajn-D-minta.html): új ikon + eszközszín + mini-előkép.
+// A minta ikon-rajzai SZÓ SZERINT (a minta-fájl nincs a repóban, ezért itt rögzítve):
+const MINTA_IKON = {
+  csend: ['M3 9.5v5M6 7v10M9 10v4', 'M15 8v8M18 10.5v3M21 9v6', 'M12 4v2.2M12 10.9v2.2M12 17.8V20'],
+  felirat: ['<rect x="2.8" y="4.5" width="18.4" height="15" rx="3.2"/>', 'M7 12.5h6.5M15.8 12.5H17M7 16h3M12.3 16H17'],
+  zaj: ['M3 10.5v3M6.5 8v8M10 5.5v13M13.5 9v6', 'M18.5 3.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z', 'M18 14.5v4'],
+  eq: ['M6 3.5v6M6 14.5v6M12 3.5v1.5M12 9.5v11M18 3.5v8.5M18 16.5v4', '<circle cx="6" cy="12" r="2.4"/>', '<circle cx="12" cy="7.2" r="2.4"/>', '<circle cx="18" cy="14.2" r="2.4"/>']
+};
+// …és a mini-előképek jellegzetes részei (a minta .D szakaszából)
+const MINTA_KEP = {
+  csend: ['class="sz-kep-vag"', 'M8 20v6M13 15v16M18 18v10M23 21v4', 'M51 17v12M56 13v20M61 19v8M66 21v4'],
+  felirat: ['<rect x="19" y="26" width="23" height="5" rx="2.5" fill="currentColor"/>', '<rect x="25" y="33" width="24" height="3.6" rx="1.8" fill="currentColor" opacity=".55"/>'],
+  zaj: ['M6 21v4M9 18v9M12 20v6M15 16v13M18 19v7M21 17v11M24 20v5M27 18v9M30 21v4', 'M42 21v4M48 14v18M54 18v10M60 12v22M66 20v6', 'M33.5 23h4.5m-2-2.2 2.2 2.2-2.2 2.2'],
+  eq: ['<rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/>', 'M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26']
+};
+// a régi (gagyinak ítélt) ikonok egy-egy jellegzetes darabja — ezek nem jöhetnek vissza
+const REGI_IKON = ['M20 4L8.1 15.9', 'M10 10.5a2 2 0 100 3', 'M3 12h2l2-5 3 10 3-8 2 6 2-3h4', 'M6 4v6M6 14v6M12 4v2M12 10v10'];
+const MINTA_SZIN = { csend: ['#a07a2c', '#d2ad62'], felirat: ['#4f6f93', '#8fb0d4'], zaj: ['#7d5d87', '#bb9bc4'], eq: ['#a85c3e', '#dc8f6f'] };
+/** color-mix(in srgb, a p, b) — a böngésző gamma-kódolt sRGB-keverése, #rrggbb-re kerekítve. */
+const keverd = (a, b, p) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)).toString(16).padStart(2, '0')).join('');
+
+t('🎨 dizájn 1: mind a 4 eszköz a „D” minta új ikonját kapja — telefonos ikonsor, panel-fej, bemutató-kártya; a régi rajz sehol, 3 nyelven', () => {
+  for (const ny of NYELVEK) {
+    const h = LAP[ny];
+    for (const { id } of ESZKOZOK) {
+      const ib = h.match(new RegExp('<button[^>]*class="sz-ib[^"]*"[^>]*data-eszk="' + id + '"[\\s\\S]*?</button>'))[0];
+      const fej = h.match(new RegExp('<h2 class="sz-p-fej" id="szP-' + id + '">[\\s\\S]*?</h2>'))[0];
+      const akta = h.match(new RegExp('<li class="sz-t-' + id + '">[\\s\\S]*?</li>'));
+      assert.ok(akta, ny + ' ' + id + ': a bemutató-kártya sora az eszköz színosztályával');
+      for (const [hol, darab] of [['ikonsor', ib], ['panel-fej', fej], ['bemutató', akta[0]]]) {
+        assert.ok(/<svg class="sz-i sz-i--e"[^>]*aria-hidden="true"/.test(darab), `${ny} ${id} ${hol}: eszköz-ikon (.sz-i--e)`);
+        for (const d of MINTA_IKON[id]) assert.ok(darab.includes(d), `${ny} ${id} ${hol}: a minta rajza (${d})`);
+      }
+    }
+    for (const r of REGI_IKON) assert.equal(h.includes(r), false, ny + ': a régi ikon-rajz eltűnt (' + r + ')');
+  }
+  const c = css(html);
+  assert.ok(/svg\.sz-i--e \{[^}]*width: 25px; height: 25px; stroke-width: 1\.75;/.test(c), 'az eszköz-ikon 25 px, vonal 1,75 (a minta)');
+  assert.ok(/svg\.sz-i \{[^}]*stroke-linecap: round; stroke-linejoin: round;/.test(c), 'kerek végek');
+});
+
+t('🖼️ dizájn 1: asztalon a lista-sorban a 80×50-es mini-előkép (nem ikon-négyzet), a ✓ megmaradt; a Csendek csíkozása = az idősáv kivágott része', () => {
+  for (const ny of NYELVEK) {
+    const lista = elem(LAP[ny], 'szEszkozok').html;
+    for (const { id } of ESZKOZOK) {
+      const g = lista.match(new RegExp('<button[^>]*data-eszk="' + id + '"[^>]*>([\\s\\S]*?)</button>'));
+      assert.ok(/class="sz-eszk sz-t-/.test(g[0]), ny + ' ' + id + ': a sor az eszköz színosztályával');
+      assert.ok(g[1].startsWith('<span class="sz-kep">'), ny + ' ' + id + ': mini-előkép a sor elején');
+      assert.equal(g[1].includes('class="sz-ik"'), false, ny + ' ' + id + ': nincs ikon-négyzet a listában');
+      assert.ok(g[1].includes('<svg class="sz-kep-svg" viewBox="0 0 74 46" aria-hidden="true"'), ny + ' ' + id + ': az előkép SVG-je a minta vásznán');
+      for (const d of MINTA_KEP[id]) assert.ok(g[1].includes(d), `${ny} ${id}: az előkép rajza (${d})`);
+      assert.ok(/<span class="sz-kep">[\s\S]*<span class="sz-pipa" aria-hidden="true">✓<\/span><\/span>/.test(g[1]), ny + ' ' + id + ': a ✓ (BE jel) az előkép sarkán');
+    }
+  }
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(/width: 80px; height: 50px;/.test(szabaly(c, '.sz-kep')), 'az előkép 80×50');
+  // UGYANAZ a csíkozás, mint az idősáv kivágott részén (idosav.js) — ha ott változik, itt is kell
+  const idosav = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'idosav.js'), 'utf-8');
+  const ids = szabaly(idosav.match(/const CSS = `([\s\S]*?)`;/)[1], '.ids-vag i');
+  const hatter = s => (s.match(/background: repeating-linear-gradient\([^;]*\);/) || [''])[0];
+  assert.ok(hatter(ids), 'az idősáv csíkozása megtalálva');
+  assert.equal(hatter(szabaly(c, '.sz-kep-vag')), hatter(ids), 'a csíkozás bájtra egyezik');
+  for (const d of ['border: 1px solid var(--line-strong);', 'border-radius: 3px;']) assert.ok(szabaly(c, '.sz-kep-vag').includes(d) && ids.includes(d), 'a keret is egyezik: ' + d);
+  // kijelölt sor és BE eszköz: telt eszközszín (a minta .esz[aria-pressed=true] / .be)
+  assert.ok(/color: var\(--sz-c\)/.test(szabaly(c, '.sz-eszk[data-be] .sz-kep')) && szabaly(c, '.sz-eszk[aria-expanded="true"] .sz-kep') === szabaly(c, '.sz-eszk[data-be] .sz-kep'), 'BE és kijelölt előkép: telt szín');
+  assert.ok(/var\(--sz-c\) 9%/.test(szabaly(c, '.sz-eszk[aria-expanded="true"]')), 'a kijelölt sor az eszköz színével árnyalva');
+  assert.ok(/display: grid/.test(szabaly(c, '[data-be] .sz-pipa')), 'a ✓ a BE eszközön látszik');
+});
+
+t('🌈 dizájn 1: eszközszínek a minta értékeivel (világos + sötét), CSAK az eszköz saját elemein; az akcentus (Letöltés, ▶) marad', () => {
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [id, [vil, sot]] of Object.entries(MINTA_SZIN)) {
+    assert.equal(ESZK_SZIN[id].vil, vil, id + ': világos szín = minta');
+    assert.equal(ESZK_SZIN[id].sot, sot, id + ': sötét szín = minta');
+    assert.ok(szabaly(c, '.sz-t-' + id).includes('--sz-c: ' + vil + ';'), id + ': .sz-t-' + id + ' világos --sz-c');
+    assert.ok(szabaly(c, '[data-theme="dark"] .sz-t-' + id).includes('--sz-c: ' + sot + ';'), id + ': sötét --sz-c');
+    for (const ny of NYELVEK) assert.ok(LAP[ny].includes('<section class="sz-p sz-t-' + id + '"'), ny + ' ' + id + ': a panel az eszköz színosztályával');
+  }
+  assert.deepEqual(Object.keys(ESZK_SZIN), ESZKOZOK.map(e => e.id), 'minden eszköznek van színe');
+  // a panel feje: telt csempe az eszköz színében, rajta a „rá” szín (fehér / sötétben sötét)
+  assert.ok(/background: var\(--sz-c\); color: var\(--sz-c-ra\)/.test(szabaly(c, '.sz-p-ik')), 'panel-fej: telt színes csempe');
+  assert.ok(/width: 42px; height: 42px; border-radius: 12px/.test(szabaly(c, '.sz-p-ik')), 'panel-fej csempe 42 px, 12 px-es sarok (a minta)');
+  // a SZÖVEG mindig a szöveg-változatot kapja; a nyers --sz-c csak felületen/ikonon szín
+  const szovegben = [...c.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => /(^|[;\s])color: var\(--sz-c\)/.test(m[2])).flatMap(m => m[1].split(',').map(x => x.trim()));
+  const IKONON = ['.sz-eszk[aria-expanded="true"] .sz-kep', '.sz-eszk[data-be] .sz-kep', '.sz-ik'];
+  for (const s of szovegben) assert.ok(IKONON.includes(s), 'a nyers eszközszín csak ikon/előkép színe lehet, szöveg nem: ' + s);
+  assert.ok(/color: var\(--sz-c-szoveg\)/.test(szabaly(c, '[data-be] .sz-allapot')), 'a BE eszköz állapota („Közepes”) a szöveg-változattal');
+  assert.ok(/color: var\(--sz-c-szoveg\)/.test(szabaly(c, '.sz-valaszto button[aria-checked="true"]')), 'a választó kijelölt gombja az eszköz szöveg-színével');
+  assert.ok(/color: var\(--ink\)/.test(szabaly(c, '.sz-valaszto button[data-opc="ki"][aria-checked="true"]')), 'a kijelölt „Ki” marad ink');
+  // az akcentus máshol változatlan
+  assert.ok(/background: var\(--sz-akc\)/.test(szabaly(c, '.sz-gomb--fo')) && /background: var\(--sz-akc\)/.test(szabaly(c, '.sz-play')), 'Letöltés és ▶: akcentus');
+  for (const s of ['.sz-gomb--fo', '.sz-play', '.sz-sav > i', '.sz-fulek button[aria-selected="true"]', '.sz-hely button[aria-pressed="true"]', '.sz-csempe[aria-pressed="true"]']) {
+    assert.equal(/--sz-c\b/.test(szabaly(c, s)), false, s + ': nem kap eszközszínt');
+  }
+});
+
+t('📱 dizájn 1: telefonon az alsó ikonsor a minta ikonjaival; a kijelölt ikon + felirat az eszköz színében (felirat a szöveg-változattal)', () => {
+  const tel = css(html).replace(/\/\*[\s\S]*?\*\//g, '').match(/@media \(max-width: 1023px\) \{([\s\S]*?)\n\}/)[1];
+  assert.ok(/var\(--sz-c\) 55%/.test(szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-ik')), 'a kijelölt ikon-csempe kerete az eszköz színében');
+  const felirat = szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-eszk-sz b');
+  assert.ok(/color: var\(--sz-c-szoveg\)/.test(felirat) && felirat === szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-allapot'), 'a kijelölt felirat + állapot a szöveg-színben');
+  assert.ok(/min-height: 44px/.test(szabaly(tel, '.sz-ib')), 'az ikon-gomb érintési célja ≥ 44 px marad');
+  for (const ny of NYELVEK) assert.equal(db(/class="sz-ib sz-t-(csend|felirat|zaj|eq)"/g, elem(LAP[ny], 'szIkonsor').html), 4, ny + ': 4 színes ikon-gomb');
+});
+
+t('🌗 dizájn 1: az eszközszínek szöveg-párjai ≥ 4,5:1 minden háttéren (világos + sötét), a telt csempén az ikon ≥ 3:1', () => {
+  const VIL = { kártya: '#fbf9f4', 'paper-2': '#eae3d6', papír: '#f2ede4' }, SOT = { kártya: '#201d16', 'paper-2': '#262219', papír: '#17150f' };
+  for (const [id, sz] of Object.entries(ESZK_SZIN)) {
+    for (const [mod, T, felulet, szoveg, ra] of [['világos', VIL, sz.vil, sz.vilSz, ESZK_RA.vil], ['sötét', SOT, sz.sot, sz.sotSz, ESZK_RA.sot]]) {
+      // a szöveg a kártyán (választó, telefonos ikonsor), paper-2-n (lista hover), papíron, és a 9 / 16 %-os árnyalaton (kijelölt sor)
+      const hatterek = { ...T, '9% árnyalat': keverd(felulet, T.kártya, 0.09), '16% árnyalat': keverd(felulet, T.kártya, 0.16) };
+      for (const [hn, h] of Object.entries(hatterek)) {
+        const k = kontraszt(szoveg, h);
+        assert.ok(k >= 4.5, `${id} ${mod}: szöveg ${szoveg} / ${hn} ${h} = ${k.toFixed(2)}:1`);
+      }
+      // a ✓ jel: a szöveg-színű korongon a „rá” szín (szöveg-jel → 4,5)
+      assert.ok(kontraszt(ra, szoveg) >= 4.5, `${id} ${mod}: ✓ ${ra} / ${szoveg} = ${kontraszt(ra, szoveg).toFixed(2)}:1`);
+      // telt csempén (panel-fej, BE ikon) az ikon nem szöveg: WCAG 1.4.11 → ≥ 3:1
+      assert.ok(kontraszt(ra, felulet) >= 3, `${id} ${mod}: ikon ${ra} / csempe ${felulet} = ${kontraszt(ra, felulet).toFixed(2)}:1`);
+    }
+  }
+  // a ✓ korongja a szöveg-változat (nem a nyers felület-szín, ami fehérrel csak 3,95:1 lenne az okkeren)
+  assert.ok(/background: var\(--sz-c-szoveg\); color: var\(--sz-c-ra\)/.test(szabaly(css(html), '.sz-pipa')));
 });
 
 t('🌐 hu/es lapon nincs angol mondat (a videovago-oldal.test.js kivétel-listájával), és egyetlen angol szerk-szöveg sem szivárog át', () => {
