@@ -189,7 +189,6 @@ const EN = {
         opc: { ki: 'Off', tiszta: 'Clearer speech', mely: 'Deeper voice', sajat: 'Custom' },
         savNev: ['Low', 'Low-mid', 'Mid', 'High-mid', 'High'],
         sajatTipp: 'Drag a slider up to raise that part of the sound, or down to lower it.',
-        hibaHossz: 'This video is longer than 20 minutes, so it was saved without the sound tone. Your other settings are included.',
         hibaHiba: "The sound tone couldn't be applied, so your video was saved without it."
       }
     },
@@ -367,7 +366,6 @@ const HU = {
         opc: { ki: 'Ki', tiszta: 'Tisztább beszéd', mely: 'Mélyebb hang', sajat: 'Saját' },
         savNev: ['Mély', 'Mély-közép', 'Közép', 'Magas-közép', 'Magas'],
         sajatTipp: 'Húzd följebb a csúszkát, ha erősíteni szeretnéd a hang azon részét, vagy lejjebb, ha halkítani.',
-        hibaHossz: 'Ez a videó 20 percnél hosszabb, ezért hangszín nélkül mentettük el. A többi beállításod benne van.',
         hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videót hangszín nélkül mentettük el.'
       }
     },
@@ -545,7 +543,6 @@ const ES = {
         opc: { ki: 'Desactivado', tiszta: 'Voz más clara', mely: 'Voz más grave', sajat: 'Personalizado' },
         savNev: ['Graves', 'Medios-graves', 'Medios', 'Medios-agudos', 'Agudos'],
         sajatTipp: 'Sube el control deslizante para realzar esa parte del sonido, o bájalo para reducirla.',
-        hibaHossz: 'Este video dura más de 20 minutos, así que se guardó sin el tono del sonido. Tus demás ajustes sí están incluidos.',
         hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu video se guardó sin él.'
       }
     },

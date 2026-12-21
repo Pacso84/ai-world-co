@@ -301,20 +301,22 @@ t('🙅 eqAlkalmaz: nincs OfflineAudioContext sem webkit-es → ok = "hiba", sz�
   });
 });
 
-t('⏳ eqAlkalmaz: 20 percnél hosszabb hang → ok = "hossz", nem renderel és nem is fűz össze; a darabok érintetlenek', async () => {
-  await alkalmazKornyezet(async (naplo, { eqAlkalmaz, EQ_MAX_MP }) => {
-    assert.equal(EQ_MAX_MP, 1200);
+// 12-21 (végső átnézés, M5): a régi 20 perces EQ-ág (EQ_MAX_MP = 1200, ok = 'hossz', „20 percnél hosszabb” szöveg) halott kód volt:
+// a szerkesztő a MAX_HOSSZ_S-nél (180 mp, spec 6.2) hosszabb fájlt el sem fogadja. Egy korlát van, egy helyen.
+t('⏳ eqAlkalmaz: nincs külön (halott) hossz-korlát — a hosszú hang is szűrve megy; az egyetlen korlát a fájlvizsgálat MAX_HOSSZ_S-e', async () => {
+  await alkalmazKornyezet(async (naplo, mod) => {
+    assert.equal('EQ_MAX_MP' in mod, false, 'nincs második, szétcsúszható hossz-szám');
+    assert.equal(/ok: 'hossz'/.test(EQ), false, 'nincs „hossz” ok');
     const darabok = [darab(1000 * 700, 0.1), darab(1000 * 600, 0.2)];   // 1300 mp @ 1 kHz
-    HamisPuffer.db = 0;
-    const r = await eqAlkalmaz(darabok, [3, 0, 0, 0, 0]);
-    assert.equal(r.ok, 'hossz');
-    assert.equal(naplo.kontextusok.length, 0, 'nincs OfflineAudioContext');
-    assert.equal(HamisPuffer.db, 0, 'nincs összefűzött (nagy) puffer');
-    assert.deepEqual(r.lista, darabok, 'a szűretlen darabok mennek tovább');
-    // pont a határon még renderel
-    const hatar = await eqAlkalmaz([darab(1000 * 1200, 0.1)], [3, 0, 0, 0, 0]);
-    assert.equal(hatar.ok, null);
+    const r = await mod.eqAlkalmaz(darabok, [3, 0, 0, 0, 0]);
+    assert.equal(r.ok, null);
+    assert.equal(naplo.kontextusok.length, 1, 'renderelt');
   });
+  const { MAX_HOSSZ_S, korlatEllenor } = await import('./videovago-mag.js');
+  assert.equal(MAX_HOSSZ_S, 180);
+  assert.equal(korlatEllenor(MAX_HOSSZ_S + 1, 1).ok, false, 'a hosszabb fájl el sem jut a kódolóig');
+  const { vagoSzoveg } = await import('./videovago-szoveg.js');
+  for (const ny of ['en', 'hu', 'es']) assert.equal('hibaHossz' in vagoSzoveg(ny).szerk.eszk.eq, false, ny + ': a soha meg nem jelenő szöveg törölve');
 });
 
 t('🛑 eqAlkalmaz: megszakításnál a render hibája továbbdobódik (nem nyeli el)', async () => {
@@ -382,7 +384,7 @@ t('📞 eqElo: a megszakított (iOS: „interrupted”) hangkimenet a következ�
   });
 });
 
-t('🔔 a kódolóban a „hossz”/„hiba” jelzés és a szűretlen tartalék 1 s-os szeletekben megy, a jelzés hibája nem állítja meg az exportot', () => {
+t('🔔 a kódolóban a „hiba” jelzés és a szűretlen tartalék 1 s-os szeletekben megy, a jelzés hibája nem állítja meg az exportot', () => {
   const hl = KOD.slice(KOD.indexOf('async function szeletKi('), KOD.indexOf('async function tisztaHangSzal()'));
   assert.ok(/for \(const b of r\.lista\) await szeletKi\(b\)/.test(hl), 'a szűrt VAGY szűretlen lista is a szeletKi-n át megy');
   assert.ok(/i \+= sr\)/.test(hl) && hl.includes('jel.aborted'), '1 s-os szeletek, megszakítható');

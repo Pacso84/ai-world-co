@@ -8,9 +8,6 @@
 // ⚠️ Semmit nem tárol a böngészőben (se tár, se adatbázis); az AudioContext csak a lejátszás-gesztus után jön létre.
 import { eqParameterek } from './szerkeszto-mag.js';
 
-/** A kész videó hangján ennél hosszabb (mp) anyagra nem futtatjuk az EQ-t: az egész hang egy pufferben van. */
-export const EQ_MAX_MP = 1200;
-
 // Egy BiquadFilterNode a mag leírása szerint (közös: élő és offline lánc).
 function szuroKesz(ctx, p) {
   const f = ctx.createBiquadFilter();
@@ -250,20 +247,21 @@ export async function eqRender(buf, dbk) {
 }
 
 /**
- * A kimeneti hang EQ-ja úgy, hogy az export SOSE bukjon el miatta (12-17, átnézés): ha a hang túl hosszú vagy
- * a render / a puffer-összefűzés hibázik, a SZŰRETLEN hang megy tovább, és az ok visszajön ('hossz' | 'hiba').
+ * A kimeneti hang EQ-ja úgy, hogy az export SOSE bukjon el miatta (12-17, átnézés): ha a render / a puffer-összefűzés
+ * hibázik (pl. nem fér a memóriába), a SZŰRETLEN hang megy tovább, és az ok visszajön ('hiba').
  * A megszakítást (jel.aborted) nem nyeli el.
+ * 12-21 (végső átnézés, M5): külön hossz-korlát (régen 20 perc, 'hossz') NINCS — a valódi felső korlát a fájlvizsgálat
+ * MAX_HOSSZ_S-e (core/videovago-mag.js, 180 mp, spec 6.2), a 20 perces ág sosem futhatott le. A memória-hiány a 'hiba' ágba fut.
  * @param {AudioBuffer[]} darabok  a kimenet darabjai sorrendben (EGYFORMA csatornaszám és mintavétel); siker után
  *   a lista kiürül (a darabok a GC-nek), hogy ne éljen egyszerre három példány
  * @param {number[]} dbk
  * @param {AbortSignal} [jel]
- * @returns {Promise<{lista: AudioBuffer[], ok: null|'hossz'|'hiba'}>} a kimenetre írandó pufferek (szűrt VAGY szűretlen)
+ * @returns {Promise<{lista: AudioBuffer[], ok: null|'hiba'}>} a kimenetre írandó pufferek (szűrt VAGY szűretlen)
  */
 export async function eqAlkalmaz(darabok, dbk, jel) {
   let hossz = 0;
   darabok.forEach(function (b) { hossz += b.length; });
   const elso = darabok[0];
-  if (hossz / elso.sampleRate > EQ_MAX_MP) return { lista: darabok.slice(), ok: 'hossz' };
   // egyetlen buffer: nem másoljuk újra
   let egy = elso;
   if (darabok.length > 1) {

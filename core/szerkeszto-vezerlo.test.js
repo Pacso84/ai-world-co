@@ -1506,8 +1506,8 @@ t('🤫 megszakítás után a koppintás a Zaj és a Hangszín „Ki”-je melle
 t('📢 ha a hangszín a fájlból is kimaradt, nem ígéri, hogy a letöltött videóban benne lesz', async () => {
   const v = await betoltve(); v.rossz = 'forras'; v.opc('eq', 'mely');
   await figyelmeztetesek(['[eq] élő hanglánc: forras'], async () => jatszik(v));
-  await v.lep(); v.renderek[0].extra.eqHiba('hossz'); await kesz(v, 0);
-  assert.equal(v.allapot(), EQ_SZ.hibaHossz);
+  await v.lep(); v.renderek[0].extra.eqHiba('hiba'); await kesz(v, 0);
+  assert.equal(v.allapot(), EQ_SZ.hibaHiba);
 });
 
 t('👂 ha a részlet nem játszható le, szöveg jelzi, a gomb nem marad benyomva; a következő próbálkozásnál és új fájlnál eltűnik', async () => {
@@ -1588,8 +1588,8 @@ t('🎛️ húzás közben más munka vége nem ugrasztja vissza a csúszkát; a
   assert.deepEqual(dbSzoveg(v), ['0 dB', '+6 dB', '0 dB', '0 dB', '0 dB'], 'a ↶ a 9 dB-t vonja vissza, nem egy üres lépést');
 });
 
-t('⚠️ ha a kódoló a hangszínt kihagyta, a kész fájl mellett szöveg jelzi (hossz / hiba); más beállításnál eltűnik; az elavult kódolásé nem számít', async () => {
-  for (const [ok, szoveg] of [['hossz', EQ_SZ.hibaHossz], ['hiba', EQ_SZ.hibaHiba]]) {
+t('⚠️ ha a kódoló a hangszínt kihagyta, a kész fájl mellett szöveg jelzi; más beállításnál eltűnik; az elavult kódolásé nem számít', async () => {
+  for (const [ok, szoveg] of [['hiba', EQ_SZ.hibaHiba]]) {
     const v = await betoltve(); await v.lep(); await kesz(v, 0);
     v.opc('eq', 'mely'); await v.lep();
     v.renderek[1].extra.eqHiba(ok); await kesz(v, 1);

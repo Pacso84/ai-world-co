@@ -38,10 +38,10 @@ function csendPuffer(n, csatorna, sr) {
  * @param {{pcm: Float32Array, sampleRate: number}|null} [tisztaHang]  12-07 (zajszűrő): a TISZTÍTOTT hang (monó, az
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
- * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hossz'|'hiba') => void}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
+ * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hiba') => void}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
  *   helye (nélküle a régi kinézet); `eq` = a hang 5 sávos hangszíne (dB-értékek);
- *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az EQ (eq.js eqAlkalmaz → eqRender; darabhatáron nem kattan). 20 percnél hosszabb hangnál vagy hibánál
- *   a SZŰRETLEN hang megy tovább (az export nem bukik), és `extra.eqHiba('hossz'|'hiba')` szól a felületnek.
+ *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az EQ (eq.js eqAlkalmaz → eqRender; darabhatáron nem kattan). Hibánál
+ *   a SZŰRETLEN hang megy tovább (az export nem bukik), és `extra.eqHiba('hiba')` szól a felületnek.
  *   Nélküle / üresen / csupa 0 dB-nél a hangút változatlan.
  * @returns {Promise<Blob>} video/mp4
  */
@@ -118,8 +118,8 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   }
   async function hangLezar() {
     if (eqDb && eqGyujto.length) {
-      // az EQ SOSE buktathatja az exportot: túl hosszú hangnál vagy hibánál a szűretlen hang megy tovább,
-      // az okot az extra.eqHiba('hossz'|'hiba') jelzi a felületnek (a megszakítás viszont megszakít)
+      // az EQ SOSE buktathatja az exportot: hibánál (pl. memória) a szűretlen hang megy tovább,
+      // az okot az extra.eqHiba('hiba') jelzi a felületnek (a megszakítás viszont megszakít)
       const r = await eqAlkalmaz(eqGyujto, eqDb, jel);
       if (r.ok && typeof extra.eqHiba === 'function') { try { extra.eqHiba(r.ok); } catch (e) { /* a jelzés hibája nem állítja meg az exportot */ } }
       for (const b of r.lista) await szeletKi(b);

@@ -385,7 +385,7 @@ function eqDb(sajat) {
 /** A szűrt hang, ha a Zajszűrés be van kapcsolva és elkészült; null = az eredeti hang. */
 function kimenetiHang() { return st.beall.zaj === 'be' ? st.tiszta : null; }
 
-/** A kódoló bővíthető paraméterei. eqHiba('hossz' | 'hiba'): a hangszín kimaradt a fájlból. */
+/** A kódoló bővíthető paraméterei. eqHiba('hiba'): a hangszín kimaradt a fájlból. */
 function renderExtra(eqHiba) { return { hely: st.beall.hely, eq: eqDb(st.beall.eqSajat), eqHiba }; }
 
 function keszFriss() { return !!render.kesz && render.kesz.kulcs === renderKulcs(); }
@@ -426,7 +426,7 @@ async function renderMenet(kor) {
       if (kor !== render.kor || szaz === render.szazalek) return;
       render.szazalek = szaz;
       allapotFrissit();
-    }, ctrl.signal, kimenetiHang(), renderExtra((ok) => { eqHiba = ok === 'hossz' ? S.szerk.eszk.eq.hibaHossz : S.szerk.eszk.eq.hibaHiba; }));
+    }, ctrl.signal, kimenetiHang(), renderExtra(() => { eqHiba = S.szerk.eszk.eq.hibaHiba; }));
     if (kor !== render.kor) return;   // közben más beállítás vagy új fájl jött: ez az eredmény már nem kell
     render.kesz = { kulcs, blob, eqHiba, fajl: new File([blob], letoltesNev(), { type: 'video/mp4' }) };
   } catch (e) {

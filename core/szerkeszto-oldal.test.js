@@ -351,7 +351,7 @@ t('🧾 a #szSz JSON: érvényes, nincs benne nyers „<”, benne a szerk-szöv
     const j = JSON.parse(nyers);
     const sz = vagoSzoveg(ny);
     assert.deepEqual(j.szerk, sz.szerk, ny + ': a teljes szerk');
-    assert.equal(j.szerk.eszk.eq.hibaHossz, sz.szerk.eszk.eq.hibaHossz, ny + ': EQ-hibaüzenet (Task 8)');
+    assert.equal(j.szerk.eszk.eq.hibaHiba, sz.szerk.eszk.eq.hibaHiba, ny + ': EQ-hibaüzenet (Task 8)');
     for (const x of [j.szerk.eloHang, j.szerk.eszk.zaj.hallgatHiba]) assert.ok(x && x.length > 20, ny + ': az előnézet hanghibáinak szövege');
     for (const k of ['fazis', 'hibak', 'nyelvAlap', 'modellInfo', 'nincsMegoszt', 'srt', 'tartsd', 'vagdKi']) assert.deepEqual(j.vago[k], sz.vago[k], ny + ': vago.' + k);
     assert.equal(j.lp, ny === 'en' ? '' : '/' + ny);
@@ -360,7 +360,7 @@ t('🧾 a #szSz JSON: érvényes, nincs benne nyers „<”, benne a szerk-szöv
 
 t('🎚️ a hangszín kimaradásának szövege bekapcsolt Zajnál is igaz: „hangszín nélkül”, nem „eredeti hanggal” (a fájl a szűrt hangot kapja)', () => {
   const nelkul = { en: /without/, hu: /hangszín nélkül/, es: /\bsin\b/ };
-  for (const ny of NYELVEK) for (const k of ['hibaHossz', 'hibaHiba']) {
+  for (const ny of NYELVEK) for (const k of ['hibaHiba']) {
     const x = vagoSzoveg(ny).szerk.eszk.eq[k];
     assert.ok(nelkul[ny].test(x), ny + ' ' + k + ': ' + x); assert.equal(/original|eredeti/i.test(x), false, ny + ' ' + k);
   }
