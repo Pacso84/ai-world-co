@@ -39,6 +39,8 @@ t('🔴 szűrő: összehasonlítás, tiltott, szám/ár-kérdés, nem angol, nav
     ['how much does grok ai cost', /szám/], ['copilot adoption rate 2026', /szám/],
     // 12-01 Bing-lista: cégbevétel/pénzügy = statisztika, nem útmutató (ÁRAKAT/SZÁMOT NEM KÖZLÜNK)
     ['how much money does chatgpt make', /szám/], ['open ai financials', /szám/],
+    // 12-21 Bing-lista (nov.): az előfizetési csomag = ár-kérdés (ÁRAKAT NEM KÖZLÜNK) — a „plan” feladat-szó miatt csúszott át
+    ['chat gpt go plan details', /szám/], ['does chat gpt have a family plan', /szám/], ['chatgpt plus plan', /szám/],
     ['copilot ai gratis', /nem angol/], ['gemini (bot conversacional)', /nem angol/],
     ['gpt chat', /csak márkanév/], ['anthropic ai claude', /csak márkanév/],
     ['lovable ai', /ismeretlen márka/], ['viral air fryer', /nem AI-téma/],
@@ -56,6 +58,9 @@ t('szűrő: ami ÁTMEGY — eszköz + feladat, vagy AI + feladat', () => {
   assert.deepEqual(szuro('chatgpt paraphrase', o), { ok: true, ok_ok: '', eszkoz: 'ChatGPT' });
   assert.equal(szuro('claude record a skill', o).ok, true);
   assert.equal(szuro('can ai help with daily tasks', o).ok, true);
+  // a „plan” mint feladat (tervezés) továbbra is átmegy
+  assert.equal(szuro('how to plan a trip with chatgpt', o).ok, true);
+  assert.equal(szuro('chatgpt meal plan', o).ok, true);
   assert.equal(szuro('gemini trending photo prompt for girls', o).eszkoz, 'Gemini');
 });
 

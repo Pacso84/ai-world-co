@@ -52,7 +52,7 @@
         "can ai help", "how to make ai", "ai image generator", "ai video generator", "ai for students",
         "ai for seniors", "ai for small business", "ai to write", "chatgpt prompt for", "gemini prompt for",
         "how to use midjourney", "how to use elevenlabs", "how to use suno", "hugging face spaces", "stable diffusion",
-        "gemini image", "google meet gemini", "copilot outlook"
+        "gemini image", "google meet gemini", "copilot outlook", "gemini quiz", "google vids"
       ]
     },
     "_comment": "2026-09-29 — user: középszintű tartalom, visszaállíthatóan. false = régi viselkedés a következő futástól. intermediate_guides: napi 1 középszintű útmutató a 2-ből; news_if_you_use: a hírek 'What this means for you' részében 4. pont ('If you already use it'). Olvassa: core/content-switches.js.",
