@@ -78,8 +78,10 @@ export const ESZK_RA = { vil: '#ffffff', sot: '#17150f' };
  * 🖥️ Teljes nézet (12-21): a színpad sötét „vászna” — a videó a Flow-hoz hasonlóan sötét háttéren ül. Világos módban a lap
  * --ink-je (#1c1a16), sötét módban egy fokkal a sötét papír (#17150f) alatt. `szoveg`: a vásznon álló szöveg (állapotsor, óra)
  * és a fókuszkeret színe — mindkét vásznon ≥ 4,5:1, az akcentusú ▶ ≥ 3:1 (a teszt számolja).
+ * `csik` / `csikAlap`: a haladás-csík kitöltése és sávja a vásznon (12-21, átnézés Minor 4: a #43705d kitöltés a világosított
+ * sávon csak ~1,7:1 volt) — a kitöltés a sávon ÉS a vásznon is ≥ 3:1 (nem-szöveges elem).
  */
-export const SZINPAD = { vil: '#1c1a16', sot: '#0f0d09', szoveg: '#f0e9d8' };
+export const SZINPAD = { vil: '#1c1a16', sot: '#0f0d09', szoveg: '#f0e9d8', csik: '#7fb39b', csikAlap: { vil: '#3b3830', sot: '#2b2822' } };
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // <script>-be ágyazott JSON: a „</” nem zárhatja le idő előtt a szkriptet
@@ -204,7 +206,8 @@ const SZIN_CSS = Object.entries(ESZK_SZIN).map(([id, c]) => szinSzabaly('.sz-t-'
 // ismeretlen álosztály a vesszős listában az egész szabályt érvénytelenítené). A vásznon a szöveg és a fókuszkeret világos.
 const sotetSzinpad = sel => `${sel} { background: var(--sz-szinpad); color: var(--sz-szinpad-szoveg); }
 ${sel} .sz-rav { color: var(--ink); }
-${sel} .sz-sav { background: rgba(255, 255, 255, .18); }
+${sel} .sz-sav { background: var(--sz-szinpad-csik-alap); }
+${sel} .sz-sav > i { background: var(--sz-szinpad-csik); }
 ${sel} .sz-video canvas { border-radius: 8px; box-shadow: 0 8px 32px rgba(0, 0, 0, .5); }
 ${sel} .sz-sarok button { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 1px 4px rgba(0, 0, 0, .4); }
 ${sel} button:focus-visible { outline-color: var(--sz-szinpad-szoveg); }`;
@@ -215,8 +218,9 @@ const SOTET_SZINPAD = [
 ].join('\n');
 const CSS = `
 .sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-vaszon: #000; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e;
-  --sz-c: var(--sz-akc); --sz-c-szoveg: var(--sz-akc-szoveg); --sz-c-ra: var(--sz-feher); --sz-szinpad: ${SZINPAD.vil}; --sz-szinpad-szoveg: ${SZINPAD.szoveg}; }
-[data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; --sz-szinpad: ${SZINPAD.sot}; }
+  --sz-c: var(--sz-akc); --sz-c-szoveg: var(--sz-akc-szoveg); --sz-c-ra: var(--sz-feher); --sz-szinpad: ${SZINPAD.vil}; --sz-szinpad-szoveg: ${SZINPAD.szoveg};
+  --sz-szinpad-csik: ${SZINPAD.csik}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil}; }
+[data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; --sz-szinpad: ${SZINPAD.sot}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot}; }
 ${SZIN_CSS}
 .sz-page [hidden] { display: none !important; }
 .sz-top { padding-bottom: 4px; }
@@ -414,9 +418,10 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 /* ── teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”, a Google Flow mintájára) ──
    Asztalon a fájl betöltésekor a vezérlő (teljes-nezet.js) a #szApp-ra data-teljes-t tesz: a szerkesztő kitölti az ablakot
    (a ragadós menüsor z 90 fölött, a kereső-réteg z 200 alatt), a lap nem görög (html[data-sz-teljes]). A DOM-sorrend nem változik. */
-html[data-sz-teljes], html[data-sz-teljes] body { overflow: hidden; }
 ${SOTET_SZINPAD}
 @media (min-width: 1024px) {
+  /* a görgetés-zár CSAK itt (átnézés, Minor 3): a JS is ezt a feltételt nézi (teljes-nezet.js) — sosem zárolt a lap ✕ nélkül */
+  html[data-sz-teljes], html[data-sz-teljes] body { overflow: hidden; }
   #szApp[data-allapot="kesz"]:not([data-teljes]) #szTeljesBe, #szApp[data-teljes] #szTeljesKi { display: inline-flex; }
   #szApp[data-teljes] { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100vh; height: 100dvh; min-height: 0; margin: 0;
     border: 0; border-radius: 0; box-shadow: none; grid-template-rows: 60px minmax(0, 1fr) 168px;

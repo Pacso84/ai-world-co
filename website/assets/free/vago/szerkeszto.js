@@ -561,7 +561,7 @@ function escElnyel() {
   if (!el.sugoPanel.hidden) { sugoNyit(false); el.sugo.focus(); return true; }
   return false;
 }
-const teljes = teljesNezetLetrehoz(el, { telefon, escElnyel });
+const teljes = teljesNezetLetrehoz(el, { escElnyel });
 
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') hang.hallgatStop(); });
 addEventListener('beforeunload', (e) => {

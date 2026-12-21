@@ -555,7 +555,11 @@ t('🖥️ teljes nézet CSS: asztalon fix, az egész ablak (100dvh, tartalék 1
   assert.ok(z > Number(stilus.match(/\.navbar \{[^}]*?z-index: (\d+)/)[1]), 'a ragadós menüsor fölött: ' + z);
   assert.ok(z > Number(stilus.match(/\.cs-panel\{[^}]*?z-index:(\d+)/)[1]), 'a csevegő fölött');
   assert.ok(z < Number(stilus.match(/\.search-overlay \{[^}]*?z-index: (\d+)/)[1]), 'a kereső-réteg alatt');
-  assert.ok(/html\[data-sz-teljes\], html\[data-sz-teljes\] body \{ overflow: hidden; \}/.test(c), 'görgetés-zár, csak teljes nézetben');
+  assert.ok(/overflow: hidden/.test(szabaly(a, 'html[data-sz-teljes]')) && /overflow: hidden/.test(szabaly(a, 'html[data-sz-teljes] body')), 'görgetés-zár, csak teljes nézetben');
+  // átnézés, Minor 3: a zár CSAK az asztali blokkban — tört szélességnél (zoom) sosem zárolt a lap ✕/⤢ gomb nélkül; a JS ugyanezt nézi
+  assert.equal((c.match(/html\[data-sz-teljes\]/g) || []).length, (a.match(/html\[data-sz-teljes\]/g) || []).length, 'nincs zár a min-width: 1024px blokkon kívül');
+  const tn2 = readFileSync(join(ROOT, 'website/assets/free/vago/teljes-nezet.js'), 'utf-8');
+  assert.ok(tn2.includes("matchMedia('(min-width: 1024px)')") && !/max-width/.test(tn2.replace(/\/\/.*$/gm, '')), 'a vezérlő ugyanazt a lekérdezést nézi, mint a CSS');
   assert.ok(/display: none/.test(szabaly(c, '.sz-teljes-gomb')), 'a ✕/⤢ alapból (telefonon) rejtve');
   assert.ok(/display: inline-flex/.test(szabaly(a, '#szApp[data-allapot="kesz"]:not([data-teljes]) #szTeljesBe')) && /display: inline-flex/.test(szabaly(a, '#szApp[data-teljes] #szTeljesKi')), 'asztalon: ⤢ a kártyán (videóval), ✕ teljes nézetben');
   assert.equal(telefonCss().torzs.includes('data-teljes'), false, 'a telefonos elrendezés nem változik');
@@ -570,11 +574,16 @@ t('🌗 teljes nézet: a sötét vásznon a szöveg és a fókuszkeret ≥ 4,5:1
   for (const [mod, h] of [['világos', SZINPAD.vil], ['sötét', SZINPAD.sot]]) {
     assert.ok(kontraszt(SZINPAD.szoveg, h) >= 4.5, `${mod}: szöveg ${kontraszt(SZINPAD.szoveg, h).toFixed(2)}:1`);
     assert.ok(kontraszt('#43705d', h) >= 3, `${mod}: ▶ ${kontraszt('#43705d', h).toFixed(2)}:1`);
+    // átnézés, Minor 4: a haladás-csík kitöltése (nem-szöveges) a saját sávján és a vásznon is ≥ 3:1
+    const alap = SZINPAD.csikAlap[h === SZINPAD.vil ? 'vil' : 'sot'];
+    for (const [nev, b] of [['sáv', alap], ['vászon', h]]) assert.ok(kontraszt(SZINPAD.csik, b) >= 3, `${mod}: haladás-csík / ${nev} ${kontraszt(SZINPAD.csik, b).toFixed(2)}:1`);
   }
   const c = css(html);
   assert.ok(new RegExp(`\\.sz-page \\{[^}]*--sz-szinpad: ${SZINPAD.vil};[^}]*--sz-szinpad-szoveg: ${SZINPAD.szoveg};`).test(c), 'világos');
   assert.ok(new RegExp(`\\[data-theme="dark"\\] \\.sz-page \\{[^}]*--sz-szinpad: ${SZINPAD.sot};`).test(c), 'sötét');
   const a = asztalCss();
+  assert.ok(/background: var\(--sz-szinpad-csik\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad .sz-sav > i')) && /background: var\(--sz-szinpad-csik-alap\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad .sz-sav')), 'a vásznon a csík a SZINPAD színeivel');
+  assert.ok(c.includes(`--sz-szinpad-csik: ${SZINPAD.csik};`) && c.includes(`--sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil};`) && new RegExp(`\\[data-theme="dark"\\] \\.sz-page \\{[^}]*--sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot};`).test(c), 'csík-változók világos + sötét');
   assert.ok(/outline-color: var\(--sz-szinpad-szoveg\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad button:focus-visible')), 'a sötét vásznon a fókuszkeret világos');
   assert.ok(/color: var\(--ink\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad .sz-rav')), 'a világos kártyán (rávezető) a szöveg sötét marad');
 });

@@ -115,6 +115,7 @@ class Elem {
     return g;
   }
   get children() { return this.gyerek; }
+  get parentElement() { return this.szulo; }
   get firstElementChild() { return this.gyerek[0] || null; }
   getAttribute(n) { return n in this.attr ? this.attr[n] : null; }
   setAttribute(n, v) { this.attr[n] = String(v); }
@@ -249,15 +250,21 @@ const corebol = f => pathToFileURL(join(ROOT, 'core', f)).href;
 
 /** A szerkeszto.js friss példánya az ál-lapon. Vissza: fogantyúk az ál-kódolóhoz, az időzítőkhöz, az idősávhoz.
  *  `atir`: a forrás módosítása futtatás előtt (pl. egy Task 7–8-as kampó ál-törzse). */
-async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false, kepernyo = null, atir = (s) => s } = {}) {
+async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false, kepernyo = null, allapot = null, atir = (s) => s } = {}) {
   peldany++;
   const v = { body: lapDom(), idok: [], renderek: [], mentesek: [], ido: [], hang: [], teljes: [], tisztit: [], ctxk: [], dok: {}, videok: 0, workerek: [], url: 0, zarak: 0, ablak: {}, canShare: () => true };
   const media = { matches: mobil, figy: [], addEventListener(n, f) { if (n === 'change') media.figy.push(f); } };
-  v.telefonValt = be => { media.matches = be; media.figy.forEach(f => f({ matches: be })); };   // az 1024 px-es töréspont átlépése
+  // a teljes nézet a (min-width: 1024px)-et nézi (mint a CSS-e); tört szélességnél (zoom) egyik lekérdezés sem igaz
+  const asztalM = { matches: !mobil, figy: [], addEventListener(n, f) { if (n === 'change') asztalM.figy.push(f); } };
+  v.toresValt = (tel, asz) => {
+    media.matches = tel; asztalM.matches = asz;
+    media.figy.forEach(f => f({ matches: tel })); asztalM.figy.forEach(f => f({ matches: asz }));
+  };
+  v.telefonValt = be => v.toresValt(be, !be);   // az 1024 px-es töréspont átlépése
   v.$ = id => v.body.mind().find(e => e.id === id);
   // teljes nézet (12-21): böngésző-történet (a popstate, mint a böngészőben, a back() UTÁN, aszinkron jön), <html>, Fullscreen API.
   // kepernyo: 'api' (requestFullscreen) | 'webkit' (csak a régi Safari-előtag) | null (iPhone: nincs, a ⛶ rejtve)
-  const tort = { lista: [null], i: 0, hivas: [] };
+  const tort = { lista: [allapot], i: 0, hivas: [], elhagyta: false };   // allapot: a lap betöltésekor már meglévő history.state
   v.tort = tort;
   v.bongeszoVissza = async () => { tort.i--; v.ablak.popstate({ state: tort.lista[tort.i] }); await nyugszik(); };
   v.html = new Elem('html');
@@ -297,7 +304,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
     history: {
       get state() { return tort.lista[tort.i]; },
       pushState(st) { tort.lista.splice(tort.i + 1, Infinity, st); tort.i++; tort.hivas.push('push'); },
-      back() { tort.hivas.push('back'); setImmediate(() => { if (tort.i > 0) { tort.i--; v.ablak.popstate({ state: tort.lista[tort.i] }); } }); }
+      back() { tort.hivas.push('back'); setImmediate(() => { if (tort.i > 0) { tort.i--; v.ablak.popstate({ state: tort.lista[tort.i] }); } else tort.elhagyta = true; }); }   // az első bejegyzésről: a LAP elhagyása
     },
     Worker: class {   // ál-felismerő: a teszt küldi az üzeneteit
       constructor(url, o) { Object.assign(this, { url, o, el: true }); v.workerek.push(this); }
@@ -305,7 +312,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
       terminate() { this.el = false; }
     },
     AudioContext: alCtx(v), AudioBuffer: AlPuffer,
-    matchMedia: () => media,
+    matchMedia: q => (q === '(min-width: 1024px)' ? asztalM : media),
     requestAnimationFrame: () => 0, cancelAnimationFrame() {},
     addEventListener: (n, f) => { v.ablak[n] = f; },
     setTimeout: (f, ms) => v.idok.push({ f, ms }),
@@ -1708,7 +1715,7 @@ t('🖥️ teljes nézet: asztalon a betöltéskor magától belép (görgetés-
   const v = await betoltve();
   assert.deepEqual(teljesben(v), [true, true], 'a szerkesztő kitölti az ablakot, a lap nem görög');
   assert.deepEqual(v.tort.hivas, ['push']);
-  assert.equal(v.tort.lista[1].szTeljes, true, 'jelölt bejegyzés (a Vissza gomb erre lép ki)');
+  assert.ok(typeof v.tort.lista[1].szTeljes === 'string' && v.tort.lista[1].szTeljes.length > 8, 'jelölt bejegyzés a lap-példány tokenjével (a Vissza gomb erre lép ki)');
   await v.valaszt(fajl('masodik.mp4'));
   assert.deepEqual(v.tort.hivas, ['push'], 'teljes nézetben az új fájl nem tesz újabb bejegyzést');
   assert.deepEqual(teljesben(v), [true, true]);
@@ -1761,7 +1768,7 @@ t('🖥️ gyors ✕ → ⤢ (→ ✕) a visszalépés közben: a Vissza gomb to
   await nyugszik();
   assert.deepEqual(teljesben(v), [true, true]);
   assert.equal(v.tort.i, 1);
-  assert.equal(v.tort.lista[1].szTeljes, true);
+  assert.equal(typeof v.tort.lista[1].szTeljes, 'string', 'a saját token');
   await v.bongeszoVissza();
   assert.deepEqual(teljesben(v), [false, false]);
   const w = await betoltve();
@@ -1804,10 +1811,12 @@ t('⌨️ Esc: a nyitott „Új fájl?” kérdést és a súgót zárja előbb;
   assert.deepEqual(teljesben(v), [false, false], 'a csúszka nem szövegmező');
 });
 
-t('📱 telefon-szélességre váltva kilép (a saját elrendezés jön, a zár feloldva); asztalra vissza nem lép be magától', async () => {
+t('📱 telefon-szélességre váltva kilép (a saját elrendezés jön, a zár feloldva), a fókuszt NEM viszi a rejtett ⤢-re; asztalra vissza nem lép be magától', async () => {
   const v = await betoltve();
+  v.fokusz = null;
   v.telefonValt(true);
   assert.deepEqual(teljesben(v), [false, false]);
+  assert.notEqual(v.fokusz, v.$('szTeljesBe'), 'telefonon a ⤢ display:none — oda nem mehet a fókusz (átnézés, Minor 6)');
   assert.deepEqual(v.tort.hivas, ['push', 'back']);
   await nyugszik();
   v.telefonValt(false);
@@ -1840,6 +1849,64 @@ t('⛶ a színpadot teszi teljes képernyőre (requestFullscreen, régi Safarin 
   assert.deepEqual(w.kepernyoHivas.at(-1), ['ki', 'webkit']);
   const ip = await indit({ mobil: true });
   assert.equal(ip.$('szTeljesKep').hidden, true, 'API nélkül a gomb rejtve (a forrásvideó vágatlan lenne)');
+});
+
+// ── fix kör 1 (12-21, átnézés: review-teljes-report.md) ──
+t('🔁 elavult history-jelölő (újratöltés, visszakapott bejegyzés új dokumentumban): friss saját bejegyzés; a ✕ / Esc soha nem hagyja el a lapot; a Vissza kiléptet', async () => {
+  for (const kezdo of [{ szTeljes: true }, { szTeljes: 'egy-regi-peldany', mas: 1 }]) {
+    const v = await betoltve({ allapot: kezdo });
+    assert.deepEqual(v.tort.hivas, ['push'], 'az idegen jelölő nem a miénk → saját bejegyzés');
+    assert.notEqual(v.tort.lista[1].szTeljes, kezdo.szTeljes);
+    if (kezdo.mas) assert.equal(v.tort.lista[1].mas, 1, 'a lap más állapota megmarad');
+    v.$('szTeljesKi').click(); await nyugszik();
+    v.$('szTeljesBe').click(); v.billentyu('Escape'); await nyugszik();
+    assert.deepEqual([v.tort.i, v.tort.elhagyta, ...teljesben(v)], [0, false, false, false], 'a ✕ és az Esc csak a saját bejegyzést lépteti vissza');
+    assert.equal(v.$('szNev').textContent, 'elso.mp4', 'a munka megvan');
+    v.$('szTeljesBe').click();
+    await v.bongeszoVissza();
+    assert.deepEqual([v.tort.i, v.tort.elhagyta, ...teljesben(v)], [0, false, false, false], 'a Vissza gomb kiléptet');
+  }
+});
+
+t('♿ teljes nézetben a takart lap (menüsor, H1, hirdetés, lábléc…) inert, a fókusz a ✕-re kerül; kilépéskor minden visszaáll (a már eleve inert elem az marad), a fókusz a ⤢-re', async () => {
+  const v = await indit();
+  const elozoleg = v.ker('.ad');
+  elozoleg.setAttribute('inert', '');   // amit nem mi tettünk inert-té, ahhoz nem nyúlunk
+  await v.valaszt(fajl('elso.mp4'));
+  const app = v.$('szApp');
+  const testverek = [];
+  for (let e = app; e.parentElement; e = e.parentElement) for (const x of e.parentElement.children) if (x !== e) testverek.push(x);
+  assert.ok(testverek.length >= 8 && testverek.includes(v.ker('.fx-top')) && testverek.includes(v.$('szSz')), 'a H1-es fejléc, a hirdetés, a JSON… mind testvér: ' + testverek.length);
+  assert.deepEqual(testverek.filter(x => !x.hasAttribute('inert')), [], 'minden takart elem inert');
+  assert.equal([app, ...app.mind()].some(x => x.hasAttribute('inert')) || v.$('vgApp').hasAttribute('inert'), false, 'a szerkesztő és ősei nem');
+  assert.equal(v.fokusz, v.$('szTeljesKi'), 'magától belépve a fókusz a nézetben');
+  v.$('szTeljesKi').click();
+  assert.deepEqual(testverek.filter(x => x.hasAttribute('inert')), [elozoleg]);
+  assert.equal(v.fokusz, v.$('szTeljesBe'));
+  v.$('szTeljesBe').click();
+  assert.deepEqual(testverek.filter(x => !x.hasAttribute('inert')), []);
+  assert.equal(v.fokusz, v.$('szTeljesKi'), 'a ⤢ után is');
+  await v.bongeszoVissza();
+  assert.deepEqual(testverek.filter(x => x.hasAttribute('inert')), [elozoleg], 'a Vissza gombbal is feloldva');
+  const tel = await indit({ mobil: true });
+  await tel.valaszt(fajl('a.mp4'));
+  assert.equal(tel.body.mind().some(x => x.hasAttribute('inert')), false, 'telefonon nincs teljes nézet, nincs inert');
+});
+
+t('📏 tört szélességnél (zoom, 1023,5 px: sem telefon, sem asztal) nem lép be és nem zárol; bentről ide méretezve kilép, fókusz-ugrás nélkül', async () => {
+  const v = await indit();
+  v.toresValt(false, false);
+  await v.valaszt(fajl('elso.mp4'));
+  v.hang[0].ok(beszed()); await nyugszik();
+  assert.deepEqual(teljesben(v), [false, false], 'a CSS teljes nézete (min-width: 1024px) itt nem él → a JS sem lép be');
+  assert.deepEqual(v.tort.hivas, []);
+  v.toresValt(false, true);
+  v.$('szTeljesBe').click();
+  assert.deepEqual(teljesben(v), [true, true]);
+  v.fokusz = null;
+  v.toresValt(false, false);
+  assert.deepEqual(teljesben(v), [false, false]);
+  assert.equal(v.fokusz, null);
 });
 
 await sor;
