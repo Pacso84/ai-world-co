@@ -1,9 +1,17 @@
 {
-  "last": "2026-12-17T20:31:38.126Z",
-  "n": 6,
-  "cel": "zaj",
+  "last": "2026-12-21T03:59:09.772Z",
+  "n": 7,
+  "cel": "fix",
   "buffer": {
-    "tiktok": 4,
-    "threads": 5
+    "tiktok": 6,
+    "threads": 6
+  },
+  "buffer_id": {
+    "tiktok": "6b28a40e0a2e7b2b42b9380f",
+    "threads": "6b28a4191ade8fa540e30f1c"
+  },
+  "buffer_at": {
+    "tiktok": "2026-12-21T03:59:20.967Z",
+    "threads": "2026-12-21T03:59:31.278Z"
   }
 }

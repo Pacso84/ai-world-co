@@ -1,0 +1,55 @@
+{
+  "slug": "how-to-use-ai-to-describe-photos-for-someone-who-is-blind-or-low-visio",
+  "keszult": "2026-12-21T03:53:16.191Z",
+  "promptok": {
+    "d4c99ad45c80": [
+      {
+        "eredeti": "kitchen counter",
+        "hely": "your photo subject"
+      }
+    ],
+    "93845021e7bf": [],
+    "cfc8e8de18c5": [],
+    "5b0b479e8f22": [
+      {
+        "eredeti": "light switch",
+        "hely": "item to locate"
+      }
+    ],
+    "c247b128464a": []
+  },
+  "promptok_hu": {
+    "2c9cd83c5fa6": [
+      {
+        "eredeti": "konyhapultomról",
+        "hely": "a fotózott felületed"
+      }
+    ],
+    "defa12c8f266": [],
+    "274e0e4dc03c": [],
+    "90fb83eb58b3": [
+      {
+        "eredeti": "villanykapcsoló",
+        "hely": "a keresett tárgy"
+      }
+    ],
+    "d30b2e7bab86": []
+  },
+  "promptok_es": {
+    "0266f6d72047": [
+      {
+        "eredeti": "encimera",
+        "hely": "lo que muestra tu foto"
+      }
+    ],
+    "2c9f3e85267f": [],
+    "1fbc1830a260": [],
+    "523b8c546740": [
+      {
+        "eredeti": "interruptor",
+        "hely": "el objeto que buscas"
+      }
+    ],
+    "cb52d4fb7067": []
+  }
+}
