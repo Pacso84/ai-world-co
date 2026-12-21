@@ -1454,6 +1454,42 @@ t('📢 a nem induló hangkimenetet csak lejátszás közben és 1 mp után jelz
   const k = await betoltve(); k.opc('zaj', 'be'); jatszik(k); await k.lep(); assert.notEqual(k.allapot(), ELO_HANG, 'a szűrés alatt nincs mihez eltérni');
 });
 
+// 12-21 (végső átnézés, I1): a createMediaElementSource VÉGLEGES — ha a lánc egyszer felépült, az elem hangja a Zaj és a Hangszín
+// „Ki”-je mellett is csak a kontextuson át szól. iPhone-on hívás / appváltás / képernyőzár után a kontextus 'interrupted' vagy
+// 'suspended'; a régi kód a koppintásnál a hangKell() miatt nem folytatta, és nem is jelzett → néma videó, csak az újratöltés segített.
+t('🤫 megszakítás után a koppintás a Zaj és a Hangszín „Ki”-je mellett is folytatja a kész hangláncot; ha nem indul, az állapotsor szól', async () => {
+  for (const allapot of ['interrupted', 'suspended']) {
+    const v = await betoltve(); v.opc('eq', 'mely'); jatszik(v); await nyugszik();
+    assert.deepEqual(szol(v), [{ mi: 'video', db: [4, 2, 0, -1, -2] }], allapot + ': a lánc felépült');
+    v.opc('eq', 'ki'); assert.deepEqual(szol(v), [{ mi: 'video', db: CSEND5 }], allapot + ': „Ki”-nél is a láncon át szól');
+    const ctx = v.ctxk[0], eredeti = ctx.resume.bind(ctx);
+    let kert = 0; ctx.resume = () => { kert++; return eredeti(); };
+    ctx.state = allapot; ctx.onstatechange();
+    assert.deepEqual(szol(v), [], allapot + ': a rendszer elnémította');
+    v.$('szSugo').click(); await nyugszik();   // bármelyik koppintás a szerkesztőben
+    assert.equal(kert, 1, allapot + ': a koppintás folytatja a kontextust');
+    assert.equal(ctx.state, 'running', allapot);
+    assert.deepEqual(szol(v), [{ mi: 'video', db: CSEND5 }], allapot + ': újra szól');
+    // a rendszer a videót is megállította: a ▶ koppintása (a play-esemény maga nem gesztus) is helyreállítja
+    ctx.state = allapot; ctx.onstatechange(); v.video.pause();
+    v.$('szPlay').click(); await nyugszik();
+    assert.deepEqual(szol(v), [{ mi: 'video', db: CSEND5 }], allapot + ': a ▶ után szól');
+    assert.equal(v.ctxk.length, 1, allapot + ': nem épül új hangkimenet');
+  }
+  // ha a kontextus a koppintásra sem indul: nem néma elakadás — 1 mp után az állapotsor kiírja; elindulva eltűnik
+  const m = await betoltve(); m.opc('eq', 'mely'); jatszik(m); await nyugszik(); m.opc('eq', 'ki');
+  m.makacs = true; m.ctxk[0].state = 'interrupted'; m.ctxk[0].onstatechange();
+  m.$('szSugo').click(); await nyugszik();
+  assert.notEqual(m.allapot(), ELO_HANG, 'nem rögtön'); await m.lep(); assert.equal(m.allapot(), ELO_HANG, 'lejátszás közben jelez');
+  m.video.pause(); assert.notEqual(m.allapot(), ELO_HANG, 'álló videónál nincs mit hallani');
+  jatszik(m); await m.lep(); assert.equal(m.allapot(), ELO_HANG);
+  m.makacs = false; m.$('szSugo').click(); await nyugszik();
+  assert.notEqual(m.allapot(), ELO_HANG, 'elindult'); assert.deepEqual(szol(m), [{ mi: 'video', db: CSEND5 }]);
+  // lánc nélkül (soha nem kapcsolták be) továbbra sincs hangkimenet és jelzés: a videó magától szól
+  const u = await betoltve(); jatszik(u); u.$('szSugo').click(); await u.lep();
+  assert.equal(u.ctxk.length, 0); assert.notEqual(u.allapot(), ELO_HANG); assert.deepEqual(szol(u), [{ mi: 'video', db: [] }]);
+});
+
 t('📢 ha a hangszín a fájlból is kimaradt, nem ígéri, hogy a letöltött videóban benne lesz', async () => {
   const v = await betoltve(); v.rossz = 'forras'; v.opc('eq', 'mely');
   await figyelmeztetesek(['[eq] élő hanglánc: forras'], async () => jatszik(v));

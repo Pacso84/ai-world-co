@@ -36,7 +36,7 @@ const IGAZITO_ESEMENYEK = ['playing', 'pause', 'waiting', 'seeking', 'seeked', '
  * Élő lánc egy <video>/<audio> elemhez: forrás → 5 szűrő → kimenet.
  * @param {HTMLMediaElement} media
  * @param {(igen: boolean) => void} [elter]  változáskor: igen = most nem a beállított hang hallatszik (a kész fájl ettől még jó)
- * @returns {{gesztus(): void, beallit(dbk: number[]|null): void, csere(h: {pcm: Float32Array, sampleRate: number}|null): void, megkerul(igen: boolean): void, bezar(): void}}
+ * @returns {{atvett(): boolean, gesztus(): void, beallit(dbk: number[]|null): void, csere(h: {pcm: Float32Array, sampleRate: number}|null): void, megkerul(igen: boolean): void, bezar(): void}}
  *   gesztus() = a hangkimenet indítása: CSAK valódi koppintás / billentyű kezelőjéből hívható, e nélkül nincs hanglánc (a többi hívás csak megjegyzi
  *   a kért beállítást). Amíg a kontextus nem fut, az elem érintetlen: a saját hangja szól, és a következő gesztus() újra próbálja.
  *   beallit(null) = minden sáv 0 dB (a hang változatlan); megkerul(true) = a szűrők kihagyva (összehasonlításhoz).
@@ -60,11 +60,12 @@ export function eqElo(media, elter) {
   let keret = 0;
   let jelzett = false, ora = 0;   // az elter() legutóbbi értéke; a késleltetett jelzés időzítője
 
-  /** Jelez, ha van beállított hang, de a lánc nem tudja adni. Az álló hangkimenet csak lejátszás közben számít, és csak INDUL_MS után. */
+  /** Jelez, ha van beállított hang, de a lánc nem tudja adni. Az álló hangkimenet csak lejátszás közben számít, és csak INDUL_MS után.
+   *  12-21 (végső átnézés, I1): ha az elem hangja már a láncon megy (forras), beállítás nélkül is jelez — álló kontextusnál a videó néma. */
   function jelez(lejart) {
     const tartos = hibas || (!!forras && !!csereHang && !puffer);
     const all = !media.paused && !(forras && ctx.state === 'running');
-    const rossz = !bezart && !!(ertekek || csereHang) && (tartos || all);
+    const rossz = !bezart && (!!(ertekek || csereHang) || !!forras) && (tartos || all);
     if (rossz && !tartos && !jelzett && !lejart) {
       if (!ora) ora = setTimeout(function () { ora = 0; jelez(true); }, INDUL_MS);
       return;
@@ -184,6 +185,8 @@ export function eqElo(media, elter) {
   IGAZITO_ESEMENYEK.forEach(function (n) { media.addEventListener(n, igazit); });
 
   return {
+    /** Az elem hangja már a láncon megy (a createMediaElementSource végleges): álló kontextusnál a videó NÉMA, a gesztusnak mindig folytatnia kell. */
+    atvett() { return !!forras; },
     gesztus() {
       if (bezart || hibas) return;
       if (!ctx) felepit();

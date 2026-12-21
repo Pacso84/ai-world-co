@@ -155,9 +155,11 @@ export function elonezetLetrehoz(el, S, st, cb) {
   }
 
   /** A hanglánc EGYETLEN indítója: egy koppintás vagy billentyű a szerkesztőben, ha a videó játszik és a hang be van állítva (a ▶ is ide jut,
-   *  a saját kezelője után). Már a Zaj „Be” és a „Saját” koppintása előkészíti: a szűrés vége és a csúszka húzása nem számít gesztusnak. */
+   *  a saját kezelője után). Már a Zaj „Be” és a „Saját” koppintása előkészíti: a szűrés vége és a csúszka húzása nem számít gesztusnak.
+   *  12-21 (végső átnézés, I1): ha a lánc egyszer felépült, az elem hangja a Zaj és a Hangszín „Ki”-je mellett is csak rajta át szól —
+   *  egy rendszer-megszakítás (hívás, appváltás) után a koppintásnak ilyenkor is folytatnia kell, különben a videó némán fut. */
   function hangGesztus() {
-    if (elo.video && !elo.video.paused && cb.hangKell()) eq.gesztus();
+    if (elo.video && !elo.video.paused && (cb.hangKell() || eq.atvett())) eq.gesztus();
   }
   ['pointerdown', 'pointerup', 'click', 'keydown'].forEach((n) => el.app.addEventListener(n, hangGesztus));
 
