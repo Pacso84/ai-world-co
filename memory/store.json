@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-21T03:52:59.127Z"
+    "updated": "2026-12-21T17:33:53.763Z"
   },
   "items": [
     {
@@ -12,9 +12,9 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 1071,
-      "salience": 0.9997246675925926,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 1073,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -26,9 +26,9 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 1540,
-      "salience": 0.9997246675925926,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 1542,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-21T03:47:55.095Z",
-      "accessCount": 408,
-      "salience": 0.9998592449074074,
+      "lastAccessed": "2026-12-21T17:33:53.763Z",
+      "accessCount": 409,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-21T03:47:55.095Z",
-      "accessCount": 405,
-      "salience": 0.9998592449074074,
+      "lastAccessed": "2026-12-21T17:33:53.763Z",
+      "accessCount": 406,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-21T03:47:55.095Z",
-      "accessCount": 398,
-      "salience": 0.9998592449074074,
+      "lastAccessed": "2026-12-21T17:33:53.763Z",
+      "accessCount": 399,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,9 +2567,9 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 924,
-      "salience": 0.9997246671296296,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 926,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3950,9 +3950,9 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 624,
-      "salience": 0.9997246671296296,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 626,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -4543,9 +4543,9 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 623,
-      "salience": 0.9997246671296296,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 625,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -6098,9 +6098,9 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 158,
-      "salience": 0.9997246671296296,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 160,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -6487,12 +6487,12 @@
         "article"
       ],
       "created": "2026-08-19T16:25:47.240Z",
-      "lastAccessed": "2026-12-16T03:29:32.610Z",
-      "accessCount": 353,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-21T17:33:27.960Z",
+      "accessCount": 354,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 3,
-      "lastRepeat": "2026-12-16T03:29:32.610Z"
+      "repeats": 4,
+      "lastRepeat": "2026-12-21T17:33:27.960Z"
     },
     {
       "id": "m1787156983745901",
@@ -11718,9 +11718,9 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 136,
-      "salience": 0.9997246671296296,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 138,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12974,9 +12974,9 @@
         "article"
       ],
       "created": "2026-12-15T19:12:17.000Z",
-      "lastAccessed": "2026-12-21T03:43:04.408Z",
-      "accessCount": 38,
-      "salience": 0.9997246671296296,
+      "lastAccessed": "2026-12-21T17:32:58.163Z",
+      "accessCount": 40,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -13112,6 +13112,36 @@
       "lastAccessed": "2026-12-18T03:46:24.955Z",
       "accessCount": 0,
       "salience": 0.7601117069444444,
+      "tier": "hot"
+    },
+    {
+      "id": "m179787437681269",
+      "scope": "iro",
+      "text": "Step 1 could specify where to download the app (App Store, website link, etc.)",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-21T17:32:56.812Z",
+      "lastAccessed": "2026-12-21T17:32:56.812Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797874376818818",
+      "scope": "iro",
+      "text": "Term 'GitHub Copilot app' differs from common understanding of Copilot as an IDE extension — clarify what this app is and where to find it",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-21T17:32:56.818Z",
+      "lastAccessed": "2026-12-21T17:32:56.818Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

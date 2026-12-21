@@ -1,8 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/new-policy-ideas-for-the-intelligence-age",
-    "https://openai.com/index/partnering-with-codeai",
-    "https://openai.com/index/chatgpt-for-teens",
     "https://openai.com/index/strengthening-democratic-oversight-in-national-security",
     "https://openai.com/index/pacing-model-development-cyber-capabilities",
     "https://openai.com/index/nvidia/chatgpt-work",
@@ -299,7 +296,10 @@
     "https://openai.com/index/market-beyond-your-means",
     "https://openai.com/business/customer-stories/abundance-wealth-counselors",
     "https://openai.com/business/customer-stories/qodo",
-    "https://openai.com/index/faster-inference-with-etched"
+    "https://openai.com/index/faster-inference-with-etched",
+    "https://openai.com/index/voyager",
+    "https://openai.com/index/gpt-ada-physics",
+    "https://openai.com/index/next-generation-game-development"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -1292,7 +1292,8 @@
     "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
     "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
     "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
-    "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/"
+    "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+    "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/"
   ],
   "aws-ml": [
     "https://aws.amazon.com/blogs/machine-learning/extending-public-sector-intelligence-with-agentforce-and-aws/",
@@ -2160,10 +2161,10 @@
     "https://news.sap.com/2026/12/meyer-turku-sets-course-for-sap-cloud-erp/",
     "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/",
     "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/",
-    "https://news.sap.com/2026/12/ai-powered-future-of-sales-performance-management/"
+    "https://news.sap.com/2026/12/ai-powered-future-of-sales-performance-management/",
+    "https://news.sap.com/2026/12/sap-customer-experience-2026-year-autonomous-cx-arrived/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/prototyping-tax-killing-your-ai-roadmap",
     "https://www.databricks.com/blog/evaluating-ai-agents-live-grounded-reasoning-cup",
     "https://www.databricks.com/blog/when-it-comes-governance-retailers-need-control-plane-context",
     "https://www.databricks.com/blog/databricks-document-intelligence-pushing-frontier-complex-document-extraction",
@@ -2462,7 +2463,8 @@
     "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
     "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
     "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
-    "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
+    "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+    "https://www.databricks.com/blog/production-ml-agentic-era-2026-review"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -2685,7 +2687,8 @@
     "https://www.together.ai/blog/step-5-api",
     "https://www.together.ai/blog/kimi-k3-1-pro-api",
     "https://www.together.ai/blog/multi-teacher-on-policy-distillation",
-    "https://www.together.ai/blog/multi-cluster-fine-tuning"
+    "https://www.together.ai/blog/multi-cluster-fine-tuning",
+    "https://www.together.ai/blog/zero-data-retention"
   ],
   "pinecone": [
     "https://www.pinecone.io/blog/generating-test-data-for-pinecone/",
@@ -2832,7 +2835,8 @@
     "https://research.ibm.com/blog/world-models-and-the-rise-of-physical-ai-for-industry?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs?utm_medium=rss&utm_source=rss",
     "https://research.ibm.com/blog/granite-switch-412-augmenting-frontier-models-with-granite-switch?utm_medium=rss&utm_source=rss",
-    "https://research.ibm.com/blog/falcon-2026?utm_medium=rss&utm_source=rss"
+    "https://research.ibm.com/blog/falcon-2026?utm_medium=rss&utm_source=rss",
+    "https://research.ibm.com/blog/how-a-new-hypernetwork-enables-llms-to-get-answers-by-voting?utm_medium=rss&utm_source=rss"
   ],
   "ntt-research": [
     "https://ntt-research.com/ntt-researchers-contribute-17-papers-to-eurocrypt-2026/",
@@ -3615,15 +3619,10 @@
     "https://pixlr.com/blog/6-digital-art-styles-to-try-with-ai/?utm_source=rss&utm_medium=rss&utm_campaign=6-digital-art-styles-to-try-with-ai",
     "https://pixlr.com/blog/6-ways-to-create-unique-ai-holiday-marketing-content-in-pixlr/?utm_source=rss&utm_medium=rss&utm_campaign=6-ways-to-create-unique-ai-holiday-marketing-content-in-pixlr",
     "https://pixlr.com/blog/best-christmas-fonts-and-new-year-fonts/?utm_source=rss&utm_medium=rss&utm_campaign=best-christmas-fonts-and-new-year-fonts",
-    "https://pixlr.com/blog/pantone-color-of-the-year-2027-aqua-splash/?utm_source=rss&utm_medium=rss&utm_campaign=pantone-color-of-the-year-2027-aqua-splash"
+    "https://pixlr.com/blog/pantone-color-of-the-year-2027-aqua-splash/?utm_source=rss&utm_medium=rss&utm_campaign=pantone-color-of-the-year-2027-aqua-splash",
+    "https://pixlr.com/blog/free-2027-calendar-prompts/?utm_source=rss&utm_medium=rss&utm_campaign=free-2027-calendar-prompts"
   ],
   "picsart": [
-    "https://picsart.com/blog/seed-audio-1-0-explained/",
-    "https://picsart.com/blog/how-to-make-money-as-a-content-creator/",
-    "https://picsart.com/blog/kid-selfie-trend/",
-    "https://picsart.com/blog/how-to-become-a-clipper/",
-    "https://picsart.com/blog/pixel-trend-144p-to-1080p/",
-    "https://picsart.com/blog/how-to-make-money-creating-ai-content/",
     "https://picsart.com/blog/clipping-ugc-vs-paid-ads/",
     "https://picsart.com/blog/wan-prompt-guide/",
     "https://picsart.com/blog/how-to-use-kling-ai/",
@@ -3917,10 +3916,15 @@
     "https://picsart.com/blog/who-creates-ai-content-and-where/",
     "https://picsart.com/blog/how-long-should-a-prompt-be/",
     "https://picsart.com/blog/most-used-ai-video-generators/",
-    "https://picsart.com/blog/ai-video-trends-2026/"
+    "https://picsart.com/blog/ai-video-trends-2026/",
+    "https://picsart.com/blog/seedance-2-6-vs-seedance-2-6-flash/",
+    "https://picsart.com/blog/magnific-alternatives/",
+    "https://picsart.com/blog/muse-video-2-vs-seedance-2-6/",
+    "https://picsart.com/blog/seedance-2-6-flash-integration/",
+    "https://picsart.com/blog/mcp-integration-in-picsart-flow/",
+    "https://picsart.com/blog/muse-video-2-integration/"
   ],
   "zapier-blog": [
-    "https://zapier.com/blog/migrate-from-dropbox-to-google-drive",
     "https://zapier.com/blog/google-ai-mode",
     "https://zapier.com/blog/find-email-address",
     "https://zapier.com/blog/train-chatgpt-to-write-like-you",
@@ -4219,7 +4223,8 @@
     "https://zapier.com/blog/openai-skydive",
     "https://zapier.com/blog/zapier-enterprise-business-plan",
     "https://zapier.com/blog/claude-connectors",
-    "https://zapier.com/blog/ai-workflows"
+    "https://zapier.com/blog/ai-workflows",
+    "https://zapier.com/blog/best-email-newsletter-software"
   ],
   "dropbox-blog": [
     "  https://blog.dropbox.com/topics/company/dropbox-announces-q1-2026-results ",
@@ -4537,7 +4542,8 @@
     "https://www.aboutamazon.com/news/devices/amazon-personal-ai-bee-frontier-bee-eclipse?utm_source=rss",
     "https://www.aboutamazon.com/news/retail/amazon-shop-direct-merchant-workspace?utm_source=rss",
     "https://www.aboutamazon.com/news/retail/alexa-for-shopping-text-to-shop?utm_source=rss",
-    "https://www.aboutamazon.com/news/devices/echo-show-16-setup-features?utm_source=rss"
+    "https://www.aboutamazon.com/news/devices/echo-show-16-setup-features?utm_source=rss",
+    "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping?utm_source=rss"
   ],
   "microsoft-blog": [
     "https://blogs.microsoft.com/blog/2026/10/27/the-platform-approach-to-becoming-frontier/",
@@ -4681,7 +4687,9 @@
     "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
     "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
     "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
-    "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+    "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+    "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
+    "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
@@ -4835,7 +4843,8 @@
     "https://proton.me/blog/laliga-appeal",
     "https://proton.me/blog/2026-lifetime-account-charity-fundraiser",
     "https://proton.me/blog/what-is-sim-binding",
-    "https://proton.me/business/blog/proton-business-roadmap-2027"
+    "https://proton.me/business/blog/proton-business-roadmap-2027",
+    "https://proton.me/blog/proton-translate"
   ],
   "elevenlabs": [
     "https://elevenlabs.io/blog/what-is-call-transcription",
@@ -4952,7 +4961,8 @@
     "https://elevenlabs.io/blog/ai-agent-use-cases-banking",
     "https://elevenlabs.io/blog/elevencreative-apps",
     "https://elevenlabs.io/blog/myconnecting-mycoach-ia",
-    "https://elevenlabs.io/blog/dubbing-translation"
+    "https://elevenlabs.io/blog/dubbing-translation",
+    "https://elevenlabs.io/blog/elevenlabs-academy"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",
