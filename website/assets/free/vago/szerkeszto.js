@@ -28,6 +28,7 @@ import { idosavLetrehoz, mmss } from './idosav.js';
 import { elonezetLetrehoz } from './elonezet.js';
 import { feliratLetrehoz } from './felirat.js';
 import { hangpanelLetrehoz } from './hangpanel.js';
+import { teljesNezetLetrehoz } from './teljes-nezet.js';
 
 const $ = (id) => document.getElementById(id);
 const S = JSON.parse($('szSz').textContent);   // a lap szövegei (nyelvenként az oldal adja): S.szerk, S.vago, S.lp
@@ -40,7 +41,8 @@ const el = {
   app: $('szApp'), fajl: $('szFajl'), valassz: $('szValassz'), huzd: $('szHuzd'), ujFajl: $('szUjFajl'), kerdes: $('szUjFajlKerdes'), nev: $('szNev'),
   letolt: $('szLetolt'), megoszt: $('szMegoszt'), inApp: $('szInAppLetolt'), sugo: $('szSugo'), sugoPanel: $('szSugoPanel'), rav: $('szRav'),
   vaszon: $('szVaszon'), vissza: $('szVissza'), elore: $('szElore'), elotte: $('szElotte'), play: $('szPlay'), ido: $('szIdo'),
-  allapot: $('szAllapot'), allapotSav: $('szAllapotSav'), idosav: $('szIdosav'), eszkozok: $('szEszkozok'), ikonsor: $('szIkonsor'), panel: $('szPanel')
+  allapot: $('szAllapot'), allapotSav: $('szAllapotSav'), idosav: $('szIdosav'), eszkozok: $('szEszkozok'), ikonsor: $('szIkonsor'), panel: $('szPanel'),
+  teljesKi: $('szTeljesKi'), teljesBe: $('szTeljesBe'), teljesKep: $('szTeljesKep')
 };
 const allapotsor = el.allapot.closest('.sz-allapotsor');
 const letoltFelirat = el.letolt.querySelector('.sz-gomb-l');
@@ -311,6 +313,7 @@ async function fajlBetolt(file) {
   elemzesIndit();
   alkalmaz();
   if (telefon.matches) el.app.scrollIntoView({ block: 'start' });
+  else teljes.belep();   // asztalon a videó az egész ablakot kapja (teljes-nezet.js; a ✕ / Esc / Vissza a lapra visz)
 }
 
 function elemzesIndit() {
@@ -552,6 +555,13 @@ function sugoNyit(nyitva) {
 el.sugo.addEventListener('click', () => { el.kerdes.hidden = true; sugoNyit(el.sugoPanel.hidden); });
 el.sugoPanel.querySelector('[data-bezar]').addEventListener('click', () => { sugoNyit(false); el.sugo.focus(); });
 el.rav.querySelector('[data-bezar]').addEventListener('click', () => { ravZarva = true; el.rav.hidden = true; });
+/** Esc: a nyitott „Új fájl?” kérdés (= Nem) vagy súgó zárul — a teljes nézetből csak akkor lép ki, ha egyik sincs nyitva. */
+function escElnyel() {
+  if (!el.kerdes.hidden) { el.kerdes.querySelector('[data-valasz="nem"]').click(); el.ujFajl.focus(); return true; }
+  if (!el.sugoPanel.hidden) { sugoNyit(false); el.sugo.focus(); return true; }
+  return false;
+}
+const teljes = teljesNezetLetrehoz(el, { telefon, escElnyel });
 
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') hang.hallgatStop(); });
 addEventListener('beforeunload', (e) => {

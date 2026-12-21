@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, ESZK_SZIN, ESZK_RA, szerkesztoHtml } from './szerkeszto-oldal.js';
+import { SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, ESZK_SZIN, ESZK_RA, SZINPAD, szerkesztoHtml } from './szerkeszto-oldal.js';
 import { vagoHtml, betoltoJs } from './videovago-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
 import { kontraszt, EQ_MAX_DB } from './szerkeszto-mag.js';
@@ -54,7 +54,7 @@ function lathato(s) {
 const SZERZODES = ['szApp', 'szFajl', 'szValassz', 'szUjFajl', 'szUjFajlKerdes', 'szNev', 'szLetolt', 'szMegoszt', 'szSugo', 'szSugoPanel',
   'szRav', 'szVaszon', 'szVissza', 'szElore', 'szElotte', 'szPlay', 'szIdo', 'szAllapot', 'szAllapotSav', 'szIdosav', 'szEszkozok', 'szIkonsor',
   'szPanel', 'szMondatok', 'szStilus', 'szHely', 'szNyelv', 'szSrt', 'szMeret', 'szZajEredeti', 'szZajSzurt', 'szEqSajat', 'szInAppLetolt',
-  'szHuzd', 'vgHiany', 'vgInApp', 'vgInAppTovabb', 'szSz'];
+  'szHuzd', 'vgHiany', 'vgInApp', 'vgInAppTovabb', 'szSz', 'szTeljesKi', 'szTeljesBe', 'szTeljesKep'];   // + a teljes nézet gombjai (12-21)
 
 console.log('\n🧪 szerkeszto-oldal');
 
@@ -502,6 +502,81 @@ t('🔢 a rávezető sáv lépései a szövegből (szám benne van) — nincs k�
     for (const k of ['rav1', 'rav2', 'rav3', 'ravBezar']) assert.ok(rav.includes(esc(sz[k])), ny + ' ' + k);
     assert.equal(/fx-num|sz-szam/.test(rav), false, ny + ': külön számjelvény');
   }
+});
+
+// ── TELJES NÉZET (2026-12-21): a user: „jó lenne ha látná a videóját is ne csak telefon nézetbe hanem teljes képen is! mint egy
+// rendes szerkesztőben!” (a Google Flow-ra hivatkozva) → asztalon teljes ablak, ✕ / ⤢ a felső sávban, ⛶ a vásznon.
+// Brief: .superpowers/sdd/2026-12-17-kreator-szerkeszto-1-resz/teljes-nezet-brief.md
+t('🖥️ teljes nézet a lapon: ✕ a felső sáv BAL szélén, ⤢ a felső sávban, ⛶ a ↶ ↷ ◫ mellett (alapból rejtve) — felirattal / aria-label-lel, ikonnal, 3 nyelven', () => {
+  const szovegek = [];
+  for (const ny of NYELVEK) {
+    const l = LAP[ny], sz = vagoSzoveg(ny).szerk;
+    const fej = l.slice(l.indexOf('<div class="sz-fej">'), l.indexOf('id="szUjFajlKerdes"'));
+    assert.ok(/^<div class="sz-fej">\s*<button[^>]*id="szTeljesKi"/.test(fej), ny + ': a ✕ az első elem a felső sávban');
+    for (const [id, k] of [['szTeljesKi', 'teljesKi'], ['szTeljesBe', 'teljesBe']]) {
+      const g = elem(l, id).html;
+      assert.ok(fej.includes('id="' + id + '"'), ny + ': ' + id + ' a felső sávban');
+      assert.ok(g.includes(`aria-label="${esc(sz[k])}"`) && g.includes(`<span class="sz-gomb-l">${esc(sz[k])}</span>`), ny + ': ' + id + ' látható felirat + aria-label');
+      assert.ok(/class="sz-gomb sz-gomb--mas sz-teljes-gomb"/.test(g) && /<svg class="sz-i"/.test(g), ny + ': ' + id + ' gomb-stílus (≥ 44 px) + ikon');
+    }
+    const sarok = l.slice(l.indexOf('<div class="sz-sarok">'), l.indexOf('</div>', l.indexOf('<div class="sz-sarok">')));
+    assert.deepEqual([...sarok.matchAll(/id="(sz\w+)"/g)].map(m => m[1]), ['szVissza', 'szElore', 'szElotte', 'szTeljesKep'], ny + ': a ⛶ a vásznon, a ↶ ↷ ◫ után');
+    const kep = elem(l, 'szTeljesKep').html;
+    assert.ok(kep.includes(`aria-label="${esc(sz.teljesKep)}"`) && /aria-pressed="false"/.test(kep) && /\shidden>/.test(kep) && /<svg class="sz-i"/.test(kep), ny + ': ⛶ aria-label, aria-pressed, rejtve (a vezérlő mutatja, ha a böngésző engedi)');
+    szovegek.push([sz.teljesKi, sz.teljesBe, sz.teljesKep]);
+  }
+  assert.deepEqual(szovegek[1], ['Vissza az oldalra', 'Teljes nézet', 'Teljes képernyő']);
+  for (const i of [0, 1, 2]) assert.equal(new Set(szovegek.map(x => x[i])).size, 3, 'nyelvenként saját szöveg');
+});
+
+/** Az összes `@media (min-width: 1024px)` blokk törzse együtt (megjegyzések nélkül). */
+function asztalCss() {
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, '');
+  let ki = '', i = -1;
+  while ((i = c.indexOf('@media (min-width: 1024px) {', i + 1)) >= 0) {
+    let mely = 0;
+    for (let j = c.indexOf('{', i); j < c.length; j++) {
+      if (c[j] === '{') mely++;
+      else if (c[j] === '}' && --mely === 0) { ki += c.slice(c.indexOf('{', i) + 1, j) + '\n'; break; }
+    }
+  }
+  return ki;
+}
+
+t('🖥️ teljes nézet CSS: asztalon fix, az egész ablak (100dvh, tartalék 100vh), lekerekítés nélkül, a menüsor fölött / a kereső alatt; teljes szélességű idősáv; görgetés-zár; ✕/⤢ csak asztalon', () => {
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, ''), a = asztalCss();
+  const tn = szabaly(a, '#szApp[data-teljes]');
+  for (const d of ['position: fixed', 'inset: 0', 'width: 100%', 'min-height: 0', 'margin: 0', 'border-radius: 0']) assert.ok(tn.includes(d + ';'), d);
+  assert.ok(/height: 100vh; height: 100dvh;/.test(tn), 'a 100dvh a 100vh tartalék UTÁN (régi böngészőn a vh marad)');
+  assert.ok(tn.includes('grid-template-areas: "fej fej fej" "oldal szinpad panel" "ido ido ido"'), 'az idősáv teljes szélességű');
+  assert.ok(tn.includes('grid-template-rows: 60px minmax(0, 1fr) 168px'), 'a vászon kapja a maradék helyet');
+  const stilus = readFileSync(join(ROOT, 'website', 'assets', 'style.css'), 'utf-8');
+  const z = Number(tn.match(/z-index: (\d+)/)[1]);
+  assert.ok(z > Number(stilus.match(/\.navbar \{[^}]*?z-index: (\d+)/)[1]), 'a ragadós menüsor fölött: ' + z);
+  assert.ok(z > Number(stilus.match(/\.cs-panel\{[^}]*?z-index:(\d+)/)[1]), 'a csevegő fölött');
+  assert.ok(z < Number(stilus.match(/\.search-overlay \{[^}]*?z-index: (\d+)/)[1]), 'a kereső-réteg alatt');
+  assert.ok(/html\[data-sz-teljes\], html\[data-sz-teljes\] body \{ overflow: hidden; \}/.test(c), 'görgetés-zár, csak teljes nézetben');
+  assert.ok(/display: none/.test(szabaly(c, '.sz-teljes-gomb')), 'a ✕/⤢ alapból (telefonon) rejtve');
+  assert.ok(/display: inline-flex/.test(szabaly(a, '#szApp[data-allapot="kesz"]:not([data-teljes]) #szTeljesBe')) && /display: inline-flex/.test(szabaly(a, '#szApp[data-teljes] #szTeljesKi')), 'asztalon: ⤢ a kártyán (videóval), ✕ teljes nézetben');
+  assert.equal(telefonCss().torzs.includes('data-teljes'), false, 'a telefonos elrendezés nem változik');
+  assert.ok(/background: var\(--sz-szinpad\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad')), 'sötét vászon teljes nézetben');
+  for (const s of ['.sz-szinpad:fullscreen', '.sz-szinpad:-webkit-full-screen']) assert.ok(/background: var\(--sz-szinpad\)/.test(szabaly(c, s)), 'sötét vászon teljes képernyőn: ' + s);
+  assert.ok(/justify-self: center/.test(szabaly(a, '#szApp[data-teljes] .sz-rav')), 'a rávezető sáv kompakt pirula (nem nyúlik a vászon szélességére)');
+  assert.ok(/grid-template-areas: "rav rav" "video video" "lej all"/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad')), 'a ▶ + óra és az állapotsor egy sorban: a videó kapja a maradék helyet');
+  assert.ok(/@media \(prefers-reduced-motion: reduce\) \{[^\n]*#szApp\[data-teljes\] \{ animation: none; \}/.test(c), 'mozgás-csökkentésnél nincs átmenet');
+});
+
+t('🌗 teljes nézet: a sötét vásznon a szöveg és a fókuszkeret ≥ 4,5:1, az akcentusú ▶ ≥ 3:1 — világos és sötét módban; a CSS a SZINPAD értékeit használja', () => {
+  for (const [mod, h] of [['világos', SZINPAD.vil], ['sötét', SZINPAD.sot]]) {
+    assert.ok(kontraszt(SZINPAD.szoveg, h) >= 4.5, `${mod}: szöveg ${kontraszt(SZINPAD.szoveg, h).toFixed(2)}:1`);
+    assert.ok(kontraszt('#43705d', h) >= 3, `${mod}: ▶ ${kontraszt('#43705d', h).toFixed(2)}:1`);
+  }
+  const c = css(html);
+  assert.ok(new RegExp(`\\.sz-page \\{[^}]*--sz-szinpad: ${SZINPAD.vil};[^}]*--sz-szinpad-szoveg: ${SZINPAD.szoveg};`).test(c), 'világos');
+  assert.ok(new RegExp(`\\[data-theme="dark"\\] \\.sz-page \\{[^}]*--sz-szinpad: ${SZINPAD.sot};`).test(c), 'sötét');
+  const a = asztalCss();
+  assert.ok(/outline-color: var\(--sz-szinpad-szoveg\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad button:focus-visible')), 'a sötét vásznon a fókuszkeret világos');
+  assert.ok(/color: var\(--ink\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad .sz-rav')), 'a világos kártyán (rávezető) a szöveg sötét marad');
 });
 
 // ===== a build-bekötés (forrás-vizsgálat, mint a videovago-oldal.test.js) =====

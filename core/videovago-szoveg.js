@@ -148,6 +148,10 @@ const EN = {
     elotte: 'Hold to see the original',
     vissza: 'Undo',
     elore: 'Redo',
+    // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
+    teljesKi: 'Back to the page',
+    teljesBe: 'Full view',
+    teljesKep: 'Full screen',
     play: 'Play',
     pause: 'Pause',
     mitKersz: 'Choose what you want with the icons.',
@@ -326,6 +330,10 @@ const HU = {
     elotte: 'Tartsd nyomva az eredetiért',
     vissza: 'Visszavonás',
     elore: 'Újra',
+    // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
+    teljesKi: 'Vissza az oldalra',
+    teljesBe: 'Teljes nézet',
+    teljesKep: 'Teljes képernyő',
     play: 'Lejátszás',
     pause: 'Megállítás',
     mitKersz: 'Az ikonokkal válaszd ki, mit kérsz.',
@@ -503,6 +511,10 @@ const ES = {
     elotte: 'Mantén pulsado para ver el original',
     vissza: 'Deshacer',
     elore: 'Rehacer',
+    // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
+    teljesKi: 'Volver a la página',
+    teljesBe: 'Vista completa',
+    teljesKep: 'Pantalla completa',
     play: 'Reproducir',
     pause: 'Pausar',
     mitKersz: 'Elige lo que quieres con los iconos.',
