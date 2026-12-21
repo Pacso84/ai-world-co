@@ -1,26 +1,21 @@
 {
-  "at": "2026-12-20T03:22:45.057Z",
-  "probak": 5,
-  "sikeres": 1,
+  "at": "2026-12-21T03:44:28.492Z",
+  "probak": 3,
+  "sikeres": 0,
   "sikertelen": [
     {
-      "cim": "Reading Long Terms of Service with Kimi: Plain-English Summaries",
-      "eszkoz": "Kimi",
+      "cim": "How to Ask Gemini to Build a Packing List for Any Trip, Step by Step",
+      "eszkoz": "Gemini",
       "ok": "nincs illő súgócikk"
     },
     {
-      "cim": "How to Save Your Favorite Copilot Outlook Prompts as a Reusable Email Library",
+      "cim": "How to Use Copilot in OneNote to Draft an Email From Your Bullet Points",
       "eszkoz": "Microsoft Copilot",
-      "ok": "a cikkből nem írható útmutató"
+      "ok": "a súgócikk túl rövid"
     },
     {
-      "cim": "Using Lumo to Build a 7-Day Study Plan for a Test",
-      "eszkoz": "Lumo",
-      "ok": "nincs illő súgócikk"
-    },
-    {
-      "cim": "How to Practice Job Interview Answers With Lumo",
-      "eszkoz": "Lumo",
+      "cim": "How to Build a Two-Week Study Schedule With Duck.ai",
+      "eszkoz": "Duck.ai",
       "ok": "nincs illő súgócikk"
     }
   ]

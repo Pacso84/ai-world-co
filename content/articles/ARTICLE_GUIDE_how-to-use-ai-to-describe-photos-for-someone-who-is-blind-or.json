@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-use-ai-to-describe-photos-for-someone-who-is-blind-or",
+    "company": "",
+    "tool": "",
+    "icon": "🖼️",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-21T03:45:22.036Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0046785,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-21T03:45:27.863Z",
+    "slug": "how-to-use-ai-to-describe-photos-for-someone-who-is-blind-or-low-visio",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "HOWTO_TOO_LONG: 1791 szó (~9.0 perc olvasás) — a cél 1000-1400 szó, a felső kapu 1700. A Facebookról érkező mobilolvasó ennyit ritkán olvas végig."
+      ],
+      "wordCount": 1791
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent beginner guide with clear steps, helpful examples, and thoughtful accessibility considerations. The cautious language around AI limitations and the final verification step protect readers well. Consider noting that it does not name a specific tool, so readers must pick their own AI assistant from the many it mentions.",
+      "_aiCost": 0.0039858,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-21T03:46:58.220Z",
+    "seo": {
+      "keywords": [
+        "use ai to describe a photo",
+        "ai photo description for blind",
+        "describe photos for blind person",
+        "ai describe photo for low vision",
+        "ai assistant describe photo",
+        "photo description app for blind"
+      ],
+      "seo_title": "How to Use AI to Describe Photos for Someone Who Is Blind",
+      "meta_description": "Upload a photo to an AI assistant, get a short description first, then a longer one, and choose how much detail you hear. Check key details yourself.",
+      "keresesek": [
+        "use ai to describe an image",
+        "use ai to describe a photo",
+        "use ai to describe me",
+        "use ai to describe something"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-21T03:47:48.279Z"
+    },
+    "fact_verified_at": "2026-12-21T03:49:29.342Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Use AI to Describe Photos for Someone Who Is Blind or Low Vision\"\nsubtitle: \"Upload a photo to an AI assistant, get a short description first, then a longer one, so you choose how much detail you hear.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"accessibility\", \"photos\", \"describe-images\"]\n---\n\n# How to Use AI to Describe Photos for Someone Who Is Blind or Low Vision\n\n> **In short:** Upload a photo to an AI assistant that accepts images, then ask for a short description and a longer one. You get to choose the detail level. Always check important details yourself, because the AI can miss things or get them wrong.\n\nYou will learn how to send a photo to an AI assistant and ask for a description in two lengths: a quick overview first, then a fuller one if you want it. This guide is for anyone who is blind or has low vision, and for family members, friends, or helpers who want to support them.\n\n## Before you start\n- **An AI assistant account that accepts photo uploads.** Many assistants allow this, but free plans sometimes limit how many images you can send per day, and some features may need a paid plan. Check the app's own help pages for current limits.\n- **A phone, tablet, or computer with the photo you want described**, either saved on the device or on the camera roll.\n- **Any screen reader or voice feature you already use** (such as VoiceOver on iPhone or TalkBack on Android). It helps, but it is not required.\n- **Total time:** about 15 minutes for your first photo.\n\n## Step 1 — Pick a photo and check that you can share it\nChoose one clear photo from your phone's photo library or camera roll. A photo that is well lit and shows one main subject usually gives the most useful description. Before you upload anything, make sure it does not show private information you would not want sent to an online service, such as a bank statement, a document with an account number, or a face of someone who has not agreed to be shared.\n\nOnce you have your photo, keep it open or remember where it is saved. You will attach it to a chat in the next step.\n\n💬 Example: \"Here is a photo of my kitchen counter. Please describe it for me.\" (You will attach the photo after you type this.)\n\nYou'll know it worked when you have one clear, private-safe photo ready to attach and you know where it is on your device.\n\n## Step 2 — Open a new chat and attach the photo\nOpen your AI assistant app or website and start a new chat. Look for a message box at the bottom of the screen where you normally type. Next to it, look for an attachment button, which may look like a paperclip, a plus sign, or a small picture icon. Tap it, then choose the photo you picked. If your screen reader is on, it will usually announce the button's name, such as \"Attach\" or \"Add photo.\"\n\nAfter you choose the photo, a small preview or file name usually appears above or inside the message box. Some apps show the photo as a thumbnail in the chat once you send it. Wait until the upload finishes before you do anything else.\n\nIf you do not see an attachment button, look for a button labeled \"Photos,\" \"Upload,\" or \"Add image\" in the message area. On some computers you can also drag the photo file into the chat window. If nothing like this appears, the assistant may not accept images on your plan or in this app, so check its help section.\n\nYou'll know it worked when the photo appears as a preview attached to your message, and you can still type text into the message box next to it.\n\n## Step 3 — Ask for a short description first\nNow type a request that tells the assistant how long you want the answer to be. A short description is a good first listen because it gives you the main idea quickly. Tap the message box, type your request, and then send it. The answer usually starts appearing within a few seconds, and it may take longer for large photos.\n\nIf your screen reader is on, you can have the reply read aloud or move through it line by line. A short description should usually cover the main subject, the setting, and the most noticeable colors or objects. If the answer is too long, ask for a shorter version.\n\n💬 Example: \"Please describe this photo in two or three sentences. Start with the main subject, then the setting.\"\n\nIf the answer is vague or misses the main thing, send a follow-up such as \"Please focus on the people and what they are doing.\" If the answer seems to be about a different photo, check that the preview of the photo is still attached.\n\nYou'll know it worked when the reply reads as a brief summary of the picture, not a list of questions about what you want.\n\n## Step 4 — Ask for a longer description when you want more\nOnce you have heard the short version, you can ask for more. This is useful when you want to know about the background, the layout, the colors, or small details that the first description left out. You do not need to start a new chat. The assistant can see the same photo and build on what it already said.\n\nType a request that asks for a fuller description, and say what kind of detail you care about. A longer description can run several paragraphs, so you might ask it to organize the description from left to right, from the closest objects to the farthest, or from the top of the photo to the bottom.\n\n💬 Example: \"Now give me a longer description of this photo, about one paragraph. Go from left to right and include colors, textures, and what is in the background.\"\n\nIf the longer version repeats the short one without adding anything, reply with \"Please add details about the background and lighting.\" If it becomes too long to follow, ask for \"a shorter paragraph with the three most important details.\"\n\nYou'll know it worked when the new reply includes extra details you did not hear in the short version.\n\n## Step 5 — Ask a specific question about the photo\nSometimes you only need one piece of information, such as where a door is or what color a shirt is. You can ask a direct question about the same photo, and the assistant will answer from what it can see. This is often faster than listening to the whole description again.\n\nKeep your questions simple and specific, and ask one thing at a time. The assistant answers based on the photo, but it may not know things that are not visible in it, like a person's name or what happened before the picture was taken.\n\n💬 Example: \"In this photo, where is the nearest light switch, and is it turned on?\"\n\nIf the answer seems unsure, ask it to say how confident it is. For example, send: \"Please tell me only what you can clearly see, and say so if you are not sure.\" If your question is about a sign, label, or number, ask it to read the text exactly as written and check it yourself later.\n\nYou'll know it worked when the answer is short, directly addresses your question, and matches what you can confirm by touch, sound, or another trusted source.\n\n## Step 6 — Check the important details yourself\nThis last step is the most important one. An AI can describe a photo well, but it can also miss things, guess wrong about colors or distances, or confidently describe something that is not there. Treat its description as a helpful starting point, not as a final answer.\n\nFor anything important, such as expiration dates on food, medicine labels, instructions, street signs, money, or documents, confirm the details another way. Use a trusted person, a label reader app that reads text aloud, or the original item itself. Do not rely on an AI description for medical or safety decisions.\n\n💬 Example: \"If you are unsure about any detail in this photo, say so clearly, and list what you would need to check in person.\"\n\nIf the description contradicts something you already know, trust what you can verify and send a correction, such as \"The door is on the right, not the left. Please correct the description.\" The assistant can revise its answer, but it still needs your check to be accurate.\n\nYou'll know it worked when you have a description you trust, and you know which details to confirm another way.\n\n## Common mistakes\n- **Uploading private or sensitive photos without thinking.** Before you send anything, remove or avoid documents with account numbers, private addresses, and photos of people who have not agreed to be shared. The fix is to check the photo first and crop out anything private.\n- **Trusting every detail.** AI descriptions can contain errors, especially about small text, numbers, and distances. The fix is to check important details with a trusted person, a label reader, or the item itself.\n- **Asking for identification of people.** You can ask what people are doing, wearing, or where they are standing, but you should not expect the assistant to identify who they are. The fix is to ask about actions and appearance, and to introduce people yourself if you know them.\n\n## What this means for you\n- **In everyday life:** Use this to understand family photos, check what is on a shelf, learn what a picture shows in a social media post, or get a quick summary of a scene before you walk into a room.\n- **For your business or work:** Use it to describe product photos or office images for accessibility, or to draft alt text for a website. Always review the result for accuracy before you publish it.\n- **If you're just getting started:** Start with one non-sensitive photo, ask for the short description, then the longer one. Practice a few times before you rely on it for anything that matters.\n\n## Try it now\nPick one harmless photo from your library, such as a picture of a plant, a pet, or a room you know well. Attach it to a new chat and type: \"Please describe this photo in two or three sentences.\" Then ask for a longer version and compare it with what you already know about the picture.",
+  "original_title": "How to Use AI to Describe Photos for Someone Who Is Blind or Low Vision"
+}

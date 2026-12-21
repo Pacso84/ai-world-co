@@ -10060,7 +10060,7 @@
       "proposed_at": "2026-11-25T06:05:58.708Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-12-03T09:14:57.438Z",
+        "at": "2026-12-21T03:44:15.383Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10488,6 +10488,11 @@
           "google-javaslat"
         ],
         "datum": "2026-12-03"
+      },
+      "horgony": {
+        "at": "2026-12-21T03:44:15.383Z",
+        "ok": false,
+        "ok_ok": "a súgócikk túl rövid"
       }
     },
     {
@@ -10504,9 +10509,9 @@
       "proposed_at": "2026-12-03T09:15:26.489Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-03T09:17:15.412Z",
+        "at": "2026-12-21T03:44:15.383Z",
         "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
+        "ok_ok": "nincs illő súgócikk"
       }
     },
     {
@@ -10638,10 +10643,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Upload a photo to an AI assistant and ask for a short description first, then a longer one, so the person can choose how much detail they want.",
-      "status": "todo",
+      "status": "done",
       "icon": "🖼️",
       "proposed_at": "2026-12-03T09:17:06.200Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-21T03:45:22.037Z"
     },
     {
       "id": "how-to-build-a-weekly-review-routine-inside-one-long-ai-chat",
@@ -10996,11 +11002,12 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Learn how to point your iPhone camera at something you don't recognize, like a plant, a restaurant sign or an event poster, and get helpful information about it.",
-      "status": "todo",
+      "status": "done",
       "icon": "📷",
       "priority": "balance",
       "proposed_at": "2026-12-09T00:15:39.328Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "written_at": "2026-12-21T03:45:01.004Z"
     },
     {
       "id": "how-to-spot-a-fake-job-offer-before-you-share-personal-detai",

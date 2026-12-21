@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "written_at": "2026-12-21T03:43:24.408Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0045305,
+    "original_draft": "2026-12-17T20-17-32-991Z_cohere-blog_How_AI_Amplifies_Human_Creativity.json",
+    "source_id": "cohere-blog",
+    "source_name": "Cohere (hivatalos)",
+    "source_link": "https://cohere.com/blog/how-ai-amplifies-what-makes-us-unique",
+    "source_links": [
+      "https://cohere.com/blog/how-ai-amplifies-what-makes-us-unique",
+      "https://cohere.com/blog/ai-workflow-exceptions"
+    ],
+    "source_snippet_len": 272,
+    "source_text_via": [
+      "html",
+      "html"
+    ],
+    "source_text_len": 9007,
+    "source_text_key": "d07f140a259f8a22",
+    "source_overlap_words": 11,
+    "merged_from": 2,
+    "merged_theme": "Cohere on human-AI collaboration",
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-21T03:43:28.557Z",
+    "slug": "why-the-hardest-tasks-still-need-people-cohere-on-ai-exceptions",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 785
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [
+        "Hypothetical example (4 hours / 6 hours / 10 hours total) could read as real data; preface more clearly with 'in a simple example' or similar softening language",
+        "Michael Weber and Eric Hansen are attributed as summit speakers but cited without verification; consider noting they were cited by Cohere rather than stating as fact"
+      ],
+      "verdict": "Solid explainer with clear structure, good plain-language definitions, and a useful What this means for you section. The two concerns are minor: softening the hours example slightly and clarifying the attribution of those two speaker names would strengthen reader trust without major rewriting.",
+      "_aiCost": 0.0030078,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-21T03:43:47.486Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a conceptual explainer about measuring AI productivity in business workflows, not an introduction of a specific named tool or feature that users can go and use today.",
+    "image_v": 2,
+    "image_at": "2026-12-21T03:45:47.547Z",
+    "seo": {
+      "keywords": [
+        "Cohere AI",
+        "AI automation rate",
+        "AI exception rate",
+        "how to measure AI time savings",
+        "AI customer support automation",
+        "AI tasks that still need humans"
+      ],
+      "seo_title": "Cohere on AI Exceptions: Why Leftover Tasks Matter",
+      "meta_description": "Cohere explains why an automation percentage can overstate AI time savings and how to measure the leftover cases that still need people.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-21T03:47:24.059Z"
+    },
+    "fact_verified_at": "2026-12-21T03:51:09.595Z"
+  },
+  "article_markdown": "---\ntitle: \"Why the Hardest Tasks Still Need People: Cohere on AI Exceptions\"\nsubtitle: \"Cohere explains why an automation percentage can overstate time savings, and why the leftover tasks deserve a closer look.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"ai-workflows\", \"human-ai-collaboration\", \"productivity\"]\n---\n\n# Why the Hardest Tasks Still Need People: Cohere on AI Exceptions\n\n> **In short:** Cohere says AI often handles the simple cases, which leaves people with the complex ones that take most of their time. Its advice is to measure those leftover cases, not just how many tasks AI completes.\n\nWhen a company announces that its AI handles 80 percent of requests, it sounds as if the team's workload just shrank by 80 percent. Cohere, an AI company that builds tools for businesses, argues that the real picture is more complicated, and its guidance is useful even if you never touch enterprise software.\n\n## Two ideas to know\n\nCohere published two posts in December 2026 that point to the same lesson. The first, written around its True North Summit, focused on human creativity in the age of AI. The second looked at how businesses measure the time AI actually saves.\n\nTwo terms come up in the workflow post:\n\n- **Automation rate** is the share of cases an AI system finishes without help. If 80 of every 100 customer messages are resolved by AI, the automation rate is 80 percent.\n- **Exception rate** is the share of cases that still need a human to step in, either because the AI tried and failed, or because the process sends them straight to a person.\n\nThe company's point is that automation rate tells you how much the AI handled, but not how much human time is still needed.\n\n## A simple example\n\nCohere uses a hypothetical customer support team to show the gap. The AI answers routine questions about order status and return policies, which gives an 80 percent automation rate. Employees handle the remaining 20 percent, such as missing deliveries, wrong charges, and disputed refunds.\n\nBefore automation, the team spent about four hours a day on routine requests and six hours on complex ones, ten hours in total. After automation, the human work drops to six hours. That is a 40 percent cut in manual work. It is still a real improvement, but it is far from the 80 percent headline.\n\nThe lesson: the leftover cases are often the hardest ones, and they can keep much of the old workload alive.\n\n## Measure the exceptions\n\nCohere suggests looking more closely at exceptions. The exception rate shows how often people have to step in, but not how long that takes. So the useful question is how many hours people spend on the cases AI could not finish.\n\nMeasuring that is simple:\n\n- Note how long your team spends on the workflow before any AI is added.\n- After AI is in place, track the time spent on exceptions only.\n- Compare the two totals.\n\nThe result shows the real time saved, and it can point you to the next task worth automating or improving.\n\n## Where creativity fits\n\nThe creativity post makes a related point from a different angle. Cohere describes a summit where a magician and illusion designer, Michael Weber, argued that computers are almost always part of the process, but human thinking still comes first. A chess grandmaster, Eric Hansen, described how computers have changed his game while people still decide what moves will put pressure on an opponent. In both cases, the tool supports the person's judgment instead of replacing it.\n\n## What this means for you\n\n- **In everyday life**: When you use a helpful app, such as an email sorter or a shared calendar tool, notice which tasks it finishes and which ones still land on your plate. Those leftover tasks are where your time really goes.\n- **For your business or work**: When someone reports an automation percentage, ask how much human time the remaining cases take. Track hours before and after, not just the percentage.\n- **If you're just getting started**: Write down the tasks you do in a normal week, and mark the routine ones and the tricky ones. That simple list shows you where AI might help and where your judgment matters most.\n\n## Wrap-up\n\nCohere's message is that an automation rate tells only part of the story. The cases AI leaves behind can still take most of the time, so the honest measure is the human hours that remain. Try this today: pick one recurring task, estimate how long it takes you, and separate the easy parts from the exceptions. That gives you a clear starting point for any AI tool you consider.",
+  "original_title": "How AI Amplifies Human Creativity"
+}
