@@ -1,7 +1,7 @@
 {
   "_comment": "GÉPI FÁJL — ne szerkeszd kézzel. Előállítás: node core/packs-data.js --write",
   "live": true,
-  "generated_at": "2026-12-13",
+  "generated_at": "2026-12-21",
   "currency": "USD",
   "shop_url": "https://ko-fi.com/aiworldhq/shop",
   "packs": [
@@ -9,11 +9,11 @@
       "id": "work",
       "price": 3,
       "en": {
-        "pages": 148,
+        "pages": 151,
         "guides": 30
       },
       "es": {
-        "pages": 161,
+        "pages": 165,
         "guides": 30
       },
       "urls": {
@@ -25,11 +25,11 @@
       "id": "home",
       "price": 3,
       "en": {
-        "pages": 150,
+        "pages": 147,
         "guides": 30
       },
       "es": {
-        "pages": 159,
+        "pages": 158,
         "guides": 30
       },
       "urls": {
@@ -41,7 +41,7 @@
       "id": "safe",
       "price": 3,
       "en": {
-        "pages": 43,
+        "pages": 44,
         "guides": 8
       },
       "es": {
@@ -57,11 +57,11 @@
       "id": "learn",
       "price": 3,
       "en": {
-        "pages": 142,
+        "pages": 145,
         "guides": 30
       },
       "es": {
-        "pages": 161,
+        "pages": 162,
         "guides": 30
       },
       "urls": {
@@ -73,7 +73,7 @@
       "id": "explain",
       "price": 3,
       "en": {
-        "pages": 139,
+        "pages": 138,
         "guides": 30
       },
       "es": {
@@ -89,11 +89,11 @@
       "id": "create",
       "price": 3,
       "en": {
-        "pages": 144,
+        "pages": 141,
         "guides": 30
       },
       "es": {
-        "pages": 160,
+        "pages": 158,
         "guides": 30
       },
       "urls": {
@@ -105,12 +105,12 @@
       "id": "automate",
       "price": 3,
       "en": {
-        "pages": 79,
-        "guides": 15
+        "pages": 74,
+        "guides": 14
       },
       "es": {
-        "pages": 86,
-        "guides": 15
+        "pages": 82,
+        "guides": 14
       },
       "urls": {
         "en": "https://ko-fi.com/s/b93af2844f",
@@ -125,7 +125,7 @@
         "guides": 21
       },
       "es": {
-        "pages": 112,
+        "pages": 111,
         "guides": 21
       },
       "urls": {
@@ -137,12 +137,12 @@
       "id": "all",
       "price": 9,
       "en": {
-        "pages": 1746,
-        "guides": 380
+        "pages": 1760,
+        "guides": 384
       },
       "es": {
-        "pages": 1910,
-        "guides": 380
+        "pages": 1930,
+        "guides": 384
       },
       "urls": {
         "en": "https://ko-fi.com/s/4af412de02",
