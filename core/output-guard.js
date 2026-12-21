@@ -199,6 +199,51 @@ export function trendFejlecEllenorzes(lapok) {
     : null;
 }
 
+// ------------------------------------------------------------------
+// 🪟 SZERKESZTŐABLAK ELRENDEZÉSE (2026-12-21, végső átnézés M2; spec docs/superpowers/specs/2026-12-17-kreator-szerkeszto-design.md
+// 10. pont: „a szerkesztőablak a fejléc után, a hirdetés UTÁNA (nem a munkaterületben)”). A user 12-17-én kérte a /video-cutter
+// szerkesztőablakát; az AdSense-szabály oldalanként EGY hirdetés, és a munkaterületbe tett hirdetés véletlen kattintást hozna.
+// Csak a szerkesztőt adó lapon (#szApp — core/szerkeszto-oldal.js szerkesztoHtml, SZERKESZTO_BE ág) fut; a régi lapon nincs mit nézni.
+// Hirdetés nélküli lap (kikapcsolt AdSense-beállítás) nem lelet: a szabály a hirdetés HELYÉRŐL és DARABSZÁMÁRÓL szól.
+// ------------------------------------------------------------------
+/** Az `id="…"` elem határai (kiegyensúlyozott nyitó/záró tag-számlálással); null, ha nincs vagy nem zárul. */
+function elemHatar(h, id) {
+  const i = h.indexOf(`id="${id}"`);
+  if (i < 0) return null;
+  const nyit = h.lastIndexOf('<', i);
+  const tag = (h.slice(nyit + 1).match(/^[a-z0-9]+/i) || [])[0];
+  if (!tag) return null;
+  const re = new RegExp('<(/?)' + tag + '(?=[\\s>])', 'gi');
+  re.lastIndex = nyit;
+  let mely = 0, m;
+  while ((m = re.exec(h))) {
+    mely += m[1] ? -1 : 1;
+    if (mely === 0) return { start: nyit, end: h.indexOf('>', m.index) + 1 };
+  }
+  return null;
+}
+/** @param {{f:string, h:string}[]} lapok @returns {object|null} SZERKESZTO_ELRENDEZES lelet vagy null */
+export function szerkesztoElrendezesEllenorzes(lapok) {
+  const rossz = [];
+  for (const { f, h } of lapok) {
+    const s = String(h);
+    if (!s.includes('id="szApp"')) continue;
+    const app = elemHatar(s, 'szApp'), okok = [];
+    if (!app) okok.push('a szerkesztőablak nem zárul');
+    else {
+      const h1 = s.search(/<h1[\s>]/i);
+      if (h1 < 0 || h1 > app.start) okok.push('a fejléc (H1) nem a szerkesztőablak előtt áll');
+      const hirdetesek = [...s.matchAll(/<ins\b[^>]*\bclass="adsbygoogle\b/gi)].map(m => m.index);
+      if (hirdetesek.length > 1) okok.push(`${hirdetesek.length} hirdetés`);
+      if (hirdetesek.some(i => i < app.end)) okok.push('hirdetés a szerkesztőablak előtt vagy benne');
+    }
+    if (okok.length) rossz.push(`${f} (${okok.join('; ')})`);
+  }
+  return rossz.length
+    ? { code: 'SZERKESZTO_ELRENDEZES', uzenet: `🪟 a videószerkesztő lapján rossz a sorrend (fejléc → szerkesztőablak → EGY hirdetés): ${rossz.slice(0, 3).join(', ')}`, pelda: rossz.slice(0, 10), db: rossz.length }
+    : null;
+}
+
 export function kozvetlenFuttatas(arg) {
   return Boolean(arg) && String(arg).replace(/\\/g, '/').endsWith('core/output-guard.js');
 }
@@ -277,6 +322,8 @@ if (kozvetlenFuttatas(process.argv[1])) {
     if (h1) eredmeny.problems.unshift(h1);
     const alt = altEllenorzes(minden);
     if (alt) eredmeny.problems.unshift(alt);
+    const szerk = szerkesztoElrendezesEllenorzes(minden);   // 🪟 12-21: a /video-cutter szerkesztőablaka (csak a SZERKESZTO_BE ágon van mit nézni)
+    if (szerk) eredmeny.problems.unshift(szerk);
     // 🧹 12-08: szöveg-őr — nyers **, árva kettőspont, szóközepi útiterv-vágás, összeragadt címkék
     // (minden en/hu/es cikk- és csalás-lapon; core/szoveg-or.js)
     try {

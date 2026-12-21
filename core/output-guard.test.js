@@ -260,5 +260,50 @@ t('🔌 SEO: a CLI a hu/es lapokat is olvassa, és ugyanazt a keresoForditott-d�
   });
 }
 
+// --- 🪟 SZERKESZTŐABLAK ELRENDEZÉSE (2026-12-21, végső átnézés M2) — a VALÓDI szerkesztő-HTML-lel (szerkesztoHtml) és a VALÓDI
+// hirdetés-blokkal (hirdetesBlokk); a kapcsoló (SZERKESZTO_BE) ettől KI marad, az őr csak a szerkesztőt adó lapon szól ---------------
+{
+  const { szerkesztoElrendezesEllenorzes } = await import('./output-guard.js');
+  const { szerkesztoHtml, SZERKESZTO_BE } = await import('./szerkeszto-oldal.js');
+  const { vagoHtml } = await import('./videovago-oldal.js');
+  const { vagoSzoveg } = await import('./videovago-szoveg.js');
+  const { hirdetesBlokk } = await import('./ads.js');
+  const HIRD = { be: true, slot: '1234567890', kliens: 'ca-pub-0000000000000000' };
+  const keret = torzs => `<!DOCTYPE html><html><head><title>x</title></head><body><header class="site-header"><a href="/">AI World HQ</a></header><main>${torzs}</main></body></html>`;
+  const opts = ny => ({ lp: ny === 'en' ? '' : '/' + ny, hirdetes: hirdetesBlokk(HIRD, ny) });
+  const lap = ny => keret(szerkesztoHtml(vagoSzoveg(ny), opts(ny)));
+  const fajl = ny => (ny === 'en' ? '' : ny + '/') + 'video-cutter.html';
+  t('🪟 a valódi szerkesztő-lap (3 nyelv, valódi hirdetés-blokkal): fejléc → szerkesztőablak → EGY hirdetés → nincs lelet', () => {
+    assert.equal(SZERKESZTO_BE, false, 'a kapcsoló KI marad');
+    const lapok = ['en', 'hu', 'es'].map(ny => ({ f: fajl(ny), h: lap(ny) }));
+    for (const { h } of lapok) assert.equal((h.match(/<ins\b[^>]*class="adsbygoogle/g) || []).length, 1, 'a próbalapon tényleg van hirdetés');
+    assert.equal(szerkesztoElrendezesEllenorzes(lapok), null);
+    assert.equal(szerkesztoElrendezesEllenorzes([{ f: 'video-cutter.html', h: keret(szerkesztoHtml(vagoSzoveg('en'), { lp: '' })) }]), null, 'hirdetés nélkül (AdSense KI) nem lelet');
+  });
+  t('🪟 a régi lap (vagoHtml, kapcsoló KI) és a többi lap nem érintett', () => {
+    assert.equal(szerkesztoElrendezesEllenorzes([{ f: 'video-cutter.html', h: keret(vagoHtml(vagoSzoveg('en'), opts('en'))) }, { f: 'index.html', h: keret('<h1>x</h1>' + hirdetesBlokk(HIRD, 'en')) }]), null);
+  });
+  t('🪟 elrontott szerkesztő-lap → SZERKESZTO_ELRENDEZES: hirdetés a munkaterületben, két hirdetés, fejléc a szerkesztőablak után', () => {
+    const jo = lap('hu'), ad = hirdetesBlokk(HIRD, 'hu');
+    const nyito = jo.indexOf('>', jo.indexOf('id="szApp"')) + 1;
+    const rossz = {
+      'hirdetés a munkaterületben': keret(szerkesztoHtml(vagoSzoveg('hu'), { lp: '/hu' })).replace(/(id="szApp"[^>]*>)/, '$1' + ad),
+      'hirdetés a szerkesztőablak előtt': jo.replace(ad, '').replace('<div id="vgApp">', ad + '<div id="vgApp">'),
+      'két hirdetés': jo.slice(0, nyito) + jo.slice(nyito).replace('<p class="sz-lab">', ad + '<p class="sz-lab">'),
+      'fejléc a szerkesztőablak után': (() => { const m = jo.match(/<section class="fx-top sz-top">[\s\S]*?<\/section>/)[0]; return jo.replace(m, '').replace('<p class="fx-priv">', m + '<p class="fx-priv">'); })()
+    };
+    for (const [nev, h] of Object.entries(rossz)) {
+      assert.notEqual(h, jo, nev + ': a rontás megtörtént');
+      const l = szerkesztoElrendezesEllenorzes([{ f: 'hu/video-cutter.html', h }]);
+      assert.equal(l?.code, 'SZERKESZTO_ELRENDEZES', nev);
+      assert.ok(l.pelda[0].startsWith('hu/video-cutter.html'), nev);
+    }
+    assert.match(szerkesztoElrendezesEllenorzes([{ f: 'a.html', h: rossz['két hirdetés'] }]).uzenet, /2 hirdetés/);
+  });
+  t('🪟 a szerkesztő-elrendezés őre be van kötve a parancssori futásba (minden kiépített lapon)', () => {
+    assert.ok(forras('core/output-guard.js').includes('szerkesztoElrendezesEllenorzes(minden)'));
+  });
+}
+
 VEGE = true;
 console.log(`\n✅ ${pass} teszt rendben`);
