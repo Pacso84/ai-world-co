@@ -466,7 +466,7 @@ t('📂 új fájl elemzés és renderelés közben: a régi eredmény nem szivá
   assert.equal(v.zarak, 1);
 });
 
-t('❓ Új fájl: szerkesztés nélkül kérdés nélkül; szerkesztés után oldalon belüli kérdés, Igen → üres állapot + választó', async () => {
+t('❓ Új fájl: szerkesztés nélkül kérdés nélkül; szerkesztés után oldalon belüli kérdés, Igen → választó; a régi munka csak az új fájllal cserélődik', async () => {
   const v = await betoltve();
   let valaszto = 0;
   v.$('szFajl').addEventListener('click', () => valaszto++);
@@ -483,19 +483,31 @@ t('❓ Új fájl: szerkesztés nélkül kérdés nélkül; szerkesztés után ol
   v.$('szUjFajl').click(); v.ker('[data-valasz="igen"]').click();
   await nyugszik();
   assert.equal(valaszto, 2);
-  assert.equal(v.$('szApp').dataset.allapot, 'ures');
-  assert.equal(v.url, 0); assert.equal(v.zarak, 0);
+  // 12-21 (végső átnézés, M1): a választó Mégse gombja után (nincs change) a régi munka érintetlen — régen az „Igen” előbb mindent törölt
+  assert.equal(v.$('szUjFajlKerdes').hidden, true);
+  assert.equal(v.$('szApp').dataset.allapot, 'kesz', 'Mégse: a videó nyitva marad');
+  assert.equal(v.$('szNev').textContent, 'elso.mp4');
+  assert.equal(v.url, 1, 'a régi előnézet nincs felszabadítva');
+  assert.equal(v.$('szVissza').disabled, false, 'a történet megmaradt');
+  assert.equal(v.ker('button[data-eszk="csend"]').querySelector('.sz-allapot').textContent, 'Enyhe', 'a beállítás megmaradt');
+  v.$('szVissza').click();
+  assert.equal(v.ker('button[data-eszk="csend"]').querySelector('.sz-allapot').textContent, 'Közepes', 'a ↶ is működik');
+  v.$('szElore').click();
+  // az új fájl kiválasztva: CSAK ekkor cserélődik a munka (alapbeállítások, üres történet)
+  await v.valaszt(fajl('b.mp4'));
+  assert.equal(v.$('szNev').textContent, 'b.mp4');
+  assert.equal(v.url, 1);
   assert.equal(v.$('szVissza').disabled, true);
   assert.equal(v.ker('button[data-eszk="csend"]').querySelector('.sz-allapot').textContent, 'Közepes', 'az alapbeállítások');
-  assert.deepEqual(v.letolt(), LETOLTES_TILTVA);
-  assert.equal(v.$('szRav').hidden, true, 'üres állapotban nincs rávezető');
-  await v.lep();
-  assert.equal(v.renderek.length, 0);
-  await v.valaszt(fajl('b.mp4'));
   assert.equal(v.$('szRav').hidden, false);
   v.$('szRav').querySelector('[data-bezar]').click();
   await v.valaszt(fajl('c.mp4'));
   assert.equal(v.$('szRav').hidden, true, 'bezárva marad');
+  // a kezdő (üres) állapotban nincs rávezető és letöltés
+  const u = await indit();
+  assert.equal(u.$('szRav').hidden, true, 'üres állapotban nincs rávezető');
+  assert.deepEqual(u.letolt(), LETOLTES_TILTVA);
+  await u.lep(); assert.equal(u.renderek.length, 0);
 });
 
 t('🚫 hibák az állapotsorban, sosem néma: túl hosszú, túl nagy, nem videó, ismeretlen kodek, elemzési és renderelési hiba', async () => {
@@ -1315,7 +1327,7 @@ t('👂 meghallgatás: 5 s a lejátszófejtől, az eredeti és a szűrt; a vide�
   assert.equal(er.getAttribute('aria-pressed'), 'false', 'a végén a gomb visszaáll');
 });
 
-t('🔕 a részletet a lejátszás, a ◫, a panelváltás, a lap becsukása, a lapváltás, az új fájl és a bezárás is leállítja: soha nem szól két hang', async () => {
+t('🔕 a részletet a lejátszás, a ◫, a panelváltás, a lap becsukása, a lapváltás, az új fájl és az „Új fájl?” → Igen is leállítja: soha nem szól két hang', async () => {
   const okok = {
     'lejátszás': v => v.$('szPlay').click(),
     'a böngésző indítja': v => v.video.play(),
@@ -1324,7 +1336,7 @@ t('🔕 a részletet a lejátszás, a ◫, a panelváltás, a lap becsukása, a 
     'a lap becsukása': v => v.$('szIkonsor').querySelector('[data-eszk="zaj"]').click(),
     'lapváltás': v => { document.visibilityState = 'hidden'; v.dok.visibilitychange.forEach(f => f()); },
     'új fájl': v => v.valaszt(fajl('b.mp4')),
-    'bezárás': v => { v.$('szUjFajl').click(); v.ker('[data-valasz="igen"]').click(); }
+    '„Új fájl?” → Igen (a választó nyílik)': v => { v.$('szUjFajl').click(); v.ker('[data-valasz="igen"]').click(); }
   };
   for (const [nev, ok] of Object.entries(okok)) for (const gomb of ['szZajEredeti', 'szZajSzurt']) {
     const v = await szurt({ mobil: true });
@@ -1427,10 +1439,11 @@ t('📢 ha az előnézet nem tudja a beállított hangot adni, az állapotsor ki
     await v.valaszt(fajl('b.mp4')); v.hang[1].ok(beszed()); await nyugszik();
     assert.ok(!v.allapot().includes(ELO_HANG), rossz + ': új fájl');
     v.opc('eq', 'tiszta'); assert.equal(v.allapot(), ELO_HANG, rossz + ': az új fájlnál is jelez');
-    // bezárva, a következő fájl ELŐTT beállított hangszínnel is
-    v.$('szUjFajl').click(); v.ker('[data-valasz="igen"]').click(); assert.ok(!v.allapot().includes(ELO_HANG), rossz + ': bezárva');
-    v.opc('eq', 'tiszta'); await v.valaszt(fajl('c.mp4')); v.hang[2].ok(beszed()); await nyugszik();
-    assert.equal(v.allapot(), ELO_HANG, rossz + ': előre beállítva');
+    // „Új fájl?” → Igen → a választó Mégséje: a munka és vele a jelzés is marad (12-21, M1); a kiválasztott fájl alapállásban indul
+    v.$('szUjFajl').click(); v.ker('[data-valasz="igen"]').click(); assert.equal(v.allapot(), ELO_HANG, rossz + ': Mégse után marad');
+    await v.valaszt(fajl('c.mp4')); v.hang[2].ok(beszed()); await nyugszik();
+    assert.ok(!v.allapot().includes(ELO_HANG), rossz + ': a kiválasztott új fájl hangszín nélkül indul');
+    v.opc('eq', 'tiszta'); assert.equal(v.allapot(), ELO_HANG, rossz + ': a harmadik fájlnál is jelez');
   }
   // a szűrt hang nem fért a memóriába: az eredeti szól (a hangszínnel), szöveggel
   const p = await szurt(); p.opc('eq', 'mely'); p.rossz = 'puffer';

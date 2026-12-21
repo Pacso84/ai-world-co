@@ -476,7 +476,10 @@ el.kerdes.addEventListener('click', (e) => {
   el.kerdes.hidden = true;
   fuggoFajl = null;
   if (g.dataset.valasz === 'nem') return;
-  if (file) fajlBetolt(file); else { reset(); valasztoNyit(); }
+  // 12-21 (végső átnézés, M1): nem törlünk előre — a választó Mégséje után a munka maradjon; a fajlBetolt a kiválasztott
+  // új fájlnál maga indít tisztán (reset(ujBeall())), rossz fájlnál pedig szándékosan megtartja a régit.
+  // A régi munka hangja (videó, meghallgatott részlet) a választó alatt nem szól tovább.
+  if (file) fajlBetolt(file); else { hang.hallgatStop(); elonezet.megall(); valasztoNyit(); }
 });
 
 const huzasJel = (be) => [el.huzd, el.app].forEach((x) => x.toggleAttribute('data-huzas', be));   // nyitott videónál az egész ablakon
