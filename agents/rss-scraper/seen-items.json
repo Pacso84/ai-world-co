@@ -1,7 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/asana",
-    "https://openai.com/index/chatgpt-ads-expands-across-europe",
     "https://openai.com/index/replit",
     "https://openai.com/index/offering-zero-data-retention-for-frontier-models",
     "https://openai.com/index/stampli",
@@ -299,7 +297,9 @@
     "https://openai.com/index/next-generation-game-development",
     "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
     "https://openai.com/index/introducing-gpt-6-2-cyber",
-    "https://openai.com/index/opening-an-openai-office-in-canada"
+    "https://openai.com/index/opening-an-openai-office-in-canada",
+    "https://openai.com/index/chatgpt-financial-services-updates",
+    "https://openai.com/index/openai-safety-cases-update"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -1297,12 +1297,10 @@
     "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
     "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
     "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
-    "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+    "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+    "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/scaling-moe-reinforcement-learning-on-amazon-eks-with-efa-and-deepep-with-40-more-throughput/",
-    "https://aws.amazon.com/blogs/machine-learning/accelerate-multimodal-rl-training-with-skyrl-on-amazon-sagemaker-hyperpod/",
-    "https://aws.amazon.com/blogs/machine-learning/narrateai-production-ready-llm-quality-assurance-on-amazon-bedrock/",
     "https://aws.amazon.com/blogs/machine-learning/deploying-real-time-personalized-speech-with-qwen3-tts-on-amazon-sagemaker-ai/",
     "https://aws.amazon.com/blogs/machine-learning/how-datacor-built-self-service-rental-analytics-with-amazon-quick-sight/",
     "https://aws.amazon.com/blogs/machine-learning/multi-region-training-with-amazon-sagemaker-hyperpod-and-qumulo/",
@@ -1599,7 +1597,10 @@
     "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
     "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
     "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
-    "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/"
+    "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+    "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -1634,7 +1635,8 @@
     "https://mistral.ai/news/content-authenticity/",
     "https://mistral.ai/news/glm-5-4/",
     "https://mistral.ai/news/mistral-crash-dynamics/",
-    "https://mistral.ai/news/mistral-5/"
+    "https://mistral.ai/news/mistral-5/",
+    "https://mistral.ai/news/mistral-discovery/"
   ],
   "alibaba-qwen": [
     "https://qwenlm.github.io/blog/qwen3guard/",
@@ -1795,7 +1797,8 @@
     "https://machinelearning.apple.com/research/photopeel-layer-decomposition",
     "https://machinelearning.apple.com/research/relevance-gated-personalization",
     "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
-    "https://machinelearning.apple.com/research/scaling-laws-speech-models"
+    "https://machinelearning.apple.com/research/scaling-laws-speech-models",
+    "https://machinelearning.apple.com/research/co-evolving-generative-retriever"
   ],
   "salesforce": [
     "https://www.salesforce.com/news/stories/salesforce-closing-ai-skills-gap/",
@@ -3634,7 +3637,6 @@
     "https://pixlr.com/blog/free-2027-calendar-prompts/?utm_source=rss&utm_medium=rss&utm_campaign=free-2027-calendar-prompts"
   ],
   "picsart": [
-    "https://picsart.com/blog/kling-ai-alternatives/",
     "https://picsart.com/blog/creator-marketing-vs-influencer-marketing/",
     "https://picsart.com/blog/all-about-grok-tts/",
     "https://picsart.com/blog/what-is-a-creator-marketplace/",
@@ -3933,10 +3935,10 @@
     "https://picsart.com/blog/muse-video-2-integration/",
     "https://picsart.com/blog/do-you-need-a-website/",
     "https://picsart.com/blog/ai-app-ideas-for-small-businesses/",
-    "https://picsart.com/blog/make-restaurant-menu-app-with-ai/"
+    "https://picsart.com/blog/make-restaurant-menu-app-with-ai/",
+    "https://picsart.com/blog/launch-google-ads-campaigns-from-picsart/"
   ],
   "zapier-blog": [
-    "https://zapier.com/blog/train-chatgpt-to-write-like-you",
     "https://zapier.com/blog/best-journaling-apps",
     "https://zapier.com/blog/hootsuite-alternatives",
     "https://zapier.com/blog/best-seo-audit-tools",
@@ -4235,7 +4237,8 @@
     "https://zapier.com/blog/ai-workflows",
     "https://zapier.com/blog/best-email-newsletter-software",
     "https://zapier.com/blog/photoshop-alternatives-best-free-photo-editors",
-    "https://zapier.com/blog/google-antigravity"
+    "https://zapier.com/blog/google-antigravity",
+    "https://zapier.com/blog/mcp-security"
   ],
   "dropbox-blog": [
     "  https://blog.dropbox.com/topics/company/dropbox-announces-q1-2026-results ",
@@ -4506,7 +4509,8 @@
     "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
     "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-    "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+    "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
   ],
   "google-photos": [
     "https://blog.google/products-and-platforms/products/photos/halloween-tricks-2026/",
@@ -4711,7 +4715,9 @@
     "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
     "https://blog.github.com/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/",
     "https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/",
-    "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+    "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+    "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/",
+    "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
@@ -4985,7 +4991,8 @@
     "https://elevenlabs.io/blog/myconnecting-mycoach-ia",
     "https://elevenlabs.io/blog/dubbing-translation",
     "https://elevenlabs.io/blog/elevenlabs-academy",
-    "https://elevenlabs.io/blog/elevenlabs-engineers-oss-fund-cycle-2"
+    "https://elevenlabs.io/blog/elevenlabs-engineers-oss-fund-cycle-2",
+    "https://elevenlabs.io/blog/code-switching-for-mixed-language-speech"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",
@@ -5030,6 +5037,7 @@
     "https://blog.google/products/ads-commerce/how-to-spot-scam-ads/",
     "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
     "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
   ]
 }
