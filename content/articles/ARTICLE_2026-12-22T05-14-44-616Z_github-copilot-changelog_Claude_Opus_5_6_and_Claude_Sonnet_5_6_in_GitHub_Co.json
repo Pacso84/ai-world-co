@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-22T05:15:47.257Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.003826,
+    "original_draft": "2026-12-22T05-14-44-616Z_github-copilot-changelog_Claude_Opus_5_6_and_Claude_Sonnet_5_6_in_GitHub_Co.json",
+    "source_id": "github-copilot-changelog",
+    "source_name": "GitHub Changelog – Copilot (hivatalos)",
+    "source_link": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+    "source_links": [
+      "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+    ],
+    "source_snippet_len": 228,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 3127,
+    "source_text_key": "2cfeb77b36143aae",
+    "source_overlap_words": 16,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-22T05:16:59.082Z",
+    "slug": "claude-opus-5-6-and-sonnet-5-6-now-in-github-copilot-what-each-is-for",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 761
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured news article with clear explanations of technical terms, proper differentiation between the two models, and actionable guidance in the 'What this means for you' section. No prohibited comparisons, all factual claims trace to the source, and the data retention explanation is clear and important for the target audience of business and team managers.",
+      "_aiCost": 0.0035184,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-22T05:17:27.701Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-switch-to-claude-opus-5-6-or-sonnet-5-6-in-github-cop",
+    "image_v": 2,
+    "image_at": "2026-12-22T05:19:13.734Z",
+    "seo": {
+      "keywords": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "GitHub Copilot Claude models",
+        "Claude Opus 5.6 data retention",
+        "Claude Opus 5.6 GitHub Copilot plans",
+        "Claude Sonnet 5.6 GitHub",
+        "GitHub Copilot model picker"
+      ],
+      "seo_title": "Claude Opus 5.6 and Sonnet 5.6 in GitHub Copilot",
+      "meta_description": "GitHub says both Claude models are now generally available in GitHub Copilot. Opus needs data retention by default, so admins must turn it on deliberately.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-22T05:20:08.057Z"
+    },
+    "fact_verified_at": "2026-12-22T05:22:06.955Z"
+  },
+  "article_markdown": "---\ntitle: \"Claude Opus 5.6 and Sonnet 5.6 Now in GitHub Copilot: What Each Is For\"\nsubtitle: \"GitHub says the two newest Claude models are now generally available, and the larger one comes with its own data rules.\"\ncategory: \"ai-news\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"github-copilot\", \"claude\", \"anthropic\", \"ai-coding\", \"data-privacy\"]\n---\n\n# Claude Opus 5.6 and Sonnet 5.6 Now in GitHub Copilot: What Each Is For\n\n> **In short:** Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6 are now generally available in GitHub Copilot, GitHub's AI assistant. Opus is aimed at long, complex work, and it needs data retention by default, so admins must switch it on deliberately.\n\nGitHub Copilot is an AI helper that works inside the tools many people use to write and check software. If your team uses it, or if you manage that team, the choice of model you can pick now matters, and so do the privacy settings attached to one of them.\n\n## What the two models are designed for\n\nAccording to GitHub's announcement, the two models have different jobs.\n\n- **Claude Opus 5.6** is designed for agentic coding (where the AI carries out several steps on its own), long-running tasks, and complex knowledge work. GitHub says that in early testing it solved more terminal and multistep coding tasks than Claude Opus 5.5, while using fewer steps.\n- **Claude Sonnet 5.6** is designed for everyday coding, agentic work, and knowledge work. GitHub reports that early testing showed it solved significantly more terminal and multistep tasks than Claude Sonnet 5.5.\n\nThink of Opus as the heavier option for big, multi-part projects, and Sonnet as the everyday workhorse. These are GitHub's descriptions of early results, not guarantees for your own work, so test on a real task before you rely on either model.\n\n## Where you can pick them\n\nGitHub lists many places where the models appear in the model picker (the menu where you choose which AI answers you). These include Visual Studio Code, Visual Studio, GitHub's cloud agent, github.com, GitHub Mobile on iOS and Android, JetBrains IDEs, Xcode, and Eclipse. Rollout is gradual, so if you don't see them yet, GitHub advises checking back soon.\n\nPlan access also differs. GitHub says Opus 5.6 is available on the Copilot Pro+, Max, Business, and Enterprise plans, while Sonnet 5.6 is also open to Copilot Pro. For current plan details and billing, check GitHub's official models and pricing page, since usage is billed at provider list pricing.\n\n## The data rule for Opus\n\nThis is the part that matters most for organizations. Claude Opus 5.6 requires data retention by default, because Anthropic uses retained prompts and outputs to run safety classifiers (automated filters that detect harmful use). GitHub says this data is not used to train Anthropic's models.\n\nEligible enterprises can use zero data retention (ZDR), an arrangement where prompts and outputs are not kept. To request it, contact your GitHub account team. GitHub Support cannot decide eligibility. Even after approval, a Copilot Business or Enterprise administrator must still turn on the Claude Opus 5.6 policy.\n\nFor everyone else, Opus is off by default. An administrator has to review the data retention notice and enable the policy in Copilot settings. Sonnet 5.6 follows the normal default model rules, where new models are switched on unless an administrator has turned that off.\n\n## What this means for you\n\n- **In everyday life**: If you use Copilot for personal coding projects, Sonnet 5.6 is the simpler starting point, because it needs no special policy change on most setups.\n- **For your business or work**: If you manage a team, decide before rollout whether Opus is worth the data retention terms. Involve your privacy or legal contact, and check whether your organization qualifies for ZDR.\n- **If you're just getting started**: Look for the model picker in your editor, pick a small, familiar task, and compare the answer you get from each model on your own.\n- **If you already use it**: Try the same multistep task on both models and note how many steps each one takes to finish. That gives you a practical, team-specific picture of what each one is good for.\n\n## Wrap-up\n\nClaude Opus 5.6 and Claude Sonnet 5.6 are now generally available in GitHub Copilot, with Opus aimed at complex, long-running work and Sonnet at everyday tasks. The main thing to remember is that Opus needs data retention unless your organization qualifies for zero data retention. Your next step: open GitHub's official Copilot documentation on models and check whether the models appear in your editor today.",
+  "original_title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot"
+}

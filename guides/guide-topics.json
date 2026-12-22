@@ -10703,10 +10703,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Scroll back through your old chats for addresses, account numbers or passwords, delete what you can, and learn to redact details before you paste text into any AI tool.",
-      "status": "todo",
+      "status": "done",
       "icon": "🔒",
       "proposed_at": "2026-12-03T09:17:15.230Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-22T05:18:19.807Z"
     },
     {
       "id": "how-to-get-and-set-up-your-muse-charm-device",
@@ -11477,45 +11478,63 @@
       "priority": "balance",
       "proposed_at": "2026-12-20T03:22:16.050Z",
       "proposed_by": "guide-balance"
+    },
+    {
+      "id": "how-to-switch-to-claude-opus-5-6-or-sonnet-5-6-in-github-cop",
+      "company": "Anthropic",
+      "tool": "Claude",
+      "title": "How to switch to Claude Opus 5.6 or Sonnet 5.6 in GitHub Copilot",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Explain how to access the model picker in VS Code/JetBrains/etc. and choose between Opus (complex tasks) vs Sonnet (everyday coding), plus the admin enablement step for Opus",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-22T05-14-44-616Z_github-copilot-changelog_Claude_Opus_5_6_and_Claude_Sonnet_5_6_in_GitHub_Co.json",
+        "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot"
+      },
+      "created_at": "2026-12-22T05:17:27.701Z"
+    },
+    {
+      "id": "how-to-use-kimi-k3-2-flash-for-everyday-tasks",
+      "company": "Moonshot AI",
+      "tool": "Kimi",
+      "title": "How to use Kimi K3.2 Flash for everyday tasks",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Focus on how to switch to K3.2 Flash in the Kimi app/website, what its key features (1M context, images/video input) are good for, and tips from Kimi's limitations list",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-22T05-15-03-377Z_kimi-blog_Meet_Kimi_K3_2_Flash__Our_First_Flash_Model_for_Ev.json",
+        "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work"
+      },
+      "created_at": "2026-12-22T05:17:41.788Z"
+    },
+    {
+      "id": "how-to-share-a-photo-with-an-ai-assistant-without-giving-awa",
+      "company": "",
+      "tool": "",
+      "title": "How to Share a Photo With an AI Assistant Without Giving Away Personal Details",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Crop, blur, or remove location data and faces before uploading a picture, so you get the AI result you want without exposing your address, school, or family.",
+      "status": "done",
+      "icon": "🔒",
+      "proposed_at": "2026-12-22T05:17:53.773Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "gemini trending prompt boys",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-22"
+      },
+      "written_at": "2026-12-22T05:18:41.423Z"
     }
   ],
   "trend_proba": [
-    {
-      "kifejezes": "gemini prompt for professional headshot",
-      "at": "2026-10-15T02:27:48.737Z"
-    },
-    {
-      "kifejezes": "gemini prompt for professional photo",
-      "at": "2026-10-16T02:17:41.196Z"
-    },
-    {
-      "kifejezes": "gemini trending prompt for girls",
-      "at": "2026-10-17T02:11:30.912Z"
-    },
-    {
-      "kifejezes": "can ai help me write a book",
-      "at": "2026-10-18T02:06:51.259Z"
-    },
-    {
-      "kifejezes": "ai trends",
-      "at": "2026-10-19T02:22:59.979Z"
-    },
-    {
-      "kifejezes": "dow today",
-      "at": "2026-10-20T02:38:30.656Z"
-    },
-    {
-      "kifejezes": "chatgpt paraphrase",
-      "at": "2026-10-21T02:32:16.758Z"
-    },
-    {
-      "kifejezes": "how to use perplexity ai for free",
-      "at": "2026-10-22T02:35:29.232Z"
-    },
-    {
-      "kifejezes": "how to use grok for free",
-      "at": "2026-10-23T02:35:04.901Z"
-    },
     {
       "kifejezes": "can ai help with daily tasks",
       "at": "2026-10-24T02:31:25.449Z"
@@ -11647,6 +11666,10 @@
     {
       "kifejezes": "how to make ai videos",
       "at": "2026-12-13T11:19:35.213Z"
+    },
+    {
+      "kifejezes": "gemini trending prompt boys",
+      "at": "2026-12-22T05:17:42.028Z"
     }
   ]
 }

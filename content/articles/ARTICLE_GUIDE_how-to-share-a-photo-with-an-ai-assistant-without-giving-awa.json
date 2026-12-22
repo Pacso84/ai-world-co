@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-share-a-photo-with-an-ai-assistant-without-giving-awa",
+    "company": "",
+    "tool": "",
+    "icon": "🔒",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": {
+      "kifejezes": "gemini trending prompt boys",
+      "forras": [
+        "google-javaslat"
+      ],
+      "datum": "2026-12-22"
+    },
+    "extra_slot": null,
+    "written_at": "2026-12-22T05:18:41.423Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0046767,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-22T05:18:50.806Z",
+    "slug": "how-to-share-a-photo-with-an-ai-assistant-without-giving-away-personal",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1476
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured beginner guide with clear explanations of privacy concepts, consistent friendly tone, useful checklists in each step, and a helpful 'What this means for you' section. The 'Try it now' closing gives readers an actionable next step. One minor note: the subtitle and Step 1 intro refer to a 'four-step routine' but the guide actually has five steps—this does not affect usability but could be clarified.",
+      "_aiCost": 0.0037962,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-22T05:19:57.639Z",
+    "seo": {
+      "keywords": [
+        "share photo with AI assistant",
+        "remove location data from photo",
+        "blur faces in photo before upload",
+        "crop photo before sharing with AI",
+        "remove metadata from photo",
+        "AI photo privacy tips",
+        "hide address in photo"
+      ],
+      "seo_title": "How to Share a Photo With AI Without Personal Details",
+      "meta_description": "Learn to crop, blur, and strip location data from a photo before uploading it to an AI assistant, so it does not show your address, school, or family.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-22T05:20:37.907Z"
+    },
+    "fact_verified_at": "2026-12-22T05:21:26.453Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Share a Photo With an AI Assistant Without Giving Away Personal Details\"\nsubtitle: \"Learn to crop, blur, and strip location data from a picture so an AI can help you without revealing your address, school, or family.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"privacy\", \"getting-started\", \"photos\"]\n---\n\n# How to Share a Photo With an AI Assistant Without Giving Away Personal Details\n\n> **In short:** You can get useful AI help with a photo while hiding the details that reveal where you live, where your kids go to school, or who your family is. Remove location data, crop out the background, and blur faces before you upload. Blurring lowers risk but never removes it completely.\n\nA single photo can say more than you meant it to. A street sign, a school logo on a backpack, or a metadata tag recording exactly where the picture was taken can all travel with the file. In this guide you will learn a simple four-step routine to clean up a photo before you share it with any AI assistant, so you still get the help you want. It takes about 20 to 25 minutes the first time.\n\n## Before you start\n\n- **An AI assistant that accepts photo uploads.** Several general-purpose assistants do this, and a free account is common, but image uploads can depend on your plan or app version. Check the help section of the app you use.\n- **A phone or computer with a basic photo editor.** Your phone's built-in photo app is enough. You do not need to buy anything.\n- **About 20 to 25 minutes total.** Each step below takes only a few minutes.\n\n## Step 1 — Decide what needs to be hidden\n\nBefore touching any tool, look at your photo the way a stranger would. Zoom in on the corners, the background, and any text. Ask yourself: can someone see a house number, a street name, a license plate, a school logo, a name on a shirt, a mailbox, or a window that shows a recognizable view? Also think about faces, especially children's faces, and anything that shows a daily routine, like a sign for a gym or a daycare.\n\nMake a short list on paper or in a note. This keeps you from missing something small. You will check this list again at the end.\n\n💬 Example: \"This photo shows a [item] on my kitchen table. Suggest [number] simple ways to style it for a [occasion].\"\n\nYou'll know it worked when you have a short list of every detail you want to hide, even if the list is only two or three items.\n\n## Step 2 — Remove the location data\n\nMany photos carry hidden information called **metadata**, which is like a sticky note attached to the picture. The most sensitive kind is location data, which can record the GPS coordinates where the photo was taken. The image looks the same, but the note travels with the file.\n\nWhen you share the photo, look for a **Location** or **Options** setting on the share screen, or a toggle that says something like \"remove location\" or \"strip metadata.\" Some phones and apps offer this. If you can't find one, take a **screenshot** of the photo and share that instead. Screenshots usually do not carry the original location data, though the screenshot itself may still show anything visible in the picture. If your app offers neither option, a basic image editor on your computer often has a \"remove metadata\" choice in its export or save menu.\n\n💬 Example: Share a copy of the photo with location turned off, then ask: \"Describe the main objects in this picture.\"\n\nYou'll know it worked when the copy you share has no location option turned on, or you are sharing a screenshot instead of the original file.\n\n## Step 3 — Crop out the background\n\nCropping means cutting away part of the picture, like trimming the edges of a print. Open your photo editor and look for a tool with a crop icon, usually a pair of overlapping right angles. Drag the corners inward so the frame keeps only the object or area you want help with. Everything outside the frame is removed from the copy you share.\n\nThis works best when you crop tightly around the subject. If the AI needs context, such as the room type, keep a small amount of background, but leave out windows, doors, and signs. Save the cropped version as a new file so your original stays untouched.\n\n💬 Example: \"This is a close-up of [item] on a [surface]. Suggest [number] ways to photograph it better.\"\n\nYou'll know it worked when the preview shows only the subject and none of the signs, windows, or house features on your checklist.\n\n## Step 4 — Blur faces and private details\n\nBlurring turns a clear area into a soft, unreadable smudge. Look in your editor for a tool named **blur**, **pixelate**, or **mosaic**. Some phone apps keep it inside a markup or edit menu. Choose the tool, then brush or drag over each face, license plate, name tag, or any text from your checklist. Make the area bigger than you think you need. Edges are easy to miss.\n\nZoom in and check each spot. Blur can sometimes be undone by a determined person, so use a strong setting, such as a large pixelate block, rather than a light haze. If the edit feels too heavy, that is usually a good sign.\n\n💬 Example: \"Here is a photo of [your activity] with faces blurred. Describe the setting and suggest [number] ways to improve the lighting.\"\n\nYou'll know it worked when every face and private detail is unreadable even when you zoom all the way in.\n\n## Step 5 — Write your prompt without personal details\n\nNow write your request. Open your AI assistant, attach the cleaned-up copy using the attachment or upload button near the message box, and type a clear question. Keep personal facts out of the text too. A photo can be safe while the words around it reveal a name or town. Say what you want help with, not who you are or where you live.\n\nIf the answer misses the point, reply with one more sentence of detail instead of adding private facts. Remember that an assistant can only work with what it can see. It cannot know what you blurred or cropped out, so describe any missing context yourself in general terms.\n\n💬 Example: \"I attached a photo of [your hobby or project]. Give me [number] tips to organize my workspace.\"\n\nYou'll know it worked when the assistant's answer is useful and your message contains no address, school name, full name, or family details.\n\n## Common mistakes\n\n- **Trusting blur alone.** Blur hides the face, but a shirt name, a school logo, or a street sign can still identify you. **Fix:** Go through your checklist from Step 1 after every edit, including small text.\n- **Forgetting the file details.** The picture can look clean while location data still rides along inside the file. **Fix:** Remove location in Step 2, or share a screenshot instead of the original.\n- **Typing personal facts into the message.** A safe photo plus \"I live on Oak Street and my son's school is nearby\" undoes your work. **Fix:** Describe the task only, and leave names and places out of your text.\n\n## What this means for you\n\n- **In everyday life:** Cleaning a photo first lets you ask for recipe ideas from a picture of your fridge, or tips on arranging a room, without showing your house number or your family's faces.\n- **For your business or work:** Before sharing a product photo, a team picture, or a client's logo with an AI tool, remove location data and anything confidential. Check your company's own rules about uploads first.\n- **If you're just getting started:** Begin with a photo of an object, like a plant, a meal, or a bookshelf. These have few private details, so you can practice the four steps safely.\n\nIt also helps to know what the AI cannot do: it cannot take back a photo you have already shared, and it cannot guarantee that the company behind the app will never keep a copy. Read the privacy or data section of the app you use, and treat anything you upload as something you might eventually see elsewhere.\n\n## Try it now\n\nPick one photo from your phone that has no faces and no text. Run it through Step 2 by sharing a screenshot of it, then ask your AI assistant: \"Describe this picture and suggest [number] ways to use it for [your goal].\" Within two minutes you will have practiced the most important habit: share the picture, not the private details inside it.",
+  "original_title": "How to Share a Photo With an AI Assistant Without Giving Away Personal Details"
+}

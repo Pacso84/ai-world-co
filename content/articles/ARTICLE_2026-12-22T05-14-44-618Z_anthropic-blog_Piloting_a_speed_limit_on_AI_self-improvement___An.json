@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-22T05:16:49.387Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0046941,
+    "original_draft": "2026-12-22T05-14-44-618Z_anthropic-blog_Piloting_a_speed_limit_on_AI_self-improvement___An.json",
+    "source_id": "anthropic-blog",
+    "source_name": "Anthropic (hivatalos)",
+    "source_link": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "source_links": [
+      "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "https://www.anthropic.com/news/updating-claudes-constitution"
+    ],
+    "source_snippet_len": 217,
+    "source_text_via": [
+      "html",
+      "html"
+    ],
+    "source_text_len": 9007,
+    "source_text_key": "e39ba87888801ebe",
+    "source_overlap_words": 14,
+    "merged_from": 2,
+    "merged_theme": "Anthropic AI safety approach: speed limit on self-improvement and constitutional values",
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-22T05:17:03.608Z",
+    "slug": "anthropic-adds-a-speed-limit-on-ai-self-improvement-and-updates-claude",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 877
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article meets all quality standards: clear explanations of technical terms (RSI, capabilities research, constitution), accessible language for everyday readers, proper structure with hook and 'What this means for you', factual accuracy with all figures attributed to Anthropic, and no prohibited content or rankings. Ready to publish.",
+      "_aiCost": 0.002793,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-22T05:17:33.258Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a company policy announcement about internal AI development safety protocols, not a user-facing feature or tool",
+    "image_v": 2,
+    "image_at": "2026-12-22T05:19:23.658Z",
+    "seo": {
+      "keywords": [
+        "Anthropic speed limit AI",
+        "Anthropic 14-day waiting period",
+        "recursive self-improvement AI",
+        "Claude constitution version 2",
+        "Anthropic frontier model pause",
+        "Claude written values"
+      ],
+      "seo_title": "Anthropic's 14-Day AI Speed Limit and Claude Updates",
+      "meta_description": "Anthropic is testing a 14-day waiting period before a new top-tier model is used to build the next one, and published version 2 of Claude's constitution.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-22T05:20:15.213Z"
+    },
+    "fact_verified_at": "2026-12-22T05:21:57.560Z"
+  },
+  "article_markdown": "---\ntitle: \"Anthropic Adds a Speed Limit on AI Self-Improvement and Updates Claude's Rules\"\nsubtitle: \"A 14-day waiting period and a shorter, clearer version of Claude's written values show how one AI company is trying to keep people in the loop.\"\ncategory: \"ai-news\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"ai-safety\", \"anthropic\", \"claude\", \"ai-news\", \"constitution\"]\n---\n\n# Anthropic Adds a Speed Limit on AI Self-Improvement and Updates Claude's Rules\n\n> **In short:** Anthropic says it is testing a 14-day waiting period before a new top-tier AI model can be used to build the next one, giving people time to check it. It also published version 2 of Claude's constitution, the written values Claude is trained toward.\n\nMost of us will never train an AI model, but the speed of AI progress affects everyone who uses these tools. Anthropic recently shared what happened in the first run of a pilot designed to slow one part of that progress down, and it published an updated version of the document that describes how Claude should behave.\n\n## What the \"speed limit\" is about\n\nToday, AI helps people build AI. The better a model is at research and engineering, the faster it can help produce the next model. Researchers call this loop **recursive self-improvement**, or RSI (a cycle where AI helps improve the next version of itself).\n\nAnthropic's concern is simple: if that loop speeds up faster than people can test each new model, a problem could slip from one generation to the next. The company says a waiting period creates deliberate space for human oversight.\n\nUnder the pilot, a new frontier model (the most advanced model a company has built at that point) could be used for safety work during the wait, but not for **capabilities research**. That means work aimed at making future models more powerful, such as solving harder problems or training models more cheaply.\n\n## How the first waiting period went\n\nAnthropic says it finished its first 14-day period and shared early results. The company reports that about 0.3% of the new model's usage went directly to the capabilities work it wanted to pause. For its previous frontier model, the figure was roughly 12% during its first 14 days. Anthropic calls these results preliminary.\n\nDrawing the line was not easy. Safety and capabilities work often use similar tasks and similar teams. The company sorted tasks by their main goal. If the goal was to make future models better or easier to train, it counted as capabilities work. If the goal was to prevent harm or help a model behave as intended, it counted as safety work.\n\nThe company also admitted that the line is sometimes blurry. For example, teaching a model when to act on its own and when to check with a human can make it safer and more useful at the same time.\n\nThere was also a judgment call. Anthropic was not sure whether its new model, which it called Model 8, passed the threshold that triggers a pause. It chose caution and started the waiting period. The company says later testing suggested that was the right decision, since the model did advance the frontier in some areas of AI research.\n\n## What changed in Claude's constitution\n\nA **constitution**, in this context, is a written document that describes the character and behavior a company hopes its AI will have. Anthropic says version 2 is broadly similar to version 1, released in January 2026, and that it does not expect major changes to Claude's everyday behavior.\n\nThe main updates were:\n\n- **Shorter and clearer.** Anthropic cut the document significantly to make it easier to read.\n- **A new section on working with other AI agents.** An agent is an AI that can take actions on its own. The company says Claude should work with other agents, including other copies of itself, the way a good professional works with colleagues. It should also refuse to join illegal or harmful behavior and report it to a human.\n- **Free to use.** Anthropic published the constitution under a Creative Commons CC0 license, which means anyone can use it for any purpose without asking permission.\n\n## What this means for you\n\n- **In everyday life**: When an AI assistant helps with something important, such as a bill, a medical question, or a work deadline, ask it to explain its reasoning and tell you when it needs your confirmation. A well-designed assistant should be willing to check with you.\n- **For your work**: If your team uses AI tools that can run tasks without supervision, decide in advance which steps need a human sign-off. Anthropic's pilot is a reminder that a pause can be a useful safety tool.\n- **If you're just getting started**: Read the short summary of Claude's constitution. It is written in plain language and explains why the company wants Claude to be helpful, honest, and safe.\n\n## Wrap-up\n\nAnthropic is trying two things at once: slowing down one risky feedback loop and writing down the values it wants its AI to follow. Its early numbers are encouraging, but the company says it is still learning. Your next step is simple: open Claude's constitution, read its opening section, and notice how the company explains its reasoning, not just its rules.",
+  "original_title": "Piloting a speed limit on AI self-improvement \\ Anthropic"
+}

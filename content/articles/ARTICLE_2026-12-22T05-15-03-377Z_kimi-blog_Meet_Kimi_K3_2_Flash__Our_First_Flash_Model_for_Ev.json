@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-22T05:16:03.353Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0039732,
+    "original_draft": "2026-12-22T05-15-03-377Z_kimi-blog_Meet_Kimi_K3_2_Flash__Our_First_Flash_Model_for_Ev.json",
+    "source_id": "kimi-blog",
+    "source_name": "Kimi / Moonshot AI (hivatalos, blog-listaoldal)",
+    "source_link": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+    "source_links": [
+      "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+    ],
+    "source_snippet_len": 127,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 5487,
+    "source_text_key": "eae2bb53ae239b7e",
+    "source_overlap_words": 9,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-22T05:17:09.827Z",
+    "slug": "kimi-k3-2-flash-explained-what-this-everyday-ai-model-can-do",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 837
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer that covers all required sections and explains technical terms like context window and multimodal in plain language. Friendly, non-judgmental tone throughout. No prohibited content, no cliches, no rankings or comparisons to other companies. The tips section provides practical guidance without condescension. Passes the quality gate.",
+      "_aiCost": 0.0037584,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-22T05:17:41.788Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-kimi-k3-2-flash-for-everyday-tasks",
+    "image_v": 2,
+    "image_at": "2026-12-22T05:19:33.060Z",
+    "seo": {
+      "keywords": [
+        "Kimi K3.2 Flash",
+        "Kimi Flash model",
+        "Kimi K3.2 Flash features",
+        "what is a Flash AI model",
+        "Kimi 1 million token context window",
+        "where to use Kimi K3.2 Flash",
+        "Kimi image and video input AI"
+      ],
+      "seo_title": "What Kimi K3.2 Flash Can Do for Everyday Tasks",
+      "meta_description": "Kimi's K3.2 Flash is built for speed and lower running costs. Here's what its 1 million token context and image and video input mean for everyday use.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-22T05:20:20.618Z"
+    },
+    "fact_verified_at": "2026-12-22T05:21:41.141Z"
+  },
+  "article_markdown": "---\ntitle: \"Kimi K3.2 Flash Explained: What This Everyday AI Model Can Do\"\nsubtitle: \"Moonshot AI's Kimi team says its new Flash model focuses on speed and cost for everyday tasks. Here's what that means and who it suits.\"\ncategory: \"explainer\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"kimi\", \"ai-models\", \"everyday-ai\", \"long-context\", \"getting-started\"]\n---\n\n# Kimi K3.2 Flash Explained: What This Everyday AI Model Can Do\n\n> **In short:** Kimi has released K3.2 Flash, a smaller model built for speed and lower running costs. It can read up to 1 million tokens at once and accepts images and video, and the company says it handles coding, reasoning, and multi-step tasks well. It's live in several Kimi apps now.\n\nMost of us don't need the biggest, slowest AI model for every question. Sometimes you just want a quick summary of a long report or a fast answer while you're working. That's the gap Kimi's newest release is aimed at.\n\n## What \"Flash\" means\n\nIn AI, a \"Flash\" model is usually the lighter, quicker sibling of a larger model. Kimi says K3.2 Flash is its first model built with speed and cost efficiency as the main goal. The company also says the model keeps strong performance on coding, reasoning, and agentic tasks (where the AI works through several steps on its own, like a helper checking a list and then acting on it).\n\nKimi is also clear about the trade-off. Within its own lineup, the larger K3.1 Pro is still stronger on demanding tasks, so the company positions Flash for everyday volume work rather than the hardest problems.\n\n## Key features, in plain words\n\n- **1M context window**: A context window is how much text the AI can keep in view at once. Kimi says this one holds up to 1 million tokens (a token is a small chunk of text, roughly a word or part of one). That's enough for very long documents in a single conversation.\n- **Image and video input**: The model is multimodal, meaning it can take pictures and video as well as text. You can share a photo or a clip and ask about it.\n- **Chip optimization**: Kimi says it adapted the model to run on several chip designs, including Huawei Ascend 950DT and T-Head Zhenwu M890, and states this brings no loss in model quality.\n\n## Where you can use it today\n\nAccording to the announcement, K3.2 Flash is rolling out now across Kimi's products:\n\n- **Kimi.com** and the Kimi mobile apps for iOS, Android, and HarmonyOS.\n- **Kimi Work**, the desktop app for Windows and macOS.\n- **Kimi Code**, where you can choose the model with the `/model` command.\n\nKimi notes the rollout can take up to 12 hours to reach every user, so if you don't see it right away, check back later. API access (a way for other programs to send requests to the model) is coming soon, and the company says it will open the model weights (the underlying model files that developers can download) in the coming weeks.\n\n## Tips from Kimi's own limitations list\n\nKimi lists a few habits to watch for. These are useful for anyone:\n\n- **It can over-explain.** If you ask for a sentence and get an essay, say how long or what format you want in your prompt (the instruction you type to the AI).\n- **It can overthink on the highest setting.** Kimi recommends the Low or High reasoning effort for everyday use and saves Max for the hardest tasks.\n- **It may wander outside your task.** Kimi suggests setting clear boundaries in your prompt, or in an instructions file called AGENTS.md, and using the access controls your device or app provides.\n\n## What this means for you\n\n- **In everyday life**: If you often paste in long articles, school readings, or meeting notes, the large context window may let you ask questions about the whole document in one go.\n- **For your business or work**: Kimi describes high-volume jobs such as sorting documents, pulling out information, and classifying items. Those could fit a team that handles a lot of paperwork.\n- **If you're just getting started**: Open Kimi.com or the Kimi app, pick K3.2 Flash if it's available to you, and ask for a short summary of something you already know well. Then check whether the answer is the right length.\n- **If you already use it**: Try setting explicit limits in your prompt, such as \"only read the file I attached,\" and compare how the answer changes with the reasoning effort set to Low versus High.\n\n## Wrap-up\n\nKimi K3.2 Flash is a fast, lower-cost model that the company says handles long documents, images, video, and everyday coding and reasoning. It's live in Kimi's apps now, with API access and open weights on the way. For current pricing, check the official Kimi pages, since costs can change. Your next step: open Kimi.com or the app, choose the model if it appears, and try one long document with a clear length request.",
+  "original_title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work"
+}
