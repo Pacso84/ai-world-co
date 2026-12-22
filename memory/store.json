@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-22T05:24:57.492Z"
+    "updated": "2026-12-22T15:34:05.437Z"
   },
   "items": [
     {
@@ -12,9 +12,9 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 1077,
-      "salience": 0.9997646546296296,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 1079,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -26,9 +26,9 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 1546,
-      "salience": 0.9997646546296296,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 1548,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-22T05:20:38.118Z",
-      "accessCount": 410,
-      "salience": 0.9998799199074074,
+      "lastAccessed": "2026-12-22T15:34:05.437Z",
+      "accessCount": 411,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-22T05:20:38.118Z",
-      "accessCount": 407,
-      "salience": 0.9998799199074074,
+      "lastAccessed": "2026-12-22T15:34:05.437Z",
+      "accessCount": 408,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-22T05:20:38.118Z",
-      "accessCount": 400,
-      "salience": 0.9998799199074074,
+      "lastAccessed": "2026-12-22T15:34:05.437Z",
+      "accessCount": 401,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,9 +2567,9 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 930,
-      "salience": 0.9997646541666667,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 932,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3950,9 +3950,9 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 630,
-      "salience": 0.9997646541666667,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 632,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -4543,9 +4543,9 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 629,
-      "salience": 0.9997646541666667,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 631,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -6098,9 +6098,9 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 164,
-      "salience": 0.9997646541666667,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 166,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -11718,9 +11718,9 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 142,
-      "salience": 0.9997646541666667,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 144,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12974,9 +12974,9 @@
         "article"
       ],
       "created": "2026-12-15T19:12:17.000Z",
-      "lastAccessed": "2026-12-22T05:16:29.145Z",
-      "accessCount": 44,
-      "salience": 0.9997646541666667,
+      "lastAccessed": "2026-12-22T15:33:18.914Z",
+      "accessCount": 46,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -13142,6 +13142,21 @@
       "lastAccessed": "2026-12-21T17:32:56.818Z",
       "accessCount": 0,
       "salience": 0.9802219101851852,
+      "tier": "hot"
+    },
+    {
+      "id": "m1797953597518189",
+      "scope": "iro",
+      "text": "Vague rollout claim: states product 'also mentions code execution in the Gemini app' without clarifying whether this means full rollout or a partial/test feature.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-22T15:33:17.518Z",
+      "lastAccessed": "2026-12-22T15:33:17.518Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],
