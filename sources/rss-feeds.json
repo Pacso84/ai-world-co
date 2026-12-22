@@ -121,6 +121,8 @@
       "id": "microsoft-ai",
       "name": "Microsoft AI (hivatalos)",
       "url": "https://news.microsoft.com/source/topics/ai/feed/",
+      "bongeszoFejlec": true,
+      "bongeszoFejlecOk": "2026-12-22: a CI-bol a robot-azonositora atiranyitas-hurok (Too many redirects), bongeszo-fejleccel 200 - user engedte; lasd core/rss-tartalek.js",
       "category": "ai-company-official",
       "priority": 2,
       "language": "en",

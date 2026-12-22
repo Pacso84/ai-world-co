@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import Parser from 'rss-parser';
+import { tartalekLetoltes, hibaSzoveg } from '../../core/rss-tartalek.js';   // 2026-12-22 (Microsoft: robot-UA átirányítás-hurok)
 import { ask } from '../../core/ai-router.js';
 import { skillsBlock } from '../../core/skills.js';
 import { extractJsonArray } from '../../core/extract-json.js';
@@ -198,14 +199,12 @@ async function fetchFeed(feedConfig) {
     // TARTALÉK: nyers XML letöltése + hibás entitások javítása, majd parseString.
     // (Pl. Apple feed: escape-eletlen & -> "Invalid character in entity name".)
     try {
-      const r = await fetch(feedConfig.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AIWorldCo/1.0)' }, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      let xml = await r.text();
-      xml = xml.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;');
+      // 12-22: a közös tartalék (core/rss-tartalek.js) — böngésző-fejléc CSAK user-engedéllyel (rss-feeds.json bongeszoFejlec)
+      const xml = await tartalekLetoltes(feedConfig);
       const feed = await parser.parseString(xml);
       return { ok: true, items: feed.items || [], recovered: true };
     } catch (e2) {
-      return { ok: false, error: error.message, items: [] };
+      return { ok: false, error: hibaSzoveg(error, e2), items: [] };
     }
   }
 }
