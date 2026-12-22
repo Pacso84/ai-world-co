@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-21T17:45:17.463Z",
-  "kikuldve": 2,
-  "keres": 3,
+  "at": "2026-12-22T05:38:32.165Z",
+  "kikuldve": 12,
+  "keres": 12,
   "csatornak": [
     "tiktok",
     "threads"
   ],
   "problems": [],
   "tiktokMa": {
-    "nap": "2026-12-21",
-    "db": 4,
+    "nap": "2026-12-22",
+    "db": 6,
     "plafon": 12,
     "video": 2,
-    "foto": 0
+    "foto": 4
   },
   "potlas": {
     "video": {
@@ -25,10 +25,10 @@
     },
     "foto": {
       "var": 9,
-      "uzemzavar": true,
+      "uzemzavar": false,
       "ujrakuldve": 0,
       "feladva": 0,
-      "kezelt": 5,
+      "kezelt": 2,
       "bizonytalan": []
     },
     "threads": {

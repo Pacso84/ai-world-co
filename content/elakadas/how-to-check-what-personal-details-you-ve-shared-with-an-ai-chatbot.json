@@ -1,0 +1,90 @@
+{
+  "slug": "how-to-check-what-personal-details-you-ve-shared-with-an-ai-chatbot",
+  "probalva": "2026-12-22T05:24:57.666Z",
+  "doboz": {
+    "keszult": "2026-12-22T05:24:57.666Z",
+    "enHash": "eaa75dc3c46ee447b547b090389e3c51cd5eecb4",
+    "forrasok": {
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context": "Use Claude’s chat search and memory to build on previous context",
+      "https://support.google.com/gemini/answer/13278892": "Manage & delete your history in Gemini Apps - Computer"
+    },
+    "en": [
+      {
+        "symptom": "Claude keeps bringing up details from old chats I don't want it to know.",
+        "why": "Claude can generate memory based on your chats. It saves memory as a set of individual topics as you chat.",
+        "fix": "In Claude: You can review and edit your memory any time in Settings under Your Claude. If you want to disable Claude's memory, click the toggle and choose Pause memory or Reset memory. Reset memory permanently deletes all memories, including project memories, and this cannot be undone once you click Reset memory.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "How do I stop Claude from searching my past chats for details?",
+        "why": "You can prompt Claude to search through your previous conversations to find and reference relevant information in new chats. Searches appear as tool calls in your current chat.",
+        "fix": "In Claude: To prevent Claude from searching past chats, navigate to Settings under Your Claude. Switch the toggle next to Search and reference chats off.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "Can I keep one Claude chat out of my history and out of searches?",
+        "why": "Clicking the ghost icon will open an incognito chat, creating a temporary conversation that isn't saved to your chat history. Claude won't pull information from incognito chats when searching previous conversations.",
+        "fix": "In Claude: When starting a new chat outside of a project, click the ghost icon in the upper right corner of your screen to open an incognito chat. On Team and Enterprise plans, incognito chats are included in standard data exports and follow your organization's data retention policies.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "Is Gemini using my chats to train its AI models? Can I stop it?",
+        "why": "You control whether Google uses your chat content, including text & attachments, to train generative AI models.",
+        "fix": "In Gemini: At the bottom, click Settings, then Gemini History. Next to Chat content including text & uploads, check or uncheck the box, then click Turn on or Turn off. If you can't check either box, you may need to turn History on.",
+        "source": "https://support.google.com/gemini/answer/13278892"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Claude folyton régi beszélgetésekből származó részleteket hoz fel, amelyeket nem szeretném, hogy tudjon.",
+        "why": "A Claude a beszélgetéseid alapján memóriát hozhat létre. A beszélgetés közben a memóriát egyedi témák halmazaként menti el.",
+        "fix": "A Claude-ban: A memóriádat bármikor áttekintheted és szerkesztheted a Settings menüben, a Your Claude alatt. Ha ki szeretnéd kapcsolni a Claude memóriáját, kattints a kapcsolóra, majd válaszd a Pause memory vagy a Reset memory lehetőséget. A Reset memory véglegesen töröl minden emléket, beleértve a projektmemóriákat is, és ez a Reset memory gombra kattintás után nem vonható vissza.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "Hogyan akadályozhatom meg, hogy a Claude részletek után kutasson a korábbi beszélgetéseimben?",
+        "why": "Megkérheted a Claude-ot, hogy keressen a korábbi beszélgetéseid között, és releváns információkat találjon, illetve hivatkozzon rájuk az új beszélgetésekben. A keresések eszközhívásként jelennek meg az aktuális beszélgetésedben.",
+        "fix": "A Claude-ban: Ha meg szeretnéd akadályozni, hogy a Claude a korábbi beszélgetésekben keressen, nyisd meg a Settings menüt a Your Claude alatt. Kapcsold ki a Search and reference chats melletti kapcsolót.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "Kihagyhatok egy Claude-beszélgetést az előzményeimből és a keresésekből?",
+        "why": "A szellem ikonra kattintva inkognitóbeszélgetés nyílik meg, amely ideiglenes beszélgetést hoz létre, és nem menti a csevegési előzményeidbe. A Claude nem fog információkat felhasználni az inkognitóbeszélgetésekből, amikor a korábbi beszélgetésekben keres.",
+        "fix": "A Claude-ban: Ha projekten kívül indítasz új beszélgetést, kattints a képernyő jobb felső sarkában lévő szellem ikonra egy inkognitóbeszélgetés megnyitásához. A Team és Enterprise csomagokban az inkognitóbeszélgetések szerepelnek a standard adatexportokban, és a szervezeted adatmegőrzési szabályzata vonatkozik rájuk.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "A Gemini felhasználja a beszélgetéseimet az AI-modelljei betanításához? Megakadályozhatom ezt?",
+        "why": "Te szabályozod, hogy a Google felhasználja-e a beszélgetéseid tartalmát, beleértve a szöveget és a mellékleteket is, generatív AI-modellek betanításához.",
+        "fix": "A Gemini-ben: Alul kattints a Settings, majd a Gemini History lehetőségre. A Chat content including text & uploads mellett jelöld be vagy töröld a jelölést a négyzetből, majd kattints a Turn on vagy a Turn off lehetőségre. Ha egyik négyzetet sem tudod bejelölni, lehet, hogy előbb be kell kapcsolnod a History funkciót.",
+        "source": "https://support.google.com/gemini/answer/13278892"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Claude sigue mencionando detalles de chats antiguos que no quiero que conozca.",
+        "why": "Claude puede generar memoria a partir de tus chats. Guarda la memoria como un conjunto de temas individuales mientras chateas.",
+        "fix": "En Claude: Puedes revisar y editar tu memoria en cualquier momento en Settings, dentro de Your Claude. Si quieres desactivar la memoria de Claude, haz clic en el interruptor y elige Pause memory o Reset memory. Reset memory elimina permanentemente todas las memorias, incluidas las memorias de proyectos, y esto no se puede deshacer una vez que haces clic en Reset memory.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "¿Cómo puedo evitar que Claude busque detalles en mis chats anteriores?",
+        "why": "Puedes pedirle a Claude que busque en tus conversaciones anteriores para encontrar y consultar información relevante en chats nuevos. Las búsquedas aparecen como llamadas a herramientas en tu chat actual.",
+        "fix": "En Claude: Para evitar que Claude busque en chats anteriores, ve a Settings, dentro de Your Claude. Desactiva el interruptor situado junto a Search and reference chats.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "¿Puedo excluir un chat de Claude de mi historial y de las búsquedas?",
+        "why": "Al hacer clic en el icono del fantasma, se abrirá un chat de incógnito, lo que creará una conversación temporal que no se guarda en tu historial de chats. Claude no extraerá información de los chats de incógnito cuando busque en conversaciones anteriores.",
+        "fix": "En Claude: Al iniciar un chat nuevo fuera de un proyecto, haz clic en el icono del fantasma en la esquina superior derecha de la pantalla para abrir un chat de incógnito. En los planes Team y Enterprise, los chats de incógnito se incluyen en las exportaciones de datos estándar y siguen las políticas de conservación de datos de tu organización.",
+        "source": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "symptom": "¿Gemini está usando mis chats para entrenar sus modelos de IA? ¿Puedo impedirlo?",
+        "why": "Tú controlas si Google usa el contenido de tus chats, incluidos el texto y los archivos adjuntos, para entrenar modelos de IA generativa.",
+        "fix": "En Gemini: En la parte inferior, haz clic en Settings y después en Gemini History. Junto a Chat content including text & uploads, marca o desmarca la casilla y, después, haz clic en Turn on o Turn off. Si no puedes marcar ninguna de las dos casillas, quizá tengas que activar History.",
+        "source": "https://support.google.com/gemini/answer/13278892"
+      }
+    ]
+  }
+}
