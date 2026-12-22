@@ -98,7 +98,8 @@ Kép-feldolgozásra mérlegelve: `CanvasRenderingContext2D.filter` (fényerő/ko
   onnan húzható bárhova; a másolat a darab csendjeit és azok visszatett állapotát is viszi, utána a két példány
   csendjei FÜGGETLENEK. A felirat-szavak mindkét példányban megjelennek; egy szó szövegének javítása (ugyanaz a
   forrás-szó) mindkét példányban érvényes — Claude döntése (a javítás a forrás-szóhoz tartozik).
-- **Telefonon:** nyomva tartás (~400 ms) után húzható; ezen felül a kijelölt darab mellett **◀ ▶** gombok
+- **Telefonon (user 12-22: „telefonnál ujjal lehessen rendezni a részeket, pc-n meg egérrel!”):** a fő mód az UJJAL
+  húzás, rövid (~300 ms) nyomva tartás után (addig a csík görget; a szélen húzás közben magától görget); ezen felül a kijelölt darab mellett **◀ ▶** gombok
   (eggyel előre/hátra). A csík vízszintesen görgethető, ha nem fér ki.
 - **Billentyűzet:** a darabok fókuszálhatók (Tab), Enter = kijelölés, Alt+← / Alt+→ = mozgatás, Delete = törlés;
   `aria-label` a darab sorszámával és hosszával (3 nyelven).
