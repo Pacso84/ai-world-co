@@ -2,6 +2,7 @@
 
 > Előzmény: `docs/superpowers/specs/2026-12-17-kreator-szerkeszto-design.md` (1. rész: keret, csendvágás, felirat,
 > zajszűrés, hangszín; teljes ablakos nézet 12-21). A 2026-12-17-i terv 3. pontjának összes megkötése itt is érvényes.
+> ✅ JÓVÁHAGYVA 12-22 (user: „amúgy mehet!” — az 5. és 6. döntést felülírta: duplázás VAN, zene-ismétlés felajánlva).
 > Állapot 12-22: az 1. rész + teljes nézet kész, pusholva, `SZERKESZTO_BE = false` (`core/szerkeszto-oldal.js:44`).
 
 ## 1. Miért (a user szavaival)
@@ -78,7 +79,7 @@ Kép-feldolgozásra mérlegelve: `CanvasRenderingContext2D.filter` (fényerő/ko
  ┌──────────────┐┌──────────────────┐┌──────────┐
  │ ▣▣▣ 1        ││ ▣▣▣▣▣ 2          ││ ▣▣▣ 3    │   ← egy hosszú csík, darabonként képkockák
  └──────────────┘└──────────────────┘└──────────┘
-           ▲ lejátszófej          [✂ Vágás itt]  [🗑 Törlés]   (↶ ↷ a felső sávban, mint eddig)
+           ▲ lejátszófej          [✂ Vágás itt]  [⧉ Duplázás]  [🗑 Törlés]   (↶ ↷ a felső sávban, mint eddig)
 ```
 - **Indulás:** a betöltött videó EGY darab (az egész). A csík a darabokat a KÉSZ SORRENDJÜKBEN mutatja, egymás mellett.
 - **Tengely (user 12-22: „A”):** a darab szélessége a csendekkel EGYÜTT számolt hossz (a darab eredeti tartománya); a
@@ -93,6 +94,10 @@ Kép-feldolgozásra mérlegelve: `CanvasRenderingContext2D.filter` (fényerő/ko
 - **Áthelyezés egérrel:** a darab húzható; húzás közben függőleges beszúrásjelző vonal mutatja az új helyét, a többi
   darab arrébb csúszik (animáció ≤ 150 ms; `prefers-reduced-motion` esetén nincs animáció). Elengedésre a sorrend
   frissül → egy történet-lépés.
+- **⧉ Duplázás (user 12-22: „lehessen duplázni, ha akarja”):** a kijelölt darab másolata közvetlenül mögé kerül,
+  onnan húzható bárhova; a másolat a darab csendjeit és azok visszatett állapotát is viszi, utána a két példány
+  csendjei FÜGGETLENEK. A felirat-szavak mindkét példányban megjelennek; egy szó szövegének javítása (ugyanaz a
+  forrás-szó) mindkét példányban érvényes — Claude döntése (a javítás a forrás-szóhoz tartozik).
 - **Telefonon:** nyomva tartás (~400 ms) után húzható; ezen felül a kijelölt darab mellett **◀ ▶** gombok
   (eggyel előre/hátra). A csík vízszintesen görgethető, ha nem fér ki.
 - **Billentyűzet:** a darabok fókuszálhatók (Tab), Enter = kijelölés, Alt+← / Alt+→ = mozgatás, Delete = törlés;
@@ -123,7 +128,11 @@ panel egy „🎵 Zene kiválasztása” gombot mutat).
   és magától igazodik, ha a videó hossza változik.
 - **📍 Innen kezdődjön:** a dal meghallgatása közben megnyomva az ablak az aktuális ponttól indul.
 - **Elhalkítás:** a zene 1 mp alatt felerősödik és a végén 1 mp alatt elhalkul. Ha a zene a videónál rövidebb (vagy
-  az ablak a dal végébe lóg), a dal végén elhalkul, a videó a saját hangjával megy tovább.
+  az ablak a dal végébe lóg), a dal végén elhalkul, a videó a saját hangjával megy tovább — HACSAK be nincs kapcsolva:
+- **🔁 Ismétlés (user 12-22: „az ismétlés lehetőségét fel kell ajánlani”):** kapcsoló a panelen, csak akkor látszik,
+  ha a zene (a választott kezdőponttól a dal végéig) rövidebb a kész videónál; alapból KI. Bekapcsolva a zene a dal
+  végén ~1 mp-es áttűnéssel a VÁLASZTOTT KEZDŐPONTTÓL újraindul, ameddig a videó tart (Claude döntése: a választott
+  részt ismétli, nem a dal elejét; a user felülírhatja). Az idősáv 🎵 sávja az ismétlés határait jelzi.
 - **Két hangerő** 0–100%, élőben állítható; **🔇 Csak a zene** = a videó hangja néma (a csúszka értéke megmarad,
   visszakapcsolva visszatér). Ha a videónak nincs hangsávja: a „Videó hangja” csúszka és a Csak a zene nem látszik.
 - **Csak a zene alatt** a Zajszűrés és a Hangszín eszköz halvány (nincs mire hatnia), a Felirat marad.
@@ -168,10 +177,14 @@ Panel első sora: **Ki · Automatikus · Saját** (a meglévő minta: az ikon cs
   csendlistából és visszavont-halmazból számolódnak, a darab tartományára vágva. A **lejátszási lista** (új tiszta
   függvény a `core/` mag-modulban) = a darabok sorrendjében a darabon belüli megtartott szakaszok összefűzve →
   `[{ start, end }]`, amely **NEM feltétlenül időrendi**.
+- A darab-állapot darabonként tartja a csendek visszatett állapotát (a duplázás miatt a globális `st.visszavont`
+  index nem elég).
 - Az időrendet feltételező függvényeket általánosítani kell a nem időrendi listára (`atszamol`, `forrasIdo`,
   `szavakAt`, `javitottakPotlasa`, a hang-összefűzés, a renderelés), úgy, hogy **időrendi listára az eredmény
   bájtra azonos maradjon a mostanival** (a meglévő tesztek változatlanul zöldek). Ugyanaz a forrásszakasz nem
-  szerepelhet kétszer (nincs duplikálás funkció) → a forrásidő → kész idő megfeleltetés egyértelmű marad.
+  szerepelhet kétszer is (⧉ Duplázás) → a forrásidő → kész idő megfeleltetés NEM egyértelmű: a kész időből
+  forrásidőbe (`forrasIdo`) mindig egyértelmű; a fordított irányt (`atszamol`) a lejátszás NEM használhatja a
+  `video.currentTime`-ból — az előnézet a lejátszási lista aktuális elemének indexét követi.
 - A felirat-szavak a kész idővonalra a lejátszási lista szerint kerülnek; egy darabhatáron átlógó szó a vágásnál
   annak a darabnak jut, amelyikben a közepe van (építő pontosíthatja).
 - A `darabok` a szerkesztő beállítás-állapotában (`st.beall`) él, így a meglévő történet (↶ ↷, `TORTENET_MAX`)
@@ -233,9 +246,9 @@ Panel első sora: **Ki · Automatikus · Saját** (a meglévő minta: az ikon cs
    `SZERKESZTO_BE = true` + teszt + push → élőben 3 nyelven megnézve.
 
 ## 9. Tesztek és őrök
-- Tiszta függvények: vágás (szélén tiltva), törlés (utolsó nem), áthelyezés minden irányba; lejátszási lista;
+- Tiszta függvények: vágás (szélén tiltva), törlés (utolsó nem), duplázás (független csend-állapot), áthelyezés minden irányba; lejátszási lista;
   `atszamol`/`forrasIdo`/`szavakAt` nem időrendi listán; **időrendi listán bájtra azonos a régi eredménnyel**;
-  zene-ablak (hossz igazodik; a user által választott kezdőpont SOHA nem tolódik el magától — ha az ablak a dal végébe
+  zene-ismétlés (határok, áttűnés, csak rövid zenénél látszik); zene-ablak (hossz igazodik; a user által választott kezdőpont SOHA nem tolódik el magától — ha az ablak a dal végébe
   lóg, a zene ott elhalkul, és a videó a saját hangjával megy tovább; rövid zene); keverési paraméterek (Csak a zene = videó-gain 0).
 - A meglévő `videovago-*.test.js`, `szerkeszto-*.test.js` zöld; régi lap (kapcsoló KI) bájtra azonos (hash-próba,
   mint eddig `regi-hash.mjs`).
@@ -261,9 +274,9 @@ Panel első sora: **Ki · Automatikus · Saját** (a meglévő minta: az ikon cs
    kifogásolta).
 4. Képjavítás az egész videóra, nem darabonként.
 5. Zene panel: Ki · Be; fájl nélkül „Zene kiválasztása” gomb; ablak = kész videóhossz; 1 mp felerősödés/elhalkulás;
-   rövid zene a végén elhalkul (nincs ismétlés).
+   rövid zene a végén elhalkul, VAGY (user 12-22) 🔁 Ismétlés kapcsolóval a választott kezdőponttól újraindul.
 6. A vágó nem új eszköz, hanem az idősáv Videó sora alakul át (a darabolás a fő idővonal része).
-7. Duplikálás (egy darab kétszer) nincs.
+7. ⧉ Duplázás VAN (user 12-22 felülírta Claude „nincs” javaslatát).
 8. (builder check után) Csenden belüli vágás → két független csend; a zene kezdőpontja magától nem tolódik.
 
 ## 12. Mérés
