@@ -1,0 +1,62 @@
+{
+  "slug": "how-to-chat-privately-with-duck-ai-how-your-chats-are-protected",
+  "keszult": "2026-12-23T21:07:23.264Z",
+  "promptok": {
+    "babd589bcffd": [
+      {
+        "eredeti": "sealed envelope",
+        "hely": "everyday object"
+      },
+      {
+        "eredeti": "three",
+        "hely": "number of sentences"
+      }
+    ],
+    "e1464e773b35": [
+      {
+        "eredeti": "account numbers",
+        "hely": "private details"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "05076506c60c": [
+      {
+        "eredeti": "három",
+        "hely": "a kívánt mondatszám"
+      },
+      {
+        "eredeti": "boríték",
+        "hely": "a témád"
+      }
+    ],
+    "8af3be1617e0": [
+      {
+        "eredeti": "dokumentumnak",
+        "hely": "a dokumentumod címe"
+      }
+    ]
+  },
+  "promptok_es": {
+    "c82678a8123e": [
+      {
+        "eredeti": "sobre sellado",
+        "hely": "un objeto cotidiano"
+      },
+      {
+        "eredeti": "una carta",
+        "hely": "tu mensaje escrito"
+      }
+    ],
+    "658656339d1a": [
+      {
+        "eredeti": "este documento",
+        "hely": "tu documento"
+      },
+      {
+        "eredeti": "números de cuenta",
+        "hely": "el dato sensible"
+      }
+    ]
+  }
+}
