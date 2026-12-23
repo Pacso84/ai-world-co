@@ -58,7 +58,8 @@ export const ORT_SHA384 = {
 /** A build által kimásolt fájlok (a repó gyökeréhez → az assets/ alá). */
 export const VAGO_LIB = [
   { from: 'core/videovago-mag.js', to: 'free/vago/mag.js' },   // ugyanaz a kód fut a Node-tesztben és a böngészőben
-  { from: 'core/szerkeszto-mag.js', to: 'free/vago/szerkeszto-mag.js' }   // 🪟 szerkesztőablak (2026-12-17): történet, EQ, idősáv — ugyanígy
+  { from: 'core/szerkeszto-mag.js', to: 'free/vago/szerkeszto-mag.js' },   // 🪟 szerkesztőablak (2026-12-17): történet, EQ, idősáv — ugyanígy
+  { from: 'core/szerkeszto-idovonal.js', to: 'free/vago/szerkeszto-idovonal.js' }   // ✂ 2. kör (2026-12-23): darabok, lejátszási lista, tengely
 ];
 
 /** Kimásolja a VAGO_LIB fájljait; hiányzó forrásnál HIBÁT dob (ne menjen ki félkész eszköz). */
