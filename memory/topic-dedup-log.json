@@ -1,15 +1,4 @@
 {
-  "2026-11-27": [
-    {
-      "at": "2026-11-27T05:52:58.096Z",
-      "source": "guide-ideas",
-      "rejected": "How to Use Copilot to Sort a Messy Inbox Into Urgent, Later and Skip Piles",
-      "closest": "How to Triage and Clean Up an Overwhelming Inbox with Copilot",
-      "score": 0.91,
-      "by": "embedding",
-      "unresolved": 0
-    }
-  ],
   "2026-11-28": [
     {
       "at": "2026-11-28T05:29:12.209Z",
@@ -878,6 +867,62 @@
       "rejected": "How to Try a Trending Gemini Prompt Safely and Make It Your Own",
       "closest": "How to Write a Gemini Image Prompt That Gets Close to What You Pictured",
       "score": 0.848,
+      "by": "embedding",
+      "unresolved": 0
+    }
+  ],
+  "2026-12-23": [
+    {
+      "at": "2026-12-23T04:34:00.395Z",
+      "source": "guide-ideas",
+      "rejected": "Can AI Help You Write a Book? Brainstorm Ideas and Pick the Strongest One",
+      "closest": "How to Brainstorm a Book Idea With AI and Shape It Into a One-Page Plan",
+      "score": 0.843,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-23T04:34:01.063Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use ChatGPT to Turn a Rough Book Idea Into a Chapter-by-Chapter Outline",
+      "closest": "How to Brainstorm a Book Idea With AI and Shape It Into a One-Page Plan",
+      "score": 0.83,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-23T04:35:09.855Z",
+      "source": "guide-balance",
+      "rejected": "Plan a week of dinners from the food already in your fridge",
+      "closest": "How to Plan a Week's Meals from What's Already in Your Fridge",
+      "score": 0.896,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-23T04:35:10.805Z",
+      "source": "guide-balance",
+      "rejected": "Rewrite a tough work email so it sounds calm and clear",
+      "closest": "Draft a calm, professional reply to a frustrating work email",
+      "score": 0.888,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-23T04:35:12.731Z",
+      "source": "guide-balance",
+      "rejected": "Practice a job interview by letting Le Chat play the interviewer",
+      "closest": "Practice a Job Interview With Le Chat: 5 Sample Questions and Instant Feedback",
+      "score": 0.822,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2026-12-23T04:35:13.699Z",
+      "source": "guide-balance",
+      "rejected": "Turn a list of places into a simple weekend trip plan",
+      "closest": "Plan a week-long trip itinerary with Copilot from a simple destination list",
+      "score": 0.84,
       "by": "embedding",
       "unresolved": 0
     }

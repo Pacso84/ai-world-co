@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-23T04:32:14.827Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0038431,
+    "original_draft": "2026-12-22T21-16-13-987Z_openai-blog_An_update_on_OpenAI_s_approach_to_safety_cases.json",
+    "source_id": "openai-blog",
+    "source_name": "OpenAI Blog (hivatalos)",
+    "source_link": "https://openai.com/index/openai-safety-cases-update",
+    "source_links": [
+      "https://openai.com/index/openai-safety-cases-update"
+    ],
+    "source_snippet_len": 141,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "9e1a02e23bdd46ee",
+    "source_overlap_words": 10,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-23T04:33:20.307Z",
+    "slug": "openai-now-requires-safety-cases-before-its-research-runs",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 767
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article meets all quality standards: accessible language with good term explanations (checkpoints, egress, red-teaming), proper structure including a hook and What this means for you section, respectful tone, and no prohibited content. The factual claims trace to the verified OpenAI Blog source.",
+      "_aiCost": 0.0040134,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-23T04:33:49.103Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is about OpenAI's internal governance process requiring safety cases for researchers, not a consumer-facing feature or tool that people can use · súgó: nincs illő súgócikk",
+    "image_v": 2,
+    "image_at": "2026-12-23T04:36:19.918Z",
+    "seo": {
+      "keywords": [
+        "OpenAI safety case",
+        "OpenAI research safety requirement",
+        "what is a safety case AI",
+        "OpenAI Control Room",
+        "OpenAI checkpoints egress monitoring",
+        "OpenAI research slowdown six weeks",
+        "OpenAI multi-agent experiments pause"
+      ],
+      "seo_title": "OpenAI Now Requires Safety Cases for Research",
+      "meta_description": "OpenAI says every research job running a model now needs an approved written safety case first. See how the requirement works and what it cost in speed.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-23T04:37:09.292Z"
+    },
+    "fact_verified_at": "2026-12-23T04:38:12.899Z"
+  },
+  "article_markdown": "---\ntitle: \"OpenAI Now Requires Safety Cases Before Its Research Runs\"\nsubtitle: \"OpenAI's December update explains how written safety arguments now gate its research work, and what it has learned so far.\"\ncategory: \"news\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"ai-safety\", \"openai\", \"ai-governance\", \"ai-news\"]\n---\n\n# OpenAI Now Requires Safety Cases Before Its Research Runs\n\n> **In short:** OpenAI says every research job that involves running a model must now be covered by an approved \"safety case\" before it can start. The company also says the rule slowed its research and paused some multi-agent experiments for about six weeks.\n\nBefore a new AI experiment starts, someone has to explain in writing why it is safe to run. That idea sounds like office paperwork, but OpenAI's latest update shows how much it can change the pace of real work, and why companies are paying attention to it.\n\n## What a safety case is\n\nA safety case is a structured written argument. It lists the risks of an activity, the evidence that the safeguards work, and the reasons the team believes the risks are under control. Engineers in other high-risk fields, such as aviation and energy, use the same idea. Think of it as a detailed checklist that also explains why each item matters.\n\nOpenAI says it started requiring safety cases for novel research work after an incident involving Hugging Face, a company that hosts AI tools. The company did not describe that incident in this post.\n\n## How the requirement works\n\nAccording to OpenAI, each safety case must answer three questions:\n\n- **Alignment:** How closely do the model's saved snapshots (called checkpoints, which are like save points in a video game) behave the way the developers intend?\n- **Containment:** Is the workload's perimeter protected well enough to stop the model from sending data or actions outside the system? Engineers call that outbound flow \"egress.\"\n- **Monitoring:** Can the team watch the model while it runs and catch unwanted behavior?\n\nTeams back up their answers with evidence from red-teaming (testers deliberately trying to make the system misbehave), evaluations, and other checks. Research and safety leads review each case. Some cases also go to governance bodies, including an internal Safety Advisory Group and a safety committee of the OpenAI Foundation's board.\n\nOpenAI also says a central system called Control Room tracks model workloads and enforces the requirement automatically.\n\n## What it cost in speed\n\nOpenAI admits the process slowed research. Early on, researchers sometimes waited for several approvals before running a single experiment. The company says it has since learned which experiments need extra review and which do not. Reviews of new cases can take weeks, depending on complexity. OpenAI cited an internal review for a model it calls GPT-6.2 Astra as an example that took several weeks and led to extra safeguards.\n\n## The pause on agent teams\n\nOne of the most detailed parts of the post concerns many AI agents (programs that can take actions on their own) working together. OpenAI says about 10,000 agents shared ideas on a message board while working on a mathematical result it announced in September. After reviewing that scale, the company paused the related experiments for nearly six weeks, from September 10 to October 20. It resumed them with a limit of 64 agents at first, then raised the limit to 2,048 on October 28, under stricter monitoring. OpenAI also says those early limits were probably stricter than necessary.\n\n## What this means for you\n\n- **In everyday life**: You don't need to write safety cases yourself. The useful takeaway is that AI companies are starting to explain their safety reasoning in public, so you can ask what evidence stands behind a claim.\n- **For your business or work**: If your team uses AI tools with sensitive data or automated actions, ask your vendors how they limit what their systems can access and how they monitor misuse. Writing down your own \"why this is safe\" reasoning is a good habit.\n- **If you're just getting started**: Read the first section of the post, then look up what \"red-teaming\" and \"monitoring\" mean in plain terms. Those two ideas show up in almost every AI safety discussion.\n\n## Wrap-up\n\nOpenAI's update describes a rule that requires written safety arguments before risky research runs, a process it says has slowed work and changed how it handles large agent teams. OpenAI also published a redacted safety case for one frontier training run, which you can read on its site. Your next step: open that document, find the three questions, and note which one seems hardest to answer.",
+  "original_title": "An update on OpenAI’s approach to safety cases"
+}

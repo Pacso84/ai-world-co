@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-use-ai-to-get-honest-feedback-on-your-first-book-draf",
+    "company": "",
+    "tool": "",
+    "icon": "🔍",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": {
+      "kifejezes": "can ai help me write a book",
+      "forras": [
+        "google-javaslat"
+      ],
+      "datum": "2026-12-23"
+    },
+    "extra_slot": null,
+    "written_at": "2026-12-23T04:34:56.694Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0062954,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-23T04:35:01.116Z",
+    "slug": "how-to-get-honest-ai-feedback-on-your-book-draft-without-losing-your-v",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1449
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 8,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid beginner guide with clear step-by-step instructions, practical examples, and helpful 'you'll know it worked when' checkpoints throughout. The article covers all essential points without condescension and includes useful fallbacks for readers whose screens may look different. No cliches, respectful tone, and appropriate audience fit for everyday people wanting AI writing feedback.",
+      "_aiCost": 0.003345,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-23T04:36:40.018Z",
+    "seo": {
+      "keywords": [
+        "AI feedback on book draft",
+        "use AI chatbot to edit manuscript",
+        "AI notes on chapter pacing",
+        "AI book editing without rewriting",
+        "get feedback on my novel with AI",
+        "AI prompt for manuscript review",
+        "keep my voice when editing with AI"
+      ],
+      "seo_title": "How to Get Honest AI Feedback on Your Book Draft",
+      "meta_description": "Paste one chapter at a time into an AI chatbot and ask for notes on pacing, unclear passages and repeated ideas, while keeping your own wording.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-23T04:37:13.871Z"
+    },
+    "fact_verified_at": "2026-12-23T04:38:02.249Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Get Honest AI Feedback on Your Book Draft Without Losing Your Voice\"\nsubtitle: \"Paste one chapter at a time, ask for notes on pacing, unclear passages and repeated ideas, and keep every sentence in your own words.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"writing\", \"feedback\", \"ai-chatbots\"]\n---\n\n# How to Get Honest AI Feedback on Your Book Draft Without Losing Your Voice\n\n> **In short:** Paste one chapter at a time into an AI chatbot, ask for specific notes on pacing, unclear passages and repeated ideas, and tell it not to rewrite your words. The most important thing to know: it can point out problems, but it cannot judge whether readers will love your book.\n\nA first draft is personal, and sharing it can feel exposing. This guide shows you how to use an AI chatbot as a patient first reader. By the end, you will have a list of specific notes on one chapter, and you will know how to stop the assistant from quietly rewriting your sentences. No experience with AI is needed.\n\n## Before you start\n\n- **An AI chatbot account.** Any mainstream assistant, such as ChatGPT, Gemini or Claude, can handle this. Free versions exist, but limits on message length and daily use vary and change, so check the official website for current details.\n- **Your manuscript as a file** on your computer, in a word processor or similar program, plus a backup copy.\n- **Time:** about 60 to 90 minutes for one chapter, including the first read-through of the notes.\n\n## Step 1 — Save a backup and choose one chapter\n\nBefore anything else, make a copy of your manuscript file so the original stays safe. Open your draft and pick a single chapter, ideally one you have already revised once. Select all the text in that chapter and copy it. Most programs let you press Ctrl+C on Windows or Command+C on a Mac. You do not need to copy the whole book. Working with one chapter keeps the feedback focused and makes each note easy to check against the page.\n\nYou'll know it worked when the chapter text is copied and you have a separate backup file saved on your computer.\n\n## Step 2 — Open a new chat and set your ground rules\n\nStart a brand-new chat with your assistant. A chat is simply one conversation thread, and starting fresh keeps old instructions from mixing in. Look for the message box at the bottom of the screen. Type your ground rules there first, before any chapter. These rules matter most, because they tell the assistant its job is to notice problems, not to rewrite your work. Replace the bracketed parts with your own details.\n\n💬 Example: \"I'm writing a [book genre] for [target reader]. I will paste one chapter at a time. Point out pacing problems, unclear passages and repeated ideas. Do not rewrite anything, and keep my wording and tone exactly as they are.\"\n\nIf the screen looks different, look for a button like \"new chat\" or a pencil icon near the top. Your assistant's help center will show you where to start a fresh conversation.\n\nYou'll know it worked when your message appears in the chat and the assistant replies, usually confirming it will wait for your chapter.\n\n## Step 3 — Paste your chapter\n\nClick inside the message box, paste the chapter with Ctrl+V or Command+V, and add a short label above it so the assistant knows what it is reading. Then send the message using the send button, usually an arrow or paper-plane icon beside the box. Very long chapters may be refused or cut short. If that happens, split the chapter at a scene break and send the first half. Keep track of where you stopped so you can send the second half next.\n\n💬 Example: \"Here is Chapter [number] of my [book title] manuscript. It covers [one-sentence summary of the chapter].\"\n\nIf you can't find the send button, try pressing Enter, which often sends the message.\n\nYou'll know it worked when your chapter appears as your message and a reply starts appearing beneath it.\n\n## Step 4 — Ask for three kinds of notes, one at a time\n\nNow ask for specific notes. A vague question like \"What do you think?\" often gets general praise, so be concrete. Start with pacing, meaning where the chapter drags or rushes. Then ask for unclear passages, and finally for repeated ideas. Ask for the first five words of each spot so you can find it quickly. If a note confuses you, ask the assistant to explain it in simpler words. Notes can vary in quality, so judge each one against your own reading.\n\n💬 Example: \"Tell me where this chapter's pacing drags or rushes. For each spot, give the first five words and one sentence explaining why. Don't suggest replacement wording.\"\n\nIf the answer is long and general, reply with: \"Be more specific and point to exact sentences in the chapter.\"\n\nYou'll know it worked when each note names a spot you can find in your own text and explains the reason in plain words.\n\n## Step 5 — Check that your voice survived\n\nAI tools sometimes slide into rewriting, even when you told them not to, so this check matters. Read the assistant's answer and look for any sentence it wrote in its own style. If you find one, do not use it. Instead, ask the assistant to name the sentences it would change and say why, without writing new versions. You can then compare its reasons with your own sense of the sentence. If a suggestion would flatten your rhythm or your favorite word choices, skip it. The final decision is always yours.\n\n💬 Example: \"Did you write any replacement sentences in that answer? If so, don't use them. Instead, tell me which of my sentences feels weakest and why, without rewriting it.\"\n\nIf it keeps rewriting, start a new chat and repeat the ground rules from Step 2.\n\nYou'll know it worked when the notes point to your sentences rather than offering new prose.\n\n## Step 6 — Keep a running list and make the edits yourself\n\nCopy the useful notes into a separate document, one line per note, with the chapter number beside each one. Then repeat Steps 2 to 5 for every chapter, opening a new chat each time so the rules stay clear. When you revise, make every change yourself in your manuscript, and keep only the ones that sound like you. Reading your revised chapter aloud is a good final check, because your ear often catches what the notes missed.\n\n💬 Example: \"Chapter [number]: slow pacing starting with [first five words], repeated idea about [topic].\"\n\nYou'll know it worked when you have one notes file covering every chapter you've reviewed, and your edits live in your own manuscript.\n\n## Common mistakes\n\n- **Pasting the whole manuscript at once.** Long text usually gets shallow, scattered notes. Fix it by sending one chapter per chat, as in Steps 1 and 3.\n- **Accepting rewrites as the answer.** It's tempting to paste in the assistant's version. Fix it by asking only for notes, then making each edit yourself, as in Steps 5 and 6.\n- **Sharing unpublished work without checking privacy.** Your draft is valuable. Fix it by reading your assistant's privacy or data help page before pasting, and choosing the settings you are comfortable with.\n\n## What this means for you\n\n- **In everyday life:** A memoir or family history is a good first project, because your voice matters most there, and a patient reader can point to the parts where your story loses the thread.\n- **For your business or work:** A nonfiction book or a long report you are writing for your job can benefit from the same pacing and clarity notes, which helps busy readers stay with the material.\n- **If you're just getting started:** Paste one paragraph you already like and ask whether it is clear. That single test teaches you how the tool responds before you commit to a full chapter.\n\nThe honest limit: the assistant can show you where a passage feels slow or confusing, but it cannot tell you whether readers will love your story. It can also miss things that a human editor who knows your genre would catch.\n\n## Try it now\n\nOpen a new chat, paste one paragraph from your draft, and send the ground-rules message from Step 2 first. Then ask, \"Which sentence in this paragraph is least clear, and why?\" Read the answer and decide for yourself what to change.",
+  "original_title": "How to Use AI to Get Honest Feedback on Your First Book Draft Without Losing Your Voice"
+}

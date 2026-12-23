@@ -1,21 +1,36 @@
 {
-  "at": "2026-12-21T03:44:28.492Z",
-  "probak": 3,
+  "at": "2026-12-23T04:35:30.862Z",
+  "probak": 6,
   "sikeres": 0,
   "sikertelen": [
     {
-      "cim": "How to Ask Gemini to Build a Packing List for Any Trip, Step by Step",
-      "eszkoz": "Gemini",
+      "cim": "How to Use Proton AI Assistant for Research Without Uploading Your Files",
+      "eszkoz": "Lumo",
+      "ok": "a cikkből nem írható útmutató"
+    },
+    {
+      "cim": "Asking MiniMax Code to Explain a Script Before You Run It",
+      "eszkoz": "MiniMax Code",
       "ok": "nincs illő súgócikk"
     },
     {
-      "cim": "How to Use Copilot in OneNote to Draft an Email From Your Bullet Points",
-      "eszkoz": "Microsoft Copilot",
-      "ok": "a súgócikk túl rövid"
+      "cim": "Cleaning Up a Messy Spreadsheet Export with MiniMax Code",
+      "eszkoz": "MiniMax Code",
+      "ok": "nincs illő súgócikk"
     },
     {
-      "cim": "How to Build a Two-Week Study Schedule With Duck.ai",
-      "eszkoz": "Duck.ai",
+      "cim": "How to Use Brave Leo to Summarize a Long Article Without Leaving the Page",
+      "eszkoz": "Brave Leo",
+      "ok": "a súgó csak termékoldal — csak bevezető írható"
+    },
+    {
+      "cim": "How to Turn a Long Report into Five Plain-English Bullet Points",
+      "eszkoz": "Z.ai",
+      "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Write a Calm Reply to an Angry Customer Email",
+      "eszkoz": "Z.ai",
       "ok": "nincs illő súgócikk"
     }
   ]

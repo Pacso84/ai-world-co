@@ -8841,7 +8841,7 @@
       "proposed_at": "2026-11-12T04:57:00.814Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:32:32.464Z",
+        "at": "2026-12-23T04:34:02.068Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -8957,7 +8957,7 @@
       "proposed_at": "2026-11-12T04:58:40.694Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-12-08T09:32:32.464Z",
+        "at": "2026-12-23T04:34:02.068Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -8975,7 +8975,7 @@
       "proposed_at": "2026-11-12T04:58:41.908Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-12-08T09:32:32.464Z",
+        "at": "2026-12-23T04:35:13.899Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -9228,9 +9228,9 @@
       "proposed_at": "2026-11-17T05:47:22.782Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:32:32.464Z",
+        "at": "2026-12-23T04:34:02.068Z",
         "ok": false,
-        "ok_ok": "nincs illő súgócikk"
+        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -9247,7 +9247,7 @@
       "proposed_at": "2026-11-17T05:47:23.463Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:32:32.464Z",
+        "at": "2026-12-23T04:35:13.899Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9266,7 +9266,7 @@
       "proposed_at": "2026-11-17T05:47:24.214Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:32:32.464Z",
+        "at": "2026-12-23T04:35:13.899Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9491,7 +9491,7 @@
       "proposed_at": "2026-11-23T04:41:53.623Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:34:17.546Z",
+        "at": "2026-12-23T04:35:13.899Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9510,7 +9510,7 @@
       "proposed_at": "2026-11-23T04:41:55.320Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:34:17.546Z",
+        "at": "2026-12-23T04:35:13.899Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9594,7 +9594,7 @@
       "proposed_at": "2026-11-23T04:42:27.236Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-12-08T09:34:17.546Z",
+        "at": "2026-12-23T04:35:13.899Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -10676,7 +10676,7 @@
       "proposed_at": "2026-12-03T09:17:13.287Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-12-09T00:14:30.522Z",
+        "at": "2026-12-23T04:34:02.068Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -11493,7 +11493,12 @@
         "file": "ARTICLE_2026-12-22T05-14-44-616Z_github-copilot-changelog_Claude_Opus_5_6_and_Claude_Sonnet_5_6_in_GitHub_Co.json",
         "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot"
       },
-      "created_at": "2026-12-22T05:17:27.701Z"
+      "created_at": "2026-12-22T05:17:27.701Z",
+      "horgony": {
+        "at": "2026-12-23T04:34:02.068Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-use-kimi-k3-2-flash-for-everyday-tasks",
@@ -11509,7 +11514,12 @@
         "file": "ARTICLE_2026-12-22T05-15-03-377Z_kimi-blog_Meet_Kimi_K3_2_Flash__Our_First_Flash_Model_for_Ev.json",
         "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work"
       },
-      "created_at": "2026-12-22T05:17:41.788Z"
+      "created_at": "2026-12-22T05:17:41.788Z",
+      "horgony": {
+        "at": "2026-12-23T04:34:02.068Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     },
     {
       "id": "how-to-share-a-photo-with-an-ai-assistant-without-giving-awa",
@@ -11532,13 +11542,45 @@
         "datum": "2026-12-22"
       },
       "written_at": "2026-12-22T05:18:41.423Z"
+    },
+    {
+      "id": "how-to-use-ai-to-get-honest-feedback-on-your-first-book-draf",
+      "company": "",
+      "tool": "",
+      "title": "How to Use AI to Get Honest Feedback on Your First Book Draft Without Losing Your Voice",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Paste one chapter at a time and ask the AI to point out pacing, unclear passages and repeated ideas, while instructing it to keep your wording and tone rather than rewriting the chapter for you.",
+      "status": "done",
+      "icon": "🔍",
+      "proposed_at": "2026-12-23T04:34:02.035Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "can ai help me write a book",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-23"
+      },
+      "written_at": "2026-12-23T04:34:56.695Z"
+    },
+    {
+      "id": "build-a-study-plan-for-an-exam-in-30-minutes",
+      "company": "Mistral",
+      "tool": "Le Chat",
+      "title": "Build a study plan for an exam in 30 minutes",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Give Le Chat your exam date, the topics you need to cover and how many hours a day you can study, and turn the reply into a simple day-by-day checklist.",
+      "status": "todo",
+      "icon": "📚",
+      "priority": "balance",
+      "proposed_at": "2026-12-23T04:35:12.096Z",
+      "proposed_by": "guide-balance"
     }
   ],
   "trend_proba": [
-    {
-      "kifejezes": "can ai help with daily tasks",
-      "at": "2026-10-24T02:31:25.449Z"
-    },
     {
       "kifejezes": "claude record a skill",
       "at": "2026-10-25T02:16:18.936Z"
@@ -11670,6 +11712,10 @@
     {
       "kifejezes": "gemini trending prompt boys",
       "at": "2026-12-22T05:17:42.028Z"
+    },
+    {
+      "kifejezes": "can ai help me write a book",
+      "at": "2026-12-23T04:33:49.299Z"
     }
   ]
 }

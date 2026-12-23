@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-23T04:32:55.407Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037836,
+    "original_draft": "2026-12-22T21-16-13-987Z_google-gemini_How_we_got_Gemini_back_to_the_frontier.json",
+    "source_id": "google-gemini",
+    "source_name": "Google Gemini termékhírek (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    ],
+    "source_snippet_len": 131,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "ba093609bb03cb73",
+    "source_overlap_words": 15,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-23T04:33:13.608Z",
+    "slug": "what-google-s-gemini-neon-and-helium-models-mean-for-everyday-users",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 764
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer that clearly defines technical terms (post-training, agent, token) in accessible language. The source supports the named individuals, error-reduction percentages, and token efficiency claims. Google's internal model comparisons follow the rules. The 'What this means for you' section is appropriately segmented for different user levels, and the wrap-up provides a practical next step. Minor note: future editors may want to verify Helium's availability details as they could change.",
+      "_aiCost": 0.0031962,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-23T04:33:41.212Z",
+    "guide_worthy": false,
+    "pairing_reason": "Article describes internal model improvements (Gemini Neon/Helium training changes) not a user-facing feature; there is no specific tool, setting, or action for users to take",
+    "image_v": 2,
+    "image_at": "2026-12-23T04:36:03.602Z",
+    "seo": {
+      "keywords": [
+        "what is google gemini neon",
+        "google gemini neon model",
+        "gemini helium model",
+        "gemini app agent default model",
+        "google gemini multi-step tasks",
+        "google gemini models explained"
+      ],
+      "seo_title": "What Is Google's Gemini Neon and Helium?",
+      "meta_description": "Neon is a reliable collaborator for code and multi-step work, and Helium is built for speed and is now the Gemini app agent's default.",
+      "keresesek": [
+        "what is google gemini neon"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-23T04:37:03.986Z"
+    },
+    "fact_verified_at": "2026-12-23T04:38:26.309Z"
+  },
+  "article_markdown": "---\ntitle: \"What Google's Gemini Neon and Helium Models Mean for Everyday Users\"\nsubtitle: \"Google says its newer Gemini models are built to be more reliable at multi-step tasks, and Helium is now the default in the Gemini app agent.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"gemini\", \"google\", \"ai-models\", \"agents\", \"news\"]\n---\n\n# What Google's Gemini Neon and Helium Models Mean for Everyday Users\n\n> **In short:** Google says it rebuilt how it trains Gemini and has since released several new models, including Neon and Helium. Helium is now the default model for the new Gemini agent in the Gemini app, so everyday tasks may feel faster and more dependable.\n\nIf you have used an AI chatbot and wondered why some answers feel sharp while others miss the point, the training behind the model matters a lot. Google recently shared how its Gemini team got its newest models back to the front of the field, and the changes are easy to notice in daily use.\n\n## What Google changed\n\nMelvin Johnson, a vice president at Google DeepMind (Google's central AI research group) who leads what the company calls post-training, described the work in a question-and-answer post. Post-training is the extra stage after a model's first big learning phase, where engineers teach it how to behave, follow instructions and stop or continue at the right moments.\n\nJohnson says the team went back to basics. They rebuilt their training data and evaluation tests from the ground up, especially for agentic coding. An agent is an AI that does not just answer; it takes several steps on your behalf, such as writing code, opening files or running a series of tasks. Google also says it ran fast experiments on smaller models first, then applied those lessons to a larger new base model.\n\n## The two models you're most likely to meet\n\n- **Gemini Neon** is described as a reliable collaborator for code and multi-step work. Google says it is better at knowing when to keep going and when to stop. Compared with the earlier Gemini Carbon, Google reports that Neon cut two kinds of errors: quitting too early (which it calls under-service) and doing more than you asked (which it calls overreach). The company gives figures of 43% and 13% for those two areas.\n- **Gemini Helium** is built for speed and efficiency. Google says that at its default thinking setting it matches the top intelligence score of the earlier Gemini Hydrogen while using more than 40% fewer output tokens. A token is a small chunk of text, roughly a word or part of one, and fewer tokens usually means faster, lighter work.\n\nGoogle also describes a team setup: Neon can plan a larger task while Helium runs smaller pieces in parallel as a subagent, handling research or file lookups. Think of it like a project manager (Neon) handing out quick jobs to a fast assistant (Helium).\n\n## What this means for you\n\n- **In everyday life**: If you use Gemini for planning a trip, summarizing an article or sorting a to-do list, a model tuned for quick, steady work is the kind of change you are most likely to feel.\n- **For your business or work**: If you use Gemini for drafting, research or spreadsheet help, Google says Helium is also offered across its developer and enterprise tools. Check your organization's setup before changing how your team works.\n- **If you're just getting started**: Open the Gemini app and ask it one multi-step request, such as \"Make a three-day packing list for a rainy trip, then sort it by what I already own.\" Notice where it stops and asks for more information. That shows you how it handles the back-and-forth.\n- **If you already use it**: Try giving Gemini a longer task with a clear finish line, such as \"Draft the email, then check it for tone and list any facts I should verify.\" Compare the result with what you got a few months ago.\n\nGoogle also says Helium is available in AI Mode in Search for Google AI Pro and Ultra subscribers. Plan details and current pricing are on Google's official pages, so check there before you decide which plan fits you.\n\n## Wrap-up\n\nGoogle says its newer Gemini models were trained with a fresh approach, aimed at reliable multi-step help and quick everyday work. Helium is already the default for the new Gemini agent in the Gemini app. Today, open the Gemini app and give it one small, multi-step task. You will quickly see how it handles the job from start to finish.",
+  "original_title": "How we got Gemini back to the frontier"
+}

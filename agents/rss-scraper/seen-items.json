@@ -1301,10 +1301,6 @@
     "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/deploying-real-time-personalized-speech-with-qwen3-tts-on-amazon-sagemaker-ai/",
-    "https://aws.amazon.com/blogs/machine-learning/how-datacor-built-self-service-rental-analytics-with-amazon-quick-sight/",
-    "https://aws.amazon.com/blogs/machine-learning/multi-region-training-with-amazon-sagemaker-hyperpod-and-qumulo/",
-    "https://aws.amazon.com/blogs/machine-learning/grok-4-7-is-now-available-on-amazon-bedrock/",
     "https://aws.amazon.com/blogs/machine-learning/build-real-time-voice-applications-with-vllm-omni-on-sagemaker-ai-part-1/",
     "https://aws.amazon.com/blogs/machine-learning/generate-images-and-video-with-vllm-omni-on-sagemaker-ai-part-2/",
     "https://aws.amazon.com/blogs/machine-learning/automating-amazon-textract-adapter-lifecycle-management-across-accounts/",
@@ -1600,7 +1596,11 @@
     "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
     "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
     "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
-    "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/"
+    "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/",
+    "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+    "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+    "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+    "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -2636,7 +2636,9 @@
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-data-security-prevention-recovery-controls",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/campaign-performance-data-product-snowflake-coco-python",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/mcp-gateway-governed-tools-snowflake-ai",
-    "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-trends"
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-trends",
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/cortex-ai-functions-2026-recap",
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/cortex-ai-functions-prompt-caching"
   ],
   "together": [
     "https://www.together.ai/blog/announcing-our-series-c",
@@ -2752,7 +2754,11 @@
     "https://www.pinecone.io/compare/best-vector-databases-for-multi-tenant-apps/",
     "https://www.pinecone.io/compare/best-vector-databases/",
     "https://www.pinecone.io/blog/naughty-nice-next-2026/",
-    "https://www.pinecone.io/learn/code-search/"
+    "https://www.pinecone.io/learn/code-search/",
+    "https://www.pinecone.io/learn/rag-chatbot-company-docs/",
+    "https://www.pinecone.io/learn/pgvector-slow-large-tables/",
+    "https://www.pinecone.io/learn/ai-agent-tenant-isolation/",
+    "https://www.pinecone.io/learn/ai-agent-memory/"
   ],
   "ibm": [
     "https://research.ibm.com/blog/ponder-this-july-2026?utm_medium=rss&utm_source=rss",
@@ -3376,7 +3382,8 @@
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBHd2RDemtRS0UwaTE2LVRpb3lPWWg4aUFWbWFqajRNRlpsQko0ZFc1b3FpcDlWT0g3YWFkRTN3S1ZfSWlKUTRnMldUdVQ2UHJid2ZyaXNVZDJIMTR1WDNBcg?oc=5",
     "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2bGN6Rm1Sbkg0UDc1RlY3ZEJsS1ZRU0pYR0R0RUVrMWZPSFRzblZ5XzVTTE9RX1IxN256Ukh3SG9LMHZzQldKY21LdXBhbnZxbDdrWW0wZEJhSUJOVV90dWdsemRMb3Z4ZXY5Qg?oc=5",
     "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBPTWNjWE0xanhhcVdjSms2eHNGYVBvMzR6TEdlTHJ0OUhneXFVSDZyWHZySnQ3OWxESEJneTE4d1p2dkV5U2h3NVVCZFQyTGtDeTJDcm1wdFo?oc=5",
-    "https://news.google.com/rss/articles/CBMidEFVX3lxTFBvQ1FaWGlwbWo1N1RDczJOWXlBdUxPUjEtX0dxOWhoVnZ6eVJSQUxlR1g1NGZGeVBmb0NzLTlOa2lVdVlTaHV5Znp6VWJvZW5SQnlIZEpGRUxMazFET2dCUWhtZ0FlNnhIUkg2RlJqMEpUM2Jm?oc=5"
+    "https://news.google.com/rss/articles/CBMidEFVX3lxTFBvQ1FaWGlwbWo1N1RDczJOWXlBdUxPUjEtX0dxOWhoVnZ6eVJSQUxlR1g1NGZGeVBmb0NzLTlOa2lVdVlTaHV5Znp6VWJvZW5SQnlIZEpGRUxMazFET2dCUWhtZ0FlNnhIUkg2RlJqMEpUM2Jm?oc=5",
+    "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBOT20tVm1YUzhGV2tqV2ZGcVdBZ3hCQlVEdzZBNHQ2eDkwQmV5TThMcVdMSzVTQWN1aV9GYU1tMVJHNDJGdmxV?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
