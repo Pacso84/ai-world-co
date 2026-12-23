@@ -14,6 +14,7 @@ import {
   beszedSzavak, szavakAt, sorokba, srt, forrasIdo, alapModell, alapEszkoz, mobilEszkoz, MODELL_MB
 } from './mag.js';
 import { sorSzerkesztes, szavakJavitva, javitottakPotlasa } from './szerkeszto-mag.js';
+import { darabLista, listaEltolas, szavakListan } from './szerkeszto-idovonal.js';
 import { mentes } from './mentes.js';
 import { mmss } from './idosav.js';
 
@@ -62,7 +63,7 @@ function atir(ez, pcm, modell, jelez) {
 /**
  * @param {Record<string, HTMLElement>} el  a Felirat panel elemei: meret, fulek, mondatok, stilus, hely, nyelv, srt
  * @param {object} S   a lap szövegei
- * @param {object} st  a szerkesztő élő állapota (elemzes, pcm16, megt, beall)
+ * @param {object} st  a szerkesztő élő állapota (elemzes, pcm16, hosszS, lista, beall)
  * @param {{beallitas(uj:object):void, munkaIndit(nev:string, szoveg:string, leallit:()=>void):void,
  *   munkaHalad(nev:string, szazalek:number, szoveg:string):void, munkaVege(nev:string):void, kesz():void, nev():string}} cb
  *   kesz: a felismerés véget ért (szavakkal vagy hibával) → a vezérlő számoljon újra mindent · nev: a letöltött fájl neve kiterjesztés nélkül
@@ -132,14 +133,20 @@ export function feliratLetrehoz(el, S, st, cb) {
     return utolso.szavak;
   }
 
-  /** A feliratsorok a VÁGOTT idővonalon. */
+  /** A feliratsorok a VÁGOTT idővonalon. Ahol a lejátszás egy másik darabbal a videó más pontján folytatódik, új sor kezdődik. */
   function sorok() {
-    const mind = szavak() || [];
-    return sorokba(javitottakPotlasa(mind, szavakAt(mind, st.megt), st.megt));
+    const darabok = darabLista(st.beall, st.hosszS), reszek = [];
+    szavakListan(szavak() || [], st.lista, darabok, { szavakAt, javitottakPotlasa }, st.hosszS).forEach((x, i, mind) => {
+      const e = i ? mind[i - 1].elofordulas : -1;
+      if (!i || (e !== x.elofordulas && darabok[e].end !== darabok[x.elofordulas].start)) reszek.push([]);
+      reszek[reszek.length - 1].push(x);
+    });
+    return reszek.flatMap((r) => sorokba(r));
   }
 
   const szoveg = (sor) => sor.szavak.map((x) => x.w).join(' ');
-  const sorKulcs = (sor) => aktiv().sorszam + ':' + sor.szavak[0].kulcs;
+  // duplázott darabnál ugyanaz a szó kétszer szerepel: az `elofordulas` (a darab indexe) különbözteti meg
+  const sorKulcs = (sor) => aktiv().sorszam + ':' + sor.szavak[0].elofordulas + ':' + sor.szavak[0].kulcs;
 
   /** Egy sor új szövege → egy lépés a történetben. */
   function ment(sor, uj) {
@@ -147,10 +154,14 @@ export function feliratLetrehoz(el, S, st, cb) {
     const f = aktiv(), mind = szavak();
     const benne = new Set(sor.szavak.map((x) => x.kulcs));
     const regi = mind.filter((x) => benne.has(x.kulcs));          // a sor szavai az EREDETI idővel
+    // vissza a forrásidőre, csak a sor saját darabjaiban: a darab elején álló szó különben az előző darab végére esne
+    const [k0, k1] = [sor.szavak[0], sor.szavak[sor.szavak.length - 1]].map((x) => x.elofordulas);
+    const eltolas = listaEltolas(st.lista, st.lista.findIndex((s) => s.k === k0)), helyi = st.lista.filter((s) => s.k >= k0 && s.k <= k1);
+    const forras = (t) => forrasIdo(t - eltolas, helyi);
     // az idő a VÁGOTT idővonalon oszlik el: a sor közepén kivágott szünetre így nem kerülhet beírt szó
     const ujak = sorSzerkesztes(sor.szavak, uj).filter((x) => x.w).map((x) => {
       const i = sor.szavak.findIndex((y) => y.start === x.start && y.end === x.end);   // az ideje nem változott → marad az eredeti
-      return Object.assign(x, i < 0 ? { start: forrasIdo(x.start, st.megt), end: forrasIdo(x.end, st.megt) } : { start: regi[i].start, end: regi[i].end });
+      return Object.assign(x, i < 0 ? { start: forras(x.start), end: forras(x.end) } : { start: regi[i].start, end: regi[i].end });
     });
     // egy id-hez a szomszéd sorban is tartozhat szó (egy szóból több lett) → az érintett id-k teljes listája újraépül
     const lista = mind.flatMap((x) => (x === regi[0] ? ujak : benne.has(x.kulcs) ? [] : [x]));
@@ -216,7 +227,7 @@ export function feliratLetrehoz(el, S, st, cb) {
   /** A szót MOST tartalmazó sor nyílik: a nyitott mező mentése összeolvaszthatta a megkoppintott sort az előzővel. */
   function szoraNyit(szo) {
     lezar();
-    const most = sorok(), ahol = (mi) => most.find((s) => s.szavak.some((x) => x[mi] === szo[mi]));
+    const most = sorok(), ahol = (mi) => most.find((s) => s.szavak.some((x) => x[mi] === szo[mi] && x.elofordulas === szo.elofordulas));
     const sor = ahol('kulcs') || ahol('id');
     if (sor) nyit(sorKulcs(sor));
   }
@@ -226,7 +237,7 @@ export function feliratLetrehoz(el, S, st, cb) {
     const l = lenyomva;
     lenyomva = null;
     if (!l || mezo || Math.abs(ev.clientX - l.x) > 10 || Math.abs(ev.clientY - l.y) > 10) return;
-    const e = [...elemek.values()].find((x) => x.sor.szavak[0].kulcs === l.szo.kulcs);
+    const e = [...elemek.values()].find((x) => x.sor.szavak[0].kulcs === l.szo.kulcs && x.sor.szavak[0].elofordulas === l.szo.elofordulas);
     if (!e || !e.gomb.contains(ev.target)) szoraNyit(l.szo);
   });
 
@@ -264,7 +275,9 @@ export function feliratLetrehoz(el, S, st, cb) {
     const most = sorok();
     if (!most.length) return;
     fulre('szoveg');
-    nyit(sorKulcs(most.find((s) => s.szavak.some((x) => x.id === id)) || most.filter((s) => s.szavak[0].id < id).pop() || most[0]));
+    const elottiek = most.filter((s) => s.szavak[0].id < id);
+    nyit(sorKulcs(most.find((s) => s.szavak.some((x) => x.id === id))
+      || elottiek.reduce((m, s) => (m && m.szavak[0].id > s.szavak[0].id ? m : s), null) || most[0]));
   }
 
   // ── a panel ───────────────────────────────────────────────────────────────────

@@ -7,9 +7,13 @@
 // A hang is olyan, amilyen a kész videóé lesz (12-20, Task 8): a zajszűrt hang, ha kész, és a Hangszín (eq.js eqElo); a ◫ mindkettőt kihagyja.
 //
 // A forrásvideó (rejtett <video>) kockái + a felirat a vásznon, a kivágott részek átugrásával. A szerkesztő állapotát
-// (`st`) CSAK OLVASSA: megt, sorok, hosszS, beall.stilus, beall.hely.
-import { atszamol, aktivSor } from './mag.js';
+// (`st`) CSAK OLVASSA: lista, sorok, hosszS, beall.stilus, beall.hely, beall.darabok.
+//
+// 12-23 (2. kör, darabok): a lejátszási lista nem feltétlenül időrendi, és egy rész kétszer is szerepelhet → a videó idejéből nem
+// derül ki, hol tart a kész videó. Ezért az előnézet a lista INDEXÉT követi (`elo.akt`), a kész idő is abból számolódik.
+import { aktivSor } from './mag.js';
 import { feliratRajzol } from './felirat-rajz.js';
+import { darabLista, listaEltolas, aktivSzakasz } from './szerkeszto-idovonal.js';
 import { mmss } from './idosav.js';
 import { eqElo } from './eq.js';
 
@@ -23,12 +27,13 @@ const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész vide�
  *   fej: a lejátszófej az idősávon · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
  *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj vagy a Hangszín
  *   hangElter: az előnézetben most nem a beállított hang hallatszik (igen), vagy már rendben van
- * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(t:number):void, idoKiir(t:number):void,
+ * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(k:number, forras:number):void, idoKiir(t:number):void,
  *   hangIgazit():void, megall():void, most():number}}
  */
 export function elonezetLetrehoz(el, S, st, cb) {
-  // eredeti: amíg a ◫ nyomva van: { t, allt } (hol tartott, állt-e) — ilyenkor nincs átugrás és felirat
-  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null };
+  // eredeti: amíg a ◫ nyomva van: { t, darab, allt } (hol tartott, állt-e) — ilyenkor nincs átugrás és felirat
+  // akt: a lejátszási lista épp játszott eleme; k, darab: a darabjának indexe és id-je (a lista cseréje után ebből találjuk meg a helyét)
+  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '' };
   // a videóelem EGY, a fájlváltást is túléli: a hangja elemenként csak egyszer vezethető át a hangszín-láncba (createMediaElementSource)
   let elem = null, eq = null;
   const PLAY_IKON = el.play.innerHTML;
@@ -55,11 +60,11 @@ export function elonezetLetrehoz(el, S, st, cb) {
       elo.ctx = el.vaszon.getContext('2d');
       eloPoziciora();
     });
-    ['loadeddata', 'seeked'].forEach((n) => video.addEventListener(n, () => { if (enyem()) eloRajzol(); }));
-    video.addEventListener('ended', () => { if (enyem()) eloMegall(); });
+    ['loadeddata', 'seeked'].forEach((n) => video.addEventListener(n, () => { if (enyem()) eloRajzol(true); }));
+    video.addEventListener('ended', () => { if (enyem()) fajlVege(); });
     // a böngésző maga is megállíthatja vagy folytathatja (hívás, fülhallgató-gomb, másik hang) — a gomb kövesse;
-    // a `paused` a most érvényes állapot: egy későn érkező esemény így nem zavar bele
-    video.addEventListener('pause', () => { if (enyem() && video.paused) eloMegall(); });
+    // a `paused` a most érvényes állapot: egy későn érkező esemény így nem zavar bele. A videó végén az `ended` dönt (fajlVege)
+    video.addEventListener('pause', () => { if (enyem() && video.paused && !video.ended) eloMegall(); });
     video.addEventListener('play', () => { if (enyem() && !video.paused) { cb.indul(); eloFut(); } });
     video.addEventListener('error', () => {
       if (!enyem()) return;
@@ -75,7 +80,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   function eloLeallit() {
     const v = elo.video;
     eloMegall();
-    Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null });
+    Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null, akt: 0, k: 0, darab: '' });
     el.elotte.setAttribute('aria-pressed', 'false');
     if (eq) { eq.csere(null); eq.beallit(null); }   // a régi fájl szűrt hangja felszabadul
     if (v) { v.removeAttribute('src'); v.load(); }
@@ -85,41 +90,80 @@ export function elonezetLetrehoz(el, S, st, cb) {
     el.vaszon.hidden = false; el.play.disabled = false; el.elotte.disabled = false;
   }
 
-  const megtartottban = (t) => st.megt.some((d) => t >= d.start && t < d.end);
+  const benne = (s, t) => t >= s.start && t < s.end;
 
-  /** Ha a fej kivágott részen áll, a következő megtartott elejére megy (a végén túl: az elejére). */
+  /** A `k`. darabban a `t` forrásidőt tartalmazó vagy az utána következő szakasz; ha ott már csak csend van, a következő
+   *  darabok első szakasza; -1 = a lista vége. */
+  function kovetkezo(k, t) {
+    const i = aktivSzakasz(st.lista, k, t);
+    return i >= 0 ? i : st.lista.findIndex((s) => s.k > k);
+  }
+
+  /** A fej a lista `i`. elemében van; a videó ideje nem változik. */
+  function ideAll(i) {
+    const k = st.lista[i].k;
+    Object.assign(elo, { akt: i, k, darab: darabLista(st.beall, st.hosszS)[k].id });
+  }
+
+  /** A fej a lista `i`. elemének elejére ugrik. */
+  function ideUgrik(i) {
+    ideAll(i);
+    elo.video.currentTime = st.lista[i].start;
+  }
+
+  /** A fej helye a (talán megváltozott) listában: a saját darabjában marad; kivágott részről a következő lejátszható szakasz
+   *  elejére megy (a lista végén túl: az elejére). */
   function eloPoziciora() {
     const v = elo.video;
     if (!v || elo.hiba) return;
-    if (!elo.eredeti && !megtartottban(v.currentTime)) v.currentTime = (st.megt.find((d) => d.start >= v.currentTime) || st.megt[0]).start;
+    if (!elo.eredeti) {
+      const t = v.currentTime, d = darabLista(st.beall, st.hosszS), k = d.findIndex((x) => x.id === elo.darab);
+      // új fájl: a lista eleje; ha a darabja eltűnt, de a helye megvan (pl. ↶ a vágás után): ott marad
+      let i = k >= 0 ? kovetkezo(k, t) : elo.darab ? st.lista.findIndex((s) => benne(s, t)) : 0;
+      if (k < 0 && i < 0) i = kovetkezo(Math.min(elo.k, d.length - 1), -Infinity);   // törölt darab: ami a helyére került
+      i = Math.max(0, i);
+      if (benne(st.lista[i], t)) ideAll(i); else ideUgrik(i);
+    }
     eloRajzol();
   }
 
-  /** Ugrás az idősávról (eredeti idő). Kivágott részre esve a mozgás irányába eső megtartott rész a cél — különben
-   *  a balra lépegetés sosem jutna át egy vágáson. */
-  function ugras(t) {
+  /** Ugrás a `k`. darab `forras` idejére (az idősáv tengelyéről). Kivágott részre esve a mozgás irányába eső szakasz a cél —
+   *  különben a balra lépegetés sosem jutna át egy vágáson. */
+  function ugras(k, forras) {
     const v = elo.video;
     if (!v || elo.hiba) return;
-    let cel = t;
-    if (!megtartottban(t)) {
-      const elozo = st.megt.filter((d) => d.end <= t).pop(), kov = st.megt.find((d) => d.start > t);
-      if (elozo && (t < v.currentTime || !kov)) cel = Math.max(elozo.start, elozo.end - 0.05);
-      else if (kov) cel = kov.start;
+    const kov = kovetkezo(k, forras);
+    let i = kov, cel = forras;
+    if (kov < 0 || st.lista[kov].k !== k || !benne(st.lista[kov], forras)) {
+      const elozo = (kov < 0 ? st.lista.length : kov) - 1;
+      const vissza = k < elo.k || (k === elo.k && forras < v.currentTime);
+      if (elozo >= 0 && (vissza || kov < 0)) { i = elozo; cel = Math.max(st.lista[i].start, st.lista[i].end - 0.05); }
+      else cel = st.lista[i].start;
     }
+    ideAll(i);
     v.currentTime = cel;
     cb.fej(cel);
   }
 
-  function eloRajzol() {
+  /** A fej ideje a kész videóban. */
+  function keszIdo() {
+    const s = st.lista[elo.akt];
+    return listaEltolas(st.lista, elo.akt) + Math.max(0, Math.min(s.end, elo.video.currentTime) - s.start);
+  }
+
+  /** A mostani kocka és felirat a vászonra. Ugrás közben (amíg a kocka nincs kész) az utolsó kép marad, nem villan fekete;
+   *  `kesz`: a böngésző épp jelezte, hogy van új kocka. */
+  function eloRajzol(kesz = false) {
     const v = elo.video;
     if (!v || !elo.ctx || elo.hiba || !v.videoWidth) return;
-    const c = elo.ctx;
-    c.fillStyle = '#000'; c.fillRect(0, 0, elo.w, elo.h);
-    try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
-    const t = atszamol(v.currentTime, st.megt);
-    if (!elo.eredeti && t !== null && st.sorok.length) feliratRajzol(c, aktivSor(st.sorok, t), t, st.beall.stilus, elo.w, elo.h, st.beall.hely);
+    const c = elo.ctx, t = elo.eredeti ? 0 : keszIdo();
+    if (kesz || !(v.seeking || v.readyState < 2)) {
+      c.fillStyle = '#000'; c.fillRect(0, 0, elo.w, elo.h);
+      try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
+      if (!elo.eredeti && st.sorok.length) feliratRajzol(c, aktivSor(st.sorok, t), t, st.beall.stilus, elo.w, elo.h, st.beall.hely);
+    }
     cb.fej(v.currentTime);
-    idoKiir(t === null ? 0 : t);
+    idoKiir(t);
   }
 
   /** Az óra: a vágott videó ideje; amíg az eredeti fut, az eredetié. */
@@ -127,13 +171,23 @@ export function elonezetLetrehoz(el, S, st, cb) {
     el.ido.textContent = elo.eredeti ? mmss(elo.video.currentTime) + ' / ' + mmss(st.hosszS) : mmss(t) + ' / ' + mmss(cb.vagottHossz());
   }
 
+  /** A kész videó vége: megáll, és az elejére áll. */
+  function listaVege() {
+    eloMegall();
+    ideUgrik(0);
+    eloRajzol();
+  }
+
   function eloLep() {
     const v = elo.video;
     if (!v || v.paused) return;
-    if (!elo.eredeti && !megtartottban(v.currentTime)) {
-      const kov = st.megt.find((d) => d.start >= v.currentTime);
-      if (kov) v.currentTime = kov.start;       // a kivágott részt átugorjuk
-      else { eloMegall(); v.currentTime = st.megt[0].start; eloRajzol(); return; }
+    const s = st.lista[elo.akt], t = v.currentTime;
+    if (!elo.eredeti && !v.seeking && t >= s.end) {   // vége a szakasznak: a következő jön (a videóban akár visszafelé)
+      const kov = kovetkezo(s.k, t);
+      if (kov < 0) { listaVege(); return; }
+      // nem kell tekerni, ha a fej már ott van: háttérben lévő lapon túlfutott a vágáson, vagy a következő darab épp itt folytatódik
+      const x = st.lista[kov], folytonos = x.k === s.k || x.start === st.lista[kov - 1].end;
+      if (folytonos && benne(x, t)) ideAll(kov); else ideUgrik(kov);
     }
     eloRajzol();
     elo.raf = requestAnimationFrame(eloLep);
@@ -185,6 +239,16 @@ export function elonezetLetrehoz(el, S, st, cb) {
     playGomb(false);
   }
 
+  /** A videó végére ért. Átrendezett darabokkal innen még jöhet egy korábbi rész; különben a lista vége. */
+  function fajlVege() {
+    if (elo.video.ended === false) return;   // későn érkező esemény: a fej közben már máshol jár
+    if (elo.eredeti) { eloMegall(); return; }
+    const kov = kovetkezo(st.lista[elo.akt].k, Infinity);
+    if (kov < 0) { listaVege(); return; }
+    ideUgrik(kov);
+    eloIndit();
+  }
+
   el.play.addEventListener('click', () => {
     if (!elo.video || elo.hiba) return;
     if (!elo.video.paused) { eloMegall(); return; }
@@ -196,7 +260,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   function eredetiBe() {
     const v = elo.video;
     if (!v || elo.hiba || elo.eredeti) return;
-    elo.eredeti = { t: v.currentTime, allt: v.paused };
+    elo.eredeti = { t: v.currentTime, darab: elo.darab, allt: v.paused };
     el.elotte.setAttribute('aria-pressed', 'true');
     if (elo.eredeti.allt) eloIndit(); else hangIgazit();
     eloRajzol();
@@ -207,7 +271,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     if (!volt) return;
     elo.eredeti = null;
     el.elotte.setAttribute('aria-pressed', 'false');
-    if (volt.allt) { eloMegall(); elo.video.currentTime = volt.t; }
+    if (volt.allt) { eloMegall(); elo.darab = volt.darab; elo.video.currentTime = volt.t; }
     hangIgazit();
     eloPoziciora();
   }

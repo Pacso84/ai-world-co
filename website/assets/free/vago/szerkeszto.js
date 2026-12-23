@@ -16,12 +16,11 @@
 // Letöltés gombon és a képernyő-záron) · figyelmeztet(kulcs, szöveg) · renderExtra() (a kódoló bővíthető paraméterei).
 import { hangKinyer, MINTA_HZ } from './hang.js';
 import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
-import {
-  rmsAblakok, csendek, megtartott, korlatEllenor, RAHAGYAS_S
-} from './mag.js';
+import { rmsAblakok, csendek, korlatEllenor } from './mag.js';
 import {
   tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore, hullam, letoltesGomb, eqErtekek
 } from './szerkeszto-mag.js';
+import { darabLista, darabCsendek, csendValt, lejatszasiLista, listaHossz, tengelyBol } from './szerkeszto-idovonal.js';
 import { renderel } from './kodolo.js';
 import { mentes } from './mentes.js';
 import { idosavLetrehoz, mmss } from './idosav.js';
@@ -53,9 +52,9 @@ const telefon = matchMedia('(max-width: 1023px)');   // ugyanaz a töréspont, m
 const tolt = (szoveg, ertekek) => Object.entries(ertekek).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), szoveg);
 
 // ── állapot ──────────────────────────────────────────────────────────────────
-/** A kezdő beállítások (= az ESZKOZOK alapértékei): CSAK a csendvágás BE. */
+/** A kezdő beállítások (= az ESZKOZOK alapértékei): CSAK a csendvágás BE. `darabok`: null, amíg nem vágtak (szerkeszto-idovonal.js). */
 function ujBeall() {
-  return { csend: 'kozepes', felirat: 'ki', stilus: 'klasszikus', hely: 'lent', nyelv: S.vago.nyelvAlap, javitas: {}, zaj: 'ki', eq: 'ki', eqSajat: [0, 0, 0, 0, 0], visszavont: [] };
+  return { csend: 'kozepes', felirat: 'ki', stilus: 'klasszikus', hely: 'lent', nyelv: S.vago.nyelvAlap, javitas: {}, zaj: 'ki', eq: 'ki', eqSajat: [0, 0, 0, 0, 0], visszavont: [], darabok: null };
 }
 
 const st = {
@@ -63,7 +62,7 @@ const st = {
   file: null, hosszS: 0,
   elemzes: '',            // a hang elemzése: '' (nincs fájl) | 'fut' | 'kesz' | 'hiba'
   pcm16: null, rms: null, hullam: [],
-  cs: [], megt: [],       // a csendek a mostani erősséggel; a megtartott szakaszok (mp, eredeti idő)
+  cs: [], lista: [],      // a csendek a mostani erősséggel; a lejátszási lista: { start, end, k } sorban (mp, eredeti idő; k = a darab indexe)
   szavak: null, sorok: [],   // a felismert, javított szavak (eredeti idő; null = nincs); a képre kerülő sorok
   tiszta: null,           // a zajszűrt hang { pcm, sampleRate }: a FÁJLHOZ tartozik, Ki → Be nem számol újra
   varni: false,           // a felirat / a zajszűrés még dolgozik: a régi beállítással készült fájl sem tölthető le
@@ -83,7 +82,10 @@ function beallitas(uj) {
   lezar();
   const b = Object.assign({}, st.beall, uj);
   // a visszatett csíkok sorszáma csak az adott erősség csend-listájára igaz
-  if (b.csend !== st.beall.csend && !uj.visszavont) b.visszavont = [];
+  if (b.csend !== st.beall.csend && !uj.visszavont) {
+    b.visszavont = [];
+    b.darabok = b.darabok && b.darabok.map((d) => Object.assign({}, d, { visszavont: [] }));
+  }
   tortenetre(st.file ? tortenetLep(st.tort, b) : tortenetUj(b));
 }
 
@@ -108,7 +110,7 @@ function ujraProba() {
 function alkalmaz() {
   const b = st.beall;
   st.cs = st.rms && b.csend !== 'ki' ? csendek(st.rms, ABLAK_S, b.csend) : [];
-  st.megt = megtartottSzakaszok();
+  st.lista = lejatszas();
   st.szavak = felirat.szavak();
   st.sorok = b.felirat === 'beegetve' ? felirat.sorok() : [];
   feluletFrissit();
@@ -127,15 +129,20 @@ function zajKell() {
   return hang.kell(felirat.dolgozik());
 }
 
-/** A megtartott szakaszok a csendekből (a visszatett csíkok nélkül); fájlnál soha nem üres. */
-function megtartottSzakaszok() {
-  const m = megtartott(st.cs.filter((_, i) => !st.beall.visszavont.includes(i)), st.hosszS, RAHAGYAS_S);
-  return m.length ? m : [{ start: 0, end: st.hosszS }];
+function darabok() { return darabLista(st.beall, st.hosszS); }
+
+/** Amit sorban le kell játszani és kódolni: a darabok a csendek nélkül. Soha nem üres: ha minden csend, a teljes darabok maradnak. */
+function lejatszas() {
+  const l = lejatszasiLista(darabok(), st.cs);
+  return l.length ? l : darabok().map((d, k) => ({ start: d.start, end: d.end, k }));
 }
 
-function vagottHossz() { return st.megt.reduce((s, d) => s + d.end - d.start, 0); }
+function vagottHossz() { return listaHossz(st.lista); }
 
+/** Egy csend visszatétele / újra kivágása. Darabokkal az első olyan darabban, amelyikben benne van. */
 function vagasValt(i) {
+  const d = st.beall.darabok;
+  if (d) { beallitas({ darabok: csendValt(d, d.findIndex((x) => darabCsendek(x, st.cs).some((c) => c.i === i)), i) }); return; }
   const v = st.beall.visszavont;
   beallitas({ visszavont: v.includes(i) ? v.filter((x) => x !== i) : v.concat([i]).sort((a, b) => a - b) });
 }
@@ -376,7 +383,7 @@ function renderKulcs() {
   // a felirat kinézete csak akkor számít, ha van mit a képre írni — különben fölöslegesen kódolna újra
   const sorok = st.sorok.map((s) => [s.start, s.end, s.szavak.map((x) => [x.w, x.start, x.end])]);
   const tiszta = !!kimenetiHang();
-  return JSON.stringify([st.megt, sorok.length ? [sorok, b.stilus, b.hely] : null, eqDb(b.eqSajat), tiszta]);
+  return JSON.stringify([st.lista.map((x) => [x.start, x.end]), sorok.length ? [sorok, b.stilus, b.hely] : null, eqDb(b.eqSajat), tiszta]);
 }
 
 /** A hangszín dB-értékei a megadott „Saját” csúszkákkal; null = változatlan hang (a csupa 0 dB is, ezért nem kódol újra). */
@@ -424,7 +431,7 @@ async function renderMenet(kor) {
   render.kesz = null;   // az elavult kész videót a renderelés ELŐTT eldobjuk (memória)
   let eqHiba = '';      // a fájllal együtt tároljuk: az elavult kódolás jelzése így nem ragad át
   try {
-    const blob = await renderel(st.file, st.megt, st.sorok, st.beall.stilus, (x) => {
+    const blob = await renderel(st.file, st.lista, st.sorok, st.beall.stilus, (x) => {
       const szaz = Math.min(99, Math.floor(x * 100));
       if (kor !== render.kor || szaz === render.szazalek) return;
       render.szazalek = szaz;
@@ -570,7 +577,12 @@ addEventListener('beforeunload', (e) => {
 });
 
 // ── indulás ──────────────────────────────────────────────────────────────────────
-const idosav = idosavLetrehoz(el.idosav, { ugras: elonezet.ugras, vagasValt, szoKattint(id) { panelMutat('felirat', false); felirat.szoNyit(id); } },
+/** Ugrás az idősáv tengelyéről: a darabok a kész sorrendjükben, a csendekkel együtt. */
+function tengelyUgras(t) {
+  const hova = tengelyBol(t, darabok());
+  elonezet.ugras(hova.k, hova.forras);
+}
+const idosav = idosavLetrehoz(el.idosav, { ugras: tengelyUgras, vagasValt, szoKattint(id) { panelMutat('felirat', false); felirat.szoNyit(id); } },
   Object.assign({ felirat: S.szerk.eszk.felirat.nev, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.ido));
 el.inApp.hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 telefon.addEventListener('change', () => { feluletFrissit(); elonezet.rajzol(); });   // elforgatás / ablakméret: 3 sor ↔ 1 sor; az óra marad
