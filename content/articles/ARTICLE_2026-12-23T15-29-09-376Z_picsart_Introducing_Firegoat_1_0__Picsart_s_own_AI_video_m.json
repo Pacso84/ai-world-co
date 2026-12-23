@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-23T15:29:39.781Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0045351,
+    "original_draft": "2026-12-23T15-29-09-376Z_picsart_Introducing_Firegoat_1_0__Picsart_s_own_AI_video_m.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/introducing-firegoat-ai-video-model/",
+    "source_links": [
+      "https://picsart.com/blog/introducing-firegoat-ai-video-model/"
+    ],
+    "source_snippet_len": 408,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "b1ff48473af34751",
+    "source_overlap_words": 13,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": true,
+    "termek_extra": true,
+    "status": "published",
+    "published_at": "2026-12-23T15:29:51.563Z",
+    "slug": "picsart-s-firegoat-1-0-what-the-new-ai-video-model-can-make",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 768
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured, accessible news article that explains Firegoat 1.0 in plain language, includes a clear 'What this means for you' section, and stays within brand voice with no prohibited content or invented specifics.",
+      "_aiCost": 0.00072175,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m3",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-23T15:30:00.153Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-create-voiceovers-with-seed-tts-3-0-in-picsart-ai-pla",
+    "image_v": 2,
+    "image_at": "2026-12-23T15:30:53.794Z",
+    "seo": {
+      "keywords": [
+        "Picsart Firegoat 1.0",
+        "Firegoat Turbo",
+        "Picsart AI video model",
+        "Picsart AI video generator",
+        "text to video Picsart",
+        "Picsart AI Playground"
+      ],
+      "seo_title": "Picsart's Firegoat 1.0 AI Video Model: What It Makes",
+      "meta_description": "Picsart's Firegoat 1.0 and its faster Turbo version make 5 to 15 second clips with sound from text or reference images. Here is where to try them.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-23T15:30:59.294Z"
+    },
+    "fact_verified_at": "2026-12-23T15:32:11.683Z"
+  },
+  "article_markdown": "---\ntitle: \"Picsart's Firegoat 1.0: What the New AI Video Model Can Make\"\nsubtitle: \"A plain-language look at Picsart's own AI video model, its faster Turbo version, and how to try it in Picsart's creative tools.\"\ncategory: \"ai-news\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"ai-video\", \"picsart\", \"video-generation\", \"social-media\", \"getting-started\"]\n---\n\n# Picsart's Firegoat 1.0: What the New AI Video Model Can Make\n\n> **In short:** Picsart says Firegoat 1.0 is its own AI video model, with a high-quality version and a faster Turbo version. Both create 5 to 15 second clips with sound, so you can turn a text idea or reference images into a finished scene.\n\nMaking a short video used to mean filming, editing, and hunting for background music. Picsart's new model aims to handle the picture, the motion, and the sound in one step, so you can go from a rough idea to a usable clip without switching tools.\n\n## Two versions, one set of rules\n\nPicsart launched Firegoat as a family of two models. Firegoat 1.0 is the main version. Picsart says it takes more processing steps to render each clip, which gives it more detail and smoother motion. (A \"step\" here is one round of calculation the model runs before it finishes the picture.)\n\nFiregoat 1.0 Turbo is the quicker option. It renders in fewer steps, so it suits drafts, quick tests, and posts you make in bulk.\n\nThe two versions accept the same inputs and share the same limits. A prompt that works in one should work in the other. That makes a simple routine possible: test your idea in Turbo until the timing and framing feel right, then render the final take in Firegoat 1.0.\n\n## What you can give it\n\n- **A text prompt.** This is the written description of the scene. Think of it as a shot list you type out.\n- **A first and last frame.** These are still images for the opening and closing moments. The model fills in the motion between them, which helps when you need to land on a product shot or a logo.\n- **References.** You can add up to 15 in one request: 9 images, 3 videos, and 3 audio clips. Images help keep a face, outfit, or product consistent. Videos show a movement or camera style. Audio sets a voice or a track.\n- **Prompt expansion.** This feature rewrites a short idea into a fuller description before the video renders. You can choose balanced (the default), quality, or off. Picsart suggests keeping it on for one-line ideas, so a simple phrase still becomes a complete scene.\n\nHere is an example prompt you could adapt: *\"A 10-second vertical clip. A ceramic coffee mug sits on a windowsill in morning light. Steam curls up, and the camera slowly pushes in. Soft birdsong in the background.\"*\n\n## Sizes for each platform\n\nFiregoat clips can run from 480p up to 1080p (the pixel count, which controls how sharp the picture looks). Picsart lists aspect ratios from 21:9 to 9:16. The aspect ratio is the shape of the frame:\n\n- **9:16** for Reels, Shorts, and TikTok\n- **1:1 or 3:4** for feed posts\n- **16:9** for YouTube\n- **21:9** for a widescreen, movie-style look\n\n## Where to find it\n\nAccording to Picsart, Firegoat works in AI Playground, the AI Video Generator, the AI Video Editor, Picsart Flow (a canvas for chaining steps together), and Picsart Canvas. Developers can also use it through Picsart Agents and the Picsart API Platform. For plan details and current access, check Picsart's official pricing and product pages.\n\n## What this means for you\n\n- **In everyday life:** Make a short birthday or family clip with a soft soundtrack, using a reference photo to keep the same people in every shot.\n- **For your business or work:** Create a product reveal by setting the last frame to your product, then let the model build the motion up to it.\n- **If you're just getting started:** Pick Firegoat 1.0 Turbo, write one short prompt, and choose 5 seconds. Watch the result, then adjust one word and try again.\n- **If you already use it:** Pair a reference image with a first-and-last-frame setup so a character stays the same across several clips in one campaign.\n\n## Wrap-up\n\nFiregoat 1.0 is Picsart's answer to one-stop short video: picture, motion, and sound in a single model, with a faster Turbo option for testing. Start small. Open AI Playground, choose Firegoat 1.0 Turbo, and generate one five-second clip from a prompt you write yourself. Once you see how your words shape the result, try adding a reference image.",
+  "original_title": "Introducing Firegoat 1.0: Picsart’s own AI video model, in high-quality and Turbo versions"
+}

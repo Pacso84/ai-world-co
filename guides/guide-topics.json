@@ -9529,7 +9529,7 @@
       "proposed_at": "2026-11-23T04:41:57.732Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:34:17.546Z",
+        "at": "2026-12-23T15:30:00.580Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9548,7 +9548,7 @@
       "proposed_at": "2026-11-23T04:41:58.482Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-08T09:34:17.546Z",
+        "at": "2026-12-23T15:30:00.580Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -9738,20 +9738,28 @@
       "id": "chatting-privately-with-duck-ai-what-to-share-and-what-to-ke",
       "company": "DuckDuckGo",
       "tool": "Duck.ai",
-      "title": "Chatting Privately With Duck.ai: What to Share and What to Keep to Yourself",
+      "title": "How to Chat Privately With Duck.ai: How Your Chats Are Protected",
       "audience": "both",
       "level": "beginner",
       "angle": "Duck.ai is built with privacy in mind, but the safest habit is still to leave out passwords, account numbers and other sensitive personal details from any chat.",
-      "status": "todo",
+      "status": "done",
       "icon": "🔒",
       "priority": "balance",
       "proposed_at": "2026-11-24T07:35:58.329Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-09T00:14:30.522Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
-      }
+        "at": "2026-12-23T15:30:00.580Z",
+        "ok": true,
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy",
+          "title": "How does Duck.ai protect my privacy? - DuckDuckGo Help Pages"
+        }
+      ],
+      "written_at": "2026-12-23T15:30:40.281Z"
     },
     {
       "id": "how-to-use-brave-leo-to-rewrite-an-email-in-a-friendlier-ton",
