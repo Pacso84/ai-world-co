@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "chatting-privately-with-duck-ai-what-to-share-and-what-to-ke",
+    "company": "DuckDuckGo",
+    "tool": "Duck.ai",
+    "icon": "🔒",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy",
+        "title": "How does Duck.ai protect my privacy? - DuckDuckGo Help Pages"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-23T21:03:49.390Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0054515,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2026-12-23T15:30:42.137Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1642
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [
+        "Step 4 \"such as sharing a chat or turning on optional syncing, work differently\" — comma splice makes the sentence structure awkward",
+        "Step 6 \"that is the starting setting\" — \"default setting\" is clearer and more natural for beginners",
+        "Common mistakes section could use clearer punctuation after bold headers before the italic fix-it sentences"
+      ],
+      "verdict": "Solid beginner-friendly guide with excellent step-by-step clarity and helpful analogies. The instruction to always check the official help center appropriately handles uncertainty about changing UI. Three minor phrasing issues noted above, but none block publication.",
+      "_aiCost": 0.0046812,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "A clear, beginner-friendly privacy guide for Duck.ai with proper structure and good habits advice. Minor concerns about specific UI labels and moderation language keep it at a passing score.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_GUIDE_chatting-privately-with-duck-ai-what-to-share-and-what-to-ke.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-23T21:04:00.234Z",
+    "slug": "how-to-chat-privately-with-duck-ai-how-your-chats-are-protected",
+    "image_v": 2,
+    "image_at": "2026-12-23T21:04:13.075Z",
+    "seo": {
+      "keywords": [
+        "Duck.ai privacy",
+        "DuckDuckGo Duck.ai chats",
+        "is Duck.ai private",
+        "private AI chat",
+        "does Duck.ai store chats",
+        "Duck.ai privacy settings",
+        "keep personal details out of AI chat"
+      ],
+      "seo_title": "How to Chat Privately With Duck.ai",
+      "meta_description": "DuckDuckGo says Duck.ai does not record or store your chats by default. Learn which settings to check and which personal details to keep out of every chat.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-23T21:04:17.787Z"
+    },
+    "fact_verified_at": "2026-12-23T21:05:06.796Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Chat Privately With Duck.ai: How Your Chats Are Protected\"\nsubtitle: \"Learn what Duck.ai says it does with your chats, and the simple habits that keep your personal details out of them.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"DuckDuckGo\"\ntool: \"Duck.ai\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"privacy\", \"duck-ai\"]\n---\n\n# How to Chat Privately With Duck.ai: How Your Chats Are Protected\n\n> **In short:** DuckDuckGo says Duck.ai does not record or store your chats by default, and that your conversations are not used to train chat models. You will learn what those protections cover, how to check which model you are using, and why you should still keep passwords and account numbers out of every chat.\n\nDuckDuckGo built Duck.ai as a chat assistant, and it describes its privacy approach in its own help center. By the end of this guide, you will know what that help center says about your chats, how to make a few choices that give you more control, and which habits protect you no matter which settings you use. Every step explains what to look for, so you can follow along even if this is your first AI chat.\n\n## Before you start\n- **A device with internet access**, such as a phone, tablet or computer, plus a web browser.\n- **Access to Duck.ai.** Some models are free to use. The help center also describes models that belong to paid plans, so check which ones appear for you.\n- **About 20 minutes** in total, including reading the help center. Everything here is optional beyond the first chat.\n\n## Step 1 — Read the default privacy promise\n\nBefore you type anything, open DuckDuckGo's official help center and search its pages for Duck.ai. Look for the article titled something like \"How does Duck.ai protect my privacy?\" Read the first section. It says that, by default, Duck.ai does not record or store your chats, and that your conversations are not used to train chat models, either by DuckDuckGo or by the companies that provide the underlying models.\n\nPay attention to the word \"default.\" It means that is the starting setting. Some features, such as sharing a chat or turning on optional syncing, work differently, and you will meet them in Step 4. If the page on your screen looks different from what is described here, the help center is always the place with the latest wording.\n\n💬 Example: Search the DuckDuckGo help pages for \"How does Duck.ai protect my privacy?\" and read the opening section.\n\nYou'll know it worked when you can explain, in your own words, that chats are not stored by default and are not used for training.\n\n## Step 2 — Start with a harmless question\n\nOpen Duck.ai in your browser. You should see an empty chat with a message box at the bottom of the screen. Tap or click inside that box and type a simple, everyday question. Then press the send button next to the box, or press Enter on a keyboard. After a short pause, the reply appears below your message.\n\nChoose something general for this first try, like planning a meal or explaining a word. That keeps the experience calm and shows you how replies are laid out. If you cannot find the message box, look for a text field near the bottom of the page. If the layout looks different on your device, the help center will show the current version.\n\n💬 Example: \"Give me three easy dinner ideas I can make with [main ingredient] and [another ingredient].\"\n\nYou'll know it worked when your question appears in the chat and an answer shows up beneath it.\n\n## Step 3 — Check which model you are using\n\nDuck.ai offers more than one chat model, which is the engine that writes the replies. The help center says some of these models are labeled \"zero provider visibility.\" It explains that requests to those models are processed in a protected environment, so the company hosting the model cannot see your prompts or its replies. Think of it as a sealed room where the host is locked out of the conversation.\n\nLook for a model picker, usually near the top of the chat or beside the message box, and see which model is selected. If you see a label matching that wording, it is one the help center describes. If you do not see the label, do not worry. Model lists change, and the label may not appear for your account or device. In that case, check the current list in the help center rather than assuming.\n\n💬 Example: \"Explain how a sealed envelope keeps a letter private, in three short sentences.\"\n\nYou'll know it worked when the model you are using is shown in the chat area and it answers your question.\n\n## Step 4 — Decide about sharing and syncing\n\nTwo features change how your chats are stored, so make these choices on purpose. First, you can share a conversation with DuckDuckGo, usually when you send feedback. The help center says that when you do, DuckDuckGo stores and reviews that copy to improve its products. Before the shared copy is saved, automated safety checks may run on its content, such as checks for illegal material.\n\nSecond, if you use Sync & Backup or certain other optional features, the help center says your chats are stored in an end-to-end encrypted format. That means they are scrambled with a key that only you hold, and DuckDuckGo says it cannot read them. Look for sharing or sync options in your chat menu or settings area, since their placement can change. If you are unsure, leave them off until you have read the help center.\n\n💬 Example: Before sharing a chat, ask yourself, \"Am I comfortable with DuckDuckGo storing and reviewing this exact conversation?\"\n\nYou'll know it worked when you have made a clear choice and can explain the difference between a shared chat and a synced one.\n\n## Step 5 — Check the upload rules before you attach a file\n\nSome versions of Duck.ai let you upload images or files. Look for an attachment button near the message box. The help center explains that uploaded images and files go through automated moderation checks by a third-party service. It also says that files are not kept unless they are flagged, in which case the law may require them to be retained and reported. The help center covers these details more fully than this guide can, so read that section yourself before you upload anything sensitive.\n\nBecause an upload leaves your device, treat it like any document you would share with a stranger. Before attaching it, remove anything you would not want shared, such as full account numbers or a photo that shows your home address. Upload the cleaned version, and confirm the file name appears in the message area.\n\n💬 Example: \"Summarize the main points of this document. I have already removed the account numbers.\"\n\nYou'll know it worked when the file name shows in the message area and the assistant responds to the content you uploaded.\n\n## Step 6 — Keep sensitive details out of every message\n\nThis is the most important step. The protections in the help center reduce what is stored and shared, but a chat is still text you typed. The safest habit is to keep passwords, bank or credit card numbers, account numbers, medical record numbers and government ID numbers out of your messages entirely.\n\nBefore you press send, read your message once more. Replace private details with general descriptions, such as \"my bank\" instead of an account number. If you need specific numbers for a task, keep them in your own notes and paste them only into the places where they belong.\n\n💬 Example: \"Help me write a polite note to my landlord asking them to fix [repair problem] in [your city].\"\n\nYou'll know it worked when your message describes the situation without any numbers, passwords or identifying details.\n\n## Common mistakes\n\n- **Assuming privacy means you can type anything.** Protections limit what is stored and shared, but they do not make sensitive details safe to type. Fix it by leaving out passwords and account numbers every time.\n- **Turning on sharing or syncing without reading what it does.** Sharing sends a copy to DuckDuckGo for review, and syncing stores encrypted copies. Fix it by reading the help center first and enabling only what you actually want.\n- **Assuming every model works the same way.** Models labeled \"zero provider visibility\" are described as having an extra layer of protection, but you still need to check the label. Fix it by looking at the model picker before each new conversation.\n\n## What this means for you\n\n- **In everyday life:** Use Duck.ai for recipe ideas, travel planning or homework explanations, and keep personal numbers and passwords out of your questions.\n- **For your business or work:** Use it for general drafting and brainstorming, and keep client names, account details and internal figures out of the chat. Check your employer's policy before using any AI tool for work.\n- **If you're just getting started:** Begin with a harmless question, check which model you are using, and leave sharing and syncing off until you understand them.\n\nDuck.ai can explain ideas, draft text and answer questions. It cannot promise that nothing you type will ever be seen by anyone, because the protections described in the help center are DuckDuckGo's own statements, and the details can change. For current settings on your device, the official DuckDuckGo help center is the best place to check.\n\n## Try it now\n\nOpen Duck.ai, check which model is selected, and read the label if one is shown. Then send one harmless question, such as \"What are three fun facts about honeybees?\" and notice how the answer appears in the chat.",
+  "original_title": "How to Chat Privately With Duck.ai: How Your Chats Are Protected"
+}

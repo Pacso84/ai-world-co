@@ -1,6 +1,5 @@
 {
   "openai-blog": [
-    "https://openai.com/index/replit",
     "https://openai.com/index/offering-zero-data-retention-for-frontier-models",
     "https://openai.com/index/stampli",
     "https://openai.com/index/gpt-5-6-in-kiro",
@@ -299,7 +298,8 @@
     "https://openai.com/index/introducing-gpt-6-2-cyber",
     "https://openai.com/index/opening-an-openai-office-in-canada",
     "https://openai.com/index/chatgpt-financial-services-updates",
-    "https://openai.com/index/openai-safety-cases-update"
+    "https://openai.com/index/openai-safety-cases-update",
+    "https://openai.com/index/animating-worlds"
   ],
   "google-deepmind": [
     "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
@@ -1301,7 +1301,6 @@
     "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/build-real-time-voice-applications-with-vllm-omni-on-sagemaker-ai-part-1/",
     "https://aws.amazon.com/blogs/machine-learning/generate-images-and-video-with-vllm-omni-on-sagemaker-ai-part-2/",
     "https://aws.amazon.com/blogs/machine-learning/automating-amazon-textract-adapter-lifecycle-management-across-accounts/",
     "https://aws.amazon.com/blogs/machine-learning/introducing-claude-sonnet-5-5-on-aws/",
@@ -1600,7 +1599,8 @@
     "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
     "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
     "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
-    "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/"
+    "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -2173,7 +2173,6 @@
     "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/designing-effective-genie-agents-single-prompt",
     "https://www.databricks.com/blog/inbound-private-link-now-supports-account-level-genie-one-account-console-and-custom-urls",
     "https://www.databricks.com/blog/busting-sql-migration-myths-how-new-sql-features-make-lift-and-shift-lakehouse-easier",
     "https://www.databricks.com/blog/connecting-retail-demand-planning-campaign-and-store-execution",
@@ -2472,7 +2471,8 @@
     "https://www.databricks.com/blog/production-ml-agentic-era-2026-review",
     "https://www.databricks.com/blog/insights-powered-diagnostics",
     "https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data",
-    "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose"
+    "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose",
+    "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -3947,7 +3947,6 @@
     "https://picsart.com/blog/make-interactive-christmas-invitation/"
   ],
   "zapier-blog": [
-    "https://zapier.com/blog/automate-chatgpt",
     "https://zapier.com/blog/slack-quote-message-in-reply",
     "https://zapier.com/blog/best-email-clients-windows",
     "https://zapier.com/blog/chatgpt-scheduled-tasks",
@@ -4246,7 +4245,8 @@
     "https://zapier.com/blog/mcp-security",
     "https://zapier.com/blog/ai-voice-assistants",
     "https://zapier.com/blog/it-automation-software",
-    "https://zapier.com/blog/mcp-vs-cli"
+    "https://zapier.com/blog/mcp-vs-cli",
+    "https://zapier.com/blog/clickup-vs-asana"
   ],
   "dropbox-blog": [
     "  https://blog.dropbox.com/topics/company/dropbox-announces-q1-2026-results ",
@@ -4726,7 +4726,8 @@
     "https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/",
     "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
     "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/",
-    "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/"
+    "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/",
+    "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/"
   ],
   "apple-newsroom": [
     "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
@@ -5002,7 +5003,8 @@
     "https://elevenlabs.io/blog/dubbing-translation",
     "https://elevenlabs.io/blog/elevenlabs-academy",
     "https://elevenlabs.io/blog/elevenlabs-engineers-oss-fund-cycle-2",
-    "https://elevenlabs.io/blog/code-switching-for-mixed-language-speech"
+    "https://elevenlabs.io/blog/code-switching-for-mixed-language-speech",
+    "https://elevenlabs.io/blog/transcribe-long-audio-video-files"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",
