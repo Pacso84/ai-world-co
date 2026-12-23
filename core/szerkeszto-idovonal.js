@@ -149,14 +149,17 @@ export function tengelyre(k, forras, darabok) {
 // ---------- 💬 a felirat szavai a kész idővonalon ----------
 /**
  * Darab-előfordulásonként: a darabé az a szó, amelyiknek a KÖZEPE a darab [start, end) tartományába esik; így a
- * darabhatáron átlógó szó csak egyszer jelenik meg, a duplázott darabé kétszer. A videó végén (a legnagyobb `end`)
- * nincs felső határ: a felismerő utolsó szava túlnyúlhat a videó hosszán, és az sem veszhet el.
+ * darabhatáron átlógó szó csak egyszer jelenik meg, a duplázott darabé kétszer. Csak annak a darabnak nincs felső
+ * határa, amelyik a VIDEÓ végéig ér (`end >= hosszS`): a felismerő ideje túlnyúlhat a videó hosszán, és az a szó sem
+ * veszhet el. Ha a vég törölve van, a törölt részbe eső közepű szó nem jelenik meg. `hosszS` nélkül csak a
+ * legnagyobb `end` zárt végpont.
  * A darabonkénti blokkok a lejátszás sorrendjében következnek, tehát a kimenet kész idő szerint rendezett.
  * @param mind  a javított szavak forrásidővel (szavakJavitva)
  * @param fv  { szavakAt (mag.js), javitottakPotlasa (szerkeszto-mag.js) } — kívülről, mert ez a fájl semmit nem tölt be
+ * @param hosszS  a forrásvideó teljes hossza
  * @returns a szavak kész idővel, mindegyiken `elofordulas: k`
  */
-export function szavakListan(mind, lista, darabok, fv) {
+export function szavakListan(mind, lista, darabok, fv, hosszS) {
   const veg = Math.max(...darabok.map((d) => d.end));
   return darabok.flatMap((d, k) => {
     const elso = lista.findIndex((s) => s.k === k);
@@ -164,7 +167,7 @@ export function szavakListan(mind, lista, darabok, fv) {
     const helyi = lista.filter((s) => s.k === k);
     const szavai = mind.filter((x) => {
       const kozep = (x.start + x.end) / 2;
-      return kozep >= d.start && (kozep < d.end || (d.end === veg && (kozep === veg || x.start < veg)));
+      return kozep >= d.start && (kozep < d.end || (hosszS === undefined ? d.end === veg && kozep === veg : d.end >= hosszS));
     });
     const eltolas = listaEltolas(lista, Math.max(0, elso));
     return fv.javitottakPotlasa(szavai, fv.szavakAt(szavai, helyi), helyi)

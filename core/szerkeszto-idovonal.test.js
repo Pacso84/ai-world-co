@@ -44,13 +44,14 @@ t('🟰 egy darab = megtartott() sok véletlen csendlistán is (ugyanazok a lebe
       csendek.push({ start: x, end: veg });
       x = veg + rnd() * 2;
     }
-    // a szavak a videó végén túl is lóghatnak (a Whisper ideje nincs a hosszhoz vágva)
-    for (let x = rnd(), n = 0; x < hossz; x += rnd() * 1.5, n++) mind.push(sz('s' + n, x, x + rnd(), rnd() < 0.3));
+    // a szavak a videó végén túl is lóghatnak, sőt ott is kezdődhetnek (a Whisper ideje nincs a hosszhoz vágva)
+    for (let x = rnd(), n = 0; x < hossz + 2; x += rnd() * 1.5, n++) mind.push(sz('s' + n, x, x + rnd(), rnd() < 0.3));
+    mind.push(sz('hatar', hossz, hossz + 0.4, true), sz('tul', hossz + 0.5, hossz + 0.9, true));
     const visszavont = csendek.map((_, i) => i).filter(() => rnd() < 0.2);
     const regi = V.megtartott(csendek.filter((_, i) => !visszavont.includes(i)), hossz);
     const d = egesz(hossz, visszavont), lista = lejatszasiLista(d, csendek);
     assert.deepEqual(lista.map(({ start, end }) => ({ start, end })), regi, 'lista, kör ' + kor);
-    const uj = szavakListan(mind, lista, d, fv).map(({ elofordulas, ...x }) => x);
+    const uj = szavakListan(mind, lista, d, fv, hossz).map(({ elofordulas, ...x }) => x);
     assert.deepEqual(uj, javitottakPotlasa(mind, V.szavakAt(mind, regi), regi), 'szavak, kör ' + kor);
   }
 });
@@ -58,7 +59,30 @@ t('🟰 egy darab = megtartott() sok véletlen csendlistán is (ugyanazok a lebe
 t('🟰 a videó végén túlnyúló utolsó szó sem vész el (a közepe már a hosszon túl van)', () => {
   const d = egesz(), lista = lejatszasiLista(d, cs);
   const mind = [sz('a', 9.8, 10.6)];
-  assert.deepEqual(szavakListan(mind, lista, d, fv).map((x) => x.kulcs), ['a']);
+  assert.deepEqual(szavakListan(mind, lista, d, fv, 10).map((x) => x.kulcs), ['a']);
+});
+
+t('🟰 a videó hosszán TÚL kezdődő javított szó is megmarad, ugyanott, mint eddig', () => {
+  const d = egesz(), lista = lejatszasiLista(d, []), mind = [sz('a', 10.1, 10.5, true)];
+  const regi = V.megtartott([], 10);
+  const ki = szavakListan(mind, lista, d, fv, 10).map(({ elofordulas, ...x }) => x);
+  assert.deepEqual(ki, javitottakPotlasa(mind, V.szavakAt(mind, regi), regi));
+  assert.equal(ki.length, 1);
+});
+
+t('🗑 törölt vég: a törölt részbe eső közepű szó nem szivárog vissza (hosszal és anélkül sem)', () => {
+  const d = darabTorol(darabVag(egesz(), 0, 4, 'd1'), 1);   // csak [0–4]
+  const mind = [sz('atlogo', 3.99, 6), sz('javitott', 3.99, 6, true), sz('tul', 10.1, 10.5, true)];
+  const l = lejatszasiLista(d, []);
+  assert.deepEqual(szavakListan(mind, l, d, fv, 10), []);
+  assert.deepEqual(szavakListan(mind, l, d, fv), []);
+});
+
+t('⧉ duplázott utolsó darab: a videó végén túlnyúló szó mindkét előfordulásban ott van', () => {
+  const d = darabDuplaz(darabVag(egesz(), 0, 4, 'd1'), 1, 'd2');   // [0–4][4–10][4–10]
+  const ki = szavakListan([sz('vege', 9.8, 10.6), sz('tul', 10.1, 10.5, true)], lejatszasiLista(d, []), d, fv, 10);
+  assert.deepEqual(ki.filter((x) => x.kulcs === 'vege').map((x) => x.elofordulas), [1, 2]);
+  assert.deepEqual(ki.filter((x) => x.kulcs === 'tul').map((x) => x.elofordulas), [1, 2]);
 });
 
 t('📋 darabLista: null → egy teljes darab; meglévő lista változatlanul', () => {
