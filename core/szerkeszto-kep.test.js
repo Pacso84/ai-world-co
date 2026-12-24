@@ -72,6 +72,15 @@ t('statAtlag: az áttűnéssel induló és elsötétülő jó videó jó marad',
   assert.ok(kepAuto(statAtlag([0.2, 0.18, 0.5].map((a) => ({ ...k(a), szoras: 0.1 })))).fenyero >= 25, 'a többségében sötét videó világosodik');
 });
 
+t('statAtlag: egyetlen kiugró kocka se felfelé, se lefelé nem viszi el; a többség dönt', () => {
+  const k = (atlag) => ({ atlag, szoras: 0.1, telitettseg: 0.35, csucs: 0.5 }), feny = (...l) => kepAuto(statAtlag(l.map(k))).fenyero;
+  for (const [kiugro, a] of [[0.9, 0.28], [0.96, 0.3], [0.5, 0.15], [0.05, 0.3], [0, 0.3]])
+    for (const l of [[kiugro, a, a], [a, kiugro, a], [a, a, kiugro]]) assert.equal(feny(...l), feny(a, a, a), l.join());
+  assert.ok(feny(0.9, 0.28, 0.28) > 0);
+  // nincs többség (két nagyon sötét + egy világos: éjszaka címkártyával VAGY két áttűnés): inkább nem nyúl hozzá
+  assert.deepEqual([feny(0.04, 0.96, 0.04), feny(0.05, 0.5, 0.06)], [0, 0]);
+});
+
 // Generált RGBA-kocka: f(x, y) → szürke (0…255) vagy [r, g, b]
 const kocka = (w, h, f) => { const d = new Uint8ClampedArray(w * h * 4); for (let i = 0; i < w * h; i++) { const c = f(i % w, Math.floor(i / w)), v = Array.isArray(c) ? c : [c, c, c]; d.set([...v, 255], i * 4); } return statSzamol(d, w, h); };
 
@@ -93,6 +102,16 @@ t('kepAuto valódi hibával: fekete hátterű fehér szöveg — se sötétebb, 
   assert.ok(auto(0.95, 0.05, 0).fenyero > -12, 'a világos, kontrasztos kép sem szürkül el');
 });
 
+t('fekete alapon álló világos forma nem sötétedik; a sávos sötét videó világosodik', () => {
+  const teglalap = (w, h, x0, x1, y0, y1, f) => kepAuto(kocka(w, h, (x, y) => x >= x0 && x < x1 && y >= y0 && y < y1 ? f(x, y) : 0)).fenyero;
+  const feher = () => 245, sotet = (x, y) => 20 + (x * 7 + y * 5) % 50;
+  for (const [nev, ...t4] of [['négyzet', 40, 95, 90, 150], ['nagy', 10, 125, 20, 220], ['csík', 0, 135, 100, 140], ['oszlop', 50, 85, 0, 240]]) {
+    const f = teglalap(135, 240, ...t4, feher); assert.ok(f >= 0 && f <= 15, nev + ' ' + f);
+  }
+  assert.ok(teglalap(135, 240, 1, 134, 1, 239, () => 225) < -10, 'hajszálnyi fekete szegély: a túlvilágos videó sötétedik');
+  for (const [nev, ...t4] of [['felül-alul', 0, 135, 82, 158], ['oldalt', 30, 105, 0, 240], ['körben', 20, 115, 60, 180]]) assert.ok(teglalap(135, 240, ...t4, sotet) >= 25, nev);
+});
+
 t('kepAuto: éjszakai utca és sötét képernyő mérsékelten, a valóban alulexponált jobban', () => {
   const lampas = kepAuto(kocka(54, 96, (x, y) => (x % 18 - 9) ** 2 + (y - 30) ** 2 < 12 ? [255, 220, 150] : (x * y) % 3 ? 3 : 14));
   assert.ok(lampas.fenyero >= 0 && lampas.fenyero <= 15, JSON.stringify(lampas));
@@ -109,7 +128,18 @@ t('🧱 kepjavito.js: WebGL nélkül null; nincs import, hálózat, tárolás', 
   const src = readFileSync(join(ROOT, 'website/assets/free/vago/kepjavito.js'), 'utf-8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const sz of ['import ', 'import(', 'fetch(', 'XMLHttpRequest', 'localStorage', 'indexedDB', 'webgl2']) assert.equal(src.includes(sz), false, 'tiltott: ' + sz);
   assert.ok(src.includes("getContext('webgl'"));
-  assert.ok(src.includes('readPixels('), 'a valódi kártyakiesést csak a visszaolvasás jelzi (e nélkül ~200 fekete kocka ment ki)');
+});
+
+t('rajzol: ha a visszaolvasott képpont átlátszó (valódi kártyakiesés), null — különben fekete kocka menne ki', () => {
+  let alfa = 255;
+  const sajat = { drawingBufferWidth: 8, drawingBufferHeight: 8, isContextLost: () => false, getParameter: () => 4096, getExtension: () => null,
+    readPixels: (...a) => { a.at(-1).set([0, 0, 0, alfa]); } };
+  const gl = new Proxy(sajat, { get: (o, n) => n in o ? o[n] : () => ({}) }), ketD = { fillRect() {}, drawImage() {} };
+  globalThis.document = { createElement: () => ({ getContext: (n) => n === 'webgl' ? gl : ketD }) };
+  try {
+    const k = kepjavitoLetrehoz(8, 8), b = { ...NULLA, fenyero: 20 };
+    assert.ok(k.rajzol({}, b)); alfa = 0; assert.equal(k.rajzol({}, b), null); alfa = 255; assert.ok(k.rajzol({}, b), 'utána újra működik');
+  } finally { delete globalThis.document; }
 });
 
 t('az élesítés lépésköze az előnézet méretéhez igazodik (különben az előnézet és a letöltés eltérne)', () => {
