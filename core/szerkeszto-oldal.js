@@ -161,7 +161,7 @@ function eszkozGomb(e, sz, fajta) {
 function valaszto(e, sz, cimId) {
   const s = sz.eszk[e.id];
   return `<div class="sz-valaszto" role="radiogroup" aria-labelledby="${cimId}">${e.opc.map(o =>
-    `<button type="button" role="radio" data-opc="${o}" aria-checked="${o === e.alap}">${esc(s.opc[o])}</button>`).join('')}</div>`;
+    `<button type="button" role="radio" data-opc="${o}" aria-checked="${o === e.alap}" tabindex="${o === e.alap ? 0 : -1}">${esc(s.opc[o])}</button>`).join('')}</div>`;
 }
 
 /** Az eszközök panel-tartalma a választósor alatt. */
@@ -270,6 +270,7 @@ svg.sz-i--e { width: 25px; height: 25px; stroke-width: 1.75; }   /* az eszköz-i
 .sz-fej { grid-area: fej; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 14px; background: var(--card); border-bottom: 1px solid var(--line); }
 .sz-nev { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15.5px; font-weight: 700; }
 .sz-inapp { max-width: 230px; margin: 0; font-size: 13px; line-height: 1.3; color: var(--sz-halvany); }
+.sz-lebego { display: contents; }   /* asztalon a kérdés és a súgó a rács színpad-cellájában áll */
 .sz-kerdes, .sz-sugo { grid-area: szinpad; align-self: start; justify-self: center; z-index: 3; width: min(440px, calc(100% - 24px)); margin-top: 12px; padding: 14px 16px;
   border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); box-shadow: 0 8px 28px rgba(0, 0, 0, .18); font-size: 15px; line-height: 1.5; }
 .sz-kerdes p, .sz-sugo p { margin: 0 0 10px; }
@@ -317,6 +318,8 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-sarok button:disabled { opacity: .45; cursor: default; }
 .sz-allapotsor { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 480px; min-height: 24px; font-size: 14px; font-weight: 700; }
 .sz-allapotsor:has(#szAllapot:empty) .sz-pont { display: none; }
+.sz-szazalek { flex: none; font-variant-numeric: tabular-nums; }   /* külön elem: a felolvasó ne mondja be minden százaléknál (a haladás-csíktól kérdezhető) */
+.sz-szazalek:empty { display: none; }
 .sz-pont { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--sz-arany); }
 .sz-sav { flex: 1; min-width: 60px; height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
 .sz-sav > i { display: block; width: 0; height: 100%; border-radius: 99px; background: var(--sz-akc); transition: width .25s ease; }
@@ -404,7 +407,9 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-fej .sz-gomb--fo .sz-gomb-l { overflow: hidden; text-overflow: ellipsis; }
   .sz-inapp { flex-basis: 100%; max-width: none; }
   /* a kérdés és a súgó a színpad FÖLÖTT lebeg (mint asztalon): a sorban állva kitolná alul az ikonsort */
-  .sz-kerdes, .sz-sugo { position: absolute; top: 57px; left: 8px; right: 8px; width: auto; margin: 0; }
+  /* a fejléc után álló, nulla magas burkolóhoz mérve: a fejléc lehet kétsoros is (app böngészőjében a letöltés-tipp) */
+  .sz-lebego { display: block; order: 2; position: relative; z-index: 3; flex: none; height: 0; }
+  .sz-kerdes, .sz-sugo { position: absolute; top: 1px; left: 8px; right: 8px; width: auto; margin: 0; }
   .sz-oldal { display: none; }
   /* a színpad NEM mehet a tartalma alá (különben az idősáv a ▶ gombra fest): helyszűkében csak a .sz-panel zsugorodik, az görget */
   .sz-szinpad { order: 3; flex: 1 1 auto; min-height: min-content; gap: 8px; padding: 8px; }
@@ -422,6 +427,8 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-csiktipp, .sz-keszhossz { flex: 1 0 100%; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.3; text-align: center; }
   .sz-panel { order: 5; flex: 0 1 auto; max-height: 45%; gap: 10px; padding: 8px 14px 12px; border-left: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, .14); }
   #szPanel[data-lap="zart"] { display: none; }
+  /* a kérdés idejére a lap enged: kis kijelzőn (360×620) különben a kérdés a ▶ gombra érne */
+  #szApp:has(#szUjFajlKerdes:not([hidden])) #szPanel { display: none; }
   .sz-fogo { display: block; flex: none; width: 40px; height: 5px; margin: 0 auto; border-radius: 99px; background: var(--line-strong); }
   .sz-p-fej { gap: 10px; font-size: 16px; }
   .sz-p-ik { width: 36px; height: 36px; border-radius: 10px; }   /* a felcsúszó lapban a csempe kisebb: a lapnak minden pixel kell */
@@ -515,7 +522,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
     </div>
     <div class="fx-akta" aria-hidden="true">
       <span class="fx-akta-fej"><span class="fx-akta-ai">AI</span>${esc(cimNev)}</span>
-      <ul class="sz-akta-sor">${ESZKOZOK.map(e => `<li class="sz-t-${e.id}"><span class="sz-ik"${e.alap !== 'ki' ? ' data-be' : ''}>${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>
+      <ul class="sz-akta-sor">${ESZKOZOK.map(e => `<li class="sz-t-${e.id}"${e.alap !== 'ki' ? ' data-be' : ''}><span class="sz-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>
     </div>
   </section>
   <p class="sz-hiany" id="vgHiany" role="alert" hidden data-betoltes="${esc(v.betoltesHiba)}">${esc(v.hiany)}</p>
@@ -535,6 +542,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
         <button type="button" class="sz-gomb sz-gomb--fo" id="szLetolt" disabled>${IKON.letolt}<span class="sz-gomb-l">${esc(s.letolt)}</span></button>
         <p class="sz-inapp" id="szInAppLetolt" hidden>${esc(s.inAppLetolt)}</p>
       </div>
+      <div class="sz-lebego">
       <div class="sz-kerdes" id="szUjFajlKerdes" role="group" aria-labelledby="szUjFajlKerdesSz" hidden>
         <p id="szUjFajlKerdesSz">${esc(s.ujFajlKerdes)}</p>
         <div class="sz-kerdes-gombok">
@@ -545,6 +553,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
       <div class="sz-sugo" id="szSugoPanel" hidden>
         <p>${esc(s.sugoSzoveg)}</p>
         <button type="button" class="sz-gomb sz-gomb--mas" data-bezar>${esc(s.ravBezar)}</button>
+      </div>
       </div>
       <div class="sz-oldal" id="szEszkozok" role="group" aria-labelledby="szEszkFej">
         <p class="sz-oldal-fej" id="szEszkFej">${esc(s.mitKersz)}</p>
@@ -577,6 +586,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
         <div class="sz-allapotsor">
           <span class="sz-pont" aria-hidden="true"></span>
           <span id="szAllapot" role="status" aria-live="polite"></span>
+          <span class="sz-szazalek" id="szSzazalek" aria-hidden="true"></span>
           <span class="sz-sav" id="szAllapotSav" role="progressbar" aria-labelledby="szAllapot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></span>
         </div>
         <div class="sz-lejatszo">

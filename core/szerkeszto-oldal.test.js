@@ -337,7 +337,7 @@ t('🎨 dizájn 1: mind a 4 eszköz a „D” minta új ikonját kapja — telef
     for (const { id } of ESZKOZOK) {
       const ib = h.match(new RegExp('<button[^>]*class="sz-ib[^"]*"[^>]*data-eszk="' + id + '"[\\s\\S]*?</button>'))[0];
       const fej = h.match(new RegExp('<h2 class="sz-p-fej" id="szP-' + id + '">[\\s\\S]*?</h2>'))[0];
-      const akta = h.match(new RegExp('<li class="sz-t-' + id + '">[\\s\\S]*?</li>'));
+      const akta = h.match(new RegExp('<li class="sz-t-' + id + '"[^>]*>[\\s\\S]*?</li>'));
       assert.ok(akta, ny + ' ' + id + ': a bemutató-kártya sora az eszköz színosztályával');
       for (const [hol, darab] of [['ikonsor', ib], ['panel-fej', fej], ['bemutató', akta[0]]]) {
         assert.ok(/<svg class="sz-i sz-i--e"[^>]*aria-hidden="true"/.test(darab), `${ny} ${id} ${hol}: eszköz-ikon (.sz-i--e)`);
@@ -490,6 +490,50 @@ t('🎚️ a hangszín kimaradásának szövege bekapcsolt Zajnál is igaz: „h
   for (const ny of NYELVEK) for (const k of ['hibaHiba']) {
     const x = vagoSzoveg(ny).szerk.eszk.eq[k];
     assert.ok(nelkul[ny].test(x), ny + ' ' + k + ': ' + x); assert.equal(/original|eredeti/i.test(x), false, ny + ' ' + k);
+  }
+});
+
+t('🗣️ szövegek (12-24): letöltünk, nem „mentünk” (nincs szerver); a spanyol lapon egységesen „vídeo”; a magyar lead nem ismétel', () => {
+  const T = ny => vagoSzoveg(ny).szerk;
+  for (const ny of NYELVEK) assert.equal(/\bsaved\b|mentettük|guardó/.test(JSON.stringify(T(ny))), false, ny);
+  const es = JSON.stringify(T('es')).replace(/"video":/g, '');   // a kulcs nem szöveg
+  assert.equal(/\bvideos?\b/i.test(es), false, 'a lapon az újrahasznált vago.* „vídeo”-t ír'); assert.ok(/\bvídeo\b/.test(es));
+  assert.equal(/pulsad[oa]|a ninguna parte/.test(es), false);
+  assert.equal((T('hu').lead.match(/válassz|válaszd/gi) || []).length, 1, T('hu').lead);
+  assert.notEqual(T('hu').elore, 'Újra', 'magában nem derül ki, mi történik újra');
+  assert.equal(/az eredetiért$/.test(T('hu').elotte), false);
+});
+
+t('❓ a kérdés és a súgó a fejléc ALÁ áll, akárhány soros; kis kijelzőn a kérdés alatt a lap enged, a ▶ szabad', () => {
+  const { torzs, kivul } = telefonCss();
+  for (const s of ['.sz-kerdes', '.sz-sugo']) assert.equal(/top: 57px/.test(szabaly(torzs, s)), false, s + ': nem egysoros fejlécre számol');
+  assert.ok(/display: contents/.test(szabaly(kivul, '.sz-lebego')), 'asztalon a rács cellájában marad');
+  const l = szabaly(torzs, '.sz-lebego');
+  assert.ok(/order: 2/.test(l) && /position: relative/.test(l) && /height: 0/.test(l), 'telefonon a fejléc (order 1) után, helyfoglalás nélkül: ' + l);
+  for (const ny of NYELVEK) { const b = LAP[ny].match(/<div class="sz-lebego">([\s\S]*?)<div class="sz-oldal"/)[1]; assert.ok(b.includes('id="szUjFajlKerdes"') && b.includes('id="szSugoPanel"'), ny); }
+  assert.ok(/#szApp:has\(#szUjFajlKerdes:not\(\[hidden\]\)\) #szPanel \{ display: none; \}/.test(torzs));
+});
+
+t('🔈 a haladás százaléka nem az élő (felolvasott) szövegben van', () => {
+  for (const ny of NYELVEK) assert.ok(/<span id="szAllapot" role="status" aria-live="polite"><\/span>\s*<span class="sz-szazalek" id="szSzazalek" aria-hidden="true"><\/span>/.test(LAP[ny]), ny);
+});
+
+t('🎨 a bemutató-kártyán a bekapcsolt eszköz (Csendek) csempéje telt: a [data-be] a csempe SZÜLŐJÉN van', () => {
+  for (const ny of NYELVEK) {
+    const k = LAP[ny].match(/<ul class="sz-akta-sor">[\s\S]*?<\/ul>/)[0];
+    for (const e of ESZKOZOK) assert.equal(new RegExp('<li class="sz-t-' + e.id + '" data-be><span class="sz-ik">').test(k), e.alap !== 'ki', ny + ' ' + e.id);
+  }
+});
+
+t('🌗 a CSS a kiszámolt szöveg-színeket adja ki, és a nem-szöveges jelek (ikon a halvány csempén / előképen) ≥ 3:1, világosban és sötétben', () => {
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, '');
+  const arny = (s, tul) => Number(szabaly(c, s).match(new RegExp(tul + ': color-mix\\(in srgb, var\\(--sz-c\\) (\\d+)%, var\\(--card\\)\\)'))[1]) / 100;
+  for (const [id, sz] of Object.entries(ESZK_SZIN)) for (const [mod, sel, kartya, f, szo, ra] of [['világos', '.sz-t-' + id, '#fbf9f4', sz.vil, sz.vilSz, ESZK_RA.vil], ['sötét', '[data-theme="dark"] .sz-t-' + id, '#201d16', sz.sot, sz.sotSz, ESZK_RA.sot]]) {
+    const ki = szabaly(c, sel);
+    assert.ok(ki.includes('--sz-c-szoveg: ' + szo + ';') && ki.includes('--sz-c-ra: ' + ra + ';'), id + ' ' + mod + ': ' + ki);
+    for (const [hol, p] of [['telefonos / bemutató csempe', arny('.sz-ik', 'background')], ['BE előkép', arny('.sz-eszk[data-be] .sz-kep', 'background')]]) {
+      const k = kontraszt(f, keverd(f, kartya, p)); assert.ok(k >= 3, id + ' ' + mod + ' ' + hol + ': ' + k.toFixed(2) + ':1');
+    }
   }
 });
 

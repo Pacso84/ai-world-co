@@ -17,7 +17,7 @@ const VAGO = join(ROOT, 'website/assets/free/vago');
 const olvas = f => readFileSync(join(VAGO, f), 'utf-8').replace(/\r\n/g, '\n');
 const VEZ = olvas('szerkeszto.js'), ELO = olvas('elonezet.js'), IDO = olvas('idosav.js'), FEL = olvas('felirat.js');
 const PAN = olvas('hangpanel.js'), EQ = olvas('eq.js'), TN = olvas('teljes-nezet.js');
-const DAR = olvas('darabok.js'), BEL = olvas('belyegkep.js'), EBR = olvas('ebren.js');
+const DAR = olvas('darabok.js'), BEL = olvas('belyegkep.js'), EBR = olvas('ebren.js'), VAL = olvas('valaszto.js');
 const kodja = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');   // megjegyzések nélkül
 const V = kodja(VEZ + '\n' + ELO + '\n' + FEL + '\n' + PAN + '\n' + TN + '\n' + DAR);   // a vezérlő és a részei együtt
 const fv = nev => {   // egy felső szintű függvény törzse (a sor eleji záró kapcsosig)
@@ -378,6 +378,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   if (idosav) csere['./idosav.js'] = adat(importok(IDO));   // a VALÓDI idősáv, húzással
   csere['./darabok.js'] = adat(importok(DAR));
   csere['./ebren.js'] = adat(EBR);
+  csere['./valaszto.js'] = adat(VAL);
   csere['./eq.js'] = adat(importok(EQ));   // a VALÓDI lánc, ál Web Audióval
   csere['./elonezet.js'] = adat(importok(ELO));
   csere['./hangpanel.js'] = adat(importok(PAN));
@@ -395,6 +396,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   v.opc = (id, o) => v.panel(id).querySelector(`[data-opc="${o}"]`).click();
   v.letolt = () => ({ felirat: v.$('szLetolt').querySelector('.sz-gomb-l').textContent, tilt: v.$('szLetolt').disabled });
   v.allapot = () => v.$('szAllapot').textContent;
+  v.allapotP = () => (v.allapot() + ' ' + v.$('szSzazalek').textContent).trim();   // a látható sor: a százalék külön elemben (nem felolvasott)
   v.ugras = t => { const h = tengelyBol(t, v.ido.at(-1).darabok); v.cb.ugras(h.k, h.forras); };   // koppintás az idősáv tengelyén
   v.nyil = t => { const h = tengelyBol(t, v.ido.at(-1).darabok); v.cb.ugras(h.k, h.forras, true); };   // a lejátszófej billentyűi
   return v;
@@ -449,7 +451,7 @@ t('🎬 fájl → kész állapot azonnal, csendek az idősávon, haladás a gomb
   assert.equal(v.renderek[0].extra.hely, 'lent');
   v.renderek[0].onHalad(0.4);
   assert.equal(v.letolt().felirat, 'Készül… 40%');
-  assert.equal(v.allapot(), SZ.vago.fazis.render + ' 40%');
+  assert.equal(v.allapotP(), SZ.vago.fazis.render + ' 40%');
   assert.equal(v.$('szMegoszt').hidden, true);
   await kesz(v, 0);
   assert.deepEqual(v.letolt(), LETOLTES);
@@ -546,6 +548,7 @@ t('❓ Új fájl: szerkesztés nélkül kérdés nélkül; szerkesztés után ol
   assert.equal(valaszto, 1);
   v.ker('[data-valasz="nem"]').click();
   assert.equal(v.$('szUjFajlKerdes').hidden, true);
+  assert.equal(v.fokusz, v.$('szUjFajl'), 'a „Nem” gomb eltűnt: a fókusz oda megy, ahonnan a kérdés jött');
   assert.equal(v.$('szApp').dataset.allapot, 'kesz');
   v.$('szUjFajl').click(); v.ker('[data-valasz="igen"]').click();
   await nyugszik();
@@ -1102,7 +1105,7 @@ t('🔁 „Próbáld újra”: hiba után a Letöltés gomb és az opció újrav
   v.$('szLetolt').click();
   assert.equal(v.mentesek.length, 0);
   assert.deepEqual(v.letolt(), { felirat: 'Készül… 0%', tilt: true });
-  assert.equal(v.allapot(), SZ.vago.fazis.render + ' 0%', 'a hibaszöveg eltűnik');
+  assert.equal(v.allapotP(), SZ.vago.fazis.render + ' 0%', 'a hibaszöveg eltűnik');
   await v.lep();
   assert.equal(v.renderek.length, 2);
   await elront(1);
@@ -1227,9 +1230,9 @@ t('💬 felirat: haladás az állapotsorban és a gombon, addig nincs letöltés
   const v = await feliratos();
   assert.deepEqual(v.letolt(), { felirat: 'Várj, készül… 0%', tilt: true });
   halad(v, 0, 'letoltes', 35);
-  assert.equal(v.allapot(), SZ.vago.fazis.modell + ' 35%');
+  assert.equal(v.allapotP(), SZ.vago.fazis.modell + ' 35%');
   halad(v, 0, 'atiras', 60);
-  assert.equal(v.allapot(), SZ.vago.fazis.felirat + ' 60%');
+  assert.equal(v.allapotP(), SZ.vago.fazis.felirat + ' 60%');
   assert.equal(v.letolt().felirat, 'Várj, készül… 60%');
   await v.lep();
   assert.equal(v.renderek.length, 1, 'amíg ír, nem renderel');
@@ -1257,7 +1260,7 @@ t('💬 „Csak .srt”: a felismerés alatt is letölthető az MP4, a kódoló 
   const v = await feliratos('srt');
   halad(v, 0, 'letoltes', 10);
   assert.deepEqual(v.letolt(), LETOLTES, 'a friss MP4 nem várja a feliratot');
-  assert.equal(v.allapot(), SZ.vago.fazis.modell + ' 10%');
+  assert.equal(v.allapotP(), SZ.vago.fazis.modell + ' 10%');
   assert.deepEqual([v.$('szSrt').hidden, v.$('szSrt').disabled], [false, true]);
   await szoBe(v, 0); await v.lep();
   assert.equal(v.renderek.length, 1, 'a .srt miatt nem kódol újra');
@@ -1621,7 +1624,7 @@ t('🎧 zajszűrés: bekapcsolásra indul, haladás az állapotsorban és a gomb
   await kinyerve(v);
   assert.equal(v.tisztit[0].hz, 48000); assert.equal(v.tisztit[0].pcm.length, 6 * 48000, 'a teljes minőségű hang, nem a 16 kHz-es');
   v.tisztit[0].onHalad(0.4);
-  assert.equal(v.allapot(), TISZTIT + ' 40%');
+  assert.equal(v.allapotP(), TISZTIT + ' 40%');
   assert.deepEqual(v.letolt(), { felirat: 'Várj, készül… 40%', tilt: true });
   v.$('szLetolt').esemeny('click', { detail: 1 }); assert.equal(v.mentesek.length, 0);
   assert.equal(v.zarak, 1, 'a képernyő ébren');
@@ -2418,6 +2421,38 @@ t('🖼️ bélyegképek: darabonként max(1, floor(szélesség/56 px)) kép a d
   assert.equal(videok[0].tekert.length, db, '↶ után a kész képekből');
   b.torol(); assert.equal(url, 0); assert.ok(zart >= 7, 'a képek felszabadítva');
   assert.equal(b.kepek(egy, 440).size, 0);
+});
+
+t('🔈 a felolvasó a munka nevét egyszer mondja, a százalékot nem: az élő szöveg haladás közben nem változik, a szám külön, aria-hidden elemben', async () => {
+  const v = await betoltve(); await v.lep(); v.renderek.at(-1).onHalad(0);
+  const r = v.renderek.at(-1), elo = v.$('szAllapot'), lat = []; let irasok = 0;
+  const alap = Object.getOwnPropertyDescriptor(Elem.prototype, 'textContent');
+  Object.defineProperty(elo, 'textContent', { get() { return alap.get.call(this); }, set(x) { irasok++; alap.set.call(this, x); }, configurable: true });
+  for (const p of [0.1, 0.35, 0.6]) { r.onHalad(p); lat.push(v.$('szSzazalek').textContent); }
+  assert.deepEqual(lat, ['10%', '35%', '60%']);
+  assert.equal(irasok, 0, 'az élő régió nem íródik újra');
+  assert.equal(v.allapot(), SZ.vago.fazis.render);
+  assert.equal(v.$('szSzazalek').getAttribute('aria-hidden'), 'true');
+});
+
+t('⌨️ a választó rádiócsoport: egy Tab-megálló (a kijelölt), nyilakkal / Home / End körbejárható; a nyíl csak a fókuszt viszi (nem indít letöltést), a Szóköz választ', async () => {
+  const v = await betoltve(), g = o => v.panel('felirat').querySelector('[data-opc="' + o + '"]');
+  const tab = () => ['ki', 'beegetve', 'srt'].map(o => g(o).getAttribute('tabindex'));
+  assert.deepEqual(tab(), ['0', '-1', '-1']);
+  const nyom = (o, key) => g(o).esemeny('keydown', { key });
+  assert.equal(nyom('ki', 'ArrowRight').defaultPrevented, true); assert.equal(v.fokusz, g('beegetve'));
+  assert.deepEqual(tab(), ['-1', '0', '-1'], 'a Tab onnan lép tovább, ahol áll');
+  nyom('beegetve', 'ArrowDown'); assert.equal(v.fokusz, g('srt'));
+  nyom('srt', 'ArrowRight'); assert.equal(v.fokusz, g('ki'), 'körbe');
+  nyom('ki', 'ArrowLeft'); assert.equal(v.fokusz, g('srt'));
+  nyom('srt', 'Home'); assert.equal(v.fokusz, g('ki')); nyom('ki', 'End'); assert.equal(v.fokusz, g('srt'));
+  assert.equal(v.workerek.length, 0, 'a 41–77 MB-os modell nem indult el');
+  assert.equal(g('ki').getAttribute('aria-checked'), 'true');
+  g('srt').esemeny('focusout', { relatedTarget: null });
+  assert.deepEqual(tab(), ['0', '-1', '-1'], 'visszatérve a kijelölten kezd');
+  assert.equal(nyom('ki', 'x').defaultPrevented, undefined);
+  v.opc('zaj', 'be');
+  assert.deepEqual(['ki', 'be'].map(o => v.panel('zaj').querySelector('[data-opc="' + o + '"]').getAttribute('tabindex')), ['-1', '0'], 'választás után a kijelölt');
 });
 
 // ===== teljes nézet (2026-12-21) =====

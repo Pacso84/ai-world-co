@@ -203,7 +203,7 @@ const EN = {
         opc: { ki: 'Off', tiszta: 'Clearer speech', mely: 'Deeper voice', sajat: 'Custom' },
         savNev: ['Low', 'Low-mid', 'Mid', 'High-mid', 'High'],
         sajatTipp: 'Drag a slider up to raise that part of the sound, or down to lower it.',
-        hibaHiba: "The sound tone couldn't be applied, so your video was saved without it."
+        hibaHiba: "The sound tone couldn't be applied, so your video was exported without it."
       }
     },
     inAppLetolt: "If it doesn't download: ⋯ → Open in Chrome."
@@ -315,7 +315,7 @@ const HU = {
   szerk: {
     title: 'Videószerkesztő a böngészőben: csendek kivágása, felirat',
     h1: 'Szerkeszd a videódat egyenesen a böngészőben',
-    lead: 'Válassz egy videót, aztán az ikonokkal válaszd ki, mit kérsz. Minden ezen az oldalon történik, a videód nem hagyja el a gépedet.',
+    lead: 'Nyiss meg egy videót, aztán az ikonokkal válaszd ki, mit kérsz. Minden ezen az oldalon történik, a videód nem hagyja el a gépedet.',
     meta: 'Szerkeszd a videódat a böngészőben: vágd ki a néma szüneteket, tegyél rá MI-feliratot, halkítsd a háttérzajt, és formáld a hangszínt. A videód nem hagyja el a gépedet.',
     ujFajl: 'Új fájl',
     ujFajlKerdes: 'Új fájllal kezded? Az ezen a videón végzett módosításaid elvesznek.',
@@ -337,9 +337,9 @@ const HU = {
     keszul: 'Készül… {p}%',
     megoszt: 'Megosztás',
     srtLetolt: 'Csak a felirat letöltése (.srt)',
-    elotte: 'Tartsd nyomva az eredetiért',
+    elotte: 'Tartsd nyomva, és az eredetit látod',
     vissza: 'Visszavonás',
-    elore: 'Újra',
+    elore: 'Visszavont lépés újra',
     // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
     teljesKi: 'Vissza az oldalra',
     teljesBe: 'Teljes nézet',
@@ -393,7 +393,7 @@ const HU = {
         opc: { ki: 'Ki', tiszta: 'Tisztább beszéd', mely: 'Mélyebb hang', sajat: 'Saját' },
         savNev: ['Mély', 'Mély-közép', 'Közép', 'Magas-közép', 'Magas'],
         sajatTipp: 'Húzd följebb a csúszkát, ha erősíteni szeretnéd a hang azon részét, vagy lejjebb, ha halkítani.',
-        hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videót hangszín nélkül mentettük el.'
+        hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videó hangszín nélkül készült el.'
       }
     },
     inAppLetolt: 'Ha nem töltődik le: ⋯ → Megnyitás Chrome-ban.'
@@ -503,16 +503,16 @@ const ES = {
     }
   },
   szerk: {
-    title: 'Editor de video en tu navegador: quita silencios y añade subtítulos',
-    h1: 'Edita tu video directamente en tu navegador',
-    lead: 'Elige un video y, con los iconos, escoge lo que quieres. Todo ocurre en esta página y tu video nunca sale de tu dispositivo.',
-    meta: 'Edita un video en tu navegador: quita las pausas en silencio, añade subtítulos con IA, baja el ruido de fondo y ajusta el tono del sonido. Tu video nunca sale de tu dispositivo.',
+    title: 'Editor de vídeo en tu navegador: quita silencios y añade subtítulos',
+    h1: 'Edita tu vídeo directamente en tu navegador',
+    lead: 'Elige un vídeo y, con los iconos, escoge lo que quieres. Todo ocurre en esta página y tu vídeo nunca sale de tu dispositivo.',
+    meta: 'Edita un vídeo en tu navegador: quita las pausas en silencio, añade subtítulos con IA, baja el ruido de fondo y ajusta el tono del sonido. Tu vídeo nunca sale de tu dispositivo.',
     ujFajl: 'Archivo nuevo',
-    ujFajlKerdes: '¿Empezar con un archivo nuevo? Los cambios que hiciste en este video se perderán.',
+    ujFajlKerdes: '¿Empezar con un archivo nuevo? Los cambios que hiciste en este vídeo se perderán.',
     ujFajlIgen: 'Sí, archivo nuevo',
     ujFajlNem: 'No, seguir editando',
-    valassz: 'Elegir un video',
-    huzd: 'o arrastra un video aquí',
+    valassz: 'Elegir un vídeo',
+    huzd: 'o arrastra un vídeo aquí',
     sor1: '✂ Quita silencios y añade subtítulos',
     sor2: '🎧 Baja el ruido y ajusta el sonido',
     sor3: '🔒 No se sube nada',
@@ -521,13 +521,13 @@ const ES = {
     rav3: '3 Descárgalo',
     ravBezar: 'Entendido',
     sugo: 'Ayuda',
-    sugoSzoveg: '1 Añade tu video. 2 Activa lo que quieras con los iconos. 3 Descarga el resultado. Todo se queda en tu dispositivo.',
+    sugoSzoveg: '1 Añade tu vídeo. 2 Activa lo que quieras con los iconos. 3 Descarga el resultado. Todo se queda en tu dispositivo.',
     letolt: 'Descargar',
     varj: 'Espera, se está creando… {p}%',
     keszul: 'Creando… {p}%',
     megoszt: 'Compartir',
     srtLetolt: 'Descargar solo los subtítulos (.srt)',
-    elotte: 'Mantén pulsado para ver el original',
+    elotte: 'Mantén presionado para ver el original',
     vissza: 'Deshacer',
     elore: 'Rehacer',
     // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
@@ -538,14 +538,14 @@ const ES = {
     pause: 'Pausar',
     mitKersz: 'Elige lo que quieres con los iconos.',
     allapotKesz: 'Listo',
-    eloHang: 'Ahora mismo la vista previa suena diferente. El video descargado tendrá el sonido que elegiste.',
+    eloHang: 'Ahora mismo la vista previa suena diferente. El vídeo descargado tendrá el sonido que elegiste.',
     csendInfo: '{n} partes cortadas · {a} → {b}',
-    ido: { video: 'Imagen', hang: 'Sonido', poz: 'Posición en el video', kivagva: '{a}–{b} cortado: toca para conservarlo', megtartva: '{a}–{b} conservado: toca para cortarlo' },
+    ido: { video: 'Imagen', hang: 'Sonido', poz: 'Posición en el vídeo', kivagva: '{a}–{b} cortado: toca para conservarlo', megtartva: '{a}–{b} conservado: toca para cortarlo' },
     csik: {
-      csoport: 'Cortar y ordenar', reszek: 'Partes del video', darab: 'Parte {n}, {h}',
+      csoport: 'Cortar y ordenar', reszek: 'Partes del vídeo', darab: 'Parte {n}, {h}',
       vag: 'Cortar', duplaz: 'Duplicar', torol: 'Eliminar', balra: 'Adelantar', jobbra: 'Atrasar',
       kesz: 'Duración final: {a}', keszCsend: 'Duración final: {a} ({b} con los silencios cortados)',
-      tippVag: 'Lleva la línea roja al punto y corta.', tippEger: 'Arrastra las partes para ordenarlas.', tippUjj: 'Mantén pulsada una parte y arrástrala a su sitio.',
+      tippVag: 'Lleva la línea roja al punto y corta.', tippEger: 'Arrastra las partes para ordenarlas.', tippUjj: 'Mantén presionada una parte y arrástrala a su sitio.',
       kivagvaKijelol: '{a}–{b} cortado: toca para seleccionar la parte', megtartvaKijelol: '{a}–{b} conservado: toca para seleccionar la parte',
       csendTipp: 'Para conservar un silencio, toca primero su parte y luego la franja rayada.',
       billentyu: 'Intro: seleccionar, Alt + flecha izquierda o derecha: mover, Supr: eliminar.'
@@ -554,14 +554,14 @@ const ES = {
     eszk: {
       csend: {
         nev: 'Silencios',
-        magyaraz: 'Corta las pausas en silencio para que tu video avance con más ritmo.',
+        magyaraz: 'Corta las pausas en silencio para que tu vídeo avance con más ritmo.',
         opc: { ki: 'Desactivado', enyhe: 'Suave', kozepes: 'Medio', eros: 'Fuerte' }
       },
       felirat: {
         nev: 'Subtítulos',
-        magyaraz: 'Escribe sobre tu video lo que se dice. Los crea una IA, así que léelos con calma.',
-        opc: { ki: 'Desactivado', beegetve: 'Incrustados en el video', srt: 'Solo un archivo .srt' },
-        meret: 'La primera vez se descargan unos {mb} MB y después va más rápido. Tu video no va a ninguna parte.',
+        magyaraz: 'Escribe sobre tu vídeo lo que se dice. Los crea una IA, así que léelos con calma.',
+        opc: { ki: 'Desactivado', beegetve: 'Incrustados en el vídeo', srt: 'Solo un archivo .srt' },
+        meret: 'La primera vez se descargan unos {mb} MB y después va más rápido. Tu vídeo no sale de tu dispositivo.',
         ful: { szoveg: 'Texto', kinezet: 'Aspecto', nyelv: 'Idioma' },
         uresMondat: 'Todavía no hay subtítulos.',
         mondatTipp: 'Toca una frase para corregirla. Si borras su texto, no aparecerá en los subtítulos.',
@@ -583,7 +583,7 @@ const ES = {
         opc: { ki: 'Desactivado', tiszta: 'Voz más clara', mely: 'Voz más grave', sajat: 'Personalizado' },
         savNev: ['Graves', 'Medios-graves', 'Medios', 'Medios-agudos', 'Agudos'],
         sajatTipp: 'Sube el control deslizante para realzar esa parte del sonido, o bájalo para reducirla.',
-        hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu video se guardó sin él.'
+        hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu vídeo se exportó sin él.'
       }
     },
     inAppLetolt: 'Si no se descarga: ⋯ → Abrir en Chrome.'

@@ -31,6 +31,7 @@ import { elonezetLetrehoz } from './elonezet.js';
 import { feliratLetrehoz } from './felirat.js';
 import { hangpanelLetrehoz } from './hangpanel.js';
 import { teljesNezetLetrehoz } from './teljes-nezet.js';
+import { valasztoBillentyuk, valasztoJelol } from './valaszto.js';
 
 const $ = (id) => document.getElementById(id);
 const S = JSON.parse($('szSz').textContent);   // a lap szövegei (nyelvenként az oldal adja): S.szerk, S.vago, S.lp
@@ -44,7 +45,7 @@ const el = {
   app: $('szApp'), fajl: $('szFajl'), valassz: $('szValassz'), huzd: $('szHuzd'), ujFajl: $('szUjFajl'), kerdes: $('szUjFajlKerdes'), nev: $('szNev'),
   letolt: $('szLetolt'), megoszt: $('szMegoszt'), inApp: $('szInAppLetolt'), sugo: $('szSugo'), sugoPanel: $('szSugoPanel'), rav: $('szRav'),
   vaszon: $('szVaszon'), vissza: $('szVissza'), elore: $('szElore'), elotte: $('szElotte'), play: $('szPlay'), ido: $('szIdo'),
-  allapot: $('szAllapot'), allapotSav: $('szAllapotSav'), idosav: $('szIdosav'), eszkozok: $('szEszkozok'), ikonsor: $('szIkonsor'), panel: $('szPanel'),
+  allapot: $('szAllapot'), szazalek: $('szSzazalek'), allapotSav: $('szAllapotSav'), idosav: $('szIdosav'), eszkozok: $('szEszkozok'), ikonsor: $('szIkonsor'), panel: $('szPanel'),
   teljesKi: $('szTeljesKi'), teljesBe: $('szTeljesBe'), teljesKep: $('szTeljesKep')
 };
 const allapotsor = el.allapot.closest('.sz-allapotsor');
@@ -152,7 +153,7 @@ function feluletFrissit() {
     g.querySelector('.sz-allapot').textContent = S.szerk.eszk[id].opc[b[id]];
   });
   el.panel.querySelectorAll('[data-panel]').forEach((p) => {
-    p.querySelectorAll('[data-opc]').forEach((g) => g.setAttribute('aria-checked', String(g.dataset.opc === b[p.dataset.panel])));
+    valasztoJelol(p.querySelectorAll('[data-opc]'), b[p.dataset.panel]);
   });
   csendInfo.textContent = vago.csendInfo();
   el.vissza.disabled = !vanVissza(st.tort);
@@ -195,9 +196,11 @@ function allapotFrissit() {
   // az új fájl vizsgálata és hibája elsőbb a nyitott videó régi jelzéseinél (azok a következő lépésnél visszajönnek)
   let szoveg = vizsgal || st.figy.fajl ? st.figy.fajl : Object.entries(st.figy)
     .filter(([k, x]) => x && !(k === 'eloHang' && st.figy.eq)).map((x) => x[1]).join(' ');   // ha a fájlból is kimaradt a hangszín, azt nem ígérjük
-  if (!szoveg && fut) szoveg = fut.szoveg + (fut.szazalek === null ? '' : ' ' + fut.szazalek + '%');
+  const halad = !szoveg && fut;
+  if (halad) szoveg = fut.szoveg;
   if (!szoveg && st.file) szoveg = letoltheto() ? S.szerk.allapotKesz : S.szerk.mitKersz;
-  if (el.allapot.textContent !== szoveg) el.allapot.textContent = szoveg;
+  if (el.allapot.textContent !== szoveg) el.allapot.textContent = szoveg;   // élő szöveg: csak a változást olvassák fel
+  el.szazalek.textContent = halad && fut.szazalek !== null ? fut.szazalek + '%' : '';
   allapotsor.toggleAttribute('data-uzenet', szoveg !== '');   // üres állapotban csak üzenettel látszik (nincs magányos pont)
   const szaz = fut && fut.szazalek !== null ? fut.szazalek : null;
   el.allapotSav.hidden = szaz === null;
@@ -473,7 +476,7 @@ el.kerdes.addEventListener('click', (e) => {
   const file = fuggoFajl;
   el.kerdes.hidden = true;
   fuggoFajl = null;
-  if (g.dataset.valasz === 'nem') return;
+  if (g.dataset.valasz === 'nem') { el.ujFajl.focus(); return; }
   // 12-21 (végső átnézés, M1): nem törlünk előre — a választó Mégséje után a munka maradjon; a fajlBetolt a kiválasztott
   // új fájlnál maga indít tisztán (reset(ujBeall())), rossz fájlnál pedig szándékosan megtartja a régit.
   // A régi munka hangja (videó, meghallgatott részlet) a választó alatt nem szól tovább.
@@ -520,6 +523,8 @@ el.panel.addEventListener('click', (e) => {
   if (g) beallitas({ [g.closest('[data-panel]').dataset.panel]: g.dataset.opc });
 });
 
+valasztoBillentyuk(el.panel);
+
 // telefonon a lap lehúzással is zárható — csak a tetejére görgetve, és a csúszkákon, szövegmezőn nem
 let lehuzas = null;
 el.panel.addEventListener('touchstart', (e) => {
@@ -552,7 +557,7 @@ el.sugoPanel.querySelector('[data-bezar]').addEventListener('click', () => { sug
 el.rav.querySelector('[data-bezar]').addEventListener('click', () => { ravZarva = true; el.rav.hidden = true; });
 /** Esc: a nyitott „Új fájl?” kérdés (= Nem) vagy súgó zárul — a teljes nézetből csak akkor lép ki, ha egyik sincs nyitva. */
 function escElnyel() {
-  if (!el.kerdes.hidden) { el.kerdes.querySelector('[data-valasz="nem"]').click(); el.ujFajl.focus(); return true; }
+  if (!el.kerdes.hidden) { el.kerdes.querySelector('[data-valasz="nem"]').click(); return true; }
   if (!el.sugoPanel.hidden) { sugoNyit(false); el.sugo.focus(); return true; }
   return false;
 }
