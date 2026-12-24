@@ -11,11 +11,13 @@
 // ===================================================================
 
 import { shouldTrigger } from '../../core/pipeline-watchdog.js';
+import { riportPotlasKell } from '../../core/riport-potlas.js';
 import { tg } from './tg.js';
 
 const KV_POKE = 'watchdog:last-poke';
 const KV_NYOM = 'watchdog:last-check';
 const KV_RIASZT = 'watchdog:last-alert';
+const KV_RIPORT = 'watchdog:riport-poke';   // ⏰ 2026-12-24 riport-pótlás
 const RIASZTAS_SZUNET_MP = 4 * 3600;   // egy hibáról max. 4 óránként szólunk
 const NAP_MP = 86400;
 const WORKFLOW = 'auto.yml';
@@ -77,7 +79,7 @@ function kerdez(env, fetchFn, hitelesitve) {
  * Ezért 401/403-nál visszaesünk a régi, hitelesítetlen útra: így a változás
  * SOSEM lehet rosszabb a korábbi állapotnál.
  *
- * @returns {{at: string|null, allapot: string}}
+ * @returns {{at: string|null, status: string|null, allapot: string}}
  */
 async function utolsoFutas(env, fetchFn) {
   const vanToken = !!env.GH_TOKEN;
@@ -92,13 +94,14 @@ async function utolsoFutas(env, fetchFn) {
       : `HTTP ${elsoStatus} tokennel, ${r.status} anélkül`;
   }
 
-  if (!r.ok) return { at: null, allapot: allapot === 'ok' ? `HTTP ${r.status}` : allapot };
+  if (!r.ok) return { at: null, status: null, allapot: allapot === 'ok' ? `HTTP ${r.status}` : allapot };
   const j = await r.json();
-  return { at: j?.workflow_runs?.[0]?.created_at || null, allapot };
+  const f = j?.workflow_runs?.[0];
+  return { at: f?.created_at || null, status: f?.status || null, allapot };
 }
 
-/** Elindítja a pipeline-t ugyanazzal a mechanizmussal, ami a chatnál is megy. */
-async function inditas(env, fetchFn, indok) {
+/** Elindít egy CI-munkát ugyanazzal a mechanizmussal, ami a chatnál is megy. */
+async function inditas(env, fetchFn, indok, esemeny = 'pipeline-catchup') {
   const r = await fetchFn(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
     method: 'POST',
     headers: {
@@ -107,10 +110,53 @@ async function inditas(env, fetchFn, indok) {
       'User-Agent': UA,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ event_type: 'pipeline-catchup', client_payload: { reason: indok } }),
+    body: JSON.stringify({ event_type: esemeny, client_payload: { reason: indok } }),
     signal: AbortSignal.timeout(15000)
   });
   return { ok: r.ok, status: r.status, detail: r.ok ? '' : (await r.text().catch(() => '')).slice(0, 160) };
+}
+
+/** Melyik napon ment ki utoljára a napi riport? `null` = nem derült ki. */
+async function utolsoRiport(env, fetchFn) {
+  const url = `https://api.github.com/repos/${env.GH_REPO}/contents/memory/daily-report-state.json?ref=main`;
+  const kerd = token => fetchFn(url, {
+    headers: {
+      Accept: 'application/vnd.github.raw+json', 'User-Agent': UA,
+      ...(token ? { Authorization: `Bearer ${env.GH_TOKEN}` } : {})
+    },
+    signal: AbortSignal.timeout(15000)
+  });
+  let r = await kerd(!!env.GH_TOKEN);
+  if (!r.ok && env.GH_TOKEN) r = await kerd(false);   // szűk jogú token — ugyanaz a tartalék, mint utolsoFutas()-nál
+  if (!r.ok) return null;
+  return (await r.json())?.last_sent || null;
+}
+
+/**
+ * ⏰ RIPORT-PÓTLÁS (2026-12-24): ha reggel még nem ment ki a napi jelentés, rövid, csak-riport futás.
+ * Miért és mikor: core/riport-potlas.js. Siker esetén NEM szól külön — a riport maga az üzenet.
+ */
+async function riportOrjarat(env, fetchFn, now, futasAllapot) {
+  let bokes = null;
+  try { bokes = JSON.parse(await kvGet(env, KV_RIPORT)); } catch { /* sérült nyom = nincs nyom */ }
+  const kell = lastSent => riportPotlasKell({ now, lastSent, futasAllapot, bokes });
+
+  // Ablakon kívül / futó automata mellett le sem kérdezzük az állapotfájlt.
+  const elo = kell('0000-00-00');
+  if (!elo.trigger) {
+    if (elo.reason.startsWith('ISMERETLEN')) await riaszt(env, `⏰ Riport-őr: ${elo.reason} — nem indítottam el semmit.`);
+    return elo.reason;
+  }
+  const d = kell(await utolsoRiport(env, fetchFn));
+  if (!d.trigger) {
+    if (d.reason.startsWith('ISMERETLEN')) await riaszt(env, `⏰ Riport-őr: ${d.reason} — nem indítottam el semmit.`);
+    return d.reason;
+  }
+  // A nyom az indítás ELŐTT (mint a bökésnél): dobó hívás után se legyen dupla.
+  await kvPut(env, KV_RIPORT, JSON.stringify(d.bokes), 2 * NAP_MP);
+  const r = await inditas(env, fetchFn, d.reason, 'riport-potlas');
+  if (!r.ok) await riaszt(env, `⏰ Riport-őr: ${d.reason}, de a rövid futás indítása NEM sikerült (HTTP ${r.status}).`);
+  return (r.ok ? 'ELINDÍTVA: ' : 'INDÍTÁS BUKOTT: ') + d.reason;
 }
 
 /** Egy őrjárat érdemi része. Dobhat — a hívó fogja el. */
@@ -128,7 +174,14 @@ async function orjarat(env, fetchFn, now) {
     if (d.reason.startsWith('ISMERETLEN')) {
       await riaszt(env, `🐕 Őrkutya: ${d.reason} (${futas.allapot}) — nem indítottam el semmit.`);
     }
-    return { ...d, allapot: futas.allapot };
+    // A riport-őr hibája nem viheti el a futás-őr eredményét (és fordítva).
+    let riport;
+    try { riport = await riportOrjarat(env, fetchFn, now, futas.status); }
+    catch (e) {
+      riport = 'riport-őr-hiba: ' + String(e?.message || e).slice(0, 120);
+      await riaszt(env, `⏰ ${riport} — nem tudtam ellenőrizni a napi riportot.`);
+    }
+    return { ...d, allapot: futas.allapot, riport };
   }
 
   // ⚠️ A BÖKÉS-NYOM AZ INDÍTÁS ELŐTT megy be (2026-08-28). Korábban utána
@@ -183,7 +236,8 @@ export async function pipelineWatchdog(env, fetchFn = fetch, now = Date.now()) {
     at: mikor,
     trigger: !!eredmeny.trigger,
     reason: eredmeny.reason,
-    allapot: eredmeny.allapot || null
+    allapot: eredmeny.allapot || null,
+    riport: eredmeny.riport || null
   }), NAP_MP);
 
   return eredmeny;

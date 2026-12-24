@@ -50,7 +50,9 @@ function mockFetch({
   // már nem kimaradás, csak késés — ezért az összes „beavatkozik" eset némán
   // elbukott volna. Az alapérték most egy TÉNYLEG kihagyott slot: 20,1 óra.
   runsAt = '2026-08-26T08:00:00Z', runsStatus = 200, runsStatusNoAuth = null, dispatchOk = true,
-  telegramOk = true
+  telegramOk = true,
+  // ⏰ 2026-12-24 riport-pótlás: az utolsó auto-futás állapota és a riport dedup-fájlja
+  futasStatus = 'completed', riportSent = '2026-08-27', riportStatus = 200
 } = {}) {
   const hivasok = [];
   const fn = async (url, opts = {}) => {
@@ -62,8 +64,11 @@ function mockFetch({
       const st = auth ? runsStatus : (runsStatusNoAuth ?? runsStatus);
       return {
         ok: st >= 200 && st < 300, status: st,
-        json: async () => ({ workflow_runs: runsAt ? [{ created_at: runsAt }] : [] })
+        json: async () => ({ workflow_runs: runsAt ? [{ created_at: runsAt, status: futasStatus }] : [] })
       };
+    }
+    if (String(url).includes('/contents/memory/daily-report-state.json')) {
+      return { ok: riportStatus === 200, status: riportStatus, json: async () => ({ last_sent: riportSent }) };
     }
     if (String(url).includes('/dispatches')) {
       return { ok: dispatchOk, status: dispatchOk ? 204 : 403, text: async () => 'nope' };
@@ -290,6 +295,55 @@ await t('💰 a bökés-nyom az INDÍTÁS ELŐTT rögzül (dupla futás ellen)',
   };
   await pipelineWatchdog(e, dobo, MOST);
   assert.ok(e.__tar.get('watchdog:last-poke'), 'dobó dispatch után nem maradt bökés-nyom → DUPLA FUTÁS kockázata');
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// ⏰ 2026-12-24 — RIPORT-PÓTLÁS (a 12-21-i eset: a riport 18:28-kor jött)
+// ═══════════════════════════════════════════════════════════════════
+const REGGEL = Date.parse('2026-12-21T06:07:00.000Z');
+const HAJNALI = { runsAt: '2026-12-21T03:37:00Z', riportSent: '2026-12-20' };
+const esemeny = f => f.hivasok.filter(x => x.url.includes('/dispatches')).map(x => JSON.parse(x.body).event_type);
+
+await t('⏰ 12-21: a hajnali futás kész, riport nincs → 06:07-kor CSAK a rövid riport-futás indul', async () => {
+  const f = mockFetch(HAJNALI); const e = env();
+  await pipelineWatchdog(e, f, REGGEL);
+  assert.deepEqual(esemeny(f), ['riport-potlas']);
+  assert.equal(f.telegram().length, 0, 'siker esetén a riport maga az üzenet');
+  assert.ok(nyom(e).riport.startsWith('ELINDÍTVA'), JSON.stringify(nyom(e)));
+  await pipelineWatchdog(e, f, REGGEL + 3600e3);
+  assert.equal(esemeny(f).length, 1, 'egy óra múlva újraindította');
+});
+
+await t('⏰ hajnalban, futó automata mellett, vagy ha már kiment: nem indít és nem szól', async () => {
+  for (const [opts, mikor] of [
+    [HAJNALI, REGGEL - 3600e3],
+    [{ ...HAJNALI, futasStatus: 'in_progress' }, REGGEL],
+    [{ ...HAJNALI, futasStatus: 'queued' }, REGGEL],
+    [{ ...HAJNALI, riportSent: '2026-12-21' }, REGGEL]
+  ]) {
+    const f = mockFetch(opts);
+    await pipelineWatchdog(env(), f, mikor);
+    assert.deepEqual(esemeny(f), [], JSON.stringify(opts));
+    assert.equal(f.telegram().length, 0);
+  }
+});
+
+await t('⏰ kimaradt futásnál a TELJES pótfutás indul, riport-futás mellé nem', async () => {
+  const f = mockFetch({ runsAt: '2026-12-20T14:00:00Z', riportSent: '2026-12-20' });
+  await pipelineWatchdog(env(), f, REGGEL);
+  assert.deepEqual(esemeny(f), ['pipeline-catchup']);
+});
+
+await t('⏰ olvashatatlan riport-állapot vagy bukott indítás → nem vak, nem néma', async () => {
+  let f = mockFetch({ ...HAJNALI, riportStatus: 500 });
+  await pipelineWatchdog(env(), f, REGGEL);
+  assert.deepEqual(esemeny(f), []);
+  assert.equal(f.telegram().length, 1, 'némán maradt');
+  f = mockFetch({ ...HAJNALI, dispatchOk: false });
+  const e = env();
+  await pipelineWatchdog(e, f, REGGEL);
+  assert.equal(f.telegram().length, 1, 'a bukott indítás néma');
+  assert.ok(nyom(e).riport.startsWith('INDÍTÁS BUKOTT'));
 });
 
 globalThis.fetch = EREDETI_FETCH;
