@@ -169,7 +169,8 @@ function panelTorzs(id, sz, v) {
   const s = sz.eszk[id];
   if (id === 'csend') {
     return `<p class="sz-mag">${esc(s.magyaraz)}</p>
-        <p class="sz-info" data-info="csend"></p>`;
+        <p class="sz-info" data-info="csend"></p>
+        <p class="sz-mag" id="szCsendTipp" hidden>${esc(sz.csik.csendTipp)}</p>`;
   }
   if (id === 'felirat') {
     const ful = (k, i) => `<button type="button" role="tab" data-ful="${k}" id="szFulG-${k}" aria-controls="szFul-${k}" aria-selected="${i === 0}">${esc(s.ful[k])}</button>`;

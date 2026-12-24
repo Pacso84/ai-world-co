@@ -166,6 +166,8 @@ const EN = {
       vag: 'Cut here', duplaz: 'Duplicate', torol: 'Delete', balra: 'Earlier', jobbra: 'Later',
       kesz: 'Final length: {a}', keszCsend: 'Final length: {a} ({b} with the cut silences)',
       tippVag: 'Move the red line to the right spot, then cut.', tippEger: 'Drag the parts into the order you want.', tippUjj: 'Hold a part, then drag it to its new place.',
+      kivagvaKijelol: '{a}–{b} cut — tap to select this part', megtartvaKijelol: '{a}–{b} kept — tap to select this part',
+      csendTipp: 'To keep a silence, tap its part first, then the striped area.',
       billentyu: 'Enter selects, Alt + left or right arrow moves, Delete removes.'
     },
     ki: 'Off',
@@ -354,6 +356,8 @@ const HU = {
       vag: 'Vágás itt', duplaz: 'Duplázás', torol: 'Törlés', balra: 'Előrébb', jobbra: 'Hátrébb',
       kesz: 'Kész hossz: {a}', keszCsend: 'Kész hossz: {a} (a kivágott csendekkel együtt {b})',
       tippVag: 'Vidd a piros vonalat a jó helyre, aztán vágj.', tippEger: 'Húzd a részeket a kívánt sorrendbe.', tippUjj: 'Tartsd nyomva a részt, aztán húzd a helyére.',
+      kivagvaKijelol: '{a}–{b} kivágva — koppints, hogy kijelöld a részt', megtartvaKijelol: '{a}–{b} megtartva — koppints, hogy kijelöld a részt',
+      csendTipp: 'Ha egy csendet megtartanál: koppints a részre, aztán a csíkos sávra.',
       billentyu: 'Enter: kijelölés, Alt + balra vagy jobbra nyíl: áthelyezés, Delete: törlés.'
     },
     ki: 'Ki',
@@ -542,6 +546,8 @@ const ES = {
       vag: 'Cortar', duplaz: 'Duplicar', torol: 'Eliminar', balra: 'Adelantar', jobbra: 'Atrasar',
       kesz: 'Duración final: {a}', keszCsend: 'Duración final: {a} ({b} con los silencios cortados)',
       tippVag: 'Lleva la línea roja al punto y corta.', tippEger: 'Arrastra las partes para ordenarlas.', tippUjj: 'Mantén pulsada una parte y arrástrala a su sitio.',
+      kivagvaKijelol: '{a}–{b} cortado: toca para seleccionar la parte', megtartvaKijelol: '{a}–{b} conservado: toca para seleccionar la parte',
+      csendTipp: 'Para conservar un silencio, toca primero su parte y luego la franja rayada.',
       billentyu: 'Intro: seleccionar, Alt + flecha izquierda o derecha: mover, Supr: eliminar.'
     },
     ki: 'Desactivado',

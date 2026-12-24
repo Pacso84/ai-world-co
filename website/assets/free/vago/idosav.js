@@ -12,7 +12,8 @@
 // mindhárom sor és a lejátszófej ezen áll; kifelé viszont mindig (darab, forrásidő) megy. Asztalon 3 sor (Videó / Hang / Felirat)
 // és egy vonalzó, telefonon 1 sor (videó-csík, rajta halványan a hullám).
 //   darabon:  egérrel húzás = áthelyezés · ujjal 300 ms nyomva tartás, majd húzás = áthelyezés (előtte a csík görget)
-//   máshol (és ha csak egy darab van):  húzás = a lejátszófej megy · koppintás mindenhol = ugrás, darabon kijelölés is
+//   máshol (és ha csak egy darab van):  húzás = a lejátszófej megy · koppintás = ugrás, darabon kijelölés is
+//   kivágott csenden:  koppintás = vissza / újra ki; több darabnál előbb a darabot jelöli ki (rövid darabot a csík célterülete egészen elfedhet)
 import { csikCelpontok, idoX, xIdo } from './szerkeszto-mag.js';
 import { darabVagasok, tengelyHossz, tengelyBol, tengelyre } from './szerkeszto-idovonal.js';
 
@@ -75,7 +76,8 @@ const CSS = `
 const HUZAS_PX = 6;          // ennyi elmozdulás alatt koppintás, felette húzás
 const TARTAS_MS = 300;       // ujjal ennyi nyomva tartás után indul az áthelyezés (addig a csík görget)
 const MIN_DARAB_PX = 46;     // a legrövidebb darab is ujjal elérhető (44 px + a hézag) → a tengely megnyúlik és görgethető…
-const MAX_NAGYITAS = 8;      // …de legfeljebb ennyiszeresére
+const MAX_TENGELY_PX = 16384;   // …de legfeljebb eddig: ennyi a legszélesebb vászon, amit minden böngésző (az iPhone is) kirajzol, és így a
+                                // darabok vásznai EGYÜTT sem foglalnak ~6 MB-nál többet
 const SZEGELY_PX = 6;        // a görgető belső széle: a lejátszófej pöttye a két végén is kifér
 const SZEL_PX = 44, GORGET_PX = 14;   // húzás közben ennyire a széltől görget, képkockánként legfeljebb ennyit
 const LEPES_S = 1, NAGY_LEPES_S = 5;
@@ -102,14 +104,15 @@ function vonalzoLepes(hosszS) { return [1, 2, 5, 10, 15, 30, 60].find((l) => hos
 function tengelySzel(darabok, keret) {
   const rovid = Math.min(...darabok.map((d) => d.end - d.start));
   if (darabok.length < 2 || !(rovid > 0)) return keret;
-  return Math.round(Math.max(keret, Math.min(keret * MAX_NAGYITAS, MIN_DARAB_PX / rovid * tengelyHossz(darabok))));
+  return Math.round(Math.max(keret, Math.min(MAX_TENGELY_PX, MIN_DARAB_PX / rovid * tengelyHossz(darabok))));
 }
 
 /**
  * @param {HTMLElement} gyoker  az üres tartó (#szIdosav)
- * @param {{ugras(k:number, forras:number):void, vagasValt(k:number, i:number):void, szoKattint(id:number):void, kijelol(k:number):void,
- *   mozgat(honnan:number, hova:number):void, torol(k:number):void}} cb   k: a darab indexe; hova: az elvétel UTÁNI lista indexe
- * @param {{video:string, hang:string, felirat:string, poz:string, kivagva:string, megtartva:string, ures:string, reszek:string, darab:string, billentyu:string}} szoveg
+ * @param {{ugras(k:number, forras:number, nyil?:boolean):void, vagasValt(k:number, i:number):void, szoKattint(id:number):void, kijelol(k:number):void,
+ *   mozgat(honnan:number, hova:number):void, torol(k:number):void}} cb   k: a darab indexe; hova: az elvétel UTÁNI lista indexe; nyil: a lejátszófej billentyűi
+ * @param {{video:string, hang:string, felirat:string, poz:string, kivagva:string, megtartva:string, ures:string, reszek:string, darab:string, billentyu:string,
+ *   kivagvaKijelol:string, megtartvaKijelol:string}} szoveg   (…Kijelol: a csík neve, amíg a koppintás a darabot jelöli ki)
  * @returns {{frissit(a:{hosszS:number, darabok:{id:string,start:number,end:number,visszavont:number[]}[], kijelolt:number|null, huzhato:boolean,
  *   cs:{start:number,end:number}[], hullam:number[], szavak:{id:number,w:string,start:number,end:number}[], mobil:boolean,
  *   kepek:Map<string, (ImageBitmap|null)[]>}):void, fej(k:number, forras:number):void, szel(darabok:object[]):number, lattat(k:number, fokusz:boolean):void}}
@@ -206,8 +209,8 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   function kepRajz(e, kepek, px) {
     if (e.kepek === kepek && e.kepSzel === px) return;
     Object.assign(e, { kepek, kepSzel: px });
-    const n = Math.min(2, globalThis.devicePixelRatio || 1), v = e.vaszon;
-    v.width = Math.max(1, Math.min(4096, Math.round(px * n)));   // az átméretezés törli is
+    const n = Math.min(2, globalThis.devicePixelRatio || 1, MAX_TENGELY_PX / szel), v = e.vaszon;
+    v.width = Math.max(1, Math.round(px * n));   // az átméretezés törli is
     v.height = Math.round(44 * n);
     if (!kepek || !kepek.some(Boolean)) return;
     const c = v.getContext('2d'), w = v.width / kepek.length;
@@ -218,6 +221,9 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     });
   }
 
+  /** Több darabnál a csíkra koppintás előbb a darabját jelöli ki; csak a kijelölt darabén vált. */
+  const elobbKijelol = (k) => a.darabok.length > 1 && k !== a.kijelolt;
+
   function csikRajz(e, d, lista, px) {
     const hossz = d.end - d.start;
     const cel = csikCelpontok(lista.map((c) => ({ start: c.start - d.start, end: c.end - d.start })), hossz, px);
@@ -227,7 +233,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
       const g = uj('button', 'ids-vag', e.doboz);
       g.setAttribute('type', 'button');
       uj('i', '', g);
-      g.addEventListener('click', (ev) => { ev.stopPropagation(); if (!elnyel(ev)) cb.vagasValt(e.k, g.vagas); });
+      g.addEventListener('click', (ev) => { ev.stopPropagation(); if (elnyel(ev)) return; if (elobbKijelol(e.k)) cb.kijelol(e.k); else cb.vagasValt(e.k, g.vagas); });
       e.csikok.push(g);
     }
     cel.forEach(({ i, x0, x1 }) => {
@@ -240,7 +246,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
       g.firstElementChild.style.width = (r1 - r0) + 'px';
       g.toggleAttribute('data-megtartva', megtartva);
       const [t0, t1] = [c.start, c.end].map((t) => tengelyre(e.k, t, a.darabok));
-      const felirata = (megtartva ? szoveg.megtartva : szoveg.kivagva).replace('{a}', mmss(t0)).replace('{b}', mmss(Math.ceil(t1)));
+      const felirata = szoveg[(megtartva ? 'megtartva' : 'kivagva') + (elobbKijelol(e.k) ? 'Kijelol' : '')].replace('{a}', mmss(t0)).replace('{b}', mmss(Math.ceil(t1)));
       g.setAttribute('aria-label', felirata);
       g.setAttribute('title', felirata);
     });
@@ -333,8 +339,11 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     idegorget(x0, x0 + Math.min(MIN_DARAB_PX, idoX(a.darabok[k].end - a.darabok[k].start, ossz, szel)));
   }
 
+  /** Más darabok, vagy más sorrendben / hosszal? (A lista-objektum egyetlen darabnál minden frissítéskor új.) */
+  const masSor = (x, y) => x.length !== y.length || x.some((d, i) => d.id !== y[i].id || d.start !== y[i].start || d.end !== y[i].end);
+
   function frissit(adat) {
-    if (huzas && huzas.mod === 'mozgat' && (adat.darabok !== a.darabok || !adat.huzhato)) huzasVege(false);   // más lett alatta
+    if (huzas && (masSor(adat.darabok, a.darabok) || (huzas.darab && !adat.huzhato))) huzasVege(false);   // más lett az ujj alatt
     a = adat;
     ossz = tengelyHossz(a.darabok);
     vagasok = a.darabok.map((d) => darabVagasok(d, a.cs));
@@ -367,7 +376,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   let huzas = null, huzasVolt = false;
   const elnyel = (e) => huzasVolt && e.detail > 0;   // a húzást követő egér-kattintás (a billentyűs kattintás detail-je 0)
   const ido = (clientX) => { const d = ter.getBoundingClientRect(); return xIdo(clientX - d.left, ossz, d.width); };
-  const ugras = (t) => { const h = tengelyBol(t, a.darabok); cb.ugras(h.k, h.forras); };
+  const ugras = (t, ...nyil) => { const h = tengelyBol(t, a.darabok); cb.ugras(h.k, h.forras, ...nyil); };
   const darabja = (elem) => { const d = elem.closest('.ids-darab'); return d && [...elemek.values()].find((e) => e.doboz === d); };
 
   ter.addEventListener('pointerdown', (e) => {
@@ -380,8 +389,8 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     if (huzas.darab && ujj) huzas.idozito = setTimeout(mozgatKezd, TARTAS_MS);
   });
   ter.addEventListener('pointermove', (e) => {
+    if (!huzas || e.pointerId !== huzas.id) return;   // másik ujj
     if (e.buttons === 0) { huzasVege(false); return; }   // a sávon kívül engedték el: oda a pointerup nem jön meg
-    if (!huzas || e.pointerId !== huzas.id) return;
     huzas.x = e.clientX;
     if (huzas.mod === 'mozgat') { mozgatRajz(); return; }
     if (!huzas.mod) {
@@ -395,8 +404,9 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     }
     ugras(ido(e.clientX));
   });
-  ter.addEventListener('pointerup', () => huzasVege(true));
-  ter.addEventListener('pointercancel', () => huzasVege(false));
+  const enyem = (e) => huzas && e.pointerId === huzas.id;
+  ter.addEventListener('pointerup', (e) => { if (enyem(e)) huzasVege(true); });
+  ter.addEventListener('pointercancel', (e) => { if (enyem(e)) huzasVege(false); });
   // amíg egy darab az ujjon van, se a csík, se a lap ne görögjön (csak nem passzív figyelőből állítható meg)
   ter.addEventListener('touchmove', (e) => { if (huzas && huzas.mod === 'mozgat' && e.cancelable) e.preventDefault(); }, { passive: false });
   ter.addEventListener('contextmenu', (e) => { if (huzas && huzas.ujj) e.preventDefault(); });   // Androidon a hosszú nyomás menüje
@@ -475,7 +485,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
       PageDown: most - NAGY_LEPES_S, PageUp: most + NAGY_LEPES_S, Home: 0, End: ossz }[e.key];
     if (cel === undefined) return;
     e.preventDefault();
-    ugras(Math.max(0, Math.min(ossz, cel)));
+    ugras(Math.max(0, Math.min(ossz, cel)), true);
   });
   // a csíkok célterülete képpontban számolódik → átméretezéskor (és amikor a rejtett sáv megjelenik) újra kell rajzolni
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => { if (!(huzas && huzas.mod === 'mozgat')) rajz(); }).observe(gorgo);

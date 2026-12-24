@@ -28,7 +28,7 @@ const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész vide�
  *   fej: a lejátszófej az idősávon (a darab indexe + forrásidő) · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
  *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj vagy a Hangszín
  *   hangElter: az előnézetben most nem a beállított hang hallatszik (igen), vagy már rendben van
- * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(k:number, forras:number):void, idoKiir(t:number):void,
+ * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(k:number, forras:number, nyil?:boolean):void, idoKiir(t:number):void,
  *   hangIgazit():void, megall():void, most():number, hely():{k:number, forras:number}}}
  */
 export function elonezetLetrehoz(el, S, st, cb) {
@@ -139,16 +139,18 @@ export function elonezetLetrehoz(el, S, st, cb) {
     eloRajzol();
   }
 
-  /** Ugrás a `k`. darab `forras` idejére (az idősáv tengelyéről). Kivágott részre esve a mozgás irányába eső szakasz a cél —
-   *  különben a balra lépegetés sosem jutna át egy vágáson. */
-  function ugras(k, forras) {
+  /** Ugrás a `k`. darab `forras` idejére (az idősáv tengelyéről). Kivágott részre KOPPINTVA a fej a darabban marad (a „Vágás itt” a
+   *  megkoppintott részre vonatkozik): a következő, ennek híján az utolsó szakaszán. A nyilaknál (`nyil`) és végig néma darabnál a
+   *  mozgás irányába eső szakasz a cél — különben a balra lépegetés sosem jutna át egy vágáson. */
+  function ugras(k, forras, nyil) {
     const v = elo.video;
     if (!v || elo.hiba) return;
     const kov = kovetkezo(k, forras);
     let i = kov, cel = forras;
     if (kov < 0 || st.lista[kov].k !== k || !benne(st.lista[kov], forras)) {
       const elozo = (kov < 0 ? st.lista.length : kov) - 1;
-      const vissza = k < elo.k || (k === elo.k && forras < v.currentTime);
+      const marad = !nyil && st.lista.some((s) => s.k === k), tovabb = kov >= 0 && st.lista[kov].k === k;
+      const vissza = marad ? !tovabb : k < elo.k || (k === elo.k && forras < v.currentTime);
       if (elozo >= 0 && (vissza || kov < 0)) { i = elozo; cel = Math.max(st.lista[i].start, st.lista[i].end - 0.05); }
       else cel = st.lista[i].start;
     }

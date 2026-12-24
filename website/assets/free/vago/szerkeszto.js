@@ -93,14 +93,14 @@ function beallitas(uj) {
 }
 
 function tortenetre(t) {
-  const vagtak = t.most.darabok !== st.beall.darabok;
+  const csakVagtak = t !== st.tort && Object.keys(t.most).every((k) => k === 'darabok' || t.most[k] === st.beall[k]);
   if (t !== st.tort) {
     st.tort = t;
     st.beall = t.most;
     st.figy.fajl = st.figy.zaj = '';    // a „nem videó” és a „nem sikerült a zajszűrés” jelzés a következő lépésnél okafogyott
     alkalmaz();
   }
-  if (!(vagtak && st.elemzes === 'hiba')) ujraProba();   // elemzési hibánál a vágás ne indítsa újra az elemzést: közben a csík tiltva lenne
+  if (!(csakVagtak && st.elemzes === 'hiba')) ujraProba();   // elemzési hibánál a vágás ne indítsa újra az elemzést: közben a csík tiltva lenne
 }
 
 /** „Próbáld újra”: hiba után a Letöltés gomb vagy bármelyik opció (az is, ami már be van állítva) újraindítja, ami elakadt. */
@@ -362,7 +362,7 @@ const elonezet = elonezetLetrehoz(el, S, st, {
 });
 
 // ── a darabok (darabok.js: ✂ ⧉ 🗑 ◀ ▶, kijelölés; belyegkep.js: a képek rajtuk); a húzás az idősávon ──────────────────
-const vago = darabokLetrehoz({ vag: $('szVag'), duplaz: $('szDuplaz'), torol: $('szTorol'), balra: $('szBalra'), jobbra: $('szJobbra'), tipp: $('szCsikTipp'), keszHossz: $('szKeszHossz') },
+const vago = darabokLetrehoz({ vag: $('szVag'), duplaz: $('szDuplaz'), torol: $('szTorol'), balra: $('szBalra'), jobbra: $('szJobbra'), tipp: $('szCsikTipp'), keszHossz: $('szKeszHossz'), csendTipp: $('szCsendTipp') },
   S, st, { beallitas, frissit: idosavFrissit, hely: () => elonezet.hely(), vagottHossz, mobil: () => telefon.matches, lattat: (k, fokusz) => idosav.lattat(k, fokusz) });
 const belyeg = belyegLetrehoz(idosavFrissit);
 

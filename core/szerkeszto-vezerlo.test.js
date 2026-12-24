@@ -393,6 +393,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   v.letolt = () => ({ felirat: v.$('szLetolt').querySelector('.sz-gomb-l').textContent, tilt: v.$('szLetolt').disabled });
   v.allapot = () => v.$('szAllapot').textContent;
   v.ugras = t => { const h = tengelyBol(t, v.ido.at(-1).darabok); v.cb.ugras(h.k, h.forras); };   // koppintás az idősáv tengelyén
+  v.nyil = t => { const h = tengelyBol(t, v.ido.at(-1).darabok); v.cb.ugras(h.k, h.forras, true); };   // a lejátszófej billentyűi
   return v;
 }
 
@@ -662,7 +663,7 @@ t('◫ nyomva tartva az eredeti fut (vágás-átugrás nélkül), elengedéskor 
   assert.equal(vid.paused, true);
   v.ugras(2);
   assert.ok(vid.currentTime > 2.3 && vid.currentTime < 2.5, 'kivágott részre → a következő megtartott eleje: ' + vid.currentTime);
-  v.ugras(2);
+  v.nyil(2);
   assert.ok(vid.currentTime > 1 && vid.currentTime < 1.7, 'visszafelé → az előző megtartott vége: ' + vid.currentTime);
 });
 
@@ -750,7 +751,7 @@ t('🖼️ ugrás közben (amíg a kocka nem kész) az utolsó kép marad a vás
 t('🔀 ugrás az idősávról darabokkal: a tengely a darabok sorrendje; záró csendben a következő darab, a lista végén az utolsó szakasz vége', async () => {
   const v = await darabolva([drb('a', 0, 2), drb('n', 1.7, 2.3), drb('c', 0, 2)]), vid = v.video;   // a középső darab végig csend
   v.ugras(1); assert.equal(vid.currentTime, 1);
-  v.ugras(1.9);   // az első darab záró csendje: a néma darabot is átlépi
+  v.nyil(1.9);   // az első darab záró csendje: a néma darabot is átlépi
   assert.equal(vid.currentTime, 0); assert.equal(v.$('szIdo').textContent, '0:00 / 0:03');
   vid.esemeny('seeked'); assert.equal(v.$('szIdo').textContent, '0:01 / 0:03', 'a másolat eleje');
   v.ugras(2.2);   // visszafelé, a néma darabra → az előző szakasz vége
@@ -758,6 +759,20 @@ t('🔀 ugrás az idősávról darabokkal: a tengely a darabok sorrendje; záró
   v.ugras(3.6); kb(vid.currentTime, 1); vid.esemeny('seeked');
   assert.equal(v.$('szIdo').textContent, '0:02 / 0:03');
   v.ugras(99); kb(vid.currentTime, 1.57, 'a végén túl');
+});
+
+t('🎯 csendre koppintva a fej a KOPPINTOTT darabban marad (a „Vágás itt” arra vonatkozik); az irány-szabály csak a nyilaké', async () => {
+  const v = await darabolva([drb('a', 0, 1.7), drb('b', 1.7, 6)]), vid = v.video;   // a b csenddel kezdődik
+  const kezd = v.st.lista.find(x => x.k === 1).start; assert.ok(kezd > 2);
+  const hol = () => [v.fej[0], Math.round(vid.currentTime * 100) / 100];
+  v.ugras(4); vid.esemeny('seeked'); v.ugras(2); vid.esemeny('seeked');
+  assert.deepEqual(hol(), [1, Math.round(kezd * 100) / 100], 'visszafelé koppintva is a b első lejátszható kockája');
+  v.ugras(4); vid.esemeny('seeked'); v.nyil(2); vid.esemeny('seeked');
+  assert.equal(v.fej[0], 0, 'a ← átjut a vágáson'); assert.ok(vid.currentTime < 1.7);
+  const z = await darabolva([drb('a', 0, 2), drb('b', 2.6, 6)]);   // az a csenddel végződik
+  z.ugras(1.9); z.video.esemeny('seeked');
+  const veg = z.st.lista.filter(x => x.k === 0).at(-1).end; assert.equal(z.fej[0], 0); kb(z.video.currentTime, veg - 0.05);
+  z.ugras(1); z.video.esemeny('seeked'); z.nyil(1.9); z.video.esemeny('seeked'); assert.equal(z.fej[0], 1, 'a → továbbmegy');
 });
 
 t('🔀 beállítás-váltásnál a fej a SAJÁT darabjában marad (a másolatban), és a csend-erősség minden darab visszavontját üríti', async () => {
@@ -955,6 +970,13 @@ t('🤫 vagasValt(k, i): nem létező csendre / darabra nincs üres ↶-lépés;
   v.opc('csend', 'ki'); assert.equal(v.info(), '');
 });
 
+t('💡 a Csendek panel csak több résznél és meglévő csendnél írja ki, hogy előbb a részt kell kijelölni', async () => {
+  const v = await vaghato(), h = () => v.$('szCsendTipp').hidden;
+  assert.equal(h(), true, 'egy résznél a csík azonnal vált');
+  v.fejre(3); v.$('szVag').click(); assert.equal(h(), false);
+  v.opc('csend', 'ki'); assert.equal(h(), true);
+});
+
 t('⏱️ „Kész hossz” a csík mellett: a kivágott csendekkel együtt is; csendvágás nélkül csak a kész hossz; fájl nélkül üres', async () => {
   const u = await indit(); assert.equal(u.$('szKeszHossz').textContent, '');
   const v = await vaghato(), k = () => v.$('szKeszHossz').textContent;
@@ -987,6 +1009,17 @@ t('🔒 amíg a hang elemzése fut, a csík nem szerkeszthető; hibánál és ha
   await n.valaszt(fajl('nema.mp4')); n.hang[0].ok({ pcm: new Float32Array(0), sampleRate: 16000, hosszS: 6 }); await nyugszik();
   n.video.esemeny('loadedmetadata'); n.ugras(2); n.$('szVag').click(); n.cb.mozgat(1, 0); await nyugszik(); await n.lep();
   assert.deepEqual(n.renderek.at(-1).megt, [{ start: 2, end: 6, k: 0 }, { start: 0, end: 2, k: 1 }]);
+});
+
+t('🔁 elemzési hiba + vágás után a Csendek erőssége (és minden más opció) újraindítja az elemzést; a vágás és a ↶ nem', async () => {
+  for (const opc of [w => w.opc('csend', 'eros'), w => w.opc('csend', 'kozepes'), w => w.opc('felirat', 'beegetve')]) {
+    const v = await indit({ atir: s => s.replace('const st = {', 'const st = globalThis.__v.st = {') });
+    await v.valaszt(fajl('e.mp4')); v.video.esemeny('loadedmetadata');
+    await figyelmeztetesek(['[szerkeszto] hang: x'], async () => { v.hang[0].bukik(new Error('x')); await nyugszik(); });
+    v.ugras(3); v.$('szVag').click(); v.$('szVissza').click(); v.$('szElore').click();
+    assert.equal(v.hang.length, 1); assert.equal(v.st.beall.darabok.length, 2);
+    opc(v); assert.equal(v.hang.length, 2, 'az elemzés újraindul');
+  }
 });
 
 t('📂 új fájlnál a kijelölés és a darabok eltűnnek; a súgósor a helyzethez igazodik', async () => {
@@ -2031,7 +2064,7 @@ async function idosavval(ad = {}) {
   const { idosavLetrehoz } = await import(adat(IDO.replace(/'\.\/(szerkeszto-[a-z]+\.js)'/g, (m, f) => JSON.stringify(corebol(f)))));
   const gy = new Elem('div'), n = [], T = SZ.szerk;
   const cb = Object.fromEntries(['ugras', 'vagasValt', 'szoKattint', 'kijelol', 'mozgat', 'torol'].map(k => [k, (...x) => n.push([k, ...x.map(y => (typeof y === 'number' ? Math.round(y * 10) / 10 : y))])]));
-  const s = idosavLetrehoz(gy, cb, Object.assign({ felirat: 'Felirat', ures: '', reszek: T.csik.reszek, darab: T.csik.darab, billentyu: T.csik.billentyu }, T.ido));
+  const s = idosavLetrehoz(gy, cb, Object.assign({ felirat: 'Felirat', ures: '' }, T.csik, T.ido));
   const a = Object.assign({ hosszS: 44, darabok: [drb('d0', 0, 44)], kijelolt: null, huzhato: true, cs: [], hullam: [0, 0.5, 1], szavak: [], mobil: false, kepek: new Map() }, ad);
   s.frissit(a);
   const ter = gy.querySelector('.ids-ter'), reszek = () => gy.querySelectorAll('.ids-darab');
@@ -2074,7 +2107,7 @@ t('⏱️ idősáv: a csík felolvasható gomb, koppintásra szól, az elem megm
   assert.equal(fej.style.left, '50%');
   assert.equal(fej.getAttribute('aria-valuetext'), '0:22');
   fej.esemeny('keydown', { key: 'ArrowRight' });
-  assert.deepEqual(ki(), [['ugras', 0, 23]]);
+  assert.deepEqual(ki(), [['ugras', 0, 23, true]]);
   s.frissit(Object.assign({}, a, { szavak: [{ id: 7, w: 'helló', start: 5, end: 6 }, { id: 8, w: 'világ', start: 6, end: 7 }] }));
   elso.esemeny('pointerdown', { pointerId: 2, clientX: 66, button: 0 }); ter.esemeny('pointerup', { pointerId: 2, clientX: 66 });
   gy.querySelector('.ids-sor--felirat').esemeny('click', { detail: 1, clientX: 66 });
@@ -2098,15 +2131,66 @@ t('📍 idősáv darabokkal: mindhárom sor, a fej és a nyilak UGYANAZON a teng
   assert.deepEqual(gy.querySelectorAll('.ids-arny').map(e => e.style.left), ['25%', '60%'], 'a másolatban visszatett csend nem halványít');
   const g = gy.querySelectorAll('.ids-vag');
   assert.deepEqual(g.map(x => x.getAttribute('aria-label').slice(0, 21)), ['0:10–0:12 kivágva — k', '0:24–0:26 kivágva — k', '0:34–0:36 megtartva —']);
-  g[2].click(); assert.deepEqual(ki(), [['vagasValt', 2, 0]]);
-  g[0].click(); assert.deepEqual(ki(), [['vagasValt', 0, 1]]);
+  assert.deepEqual(g.map(x => /kijelöld/.test(x.getAttribute('aria-label'))), [true, false, true], 'a neve azt mondja, ami történik');
+  g[1].click(); assert.deepEqual(ki(), [['vagasValt', 1, 0]], 'a kijelölt darabé vált');
+  g[2].click(); g[0].click(); assert.deepEqual(ki(), [['kijelol', 2], ['kijelol', 0]], 'a többi előbb kijelöl');
   const fej = gy.querySelector('.ids-fej');
   s.fej(1, 5); assert.equal(fej.style.left, '62.5%');
   s.fej(2, 5); assert.equal(fej.style.left, '87.5%', 'ugyanaz a forrásidő a másolatban');
   assert.equal(fej.getAttribute('aria-valuetext'), '0:35');
   fej.esemeny('keydown', { key: 'PageDown' }); fej.esemeny('keydown', { key: 'Home' }); fej.esemeny('keydown', { key: 'End' });
   s.fej(1, 0.5); fej.esemeny('keydown', { key: 'ArrowLeft' });
-  assert.deepEqual(ki(), [['ugras', 2, 0], ['ugras', 0, 20], ['ugras', 2, 10], ['ugras', 0, 39.5]], 'a nyilak a tengelyen lépnek, darabhatáron át');
+  assert.deepEqual(ki(), [['ugras', 2, 0, true], ['ugras', 0, 20, true], ['ugras', 2, 10, true], ['ugras', 0, 39.5, true]], 'a nyilak a tengelyen lépnek, darabhatáron át');
+});
+
+t('👆 rövid, csendes darab (46 px, a csík célterülete 44): az 1. koppintás kijelöl, a 2. vált; billentyűzettel is; egy darabnál azonnal vált', async () => {
+  const darabok = [drb('a', 0, 28), drb('b', 28, 30), drb('c', 30, 60)];
+  const v = await idosavval({ mobil: true, hosszS: 60, darabok, cs: [{ start: 28.6, end: 29.3 }] }), g = v.gy.querySelector('.ids-vag');
+  assert.ok(parseFloat(g.style.width) >= 44);
+  for (const detail of [1, 0]) {
+    v.s.frissit(v.a);
+    assert.match(g.getAttribute('aria-label'), /kivágva — koppints, hogy kijelöld a részt$/); assert.equal(g.getAttribute('title'), g.getAttribute('aria-label'));
+    g.esemeny('click', { detail }); assert.deepEqual(v.ki(), [['kijelol', 1]]);
+    v.s.frissit(Object.assign({}, v.a, { kijelolt: 1 }));
+    assert.match(g.getAttribute('aria-label'), /ha maradjon$/);
+    g.esemeny('click', { detail }); assert.deepEqual(v.ki(), [['vagasValt', 1, 0]]);
+  }
+});
+
+t('📏 hosszú videó rövid darabja is ≥ 44 px; a tengely legfeljebb 16 384 px, a rajzvásznak együtt sem nagyobbak', async () => {
+  for (const [T, d] of [[180, 1], [180, 2], [300, 1], [600, 2]]) {
+    const v = await idosavval({ hosszS: T, darabok: [drb('a', 0, 100), drb('b', 100, 100 + d), drb('c', 100 + d, T)] });
+    const szel = parseFloat(v.ter.style.width); assert.ok(szel * d / T >= 44, T + '/' + d + ': ' + szel * d / T);
+  }
+  globalThis.devicePixelRatio = 2;
+  try {
+    const v = await idosavval({ hosszS: 3600, darabok: [drb('a', 0, 3599), drb('b', 3599, 3600)] });
+    assert.equal(parseFloat(v.ter.style.width), 16384);
+    const w = v.gy.querySelectorAll('canvas').map(c => c.width); assert.ok(w[0] > 15000 && w.reduce((x, y) => x + y) <= 16385, String(w));
+  } finally { delete globalThis.devicePixelRatio; }
+});
+
+t('✌️ a második ujj felengedése vagy megszakítása nem fejezi be a húzást', async () => {
+  const v = await idosavval({ hosszS: 40, darabok: [drb('a', 0, 20), drb('b', 20, 40)] }), B = v.reszek()[1];
+  v.mutato(B, 'pointerdown', 400); v.mutato(v.ter, 'pointermove', 20);
+  for (const e of ['pointerup', 'pointercancel']) v.mutato(v.ter, e, 200, { pointerId: 2 });
+  v.mutato(v.ter, 'pointermove', 200, { pointerId: 2, buttons: 0 });
+  assert.ok(B.hasAttribute('data-fogva')); assert.deepEqual(v.ki(), []);
+  v.mutato(v.ter, 'pointerup', 20); assert.deepEqual(v.ki(), [['mozgat', 1, 0]]);
+});
+
+t('🧯 ha a lenyomás után, a húzás előtt változnak a darabok (pl. Delete), a mozdítás nem dob és nem mozgat', async () => {
+  const uj = () => idosavval({ hosszS: 40, darabok: [drb('a', 0, 20), drb('b', 20, 40)] });
+  const v = await uj(); v.mutato(v.reszek()[1], 'pointerdown', 400);
+  v.s.frissit(Object.assign({}, v.a, { darabok: [drb('a', 0, 20)] }));
+  v.mutato(v.ter, 'pointermove', 100); v.mutato(v.ter, 'pointerup', 100); assert.deepEqual(v.ki(), []);
+  const u = await uj(); u.mutato(u.reszek()[1], 'pointerdown', 400, { pointerType: 'touch' });
+  u.s.frissit(Object.assign({}, u.a, { huzhato: false }));
+  assert.equal(u.idok.at(-1).f, null, 'közben tiltva: a nyomva tartás sem indítja');
+  // egy darab: a fej húzása közben jövő frissítés (új lista-objektum, ugyanaz a darab) nem szakít meg
+  const e = await idosavval(); e.mutato(e.ter, 'pointerdown', 10); e.mutato(e.ter, 'pointermove', 100);
+  e.s.frissit(Object.assign({}, e.a, { darabok: [drb('d0', 0, 44)] })); e.ki();
+  e.mutato(e.ter, 'pointermove', 200); assert.deepEqual(e.ki(), [['ugras', 0, 20]]);
 });
 
 t('🖱️ húzás egérrel: 6 px alatt koppintás; a többi darab arrébb csúszik, a jelző mutatja a helyet; CSAK az elengedés szól, egyszer', async () => {

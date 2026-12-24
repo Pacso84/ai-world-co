@@ -607,6 +607,7 @@ t('✂️ a csík gombjai: látható felirat = aria-label = title, vonalas ikon,
     }
     assert.ok(/role="group" aria-label="[^"]+"/.test(doboz), ny + ': a gombsor neve');
     assert.equal(T.keszCsend.split('{a}').length + T.keszCsend.split('{b}').length, 4, ny + ': {a} és {b}');
+    assert.ok(new RegExp('<p class="sz-mag" id="szCsendTipp" hidden>' + esc(T.csendTipp).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</p>').test(LAP[ny]), ny + ': a csend visszatételének tippje a Csendek panelen, alapból rejtve');
     assert.ok(T.darab.includes('{n}') && T.darab.includes('{h}'), ny + ': a darab neve sorszám + hossz');
   }
   assert.equal(szovegek.hu.keszCsend, 'Kész hossz: {a} (a kivágott csendekkel együtt {b})');

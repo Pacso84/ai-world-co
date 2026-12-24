@@ -10,7 +10,7 @@ import { darabLista, darabVag, darabTorol, darabDuplaz, darabMozgat, darabVagaso
 import { mmss } from './idosav.js';
 
 /**
- * @param {Record<string, HTMLElement>} el  vag, duplaz, torol, balra, jobbra (gombok), tipp, keszHossz
+ * @param {Record<string, HTMLElement>} el  vag, duplaz, torol, balra, jobbra (gombok), tipp, keszHossz, csendTipp
  * @param {object} S   a lap szövegei
  * @param {object} st  a szerkesztő élő állapota (csak olvassa)
  * @param {{beallitas(uj:object):void, frissit():void, hely():{k:number, forras:number}, vagottHossz():number, mobil():boolean, lattat(k:number, fokusz:boolean):void}} cb
@@ -99,6 +99,7 @@ export function darabokLetrehoz(el, S, st, cb) {
     const tobb = lista().length > 1, mobil = cb.mobil();
     el.tipp.textContent = !tobb ? T.tippVag : mobil ? T.tippUjj : T.tippEger;
     el.tipp.hidden = !st.file || (mobil && (!tobb || rendezett));   // telefonon csak addig foglal helyet, amíg új
+    el.csendTipp.hidden = !tobb || !lista().some((d) => darabVagasok(d, st.cs).length);
     const a = mmss(cb.vagottHossz()), b = mmss(tengelyHossz(lista()));
     el.keszHossz.textContent = !st.file ? '' : (vagasDb() ? T.keszCsend : T.kesz).replace('{a}', a).replace('{b}', b);
   }
