@@ -330,3 +330,33 @@ export function zeneMintak(szakaszok, sr) {
     return { celMinta, forrasMinta: Math.round(s.forras * sr), n: Math.round((s.cel + s.hossz) * sr) - celMinta };
   });
 }
+
+// ---------- 🌗 képjavítás (2. kör, 2026-12-24) ----------
+// A csúszkák: fényerő, kontraszt, színek −100…+100, élesség 0…100; 0 = változatlan. A képet a kepjavito.js számolja.
+/** Nincs mit javítani: mind a négy érték 0 (a hiányzó is annak számít) → a hívó az árnyalót kihagyja. */
+export function kepUres(k) {
+  return !k || !(k.fenyero || k.kontraszt || k.szinek || k.elesseg);
+}
+
+/** ✨ Automatikus javítás: a kép statisztikájából (0…1; a kepjavito.js `stat`-ja) csúszka-értékek.
+ *  A jó tartományon belül nem nyúl hozzá (csak enyhe élesség), azon kívül a tartomány széléig sem húzza egészen. A nagyon sötét képnél
+ *  minden érték fokozatosan 0 felé tart: az éjszaka éjszaka marad, és a zaja nem erősödik fel. */
+export function kepAuto(stat) {
+  const { atlag, szoras, telitettseg } = stat || {};
+  if (![atlag, szoras, telitettseg].every(Number.isFinite)) return { fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 };
+  const vag = (x, a, b) => Math.max(a, Math.min(b, x)), egesz = (x) => Math.round(x) || 0;   // || 0: a −0 ellen
+  const a = vag(atlag, 0.001, 0.999), s = vag(szoras, 0, 0.5), c = vag(telitettseg, 0, 1);
+  const feny = Math.min(1, vag(atlag, 0, 1) / 0.12);
+  // a hatványgörbe kitevője, ami az átlagot a jó tartomány (0,42…0,58) szélére vinné; ennek a 60 %-a
+  const kitevo = Math.log(vag(a, 0.42, 0.58)) / Math.log(a);
+  const fenyero = vag(-Math.log2(kitevo) * 50, -35, 50) * feny;
+  // a világosítás magától is széthúzza a sötét képet: a kontraszt már ehhez képest igazodik
+  const g = Math.pow(2, -fenyero * 0.012), s2 = s * vag(g * Math.pow(a, g - 1), 0.5, 2);
+  // az egyszínű képben nincs mit széthúzni; a még mindig sötét vagy világos képet a kontraszt tovább tolná a széle felé
+  const szel = vag((Math.abs(Math.pow(a, g) - 0.5) - 0.1) * 3, 0, 0.8);
+  const lapos = vag((0.18 - s2) / 0.18, 0, 1) * Math.min(1, s / 0.04) * (1 - szel);
+  const kontraszt = (lapos * 70 - vag((s2 - 0.3) * 100, 0, 15)) * feny;
+  const szinek = (vag((0.25 - c) / 0.25, 0, 1) * 55 * Math.min(1, c / 0.05) - vag((c - 0.6) * 50, 0, 10)) * feny;   // a fekete-fehér az marad
+  const elesseg = (8 + lapos * 10) * Math.min(1, a / 0.25) * feny * Math.min(1, s / 0.04);
+  return { fenyero: egesz(fenyero), kontraszt: egesz(vag(kontraszt, -15, 45)), szinek: egesz(szinek), elesseg: egesz(elesseg) };
+}
