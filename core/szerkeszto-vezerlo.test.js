@@ -2082,7 +2082,7 @@ async function idosavval(ad = {}) {
   peldany++;
   const { idosavLetrehoz } = await import(adat(IDO.replace(/'\.\/(szerkeszto-[a-z]+\.js)'/g, (m, f) => JSON.stringify(corebol(f)))));
   const gy = new Elem('div'), n = [], T = SZ.szerk;
-  const cb = Object.fromEntries(['ugras', 'vagasValt', 'szoKattint', 'kijelol', 'mozgat', 'torol'].map(k => [k, (...x) => n.push([k, ...x.map(y => (typeof y === 'number' ? Math.round(y * 10) / 10 : y))])]));
+  const cb = Object.fromEntries(['ugras', 'vagasValt', 'szoKattint', 'kijelol', 'mozgat', 'torol', 'meretezve'].map(k => [k, (...x) => n.push([k, ...x.map(y => (typeof y === 'number' ? Math.round(y * 10) / 10 : y))])]));
   const s = idosavLetrehoz(gy, cb, Object.assign({ felirat: 'Felirat', ures: '' }, T.csik, T.ido));
   const a = Object.assign({ hosszS: 44, darabok: [drb('d0', 0, 44)], kijelolt: null, huzhato: true, cs: [], hullam: [0, 0.5, 1], szavak: [], mobil: false, kepek: new Map() }, ad);
   s.frissit(a);
@@ -2174,6 +2174,68 @@ t('👆 rövid, csendes darab (46 px, a csík célterülete 44): az 1. koppintá
     assert.match(g.getAttribute('aria-label'), /ha maradjon$/);
     g.esemeny('click', { detail }); assert.deepEqual(v.ki(), [['vagasValt', 1, 0]]);
   }
+});
+
+t('👆 a csík mellé szánt koppintás a fejé: csak a látható rész (keskeny csíknál 24 px) vált; a kinyúló célterület a fejet viszi, másik darabon ki is jelöl', async () => {
+  // 440 px = 44 s → 10 px / mp; csík: 20–20,5 s = 5 px széles, a gomb 44 px (180,5–224,5), a közepe 202,5
+  const cs = [{ start: 20, end: 20.5 }, { start: 30, end: 34 }, { start: 0, end: 0.4 }], v = await idosavval({ mobil: true, cs });
+  const teljes = x => { x.gorgo.clientWidth = 452; x.s.frissit(x.a); };   // a szegéllyel együtt: a tengely így pontosan 440 px
+  teljes(v);
+  const g = v.gy.querySelectorAll('.ids-vag'), kopp = (e, x, detail = 1) => { e.esemeny('click', { detail, clientX: x }); return v.ki(); };
+  assert.ok(parseFloat(g[0].style.width) >= 44);
+  for (const x of [191, 202, 214]) assert.deepEqual(kopp(g[0], x), [['vagasValt', 0, 0]], 'a keskeny csíkon ' + x);
+  for (const x of [183, 222]) assert.deepEqual(kopp(g[0], x), [['kijelol', 0], ['ugras', 0, x / 10]], 'mellette ' + x);
+  assert.deepEqual(kopp(g[0], 0, 0), [['vagasValt', 0, 0]], 'billentyűről mindig vált');
+  assert.deepEqual(kopp(g[1], 339), [['vagasValt', 0, 1]]);
+  assert.deepEqual(kopp(g[2], 22), [['vagasValt', 0, 2]], 'a szélső csík gombjának KÖZEPE is vált (a felolvasó oda koppint)');
+  const w = await idosavval({ hosszS: 44, darabok: [drb('a', 0, 10), drb('b', 10, 44)], kijelolt: 0, cs: [cs[0]] }); teljes(w); const h = w.gy.querySelector('.ids-vag');
+  h.esemeny('click', { detail: 1, clientX: 202 }); assert.deepEqual(w.ki(), [['kijelol', 1]], 'nem kijelölt darab csíkján az első koppintás kijelöl');
+  h.esemeny('click', { detail: 1, clientX: 222 }); assert.deepEqual(w.ki(), [['kijelol', 1], ['ugras', 1, 22.2]]);
+  // húzás után a kinyúló rész kattintása sem számít koppintásnak
+  v.mutato(g[0], 'pointerdown', 183); v.mutato(v.ter, 'pointermove', 222); v.mutato(v.ter, 'pointerup', 222); v.ki();
+  assert.deepEqual(kopp(g[0], 222), []);
+});
+
+const NYUJTOTT = { mobil: true, hosszS: 60, darabok: [drb('a', 0, 28), drb('b', 28, 30), drb('c', 30, 60)] };   // 1380 px a 440 px-es ablakban
+t('🖐️ lejátszás közben a kézzel görgetett csík ott marad; pár mp nyugalom, ugrás vagy nagyítás-váltás után megint a fejet követi', async () => {
+  const v = await idosavval(NYUJTOTT), g = v.gorgo, kez = x => { g.scrollLeft = x; g.esemeny('scroll'); };
+  v.s.fej(0, 1); v.s.fej(0, 1.1); g.scrollLeft = 0; g.esemeny('scroll');
+  kez(800); v.s.fej(0, 1.2); v.s.fej(0, 1.3); assert.equal(g.scrollLeft, 800, 'nem rántja vissza');
+  const ora = v.idok.at(-1); assert.ok(ora.f && ora.ms >= 2000 && ora.ms <= 6000, 'később újra követ');
+  kez(850); assert.equal(ora.f, null, 'amíg görget, az óra újraindul');
+  v.idok.at(-1).f(); v.s.fej(0, 1.4); assert.ok(g.scrollLeft < 50, 'nyugalom után a fejhez áll: ' + g.scrollLeft);
+  g.esemeny('scroll'); v.s.fej(2, 58); assert.ok(g.scrollLeft > 700, 'a saját görgetése nem számít kézinek');
+  kez(0); v.gy.querySelector('.ids-fej').esemeny('keydown', { key: 'ArrowLeft' }); v.s.fej(2, 57); assert.ok(g.scrollLeft > 700, 'ugrás után azonnal követ');
+  kez(0); v.s.frissit(Object.assign({}, v.a, { darabok: [drb('a', 0, 28), drb('b', 28, 29), drb('e', 29, 30), drb('c', 30, 60)] })); assert.ok(g.scrollLeft > 1000, 'nagyítás-váltásnál a fejhez áll');
+  kez(0); v.s.lattat(3, false); assert.ok(g.scrollLeft > 700, 'a kért darab mindig odagörget');
+});
+
+t('⏩ a széles csíkon a szélső görgetés arányosan gyorsabb: a végétől az elejéig pár mp', async () => {
+  const kockak = async (T, a, b) => {
+    const v = await idosavval({ mobil: true, hosszS: T, darabok: [drb('a', 0, a), drb('b', a, b), drb('c', b, T)] }), szel = parseFloat(v.ter.style.width);
+    v.gorgo.scrollLeft = szel - 440; const ujj = { pointerType: 'touch' }, C = v.reszek()[2];
+    v.mutato(C, 'pointerdown', 300, ujj); v.idok.at(-1).f(); v.mutato(v.ter, 'pointermove', 1, ujj);
+    let n = 0; while (v.gorgo.scrollLeft > 0 && n < 5000) { v.kepkockak.shift()(); n++; } return [szel, n];
+  };
+  const [szeles, n] = await kockak(300, 100, 101); assert.ok(szeles > 13000 && n / 60 <= 5, szeles + ' px: ' + n / 60 + ' mp');
+  const [keskeny, m] = await kockak(60, 28, 30); assert.ok(m / 60 > 0.8, keskeny + ' px: a rövid csíkon marad a régi, követhető tempó: ' + m / 60);
+});
+
+t('🧲 egy darabnál a hossz pontosítása (elemzés vége) nem szakítja meg a fej húzását; új fájl és a darab-húzás igen', async () => {
+  const v = await idosavval(); v.mutato(v.ter, 'pointerdown', 10); v.mutato(v.ter, 'pointermove', 100); v.ki();
+  v.s.frissit(Object.assign({}, v.a, { hosszS: 44.05, darabok: [drb('d0', 0, 44.05)] }));
+  v.mutato(v.ter, 'pointermove', 220); assert.deepEqual(v.ki(), [['ugras', 0, 22]]);
+  v.s.frissit(Object.assign({}, v.a, { hosszS: 0, darabok: [drb('d0', 0, 0)] })); v.s.frissit(v.a);
+  v.mutato(v.ter, 'pointermove', 300); assert.deepEqual(v.ki(), [], 'új fájl');
+});
+
+t('🖼️ átméretezéskor a csík szól, hogy más számú bélyegkép kell (különben szétnyúlnak); ha a szélesség nem változott, nem', async () => {
+  const RO = globalThis.ResizeObserver; let szol; globalThis.ResizeObserver = class { constructor(f) { szol = f; } observe() {} };
+  try {
+    const v = await idosavval(); szol(); assert.deepEqual(v.ki(), []);
+    v.gorgo.clientWidth = 900; szol(); assert.deepEqual(v.ki(), [['meretezve']]);
+  } finally { globalThis.ResizeObserver = RO; }
+  assert.ok(/meretezve: idosavFrissit/.test(VEZ), 'a vezérlő újra kéri a képeket');
 });
 
 t('📏 hosszú videó rövid darabja is ≥ 44 px; a tengely legfeljebb 16 384 px, a rajzvásznak együtt sem nagyobbak', async () => {

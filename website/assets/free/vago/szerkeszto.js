@@ -566,7 +566,7 @@ addEventListener('beforeunload', (e) => {
 
 // ── indulás ──────────────────────────────────────────────────────────────────────
 const idosav = idosavLetrehoz(el.idosav, {
-  ugras: elonezet.ugras, vagasValt: vago.vagasValt, kijelol: vago.kijelol, mozgat: vago.mozgat, torol: vago.torol,
+  ugras: elonezet.ugras, vagasValt: vago.vagasValt, kijelol: vago.kijelol, mozgat: vago.mozgat, torol: vago.torol, meretezve: idosavFrissit,
   szoKattint(id) { panelMutat('felirat', false); felirat.szoNyit(id); }
 }, Object.assign({ felirat: S.szerk.eszk.felirat.nev, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.csik, S.szerk.ido));
 el.inApp.hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
