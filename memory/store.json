@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-24T04:48:32.170Z"
+    "updated": "2026-12-24T15:22:40.639Z"
   },
   "items": [
     {
@@ -99,9 +99,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-24T04:43:59.711Z",
-      "accessCount": 416,
-      "salience": 0.999873862037037,
+      "lastAccessed": "2026-12-24T15:22:40.639Z",
+      "accessCount": 417,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -112,9 +112,9 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-24T04:43:59.711Z",
-      "accessCount": 413,
-      "salience": 0.999873862037037,
+      "lastAccessed": "2026-12-24T15:22:40.639Z",
+      "accessCount": 414,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -142,9 +142,9 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-24T04:43:59.711Z",
-      "accessCount": 406,
-      "salience": 0.999873862037037,
+      "lastAccessed": "2026-12-24T15:22:40.639Z",
+      "accessCount": 407,
+      "salience": 1,
       "tier": "hot"
     },
     {
