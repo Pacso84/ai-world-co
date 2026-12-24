@@ -340,22 +340,27 @@ export function kepUres(k) {
 
 /** ✨ Automatikus javítás: a kép statisztikájából (0…1; a kepjavito.js `stat`-ja) csúszka-értékek.
  *  A jó tartományon belül nem nyúl hozzá (csak enyhe élesség), azon kívül a tartomány széléig sem húzza egészen. A nagyon sötét képnél
- *  minden érték fokozatosan 0 felé tart: az éjszaka éjszaka marad, és a zaja nem erősödik fel. */
+ *  minden érték fokozatosan 0 felé tart: az éjszaka éjszaka marad, és a zaja nem erősödik fel. A szándékosan sötét (vagy világos), de
+ *  kontrasztos kép — fekete hátterű felirat, sötét képernyő, lámpás utca — nem rosszul exponált: ott a javítás töredékére csökken. */
 export function kepAuto(stat) {
-  const { atlag, szoras, telitettseg } = stat || {};
+  const { atlag, szoras, telitettseg, csucs = 0 } = stat || {};
   if (![atlag, szoras, telitettseg].every(Number.isFinite)) return { fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 };
   const vag = (x, a, b) => Math.max(a, Math.min(b, x)), egesz = (x) => Math.round(x) || 0;   // || 0: a −0 ellen
   const a = vag(atlag, 0.001, 0.999), s = vag(szoras, 0, 0.5), c = vag(telitettseg, 0, 1);
   const feny = Math.min(1, vag(atlag, 0, 1) / 0.12);
   // a hatványgörbe kitevője, ami az átlagot a jó tartomány (0,42…0,58) szélére vinné; ennek a 60 %-a
   const kitevo = Math.log(vag(a, 0.42, 0.58)) / Math.log(a);
-  const fenyero = vag(-Math.log2(kitevo) * 50, -35, 50) * feny;
+  // a szórás a közelebbi széltől mért távolsághoz képest: 0,65-ig egyenletesen sötét/világos kép, 1,05-től szándékos kontraszt
+  const szandek = 1 - 0.8 * vag((s / Math.min(a, 1 - a) - 0.65) / 0.4, 0, 1);
+  // a világosítást a csúcsfény is visszafogja: ahol a világos részek már rendben vannak, ott nem az expozíció a hiba (elhagyható adat)
+  const csucsos = a < 0.42 ? 1 - 0.7 * vag((csucs - 0.55) / 0.2, 0, 1) : 1;
+  const fenyero = vag(-Math.log2(kitevo) * 50, -35, 50) * feny * Math.min(szandek, csucsos);
   // a világosítás magától is széthúzza a sötét képet: a kontraszt már ehhez képest igazodik
   const g = Math.pow(2, -fenyero * 0.012), s2 = s * vag(g * Math.pow(a, g - 1), 0.5, 2);
   // az egyszínű képben nincs mit széthúzni; a még mindig sötét vagy világos képet a kontraszt tovább tolná a széle felé
   const szel = vag((Math.abs(Math.pow(a, g) - 0.5) - 0.1) * 3, 0, 0.8);
   const lapos = vag((0.18 - s2) / 0.18, 0, 1) * Math.min(1, s / 0.04) * (1 - szel);
-  const kontraszt = (lapos * 70 - vag((s2 - 0.3) * 100, 0, 15)) * feny;
+  const kontraszt = (lapos * 70 - vag((s2 - 0.3) * 100, 0, 15)) * feny * szandek;
   const szinek = (vag((0.25 - c) / 0.25, 0, 1) * 55 * Math.min(1, c / 0.05) - vag((c - 0.6) * 50, 0, 10)) * feny;   // a fekete-fehér az marad
   const elesseg = (8 + lapos * 10) * Math.min(1, a / 0.25) * feny * Math.min(1, s / 0.04);
   return { fenyero: egesz(fenyero), kontraszt: egesz(vag(kontraszt, -15, 45)), szinek: egesz(szinek), elesseg: egesz(elesseg) };
