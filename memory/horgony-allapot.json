@@ -1,16 +1,21 @@
 {
-  "at": "2026-12-23T15:30:13.359Z",
-  "probak": 3,
-  "sikeres": 1,
+  "at": "2026-12-24T04:40:59.408Z",
+  "probak": 5,
+  "sikeres": 2,
   "sikertelen": [
     {
-      "cim": "How to Use Z.ai as a Study Partner Without Letting It Write Your Essay",
-      "eszkoz": "Z.ai",
-      "ok": "nincs illő súgócikk"
+      "cim": "How to Use Brave Leo to Rewrite an Email in a Friendlier Tone",
+      "eszkoz": "Brave Leo",
+      "ok": "a súgó csak termékoldal — csak bevezető írható"
     },
     {
-      "cim": "How to Understand a Confusing Letter or Notice in Plain English",
-      "eszkoz": "Z.ai",
+      "cim": "How to Find Out What's Trending Right Now With ChatGPT",
+      "eszkoz": "ChatGPT",
+      "ok": "a cikkből nem írható útmutató"
+    },
+    {
+      "cim": "Draft a part-time job listing from a few bullet points with Cohere",
+      "eszkoz": "Cohere",
       "ok": "nincs illő súgócikk"
     }
   ]

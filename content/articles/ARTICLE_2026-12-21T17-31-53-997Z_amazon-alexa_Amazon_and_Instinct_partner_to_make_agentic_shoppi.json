@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "written_at": "2026-12-24T04:38:58.638Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0038205,
+    "original_draft": "2026-12-21T17-31-53-997Z_amazon-alexa_Amazon_and_Instinct_partner_to_make_agentic_shoppi.json",
+    "source_id": "amazon-alexa",
+    "source_name": "Amazon hírek – Alexa (hivatalos)",
+    "source_link": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping?utm_source=rss",
+    "source_links": [
+      "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping?utm_source=rss"
+    ],
+    "source_snippet_len": 194,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "b483c2c769b134bb",
+    "source_overlap_words": 9,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-24T04:39:27.831Z",
+    "slug": "shopping-through-instinct-how-amazon-s-alexa-for-shopping-now-works-in",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 729
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured news article that explains the Amazon-Instinct partnership in friendly, accessible language with clear term definitions, practical examples, and a useful What this means for you section.",
+      "_aiCost": 0.0031038,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-24T04:40:03.761Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a partnership announcement between Amazon and Instinct, not a single named feature/tool that users can directly use",
+    "image_v": 2,
+    "image_at": "2026-12-24T04:42:17.761Z",
+    "seo": {
+      "keywords": [
+        "Alexa for Shopping",
+        "Instinct AI assistant",
+        "Amazon shopping in iMessage",
+        "Amazon product recommendations text messages",
+        "Alexa for Shopping Instinct",
+        "shop Amazon through RCS texts"
+      ],
+      "seo_title": "Amazon's Alexa for Shopping in Instinct Texts",
+      "meta_description": "Starting December 21, 2026, U.S. Instinct users can get Amazon product ideas inside iMessage and RCS texts, with no setup or Amazon login needed.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-24T04:43:32.069Z"
+    },
+    "fact_verified_at": "2026-12-24T04:47:03.296Z"
+  },
+  "article_markdown": "---\ntitle: \"Shopping Through Instinct: How Amazon's Alexa for Shopping Now Works in Your Messages\"\nsubtitle: \"Amazon and Instinct partnered so U.S. Instinct users can get Amazon product ideas inside their text conversations.\"\ncategory: \"news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"ai-shopping\", \"ai-assistants\", \"amazon\", \"everyday-ai\", \"messaging\"]\n---\n\n# Shopping Through Instinct: How Amazon's Alexa for Shopping Now Works in Your Messages\n\n> **In short:** Starting December 21, 2026, U.S. users of Instinct, a personal AI assistant, can get Amazon product recommendations inside iMessage and RCS texting, with no setup and no Amazon login needed. When you're ready to buy, the conversation can continue on Amazon's app or website.\n\nImagine you're texting a friend about a birthday gift, and the reply includes a few product ideas you can actually buy. That's the basic idea behind a new partnership between Amazon and Instinct.\n\n## What changed\n\nAmazon says its shopping assistant, Alexa for Shopping, now supplies product recommendations to Instinct. The experience is available to all U.S. Instinct customers.\n\nHere is how the pieces fit together:\n\n- **Instinct** is an AI assistant (a program you chat with to get things done). It learns what you need and what you prefer.\n- **Alexa for Shopping** is Amazon's AI helper for finding products. Amazon says it draws on hundreds of millions of items.\n- **iMessage and RCS** are the texting services on your phone. RCS is the newer standard that upgrades regular text messages with features like read receipts and better media sharing.\n\nAmazon describes the link between the two as \"agent-to-agent\" conversation. An agent is an AI that can take actions for you, and here one AI passes shopping questions to another. The company says this runs on its Shopping Model Context Protocol (MCP), which is a common set of rules that lets AI tools connect with other services, a bit like a universal charger.\n\n## How it works in practice\n\nYou don't need to set anything up. According to Amazon, you can tell Instinct which stores you prefer, and it will remember that for future chats. You don't have to log in or link an Amazon account to see recommendations.\n\nIf you want to keep going, follow the link from the conversation. Amazon says you can then compare details, look at complementary items (things that go well with what you picked), and check out. Checking out is simplest when you're logged in to your Amazon account.\n\nAmazon gives a few examples. Someone training for a first marathon could ask for running shoes, and Instinct could factor in their training schedule, budget, and past purchases. Someone baking an apple pie could get recipe ideas, then ingredients based on their ZIP code (the postal code used for delivery areas). You can also ask Instinct to swap or remove items.\n\n💬 Try a plain request like this: *\"I want a gift for my dad who likes gardening, under the budget I mentioned earlier. What do you suggest?\"* Then notice whether the suggestions reflect what you told it.\n\n## Common questions\n\n- **Do I need an Amazon account?** Not to see recommendations. Amazon says you only need one to check out directly on Amazon.\n- **Is this on every messaging app?** The announcement names iMessage and RCS. Check Instinct's own help resources for other platforms.\n- **What does it cost?** The announcement doesn't cover Instinct's pricing. Check the official pricing pages for current details.\n\n## What this means for you\n\n- **In everyday life**: Use it for gift ideas, recipe ingredients, or restocking household basics, then decide for yourself which options fit.\n- **For your business or work**: If you buy supplies for a small team, you can describe what you need in plain language and compare the options Instinct shows.\n- **If you're just getting started**: Send one simple request, such as a gift idea, and see how the suggestions match what you asked for.\n- **If you already use it**: Tell Instinct your preferred stores early on, so later conversations start from your standards, and then continue on Amazon's site to compare details before you check out.\n\n## Wrap-up\n\nThe main change is simple: Instinct can now show Amazon products during an ordinary text conversation, and you can move to Amazon when you're ready. Next time you need an idea, try asking Instinct a specific question and see how far the conversation takes you.",
+  "original_title": "Amazon and Instinct partner to make agentic shopping easier"
+}

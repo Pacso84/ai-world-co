@@ -9775,7 +9775,7 @@
       "proposed_at": "2026-11-24T19:17:09.012Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-09T00:14:30.522Z",
+        "at": "2026-12-24T04:40:35.459Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -10910,14 +10910,27 @@
       "id": "how-to-ask-chatgpt-questions-about-a-pdf-and-check-the-answe",
       "company": "OpenAI",
       "tool": "ChatGPT",
-      "title": "How to Ask ChatGPT Questions About a PDF and Check the Answers Against the Page",
+      "title": "How to Upload a PDF to ChatGPT and Ask Questions About Its Contents",
       "audience": "both",
       "level": "beginner",
       "angle": "Upload a PDF, ask specific questions, and learn to verify each answer by finding the matching passage yourself, since the AI can still misread or invent details.",
-      "status": "todo",
+      "status": "done",
       "icon": "📄",
       "proposed_at": "2026-12-08T09:34:12.242Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-24T04:40:35.459Z",
+        "ok": true,
+        "url": "https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt",
+          "title": "Uploading files, audio, and videos to ChatGPT"
+        }
+      ],
+      "written_at": "2026-12-24T04:41:49.199Z"
     },
     {
       "id": "how-to-turn-a-bank-statement-export-into-a-monthly-spending-",
@@ -11450,7 +11463,12 @@
       "icon": "🧾",
       "priority": "balance",
       "proposed_at": "2026-12-19T03:40:07.989Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-12-24T04:40:35.459Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-use-regional-voiceovers-in-google-vids",
@@ -11477,15 +11495,29 @@
       "id": "shrink-a-long-report-into-a-one-page-brief-with-grok",
       "company": "xAI",
       "tool": "Grok",
-      "title": "Shrink a long report into a one-page brief with Grok",
+      "title": "How to summarize an uploaded report into a short brief with Grok",
       "audience": "business",
       "level": "beginner",
       "angle": "Paste the text of a long document, ask for a five-bullet summary plus the three decisions it implies, and then check the key numbers against the original.",
-      "status": "todo",
+      "status": "done",
       "icon": "📄",
       "priority": "balance",
       "proposed_at": "2026-12-20T03:22:16.050Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-12-24T04:40:35.459Z",
+        "ok": true,
+        "url": "https://grok.com/help/files-and-data/what-can-grok-do-with-uploaded-files"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://grok.com/help/files-and-data/what-can-grok-do-with-uploaded-files",
+          "title": "What can Grok do with uploaded files? · Grok Help",
+          "felfedezett": true
+        }
+      ],
+      "written_at": "2026-12-24T04:41:27.249Z"
     },
     {
       "id": "how-to-switch-to-claude-opus-5-6-or-sonnet-5-6-in-github-cop",
@@ -11586,13 +11618,51 @@
       "priority": "balance",
       "proposed_at": "2026-12-23T04:35:12.096Z",
       "proposed_by": "guide-balance"
+    },
+    {
+      "id": "how-to-launch-google-ads-campaigns-directly-from-picsart",
+      "company": "Picsart",
+      "tool": "Picsart",
+      "title": "How to launch Google Ads campaigns directly from Picsart",
+      "audience": "business",
+      "level": "beginner",
+      "angle": "Walk through connecting your Google Ads account, creating a video ad in AI Marketing Studio, using predictive scores to compare versions, and launching as a Performance Max campaign",
+      "status": "todo",
+      "icon": "🆕",
+      "source_news": {
+        "file": "ARTICLE_2026-12-22T21-16-13-989Z_picsart_You_can_now_launch_Google_Ads_campaigns_from_Picsa.json",
+        "title": "You can now launch Google Ads campaigns from Picsart: make the ad and go live in one place"
+      },
+      "created_at": "2026-12-24T04:40:13.518Z"
+    },
+    {
+      "id": "how-to-find-out-what-s-trending-right-now-with-chatgpt",
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "title": "How to Find Out What's Trending Right Now With ChatGPT",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Ask ChatGPT with web search turned on for today's popular topics, then open the sources it lists so you can confirm what's actually trending.",
+      "status": "todo",
+      "icon": "🔥",
+      "proposed_at": "2026-12-24T04:40:35.425Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "chatgpt trends",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-24"
+      },
+      "horgony": {
+        "at": "2026-12-24T04:40:35.459Z",
+        "ok": false,
+        "ok_ok": "a cikkből nem írható útmutató"
+      }
     }
   ],
   "trend_proba": [
-    {
-      "kifejezes": "claude record a skill",
-      "at": "2026-10-25T02:16:18.936Z"
-    },
     {
       "kifejezes": "how to make ai videos",
       "at": "2026-10-26T02:21:35.311Z"
@@ -11724,6 +11794,10 @@
     {
       "kifejezes": "can ai help me write a book",
       "at": "2026-12-23T04:33:49.299Z"
+    },
+    {
+      "kifejezes": "chatgpt trends",
+      "at": "2026-12-24T04:40:27.630Z"
     }
   ]
 }

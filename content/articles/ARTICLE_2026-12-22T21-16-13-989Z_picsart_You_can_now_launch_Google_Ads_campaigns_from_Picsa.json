@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-24T04:39:22.674Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0036539,
+    "original_draft": "2026-12-22T21-16-13-989Z_picsart_You_can_now_launch_Google_Ads_campaigns_from_Picsa.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/launch-google-ads-campaigns-from-picsart/",
+    "source_links": [
+      "https://picsart.com/blog/launch-google-ads-campaigns-from-picsart/"
+    ],
+    "source_snippet_len": 416,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "c57d0e00cd016a31",
+    "source_overlap_words": 15,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-24T04:39:32.298Z",
+    "slug": "picsart-can-now-launch-google-ads-campaigns-what-it-means-for-you",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 690
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid explainer with clear structure, correct US English, helpful definitions of terms like Performance Max and predictive scores, fair attribution of Picsart's claims, and a useful 'What this means for you' section covering different reader types. No prohibited content, no clichés, and the wrap-up gives a concrete next step.",
+      "_aiCost": 0.0026628,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-24T04:40:13.518Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-launch-google-ads-campaigns-directly-from-picsart",
+    "image_v": 2,
+    "image_at": "2026-12-24T04:42:27.790Z",
+    "seo": {
+      "keywords": [
+        "Picsart Google Ads",
+        "Picsart AI Marketing Studio",
+        "launch Google Ads video ads",
+        "Performance Max campaign",
+        "create video ads with AI",
+        "Picsart Google Ads connection",
+        "Google Ads Performance Max setup"
+      ],
+      "seo_title": "Picsart Can Now Launch Google Ads Campaigns",
+      "meta_description": "Picsart's AI Marketing Studio can now send finished video ads to Google Ads. You review targeting and budget before anything goes live.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-24T04:43:36.865Z"
+    },
+    "fact_verified_at": "2026-12-24T04:45:18.198Z"
+  },
+  "article_markdown": "---\ntitle: \"Picsart Can Now Launch Google Ads Campaigns: What It Means for You\"\nsubtitle: \"Picsart's AI Marketing Studio can now send finished video ads straight to Google Ads, with you approving every launch.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"picsart\", \"google-ads\", \"ai-video-ads\", \"small-business\", \"marketing\"]\n---\n\n# Picsart Can Now Launch Google Ads Campaigns: What It Means for You\n\n> **In short:** Picsart says its AI Marketing Studio now connects to your Google Ads account. You can make a video ad, score its variations, and launch it as a Performance Max campaign without leaving Picsart. Nothing goes live until you approve the targeting and budget.\n\nMaking an ad and running it have usually been two separate jobs, often handled in two separate tools. Picsart's new Google Ads connection tries to close that gap, so the video you create and the campaign that promotes it live in the same place.\n\n## How the connection works\n\nThe integration links your own Google Ads account to AI Marketing Studio, which is Picsart's workspace for planning and making ads. Once connected, you send a finished ad directly to Google from the studio. You don't need to download the file, upload it again, and rebuild the campaign somewhere else.\n\nPicsart says the campaign runs as a **Performance Max campaign**. This is a Google Ads campaign type (a setup where Google decides where to show one set of ad materials across its own channels). From one campaign, the ad can appear on Google Search, YouTube, Display, Discover and Gmail.\n\nThe company also notes that it is an official Google partner for Google Ads and is listed in Google's Partner Directory (a public list of verified Google advertising partners).\n\n## Testing before you spend\n\nTesting ad ideas usually means paying for views to see which version works. Picsart describes a different order: you create several versions with different openings, presenters or angles, then compare them with **predictive scores** (estimates of how well an ad might perform before it runs). Picsart says these scores are based on consumer research from Zappi, and each one comes with suggestions for improvement.\n\nTreat those scores as a guide for what to test, not a promise. Picsart itself says the real answer comes from the live campaign, and the results flow back into the studio once the ad is running.\n\n## Your budget stays in your hands\n\nConnecting your account does not start a campaign or spend money. Picsart says you review the targeting, budget and settings yourself and approve the launch. After launch, the campaign report explains results in plain language, flags anything that needs attention, and suggests what to try next.\n\n## What this means for you\n\n- **In everyday life**: If you sell a few products on the side, this lets you turn a product photo into a short video ad without learning a full ad platform.\n- **For your business or work**: Online stores with many products may find it easier to create a video for each item and launch campaigns from one workspace. Small teams that currently hand off creative to another person may cut out one step.\n- **If you're just getting started**: Look at the official pricing and plan details on Picsart's site before you connect anything. Make sure you understand your Google Ads budget first.\n- **If you already use it**: Compare the predictive scores across several versions before approving a launch, and use the campaign report's suggestions to plan your next ad.\n\nPicsart also says Meta Ads and TikTok Ads are planned next, but it has not confirmed a release date for them. For now, Google Ads is the only ad platform you can launch from the studio.\n\n## Wrap-up\n\nPicsart's update lets you create a video ad and launch it on Google Ads from one place, with the campaign running as a Performance Max campaign across Google's channels. You keep control of the budget, and the scores are a starting point for testing. A good next step is to open AI Marketing Studio, read the official Google Ads integration page, and decide whether it fits the products you want to promote.",
+  "original_title": "You can now launch Google Ads campaigns from Picsart: make the ad and go live in one place"
+}

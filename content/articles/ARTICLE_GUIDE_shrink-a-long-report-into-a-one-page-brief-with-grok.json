@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "shrink-a-long-report-into-a-one-page-brief-with-grok",
+    "company": "xAI",
+    "tool": "Grok",
+    "icon": "📄",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://grok.com/help/files-and-data/what-can-grok-do-with-uploaded-files",
+        "title": "What can Grok do with uploaded files? · Grok Help",
+        "felfedezett": true
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-24T04:41:27.249Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0055596,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-24T04:42:05.621Z",
+    "slug": "how-to-summarize-an-uploaded-report-into-a-short-brief-with-grok",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1276
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide with clear steps, helpful examples, and appropriate safety caveats. Excellent use of You'll know it worked when and if-you-don't-see fallback guidance. The legal/medical/financial disclaimer is appropriate context, not advice. Minor note: Step 1 could describe the attachment button appearance more specifically, but the fallback guidance covers this.",
+      "_aiCost": 0.0044982,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-24T04:43:27.173Z",
+    "seo": {
+      "keywords": [
+        "summarize report with Grok",
+        "Grok summarize PDF",
+        "Grok upload document summary",
+        "AI report summary brief",
+        "Grok check numbers in document",
+        "summarize long report with AI",
+        "Grok summarize spreadsheet"
+      ],
+      "seo_title": "How to Summarize a Report into a Brief with Grok",
+      "meta_description": "Upload a long report to Grok, get a five-bullet summary and three suggested decisions, then check the key numbers against the original.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-24T04:43:59.573Z"
+    },
+    "fact_verified_at": "2026-12-24T04:44:44.199Z"
+  },
+  "article_markdown": "---\ntitle: \"How to summarize an uploaded report into a short brief with Grok\"\nsubtitle: \"Upload a long document, get five key points and three suggested decisions, then check the numbers yourself.\"\ncategory: \"guide\"\naudience: \"business\"\ncompany: \"xAI\"\ntool: \"Grok\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"grok\", \"summarize\", \"documents\", \"productivity\"]\n---\n\n# How to summarize an uploaded report into a short brief with Grok\n\n> **In short:** You can upload a long document to Grok, ask for a five-bullet summary and three suggested decisions, then check each number against the original. Grok's help center says it can read PDFs and spreadsheets, but it cannot guarantee every figure is right, so always verify.\n\nA forty-page report lands in your inbox at four in the afternoon, and the meeting is at nine tomorrow morning. This guide shows you how to hand that document to Grok, ask for a short brief, and then check the important numbers before you rely on them. No prior experience with Grok is needed.\n\n## Before you start\n\n- **An account:** a Grok account, created or signed in on the device you plan to use.\n- **The file:** the report saved on your device, ideally as a PDF, Word document or spreadsheet.\n- **Plan check:** the help center explains what is included in each plan, and file uploads may depend on your plan. Look there for current details.\n- **Time:** about 20 minutes total, including checking the numbers.\n\n## Step 1 — Open Grok and find the attachment option\n\nOpen Grok wherever you normally use it, then start a new chat so the summary is not mixed with older conversations. Look at the message box at the bottom of the screen. Next to it, you should see an attachment or add-file control, which is the button you use to bring a file into the chat. Tapping it should open your device's file browser, where you can pick a document. Grok's help center lists the kinds of files it works with, including PDFs, spreadsheets and documents, and the list can change, so check it before you begin. If you cannot find an attachment control, look for an add-file or upload option in the menu near the message box, or check the help center for your device, since layouts vary between phones, tablets and computers.\n\nYou'll know it worked when you can see the attachment option and tapping it opens your file browser.\n\n## Step 2 — Upload your report\n\nUse the attachment control to choose your report. Pick the original file, not a screenshot or a photo of a printed page, because clear text gives Grok the best chance of reading tables and figures correctly. Wait until the file's name appears attached to your message before you type anything else. A long file can take a moment to load. Grok's help center says it can work with text, tables and spreadsheet data from supported files, which is why a real document beats a picture of one. If the upload fails or the file is rejected, check the file type and size against the help center. If the file is a scan, try saving a text-based PDF from the original source and uploading that instead.\n\nYou'll know it worked when the file's name shows up attached to your message box and stays there while you type.\n\n## Step 3 — Ask for a five-bullet summary\n\nClick into the message box and describe what you want, including who the brief is for and how long each point should be. Then send the message, usually with the send control at the end of the box or the Enter key on a computer. Grok reads the file and writes its answer in the chat below your message. For a long document, the reply can take a little while. If the bullets feel too general, reply with a narrower focus, such as the cost section or the timeline, and ask again.\n\n💬 Example: \"Summarize the attached report in five bullet points for [your audience], with each bullet under [number] words, focusing on the main findings.\"\n\nYou'll know it worked when a reply appears with exactly five bullets, and each one refers to something you recognize from your report.\n\n## Step 4 — Ask for the three decisions it points toward\n\nNow ask for the decisions the report seems to suggest. Be clear that you want suggestions drawn from the text, not orders. Ask Grok to name the section each decision comes from, because a source lets you check the reasoning yourself. Keep this request in the same chat, so Grok still has the file in view. If an answer does not name a section, reply and ask it to point to the exact part of the report. Treat every decision as a starting point for discussion, not a final verdict.\n\n💬 Example: \"Based only on the attached report, list three decisions it seems to suggest, and for each one name the section or page it comes from.\"\n\nYou'll know it worked when you get three numbered decisions, and each one points to a part of the report you can find on your own.\n\n## Step 5 — Check the key numbers against the original\n\nThis is the step that protects you. Open your original file in another window and compare each number in the brief: totals, percentages, dates and names. Use the search tool in your PDF reader or spreadsheet, such as Ctrl+F on Windows or Command+F on a Mac, to find each figure in the source. If a number matches, mark it as checked. If it does not match, or you cannot find it at all, leave it out of your brief and ask Grok where it came from. Grok cannot promise every figure is correct, so the final check is always yours. Also confirm that the report is the current version.\n\n💬 Example: \"Show me the exact sentence or table row where you got the figure [number] from, and tell me the page or section.\"\n\nYou'll know it worked when every figure in your brief matches a line in the original that you can point to.\n\n## Common mistakes\n\n- **Trusting the numbers without checking.** Summaries can misread a table or round a figure. The fix is Step 5: match every number to the original before it goes into a meeting.\n- **Uploading a blurry photo.** A picture of a page is harder to read than the original file. The fix is to find the source document, or save a clear text-based PDF, and upload that.\n- **Treating the decisions as final.** Grok's suggestions come from the text alone and miss context you know. The fix is to share them as discussion points, and for legal, medical or financial reports, check with the qualified person responsible.\n\n## What this means for you\n\n- **In everyday life:** Upload a long school handbook or a 40-page appliance manual, then ask for the five things you need to know this week.\n- **For your business or work:** Turn a vendor proposal or quarterly report into a one-page brief for your manager, with the numbers already checked against the source.\n- **If you're just getting started:** Pick a short document you already know well. Upload it, ask for five bullets, and see how closely the summary matches what you know.\n\n## Try it now\n\nChoose a short document you already understand, such as a newsletter or a one-page memo. Upload it to Grok, send the five-bullet request from Step 3, and check one number from the summary against the original. You will have finished your first verified brief in under two minutes.",
+  "original_title": "How to summarize an uploaded report into a short brief with Grok"
+}
