@@ -262,3 +262,69 @@ export function kontraszt(a, b) {
   const la = fenyesseg(a), lb = fenyesseg(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
+
+// ---------- 🎵 zene (2. kör, 2026-12-24; spec 5.2 és 6.3) ----------
+// Két idő: a KÉSZ videóé (`cel`) és a dalé (`forras`). Az élő keverés és a letöltés is ezekből számol (zene.js).
+export const ZENE_HALK_S = 1;   // felerősödés, elhalkulás és az ismétlés áttűnése (mp)
+
+/** A dal kiválasztott része: a kezdőponttól a videó hosszáig, de legfeljebb a dal végéig. A kezdőpont SOHA nem tolódik el magától. */
+export function zeneAblak(dalHossz, videoHossz, kezdS) {
+  const kezd = kezdS > 0 ? kezdS : 0;
+  const veg = Math.max(kezd, Math.min(dalHossz, kezd + videoHossz));
+  return { kezd, veg, hossz: veg - kezd };
+}
+
+/** Felajánlható-e az ismétlés: a dal a kezdőponttól nem ér a videó végéig. 1 mp-nél rövidebb maradékot nem ismétlünk (az csak kerepelne). */
+export function zeneIsmetelheto(dalHossz, videoHossz, kezdS) {
+  const marad = dalHossz - zeneAblak(dalHossz, videoHossz, kezdS).kezd;
+  return marad >= ZENE_HALK_S && marad < videoHossz;
+}
+
+/** Mikor melyik része szól a dalnak: [{ cel (kész idő), forras (a dal ideje), hossz }]. Ismétlésnél a szomszédok ZENE_HALK_S-nyit (rövid
+ *  dalnál a felét) átfednek, és annyi szakasz van, amennyi a videó végéig kell. */
+export function zeneSzakaszok(dalHossz, videoHossz, kezdS, ismetles) {
+  const { kezd, hossz } = zeneAblak(dalHossz, videoHossz, kezdS);
+  if (!(hossz > 0)) return [];
+  if (!ismetles || !zeneIsmetelheto(dalHossz, videoHossz, kezdS)) return [{ cel: 0, forras: kezd, hossz }];
+  const lepes = hossz - Math.min(ZENE_HALK_S, hossz / 2), ki = [];
+  for (let i = 0; ; i++) {
+    const cel = i * lepes, eddig = Math.min(hossz, videoHossz - cel);
+    ki.push({ cel, forras: kezd, hossz: eddig });
+    if (cel + hossz >= videoHossz - 1e-6) return ki;
+  }
+}
+
+/** Az `i`. szakasz hangereje töréspontokként: [{ t (kész idő), ero (0…1) }], köztük egyenes. A szomszéddal közös részen a két szakasz
+ *  egymást egészíti ki 1-re; ha a szakaszban nincs hely a teljes fel- és lefutásra, a kettő metszéspontja a csúcs. */
+export function zeneBurkolo(szakaszok, i) {
+  const sz = szakaszok[i], elozo = szakaszok[i - 1], kov = szakaszok[i + 1], alap = Math.min(ZENE_HALK_S, sz.hossz / 2);
+  const veg = sz.cel + sz.hossz;
+  const fel = elozo ? elozo.cel + elozo.hossz - sz.cel : alap, le = kov ? veg - kov.cel : alap;
+  const eleje = { t: sz.cel, ero: 0 }, vege = { t: veg, ero: 0 };
+  if (fel + le > sz.hossz) { const x = fel * sz.hossz / (fel + le); return [eleje, { t: sz.cel + x, ero: x / fel }, vege]; }
+  return [eleje, { t: sz.cel + fel, ero: 1 }, { t: veg - le, ero: 1 }, vege];
+}
+
+/** A zene hangereje (0…1) a kész videó `t` idejében; a szakaszhatáron az erősebben szóló szakaszé. */
+export function zeneErosites(t, szakaszok) {
+  return szakaszok.reduce((ki, _, i) => {
+    const p = zeneBurkolo(szakaszok, i), k = p.findIndex((x) => t <= x.t);
+    if (k < 1) return ki;
+    const a = p[k - 1], b = p[k];
+    return Math.max(ki, b.t > a.t ? a.ero + (b.ero - a.ero) * (t - a.t) / (b.t - a.t) : b.ero);
+  }, 0);
+}
+
+/** A két csúszka (0–100) szorzója. „Csak a zene” alatt, vagy ha a videónak nincs hangja, a videóé 0. */
+export function keveresGain({ videoHangero, zeneHangero, csakZene, vanVideoHang }) {
+  const arany = (x) => korlat(Number(x) || 0, 0, 100) / 100;
+  return { video: csakZene || !vanVideoHang ? 0 : arany(videoHangero), zene: arany(zeneHangero) };
+}
+
+/** A szakaszok mintákban, `sr` mintavételen. A szakasz vége is a kész időből kerekítve (mint a kódoló hangszálánál), így nem gyűlik a hiba. */
+export function zeneMintak(szakaszok, sr) {
+  return szakaszok.map((s) => {
+    const celMinta = Math.round(s.cel * sr);
+    return { celMinta, forrasMinta: Math.round(s.forras * sr), n: Math.round((s.cel + s.hossz) * sr) - celMinta };
+  });
+}
