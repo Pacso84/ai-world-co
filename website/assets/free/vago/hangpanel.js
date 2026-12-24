@@ -10,6 +10,7 @@ import { hangKinyer, tisztit, MINTA_HZ } from './hang.js';
 import { TISZTITO_HZ } from './mag.js';
 
 const RESZLET_S = 5;
+const INDUL_MS = 1000;   // ennyi idő alatt a hangkimenetnek el kell indulnia, különben jelezzük
 
 /**
  * @param {{eredeti:HTMLButtonElement, szurt:HTMLButtonElement, sajat:HTMLElement}} el  a meghallgató gombok és a „Saját” csúszkák doboza
@@ -88,6 +89,13 @@ export function hangpanelLetrehoz(el, S, st, cb) {
     volt.node.stop();
     volt.node.disconnect();
     volt.gomb.setAttribute('aria-pressed', 'false');
+    ctx.suspend().catch(() => { /* marad ébren */ });   // csendben ne fogyasszon (telefon)
+  }
+
+  function hallgatHiba(e) {
+    console.warn('[szerkeszto] részlet:', e);
+    hibas = true;
+    cb.hallgatHiba(S.szerk.eszk.zaj.hallgatHiba);
   }
 
   function hallgat(gomb, pcm, hz) {
@@ -96,16 +104,13 @@ export function hangpanelLetrehoz(el, S, st, cb) {
     if (ujra) return;   // újra koppintva leáll
     cb.videoAll();
     try { indul(gomb, pcm, hz); }
-    catch (e) {   // nincs hangkimenet, vagy a részlet nem fért a memóriába
-      console.warn('[szerkeszto] részlet:', e);
-      hibas = true;
-      cb.hallgatHiba(S.szerk.eszk.zaj.hallgatHiba);
-    }
+    catch (e) { hallgatHiba(e); }   // nincs hangkimenet, vagy a részlet nem fért a memóriába
   }
 
   function indul(gomb, pcm, hz) {
     if (!ctx) ctx = new AudioContext();
-    if (ctx.state !== 'running') ctx.resume().catch(() => { /* a következő koppintás újra próbálja */ });
+    // feltétel nélkül: egy még úton lévő elaltatás alatt a state 'running'
+    ctx.resume().catch(() => { /* a lenti őr jelzi, a következő koppintás újra próbálja */ });
     const kezd = Math.round(Math.max(0, Math.min(cb.fej(), pcm.length / hz - RESZLET_S)) * hz);   // a videó végén is legyen mit hallgatni
     const resz = pcm.slice(kezd, kezd + RESZLET_S * hz);
     const puffer = new AudioBuffer({ length: resz.length, numberOfChannels: 1, sampleRate: hz });
@@ -115,8 +120,13 @@ export function hangpanelLetrehoz(el, S, st, cb) {
     node.connect(ctx.destination);
     node.onended = () => { if (szol && szol.node === node) hallgatStop(); };
     node.start();
-    szol = { node, gomb };
+    const ez = szol = { node, gomb };
     gomb.setAttribute('aria-pressed', 'true');
+    setTimeout(() => {
+      if (szol !== ez || ctx.state === 'running') return;
+      hallgatStop();
+      hallgatHiba('a hangkimenet nem indult el');
+    }, INDUL_MS);
   }
 
   [el.eredeti, el.szurt].forEach((g) => g.setAttribute('aria-pressed', 'false'));

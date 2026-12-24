@@ -27,6 +27,7 @@ const lancok = new WeakMap();
 // ennél nagyobb elcsúszásnál (mp) onnan indul újra, ahol a kép áll.
 const CSUSZAS_S = 0.08;
 const INDUL_MS = 1000;   // ennyit várunk a hangkimenet indulására, mielőtt jelezzük, hogy az előnézet mást ad (rendesen pár száz ms alatt elindul)
+const ALTAT_MS = 1000;   // ennyi szünet után alszik el a hangkimenet (telefonon az akkut fogyasztaná); a rövid megállás és az ugrás nem altatja el
 const IGAZITO_ESEMENYEK = ['playing', 'pause', 'waiting', 'seeking', 'seeked', 'timeupdate', 'ended'];
 
 /**
@@ -47,7 +48,10 @@ export function eqElo(media, elter) {
   let ertekek = null;      // a kért dB-értékek (a lánc létrejötte előtt is megjegyezzük)
   let megkerulve = false;
   let bezart = false;
-  let hibas = false;       // a lánc nem épült fel → az elem érintetlen, minden hívás no-op
+  let hibas = false;       // a lánc nem épült fel → az elem érintetlen, minden hívás no-op (a következő szünetig)
+  let ujraProba = false;   // hiba óta volt szünet: a gesztus() próbálkozhat (egy koppintás több esemény, ne mind próbálja újra)
+  let kotesHiba = false;   // az átvett hangot nem sikerült a szűrőkre kötni → közvetlenül szól; a következő gesztus() újra próbálja
+  let alvas = 0, altatva = false;   // az elaltatás időzítője; mi altattuk el (a suspend() még úton is lehet)
 
   let csereHang = null;    // { pcm, sampleRate }: ez szól az elem saját hangja helyett
   let puffer = null;       // ugyanez AudioBufferként (a lánc létrejötte után)
@@ -60,7 +64,7 @@ export function eqElo(media, elter) {
   /** Jelez, ha van beállított hang, de a lánc nem tudja adni. Az álló hangkimenet csak lejátszás közben számít, és csak INDUL_MS után.
    *  12-21 (végső átnézés, I1): ha az elem hangja már a láncon megy (forras), beállítás nélkül is jelez — álló kontextusnál a videó néma. */
   function jelez(lejart) {
-    const tartos = hibas || (!!forras && !!csereHang && !puffer);
+    const tartos = hibas || kotesHiba || (!!forras && !!csereHang && !puffer);
     const all = !media.paused && !(forras && ctx.state === 'running');
     const rossz = !bezart && (!!(ertekek || csereHang) || !!forras) && (tartos || all);
     if (rossz && !tartos && !jelzett && !lejart) {
@@ -126,6 +130,18 @@ export function eqElo(media, elter) {
     szoloIgazit();
   }
 
+  /** Az útvonal hibabiztosan: ha valamelyik csomópont nem jön létre, az elem (aminek a hangja már végleg a láncé) közvetlenül szól. */
+  function bekot() {
+    if (!forras) return;
+    try { utvonal(); kotesHiba = false; }
+    catch (e) {
+      console.warn('[eq] a hanglánc bekötése:', e);
+      kotesHiba = true;
+      try { forras.disconnect(); } catch (e2) { /* nem volt kötve */ }
+      forras.connect(ctx.destination);
+    }
+  }
+
   function gainFrissit() {
     const ps = eqParameterek(ertekek);   // null → [] → alább minden gain 0
     for (let i = 0; i < szurok.length; i++) szurok[i].gain.value = ps[i] ? ps[i].gain : 0;
@@ -151,7 +167,7 @@ export function eqElo(media, elter) {
   /** A lánc nem építhető fel: az elem a saját hangján szól tovább. */
   function elvet(c, e) {
     console.warn('[eq] élő hanglánc:', e);
-    hibas = true; ctx = null; szurok = [];
+    hibas = true; ujraProba = false; ctx = null; szurok = [];
     if (c && !lancok.has(media)) c.close().catch(function () { /* már zárva */ });
   }
 
@@ -163,7 +179,7 @@ export function eqElo(media, elter) {
     lancok.set(media, { ctx: ctx, forras: forras });
     gainFrissit();
     pufferKeszit();
-    utvonal();
+    bekot();
   }
 
   function allapot() {
@@ -171,22 +187,42 @@ export function eqElo(media, elter) {
     jelez();
   }
 
+  /** Álló videónál a hangkimenet elalszik; egy hiba után a következő lejátszás koppintása újra próbálkozhat. */
+  function szunet() {
+    ujraProba = true;
+    if (!ctx || alvas || altatva || ctx.state !== 'running') return;
+    alvas = setTimeout(function () {
+      alvas = 0;
+      if (bezart || !media.paused || ctx.state !== 'running') return;
+      altatva = true;
+      ctx.suspend().catch(function () { /* marad ébren */ });
+    }, ALTAT_MS);
+  }
+
   function folytat() {
+    clearTimeout(alvas);
+    alvas = 0;
+    // (altatva: az elaltatás még úton lehet, a state ilyenkor még 'running' — folytatás nélkül a lejátszás alatt némulna el)
     // nem csak 'suspended': az iPhone egy hívás után 'interrupted'-et ad, és a videó némán futna tovább
-    if (ctx && ctx.state !== 'running') ctx.resume().then(allapot, function () { /* a következő gesztus újra próbálja */ });
+    if (ctx && (altatva || ctx.state !== 'running')) {
+      altatva = false;
+      ctx.resume().then(allapot, function () { jelez(true); });   // jelzi, és a következő gesztus újra próbálja
+    }
     allapot();
   }
 
   media.addEventListener('play', folytat);   // a már kész lánc folytatása; építeni csak a gesztus() épít
-  const igazit = function () { szoloIgazit(); jelez(); };
+  const igazit = function () { if (media.paused) szunet(); szoloIgazit(); jelez(); };
   IGAZITO_ESEMENYEK.forEach(function (n) { media.addEventListener(n, igazit); });
 
   return {
     /** Az elem hangja már a láncon megy (a createMediaElementSource végleges): álló kontextusnál a videó NÉMA, a gesztusnak mindig folytatnia kell. */
     atvett() { return !!forras; },
     gesztus() {
-      if (bezart || hibas) return;
+      if (bezart || (hibas && !ujraProba)) return;
+      hibas = false;
       if (!ctx) felepit();
+      if (kotesHiba) bekot();
       folytat();
     },
     beallit(dbk) {
@@ -197,16 +233,18 @@ export function eqElo(media, elter) {
     csere(h) {
       if (h === csereHang) return;
       csereHang = h;
-      if (forras) { pufferKeszit(); utvonal(); }   // különben majd az atvesz()
+      if (forras) { pufferKeszit(); bekot(); }   // különben majd az atvesz()
       jelez();
     },
     megkerul(igen) {
       if (megkerulve === !!igen) return;   // fölösleges újrakötés lejátszás közben kattanna
       megkerulve = !!igen;
-      utvonal();
+      bekot();
     },
     bezar() {
       bezart = true;
+      clearTimeout(alvas);
+      if (altatva && ctx) ctx.resume().catch(function () { /* már zárva */ });   // az elem hangja csak rajta át szól
       media.removeEventListener('play', folytat);
       IGAZITO_ESEMENYEK.forEach(function (n) { media.removeEventListener(n, igazit); });
       jelez();

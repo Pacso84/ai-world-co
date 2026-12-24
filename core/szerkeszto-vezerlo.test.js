@@ -238,6 +238,7 @@ const alCtx = v => class {
     if (v.lassu) return new Promise(ok => { v.indulj = () => { indul(); ok(); }; });
     indul(); return Promise.resolve();
   }
+  async suspend() { this.state = 'suspended'; if (this.onstatechange) this.onstatechange(); }
   async close() { this.state = 'closed'; }
 };
 /** Ami most HALLHATÓ: minden futó forrás, aminek nem néma útja van a kimenetig; `db` = az úton lévő szűrők értékei. */
@@ -1960,6 +1961,23 @@ t('👂 ha a részlet nem játszható le, szöveg jelzi, a gomb nem marad benyom
     assert.equal(v.allapot(), HIBA); assert.equal(szol(v).length, 0, 'a másik részlet sem szól tovább');
     v.rossz = ''; await v.valaszt(fajl('b.mp4')); assert.notEqual(v.allapot(), HIBA, 'új fájl');
   }
+});
+
+t('👂 a részlet: a végén a hangkimenet elalszik, újra koppintva felébred; ha nem indul el, a gomb visszaáll és szöveg jelzi', async () => {
+  const HIBA = SZ.szerk.eszk.zaj.hallgatHiba, v = await szurt(), er = v.$('szZajEredeti'), sz = v.$('szZajSzurt');
+  er.click(); const c = v.ctxk[0]; assert.equal(szol(v).length, 1);
+  sz.click(); await nyugszik(); assert.equal(c.state, 'running', 'másik részletre váltva végig ébren'); assert.equal(szol(v).length, 1);
+  sz.click(); await nyugszik(); assert.equal(c.state, 'suspended', 'csendben nem fut');
+  er.click(); assert.equal(c.state, 'running'); assert.equal(szol(v).length, 1); await v.lep(); assert.notEqual(v.allapot(), HIBA); er.click(); await nyugszik();
+  v.makacs = true; er.click(); assert.equal(er.getAttribute('aria-pressed'), 'true');
+  await figyelmeztetesek(['[szerkeszto] részlet: a hangkimenet nem indult el'], () => v.lep()); assert.equal(v.allapot(), HIBA, 'nem indult el 1 mp alatt'); assert.equal(er.getAttribute('aria-pressed'), 'false');
+  v.makacs = false; er.click(); assert.notEqual(v.allapot(), HIBA); assert.equal(szol(v).length, 1);
+});
+
+t('🔋 szünetben a videó hangkimenete is elalszik, a ▶ felébreszti', async () => {
+  const v = await betoltve(); v.opc('eq', 'mely'); jatszik(v); await nyugszik(); const c = v.ctxk[0]; assert.equal(c.state, 'running');
+  v.$('szPlay').click(); assert.equal(v.video.paused, true); await v.lep(); assert.equal(c.state, 'suspended'); assert.notEqual(v.allapot(), ELO_HANG);
+  v.$('szPlay').click(); await nyugszik(); assert.equal(c.state, 'running'); assert.deepEqual(szol(v), [{ mi: 'video', db: [4, 2, 0, -1, -2] }]);
 });
 
 t('🎚️ hangszín élőben: álló videónál nincs hanglánc, a ▶ (vagy játszó videónál a választó) koppintása építi; azonnal hallatszik; a fájl ugyanazt kapja', async () => {

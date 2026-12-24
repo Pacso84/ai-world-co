@@ -83,6 +83,7 @@ function hamisCtx(nev, naplo) {
       if (naplo.all) return new Promise(() => {});
       this.state = 'running'; if (this.onstatechange) this.onstatechange(); return Promise.resolve();
     }
+    suspend() { this.altatva = (this.altatva || 0) + 1; return new Promise(ok => { this.elalszik = () => { this.state = 'suspended'; if (this.onstatechange) this.onstatechange(); ok(); }; if (!naplo.lassuAltatas) this.elalszik(); }); }
     async close() { this.state = 'closed'; }
     async startRendering() { if (naplo.renderHiba) throw new Error('render'); return { kiment: true, arg: this.arg }; }
   };
@@ -390,6 +391,55 @@ t('🔔 a kódolóban a „hiba” jelzés és a szűretlen tartalék 1 s-os sze
   assert.ok(/i \+= sr\)/.test(hl) && hl.includes('jel.aborted'), '1 s-os szeletek, megszakítható');
   assert.ok(/try \{ extra\.eqHiba\(r\.ok\); \} catch/.test(hl), 'az eqHiba-hívás védett');
   assert.ok(/if \(r\.ok && typeof extra\.eqHiba === 'function'\)/.test(hl), 'az eqHiba opcionális');
+});
+
+// ---------- 12-24 (2. kör, Task 7): szünetben alszik; hiba után van újrapróba ----------
+/** Kézzel léptetett időzítők: `lep()` lefuttatja az élőket. */
+async function idozitokkel(fn) {
+  const regi = [globalThis.setTimeout, globalThis.clearTimeout], idok = [];
+  globalThis.setTimeout = f => idok.push(f); globalThis.clearTimeout = id => { if (id) idok[id - 1] = null; };
+  try { await fn(() => { idok.forEach((f, i) => { idok[i] = null; if (f) f(); }); }); } finally { [globalThis.setTimeout, globalThis.clearTimeout] = regi; }
+}
+const megy = m => { m.paused = false; m.figyelok.play(); m.figyelok.playing(); }, allj = m => { m.paused = true; m.figyelok.pause(); };
+
+t('🔋 eqElo: szünetben a hangkimenet elalszik (rövid megállásra nem), lejátszásra felébred — akkor is, ha az elaltatás még úton van', async () => {
+  await idozitokkel(async lep => kornyezet(async (naplo, { eqElo }) => {
+    const m = hamisMedia(), e = eqElo(m); e.beallit([1, 0, 0, 0, 0]); megy(m); e.gesztus();
+    const c = naplo.kontextusok[0]; assert.equal(c.state, 'running');
+    allj(m); megy(m); lep(); assert.equal(c.altatva, undefined, 'megállás és azonnali folytatás: marad');
+    allj(m); assert.equal(c.state, 'running'); lep(); assert.equal(c.state, 'suspended', 'szünetben alszik');
+    megy(m); await Promise.resolve(); assert.equal(c.state, 'running', 'a lejátszás ébreszti');
+    naplo.lassuAltatas = true; allj(m); lep(); assert.equal(c.state, 'running', 'az elaltatás még úton van');
+    let kert = 0; const eredeti = c.resume.bind(c); c.resume = () => { kert++; return eredeti(); };
+    megy(m); assert.equal(kert, 1, 'a még „running”-ot is folytatni kell: különben a videó némán menne');
+    e.bezar(); lep();
+  }));
+});
+
+t('🔁 eqElo: ha a hanglánc nem épült fel, a videó megállítása és újraindítása után a következő koppintás újra próbálja; egy koppintás egy próba', async () => {
+  await kornyezet(async (naplo, { eqElo }) => {
+    const jelek = [], m = hamisMedia(), e = eqElo(m, x => jelek.push(x)); naplo.forrasHiba = true; e.beallit([3, 0, 0, 0, 0]);
+    m.paused = false; await csendben(() => { e.gesztus(); e.gesztus(); e.gesztus(); });
+    assert.equal(naplo.kontextusok.length, 1); assert.deepEqual(jelek, [true]);
+    naplo.forrasHiba = false; allj(m); assert.deepEqual(jelek, [true], 'a jelzés a sikerig marad');
+    megy(m); e.gesztus();
+    assert.equal(naplo.kontextusok.length, 2); assert.equal(naplo.forrasok.length, 1); assert.equal(naplo.szurok.at(-5).gain.value, 3); assert.deepEqual(jelek, [true, false]);
+  });
+});
+
+t('🛟 eqElo: ha az átvett hangot nem sikerül a szűrőkre kötni, az elem nem némul el (közvetlenül szól), jelez, és a következő koppintás újra köti', async () => {
+  await kornyezet(async (naplo, { eqElo }) => {
+    const jelek = [], m = hamisMedia(), e = eqElo(m, x => jelek.push(x)); m.paused = false;
+    globalThis.AudioBuffer = HamisPuffer;
+    try {
+      e.csere({ pcm: new Float32Array(9), sampleRate: 1000 });
+      const C = globalThis.AudioContext.prototype, regi = C.createGain; C.createGain = () => { throw new Error('gain'); };
+      await csendben(() => e.gesztus());
+      const c = naplo.kontextusok[0]; assert.deepEqual(naplo.forrasok[0].kotesek, [c.destination], 'a videó a saját hangján szól'); assert.deepEqual(jelek, [true]);
+      C.createGain = regi; e.gesztus();
+      assert.equal(naplo.forrasok[0].kotesek[0], naplo.nemitok[0]); assert.deepEqual(jelek, [true, false]);
+    } finally { delete globalThis.AudioBuffer; }
+  });
 });
 
 await sor;
