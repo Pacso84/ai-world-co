@@ -1959,6 +1959,7 @@ t('👂 ha a részlet nem játszható le, szöveg jelzi, a gomb nem marad benyom
     const v = await szurt(); v.rossz = rossz;
     await figyelmeztetesek(['[szerkeszto] részlet: ' + rossz], async () => v.$('szZajSzurt').click());
     assert.equal(v.allapot(), HIBA, rossz); assert.equal(v.$('szZajSzurt').getAttribute('aria-pressed'), 'false'); assert.equal(szol(v).length, 0);
+    await nyugszik(); assert.ok(v.ctxk.every(c => c.state === 'suspended'), rossz + ': a sikertelen részlet után a hangkimenet nem marad ébren');
     v.rossz = ''; v.$('szZajSzurt').click();
     assert.notEqual(v.allapot(), HIBA, rossz + ': sikerült'); assert.equal(szol(v).length, 1);
     v.rossz = 'puffer'; await figyelmeztetesek(['[szerkeszto] részlet: puffer'], async () => v.$('szZajEredeti').click());

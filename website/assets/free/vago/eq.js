@@ -97,7 +97,9 @@ export function eqElo(media, elter) {
 
   // A cserélt hang a kép mellé: csak akkor indul, amikor a kép már halad, és onnan, ahol jár. Ugrás után a dekódolás miatt a kép
   // még állhat egy darabig; ha a hang nem várná meg, a vágásnál többször is elölről kezdené (dadogna).
+  // Dobhat (a puffer-csomópont nem jön létre) → eseményből, képkockából csak a biztosIgazit() hívja.
   function szoloIgazit() {
+    if (kotesHiba) { szoloAll(); return; }   // az eredeti közvetlenül szól: mellette ez másodszor szólna
     const t = media.currentTime, halad = t !== elozoT;
     elozoT = t;
     if (!puffer || megkerulve || media.paused || media.seeking) { szoloAll(); return; }
@@ -105,7 +107,7 @@ export function eqElo(media, elter) {
     szoloAll();
     if (!halad) {
       cancelAnimationFrame(keret);
-      keret = requestAnimationFrame(szoloIgazit);
+      keret = requestAnimationFrame(biztosIgazit);
       return;
     }
     const node = ctx.createBufferSource();
@@ -113,6 +115,10 @@ export function eqElo(media, elter) {
     node.connect(szurok[0]);
     node.start(0, t);
     szolo = { node: node, eltolas: t - ctx.currentTime };
+  }
+
+  function biztosIgazit() {
+    try { szoloIgazit(); } catch (e) { kozvetlen(e); jelez(); }
   }
 
   // Az útvonal: megkerülve a forrás közvetlenül a kimenetre megy, különben végig a szűrőkön.
@@ -133,13 +139,17 @@ export function eqElo(media, elter) {
   /** Az útvonal hibabiztosan: ha valamelyik csomópont nem jön létre, az elem (aminek a hangja már végleg a láncé) közvetlenül szól. */
   function bekot() {
     if (!forras) return;
-    try { utvonal(); kotesHiba = false; }
-    catch (e) {
-      console.warn('[eq] a hanglánc bekötése:', e);
-      kotesHiba = true;
-      try { forras.disconnect(); } catch (e2) { /* nem volt kötve */ }
-      forras.connect(ctx.destination);
-    }
+    kotesHiba = false;
+    try { utvonal(); } catch (e) { kozvetlen(e); }
+  }
+
+  /** Hiba a láncban: az eredeti hang szól közvetlenül, a szűrt hang elhallgat; a következő gesztus() újra köti. */
+  function kozvetlen(e) {
+    console.warn('[eq] a hanglánc bekötése:', e);
+    kotesHiba = true;
+    try { forras.disconnect(); } catch (e2) { /* nem volt kötve */ }
+    forras.connect(ctx.destination);
+    szoloAll();
   }
 
   function gainFrissit() {
@@ -184,12 +194,12 @@ export function eqElo(media, elter) {
 
   function allapot() {
     if (ctx && !forras && ctx.state === 'running') atvesz();
+    if (media.paused) altat();   // ébredés közben állították meg: a pause eseménykor még nem futott, most kell elaltatni
     jelez();
   }
 
-  /** Álló videónál a hangkimenet elalszik; egy hiba után a következő lejátszás koppintása újra próbálkozhat. */
-  function szunet() {
-    ujraProba = true;
+  /** Álló videónál a hangkimenet ALTAT_MS múlva elalszik. */
+  function altat() {
     if (!ctx || alvas || altatva || ctx.state !== 'running') return;
     alvas = setTimeout(function () {
       alvas = 0;
@@ -212,7 +222,11 @@ export function eqElo(media, elter) {
   }
 
   media.addEventListener('play', folytat);   // a már kész lánc folytatása; építeni csak a gesztus() épít
-  const igazit = function () { if (media.paused) szunet(); szoloIgazit(); jelez(); };
+  const igazit = function () { 
+    if (media.paused) { ujraProba = true; altat(); }   // szünet volt: egy hiba után a következő koppintás újra próbálkozhat
+    biztosIgazit();
+    jelez();
+  };
   IGAZITO_ESEMENYEK.forEach(function (n) { media.addEventListener(n, igazit); });
 
   return {

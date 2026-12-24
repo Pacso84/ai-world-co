@@ -89,8 +89,11 @@ export function hangpanelLetrehoz(el, S, st, cb) {
     volt.node.stop();
     volt.node.disconnect();
     volt.gomb.setAttribute('aria-pressed', 'false');
-    ctx.suspend().catch(() => { /* marad ébren */ });   // csendben ne fogyasszon (telefon)
+    altat();
   }
+
+  /** Csendben ne fogyasszon (telefon). */
+  function altat() { if (ctx) ctx.suspend().catch(() => { /* marad ébren */ }); }
 
   function hallgatHiba(e) {
     console.warn('[szerkeszto] részlet:', e);
@@ -104,7 +107,7 @@ export function hangpanelLetrehoz(el, S, st, cb) {
     if (ujra) return;   // újra koppintva leáll
     cb.videoAll();
     try { indul(gomb, pcm, hz); }
-    catch (e) { hallgatHiba(e); }   // nincs hangkimenet, vagy a részlet nem fért a memóriába
+    catch (e) { altat(); hallgatHiba(e); }   // nincs hangkimenet, vagy a részlet nem fért a memóriába (a kimenet addigra már ébred)
   }
 
   function indul(gomb, pcm, hz) {

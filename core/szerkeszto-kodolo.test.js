@@ -23,11 +23,13 @@ const LIB = `
 const K = globalThis.__k;
 export class BlobSource {} export const ALL_FORMATS = [], QUALITY_HIGH = 1, QUALITY_MEDIUM = 2; export const canEncodeAudio = async () => true;
 export class Input { async getPrimaryAudioTrack() { return null; } async getPrimaryVideoTrack() { return { getDisplayWidth: async () => 640, getDisplayHeight: async () => 360,
-  getFirstTimestamp: async () => K.elso, computePacketStats: async () => ({ averagePacketRate: K.fps }) }; } }
-const kocka = (i) => ({ canvas: i, timestamp: K.elso + i / K.fps, duration: 1 / K.fps });
+  getFirstTimestamp: async () => K.elso, computePacketStats: async (n) => ({ averagePacketRate: K.idok ? n / (K.idok[n] - K.idok[0]) : K.fps }) }; } }
+const ido = (i) => (K.idok ? K.idok[i] ?? K.vege : K.elso + i / K.fps), kocka = (i) => ({ canvas: i, timestamp: ido(i), duration: K.idok ? ido(i + 1) - ido(i) : 1 / K.fps });
+export class EncodedPacketSink { async *packets(a, b, o) { if (K.csomagHiba) throw new Error('csomag'); K.csakAdat = o && o.metadataOnly;
+  for (let i = 0; i < K.db; i++) { K.olvasott = i + 1; yield kocka(i % 3 === 1 && i + 1 < K.db ? i + 1 : i % 3 === 2 ? i - 1 : i); } } }   // dekódolási sorrend (B-kockák)
 export class CanvasSink {
   async *canvases(a, b) { for (let i = 0; i < K.db; i++) { const k = kocka(i); if (k.timestamp + k.duration > a + 1e-9 && k.timestamp < b - 1e-9) yield k; } }
-  async *canvasesAtTimestamps(idok) { for await (const x of idok) { const i = Math.min(K.db - 1, Math.floor((x - K.elso) * K.fps + 1e-9)); yield i < 0 ? null : kocka(i); } }
+  async *canvasesAtTimestamps(idok) { for await (const x of idok) { const i = K.idok ? K.idok.filter((y) => y <= x + 1e-9).length - 1 : Math.min(K.db - 1, Math.floor((x - K.elso) * K.fps + 1e-9)); yield i < 0 ? null : kocka(i); } }
 }
 export class BufferTarget { constructor() { this.buffer = new ArrayBuffer(1); } } export class Mp4OutputFormat {} export class AudioBufferSink {} export class AudioBufferSource {}
 export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; } addAudioTrack() {} setMetadataTags() {} async start() {} async cancel() {} async finalize() {} }
@@ -61,6 +63,40 @@ await t('🎞️ a kész videóban minden kockának saját ideje van, és a vág
     const ki = await fut(l, { racs: f => kockaRacs(l, f) }, { fps, db: Math.round(13.2 * fps) });
     ellenoriz(ki, l, fps, nev + ' ' + fps);
   }
+});
+
+// a legrövidebb darab 0,15 mp (szerkeszto-idovonal.js MIN_MEGTART_S)
+await t('🎞️ a megengedett legrövidebb, 0,15 mp-es darabokból álló sor is pontos rácsot kap', async () => {
+  const kezdet = [3.0133, 0.52, 7.7, 7.85, 1.1111, 12, 5.05, 0.52], l = kezdet.map((s, k) => ({ start: s, end: s + 0.15, k }));
+  for (const fps of [24, 25, 30, 50, 60]) ellenoriz(await fut(l, { racs: f => kockaRacs(l, f) }, { fps, db: Math.round(13.2 * fps) }), l, fps, '0,15 mp ' + fps);
+});
+
+// ---- 12-24 (átnézés, M3): telefonos, változó sebességű felvétel. A régi mérés az első 120 kocka átlaga: sötét, 15 kép/s-os kezdet → az egész videó 15.
+/** Kockaidők: [hossz mp, kép/s] részekből; `zaj`: ennyi mp-es véletlen elcsúszás. */
+const idosor = (reszek, zaj = 0) => { const ki = []; let e = 0; for (const [h, f] of reszek) { for (let i = 0; i < Math.round(h * f); i++) ki.push(e + i / f + zaj * Math.sin(i * 12.9)); e += h; } return { idok: ki, db: ki.length, vege: e }; };
+const sebesseg = async forras => { await fut([{ start: 0, end: 1 }], { racs: f => kockaRacs([{ start: 0, end: 1 }], f) }, forras); return globalThis.__k.racs; };
+
+await t('🌗 változó sebességű felvétel: a sötét, 15 kép/s-os eleje után a 30-as rész egyetlen kockája sem marad ki, és a hossz pontos', async () => {
+  const f = idosor([[10, 15], [5, 30]]), l = [{ start: 0, end: 15, k: 0 }], ki = await fut(l, { racs: x => kockaRacs(l, x) }, f);
+  assert.equal(globalThis.__k.racs, 30); assert.equal(ki.length, 450); assert.equal(globalThis.__k.csakAdat, true, 'csak az időket olvassa, a képadatot nem');
+  ki.forEach((k, i) => assert.ok(Math.abs(k.t - i / 30) < 1e-9));
+  assert.deepEqual([...new Set(ki.map(k => k.kep))], Array.from({ length: 300 }, (_, i) => i), 'minden forráskocka, sorban');
+});
+
+await t('⏱️ a jellemző sebesség: kiugró köz nem viszi el, a szokásoshoz közelit kerekíti, a többit nem; legfeljebb 60, és a végtelen csomagsort nem olvassa végig', async () => {
+  const eset = [
+    [[[20, 30]], 0, 30], [[[20, 30000 / 1001]], 0, 30], [[[20, 24000 / 1001]], 0, 24], [[[20, 25]], 0, 25], [[[20, 60]], 0, 60], [[[20, 30]], 0.004, 30],
+    [[[0.2, 60], [20, 30]], 0, 30, 'pár sűrű kocka az elején'], [[[4, 30], [3, 0.4], [4, 30]], 0, 30, 'megakadás'], [[[6, 30], [30, 15]], 0, 30, 'a kockák negyede már 30-as'], [[[1, 30], [60, 15]], 0, 15],
+    [[[20, 27.5]], 0, 28, 'nincs a közelében szokásos érték'], [[[20, 12]], 0, 12], [[[10, 120]], 0, 60], [[[10, 240]], 0, 60]
+  ];
+  for (const [r, zaj, vart, nev] of eset) assert.equal(await sebesseg(idosor(r, zaj)), vart, nev || JSON.stringify(r));
+  const ms = idosor([[20, 60]]); ms.idok = ms.idok.map(x => Math.round(x * 1000) / 1000); assert.equal(await sebesseg(ms), 60, 'ezredmásodpercre kerekített időbélyegek (WebM)');
+  assert.equal(await sebesseg({ idok: [0], db: 1, vege: 5 }), 30, 'egyetlen kocka'); assert.equal(await sebesseg({ csomagHiba: true }), 30, 'olvashatatlan csomagsor');
+  await sebesseg({ fps: 240, db: 240 * 400 }); assert.ok(globalThis.__k.olvasott <= 50000, 'felső korlát: ' + globalThis.__k.olvasott);
+});
+
+await t('🕰️ változó sebességnél is: `racs` nélkül (régi lap) a sebesség a régi mérésből jön, a csomagsort nem olvassa', async () => {
+  await fut([{ start: 0, end: 15 }], {}, idosor([[10, 15], [5, 30]])); assert.equal(globalThis.__k.racs, 15); assert.equal(globalThis.__k.olvasott, undefined);
 });
 
 // 12-24, mérve: a kártyán lévő vászonról (Chrome, Intel) 370 kockából 1–8 teljesen feketén került a fájlba; a processzoré nem

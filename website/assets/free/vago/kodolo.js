@@ -3,7 +3,7 @@
 // (H.264 + AAC). A forgatás-metaadatot a CanvasSink alkalmazza → a kimenet „egyenes” kockákból áll.
 import {
   Input, BlobSource, ALL_FORMATS, CanvasSink, AudioBufferSink,
-  Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource,
+  Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, EncodedPacketSink,
   QUALITY_HIGH, QUALITY_MEDIUM, canEncodeAudio
 } from './lib/mediabunny.min.mjs';
 import { feliratRajzol, aktivSor } from './felirat-rajz.js';
@@ -12,6 +12,32 @@ import { eqAlkalmaz } from './eq.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
+
+const MAX_FPS = 60;                                  // efölött a gyenge telefon nem bírná
+const SZOKASOS_FPS = [15, 24, 25, 30, 50, 60], KOZELI = 0.015;   // a 29,97 és a 23,976 is „30”, „24”
+const MAX_CSOMAG = 50000;                            // ennyi kockaidőből már látszik a jellemző (a 3 perces korlát 240 kép/s-nál 43 200)
+
+/** 12-24 (szerkesztő): a képsáv jellemző sebessége a TELJES sávból. A telefon sötétben 15, világosban 30 kép/s-mal vesz fel; az első
+ *  120 kocka átlaga (a régi út) sötét kezdetnél 15-öt adott az egész videóra, és minden második kocka kimaradt.
+ *  A jellemző köz az, aminél a közök negyede rövidebb: a sűrűbb rész számít (ott veszne el kocka; a ritkábban csak ismétlődik), pár
+ *  kiugró köz viszont nem dönt. A körülötte lévők átlaga kiegyenlíti a kerekített és ugráló időbélyegeket. Csak az időket olvassa. */
+async function jellemzoFps(vSav, jel) {
+  const idok = [];
+  for await (const cs of new EncodedPacketSink(vSav).packets(undefined, undefined, { metadataOnly: true })) {
+    if (jel && jel.aborted) break;
+    if (idok.push(cs.timestamp) >= MAX_CSOMAG) break;
+  }
+  idok.sort(function (a, b) { return a - b; });   // a csomagok dekódolási sorrendben jönnek
+  const kozok = [];
+  for (let i = 1; i < idok.length; i++) if (idok[i] - idok[i - 1] > 1e-3) kozok.push(idok[i] - idok[i - 1]);
+  if (!kozok.length) return 30;
+  kozok.sort(function (a, b) { return a - b; });
+  const negyed = kozok[Math.floor(kozok.length / 4)];
+  const kore = kozok.filter(function (k) { return Math.abs(k / negyed - 1) < 0.2; });
+  const fps = kore.length / kore.reduce(function (s, k) { return s + k; }, 0);
+  const szokasos = SZOKASOS_FPS.find(function (f) { return Math.abs(fps / f - 1) <= KOZELI; });
+  return Math.min(MAX_FPS, szokasos || Math.ceil(fps - 0.1));   // fölfelé: inkább ismétlődjön egy kocka, mint kimaradjon
+}
 
 function parosra(n) { return Math.max(2, Math.round(n / 2) * 2); }   // a H.264 páros méretet kér
 
@@ -60,7 +86,8 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   const arany = Math.min(1, MAX_OLDAL / Math.max(dw, dh));
   const w = parosra(dw * arany), h = parosra(dh * arany);
   let fps = 30;
-  try { const st = await vSav.computePacketStats(120); if (st.averagePacketRate > 0) fps = Math.min(60, Math.round(st.averagePacketRate)); } catch (e) { /* marad 30 */ }
+  if (extra.racs) { try { fps = await jellemzoFps(vSav, jel); } catch (e) { /* marad 30 */ } }
+  else try { const st = await vSav.computePacketStats(120); if (st.averagePacketRate > 0) fps = Math.min(60, Math.round(st.averagePacketRate)); } catch (e) { /* marad 30 */ }
 
   const vaszon = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
   // 12-24: rácsos úton (szerkesztő) a vászon a processzoré. Mérve (Chrome, Intel grafika): a videókártyán lévő vászonról néha TELJESEN
