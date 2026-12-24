@@ -26,6 +26,18 @@ t('🪟 zeneAblak: a kezdőpont sosem tolódik, a vége a dal végéig ér', () 
   assert.deepEqual(zeneAblak(180, 31, NaN), { kezd: 0, veg: 31, hossz: 31 });
 });
 
+t('🔢 hibás bemenet: szöveges szám számként számít, nem véges hossz → 0 és üres lista (nincs végtelen ciklus)', () => {
+  assert.deepEqual(zeneSzakaszok(180, 31, '5', false), [{ cel: 0, forras: 5, hossz: 31 }], "a '5' + 31 nem '531'");
+  assert.deepEqual(zeneAblak('180', '31', '170'), { kezd: 170, veg: 180, hossz: 10 });
+  assert.equal(zeneIsmetelheto('20', '31', '0'), true); assert.deepEqual(zeneSzakaszok('20', '29', '5', true), zeneSzakaszok(20, 29, 5, true));
+  for (const rossz of [NaN, Infinity, -Infinity, undefined, null, 'abc', -3]) for (const ism of [false, true]) {
+    assert.deepEqual(zeneAblak(180, rossz, 0), { kezd: 0, veg: 0, hossz: 0 }, 'videó: ' + rossz); assert.deepEqual(zeneAblak(rossz, 31, 0), { kezd: 0, veg: 0, hossz: 0 }, 'dal: ' + rossz);
+    assert.deepEqual(zeneSzakaszok(20, rossz, 0, ism), []); assert.deepEqual(zeneSzakaszok(rossz, 31, 0, ism), []);
+    assert.equal(zeneIsmetelheto(20, rossz, 0), false); assert.equal(zeneIsmetelheto(rossz, 31, 0), false);
+    assert.equal(zeneAblak(180, 31, rossz).kezd, 0);
+  }
+});
+
 t('🔁 zeneIsmetelheto: csak ha a dal maradéka rövidebb a videónál, és van mit ismételni', () => {
   assert.equal(zeneIsmetelheto(20, 31, 0), true);
   assert.equal(zeneIsmetelheto(180, 31, 0), false);
@@ -164,7 +176,7 @@ t('⏹️ megall / ugras / lezar: állva semmi nem szól; többször hívva sem 
   const { c, z } = await elo();
   z.megall(); z.ugras(3); z.indit(1); assert.equal(c.forrasok.length, 0, 'beállítás előtt');
   z.beallit(BEALL, DAL, 30); z.ugras(5); assert.equal(c.forrasok.length, 0, 'az ugrás állva nem indít');
-  z.indit(0); z.ugras(12); assert.equal(c.forrasok.length, 2); z.megall(); z.megall(); await alszik(1100);
+  z.indit(0); z.ugras(0.05); assert.equal(c.szolnak().length, 1, 'ahol úgyis tart: nem szakad meg'); z.ugras(12); await alszik(1100); assert.equal(c.szolnak().length, 0, 'ugrásnál elhallgat, amíg a kép megérkezik'); z.indit(12); assert.equal(c.forrasok.length, 2); z.megall(); z.megall(); await alszik(1100);
   assert.equal(c.szolnak().length, 0); assert.ok(c.forrasok.every((s) => s.buffer === null));
   c.state = 'suspended'; z.indit(0); assert.equal(c.forrasok.length, 2, 'álló kontextus');
   c.state = 'running'; z.indit(0); c.state = 'suspended'; z.indit(0.5); assert.equal(c.szolnak().length, 0, 'közben megállt: a hang nem marad ütemezve');
@@ -193,6 +205,40 @@ t('🐛 zeneKever: a korlátozó hidegen az első ~0,2 mp-et lehalkítaná → b
     for (const f of fo.forrasok) assert.ok((f.mikor ?? 0) >= 0.4 - 1e-9, 'a hang a csend után indul: ' + f.mikor);
     assert.equal(ki.length, 96000); assert.equal(ki.masolt[0], 0.4 * 48000 + 288, 'a csend és a 288 mintás késés levágva'); assert.ok(ki.masolt.length >= 96000);
   } finally { [globalThis.OfflineAudioContext, globalThis.AudioBuffer] = regi; }
+});
+
+t('⏳ indit(…, várakozik): rövid ugrásnál a zene folyamatos; ha a kép tovább áll, elhallgat, majd a helyes pontról folytatja', async () => {
+  const { c, z } = await elo();
+  z.beallit(BEALL, DAL, 30); z.indit(3, true); assert.equal(c.forrasok.length, 0, 'álló képnél nem indul');
+  z.indit(3); const f = c.forrasok[0];
+  z.indit(3, true); await alszik(30); c.currentTime += 0.03; z.indit(3, true); z.indit(3); await alszik(150);
+  assert.equal(c.forrasok.length, 1); assert.equal(f.szol, true, '30 ms: se újraindítás, se leállás');
+  z.indit(3, true); await alszik(150); assert.equal(f.szol, false, 'tovább álló kép: magától elhallgat, akkor is, ha közben senki sem hívja');
+  c.currentTime += 0.5; z.indit(3, true); assert.equal(c.forrasok.length, 1); z.indit(3.01); assert.equal(c.forrasok.length, 2);
+  kozel(c.forrasok[1].tol - (c.forrasok[1].mikor - c.currentTime), 3.01);
+  z.indit(3.01, true); z.megall(); z.indit(3.01); await alszik(150); assert.equal(c.szolnak().length, 1, 'a megállítás a türelmi időt is lezárja');
+  z.indit(3.01, true); z.lezar(); await alszik(150);
+});
+
+t('✂️ változó videóhossz lejátszás közben: ugyanaz a forrás szól tovább, csak a lefutása igazodik; kattanásmentes átadással', async () => {
+  const { c, z } = await elo();
+  z.beallit(BEALL, DAL, 50); z.indit(3);
+  for (let i = 0; i < 40; i++) { c.currentTime += 0.05; z.beallit(BEALL, DAL, 50 - i * 0.5); }
+  assert.equal(c.forrasok.length, 1, '40 hossz-változás: nincs új forrás'); assert.ok(eler(c.forrasok[0], c.destination));
+  z.beallit(BEALL, DAL, 2); await alszik(1100); assert.equal(eler(c.forrasok[0], c.destination), false, 'a videó vége a fej elé került: csend');
+  z.beallit(BEALL, DAL, 50); assert.ok(c.szolnak().some((s) => eler(s, c.destination)), 'újra hosszabb: megint szól');
+  z.beallit({ ...BEALL, ismetles: true }, { ...DAL, buffer: { ...DAL.buffer } }, 50); assert.ok(c.forrasok.length > 1, 'másik dal: új forrás');
+  z.lezar(); assert.equal(c.szolnak().length, 0); assert.ok(c.forrasok.every((s) => s.buffer === null));
+});
+
+t('🔁 rövid dal ismétlése: csak a közeli szakaszok vannak előre ütemezve, a többi menet közben, hézag nélkül', async () => {
+  const { c, z } = await elo(), dal = { nev: 'r', buffer: { duration: 1, length: 48000, sampleRate: 48000, numberOfChannels: 1 } };
+  z.beallit({ ...BEALL, ismetles: true }, dal, 180); z.indit(0);
+  const elso = c.forrasok.length; assert.ok(elso >= 10 && elso <= 40, elso + ' forrás egy indításnál (volt: 359)');
+  c.currentTime += 6; await alszik(3200);
+  assert.ok(c.forrasok.length > elso, 'magától pótol'); assert.ok(c.forrasok.filter((s) => s.buffer).length <= 40, 'a lejártakat elengedi');
+  const kezdetek = c.forrasok.map((s) => s.mikor); kezdetek.slice(2).forEach((m, i) => kozel(m - kezdetek[i + 1], 0.5, 'szakaszok üteme'));
+  z.lezar();
 });
 
 t('🎚️ zeneEqErtekek: ki / kész / saját, ±12 dB-en belül', async () => {

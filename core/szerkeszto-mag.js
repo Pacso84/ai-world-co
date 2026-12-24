@@ -267,17 +267,19 @@ export function kontraszt(a, b) {
 // Két idő: a KÉSZ videóé (`cel`) és a dalé (`forras`). Az élő keverés és a letöltés is ezekből számol (zene.js).
 export const ZENE_HALK_S = 1;   // felerősödés, elhalkulás és az ismétlés áttűnése (mp)
 
+const hosszSzam = (x) => (Number.isFinite(Number(x)) ? Math.max(0, Number(x)) : 0);   // szövegből is szám; nem véges vagy negatív → 0
+
 /** A dal kiválasztott része: a kezdőponttól a videó hosszáig, de legfeljebb a dal végéig. A kezdőpont SOHA nem tolódik el magától. */
 export function zeneAblak(dalHossz, videoHossz, kezdS) {
-  const kezd = kezdS > 0 ? kezdS : 0;
-  const veg = Math.max(kezd, Math.min(dalHossz, kezd + videoHossz));
+  const kezd = hosszSzam(kezdS);
+  const veg = Math.max(kezd, Math.min(hosszSzam(dalHossz), kezd + hosszSzam(videoHossz)));
   return { kezd, veg, hossz: veg - kezd };
 }
 
 /** Felajánlható-e az ismétlés: a dal a kezdőponttól nem ér a videó végéig. 1 mp-nél rövidebb maradékot nem ismétlünk (az csak kerepelne). */
 export function zeneIsmetelheto(dalHossz, videoHossz, kezdS) {
-  const marad = dalHossz - zeneAblak(dalHossz, videoHossz, kezdS).kezd;
-  return marad >= ZENE_HALK_S && marad < videoHossz;
+  const marad = hosszSzam(dalHossz) - hosszSzam(kezdS);
+  return marad >= ZENE_HALK_S && marad < hosszSzam(videoHossz);
 }
 
 /** Mikor melyik része szól a dalnak: [{ cel (kész idő), forras (a dal ideje), hossz }]. Ismétlésnél a szomszédok ZENE_HALK_S-nyit (rövid
@@ -286,11 +288,11 @@ export function zeneSzakaszok(dalHossz, videoHossz, kezdS, ismetles) {
   const { kezd, hossz } = zeneAblak(dalHossz, videoHossz, kezdS);
   if (!(hossz > 0)) return [];
   if (!ismetles || !zeneIsmetelheto(dalHossz, videoHossz, kezdS)) return [{ cel: 0, forras: kezd, hossz }];
-  const lepes = hossz - Math.min(ZENE_HALK_S, hossz / 2), ki = [];
+  const lepes = hossz - Math.min(ZENE_HALK_S, hossz / 2), video = hosszSzam(videoHossz), ki = [];
   for (let i = 0; ; i++) {
-    const cel = i * lepes, eddig = Math.min(hossz, videoHossz - cel);
-    ki.push({ cel, forras: kezd, hossz: eddig });
-    if (cel + hossz >= videoHossz - 1e-6) return ki;
+    const cel = i * lepes;
+    ki.push({ cel, forras: kezd, hossz: Math.min(hossz, video - cel) });
+    if (cel + hossz >= video - 1e-6) return ki;
   }
 }
 

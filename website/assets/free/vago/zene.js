@@ -5,7 +5,8 @@
 // Terv: docs/superpowers/plans/2026-12-22-szerkeszto-2-kor.md (Task 4–5)
 //
 // EGY KEVERŐ KÉT HELYEN: az élő hang (zeneEloLetrehoz) és a letöltés (zeneKever) ugyanazt a láncot építi (keveroLanc), ugyanazokat az
-// értékeket állítja be (ertekek), és ugyanúgy ütemezi a dalt (szakaszIndit). Hangot befolyásoló változtatás csak ebbe a háromba kerüljön.
+// értékeket állítja be (ertekek), és ugyanúgy ütemezi a dalt (szakaszIndit, burkoloUtemez).
+// Hangot befolyásoló változtatás csak ezekbe kerüljön.
 //
 //   dal szakaszai (saját fel- és lefutással) → 5 sávos hangszín → zene hangereje ─┐
 //   a videó hangja (zajszűrve, hangszínezve) → videó hangereje ───────────────────┴→ korlátozó → kimenet
@@ -131,25 +132,28 @@ function ertekek(lanc, leiras, allit) {
   allit(lanc.video.gain, leiras.gain.video);
 }
 
-/** A dal szakaszainak ütemezése: a kontextus `mikor` pillanatában a kész videó `keszIdo` ideje szól. A forrás-csomópontokat adja vissza. */
-function szakaszIndit(ctx, cel, { buffer, szakaszok }, mikor, keszIdo) {
-  const sr = ctx.sampleRate, ki = [];
-  zeneMintak(szakaszok, sr).forEach((m, i) => {
-    const kimarad = Math.max(0, keszIdo - m.celMinta / sr);   // ennyi már elmúlt a szakaszból
-    if (kimarad >= m.n / sr) return;
-    const ora = (t) => mikor + (t - keszIdo), kezd = Math.max(mikor, ora(m.celMinta / sr));
-    const forras = ctx.createBufferSource(), ero = erosito(ctx, 0);
-    const pontok = zeneBurkolo(szakaszok, i), k = pontok.findIndex((p) => ora(p.t) > kezd);
-    if (k < 0) return;
-    const a = pontok[k - 1] || pontok[k], b = pontok[k];
-    ero.gain.setValueAtTime(b.t > a.t ? a.ero + (b.ero - a.ero) * (kezd - ora(a.t)) / (b.t - a.t) : a.ero, kezd);
-    pontok.slice(k).forEach((p) => ero.gain.linearRampToValueAtTime(p.ero, ora(p.t)));
-    forras.buffer = buffer;
-    forras.connect(ero).connect(cel);
-    forras.start(kezd, m.forrasMinta / sr + kimarad, m.n / sr - kimarad);
-    ki.push({ forras, ero });
-  });
-  return ki;
+/** Egy szakasz hangereje a `param`-ra, `mikor`-tól. `eltolas` = a kész videó ideje mínusz a kontextus órája. false = a szakasz már véget ért. */
+function burkoloUtemez(param, pontok, eltolas, mikor) {
+  const k = pontok.findIndex((p) => p.t - eltolas > mikor);
+  if (k < 0) return false;
+  const a = pontok[k - 1], b = pontok[k];
+  if (a) param.setValueAtTime(a.ero + (b.ero - a.ero) * (mikor + eltolas - a.t) / (b.t - a.t), mikor);
+  else param.setValueAtTime(b.ero, b.t - eltolas);
+  pontok.slice(a ? k : 1).forEach((p) => param.linearRampToValueAtTime(p.ero, p.t - eltolas));
+  return true;
+}
+
+/** Az `i`. szakasz hangja a `cel` csomópontba, legkorábban `mikor`-tól; a forrást adja vissza, vagy null-t, ha a szakasz már véget ért.
+ *  A forrás a dal végéig fut, a szakasz végén a hangereje 0: így a videó hossza menet közben is változhat alatta. */
+function szakaszIndit(ctx, cel, { buffer, szakaszok }, i, eltolas, mikor) {
+  const m = zeneMintak([szakaszok[i]], ctx.sampleRate)[0], sr = ctx.sampleRate;
+  const kezd = Math.max(mikor, m.celMinta / sr - eltolas), kimarad = Math.max(0, kezd + eltolas - m.celMinta / sr);
+  if (kimarad >= m.n / sr) return null;
+  const forras = ctx.createBufferSource();
+  forras.buffer = buffer;
+  forras.connect(cel);
+  forras.start(kezd, m.forrasMinta / sr + kimarad);
+  return forras;
 }
 
 // ---------- élő keverés ----------
@@ -158,18 +162,25 @@ const ELORE_S = 0.02;       // ennyivel (+ a kontextus puffere) előre ütemezü
 const KESES_S = 0.006;      // a korlátozó késése (lásd korlatozoKeses): az út váltásakor a közvetlen hang ennyivel később úszik át, különben rés lenne
 const SIMIT_S = 0.005;      // minden élő változás ezzel az időállandóval simul (hirtelen ugrás kattanna)
 const LEALL_S = 0.05;       // tíz időállandó: a lehalkítás kezdete után ennyivel áll le a forrás
+const VARAKOZAS_MS = 80;    // ennyi ideig álló kép (ugrás egy vágásnál) alatt a zene még szól: a letöltött videóban is folyamatos
+const ELORE_LAT_S = 10;     // ennyire előre ütemezzük az ismétlés szakaszait (egy 1 mp-es dalból 180 mp-hez ~360 kellene)…
+const POTOL_MS = 3000;      // …és ilyen sűrűn pótoljuk (háttérben lévő lapon az időzítő ritkul, ezért nagyobb az előny)
 const TAKARIT_MS = 1000;    // a leállított forrás és a kihagyott út ennyi idő múlva kapcsolódik le (addigra biztosan elhalkult)
 
 /**
  * @param {AudioContext} ctx      a hívó kontextusa (a videó hangszín-láncáé, eq.js); a modul nem indítja és nem zárja be
  * @param {AudioNode} kimenet     ahová a kevert hang megy (rendesen ctx.destination)
- * @returns {{videoBemenet: GainNode, beallit(zene: object, dal: object|null, videoHossz: number): void, indit(keszIdo: number): void,
+ * @returns {{videoBemenet: GainNode, beallit(zene: object, dal: object|null, videoHossz: number): void,
+ *   indit(keszIdo: number, varakozik?: boolean): void,
  *   megall(): void, ugras(keszIdo: number): void, lezar(): void}}
  *   videoBemenet: ide kell kötni a videó hangláncának VÉGÉT. Zene nélkül egyenesen a kimenetre megy (se hangerő, se korlátozó).
- *   beallit: `zene` = a szerkesztő beall.zene-je. Csúszka-húzás közben is hívható; szóló zenénél az új kezdőpont / hossz azonnal hallatszik.
- *   indit: a videó JÁTSZIK, és a kész ideje most `keszIdo`. Képkockánként is hívható: 80 ms csúszásig nem tesz semmit, azon túl igazít.
- *     Álló kontextusnál nem szól semmi; a következő hívás újra próbálja.
- *   megall: a videó áll (vagy kockára vár). ugras: a fej máshova került; álló zenét nem indít el.
+ *   beallit: `zene` = a szerkesztő beall.zene-je. Csúszka-húzás közben is hívható. Szóló zenénél az új kezdőpont azonnal hallatszik; ha csak
+ *     a videó hossza változik, a dal megszakítás nélkül szól tovább, és a végi elhalkulása igazodik.
+ *   indit: a videó JÁTSZIK, és a kész ideje most `keszIdo`. Képkockánként kell hívni: 80 ms csúszásig nem tesz semmit, azon túl igazít.
+ *     `varakozik` = a kép épp ugrik vagy kockára vár: a zene VARAKOZAS_MS-ig szól tovább, azután elhallgat, és a következő várakozás nélküli
+ *     hívás a helyes pontról folytatja. Álló kontextusnál nem szól semmi; a következő hívás újra próbálja.
+ *   megall: a videó áll (szünet, a videó vége, ◫ Eredeti).
+ *   ugras: a látogató máshova tette a fejet: a zene elhallgat, és a következő indit-tól az új helyről szól.
  *   lezar: végleges; minden forrás leáll, a dal felszabadul, a videoBemenet is lekapcsolódik (a hívó előbb kösse vissza a videó hangját).
  */
 export function zeneEloLetrehoz(ctx, kimenet) {
@@ -179,34 +190,96 @@ export function zeneEloLetrehoz(ctx, kimenet) {
   lanc.video.connect(kozvetlen).connect(kimenet);
   lanc.video.connect(keverobe);
   lanc.ki.connect(kimenet);
-  let leiras = null, kulcs = '', szol = null, utOra = 0, lezart = false;   // szol: { kapu, forrasok, eltolas } — eltolas = kész idő mínusz a kontextus órája
-  const lecsengok = new Map();   // leállított, de még halkuló indítások → a takarításuk időzítője
+  let leiras = null, szol = null, utOra = 0, varOra = 0, lezart = false;
+  // szol: { kapu, eltolas, ora, reszek } — eltolas = kész idő mínusz a kontextus órája; ora = a pótlás időzítője;
+  // reszek: a szakasz sorszáma → { forras, ut: { ero, ajto }, kulcs } (kulcs: a szakasz hangerő-görbéje)
+  const halasztott = new Map();   // az elhalkult csomópontok lekapcsolása: időzítő → teendő
 
   const hamar = () => ctx.currentTime + ELORE_S + (ctx.baseLatency || 0);
   const simit = (param, ertek, mikor = hamar()) => param.setTargetAtTime(ertek, mikor, SIMIT_S);
 
+  function kesobb(fv) {
+    const o = setTimeout(() => { halasztott.delete(o); fv(); }, TAKARIT_MS);
+    halasztott.set(o, fv);
+  }
+
+  function utBont({ ero, ajto }) { ero.disconnect(); ajto.disconnect(); }
+
+  function reszBont({ forras, ut }) {
+    forras.stop();
+    forras.disconnect();
+    forras.buffer = null;
+    utBont(ut);
+  }
+
   function takarit(s) {
-    clearTimeout(lecsengok.get(s));
-    lecsengok.delete(s);
-    s.forrasok.forEach(({ forras, ero }) => { forras.stop(); forras.disconnect(); ero.disconnect(); forras.buffer = null; });
+    s.reszek.forEach(reszBont);
     s.kapu.disconnect();
   }
 
   function leall() {
+    clearTimeout(varOra);
+    varOra = 0;
     const s = szol;
     szol = null;
     if (!s) return;
+    clearInterval(s.ora);
     if (ctx.state !== 'running') { takarit(s); return; }   // nem szól: nincs mit lehalkítani, és az ütemezés sem futna le
     simit(s.kapu.gain, 0);
-    s.forrasok.forEach(({ forras }) => forras.stop(hamar() + LEALL_S));
-    lecsengok.set(s, setTimeout(() => takarit(s), TAKARIT_MS));
+    s.reszek.forEach(({ forras }) => forras.stop(hamar() + LEALL_S));
+    kesobb(() => takarit(s));
+  }
+
+  /** Egy szakasz hangerő-útja (görbe + ajtó) a `mikor` pillanattól; menet közben nyíló útnál az ajtó simán nyit. null = a szakasz véget ért. */
+  function utNyit(s, pontok, mikor) {
+    const ut = { ero: erosito(ctx, 0), ajto: erosito(ctx, 0) };
+    if (!burkoloUtemez(ut.ero.gain, pontok, s.eltolas, mikor)) return null;
+    if (pontok[0].t - s.eltolas >= mikor) ut.ajto.gain.value = 1; else simit(ut.ajto.gain, 1, mikor);
+    ut.ero.connect(ut.ajto).connect(s.kapu);
+    return ut;
+  }
+
+  /** A lejárt szakaszok elengedése és a közeliek ütemezése. */
+  function utemez(s) {
+    const most = ctx.currentTime + s.eltolas;
+    leiras.szakaszok.forEach((sz, i) => {
+      const r = s.reszek.get(i);
+      if (r && sz.cel + sz.hossz < most - LEALL_S) { reszBont(r); s.reszek.delete(i); }
+      if (r || sz.cel > most + ELORE_LAT_S) return;
+      const mikor = hamar(), pontok = zeneBurkolo(leiras.szakaszok, i), ut = utNyit(s, pontok, mikor);
+      const forras = ut && szakaszIndit(ctx, ut.ero, leiras, i, s.eltolas, mikor);
+      if (forras) s.reszek.set(i, { forras, ut, kulcs: JSON.stringify(pontok) });
+    });
+  }
+
+  /** Más lett a videó hossza (vagy az ismétlés), de a dal és a kezdőpont nem: a szóló források maradnak, csak a hangerejük útja cserélődik.
+   *  A régi és az új út ajtaja egyszerre, egymást kiegészítve mozog, ezért a kettő összege nem süllyed. */
+  function hosszIgazit(s) {
+    const mikor = hamar();
+    s.reszek.forEach((r, i) => {
+      const pontok = leiras.szakaszok[i] ? zeneBurkolo(leiras.szakaszok, i) : null, kulcs = JSON.stringify(pontok);
+      if (kulcs === r.kulcs) return;
+      const regi = r.ut, uj = pontok && utNyit(s, pontok, mikor);
+      simit(regi.ajto.gain, 0, mikor);
+      if (uj) {
+        r.forras.connect(uj.ero);
+        r.ut = uj;
+        r.kulcs = kulcs;
+        kesobb(() => utBont(regi));
+      } else {   // ez a szakasz már nem kell
+        s.reszek.delete(i);
+        r.forras.stop(mikor + LEALL_S);
+        kesobb(() => reszBont(r));
+      }
+    });
+    utemez(s);
   }
 
   function innen(keszIdo) {
-    const kapu = erosito(ctx, 0), mikor = hamar();
-    kapu.connect(lanc.zene);
-    simit(kapu.gain, 1, mikor);
-    szol = { kapu, eltolas: keszIdo - ctx.currentTime, forrasok: szakaszIndit(ctx, kapu, leiras, mikor, keszIdo + mikor - ctx.currentTime) };
+    const s = szol = { kapu: erosito(ctx, 1), eltolas: keszIdo - ctx.currentTime, reszek: new Map(), ora: 0 };
+    s.kapu.connect(lanc.zene);
+    utemez(s);
+    s.ora = setInterval(() => utemez(s), POTOL_MS);
   }
 
   /** Zenével a videó hangja is a korlátozón megy át, nélküle egyenesen; ilyenkor az átúsztatás után a korlátozó le is válik róla. */
@@ -218,10 +291,18 @@ export function zeneEloLetrehoz(ctx, kimenet) {
     if (vanZene) keverobe.connect(lanc.be); else utOra = setTimeout(() => keverobe.disconnect(), TAKARIT_MS);
   }
 
-  function indit(keszIdo) {
+  const csuszik = (keszIdo) => Math.abs(ctx.currentTime + szol.eltolas - keszIdo) > CSUSZAS_S;
+
+  function indit(keszIdo, varakozik) {
     if (lezart || !leiras) return;
     if (ctx.state !== 'running') { leall(); return; }
-    if (szol && Math.abs(ctx.currentTime + szol.eltolas - keszIdo) <= CSUSZAS_S) return;
+    if (varakozik) {
+      if (szol && !varOra) varOra = setTimeout(leall, VARAKOZAS_MS);
+      return;
+    }
+    clearTimeout(varOra);
+    varOra = 0;
+    if (szol && !csuszik(keszIdo)) return;
     leall();
     innen(keszIdo);
   }
@@ -233,21 +314,26 @@ export function zeneEloLetrehoz(ctx, kimenet) {
       const volt = leiras;
       leiras = zeneLeiras(zene, dal, videoHossz, true);   // hang nélküli videónál a videoBemenet úgyis üres
       if (!!volt !== !!leiras) utvonal(!!leiras);
-      if (!leiras) { leall(); kulcs = ''; simit(lanc.video.gain, 1); return; }
+      if (!leiras) { leall(); simit(lanc.video.gain, 1); return; }
       ertekek(lanc, leiras, simit);
-      const uj = JSON.stringify(leiras.szakaszok), masDal = !volt || volt.buffer !== leiras.buffer;
-      if (szol && (uj !== kulcs || masDal)) { const t = ctx.currentTime + szol.eltolas; leall(); innen(t); }
-      kulcs = uj;
+      if (!szol) return;
+      const kezdet = (l) => l.szakaszok[0] && l.szakaszok[0].forras;
+      if (volt.buffer === leiras.buffer && kezdet(volt) === kezdet(leiras)) { hosszIgazit(szol); return; }
+      const most = ctx.currentTime + szol.eltolas;
+      leall();
+      innen(most);
     },
     indit,
     megall: leall,
-    ugras(keszIdo) { if (szol) indit(keszIdo); },
+    ugras(keszIdo) { if (szol && csuszik(keszIdo)) leall(); },
     lezar() {
       if (lezart) return;
       lezart = true;
       clearTimeout(utOra);
-      if (szol) takarit(szol);
-      [...lecsengok.keys()].forEach(takarit);
+      clearTimeout(varOra);
+      if (szol) { clearInterval(szol.ora); takarit(szol); }
+      halasztott.forEach((fv, o) => { clearTimeout(o); fv(); });
+      halasztott.clear();
       szol = null; leiras = null;
       [...lanc.szurok, lanc.zeneGain, lanc.video, lanc.ki, kozvetlen, keverobe].forEach((n) => n.disconnect());
     }
@@ -289,7 +375,12 @@ export async function zeneKever(videoHang, hosszS, sr, zene) {
     v.connect(lanc.video);
     v.start(elo / sr);
   }
-  szakaszIndit(ctx, lanc.zene, zene, elo / sr, 0);
+  zene.szakaszok.forEach((_, i) => {
+    const ero = erosito(ctx, 0);
+    burkoloUtemez(ero.gain, zeneBurkolo(zene.szakaszok, i), -elo / sr, elo / sr);
+    szakaszIndit(ctx, ero, zene, i, -elo / sr, elo / sr);
+    ero.connect(lanc.zene);
+  });
   const nyers = await ctx.startRendering();
   const kesz = new AudioBuffer({ length: n, numberOfChannels: csatorna, sampleRate: sr });
   for (let c = 0; c < csatorna; c++) kesz.copyToChannel(nyers.getChannelData(c).subarray(levag), c);
