@@ -143,7 +143,7 @@ class Elem {
   replaceChildren(...g) { this.gyerek = []; this.szov = ''; this.append(...g); }
   mind() { return this.gyerek.flatMap(g => [g, ...g.mind()]); }
   matches(s) {
-    return s.split(',').some(r => {
+    return s === '*' || s.split(',').some(r => {
       const m = r.trim().match(/^([a-z0-9]*)((?:\.[\w-]+)*)((?:\[[^\]]+\])*)$/i);
       if (!m) throw new Error('ál-DOM: ismeretlen szelektor ' + r);
       return (!m[1] || this.tagName === m[1].toUpperCase())
@@ -300,7 +300,8 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   };
   v.billentyu = key => {   // a dokumentumra érkező billentyű (a fókuszban lévő elem a v.fokusz)
     const e = { key, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
-    (v.dok.keydown || []).forEach(f => f(e));
+    const f = v.dok.keydown || [];   // a befogó (capture) figyelők futnak előbb, mint a böngészőben
+    [...f.filter(x => x.befogo), ...f.filter(x => !x.befogo)].forEach(x => x(e));
     return e;
   };
   v.ker = s => v.body.querySelector(s);
@@ -312,7 +313,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
       fullscreenElement: null, webkitFullscreenElement: null,
       exitFullscreen: kepernyo === 'api' ? () => { v.kepernyoHivas.push(['ki', 'api']); return Promise.resolve(); } : undefined,
       webkitExitFullscreen: kepernyo === 'webkit' ? () => { v.kepernyoHivas.push(['ki', 'webkit']); } : undefined,
-      visibilityState: 'visible', getElementById: v.$, addEventListener(n, f) { (v.dok[n] = v.dok[n] || []).push(f); },
+      visibilityState: 'visible', getElementById: v.$, addEventListener(n, f, befogo) { if (befogo === true) f.befogo = true; (v.dok[n] = v.dok[n] || []).push(f); },
       querySelectorAll: s => v.body.querySelectorAll(s), querySelector: s => v.body.querySelector(s),
       createElement: tag => {
         const e = new Elem(tag);
@@ -2608,6 +2609,51 @@ t('♿ teljes nézetben a takart lap (menüsor, H1, hirdetés, lábléc…) iner
   const tel = await indit({ mobil: true });
   await tel.valaszt(fajl('a.mp4'));
   assert.equal(tel.body.mind().some(x => x.hasAttribute('inert')), false, 'telefonon nincs teljes nézet, nincs inert');
+});
+
+t('🔎 teljes nézetben a Ctrl+K kereső használható (nem inert); az Esc előbb csak azt zárja, a teljes nézet marad', async () => {
+  const v = await indit(), ov = new Elem('div'); ov.id = 'searchOverlay'; ov.hidden = true;
+  v.body.append(ov);
+  // az oldal saját figyelője (app.js) előbb fut, és a mi figyelőnk idejére a kereső már zárva van
+  v.dok.keydown.unshift(e => { if (e.key === 'Escape' && !ov.hidden) ov.hidden = true; });
+  await v.valaszt(fajl('elso.mp4'));
+  assert.deepEqual(teljesben(v), [true, true]);
+  assert.equal(ov.hasAttribute('inert'), false, 'a kereső a szerkesztő fölött nyílik');
+  const talalat = new Elem('a'); ov.append(talalat); ov.hidden = false; v.fokusz = talalat;
+  v.billentyu('Escape');
+  assert.deepEqual([ov.hidden, ...teljesben(v)], [true, true, true], 'az első Esc csak a keresőt zárja');
+  v.billentyu('Escape');
+  assert.deepEqual(teljesben(v), [false, false], 'a második kilép');
+});
+
+t('♿ ami teljes nézet KÖZBEN kerül a lapra: az alatta lévő (csevegő) inert lesz, a fölé rajzolódó (hozzájárulás-ablak) használható marad; kilépéskor minden feloldva, a figyelés leáll', async () => {
+  const regi = { M: globalThis.MutationObserver, G: globalThis.getComputedStyle }; let figy = null;
+  globalThis.MutationObserver = class { constructor(f) { this.f = f; this.hol = []; figy = this; } observe(e, o) { this.hol.push(e); assert.ok(o.childList && !o.subtree); } disconnect() { this.hol = []; } };
+  globalThis.getComputedStyle = e => ({ position: e.pos || 'static', zIndex: String(e.z ?? 'auto') });
+  try {
+    const v = await betoltve(), app = v.$('szApp');
+    for (let e = app.parentElement; e; e = e.parentElement) assert.ok(figy.hol.includes(e), 'minden ős figyelve');
+    const jon = e => { v.body.append(e); figy.f([{ addedNodes: [{ nodeType: 3 }, Object.assign(e, { nodeType: 1 })] }]); v.idok.filter(x => x.f && x.ms < 1000 && !x.volt && /felette/.test(String(x.f))).forEach(x => { x.volt = true; x.f(); }); return e; };
+    const cseveg = jon(Object.assign(new Elem('div'), { pos: 'fixed', z: 61 })), sav = jon(new Elem('div'));
+    const burok = new Elem('div'); burok.append(Object.assign(new Elem('div'), { pos: 'fixed', z: 2147483644 }));
+    jon(burok);
+    assert.deepEqual([cseveg, sav, burok].map(x => x.hasAttribute('inert')), [true, true, false]);
+    v.$('szTeljesKi').click();
+    assert.deepEqual([cseveg, sav].map(x => x.hasAttribute('inert')), [false, false]);
+    assert.equal(figy.hol.length, 0);
+  } finally { globalThis.MutationObserver = regi.M; globalThis.getComputedStyle = regi.G; }
+});
+
+t('⎋ a lap más részén (pl. hírlevél-mező, menü) nyomott Esc-hez a szerkesztőnek nincs köze; a szerkesztőben és fókusz nélkül a nyitott kérdést zárja', async () => {
+  const v = await betoltve();
+  v.$('szTeljesKi').click(); await nyugszik();
+  v.opc('csend', 'eros'); v.$('szUjFajl').click();
+  const kint = new Elem('button'); v.body.append(kint); v.fokusz = kint;
+  assert.equal(v.billentyu('Escape').defaultPrevented, false);
+  assert.deepEqual([v.$('szUjFajlKerdes').hidden, v.fokusz === kint], [false, true]);
+  v.fokusz = null;   // Safari: a gombra kattintás nem ad fókuszt
+  assert.equal(v.billentyu('Escape').defaultPrevented, true);
+  assert.equal(v.$('szUjFajlKerdes').hidden, true);
 });
 
 t('📏 tört szélességnél (zoom, 1023,5 px: sem telefon, sem asztal) nem lép be és nem zárol; bentről ide méretezve kilép, fókusz-ugrás nélkül', async () => {

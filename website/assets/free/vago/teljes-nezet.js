@@ -13,6 +13,9 @@ const JEL = 'szTeljes';   // a saját history-bejegyzésünk jelölője
 // 12-21 (átnézés, Important 1): a jelölő ÉRTÉKE ennek a lap-példánynak a tokenje. A history.state túléli az újratöltést és a
 // Vissza/Előre gombbal visszakapott bejegyzést (új dokumentumban) — egy puszta `true` jelölőt a ✕ a sajátjának hitt volna, és a
 // back() a lapot hagyta volna el (a munka elveszett volna). Idegen (régi) jelölőnél a belépés friss, saját bejegyzést tesz.
+const KERESO = 'searchOverlay';   // az oldal Ctrl/Cmd+K keresője: a szerkesztő FÖLÖTT nyílik (style.css), teljes nézetből is használható
+const RETEG = 100;                // a teljes nézet rétege (z-index, core/szerkeszto-oldal.js)
+const UJ_ELEM_MS = 300;           // a később a lapra kerülő elem ennyi idő alatt kapja meg a stílusát és a tartalmát
 const PELDANY = Date.now().toString(36) + Math.random().toString(36).slice(2);
 
 /**
@@ -35,13 +38,27 @@ export function teljesNezetLetrehoz(el, { escElnyel }) {
   /** 12-21 (átnézés, Important 2): a teljes nézet alatti lap (menüsor, H1, hirdetés, lábléc, csevegő) Tabbal és felolvasóval
    *  se legyen elérhető: a #szApp minden ŐSÉNEK minden testvére inert, amíg bent vagyunk. A DOM-sorrend nem változik. */
   function elszigetel(be) {
+    if (ujak) ujak.disconnect();
     if (!be) { takart.forEach((x) => x.removeAttribute('inert')); takart = []; return; }
     for (let e = el.app; e.parentElement && e !== document.body; e = e.parentElement) {
       for (const x of Array.from(e.parentElement.children)) {
-        if (x !== e && !x.hasAttribute('inert')) { x.setAttribute('inert', ''); takart.push(x); }
+        if (x !== e) takar(x);
       }
+      if (ujak) ujak.observe(e.parentElement, { childList: true });
     }
   }
+  function takar(x) {
+    if (x.id === KERESO || x.hasAttribute('inert')) return;
+    x.setAttribute('inert', '');
+    takart.push(x);
+  }
+  // 12-24: ami közben kerül a lapra (csevegő-panel, süti-sáv), az is takart — kivéve, ami a szerkesztő FÖLÉ rajzolódik
+  // (pl. a hirdetések hozzájárulás-ablaka): az inert-ként kattinthatatlanul ott maradna.
+  const felette = (x) => [x, ...x.querySelectorAll('*')].some((e) => { const s = getComputedStyle(e); return s.position === 'fixed' && Number(s.zIndex) > RETEG; });
+  const ujak = typeof MutationObserver === 'function' ? new MutationObserver((valtozasok) => {
+    const jott = valtozasok.flatMap((m) => Array.from(m.addedNodes)).filter((x) => x.nodeType === 1);
+    if (jott.length) setTimeout(() => { if (bent()) jott.forEach((x) => { if (x.parentElement && !felette(x)) takar(x); }); }, UJ_ELEM_MS);
+  }) : null;
 
   function allit(be) {
     el.app.toggleAttribute('data-teljes', be);
@@ -98,11 +115,19 @@ export function teljesNezetLetrehoz(el, { escElnyel }) {
     el.teljesKep.setAttribute('aria-pressed', String(kepernyon() === szinpad));
   }));
 
+  // A nyitott kereső Esc-je a keresőé. Az oldal figyelője (app.js) ugyanerre a billentyűre már becsukja, mire a miénk sorra kerül
+  // → a befogó szakaszban nézzük meg, nyitva volt-e.
+  let keresoben = false;
+  document.addEventListener('keydown', () => { const k = document.getElementById(KERESO); keresoben = !!k && !k.hidden; }, true);
+
   // Esc: előbb a nyitott kérdés / súgó zárul; szövegmezőben, teljes képernyőn (ott a böngészőé) és a mező saját Esc-je után nem lép ki
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return;
-    if (escElnyel()) { e.preventDefault(); return; }
+    if (keresoben) return;
     const f = document.activeElement;
+    // a lap más részén nyomott Esc nem a szerkesztőé (fókusz nélkül igen: Safariban a gombra kattintás nem ad fókuszt)
+    if (!bent() && f && f !== document.body && !el.app.contains(f)) return;
+    if (escElnyel()) { e.preventDefault(); return; }
     const mezo = f && (/^(TEXTAREA|SELECT)$/.test(f.tagName) || (f.tagName === 'INPUT' && f.getAttribute('type') !== 'range'));
     if (!bent() || mezo || kepernyon()) return;
     e.preventDefault();
