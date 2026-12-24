@@ -826,6 +826,7 @@
     "edzéstervet",
     "edzéstervező",
     "edzéstervvel",
+    "edzéstervét",
     "edzéstípushoz",
     "edzéstípust",
     "edzésvideóhoz",
@@ -1499,6 +1500,7 @@
     "jához",
     "jára",
     "játszótéren",
+    "játéklehetőséget",
     "játékvilágok",
     "jébe",
     "jéig",
@@ -2054,6 +2056,7 @@
     "műanyagokat",
     "műkarok",
     "műkaroknak",
+    "műsorodra",
     "műsorok",
     "műsorokat",
     "műveletcsempejében",
@@ -2188,6 +2191,7 @@
     "okoskonnektorom",
     "okoskonnektorral",
     "okoskonnektort",
+    "okosképernyőn",
     "okoslámpa",
     "okoslámpák",
     "okoslámpákat",
@@ -2792,10 +2796,13 @@
     "streamelőmotor",
     "streamen",
     "streamet",
+    "streamingcsatornák",
     "streaminget",
     "streamingoldal",
     "streamingszolgáltatásod",
     "streamingszolgáltatások",
+    "streamingtartalmak",
+    "streamingtartalmakat",
     "streamlit",
     "stresszszintedről",
     "stresszszintű",
@@ -3383,6 +3390,7 @@
     "válaszsorokkal",
     "várakozóképernyőn",
     "várostervet",
+    "váróhelyiséget",
     "vászgépnek",
     "vászonnyal",
     "végereménnyel",
@@ -6887,8 +6895,8 @@
     }
   },
   "scan": {
-    "at": "2026-12-23",
-    "files": 1078,
-    "candidates": 2
+    "at": "2026-12-24",
+    "files": 1084,
+    "candidates": 8
   }
 }

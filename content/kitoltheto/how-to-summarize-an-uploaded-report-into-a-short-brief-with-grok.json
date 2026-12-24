@@ -1,0 +1,32 @@
+{
+  "slug": "how-to-summarize-an-uploaded-report-into-a-short-brief-with-grok",
+  "keszult": "2026-12-24T04:48:32.843Z",
+  "promptok": {
+    "7843f1cfb55e": [
+      {
+        "eredeti": "three",
+        "hely": "number of items"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "0436f22169ab": [
+      {
+        "eredeti": "három",
+        "hely": "a kívánt darabszám"
+      }
+    ]
+  },
+  "promptok_es": {
+    "5bbbc37ec9e8": [
+      {
+        "eredeti": "informe adjunto",
+        "hely": "tu documento"
+      },
+      {
+        "eredeti": "tres",
+        "hely": "cuántas decisiones"
+      }
+    ]
+  }
+}

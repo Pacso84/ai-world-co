@@ -1,0 +1,59 @@
+{
+  "slug": "how-to-upload-a-pdf-to-chatgpt-and-ask-questions-about-its-contents",
+  "keszult": "2026-12-24T04:48:32.843Z",
+  "promptok": {
+    "63d0da763298": [
+      {
+        "eredeti": "five",
+        "hely": "number of bullets"
+      }
+    ],
+    "740ded0aee4a": [
+      {
+        "eredeti": "the deadline to cancel",
+        "hely": "your topic"
+      }
+    ],
+    "175bdd750a00": [
+      {
+        "eredeti": "the cancellation deadline",
+        "hely": "your topic"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "4a9d9c344d23": [],
+    "3d8bda06eb46": [
+      {
+        "eredeti": "lemondási határidő",
+        "hely": "a keresett adatod"
+      }
+    ],
+    "caf4babd002d": [
+      {
+        "eredeti": "lemondási határidőről",
+        "hely": "a keresett adatodról"
+      }
+    ]
+  },
+  "promptok_es": {
+    "31c3a035825a": [
+      {
+        "eredeti": "cinco",
+        "hely": "cantidad de puntos"
+      }
+    ],
+    "13a3b7327b3e": [
+      {
+        "eredeti": "fecha límite para cancelar",
+        "hely": "tu dato clave"
+      }
+    ],
+    "a4ffbca6f117": [
+      {
+        "eredeti": "fecha límite de cancelación",
+        "hely": "tu tema principal"
+      }
+    ]
+  }
+}
