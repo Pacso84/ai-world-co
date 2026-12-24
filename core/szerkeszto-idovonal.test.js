@@ -9,7 +9,7 @@ import { javitottakPotlasa } from './szerkeszto-mag.js';
 import * as I from './szerkeszto-idovonal.js';
 const {
   MIN_MEGTART_S, RAHAGYAS_S, darabLista, darabVag, darabTorol, darabDuplaz, darabMozgat, darabCsendek, csendValt,
-  lejatszasiLista, listaHossz, listaEltolas, tengelyHossz, tengelyBol, tengelyre, aktivSzakasz, szavakListan
+  lejatszasiLista, listaHossz, listaEltolas, tengelyHossz, tengelyBol, tengelyre, aktivSzakasz, szavakListan, darabVagasok, darabIgazit
 } = I;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -206,6 +206,31 @@ t('💬 a teljesen csendes (kimaradó) darab nem tesz 0 hosszú szót a feliratb
   const l = lejatszasiLista(d, cs);
   assert.equal(l.some((s) => s.k === 1), false);
   assert.deepEqual(szavakListan([sz('x', 6.5, 6.8, true)], l, d, fv), []);
+});
+
+t('🤫 darabVagasok: csak az a csend vágás, amelyikből a ráhagyás után is kiesik valami (a darab szélén nincs ráhagyás)', () => {
+  const d = (start, end) => ({ id: 'd', start, end, visszavont: [] }), c = [{ start: 2, end: 3 }];
+  assert.deepEqual(darabVagasok(d(0, 10), c), [{ i: 0, start: 2, end: 3 }]);
+  assert.deepEqual(darabVagasok(d(0, 2.1), c), [], 'a darab végén 0,1 s csend: a ráhagyás megtartja, nincs mit kivágni');
+  assert.deepEqual(darabVagasok(d(0, 2.5), c), [{ i: 0, start: 2, end: 2.5 }]);
+  assert.deepEqual(darabVagasok(d(2.95, 5), c), []);
+  assert.deepEqual(darabVagasok(d(2.2, 2.6), c), [{ i: 0, start: 2.2, end: 2.6 }], 'teljesen csendes darab');
+  // az állítás a lejátszási listával egyezik: pontosan akkor vágás, ha a lista rövidebb a darabnál
+  for (const [a, b] of [[0, 10], [0, 2.1], [0, 2.13], [2.87, 5], [2.89, 5], [2.95, 5], [0, 2]]) {
+    const rovidebb = listaHossz(lejatszasiLista([d(a, b)], c)) < b - a - 1e-9;
+    assert.equal(darabVagasok(d(a, b), c).length > 0, rovidebb, a + '–' + b);
+  }
+});
+
+t('📏 darabIgazit: a videó pontosított hosszához a régi végig érő darabok igazodnak (másolat is), a belsők nem; a hosszon túliak kiesnek', () => {
+  const d = [{ id: 'b', start: 4, end: 10, visszavont: [1] }, { id: 'a', start: 0, end: 4, visszavont: [] }, { id: 'c', start: 4, end: 10, visszavont: [] }];
+  assert.deepEqual(darabIgazit(d, 10, 10.2).map((x) => [x.id, x.start, x.end]), [['b', 4, 10.2], ['a', 0, 4], ['c', 4, 10.2]]);
+  assert.deepEqual(darabIgazit(d, 10, 9.9).map((x) => x.end), [9.9, 4, 9.9]);
+  assert.deepEqual(darabIgazit(d, 10, 10.2)[0].visszavont, [1]);
+  assert.deepEqual(darabIgazit(d, 10, 4.05).map((x) => x.id), ['a'], 'a MIN_MEGTART_S-nél rövidebb maradék kiesik');
+  assert.equal(darabIgazit([d[0]], 10, 3), null, 'nem maradt darab → a vágatlan videó');
+  assert.equal(darabIgazit(null, 10, 9), null);
+  assert.equal(d[0].end, 10, 'a bemenet érintetlen');
 });
 
 t('🔒 import nélküli modul; a konstansok egyeznek a videovago-mag-gal', () => {

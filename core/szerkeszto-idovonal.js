@@ -57,12 +57,29 @@ export function darabMozgat(darabok, honnan, hova) {
   return ki;
 }
 
+/** A videó hossza pontosodott (a hang elemzése után): ami a régi végéig ért, az az újig ér; ami az új végén túlra esne, kimarad.
+ *  null = nincs darab-lista (vagy nem maradt belőle semmi): a vágatlan videó. */
+export function darabIgazit(darabok, regiHossz, ujHossz) {
+  if (!darabok) return null;
+  const ki = darabok
+    .map((d) => ({ ...d, end: d.end >= regiHossz ? ujHossz : Math.min(d.end, ujHossz) }))
+    .filter((d) => d.end - d.start >= MIN_MEGTART_S);
+  return ki.length ? ki : null;
+}
+
 // ---------- 🤫 csendek darabonként ----------
 /** A darab tartományára vágott csendek, az eredeti indexükkel (a visszatettek is). */
 export function darabCsendek(darab, cs) {
   return cs
     .map((c, i) => ({ i, start: Math.max(c.start, darab.start), end: Math.min(c.end, darab.end) }))
     .filter((c) => c.end > c.start);
+}
+
+/** A darab csendjei közül azok, amelyekből a ráhagyás után is kiesik valami — a felületen csak ezek vágások. A darab szélén nincs
+ *  ráhagyás (mint a lejatszasiLista-ban), belül mindkét oldalon van: egy szélre eső, 0,1 s-os csend-maradék így nem vágás. */
+export function darabVagasok(darab, cs, rahagyasS = RAHAGYAS_S) {
+  return darabCsendek(darab, cs).filter((c) =>
+    c.end - c.start > (c.start > darab.start ? rahagyasS : 0) + (c.end < darab.end ? rahagyasS : 0));
 }
 
 /** A `k`. darabban az `i`. csend visszatétele / újra kivágása. */

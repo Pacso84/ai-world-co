@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, ESZK_SZIN, ESZK_RA, SZINPAD, szerkesztoHtml } from './szerkeszto-oldal.js';
+import { SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, ESZK_SZIN, ESZK_RA, SZINPAD, CSIK_SZIN, szerkesztoHtml } from './szerkeszto-oldal.js';
 import { vagoHtml, betoltoJs } from './videovago-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
 import { kontraszt, EQ_MAX_DB } from './szerkeszto-mag.js';
@@ -54,7 +54,8 @@ function lathato(s) {
 const SZERZODES = ['szApp', 'szFajl', 'szValassz', 'szUjFajl', 'szUjFajlKerdes', 'szNev', 'szLetolt', 'szMegoszt', 'szSugo', 'szSugoPanel',
   'szRav', 'szVaszon', 'szVissza', 'szElore', 'szElotte', 'szPlay', 'szIdo', 'szAllapot', 'szAllapotSav', 'szIdosav', 'szEszkozok', 'szIkonsor',
   'szPanel', 'szMondatok', 'szStilus', 'szHely', 'szNyelv', 'szSrt', 'szMeret', 'szZajEredeti', 'szZajSzurt', 'szEqSajat', 'szInAppLetolt',
-  'szHuzd', 'vgHiany', 'vgInApp', 'vgInAppTovabb', 'szSz', 'szTeljesKi', 'szTeljesBe', 'szTeljesKep'];   // + a teljes nézet gombjai (12-21)
+  'szHuzd', 'vgHiany', 'vgInApp', 'vgInAppTovabb', 'szSz', 'szTeljesKi', 'szTeljesBe', 'szTeljesKep',   // + a teljes nézet gombjai (12-21)
+  'szVag', 'szDuplaz', 'szTorol', 'szBalra', 'szJobbra', 'szCsikTipp', 'szKeszHossz'];   // + a darabos csík (12-24)
 
 console.log('\n🧪 szerkeszto-oldal');
 
@@ -213,7 +214,7 @@ t('🎨 a CSS: telefon-töréspont 1023 px, 100svh, max-height: 45%, asztali rá
   assert.ok(c.includes('@media (max-width: 1023px)'), 'töréspont');
   assert.ok(c.includes('100svh'), '100svh');
   assert.ok(c.includes('max-height: 45%'), 'a felcsúszó lap legfeljebb 45%');
-  assert.ok(c.includes('grid-template-columns: 240px 1fr 320px') && c.includes('grid-template-rows: 60px 1fr 168px'), 'asztali rács');
+  assert.ok(c.includes('grid-template-columns: 240px 1fr 320px') && c.includes('grid-template-rows: 60px 1fr 214px'), 'asztali rács');
   assert.ok(c.includes('min(78vh, 760px)'), 'asztali magasság');
   assert.equal(/#5f8a76/i.test(c), false, 'a halvány #5f8a76 (fehér betűvel 3,9:1) tilos');
   assert.equal(/var\(--accent\b/.test(c), false, 'a lap --accent-je (#5f8a76) helyett a szerkesztő saját akcentusa');
@@ -549,7 +550,7 @@ t('🖥️ teljes nézet CSS: asztalon fix, az egész ablak (100dvh, tartalék 1
   for (const d of ['position: fixed', 'inset: 0', 'width: 100%', 'min-height: 0', 'margin: 0', 'border-radius: 0']) assert.ok(tn.includes(d + ';'), d);
   assert.ok(/height: 100vh; height: 100dvh;/.test(tn), 'a 100dvh a 100vh tartalék UTÁN (régi böngészőn a vh marad)');
   assert.ok(tn.includes('grid-template-areas: "fej fej fej" "oldal szinpad panel" "ido ido ido"'), 'az idősáv teljes szélességű');
-  assert.ok(tn.includes('grid-template-rows: 60px minmax(0, 1fr) 168px'), 'a vászon kapja a maradék helyet');
+  assert.ok(tn.includes('grid-template-rows: 60px minmax(0, 1fr) 214px'), 'a vászon kapja a maradék helyet');
   const stilus = readFileSync(join(ROOT, 'website', 'assets', 'style.css'), 'utf-8');
   const z = Number(tn.match(/z-index: (\d+)/)[1]);
   assert.ok(z > Number(stilus.match(/\.navbar \{[^}]*?z-index: (\d+)/)[1]), 'a ragadós menüsor fölött: ' + z);
@@ -586,6 +587,56 @@ t('🌗 teljes nézet: a sötét vásznon a szöveg és a fókuszkeret ≥ 4,5:1
   assert.ok(c.includes(`--sz-szinpad-csik: ${SZINPAD.csik};`) && c.includes(`--sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil};`) && new RegExp(`\\[data-theme="dark"\\] \\.sz-page \\{[^}]*--sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot};`).test(c), 'csík-változók világos + sötét');
   assert.ok(/outline-color: var\(--sz-szinpad-szoveg\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad button:focus-visible')), 'a sötét vásznon a fókuszkeret világos');
   assert.ok(/color: var\(--ink\)/.test(szabaly(a, '#szApp[data-teljes] .sz-szinpad .sz-rav')), 'a világos kártyán (rávezető) a szöveg sötét marad');
+});
+
+// ── DARABOS CSÍK (2026-12-24, 2. kör): a user: „a sorrendbe rakás úgy nézzen ki, hogy egy hosszú egyenes és ezt lehessen feldarabolni és
+// egérrel helyezgetni”, „telefonnál ujjal lehessen rendezni a részeket, pc-n meg egérrel!”
+const CSIK_GOMBOK = [['szVag', 'vag'], ['szDuplaz', 'duplaz'], ['szTorol', 'torol'], ['szBalra', 'balra'], ['szJobbra', 'jobbra']];
+t('✂️ a csík gombjai: látható felirat = aria-label = title, vonalas ikon, alapból tiltva, az idősáv dobozában; 3 nyelven saját szöveg', () => {
+  const szovegek = {};
+  for (const ny of NYELVEK) {
+    const T = vagoSzoveg(ny).szerk.csik;
+    szovegek[ny] = T;
+    const doboz = LAP[ny].slice(LAP[ny].indexOf('<div class="sz-idosav">'), LAP[ny].indexOf('id="szIkonsor"'));
+    for (const [id, k] of CSIK_GOMBOK) {
+      const g = elem(LAP[ny], id).html;
+      assert.ok(doboz.includes('id="' + id + '"'), ny + ' ' + id + ': az idősáv dobozában');
+      assert.ok(T[k] && g.includes('aria-label="' + esc(T[k]) + '"') && g.includes('title="' + esc(T[k]) + '"'), ny + ' ' + id + ': aria-label + title');
+      assert.ok(g.includes('<span>' + esc(T[k]) + '</span>'), ny + ' ' + id + ': látható felirat');
+      assert.ok(/^<button type="button"[^>]*\sdisabled>/.test(g) && /<svg class="sz-i[^>]*aria-hidden="true"/.test(g), ny + ' ' + id + ': tiltva induláskor, ikonnal');
+    }
+    assert.ok(/role="group" aria-label="[^"]+"/.test(doboz), ny + ': a gombsor neve');
+    assert.equal(T.keszCsend.split('{a}').length + T.keszCsend.split('{b}').length, 4, ny + ': {a} és {b}');
+    assert.ok(T.darab.includes('{n}') && T.darab.includes('{h}'), ny + ': a darab neve sorszám + hossz');
+  }
+  assert.equal(szovegek.hu.keszCsend, 'Kész hossz: {a} (a kivágott csendekkel együtt {b})');
+  for (const k of Object.keys(szovegek.en)) assert.equal(new Set(NYELVEK.map(ny => szovegek[ny][k])).size, 3, 'csik.' + k + ': nyelvenként saját szöveg');
+});
+
+t('✂️ a csík gombjai ≥ 44 px (asztal és telefon); a ◀ ▶ csak telefonon; nyitott lapnál alacsony telefonon a gombsor enged', () => {
+  const { torzs, kivul } = telefonCss();
+  assert.ok(/min-height: 44px/.test(szabaly(kivul, '.sz-csikg')) && /min-width: 44px/.test(szabaly(kivul, '.sz-csikg')));
+  const tel = szabaly(torzs, '.sz-csikg');
+  for (const m of tel.matchAll(/(?:min-)?(?:height|width): (\d+)px/g)) assert.ok(Number(m[1]) >= 44, tel);
+  assert.ok(/display: none/.test(szabaly(kivul, '.sz-csikg--tel')), 'asztalon a húzás a rendezés');
+  assert.ok(/display: flex/.test(szabaly(torzs, '.sz-csikg--tel')), 'telefonon tartalék');
+  assert.ok(/max-height: 760px\) \{[^@]*#szApp:has\(#szPanel\[data-lap="nyitott"\]\) \.sz-csiksor/.test(css(html)), 'alacsony telefonon nyitott lapnál a lapnak kell a hely');
+});
+
+t('🌗 a kijelölés kerete és a beszúrásjelző ≥ 3:1 (nem szöveg) a kártyán, a paper-2-n és a kép nélküli darabon, világosban és sötétben', () => {
+  const H = { vil: ['#f2ede4', '#fbf9f4', '#eae3d6'], sot: ['#17150f', '#201d16', '#262219'] };   // papír, kártya, paper-2
+  for (const mod of ['vil', 'sot']) {
+    for (const h of H[mod]) for (const k of ['kijelol', 'beszur']) assert.ok(kontraszt(CSIK_SZIN[k][mod], h) >= 3, mod + ' ' + k + ' / ' + h + ': ' + kontraszt(CSIK_SZIN[k][mod], h).toFixed(2));
+    // a darab saját színétől a keretet egy papírszínű vonal választja el: az a darabbal kontrasztos
+    assert.ok(kontraszt(H[mod][0], '#43705d') >= 3, mod + ': elválasztó vonal / darab');
+  }
+  const c = css(html);
+  assert.ok(new RegExp('\\.sz-page \\{[^}]*--sz-kijelol: ' + CSIK_SZIN.kijelol.vil + '; --sz-beszur: ' + CSIK_SZIN.beszur.vil).test(c), 'világos változók');
+  assert.ok(new RegExp('\\[data-theme="dark"\\] \\.sz-page \\{[^}]*--sz-kijelol: ' + CSIK_SZIN.kijelol.sot + '; --sz-beszur: ' + CSIK_SZIN.beszur.sot).test(c), 'sötét változók');
+  const ids = readFileSync(join(ROOT, 'website/assets/free/vago/idosav.js'), 'utf-8').match(/const CSS = `([\s\S]*?)`;/)[1];
+  const keret = szabaly(ids, '.ids-darab[aria-selected="true"]::after');
+  assert.ok(/border: 3px solid var\(--sz-kijelol\)/.test(keret) && /inset 0 0 0 \d(\.\d)?px var\(--paper\)/.test(keret), keret);
+  assert.ok(/background: var\(--sz-beszur\)/.test(szabaly(ids, '.ids-beszur')));
 });
 
 // ===== a build-bekötés (forrás-vizsgálat, mint a videovago-oldal.test.js) =====

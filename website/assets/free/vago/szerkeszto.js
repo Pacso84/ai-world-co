@@ -20,10 +20,12 @@ import { rmsAblakok, csendek, korlatEllenor } from './mag.js';
 import {
   tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore, hullam, letoltesGomb, eqErtekek
 } from './szerkeszto-mag.js';
-import { darabLista, darabCsendek, csendValt, lejatszasiLista, listaHossz, tengelyBol } from './szerkeszto-idovonal.js';
+import { darabLista, darabIgazit, lejatszasiLista, listaHossz } from './szerkeszto-idovonal.js';
 import { renderel } from './kodolo.js';
 import { mentes } from './mentes.js';
-import { idosavLetrehoz, mmss } from './idosav.js';
+import { idosavLetrehoz } from './idosav.js';
+import { darabokLetrehoz } from './darabok.js';
+import { belyegLetrehoz } from './belyegkep.js';
 import { elonezetLetrehoz } from './elonezet.js';
 import { feliratLetrehoz } from './felirat.js';
 import { hangpanelLetrehoz } from './hangpanel.js';
@@ -35,6 +37,7 @@ const ABLAK_S = 0.02;
 const HULLAM_OSZLOP = 400;
 const RENDER_KESES_MS = 900;        // ennyi nyugalom után indul a renderelés (gyors egymás utáni kapcsolgatásnál csak az utolsóra)
 const LEHUZAS_PX = 50;
+const NINCS_SZO = [];                // ugyanaz az üres lista: az idősáv ebből tudja, hogy nem változott
 
 const el = {
   app: $('szApp'), fajl: $('szFajl'), valassz: $('szValassz'), huzd: $('szHuzd'), ujFajl: $('szUjFajl'), kerdes: $('szUjFajlKerdes'), nev: $('szNev'),
@@ -90,18 +93,19 @@ function beallitas(uj) {
 }
 
 function tortenetre(t) {
+  const vagtak = t.most.darabok !== st.beall.darabok;
   if (t !== st.tort) {
     st.tort = t;
     st.beall = t.most;
     st.figy.fajl = st.figy.zaj = '';    // a „nem videó” és a „nem sikerült a zajszűrés” jelzés a következő lépésnél okafogyott
     alkalmaz();
   }
-  ujraProba();
+  if (!(vagtak && st.elemzes === 'hiba')) ujraProba();   // elemzési hibánál a vágás ne indítsa újra az elemzést: közben a csík tiltva lenne
 }
 
 /** „Próbáld újra”: hiba után a Letöltés gomb vagy bármelyik opció (az is, ami már be van állítva) újraindítja, ami elakadt. */
 function ujraProba() {
-  if (st.elemzes === 'hiba') elemzesIndit();
+  if (st.elemzes === 'hiba') { elemzesIndit(); vago.frissit(); idosavFrissit(); }
   else if (felirat.elbukott()) { felirat.ujra(); alkalmaz(); }
   else if (render.hiba) { renderKer(); allapotFrissit(); }
 }
@@ -130,7 +134,6 @@ function zajKell() {
 }
 
 function darabok() { return darabLista(st.beall, st.hosszS); }
-
 /** Amit sorban le kell játszani és kódolni: a darabok a csendek nélkül. Soha nem üres: ha minden csend, a teljes darabok maradnak. */
 function lejatszas() {
   const l = lejatszasiLista(darabok(), st.cs);
@@ -138,14 +141,6 @@ function lejatszas() {
 }
 
 function vagottHossz() { return listaHossz(st.lista); }
-
-/** Egy csend visszatétele / újra kivágása. Darabokkal az első olyan darabban, amelyikben benne van. */
-function vagasValt(i) {
-  const d = st.beall.darabok;
-  if (d) { beallitas({ darabok: csendValt(d, d.findIndex((x) => darabCsendek(x, st.cs).some((c) => c.i === i)), i) }); return; }
-  const v = st.beall.visszavont;
-  beallitas({ visszavont: v.includes(i) ? v.filter((x) => x !== i) : v.concat([i]).sort((a, b) => a - b) });
-}
 
 // ── a felület frissítése ───────────────────────────────────────────────────────
 function feluletFrissit() {
@@ -158,19 +153,20 @@ function feluletFrissit() {
   el.panel.querySelectorAll('[data-panel]').forEach((p) => {
     p.querySelectorAll('[data-opc]').forEach((g) => g.setAttribute('aria-checked', String(g.dataset.opc === b[p.dataset.panel])));
   });
-  csendInfo.textContent = csendInfoSzoveg();
+  csendInfo.textContent = vago.csendInfo();
   el.vissza.disabled = !vanVissza(st.tort);
   el.elore.disabled = !vanElore(st.tort);
-  idosav.frissit({ hosszS: st.hosszS, cs: st.cs, visszavont: new Set(b.visszavont), hullam: st.hullam, szavak: st.szavak || [], mobil: telefon.matches });
+  vago.frissit();
+  idosavFrissit();
   felirat.frissit();
   hang.frissit();
   elonezet.idoKiir(0);
 }
 
-function csendInfoSzoveg() {
-  if (!st.rms || st.beall.csend === 'ki') return '';
-  if (!st.cs.length) return S.vago.nincsVagas;
-  return tolt(S.szerk.csendInfo, { n: st.cs.length - st.beall.visszavont.length, a: mmss(st.hosszS), b: mmss(vagottHossz()) });
+function idosavFrissit() {
+  const d = darabok();
+  idosav.frissit({ hosszS: st.hosszS, darabok: d, kijelolt: vago.kijelolt(), huzhato: vago.szabad(), cs: st.cs, hullam: st.hullam,
+    szavak: st.szavak || NINCS_SZO, mobil: telefon.matches, kepek: belyeg.kepek(d, idosav.szel(d)) });
 }
 
 // ── háttérmunkák, állapotsor, letöltés gomb ────────────────────────────────────────
@@ -292,6 +288,8 @@ function reset(beall = ujBeall()) {
   renderLeallit();
   render.kesz = null;
   elonezet.leallit();
+  belyeg.torol();
+  vago.uj();
   Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], tiszta: null, figy: {}, beall, tort: tortenetUj(beall) });
   el.app.dataset.allapot = 'ures';
   el.nev.textContent = '';
@@ -317,6 +315,7 @@ async function fajlBetolt(file) {
   el.nev.title = file.name;
   el.rav.hidden = ravZarva;
   elonezet.keszit(file);
+  belyeg.keszit(file);
   elemzesIndit();
   alkalmaz();
   if (telefon.matches) el.app.scrollIntoView({ block: 'start' });
@@ -330,12 +329,19 @@ function elemzesIndit() {
   elemez(st.file, st.gen);
 }
 
+/** A videó pontosított hossza: a már elvágott darabok vége is igazodik, a TELJES történetben (nem új lépés) → a ↶ ↷ sem hoz vissza régi véget. */
+function hosszIgazit(hosszS) {
+  const regi = st.hosszS;
+  st.tort = tortenetAtir(st.tort, (b) => Object.assign({}, b, { darabok: darabIgazit(b.darabok, regi, hosszS) }));
+  Object.assign(st, { hosszS, beall: st.tort.most });
+}
+
 async function elemez(file, gen) {
   let h = null;
   try { h = await hangKinyer(file); } catch (e) { console.warn('[szerkeszto] hang:', e); }
   if (gen !== st.gen) return;
   if (h) {
-    st.hosszS = h.hosszS || st.hosszS;
+    if (h.hosszS) hosszIgazit(h.hosszS);
     st.pcm16 = h.pcm;
     if (h.pcm.length) {
       st.rms = rmsAblakok(h.pcm, MINTA_HZ, ABLAK_S);
@@ -349,11 +355,16 @@ async function elemez(file, gen) {
 
 // ── az előnézet (elonezet.js): a `st`-t csak olvassa ─────────────────────────────────────
 const elonezet = elonezetLetrehoz(el, S, st, {
-  fej: (t) => idosav.fej(t), vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet),
+  fej(k, forras) { idosav.fej(k, forras); vago.gombok(); }, vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet),
   indul: () => hang.hallgatStop(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang,
   hangKell: () => st.beall.zaj !== 'ki' || st.beall.eq !== 'ki',
   hangElter: (igen) => figyelmeztet('eloHang', igen ? S.szerk.eloHang : '')
 });
+
+// ── a darabok (darabok.js: ✂ ⧉ 🗑 ◀ ▶, kijelölés; belyegkep.js: a képek rajtuk); a húzás az idősávon ──────────────────
+const vago = darabokLetrehoz({ vag: $('szVag'), duplaz: $('szDuplaz'), torol: $('szTorol'), balra: $('szBalra'), jobbra: $('szJobbra'), tipp: $('szCsikTipp'), keszHossz: $('szKeszHossz') },
+  S, st, { beallitas, frissit: idosavFrissit, hely: () => elonezet.hely(), vagottHossz, mobil: () => telefon.matches, lattat: (k, fokusz) => idosav.lattat(k, fokusz) });
+const belyeg = belyegLetrehoz(idosavFrissit);
 
 // ── a felirat (felirat.js): a felismerő worker és a mondatlista ott él; a javítás is történet-lépés ──────────
 const felirat = feliratLetrehoz(
@@ -577,13 +588,10 @@ addEventListener('beforeunload', (e) => {
 });
 
 // ── indulás ──────────────────────────────────────────────────────────────────────
-/** Ugrás az idősáv tengelyéről: a darabok a kész sorrendjükben, a csendekkel együtt. */
-function tengelyUgras(t) {
-  const hova = tengelyBol(t, darabok());
-  elonezet.ugras(hova.k, hova.forras);
-}
-const idosav = idosavLetrehoz(el.idosav, { ugras: tengelyUgras, vagasValt, szoKattint(id) { panelMutat('felirat', false); felirat.szoNyit(id); } },
-  Object.assign({ felirat: S.szerk.eszk.felirat.nev, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.ido));
+const idosav = idosavLetrehoz(el.idosav, {
+  ugras: elonezet.ugras, vagasValt: vago.vagasValt, kijelol: vago.kijelol, mozgat: vago.mozgat, torol: vago.torol,
+  szoKattint(id) { panelMutat('felirat', false); felirat.szoNyit(id); }
+}, Object.assign({ felirat: S.szerk.eszk.felirat.nev, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.csik, S.szerk.ido));
 el.inApp.hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 telefon.addEventListener('change', () => { feluletFrissit(); elonezet.rajzol(); });   // elforgatás / ablakméret: 3 sor ↔ 1 sor; az óra marad
 alkalmaz();

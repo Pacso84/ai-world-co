@@ -160,6 +160,14 @@ const EN = {
     csendInfo: '{n} parts cut · {a} → {b}',
     // az idősáv (website/assets/free/vago/idosav.js): sornevek + a kivágott csíkok felolvasott szövege
     ido: { video: 'Video', hang: 'Sound', poz: 'Position in the video', kivagva: '{a}–{b} cut — tap to keep it', megtartva: '{a}–{b} kept — tap to cut it' },
+    // a darabos csík (12-24, a user: „egy hosszú egyenes és ezt lehessen feldarabolni és egérrel helyezgetni”); darab: a rész felolvasott neve
+    csik: {
+      csoport: 'Cut and arrange', reszek: 'Parts of the video', darab: 'Part {n}, {h}',
+      vag: 'Cut here', duplaz: 'Duplicate', torol: 'Delete', balra: 'Earlier', jobbra: 'Later',
+      kesz: 'Final length: {a}', keszCsend: 'Final length: {a} ({b} with the cut silences)',
+      tippVag: 'Move the red line to the right spot, then cut.', tippEger: 'Drag the parts into the order you want.', tippUjj: 'Hold a part, then drag it to its new place.',
+      billentyu: 'Enter selects, Alt + left or right arrow moves, Delete removes.'
+    },
     ki: 'Off',
     eszk: {
       csend: {
@@ -341,6 +349,13 @@ const HU = {
     eloHang: 'Az előnézet hangja most eltér attól, amit beállítottál. A letöltött videó a beállított hangot kapja.',
     csendInfo: '{n} rész kivágva · {a} → {b}',
     ido: { video: 'Videó', hang: 'Hang', poz: 'Pozíció a videóban', kivagva: '{a}–{b} kivágva — koppints, ha maradjon', megtartva: '{a}–{b} megtartva — koppints, ha mégis kivágnád' },
+    csik: {
+      csoport: 'Vágás és sorrend', reszek: 'A videó részei', darab: '{n}. rész, {h}',
+      vag: 'Vágás itt', duplaz: 'Duplázás', torol: 'Törlés', balra: 'Előrébb', jobbra: 'Hátrébb',
+      kesz: 'Kész hossz: {a}', keszCsend: 'Kész hossz: {a} (a kivágott csendekkel együtt {b})',
+      tippVag: 'Vidd a piros vonalat a jó helyre, aztán vágj.', tippEger: 'Húzd a részeket a kívánt sorrendbe.', tippUjj: 'Tartsd nyomva a részt, aztán húzd a helyére.',
+      billentyu: 'Enter: kijelölés, Alt + balra vagy jobbra nyíl: áthelyezés, Delete: törlés.'
+    },
     ki: 'Ki',
     eszk: {
       csend: {
@@ -522,6 +537,13 @@ const ES = {
     eloHang: 'Ahora mismo la vista previa suena diferente. El video descargado tendrá el sonido que elegiste.',
     csendInfo: '{n} partes cortadas · {a} → {b}',
     ido: { video: 'Imagen', hang: 'Sonido', poz: 'Posición en el video', kivagva: '{a}–{b} cortado: toca para conservarlo', megtartva: '{a}–{b} conservado: toca para cortarlo' },
+    csik: {
+      csoport: 'Cortar y ordenar', reszek: 'Partes del video', darab: 'Parte {n}, {h}',
+      vag: 'Cortar', duplaz: 'Duplicar', torol: 'Eliminar', balra: 'Adelantar', jobbra: 'Atrasar',
+      kesz: 'Duración final: {a}', keszCsend: 'Duración final: {a} ({b} con los silencios cortados)',
+      tippVag: 'Lleva la línea roja al punto y corta.', tippEger: 'Arrastra las partes para ordenarlas.', tippUjj: 'Mantén pulsada una parte y arrástrala a su sitio.',
+      billentyu: 'Intro: seleccionar, Alt + flecha izquierda o derecha: mover, Supr: eliminar.'
+    },
     ki: 'Desactivado',
     eszk: {
       csend: {

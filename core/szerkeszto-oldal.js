@@ -35,6 +35,10 @@
 // az oldalra” / Esc / a böngésző Vissza gombja a kártya-nézetbe visz (a munka marad), „⤢ Teljes nézet” vissza; a ⛶ a színpadot
 // teljes képernyőre teszi (telefonon is). Csak CSS + állapot (data-teljes): a DOM-sorrend NEM változik. Vezérlő:
 // website/assets/free/vago/teljes-nezet.js · brief: .superpowers/sdd/2026-12-17-kreator-szerkeszto-1-resz/teljes-nezet-brief.md
+//
+// DARABOS CSÍK (2026-12-24, 2. kör): a user: „a sorrendbe rakás úgy nézzen ki, hogy egy hosszú egyenes és ezt lehessen feldarabolni és
+// egérrel helyezgetni” → az idősáv fölött ✂ ⧉ 🗑 (telefonon ◀ ▶ is) + „Kész hossz”; a csík az idosav.js-ben, a műveletek a
+// darabok.js-ben. Spec: docs/superpowers/specs/2026-12-22-szerkeszto-2-kor-design.md (5.1, 5.4)
 // ===================================================================
 
 import { betoltoJs, VAGO_UTAK, STILUSOK, NYELVEK, LICENCEK } from './videovago-oldal.js';
@@ -83,6 +87,9 @@ export const ESZK_RA = { vil: '#ffffff', sot: '#17150f' };
  */
 export const SZINPAD = { vil: '#1c1a16', sot: '#0f0d09', szoveg: '#f0e9d8', csik: '#7fb39b', csikAlap: { vil: '#3b3830', sot: '#2b2822' } };
 
+/** ✂️ A darabos csík jelei (12-24): a kijelölt darab kerete (az akcentus) és a beszúrásjelző — nem szöveg, ≥ 3:1 (a teszt számolja). */
+export const CSIK_SZIN = { kijelol: { vil: '#43705d', sot: '#7fb39b' }, beszur: { vil: '#1c1a16', sot: '#f0e9d8' } };
+
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // <script>-be ágyazott JSON: a „</” nem zárhatja le idő előtt a szkriptet
 const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -109,6 +116,12 @@ const IKON = {
   bezar: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   teljes: svg('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),
   kepernyo: svg('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'),
+  // a darabos csík gombjai (12-24): olló · két lap · kuka · ◀ ▶
+  vag: eszkSvg('<circle cx="7" cy="18" r="2.7"/><circle cx="17" cy="18" r="2.7"/><path d="M8.5 15.7L16.2 3.8M15.5 15.7L7.8 3.8"/>'),
+  duplaz: eszkSvg('<rect x="8.5" y="8.5" width="12" height="12" rx="2.6"/><path d="M15.5 5.2A2.2 2.2 0 0013.3 3.5H5.8a2.3 2.3 0 00-2.3 2.3v7.5a2.2 2.2 0 001.7 2.2"/>'),
+  torol: eszkSvg('<path d="M4 6.8h16M9.2 6.8V4.6a1.1 1.1 0 011.1-1.1h3.4a1.1 1.1 0 011.1 1.1v2.2M6.2 6.8l.9 12a1.8 1.8 0 001.8 1.7h6.2a1.8 1.8 0 001.8-1.7l.9-12M10.2 11v5.5M13.8 11v5.5"/>'),
+  balra: eszkSvg('<path d="M14.5 5.5L8 12l6.5 6.5"/>'),
+  jobbra: eszkSvg('<path d="M9.5 5.5L16 12l-6.5 6.5"/>'),
   hely: y => svg(`<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 ${y}h8"/>`)
 };
 const HELYEK = [['lent', 16], ['kozep', 12], ['fent', 8]];   // a felirat helye (core/videovago-mag.js feliratAlja) + a jel magassága
@@ -123,6 +136,11 @@ const ELOKEP = {
   zaj: kepSvg('<g stroke="currentColor" stroke-linecap="round" fill="none"><path stroke-width="1.4" opacity=".55" d="M6 21v4M9 18v9M12 20v6M15 16v13M18 19v7M21 17v11M24 20v5M27 18v9M30 21v4"/><path stroke-width="2.6" d="M42 21v4M48 14v18M54 18v10M60 12v22M66 20v6"/></g><path d="M33.5 23h4.5m-2-2.2 2.2 2.2-2.2 2.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
   eq: kepSvg('<g fill="currentColor"><rect x="11" y="24" width="7" height="14" rx="2" opacity=".35"/><rect x="22" y="16" width="7" height="22" rx="2" opacity=".35"/><rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/><rect x="44" y="18" width="7" height="20" rx="2" opacity=".35"/><rect x="55" y="26" width="7" height="12" rx="2" opacity=".35"/></g><path d="M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
 };
+
+/** A darabos csík gombjai; `tel`: csak telefonon látszik (asztalon a húzás a rendezés). Mind tiltva indul, a vezérlő engedi. */
+const CSIK_GOMBOK = [['szVag', 'vag'], ['szDuplaz', 'duplaz'], ['szTorol', 'torol'], ['szBalra', 'balra', 'tel'], ['szJobbra', 'jobbra', 'tel']];
+const csikGomb = (T, [id, k, tel]) =>
+  `<button type="button" class="sz-csikg${tel ? ' sz-csikg--tel' : ''}" id="${id}" aria-label="${esc(T[k])}" title="${esc(T[k])}" disabled>${IKON[k]}<span>${esc(T[k])}</span></button>`;
 
 /** Egy eszköz gombja (asztalon lista-sor, telefonon ikon). Az ikon/sor CSAK a panelt nyitja, állapotot nem vált (spec 5.3). */
 function eszkozGomb(e, sz, fajta) {
@@ -219,8 +237,8 @@ const SOTET_SZINPAD = [
 const CSS = `
 .sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-vaszon: #000; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e;
   --sz-c: var(--sz-akc); --sz-c-szoveg: var(--sz-akc-szoveg); --sz-c-ra: var(--sz-feher); --sz-szinpad: ${SZINPAD.vil}; --sz-szinpad-szoveg: ${SZINPAD.szoveg};
-  --sz-szinpad-csik: ${SZINPAD.csik}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil}; }
-[data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; --sz-szinpad: ${SZINPAD.sot}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot}; }
+  --sz-szinpad-csik: ${SZINPAD.csik}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil}; --sz-kijelol: ${CSIK_SZIN.kijelol.vil}; --sz-beszur: ${CSIK_SZIN.beszur.vil}; }
+[data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; --sz-szinpad: ${SZINPAD.sot}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot}; --sz-kijelol: ${CSIK_SZIN.kijelol.sot}; --sz-beszur: ${CSIK_SZIN.beszur.sot}; }
 ${SZIN_CSS}
 .sz-page [hidden] { display: none !important; }
 .sz-top { padding-bottom: 4px; }
@@ -244,8 +262,8 @@ svg.sz-i--e { width: 25px; height: 25px; stroke-width: 1.75; }   /* az eszköz-i
 .sz-page button:focus-visible, .sz-page select:focus-visible, .sz-page input:focus-visible, .sz-page textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* ── a szerkesztőablak (asztal) ── */
-.sz-app { position: relative; display: grid; grid-template-columns: 240px 1fr 320px; grid-template-rows: 60px 1fr 168px;
-  grid-template-areas: "fej fej fej" "oldal szinpad panel" "oldal ido ido"; height: min(78vh, 760px); min-height: 520px; margin: 18px 0 14px;
+.sz-app { position: relative; display: grid; grid-template-columns: 240px 1fr 320px; grid-template-rows: 60px 1fr 214px;
+  grid-template-areas: "fej fej fej" "oldal szinpad panel" "oldal ido ido"; height: min(78vh, 760px); min-height: 560px; margin: 18px 0 14px;
   border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: var(--paper); color: var(--ink); box-shadow: 0 10px 34px rgba(0, 0, 0, .10);
   scroll-margin-top: 72px; }   /* görgetéskor a ragadós menüsor ne takarja a felső sávot */
 .sz-fej { grid-area: fej; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 14px; background: var(--card); border-bottom: 1px solid var(--line); }
@@ -355,7 +373,17 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-eq-db { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* idősáv (alul) — a tartalmát a vezérlő rajzolja (Task 6, idosav.js) */
-.sz-idosav { grid-area: ido; position: relative; min-width: 0; min-height: 0; padding: 10px 16px 12px; overflow: hidden; background: var(--card); border-top: 1px solid var(--line); }
+.sz-idosav { grid-area: ido; position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; padding: 8px 16px 10px; overflow: hidden; background: var(--card); border-top: 1px solid var(--line); }
+.sz-idosav-t { flex: 1; min-width: 0; min-height: 0; }
+/* a darabos csík gombsora (12-24): ✂ ⧉ 🗑 balra, a súgósor középen, a kész hossz jobbra */
+.sz-csiksor { display: flex; flex: none; align-items: center; gap: 6px; min-width: 0; }
+.sz-csikg { display: flex; flex: none; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 12px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; cursor: pointer; }
+.sz-csikg svg.sz-i { width: 22px; height: 22px; color: var(--sz-akc-szoveg); }
+.sz-csikg:hover:not(:disabled) { background: color-mix(in srgb, var(--sz-akc) 16%, var(--card)); }
+.sz-csikg:disabled { cursor: default; opacity: .45; }
+.sz-csikg--tel { display: none; }
+.sz-csiktipp { flex: 0 1 auto; min-width: 0; padding: 0 10px; font-size: 13px; line-height: 1.3; color: var(--sz-halvany); }
+.sz-keszhossz { flex: 0 1 auto; min-width: 0; margin-left: auto; font-size: 13.5px; line-height: 1.3; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
 .sz-ikonsor { display: none; }
 .sz-lab { margin: 18px 0 8px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
 .sz-lab a { color: inherit; }
@@ -384,6 +412,13 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-allapotsor { order: 1; max-width: none; padding: 0 4px; }
   .sz-lejatszo { order: 2; align-self: stretch; }
   .sz-idosav { order: 4; flex: none; min-height: 48px; padding: 6px 12px; }
+  .sz-idosav-t { flex: none; min-height: 48px; }
+  /* a gombok ikon + kis felirat, egyenlő szélesen; alattuk a kész hossz, és amíg új, a súgósor */
+  .sz-csiksor { flex-wrap: wrap; gap: 4px; }
+  .sz-csikg { flex: 1 1 0; flex-direction: column; gap: 2px; min-width: 44px; min-height: 48px; padding: 4px 2px; font-size: 12px; }
+  .sz-csikg svg.sz-i { width: 20px; height: 20px; }
+  .sz-csikg--tel { display: flex; }
+  .sz-csiktipp, .sz-keszhossz { flex: 1 0 100%; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.3; text-align: center; }
   .sz-panel { order: 5; flex: 0 1 auto; max-height: 45%; gap: 10px; padding: 8px 14px 12px; border-left: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, .14); }
   #szPanel[data-lap="zart"] { display: none; }
   .sz-fogo { display: block; flex: none; width: 40px; height: 5px; margin: 0 auto; border-radius: 99px; background: var(--line-strong); }
@@ -414,6 +449,9 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 @media (max-width: 1023px) and (max-height: 760px) {
   #szApp:has(#szPanel[data-lap="nyitott"]) .sz-rav { display: none; }
 }
+@media (max-width: 1023px) and (max-height: 760px) {
+  #szApp:has(#szPanel[data-lap="nyitott"]) .sz-csiksor { display: none; }
+}
 
 /* ── teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”, a Google Flow mintájára) ──
    Asztalon a fájl betöltésekor a vezérlő (teljes-nezet.js) a #szApp-ra data-teljes-t tesz: a szerkesztő kitölti az ablakot
@@ -424,7 +462,7 @@ ${SOTET_SZINPAD}
   html[data-sz-teljes], html[data-sz-teljes] body { overflow: hidden; }
   #szApp[data-allapot="kesz"]:not([data-teljes]) #szTeljesBe, #szApp[data-teljes] #szTeljesKi { display: inline-flex; }
   #szApp[data-teljes] { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100vh; height: 100dvh; min-height: 0; margin: 0;
-    border: 0; border-radius: 0; box-shadow: none; grid-template-rows: 60px minmax(0, 1fr) 168px;
+    border: 0; border-radius: 0; box-shadow: none; grid-template-rows: 60px minmax(0, 1fr) 214px;
     grid-template-areas: "fej fej fej" "oldal szinpad panel" "ido ido ido"; animation: sz-teljes-be .16s ease-out; }
   /* a színpad rácsa: felül a rávezető, középen a videó (minden maradék hely), alul EGY sorban a ▶ + óra és az állapotsor */
   #szApp[data-teljes] .sz-szinpad { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
@@ -549,7 +587,14 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
         <div class="sz-fogo" aria-hidden="true"></div>
       ${ESZKOZOK.map(panel).join('\n      ')}
       </aside>
-      <div class="sz-idosav" id="szIdosav"></div>
+      <div class="sz-idosav">
+        <div class="sz-csiksor" role="group" aria-label="${esc(s.csik.csoport)}">
+          ${CSIK_GOMBOK.map(g => csikGomb(s.csik, g)).join('\n          ')}
+          <span class="sz-csiktipp" id="szCsikTipp" hidden></span>
+          <span class="sz-keszhossz" id="szKeszHossz"></span>
+        </div>
+        <div class="sz-idosav-t" id="szIdosav"></div>
+      </div>
       <div class="sz-ikonsor" id="szIkonsor" role="group" aria-labelledby="szEszkFej">
         ${ESZKOZOK.map(e => eszkozGomb(e, s, 'ikon')).join('\n        ')}
       </div>

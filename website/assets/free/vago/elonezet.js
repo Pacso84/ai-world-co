@@ -17,23 +17,25 @@ import { darabLista, listaEltolas, aktivSzakasz } from './szerkeszto-idovonal.js
 import { mmss } from './idosav.js';
 import { eqElo } from './eq.js';
 
+const VISSZA_S = 0.1;   // ennyivel a szakasz eleje ELŐTT még a tekerés pontatlansága (a ráhagyáson belül), nem külső visszatekerés
 const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész videó felbontásától független)
 
 /**
  * @param {{vaszon:HTMLCanvasElement, play:HTMLElement, elotte:HTMLElement, ido:HTMLElement}} el
  * @param {object} S   a lap szövegei (S.szerk.play, S.szerk.pause)
  * @param {object} st  a szerkesztő élő állapota
- * @param {{fej(t:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, hangKell():boolean, hangElter(igen:boolean):void}} cb
- *   fej: a lejátszófej az idősávon · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
+ * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, hangKell():boolean, hangElter(igen:boolean):void}} cb
+ *   fej: a lejátszófej az idősávon (a darab indexe + forrásidő) · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
  *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj vagy a Hangszín
  *   hangElter: az előnézetben most nem a beállított hang hallatszik (igen), vagy már rendben van
  * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(k:number, forras:number):void, idoKiir(t:number):void,
- *   hangIgazit():void, megall():void, most():number}}
+ *   hangIgazit():void, megall():void, most():number, hely():{k:number, forras:number}}}
  */
 export function elonezetLetrehoz(el, S, st, cb) {
   // eredeti: amíg a ◫ nyomva van: { t, darab, allt } (hol tartott, állt-e) — ilyenkor nincs átugrás és felirat
-  // akt: a lejátszási lista épp játszott eleme; k, darab: a darabjának indexe és id-je (a lista cseréje után ebből találjuk meg a helyét)
-  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '' };
+  // akt: a lejátszási lista épp játszott eleme; k, darab: a darabjának indexe és id-je; darabok: amikor ez beállt (a lista cseréje után
+  // ezekből találjuk meg a helyét)
+  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [] };
   // a videóelem EGY, a fájlváltást is túléli: a hangja elemenként csak egyszer vezethető át a hangszín-láncba (createMediaElementSource)
   let elem = null, eq = null;
   const PLAY_IKON = el.play.innerHTML;
@@ -80,7 +82,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   function eloLeallit() {
     const v = elo.video;
     eloMegall();
-    Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null, akt: 0, k: 0, darab: '' });
+    Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [] });
     el.elotte.setAttribute('aria-pressed', 'false');
     if (eq) { eq.csere(null); eq.beallit(null); }   // a régi fájl szűrt hangja felszabadul
     if (v) { v.removeAttribute('src'); v.load(); }
@@ -101,8 +103,8 @@ export function elonezetLetrehoz(el, S, st, cb) {
 
   /** A fej a lista `i`. elemében van; a videó ideje nem változik. */
   function ideAll(i) {
-    const k = st.lista[i].k;
-    Object.assign(elo, { akt: i, k, darab: darabLista(st.beall, st.hosszS)[k].id });
+    const k = st.lista[i].k, darabok = darabLista(st.beall, st.hosszS);
+    Object.assign(elo, { akt: i, k, darab: darabok[k].id, darabok });
   }
 
   /** A fej a lista `i`. elemének elejére ugrik. */
@@ -111,18 +113,28 @@ export function elonezetLetrehoz(el, S, st, cb) {
     elo.video.currentTime = st.lista[i].start;
   }
 
-  /** A fej helye a (talán megváltozott) listában: a saját darabjában marad; kivágott részről a következő lejátszható szakasz
-   *  elejére megy (a lista végén túl: az elejére). */
+  /** Hol folytatódik a lejátszás, miután a darabok a fej alatt megváltoztak (a `t` forrásidőnél állt). A saját darabjában marad;
+   *  ha azt elvágták vagy összevonták (vágás, ↶, ↷), abban, amelyik MOST kapta meg ezt a kockát; ha törölték, a helyére lépő darab
+   *  elején — akkor is, ha ugyanez a kocka egy másik példányban is megvan. */
+  function ujHelye(t) {
+    const uj = darabLista(st.beall, st.hosszS), k = uj.findIndex((d) => d.id === elo.darab);
+    if (!elo.darab) return 0;   // új fájl
+    if (k < 0 || t >= uj[k].end) {
+      const kapta = uj.findIndex((d) => benne(d, t) && !elo.darabok.some((x) => x.id === d.id && benne(x, t)));
+      if (kapta >= 0) return kovetkezo(kapta, t);
+      if (k < 0) return kovetkezo(Math.min(elo.k, uj.length - 1), -Infinity);
+    }
+    return kovetkezo(k, t);
+  }
+
+  /** A fej helye a (talán megváltozott) listában; kivágott részről a következő lejátszható szakasz elejére megy (a lista végén
+   *  túl: az elejére). */
   function eloPoziciora() {
     const v = elo.video;
     if (!v || elo.hiba) return;
     if (!elo.eredeti) {
-      const t = v.currentTime, d = darabLista(st.beall, st.hosszS), k = d.findIndex((x) => x.id === elo.darab);
-      // új fájl: a lista eleje; ha a darabja eltűnt, de a helye megvan (pl. ↶ a vágás után): ott marad
-      let i = k >= 0 ? kovetkezo(k, t) : elo.darab ? st.lista.findIndex((s) => benne(s, t)) : 0;
-      if (k < 0 && i < 0) i = kovetkezo(Math.min(elo.k, d.length - 1), -Infinity);   // törölt darab: ami a helyére került
-      i = Math.max(0, i);
-      if (benne(st.lista[i], t)) ideAll(i); else ideUgrik(i);
+      const i = Math.max(0, ujHelye(v.currentTime));
+      if (benne(st.lista[i], v.currentTime)) ideAll(i); else ideUgrik(i);
     }
     eloRajzol();
   }
@@ -142,7 +154,17 @@ export function elonezetLetrehoz(el, S, st, cb) {
     }
     ideAll(i);
     v.currentTime = cel;
-    cb.fej(cel);
+    cb.fej(elo.k, cel);
+  }
+
+  /** Hol áll a lejátszófej: melyik darabban, és mi ott a forrásidő. A ◫ alatt az a darab, amelyikben a mutatott kocka van. */
+  function hely() {
+    const forras = elo.video ? elo.video.currentTime : 0;
+    if (elo.eredeti && !(elo.darabok[elo.k] && benne(elo.darabok[elo.k], forras))) {
+      const k = elo.darabok.findIndex((d) => benne(d, forras));
+      if (k >= 0) return { k, forras };
+    }
+    return { k: elo.k, forras };
   }
 
   /** A fej ideje a kész videóban. */
@@ -162,7 +184,8 @@ export function elonezetLetrehoz(el, S, st, cb) {
       try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
       if (!elo.eredeti && st.sorok.length) feliratRajzol(c, aktivSor(st.sorok, t), t, st.beall.stilus, elo.w, elo.h, st.beall.hely);
     }
-    cb.fej(v.currentTime);
+    const h = hely();
+    cb.fej(h.k, h.forras);
     idoKiir(t);
   }
 
@@ -182,7 +205,9 @@ export function elonezetLetrehoz(el, S, st, cb) {
     const v = elo.video;
     if (!v || v.paused) return;
     const s = st.lista[elo.akt], t = v.currentTime;
-    if (!elo.eredeti && !v.seeking && t >= s.end) {   // vége a szakasznak: a következő jön (a videóban akár visszafelé)
+    if (!elo.eredeti && !v.seeking && t < s.start - VISSZA_S) {
+      eloPoziciora();   // kívülről tekerték vissza (a rendszer médiavezérlője): a kivágott részt nem játszhatja le
+    } else if (!elo.eredeti && !v.seeking && t >= s.end) {   // vége a szakasznak: a következő jön (a videóban akár visszafelé)
       const kov = kovetkezo(s.k, t);
       if (kov < 0) { listaVege(); return; }
       // nem kell tekerni, ha a fej már ott van: háttérben lévő lapon túlfutott a vágáson, vagy a következő darab épp itt folytatódik
@@ -287,7 +312,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   el.elotte.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); eredetiBe(); } });
   addEventListener('blur', eredetiKi);
 
-  return { keszit: eloKeszit, leallit: eloLeallit, poziciora: eloPoziciora, rajzol: eloRajzol, ugras, idoKiir,
+  return { keszit: eloKeszit, leallit: eloLeallit, poziciora: eloPoziciora, rajzol: eloRajzol, ugras, hely, idoKiir,
     hangIgazit,
     megall: eloMegall,
     /** A lejátszófej (eredeti idő). */
