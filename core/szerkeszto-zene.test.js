@@ -241,6 +241,24 @@ t('🔁 rövid dal ismétlése: csak a közeli szakaszok vannak előre ütemezve
   z.lezar();
 });
 
+t('🐛 a már lejárt szakaszokhoz nem készül csomópont (ismétlésnél, a videó vége felé indítva több száz fölösleges volt)', async () => {
+  const { c, z } = await elo(), dal = { nev: 'r', buffer: { duration: 1, length: 48000, sampleRate: 48000, numberOfChannels: 1 } };
+  const gyart = c.createGain; let db = 0; c.createGain = () => { db++; return gyart(); };
+  z.beallit({ ...BEALL, ismetles: true }, dal, 180); z.indit(170); const forras = c.forrasok.length;
+  assert.ok(forras >= 15 && forras <= 25, forras + ' forrás'); assert.equal(db, 1 + 2 * forras, 'szakaszonként két erősítő + a kapu');
+  z.megall(); db = 0; z.indit(180); assert.equal(c.forrasok.length, forras); assert.equal(db, 1, 'a videó végén csak a kapu');
+  z.lezar();
+});
+
+t('⏹️ zeneKever megszakítva: a lánc azonnal lekapcsolódik a kimenetről (a maradék üresen, gyorsan lefut), és hibát dob', async () => {
+  const { zeneKever, zeneLeiras } = await betolt(), regi = [globalThis.OfflineAudioContext, globalThis.AudioBuffer], ctrl = new AbortController(); let fo, elotte;
+  globalThis.AudioBuffer = class { constructor(o) { Object.assign(this, o); this.sav = new Float32Array(o.length); } getChannelData() { return this.sav; } copyToChannel() {} };
+  globalThis.OfflineAudioContext = function (ch, n, sr) { const c = Object.assign(hamisCtx(), { currentTime: 0, sampleRate: sr, async startRendering() {
+    if (n > sr / 10) { fo = c; elotte = eler(c.korlatozok[0], c.destination); ctrl.abort(); assert.equal(eler(c.korlatozok[0], c.destination), false, 'lekapcsolva'); } return { getChannelData: () => new Float32Array(n) }; } }); return c; };
+  try { await assert.rejects(zeneKever(null, 2, 48000, zeneLeiras(BEALL, DAL, 2, false), ctrl.signal), { name: 'AbortError' }); assert.equal(elotte, true); assert.ok(fo); }
+  finally { [globalThis.OfflineAudioContext, globalThis.AudioBuffer] = regi; }
+});
+
 t('🎚️ zeneEqErtekek: ki / kész / saját, ±12 dB-en belül', async () => {
   const { zeneEqErtekek, ZENE_EQ_KESZ } = await betolt();
   assert.equal(zeneEqErtekek('ki', [1, 1, 1, 1, 1]), null);

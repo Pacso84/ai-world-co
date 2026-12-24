@@ -15,6 +15,7 @@ export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
 
 const MAX_FPS = 60;                                  // efölött a gyenge telefon nem bírná
 const SZOKASOS_FPS = [15, 24, 25, 30, 50, 60], KOZELI = 0.015;   // a 29,97 és a 23,976 is „30”, „24”
+const ZENE_HZ = 48000;                               // a hangsáv mintavétele, ha a videónak nincs hangja, csak a zene szól
 const MAX_CSOMAG = 50000;                            // ennyi kockaidőből már látszik a jellemző (a 3 perces korlát 240 kép/s-nál 43 200)
 
 /** 12-24 (szerkesztő): a képsáv jellemző sebessége a TELJES sávból. A telefon sötétben 15, világosban 30 kép/s-mal vesz fel; az első
@@ -54,6 +55,56 @@ function csendPuffer(n, csatorna, sr) {
 }
 
 /**
+ * 12-24 (szerkesztő, 🎵 zene): a hangsáv elé kötött gyűjtő, ugyanazzal az add/close felülettel. A videó kész hangja (zajszűrve, hangszínezve)
+ * egyetlen pufferbe gyűlik, és a lezáráskor a zenével keverve megy a kódolóba (zene.js zeneKever, korlátozóval).
+ * A zene SOSE buktathatja az exportot: hibánál a zene nélküli hang megy tovább, és egyszer szól az `extra.zeneHiba('hiba')`.
+ * A zene.js csak itt, igény szerint töltődik be: a régi lap nem tölti le.
+ * @param {AudioBufferSource} cel  a valódi hangsáv
+ * @param {number} hosszS  a kész videó hossza (mp)
+ * @param {() => Error} megszakitva
+ */
+function zeneGyujto(cel, hosszS, extra, jel, megszakitva) {
+  let hang = null, irt = 0, kell = true;   // hang: a teljes videóhang; null marad, ha a videónak nincs hangja
+  const hiba = function (e) {
+    console.warn('[kodolo] zene:', e);
+    kell = false;
+    zeneJelez(extra);
+  };
+  return {
+    async add(buf) {
+      if (kell && !hang) {   // előre, a teljes hosszra: darabokat gyűjtve az összefűzéskor kétszer lenne a memóriában
+        try { hang = new AudioBuffer({ length: Math.max(1, Math.round(hosszS * buf.sampleRate)), numberOfChannels: buf.numberOfChannels, sampleRate: buf.sampleRate }); } catch (e) { hiba(e); }
+      }
+      if (!hang) { await cel.add(buf); return; }
+      for (let c = 0; c < hang.numberOfChannels; c++) hang.copyToChannel(buf.getChannelData(Math.min(c, buf.numberOfChannels - 1)), c, irt);
+      irt += buf.length;
+    },
+    async close() {
+      let ki = hang;
+      hang = null;
+      if (kell) {
+        try {
+          const { zeneKever } = await import('./zene.js');
+          ki = await zeneKever(ki, hosszS, ki ? ki.sampleRate : ZENE_HZ, extra.zene, jel);
+        } catch (e) {
+          if (jel && jel.aborted) throw megszakitva();
+          hiba(e);
+        }
+      }
+      for (let i = 0; ki && i < ki.length; i += ki.sampleRate) {   // 1 s-os szeletek, megszakítható
+        if (jel && jel.aborted) throw megszakitva();
+        await cel.add(hangSzelet(ki, i, Math.min(ki.length, i + ki.sampleRate)));
+      }
+      cel.close();   // hang nélküli videónál, zene-hiba után üres sáv: a fájlba nem kerül be, a videó néma marad
+    }
+  };
+}
+
+function zeneJelez(extra) {
+  if (typeof extra.zeneHiba === 'function') { try { extra.zeneHiba('hiba'); } catch (e) { /* a jelzés hibája nem állítja meg az exportot */ } }
+}
+
+/**
  * @param {File} file
  * @param {{start:number,end:number}[]} megt  a megtartott szakaszok (eredeti idő)
  * @param {{start:number,end:number,szavak:any[]}[]} sorok  feliratsorok a VÁGOTT idővonalon ([] = nincs felirat)
@@ -64,7 +115,8 @@ function csendPuffer(n, csatorna, sr) {
  * @param {{pcm: Float32Array, sampleRate: number}|null} [tisztaHang]  12-07 (zajszűrő): a TISZTÍTOTT hang (monó, az
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
- * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hiba') => void, racs?: (fps: number) => {t:number, forras:number}[]}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
+ * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hiba') => void, racs?: (fps: number) => {t:number, forras:number}[],
+ *   zene?: object|null, zeneHiba?: (ok: 'hiba') => void}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
  *   helye (nélküle a régi kinézet); `eq` = a hang 5 sávos hangszíne (dB-értékek);
  *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az EQ (eq.js eqAlkalmaz → eqRender; darabhatáron nem kattan). Hibánál
  *   a SZŰRETLEN hang megy tovább (az export nem bukik), és `extra.eqHiba('hiba')` szól a felületnek.
@@ -72,6 +124,8 @@ function csendPuffer(n, csatorna, sr) {
  *   `racs` (12-24, (fps) => { t, forras }[]): a kimeneti kockák ideje és forrásideje. Ezzel minden kockának saját helye van a kódoló
  *   időrácsán, és a vágásnál nem jelenik meg a szomszéd rész képe (szerkeszto-idovonal.js kockaRacs). Nélküle a régi út, változatlanul
  *   (az élő régi lap ezt használja).
+ *   `zene` (12-24): a zene.js zeneLeiras() eredménye, UGYANEBBŐL a `megt` listából számolt hosszal. A zene a hangszín UTÁN keveredik a videó
+ *   hangjához (zeneGyujto); hang nélküli videó is kap hangsávot. Hibánál `extra.zeneHiba('hiba')`, és a zene nélküli hang megy tovább.
  * @returns {Promise<Blob>} video/mp4
  */
 export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
@@ -98,9 +152,10 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   const vForras = new CanvasSource(vaszon, { codec: 'avc', bitrate: QUALITY_HIGH });
   output.addVideoTrack(vForras, { frameRate: fps });
   let aForras = null;
-  if (aSav) {
+  if (aSav || extra.zene) {
     const kodek = (await canEncodeAudio('aac')) ? 'aac' : ((await canEncodeAudio('opus')) ? 'opus' : null);
     if (kodek) { aForras = new AudioBufferSource({ codec: kodek, bitrate: QUALITY_MEDIUM }); output.addAudioTrack(aForras); }
+    else if (extra.zene) zeneJelez(extra);   // nincs hangkódoló: a kész videó néma
   }
   // 12-06 (M3): az „MI-felirat” megjegyzés csak akkor kerül a fájlba, ha tényleg van felirat
   if (sorok.length) output.setMetadataTags({ comment: MI_MEGJEGYZES });
@@ -110,6 +165,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   if (jel) jel.addEventListener('abort', leall, { once: true });
 
   const osszHossz = megt.reduce(function (s, d) { return s + (d.end - d.start); }, 0) || 1;
+  if (aForras && extra.zene) aForras = zeneGyujto(aForras, osszHossz, extra, jel, megszakitva);   // a hangszálak ugyanúgy írnak bele
   const kepek = new CanvasSink(vSav, { width: w, height: h, fit: 'contain', poolSize: 2 });
 
   /** Egyenletes rácson: minden kimeneti kocka a saját forrásidejének képét kapja. */
@@ -172,7 +228,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
       if (r.ok && typeof extra.eqHiba === 'function') { try { extra.eqHiba(r.ok); } catch (e) { /* a jelzés hibája nem állítja meg az exportot */ } }
       for (const b of r.lista) await szeletKi(b);
     }
-    aForras.close();
+    await aForras.close();   // zenénél itt fut a keverés
   }
 
   // A tisztított hang: a megtartott szakaszok mintái közvetlenül a tisztított PCM-ből (1 s-os darabokban).
@@ -196,6 +252,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
 
   async function hangSzal() {
     if (!aForras) return;
+    if (!aSav) return hangLezar();   // a videónak nincs hangja: csak a zene szól
     if (tisztaHang && tisztaHang.pcm && tisztaHang.pcm.length) return tisztaHangSzal();
     const sink = new AudioBufferSink(aSav);
     const sr = await aSav.getSampleRate(), csat = await aSav.getNumberOfChannels();

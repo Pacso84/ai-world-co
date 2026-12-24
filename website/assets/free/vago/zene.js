@@ -245,7 +245,7 @@ export function zeneEloLetrehoz(ctx, kimenet) {
     leiras.szakaszok.forEach((sz, i) => {
       const r = s.reszek.get(i);
       if (r && sz.cel + sz.hossz < most - LEALL_S) { reszBont(r); s.reszek.delete(i); }
-      if (r || sz.cel > most + ELORE_LAT_S) return;
+      if (r || sz.cel + sz.hossz <= most || sz.cel > most + ELORE_LAT_S) return;   // szól már · lejárt · még messze van
       const mikor = hamar(), pontok = zeneBurkolo(leiras.szakaszok, i), ut = utNyit(s, pontok, mikor);
       const forras = ut && szakaszIndit(ctx, ut.ero, leiras, i, s.eltolas, mikor);
       if (forras) s.reszek.set(i, { forras, ut, kulcs: JSON.stringify(pontok) });
@@ -360,9 +360,10 @@ async function korlatozoKeses(sr) {
  * @param {number} hosszS  a kész videó hossza (mp)
  * @param {number} sr      a kimenet mintavétele
  * @param {{buffer: AudioBuffer, szakaszok: object[], gain: {video:number, zene:number}, eq: number[]|null}} zene  zeneLeiras() adja
+ * @param {AbortSignal} [jel]  megszakításkor a maradék üresen, gyorsan lefut, és hibát dob (a böngésző futó keverést nem tud leállítani)
  * @returns {Promise<AudioBuffer>}  round(hosszS·sr) minta, 1 vagy 2 csatorna. Hibánál dob (memória): a hívó a zene nélküli hanggal menjen tovább.
  */
-export async function zeneKever(videoHang, hosszS, sr, zene) {
+export async function zeneKever(videoHang, hosszS, sr, zene, jel) {
   const n = Math.max(1, Math.round(hosszS * sr)), elo = Math.ceil(MELEG_S * sr), levag = elo + await korlatozoKeses(sr);   // elo: bemelegítő csend
   const csatorna = Math.min(2, Math.max(zene.buffer.numberOfChannels, videoHang ? videoHang.numberOfChannels : 1));
   const ctx = new OfflineAudioContext(csatorna, n + levag, sr), lanc = keveroLanc(ctx);
@@ -381,7 +382,14 @@ export async function zeneKever(videoHang, hosszS, sr, zene) {
     szakaszIndit(ctx, ero, zene, i, -elo / sr, elo / sr);
     ero.connect(lanc.zene);
   });
-  const nyers = await ctx.startRendering();
+  const leall = () => lanc.ki.disconnect();
+  if (jel) jel.addEventListener('abort', leall, { once: true });
+  let nyers;
+  try {
+    if (jel && jel.aborted) leall();
+    nyers = await ctx.startRendering();
+  } finally { if (jel) jel.removeEventListener('abort', leall); }
+  if (jel && jel.aborted) throw new DOMException('MEGSZAKITVA', 'AbortError');
   const kesz = new AudioBuffer({ length: n, numberOfChannels: csatorna, sampleRate: sr });
   for (let c = 0; c < csatorna; c++) kesz.copyToChannel(nyers.getChannelData(c).subarray(levag), c);
   return kesz;
