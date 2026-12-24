@@ -134,6 +134,23 @@ export function listaEltolas(lista, i) {
   return listaHossz(lista.slice(0, i));
 }
 
+/** A kész videó kockái egyenletes rácson: { t (kész idő), forras (melyik forrásidő képe) } sorban. A kódoló az időbélyegeket a
+ *  képfrissítés rácsára kerekíti; a forrás kockáit egyenként betéve ezért a vágásoknál két kocka eshetne ugyanarra az időre, és a
+ *  szakasz első kockája a határ elé. Itt a rács az első, és minden kocka annak a szakasznak a képe, amelyikben az ideje van.
+ *  A kért forrásidő majdnem fél kockával későbbi (KOCKA_FAZIS): egy kerekítési hibás forrás-időbélyeg így nem ugraszt kockát. */
+const KOCKA_FAZIS = 0.47;   // nem 0.5: a csendek 0,02 s-os rácsa 25 kép/s-nál épp fél kocka, ott a kerekítés ide-oda ugrana
+export function kockaRacs(lista, fps) {
+  const db = Math.max(1, Math.round(listaHossz(lista) * fps)), ki = [];
+  let i = 0, eleje = 0;
+  for (let n = 0; n < db; n++) {
+    const t = n / fps;
+    while (i < lista.length - 1 && t >= eleje + (lista[i].end - lista[i].start) - 1e-6) { eleje += lista[i].end - lista[i].start; i++; }
+    const { start, end } = lista[i];
+    ki.push({ t, forras: Math.max(start, Math.min(end - 1e-3, start + Math.max(0, t - eleje) + KOCKA_FAZIS / fps)) });
+  }
+  return ki;
+}
+
 /** A `k`. darabban a `forras` időt tartalmazó vagy az utána következő szakasz indexe; ha a darabban
  *  már nincs ilyen, -1. A szakasz vége már nem tartozik a szakaszhoz. */
 export function aktivSzakasz(lista, k, forras) {

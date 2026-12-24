@@ -20,9 +20,10 @@ import { rmsAblakok, csendek, korlatEllenor } from './mag.js';
 import {
   tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore, hullam, letoltesGomb, eqErtekek
 } from './szerkeszto-mag.js';
-import { darabLista, darabIgazit, lejatszasiLista, listaHossz } from './szerkeszto-idovonal.js';
+import { darabLista, darabIgazit, lejatszasiLista, listaHossz, kockaRacs } from './szerkeszto-idovonal.js';
 import { renderel } from './kodolo.js';
 import { mentes } from './mentes.js';
+import { ebrenTart, ebrenEngedd } from './ebren.js';
 import { idosavLetrehoz } from './idosav.js';
 import { darabokLetrehoz } from './darabok.js';
 import { belyegLetrehoz } from './belyegkep.js';
@@ -220,33 +221,6 @@ function letoltesFrissit() {
   el.megoszt.hidden = g.kulcs !== 'kesz' || !(navigator.canShare && navigator.canShare({ files: [render.kesz.fajl] }));
 }
 
-// ── a képernyő ébren tartása munka közben (a vago.js mintája) ───────────────────────────
-// Telefonon a renderelés percekig tarthat; ha a képernyő elalszik, a lap „megakad”. A hibát elnyeljük: csak kényelem.
-const ebren = { kell: false, zar: null, keres: false };
-async function ebrenTart() {
-  ebren.kell = true;
-  if (ebren.zar || ebren.keres || !navigator.wakeLock || document.visibilityState !== 'visible') return;
-  ebren.keres = true;
-  try {
-    const zar = await navigator.wakeLock.request('screen');
-    if (!ebren.kell) zar.release().catch(() => { /* már elengedve */ });
-    else {
-      ebren.zar = zar;
-      zar.addEventListener('release', () => { if (ebren.zar === zar) ebren.zar = null; });
-    }
-  } catch (e) { /* nem kritikus (pl. energiatakarékos mód) */ }
-  finally { ebren.keres = false; }
-}
-
-function ebrenEngedd() {
-  ebren.kell = false;
-  const zar = ebren.zar;
-  ebren.zar = null;
-  if (zar) zar.release().catch(() => { /* már elengedve */ });
-}
-// a böngésző a lap elrejtésekor magától elengedi — ha közben még dolgozunk, visszatéréskor újra kérjük
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ebren.kell) ebrenTart(); });
-
 // ── fájl: ellenőrzés, betöltés, hangelemzés ────────────────────────────────────────
 /** A hossz, és hogy a böngésző dekódolni tudja-e a kép- (és ha van, a hang-) sávot — mielőtt bármi nehéz indulna. */
 async function fajlVizsgal(file) {
@@ -406,8 +380,11 @@ function eqDb(sajat) {
 /** A szűrt hang, ha a Zajszűrés be van kapcsolva és elkészült; null = az eredeti hang. */
 function kimenetiHang() { return st.beall.zaj === 'be' ? st.tiszta : null; }
 
-/** A kódoló bővíthető paraméterei. eqHiba('hiba'): a hangszín kimaradt a fájlból. */
-function renderExtra(eqHiba) { return { hely: st.beall.hely, eq: eqDb(st.beall.eqSajat), eqHiba }; }
+/** A kódoló bővíthető paraméterei. eqHiba('hiba'): a hangszín kimaradt a fájlból. racs: a kész videó kockái (szerkeszto-idovonal.js). */
+function renderExtra(eqHiba) {
+  const lista = st.lista;
+  return { hely: st.beall.hely, eq: eqDb(st.beall.eqSajat), eqHiba, racs: (fps) => kockaRacs(lista, fps) };
+}
 
 function keszFriss() { return !!render.kesz && render.kesz.kulcs === renderKulcs(); }
 /** A kész fájl a mostani beállításokkal készült, ÉS semmi nincs folyamatban, ami megváltoztatná. */

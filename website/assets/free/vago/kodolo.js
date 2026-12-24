@@ -38,11 +38,14 @@ function csendPuffer(n, csatorna, sr) {
  * @param {{pcm: Float32Array, sampleRate: number}|null} [tisztaHang]  12-07 (zajszűrő): a TISZTÍTOTT hang (monó, az
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
- * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hiba') => void}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
+ * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hiba') => void, racs?: (fps: number) => {t:number, forras:number}[]}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
  *   helye (nélküle a régi kinézet); `eq` = a hang 5 sávos hangszíne (dB-értékek);
  *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az EQ (eq.js eqAlkalmaz → eqRender; darabhatáron nem kattan). Hibánál
  *   a SZŰRETLEN hang megy tovább (az export nem bukik), és `extra.eqHiba('hiba')` szól a felületnek.
  *   Nélküle / üresen / csupa 0 dB-nél a hangút változatlan.
+ *   `racs` (12-24, (fps) => { t, forras }[]): a kimeneti kockák ideje és forrásideje. Ezzel minden kockának saját helye van a kódoló
+ *   időrácsán, és a vágásnál nem jelenik meg a szomszéd rész képe (szerkeszto-idovonal.js kockaRacs). Nélküle a régi út, változatlanul
+ *   (az élő régi lap ezt használja).
  * @returns {Promise<Blob>} video/mp4
  */
 export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
@@ -60,7 +63,9 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   try { const st = await vSav.computePacketStats(120); if (st.averagePacketRate > 0) fps = Math.min(60, Math.round(st.averagePacketRate)); } catch (e) { /* marad 30 */ }
 
   const vaszon = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
-  const ctx = vaszon.getContext('2d');
+  // 12-24: rácsos úton (szerkesztő) a vászon a processzoré. Mérve (Chrome, Intel grafika): a videókártyán lévő vászonról néha TELJESEN
+  // FEKETE kocka került a kész fájlba (1–8 db / 370, terhelés alatt); így 6 mérésből egyszer sem, és nem lassabb.
+  const ctx = vaszon.getContext('2d', extra.racs ? { willReadFrequently: true } : undefined);
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target });
   const vForras = new CanvasSource(vaszon, { codec: 'avc', bitrate: QUALITY_HIGH });
@@ -80,7 +85,23 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   const osszHossz = megt.reduce(function (s, d) { return s + (d.end - d.start); }, 0) || 1;
   const kepek = new CanvasSink(vSav, { width: w, height: h, fit: 'contain', poolSize: 2 });
 
+  /** Egyenletes rácson: minden kimeneti kocka a saját forrásidejének képét kapja. */
+  async function kepRacson(racs) {
+    const elso = await vSav.getFirstTimestamp();   // későn kezdődő képsávnál az első kocka tölti ki az elejét
+    let n = 0;
+    for await (const k of kepek.canvasesAtTimestamps(racs.map(function (x) { return Math.max(x.forras, elso); }))) {
+      if (jel && jel.aborted) throw megszakitva();
+      const t = racs[n++].t;
+      if (k) ctx.drawImage(k.canvas, 0, 0, w, h);
+      if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h, extra.hely);
+      await vForras.add(t, 1 / fps);
+      onHalad(Math.min(0.999, n / racs.length));
+    }
+    vForras.close();
+  }
+
   async function kepSzal() {
+    if (extra.racs) return kepRacson(extra.racs(fps));
     let eltolas = 0, utolso = -1;
     for (const d of megt) {
       for await (const k of kepek.canvases(d.start, d.end)) {

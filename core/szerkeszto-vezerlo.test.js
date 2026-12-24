@@ -17,7 +17,7 @@ const VAGO = join(ROOT, 'website/assets/free/vago');
 const olvas = f => readFileSync(join(VAGO, f), 'utf-8').replace(/\r\n/g, '\n');
 const VEZ = olvas('szerkeszto.js'), ELO = olvas('elonezet.js'), IDO = olvas('idosav.js'), FEL = olvas('felirat.js');
 const PAN = olvas('hangpanel.js'), EQ = olvas('eq.js'), TN = olvas('teljes-nezet.js');
-const DAR = olvas('darabok.js'), BEL = olvas('belyegkep.js');
+const DAR = olvas('darabok.js'), BEL = olvas('belyegkep.js'), EBR = olvas('ebren.js');
 const kodja = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');   // megjegyzések nélkül
 const V = kodja(VEZ + '\n' + ELO + '\n' + FEL + '\n' + PAN + '\n' + TN + '\n' + DAR);   // a vezérlő és a részei együtt
 const fv = nev => {   // egy felső szintű függvény törzse (a sor eleji záró kapcsosig)
@@ -41,7 +41,7 @@ const LAP = szerkesztoHtml(SZ, { lp: '/hu', hirdetes: '<div class="ad">X</div>' 
 t('📦 a szerkeszto.js a magból és az idősávból épül; semmit nem tárol, nincs Node-import', () => {
   assert.ok(/import \{[^}]*\bletoltesGomb\b[^}]*\} from '\.\/szerkeszto-mag\.js'/.test(VEZ), './szerkeszto-mag.js');
   assert.ok(/import \{[^}]*\bidosavLetrehoz\b[^}]*\} from '\.\/idosav\.js'/.test(VEZ), './idosav.js');
-  for (const s of [VEZ, ELO, IDO, FEL, PAN, TN, DAR, BEL]) {
+  for (const s of [VEZ, ELO, IDO, FEL, PAN, TN, DAR, BEL, EBR]) {
     assert.equal(/localStorage|sessionStorage|indexedDB/.test(s), false, 'tárolás');
     assert.equal(/from 'node:|from 'fs'|require\(/.test(s), false, 'Node-import');
   }
@@ -375,6 +375,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   });
   if (idosav) csere['./idosav.js'] = adat(importok(IDO));   // a VALÓDI idősáv, húzással
   csere['./darabok.js'] = adat(importok(DAR));
+  csere['./ebren.js'] = adat(EBR);
   csere['./eq.js'] = adat(importok(EQ));   // a VALÓDI lánc, ál Web Audióval
   csere['./elonezet.js'] = adat(importok(ELO));
   csere['./hangpanel.js'] = adat(importok(PAN));
