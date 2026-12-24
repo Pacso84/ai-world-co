@@ -11,7 +11,7 @@
 const ALAP_OLDAL = 720;    // az élesítés lépésköze ehhez a hosszabbik oldalhoz igazodik (= az előnézet ELO_MAX-a, elonezet.js)
 const STAT_OLDAL = 240;    // a statisztika ekkora kicsinyített képből készül
 const FEKETE = 5;          // eddig (0…255) fekete egy képpont; a kép szélén végig fekete sor vagy oszlop sáv, nem a kép része
-const VILAGOS = 0.58;      // e fölötti átlagnál sötétítene a kepAuto (szerkeszto-mag.js)
+const JO_KEP = { atlag: 0.5, szoras: 0.22, telitettseg: 0.35, csucs: 0.5, alap: 0 };   // ehhez a kepAuto (szinte) nem nyúl
 const UJRA_MS = 500;       // sikertelen újraépítés után ennyit vár a következő próbáig
 
 const CSUCS = `
@@ -52,7 +52,9 @@ void main() {
   gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }`;
 
-const NULLA = () => ({ atlag: 0, szoras: 0, telitettseg: 0, csucs: 0 });
+/** Hol tart x az a…b szakaszon (0…1). */
+const szakasz = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+const NULLA = () => ({ atlag: 0, szoras: 0, telitettseg: 0, csucs: 0, alap: 0 });
 
 function ujVaszon(w, h) {
   if (typeof document !== 'undefined') return Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -100,7 +102,7 @@ const ertek = (x, min) => Math.max(min, Math.min(100, Number(x) || 0)) / 100;
  * @param {number} w  a kimenet (és a kocka) mérete képpontban
  * @param {number} h
  * @returns {{rajzol(forras: CanvasImageSource, k: {fenyero:number, kontraszt:number, szinek:number, elesseg:number}): HTMLCanvasElement|OffscreenCanvas|null,
- *   stat(forras: CanvasImageSource): {atlag:number, szoras:number, telitettseg:number, csucs:number}, lezar(): void} | null}
+ *   stat(forras: CanvasImageSource): {atlag:number, szoras:number, telitettseg:number, csucs:number, alap:number}, lezar(): void} | null}
  *   null: ezen a böngészőn nincs WebGL (vagy a méret nagyobb, mint amit a videókártya tud) → a képjavítás nem érhető el.
  *   rajzol: a javított kocka vászna, a KÖVETKEZŐ rajzol() vagy lezar() hívásig érvényes; mindig a visszakapottat használd (a videókártya
  *   kiesése után másik vászon jön). null = ez a kocka nem készült el (a kártya épp kiesett, vagy a kockának még nincs képe).
@@ -154,7 +156,7 @@ export function kepjavitoLetrehoz(w, h) {
   }
 
   /** Egy kocka statisztikája kis képből, videókártya nélkül: a világosság átlaga és szórása, a színek telítettsége és a csúcsfény
-   *  (0…1; ennél a képnek csak 1 %-a világosabb).
+   *  (0…1; ennél a képnek csak 1 %-a világosabb); `alap`: fekete alapon áll-e.
    *  Nem olvasható vagy csupa fekete kocka: mind 0. */
   function stat(forras) {
     if (lezarva || !forras) return NULLA();
@@ -185,8 +187,7 @@ export function kepjavitoLetrehoz(w, h) {
 
 /** Egy RGBA-kép statisztikája (tiszta függvény, Node-teszttel). A kép szélén lévő fekete sávok kimaradnak, a képen BELÜLI fekete számít:
  *  12-24-ig minden fekete képpont kimaradt, ezért a fekete hátterű fehér szöveg túlvilágosnak látszott, és a ✨ elszürkítette.
- *  Ha a sávok közötti rész világos, az lehet fekete alapon álló forma vagy felirat is → ilyenkor az egész kép számít, hogy ne sötétedjen
- *  (ára: a fekete sávos, túlvilágos videót a ✨ nem sötétíti). */
+ *  `alap`: 1, ha a kép fekete alapon áll (sáv vagy keret van körülötte), 0, ha legfeljebb hajszálnyi a fekete szegély. */
 export function statSzamol(d, w, h) {
   const fenyes = (x, y) => { const i = (y * w + x) * 4; return Math.max(d[i], d[i + 1], d[i + 2]) > FEKETE; };
   let bal = w, jobb = -1, fent = h, lent = -1;
@@ -194,10 +195,8 @@ export function statSzamol(d, w, h) {
     bal = Math.min(bal, x); jobb = Math.max(jobb, x); fent = Math.min(fent, y); lent = y;
   }
   if (lent < 0) return NULLA();
-  const resz = teglalapStat(d, w, bal, jobb, fent, lent);
-  if (resz.atlag <= VILAGOS || (jobb - bal + 1) * (lent - fent + 1) > 0.97 * w * h) return resz;   // a hajszálnyi fekete szegély nem alap
-  const egesz = teglalapStat(d, w, 0, w - 1, 0, h - 1);
-  return { ...egesz, atlag: Math.min(egesz.atlag, VILAGOS) };
+  const arany = (jobb - bal + 1) * (lent - fent + 1) / (w * h);
+  return { ...teglalapStat(d, w, bal, jobb, fent, lent), alap: 1 - szakasz(arany, 0.9, 0.97) };
 }
 
 function teglalapStat(d, w, bal, jobb, fent, lent) {
@@ -216,13 +215,17 @@ function teglalapStat(d, w, bal, jobb, fent, lent) {
   return { atlag, szoras: Math.sqrt(Math.max(0, negyzet / n - atlag * atlag)), telitettseg: szin / legnagyobb, csucs: csucs / 255 };
 }
 
-/** Több kocka (eleje, közepe, vége) `stat`-jából egy, a kepAuto-hoz: értékenként a középső, így egy kiugró kocka (fehér címkártya, villanás)
- *  nem számít. A fekete kocka kimarad, és a jóval világosabbak mellett a nagyon sötét is (áttűnés). Ha így a kockák többsége kiesne, nem
- *  tudni, melyik az igazi (éjszakai videó címkártyával vagy két áttűnés): mind 0, vagyis a kepAuto nem nyúl a képhez. */
+/** Több kocka (eleje, közepe, vége) `stat`-jából egy, a kepAuto-hoz: értékenként a középső, így egy kiugró kocka (fehér címkártya, villanás,
+ *  áttűnés) nem számít, és nincs küszöb, ami egy valódi kockát kidobna. Csak a fekete kocka marad ki.
+ *  Ahol a középső sem megbízható — nagyon sötét egy sokkal világosabb mellett (éjszakai videó címkártyával VAGY két áttűnés), vagy csak két,
+ *  egymástól nagyon eltérő kocka van —, ott fokozatosan a jó kép felé tart: inkább ne nyúljon hozzá. */
 export function statAtlag(lista) {
-  const l = lista.filter((s) => s && s.atlag > 0.01), kuszob = Math.min(0.12, Math.max(0, ...l.map((s) => s.atlag)) / 3), ki = NULLA();
-  const jo = l.filter((s) => s.atlag >= kuszob), f = jo.length >> 1;
-  if (jo.length * 2 <= l.length) return ki;
-  for (const n of Object.keys(ki)) { const r = jo.map((s) => s[n]).sort((a, b) => a - b); ki[n] = jo.length % 2 ? r[f] : (r[f - 1] + r[f]) / 2; }
+  const l = lista.filter((s) => s && s.atlag > 0.01), ki = NULLA();
+  if (!l.length) return ki;
+  const also = (l.length - 1) >> 1, felso = l.length >> 1;   // páratlan számnál ugyanaz a kettő
+  const sor = (n) => l.map((s) => s[n] || 0).sort((a, b) => a - b), feny = sor('atlag');
+  const kozep = (feny[also] + feny[felso]) / 2;
+  const ketes = Math.max(szakasz(feny[felso] / feny[also], 3, 5), szakasz(feny[l.length - 1] / kozep, 3, 5) * szakasz(-kozep, -0.11, -0.06));
+  for (const n of Object.keys(ki)) { const r = sor(n), m = (r[also] + r[felso]) / 2; ki[n] = m + (JO_KEP[n] - m) * ketes; }
   return ki;
 }

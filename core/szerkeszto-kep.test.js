@@ -60,7 +60,7 @@ t('kepAuto: a teljes bemeneti rácson egész, tartományban van, és nem ugrik',
 });
 
 t('statAtlag: a kockák közepe; a fekete kocka (elsötétülés) nem számít, ha van másik', () => {
-  const A = { atlag: 0.2, szoras: 0.1, telitettseg: 0.3, csucs: 0.5 }, B = { atlag: 0.4, szoras: 0.2, telitettseg: 0.5, csucs: 0.9 }, F = { atlag: 0, szoras: 0, telitettseg: 0, csucs: 0 };
+  const A = { atlag: 0.2, szoras: 0.1, telitettseg: 0.3, csucs: 0.5, alap: 0 }, B = { atlag: 0.4, szoras: 0.2, telitettseg: 0.5, csucs: 0.9, alap: 0 }, F = { atlag: 0, szoras: 0, telitettseg: 0, csucs: 0, alap: 0 };
   const m = statAtlag([A, F, B]);
   assert.ok(Math.abs(m.atlag - 0.3) < 1e-9 && Math.abs(m.szoras - 0.15) < 1e-9 && Math.abs(m.telitettseg - 0.4) < 1e-9);
   assert.deepEqual(statAtlag([F, F]), F); assert.deepEqual(statAtlag([]), F); assert.deepEqual(statAtlag([null, A]), A);
@@ -77,6 +77,15 @@ t('statAtlag: egyetlen kiugró kocka se felfelé, se lefelé nem viszi el; a tö
   for (const [kiugro, a] of [[0.9, 0.28], [0.96, 0.3], [0.5, 0.15], [0.05, 0.3], [0, 0.3]])
     for (const l of [[kiugro, a, a], [a, kiugro, a], [a, a, kiugro]]) assert.equal(feny(...l), feny(a, a, a), l.join());
   assert.ok(feny(0.9, 0.28, 0.28) > 0);
+  // a két valódi kocka sem egyforma: bármilyen harmadik mellett kettejük közé esik az eredmény (nincs küszöb, ami az egyiket kidobná)
+  for (const a of [0.09, 0.11, 0.119, 0.121, 0.13, 0.2, 0.3]) for (const b of [0.11, 0.13, 0.2, 0.3]) for (let i = 0; i <= 50; i++) {
+    const m = statAtlag([a, i / 50, b].map(k)).atlag, [x, y] = [Math.min(a, b), Math.max(a, b)];
+    if (a >= 0.11) assert.ok(m >= x - 1e-9 && m <= y + 1e-9, [a, i / 50, b, m].join());
+  }
+  assert.ok(feny(0.11, 0.13, 0.9) >= 25 && feny(0.11, 0.3, 0.96) > 0);
+  for (const fix of [[0.13, 0.9], [0.3, 0.96], [0.5, 0.5], [0.05, 0.5]]) for (let i = 1, e = null; i <= 1000; i++) {   // a harmadik kocka lassú változása nem ugraszt
+    const f = feny(i / 1000 + 0.01, ...fix); if (e !== null) assert.ok(Math.abs(f - e) <= 5, fix + ' @' + i / 1000 + ': ' + e + '→' + f); e = f;
+  }
   // nincs többség (két nagyon sötét + egy világos: éjszaka címkártyával VAGY két áttűnés): inkább nem nyúl hozzá
   assert.deepEqual([feny(0.04, 0.96, 0.04), feny(0.05, 0.5, 0.06)], [0, 0]);
 });
@@ -88,8 +97,8 @@ t('statSzamol: csak a szélső fekete sávok maradnak ki, a képen belüli feket
   const kep = (x, y) => (x + y) % 2 ? 0 : 200;
   const teljes = kocka(54, 30, kep), savos = kocka(54, 96, (x, y) => y >= 33 && y < 63 ? kep(x, y - 33) : 3), oldalt = kocka(90, 30, (x, y) => x >= 18 && x < 72 ? kep(x - 18, y) : 0);
   assert.ok(Math.abs(teljes.atlag - 100 / 255) < 1e-6, 'a fekete fele is beleszámít');
-  for (const s of [savos, oldalt]) for (const n of Object.keys(teljes)) assert.ok(Math.abs(s[n] - teljes[n]) < 1e-9, n);
-  assert.deepEqual(kocka(20, 20, () => 2), { atlag: 0, szoras: 0, telitettseg: 0, csucs: 0 });
+  for (const s of [savos, oldalt]) for (const n of ['atlag', 'szoras', 'telitettseg', 'csucs']) assert.ok(Math.abs(s[n] - teljes[n]) < 1e-9, n);
+  assert.deepEqual(kocka(20, 20, () => 2), { atlag: 0, szoras: 0, telitettseg: 0, csucs: 0, alap: 0 });
   assert.ok(Math.abs(kocka(50, 50, (x) => x === 25 ? 255 : 30).csucs - 1) < 1e-9, 'a 2 %-nyi fehér a csúcs');
   assert.ok(kocka(50, 50, (x, y) => x === 25 && y < 20 ? 255 : 30).csucs < 0.13, 'a 0,8 %-nyi nem');
 });
@@ -110,6 +119,17 @@ t('fekete alapon álló világos forma nem sötétedik; a sávos sötét videó 
   }
   assert.ok(teglalap(135, 240, 1, 134, 1, 239, () => 225) < -10, 'hajszálnyi fekete szegély: a túlvilágos videó sötétedik');
   for (const [nev, ...t4] of [['felül-alul', 0, 135, 82, 158], ['oldalt', 30, 105, 0, 240], ['körben', 20, 115, 60, 180]]) assert.ok(teglalap(135, 240, ...t4, sotet) >= 25, nev);
+});
+
+t('fekete sávos világos videó: nem világosodik, és a határnál semmi nem ugrik', () => {
+  let e = null;
+  for (let v = 90; v <= 235; v++) {
+    const k = kepAuto(kocka(135, 240, (x, y) => y >= 82 && y < 158 ? v - 20 + (x * 7 + y * 5) % 41 : 0));
+    assert.ok(v < 110 || k.fenyero === 0, v + ' ' + JSON.stringify(k));
+    assert.ok(v < 190 || k.kontraszt <= 20, 'a kontraszt sem tolja a világosat a fehér felé: ' + k.kontraszt);
+    if (e) for (const n of Object.keys(k)) assert.ok(Math.abs(k[n] - e[n]) <= 4, `${n} ugrik @${v}: ${e[n]}→${k[n]}`);
+    e = k;
+  }
 });
 
 t('kepAuto: éjszakai utca és sötét képernyő mérsékelten, a valóban alulexponált jobban', () => {
