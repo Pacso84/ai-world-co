@@ -185,7 +185,7 @@ export function potlasSor(guard) {
   for (const [f, { nev }] of Object.entries(FAJTAK)) {
     const p = guard?.potlas?.[f];
     if (!p) continue;
-    if (p.ujrakuldve > 0) ki.push(`🔁 Pótlás: ${p.ujrakuldve} korábban elbukott ${nev} újraküldve.`);
+    if (p.ujrakuldve > 0) ki.push(`🔁 Pótlás: ${p.ujrakuldve} korábban elakadt ${nev} újraküldve.`);
     if (p.var > 0) {
       ki.push(`⏳ Pótlás: ${p.var} ${nev} vár — `
         + (p.uzemzavar ? 'a hálózat most nem fogadja a Buffertől; minden futás magától újrapróbálja.' : 'a következő futások viszik ki.'));

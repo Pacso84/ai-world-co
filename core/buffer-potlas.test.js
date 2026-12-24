@@ -14,6 +14,7 @@ import {
   allapotKod, videoUjraKell, kulonPotolhato, kulonKezelt, varjKimenetre, visszavesz, sorbaAllit, potlasAllapot, potlasSor
 } from './buffer-potlas.js';
 import { tiktokFotoSor, maiMarkaDb } from './tiktok-foto.js';
+import { hibaSorok } from './report-lines.js';
 import { bufferProblemak, bufferSor, irBufferGuard } from './buffer-guard.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -135,7 +136,12 @@ await t('🔔 riport: amíg a pótlás kezeli, nem ⚠️ „küldd újra”, ha
   assert.equal(bufferProblemak({ ...alap, kozzetetel: k(2) }).length, 1);
   assert.equal(bufferProblemak({ ...alap, kozzetetel: [{ csatorna: 'threads', hibas: 2, statuszok: {} }], potlas: { foto: { kezelt } } }).length, 1, 'a Threads hibáját nem takarhatja');
   assert.match(potlasSor({ potlas: { foto: { var: 4, uzemzavar: true, ujrakuldve: 0, feladva: 0 } } }), /^⏳ .*4 TikTok-kép vár/);
-  assert.match(potlasSor({ potlas: { foto: { var: 0, uzemzavar: false, ujrakuldve: 4, feladva: 0 } } }), /^🔁 .*4 korábban elbukott TikTok-kép újraküldve/);
+  assert.match(potlasSor({ potlas: { foto: { var: 0, uzemzavar: false, ujrakuldve: 4, feladva: 0 } } }), /^🔁 .*4 korábban elakadt TikTok-kép újraküldve/);
+  // 12-24: a jó hír „elbukott” szava miatt a riport zárósora hibának számolta („2 hibajelzés — Egyenleg · Pótlás”)
+  assert.equal(hibaSorok([potlasSor({ potlas: { foto: { var: 3, uzemzavar: false, ujrakuldve: 4, feladva: 0 } } })]).length, 0);
+  // …a feladott poszt viszont akkor is hiba, ha a jó hír áll előtte (egyetlen, többsoros szövegben)
+  assert.equal(hibaSorok(potlasSor({ potlas: { foto: { var: 3, uzemzavar: false, ujrakuldve: 4, feladva: 1 } } }).split('\n')).length, 1);
+  assert.match(readFileSync(join(ROOT, 'core', 'daily-report.js'), 'utf-8'), /lines\.push\(\.\.\.potlas\.split\('\\n'\)\)/, 'a riport egy tömbként tolja be → a zárósor nem látja a 2. sor ⚠️-jét');
   assert.match(potlasSor({ potlas: { foto: { var: 0, uzemzavar: false, ujrakuldve: 0, feladva: 1 } } }), /^⚠️ /);
   assert.equal(potlasSor({ potlas: { foto: { var: 0, uzemzavar: false, ujrakuldve: 0, feladva: 0 } } }), '');
   assert.equal(potlasSor({}), '');

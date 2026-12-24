@@ -822,7 +822,7 @@ async function main() {
     const tt = tiktokSor(bufg, Date.now(), { ok });   // 10-13: hány TikTok-videó ment ki ma a 3-ból
     if (tt) lines.push(tt);
     const potlas = potlasSor(bufg);   // 12-19: az elbukott TikTok- és Threads-posztok pótlása
-    if (potlas) lines.push(potlas);
+    if (potlas) lines.push(...potlas.split('\n'));   // 12-24: soronként, különben a zárósor nem látja a 2. sor ⚠️-jét
   } catch { /* még nem futott — nem baj */ }
 
   // 📘 FACEBOOK-LINKKORLÁT-ŐR (2026-10-19). A forgalom ~82%-a a Facebookról jön; a
