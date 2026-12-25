@@ -4451,7 +4451,11 @@ Original content by ${SITE.name} — written and quality-checked by an autonomou
 
 /assets/free/*
   X-Robots-Tag: noindex
+
+/assets/free/vago/*
+  Cache-Control: no-cache
 `, 'utf-8');
+  // ↑ vago: a moduljai egymást importálják verzió nélkül; 4 órás gyorsítótárnál régi és új fájl keveredne, és a szerkesztő nem indulna.
   // ↑ Az ingyenes PDF-ek a cikkeink MÁSOLATAI: indexelve a saját oldalainkkal
   // versenyeznének a találati listán. A letöltőoldal (/packs) indexelhető marad.
   console.log('✅ _headers generálva (HSTS + biztonsági fejlécek)');

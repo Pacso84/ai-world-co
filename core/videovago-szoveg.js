@@ -152,7 +152,7 @@ const EN = {
     // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
     teljesKi: 'Back to the page',
     teljesBe: 'Full view',
-    teljesKep: 'Full screen',
+    teljesKep: 'Full screen', teljesKepKi: 'Exit full screen', tekero: 'Position in the video',
     play: 'Play',
     pause: 'Pause',
     mitKersz: 'Choose what you want with the icons.',
@@ -228,7 +228,7 @@ const EN = {
         hangero: 'Music volume',
         csakZene: 'Music only',
         ismetles: 'Repeat',
-        ismetlesTipp: 'The music is shorter than your video. Repeat starts it again from the part you chose.',
+        ismetlesTipp: 'From the part you chose, the music ends before your video does. Repeat starts it again from there.',
         eqCim: 'Music tone',
         eqOpc: { ki: 'Off', halk: 'Less bass', elenk: 'Brighter', sajat: 'Custom' },
         hibaKesz: 'The music was left out of the finished video. Tap “On” in the Music tool to try again.',
@@ -376,7 +376,7 @@ const HU = {
     rav2: '2 Nézd meg',
     rav3: '3 Töltsd le',
     ravBezar: 'Értem',
-    priv: 'A videódat és a zenédet a saját eszközöd dolgozza fel, és soha nem töltődnek fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások — mint minden meglátogatott weboldal — látják az IP-címedet.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
+    priv: 'A videódat és a zenédet a saját eszközöd dolgozza fel, egyik sem töltődik fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások — mint minden meglátogatott weboldal — látják az IP-címedet.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
     sugo: 'Súgó',
     sugoSzoveg: '1 Add hozzá a videódat. 2 Az ikonokkal kapcsold be, amit kérsz. 3 Töltsd le az eredményt. Minden a gépeden marad.',
     letolt: 'Letöltés',
@@ -390,7 +390,7 @@ const HU = {
     // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
     teljesKi: 'Vissza az oldalra',
     teljesBe: 'Teljes nézet',
-    teljesKep: 'Teljes képernyő',
+    teljesKep: 'Teljes képernyő', teljesKepKi: 'Kilépés a teljes képernyőből', tekero: 'Hely a videóban',
     play: 'Lejátszás',
     pause: 'Megállítás',
     mitKersz: 'Az ikonokkal válaszd ki, mit kérsz.',
@@ -464,7 +464,7 @@ const HU = {
         hangero: 'Zene hangereje',
         csakZene: 'Csak a zene',
         ismetles: 'Ismétlés',
-        ismetlesTipp: 'A zene rövidebb a videódnál. Az ismétlés a kiválasztott résztől újraindítja.',
+        ismetlesTipp: 'A kiválasztott résztől a zene nem tart ki a videó végéig. Az ismétlés onnan újraindítja.',
         eqCim: 'Zene hangszíne',
         eqOpc: { ki: 'Ki', halk: 'Halkabb mély', elenk: 'Élénkebb', sajat: 'Saját' },
         hibaKesz: 'A zene kimaradt a kész videóból. A Zene eszköznél koppints a „Be” gombra, és újrapróbáljuk.',
@@ -485,7 +485,7 @@ const HU = {
         nincsMit: 'A kép így is jó, ezért nem változott semmi. Kézzel azért állíthatsz rajta.',
         hibaAuto: 'Most nem sikerült megvizsgálni a képet. Állítsd be a csúszkákkal, vagy koppints újra az „Automatikus” gombra.',
         hibaKesz: 'A képet nem sikerült kijavítani, ezért a videó nem készült el. Próbáld újra, vagy kapcsold ki a Kép eszközt.',
-        nincs: 'Ezen a böngészőn a képjavítás nem érhető el.'
+        nincs: 'Ebben a böngészőben a képjavítás nem érhető el.'
       }
     },
     inAppLetolt: 'Ha nem töltődik le: ⋯ → Megnyitás Chrome-ban.'
@@ -626,7 +626,7 @@ const ES = {
     // teljes nézet (12-21, user: „látná a videóját … teljes képen is, mint egy rendes szerkesztőben”): ✕ kilépés, ⤢ vissza, ⛶ teljes képernyő
     teljesKi: 'Volver a la página',
     teljesBe: 'Vista completa',
-    teljesKep: 'Pantalla completa',
+    teljesKep: 'Pantalla completa', teljesKepKi: 'Salir de pantalla completa', tekero: 'Posición en el vídeo',
     play: 'Reproducir',
     pause: 'Pausar',
     mitKersz: 'Elige lo que quieres con los iconos.',
@@ -700,7 +700,7 @@ const ES = {
         hangero: 'Volumen de la música',
         csakZene: 'Solo la música',
         ismetles: 'Repetir',
-        ismetlesTipp: 'La música es más corta que tu vídeo. Al repetirla, vuelve a empezar desde la parte elegida.',
+        ismetlesTipp: 'Desde la parte elegida, la música termina antes que tu vídeo. Al repetirla, vuelve a empezar desde ahí.',
         eqCim: 'Tono de la música',
         eqOpc: { ki: 'Desactivado', halk: 'Menos graves', elenk: 'Más viva', sajat: 'Personalizado' },
         hibaKesz: 'La música quedó fuera del vídeo final. Toca «Activado» en la herramienta Música para volver a intentarlo.',

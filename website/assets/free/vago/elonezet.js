@@ -23,6 +23,8 @@ import { kepjavitoLetrehoz } from './kepjavito.js';
 
 const VISSZA_S = 0.1;   // ennyivel a szakasz eleje ELŐTT még a tekerés pontatlansága (a ráhagyáson belül), nem külső visszatekerés
 const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész videó felbontásától független)
+const FEKETE_UJRA = 6, FEKETE_MS = 250;   // álló, teljesen fekete kocka: ennyiszer, ekkora szünettel rajzoljuk újra
+const ELO_ASZTAL = 1280;   // asztalon (12-25): a nagy és a teljes képernyős előnézet is éles legyen
 
 /**
  * @param {{vaszon:HTMLCanvasElement, play:HTMLElement, elotte:HTMLElement, ido:HTMLElement}} el
@@ -41,7 +43,8 @@ export function elonezetLetrehoz(el, S, st, cb) {
   // eredeti: amíg a ◫ nyomva van: { t, darab, allt } (hol tartott, állt-e) — ilyenkor nincs átugrás és felirat
   // akt: a lejátszási lista épp játszott eleme; k, darab: a darabjának indexe és id-je; darabok: amikor ez beállt (a lista cseréje után
   // ezekből találjuk meg a helyét)
-  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [], kep: null, kepUjra: 0 };
+  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [], kep: null, kepUjra: 0, fekete: 0, feketeUjra: 0 };
+  let minta = null;   // apró vászon a fekete kocka felismeréséhez
   // a videóelem EGY, a fájlváltást is túléli: a hangja elemenként csak egyszer vezethető át a hangszín-láncba (createMediaElementSource)
   let elem = null, eq = null;
   /** A képjavító a vászon méretéhez készül, csak ha kell; új méretnél és fájlváltásnál eldobjuk (videókártya-memória). */
@@ -82,9 +85,10 @@ export function elonezetLetrehoz(el, S, st, cb) {
     video.addEventListener('loadedmetadata', () => {
       if (!enyem()) return;
       const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
-      const k = Math.min(1, ELO_MAX / Math.max(vw, vh));
+      const k = Math.min(1, (matchMedia('(min-width: 1024px)').matches ? ELO_ASZTAL : ELO_MAX) / Math.max(vw, vh));
       elo.w = Math.max(2, Math.round(vw * k)); elo.h = Math.max(2, Math.round(vh * k));
       el.vaszon.width = elo.w; el.vaszon.height = elo.h;
+      el.vaszon.style.setProperty('--sz-kepar', String(elo.w / elo.h));   // a CSS ebből tudja kitölteni a helyet
       elo.ctx = el.vaszon.getContext('2d');
       kepEldob();
       eloPoziciora();
@@ -108,9 +112,10 @@ export function elonezetLetrehoz(el, S, st, cb) {
 
   function eloLeallit() {
     const v = elo.video;
+    clearTimeout(elo.feketeUjra);
     eloMegall();
     kepEldob();
-    Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [] });
+    Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [], fekete: 0 });
     el.elotte.setAttribute('aria-pressed', 'false');
     if (eq) { eq.csere(null); eq.beallit(null); eq.zene(null, null, 0); }   // a régi fájl szűrt hangja és a dal felszabadul
     if (v) { v.removeAttribute('src'); v.load(); }
@@ -204,6 +209,24 @@ export function elonezetLetrehoz(el, S, st, cb) {
     return listaEltolas(st.lista, elo.akt) + Math.max(0, Math.min(s.end, elo.video.currentTime) - s.start);
   }
 
+  /** 12-25: ha a videókártya épp elfoglalt (közben készül a letöltés), a böngésző néha teljesen fekete kockát ad (mérve: 12-ből 3).
+   *  Lejátszás közben a következő kocka pótolja, álló képnél semmi — ott újrarajzoljuk. A valóban fekete kép pár próba után marad. */
+  function feketeOr(v) {
+    clearTimeout(elo.feketeUjra);
+    if (!v.paused || !fekete()) { elo.fekete = 0; return; }
+    if (++elo.fekete <= FEKETE_UJRA) elo.feketeUjra = setTimeout(() => { if (elo.video === v && v.paused) eloRajzol(); }, FEKETE_MS);
+  }
+  function fekete() {
+    try {
+      if (!minta) {
+        const m = Object.assign(document.createElement('canvas'), { width: 16, height: 16 });
+        minta = m.getContext('2d', { willReadFrequently: true });
+      }
+      minta.drawImage(el.vaszon, 0, 0, 16, 16);
+      return minta.getImageData(0, 0, 16, 16).data.every((x, i) => i % 4 === 3 || x === 0);
+    } catch (e) { return false; }
+  }
+
   /** A mostani kocka és felirat a vászonra. Ugrás közben (amíg a kocka nincs kész) az utolsó kép marad, nem villan fekete;
    *  `kesz`: a böngésző épp jelezte, hogy van új kocka. */
   function eloRajzol(kesz = false) {
@@ -213,6 +236,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     if (kesz || !(v.seeking || v.readyState < 2)) {
       c.fillStyle = '#000'; c.fillRect(0, 0, elo.w, elo.h);
       try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
+      feketeOr(v);
       kepJavit(c);
       if (!elo.eredeti && st.sorok.length) feliratRajzol(c, aktivSor(st.sorok, t), t, st.beall.stilus, elo.w, elo.h, st.beall.hely);
     }
@@ -223,8 +247,21 @@ export function elonezetLetrehoz(el, S, st, cb) {
 
   /** Az óra: a vágott videó ideje; amíg az eredeti fut, az eredetié. */
   function idoKiir(t) {
-    el.ido.textContent = elo.eredeti ? mmss(elo.video.currentTime) + ' / ' + mmss(st.hosszS) : mmss(t) + ' / ' + mmss(cb.vagottHossz());
+    const [itt, ossz] = elo.eredeti ? [elo.video.currentTime, st.hosszS] : [t, cb.vagottHossz()];
+    el.ido.textContent = mmss(itt) + ' / ' + mmss(ossz);
+    el.tekero.max = String(ossz); el.tekero.value = String(itt);
+    el.tekero.setAttribute('aria-valuetext', el.ido.textContent);
   }
+
+  /** A teljes képernyő tekerősávja: a KÉSZ videó `t` idejére ugrik (a kivágott részek nincsenek rajta). */
+  function keszreUgrik(t) {
+    if (!elo.video || elo.hiba || elo.eredeti || !st.lista.length) return;
+    let i = 0;
+    while (i < st.lista.length - 1 && t >= listaEltolas(st.lista, i + 1)) i++;
+    const s = st.lista[i];
+    ugras(s.k, Math.min(s.start + t - listaEltolas(st.lista, i), Math.max(s.start, s.end - 0.05)));
+  }
+  el.tekero.addEventListener('input', () => keszreUgrik(Number(el.tekero.value)));
 
   /** A kész videó vége: megáll, és az elejére áll. */
   function listaVege() {

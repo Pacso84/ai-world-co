@@ -174,7 +174,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   }
   // 12-06 (M3): az „MI-felirat” megjegyzés csak akkor kerül a fájlba, ha tényleg van felirat
   if (sorok.length) output.setMetadataTags({ comment: MI_MEGJEGYZES });
-  await output.start();
+  try { await output.start(); } catch (e) { if (kep) kep.lezar(); throw e; }
   // megszakításkor az Output azonnal leáll: a függő add()-ok felszabadulnak, a puffer eldobódik
   const leall = () => { output.cancel().catch(function () { /* már leállt */ }); };
   if (jel) jel.addEventListener('abort', leall, { once: true });

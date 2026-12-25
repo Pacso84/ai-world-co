@@ -62,6 +62,7 @@ export function kepPanelLetrehoz(app, S, st, cb) {
   panel.querySelectorAll('[data-k]').forEach((e) => { el[e.dataset.k] = e; });
   const elerheto = vanWebgl();
   let huz = null;     // a félbehagyott húzás értékei: élőben látszanak, de még nincsenek a történetben
+  let lepMer = 0;     // a futó mérés sorszáma, ha az eredménye új lépés lenne
   let sorszam = 0;    // minden új mérésnél és minden más választásnál nő: a lejárt mérés eredménye már nem számít
 
   const most = () => Object.assign({}, st.beall.kep, huz);
@@ -84,6 +85,7 @@ export function kepPanelLetrehoz(app, S, st, cb) {
   /** ✨ A videó néhány kockájából állítja a csúszkákat. `lep`: új lépés a történetben; nem = a fájl előtt kért beállítás kitöltése. */
   async function automata(lep) {
     const ez = ++sorszam;
+    lepMer = lep ? ez : 0;
     el.uzenet.textContent = T.meri;
     let ertekek = null;
     try { ertekek = kepAuto(await mintak(st.file, mintaIdok(st.lista))); } catch (e) { console.warn('[szerkeszto] kép:', e); }
@@ -144,6 +146,8 @@ export function kepPanelLetrehoz(app, S, st, cb) {
     kesz: () => ervenyes(st.beall.kep),
     /** Új videó nyílt meg: ha az „Automatikus” már előtte be volt kapcsolva, most van miből mérni. */
     ujVideo() { if (elerheto && st.beall.kep.mod === 'auto') automata(false); },
+    /** ↶ ↷: a közben futó mérés eredménye ne kerüljön a visszalépés fölé új lépésként. */
+    megse() { if (lepMer && lepMer === sorszam) { sorszam++; el.uzenet.textContent = ''; } lepMer = 0; },
     /** Új fájl vagy kilépés: a húzás és a futó mérés eldobva. */
     torol() { sorszam++; huz = null; el.uzenet.textContent = ''; }
   };

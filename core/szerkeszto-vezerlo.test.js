@@ -105,7 +105,7 @@ const kebab = k => 'data-' + String(k).replace(/[A-Z]/g, c => '-' + c.toLowerCas
 class Elem {
   constructor(tag) {
     this.tagName = tag.toUpperCase(); this.attr = {}; this.gyerek = []; this.szulo = null; this.szov = ''; this.figy = {};
-    this.style = {}; this.files = []; this.clientWidth = 440; this.scrollTop = 0;
+    this.style = { setProperty(n, x) { this[n] = String(x); } }; this.files = []; this.clientWidth = 440; this.scrollTop = 0;
     const en = this;
     this.dataset = new Proxy({}, {
       get: (_, k) => en.attr[kebab(k)], set: (_, k, v) => { en.attr[kebab(k)] = String(v); return true; },
@@ -293,7 +293,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   v.kepernyoHivas = [];
   if (kepernyo) {
     const szp = v.body.querySelector('.sz-szinpad');
-    szp[kepernyo === 'api' ? 'requestFullscreen' : 'webkitRequestFullscreen'] = function () { v.kepernyoHivas.push(['be', this, kepernyo]); return Promise.resolve(); };
+    szp[kepernyo === 'api' ? 'requestFullscreen' : 'webkitRequestFullscreen'] = function () { v.kepernyoHivas.push(['be', this, kepernyo]); return v.kepernyoTilt ? Promise.reject(new Error('not granted')) : Promise.resolve(); };
   }
   v.kepernyoValt = async elem => {   // a böngésző belépett / kilépett a teljes képernyőből
     globalThis.document[kepernyo === 'webkit' ? 'webkitFullscreenElement' : 'fullscreenElement'] = elem;
@@ -1842,7 +1842,7 @@ t('🌗 Kép: kikapcsolva a videókártyához senki nem nyúl; „Automatikus”
   assert.equal(v.mintak.length, 3); for (const x of v.mintak) assert.ok(v.st.lista.some(s => x >= s.start && x < s.end), 'kivágott részről nem mér: ' + x);
   const k = kbe(v); assert.equal(k.mod, 'auto'); assert.ok(k.fenyero > 10, 'a sötét videó világosodik: ' + k.fenyero); assert.equal(K(v, 'uzenet').textContent, ''); assert.equal(K(v, 'be').hidden, false);
   assert.equal(K(v, 'fenyeroKi').textContent, '+' + k.fenyero); assert.equal(K(v, 'fenyero').value, String(k.fenyero));
-  const { mod, ...negy } = k; assert.deepEqual(v.kj.rajzol.at(-1), negy, 'az előnézetben'); assert.deepEqual(v.kj.epit, [[405, 720]]);
+  const { mod, ...negy } = k; assert.deepEqual(v.kj.rajzol.at(-1), negy, 'az előnézetben'); assert.deepEqual(v.kj.epit, [[720, 1280]], 'asztalon az előnézet 1280-ig megy');
   await v.lep(); assert.deepEqual(v.renderek.at(-1).extra.kep, negy, 'a fájlban ugyanaz');
   v.$('szVissza').click(); assert.equal(kbe(v).mod, 'ki'); assert.equal(v.$('szVissza').disabled, true, 'egy lépés volt');
 });
@@ -2869,19 +2869,23 @@ t('📱 telefon-szélességre váltva kilép (a saját elrendezés jön, a zár 
   assert.deepEqual(teljesben(v), [true, true], 'a ⤢-vel igen');
 });
 
-t('⛶ a színpadot teszi teljes képernyőre (requestFullscreen, régi Safarin a webkit-előtag); újra koppintva kilép; aria-pressed követi; API nélkül (iPhone) rejtve', async () => {
+t('⛶ a színpadot teszi teljes képernyőre (requestFullscreen, régi Safarin a webkit-előtag); újra koppintva kilép; a felirata követi; API nélkül (iPhone) az ablakot tölti ki', async () => {
   const v = await betoltve({ kepernyo: 'api' });
   const g = v.$('szTeljesKep'), szp = v.ker('.sz-szinpad');
   assert.equal(g.hidden, false);
   g.click();
   assert.deepEqual(v.kepernyoHivas, [['be', szp, 'api']], 'a színpad (videó + felirat + ▶) megy teljes képernyőre');
   await v.kepernyoValt(szp);
-  assert.equal(g.getAttribute('aria-pressed'), 'true');
+  assert.deepEqual([g.getAttribute('aria-label'), g.querySelector('.sz-gomb-l').textContent, v.fokusz], [SZ.szerk.teljesKepKi, SZ.szerk.teljesKepKi, v.$('szPlay')], 'a szóköz lejátsszon, ne kilépjen');
   g.click();
   assert.deepEqual(v.kepernyoHivas.at(-1), ['ki', 'api']);
   await v.kepernyoValt(null);
-  assert.equal(g.getAttribute('aria-pressed'), 'false');
+  assert.equal(g.getAttribute('aria-label'), SZ.szerk.teljesKep);
+  v.$('szVaszon').esemeny('dblclick'); assert.deepEqual(v.kepernyoHivas.at(-1), ['be', szp, 'api'], 'dupla kattintás a videón');
   assert.deepEqual(teljesben(v), [true, true], 'a teljes nézet közben megmaradt');
+  const x = await betoltve({ kepernyo: 'api' }), xs = x.ker('.sz-szinpad'); x.kepernyoTilt = true;
+  x.$('szTeljesKep').click(); await nyugszik(); assert.equal(xs.hasAttribute('data-kepernyo'), true, 'elutasított kérésnél az ablakot tölti ki, nem néma a gomb');
+  x.$('szTeljesKep').click(); assert.equal(xs.hasAttribute('data-kepernyo'), false); assert.equal(x.kepernyoHivas.length, 1, 'kilépéskor nem kér újat');
   const w = await indit({ kepernyo: 'webkit', mobil: true });
   await w.valaszt(fajl('a.mp4'));
   const wg = w.$('szTeljesKep');
@@ -2892,7 +2896,41 @@ t('⛶ a színpadot teszi teljes képernyőre (requestFullscreen, régi Safarin 
   wg.click();
   assert.deepEqual(w.kepernyoHivas.at(-1), ['ki', 'webkit']);
   const ip = await indit({ mobil: true });
-  assert.equal(ip.$('szTeljesKep').hidden, true, 'API nélkül a gomb rejtve (a forrásvideó vágatlan lenne)');
+  await ip.valaszt(fajl('a.mp4'));
+  const ig = ip.$('szTeljesKep'), isz = ip.ker('.sz-szinpad'), ini = ip.$('szPanel'), all = () => [isz.hasAttribute('data-kepernyo'), ini.hasAttribute('inert'), ig.getAttribute('aria-label')];
+  assert.equal(ig.hidden, false, '12-25: iPhone-on is van');
+  ig.click(); assert.deepEqual(all(), [true, true, SZ.szerk.teljesKepKi]);
+  ig.click(); assert.deepEqual(all(), [false, false, SZ.szerk.teljesKep]);
+  ig.click(); ip.billentyu('Escape'); assert.deepEqual(all(), [false, false, SZ.szerk.teljesKep], 'Esc is kilép');
+});
+
+t('⛶ tekerősáv: a KÉSZ videó idejére ugrik (átrendezett darabokkal is), a szélső értékeken is a listában marad; az óra és a sáv együtt jár', async () => {
+  const v = await darabolva([drb('b', 3, 6), drb('a', 0, 2)]), s = v.$('szTekero'), teker = (x) => { s.value = String(x); s.esemeny('input'); v.video.esemeny('seeked'); return v.video.currentTime; };
+  const l = v.st.lista, h = l.reduce((o, x) => o + x.end - x.start, 0); assert.ok(Math.abs(Number(s.max) - h) < 1e-6);
+  kb(teker(0.5), l[0].start + 0.5); assert.ok(Math.abs(Number(s.value) - 0.5) < 1e-6);
+  const utolso = l.at(-1); kb(teker(h - 0.5), utolso.end - 0.5); const veg = teker(h); assert.ok(veg < utolso.end && veg > utolso.start, 'a végén is lejátszható kocka: ' + veg);
+  assert.equal(s.getAttribute('aria-valuetext'), v.$('szIdo').textContent);
+});
+
+t('⬛ álló videónál a fekete kocka (elfoglalt videókártya) magától újrarajzolódik; a valóban fekete kép pár próba után marad; lejátszás közben nincs vizsgálat', async () => {
+  let kepek = 0, jo = true, olvas = 0; const regi = Elem.prototype.getContext;
+  Elem.prototype.getContext = () => ({ fillRect() {}, drawImage() {}, getImageData: () => { olvas++; return { data: jo ? [9, 9, 9, 255] : [0, 0, 0, 255] }; } });
+  try {
+  const v = await darabolva(null); jo = false;
+  v.$('szVaszon').getContext = () => ({ fillRect() {}, drawImage() { kepek++; } });
+    v.video.readyState = 4; v.video.esemeny('loadedmetadata'); kepek = 0; v.video.esemeny('seeked'); assert.equal(kepek, 1);
+    await v.lep(260); assert.equal(kepek, 2, 'újrarajzolta'); jo = true; await v.lep(260); assert.equal(kepek, 3); await v.lep(600); assert.equal(kepek, 3, 'jó képnél megáll');
+    jo = false; v.video.esemeny('seeked'); for (let i = 0; i < 12; i++) await v.lep(260); assert.equal(kepek, 4 + 6, 'nem próbálja örökké');
+    v.$('szPlay').click(); const n = olvas; v.kocka(1); v.kocka(1.1); assert.equal(olvas, n);
+  } finally { Elem.prototype.getContext = regi; }
+});
+
+t('🩹 átnézés (12-25): zene-hiba után zajszűrés alatt nincs fölösleges kódolás; a „Ki” nem kapcsolódik vissza a betöltődő dallal; ↶ után a képmérés nem ír új lépést', async () => {
+  const v = await zenes(180); await v.lep(); v.renderek.at(-1).extra.zeneHiba('hiba'); await kesz(v, v.renderek.length - 1);
+  const n = v.renderek.length; v.opc('zaj', 'be'); assert.equal(v.st.varni, true); await v.lep(); assert.equal(v.renderek.length, n, 'a szűrés végéig nem kódol');
+  const w = await zenes(); await zvalaszt(w, zf('masik.mp3')); w.opc('zene', 'ki'); await zkesz(w, dal('masik.mp3', 60)); assert.equal(zbe(w).mod, 'ki'); assert.equal(Z(w, 'uzenet').textContent, '');
+  const k = await kepes(); k.opc('kep', 'sajat'); let ok; k.mintaVar = new Promise(x => { ok = x; }); k.opc('kep', 'auto'); k.$('szVissza').click(); k.mintaVar = null; ok(); await nyugszik(); await nyugszik();
+  assert.equal(kbe(k).mod, 'ki'); assert.equal(k.$('szElore').disabled, false, 'a ↷ megmarad'); assert.equal(K(k, 'uzenet').textContent, '');
 });
 
 // ── fix kör 1 (12-21, átnézés: review-teljes-report.md) ──

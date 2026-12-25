@@ -308,8 +308,17 @@ ${sel} button:focus-visible { outline-color: var(--sz-szinpad-szoveg); }`;
 const SOTET_SZINPAD = [
   '@media (min-width: 1024px) {\n' + sotetSzinpad('#szApp[data-teljes] .sz-szinpad') + '\n}',
   sotetSzinpad('.sz-szinpad:fullscreen'),
-  sotetSzinpad('.sz-szinpad:-webkit-full-screen')
+  sotetSzinpad('.sz-szinpad:-webkit-full-screen'),
+  sotetSzinpad('.sz-szinpad[data-kepernyo]')
 ].join('\n');
+// ⛶ Teljes képernyő (12-25, user: „legyen teljes képernyős mód is”): a videó az egész képernyőn, alatta ▶ + óra + tekerősáv + kilépés.
+// Harmadik alakja a data-kepernyo: ahol a böngésző nem enged teljes képernyőt (iPhone), a színpad tölti ki az ablakot (teljes-nezet.js).
+const kepernyos = sel => `#szApp ${sel} { display: flex; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+#szApp ${sel} .sz-rav { display: none; }
+#szApp ${sel} .sz-lejatszo { align-self: stretch; margin: 0; }
+#szApp ${sel} .sz-tekero { display: block; flex: 1; min-width: 60px; height: 44px; margin: 0; accent-color: var(--sz-szinpad-csik); }`;
+const KEPERNYO = ['.sz-szinpad:fullscreen', '.sz-szinpad:-webkit-full-screen', '.sz-szinpad[data-kepernyo]'].map(kepernyos).join('\n')
+  + `\n#szApp .sz-szinpad[data-kepernyo] { position: fixed; inset: 0; z-index: 130; }\nhtml[data-sz-kepernyo], html[data-sz-kepernyo] body { overflow: hidden; }`;
 const CSS = `
 .sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-vaszon: #000; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e;
   --sz-c: var(--sz-akc); --sz-c-szoveg: var(--sz-akc-szoveg); --sz-c-ra: var(--sz-feher); --sz-szinpad: ${SZINPAD.vil}; --sz-szinpad-szoveg: ${SZINPAD.szoveg};
@@ -386,8 +395,9 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-sorok { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--sz-halvany); }
 .sz-rav { align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 6px 8px 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 700; }
 .sz-rav ol { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
-.sz-video { position: relative; flex: 1; align-self: stretch; min-height: 0; }
-.sz-video canvas { position: absolute; inset: 0; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; border-radius: 12px; background: var(--sz-vaszon); touch-action: manipulation; }
+/* 12-25 (user: „a videó ablak lehetne nagyobb”): a vászon a saját képpontméreténél nagyobbra is nő, kitölti a helyet; --sz-kepar: szélesség / magasság (elonezet.js) */
+.sz-video { position: relative; flex: 1; align-self: stretch; min-height: 0; container-type: size; }
+.sz-video canvas { position: absolute; inset: 0; display: block; width: min(100cqw, 100cqh * var(--sz-kepar, 1.7778)); height: auto; max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; border-radius: 12px; background: var(--sz-vaszon); touch-action: manipulation; }
 .sz-sarok { position: absolute; top: 8px; right: 8px; z-index: 1; display: flex; gap: 6px; }
 .sz-sarok button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .2); cursor: pointer; }
 .sz-sarok button:disabled { opacity: .45; cursor: default; }
@@ -401,6 +411,8 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-lejatszo { display: flex; align-items: center; gap: 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .sz-play { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--sz-akc); color: var(--sz-feher); cursor: pointer; }
 .sz-play svg.sz-i { width: 18px; height: 18px; }
+.sz-tekero { display: none; }   /* csak teljes képernyőn: máshol az idősáv teker */
+.sz-kepgomb { margin-left: auto; padding: 0 14px; font-size: 14px; }
 #szApp[data-allapot="ures"] .sz-video, #szApp[data-allapot="ures"] .sz-lejatszo, #szApp[data-allapot="ures"] .sz-allapotsor:not([data-uzenet]) { display: none; }   /* üzenettel (rossz fájl) üres állapotban is látszik */
 #szApp[data-allapot="kesz"] .sz-huzd { display: none; }
 
@@ -591,19 +603,27 @@ ${SOTET_SZINPAD}
   html[data-sz-teljes], html[data-sz-teljes] body { overflow: hidden; }
   #szApp[data-allapot="kesz"]:not([data-teljes]) #szTeljesBe, #szApp[data-teljes] #szTeljesKi { display: inline-flex; }
   #szApp[data-teljes] { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100vh; height: 100dvh; min-height: 0; margin: 0;
-    border: 0; border-radius: 0; box-shadow: none; grid-template-rows: 60px minmax(0, 1fr) 214px;
+    border: 0; border-radius: 0; box-shadow: none; grid-template-columns: 212px minmax(0, 1fr) 296px; grid-template-rows: 60px minmax(0, 1fr) 214px;
     grid-template-areas: "fej fej fej" "oldal szinpad panel" "ido ido ido"; animation: sz-teljes-be .16s ease-out; }
   /* a színpad rácsa: felül a rávezető, középen a videó (minden maradék hely), alul EGY sorban a ▶ + óra és az állapotsor */
   #szApp[data-teljes] .sz-szinpad { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: "rav rav" "video video" "lej all"; gap: 0 18px; padding: 12px 22px 10px; }
+    grid-template-areas: "rav rav" "video video" "lej all"; gap: 0 18px; padding: 8px 10px; }
   #szApp[data-teljes] .sz-video { grid-area: video; width: 100%; height: 100%; }
-  #szApp[data-teljes] .sz-lejatszo { grid-area: lej; margin-top: 10px; }
+  #szApp[data-teljes] .sz-lejatszo { grid-area: lej; margin-top: 8px; }
   #szApp[data-teljes] .sz-allapotsor { grid-area: all; justify-self: end; justify-content: flex-end; margin-top: 10px; }   /* a „Kész” a jobb szélen, a haladás-csík kitölti */
   /* a rávezető sáv kompakt „pirula” a vászon tetején: nem veszi el a videó helyét (keskeny ablakban a lépések tördelődnek, az Értem marad) */
   #szApp[data-teljes] .sz-rav { grid-area: rav; justify-self: center; flex-wrap: nowrap; max-width: 100%; margin-bottom: 12px; gap: 4px 12px; padding: 3px 3px 3px 16px;
     border-color: transparent; border-radius: 24px; font-size: 12.5px; }
   #szApp[data-teljes] .sz-rav ol { flex: 0 1 auto; gap: 0 14px; }
   #szApp[data-teljes] .sz-rav .sz-gomb { flex: none; }
+}
+${KEPERNYO}
+@media (max-width: 480px) {
+  /* teljes képernyőn keskeny telefonon a gombnak csak az ikonja marad: a hely a tekerősávé */
+  .sz-szinpad[data-kepernyo] .sz-kepgomb .sz-gomb-l { display: none; }
+}
+@media (max-width: 480px) {
+  .sz-szinpad:fullscreen .sz-kepgomb .sz-gomb-l { display: none; }
 }
 @keyframes sz-teljes-be { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sz-sav > i, .sz-zkapcs i, .sz-zkapcs i::before { transition: none; } #szApp[data-teljes] { animation: none; } }
@@ -701,7 +721,6 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
             <button type="button" id="szVissza" aria-label="${esc(s.vissza)}" title="${esc(s.vissza)}" disabled>${IKON.vissza}</button>
             <button type="button" id="szElore" aria-label="${esc(s.elore)}" title="${esc(s.elore)}" disabled>${IKON.elore}</button>
             <button type="button" id="szElotte" aria-label="${esc(s.elotte)}" title="${esc(s.elotte)}">${IKON.elotte}</button>
-            <button type="button" id="szTeljesKep" aria-label="${esc(s.teljesKep)}" title="${esc(s.teljesKep)}" aria-pressed="false" hidden>${IKON.kepernyo}</button>
           </div>
         </div>
         <div class="sz-allapotsor">
@@ -713,6 +732,8 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
         <div class="sz-lejatszo">
           <button type="button" class="sz-play" id="szPlay" aria-label="${esc(s.play)}" title="${esc(s.play)}">${IKON.play}</button>
           <span id="szIdo">0:00 / 0:00</span>
+          <input type="range" class="sz-tekero" id="szTekero" min="0" max="0" step="0.05" value="0" aria-label="${esc(s.tekero)}">
+          <button type="button" class="sz-gomb sz-gomb--mas sz-kepgomb" id="szTeljesKep" aria-label="${esc(s.teljesKep)}" title="${esc(s.teljesKep)}">${IKON.kepernyo}<span class="sz-gomb-l">${esc(s.teljesKep)}</span></button>
         </div>
       </div>
       <aside class="sz-panel" id="szPanel" data-lap="zart" aria-labelledby="szEszkFej">

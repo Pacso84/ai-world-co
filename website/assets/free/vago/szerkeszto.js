@@ -49,7 +49,7 @@ const el = {
   letolt: $('szLetolt'), megoszt: $('szMegoszt'), inApp: $('szInAppLetolt'), sugo: $('szSugo'), sugoPanel: $('szSugoPanel'), rav: $('szRav'),
   vaszon: $('szVaszon'), vissza: $('szVissza'), elore: $('szElore'), elotte: $('szElotte'), play: $('szPlay'), ido: $('szIdo'),
   allapot: $('szAllapot'), szazalek: $('szSzazalek'), allapotSav: $('szAllapotSav'), idosav: $('szIdosav'), eszkozok: $('szEszkozok'), ikonsor: $('szIkonsor'), panel: $('szPanel'),
-  teljesKi: $('szTeljesKi'), teljesBe: $('szTeljesBe'), teljesKep: $('szTeljesKep')
+  teljesKi: $('szTeljesKi'), teljesBe: $('szTeljesBe'), teljesKep: $('szTeljesKep'), tekero: $('szTekero')
 };
 const allapotsor = el.allapot.closest('.sz-allapotsor');
 const letoltFelirat = el.letolt.querySelector('.sz-gomb-l');
@@ -123,7 +123,7 @@ function ujraProba() {
   if (st.elemzes === 'hiba') { elemzesIndit(); vago.frissit(); idosavFrissit(); }
   else if (felirat.elbukott()) { felirat.ujra(); alkalmaz(); }
   else if (render.hiba) { renderKer(); allapotFrissit(); }
-  else if (render.kesz && render.kesz.zeneHiba) { render.kesz = null; renderKer(); allapotFrissit(); }   // a fájlból kimaradt a zene: változatlan beállításnál is készüljön újra
+  else if (!st.varni && render.kesz && render.kesz.zeneHiba) { render.kesz = null; renderKer(); allapotFrissit(); }   // a fájlból kimaradt a zene: változatlan beállításnál is készüljön újra
 }
 
 /** A beállításokból mindent újraszámol: vágások, felület, háttérmunkák, renderelés. */
@@ -548,8 +548,8 @@ el.panel.addEventListener('touchend', () => {
 el.panel.addEventListener('touchcancel', () => { lehuzas = null; });
 
 // ── történet, súgó, rávezető, kilépés ──────────────────────────────────────────────
-el.vissza.addEventListener('click', () => { lezar(); tortenetre(tortenetVissza(st.tort)); });
-el.elore.addEventListener('click', () => { lezar(); tortenetre(tortenetElore(st.tort)); });
+el.vissza.addEventListener('click', () => { lezar(); kep.megse(); tortenetre(tortenetVissza(st.tort)); });
+el.elore.addEventListener('click', () => { lezar(); kep.megse(); tortenetre(tortenetElore(st.tort)); });
 
 function sugoNyit(nyitva) {
   el.sugoPanel.hidden = !nyitva;
@@ -564,7 +564,7 @@ function escElnyel() {
   if (!el.sugoPanel.hidden) { sugoNyit(false); el.sugo.focus(); return true; }
   return false;
 }
-const teljes = teljesNezetLetrehoz(el, { escElnyel });
+const teljes = teljesNezetLetrehoz(el, { escElnyel }, S.szerk);
 
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') hallgato.stop(); });
 addEventListener('beforeunload', (e) => {

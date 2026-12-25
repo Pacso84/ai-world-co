@@ -19,11 +19,12 @@ const UJ_ELEM_MS = 300;           // a később a lapra kerülő elem ennyi idő
 const PELDANY = Date.now().toString(36) + Math.random().toString(36).slice(2);
 
 /**
- * @param {{app:HTMLElement, vaszon:HTMLElement, teljesKi:HTMLElement, teljesBe:HTMLElement, teljesKep:HTMLElement}} el
+ * @param {{app:HTMLElement, vaszon:HTMLElement, teljesKi:HTMLElement, teljesBe:HTMLElement, teljesKep:HTMLElement, play:HTMLElement}} el
  * @param {{escElnyel():boolean}} cb   escElnyel: nyitott kérdés / súgó az Esc-et magának kéri (true = elintézte)
+ * @param {{teljesKep:string, teljesKepKi:string}} T   a ⛶ gomb két felirata
  * @returns {{belep():void, kilep():void}}
  */
-export function teljesNezetLetrehoz(el, { escElnyel }) {
+export function teljesNezetLetrehoz(el, { escElnyel }, T) {
   const html = document.documentElement;
   // 12-21 (átnézés, Minor 3): UGYANAZ a feltétel, mint a CSS teljes nézet-blokkjáé (min-width: 1024px) — a telefonos
   // (max-width: 1023px) komplementere tört szélességnél (zoom, 1023,5 px) egyik sem lenne, és zárolt lap maradna ✕ nélkül
@@ -98,21 +99,46 @@ export function teljesNezetLetrehoz(el, { escElnyel }) {
   });
   asztal.addEventListener('change', () => { if (!asztal.matches) kilep(false); });   // keskeny ablakban a saját elrendezés
 
-  // ── ⛶ teljes képernyő: a színpad (videó + felirat + ▶ és óra) — ahol a böngésző nem engedi, a gomb rejtve ──
-  // (iPhone Safariban csak <video> mehet teljes képernyőre, az pedig a vágatlan, felirat nélküli forrás lenne — félrevezető)
+  // ── ⛶ teljes képernyő: a színpad (videó + felirat + ▶, óra, tekerősáv) ──
+  // iPhone Safariban csak <video> mehet teljes képernyőre, az pedig a vágatlan, felirat nélküli forrás lenne. Ott (és ahol a böngésző
+  // tiltja) 12-25 óta a színpad tölti ki az ablakot (data-kepernyo); addig a gomb rejtve volt.
   const szinpad = el.vaszon.closest('.sz-szinpad');
   const ker = szinpad.requestFullscreen || szinpad.webkitRequestFullscreen;
   const enged = document.fullscreenEnabled !== undefined ? document.fullscreenEnabled : document.webkitFullscreenEnabled;
   const kepernyon = () => document.fullscreenElement || document.webkitFullscreenElement || null;
-  el.teljesKep.hidden = !(ker && enged);
-  el.teljesKep.addEventListener('click', () => {
+  const potol = !(ker && enged);
+  const potban = () => szinpad.hasAttribute('data-kepernyo');
+  let potTakart = [];
+  function pot(be) {
+    szinpad.toggleAttribute('data-kepernyo', be);
+    html.toggleAttribute('data-sz-kepernyo', be);
+    potTakart.forEach((x) => x.removeAttribute('inert'));
+    potTakart = [];
+    for (let e = szinpad; be && e.parentElement && e !== document.body; e = e.parentElement) {
+      for (const x of Array.from(e.parentElement.children)) if (x !== e && x.id !== KERESO && !x.hasAttribute('inert')) { x.setAttribute('inert', ''); potTakart.push(x); }
+    }
+    kepernyoRajz();
+  }
+  function kepernyoRajz() {
+    const nev = kepernyon() === szinpad || potban() ? T.teljesKepKi : T.teljesKep;
+    el.teljesKep.setAttribute('aria-label', nev);
+    el.teljesKep.title = nev;
+    el.teljesKep.querySelector('.sz-gomb-l').textContent = nev;
+  }
+  function kepernyoValt() {
+    if (potban()) { pot(false); return; }
+    if (potol) { pot(true); return; }
+    const be = !kepernyon();
     let p;
     if (kepernyon()) p = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else p = ker.call(szinpad);
-    if (p && p.catch) p.catch(() => { /* a böngésző nem engedte: marad, ahogy volt */ });
-  });
+    if (p && p.catch) p.catch(() => { if (be && !kepernyon()) pot(true); });   // a böngésző elutasította: ne legyen néma a gomb
+  }
+  el.teljesKep.addEventListener('click', kepernyoValt);
+  el.vaszon.addEventListener('dblclick', kepernyoValt);   // a videólejátszókban megszokott mozdulat
   ['fullscreenchange', 'webkitfullscreenchange'].forEach((n) => document.addEventListener(n, () => {
-    el.teljesKep.setAttribute('aria-pressed', String(kepernyon() === szinpad));
+    kepernyoRajz();
+    if (kepernyon() === szinpad) el.play.focus();   // a szóköz lejátsszon, ne kilépjen
   }));
 
   // A nyitott kereső Esc-je a keresőé. Az oldal figyelője (app.js) ugyanerre a billentyűre már becsukja, mire a miénk sorra kerül
@@ -124,6 +150,7 @@ export function teljesNezetLetrehoz(el, { escElnyel }) {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return;
     if (keresoben) return;
+    if (potban()) { e.preventDefault(); pot(false); return; }
     const f = document.activeElement;
     // a lap más részén nyomott Esc nem a szerkesztőé (fókusz nélkül igen: Safariban a gombra kattintás nem ad fókuszt)
     if (!bent() && f && f !== document.body && !el.app.contains(f)) return;

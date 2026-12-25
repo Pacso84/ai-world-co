@@ -169,7 +169,10 @@ export function zenePanelLetrehoz(app, S, st, cb) {
     const uj = gomb.dataset.opc;
     if (el.eq.contains(gomb)) beallit({ eq: uj });
     else if (uj === 'be' && !st.zeneDal) valasztoNyit();
-    else beallit({ mod: uj });
+    else {
+      if (uj === 'ki') { sorszam++; el.uzenet.textContent = ''; }   // egy még töltődő dal ne kapcsolja vissza
+      beallit({ mod: uj });
+    }
   }
 
   // ── rajz ────────────────────────────────────────────────────────────────────

@@ -559,7 +559,7 @@ t('🔢 a rávezető sáv lépései a szövegből (szám benne van) — nincs k�
 // ── TELJES NÉZET (2026-12-21): a user: „jó lenne ha látná a videóját is ne csak telefon nézetbe hanem teljes képen is! mint egy
 // rendes szerkesztőben!” (a Google Flow-ra hivatkozva) → asztalon teljes ablak, ✕ / ⤢ a felső sávban, ⛶ a vásznon.
 // Brief: .superpowers/sdd/2026-12-17-kreator-szerkeszto-1-resz/teljes-nezet-brief.md
-t('🖥️ teljes nézet a lapon: ✕ a felső sáv BAL szélén, ⤢ a felső sávban, ⛶ a ↶ ↷ ◫ mellett (alapból rejtve) — felirattal / aria-label-lel, ikonnal, 3 nyelven', () => {
+t('🖥️ teljes nézet a lapon: ✕ a felső sáv BAL szélén, ⤢ a felső sávban, ⛶ a lejátszó sorában — felirattal / aria-label-lel, ikonnal, 3 nyelven', () => {
   const szovegek = [];
   for (const ny of NYELVEK) {
     const l = LAP[ny], sz = vagoSzoveg(ny).szerk;
@@ -572,13 +572,21 @@ t('🖥️ teljes nézet a lapon: ✕ a felső sáv BAL szélén, ⤢ a felső s
       assert.ok(/class="sz-gomb sz-gomb--mas sz-teljes-gomb"/.test(g) && /<svg class="sz-i"/.test(g), ny + ': ' + id + ' gomb-stílus (≥ 44 px) + ikon');
     }
     const sarok = l.slice(l.indexOf('<div class="sz-sarok">'), l.indexOf('</div>', l.indexOf('<div class="sz-sarok">')));
-    assert.deepEqual([...sarok.matchAll(/id="(sz\w+)"/g)].map(m => m[1]), ['szVissza', 'szElore', 'szElotte', 'szTeljesKep'], ny + ': a ⛶ a vásznon, a ↶ ↷ ◫ után');
+    assert.deepEqual([...sarok.matchAll(/id="(sz\w+)"/g)].map(m => m[1]), ['szVissza', 'szElore', 'szElotte'], ny + ': a vásznon ↶ ↷ ◫');
     const kep = elem(l, 'szTeljesKep').html;
-    assert.ok(kep.includes(`aria-label="${esc(sz.teljesKep)}"`) && /aria-pressed="false"/.test(kep) && /\shidden>/.test(kep) && /<svg class="sz-i"/.test(kep), ny + ': ⛶ aria-label, aria-pressed, rejtve (a vezérlő mutatja, ha a böngésző engedi)');
+    assert.ok(kep.includes(`aria-label="${esc(sz.teljesKep)}"`) && kep.includes(`<span class="sz-gomb-l">${esc(sz.teljesKep)}</span>`) && !/\shidden/.test(kep) && /<svg class="sz-i"/.test(kep), ny + ': ⛶ LÁTHATÓ felirat, ikon');
+    const lej = l.slice(l.indexOf('<div class="sz-lejatszo">'), l.indexOf('<aside'));
+    assert.deepEqual([...lej.matchAll(/id="(sz\w+)"/g)].map(m => m[1]), ['szPlay', 'szIdo', 'szTekero', 'szTeljesKep'], ny + ': a lejátszó sorában, 12-25 (a user a sarokban lévő puszta ikont nem vette észre)');
     szovegek.push([sz.teljesKi, sz.teljesBe, sz.teljesKep]);
   }
   assert.deepEqual(szovegek[1], ['Vissza az oldalra', 'Teljes nézet', 'Teljes képernyő']);
   for (const i of [0, 1, 2]) assert.equal(new Set(szovegek.map(x => x[i])).size, 3, 'nyelvenként saját szöveg');
+});
+
+t('🖥️ a videó kitölti a helyét (a kis felbontású is), a teljes képernyő mindhárom alakja kap tekerősávot (12-25, user: „a videó ablak lehetne nagyobb”)', () => {
+  const c = css(html);
+  assert.ok(c.includes('container-type: size') && c.includes('width: min(100cqw, 100cqh * var(--sz-kepar, 1.7778))'));
+  for (const s of [':fullscreen', ':-webkit-full-screen', '[data-kepernyo]']) assert.ok(c.includes('#szApp .sz-szinpad' + s + ' .sz-tekero { display: block'), s);
 });
 
 /** Az összes `@media (min-width: 1024px)` blokk törzse együtt (megjegyzések nélkül). */
@@ -750,7 +758,7 @@ t('🌗 a Kép panel: négy csúszka a spec szerinti tartománnyal, felirattal; 
 });
 
 t('🔒 az adatvédelmi kártya a zenét is említi, de csak a szerkesztővel együtt él; a mondat többi része a régi', () => {
-  const Z = { en: ['Your video and music are processed on your own device and are never uploaded.', 'music'], hu: ['A videódat és a zenédet a saját eszközöd dolgozza fel, és soha nem töltődnek fel sehova.'], es: ['Tu vídeo y tu música se procesan en tu propio dispositivo y nunca se suben.'] };
+  const Z = { en: ['Your video and music are processed on your own device and are never uploaded.', 'music'], hu: ['A videódat és a zenédet a saját eszközöd dolgozza fel, egyik sem töltődik fel sehova.'], es: ['Tu vídeo y tu música se procesan en tu propio dispositivo y nunca se suben.'] };
   for (const ny of NYELVEK) { const sz = vagoSzoveg(ny), veg = x => x.slice(x.indexOf('. ')); assert.ok(sz.szerk.priv.startsWith(Z[ny][0]), ny); assert.equal(veg(sz.szerk.priv), veg(sz.priv.p), ny); }
   assert.ok(BUILD.includes('SZERKESZTO_BE ? vagoSzoveg(LANG).szerk.priv : vagoSzoveg(LANG).priv.p'));
 });
