@@ -1,0 +1,71 @@
+{
+  "slug": "how-to-save-reusable-custom-instructions-for-new-chatgpt-chats",
+  "probalva": "2026-12-25T04:27:34.993Z",
+  "doboz": {
+    "keszult": "2026-12-25T04:27:34.993Z",
+    "enHash": "ff45aedfc62b48d3caeb2cd50f19914679545e8c",
+    "forrasok": {
+      "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions": "ChatGPT Custom Instructions"
+    },
+    "en": [
+      {
+        "symptom": "I need one chat to ignore my custom instructions.",
+        "why": "Custom instructions allow you to share anything you'd like ChatGPT to consider in its response. They can influence answers to web searches even when Memory is off.",
+        "fix": "To search without custom instructions for one conversation, start a temporary chat. This also turns off Memory and plugins for that chat.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Old answers still follow my previous instructions after I edited them.",
+        "why": "Editing or deleting your instructions doesn't change responses you've already received. When you change your custom instructions, the changes apply to new responses in chats that use them, including existing conversations.",
+        "fix": "To remove custom instructions from previous conversations, clear those conversations from your chat history. Changes apply to new responses in chats that use them, so ask for a new response after you save.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Will my custom instructions be shared with other people?",
+        "why": "Your instructions won't be shared with shared link viewers. If you use third party plug-ins, the model may provide plug-in developers with relevant information from your instructions.",
+        "fix": "Only use plug-ins that you trust. Don't share any information you don't want to give to third party plug-in developers.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Szükségem van rá, hogy egyetlen csevegés figyelmen kívül hagyja az egyéni utasításaimat.",
+        "why": "Az egyéni utasítások lehetővé teszik, hogy bármit megossz, amit szeretnél, hogy a ChatGPT figyelembe vegyen a válaszában. Hatással lehetnek a webes keresésekre adott válaszokra akkor is, ha a Memory ki van kapcsolva.",
+        "fix": "Ha egy beszélgetésben egyéni utasítások nélkül szeretnél keresni, indíts ideiglenes csevegést. Ez az adott csevegésben a Memoryt és a bővítményeket is kikapcsolja.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "A régi válaszok továbbra is követik a korábbi utasításaimat, miután szerkesztettem őket.",
+        "why": "Az utasításaid szerkesztése vagy törlése nem változtatja meg a már megkapott válaszokat. Amikor módosítod az egyéni utasításaidat, a módosítások az azokat használó csevegések új válaszaira vonatkoznak, a meglévő beszélgetéseket is beleértve.",
+        "fix": "Ha el szeretnéd távolítani az egyéni utasításokat a korábbi beszélgetésekből, töröld ezeket a beszélgetéseket a csevegési előzményeidből. A módosítások az azokat használó csevegések új válaszaira vonatkoznak, ezért a mentés után kérj új választ.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Meg lesznek osztva az egyéni utasításaim másokkal?",
+        "why": "Az utasításaidat nem osztjuk meg a megosztott hivatkozások megtekintőivel. Ha harmadik féltől származó bővítményeket használsz, a modell az utasításaidból származó releváns információkat átadhat a bővítmények fejlesztőinek.",
+        "fix": "Csak olyan bővítményeket használj, amelyekben megbízol. Ne ossz meg olyan információt, amelyet nem szeretnél átadni harmadik féltől származó bővítmények fejlesztőinek.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Necesito que un chat ignore mis instrucciones personalizadas.",
+        "why": "Las instrucciones personalizadas te permiten compartir cualquier cosa que quieras que ChatGPT tenga en cuenta en su respuesta. Pueden influir en las respuestas a las búsquedas web incluso cuando la Memoria está desactivada.",
+        "fix": "Para buscar sin instrucciones personalizadas en una conversación, inicia un chat temporal. Esto también desactiva la Memoria y los complementos para ese chat.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "Las respuestas antiguas siguen siguiendo mis instrucciones anteriores después de editarlas.",
+        "why": "Editar o eliminar tus instrucciones no cambia las respuestas que ya recibiste. Cuando cambias tus instrucciones personalizadas, los cambios se aplican a las respuestas nuevas en los chats que las usan, incluidas las conversaciones existentes.",
+        "fix": "Para eliminar las instrucciones personalizadas de conversaciones anteriores, borra esas conversaciones del historial de chats. Los cambios se aplican a las respuestas nuevas en los chats que las usan, así que solicita una respuesta nueva después de guardar.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      {
+        "symptom": "¿Se compartirán mis instrucciones personalizadas con otras personas?",
+        "why": "Tus instrucciones no se compartirán con quienes vean un enlace compartido. Si usas complementos de terceros, el modelo puede proporcionar a los desarrolladores de complementos información relevante de tus instrucciones.",
+        "fix": "Usa únicamente complementos en los que confíes. No compartas ninguna información que no quieras proporcionar a desarrolladores de complementos de terceros.",
+        "source": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      }
+    ]
+  }
+}
