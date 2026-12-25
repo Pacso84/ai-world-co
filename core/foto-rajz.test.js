@@ -1,6 +1,6 @@
 // 📷 Fotó mód — a képpontok tesztjei (2026-12-25). Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
-import { szinez, rakever, tagit, elmos, osszerak, szinRgb } from './foto-rajz.js';
+import { szinez, rakever, tagit, elmos, osszerak, eltol, szinRgb } from './foto-rajz.js';
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
 const W = 40, H = 30, kep = fn => { const p = new Uint8ClampedArray(W * H * 4); for (let i = 0; i < W * H; i++) p.set([...fn(i % W, i / W | 0), 255], i * 4); return p; };
@@ -34,6 +34,13 @@ t('összerakás: a kitöltés csak az eltüntetett helyre kerül, és a háttér
   const ki = osszerak({ px: szurke(), W, H, kitolt: { px: kep(() => [9, 9, 9]), alfa: maszk((x, y) => x < 5 && y < 5) }, hatter: { mod: 'atlatszo' }, tart: bal });
   assert.deepEqual([pont(ki, 2, 2), pont(ki, 10, 10), pont(ki, 30, 5)[3]], [[9, 9, 9, 255], [100, 120, 140, 255], 0]);
   assert.deepEqual(rakever(szurke(), kep(() => [0, 0, 0]), maszk(() => 0)), szurke());
+});
+t('🖐 mozgatás: a rész az új helyén, a régi helyén a kitöltés; a képről kilógó része elvész; a fénye vele megy', () => {
+  const px = kep((x, y) => (x < 5 && y < 5 ? [200, 0, 0] : [10, 10, 10])), a = maszk((x, y) => x < 5 && y < 5), k = { px, W, H, kitolt: { px: kep(() => [10, 10, 10]), alfa: a } };
+  const ki = osszerak({ ...k, mozgok: [{ alfa: a, dx: 20, dy: 10, feny: null }] }); assert.deepEqual([pont(ki, 2, 2), pont(ki, 22, 12), pont(ki, 26, 12)], [[10, 10, 10, 255], [200, 0, 0, 255], [10, 10, 10, 255]]);
+  const sz = osszerak({ ...k, mozgok: [{ alfa: a, dx: 37, dy: -3, feny: null }] }); assert.deepEqual(pont(sz, 38, 1), [200, 0, 0, 255]); assert.deepEqual(pont(sz, 1, 1), [10, 10, 10, 255]);
+  assert.ok(pont(osszerak({ ...k, mozgok: [{ alfa: a, dx: 20, dy: 10, feny: { fenyero: 50, kontraszt: 0, szinek: 0 } }] }), 22, 12)[1] > 30);
+  const e = eltol(a, W, H, 20, 10); assert.deepEqual([e[12 * W + 22], e[2 * W + 2], e.reduce((s, v) => s + (v > 0), 0)], [255, 0, 25]); assert.equal(eltol(a, W, H, -3, 28).reduce((s, v) => s + (v > 0), 0), 4); assert.ok(eltol(a, W, H, 90, 90).every(v => !v));
 });
 t('szín: hibás értékre fehér', () => { assert.deepEqual(szinRgb('#010203'), [1, 2, 3]); assert.deepEqual(szinRgb('piros'), [255, 255, 255]); });
 if (hiba) { console.log(`\n❌ ${hiba} hiba`); process.exit(1); }

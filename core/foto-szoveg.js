@@ -21,8 +21,9 @@ const en = {
   reszek: {
     tipp: 'Tap anything in the photo that you want to handle separately, or let the AI look for the parts.',
     keres: 'Find the parts', keresUjra: 'Look again', meret: 'The first time, about {mb} MB downloads. Your photo goes nowhere.',
-    modCim: 'What a tap does', mod: { uj: 'Select', add: 'Add', ki: 'Take away' },
-    modTipp: { uj: 'Tap a thing to select it. Tap it again if you only need a smaller piece.', add: 'Tap or paint over what is missing from the selected part.', ki: 'Tap or paint over what does not belong to the selected part.' },
+    modCim: 'What a tap does', mod: { uj: 'Select', add: 'Add', ki: 'Take away', mozgat: "Move" },
+    modTipp: { uj: 'Tap a thing to select it. Tap it again if you only need a smaller piece.', add: 'Tap or paint over what is missing from the selected part.', ki: 'Tap or paint over what does not belong to the selected part.', mozgat: "Drag the selected part to its new place. The empty spot gets filled in." },
+    helyere: "Put it back in its place", mozgatNyil: "Move the part: drag it, or use the arrow keys", ember: "Select the person", emberMeret: "The first time, about {mb} MB downloads.", emberNev: "Person",
     ecset: 'Brush size', lista: 'Parts', fo: 'Main subject', resz: 'Part {n}', hatter: 'Background', kivesz: 'Take out', visszatesz: 'Put back',
     eltuntet: 'Remove from the photo', visszahoz: 'Bring it back', fenye: 'Light', torol: 'Take it off the list',
     nagy: 'This is a large part, so the filled-in area may look blurry.', arnyek: 'If a shadow stays behind, add it to the part first.',
@@ -35,6 +36,7 @@ const en = {
   feny: { tipp: 'Applies to: {x}', egesz: 'the whole photo', egeszGomb: 'Whole photo', fenyero: 'Brightness', kontraszt: 'Contrast', szinek: 'Colors', alap: '↺ Reset' },
   allapot: {
     kesz: 'Done', letoltes: 'Downloading the AI model…', elokeszit: 'Getting the photo ready… (only once)', keres: 'Looking for the parts…', pont: 'Selecting…', kitolt: 'Filling in the empty spot…',
+    ember: "Selecting the person…", nincsEmber: "No person was found in this photo. Tap whatever you want to select.",
     ment: 'Preparing the file…', kicsinyit: 'Large photo: it was scaled down to {n} pixels.', nincsResz: 'No separate part was found. Tap what you want to keep.', semmi: 'Nothing was found here. Try tapping a little further in.',
     elobb: 'Select a part first.'
   },
@@ -61,8 +63,9 @@ const hu = {
   reszek: {
     tipp: 'Koppints arra a képen, amit külön akarsz kezelni, vagy kerestesd meg a részeket az MI-vel.',
     keres: 'Részek megkeresése', keresUjra: 'Keresés újra', meret: 'Első alkalommal kb. {mb} MB-ot tölt le. A képed nem megy sehova.',
-    modCim: 'Mit csináljon a koppintás', mod: { uj: 'Kijelöl', add: 'Hozzáad', ki: 'Elvesz' },
-    modTipp: { uj: 'Koppints egy dologra, és kijelöli. Koppints rá még egyszer, ha csak egy kisebb darabja kell.', add: 'Koppints arra vagy fesd be azt, ami a kijelölt részből hiányzik.', ki: 'Koppints arra vagy fesd be azt, ami nem tartozik a kijelölt részhez.' },
+    modCim: 'Mit csináljon a koppintás', mod: { uj: 'Kijelöl', add: 'Hozzáad', ki: 'Elvesz', mozgat: "Mozgat" },
+    modTipp: { uj: 'Koppints egy dologra, és kijelöli. Koppints rá még egyszer, ha csak egy kisebb darabja kell.', add: 'Koppints arra vagy fesd be azt, ami a kijelölt részből hiányzik.', ki: 'Koppints arra vagy fesd be azt, ami nem tartozik a kijelölt részhez.', mozgat: "Húzd a kijelölt részt az új helyére. Az üres helyét a gép kitölti." },
+    helyere: "Vissza az eredeti helyére", mozgatNyil: "A rész mozgatása: húzd, vagy használd a nyílbillentyűket", ember: "Ember kijelölése", emberMeret: "Első alkalommal kb. {mb} MB-ot tölt le.", emberNev: "Ember",
     ecset: 'Ecset mérete', lista: 'Részek', fo: 'Fő téma', resz: '{n}. rész', hatter: 'Háttér', kivesz: 'Kivétel', visszatesz: 'Visszarakás',
     eltuntet: 'Eltüntetés a képről', visszahoz: 'Visszahozás', fenye: 'Fény', torol: 'Levétel a listáról',
     nagy: 'Ez nagy rész, ezért a kitöltött hely foltos lehet.', arnyek: 'Ha ott marad az árnyéka, előbb add hozzá a részhez.',
@@ -75,6 +78,7 @@ const hu = {
   feny: { tipp: 'Erre hat: {x}', egesz: 'az egész kép', egeszGomb: 'Egész kép', fenyero: 'Fényerő', kontraszt: 'Kontraszt', szinek: 'Színek', alap: '↺ Alaphelyzet' },
   allapot: {
     kesz: 'Kész', letoltes: 'Az MI-modell letöltése…', elokeszit: 'A kép előkészítése… (csak egyszer)', keres: 'A részek keresése…', pont: 'Kijelölés…', kitolt: 'Az üres hely kitöltése…',
+    ember: "Az ember kijelölése…", nincsEmber: "Ezen a képen nem találtam embert. Koppints arra, amit ki szeretnél jelölni.",
     ment: 'A fájl készítése…', kicsinyit: 'Nagy kép: {n} képpontosra kicsinyítettem.', nincsResz: 'Nem találtam külön részt. Koppints arra, amit meg akarsz tartani.', semmi: 'Itt nem találtam semmit. Próbáld kicsit beljebb.',
     elobb: 'Előbb jelölj ki egy részt.'
   },
@@ -101,8 +105,9 @@ const es = {
   reszek: {
     tipp: 'Toca en la foto lo que quieras tratar por separado o deja que la IA busque las partes.',
     keres: 'Buscar las partes', keresUjra: 'Buscar otra vez', meret: 'La primera vez se descargan unos {mb} MB. Tu foto no va a ninguna parte.',
-    modCim: 'Qué hace un toque', mod: { uj: 'Seleccionar', add: 'Añadir', ki: 'Quitar' },
-    modTipp: { uj: 'Toca una cosa para seleccionarla. Tócala otra vez si solo necesitas un trozo más pequeño.', add: 'Toca o pinta lo que le falta a la parte seleccionada.', ki: 'Toca o pinta lo que no pertenece a la parte seleccionada.' },
+    modCim: 'Qué hace un toque', mod: { uj: 'Seleccionar', add: 'Añadir', ki: 'Quitar', mozgat: "Mover" },
+    modTipp: { uj: 'Toca una cosa para seleccionarla. Tócala otra vez si solo necesitas un trozo más pequeño.', add: 'Toca o pinta lo que le falta a la parte seleccionada.', ki: 'Toca o pinta lo que no pertenece a la parte seleccionada.', mozgat: "Arrastra la parte seleccionada a su nuevo sitio. El hueco se rellena solo." },
+    helyere: "Devolver a su sitio", mozgatNyil: "Mover la parte: arrástrala o usa las teclas de flecha", ember: "Seleccionar a la persona", emberMeret: "La primera vez se descargan unos {mb} MB.", emberNev: "Persona",
     ecset: 'Tamaño del pincel', lista: 'Partes', fo: 'Tema principal', resz: 'Parte {n}', hatter: 'Fondo', kivesz: 'Quitar', visszatesz: 'Restaurar',
     eltuntet: 'Eliminar de la foto', visszahoz: 'Recuperar', fenye: 'Luz', torol: 'Sacar de la lista',
     nagy: 'Es una parte grande, así que la zona rellenada puede verse borrosa.', arnyek: 'Si queda su sombra, añádela antes a la parte.',
@@ -115,6 +120,7 @@ const es = {
   feny: { tipp: 'Se aplica a: {x}', egesz: 'toda la foto', egeszGomb: 'Toda la foto', fenyero: 'Brillo', kontraszt: 'Contraste', szinek: 'Colores', alap: '↺ Restablecer' },
   allapot: {
     kesz: 'Listo', letoltes: 'Descargando el modelo de IA…', elokeszit: 'Preparando la foto… (solo una vez)', keres: 'Buscando las partes…', pont: 'Seleccionando…', kitolt: 'Rellenando el hueco…',
+    ember: "Seleccionando a la persona…", nincsEmber: "No se ha encontrado a ninguna persona en esta foto. Toca lo que quieras seleccionar.",
     ment: 'Preparando el archivo…', kicsinyit: 'Foto grande: se ha reducido a {n} píxeles.', nincsResz: 'No se ha encontrado ninguna parte. Toca lo que quieras conservar.', semmi: 'Aquí no se ha encontrado nada. Prueba a tocar un poco más adentro.',
     elobb: 'Primero selecciona una parte.'
   },

@@ -42,20 +42,34 @@ export function maszkMeret(m) {
   };
 }
 
-const paros = (a, b) => { if (a.w !== b.w || a.h !== b.h) throw new Error('foto-mag: eltérő maszkméret'); };
-const kozos = (a, b) => { paros(a, b); let n = 0; for (let i = 0; i < a.d.length; i++) if (a.d[i] > 0 && b.d[i] > 0) n++; return n; };
+/** A maszk más rácsra simán átméretezve. */
+export function atmeretez(m, W, H) {
+  if (m.w === W && m.h === H) return m;
+  const { d, w, h } = m, ki = new Float32Array(W * H);
+  for (let Y = 0, o = 0; Y < H; Y++) {
+    const fy = Math.max(0, Math.min(h - 1, (Y + .5) * h / H - .5)), y0 = fy | 0, y1 = Math.min(h - 1, y0 + 1), b = fy - y0;
+    for (let X = 0; X < W; X++, o++) {
+      const fx = Math.max(0, Math.min(w - 1, (X + .5) * w / W - .5)), x0 = fx | 0, x1 = Math.min(w - 1, x0 + 1), a = fx - x0;
+      ki[o] = (d[y0 * w + x0] * (1 - a) + d[y0 * w + x1] * a) * (1 - b) + (d[y1 * w + x0] * (1 - a) + d[y1 * w + x1] * a) * b;
+    }
+  }
+  return { d: ki, w: W, h: H };
+}
+/** Két maszk közös rácson: az emberkijelölő modellé finomabb, mint a koppintásé → a durvábbat nagyítjuk. */
+const paros = (a, b) => (a.w * a.h >= b.w * b.h ? [a, atmeretez(b, a.w, a.h)] : [atmeretez(a, b.w, b.h), b]);
+const kozos = (x, y) => { const [a, b] = paros(x, y); let n = 0; for (let i = 0; i < a.d.length; i++) if (a.d[i] > 0 && b.d[i] > 0) n++; return n; };
 
 /** Hozzáad: ami bármelyikben benne van. Üres listára null. */
 export function unio(lista) {
   if (!lista.length) return null;
-  const ki = { d: Float32Array.from(lista[0].d), w: lista[0].w, h: lista[0].h };
-  for (const m of lista.slice(1)) { paros(ki, m); for (let i = 0; i < ki.d.length; i++) if (m.d[i] > ki.d[i]) ki.d[i] = m.d[i]; }
+  const { w, h } = lista.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a)), ki = { d: Float32Array.from(atmeretez(lista[0], w, h).d), w, h };
+  for (const x of lista.slice(1)) { const m = atmeretez(x, w, h); for (let i = 0; i < ki.d.length; i++) if (m.d[i] > ki.d[i]) ki.d[i] = m.d[i]; }
   return ki;
 }
 
 /** Elvesz: ami a-ban benne van, b-ben nincs. */
-export function kivon(a, b) {
-  paros(a, b);
+export function kivon(x, y) {
+  const [a, b] = paros(x, y);
   return { w: a.w, h: a.h, d: a.d.map((v, i) => Math.min(v, -b.d[i])) };
 }
 
@@ -146,7 +160,8 @@ export function reszek(jeloltek, max = RESZ_MAX) {
 
 /** Rajta fekszik-e a rész a fő témán (toll a papíron)? A képpontjai legalább felének két ellentétes oldalán is ott a fő téma. Az ilyen
  *  rész a háttér kivételekor magától megmarad: nélküle a témában egy tárgy alakú lyuk tátongana (12-25, a papír és a toll). */
-export function rajtaVan(r, fo) {
+export function rajtaVan(resz, foResz) {
+  const [r, fo] = paros(resz, foResz);
   const { w, h, d } = fo, n = w * h, irany = [new Uint8Array(n), new Uint8Array(n), new Uint8Array(n), new Uint8Array(n)];
   const fut = (t, kezd, lep, db) => { let volt = 0; for (let i = 0, p = kezd; i < db; i++, p += lep) { if (d[p] > 0) volt = 1; t[p] = volt; } };
   for (let y = 0; y < h; y++) { fut(irany[0], y * w, 1, w); fut(irany[1], y * w + w - 1, -1, w); }
@@ -185,12 +200,39 @@ export const kepFajl = f => !!f && (/^image\//.test(f.type || '') || (!f.type &&
  *  a legnagyobb olyat, ami annak egy érezhetően kisebb darabja. Nincs ilyen → null. */
 export function valaszt(jeloltek, benne = null) {
   if (!benne) return jeloltek.length ? jeloltek.reduce((a, b) => (b.jo > a.jo ? b : a)).m : null;
-  const n = maszkMeret(benne).px, jo = jeloltek.filter(j => { const px = maszkMeret(j.m).px; return px < .75 * n && kozos(j.m, benne) > BENNE * px; });
+  // arányokkal számol, mert a két maszk rácsa eltérhet
+  const n = maszkMeret(benne).ter, jo = jeloltek.filter(j => j.ter < .75 * n && kozosTer(j.m, benne) > BENNE * j.ter);
   return jo.length ? jo.reduce((a, b) => (b.ter > a.ter ? b : a)).m : null;
 }
 
 /** Elvételnél a koppintott darab: a legnagyobb, ami a részből legalább a harmadát meghagyja (különben az egész rész eltűnne). */
 export function elvesz(jeloltek, resz) {
-  const n = maszkMeret(resz).px, jo = jeloltek.filter(j => kozos(j.m, resz) < .67 * n);
+  const n = maszkMeret(resz).ter, jo = jeloltek.filter(j => kozosTer(j.m, resz) < .67 * n);
   return jo.length ? jo.reduce((a, b) => (b.ter > a.ter ? b : a)).m : null;
+}
+
+/** A közös terület a kép arányában. */
+function kozosTer(a, b) { return kozos(a, b) / Math.max(a.w * a.h, b.w * b.h); }
+/** Ugyanaz a két rész? (átfedés / együtt) */
+export function ugyanaz(a, b) { const k = kozosTer(a, b); return k / (maszkMeret(a).ter + maszkMeret(b).ter - k) > AZONOS; }
+
+/** Az emberkijelölő modell áttetszősége (0..1) → maszk: az alfa() 0,6-os alapértékével pontosan ugyanazt az áttetszőséget adja (hajszálak). */
+export const mattMaszk = (matt, w, h) => ({ w, h, d: Float32Array.from(matt, a => (a - .5) * 1.2 || -.001) });
+
+/**
+ * Tényleg embert talált a modell? Ember nélküli képen is ad foszlányokat, de bizonytalanul.
+ * Mérve 12-25 (24 kép): embernél a biztos rész 87–92%, tárgynál és állatnál legfeljebb 73%, félig felismert rajzfiguránál 80%.
+ */
+export function vanEmber(matt) {
+  let ter = 0, laz = 0, biz = 0;
+  for (const a of matt) { if (a > .05) laz++; if (a > .5) ter++; if (a > .95) biz++; }
+  return ter > .005 * matt.length && biz > .82 * laz;
+}
+
+/** A mozgatás határa: a rész fele mindig a képen marad, hogy ne lehessen elveszíteni. dx, dy a kép arányában. */
+export function mozgasHatar(m, dx, dy) {
+  const b = maszkMeret(m).doboz;
+  if (!b) return [0, 0];
+  const kx = (b[0] + b[2]) / 2 / m.w, ky = (b[1] + b[3]) / 2 / m.h;
+  return [Math.max(-kx, Math.min(1 - kx, dx)), Math.max(-ky, Math.min(1 - ky, dy))];
 }

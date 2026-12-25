@@ -4,8 +4,8 @@
 // A LÁNC: megnyit → (koppintás / keresés → foto-worker.js) → beallitas() → alkalmaz() → rajzol(). Minden változás EGY lépés a
 // történetben; az állapot csak azonosítókat tárol, a maszkok a `maszkok` térképben vannak. Kérés nélkül semmi nem töltődik le.
 // Az előnézet ≤ 1024 képpontos, a letöltött fájl a teljes méretű (≤ 2048) képből készül, ugyanazzal az összerakóval.
-import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, rajtaVan, kepFajl } from './foto-mag.js';
-import { osszerak, tagit, vanFeny, FENY_ALAP } from './foto-rajz.js';
+import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, rajtaVan, ugyanaz, mozgasHatar, kepFajl } from './foto-mag.js';
+import { osszerak, szinez, eltol, tagit, vanFeny, FENY_ALAP } from './foto-rajz.js';
 import { tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore } from './szerkeszto-mag.js';
 import { mentes } from './mentes.js';
 import { ebrenTart, ebrenEngedd } from './ebren.js';
@@ -28,7 +28,8 @@ const tolt = (s, o) => Object.entries(o).reduce((a, [k, v]) => a.split('{' + k +
 const ujMaszk = (m) => { const id = 'm' + (++st.sorsz); maszkok.set(id, m); return id; };
 const resz = (id) => st.beall.reszek.find((r) => r.id === id);
 const kijelolt = () => resz(st.kij);
-const nev = (r) => (r.fo ? T.reszek.fo : tolt(T.reszek.resz, { n: r.n }));
+const mozdult = (r) => !!(r.dx || r.dy);
+const nev = (r) => (r.ember ? T.reszek.emberNev : r.fo ? T.reszek.fo : tolt(T.reszek.resz, { n: r.n }));
 const lathato = () => st.beall.reszek.filter((r) => !r.eltunt);
 const alfaja = (id) => { if (!alfak.has(id)) alfak.set(id, alfa(maszkok.get(id), st.w, st.h)); return alfak.get(id); };
 function vaszonra(px, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(px, w, h), 0, 0); return c; }
@@ -48,7 +49,7 @@ function allapot() {
   if ($('fmAllapot').textContent !== sz) $('fmAllapot').textContent = sz;
   $('fmSzazalek').textContent = munka && munka.szazalek !== null ? munka.szazalek + '%' : '';
   const all = !!munka || !st.file;
-  ['fmLetolt', 'fmMegoszt', 'fmKeres', 'fmKeres2', 'fmEltuntet'].forEach((id) => { $(id).disabled = all; });
+  ['fmLetolt', 'fmMegoszt', 'fmKeres', 'fmKeres2', 'fmEmber', 'fmEmber2', 'fmHelyere', 'fmEltuntet'].forEach((id) => { $(id).disabled = all; });
 }
 
 // ── a kijelölő modell munkása ────────────────────────────────────────────────
@@ -68,14 +69,15 @@ function munkasUzenet({ data }) {
   if (v) v.igen(data);
 }
 function kuld(kulcs, uzenet, atad) { return new Promise((igen, nem) => { varok.set(kulcs, { igen, nem }); munkas.postMessage(uzenet, atad || []); }); }
+function munkasIndit() {
+  if (munkas) return;
+  munkas = new Worker(new URL('./foto-worker.js', import.meta.url), { type: 'module' });
+  munkas.onmessage = munkasUzenet;
+  munkas.onerror = (e) => munkasLeall(new Error(e.message || 'WORKER'));
+}
 /** A kép előkészítése (képenként egyszer), az első alkalommal a modell letöltésével. */
 function elokeszit() {
   if (elokeszites) return elokeszites;
-  if (!munkas) {
-    munkas = new Worker(new URL('./foto-worker.js', import.meta.url), { type: 'module' });
-    munkas.onmessage = munkasUzenet;
-    munkas.onerror = (e) => munkasLeall(new Error(e.message || 'WORKER'));
-  }
   const px = new Uint8ClampedArray(st.px);
   elokeszites = kuld('kep', { tipus: 'kep', W: st.w, H: st.h, px }, [px.buffer]).then(() => { betoltve = true; });
   return elokeszites;
@@ -83,13 +85,14 @@ function elokeszit() {
 /** Egy kérés a modellnek; null, ha közben új kép jött vagy hiba volt (a hibát kiírja). */
 async function kerd(tipus, adat) {
   if (munka || !st.file) return null;
-  const gen = st.gen;
-  dolgozik(T.allapot[tipus === 'pont' ? 'pont' : 'keres']);
+  const gen = st.gen, szoveg = T.allapot[tipus === 'reszek' ? 'keres' : tipus];
+  dolgozik(szoveg);
   let v = null, hiba = '';
   try {
-    await elokeszit();
+    munkasIndit();
+    if (tipus !== 'ember') await elokeszit();   // az emberkijelölőnek nem kell a koppintás-modell letöltése
     if (gen !== st.gen) return null;
-    dolgozik(T.allapot[tipus === 'pont' ? 'pont' : 'keres']);
+    dolgozik(szoveg);
     const id = 'k' + (++kerdesSzam);
     v = await kuld(id, Object.assign({ tipus, id }, adat));
   } catch (e) { if (gen !== st.gen) return null; console.warn('[foto] kijelölés:', e); hiba = T.hiba.modell; }
@@ -112,7 +115,7 @@ function alkalmaz() {
 }
 
 /** Új rész a listába (a fő téma és a koppintott rész megmarad a háttér kivételekor). */
-const ujResz = (m, n, extra) => Object.assign({ id: 'r' + (++st.sorsz), n, m: ujMaszk(m), fo: false, tart: true, eltunt: false, feny: FENY_ALAP }, extra);
+const ujResz = (m, n, extra) => Object.assign({ id: 'r' + (++st.sorsz), n, m: ujMaszk(m), fo: false, tart: true, eltunt: false, dx: 0, dy: 0, feny: FENY_ALAP }, extra);
 const kovSzam = () => st.beall.reszek.reduce((a, r) => Math.max(a, r.n), 0) + 1;
 
 async function keres() {
@@ -120,13 +123,28 @@ async function keres() {
   if (!v) return;
   const fo = v.reszek[v.fo], uj = v.reszek.filter((r) => !r.hatter).map((r, i) => ujResz(foltTisztit(r.m), i + 1, { fo: r === fo, tart: r === fo || (!!fo && rajtaVan(r.m, fo.m)) }));
   // ami a látogató saját kijelölése volt, megmarad az új találatok előtt
-  const sajat = st.beall.reszek.filter((r) => r.sajat || r.eltunt || vanFeny(r.feny)).map((r, i) => Object.assign({}, r, { fo: false, n: uj.length + i + 1 }));
+  const sajat = st.beall.reszek.filter((r) => r.sajat || r.eltunt || mozdult(r) || vanFeny(r.feny)).map((r, i) => Object.assign({}, r, { fo: false, n: uj.length + i + 1 }));
   if (!uj.length) { uzen(T.allapot.nincsResz); return; }
   st.kij = uj[0].id;
   beallitas({ reszek: uj.concat(sajat) });
 }
 
-const benne = (r, x, y) => { const m = maszkok.get(r.m); return m.d[Math.min(m.h - 1, y * m.h | 0) * m.w + Math.min(m.w - 1, x * m.w | 0)] > 0; };
+let emberVolt = false;
+/** „Ember kijelölése”: a képen lévő ember(ek) egy részként; a háttér kivételekor ő marad (a látogató saját kijelöléseivel). */
+async function ember() {
+  const px = new Uint8ClampedArray(st.px), v = await kerd('ember', { W: st.w, H: st.h, px });
+  if (!v) return;
+  emberVolt = true;
+  if (!v.m) { felulet(); uzen(T.allapot.nincsEmber); return; }
+  const m = foltTisztit(v.m), regi = st.beall.reszek.find((r) => !r.eltunt && !mozdult(r) && (r.ember || ugyanaz(maszkok.get(r.m), m)));
+  // ami eddig is ő volt (egy korábbi találat), annak a helyére lép a pontosabb kijelölés
+  const uj = regi ? Object.assign({}, regi, { m: ujMaszk(m), ember: true, fo: false, tart: true }) : ujResz(m, kovSzam(), { ember: true });
+  const tobbi = st.beall.reszek.filter((r) => r !== regi).map((r) => (r.sajat || !r.tart ? r : Object.assign({}, r, { tart: false })));
+  st.kij = uj.id;
+  beallitas({ reszek: [uj].concat(tobbi) });
+}
+
+const benne = (r, a, b) => { const x = a - r.dx, y = b - r.dy, m = maszkok.get(r.m); return x >= 0 && y >= 0 && x < 1 && y < 1 && m.d[Math.min(m.h - 1, y * m.h | 0) * m.w + Math.min(m.w - 1, x * m.w | 0)] > 0; };
 async function koppint(x, y) {
   const mod = st.mod, akt = kijelolt();
   if (mod === 'uj') {
@@ -142,8 +160,10 @@ async function koppint(x, y) {
     beallitas({ reszek: st.beall.reszek.concat(r) });
     return;
   }
+  if (mod === 'mozgat') return;
   if (!akt) { uzen(T.allapot.elobb); return; }
-  const v = await kerd('pont', { x, y }), regi = resz(akt.id);
+  // az elmozgatott részt az eredeti helyén ismeri a modell
+  const v = await kerd('pont', { x: Math.max(0, Math.min(.999, x - akt.dx)), y: Math.max(0, Math.min(.999, y - akt.dy)) }), regi = resz(akt.id);
   if (!v || !regi) return;
   const alap = maszkok.get(regi.m), m = mod === 'add' ? valaszt(v.jeloltek) : elvesz(v.jeloltek, alap);
   if (!m) { uzen(T.allapot.semmi); return; }
@@ -151,7 +171,7 @@ async function koppint(x, y) {
 }
 
 // ── eltüntetés: a helyét a kitöltő modell pótolja ────────────────────────────
-const eltuntek = () => st.beall.reszek.filter((r) => r.eltunt);
+const eltuntek = () => st.beall.reszek.filter((r) => r.eltunt || mozdult(r));   // ezek eredeti helyét kell kitölteni
 const kitoltKulcs = () => eltuntek().map((r) => r.m).sort().join('+');
 let kitolto = null, kitoltFut = '', kitoltVolt = false;
 function kitoltLeall() { if (kitolto) kitolto.terminate(); kitolto = null; kitoltFut = ''; }
@@ -171,7 +191,7 @@ function kitoltKer() {
     console.warn('[foto] kitöltés:', e);
     kitoltLeall();
     dolgozik(null);
-    st.tort = tortenetAtir(st.tort, (b) => Object.assign({}, b, { reszek: b.reszek.map((r) => (r.eltunt && !kitoltesek.has(r.m) ? Object.assign({}, r, { eltunt: false }) : r)) }));
+    st.tort = tortenetAtir(st.tort, (b) => Object.assign({}, b, { reszek: b.reszek.map((r) => ((r.eltunt || mozdult(r)) && !kitoltesek.has(r.m) ? Object.assign({}, r, { eltunt: false, dx: 0, dy: 0 }) : r)) }));
     tortenetre(st.tort);
     uzen(T.hiba.kitolt);
   };
@@ -191,10 +211,16 @@ function kitoltKer() {
 }
 
 // ── rajzolás ─────────────────────────────────────────────────────────────────
+let rejtve = null;   // a húzás alatt álló rész: a képről hiányzik, a jelölő vászon mutatja az ujj alatt
 let huzott = null;   // húzás közbeni, még nem mentett beállítás (csúszka)
 /** Az összerakó bemenete az előnézethez vagy a teljes mérethez. */
 function kepLeiras(W, H, px, alf) {
-  const b = huzott || st.beall, lat = b.reszek.filter((r) => !r.eltunt), tart = megtartott(lat.filter((r) => r.tart).map((r) => maszkok.get(r.m)));
+  const b = huzott || st.beall, lat = b.reszek.filter((r) => !r.eltunt), all = lat.filter((r) => !mozdult(r)), tart = megtartott(all.filter((r) => r.tart).map((r) => maszkok.get(r.m)));
+  const mozgok = lat.filter((r) => mozdult(r) && r.id !== rejtve).map((r) => ({ alfa: alf(r.m), dx: Math.round(r.dx * W), dy: Math.round(r.dy * H), feny: r.feny, tart: r.tart }));
+  // ami a képen marad: a helyben lévő megtartott részek és az elmozgatottak az ÚJ helyükön
+  const ujHely = b.hatter.mod === 'ki' ? [] : mozgok.filter((r) => r.tart).map((r) => eltol(r.alfa, W, H, r.dx, r.dy));
+  let marad = b.hatter.mod === 'ki' ? null : tart ? alfa(tart, W, H) : ujHely.length ? new Uint8ClampedArray(W * H) : null;
+  ujHely.forEach((a) => { for (let i = 0; i < a.length; i++) if (a[i] > marad[i]) marad[i] = a[i]; });
   const k = kitoltesek.get(kitoltKulcs()), teljes = W !== st.w;
   let kitolt = k || null;
   if (k && teljes) {
@@ -202,8 +228,7 @@ function kepLeiras(W, H, px, alf) {
     kitolt = { px: kepPx(vaszonra(k.px, st.w, st.h), W, H), alfa: alfa(m, W, H) };
   }
   const hatter = Object.assign({}, b.hatter, b.hatter.mod === 'kep' && st.hatterKep ? { px: kepPx(st.hatterKep, W, H, true) } : null);
-  return { px, W, H, kitolt, hatter, tart: b.hatter.mod === 'ki' || !tart ? null : alfa(tart, W, H),
-    fenyek: [{ alfa: null, feny: b.feny }].concat(lat.map((r) => ({ alfa: vanFeny(r.feny) ? alf(r.m) : null, feny: r.feny }))) };
+  return { px, W, H, kitolt, hatter, tart: marad, egesz: b.feny, mozgok, fenyek: all.map((r) => ({ alfa: vanFeny(r.feny) ? alf(r.m) : null, feny: r.feny })) };
 }
 let keret = 0;
 function rajzol() { if (!keret) keret = requestAnimationFrame(() => { keret = 0; if (st.file) kirajzol(); }); }
@@ -223,7 +248,9 @@ function jelolRajzol(maszk) {
   const { w, h } = st, g = jelol.getContext('2d'), r = kijelolt();
   g.clearRect(0, 0, w, h);
   if (!r || r.eltunt || st.eredeti || st.panel === 'hatter') return;
-  const a = maszk ? alfa(maszk, w, h) : alfaja(r.m), v = Math.max(1, Math.round(w / 420)), d = g.createImageData(w, h), o = d.data;
+  let a = maszk ? alfa(maszk, w, h) : alfaja(r.m);
+  if (mozdult(r)) a = eltol(a, w, h, Math.round(r.dx * w), Math.round(r.dy * h));
+  const v = Math.max(1, Math.round(w / 420)), d = g.createImageData(w, h), o = d.data;
   for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
     if (a[i] < 128) continue;
     const szel = x < v || y < v || x >= w - v || y >= h - v || a[i - v] < 128 || a[i + v] < 128 || a[i - v * w] < 128 || a[i + v * w] < 128;
@@ -268,20 +295,26 @@ function lista() {
 }
 function felulet() {
   const b = st.beall, r = kijelolt(), n = b.reszek.length, van = n > 0;
+  if (st.mod === 'mozgat' && (!r || r.eltunt)) st.mod = 'uj';   // nincs mit mozgatni: a koppintás megint kijelöl
   lista();
   app.dataset.mod = st.mod;
   $('fmMuv').hidden = !r;
   valasztoJelol($('fmMod').querySelectorAll('[data-opc]'), st.mod);
   $('fmModTipp').textContent = T.reszek.modTipp[st.mod];
-  $('fmEcsetSor').hidden = st.mod === 'uj';
+  $('fmEcsetSor').hidden = st.mod !== 'add' && st.mod !== 'ki';
+  // mozgatásnál a kép billentyűzettel is elérhető (nyilak)
+  if (st.mod === 'mozgat' && r) { jelol.tabIndex = 0; jelol.removeAttribute('aria-hidden'); } else { jelol.removeAttribute('tabindex'); jelol.setAttribute('aria-hidden', 'true'); }
+  $('fmEmberMeret').hidden = emberVolt;
+  $('fmMod').querySelector('[data-opc="mozgat"]').disabled = !r || r.eltunt;
   if (r) {
+    $('fmHelyere').hidden = !mozdult(r) || r.eltunt;
     $('fmEltuntet').textContent = r.eltunt ? T.reszek.visszahoz : T.reszek.eltuntet;
     const nagy = maszkMeret(maszkok.get(r.m)).ter > NAGY_RESZ;
     $('fmKitoltTipp').textContent = r.eltunt ? '' : (nagy ? T.reszek.nagy : T.reszek.arnyek) + (kitoltVolt ? '' : ' ' + $('fmKitoltTipp').dataset.elso);
     $('fmFenye').disabled = r.eltunt;
   }
   [['fmKeres', 'fmMeret'], ['fmKeres2', 'fmMeret2']].forEach(([g, m]) => { $(g).querySelector('.sz-gomb-l').textContent = van ? T.reszek.keresUjra : T.reszek.keres; $(m).hidden = betoltve; });
-  $('fmKeres2').hidden = van;
+  $('fmKeres2').hidden = $('fmEmber2').hidden = van;
   $('fmLista').parentElement.toggleAttribute('data-van', van);   // vannak részek → a lista kerül felülre, a kereső alá
   app.querySelectorAll('[data-ai]').forEach((x) => { x.hidden = !vanVissza(st.tort); });
   // háttér
@@ -365,19 +398,47 @@ function hely(e) {
   return [(e.clientX - b.left - (b.width - st.w * k) / 2) / (st.w * k), (e.clientY - b.top - (b.height - st.h * k) / 2) / (st.h * k)];
 }
 const kepen = ([x, y]) => x >= 0 && y >= 0 && x < 1 && y < 1;
+/** A kijelölt rész képe a húzáshoz (a saját fényével): csak ezt toljuk, a teljes képet nem számoljuk újra minden mozdulatnál. */
+function kivagott(r) {
+  const px = szinez(szinez(new Uint8ClampedArray(st.px), null, st.beall.feny), null, r.feny), a = alfaja(r.m);
+  for (let i = 0; i < a.length; i++) px[i * 4 + 3] = a[i];
+  return vaszonra(px, st.w, st.h);
+}
+function mozgatas(e, v) {
+  const r = resz(v.resz), p = hely(e);
+  if (!r || munka) return;
+  if (!v.fest) { if (Math.hypot(e.clientX - v.x, e.clientY - v.y) < 4) return; v.fest = true; v.kep = kivagott(r); rejtve = r.id; rajzol(); }
+  v.hova = mozgasHatar(maszkok.get(r.m), r.dx + p[0] - v.utolso[0], r.dy + p[1] - v.utolso[1]);
+  const g = jelol.getContext('2d');
+  g.clearRect(0, 0, st.w, st.h);
+  g.drawImage(v.kep, Math.round(v.hova[0] * st.w), Math.round(v.hova[1] * st.h));
+}
+jelol.addEventListener('keydown', (e) => {
+  const l = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], r = kijelolt();
+  if (!l || st.mod !== 'mozgat' || !r || munka) return;
+  e.preventDefault();
+  const n = e.shiftKey ? .05 : .01, [dx, dy] = mozgasHatar(maszkok.get(r.m), r.dx + l[0] * n, r.dy + l[1] * n);
+  reszValt(r.id, { dx, dy });
+});
+
 let vonas = null;   // { id, x, y, utolso, fest, maszk }
 jelol.addEventListener('pointerdown', (e) => {
   if (!st.file || !e.isPrimary || e.button) return;
   vonas = { id: e.pointerId, x: e.clientX, y: e.clientY, utolso: hely(e), fest: false, maszk: null, resz: st.kij };
+  if (st.mod === 'mozgat') {   // egy másik részt megfogva azt viszi
+    const p = vonas.utolso, akt = kijelolt(), masik = !(akt && benne(akt, p[0], p[1])) && lathato().find((r) => benne(r, p[0], p[1]));
+    if (masik) { st.kij = vonas.resz = masik.id; felulet(); rajzol(); }
+  }
   if (st.mod !== 'uj') jelol.setPointerCapture(e.pointerId);
 });
 jelol.addEventListener('pointermove', (e) => {
   const v = vonas, r = kijelolt();
+  if (v && v.id === e.pointerId && st.mod === 'mozgat') { mozgatas(e, v); return; }
   if (!v || v.id !== e.pointerId || st.mod === 'uj' || !r || r.eltunt || munka) return;
   if (!v.fest && Math.hypot(e.clientX - v.x, e.clientY - v.y) < 6) return;
   v.fest = true;
   const [x0, y0] = v.utolso, p = hely(e), R = $('fmEcset').value / 200, n = Math.max(1, Math.ceil(Math.hypot(p[0] - x0, p[1] - y0) / (R / 2)));
-  v.maszk = ecset(v.maszk || maszkok.get(r.m), Array.from({ length: n + 1 }, (_, i) => [x0 + (p[0] - x0) * i / n, y0 + (p[1] - y0) * i / n]), R, st.mod === 'add');
+  v.maszk = ecset(v.maszk || maszkok.get(r.m), Array.from({ length: n + 1 }, (_, i) => [x0 + (p[0] - x0) * i / n - r.dx, y0 + (p[1] - y0) * i / n - r.dy]), R, st.mod === 'add');
   v.utolso = p;
   jelolRajzol(v.maszk);
 });
@@ -385,11 +446,17 @@ jelol.addEventListener('pointerup', (e) => {
   const v = vonas;
   vonas = null;
   if (!v || v.id !== e.pointerId) return;
+  if (v.hova) {
+    rejtve = null;
+    const [dx, dy] = v.hova;
+    if (resz(v.resz)) reszValt(v.resz, Math.hypot(dx, dy) < .004 ? { dx: 0, dy: 0 } : { dx, dy }); else rajzol();   // majdnem a helyén: pontosan a helyére
+    return;
+  }
   if (v.fest) { if (v.maszk && resz(v.resz)) reszValt(v.resz, { m: ujMaszk(v.maszk), sajat: true }); return; }
   const p = hely(e);
   if (Math.hypot(e.clientX - v.x, e.clientY - v.y) < 10 && kepen(p)) koppint(p[0], p[1]);
 });
-jelol.addEventListener('pointercancel', () => { vonas = null; rajzol(); });
+jelol.addEventListener('pointercancel', () => { vonas = null; rejtve = null; rajzol(); });
 
 // ── panelek ──────────────────────────────────────────────────────────────────
 function panelMutat(id, nyitva) {
@@ -432,6 +499,8 @@ $('fmLista').addEventListener('click', (e) => {
 });
 $('fmMod').addEventListener('click', (e) => { const g = e.target.closest('[data-opc]'); if (g) { st.mod = g.dataset.opc; felulet(); } });
 $('fmKeres').addEventListener('click', keres);
+['fmEmber', 'fmEmber2'].forEach((id) => $(id).addEventListener('click', ember));
+$('fmHelyere').addEventListener('click', () => reszValt(st.kij, { dx: 0, dy: 0 }));
 $('fmKeres2').addEventListener('click', keres);
 $('fmEltuntet').addEventListener('click', () => eltuntetValt(st.kij));
 $('fmFenye').addEventListener('click', () => panelMutat('feny', true));

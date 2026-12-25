@@ -83,18 +83,37 @@ export function elmos(px, W, H, tart, ero) {
   return ki;
 }
 
+/** Az alfa eltolva (egész képponttal); ami kilóg a képről, elvész. */
+export function eltol(alfa, W, H, dx, dy) {
+  const ki = new Uint8ClampedArray(W * H), x0 = Math.max(0, dx), x1 = Math.min(W, W + dx);
+  if (x1 > x0) for (let y = Math.max(0, dy); y < Math.min(H, H + dy); y++) ki.set(alfa.subarray((y - dy) * W + x0 - dx, (y - dy) * W + x1 - dx), y * W + x0);
+  return ki;
+}
+
+/** Az elmozgatott rész rárajzolása az új helyére: a forrás az EREDETI kép (a ki-ből a kitöltés már eltüntette). */
+function athelyez(ki, px, W, H, { alfa, dx, dy, feny }, egesz) {
+  const f = new Uint8ClampedArray(px);
+  szinez(f, alfa, egesz); szinez(f, alfa, feny);
+  for (let y = Math.max(0, dy); y < Math.min(H, H + dy); y++) for (let x = Math.max(0, dx); x < Math.min(W, W + dx); x++) {
+    const i = (y - dy) * W + x - dx, a = alfa[i] / 255, o = (y * W + x) * 4;
+    if (a) for (let c = 0; c < 3; c++) ki[o + c] += (f[i * 4 + c] - ki[o + c]) * a;
+  }
+}
+
 /** '#rrggbb' → [r, g, b]; hibásra fehér. */
 export const szinRgb = s => { const m = /^#([0-9a-f]{6})$/i.exec(s || ''); return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : [255, 255, 255]; };
 
 /**
- * A kész kép: eredeti → kitöltés az eltüntetett helyeken → fény → háttér. A bemenetet nem módosítja.
- * @param {{ px, W, H, kitolt?: {px, alfa}, fenyek?: [{alfa, feny}], hatter?: {mod: 'ki'|'atlatszo'|'szin'|'elmosas'|'kep', szin?, ero?, px?}, tart?: alfa }} k
+ * A kész kép: eredeti → kitöltés az eltüntetett és elmozgatott részek helyén → fény → az elmozgatott részek → háttér. A bemenetet nem módosítja.
+ * @param {{ px, W, H, kitolt?: {px, alfa}, fenyek?: [{alfa, feny}], egesz?: feny, mozgok?: [{alfa, dx, dy, feny}], hatter?: {mod: 'ki'|'atlatszo'|'szin'|'elmosas'|'kep', szin?, ero?, px?}, tart?: alfa }} k
  *   tart nélkül (nincs kiválasztott rész) a háttér érintetlen marad: sosem lesz üres a kép.
  */
-export function osszerak({ px, W, H, kitolt = null, fenyek = [], hatter = { mod: 'ki' }, tart = null }) {
+export function osszerak({ px, W, H, kitolt = null, egesz = null, fenyek = [], mozgok = [], hatter = { mod: 'ki' }, tart = null }) {
   const ki = new Uint8ClampedArray(px);
   if (kitolt) rakever(ki, kitolt.px, kitolt.alfa);
+  szinez(ki, null, egesz);
   for (const f of fenyek) szinez(ki, f.alfa, f.feny);
+  for (const m of mozgok) athelyez(ki, px, W, H, m, egesz);
   if (!tart || hatter.mod === 'ki') return ki;
   if (hatter.mod === 'atlatszo') { for (let i = 0; i < tart.length; i++) ki[i * 4 + 3] = tart[i]; return ki; }
   const [r, g, b] = szinRgb(hatter.szin), mogotte = hatter.mod === 'elmosas' ? elmos(ki, W, H, tart, hatter.ero || 50) : hatter.mod === 'kep' ? hatter.px : null;

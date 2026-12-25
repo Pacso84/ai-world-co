@@ -1,6 +1,6 @@
 // 📷 Fotó mód — a tiszta mag tesztjei (2026-12-25). Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
-import { maszkMeret, unio, kivon, ecset, lyukTomes, racs, pontKell, foltTisztit, jelolt, reszek, foTema, rajtaVan, megtartott, alfa } from './foto-mag.js';
+import { maszkMeret, unio, kivon, ecset, lyukTomes, racs, pontKell, foltTisztit, jelolt, reszek, foTema, rajtaVan, ugyanaz, mattMaszk, vanEmber, mozgasHatar, megtartott, alfa } from './foto-mag.js';
 
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
@@ -22,7 +22,9 @@ t('hozzáad / elvesz / ecset; az eredeti maszk nem változik', () => {
   const e = ecset(a, [[.75, .5]], .05); assert.ok(be(e, 60, 30) && !be(a, 60, 30));
   assert.ok(!be(ecset(a, [[.25, .33]], .05, false), 20, 20));
   assert.equal(unio([]), null);
-  assert.throws(() => unio([a, rajz(() => 0, 10, 10)]), /eltérő/);
+  // 12-25: az emberkijelölő maszkja finomabb rácsú → közös rácson számol, nem hasal el
+  const finom = rajz((x, y) => x >= 100 && x < 140 && y >= 40, 160, 120), v = unio([a, finom]); assert.deepEqual([v.w, v.h], [160, 120]); assert.ok(be(v, 40, 40) && be(v, 120, 100) && !be(v, 5, 5));
+  assert.ok(!be(kivon(a, rajz(x => x < 40, 160, 120)), 24, 24) && ugyanaz(a, rajz((x, y) => x >= 20 && x < 60 && y >= 20 && y < 60, 160, 120)) && !ugyanaz(a, finom));
 });
 t('lyuktömés: a belső lyuk betömve, a kép széléig érő rés marad, a nagy lyuk a korlát fölött marad', () => {
   const m = rajz((x, y) => x >= 10 && x < 70 && y >= 10 && y < 50 && !(x >= 30 && x < 36 && y >= 20 && y < 26));
@@ -59,6 +61,16 @@ t('ugyanaz kétszer = egy rész; csak hátteres kép → nincs fő téma; legfel
 t('🐛 12-25 a toll a papíron megmarad a papírral; a tárgy mellett álló rész nem', () => {
   const papir = kivon(doboz(10, 10, 70, 50), doboz(25, 20, 55, 28));
   assert.equal(rajtaVan(doboz(25, 20, 55, 28), papir), true); assert.equal(rajtaVan(doboz(71, 15, 79, 40), papir), false); assert.equal(rajtaVan(doboz(20, 51, 60, 58), papir), false);
+});
+t('👤 az ember áttetszősége változatlanul jön vissza (hajszálak); 🖐 mozgatásnál a rész fele a képen marad', () => {
+  const a = alfa(mattMaszk([0, .25, .5, 1], 2, 2), 2, 2); [0, 64, 128, 255].forEach((v, i) => assert.ok(Math.abs(a[i] - v) <= 1, i + ': ' + a[i]));
+  assert.ok(!(mattMaszk([.5], 1, 1).d[0] > 0));
+  const m = doboz(20, 15, 40, 45); assert.deepEqual(mozgasHatar(m, .1, -.1), [.1, -.1]); assert.deepEqual(mozgasHatar(m, 9, -9), [.625, -.5]);
+});
+t('👤 tárgyfotón a foszlányok nem számítanak embernek (12-25: egy papírgombócos képre „Ember” részt adott)', () => {
+  const matt = (biz, puha) => Array.from({ length: 1000 }, (_, i) => (i < biz ? 1 : i < biz + puha ? .6 : 0));
+  assert.ok(vanEmber(matt(87, 13)) && vanEmber(matt(446, 54)));   // a mért legrosszabb emberes arány is átmegy
+  for (const m of [matt(60, 40), matt(73, 27), matt(80, 20), matt(3, 0), matt(0, 0)]) assert.ok(!vanEmber(m));
 });
 t('választás nélkül nincs háttérkivétel (nem lesz üres kép)', () => assert.equal(megtartott([]), null));
 t('🐛 12-25 szellemkép: az elszórt folt eltűnik, a bizonytalan háttér teljesen átlátszó; a kis KIVÁLASZTOTT tárgy marad', () => {

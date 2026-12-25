@@ -13,9 +13,9 @@ import { fotoSzoveg } from './foto-szoveg.js';
 
 export const FOTO_MOD_BE = false;
 export const FOTO_VEZERLO = 'foto-kapu.js';
-/** Az első használat letöltése, MB (mérve 12-25, tömörítve): kijelölő = SlimSAM 13,8 + futtató 4,9; kitöltő = MI-GAN 28,1 + 2,8. */
-export const FOTO_MB = { kijelolo: 19, kitolto: 31 };
-export const FOTO_LICENCEK = [['SlimSAM', 'https://github.com/czg1225/SlimSAM', 'Apache-2.0'], ['MI-GAN', 'https://github.com/Picsart-AI-Research/MI-GAN', 'MIT']];
+/** Az első használat letöltése, MB (mérve 12-25, tömörítve): kijelölő = SlimSAM 13,8 + futtató 4,9; kitöltő = MI-GAN 28,1 + 2,8; ember = MODNet 6,3 + 4,9. */
+export const FOTO_MB = { kijelolo: 19, kitolto: 31, ember: 12 };
+export const FOTO_LICENCEK = [['SlimSAM', 'https://github.com/czg1225/SlimSAM', 'Apache-2.0'], ['MI-GAN', 'https://github.com/Picsart-AI-Research/MI-GAN', 'MIT'], ['MODNet', 'https://github.com/ZHKKKe/MODNet', 'Apache-2.0']];
 export const HATTEREK = ['ki', 'atlatszo', 'szin', 'elmosas', 'kep'];
 export const FOTO_ESZKOZOK = [['reszek', 'felirat'], ['hatter', 'kep'], ['feny', 'csend']];   // [azonosító, melyik eszköz színe]
 const SZINEK = ['#ffffff', '#17150f', '#e8dfcc', '#bcd4c6', '#c9d8ea', '#f0c9bd'];
@@ -24,6 +24,7 @@ const RAJZ = {
   reszek: eszkSvg('<path d="M12 3.2l8.6 4.6L12 12.4 3.4 7.8z"/><path d="M3.8 12.2l8.2 4.4 8.2-4.4M3.8 16.4l8.2 4.4 8.2-4.4"/>'),
   hatter: eszkSvg('<rect x="3" y="3.6" width="18" height="16.8" rx="3"/><circle cx="12" cy="10" r="2.9"/><path d="M6.4 20.2c.5-3.6 2.7-5.4 5.6-5.4s5.1 1.8 5.6 5.4"/><path d="M3.300 9.500l3-3M3.300 14l2.500-2.500M17.800 5.500l1.600-1.600"/>'),
   feny: IKON.kep, szem: svg('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'),
+  ember: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4.4 3.500-6.700 7.500-6.700s6.900 2.300 7.500 6.700"/>'),
   keres: svg('<path d="M12 3.500l1.700 4.800 4.800 1.700-4.800 1.700L12 16.500l-1.700-4.800L5.500 10l4.800-1.700zM18.500 15.500l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/>'), video: svg('<path d="M15 6l-6 6 6 6"/>')
 };
 
@@ -32,12 +33,15 @@ const CSS = `
 #fmApp .sz-video canvas { touch-action: manipulation; }
 #fmApp #fmJelol { cursor: crosshair; }
 #fmApp[data-mod="add"] #fmJelol, #fmApp[data-mod="ki"] #fmJelol { touch-action: none; cursor: cell; }
+#fmApp[data-mod="mozgat"] #fmJelol { touch-action: none; cursor: move; }
+#fmApp #fmJelol:focus-visible { outline: 3px solid var(--sz-szinpad-szoveg); outline-offset: -3px; }
 #fmApp .sz-allapotsor { max-width: 640px; }
 #fmApp[data-huzas] { outline: 3px dashed var(--sz-akc); outline-offset: -3px; }
 .fm-ik { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 12px; background: color-mix(in srgb, var(--sz-c) 15%, var(--card)); color: var(--sz-c); position: relative; }
 .sz-eszk[data-be] .fm-ik { background: var(--sz-c); color: var(--sz-c-ra); }
 [data-van] > .sz-mag, [data-van] > #fmMeret { display: none; }
-[data-van] > #fmKeres { order: 3; background: var(--paper-2); color: var(--ink); }
+[data-van] > #fmKeres, [data-van] > #fmEmber, [data-van] > #fmEmberMeret { order: 3; }
+[data-van] > #fmKeres { background: var(--paper-2); color: var(--ink); }
 [data-van] > .fm-ai { order: 4; }
 .fm-lista { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .fm-sor { display: flex; align-items: center; gap: 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); }
@@ -89,11 +93,14 @@ function panel(id, T) {
   if (id === 'reszek') return `<p class="sz-mag">${esc(T.reszek.tipp)}</p>
         <button type="button" class="sz-gomb sz-gomb--fo" id="fmKeres">${RAJZ.keres}<span class="sz-gomb-l">${esc(T.reszek.keres)}</span></button>
         <p class="sz-meret" id="fmMeret">${esc(mb(T.reszek.meret, FOTO_MB.kijelolo))}</p>
+        ${gomb('fmEmber', RAJZ.ember, T.reszek.ember)}
+        <p class="sz-meret" id="fmEmberMeret">${esc(mb(T.reszek.emberMeret, FOTO_MB.ember))}</p>
         <ul class="fm-lista" id="fmLista" aria-label="${esc(T.reszek.lista)}"></ul>
         <div class="fm-muv" id="fmMuv" hidden>
-          ${valaszto('id="fmMod"', T.reszek.modCim, ['uj', 'add', 'ki'].map(k => [k, T.reszek.mod[k]]), 'uj')}
+          ${valaszto('id="fmMod"', T.reszek.modCim, ['uj', 'add', 'ki', 'mozgat'].map(k => [k, T.reszek.mod[k]]), 'uj')}
           <p class="sz-mag" id="fmModTipp">${esc(T.reszek.modTipp.uj)}</p>
           <div id="fmEcsetSor" hidden>${csuszka('id="fmEcset"', T.reszek.ecset, 1, 15, 4)}</div>
+          <button type="button" class="sz-gomb sz-gomb--mas" id="fmHelyere" hidden>${esc(T.reszek.helyere)}</button>
           <button type="button" class="sz-gomb sz-gomb--mas" id="fmEltuntet">${esc(T.reszek.eltuntet)}</button>
           <p class="sz-meret" id="fmKitoltTipp" data-elso="${esc(mb(T.reszek.kitoltMeret, FOTO_MB.kitolto))}"></p>
           <div class="fm-ketto"><button type="button" class="sz-gomb sz-gomb--mas" id="fmFenye">${esc(T.reszek.fenye)}</button><button type="button" class="sz-gomb sz-gomb--mas" id="fmTorol">${esc(T.reszek.torol)}</button></div>
@@ -109,6 +116,7 @@ function panel(id, T) {
         <div id="fmMaradDoboz" hidden><p class="sz-cimke" id="fmMaradC">${esc(T.hatter.marad)}</p><div class="fm-marad" id="fmMarad" role="group" aria-labelledby="fmMaradC"></div></div>
         <button type="button" class="sz-gomb sz-gomb--fo" id="fmKeres2">${RAJZ.keres}<span class="sz-gomb-l">${esc(T.reszek.keres)}</span></button>
         <p class="sz-meret" id="fmMeret2">${esc(mb(T.reszek.meret, FOTO_MB.kijelolo))}</p>
+        ${gomb('fmEmber2', RAJZ.ember, T.reszek.ember)}
         ${ai(T)}`;
   return `<p class="sz-info" id="fmFenyCel"></p>
         <button type="button" class="sz-gomb sz-gomb--mas" id="fmEgesz" hidden>${esc(T.feny.egeszGomb)}</button>
@@ -143,7 +151,7 @@ function fotoHtml(T) {
       <div class="sz-szinpad">
         <input type="file" id="fmFajl" class="sz-rejtett" accept="image/*,video/*" tabindex="-1" aria-label="${esc(T.ujFajl)}">
         <div class="sz-video">
-          <canvas id="fmVaszon" width="640" height="480" role="img" aria-label="${esc(T.kep)}"></canvas><canvas id="fmJelol" width="640" height="480" aria-hidden="true"></canvas>
+          <canvas id="fmVaszon" width="640" height="480" role="img" aria-label="${esc(T.kep)}"></canvas><canvas id="fmJelol" width="640" height="480" role="img" aria-label="${esc(T.reszek.mozgatNyil)}" aria-hidden="true"></canvas>
           <div class="sz-sarok">
             <button type="button" id="fmVissza" aria-label="${esc(T.vissza)}" title="${esc(T.vissza)}" disabled>${IKON.vissza}</button>
             <button type="button" id="fmElore" aria-label="${esc(T.elore)}" title="${esc(T.elore)}" disabled>${IKON.elore}</button>
