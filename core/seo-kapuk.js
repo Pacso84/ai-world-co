@@ -123,6 +123,12 @@ export function withBrand(t, siteName = SITE_NAME, max = 60) {
   return full.length <= max ? full : t;
 }
 
+/** Két cikk ne kapja ugyanazt a keresőcímet (12-25: két pár volt ilyen — a kereső az egyiket eldobja). foglalt: a TÖBBI cikk címei. */
+export function cimEgyediKapu(cim, foglalt = []) {
+  const n = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return foglalt.some(f => n(f) === n(cim)) ? ['CIM_FOGLALT: egy másik cikkünk már ezt a címet kapta — írj eltérőt, ami ennek a cikknek a sajátosságát mondja'] : [];
+}
+
 /** A lap fejléce: keresőcím nélkül a régi (title, description), vele a keresőcím + -leírás. */
 export function fejCimEsLeiras({ title, description, kereso }) {
   if (!kereso) return { titleTag: cimTag(title), metaDesc: description };

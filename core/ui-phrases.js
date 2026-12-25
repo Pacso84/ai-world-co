@@ -89,8 +89,12 @@ function idezetben(s, kezdet, veg) {
   return false;
 }
 
+// IDEGEN TERMÉK HIVATALOS GOMBNEVE, ami idézőjel NÉLKÜL is az (2026-12-25): „kapcsold ki az Improve the model for
+// everyone beállítást” — a ChatGPT kapcsolója; az őr hu+es oldalon minden futásban foltnak jelezte.
+const GOMBNEVEK = /\bimprove the model for everyone\b/gi;
+
 export function chromePhraseHits(text, phrases) {
-  const s = entitasMentes(String(text || ''));
+  const s = entitasMentes(String(text || '')).replace(GOMBNEVEK, ' ');
   if (!s || !Array.isArray(phrases)) return [];
   const talalt = [];
 

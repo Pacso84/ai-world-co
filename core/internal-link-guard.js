@@ -52,7 +52,8 @@ export function belsoLinkek(html, oldalUt = '/') {
   // ⚠️ A <script> TARTALMA KÓD, NEM LINK (2026-12-19): a Promptépítő böngészős kódjában összefűzött
   // `href="' + … + '/tools"` három hamis „halott linket" adott. A lap HTML-jében álló linkek maradnak.
   const lap = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
-  for (const m of lap.matchAll(/href="([^"]+)"/g)) {
+  // a saját képek is (12-25: 24 törött kép állt a heti cikkekben észrevétlenül)
+  for (const m of lap.matchAll(/(?:href="|<img\b[^>]*?\ssrc="(?=\/|https:\/\/aiworldhq\.com\/))([^"]+)"/g)) {
     const nyers = String(m[1]).trim();
     if (!nyers || /^(mailto:|tel:|javascript:|data:|#)/i.test(nyers)) continue;
     let u;

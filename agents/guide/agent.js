@@ -951,7 +951,7 @@ function isReviewerSideFailure(meta) {
   // core/auto-check-codes.js fejlécét. A tanácsadó jelzés (túl hosszú,
   // egyforma kezdés) nem tehet fizetőssé egy egyébként ingyenes visszasorolást.
   const autoOk = !blockingIssues(meta?.auto_check?.issues).length;
-  const glitch = /could not parse|parse error|json/i.test(
+  const glitch = /could not parse|parse error|(?:invalid|malformed|not valid|broken|unparseable) json|json[- ]?(?:parse|error|hiba)/i.test(
     [meta?.reason, meta?.ai_review?.verdict, ...(meta?.ai_review?.issues || [])].join(' ')
   );
   return autoOk && glitch;

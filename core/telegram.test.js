@@ -17,7 +17,7 @@ import assert from 'assert/strict';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { sendMessage, loadChatHistory } from './telegram.js';
+import { sendMessage, uzenetReszek, UZENET_MAX, loadChatHistory } from './telegram.js';
 
 const HIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'memory', 'chat-history.json');
 const EREDETI_FAJL = existsSync(HIST) ? readFileSync(HIST, 'utf-8') : null;
@@ -111,6 +111,16 @@ try {
     const r = await sendMessage('*rossz markdown');
     assert.equal(r.ok, true);
     assert.equal(naploDarab('*rossz markdown'), 1, 'duplán naplózott');
+  });
+
+  await t('✂️ a hosszú riport több üzenetben, sorhatáron megy ki — a zárósor sem vész el (12-24: 4165 karakter)', async () => {
+    const zaro = '⚠️ Nem minden ment magától: 2 hibajelzés — Egyenleg · Pótlás', szoveg = Array.from({ length: 60 }, (_, i) => i + '. ' + 'x'.repeat(66)).join('\n') + '\n' + zaro;
+    const kuldott = []; globalThis.fetch = async (u, o) => { kuldott.push(JSON.parse(o.body).text); return { json: async () => ({ ok: true }) }; };
+    assert.equal((await sendMessage(szoveg)).ok, true);
+    assert.equal(kuldott.length, 2); assert.equal(kuldott.join('\n'), szoveg); assert.ok(kuldott[1].endsWith(zaro) && kuldott.every(k => k.length <= UZENET_MAX));
+    let n = 0; globalThis.fetch = async () => ({ json: async () => ({ ok: ++n === 1 }) });
+    assert.equal((await sendMessage(szoveg)).ok, false, 'ha a 2. rész nem ment ki, az nem siker');
+    assert.deepEqual(uzenetReszek('rövid'), ['rövid']); assert.equal(uzenetReszek('y'.repeat(9000)).join('').length, 9000);
   });
 
   console.log(`\n✅ ${pass} teszt rendben`);

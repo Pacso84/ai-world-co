@@ -796,7 +796,7 @@ function isReviewerSideFailure(meta) {
   // az INGYENES visszasorolás helyett FIZETŐS újraírás indult. A lista a
   // core/auto-check-codes.js-ben él, egy helyen, az Ellenőrzővel közösen.
   const autoOk = !blockingIssues(meta?.auto_check?.issues).length;
-  const reviewerGlitch = /could not parse|parse error|json/i.test(
+  const reviewerGlitch = /could not parse|parse error|(?:invalid|malformed|not valid|broken|unparseable) json|json[- ]?(?:parse|error|hiba)/i.test(
     [meta?.reason, meta?.ai_review?.verdict, ...(meta?.ai_review?.issues || [])].join(' ')
   );
   return autoOk && reviewerGlitch;

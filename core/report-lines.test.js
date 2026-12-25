@@ -194,6 +194,12 @@ t('a régi cikk nem számít bele az ablakba', () => {
   assert.match(sor, /nem volt/);
 });
 
+t('a riport napjára már szűrt listánál nincs „Infinity nap”, és a 26 órás összevonás is számít (12-25)', () => {
+  const regi = new Date(Date.now() - 26 * 3600e3).toISOString();
+  assert.equal(mergeLine([{ _meta: { merged_from: 2, published_at: regi } }], Infinity), '🔗 Összevonás: 1 cikk 2 hírből (tegnap)');
+  assert.equal(mergeLine([], Infinity), '🔗 Összevonás: nem volt (0 cikk, tegnap)');
+});
+
 t('összevonás nélkül is ad értelmes sort', () => {
   const sor = mergeLine([{ _meta: { published_at: new Date().toISOString() } }], 1);
   assert.ok(typeof sor === 'string' && sor.length > 0);

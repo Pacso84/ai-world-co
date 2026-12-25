@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { torzsLinkek } from './torzs-linkek.js';
+const elo = new Set(['gpt-live-1-2']), U = 'https://aiworldhq.com';
+const md = `[![GPT-Live](/assets/images/gpt-live-1-2.jpg)](${U}/article/gpt-live-1-2)\n[Olvasd el a teljes cikket](${U}/article/gpt-live-1-2.html)\n[x](${U}/article/torolt) [k](https://openai.com/article/gpt-live-1-2)`;
+const hu = torzsLinkek(md, 'hu', elo);
+assert.equal(hu.split(U + '/hu/article/gpt-live-1-2)').length, 3, 'a képre és a szövegre tett link is magyar, .html nélkül');
+assert.ok(hu.includes('(' + U + '/article/torolt)') && hu.includes('https://openai.com/article/gpt-live-1-2'), 'nem élő és idegen linkhez nem nyúl');
+assert.equal(torzsLinkek('[a](/article/gpt-live-1-2#x)', 'es', elo), `[a](${U}/es/article/gpt-live-1-2#x)`);
+assert.equal(torzsLinkek(null, 'hu', elo), '');
+console.log('✅ torzs-linkek.test rendben');

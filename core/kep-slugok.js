@@ -21,7 +21,23 @@
 // — feltétel nélküli main() —, ezért él a logika külön modulban.)
 // ===================================================================
 
+import { readdirSync, readFileSync, existsSync } from 'fs';
+import { join } from 'path';
 import { csalasArchivBetolt } from './csalas-archiv.js';
+
+/** Képfájlok, amikre egy cikk vagy fordítás SZÖVEGE hivatkozik (12-25: a heti összefoglalók képeit a hírrel együtt törölte → 24 törött kép). */
+export function szovegKepek(ROOT) {
+  const ki = new Set();
+  for (const m of ['articles', 'translations']) {
+    const d = join(ROOT, 'content', m);
+    if (!existsSync(d)) continue;
+    for (const f of readdirSync(d)) {
+      if (!f.endsWith('.json')) continue;
+      try { for (const k of readFileSync(join(d, f), 'utf-8').matchAll(/\/assets\/images\/([\w.-]+\.(?:jpg|jpeg|png|webp))/gi)) ki.add(k[1]); } catch { /* olvashatatlan fájl */ }
+    }
+  }
+  return ki;
+}
 
 /** Minden slug, amelynek borítóképe lehet: az élő cikkek + a csalás-archív cikkei. */
 export function kepetHasznaloSlugok(ROOT, cikkSlugok = []) {

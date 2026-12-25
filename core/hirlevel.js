@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hetiOsszefoglalo, focimek } from './heti-hirado.js';
+import { cikkKint } from './cikk-kint.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const NAPLO_UT = join(ROOT, 'content', 'hirlevel-naplo.json');
@@ -139,6 +140,8 @@ if (kozvetlen) {
     if (!k) { console.log('✉️ hírlevél: nincs új heti összefoglaló — kihagyom'); process.exit(0); }
     const t = hirlevelTartalom(k.heti, k.utmutatok);
     if (t.hirDb < 3) { console.log(`⚠️ hírlevél: a heti cikkben csak ${t.hirDb} hír-alcím — nem küldöm`); orszemIr({ eredmeny: 'kevés hír', hirDb: t.hirDb, slug: k.heti.slug }); process.exit(0); }
+    // Kiküldött levelet nem lehet visszahívni: bukott deploy után a heti cikk 404 (12-25). Jelölés nélkül a következő futás elküldi.
+    if (!(await cikkKint(`${SITE}/article/${k.heti.slug}`))) { console.log('⏳ hírlevél: a heti cikk még nem él az oldalon — a következő futásra marad'); orszemIr({ eredmeny: 'várakozik', slug: k.heti.slug }); process.exit(0); }
     try {
       const nev = `Weekly ${k.heti.published_at.slice(0, 10)}`;
       const id = b.szolg === 'kit' ? await kitKuldes(b, t, { nev }) : await brevoKuldes(b, t, { nev });

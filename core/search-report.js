@@ -22,6 +22,8 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { sendMessage } from './telegram.js';
 import { shouldSendReport, sikeresKuldes } from './report-window.js';
+import { hetiLatogatok } from './report-lines.js';
+import { loadLog, loadSzort } from './traffic-log.js';
 import { szakadekVizsgalat, szakadekSor } from './search-cliff.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -222,7 +224,9 @@ async function main() {
   try {
     const v = await getVisitors();
     if (v) {
-      lines.push(`👥 Látogatók a héten: *${v.visits}* · ${v.pageviews} oldalletöltés`);
+      // 12-25: a nyers Cloudflare-szám a robot-hullámokat is tartalmazta, jelzés nélkül (12-20: „2130”, előző hét 834)
+      const h = hetiLatogatok(loadLog(), loadSzort());
+      lines.push(h || `👥 Látogatók a héten: *${v.visits}* · ${v.pageviews} oldalletöltés`);
       if (v.pages.length) lines.push(`   legnézettebb: ${v.pages.join(' · ')}`);
     }
   } catch (e) { console.log('⚠️ CF Analytics: ' + e.message.slice(0, 80)); }
@@ -258,7 +262,7 @@ async function main() {
           const name = (s) => (huTitle[s] || s).slice(0, 50);
           const best = entries.sort((a, b) => (b[1].up || 0) - (a[1].up || 0))[0];
           const worst = entries.sort((a, b) => (b[1].down || 0) - (a[1].down || 0))[0];
-          lines.push(``, `🗳️ Olvasói szavazat a héten: ${votes}`);
+          lines.push(``, `🗳️ Olvasói szavazat eddig összesen: ${votes}`);
           if (best && best[1].up > 0) lines.push(`   👍 kedvenc: ${name(best[0])} (${best[1].up})`);
           if (worst && worst[1].down > 0) lines.push(`   👎 leggyengébb: ${name(worst[0])} (${worst[1].down})`);
         }

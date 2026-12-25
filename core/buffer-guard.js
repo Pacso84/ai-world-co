@@ -30,7 +30,7 @@
 // poszter, volt-e tokenje, élt-e a csatorna, elfogadta-e a Buffer a posztot.
 // ===================================================================
 
-import { writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { kezeltDb } from './buffer-potlas.js';
 
 /** A `memory/` alatti fájlnév — EGY helyen, mert a riport is hivatkozik rá. */
@@ -192,6 +192,12 @@ export function tiktokHianyOk(reelGuard, maNap) {
   return String(reelGuard.prepare?.tiktokExtraOk || '').trim();
 }
 const TIKTOK_OK_ISMERETLEN = 'az okát a videó-gyártás nem jegyezte fel (ha fent nincs REEL- vagy BUFFER-hibasor, nem volt több videózható friss útmutató)';
+/** A LEZÁRT tegnapi nap sora (12-25) — '' ha nincs tegnapi adat. Az ok a poszter saját feljegyzése (tiktokMa.ok). */
+export function tiktokTegnapSor(guard, now = Date.now()) {
+  const veg = Date.parse(new Date(now).toISOString().slice(0, 10) + 'T00:00:00Z') - 1000, tegnap = new Date(veg).toISOString().slice(0, 10);
+  const tt = [guard?.tiktokMa, guard?.tiktokElozo].find(x => x?.nap === tegnap);
+  return tt ? tiktokSor({ tiktokMa: tt }, veg, { ok: tt.ok }).replace(/a mai videók/, 'a tegnapi videók').replace(/\bma eddig\b|\bma\b(?=:)/g, 'tegnap') : '';
+}
 export function tiktokSor(guard, now = Date.now(), { ok = '' } = {}) {
   const okSzoveg = String(ok || '').trim() || TIKTOK_OK_ISMERETLEN;
   // 12-01 (user-szabály: info-sorban nincs ⚠️): „nincs miből több videót gyártani” = minden friss útmutatóból
@@ -261,6 +267,17 @@ export function irBufferGuard(ROOT, join, allapot = {}) {
       // 2026-10-15: külön videó/fotó darabszám (a saját mai jelölésekből) — a riport ebből látja a hiányzó videót.
       if (Number.isFinite(tt.video) && Number.isFinite(tt.foto)) { rec.tiktokMa.video = tt.video; rec.tiktokMa.foto = tt.foto; }
     }
+    // A tegnapi zárt nap megmarad a reggeli riportnak; összeomlott futás sem törli a mai számot.
+    let regi = null;
+    try { regi = JSON.parse(readFileSync(join(dir, GUARD_FAJL), 'utf-8')); } catch { /* első futás */ }
+    if (rec.tiktokMa) {
+      let rg = null;
+      try { rg = JSON.parse(readFileSync(join(dir, 'reel-guard.json'), 'utf-8')); } catch { /* nincs feljegyzés */ }
+      const ok = tiktokHianyOk(rg, rec.tiktokMa.nap) || (regi?.tiktokMa?.nap === rec.tiktokMa.nap ? regi.tiktokMa.ok : '');
+      if (ok) rec.tiktokMa.ok = ok;
+    } else if (regi?.tiktokMa) rec.tiktokMa = regi.tiktokMa;
+    const elozo = regi?.tiktokMa && regi.tiktokMa.nap !== rec.tiktokMa?.nap ? regi.tiktokMa : regi?.tiktokElozo;
+    if (elozo) rec.tiktokElozo = elozo;
     if (allapot?.potlas) rec.potlas = allapot.potlas;   // 12-19: TikTok-fotó pótlás (core/tiktok-potlas.js)
     writeFileSync(join(dir, GUARD_FAJL), JSON.stringify(rec, null, 2), 'utf-8');
     return rec;

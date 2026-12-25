@@ -24,7 +24,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { notify } from '../../core/ops.js';
-import { seoKapuk, withBrand, SEO_ELES_BE } from '../../core/seo-kapuk.js';
+import { seoKapuk, cimEgyediKapu, withBrand, SEO_ELES_BE } from '../../core/seo-kapuk.js';
 import { seoBemenet, seoPrompt, seoValasz, forgalom30, atirasSorrend, vedettFriss, javaslatMagok, hasznosKeresesek, seoOrszem } from '../../core/seo-iro.js';
 import { googleJavaslatok } from '../../core/trend-kutato.js';
 import { cimTag } from '../../core/title-tag.js';
@@ -84,7 +84,8 @@ async function optimalizal(data) {
     if (!v) continue;                                   // üres / nem JSON → újra (nem kapu-bukás)
     valaszVolt = true;
     v.seo_title = toUS(v.seo_title).text; v.meta_description = toUS(v.meta_description).text;
-    hibak = seoKapuk({ cim: v.seo_title, leiras: v.meta_description, cikkMd: torzsBol(md), regiCim: b.cim, regiLeiras: regi.leiras });
+    hibak = seoKapuk({ cim: v.seo_title, leiras: v.meta_description, cikkMd: torzsBol(md), regiCim: b.cim, regiLeiras: regi.leiras })
+      .concat(cimEgyediKapu(v.seo_title, foglaltCimek(data._meta?.slug)));
     utolso = v;
     if (!hibak.length) return { ok: true, v, koltseg, regi, keresesek };
   }
@@ -97,6 +98,9 @@ function cikkek() {
     .map(f => ({ f, path: join(ARTICLES_DIR, f), data: olvas(join(ARTICLES_DIR, f)) }))
     .filter(c => c.data?._meta?.status === 'published' && c.data._meta.slug);
 }
+
+/** A TÖBBI cikk keresőcíme (a lemezről: a futás közben írt új címek is benne vannak). */
+const foglaltCimek = slug => cikkek().filter(c => c.data._meta.slug !== slug).map(c => c.data._meta.seo?.seo_title).filter(Boolean);
 
 function ir(c, seo) {
   c.data._meta.seo = seo;

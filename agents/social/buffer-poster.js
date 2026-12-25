@@ -56,6 +56,7 @@ import { tiktokFotoSor, fotoKeret, maiMarkaDb, fotoLepes } from '../../core/tikt
 import { FAJTAK, CSATORNA_FAJTAI, fajtaMezobol, potlando, uzemzavar, potlasSorrend, varakozo, potlasAllapot, kulonKezelt, allapotKod, varjKimenetre, visszavesz, sorbaAllit } from '../../core/buffer-potlas.js';
 // 2026-10-15 (review I2): a jelölés MINDIG a friss fájlba megy (a tételek ugyanannak a fájlnak külön parse-jai).
 import { jelolMezo } from '../../core/social-mark.js';
+import { cikkKint } from '../../core/cikk-kint.js';
 // ⚠️ AZ ŐRSZEM (2026-08-30). Enélkül ez a modul NÉMÁN áll le: lejárt token,
 // levált csatorna vagy bukott createPost esetén csak a CI naplójába írt,
 // ahová senki nem néz — és a fájl végi `catch` még 0-val is lépett ki, tehát
@@ -628,6 +629,13 @@ async function main() {
         return false;
       }
 
+      // LINK-POSZT CSAK ÉLŐ CIKKRE (12-25): bukott deploy után a friss cikk 404 — 11-13-án így ment ki egy Threads-poszt.
+      // Jelölés nélkül marad a sorban, a következő futás viszi.
+      if (!video && !item.kep && !(await cikkKint(item.post.url))) {
+        console.log(`   ⏳ ${slug.slice(0, 44)} — a cikk még nem él az oldalon, a következő futásra marad`);
+        return false;
+      }
+
       // Ha a Buffer a videót/fotót még nem éri el (friss deploy, 10-13 és 10-29), 60 mp múlva újra — core/buffer-ujraproba.js
       const r = await kuldUjraprobaval(() => createPost({ channelId: ch.id, channelKey: ch.key, text: szoveg,
         ...(video ? { video } : item.kep ? { image: item.kep } : { image: vanKep ? kep : null }) }));
@@ -761,7 +769,7 @@ async function main() {
     for (const c of org ? channels : []) {
       if (String(c.id).startsWith('(próba')) continue;
       const r = await lekerPosztok({ organizationId: org, channelId: c.id }, api());
-      const k = r.error ? null : kozzetetelHibak(r.nodes, Date.now());
+      const k = r.error ? null : kozzetetelHibak(r.nodes.slice(0, 10), Date.now())   /* ugyanaz a 10, amit a kezeltHibak és a kulonKezelt levon */;
       if (!k) { console.log(`🔎 Buffer-állapot ${c.key}: nem sikerült lekérdezni${r.error ? ' — ' + String(r.error).slice(0, 80) : ''}`); continue; }
       if (k.hibas) k.pelda = await hibasPosztok(org, c.id);
       kozzetetel.push({ csatorna: c.key, ...k });

@@ -221,7 +221,7 @@ t('🧾 a műhely-lap: 1 H1, 1 hirdetés, az 1. lépés a Promptépítőre, a 3.
     assert.equal(lepesek.length, 9, ny + ' lépés-elem');
     assert.ok(lepesek[3].includes('href="/VAGO-HREF"') && lepesek[4].includes('href="/VAGO-HREF"'), ny + ' 4–5. → vágó');
     assert.ok(lepesek[0].includes('href="/PB-HREF"'), ny + ' 1. → Promptépítő');
-    assert.ok(lepesek[2].includes('href="/VAGO-HREF#vgTisztit"'), ny + ' 3. → a vágó hangtisztító kapcsolója (#vgTisztit)');
+    assert.ok(lepesek[2].includes('href="/VAGO-HREF"') && !h.includes('#vgTisztit'), ny + ' 3. → a szerkesztő, halott horgony nélkül');
     assert.ok(lepesek[2].includes(esc2(sz.muhely.tisztitBtn)), ny + ' 3. lépés gombja');
     lepesek.forEach((l, i) => { if (![0, 2, 3, 4].includes(i)) assert.equal(l.includes('href='), false, `${ny} ${i + 1}. lépésben nincs link`); });
     assert.equal(db(/id="vgCss"/g, h), 1, ny + ' a közös CSS egyszer');

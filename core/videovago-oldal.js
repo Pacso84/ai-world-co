@@ -309,9 +309,9 @@ function muhelyLap(m) {
  */
 export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref, cimkeHref = '' } = {}) {
   const m = sz.muhely;
-  // a 3. lépés (hang) a vágó „🎧 Hang tisztítása” kapcsolójához visz (#vgTisztit horgony)
+  // a 3. lépés (hang) a szerkesztőhöz visz (12-25: a régi vágó #vgTisztit horgonya az új szerkesztőben nem létezik)
   // 🏷️ 2026-12-08: a 8. lépés (MI-címke) gombja CSAK, ha a build átadja a cimkeHref-et (MI_CIMKE_BE) — nélküle nincs gomb
-  const href = { vago: vagoHref, pb: pbHref, tisztit: vagoHref + '#vgTisztit', cimke: cimkeHref };
+  const href = { vago: vagoHref, pb: pbHref, tisztit: vagoHref, cimke: cimkeHref };
   const gomb = { vago: m.vagoBtn, pb: m.pbBtn, tisztit: m.tisztitBtn, cimke: m.cimkeBtn };
   const lepes = (l, i) => `<li class="mh-lepes">
       <h2 class="mh-lepes-fej"><span class="fx-num">${i + 1}</span><span class="mh-ikon" aria-hidden="true">${l.ikon}</span>${esc(l.cim)}</h2>

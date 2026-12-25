@@ -136,7 +136,16 @@ export function maiToroltDb(lista, now = Date.now()) {
 
 /** A törölt útmutatókra mutató linkek kivétele egy markdownból — a linkszöveg marad. */
 export function linkekKi(md, slugok, site = SITE) {
-  return halottLinkTorles(md, (slugok || []).flatMap(s => linkAlakok(s, site)));
+  // 12-25: a CSAK „Read the full story” linkből álló sor egészben megy — különben link nélküli, halott mondat maradna
+  const urlek = (slugok || []).flatMap(s => linkAlakok(s, site)), halott = new Set(urlek);
+  let sorDb = 0;
+  const tiszta = String(md || '').split('\n').filter(sor => {
+    const m = sor.match(/^[\s>*_→-]*\[(?:Read|Olvas|Lee)[^\]]*\]\(([^)\s]+)\)[\s*_.→]*$/i);
+    if (!m || !(halott.has(m[1]) || halott.has(m[1].replace(/\/$/, '')))) return true;
+    sorDb++; return false;
+  }).join('\n');
+  const r = halottLinkTorles(tiszta, urlek);
+  return { md: r.md, db: r.db + sorDb };
 }
 
 /**

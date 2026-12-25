@@ -32,6 +32,13 @@ await t('🔌 a FB-poszter küldés ELŐTT ellenőriz, és nem jelöli kiküldö
   assert.match(p.slice(ell, kuld), /continue;/, '🔴 nem kint lévő cikknél sem ugrik tovább');
 });
 
+await t('🔌 a Threads-link és a hírlevél is csak élő cikkre megy (12-25: csak a Facebook nézte)', async () => {
+  for (const [f, mit, kuld] of [['agents/social/buffer-poster.js', 'await cikkKint(item.post.url)', 'await kuldUjraprobaval('], ['core/hirlevel.js', 'await cikkKint(', 'await kitKuldes(b']]) {
+    const p = readFileSync(new URL('../' + f, import.meta.url), 'utf-8'), e = p.indexOf(mit), k = p.indexOf(kuld);
+    assert.ok(e > 0 && k > e, '🔴 ' + f + ': küldés előtt nem nézi, él-e a cikk');
+  }
+});
+
 await t('🔌 a workflow: deploy-újrapróba + a kimenetel a riportnak', async () => {
   const y = readFileSync(new URL('../.github/workflows/auto.yml', import.meta.url), 'utf-8').replace(/\r\n/g, '\n');
   assert.match(y, /id: deploy\n/, 'a deploy lépésnek nincs id-ja');

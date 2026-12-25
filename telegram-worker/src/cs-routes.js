@@ -53,8 +53,8 @@ async function bump(env, key, ttl) {
 export async function bumpCs(env, kind) {
   await bump(env, `cs:${kind}:${dayKey()}`, 172800);
 }
-export async function csCounters(env) {
-  const d = dayKey();
+/** Egy nap számlálói (alapból a mai). A lezárt tegnapot a csExport adja mellé a reggeli riportnak. */
+export async function csCounters(env, d = dayKey()) {
   const out = {};
   // ⚠️ A `replyfail` 2026-09-08-tól van itt: a bukott AUTO-VÁLASZ eddig csak
   // `console.log`-ba ment, tehát sehova. Élesben meg is történt — és csak
@@ -159,6 +159,7 @@ export async function csUnsent(env) {
 export async function csExport(env) {
   const out = {};
   try { Object.assign(out, await csCounters(env)); } catch { /* a többi mehet */ }
+  try { out.tegnap = await csCounters(env, new Date(Date.now() - 864e5).toISOString().slice(0, 10)); } catch { /* a riport a mait írja */ }
   try { Object.assign(out, await csUnsent(env)); } catch { out.unsentError = true; }
   return out;
 }

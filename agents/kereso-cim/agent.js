@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
-import { seoKapuk } from '../../core/seo-kapuk.js';
+import { seoKapuk, cimEgyediKapu } from '../../core/seo-kapuk.js';
 import { seoBemenet, seoPrompt, seoValasz, javaslatMagok, hasznosKeresesek } from '../../core/seo-iro.js';
 import { googleJavaslatok } from '../../core/trend-kutato.js';
 import { toUS } from '../../core/us-spelling.js';
@@ -105,7 +105,8 @@ async function optimalizal(c, elo, keresesek) {
     const v = seoValasz(r?.text);
     if (!v) continue;
     const cim = toUS(v.seo_title).text, leiras = toUS(v.meta_description).text;
-    hibak = seoKapuk({ cim, leiras, cikkMd: c.md, regiCim: elo.cim, regiLeiras: elo.leiras });
+    hibak = seoKapuk({ cim, leiras, cikkMd: c.md, regiCim: elo.cim, regiLeiras: elo.leiras })
+      .concat(cimEgyediKapu(cim, cikkek().filter(x => x.slug !== c.slug).map(x => x.meta.seo?.seo_title).filter(Boolean)));
     utolso = { cim, leiras };
     if (!hibak.length) return { ok: true, cim, leiras, koltseg };
   }

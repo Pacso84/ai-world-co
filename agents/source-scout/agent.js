@@ -449,7 +449,7 @@ function lastRunAgeDays() {
   if (!existsSync(OUTPUT_PATH)) return Infinity;
   try {
     const prev = JSON.parse(readFileSync(OUTPUT_PATH, 'utf-8'));
-    const t = Date.parse(prev?._meta?.generated_at || '');
+    const t = Math.max(Date.parse(prev?._meta?.generated_at || '') || 0, Date.parse(prev?._meta?.last_attempt_at || '') || 0) || NaN;
     if (isNaN(t)) return Infinity;
     return (Date.now() - t) / DAY;
   } catch { return Infinity; }
@@ -485,6 +485,12 @@ async function main() {
 
   if (orgs.length === 0) {
     console.log('💤 Nincs jelölt. Vége.');
+    // 12-25: időbélyeg a sikertelen kör után is, különben a --if-stale a következő futásban újra elindítja a fizetős hívásokat
+    try {
+      const regi = JSON.parse(readFileSync(OUTPUT_PATH, 'utf-8'));
+      regi._meta = { ...(regi._meta || {}), last_attempt_at: new Date().toISOString() };
+      writeFileSync(OUTPUT_PATH, JSON.stringify(regi, null, 2), 'utf-8');
+    } catch { /* még nincs állapotfájl */ }
     return;
   }
 

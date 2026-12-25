@@ -38,7 +38,7 @@ import { szemantikusSor } from './semantic-guard.js';
 import { latenciaSor } from './ai-latency-guard.js';
 import { futasokLekerdez, sodrodasVizsgalat, sodrodasSor } from './watchdog-drift.js';
 import { linkSor } from './internal-link-guard.js';
-import { bufferSor, tiktokSor, tiktokHianyOk } from './buffer-guard.js';
+import { bufferSor, tiktokSor, tiktokTegnapSor, tiktokHianyOk } from './buffer-guard.js';
 import { potlasSor } from './buffer-potlas.js';
 import { riportSor as fbRiportSor } from './fb-link-guard.js';
 import { tesztSor } from './test-guard.js';
@@ -460,8 +460,10 @@ async function main() {
   // 🔗 HÍR-ÖSSZEVONÁS (2026-08-18): AKKOR IS kimegy, ha nem volt összevonás —
   // a néma hiba pont az lenne, hogy az ítélet sosem csoportosít, és a hiányzó
   // sorból ez nem derülne ki. Az őrszem csak akkor őr, ha odaszól, ahol nézed.
-  lines.push(mergeLine(r.maiCikkek, 1));
-  lines.push(termekHirLine(r.maiCikkek, 1));   // 📰 11-09: hír-elsőbbség mérése (core/hir-elsobbseg.js)
+  // Infinity: a maiCikkek MÁR a riport napjára szűrt. A „most − 24 óra” ablak a reggeli riportból kidobta a tegnap
+  // hajnali híreket (12-25: 4 hír mellett „0 / 0 hír”).
+  lines.push(mergeLine(r.maiCikkek, Infinity));
+  lines.push(termekHirLine(r.maiCikkek, Infinity));   // 📰 11-09: hír-elsőbbség mérése (core/hir-elsobbseg.js)
   // 🔁 ISMÉTLÉS-ŐR (2026-08-25): hány készülő cikket fogott meg, mert már
   // írtunk róla. AKKOR IS kimegy, ha nulla — sőt, KÜLÖN üzenet jár arra, ha
   // az őr EL SEM INDULT. Előzmény: a témaismétlés-őr beágyazása hónapokig
@@ -769,7 +771,7 @@ async function main() {
         }
       } catch { /* nincs logs mappa */ }
       const csCimek = (r.maiCikkek || []).filter(d => csalasHir(d?._meta))
-        .map(d => (String(d.article_markdown || '').match(/^title:s*"?(.*?)"?s*$/m) || [])[1] || d.original_title || d._meta?.slug || '');
+        .map(d => (String(d.article_markdown || '').match(/^title:\s*"?(.*?)"?\s*$/m) || [])[1] || d.original_title || d._meta?.slug || '');
       lines.push(...csalasLine(csGuard, csCimek, Date.now(), { irasHibak: [...irasHibak.values()] }));
     }
 
@@ -819,7 +821,8 @@ async function main() {
       const rg = JSON.parse(readFileSync(join(ROOT, 'memory', 'reel-guard.json'), 'utf-8'));
       ok = tiktokHianyOk(rg, today());
     } catch { /* nincs feljegyzés → a sor kimondja, hogy az ok ismeretlen */ }
-    const tt = tiktokSor(bufg, Date.now(), { ok });   // 10-13: hány TikTok-videó ment ki ma a 3-ból
+    // 12-25: a riport reggel megy, a „ma eddig” ilyenkor semmit nem mond (és a hiány ⚠️-je soha nem jött ki) → a lezárt TEGNAP
+    const tt = tiktokTegnapSor(bufg) || tiktokSor(bufg, Date.now(), { ok });
     if (tt) lines.push(tt);
     const potlas = potlasSor(bufg);   // 12-19: az elbukott TikTok- és Threads-posztok pótlása
     if (potlas) lines.push(...potlas.split('\n'));   // 12-24: soronként, különben a zárósor nem látja a 2. sor ⚠️-jét
@@ -1181,7 +1184,9 @@ async function main() {
       if (!cr || cr.status >= 500) cr = await exportKer(30000);
       if (cr.ok) {
         const exp = await cr.json();
-        const cs = exp.__cs || {};
+        // 12-25: a riport reggel ~6 UTC-kor megy → a „mai” számláló üres, a délutáni „AUTO-VÁLASZ NEM MENT KI” sosem látszott.
+        // A Worker a lezárt tegnapot is adja (tegnap); a kézbesítetlen üzenetek (unsent) nem naphoz kötöttek.
+        const cs = { ...(exp.__cs || {}), ...(exp.__cs?.tegnap || {}) }, csNap = exp.__cs?.tegnap ? 'tegnap' : 'ma';
         // 📚 INGYENES PDF-LETÖLTÉS (2026-10-07): a Worker számlálója; csend, ha 7 napja 0.
         const dlSor = pdfLetoltesSor(exp.__dl);
         if (dlSor) lines.push(dlSor);
@@ -1197,7 +1202,7 @@ async function main() {
         const affSor = partnerKattintasSor(exp.__aff);
         if (affSor) lines.push(affSor);
         const total = (cs.chat || 0) + (cs.mail || 0);
-        if (total + (cs.esc || 0) > 0) lines.push(`💬 Ügyfélszolgálat ma: ${cs.chat || 0} chat-válasz · ${cs.mail || 0} email · ${cs.esc || 0} emberi kézbe adva`
+        if (total + (cs.esc || 0) > 0) lines.push(`💬 Ügyfélszolgálat ${csNap}: ${cs.chat || 0} chat-válasz · ${cs.mail || 0} email · ${cs.esc || 0} emberi kézbe adva`
           // A „nem válaszolható" NEM külön riasztás-sor, hanem itt egy utótag.
           // Ez a feladó domainjének hiányzó DMARC-ja miatt van, a mi oldalunkon
           // NINCS mit tenni vele — tipikusan hanyag tömeges küldő. Külön sort

@@ -44,7 +44,7 @@ import { utmutatoE } from './guide-kind.js';
 import { lejartCeluakNelkul } from './redirect-chain.js';
 import { pruneBeallitas, torlendok, linkekKi, toroltListaFrissit, maiToroltDb, toroltHalottak } from './guide-prune.js';
 import { hirTorlendok } from './news-prune.js';
-import { kepetHasznaloSlugok, arvaKepek } from './kep-slugok.js';
+import { kepetHasznaloSlugok, arvaKepek, szovegKepek } from './kep-slugok.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -391,7 +391,7 @@ function pruneImages(slugs) {
   if (!existsSync(IMAGES)) return;
   let n = 0, bytes = 0; const examples = [];
   const mindenSlug = kepetHasznaloSlugok(ROOT, slugs);
-  for (const f of arvaKepek(readdirSync(IMAGES), mindenSlug, PROTECTED_IMAGES)) {
+  for (const f of arvaKepek(readdirSync(IMAGES), mindenSlug, new Set([...PROTECTED_IMAGES, ...szovegKepek(ROOT)]))) {
     try { bytes += statSync(join(IMAGES, f)).size; } catch { continue; }
     n++; if (examples.length < 2) examples.push(f.slice(0, 44));
     if (!DRY) { try { unlinkSync(join(IMAGES, f)); } catch { /* jövő körben */ } }

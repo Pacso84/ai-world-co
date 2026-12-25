@@ -206,7 +206,11 @@ t('📨 Telegram-sor: termékhír / hír, extra külön; útmutató nem számít
   ]);
   assert.equal(sor, '📰 Termékhír (új funkció/modell): 2 / 3 hír — ebből 1 az extra helyen');
   assert.equal(termekHirLine([]), '📰 Termékhír (új funkció/modell): 0 / 0 hír');
-  assert.match(readFileSync(join(ROOT, 'core', 'daily-report.js'), 'utf-8'), /termekHirLine\(r\.maiCikkek, 1\)/);
+  assert.match(readFileSync(join(ROOT, 'core', 'daily-report.js'), 'utf-8'), /termekHirLine\(r\.maiCikkek, Infinity\)/);
+  // 12-25: a reggeli riport a lezárt TEGNAPRÓL szól, a tegnap hajnali hír 24 óránál régebbi → „0 / 0 hír” volt
+  const tegnapHajnal = [{ _meta: { published_at: new Date(Date.now() - 25.6 * 3600e3).toISOString(), termek_hir: true } }];
+  assert.match(termekHirLine(tegnapHajnal, Infinity), /1 \/ 1 hír/);
+  assert.match(readFileSync(join(ROOT, 'core', 'daily-report.js'), 'utf-8'), /mergeLine\(r\.maiCikkek, Infinity\)/);
 });
 
 // ⏱️ 2. RÉSZ — GYORSASÁG (2026-11-11). Mérve 11-05…11-11: a hajnali futás (~03:40 UTC) elvitte a nap MIND a 6

@@ -3,12 +3,28 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { peldaFelkover, terkepCimke, csillagSzokoz } from './utmutato-doboz.js';
+import { peldaSorkozi, dobozRendez, peldaFelkover, terkepCimke, csillagSzokoz } from './utmutato-doboz.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
 console.log('\n🧪 utmutato-doboz (példa-doboz félkövér, útiterv-címke)');
+
+t('🔴 12-25: 💬 sor kódblokkon belül → a kerítés lekerül; címke + kódblokk → üres sorok közé (LinkedIn- és fordítós útmutató)', () => {
+  assert.equal(dobozRendez('a\n\n```\n💬 Example: "Here\'s the moment."\n```\n\nb'), 'a\n\n💬 Example: "Here\'s the moment."\n\nb');
+  assert.equal(dobozRendez('**If it looks different:** x.\n💬 **Example:**\n```\nPlease translate:\n\nCiao!\n```\n**You\'ll know** y'), '**If it looks different:** x.\n\n💬 **Example:**\n```\nPlease translate:\n\nCiao!\n```\n\n**You\'ll know** y');
+  const jo = 'x\n\n💬 **Example:**\n```\nabc\n```\n\ny'; assert.equal(dobozRendez(jo), jo);
+});
+
+t('🔴 egysoros 💬 doboz: a példakód SZÖVEG marad, nem élő HTML; a `kód`, *dőlt*, [link](…) formázva (12-25, két élő cikk)', () => {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), d = s => peldaSorkozi(esc(s));
+  assert.equal(d('Paste `<script src="https://chatbot.alibabacloud.com/widget.js"></script>` here'), 'Paste <code>&lt;script src=&quot;https://chatbot.alibabacloud.com/widget.js&quot;&gt;&lt;/script&gt;</code> here');
+  assert.equal(d('`<!-- add a free-text box for dietary needs -->`'), '<code>&lt;!-- add a free-text box for dietary needs --&gt;</code>');
+  assert.equal(d('Pick *Settings* or **Data controls**, see [openai/whisper](https://huggingface.co/openai/whisper)'), 'Pick <em>Settings</em> or <strong>Data controls</strong>, see <a href="https://huggingface.co/openai/whisper" target="_blank" rel="noopener">openai/whisper</a>');
+  assert.equal(d('5 * 3 * 2 és a*b*c, egy magányos * csillag'), '5 * 3 * 2 és a*b*c, egy magányos * csillag');
+  assert.equal(d('`a *b* c`'), '<code>a *b* c</code>');
+  const mezo = '<input class="g-fill" data-h="a *b* `c`">'; assert.equal(peldaSorkozi('x ' + mezo + ' *y*'), 'x ' + mezo + ' <em>y</em>');
+});
 
 t('**…** → <strong>, a valódi élő példával (ai-made-simple, 12-08)', () => {
   assert.equal(peldaFelkover("Type **chatgpt.com** or **gemini.google.com** into your browser's address bar."),

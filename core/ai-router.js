@@ -461,7 +461,9 @@ function safetyFilter(response) {
     "This request violates"
   ];
 
-  const lowerText = response.text.toLowerCase();
+  // Az elutasítás a válasz ELEJÉN áll. 12-25: a teljes szövegben keresve egy kész, kifizetett cikk is elveszett, ha idézte
+  // („If the chatbot says "I'm not able to open that link"…”).
+  const lowerText = response.text.trim().slice(0, 200).toLowerCase();
   for (const phrase of blockedPhrases) {
     if (lowerText.includes(phrase.toLowerCase())) {
       return { safe: false, reason: `Tartalom-szabály blokk: "${phrase}"` };
@@ -905,7 +907,7 @@ export async function ask(prompt, options = {}) {
   if (routing === 'paid-only') {
     const mb = meteredBlocked();
     if (mb.blocked && mb.hard) {
-      console.log(`   ⛔ [${agentName}] Havi költségkeret elérve (${mb.reason}) — minőség-kritikus agent SZÜNETEL (nem vált gyenge modellre).`);
+      console.log(`   ⛔ [${agentName}] Költségkeret elérve (${mb.reason}) — minőség-kritikus agent SZÜNETEL (nem vált gyenge modellre).`);
       return null;
     }
   }

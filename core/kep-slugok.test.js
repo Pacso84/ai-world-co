@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { kepetHasznaloSlugok, arvaKepek } from './kep-slugok.js';
+import { kepetHasznaloSlugok, arvaKepek, szovegKepek } from './kep-slugok.js';
 import { csalasArchivBetolt } from './csalas-archiv.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -52,6 +52,15 @@ t('tiszta függvény: mappa, nem-kép és védett fájl kimarad; slug nélküli 
   const ki = arvaKepek(['csalas', 'README.md', 'og-default.jpg', 'el-o.jpg', 'arva.webp', 'NAGY.JPG'], new Set(['el-o']), VEDETT);
   assert.deepEqual(ki, ['arva.webp', 'NAGY.JPG']);
 });
+
+t('12-25: a cikk szövegében hivatkozott kép nem árva, és minden hivatkozott kép létezik (valódi korpusz)', () => {
+  const kepek = szovegKepek(ROOT), van = new Set(readdirSync(join(ROOT, 'website', 'assets', 'images')));
+  assert.ok(kepek.size > 3, 'nem talált hivatkozott képet');
+  assert.deepEqual(arvaKepek([...kepek], new Set(), kepek), []);
+  assert.deepEqual([...kepek].filter(k => !van.has(k)), [], 'törött kép a cikk szövegében');
+  assert.ok(/\.\.\.szovegKepek\(ROOT\)/.test(readFileSync(join(ROOT, 'core', 'housekeeping.js'), 'utf-8')), 'a Házmester nem védi őket');
+});
+
 
 if (hiba) { console.log(`❌ ${hiba} hiba`); process.exit(1); }
 console.log('✅ kep-slugok: minden rendben');

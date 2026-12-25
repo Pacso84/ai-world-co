@@ -324,6 +324,7 @@ await at('📊 a posztok szűrője a filter ALATT viszi a channelIds-t (a gyök�
   assert.equal(be.channelIds, undefined, '🔴 a gyökérbe került — „Field channelIds is not defined by type PostsInput"');
   assert.ok(POSZTOK_QUERY.includes('status') && POSZTOK_QUERY.includes('sentAt'),
     '🔴 a napi darabszámhoz status + sentAt kell');
+  assert.match(POSZTOK_QUERY, /first:\s*\$n/, '🔴 first nélkül a Buffer 10 posztot ad → a 12-es TikTok-plafon sosem zár be (12-24)');
   assert.ok(POSZTOK_QUERY.includes('createdAt'), '🔴 a még küldés alatt álló mai poszt nem sorolható a mai naphoz (10-15)');
 });
 

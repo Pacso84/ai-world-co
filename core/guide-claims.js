@@ -347,8 +347,12 @@ export function employerOnlyAccess(markdown) {
 // ⚠️ A `source_link` szóközzel körbevéve is előfordul (3 hír-cikkben mérve),
 // ezért trimmelünk — enélkül azok némán ide esnének.
 export function hasUsableSource(meta) {
-  return /^https?:\/\/\S+/i.test(String(meta?.source_link || '').trim());
+  if (/^https?:\/\/\S+/i.test(String(meta?.source_link || '').trim())) return true;
+  return sugoAlapu(meta);
 }
+/** A hivatalos súgóból írt útmutató forrása az official_sources-ban van, nem a source_link-ben (12-25: ezek is „forrás nélküli gombnév” leckét adtak). */
+const sugoAlapu = (meta) => !!meta?.sugo_alapu && (Array.isArray(meta.official_sources) ? meta.official_sources : [])
+  .some(x => /^https?:\/\/\S+/i.test(String((x && typeof x === 'object' ? x.url || x.link : x) || '').trim()));
 
 /**
  * A három TANÁCSADÓ jelzés — „KÓD: emberi szöveg" alakban, a ház szokása szerint.
@@ -361,29 +365,33 @@ export function hasUsableSource(meta) {
  */
 export function guideClaimIssues(markdown, meta = {}) {
   const issues = [];
-  if (hasUsableSource(meta)) return issues;      // van mihez mérni — nincs mit tanítani
+  const vanForras = hasUsableSource(meta);
+  if (vanForras && !sugoAlapu(meta)) return issues;      // van mihez mérni — nincs mit tanítani
 
-  const ui = confidentUiClaims(markdown);
-  if (ui.count >= UI_CLAIM_MIN) {
-    issues.push(`UI_CLAIMS_UNSOURCED: ${ui.count} konkrét képernyő-feliratot állít tényként forrás nélkül `
-      + `(${ui.labels.slice(0, 4).map(l => `"${l}"`).join(', ')}${ui.labels.length > 4 ? ', …' : ''}). `
-      + `Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve ("if you don't see…").`);
+  if (!vanForras) {
+    const ui = confidentUiClaims(markdown);
+    if (ui.count >= UI_CLAIM_MIN) {
+      issues.push(`UI_CLAIMS_UNSOURCED: ${ui.count} konkrét képernyő-feliratot állít tényként forrás nélkül `
+        + `(${ui.labels.slice(0, 4).map(l => `"${l}"`).join(', ')}${ui.labels.length > 4 ? ', …' : ''}). `
+        + `Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve ("if you don't see…").`);
+    }
+
+    const screen = quotedScreenText(markdown);
+    if (screen.length) {
+      issues.push(`SCREEN_TEXT_QUOTED: az alkalmazás saját képernyő-szövegét idézi forrás nélkül `
+        + `(${screen.slice(0, 3).map(s => `"${s}"`).join(', ')}${screen.length > 3 ? ', …' : ''}). `
+        + `Írd le idézet nélkül („an empty chat with a message box"), idézőjelbe csak az olvasó szövege kerül.`);
+    }
+
+    const money = expiringMoneyClaims(markdown);
+    if (money.claims.length && !money.pointsAtPricing) {
+      issues.push(`PRICE_CLAIM_UNSOURCED: lejáró pénz-állítás forrás és árlap-hivatkozás nélkül `
+        + `(${money.claims.slice(0, 3).map(c => `"${c}"`).join(', ')}). `
+        + `A Midjourney-próba 2023 márciusa óta nem létezik, mégis kiment egy cikkünkben.`);
+    }
   }
 
-  const screen = quotedScreenText(markdown);
-  if (screen.length) {
-    issues.push(`SCREEN_TEXT_QUOTED: az alkalmazás saját képernyő-szövegét idézi forrás nélkül `
-      + `(${screen.slice(0, 3).map(s => `"${s}"`).join(', ')}${screen.length > 3 ? ', …' : ''}). `
-      + `Írd le idézet nélkül („an empty chat with a message box"), idézőjelbe csak az olvasó szövege kerül.`);
-  }
-
-  const money = expiringMoneyClaims(markdown);
-  if (money.claims.length && !money.pointsAtPricing) {
-    issues.push(`PRICE_CLAIM_UNSOURCED: lejáró pénz-állítás forrás és árlap-hivatkozás nélkül `
-      + `(${money.claims.slice(0, 3).map(c => `"${c}"`).join(', ')}). `
-      + `A Midjourney-próba 2023 márciusa óta nem létezik, mégis kiment egy cikkünkben.`);
-  }
-
+  // a céges hozzáférés nem forrás-kérdés: a súgóból írt útmutatónál is jelez
   const access = employerOnlyAccess(markdown);
   if (access.signals.length >= ACCESS_SIGNAL_MIN) {
     issues.push(`ACCESS_NOT_SELF_SERVE: ${access.signals.length} jel arra, hogy az olvasónak céges/IT-hozzáférés kell `

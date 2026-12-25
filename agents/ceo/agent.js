@@ -211,6 +211,8 @@ function runAgent(agentPath, args = []) {
       clearTimeout(watchdog);
       console.log(`└─ Befejezve, exit code: ${code}\n`);
       setTaskStatus(taskId, 'done');
+      // 12-25: összeomlás ≠ „ma nem volt publikálható tartalom” (code null = a mi időtúllépésünk, arról már ment jelzés)
+      if (code) notify('alert', `Pipeline lépés összeomlott: ${label} (kilépési kód ${code}) — ${stderrBuffer.trim().split('\n').pop().slice(0, 160)}`, { agent: 'ceo' });
       resolve({ code, stdout: stdoutBuffer, stderr: stderrBuffer });
     });
 
@@ -470,11 +472,12 @@ async function main() {
   //    külön zárnak, hogy a hír-keret betelése ne akadályozza az útmutatókat.
   const gate = checkLimits(preReport);
   if (gate.hardCapBlocked) {
-    console.log('⛔ HAVI KÖLTSÉGKERET ELÉRVE — a cég a hónap végéig SZÜNETEL (user-döntés 2026-07-19):');
+    const napi = !!meteredBlocked().daily;
+    console.log(napi ? '⛔ NAPI KÖLTSÉGKERET ELÉRVE — a munka holnap magától folytatódik:' : '⛔ HAVI KÖLTSÉGKERET ELÉRVE — a cég a hónap végéig SZÜNETEL (user-döntés 2026-07-19):');
     console.log(`   • ${gate.hardCapReason}`);
-    console.log('   • A kész oldal él és látogatható; hónapfordulón magától újraindulunk.');
+    console.log(`   • A kész oldal él és látogatható; ${napi ? 'éjfél (UTC) után' : 'hónapfordulón'} magától újraindulunk.`);
     session.blocked = true;
-    session.blockers = ['monthly-hard-cap'];
+    session.blockers = [napi ? 'daily-hard-cap' : 'monthly-hard-cap'];
     saveCeoLog(session);
     return;
   }

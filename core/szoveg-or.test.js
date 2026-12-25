@@ -31,7 +31,7 @@ t('a 4 élő hiba mind lelet', () => {
 });
 t('a javított alak csendes (nincs téves riasztás)', () => {
   const k = lapSzovegHibak(lap(JO_PELDA + JO_OK + terkep('Add the AI by Zapier action…') + JO_CIMKE));
-  assert.deepEqual(k, { csillag: '', kettospont: '', terkep: '', cimke: '' });
+  assert.deepEqual(k, { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '' });
   // kötőjelnél vágott magyar címke nem lelet
   const huTerkep = '<nav class="g-map"><span class="g-map__lbl">Kapcsold be a naptár-…</span></nav><h3 class="g-step__h">Kapcsold be a naptár-értesítéseket</h3>';
   assert.equal(lapSzovegHibak(lap(huTerkep)).terkep, '');
@@ -57,7 +57,16 @@ t('🔌 a kimenet-őr futtatja (en/hu/es cikk + csalás lapokon), a build javít
   assert.match(og, /szovegOrEllenorzes\(cikkLapok\)/);
   assert.match(og, /\(\?:article\|scams\)/);
   const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
-  assert.equal((b.match(/const body = csillagSzokoz\(nyersTorzs\)/g) || []).length, 2, 'mindkét parseFrontmatter-hívás után (en + hu/es)');
+  assert.equal((b.match(/const body = torzsLinkek\(dobozRendez\(csillagSzokoz\(nyersTorzs\)\)/g) || []).length, 2, 'mindkét parseFrontmatter-hívás után (en + hu/es)');
+});
+
+t('🔴 12-25: élő <script> / megjegyzés / nyers link a 💬 dobozban → jelez; a kódként kiírt → csend', () => {
+  const b = x => ROSSZ_PELDA.replace(/(g-prompt__box">)[\s\S]*?<\/span>/, (m, a) => a + x + '</span>'), h = x => lapSzovegHibak('<article>' + b(x) + '</article>').doboz;
+  assert.ok(h('Paste `<script src="https://chatbot.alibabacloud.com/widget.js"></script>` before'));
+  assert.ok(h('`<!-- add a free-text box -->`'));
+  assert.ok(h('Open [openai/whisper](https://huggingface.co/openai/whisper)'));
+  assert.ok(lapSzovegHibak('<article><pre><code>&lt;div class=&quot;g-prompt&quot;&gt;</code></pre></article>').doboz && lapSzovegHibak('<article><p>Ci vediamo stasera? ```</p></article>').doboz);
+  assert.ok(!h('Paste <code>&lt;script src=&quot;x&quot;&gt;</code> <a href="https://x.example">x</a>'));
 });
 
 if (hiba) { console.log(`\n❌ szoveg-or: ${hiba} hiba`); process.exit(1); }

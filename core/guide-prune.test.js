@@ -265,4 +265,12 @@ t('🟡 10-26: a becsült (mintavételezett) nap jelen lévőnek számít, a sze
   void jo;
 });
 
+t('12-25: a „Read the full story” sor a törölt cikkel együtt megy, a mondatbeli link szövege marad', () => {
+  const U = SITE + '/hu/article/torolt';
+  const r = linkekKi(`Szöveg.\n\n**[Olvasd el a teljes sztorit →](${U})**\n\nLásd a [másikat](${U}) is.\n[Read the full story](${SITE}/article/elo)`, ['torolt']);
+  assert.ok(!r.md.includes('teljes sztorit') && r.md.includes('Lásd a másikat is.') && r.md.includes('/article/elo'), r.md);
+  assert.equal(r.db, 2);
+});
+
+
 console.log('\n✅ guide-prune.test: mind a ' + pass + ' eset rendben');

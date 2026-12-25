@@ -23,6 +23,32 @@ export function peldaFelkover(html) {
   return String(html ?? '').replace(FELKOVER, '<strong>$1</strong>');
 }
 
+/**
+ * EGYSOROS 💬 doboz: a MÁR ESCAPE-ELT szövegben a sorközi markdown (`kód`, [link](https://…), **félkövér**, *dőlt*) → HTML.
+ * 12-25: a doboz szövege escape nélkül került a lapra — a példakódból ÉLŐ <script> lett (egy cikk közepe eltűnt), a
+ * <!-- prompt --> pedig láthatatlan megjegyzés; a ` és a *dőlt* 360 lapon nyersen látszott. Tagen belül (kitölthető mező) nem nyúl semmihez.
+ */
+export function peldaSorkozi(html) {
+  const formaz = s => s
+    .replace(/\[([^\]\n]{1,160})\]\((https?:\/\/[^\s()"]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(FELKOVER, '<strong>$1</strong>')
+    .replace(/(^|[^\p{L}\p{N}*\\])\*(?=[^\s*])([^*\n<>]{1,200}?)(?<=[^\s*])\*(?![\p{L}\p{N}*])/gu, '$1<em>$2</em>');
+  return peldaFelkover(String(html ?? '').split(/(<[^>]*>)/).map((r, i) => (i % 2 ? r
+    : r.split(/(`[^`\n]+`)/).map((x, k) => (k % 2 ? '<code>' + x.slice(1, -1) + '</code>' : formaz(x))).join(''))).join(''));
+}
+
+/**
+ * 💬 ÉS KÓDBLOKK (12-25): ha a „💬 Example: "…"” sor a ``` kerítésen BELÜL áll, a dobozunk HTML-je kódként, nyers
+ * tagekkel jelent meg (LinkedIn-útmutató, 5 példa × 3 nyelv) → a kerítés lekerül. Ha a „💬 …:” címke + kódblokk üres sor
+ * nélkül tapad a szöveghez, a lépés-bontó a kódblokk közepén vágott (látszó ```) → üres sor elé és mögé.
+ */
+export function dobozRendez(md) {
+  return String(md ?? '')
+    .replace(/^[ \t]*```[^\n]*\n([ \t]*💬[^\n]*[^\s:*][*]{0,2}[ \t]*)\n[ \t]*```[ \t]*$/gm, '$1')
+    .replace(/([^\n])\n([ \t]*💬[^\n]*:\*{0,2}[ \t]*\n```[^\n]*\n(?:(?!```)[^\n]*\n)*```[ \t]*)(?=\n|$)/g, '$1\n\n$2')
+    .replace(/^([ \t]*💬[^\n]*:\*{0,2}[ \t]*\n```[^\n]*\n(?:(?!```)[^\n]*\n)*```[ \t]*)\n(?=[^\n])/gm, '$1\n\n');
+}
+
 /** Markdown: a nyitó utáni VAGY a záró előtti szóközt kiveszi a **…** párból (kódkerítésen kívül). */
 export function csillagSzokoz(md) {
   let kodban = false;

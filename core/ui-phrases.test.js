@@ -123,6 +123,12 @@ t('🔑 a TÁVOLI záró idézőjel nem némít — az ablak szűk (mutációval
   assert.deepEqual(chromePhraseHits('„x" for everyone' + tomites + '»', P2), ['for everyone']);
 });
 
+t('🔑 a ChatGPT kapcsolójának neve idézőjel nélkül sem folt (12-25, éles téves riasztás)', () => {
+  const P2 = ['for everyone'];
+  assert.deepEqual(chromePhraseHits('Az Improve the model for everyone kikapcsolása nem törli a mentett csevegéseket.', P2), []);
+  assert.deepEqual(chromePhraseHits('Desactivar Improve the model for everyone no elimina los chats. Free for everyone.', P2), ['for everyone']);
+});
+
 t('minden frázist csak egyszer sorol fel', () => {
   const s = 'min read ... min read ... min read';
   assert.deepEqual(chromePhraseHits(s, P), ['min read']);

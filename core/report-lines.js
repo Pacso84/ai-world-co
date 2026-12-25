@@ -1,7 +1,7 @@
 // ===================================================================
 // RIPORT-SOROK  —  a napi jelentés két félrevezető sorának javítása
 // ===================================================================
-import { szortToldalek } from './szort-robot.js';
+import { szortToldalek, szortBecsles } from './szort-robot.js';
 import { utmutatoE } from './guide-kind.js';
 import { leckeNevHu } from './auto-check-codes.js';
 import { eszkozFelsorolas } from './fek.js';   // 🧯 közös felsorolás-sorrend a fék konzol- és riport-sorához
@@ -188,9 +188,10 @@ export function mergeLine(articles, days = 1) {
     const n = Number(a?._meta?.merged_from) || 1;
     if (n > 1) { cikk++; hir += n; }
   }
+  const mikor = Number.isFinite(days) ? `${days} nap` : 'tegnap';   // Infinity: a hívó már a riport napjára szűrt
   return cikk
-    ? `🔗 Összevonás: ${cikk} cikk ${hir} hírből (${days} nap)`
-    : `🔗 Összevonás: nem volt (0 cikk, ${days} nap)`;
+    ? `🔗 Összevonás: ${cikk} cikk ${hir} hírből (${mikor})`
+    : `🔗 Összevonás: nem volt (0 cikk, ${mikor})`;
 }
 /**
  * 📝 Magyar helyesírás — mi kér EMBERI DÖNTÉST?
@@ -516,6 +517,15 @@ export function visitorLine(days, today, szort = null) {
   return `👥 ${cimke}: ${db} látogató${atlag}${toldalek}`;
 }
 
+/** 👥 A HETI riport látogató-sora: a napló (robotszűrt) utolsó 7 lezárt napja, a szétszórt robotok becslésével. '' ha kevés az adat. */
+export function hetiLatogatok(days, szort) {
+  const k = Object.keys(days || {}).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort().slice(-7);
+  if (k.length < 7) return '';
+  let ossz = 0, robot = 0;
+  for (const n of k) { const db = napiBelepok(days[n]); ossz += db; robot += szortBecsles(szort?.[n], db); }
+  return `👥 Látogatók a héten (${k[0].slice(5)}–${k[6].slice(5)}): *${ossz}*${robot ? ` — ebből ~${robot} gyanús robot, valódi kb. *${ossz - robot}*` : ''}`;
+}
+
 /**
  * Futott-e ma a témaismétlés-őr?
  *
@@ -785,6 +795,7 @@ export function hirlevelLine(guard, now = Date.now()) {
   const at = Date.parse(g?.at || '');
   if (!g || !Number.isFinite(at) || now - at > 24 * 3600000) return null;
   if (g.eredmeny === 'kiment') return `✉️ Hírlevél KIMENT: „${rovidCim(String(g.targy || '?'), 70)}”${g.kampany ? ` (Kit ${g.kampany})` : ''}`;
+  if (g.eredmeny === 'várakozik') return '⏳ Hírlevél: a heti cikk még nem élt az oldalon — a következő futás küldi';
   if (g.eredmeny === 'kevés hír') return `⚠️ Hírlevél NEM ment ki: a heti cikkben csak ${Number(g.hirDb) || 0} hír-alcím (legalább 3 kell) — a következő futás újra próbálja`;
   const hiba = String(g.hiba || 'ismeretlen hiba');
   const kulcs = /\b401\b|Authentication Failed|Unauthorized/i.test(hiba)

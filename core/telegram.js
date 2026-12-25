@@ -43,6 +43,22 @@ export function appendChatHistory(from, text) {
 // ki (helyi futás, Telegram-hiba, hálózati hiba). Ebből a napló ELŐZMÉNYT ír,
 // amit a Főnök (`agents/ceo/instruct.js`) visszaolvas a promptjába — vagyis a
 // cég azt hitte, hogy válaszolt valamire, amit a user sosem látott.
+export const UZENET_MAX = 3900;   // a Telegram korlátja ~4096
+/**
+ * Hosszú szöveg több üzenetre, SORHATÁRON. 12-25-ig a 3900 fölötti rész némán elveszett: a 12-24-i 4165 karakteres
+ * riportból épp a zárósor („⚠️ Nem minden ment magától: 2 hibajelzés…”) nem jutott el.
+ */
+export function uzenetReszek(text, max = UZENET_MAX) {
+  const ki = [];
+  let most = '';
+  for (let sor of String(text).split('\n')) {
+    while (sor.length > max) { if (most) { ki.push(most); most = ''; } ki.push(sor.slice(0, max)); sor = sor.slice(max); }
+    if (most && most.length + 1 + sor.length > max) { ki.push(most); most = sor; } else most = most ? most + '\n' + sor : sor;
+  }
+  if (most.trim() || !ki.length) ki.push(most);
+  return ki;
+}
+
 export async function sendMessage(text, opts = {}) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = opts.chatId || process.env.TELEGRAM_OWNER_CHAT_ID;
@@ -50,13 +66,12 @@ export async function sendMessage(text, opts = {}) {
     console.log('ℹ️  Telegram kihagyva (nincs TELEGRAM_BOT_TOKEN / chat-id). Üzenet lett volna:\n' + text);
     return { ok: false, skipped: true };
   }
-  // Telegram üzenethossz-limit ~4096; biztonságból vágunk
-  const body = {
+  const body = resz => ({
     chat_id: chatId,
-    text: String(text).slice(0, 3900),
+    text: resz,
     parse_mode: 'Markdown',
     disable_web_page_preview: false
-  };
+  });
   // ⚠️ HÁLÓZATI HIBÁRA ÚJRAPRÓBA (2026-11-04). A 11-04 16:04 UTC-i napi
   // jelentés EGYETLEN „fetch failed" miatt veszett el: a hajnali futás
   // szándékosan nem küld (05 UTC előtt nem ébresztünk), így a nap egyetlen
@@ -80,12 +95,11 @@ export async function sendMessage(text, opts = {}) {
     }
   };
   try {
-    const j = await post(body);
-    if (!j.ok) {
-      // Markdown-hiba esetén újra, formázás nélkül
-      const j2 = await post({ chat_id: chatId, text: String(text).slice(0, 3900) });
-      if (j2.ok) appendChatHistory('bot', text);
-      return j2;
+    let j;
+    for (const resz of uzenetReszek(text)) {
+      j = await post(body(resz));
+      if (!j.ok) j = await post({ chat_id: chatId, text: resz });   // Markdown-hiba esetén újra, formázás nélkül
+      if (!j.ok) return j;   // nem ment ki minden rész → nem „ok”
     }
     appendChatHistory('bot', text);
     return j;

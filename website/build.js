@@ -55,7 +55,8 @@ const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';
 import { elvegzesiIdo, GYIK_ISMETLO_BE } from '../core/faq-ido.js';   // 2026-12-04: a GYIK „Mennyi idő?” = az előkészület ideje, nem az olvasási idő
 import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';
-import { peldaFelkover, terkepCimke, csillagSzokoz } from '../core/utmutato-doboz.js';   // 🧹 12-08: **…** a példa-dobozban, útiterv szóhatáron   // 🧩 2026-10-23
+import { torzsLinkek } from '../core/torzs-linkek.js';
+import { peldaFelkover, peldaSorkozi, dobozRendez, terkepCimke, csillagSzokoz } from '../core/utmutato-doboz.js';   // 🧹 12-08: **…** a példa-dobozban, útiterv szóhatáron   // 🧩 2026-10-23
 import { regiBetolt, mezosites, promptKulcs } from '../core/kitoltheto-regi.js';   // 🧩 2026-10-29 régi promptok
 import { elakadasBetolt, elakadasHtml } from '../core/elakadas-html.js';   // 🔧 2026-10-26 „Ha elakadsz” doboz
 import { lepesKepKulcs, elsoMondat, elsoMondatKulcs, ismetlesTores } from '../core/lepes-kep.js';   // 🖼️ 2026-10-23/24
@@ -954,14 +955,15 @@ function csalasTorzs(md, csalas, slug, lang, cim) {
   return peldaBlokkCsere(md, { kepUt: kepVan(rel) ? `/assets/images/${rel}` : '', alt: `${cim} — ${(UI[lang] || UI.en).scImgAlt}`, nyelv: lang });
 }
 
+let ELO_SLUGOK = new Set();   // élő cikkek: a hu/es törzs saját linkjei a saját nyelvű lapra mennek (core/torzs-linkek.js)
 function localizeArticle(a, lang) {
   if (lang === 'en') return a;
   const md = a.forditas ? a.forditas?.[lang] : loadTranslation(a.file)[lang];   // 🗂️ archív: beépített fordítás
   if (!md) return a;   // fallback: angol
   const { meta, body: nyersTorzs } = parseFrontmatter(md);
-  const body = csillagSzokoz(nyersTorzs);   // 🧹 12-08: fordítói „** szöveg**” → félkövér (core/utmutato-doboz.js)
+  const body = torzsLinkek(dobozRendez(csillagSzokoz(nyersTorzs)), lang, ELO_SLUGOK);   // 🧹 12-08: fordítói „** szöveg**” → félkövér (core/utmutato-doboz.js)
   // 🧹 12-08: a címben/alcímben a ** sosem szándékos (es fordítás: „**Claude Sonnet 5.5 ya está…**” → 8 lapon nyersen)
-  for (const k of ['title', 'subtitle']) meta[k] = String(meta[k] || '').replace(/\*\*/g, '').trim();
+  for (const k of ['title', 'subtitle']) meta[k] = String(meta[k] || '').replace(/\*\*/g, '').replace(/(^|\s)\*([^\s*][^*]*)\*(?!\*)/g, '$1$2').trim();
   return {
     ...a,
     title: meta.title || a.title,
@@ -1186,8 +1188,8 @@ function loadArticles(forras = null) {
     try {
       const data = kesz || JSON.parse(readFileSync(join(ARTICLES_DIR, file), 'utf-8'));
       const { meta, body: nyersTorzs } = parseFrontmatter(data.article_markdown);
-      const body = csillagSzokoz(nyersTorzs);   // 🧹 12-08: „** szöveg**” → félkövér (core/utmutato-doboz.js)
-      for (const k of ['title', 'subtitle']) meta[k] = String(meta[k] || '').replace(/\*\*/g, '').trim();   // 🧹 12-08: cím ** nélkül
+      const body = torzsLinkek(dobozRendez(csillagSzokoz(nyersTorzs)), 'en');   // 🧹 12-08: „** szöveg**” → félkövér (core/utmutato-doboz.js)
+      for (const k of ['title', 'subtitle']) meta[k] = String(meta[k] || '').replace(/\*\*/g, '').replace(/(^|\s)\*([^\s*][^*]*)\*(?!\*)/g, '$1$2').trim();   // 🧹 12-08: cím ** nélkül
       // ===================================================================
       // RÖGZÍTETT SLUG (2026-07-27) — a megjelent URL ÖRÖKRE ugyanaz marad.
       // ===================================================================
@@ -2632,7 +2634,7 @@ function guideSectionHtml(bodyMd) {
       const { prompt: isPrompt, szoveg: txt } = promptJelolt(eredeti);
       const lbl = isPrompt ? tr('tryTyping') : tr('exampleLabel');
       const send = isPrompt ? '<span class="g-prompt__send">➤</span>' : '';
-      const box = peldaFelkover(isPrompt ? mezosites(kitolthetoHtml(txt), regiMezok(txt), { escaped: false }) : txt);   // 🧹 12-08
+      const box = peldaSorkozi(isPrompt ? mezosites(kitolthetoHtml(escapeHtml(txt)), regiMezok(txt), { escaped: true }) : escapeHtml(txt));   // 🧹 12-08
       return '\n\n<div class="g-prompt"><span class="g-prompt__lbl">💬 ' + lbl + '</span>' + kitoltesTipp(box) + '<span class="g-prompt__box">' + box + send + '</span>' + masolGomb(isPrompt) + '</div>\n\n';
     });
   return wrapTables(nincsH1(marked.parse(pre)));   // 🔠 2026-11-05: útmutatóban sincs 2. H1
@@ -3993,6 +3995,7 @@ function main() {
     KEDVENCEK = olvasoiKedvencek(tl.days, new Set(articles.filter(a => a.isGuide).map(a => a.slug)));
   } catch { KEDVENCEK = []; }
   console.log(`🔥 olvasóink kedvencei: ${KEDVENCEK.length} útmutató`);
+  ELO_SLUGOK = new Set(articles.map(a => a.slug));
   buildXref(articles);
   buildRelated(articles);
   buildGuideLinks(articles);   // terméknév → útmutató térkép a szövegbeli linkeléshez

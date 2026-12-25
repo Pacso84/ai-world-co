@@ -439,6 +439,24 @@ t('bufferProblemak: hibás közzététel → KOZZETETEL_BUKOTT a csatorna nevév
   assert.match(p[0].detail, /threads.*5/);
 });
 
+{ // 12-25: a reggeli riport a LEZÁRT tegnapról szól — a tegnapi szám nem veszhet el, összeomlott futásnál sem
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('fs'), { join } = await import('path'), { tmpdir } = await import('os');
+  const { irBufferGuard, tiktokTegnapSor } = await import('./buffer-guard.js');
+  const dir = mkdtempSync(join(tmpdir(), 'bg-'));
+  try {
+    const most = Date.now(), ma = new Date(most).toISOString().slice(0, 10), tegnap = new Date(most - 864e5).toISOString().slice(0, 10);
+    mkdirSync(join(dir, 'memory'));
+    writeFileSync(join(dir, 'memory', 'buffer-guard.json'), JSON.stringify({ tiktokMa: { nap: tegnap, db: 0, plafon: 12, video: 0, foto: 0, ok: 'próba-ok' } }));
+    const jo = { tokenVan: true, tiktokMa: { nap: ma, db: 2, plafon: 12, video: 1, foto: 1 } };
+    irBufferGuard(dir, join, jo);
+    const r = irBufferGuard(dir, join, jo), sor = tiktokTegnapSor(r, most), o = irBufferGuard(dir, join, { osszeomlas: 'x' });
+    const gond = r.tiktokElozo?.nap !== tegnap ? 'a tegnapi nap elveszett' : !(/⚠️/.test(sor) && /tegnap/i.test(sor) && sor.includes('próba-ok') && !/\bma\b/.test(sor)) ? 'rossz sor: ' + sor
+      : o.tiktokMa?.db !== 2 || o.tiktokElozo?.nap !== tegnap ? 'összeomlott futás törölte a számot' : tiktokTegnapSor({}, most) !== '' ? 'adat nélkül is ír' : '';
+    if (gond) { bukott++; console.log('  ❌ TikTok tegnapi sor: ' + gond); } else { pass++; console.log('  ✅ TikTok tegnapi sor: megmarad két futás és összeomlás után is'); }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+
 console.log(bukott === 0
   ? '\n✅ buffer-guard.test: mind a ' + pass + ' eset rendben'
   : '\n❌ buffer-guard.test: ' + bukott + ' bukott (' + pass + ' rendben)');

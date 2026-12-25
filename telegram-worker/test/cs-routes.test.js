@@ -337,6 +337,11 @@ try {
     // A lánc VÉGE: az exportba is bele kell kerülnie.
     const ex = await csExport(env);
     assert.equal(ex.replyfail, 1, 'a replyfail nem jut el a /feedback-export-ig');
+
+    // 12-25: a riport reggel megy — a tegnap délutáni bukás csak így látszik
+    const teg = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    await env.FEEDBACK.put(`cs:replyfail:${teg}`, '3');
+    assert.equal((await csExport(env)).tegnap.replyfail, 3, 'a tegnapi számláló nem jut ki');
   }
 
   // ===================================================================

@@ -73,23 +73,27 @@ const szavak = s => String(s || '').replace(/\s+/g, ' ').trim().split(' ').filte
 /** Hány szót mond ki a felolvasó (a csak írásjelből álló „szó” nem számít). */
 export const kimondottDb = s => szavak(s).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
 
-/** A lépés-fejléc rövid alakja: legfeljebb 8 szó (a „—”/„:” utáni magyarázat nélkül). */
-const LOGO_VEG = /^(a|an|the|and|or|for|to|of|in|on|with|by|from|your|any)$/i;
+/**
+ * A lépés-fejléc rövid alakja (a „—”/„:” utáni magyarázat nélkül). CSAK tagmondat-határon vágunk.
+ * 12-25: a 7. szónál vágás értelmetlen mondatot mondatott ki a Reelben („Draft your standing instructions in a plain.”,
+ * „Confirm Microsoft Teams is turned.”) — a 79 videó lépéseiből ~25 ilyen volt. Inkább maradjon egész: a betűméret-illesztő kicsinyít.
+ */
 export const LEPES_MAX_SZO = 7;
 export function lepesRovid(l) {
   let s = String(l).replace(/\s*[—–:(].*$/, '').replace(/[.!]+$/, '').trim();
   // hosszú lépés: az első tagmondat (az „and” előtti rész) — „Open a new chat and check for…” → „Open a new chat”
   if (szavak(s).length > LEPES_MAX_SZO - 1 && /\s(and|then)\s/i.test(s)) {
-    const elso = s.split(/\s(?:and|then)\s/i)[0].trim();
-    if (szavak(elso).length >= 2) s = elso;
+    const elso = s.split(/\s(?:and|then)\s/i)[0].replace(/[\s,;]+$/, '');
+    // vessző az elején = felsorolás („Name the topic, the age and the goal”) — azt nem vágjuk ketté
+    if (szavak(elso).length >= 2 && !elso.includes(',')) s = elso;
   }
-  let sz = szavak(s);
-  if (sz.length > LEPES_MAX_SZO) {
-    sz = sz.slice(0, LEPES_MAX_SZO);
-    while (sz.length > 2 && LOGO_VEG.test(sz[sz.length - 1])) sz.pop();   // ne lógjon a végén „for an”
-    s = sz.join(' ');
+  if (szavak(s).length > LEPES_MAX_SZO) {
+    // vesszőnél csak akkor, ha utána új gondolat jön, nem egy felsorolás vagy jelző folytatása („Take a clean, well-lit photo”)
+    const elso = s.split(/[,;]\s(?=(?:then|not|but|so|in|on|before|after|with|without|using|especially|even|and|or|plus|instead)\s)/i)[0];
+    // „In Google Docs, open…”, „If you use Teams, click…”: a bevezető önmagában nem lépés
+    if (szavak(elso).length >= 3 && !elso.includes(',') && !/^(in|on|at|if|when|for|from|with|before|after|once|to|as|while|inside|under|using)\s/i.test(elso)) s = elso;
   }
-  return s;
+  return s.replace(/[\s,;]+$/, '');
 }
 
 /**

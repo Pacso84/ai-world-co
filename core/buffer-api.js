@@ -80,7 +80,7 @@ export const CSATORNAK_QUERY =
  * defined by type PostsInput" jön).
  */
 export const POSZTOK_QUERY =
-  `query($i: PostsInput!){ posts(input:$i){ edges { node { status sentAt createdAt } } } }`;
+  `query($i: PostsInput!, $n: Int){ posts(input:$i, first:$n){ edges { node { status sentAt createdAt } } } }`;
 
 /**
  * A poszt-készítő mutáció.
@@ -182,11 +182,11 @@ export async function lekerCsatornak(organizationId, opts = {}) {
  * a null azt, hogy „nem tudom" — utóbbira az `allowedNow()` BEZÁR. Ha a hibát
  * 0-nak adnánk, a napi plafon némán kikapcsolna.
  *
- * ⚠️ ISMERT KORLÁT: a Buffer lapozva válaszol (mérve 10 poszt, legújabb elöl).
- * 10 fölötti napi plafonnál ITT kellene lapozást írni.
+ * ⚠️ `first` NÉLKÜL A BUFFER CSAK 10 POSZTOT AD (legújabb elöl). 12-25-ig nem kértünk többet, így a 12-es TikTok-plafon
+ * számlálója 10-nél megállt (12-24: 10/12 volt, kiment egy fotó, utána is 10/12) — a plafon nem tudott bezárni.
  */
-export async function lekerPosztok({ organizationId, channelId }, opts = {}) {
-  const r = await bufferGql(POSZTOK_QUERY, { i: { organizationId, filter: { channelIds: [channelId] } } }, opts);
+export async function lekerPosztok({ organizationId, channelId, db = 50 }, opts = {}) {
+  const r = await bufferGql(POSZTOK_QUERY, { i: { organizationId, filter: { channelIds: [channelId] } }, n: db }, opts);
   if (r.error) return { error: r.error };
   const edges = r.data?.posts?.edges;
   if (!Array.isArray(edges)) return { error: 'hiányzó posts.edges' };

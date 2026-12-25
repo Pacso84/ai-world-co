@@ -370,4 +370,14 @@ t('🔑 VALÓDI ADAT: a túlfékezés elleni védelem — cégfüggetlen útmuta
   assert.ok(db.cegfuggetlen <= 20, '🔴 túlfékezés: ' + db.cegfuggetlen + ' cégfüggetlen útmutató kapna jelzést (max 20)');
 });
 
+{ // 12-25: a hivatalos súgóból írt útmutató NEM „forrás nélküli” (valódi _meta-alak), de a céges hozzáférés ott is jelez
+  const meta = { sugo_alapu: true, official_sources: [{ url: 'https://support.google.com/docs/answer/18882431', title: 'Google Vids' }] };
+  const md = 'Click the "Related questions" button. Tap the "Explore further" button. Click the "Deep canvas" button. Tap the "Remix board" button.';
+  assert.ok(guideClaimIssues(md, {}).some(x => x.startsWith('UI_CLAIMS_UNSOURCED')), 'forrás nélkül jelez');
+  assert.deepEqual(guideClaimIssues(md, meta), [], 'súgó-alapúnál nincs forrás-lecke');
+  assert.ok(guideClaimIssues(md, { sugo_alapu: true, official_sources: [] }).length, 'üres súgólista nem forrás');
+  pass++; console.log('  ✅ súgó-alapú útmutató: az official_sources is forrás');
+}
+
+
 console.log('\n✅ guide-claims.test: mind a ' + pass + ' eset rendben');

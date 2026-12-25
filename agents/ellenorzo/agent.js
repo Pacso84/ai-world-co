@@ -464,7 +464,7 @@ STRICT OUTPUT RULES (important for reliability):
 - Do NOT add any other fields (no nested "scores", no "praise").
 - Keep "verdict" to one or two short sentences on a single line.
 
-PASS rules: overall_score >= 7 AND no prohibited content found AND (for guides) clarity_score >= 7. FAIL otherwise. When a guide fails on clarity, the "issues" must name the SPECIFIC steps/sentences that are vague or misleading, so the writer can fix them.`;
+PASS rules: overall_score >= ${MIN_PASSING_SCORE} AND no prohibited content found AND (for guides) clarity_score >= ${MIN_PASSING_SCORE}. FAIL otherwise. When a guide fails on clarity, the "issues" must name the SPECIFIC steps/sentences that are vague or misleading, so the writer can fix them.`;
 
 async function aiReview(articleMarkdown, sourceInfo, brandContext, isBrief = false) {
   // FONTOS: a brandContext-et NEM küldjük el teljes egészében!
@@ -1038,7 +1038,8 @@ async function main() {
     if (aiReviewResult.verdict) console.log(`      💭 ${aiReviewResult.verdict}`);
 
     // 4c. Döntés alapján mozgatás
-    // KEZDŐ-ÉRTHETŐSÉGI KAPU (guide-oknál): a clarity_score is legyen >= 7.
+    // KEZDŐ-ÉRTHETŐSÉGI KAPU (guide-oknál): a clarity_score is legyen >= MIN_PASSING_SCORE
+    // (12-25-ig a prompt 7-et mondott, a kód 8-at kért: a bíráló PASS-t adott, a cikk mégis bukott, konkrét kifogás nélkül).
     // Ha a modell nem adott clarity_score-t, NEM buktatunk (parse-variancia
     // ne büntessen) — a fő kapu az overall + decision marad.
     const clarityOk = writerData._meta?.type !== 'guide'

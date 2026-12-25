@@ -10,7 +10,7 @@ import { dirname, join } from 'path';
 import { cimTag } from './title-tag.js';
 import {
   SEO_ELES_BE, CIM_MIN, CIM_MAX, LEIRAS_MIN, LEIRAS_MAX,
-  seoKapuk, igeretKapuk, keresoFej, fejCimEsLeiras, withBrand, SITE_NAME
+  seoKapuk, cimEgyediKapu, igeretKapuk, keresoFej, fejCimEsLeiras, withBrand, SITE_NAME
 } from './seo-kapuk.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -151,6 +151,22 @@ t('build: a withBrand a core-ból jön (egy igazság a buildben és az őrben)',
   assert.match(BUILD, /import \{[^}]*withBrand[^}]*\} from '\.\.\/core\/seo-kapuk\.js'/);
   assert.ok(!/^function withBrand\(/m.test(BUILD));
 });
+
+{ // 12-25: két élő pár kapott azonos keresőcímet
+  try {
+    assert.match(cimEgyediKapu('What Are AI Agents?', ['what are AI agents'])[0], /^CIM_FOGLALT/);
+    assert.deepEqual(cimEgyediKapu('What Are AI Agents?', ['What Are AI Images?']), []);
+    const d = join(ROOT, 'content', 'articles'), db = {};
+    for (const f of readdirSync(d).filter(f => f.startsWith('ARTICLE_') && f.endsWith('.json'))) {
+      const m = JSON.parse(readFileSync(join(d, f), 'utf8'))._meta;
+      if (m?.status === 'published' && m.seo?.seo_title && m.seo.eles !== false) (db[m.seo.seo_title.toLowerCase()] ||= []).push(m.slug);
+    }
+    assert.deepEqual(Object.values(db).filter(x => x.length > 1), [], 'azonos keresőcímű élő cikkek');
+    for (const a of ['seo', 'kereso-cim']) assert.ok(readFileSync(join(ROOT, 'agents', a, 'agent.js'), 'utf8').includes('.concat(cimEgyediKapu('), a + ': nincs bekötve');
+    pass++; console.log('  ✅ keresőcím-egyediség: kapu + bekötés + valódi korpusz');
+  } catch (e) { bukott++; console.log('  ❌ keresőcím-egyediség: ' + e.message); }
+}
+
 
 console.log(`\n${bukott ? '❌' : '✅'} ${pass} rendben, ${bukott} bukott`);
 if (bukott) process.exit(1);

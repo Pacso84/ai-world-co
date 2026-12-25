@@ -92,7 +92,7 @@ t('a hossz a 12–18 mp-es célon belül (becslés, valódi útmutatókon)', () 
   for (const m of MINTAK) {
     const { szegmensek } = trukkSzkript(m.md);
     const h = becsultHossz(szegmensek);
-    assert.ok(h >= CEL_MIN_MP - 1 && h <= CEL_MAX_MP + 1.5, `${m.slug}: ${h.toFixed(1)} mp`);
+    assert.ok(h >= CEL_MIN_MP - 1 && h <= CEL_MAX_MP + 3, `${m.slug}: ${h.toFixed(1)} mp`);
   }
 });
 
@@ -111,7 +111,13 @@ t('a hosszú lépés az első tagmondatig rövidül, és nem lóg a végén név
   assert.equal(lepesRovid('Open a new chat and check for an image option'), 'Open a new chat');
   assert.equal(lepesRovid('Gather three ingredients and make a test copy'), 'Gather three ingredients');
   assert.equal(lepesRovid('Attach your selfie'), 'Attach your selfie');
-  assert.equal(lepesRovid('Ask for the likely cause of the error'), 'Ask for the likely cause');
+  // 12-25: a 7. szónál vágás ezeket tette ki a Reelre („…in a plain.”, „…is turned.”, „Have your conversation,”)
+  for (const [be, ki] of [
+    ['Draft your standing instructions in a plain note'], ['Confirm Microsoft Teams is turned on for your team'], ['Write a private list of what to hide'],
+    ['Ask for the likely cause of the error'], ['Take a clean, well-lit photo of your room'], ['Turn on Gmail, Drive, and Docs access'], ['Name the topic, the age and the goal'],
+    ['Describe the file you want, in plain words', 'Describe the file you want'], ['Have your conversation, then ask for a summary', 'Have your conversation'],
+    ['Choose focus or sleep, and say how long', 'Choose focus or sleep'], ['In Google Docs, open the side panel first today']
+  ]) assert.equal(lepesRovid(be), ki || be);
   assert.equal(lepesRovid('Run Check Accessibility — the built-in tool'), 'Run Check Accessibility');
   for (const m of MINTAK) for (const s of trukkSzkript(m.md).szegmensek.filter(s => s.tipus === 'lepes')) {
     assert.ok(!logoVegu(s.kep), m.slug + ': „' + s.kep + '”');

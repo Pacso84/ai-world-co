@@ -96,7 +96,7 @@ t('🧭 a kinyerő a build két 💬-szabályát tükrözi: a regexek betűre eg
 t('🔌 build.js: az oldal nyelvének jelölései, a prompt KULCSA szerint, mindkét dobozfajtánál; app.js: üres mező = eredeti szó', () => {
   assert.match(BUILD, /REGI_MEZOK = regiBetolt\(PROJECT_ROOT, a\.slug, LANG\)/);
   assert.match(BUILD, /mezosites\(kitolthetoHtml\(escapeHtml\(body\)[^\n]*regiMezok\(body\), \{ escaped: true \}\)/);
-  assert.match(BUILD, /mezosites\(kitolthetoHtml\(txt\), regiMezok\(txt\), \{ escaped: false \}\)/);
+  assert.match(BUILD, /mezosites\(kitolthetoHtml\(escapeHtml\(txt\)\), regiMezok\(txt\), \{ escaped: true \}\)/);
   assert.match(BUILD, /boxHtml\.includes\('class="g-fill'\)/, 'a „Tipp” sor nem jelenik meg a régi mezőknél');
   const app = readFileSync(join(ROOT, 'website', 'assets', 'app.js'), 'utf-8');
   assert.match(app, /m\.getAttribute\('data-o'\)/);

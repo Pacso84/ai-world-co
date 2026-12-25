@@ -6,7 +6,7 @@ import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { nyelviElteres, szortBejegyzes, szortToldalek, KUSZOB } from './szort-robot.js';
-import { visitorLine } from './report-lines.js';
+import { visitorLine, hetiLatogatok } from './report-lines.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const olvas = p => readFileSync(join(ROOT, ...p.split('/')), 'utf-8');
@@ -61,6 +61,20 @@ t('👥 sor: normál napon / adat nélkül / régi hívással (2 paraméter) vá
 });
 t('a becslés soha nem nagyobb a napi belépőknél', () => {
   assert.match(szortToldalek({ jelzes: true, becsles: 500, orszagok: {} }, 120), /~120 gyanús/);
+});
+
+t('a külső hivatkozóról érkezők nem számítanak robotnak (12-25: „519 látogató, ebből ~519 robot”)', () => {
+  const e = nyelviElteres([{ country: 'CN', path: '/hu/x', visits: 287 }, { country: 'US', referer: 'm.facebook.com', path: '/article/a', visits: 58 }, { country: 'US', referer: 'www.bing.com', path: '/', visits: 11 }]);
+  assert.equal(e.kulso, 69);
+  assert.match(szortToldalek(szortBejegyzes(e), 519), /~450 gyanús/);
+});
+
+t('📅 a heti riport: 7 lezárt nap, a robotbecslés levonva látszik (12-20: „2130 látogató” robotokkal együtt)', () => {
+  const nap = n => '2026-12-' + n, days = {}, sz = {};
+  for (let n = 13; n <= 20; n++) days[nap(n)] = [{ path: '/', visits: 100 }];
+  sz[nap(17)] = szortBejegyzes({ elteres: 45, orszagok: { CN: 45 } });
+  assert.equal(hetiLatogatok(days, sz), '👥 Látogatók a héten (12-14–12-20): *700* — ebből ~90 gyanús robot, valódi kb. *610*');
+  assert.equal(hetiLatogatok({}, sz), '');
 });
 
 t('🧭 a napi jelentés és a bot ugyanazt a jelzést kapja (loadSzort / szort-robot.json)', () => {

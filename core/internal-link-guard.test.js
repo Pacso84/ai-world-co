@@ -239,5 +239,11 @@ t('🔌 a CI FUTTATJA az őrjáratot a build után', () => {
     'a CI nem futtatja a belső hivatkozás-őrt');
 });
 
+{ // 12-25: a saját kép is belső cél (24 törött kép állt a heti cikkekben), az idegen nem
+  const l = [...belsoLinkek('<img class="a" src="/assets/images/torolt.jpg"><img src="https://img.example.com/x.jpg"><a href="/guides">x</a>')].map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ');
+  if (l.includes('/assets/images/torolt.jpg') && !l.includes('example.com')) { pass++; console.log('  ✅ a saját <img src> is ellenőrzött cél'); } else { bukott++; console.log('  ❌ <img src>: ' + l); }
+}
+
+
 console.log(`\n${bukott === 0 ? '✅' : '❌'} internal-link-guard.test: ${pass} rendben, ${bukott} bukott`);
 process.exit(bukott === 0 ? 0 : 1);
