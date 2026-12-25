@@ -96,6 +96,17 @@ t('a hossz a 12–18 mp-es célon belül (becslés, valódi útmutatókon)', () 
   }
 });
 
+// A lépés végén lógó névelő/elöljáró. Kivétel az igekötős ige: „Sign in”, „Turn on”, és a KETTÉVÁLT alak is
+// („Turn customization on”, 12-25-i éles lépés) — ott az on/off/in/out/up az igéhez tartozik, nem lóg.
+const IGEKOTOS = /^(sign|log|turn|switch|opt|plug|check|set|zoom)\s(?:\S+\s){0,3}(in|on|out|up)$/i;
+const logoVegu = kep => !IGEKOTOS.test(kep) && !/^.*\s(sign|log|turn|switch|opt|plug|check|set|zoom)\s(in|on|out|up)$/i.test(kep)
+  && /\s(a|an|the|and|or|for|to|of|in|on|with|by|from|your|any)$/i.test(kep);
+
+t('a lógó-vég őr: az igekötős ige (egyben és kettéválva) jó, a valóban lógó vég hiba', () => {
+  for (const jo of ['Turn customization on', 'Turn on', 'Sign in', 'Open settings and sign in', 'Attach your selfie']) assert.equal(logoVegu(jo), false, jo);
+  for (const rossz of ['Ask for the likely cause of', 'Turn customization on for your', 'Click the button on', 'Turn the page to', 'Open a']) assert.equal(logoVegu(rossz), true, rossz);
+});
+
 t('a hosszú lépés az első tagmondatig rövidül, és nem lóg a végén névelő/elöljáró', () => {
   assert.equal(lepesRovid('Open a new chat and check for an image option'), 'Open a new chat');
   assert.equal(lepesRovid('Gather three ingredients and make a test copy'), 'Gather three ingredients');
@@ -103,9 +114,7 @@ t('a hosszú lépés az első tagmondatig rövidül, és nem lóg a végén név
   assert.equal(lepesRovid('Ask for the likely cause of the error'), 'Ask for the likely cause');
   assert.equal(lepesRovid('Run Check Accessibility — the built-in tool'), 'Run Check Accessibility');
   for (const m of MINTAK) for (const s of trukkSzkript(m.md).szegmensek.filter(s => s.tipus === 'lepes')) {
-    // kivétel: igei szerkezet a végén („Sign in”, „Turn on”) — az nem lógó elöljáró
-    const igei = /^(sign|log|turn|switch|opt|plug|check|set|zoom)\s(in|on|out|up)$/i.test(s.kep.split(' ').slice(-2).join(' '));
-    assert.ok(igei || !/\s(a|an|the|and|or|for|to|of|in|on|with|by|from|your|any)$/i.test(s.kep), m.slug + ': „' + s.kep + '”');
+    assert.ok(!logoVegu(s.kep), m.slug + ': „' + s.kep + '”');
   }
 });
 
