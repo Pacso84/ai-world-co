@@ -59,8 +59,8 @@ const SZERZODES = ['szApp', 'szFajl', 'szValassz', 'szUjFajl', 'szUjFajlKerdes',
 
 console.log('\n🧪 szerkeszto-oldal');
 
-t('🔒 a kapcsoló KI (BE csak a user előnézet utáni „igen”-jére, Task 9); a vezérlő útvonala és az eszközlista a terv szerinti', () => {
-  assert.equal(SZERKESZTO_BE, false);
+t('🔓 a kapcsoló BE (a user 12-25-i „igen, élesítsd!”-jére; kikapcsolni csak user-döntéssel); a vezérlő útvonala és az eszközlista a terv szerinti', () => {
+  assert.equal(SZERKESZTO_BE, true);
   assert.equal(SZERK_VEZERLO, '/assets/free/vago/szerkeszto.js');
   assert.deepEqual(ESZKOZOK, [
     { id: 'csend', alap: 'kozepes', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },

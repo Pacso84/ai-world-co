@@ -2,11 +2,13 @@
 // Terv: docs/superpowers/plans/2026-12-04-kreator-muhely-vago.md (Task 2 + a ledger rulingja)
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync, mkdtempSync, rmSync } from 'fs';
+import { mkdtempSync as ujMappa, cpSync as masol, existsSync as van, readdirSync as lista } from 'node:fs';
+import { tmpdir as ideigl } from 'node:os';
 import { createHash } from 'crypto';
 import { join, dirname } from 'path';
 import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
-import { VAGO_LIB, VAGO_VENDOR, ORT_VERZIO, ORT_CDN, TF_VERZIO, TF_CDN, TF_SHA384, ORT_SHA384, vagoLibMasol } from './videovago-lib.js';
+import { VAGO_LIB, VAGO_VENDOR, ORT_VERZIO, ORT_CDN, TF_VERZIO, TF_CDN, TF_SHA384, ORT_SHA384, vagoLibMasol, vagoVerzio, vagoVerzioMasol } from './videovago-lib.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MAX = 25 * 1024 * 1024;   // Cloudflare Pages: fájlonként legfeljebb 25 MiB
@@ -107,6 +109,18 @@ t('📤 vagoLibMasol: a mag kikerül mag.js-ként; hiányzó forrásnál hibát 
     assert.equal(readFileSync(join(ki, 'free', 'vago', 'mag.js'), 'utf-8'), readFileSync(join(ROOT, 'core', 'videovago-mag.js'), 'utf-8'));
     assert.throws(() => vagoLibMasol(ki, [{ from: 'core/nincs-ilyen.js', to: 'x.js' }]));
   } finally { rmSync(ki, { recursive: true, force: true }); }
+});
+
+t('🧷 a szerkesztő verziózott mappából töltődik (12-25: a 4 órás gyorsítótárban régi és új modul keveredne): teljes másolat, minden relatív import megvan benne', () => {
+  const ki = ujMappa(join(ideigl(), 'vagov-')); masol(join(ROOT, 'website/assets/free/vago'), join(ki, 'free/vago'), { recursive: true }); vagoLibMasol(ki);
+  const ut = vagoVerzioMasol(ki); assert.match(ut, /^\/assets\/free\/vago-[0-9a-f]{10}\/szerkeszto\.js$/); assert.ok(ut.includes(vagoVerzio()));
+  const m = join(ki, ut.replace('/assets/', ''), '..'); let db = 0;
+  for (const f of lista(m).filter(x => x.endsWith('.js'))) {
+    const s = readFileSync(join(m, f), 'utf-8'); assert.ok(!/['"`]\/assets\/free\/vago\//.test(s.replace(/\/\/.*$/gm, '')), f + ': abszolút útvonal kivezetne a verzióból');
+    for (const x of s.matchAll(/(?:from|import\(|new URL\()\s*'(\.\/[^']+)'/g)) { db++; assert.ok(van(join(m, x[1])), f + ' → ' + x[1]); }
+  }
+  assert.ok(db > 30, 'importok: ' + db);
+  const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8'); assert.ok(b.includes('vezerlo: `/assets/free/vago-${vagoVerzio()}/szerkeszto.js`') && b.includes('vagoVerzioMasol(OUT_ASSETS_DIR)'));
 });
 
 t('🏗️ a build meghívja a vagoLibMasol-t, és nincs npm-függőség a nagy csomagokra', () => {

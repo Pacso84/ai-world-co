@@ -261,7 +261,7 @@ t('🔌 SEO: a CLI a hu/es lapokat is olvassa, és ugyanazt a keresoForditott-d�
 }
 
 // --- 🪟 SZERKESZTŐABLAK ELRENDEZÉSE (2026-12-21, végső átnézés M2) — a VALÓDI szerkesztő-HTML-lel (szerkesztoHtml) és a VALÓDI
-// hirdetés-blokkal (hirdetesBlokk); a kapcsoló (SZERKESZTO_BE) ettől KI marad, az őr csak a szerkesztőt adó lapon szól ---------------
+// hirdetés-blokkal (hirdetesBlokk); az őr csak a szerkesztőt adó lapon szól ---------------
 {
   const { szerkesztoElrendezesEllenorzes } = await import('./output-guard.js');
   const { szerkesztoHtml, SZERKESZTO_BE } = await import('./szerkeszto-oldal.js');
@@ -274,7 +274,7 @@ t('🔌 SEO: a CLI a hu/es lapokat is olvassa, és ugyanazt a keresoForditott-d�
   const lap = ny => keret(szerkesztoHtml(vagoSzoveg(ny), opts(ny)));
   const fajl = ny => (ny === 'en' ? '' : ny + '/') + 'video-cutter.html';
   t('🪟 a valódi szerkesztő-lap (3 nyelv, valódi hirdetés-blokkal): fejléc → szerkesztőablak → EGY hirdetés → nincs lelet', () => {
-    assert.equal(SZERKESZTO_BE, false, 'a kapcsoló KI marad');
+    assert.equal(SZERKESZTO_BE, true, 'a szerkesztő él (12-25)');
     const lapok = ['en', 'hu', 'es'].map(ny => ({ f: fajl(ny), h: lap(ny) }));
     for (const { h } of lapok) assert.equal((h.match(/<ins\b[^>]*class="adsbygoogle/g) || []).length, 1, 'a próbalapon tényleg van hirdetés');
     assert.equal(szerkesztoElrendezesEllenorzes(lapok), null);

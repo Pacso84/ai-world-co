@@ -67,7 +67,7 @@ import { dobozBe, hirlevelDoboz, hirlevelSav } from '../core/hirlevel-doboz.js';
 import { hirdetesBeallitas, fejKod, hirdetesBlokk, adsTxt, hirdetesHirbe, hirdetesLepesek, hirdetesKozbe, hirdetesRacsba } from '../core/ads.js';
 import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
-import { vagoLibMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
+import { vagoLibMasol, vagoVerzio, vagoVerzioMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
 import { SZERKESZTO_BE, szerkesztoHtml } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
 import { vagoSzoveg } from '../core/videovago-szoveg.js';
@@ -3497,7 +3497,7 @@ function buildVideoCutterPage() {
   const nev = SZERKESZTO_BE ? sz.szerk.title.split(':')[0] : sz.vago.name;
   return pageShell({ title: `${cim} — ${SITE.name}`, description: leiras, noIntro: true,
     pagePath: `${VAGO_UTAK.vago}.html`, jsonld: eszkozJsonLd(nev, leiras, VAGO_UTAK.vago),
-    bodyContent: SZERKESZTO_BE ? szerkesztoHtml(sz, opts) : vagoHtml(sz, opts) });
+    bodyContent: SZERKESZTO_BE ? szerkesztoHtml(sz, { ...opts, vezerlo: `/assets/free/vago-${vagoVerzio()}/szerkeszto.js` }) : vagoHtml(sz, opts) });
 }
 function buildCreatorsPage() {
   const sz = vagoSzoveg(LANG);
@@ -3964,6 +3964,7 @@ function main() {
   // 🎬 VIDEÓVÁGÓ (2026-12-04, core/videovago-lib.js): a könyvtárak a free/vago/lib/ alatt fent mentek ki;
   // a számítási mag a core/-ból jön (ugyanaz a fájl fut a Node-tesztben és a böngészőben).
   console.log(`✅ videóvágó: ${vagoLibMasol(OUT_ASSETS_DIR).join(', ')}`);
+  if (SZERKESZTO_BE) console.log(`✅ szerkesztő verziózva: ${vagoVerzioMasol(OUT_ASSETS_DIR)}`);
 
   // Képek mappa másolása (ha van)
   const imagesSrc = join(ASSETS_SRC, 'images');

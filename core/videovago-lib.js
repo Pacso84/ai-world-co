@@ -22,7 +22,8 @@
 // ORT_VERZIO (a dist/transformers.min.js-ben keresd); mindkettőnél VERSIONS.txt.
 // ===================================================================
 
-import { copyFileSync, existsSync, mkdirSync } from 'fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'fs';
+import { createHash } from 'crypto';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -61,6 +62,25 @@ export const VAGO_LIB = [
   { from: 'core/szerkeszto-mag.js', to: 'free/vago/szerkeszto-mag.js' },   // 🪟 szerkesztőablak (2026-12-17): történet, EQ, idősáv — ugyanígy
   { from: 'core/szerkeszto-idovonal.js', to: 'free/vago/szerkeszto-idovonal.js' }   // ✂ 2. kör (2026-12-23): darabok, lejátszási lista, tengely
 ];
+
+const VAGO_SRC = join(ROOT, 'website/assets/free/vago');
+
+/** 12-25: a szerkesztő moduljainak közös verziója (a tartalmuk lenyomata). A modulok verzió nélkül, a saját mappájukhoz képest importálják
+ *  egymást, és a böngésző 4 óráig őrzi őket: változatlan címen egy visszatérő látogatónál régi és új fájl keveredne, és a szerkesztő
+ *  el sem indulna. Saját, verziózott mappából ez nem fordulhat elő. */
+export function vagoVerzio() {
+  const h = createHash('sha256');
+  const fajlok = readdirSync(VAGO_SRC, { recursive: true, withFileTypes: true }).filter(d => d.isFile()).map(d => join(d.parentPath || d.path, d.name));
+  for (const f of [...fajlok, ...VAGO_LIB.map(l => join(ROOT, l.from))].sort()) h.update(f.slice(ROOT.length).replace(/\\/g, '/')).update(readFileSync(f));
+  return h.digest('hex').slice(0, 10);
+}
+
+/** A kész free/vago mappa másolata a verziózott címen (a vagoLibMasol UTÁN); a szerkesztő vezérlőjének útvonalát adja. */
+export function vagoVerzioMasol(outAssetsDir) {
+  const nev = 'free/vago-' + vagoVerzio();
+  cpSync(join(outAssetsDir, 'free/vago'), join(outAssetsDir, nev), { recursive: true });
+  return `/assets/${nev}/szerkeszto.js`;
+}
 
 /** Kimásolja a VAGO_LIB fájljait; hiányzó forrásnál HIBÁT dob (ne menjen ki félkész eszköz). */
 export function vagoLibMasol(outAssetsDir, lista = VAGO_LIB) {

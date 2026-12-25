@@ -48,7 +48,7 @@ import { betoltoJs, VAGO_UTAK, STILUSOK, NYELVEK, LICENCEK } from './videovago-o
 import { EQ_SAVOK, EQ_MAX_DB } from './szerkeszto-mag.js';
 
 /** 🔒 Kapcsoló: az új szerkesztőablak élesben. KI = a régi lap változatlanul. Csak user-jóváhagyással `true` (Task 9). */
-export const SZERKESZTO_BE = false;
+export const SZERKESZTO_BE = true;   // ✅ 2026-12-25, a user az előnézet után: „igen, élesítsd!”
 
 /** A szerkesztő vezérlője (ES-modul; a beágyazott ES5-betöltő tölti, a képesség-ellenőrzés után). */
 export const SZERK_VEZERLO = '/assets/free/vago/szerkeszto.js';
@@ -632,9 +632,9 @@ ${KEPERNYO}
 /**
  * A szerkesztőablakos /video-cutter lap törzse (a pageShell <main>-jébe).
  * @param {object} sz  vagoSzoveg(lang)
- * @param {{lp?: string, hirdetes?: string}} [opts]  lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
+ * @param {{lp?: string, hirdetes?: string, vezerlo?: string}} [opts]  vezerlo: a vezérlő címe (élesben a verziózott mappából, core/videovago-lib.js); lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
  */
-export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
+export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO } = {}) {
   const v = sz.vago, s = sz.szerk;
   // a vezérlő minden szövegét az oldalból kapja (nem tölt le semmit), JSON-ként: a teljes `szerk` + a régi `vago`
   // részek, amiket a szerkesztő újrahasznosít (haladás-fázisok, hibák, modell-méret, nyelvek, stílusnevek, megosztás)
@@ -758,5 +758,5 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '' } = {}) {
   <p class="sz-lab">${esc(v.lic)} ${LICENCEK.map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
 </div>
 <script type="application/json" id="szSz">${jsonBe(adat)}</script>
-<script>${betoltoJs(SZERK_VEZERLO)}</script>`;
+<script>${betoltoJs(vezerlo)}</script>`;
 }
