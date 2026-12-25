@@ -64,7 +64,8 @@ export const ESZKOZOK = [
   { id: 'felirat', alap: 'ki', opc: ['ki', 'beegetve', 'srt'] },
   { id: 'zaj', alap: 'ki', opc: ['ki', 'be'] },
   { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] },
-  { id: 'zene', alap: 'ki', opc: ['ki', 'be'] }
+  { id: 'zene', alap: 'ki', opc: ['ki', 'be'] },
+  { id: 'kep', alap: 'ki', opc: ['ki', 'auto', 'sajat'] }
 ];
 
 /**
@@ -79,7 +80,8 @@ export const ESZK_SZIN = {
   felirat: { vil: '#4f6f93', vilSz: '#496685', sot: '#8fb0d4', sotSz: '#8fb0d4' }, // palakék
   zaj: { vil: '#7d5d87', vilSz: '#76587f', sot: '#bb9bc4', sotSz: '#bb9bc4' },     // szilva
   eq: { vil: '#a85c3e', vilSz: '#935238', sot: '#dc8f6f', sotSz: '#dc8f6f' },      // agyag
-  zene: { vil: '#a24e76', vilSz: '#8f4568', sot: '#dc93b4', sotSz: '#dc93b4' }     // mályva
+  zene: { vil: '#a24e76', vilSz: '#8f4568', sot: '#dc93b4', sotSz: '#dc93b4' },    // mályva
+  kep: { vil: '#2f7d86', vilSz: '#296c74', sot: '#74bcc4', sotSz: '#74bcc4' }      // türkiz
 };
 /** Telt eszköz-csempén (panel-fej, BE ikon telefonon, ✓) az ikon/jel színe: világosban fehér, sötétben a sötét papír. */
 export const ESZK_RA = { vil: '#ffffff', sot: '#17150f' };
@@ -109,6 +111,8 @@ const IKON = {
   zaj: eszkSvg('<path d="M3 10.5v3M6.5 8v8M10 5.5v13M13.5 9v6"/><path d="M18.5 3.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M18 14.5v4"/>'),
   eq: eszkSvg('<path d="M6 3.5v6M6 14.5v6M12 3.5v1.5M12 9.5v11M18 3.5v8.5M18 16.5v4"/><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="7.2" r="2.4"/><circle cx="18" cy="14.2" r="2.4"/>'),
   zene: eszkSvg('<path d="M9 17.6V6l10.5-2.4v11.7M9 9.9l10.5-2.4"/><circle cx="6.4" cy="17.6" r="2.6"/><circle cx="16.9" cy="15.3" r="2.6"/>'),
+  // nap, félig telt koronggal: világosítás és kontraszt
+  kep: eszkSvg('<circle cx="12" cy="12" r="4.4"/><path d="M12 7.6a4.4 4.4 0 010 8.8z" fill="currentColor"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'),
   // a Zene panel gombjai: a meghallgatás ▶ / ■ (egyszerre egy látszik), és a gombostű
   hallgat: svg('<path class="sz-z-play" d="M8 5l11 7-11 7z" fill="currentColor"/><path class="sz-z-stop" d="M7 7h10v10H7z" fill="currentColor"/>'),
   innen: svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
@@ -145,7 +149,9 @@ const ELOKEP = {
   zaj: kepSvg('<g stroke="currentColor" stroke-linecap="round" fill="none"><path stroke-width="1.4" opacity=".55" d="M6 21v4M9 18v9M12 20v6M15 16v13M18 19v7M21 17v11M24 20v5M27 18v9M30 21v4"/><path stroke-width="2.6" d="M42 21v4M48 14v18M54 18v10M60 12v22M66 20v6"/></g><path d="M33.5 23h4.5m-2-2.2 2.2 2.2-2.2 2.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
   eq: kepSvg('<g fill="currentColor"><rect x="11" y="24" width="7" height="14" rx="2" opacity=".35"/><rect x="22" y="16" width="7" height="22" rx="2" opacity=".35"/><rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/><rect x="44" y="18" width="7" height="20" rx="2" opacity=".35"/><rect x="55" y="26" width="7" height="12" rx="2" opacity=".35"/></g><path d="M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>'),
   // fent a videó hangja, alatta végig a zene sávja, a szélein elhalkulva
-  zene: kepSvg('<path d="M9 14v4M15 10v12M21 13v6M27 8v16M33 12v8M39 14v4M45 9v14M51 12v8M57 14v4M63 11v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".5"/><path d="M7 40l10-9h40l10 9z" fill="currentColor"/>')
+  zene: kepSvg('<path d="M9 14v4M15 10v12M21 13v6M27 8v16M33 12v8M39 14v4M45 9v14M51 12v8M57 14v4M63 11v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".5"/><path d="M7 40l10-9h40l10 9z" fill="currentColor"/>'),
+  // ugyanaz a táj kétszer: balra fakón, jobbra erősen
+  kep: kepSvg('<g fill="currentColor"><g opacity=".35"><circle cx="16" cy="14" r="4"/><path d="M6 38l11-14 7 8 5-5 5 5v6z"/></g><circle cx="50" cy="14" r="4"/><path d="M40 38l11-14 7 8 5-5 5 5v6z"/></g><path d="M37 7v32" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>')
 };
 
 /** A darabos csík gombjai; `tel`: csak telefonon látszik (asztalon a húzás a rendezés). Mind tiltva indul, a vezérlő engedi. */
@@ -222,6 +228,20 @@ function zeneTorzs(sz) {
         <p class="sz-figy"><span aria-hidden="true">⚠️</span> ${esc(s.jog)}</p>`;
 }
 
+/** A Kép panel (spec 5.3). Az elemeket a kep-panel.js a data-k nevükön éri el. */
+function kepTorzs(sz) {
+  const s = sz.eszk.kep;
+  const csuszka = (k, min) => `<label class="sz-zcsuszka"><span>${esc(s[k])}</span><b data-k="${k}Ki" aria-hidden="true">0</b><input type="range" min="${min}" max="100" step="1" value="0" data-k="${k}" aria-label="${esc(s[k])}"></label>`;
+  return `<p class="sz-info" data-k="nincs" hidden>${esc(s.nincs)}</p>
+        <p class="sz-mag">${esc(s.magyaraz)}</p>
+        <p class="sz-info" data-k="uzenet" role="status"></p>
+        <div class="sz-zresz" data-k="be" hidden>
+          ${csuszka('fenyero', -100)}${csuszka('elesseg', 0)}${csuszka('kontraszt', -100)}${csuszka('szinek', -100)}
+          <button type="button" class="sz-gomb sz-gomb--mas" data-k="alap" disabled><span class="sz-gomb-l">${esc(s.alap)}</span></button>
+          <p class="sz-mag">${esc(s.tipp)}</p>
+        </div>`;
+}
+
 /** Az eszközök panel-tartalma a választósor alatt. */
 function panelTorzs(id, sz, v) {
   const s = sz.eszk[id];
@@ -260,6 +280,7 @@ function panelTorzs(id, sz, v) {
         </div>`;
   }
   if (id === 'zene') return zeneTorzs(sz);
+  if (id === 'kep') return kepTorzs(sz);
   return `${hatastalan(sz)}<p class="sz-mag">${esc(s.magyaraz)}</p>
         <div class="sz-eq" id="szEqSajat" data-nemul hidden>${eqCsuszkak(s)}
         </div>`;

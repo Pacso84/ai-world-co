@@ -9,6 +9,7 @@ import {
 import { feliratRajzol, aktivSor } from './felirat-rajz.js';
 import { hangIllesztes, hangVeg, pcmSzelet } from './mag.js';
 import { eqAlkalmaz } from './eq.js';
+import { kepUres } from './szerkeszto-mag.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
@@ -124,7 +125,7 @@ function zeneJelez(extra) {
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
  * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hiba') => void, racs?: (fps: number) => {t:number, forras:number}[],
- *   zene?: object|null, zeneHiba?: (ok: 'hiba') => void}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
+ *   zene?: object|null, zeneHiba?: (ok: 'hiba') => void, kep?: object|null}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
  *   helye (nélküle a régi kinézet); `eq` = a hang 5 sávos hangszíne (dB-értékek);
  *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az EQ (eq.js eqAlkalmaz → eqRender; darabhatáron nem kattan). Hibánál
  *   a SZŰRETLEN hang megy tovább (az export nem bukik), és `extra.eqHiba('hiba')` szól a felületnek.
@@ -135,6 +136,8 @@ function zeneJelez(extra) {
  *   `zene` (12-24): a zene.js zeneLeiras() eredménye, UGYANEBBŐL a `megt` listából számolt hosszal. A zene a hangszín UTÁN keveredik a videó
  *   hangjához (zeneGyujto); hang nélküli videó is kap hangsávot. Hibánál `extra.zeneHiba('hiba')`, és a videó hangja
  *   zene nélkül, a beállított hangerővel (gain.video) megy tovább; 0-nál a kész videó néma.
+ *   `kep` (12-25): a képjavítás négy értéke (kepjavito.js) vagy null; csak a `racs`-os úton hat, minden kockára a felirat ELŐTT. Ha a
+ *   videókártya nem tudja (vagy menet közben végleg kiesik), Error('NINCS_KEPJAVITO') — javítatlan videó nem készül el csendben.
  * @returns {Promise<Blob>} video/mp4
  */
 export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
@@ -156,6 +159,9 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   // 12-24: rácsos úton (szerkesztő) a vászon a processzoré. Mérve (Chrome, Intel grafika): a videókártyán lévő vászonról néha TELJESEN
   // FEKETE kocka került a kész fájlba (1–8 db / 370, terhelés alatt); így 6 mérésből egyszer sem, és nem lassabb.
   const ctx = vaszon.getContext('2d', extra.racs ? { willReadFrequently: true } : undefined);
+  // 🌗 még az output.start() előtt: hibánál nincs mit leállítani. A régi lap nem tölti le a modult.
+  const kep = extra.racs && !kepUres(extra.kep) ? (await import('./kepjavito.js')).kepjavitoLetrehoz(w, h) : null;
+  if (!kep && !kepUres(extra.kep)) throw new Error('NINCS_KEPJAVITO');
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target });
   const vForras = new CanvasSource(vaszon, { codec: 'avc', bitrate: QUALITY_HIGH });
@@ -177,6 +183,18 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   if (aForras && extra.zene) aForras = zeneGyujto(aForras, osszHossz, extra, jel, megszakitva);   // a hangszálak ugyanúgy írnak bele
   const kepek = new CanvasSink(vSav, { width: w, height: h, fit: 'contain', poolSize: 2 });
 
+  /** A vászonra rajzolt kocka javítva. Ha a videókártya kiesik, megvárjuk (~3 s): egy javítatlan kocka a kész videóban villanna. */
+  async function javitott(kocka) {
+    for (let i = 0; i < 30; i++) {
+      if (jel && jel.aborted) throw megszakitva();
+      const v = kep.rajzol(vaszon, extra.kep);
+      if (v) return v;
+      await new Promise(function (r) { setTimeout(r, 100); });
+      ctx.drawImage(kocka, 0, 0, w, h);   // a kiesés a vásznat is kiürítheti
+    }
+    throw new Error('NINCS_KEPJAVITO');
+  }
+
   /** Egyenletes rácson: minden kimeneti kocka a saját forrásidejének képét kapja. */
   async function kepRacson(racs) {
     const elso = await vSav.getFirstTimestamp();   // későn kezdődő képsávnál az első kocka tölti ki az elejét
@@ -184,7 +202,10 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     for await (const k of kepek.canvasesAtTimestamps(racs.map(function (x) { return Math.max(x.forras, elso); }))) {
       if (jel && jel.aborted) throw megszakitva();
       const t = racs[n++].t;
-      if (k) ctx.drawImage(k.canvas, 0, 0, w, h);
+      if (k) {
+        ctx.drawImage(k.canvas, 0, 0, w, h);
+        if (kep) ctx.drawImage(await javitott(k.canvas), 0, 0);
+      }
       if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h, extra.hely);
       await vForras.add(t, 1 / fps);
       onHalad(Math.min(0.999, n / racs.length));
@@ -296,6 +317,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     throw (jel && jel.aborted) ? megszakitva() : e;
   } finally {
     if (jel) jel.removeEventListener('abort', leall);
+    if (kep) kep.lezar();
   }
   onHalad(1);
   return new Blob([target.buffer], { type: 'video/mp4' });

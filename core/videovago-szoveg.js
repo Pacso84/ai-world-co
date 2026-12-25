@@ -230,8 +230,25 @@ const EN = {
         ismetlesTipp: 'The music is shorter than your video. Repeat starts it again from the part you chose.',
         eqCim: 'Music tone',
         eqOpc: { ki: 'Off', halk: 'Less bass', elenk: 'Brighter', sajat: 'Custom' },
+        hibaKesz: 'The music was left out of the finished video. Tap “On” in the Music tool to try again.',
         jog: 'Only use music you have the rights to.',
         hatastalan: 'Only the music plays now, so this has no effect. Turn off “Music only” in the Music tool to use it.'
+      },
+      kep: {
+        nev: 'Picture',
+        magyaraz: 'Makes your video brighter, sharper or more colorful.',
+        opc: { ki: 'Off', auto: 'Automatic', sajat: 'Custom' },
+        fenyero: 'Brightness',
+        elesseg: 'Sharpness',
+        kontraszt: 'Contrast',
+        szinek: 'Colors',
+        alap: '↺ Reset',
+        tipp: 'Applies to the whole video. Press and hold the ◫ button by the video to compare it with the original.',
+        meri: 'Checking the picture…',
+        nincsMit: 'The picture already looks good, so nothing was changed. You can still adjust it yourself.',
+        hibaAuto: "The picture couldn't be checked this time. Use the sliders instead, or tap “Automatic” again.",
+        hibaKesz: "The picture couldn't be adjusted, so the video isn't ready. Try again, or turn the Picture tool off.",
+        nincs: "Picture adjustments aren't available in this browser."
       }
     },
     inAppLetolt: "If it doesn't download: ⋯ → Open in Chrome."
@@ -448,8 +465,25 @@ const HU = {
         ismetlesTipp: 'A zene rövidebb a videódnál. Az ismétlés a kiválasztott résztől újraindítja.',
         eqCim: 'Zene hangszíne',
         eqOpc: { ki: 'Ki', halk: 'Halkabb mély', elenk: 'Élénkebb', sajat: 'Saját' },
+        hibaKesz: 'A zene kimaradt a kész videóból. A Zene eszköznél koppints a „Be” gombra, és újrapróbáljuk.',
         jog: 'Csak olyan zenét használj, amihez jogod van.',
         hatastalan: 'Most csak a zene szól, ezért ennek nincs hatása. Ha mégis kell, a Zene eszköznél kapcsold ki a „Csak a zene” gombot.'
+      },
+      kep: {
+        nev: 'Kép',
+        magyaraz: 'Világosabbá, élesebbé vagy színesebbé teszi a videódat.',
+        opc: { ki: 'Ki', auto: 'Automatikus', sajat: 'Saját' },
+        fenyero: 'Fényerő',
+        elesseg: 'Élesség',
+        kontraszt: 'Kontraszt',
+        szinek: 'Színek',
+        alap: '↺ Alaphelyzet',
+        tipp: 'Az egész videóra érvényes. Ha a videó melletti ◫ gombot nyomva tartod, az eredeti képet látod.',
+        meri: 'A kép vizsgálata…',
+        nincsMit: 'A kép így is jó, ezért nem változott semmi. Kézzel azért állíthatsz rajta.',
+        hibaAuto: 'Most nem sikerült megvizsgálni a képet. Állítsd be a csúszkákkal, vagy koppints újra az „Automatikus” gombra.',
+        hibaKesz: 'A képet nem sikerült kijavítani, ezért a videó nem készült el. Próbáld újra, vagy kapcsold ki a Kép eszközt.',
+        nincs: 'Ezen a böngészőn a képjavítás nem érhető el.'
       }
     },
     inAppLetolt: 'Ha nem töltődik le: ⋯ → Megnyitás Chrome-ban.'
@@ -666,8 +700,25 @@ const ES = {
         ismetlesTipp: 'La música es más corta que tu vídeo. Al repetirla, vuelve a empezar desde la parte elegida.',
         eqCim: 'Tono de la música',
         eqOpc: { ki: 'Desactivado', halk: 'Menos graves', elenk: 'Más viva', sajat: 'Personalizado' },
+        hibaKesz: 'La música quedó fuera del vídeo final. Toca «Activado» en la herramienta Música para volver a intentarlo.',
         jog: 'Usa solo música para la que tengas derechos.',
         hatastalan: 'Ahora solo suena la música, así que esto no tiene efecto. Si lo necesitas, desactiva «Solo la música» en la herramienta Música.'
+      },
+      kep: {
+        nev: 'Imagen',
+        magyaraz: 'Hace que tu vídeo se vea más claro, nítido o colorido.',
+        opc: { ki: 'Desactivado', auto: 'Automático', sajat: 'Personalizado' },
+        fenyero: 'Brillo',
+        elesseg: 'Nitidez',
+        kontraszt: 'Contraste',
+        szinek: 'Colores',
+        alap: '↺ Restablecer',
+        tipp: 'Se aplica a todo el vídeo. Mantén presionado el botón ◫ junto al vídeo para compararlo con el original.',
+        meri: 'Revisando la imagen…',
+        nincsMit: 'La imagen ya se ve bien, así que no cambió nada. Aun así, puedes ajustarla tú.',
+        hibaAuto: 'Esta vez no se pudo revisar la imagen. Usa los controles deslizantes o toca «Automático» otra vez.',
+        hibaKesz: 'No se pudo ajustar la imagen, así que el vídeo no está listo. Inténtalo de nuevo o desactiva la herramienta Imagen.',
+        nincs: 'Los ajustes de imagen no están disponibles en este navegador.'
       }
     },
     inAppLetolt: 'Si no se descarga: ⋯ → Abrir en Chrome.'

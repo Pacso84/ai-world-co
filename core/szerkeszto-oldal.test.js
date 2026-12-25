@@ -67,7 +67,8 @@ t('🔒 a kapcsoló KI (BE csak a user előnézet utáni „igen”-jére, Task 
     { id: 'felirat', alap: 'ki', opc: ['ki', 'beegetve', 'srt'] },
     { id: 'zaj', alap: 'ki', opc: ['ki', 'be'] },
     { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] },
-    { id: 'zene', alap: 'ki', opc: ['ki', 'be'] }
+    { id: 'zene', alap: 'ki', opc: ['ki', 'be'] },
+    { id: 'kep', alap: 'ki', opc: ['ki', 'auto', 'sajat'] }
   ]);
 });
 
@@ -318,7 +319,8 @@ const MINTA_IKON = {
   felirat: ['<rect x="2.8" y="4.5" width="18.4" height="15" rx="3.2"/>', 'M7 12.5h6.5M15.8 12.5H17M7 16h3M12.3 16H17'],
   zaj: ['M3 10.5v3M6.5 8v8M10 5.5v13M13.5 9v6', 'M18.5 3.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z', 'M18 14.5v4'],
   eq: ['M6 3.5v6M6 14.5v6M12 3.5v1.5M12 9.5v11M18 3.5v8.5M18 16.5v4', '<circle cx="6" cy="12" r="2.4"/>', '<circle cx="12" cy="7.2" r="2.4"/>', '<circle cx="18" cy="14.2" r="2.4"/>'],
-  zene: ['M9 17.6V6l10.5-2.4v11.7M9 9.9l10.5-2.4', '<circle cx="6.4" cy="17.6" r="2.6"/>', '<circle cx="16.9" cy="15.3" r="2.6"/>']   // 12-24 (2. kör): ugyanaz a rács és vonal, saját rajz
+  zene: ['M9 17.6V6l10.5-2.4v11.7M9 9.9l10.5-2.4', '<circle cx="6.4" cy="17.6" r="2.6"/>', '<circle cx="16.9" cy="15.3" r="2.6"/>'],
+  kep: ['<circle cx="12" cy="12" r="4.4"/>', 'M12 7.6a4.4 4.4 0 010 8.8z']   // 12-24 (2. kör): ugyanaz a rács és vonal, saját rajz
 };
 // …és a mini-előképek jellegzetes részei (a minta .D szakaszából)
 const MINTA_KEP = {
@@ -326,11 +328,12 @@ const MINTA_KEP = {
   felirat: ['<rect x="19" y="26" width="23" height="5" rx="2.5" fill="currentColor"/>', '<rect x="25" y="33" width="24" height="3.6" rx="1.8" fill="currentColor" opacity=".55"/>'],
   zaj: ['M6 21v4M9 18v9M12 20v6M15 16v13M18 19v7M21 17v11M24 20v5M27 18v9M30 21v4', 'M42 21v4M48 14v18M54 18v10M60 12v22M66 20v6', 'M33.5 23h4.5m-2-2.2 2.2 2.2-2.2 2.2'],
   eq: ['<rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/>', 'M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26'],
-  zene: ['M9 14v4M15 10v12M21 13v6M27 8v16M33 12v8M39 14v4M45 9v14M51 12v8M57 14v4M63 11v10', 'M7 40l10-9h40l10 9z']
+  zene: ['M9 14v4M15 10v12M21 13v6M27 8v16M33 12v8M39 14v4M45 9v14M51 12v8M57 14v4M63 11v10', 'M7 40l10-9h40l10 9z'],
+  kep: ['<circle cx="16" cy="14" r="4"/>', 'M40 38l11-14 7 8 5-5 5 5v6z', 'M37 7v32']
 };
 // a régi (gagyinak ítélt) ikonok egy-egy jellegzetes darabja — ezek nem jöhetnek vissza
 const REGI_IKON = ['M20 4L8.1 15.9', 'M10 10.5a2 2 0 100 3', 'M3 12h2l2-5 3 10 3-8 2 6 2-3h4', 'M6 4v6M6 14v6M12 4v2M12 10v10'];
-const MINTA_SZIN = { csend: ['#a07a2c', '#d2ad62'], felirat: ['#4f6f93', '#8fb0d4'], zaj: ['#7d5d87', '#bb9bc4'], eq: ['#a85c3e', '#dc8f6f'], zene: ['#a24e76', '#dc93b4'] };
+const MINTA_SZIN = { csend: ['#a07a2c', '#d2ad62'], felirat: ['#4f6f93', '#8fb0d4'], zaj: ['#7d5d87', '#bb9bc4'], eq: ['#a85c3e', '#dc8f6f'], zene: ['#a24e76', '#dc93b4'], kep: ['#2f7d86', '#74bcc4'] };
 /** color-mix(in srgb, a p, b) — a böngésző gamma-kódolt sRGB-keverése, #rrggbb-re kerekítve. */
 const keverd = (a, b, p) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)).toString(16).padStart(2, '0')).join('');
 
@@ -415,7 +418,7 @@ t('📱 dizájn 1: telefonon az alsó ikonsor a minta ikonjaival; a kijelölt ik
   const felirat = szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-eszk-sz b');
   assert.ok(/color: var\(--sz-c-szoveg\)/.test(felirat) && felirat === szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-allapot'), 'a kijelölt felirat + állapot a szöveg-színben');
   assert.ok(/min-height: 44px/.test(szabaly(tel, '.sz-ib')), 'az ikon-gomb érintési célja ≥ 44 px marad');
-  for (const ny of NYELVEK) assert.equal(db(/class="sz-ib sz-t-(csend|felirat|zaj|eq|zene)"/g, elem(LAP[ny], 'szIkonsor').html), ESZKOZOK.length, ny + ': eszközönként egy színes ikon-gomb');
+  for (const ny of NYELVEK) assert.equal(db(/class="sz-ib sz-t-(csend|felirat|zaj|eq|zene|kep)"/g, elem(LAP[ny], 'szIkonsor').html), ESZKOZOK.length, ny + ': eszközönként egy színes ikon-gomb');
 });
 
 t('🌗 dizájn 1: az eszközszínek szöveg-párjai ≥ 4,5:1 minden háttéren (világos + sötét), a telt csempén az ikon ≥ 3:1', () => {
@@ -731,6 +734,18 @@ t('🔇 „Csak a zene” alatt a hatástalan eszköz halvány; a kapcsoló kere
   for (const [f, hatterek] of [[ESZK_SZIN.zene.vil, ['#fbf9f4', '#f2ede4', '#eae3d6']], [ESZK_SZIN.zene.sot, ['#201d16', '#17150f', '#262219']]]) for (const h of hatterek) assert.ok(kontraszt(f, h) >= 3, f + ' / ' + h);
   for (const [f, h] of [['#6b6454', '#fbf9f4'], ['#9a9388', '#201d16']]) assert.ok(kontraszt(f, h) >= 3, 'a kikapcsolt kapcsoló kerete');
   assert.ok(/background: var\(--sz-halvany\)/.test(szabaly(c, '.sz-zkapcs i')) && /background: var\(--sz-c\)/.test(szabaly(c, '.sz-zkapcs[aria-checked="true"] i')));
+});
+
+t('🌗 a Kép panel: négy csúszka a spec szerinti tartománnyal, felirattal; alaphelyzet, üzenetsor, „nem érhető el” mondat — 3 nyelven', () => {
+  for (const ny of NYELVEK) {
+    const sec = elem(LAP[ny], 'szPanel').html.match(/<section[^>]*data-panel="kep"[\s\S]*?<\/section>/)[0], T = vagoSzoveg(ny).szerk.eszk.kep;
+    const k = n => { const m = sec.match(new RegExp('<([a-z]+)[^>]*data-k="' + n + '"[^>]*>')); assert.ok(m, ny + ': data-k=' + n); return m[0]; };
+    for (const [n, min] of [['fenyero', -100], ['elesseg', 0], ['kontraszt', -100], ['szinek', -100]]) {
+      assert.ok(k(n).includes(`min="${min}" max="100"`) && k(n).includes(`aria-label="${esc(T[n])}"`), ny + ' ' + n); k(n + 'Ki'); assert.ok(lathato(sec).includes(T[n]));
+    }
+    assert.ok(/role="status"/.test(k('uzenet')) && /\shidden>/.test(k('be')) && /\shidden>/.test(k('nincs')) && /disabled/.test(k('alap')));
+    assert.ok(sec.includes(esc(T.nincs)) && sec.includes(esc(T.tipp)));
+  }
 });
 
 // ===== a build-bekötés (forrás-vizsgálat, mint a videovago-oldal.test.js) =====

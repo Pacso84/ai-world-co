@@ -19,8 +19,9 @@ const VEZ = olvas('szerkeszto.js'), ELO = olvas('elonezet.js'), IDO = olvas('ido
 const PAN = olvas('hangpanel.js'), EQ = olvas('eq.js'), TN = olvas('teljes-nezet.js');
 const DAR = olvas('darabok.js'), BEL = olvas('belyegkep.js'), EBR = olvas('ebren.js'), VAL = olvas('valaszto.js');
 const ZP = olvas('zene-panel.js'), HLG = olvas('hallgato.js'), ZENE = olvas('zene.js');
+const KP = olvas('kep-panel.js'), KJ = olvas('kepjavito.js');
 const kodja = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');   // megjegyzések nélkül
-const V = kodja(VEZ + '\n' + ELO + '\n' + FEL + '\n' + PAN + '\n' + TN + '\n' + DAR + '\n' + ZP + '\n' + HLG);   // a vezérlő és a részei együtt
+const V = kodja(VEZ + '\n' + ELO + '\n' + FEL + '\n' + PAN + '\n' + TN + '\n' + DAR + '\n' + ZP + '\n' + HLG + '\n' + KP);   // a vezérlő és a részei együtt
 const fv = nev => {   // egy felső szintű függvény törzse (a sor eleji záró kapcsosig)
   const i = V.search(new RegExp('^(async )?function ' + nev + '\\(', 'm'));
   assert.ok(i >= 0, 'nincs ilyen függvény: ' + nev);
@@ -42,7 +43,7 @@ const LAP = szerkesztoHtml(SZ, { lp: '/hu', hirdetes: '<div class="ad">X</div>' 
 t('📦 a szerkeszto.js a magból és az idősávból épül; semmit nem tárol, nincs Node-import', () => {
   assert.ok(/import \{[^}]*\bletoltesGomb\b[^}]*\} from '\.\/szerkeszto-mag\.js'/.test(VEZ), './szerkeszto-mag.js');
   assert.ok(/import \{[^}]*\bidosavLetrehoz\b[^}]*\} from '\.\/idosav\.js'/.test(VEZ), './idosav.js');
-  for (const s of [VEZ, ELO, IDO, FEL, PAN, TN, DAR, BEL, EBR, ZP, HLG]) {
+  for (const s of [VEZ, ELO, IDO, FEL, PAN, TN, DAR, BEL, EBR, ZP, HLG, KP, KJ]) {
     assert.equal(/localStorage|sessionStorage|indexedDB/.test(s), false, 'tárolás');
     assert.equal(/from 'node:|from 'fs'|require\(/.test(s), false, 'Node-import');
   }
@@ -57,7 +58,7 @@ t('🪪 a vezérlő minden azonosítója a lapon van (a szerkesztoHtml kimeneté
 
 t('🔑 a renderKulcs-ban minden benne van, ami a kész fájlt megváltoztatja', () => {
   const k = fv('renderKulcs');
-  for (const r of ['st.lista', 'sorok', 'stilus', 'hely', 'eq', 'tiszta', 'zene.kulcs()']) assert.ok(k.toLowerCase().includes(r), r);
+  for (const r of ['st.lista', 'sorok', 'stilus', 'hely', 'eq', 'tiszta', 'zene.kulcs()', 'kep.kesz()']) assert.ok(k.toLowerCase().includes(r), r);
 });
 
 t('✂️ a vezérlő, az előnézet és a felirat a darab-listán dolgozik (st.megt megszűnt; az előnézet nem számol vissza a forrásidőből)', () => {
@@ -93,7 +94,7 @@ t('🧠 felismerő worker CSAK a felirat.js-ben, egy helyen indul, a felirat-kam
   assert.ok(/MODELL_MB\[/.test(FEL), 'a letöltés mérete a MODELL_MB-ből');
   fv('zajKell');
   const alap = fv('ujBeall');
-  for (const e of ESZKOZOK) assert.ok(alap.includes(e.id === 'zene' ? `zene: { mod: '${e.alap}'` : `${e.id}: '${e.alap}'`), 'alap: ' + e.id + ' = ' + e.alap);
+  for (const e of ESZKOZOK) assert.ok(alap.includes(['zene', 'kep'].includes(e.id) ? `${e.id}: { mod: '${e.alap}'` : `${e.id}: '${e.alap}'`), 'alap: ' + e.id + ' = ' + e.alap);
 });
 
 // ===== 2. ál-DOM (csak annyi, amennyit a két modul használ) =====
@@ -271,9 +272,9 @@ const corebol = f => pathToFileURL(join(ROOT, 'core', f)).href;
 
 /** A szerkeszto.js friss példánya az ál-lapon. Vissza: fogantyúk az ál-kódolóhoz, az időzítőkhöz, az idősávhoz.
  *  `atir`: a forrás módosítása futtatás előtt (pl. egy Task 7–8-as kampó ál-törzse). */
-async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false, kepernyo = null, allapot = null, idosav = false, atir = (s) => s } = {}) {
+async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false, kepernyo = null, allapot = null, idosav = false, nincsGl = false, atir = (s) => s } = {}) {
   peldany++;
-  const v = { body: lapDom(), idok: [], renderek: [], mentesek: [], ido: [], hang: [], teljes: [], tisztit: [], ctxk: [], keretek: [], dalok: [], kevero: null, dok: {}, videok: 0, workerek: [], url: 0, zarak: 0, ablak: {}, canShare: () => true };
+  const v = { body: lapDom(), idok: [], renderek: [], mentesek: [], ido: [], hang: [], teljes: [], tisztit: [], ctxk: [], keretek: [], dalok: [], kevero: null, mintak: [], arnyalat: [20, 60, 40, 70], kj: { epit: [], rajzol: [], zart: 0, eredmeny: () => ({ javitott: true }) }, nincsGl, dok: {}, videok: 0, workerek: [], url: 0, zarak: 0, ablak: {}, canShare: () => true };
   const media = { matches: mobil, figy: [], addEventListener(n, f) { if (n === 'change') media.figy.push(f); } };
   // a teljes nézet a (min-width: 1024px)-et nézi (mint a CSS-e); tört szélességnél (zoom) egyik lekérdezés sem igaz
   const asztalM = { matches: !mobil, figy: [], addEventListener(n, f) { if (n === 'change') asztalM.figy.push(f); } };
@@ -370,8 +371,10 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
     './felirat-rajz.js': adat('export function feliratRajzol() {}'),
     './lib/mediabunny.min.mjs': adat(`export const ALL_FORMATS = []; export class BlobSource { constructor(f) { this.f = f; } }
       export class Input { constructor(o) { this.f = o.source.f; }
-        async getPrimaryVideoTrack() { await this.f.vizsgalat; if (this.f.rossz) throw new Error('x'); return this.f.nincsVideo ? null : { canDecode: async () => !this.f.kodek }; }
-        async computeDuration() { return this.f.hossz; } async getPrimaryAudioTrack() { return null; } dispose() {} }`)
+        async getPrimaryVideoTrack() { await this.f.vizsgalat; if (this.f.rossz) throw new Error('x'); return this.f.nincsVideo ? null : { canDecode: async () => !this.f.kodek, getDisplayWidth: async () => 720, getDisplayHeight: async () => 1280, getFirstTimestamp: async () => 0 }; }
+        async computeDuration() { return this.f.hossz; } async getPrimaryAudioTrack() { return null; } dispose() {} }
+      export class CanvasSink { constructor(s, o) { this.o = o; } async getCanvas(t) { __v.mintak.push(t); if (__v.mintaVar) await __v.mintaVar; if (__v.rossz === 'minta') throw new Error('minta');
+        const { width: w, height: h } = this.o, a = __v.arnyalat; return { canvas: { getContext: () => ({ getImageData: () => ({ data: Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => (i % 4 === 3 ? 255 : a[(i >> 2) % a.length])) }) }) } }; } }`)
   };
   const importok = s => s.replace(/from '(\.[^']+)'/g, (m, u) => {
     if (!csere[u]) throw new Error('a teszt nem ismeri ezt az importot: ' + u);
@@ -388,6 +391,12 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
       const m = (nev) => (...x) => { if (__v.rossz === nev) throw new Error(nev); k.hiv.push([nev, ...x]); if (nev === 'beallit') k.beall = x; };
       return { videoBemenet: be, beallit: m('beallit'), indit: m('indit'), megall: m('megall'), ugras: m('ugras'), lezar: m('lezar') };
     }`);
+  // a VALÓDI statisztika, ál-videókártyával
+  csere['./kepjavito.js'] = adat(`export * from ${JSON.stringify(adat(KJ))};
+    export function kepjavitoLetrehoz(w, h) { if (__v.nincsGl) return null; const k = __v.kj; if (w !== 16) k.epit.push([w, h]);
+      return { rajzol(f, a) { k.rajzol.push(a); return k.eredmeny(); }, lezar() { if (w !== 16) k.zart++; } }; }`);
+  csere['./kep-panel.js'] = adat(importok(KP));
+  csere['./fajl-ellenor.js'] = adat(importok(olvas('fajl-ellenor.js')));
   csere['./hallgato.js'] = adat(importok(HLG));
   csere['./darabok.js'] = adat(importok(DAR));
   csere['./ebren.js'] = adat(EBR);
@@ -1811,6 +1820,70 @@ t('📏 az idősáv 🎵 sávja: csak zenével látszik, a szakaszok a helyükö
   assert.equal((sor.innerHTML + sor.children.map(x => x.innerHTML).join('')).match(/<path /g).length, 2);
   assert.deepEqual(gy.querySelectorAll('.ids-zhatar').map(x => parseFloat(x.style.left).toFixed(1)), [(22.5 / 44 * 100).toFixed(1)]);
   assert.equal(sor.getAttribute('role'), 'img'); assert.equal(sor.getAttribute('aria-label'), 'Zene');
+});
+
+// ===== 🎵🌗 zene és kép a KÉSZ fájlban (2026-12-25, Task 5–6b) =====
+t('🎵 a letöltés a zenét kapja, a kész hosszal; a kimaradt zene az állapotsorban áll, és az újra megnyomott „Be” újrapróbálja', async () => {
+  const v = await zenes(180); await v.lep(); const r = () => v.renderek.at(-1), x = r().extra.zene;
+  assert.equal(x.buffer, v.st.zeneDal.buffer); assert.deepEqual(x.gain, { video: 1, zene: 0.4 }); const h = v.st.lista.reduce((o, s) => o + s.end - s.start, 0); assert.ok(Math.abs(x.szakaszok.at(-1).cel + x.szakaszok.at(-1).hossz - h) < 1e-6);
+  r().extra.zeneHiba('hiba'); const n = v.renderek.length; await kesz(v, n - 1); assert.equal(v.allapot(), ZT.hibaKesz); assert.deepEqual(v.letolt(), LETOLTES, 'a videó zene nélkül is letölthető');
+  v.opc('zene', 'be'); await v.lep(); assert.equal(v.renderek.length, n + 1, 'újrapróba'); await kesz(v, n); assert.notEqual(v.allapot(), ZT.hibaKesz);
+  v.opc('zene', 'ki'); await v.lep(); assert.equal(r().extra.zene, null);
+});
+
+const KT = SZ.szerk.eszk.kep, K = (v, n) => v.panel('kep').querySelector(`[data-k="${n}"]`), kbe = v => v.st.beall.kep;
+const NULLAK = { fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 };
+async function kepes(opc = {}) { const v = await betoltve(Object.assign({}, ZST, opc)); await v.lep(); await kesz(v, 0); v.video.readyState = 4; v.video.esemeny('loadedmetadata'); return v; }
+const kcsuszka = (v, nev, ...x) => x.forEach(y => { K(v, nev).value = String(y); K(v, nev).esemeny('input'); });
+
+t('🌗 Kép: kikapcsolva a videókártyához senki nem nyúl; „Automatikus”: a kész videó 10/50/90 %-áról mér, EGY lépés, új kódolás ugyanazokkal az értékekkel', async () => {
+  const v = await kepes(); assert.equal(K(v, 'be').hidden, true); assert.deepEqual([v.kj.epit, v.kj.rajzol, v.renderek[0].extra.kep], [[], [], null]);
+  v.opc('kep', 'auto'); assert.equal(K(v, 'uzenet').textContent, KT.meri); assert.equal(kbe(v).mod, 'ki', 'csak a mérés után vált'); await nyugszik(); await nyugszik();
+  assert.equal(v.mintak.length, 3); for (const x of v.mintak) assert.ok(v.st.lista.some(s => x >= s.start && x < s.end), 'kivágott részről nem mér: ' + x);
+  const k = kbe(v); assert.equal(k.mod, 'auto'); assert.ok(k.fenyero > 10, 'a sötét videó világosodik: ' + k.fenyero); assert.equal(K(v, 'uzenet').textContent, ''); assert.equal(K(v, 'be').hidden, false);
+  assert.equal(K(v, 'fenyeroKi').textContent, '+' + k.fenyero); assert.equal(K(v, 'fenyero').value, String(k.fenyero));
+  const { mod, ...negy } = k; assert.deepEqual(v.kj.rajzol.at(-1), negy, 'az előnézetben'); assert.deepEqual(v.kj.epit, [[405, 720]]);
+  await v.lep(); assert.deepEqual(v.renderek.at(-1).extra.kep, negy, 'a fájlban ugyanaz');
+  v.$('szVissza').click(); assert.equal(kbe(v).mod, 'ki'); assert.equal(v.$('szVissza').disabled, true, 'egy lépés volt');
+});
+
+t('🎚️ Kép: a csúszka húzás közben élőben látszik, lépés és kódolás nélkül; elengedve EGY lépés és „Saját”; „Ki” megőrzi az értéket, de a kép érintetlen; ↺ nulláz', async () => {
+  const v = await kepes(); v.opc('kep', 'sajat'); await v.lep(); assert.equal(v.renderek.length, 1, 'csupa 0: ugyanaz a fájl');
+  kcsuszka(v, 'elesseg', 20, 40, 60); assert.equal(v.kj.rajzol.at(-1).elesseg, 60, 'álló videón is'); assert.equal(K(v, 'elessegKi').textContent, '60'); assert.equal(kbe(v).elesseg, 0); await v.lep(); assert.equal(v.renderek.length, 1);
+  K(v, 'elesseg').esemeny('change'); assert.equal(kbe(v).elesseg, 60); await v.lep(); assert.equal(v.renderek.length, 2); await kesz(v, 1);
+  kcsuszka(v, 'fenyero', -15); assert.equal(K(v, 'fenyeroKi').textContent, '−15'); K(v, 'fenyero').esemeny('change');
+  v.opc('kep', 'ki'); assert.equal(kbe(v).fenyero, -15); assert.equal(K(v, 'be').hidden, true); const n = v.kj.rajzol.length; v.telefonValt(true); assert.equal(v.kj.rajzol.length, n, 'kikapcsolva nem rajzol'); v.telefonValt(false);
+  v.opc('kep', 'sajat'); await v.lep(); assert.deepEqual(v.renderek.at(-1).extra.kep, { ...NULLAK, elesseg: 60, fenyero: -15 });
+  assert.equal(K(v, 'alap').disabled, false); K(v, 'alap').click(); assert.deepEqual(kbe(v), { mod: 'sajat', ...NULLAK }); assert.equal(K(v, 'alap').disabled, true); v.$('szVissza').click(); assert.equal(kbe(v).elesseg, 60);
+});
+
+t('🏁 Kép: a mérés közben elmozdított csúszka, másik választás vagy új videó nyer; hibás mérésnél és jó képnél a panel megmondja, mi történt', async () => {
+  const lassan = v => { let ok; v.mintaVar = new Promise(x => { ok = x; }); return async () => { v.mintaVar = null; ok(); await nyugszik(); await nyugszik(); }; };
+  let v = await kepes(), jon = lassan(v); v.opc('kep', 'auto'); kcsuszka(v, 'szinek', 12); K(v, 'szinek').esemeny('change'); await jon(); assert.deepEqual(kbe(v), { mod: 'sajat', ...NULLAK, szinek: 12 }); assert.equal(K(v, 'uzenet').textContent, '');
+  jon = lassan(v); v.opc('kep', 'auto'); v.opc('kep', 'ki'); await jon(); assert.equal(kbe(v).mod, 'ki');
+  jon = lassan(v); v.opc('kep', 'auto'); await v.valaszt(fajl('b.mp4')); await jon(); assert.deepEqual(kbe(v), { mod: 'ki', ...NULLAK }); assert.equal(K(v, 'uzenet').textContent, '');
+  await figyelmeztetesek(['[szerkeszto] kép: minta'], async () => { v = await kepes(); v.rossz = 'minta'; v.opc('kep', 'auto'); await nyugszik(); await nyugszik(); assert.equal(K(v, 'uzenet').textContent, KT.hibaAuto); assert.equal(kbe(v).mod, 'ki'); });
+  v = await kepes(); v.arnyalat = [0]; v.opc('kep', 'auto'); await nyugszik(); await nyugszik(); assert.equal(K(v, 'uzenet').textContent, KT.nincsMit); assert.equal(kbe(v).mod, 'auto'); await v.lep(); assert.equal(v.renderek.length, 1, 'nem kódol újra');
+});
+
+t('📂 Kép: a videó ELŐTT kért „Automatikus” a videó megnyitásakor mér, és nem kerül a ↶ alá', async () => {
+  const v = await indit(ZST); v.opc('kep', 'auto'); assert.equal(v.mintak.length, 0); assert.equal(kbe(v).mod, 'auto');
+  await v.valaszt(fajl('a.mp4')); await nyugszik(); await nyugszik(); assert.equal(v.mintak.length, 3); assert.ok(kbe(v).fenyero > 10); assert.equal(v.$('szVissza').disabled, true);
+});
+
+t('◫ Kép: nyomva tartva az eredeti látszik; ha a videókártya kiesik, az álló kocka később újrarajzolódik; új videónál felszabadul', async () => {
+  const v = await kepes(); v.opc('kep', 'sajat'); kcsuszka(v, 'fenyero', 40); K(v, 'fenyero').esemeny('change');
+  let n = v.kj.rajzol.length; v.$('szElotte').esemeny('pointerdown', { button: 0, pointerId: 1 }); v.kepkocka(); assert.equal(v.kj.rajzol.length, n); v.$('szElotte').esemeny('pointerup'); assert.ok(v.kj.rajzol.length > n);
+  v.kj.eredmeny = () => null; v.telefonValt(true); v.kj.eredmeny = () => ({}); n = v.kj.rajzol.length; await v.lep(600); assert.equal(v.kj.rajzol.length, n + 1);
+  await v.valaszt(fajl('b.mp4')); assert.equal(v.kj.zart, v.kj.epit.length);
+});
+
+t('🚫 Kép: WebGL nélkül az eszköz halvány, a panel megmondja, miért; ha a letöltésnél esik ki, külön üzenet, és a gomb újrapróbál', async () => {
+  const v = await kepes({ nincsGl: true }); assert.equal(K(v, 'nincs').hidden, false); for (const g of v.body.querySelectorAll('button[data-eszk="kep"]')) assert.equal(g.getAttribute('aria-disabled'), 'true');
+  v.opc('kep', 'auto'); v.opc('kep', 'sajat'); assert.equal(kbe(v).mod, 'ki'); assert.equal(v.mintak.length, 0); assert.deepEqual(v.letolt(), LETOLTES);
+  const w = await kepes(); w.opc('kep', 'sajat'); kcsuszka(w, 'fenyero', 40); K(w, 'fenyero').esemeny('change'); await w.lep();
+  await figyelmeztetesek(['[szerkeszto] renderelés: NINCS_KEPJAVITO'], async () => { w.renderek.at(-1).bukik(new Error('NINCS_KEPJAVITO')); await nyugszik(); });
+  assert.equal(w.allapot(), KT.hibaKesz); const n = w.renderek.length; w.$('szLetolt').click(); await w.lep(); assert.equal(w.renderek.length, n + 1);
 });
 
 // ===== 🎧 Task 8: zajszűrés és hangszín (2026-12-20) =====

@@ -39,11 +39,12 @@ export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; } addAudioTrac
 export class CanvasSource { async add(t, d) { K.ki.push({ t: Math.round(t * K.racs) / K.racs, kep: K.kep, d }); } close() {} }`;
 async function fut(lista, extra, forras = {}) {
   const K = globalThis.__k = Object.assign({ fps: 30, elso: 0, db: 396, ki: [], kep: null, hangKi: [], hangZar: 0 }, forras);
-  globalThis.OffscreenCanvas = class { getContext(m, o) { K.vaszon = o; return { drawImage(c) { K.kep = c; } }; } };
-  const csere = { './lib/mediabunny.min.mjs': adat(LIB + '//' + Math.random()), './felirat-rajz.js': adat('export const feliratRajzol = () => {}, aktivSor = () => null;'), './mag.js': corebol('videovago-mag.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
+  globalThis.OffscreenCanvas = class { getContext(m, o) { K.vaszon = o; return { drawImage(c) { (K.rajz = K.rajz || []).push(c); if (c !== 'javitott') K.kep = c; } }; } };
+  const csere = { './lib/mediabunny.min.mjs': adat(LIB + '//' + Math.random()), './felirat-rajz.js': adat('export const feliratRajzol = () => { (globalThis.__k.rajz = globalThis.__k.rajz || []).push("felirat"); }, aktivSor = () => null;'), './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
+    './kepjavito.js': adat('export const kepjavitoLetrehoz = (...a) => globalThis.__k.kepjavito(...a);'), './mag.js': corebol('videovago-mag.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
     './zene.js': adat(K.nincsModul ? 'throw new Error("halozat");//' + Math.random() : 'export const zeneKever = (...a) => globalThis.__k.kever(...a);') };
   const { renderel } = await import(adat(olvas('kodolo.js').replace(/(from |import\()'(\.[^']+)'/g, (m, e, u) => e + JSON.stringify(csere[u])) + '\n//' + Math.random()));
-  await renderel({}, lista, [], 'klasszikus', K.halad || (() => {}), K.jel, K.tiszta, extra);
+  await renderel({}, lista, K.sorok || [], 'klasszikus', K.halad || (() => {}), K.jel, K.tiszta, extra);
   return K.ki;
 }
 const ossz = l => l.reduce((s, x) => s + x.end - x.start, 0);
@@ -125,6 +126,26 @@ await t('🕰️ `racs` nélkül (az élő régi lap) a kimenet bájtra a régi:
   assert.equal(/racs/.test(vago), false, 'a régi vezérlő nem kér rácsot');
   assert.equal(/from '[^']*szerkeszto-idovonal/.test(olvas('kodolo.js')), false, 'a régi lap nem tölt le új fájlt: a rácsot a hívó adja');
   assert.ok(/racs: \(fps\) => kockaRacs\(lista, fps\)/.test(olvas('szerkeszto.js')), 'a szerkesztő kéri');
+});
+
+// ---- 🌗 képjavítás a letöltött videóban (12-25, Task 6b) ----
+const ALLAS = { fenyero: 30, kontraszt: 0, szinek: 0, elesseg: 0 };
+const javito = (rajzol = () => 'javitott') => { const k = { meret: null, hiv: 0, zart: 0 }; k.uj = (w, h) => { k.meret = [w, h]; return { rajzol: (f, a) => { k.hiv++; k.allas = a; return rajzol(k.hiv); }, lezar: () => { k.zart++; } }; }; return k; };
+await t('🌗 minden kocka javítva kerül a fájlba, a felirat ELŐTT; a kockák száma és ideje változatlan; a végén a videókártya felszabadul', async () => {
+  const racs = f => kockaRacs(ATRENDEZETT, f), alap = await fut(ATRENDEZETT, { racs }), j = javito();
+  const ki = await fut(ATRENDEZETT, { racs, kep: ALLAS }, { kepjavito: j.uj, sorok: [{}] }), r = globalThis.__k.rajz;
+  assert.deepEqual(ki, alap); assert.equal(j.hiv, ki.length); assert.deepEqual([j.meret, j.allas, j.zart], [[640, 360], ALLAS, 1]);
+  for (let i = 0; i < r.length; i += 3) assert.ok(typeof r[i] === 'number' && r[i + 1] === 'javitott' && r[i + 2] === 'felirat', i + ': ' + r.slice(i, i + 3));
+});
+await t('🌗 csupa 0-nál (vagy „Ki”) a videókártyához nem nyúl; ha nem elérhető, NINCS_KEPJAVITO — nem készül csendben javítatlan videó', async () => {
+  const racs = f => kockaRacs(CSENDES, f), tilos = () => { throw new Error('nem kellett volna'); };
+  for (const kep of [null, undefined, { fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 }]) await fut(CSENDES, { racs, kep }, { kepjavito: tilos });
+  await assert.rejects(fut(CSENDES, { racs, kep: ALLAS }, { kepjavito: () => null }), /NINCS_KEPJAVITO/);
+});
+await t('🌗 ha a videókártya egy pillanatra kiesik, a kódoló megvárja, és a kockát is újrarajzolja; megszakításkor is felszabadul', async () => {
+  const l = [{ start: 0, end: 0.2, k: 0 }], racs = f => kockaRacs(l, f), j = javito(n => (n === 2 ? null : 'javitott'));
+  assert.equal((await fut(l, { racs, kep: ALLAS }, { kepjavito: j.uj })).length, 6); assert.equal(j.hiv, 7); assert.deepEqual(globalThis.__k.rajz.slice(0, 5), [0, 'javitott', 1, 1, 'javitott']);
+  const c = new AbortController(), m = javito(() => { c.abort(); return null; }); await assert.rejects(fut(l, { racs, kep: ALLAS }, { kepjavito: m.uj, jel: c.signal }), /MEGSZAKITVA/); assert.equal(m.zart, 1);
 });
 
 // ---- 🎵 zene a letöltött videóban (12-24, Task 5) ----

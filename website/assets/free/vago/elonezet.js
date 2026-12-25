@@ -5,6 +5,7 @@
 // Terv: docs/superpowers/plans/2026-12-17-kreator-szerkeszto-1-resz.md (Task 6)
 //
 // A hang is olyan, amilyen a kész videóé lesz (12-20, Task 8): a zajszűrt hang, ha kész, és a Hangszín (eq.js eqElo); a ◫ mindkettőt kihagyja.
+// 12-25 (Task 6b): a Kép eszköz javítása is, a letöltéssel közös modulból (kepjavito.js); a ◫ alatt az eredeti kép látszik.
 // 12-24 (2. kör, Task 4): a zene is — a KÉSZ idő szerint, minden képkockánál igazítva (zene.js); a ◫ alatt nem szól.
 //
 // A forrásvideó (rejtett <video>) kockái + a felirat a vásznon, a kivágott részek átugrásával. A szerkesztő állapotát
@@ -18,6 +19,7 @@ import { darabLista, listaEltolas, aktivSzakasz } from './szerkeszto-idovonal.js
 import { mmss } from './idosav.js';
 import { eqElo } from './eq.js';
 import { zeneEloLetrehoz } from './zene.js';
+import { kepjavitoLetrehoz } from './kepjavito.js';
 
 const VISSZA_S = 0.1;   // ennyivel a szakasz eleje ELŐTT még a tekerés pontatlansága (a ráhagyáson belül), nem külső visszatekerés
 const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész videó felbontásától független)
@@ -26,10 +28,11 @@ const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész vide�
  * @param {{vaszon:HTMLCanvasElement, play:HTMLElement, elotte:HTMLElement, ido:HTMLElement}} el
  * @param {object} S   a lap szövegei (S.szerk.play, S.szerk.pause)
  * @param {object} st  a szerkesztő élő állapota
- * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, zene():[object, object|null, number], hangKell():boolean, hangElter(igen:boolean):void}} cb
+ * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, zene():[object, object|null, number], kep():object|null, hangKell():boolean, hangElter(igen:boolean):void}} cb
  *   fej: a lejátszófej az idősávon (a darab indexe + forrásidő) · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
  *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj, a Hangszín vagy a zene
  *   zene: [a zene beállítása, a dal, a kész videó hossza] — a keverő beallit() paraméterei
+ *   kep: a most érvényes képjavítás (null = a kép érintetlen)
  *   hangElter: az előnézetben most nem a beállított hang hallatszik (igen), vagy már rendben van
  * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(k:number, forras:number, nyil?:boolean):void, idoKiir(t:number):void,
  *   hangIgazit():void, megall():void, most():number, hely():{k:number, forras:number}}}
@@ -38,9 +41,29 @@ export function elonezetLetrehoz(el, S, st, cb) {
   // eredeti: amíg a ◫ nyomva van: { t, darab, allt } (hol tartott, állt-e) — ilyenkor nincs átugrás és felirat
   // akt: a lejátszási lista épp játszott eleme; k, darab: a darabjának indexe és id-je; darabok: amikor ez beállt (a lista cseréje után
   // ezekből találjuk meg a helyét)
-  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [] };
+  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [], kep: null, kepUjra: 0 };
   // a videóelem EGY, a fájlváltást is túléli: a hangja elemenként csak egyszer vezethető át a hangszín-láncba (createMediaElementSource)
   let elem = null, eq = null;
+  /** A képjavító a vászon méretéhez készül, csak ha kell; új méretnél és fájlváltásnál eldobjuk (videókártya-memória). */
+  function kepEldob() {
+    clearTimeout(elo.kepUjra);
+    if (elo.kep) elo.kep.lezar();
+    elo.kep = null;
+  }
+
+  /** A vászonra rajzolt kocka javítása, a felirat ELŐTT. Ha a videókártya épp nem tud dolgozni, az eredeti kocka marad. */
+  function kepJavit(c) {
+    const k = elo.eredeti ? null : cb.kep();
+    if (!k) return;
+    if (elo.kep === null) elo.kep = kepjavitoLetrehoz(elo.w, elo.h) || false;   // false: nem megy, ne próbálja kockánként
+    const j = elo.kep && elo.kep.rajzol(el.vaszon, k);
+    if (j) c.drawImage(j, 0, 0);
+    else if (elo.kep && elo.video.paused) {   // álló képnél nincs következő kocka, ami pótolná
+      clearTimeout(elo.kepUjra);
+      elo.kepUjra = setTimeout(() => eloRajzol(), 600);
+    }
+  }
+
   const PLAY_IKON = el.play.innerHTML;
   const PAUSE_IKON = '<svg class="sz-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></svg>';
 
@@ -63,6 +86,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
       elo.w = Math.max(2, Math.round(vw * k)); elo.h = Math.max(2, Math.round(vh * k));
       el.vaszon.width = elo.w; el.vaszon.height = elo.h;
       elo.ctx = el.vaszon.getContext('2d');
+      kepEldob();
       eloPoziciora();
     });
     ['loadeddata', 'seeked'].forEach((n) => video.addEventListener(n, () => { if (enyem()) eloRajzol(true); }));
@@ -85,6 +109,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   function eloLeallit() {
     const v = elo.video;
     eloMegall();
+    kepEldob();
     Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [] });
     el.elotte.setAttribute('aria-pressed', 'false');
     if (eq) { eq.csere(null); eq.beallit(null); eq.zene(null, null, 0); }   // a régi fájl szűrt hangja és a dal felszabadul
@@ -188,6 +213,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     if (kesz || !(v.seeking || v.readyState < 2)) {
       c.fillStyle = '#000'; c.fillRect(0, 0, elo.w, elo.h);
       try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
+      kepJavit(c);
       if (!elo.eredeti && st.sorok.length) feliratRajzol(c, aktivSor(st.sorok, t), t, st.beall.stilus, elo.w, elo.h, st.beall.hely);
     }
     const h = hely();

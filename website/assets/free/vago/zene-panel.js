@@ -8,7 +8,7 @@
 // történetben: lecserélve vagy eltávolítva a TELJES történet az új dalhoz igazodik, így a ↶ sem ad egy másik dalhoz tartozó kezdőpontot.
 import { keveresGain, zeneAblak, zeneBurkolo, zeneIsmetelheto, zeneSzakaszok } from './szerkeszto-mag.js';
 import { darabLista, listaEltolas, tengelyre } from './szerkeszto-idovonal.js';
-import { zeneBetolt, zeneEqErtekek, ZENE_MAX_BAJT, ZENE_MAX_S } from './zene.js';
+import { zeneBetolt, zeneEqErtekek, zeneLeiras, ZENE_MAX_BAJT, ZENE_MAX_S } from './zene.js';
 import { dbKiir } from './hangpanel.js';
 import { hullamUt, mmss } from './idosav.js';
 import { valasztoJelol } from './valaszto.js';
@@ -253,6 +253,8 @@ export function zenePanelLetrehoz(app, S, st, cb) {
     betolt, valaszt, frissit, lezar, sav, kulcs,
     /** Az előnézet keverőjének: [beállítás (a húzott csúszkákkal), dal, a kész videó hossza]. */
     elo: () => [Object.assign(most(), { kezdS: st.beall.zene.kezdS }), st.zeneDal, cb.vagottHossz()],
+    /** A letöltésnek (a kódoló `extra.zene`-je); null = nincs zene. */
+    leiras: () => zeneLeiras(st.beall.zene, st.zeneDal, cb.vagottHossz(), vanVideoHang()),
     /** Kell-e hanglánc a videóhoz. */
     hangKell: () => be() || elokeszit,
     /** Új videó: a dal, a félbehagyott húzás és a még nyíló fájl is eldobva (a beállításokat a vezérlő állítja alapra). */
