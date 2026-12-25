@@ -20,6 +20,7 @@
 // 2026-08-05-én a core/budget-state.json-nal.
 // ===================================================================
 
+import './naplo-takaro.js';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';

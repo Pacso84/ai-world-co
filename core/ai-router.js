@@ -20,6 +20,7 @@
 //   - Event-driven response handling
 // ===================================================================
 
+import './naplo-takaro.js';
 import 'dotenv/config';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';

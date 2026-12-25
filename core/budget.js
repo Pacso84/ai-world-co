@@ -55,6 +55,7 @@
 // fájl SOSEM lesz félkész — nem azt, hogy egyetlen tétel sem veszhet el.
 // ===================================================================
 
+import './naplo-takaro.js';
 import { readFileSync, writeFileSync, existsSync, renameSync, unlinkSync, mkdirSync, readdirSync, statSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join, basename } from 'path';
@@ -364,7 +365,13 @@ export function byProviderToday() {
 // limit) a router 429-kezelése érzékeli és vált free-re. Itt NINCS napi
 // dollár-plafon; csak a havi HARD CAP a végső biztosíték, hogy egy hiba ne
 // fusson el a számlával.
+/** 🔒 12-25: a költés-napló a privát tárból jön (core/privat-allapot.js). Ha a CI-ban nem jött meg, a plafon nulláról számolna → semmi fizetős. */
+export function naploHianyzik(env = process.env, van = existsSync(STATE_PATH)) {
+  return !!env.GITHUB_ACTIONS && !env.BUDGET_STATE_PATH && (!!env.BELSO_SZAMOK_HIANYOZNAK || !van);
+}
+
 export function meteredBlocked() {
+  if (naploHianyzik()) return { blocked: true, reason: 'nincs meg a költés-napló (privát tár) — fizetős hívás nem mehet', hard: true, daily: true };
   const month = spentThisMonth();
   if (month >= MONTH_HARD_CAP) return { blocked: true, reason: `havi hard cap elérve ($${month.toFixed(2)}/$${MONTH_HARD_CAP}) — végső biztosíték`, hard: true };
   // A NAPI keret a szűkebb: egy elszabaduló nap ellen véd (lásd DAY_HARD_CAP).

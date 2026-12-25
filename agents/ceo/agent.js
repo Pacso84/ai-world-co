@@ -22,6 +22,7 @@
 //   "A CEO felelős a budget-ért és minőségért — nem a mennyiségért."
 // ===================================================================
 
+import '../../core/naplo-takaro.js';
 import 'dotenv/config';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'fs';
 import { fileURLToPath } from 'url';

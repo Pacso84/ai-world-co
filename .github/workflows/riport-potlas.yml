@@ -27,11 +27,29 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Privát tár letöltése
+        id: forrastar
+        continue-on-error: true   # a hiányát a „Belső számok” lépés jelzi hangosan
+        uses: actions/checkout@v4
+        with:
+          repository: Pacso84/ai-world-co-forrasok
+          ssh-key: ${{ secrets.FORRAS_TAR_SSH_KEY }}
+          path: _forrasok
+          fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Függőségek
         run: npm install --no-save
+
+      - name: Belső számok a helyükre (privát tárból)
+        id: belso
+        # 🔒 12-25: költés, forgalom, naplók — a nyilvános repóban nincsenek (core/privat-allapot.js). SZÁNDÉKOSAN megállítja
+        # a futást, ha nem jött meg: üres költés-naplóval a napi/havi plafon nulláról számolna.
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+        run: node core/privat-allapot.js --be
 
       # A riport 👥 látogató-sora ebből a naplóból dolgozik; a tegnapi teljes nap csak most mérhető.
       - name: Forgalom-napló
@@ -67,3 +85,7 @@ jobs:
             sleep 5
           done
           git push
+
+      - name: Belső számok vissza a privát tárba
+        if: always() && steps.belso.outcome == 'success'
+        run: node core/privat-allapot.js --mentes

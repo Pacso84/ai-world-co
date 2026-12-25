@@ -13,6 +13,7 @@
 // A naplóba csak slug + számok + az új cím kerül (a repó és az Actions-napló NYILVÁNOS) — kulcs soha.
 // ===================================================================
 
+import '../../core/naplo-takaro.js';
 import 'dotenv/config';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';

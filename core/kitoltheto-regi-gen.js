@@ -19,6 +19,7 @@
 //
 // FIGYELEM: a közvetlen futtatás (node core/kitoltheto-regi-gen.js) FIZETŐS hívást végez és fájlt ír — csak a CI.
 // ===================================================================
+import './naplo-takaro.js';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

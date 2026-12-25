@@ -11,6 +11,7 @@
 //
 //   node core/hirlevel.js --preview <fájl.html>   → helyi előnézet, hálózat nélkül
 //   node core/hirlevel.js --send                  → a CI hívja; ha nincs mit / nincs bekapcsolva, csendben kilép
+import './naplo-takaro.js';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

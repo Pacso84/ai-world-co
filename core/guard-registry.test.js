@@ -123,6 +123,7 @@ const NEM_ORSZEM = {
   'pb-reel.json': 'a 2–3 naponta menő 🧩 Promptépítő-reklám Reel ÜTEMEZŐ-jelölése (utolsó küldés + cél-sorszám, core/pb-reel.js) — ismétlés-védelem, mint a packs-reel.json; a kimenetelt a reel-guard.json viszi a riportba',
   'quality-fix-log.json': 'a minőség-önjavító javítás-naplója (mit javított magától) — eseménynapló, nem lelet-állapot',
   'reel-pending.json': 'a Reel két fázisa közti átadó fájl (--prepare → --send) — munkaanyag; a bukást a reel-guard.json jelzi',
+  'riportok.json': 'az utolsó 30 kiküldött napi riport szó szerinti szövege (core/daily-report.js) — a privát tárban él, visszaolvasásra; nem lelet-állapot',
   'search-report-state.json': 'a heti kereső-riport küldés-dedupja (last_week) — ismétlés-védelem, nem ellenőrzési eredmény',
   'store.json': 'a memória szövegtára (leckék) — adat; a méretét a Házmester hízás-őre figyeli (600 KB-os határ)',
   'torolt-hirek.json': 'a törölt hírek 30 napos listája az IndexNow-bejelentéshez (core/housekeeping.js → core/indexnow.js) — munkasor; a törlést a Házmester riportsora jelzi',

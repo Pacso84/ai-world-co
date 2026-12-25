@@ -16,6 +16,7 @@
 //            node core/daily-report.js --force    (azonnal, teszthez)
 // ===================================================================
 
+import './naplo-takaro.js';
 import 'dotenv/config';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -361,6 +362,8 @@ async function deliveredPosts(scenarioId) {
 }
 
 async function main() {
+  // 🔒 12-25: belső számok nélkül hamis ($0-s, 0 látogatós) riport menne ki; a --be lépés ilyenkor már szólt Telegramon
+  if (process.env.BELSO_SZAMOK_HIANYOZNAK) { console.log('⏭️  Napi jelentés: nincsenek meg a belső számok — kihagyom.'); return; }
   if (!guard()) return;
   const r = collect();
   const fbDelivered = await deliveredPosts(FB_SCENARIO_ID);
@@ -1300,9 +1303,16 @@ async function main() {
   // "elküldve" sor látszott a naplóban — a fejlesztő-asszisztens a nyers
   // állapotfájlokat nézte, nem azt, amit a user TÉNYLEGESEN kap. Mostantól
   // a napló őrzi a szó szerinti üzenetet, így visszaolvasható.
-  console.log('── A MA KIKÜLDÖTT RIPORT ──────────────────────────');
-  console.log(lines.join('\n'));
-  console.log('───────────────────────────────────────────────────');
+  // 🔒 12-25: a CI-napló NYILVÁNOS, a riportban pedig egyenleg, költés és látogatószám van → a szó szerinti szöveg a
+  // privát tárba megy (memory/riportok.json, az utolsó 30), a naplóba csak a hossza.
+  const riportNaplo = kuldve => {
+    if (!process.env.GITHUB_ACTIONS) { if (!kuldve) console.log(lines.join('\n')); return; }
+    const ut = join(ROOT, 'memory', 'riportok.json');
+    let regi = [];
+    try { regi = JSON.parse(readFileSync(ut, 'utf-8')); } catch { /* az első */ }
+    try { writeFileSync(ut, JSON.stringify([...(Array.isArray(regi) ? regi : []), { at: new Date().toISOString(), kuldve, szoveg: lines.join('\n') }].slice(-30), null, 2), 'utf-8'); } catch (e) { console.log('⚠️ riport-napló: ' + e.message); }
+    console.log(`📨 riport: ${lines.length} sor, a szövege a privát tárban (memory/riportok.json)`);
+  };
 
   // ⚠️ A KÜLDÉS EREDMÉNYÉT MEG KELL NÉZNI (2026-08-27, független átnézés
   // találta). A `sendMessage()` SOHA nem dob: hiányzó tokenre, Telegram-
@@ -1315,6 +1325,7 @@ async function main() {
   // olyankor is, amikor semmi nem ment ki. (Házi szabály: a „sikeres"
   // válasz nem elvégzett munka — a láncot a VÉGÉRŐL mérd.)
   const kuldes = await sendMessage(lines.join('\n'));
+  riportNaplo(sikeresKuldes(kuldes));
   if (!sikeresKuldes(kuldes)) {
     console.log('⚠️  Napi jelentés: a küldés NEM sikerült (' +
       (kuldes?.skipped ? 'nincs Telegram-token' : (kuldes?.description || kuldes?.error || 'ismeretlen ok')) +

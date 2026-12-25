@@ -69,7 +69,7 @@ t('a riport ugyanazokat a kulcsokat kapja, mint az automatában (hiányzó kulcs
 });
 t('💰 a rövid futás nem gyárt és nem posztol semmit', () => {
   const futtat = [...yml.matchAll(/node (\S+\.js)/g)].map(x => x[1]);
-  assert.deepEqual(futtat, ['core/traffic-log.js', 'core/daily-report.js']);
+  assert.deepEqual(futtat, ['core/privat-allapot.js', 'core/traffic-log.js', 'core/daily-report.js', 'core/privat-allapot.js']);
   assert.ok(!/--force/.test(yml), 'a --force kikerülné a napi egyet');
 });
 

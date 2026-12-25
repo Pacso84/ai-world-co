@@ -98,3 +98,18 @@ memory/memory-embeddings.json
 
 # Reel-gyártás munkamappája (11-29: a TTS-összeomlás után bent maradt és a CI becommitolta)
 .video-munka/
+
+# 🔒 BELSŐ SZÁMOK (12-25, user-döntés): költés, egyenleg, látogatószám, futási naplók — a PRIVÁT tárban élnek
+# (_forrasok/allapot/, core/privat-allapot.js). Őr: core/privat-allapot.test.js
+core/budget-state.json
+memory/chat-history.json
+memory/traffic-log.json
+memory/szort-robot.json
+memory/fb-link-guard.json
+memory/translation-cost.json
+memory/ops.json
+memory/elakadas-state.json
+memory/kitoltheto-regi-state.json
+memory/seo-forditas.json
+memory/riportok.json
+logs/*.json

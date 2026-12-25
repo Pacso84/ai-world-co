@@ -46,6 +46,8 @@ console.log('🧪 CI env-fedezet — kap-e minden lépés annyi kulcsot, amennyi
 // Azért a parancsra és nem a fájlra, mert ugyanaz a fájl két lépésben más
 // szerepet játszik: a `reel-post.js --send` KAPJA a webhookot, a `--prepare`
 // nem kapja, és ez így helyes. Fájlra kulcsolt kivétel mindkettőt legyengítené.
+/** Nem titok, nem a lépés env-blokkjából jön: a GitHub-futtató adja, a futás közben állítjuk (GITHUB_ENV), vagy teszt-útvonal. */
+const FUTTATO_ADJA = new Set(['GITHUB_ACTIONS', 'GITHUB_ENV', 'BELSO_SZAMOK_HIANYOZNAK', 'FORRAS_TAR_DIR']);
 const KIVETELEK = {
   'node core/reel-post.js --prepare': {
     MAKE_REEL_WEBHOOK_URL:
@@ -122,7 +124,7 @@ t('🔑 minden lépés megkapja a saját kódja által olvasott kulcsokat', () =
     if (!olvas) continue;
     const mentes = KIVETELEK[l.parancs] || {};
     for (const v of olvas) {
-      if (l.env.has(v) || mentes[v]) continue;
+      if (l.env.has(v) || mentes[v] || FUTTATO_ADJA.has(v)) continue;
       hianyok.push(`${l.nev}  →  ${v}`);
     }
   }

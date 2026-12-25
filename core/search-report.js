@@ -15,6 +15,7 @@
 // FUTTATÁS:  node core/search-report.js [--force]
 // ===================================================================
 
+import './naplo-takaro.js';
 import 'dotenv/config';
 import crypto from 'crypto';
 import { readFileSync, writeFileSync } from 'fs';

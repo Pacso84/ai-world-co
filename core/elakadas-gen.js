@@ -29,6 +29,7 @@
 // Az ai-router / budget / traffic-log importja szándékosan LUSTA (main-ben): a teszt nem érint hálózatot.
 // ===================================================================
 
+import './naplo-takaro.js';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';

@@ -18,6 +18,7 @@
 //
 // FUTTATÁS: KIZÁRÓLAG a CI (`memory/fb-link-guard.json`-t írja). Importja biztonságos.
 // ===================================================================
+import './naplo-takaro.js';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';

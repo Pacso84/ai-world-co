@@ -106,6 +106,15 @@ jobs:
       - name: Függőségek
         run: npm install
 
+      - name: Belső számok a helyükre (privát tárból)
+        id: belso
+        # 🔒 12-25: költés, forgalom, naplók — a nyilvános repóban nincsenek (core/privat-allapot.js). SZÁNDÉKOSAN megállítja
+        # a futást, ha nem jött meg: üres költés-naplóval a napi/havi plafon nulláról számolna.
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+        run: node core/privat-allapot.js --be
+
       # 🔊 EDGE TTS v2 TOKEN (2026-10-24): 10-24-én mind a 3 futásban „Unexpected server response: 200"
       # → 0 Reel/TikTok-videó. A Microsoft új tokent kér; ezt a RÖGZÍTETT edge-tts commit számolja
       # (core/edge-tts.js kéri tőle; a hangot továbbra is a msedge-tts adja, szóidőzítéssel).
@@ -473,6 +482,11 @@ jobs:
             sleep 5
           done
           echo "⚠️ közbenső mentés nem ment fel — a záró commit még megpróbálja"
+
+      - name: Belső számok közbenső mentése
+        if: always() && steps.belso.outcome == 'success'
+        run: node core/privat-allapot.js --mentes
+        continue-on-error: true
 
       - name: Fordítás (többnyelvűség — backfill, mindig fut)
         if: always()
@@ -1117,6 +1131,7 @@ jobs:
         if: always() && steps.forrastar.outcome == 'success'
         continue-on-error: true
         run: |
+          if [ "${{ steps.belso.outcome }}" = "success" ]; then node core/privat-allapot.js --ki || echo "⚠️ belső számok nem mentve"; fi
           cd _forrasok
           git config user.name "AI World Bot"
           git config user.email "bot@aiworld.local"

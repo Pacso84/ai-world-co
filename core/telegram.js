@@ -9,6 +9,7 @@
 //   TELEGRAM_OWNER_CHAT_ID  — a tulajdonos chat-ID-ja (ide megy a válasz)
 // ===================================================================
 
+import './naplo-takaro.js';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -63,7 +64,7 @@ export async function sendMessage(text, opts = {}) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = opts.chatId || process.env.TELEGRAM_OWNER_CHAT_ID;
   if (!token || !chatId) {
-    console.log('ℹ️  Telegram kihagyva (nincs TELEGRAM_BOT_TOKEN / chat-id). Üzenet lett volna:\n' + text);
+    console.log('ℹ️  Telegram kihagyva (nincs TELEGRAM_BOT_TOKEN / chat-id). Üzenet lett volna:\n' + (process.env.GITHUB_ACTIONS ? '(' + String(text).length + ' karakter)' : text));
     return { ok: false, skipped: true };
   }
   const body = resz => ({

@@ -12,6 +12,7 @@
 //   TELEGRAM_TEXT="mi a helyzet?" node agents/ceo/instruct.js
 // ===================================================================
 
+import '../../core/naplo-takaro.js';
 import 'dotenv/config';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
