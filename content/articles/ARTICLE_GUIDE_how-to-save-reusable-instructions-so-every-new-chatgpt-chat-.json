@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-save-reusable-instructions-so-every-new-chatgpt-chat-",
+    "company": "OpenAI",
+    "tool": "ChatGPT",
+    "icon": "🧩",
+    "level": "intermediate",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+        "title": "ChatGPT Custom Instructions"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-25T04:22:32.960Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0053388,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-25T04:22:36.744Z",
+    "slug": "how-to-save-reusable-custom-instructions-for-new-chatgpt-chats",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "UI_CLAIMS_UNSOURCED: 4 konkrét képernyő-feliratot állít tényként forrás nélkül (\"personalization\", \"chatgpt\", \"customize chatgpt\", \"enable customization\"). Vagy nézd meg a hivatalos oldalon, vagy írd hedge-elve (\"if you don't see…\")."
+      ],
+      "wordCount": 1317
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent guide with clear step-by-step instructions, helpful examples and 'you'll know it worked' checkpoints, accurate character limits for each plan, and proper tool naming (ChatGPT, not ChatRTX). Falls slightly short of a 10 only because a concrete UI detail like the 'Enable customization' switch location could vary slightly across platforms, but the article handles this well with 'if your menu looks different' guidance.",
+      "_aiCost": 0.003294,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-25T04:23:38.460Z",
+    "seo": {
+      "keywords": [
+        "ChatGPT custom instructions",
+        "how to save ChatGPT custom instructions",
+        "ChatGPT standing instructions",
+        "ChatGPT personalization settings",
+        "ChatGPT custom instructions character limit",
+        "ChatGPT instructions for every new chat",
+        "turn on custom instructions ChatGPT"
+      ],
+      "seo_title": "Save ChatGPT Custom Instructions for New Chats",
+      "meta_description": "Set your role, tone and format preferences once as ChatGPT custom instructions, so new chats start with your setup in place.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-25T04:24:18.002Z"
+    },
+    "fact_verified_at": "2026-12-25T04:25:10.573Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Save Reusable Custom Instructions for New ChatGPT Chats\"\nsubtitle: \"Write your role, tone and format preferences once as standing instructions, so every new ChatGPT conversation starts with the setup already in place.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"OpenAI\"\ntool: \"ChatGPT\"\nlevel: \"intermediate\"\nread_time_minutes: 6\ntags: [\"custom-instructions\", \"chatgpt\", \"productivity\", \"prompts\"]\n---\n\n# How to Save Reusable Custom Instructions for New ChatGPT Chats\n\n> **In short:** You can save one set of standing instructions in ChatGPT's custom instructions settings, and ChatGPT will consider them in new chats. Free and Go users can save up to 1,500 characters, and Plus, Pro, Enterprise, Business and Education users up to 5,000. The instructions shape answers but do not guarantee them.\n\nMost people retype the same background in every new ChatGPT conversation: who they are, how they want answers written, how long the replies should be. Custom instructions let you write that background once. This guide is for readers who already use ChatGPT and want to stop repeating themselves.\n\n## Before you start\n- A ChatGPT account and the ChatGPT app or website. You should already know how to start a chat and send a message.\n- Custom instructions are available on all plans, so you do not need a paid plan.\n- Access on Web, Desktop, iOS or Android.\n- About 20 minutes in total.\n\n## Step 1 — Draft your standing instructions in a plain note\nBefore you open any settings, write your instructions in a notes app or a document. Cover three areas: your role (for example, what you do and what you usually write about), your tone (friendly, formal, or plain), and your format (short bullet points, numbered steps, or a word limit). Keep it practical, because ChatGPT will read these every time. Count roughly: if you are on Free or Go, stay under 1,500 characters; on the higher plans, stay under 5,000. The easiest way to check is to paste your draft into the app and see whether it fits.\n\n💬 Example: \"I am a [your job title] who writes weekly updates for [your team type]. Use a friendly, plain tone, avoid jargon, and format answers as short bullet points under [number] words.\"\n\nYou'll know it worked when you have a short, clear draft that describes you and your preferred answer style in a few sentences.\n\n## Step 2 — Open the custom instructions settings\nOn a computer or in a web browser, open your **Settings**, then select **Personalization**. Under **Custom instructions**, select **ChatGPT**. On a phone, open the app, go to **Settings**, and select **Customize ChatGPT**. The screen should show a field where you can type your instructions, and you may see an option to turn customization on or off. If your menu looks different, the names may have changed, so look for a section called Personalization or Customize and check your app's official help center for the current layout.\n\n💬 Example: No typing yet. Just open the settings and find the custom instructions field.\n\nYou'll know it worked when you can see an empty or existing field labeled for ChatGPT's instructions.\n\n## Step 3 — Turn customization on and paste your text\nIf you see an **Enable custom instructions** prompt (web and desktop) or an **Enable customization** switch (phone), make sure it is switched on. Paste your draft into the ChatGPT instructions field. On the web and desktop, select **Save** when you finish. On a phone, the text is stored in the Custom Instructions field, so check that the switch is still on after you leave the screen. Keep in mind that a change applies to new responses in chats that use them, including existing conversations.\n\n💬 Example: \"Keep answers under [number] words, use a [tone] tone, and end with one suggested next step.\"\n\nYou'll know it worked when your text stays in the field after you leave the settings and come back.\n\n## Step 4 — Test it in a brand-new chat\nStart a new chat, not an old one, and ask a normal question from your work or life. Read the reply and check whether it follows your tone and format. If the answer seems off, the instructions may be too vague. Rewrite the unclear line with a specific example, then save and test again. Remember that custom instructions can also influence answers to web searches, even when Memory is off.\n\n💬 Example: \"Summarize the main points of [topic] for my [audience] in the format I asked for.\"\n\nYou'll know it worked when the reply reflects your preferred length, tone and structure without you repeating them in the question.\n\n## Step 5 — Edit or pause your instructions as your needs change\nYou can edit or delete your instructions at any time, and the changes apply to future responses. On a phone, you can switch **Enable customization** off to keep your text without applying it. On the web and desktop, if you see an **Enable customization** switch, turn it off to keep your text. Otherwise, copy the text you want to keep, clear the ChatGPT instructions field, and select **Save**. Editing does not change answers you already received. To remove the effect from older conversations, you would need to clear those conversations from your chat history.\n\n💬 Example: \"Update my instructions: I now write for [new audience], so use simpler examples and skip the technical terms.\"\n\nYou'll know it worked when the switch reflects what you chose, and a new chat behaves the way your latest version says.\n\n## Step 6 — Check what you are saving\nBefore you finish, read your instructions once more and remove anything sensitive, such as account numbers, passwords, or private details about other people. ChatGPT's help center says that information from custom instructions may also be used to improve model performance, and you can learn how to opt out of that in its data controls. If you use third-party plugins, the model may share relevant information from your instructions with those developers, so only use plugins you trust.\n\n💬 Example: Replace a line like \"My client is [client name] at [company]\" with \"My clients are usually [industry] businesses.\"\n\nYou'll know it worked when your saved text describes your preferences but no private details you would not want shared.\n\n## Common mistakes\n- **Pasting too much.** A very long list of rules can be hard to follow and may hit the character limit. Fix it by keeping only the three or four rules you repeat most often.\n- **Expecting every answer to match perfectly.** Custom instructions influence replies but cannot guarantee them, and they do not change answers you already received. Fix it by asking a follow-up such as \"Shorter, please\" when a reply misses the mark.\n- **Forgetting to check that the switch is on.** Your text can be saved but not applied. Fix it by confirming the enable switch is on, then testing in a new chat.\n\n## What this means for you\n- **In everyday life:** Write one paragraph about your household's preferences, such as simple language and short meal-plan lists, so recipe and planning chats start from the same baseline.\n- **For your business or work:** Save your role, your team's writing style, and your preferred summary format once, so every new drafting or research chat sticks to your standards.\n- **If you want to go further:** Try two or three different instruction sets, one for writing and one for research, and compare which one produces the replies you need. Remember that ChatGPT's help center says there is no separate API for custom instructions, so this feature only applies inside ChatGPT's own apps and website.\n\n## Try it now\nOpen a notes app and write three sentences: who you are, how you want answers to sound, and how long they should be. Paste them into your custom instructions, then start a new chat and ask one question you would normally ask.",
+  "original_title": "How to Save Reusable Custom Instructions for New ChatGPT Chats"
+}

@@ -9794,7 +9794,7 @@
       "proposed_at": "2026-11-24T19:17:09.869Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-10T12:39:55.387Z",
+        "at": "2026-12-25T04:20:12.381Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -9813,7 +9813,7 @@
       "proposed_at": "2026-11-24T19:17:12.289Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-10T12:39:55.387Z",
+        "at": "2026-12-25T04:20:12.381Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -9832,7 +9832,7 @@
       "proposed_at": "2026-11-24T19:17:13.029Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-10T12:39:55.387Z",
+        "at": "2026-12-25T04:20:12.381Z",
         "ok": false,
         "ok_ok": "a súgó csak termékoldal — csak bevezető írható"
       }
@@ -10882,7 +10882,7 @@
       "proposed_at": "2026-12-08T09:33:35.519Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-10T12:41:37.575Z",
+        "at": "2026-12-25T04:20:12.381Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10996,7 +10996,7 @@
         "datum": "2026-12-09"
       },
       "horgony": {
-        "at": "2026-12-10T12:41:37.575Z",
+        "at": "2026-12-25T04:20:12.381Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -11039,10 +11039,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Paste a suspicious job email into an AI assistant to flag common scam signs, then verify the company yourself before sending any personal information.",
-      "status": "todo",
+      "status": "done",
       "icon": "🕵️",
       "proposed_at": "2026-12-09T00:16:09.734Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-25T04:20:50.291Z"
     },
     {
       "id": "how-to-build-a-personal-prompt-library-you-can-reuse-in-any-",
@@ -11102,7 +11103,7 @@
       },
       "created_at": "2026-12-10T12:39:42.253Z",
       "horgony": {
-        "at": "2026-12-10T12:39:55.387Z",
+        "at": "2026-12-25T04:20:12.381Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -11660,13 +11661,174 @@
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
+    },
+    {
+      "id": "how-to-rewrite-a-text-message-before-you-hit-send-with-duck-",
+      "company": "DuckDuckGo",
+      "tool": "Duck.ai",
+      "title": "How to Rewrite a Text Message Before You Hit Send With Duck.ai",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "When you're upset or in a hurry, paste the message into Duck.ai and ask for a version that is direct but kind, then choose the wording that sounds most like you.",
+      "status": "todo",
+      "icon": "💬",
+      "priority": "balance",
+      "proposed_at": "2026-12-25T04:21:07.324Z",
+      "proposed_by": "guide-balance"
+    },
+    {
+      "id": "how-to-plan-a-weekend-trip-itinerary-you-can-actually-follow",
+      "company": "",
+      "tool": "",
+      "title": "How to Plan a Weekend Trip Itinerary You Can Actually Follow",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Teach how to share your dates, travel style and must-dos so the AI builds a realistic schedule with travel time, rather than a crowded wish list.",
+      "status": "todo",
+      "icon": "🗺️",
+      "proposed_at": "2026-12-25T04:21:49.762Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-practice-speaking-a-new-language-for-ten-minutes-a-da",
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "title": "How to Practice Speaking a New Language for Ten Minutes a Day With Voice Mode",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Set up a short daily speaking routine where ChatGPT plays a conversation partner at your level and corrects mistakes gently afterward.",
+      "status": "todo",
+      "icon": "🗣️",
+      "proposed_at": "2026-12-25T04:21:50.658Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-make-a-shared-household-chore-schedule-with-ai",
+      "company": "",
+      "tool": "",
+      "title": "How to Make a Shared Household Chore Schedule With AI",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Show how to list everyone's availability and chores, then have the AI produce a fair weekly rotation you can paste into a shared note or calendar.",
+      "status": "todo",
+      "icon": "🧹",
+      "proposed_at": "2026-12-25T04:21:51.233Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-save-reusable-instructions-so-every-new-chatgpt-chat-",
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "title": "How to Save Reusable Custom Instructions for New ChatGPT Chats",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Write one set of standing instructions covering your role, tone and format preferences, so you stop repeating the same setup in every new conversation.",
+      "status": "done",
+      "icon": "🧩",
+      "proposed_at": "2026-12-25T04:21:51.905Z",
+      "proposed_by": "guide-ideas",
+      "horgony": {
+        "at": "2026-12-25T04:22:05.997Z",
+        "ok": true,
+        "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+          "title": "ChatGPT Custom Instructions"
+        }
+      ],
+      "written_at": "2026-12-25T04:22:32.961Z"
+    },
+    {
+      "id": "how-to-turn-meeting-notes-into-an-action-item-table-you-can-",
+      "company": "",
+      "tool": "",
+      "title": "How to Turn Meeting Notes Into an Action-Item Table You Can Paste Into a Spreadsheet",
+      "audience": "business",
+      "level": "intermediate",
+      "angle": "Ask for a table with columns for task, owner, due date and status, then format it so it pastes cleanly into Google Sheets or Excel.",
+      "status": "todo",
+      "icon": "📊",
+      "proposed_at": "2026-12-25T04:21:53.287Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-ask-questions-across-a-long-pdf-without-re-reading-th",
+      "company": "",
+      "tool": "",
+      "title": "How to Ask Questions Across a Long PDF Without Re-reading the Whole Thing",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Upload a long document, ask targeted questions, and require page or section references so you can check each answer quickly in the original.",
+      "status": "todo",
+      "icon": "📄",
+      "proposed_at": "2026-12-25T04:21:54.094Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-build-a-three-step-prompt-chain-for-rewriting-a-diffi",
+      "company": "",
+      "tool": "",
+      "title": "How to Build a Three-Step Prompt Chain for Rewriting a Difficult Email",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Chain three prompts: summarize the situation, list what you need, then draft a firm but kind reply, so each step checks the last before you send.",
+      "status": "todo",
+      "icon": "🔗",
+      "proposed_at": "2026-12-25T04:21:55.129Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-write-chatbot-replies-that-remember-context-and-admit",
+      "company": "",
+      "tool": "",
+      "title": "How to Write Chatbot Replies That Remember Context and Admit Gaps",
+      "audience": "business",
+      "level": "intermediate",
+      "angle": "D-ID says a chatbot feels more human when it remembers earlier messages, admits what it doesn't know and makes the next step clear, and this guide turns those three traits into a reusable reply script.",
+      "status": "todo",
+      "icon": "💬",
+      "proposed_at": "2026-12-25T04:21:55.640Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-turn-a-pile-of-receipts-into-a-monthly-expense-summar",
+      "company": "",
+      "tool": "",
+      "title": "How to Turn a Pile of Receipts Into a Monthly Expense Summary Spreadsheet",
+      "audience": "personal",
+      "level": "intermediate",
+      "angle": "Paste receipt details into a consistent table format, have the AI group them by category, and build a monthly summary you can check against your own records.",
+      "status": "todo",
+      "icon": "🧾",
+      "proposed_at": "2026-12-25T04:21:56.347Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-describe-lighting-and-camera-angles-in-plain-words-fo",
+      "company": "",
+      "tool": "",
+      "title": "How to Describe Lighting and Camera Angles in Plain Words for AI Images",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Swap photography jargon for everyday comparisons, such as 'soft window light like a cloudy afternoon', so any AI assistant understands the look you want.",
+      "status": "todo",
+      "icon": "💡",
+      "proposed_at": "2026-12-25T04:22:05.953Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "ai photo prompts",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2026-12-25"
+      }
     }
   ],
   "trend_proba": [
-    {
-      "kifejezes": "how to make ai videos",
-      "at": "2026-10-26T02:21:35.311Z"
-    },
     {
       "kifejezes": "how to use claude code",
       "at": "2026-10-27T03:06:07.150Z"
@@ -11798,6 +11960,10 @@
     {
       "kifejezes": "chatgpt trends",
       "at": "2026-12-24T04:40:27.630Z"
+    },
+    {
+      "kifejezes": "ai photo prompts",
+      "at": "2026-12-25T04:21:56.574Z"
     }
   ]
 }

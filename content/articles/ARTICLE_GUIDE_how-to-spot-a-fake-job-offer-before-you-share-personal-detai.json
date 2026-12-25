@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-spot-a-fake-job-offer-before-you-share-personal-detai",
+    "company": "",
+    "tool": "",
+    "icon": "🕵️",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-25T04:20:50.291Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0048743,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-25T04:20:56.327Z",
+    "slug": "how-to-spot-a-fake-job-offer-before-you-share-personal-details",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1560
+    },
+    "ai_review": {
+      "overall_score": 10,
+      "clarity_score": 10,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent guide with clear step-by-step instructions, helpful fallbacks, specific examples, and a strong safety-first message. The writer correctly explains AI limitations and emphasizes human verification, which protects readers from over-relying on the tool. No clichés, no invented facts, respectful and encouraging tone throughout.",
+      "_aiCost": 0.0042984,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-25T04:23:47.650Z",
+    "seo": {
+      "keywords": [
+        "how to spot a fake job offer",
+        "how to spot a fake job offer email",
+        "how to spot a fake job email",
+        "fake job offer email",
+        "job scam warning signs",
+        "verify a company before sharing personal details",
+        "AI assistant job scam check"
+      ],
+      "seo_title": "How to Spot a Fake Job Offer Email with an AI Assistant",
+      "meta_description": "Use an AI assistant to flag job-scam warning signs in a suspicious email, then verify the company yourself before sharing personal details.",
+      "keresesek": [
+        "how to spot a fake job offer",
+        "how to spot a fake job offer email",
+        "how to spot a fake job interview",
+        "how to spot a fake job",
+        "how to spot a fake job email"
+      ],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-25T04:24:24.123Z"
+    },
+    "fact_verified_at": "2026-12-25T04:25:15.687Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Spot a Fake Job Offer Before You Share Personal Details\"\nsubtitle: \"Use an AI assistant to flag common job-scam warning signs, then check the company yourself before you send any personal information.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"ai-safety\", \"job-scams\", \"personal-safety\"]\n---\n\n# How to Spot a Fake Job Offer Before You Share Personal Details\n\n> **In short:** An AI assistant can flag common job-scam warning signs in a suspicious email, but it cannot confirm that a company is real. Verify the company yourself, using contact details from its official website, before sharing personal details like your Social Security number.\n\nJob scams are common, and they often look polite and professional. This guide shows you how to use an AI chat assistant as a second pair of eyes on a suspicious job email. Then you'll check the company yourself, so you aren't relying on the email or the AI alone. It's written for anyone who has received an unexpected offer, or who is worried about one.\n\n## Before you start\n- **An AI chat assistant account.** Any well-known assistant works, such as ChatGPT, Gemini, Claude, or Copilot. A free account is enough for this guide.\n- **The suspicious job email**, open on your phone or computer.\n- **A web browser and a phone or landline**, so you can look up the company yourself.\n- **Time:** about 30 minutes in total.\n\n## Step 1 — Clean the email before you paste it\nBefore you copy anything into an AI assistant, remove your private details. Delete your home address, phone number, date of birth, and any ID or account numbers from the message. Never paste a Social Security number, bank details, or passwords, even if the email asked for them.\n\nOpen the email, select the body text, and copy it. Paste it somewhere safe, like a notes app, and make your edits there. Then copy the cleaned version. This keeps your information out of the chat history.\n\nIf the email is a long thread, copy only the message that contains the offer. If you can't tell which part matters, copy the whole thing and remove the personal parts by hand.\n\nYou'll know it worked when the text you're about to paste contains the job details and the sender's wording, but none of your private numbers.\n\n## Step 2 — Open a fresh chat and paste the email\nOpen your AI assistant and start a new chat, so nothing from an earlier conversation mixes in. You should see an empty chat with a message box at the bottom of the screen. Tap or click inside that box and paste your cleaned text. On a phone, press and hold to bring up the paste option. On a computer, press Ctrl+V (Windows) or Command+V (Mac).\n\nDon't send the message yet. Next, you'll add your question so the assistant knows what to look for.\n\nIf the message box is hard to find, look for the text-entry area near the bottom of the screen. If pasting doesn't work, type a short note saying \"Here is a job email I received\" and paste again.\n\nYou'll know it worked when the full email text sits in the message box and nothing is cut off at the end.\n\n## Step 3 — Ask for a red-flag check\nNow add your question above or below the pasted text, and then send it. Use your own details in the brackets. Keep the job title and company name exactly as they appear in the email so the assistant can compare them.\n\n💬 Example: \"Review the job email below for signs of a scam. The company is [company name] and the job title is [job title]. List each red flag you see, explain it in plain words, and say which signs are the strongest.\"\n\nAfter you send it, the assistant's answer usually appears below your message, often as a bulleted list. If the answer is very general, reply with \"Be more specific about the payment and contact details in this email.\" If it looks like it misread the email, check the email yourself and ask again.\n\nYou'll know it worked when you see a list of possible warning signs with a short reason for each one.\n\n## Step 4 — Check the warning signs against the email yourself\nAn AI can miss things, and it can also overreact to an ordinary message. So go through its list and match each point to the actual email. Common warning signs include:\n\n- **Money going out:** you're asked to pay for equipment, training, a background check, or software, or to buy gift cards.\n- **Money coming in:** you're asked to deposit a check and send part of it back, or to receive and forward packages.\n- **Too good to be true:** high pay for very little work, or a job offer with no interview.\n- **Pressure:** you must reply within hours, or the offer disappears.\n- **Personal details too early:** a request for your Social Security number or bank account before you've spoken to anyone.\n- **Odd contact details:** a recruiter from a large company who writes only from a free personal email address or a messaging app.\n\nMark each sign as \"in the email,\" \"not there,\" or \"not sure.\" Those marked as in the email are your priority.\n\nYou'll know it worked when you have a short list of signs that you've confirmed by reading the email yourself.\n\n## Step 5 — Verify the company without using the email's links\nThis step matters most. Don't click any link or call any number inside the suspicious email. Instead, open a new browser window and type the company's name into a search engine. Look for the company's official website, usually the one with a careers page and an \"About\" section. Check that the address in your browser matches the company's name. If the email uses a slightly different spelling or a strange web address, that's a warning sign.\n\nOn the official site, look for a careers or jobs page. See whether the job title appears there. Then find the company's main phone number, and call it yourself to ask whether the recruiter and position are real. If you can't find any official listing, or no one at the company knows about the job, treat the offer as unverified.\n\nIf the site looks unfamiliar, search the company name together with the words \"job scam\" to see whether others have reported it. Official government agencies, such as the Federal Trade Commission in the United States, publish general guidance on job scams that you can read for free.\n\nYou'll know it worked when you have confirmed the company and the job through a source you found yourself, not through the email.\n\n## Step 6 — Decide what to share, and when to stop\nOnly share your personal details after you've verified the job through the official channels above. Even then, give the minimum needed at each stage. A legitimate employer will not ask you to pay to be hired, and will not ask for your bank password.\n\nIf you've already sent details to someone you now suspect, act quickly. Change the password on any account that was mentioned, contact your bank if you shared account numbers, and consider placing a fraud alert with a credit bureau. You can also report the scam to the Federal Trade Commission or your local consumer protection office.\n\nIt's also fine to say no or to walk away. A real employer will understand a request to verify. A scammer will often push back.\n\nYou'll know it worked when you have either verified the job through official channels or decided, safely, not to continue.\n\n## Common mistakes\n- **Trusting the AI's answer as the final word.** An assistant reads only the text you give it. It can't confirm that a company is registered or that a recruiter works there. The fix is always to verify the company yourself in Step 5.\n- **Calling the number in the email.** Scammers often list phone numbers they control. The fix is to find the company's number on its official website and call that one.\n- **Pasting personal details into the chat.** Your ID numbers and bank information should never go into any chat. The fix is to remove them in Step 1 before you paste.\n\n## What this means for you\n- **In everyday life:** If a job message asks for money, gift cards, or your bank details, pause and treat it as a warning, even when it looks professional.\n- **For your business or work:** If a recruiter contacts you about a position, verify it through the company's own careers page before sending documents, even if you're eager to start.\n- **If you're just getting started:** Begin with the simplest rule: never pay anyone to get a job, and never share sensitive details before you've confirmed the company yourself.\n\n## Try it now\nFind any job email you've received recently, or open a saved one. Copy only the job title and the company name into your AI assistant, then ask: \"Is there anything in this job offer that a careful job seeker should double-check? Explain in plain words.\" Then search for the company's official website by typing its name yourself and see whether the job appears there.",
+  "original_title": "How to Spot a Fake Job Offer Before You Share Personal Details"
+}

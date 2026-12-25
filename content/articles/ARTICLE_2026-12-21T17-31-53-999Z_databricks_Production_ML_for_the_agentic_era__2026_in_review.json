@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-25T04:19:14.744Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037373,
+    "original_draft": "2026-12-21T17-31-53-999Z_databricks_Production_ML_for_the_agentic_era__2026_in_review.json",
+    "source_id": "databricks",
+    "source_name": "Databricks Blog (hivatalos)",
+    "source_link": "https://www.databricks.com/blog/production-ml-agentic-era-2026-review",
+    "source_links": [
+      "https://www.databricks.com/blog/production-ml-agentic-era-2026-review"
+    ],
+    "source_snippet_len": 87,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 5999,
+    "source_text_key": "bd06d9449fcba371",
+    "source_overlap_words": 8,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-25T04:19:35.174Z",
+    "slug": "databricks-2026-machine-learning-updates-explained-simply",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 713
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent explanatory article that delivers on all structural requirements: clear hook, plain-language definitions of technical terms (class imbalance, data leakage, features), appropriate What this means for you section with reader segments, and a useful wrap-up. Company claims are properly attributed and gated with clear language. No prohibited content, no rankings or comparisons. Highly readable for the business audience.",
+      "_aiCost": 0.0032502,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-25T04:19:52.539Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a year-end roundup covering multiple enterprise tools (Genie Code, AI Runtime, Feature Views, Model Serving) - not a single named feature for everyday users",
+    "image_v": 2,
+    "image_at": "2026-12-25T04:22:54.557Z",
+    "seo": {
+      "keywords": [
+        "Databricks machine learning updates",
+        "Databricks 2026 updates",
+        "Databricks Genie Code for ML",
+        "Databricks AI Runtime GPU",
+        "Databricks Feature Views",
+        "Databricks Model Serving",
+        "what is Databricks"
+      ],
+      "seo_title": "Databricks 2026 Machine Learning Updates Explained",
+      "meta_description": "Databricks' 2026 releases include Genie Code for ML, AI Runtime, Feature Views and Model Serving. Here is what each piece does in plain terms.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-25T04:23:52.222Z"
+    },
+    "fact_verified_at": "2026-12-25T04:25:53.130Z"
+  },
+  "article_markdown": "---\ntitle: \"Databricks' 2026 Machine Learning Updates, Explained Simply\"\nsubtitle: \"Databricks outlines new tools for training custom models, reusing data features and serving models at scale, and what they could mean for business teams.\"\ncategory: \"news\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"databricks\", \"machine-learning\", \"model-serving\", \"ai-agents\", \"business-ai\"]\n---\n\n# Databricks' 2026 Machine Learning Updates, Explained Simply\n\n> **In short:** Databricks says its 2026 releases cover the full path from building a machine learning model to running it for customers. Its coding assistant, GPU training service and managed feature pipelines are the main pieces, and they keep company data inside one governed platform.\n\nMany companies have a model that works in a test environment and then stalls for months before anyone can use it. Databricks, a data platform used by businesses to store, analyze and build AI on their own data, has published a year-end review that focuses on closing that gap.\n\n## What changed, in plain terms\n\nDatabricks describes four main pieces.\n\n- **Genie Code for ML**: a coding assistant that Databricks says has built-in data science knowledge. It can read your company's governed data, take a project from exploration to training and deployment, and it handles common issues such as class imbalance (when one outcome is much rarer than another, like fraud) and data leakage (when the model accidentally sees the answer during training).\n- **AI Runtime**: a service that gives teams on-demand GPUs, the specialized chips that do most of the heavy math in AI training. Databricks says it is now generally available, and that training data never has to leave the platform.\n- **Feature Views**: a feature is a single input signal, such as a customer's last ten purchases. Feature Views let a team define that feature once and reuse the definition for training, batch predictions and real-time predictions.\n- **Model Serving**: the part that hosts a finished model so other software can send it requests. Databricks says it now supports custom large language models (LLMs, the text-generating engines behind tools like ChatGPT) and deep learning models.\n\nDatabricks also reports that streaming features can refresh within 200 milliseconds at the 99th percentile. That is a company claim, and it means the data can stay current fast enough for tasks like flagging a suspicious transaction as it happens.\n\n## Why it matters beyond the engineering team\n\nDatabricks frames the central idea this way: as general AI models become easier to access, the lasting edge comes from a company's own data and expertise. Its examples include a bank combining spending patterns with live signals to catch fraud, and a retailer using browsing activity to recommend products.\n\nThe review names customers such as AT&T, Robinhood, Skyscanner and Superhuman, and says they use these tools for model training, feature reuse or serving. These are Databricks' descriptions of its customers, not independent results.\n\n## What this means for you\n\n- **In everyday life**: Even if you never write code, these updates shape the apps you use. A product that recommends items or flags a suspicious charge is often built on this kind of pipeline.\n- **For your business or work**: If your team already has data in a warehouse, the key question is who owns the path from model to production. Ask whether features are rebuilt by hand each time or defined once and reused.\n- **If you're just getting started**: Ask your technical team to explain, in one page, how a model moves from an experiment to a live system at your company. A clear picture of that path helps you spot delays early.\n- **If you already use it**: Teams working in Databricks can compare how their current feature definitions are reused for training and live predictions, and check whether a managed pipeline could replace any hand-built copies.\n\n## Wrap-up\n\nDatabricks' 2026 review is mainly about shortening the distance between a working model and a useful product. Its central claims are that coding assistants can follow data science best practices, that GPUs can be used without managing clusters, and that features and serving can live on one managed stack. The company's own announcement is the best place to check the details. Your next step is simple: read Databricks' original post and note the one part of your workflow that causes the longest delays today.",
+  "original_title": "Production ML for the agentic era: 2026 in review"
+}
