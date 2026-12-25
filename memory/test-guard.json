@@ -1,6 +1,13 @@
 {
-  "at": "2026-12-25T04:16:56.035Z",
+  "at": "2026-12-25T15:27:45.416Z",
   "osszes": 283,
-  "bukottak": [],
-  "problems": []
+  "bukottak": [
+    "motion-reel.test.js"
+  ],
+  "problems": [
+    {
+      "code": "TESZT_BUKOTT",
+      "detail": "motion-reel.test.js"
+    }
+  ]
 }
