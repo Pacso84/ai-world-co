@@ -1,0 +1,167 @@
+// ===================================================================
+// 📷 FOTÓ MÓD — a tiszta mag: maszkok, a kép részei, háttérkivétel (2026-12-25)
+// ===================================================================
+// Terv: docs/superpowers/specs/2026-12-17-kreator-szerkeszto-design.md, 6.2 (user 12-25: „mutassa a rétegeket!”,
+// „ki lehessen szedni a hátteret is!”). DOM és hálózat nélkül: ugyanez fut a Node-tesztben és a böngészőben.
+//
+// MASZK = { d: Float32Array(w*h), w, h } a kijelölő modell nyers értékeivel: > 0 = benne van, a nagysága = mennyire biztos.
+// Így az unió = max, a kivonás = min(a, −b), és a nagyításkor a szél sima átmenet lesz (0/1 maszkból recés volt).
+//
+// MIÉRT EZEK A SZABÁLYOK (próba 12-25, memoria/reports/foto-kapu/v3): minden találatot részként felsorolva a macskás
+// képen 11 „rész” lett (padló- és faldarabok is), a telefon keretestül nem volt meg, a háttér kivétele pedig a padlót is
+// megtartotta. Ezért: a kisebb darab a nagyobb egész alá kerül, a kép széléhez tapadó felület háttér, és a háttérkivétel
+// a FŐ TÉMÁBÓL / a user választásából számol, sosem az összes találatból.
+// ===================================================================
+
+export const IOU_MIN = .8;          // a modell saját jósága
+export const STABIL_MIN = .82;      // mennyit változik a maszk, ha a küszöb ±1
+export const TER_MIN = .003, TER_MAX = .8;
+export const AZONOS = .7;           // ennél nagyobb átfedés = ugyanaz a rész
+export const BENNE = .85;           // a kisebb ekkora része van a nagyobban → annak a darabja
+export const SZEL_HATTER = .22;     // a körvonal ekkora része a kép szélén → háttér
+export const RESZ_MAX = 8;
+const BIZTOS = 8;
+
+export function maszkMeret(m) {
+  const { d, w, h } = m;
+  let ter = 0, biz = 0, laz = 0, korvonal = 0, szel = 0, sx = 0, sy = 0, x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+    const v = d[i];
+    if (v > -1) laz++;
+    if (v > 1) biz++;
+    if (!(v > 0)) continue;
+    ter++; sx += x; sy += y;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    const kep = x === 0 || y === 0 || x === w - 1 || y === h - 1;
+    if (kep) { korvonal++; szel++; }
+    else if (!(d[i - 1] > 0 && d[i + 1] > 0 && d[i - w] > 0 && d[i + w] > 0)) korvonal++;
+  }
+  return {
+    px: ter, ter: ter / (w * h), stabil: laz ? biz / laz : 0, szel: korvonal ? szel / korvonal : 0,
+    kozep: ter ? [sx / ter / w, sy / ter / h] : [.5, .5], doboz: ter ? [x0, y0, x1 + 1, y1 + 1] : null
+  };
+}
+
+const paros = (a, b) => { if (a.w !== b.w || a.h !== b.h) throw new Error('foto-mag: eltérő maszkméret'); };
+const kozos = (a, b) => { paros(a, b); let n = 0; for (let i = 0; i < a.d.length; i++) if (a.d[i] > 0 && b.d[i] > 0) n++; return n; };
+
+/** Hozzáad: ami bármelyikben benne van. Üres listára null. */
+export function unio(lista) {
+  if (!lista.length) return null;
+  const ki = { d: Float32Array.from(lista[0].d), w: lista[0].w, h: lista[0].h };
+  for (const m of lista.slice(1)) { paros(ki, m); for (let i = 0; i < ki.d.length; i++) if (m.d[i] > ki.d[i]) ki.d[i] = m.d[i]; }
+  return ki;
+}
+
+/** Elvesz: ami a-ban benne van, b-ben nincs. */
+export function kivon(a, b) {
+  paros(a, b);
+  return { w: a.w, h: a.h, d: a.d.map((v, i) => Math.min(v, -b.d[i])) };
+}
+
+/** Ecset: a (0..1) pontok körüli kör hozzáadása / elvétele; r a szélesség arányában. */
+export function ecset(m, pontok, r, hozzaad = true) {
+  const { w, h } = m, d = Float32Array.from(m.d), R = Math.max(.5, r * w), jel = hozzaad ? BIZTOS : -BIZTOS;
+  for (const [px, py] of pontok) {
+    const cx = px * w - .5, cy = py * h - .5;
+    for (let y = Math.max(0, Math.ceil(cy - R)); y <= Math.min(h - 1, cy + R); y++)
+      for (let x = Math.max(0, Math.ceil(cx - R)); x <= Math.min(w - 1, cx + R); x++)
+        if ((x - cx) ** 2 + (y - cy) ** 2 <= R * R) d[y * w + x] = jel;
+  }
+  return { d, w, h };
+}
+
+/** A maszk belsejében lévő lyukak betömése: ami nem ér ki a kép szélére, az a részhez tartozik (max: a kép ekkora hányada). */
+export function lyukTomes(m, max = 1) {
+  const { w, h } = m, d = Float32Array.from(m.d), lat = new Uint8Array(w * h), sor = new Int32Array(w * h);
+  for (let s = 0; s < d.length; s++) {
+    if (lat[s] || d[s] > 0) continue;
+    let e = 0, v = 0, kint = false; sor[v++] = s; lat[s] = 1;
+    const be = j => { if (!lat[j] && !(d[j] > 0)) { lat[j] = 1; sor[v++] = j; } };
+    while (e < v) {
+      const i = sor[e++], x = i % w;
+      if (x === 0 || x === w - 1 || i < w || i >= w * (h - 1)) kint = true;
+      if (x) be(i - 1); if (x < w - 1) be(i + 1); if (i >= w) be(i - w); if (i < w * (h - 1)) be(i + w);
+    }
+    if (!kint && v <= max * w * h) for (let k = 0; k < v; k++) d[sor[k]] = BIZTOS;
+  }
+  return { d, w, h };
+}
+
+/** Az elszórt apró foltok kivétele: csak a legnagyobb összefüggő folt `arany` részénél nagyobbak maradnak. */
+export function foltTisztit(m, arany = .05) {
+  const { w, h } = m, d = Float32Array.from(m.d), cimke = new Int32Array(w * h), sor = new Int32Array(w * h), db = [0];
+  for (let s = 0; s < d.length; s++) {
+    if (cimke[s] || !(d[s] > 0)) continue;
+    const c = db.length; let e = 0, v = 0; sor[v++] = s; cimke[s] = c;
+    const be = j => { if (!cimke[j] && d[j] > 0) { cimke[j] = c; sor[v++] = j; } };
+    while (e < v) { const i = sor[e++], x = i % w; if (x) be(i - 1); if (x < w - 1) be(i + 1); if (i >= w) be(i - w); if (i < w * (h - 1)) be(i + w); }
+    db.push(v);
+  }
+  const min = arany * db.reduce((a, b) => Math.max(a, b), 0);
+  for (let i = 0; i < d.length; i++) if (cimke[i] && db[cimke[i]] < min) d[i] = -BIZTOS;
+  return { d, w, h };
+}
+
+/** A kérdezendő pontok (0..1), középről kifelé: a fő téma jön meg először. */
+export function racs(n = 6) {
+  const ki = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) ki.push([(x + .5) / n, (y + .5) / n]);
+  const t = ([x, y]) => (x - .5) ** 2 + (y - .5) ** 2;
+  return ki.sort((a, b) => t(a) - t(b) || a[1] - b[1] || a[0] - b[0]);
+}
+
+/** Kell-e még kérdezni ezt a pontot? Ha egy megbízható, nem egész képes jelölt már lefedi, nem (ez a lassú lépés). */
+export const pontKell = ([x, y], jeloltek) => !jeloltek.some(j => j.m.d[Math.min(j.m.h - 1, y * j.m.h | 0) * j.m.w + Math.min(j.m.w - 1, x * j.m.w | 0)] > 0);
+
+/** A modell egy találata → jelölt, vagy null, ha nem megbízható. */
+export function jelolt(m, iou) {
+  const s = maszkMeret(m);
+  if (!(iou >= IOU_MIN) || s.stabil < STABIL_MIN || s.ter < TER_MIN || s.ter > TER_MAX) return null;
+  return { m, iou, ...s, jo: iou * s.stabil };
+}
+
+/** Mennyire lehet ez a kép fő témája: nagy, középen van, nem a kép széléhez tapad. */
+export function temaPont(r) {
+  const tav = Math.hypot(r.kozep[0] - .5, (r.kozep[1] - .5) * .8);
+  return Math.sqrt(r.ter) * Math.max(.05, 1 - 1.6 * tav) * (r.hatter ? .05 : 1);
+}
+
+/** Jelöltek → a felhasználónak mutatott részek: ismétlés nélkül, a darabok az egész alatt (`darab`), a fő téma elöl. */
+export function reszek(jeloltek, max = RESZ_MAX) {
+  const egyedi = [];
+  for (const j of [...jeloltek].sort((a, b) => b.jo - a.jo)) {
+    if (egyedi.some(e => { const k = kozos(e.m, j.m); return k / (e.px + j.px - k) > AZONOS; })) continue;
+    egyedi.push({ ...j, hatter: j.szel > SZEL_HATTER, darab: [] });
+  }
+  egyedi.sort((a, b) => b.px - a.px);
+  const ki = [];
+  for (const r of egyedi) {
+    const egesz = ki.find(e => e.hatter === r.hatter && kozos(e.m, r.m) / r.px > BENNE);
+    if (egesz) egesz.darab.push(r); else ki.push(r);
+  }
+  for (const r of ki) r.tema = temaPont(r);
+  return ki.sort((a, b) => b.tema - a.tema).slice(0, max);
+}
+
+/** Az előre bejelölt fő téma indexe, −1, ha minden találat háttér. */
+export const foTema = lista => lista.findIndex(r => !r.hatter);
+
+/** Ami megmarad a háttér kivételekor: a VÁLASZTOTT részek együtt, részenként a foltok nélkül, a belső lyukak betömve.
+ *  Részenként tisztít: egy kicsi, de kiválasztott tárgy (papírgombóc) nem eshet ki a nagy mellett. Választás nélkül null. */
+export const megtartott = maszkok => (maszkok.length ? lyukTomes(unio(maszkok.map(m => foltTisztit(m))), .05) : null);
+
+/** Maszk → átlátszóság (0..255) a kép valódi méretében; simán nagyítva, `puha` = az átmenet szélessége
+ *  (2-nél a bizonytalan részek szellemképként látszottak: macskás kép, 12-25). */
+export function alfa(m, W, H, puha = .6) {
+  const { d, w, h } = m, ki = new Uint8ClampedArray(W * H), v = x => Math.max(-4, Math.min(4, x));
+  for (let Y = 0, o = 0; Y < H; Y++) {
+    const fy = Math.max(0, Math.min(h - 1, (Y + .5) * h / H - .5)), y0 = fy | 0, y1 = Math.min(h - 1, y0 + 1), b = fy - y0;
+    for (let X = 0; X < W; X++, o++) {
+      const fx = Math.max(0, Math.min(w - 1, (X + .5) * w / W - .5)), x0 = fx | 0, x1 = Math.min(w - 1, x0 + 1), a = fx - x0;
+      const z = (v(d[y0 * w + x0]) * (1 - a) + v(d[y0 * w + x1]) * a) * (1 - b) + (v(d[y1 * w + x0]) * (1 - a) + v(d[y1 * w + x1]) * a) * b;
+      ki[o] = 255 * (.5 + z / (2 * puha));
+    }
+  }
+  return ki;
+}
