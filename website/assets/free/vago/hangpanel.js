@@ -10,7 +10,16 @@ import { hangKinyer, tisztit, MINTA_HZ } from './hang.js';
 import { TISZTITO_HZ } from './mag.js';
 
 const RESZLET_S = 5;
-const INDUL_MS = 1000;   // ennyi idő alatt a hangkimenetnek el kell indulnia, különben jelezzük
+
+/** Az 5 hangszín-csúszka `doboz`-ában a dB-értékek kiírása (látható szám + a felolvasónak). A Zene panel hangszíne is ezt használja. */
+export function dbKiir(doboz, ertekek) {
+  const kiirasok = doboz.querySelectorAll('.sz-eq-db'), csuszkak = doboz.querySelectorAll('[data-sav]');
+  ertekek.forEach((x, i) => {
+    const szoveg = (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x) + ' dB';
+    kiirasok[i].textContent = szoveg;
+    csuszkak[i].setAttribute('aria-valuetext', szoveg);
+  });
+}
 
 /**
  * @param {{eredeti:HTMLButtonElement, szurt:HTMLButtonElement, sajat:HTMLElement}} el  a meghallgató gombok és a „Saját” csúszkák doboza
@@ -18,8 +27,8 @@ const INDUL_MS = 1000;   // ennyi idő alatt a hangkimenetnek el kell indulnia, 
  * @param {object} st  a szerkesztő élő állapota (file, elemzes, pcm16, tiszta, beall)
  * @param {{beallitas(uj:object):void, munkaIndit(nev:string, szoveg:string, leallit:()=>void):void, munkaHalad(nev:string, szazalek:number):void,
  *   munkaVege(nev:string):void, zajKesz(tiszta:{pcm:Float32Array, sampleRate:number}):void, zajHiba():void,
- *   hallgatHiba(szoveg:string):void, csuszik():void, fej():number, videoAll():void}} cb
- *   hallgatHiba: a részlet nem játszható le (üres = a jelzés okafogyott) · csuszik: egy csúszka húzás közben mozdult
+ *   hallgato:{indit:Function, stop():void}, csuszik():void, fej():number, videoAll():void}} cb
+ *   hallgato: a közös részlet-lejátszó (hallgato.js) · csuszik: egy csúszka húzás közben mozdult
  *   fej: a lejátszófej (eredeti idő) · videoAll: a videó álljon meg
  */
 export function hangpanelLetrehoz(el, S, st, cb) {
@@ -77,59 +86,21 @@ export function hangpanelLetrehoz(el, S, st, cb) {
   }
 
   // ── meghallgatás: 5 mp a lejátszófejtől ───────────────────────────────────────────
-  let ctx = null;    // az első koppintáskor jön létre (a böngésző csak gesztusra enged hangot)
-  let szol = null;   // { node, gomb }: a most szóló részlet
-  let hibas = false; // a „nem sikerült lejátszani” jelzés kint van
-
-  function hallgatStop() {
-    if (hibas) { hibas = false; cb.hallgatHiba(''); }
-    const volt = szol;
-    szol = null;
-    if (!volt) return;
-    volt.node.stop();
-    volt.node.disconnect();
-    volt.gomb.setAttribute('aria-pressed', 'false');
-    altat();
-  }
-
-  /** Csendben ne fogyasszon (telefon). */
-  function altat() { if (ctx) ctx.suspend().catch(() => { /* marad ébren */ }); }
-
-  function hallgatHiba(e) {
-    console.warn('[szerkeszto] részlet:', e);
-    hibas = true;
-    cb.hallgatHiba(S.szerk.eszk.zaj.hallgatHiba);
-  }
-
-  function hallgat(gomb, pcm, hz) {
-    const ujra = !!szol && szol.gomb === gomb;
-    hallgatStop();
-    if (ujra) return;   // újra koppintva leáll
-    cb.videoAll();
-    try { indul(gomb, pcm, hz); }
-    catch (e) { altat(); hallgatHiba(e); }   // nincs hangkimenet, vagy a részlet nem fért a memóriába (a kimenet addigra már ébred)
-  }
-
-  function indul(gomb, pcm, hz) {
-    if (!ctx) ctx = new AudioContext();
-    // feltétel nélkül: egy még úton lévő elaltatás alatt a state 'running'
-    ctx.resume().catch(() => { /* a lenti őr jelzi, a következő koppintás újra próbálja */ });
+  function reszlet(pcm, hz) {
     const kezd = Math.round(Math.max(0, Math.min(cb.fej(), pcm.length / hz - RESZLET_S)) * hz);   // a videó végén is legyen mit hallgatni
     const resz = pcm.slice(kezd, kezd + RESZLET_S * hz);
     const puffer = new AudioBuffer({ length: resz.length, numberOfChannels: 1, sampleRate: hz });
     puffer.copyToChannel(resz, 0);
-    const node = ctx.createBufferSource();
-    node.buffer = puffer;
-    node.connect(ctx.destination);
-    node.onended = () => { if (szol && szol.node === node) hallgatStop(); };
-    node.start();
-    const ez = szol = { node, gomb };
-    gomb.setAttribute('aria-pressed', 'true');
-    setTimeout(() => {
-      if (szol !== ez || ctx.state === 'running') return;
-      hallgatStop();
-      hallgatHiba('a hangkimenet nem indult el');
-    }, INDUL_MS);
+    return { puffer, tol: 0 };
+  }
+
+  function hallgat(gomb, pcm, hz) {
+    const ujra = gomb.getAttribute('aria-pressed') === 'true';
+    cb.hallgato.stop();
+    if (ujra) return;   // újra koppintva leáll
+    cb.videoAll();
+    const szol = cb.hallgato.indit(() => reszlet(pcm, hz), () => gomb.setAttribute('aria-pressed', 'false'));
+    gomb.setAttribute('aria-pressed', String(szol));
   }
 
   [el.eredeti, el.szurt].forEach((g) => g.setAttribute('aria-pressed', 'false'));
@@ -138,16 +109,7 @@ export function hangpanelLetrehoz(el, S, st, cb) {
 
   // ── Hangszín: a „Saját” csúszkák ──────────────────────────────────────────────────
   const csuszkak = [...el.sajat.querySelectorAll('[data-sav]')];
-  const kiirasok = [...el.sajat.querySelectorAll('.sz-eq-db')];
   let huzott = null;   // a húzás közbeni értékek: élőben szólnak, de még nincsenek a történetben
-
-  function dbKiir(ertekek) {
-    ertekek.forEach((x, i) => {
-      const szoveg = (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x) + ' dB';
-      kiirasok[i].textContent = szoveg;
-      csuszkak[i].setAttribute('aria-valuetext', szoveg);
-    });
-  }
 
   /** A félbehagyott húzás → egy lépés. Minden más művelet ezzel kezd (mint a felirat.lezar); húzás nélkül semmi. */
   function lezar() {
@@ -158,7 +120,7 @@ export function hangpanelLetrehoz(el, S, st, cb) {
 
   el.sajat.addEventListener('input', () => {
     huzott = csuszkak.map((c) => Number(c.value));
-    dbKiir(huzott);
+    dbKiir(el.sajat, huzott);
     cb.csuszik();
   });
   el.sajat.addEventListener('change', lezar);
@@ -170,15 +132,15 @@ export function hangpanelLetrehoz(el, S, st, cb) {
     el.sajat.hidden = st.beall.eq !== 'sajat';
     if (huzott) return;
     csuszkak.forEach((c, i) => { c.value = String(st.beall.eqSajat[i]); });
-    dbKiir(st.beall.eqSajat);
+    dbKiir(el.sajat, st.beall.eqSajat);
   }
 
   return {
-    kell, zajHianyzik, frissit, lezar, hallgatStop,
+    kell, zajHianyzik, frissit, lezar,
     dolgozik: () => !!fut,
     /** A csúszkák húzás közbeni értékei; null = nincs húzás. */
     huzott: () => huzott,
-    /** Új fájl: a szűrés és a részlet leáll, a félbehagyott húzás eldobva. */
-    torol() { leallit(); hallgatStop(); huzott = null; }
+    /** Új fájl: a szűrés leáll, a félbehagyott húzás eldobva. */
+    torol() { leallit(); huzott = null; }
   };
 }

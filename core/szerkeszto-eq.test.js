@@ -328,6 +328,41 @@ t('🛑 eqAlkalmaz: megszakításnál a render hibája továbbdobódik (nem nyel
   });
 });
 
+// ---------- a zene keverője a láncban (12-24, 2. kör, Task 4) ----------
+function hamisKevero(naplo) {
+  return ctx => { const k = { ctx, videoBemenet: { nev: 'keverő' }, hiv: [] }; naplo.kevero = k; for (const n of ['beallit', 'indit', 'megall', 'ugras', 'lezar']) k[n] = (...x) => { if (naplo.keveroHiba === n) throw new Error(n); k.hiv.push([n, ...x]); }; return k; };
+}
+t('🎵 eqElo + keverő: CSAK az utolsó szűrő megy a keverőbe; a megkerülő, a néma és a tartalék ág, meg a bezárás a kimenetre köt', async () => {
+  await kornyezet(async (naplo, { eqElo }) => {
+    const m = hamisMedia(), e = eqElo(m, null, hamisKevero(naplo)), Z = { mod: 'be' }, D = { nev: 'd' };
+    e.zene(Z, D, 12); assert.equal(naplo.kontextusok.length, 0, 'gesztus nélkül csak megjegyzi'); m.paused = false; e.gesztus();
+    const ctx = naplo.kontextusok[0], k = naplo.kevero, src = naplo.forrasok[0];
+    assert.equal(k.ctx, ctx); assert.deepEqual(k.hiv, [['beallit', Z, D, 12]], 'a megjegyzett beállítást megkapja');
+    assert.deepEqual(naplo.szurok[4].kotesek, [k.videoBemenet]); assert.deepEqual(src.kotesek, [naplo.szurok[0]]);
+    e.zeneIndit(3, true); assert.deepEqual(k.hiv.at(-1), ['indit', 3, true]); e.zeneUgras(5); assert.deepEqual(k.hiv.at(-1), ['ugras', 5]);
+    e.megkerul(true); assert.deepEqual(src.kotesek, [ctx.destination]); assert.equal(k.hiv.at(-1)[0], 'megall', '◫: a zene elhallgat');
+    let n = k.hiv.length; e.zeneIndit(4, false); assert.equal(k.hiv.length, n, '◫ alatt nem indul'); e.megkerul(false);
+    m.paused = true; e.zeneIndit(4, false); assert.equal(k.hiv.length, n, 'álló videónál nem indul'); m.paused = false;
+    e.zeneAll(); assert.equal(k.hiv.at(-1)[0], 'megall'); e.zene(null, null, 0); assert.deepEqual(k.hiv.at(-1), ['beallit', null, null, 0]);
+    e.bezar(); assert.deepEqual(src.kotesek, [ctx.destination]); assert.equal(k.hiv.at(-1)[0], 'lezar');
+  });
+});
+t('🛟 eqElo + keverő: ha a keverő bármikor hibázik, a videó hangja a kimenetre kerül vissza, és jelez; ha a videó átkötése hibázik, a zene is elhallgat', async () => {
+  for (const hol of ['beallit', 'indit']) await kornyezet(async (naplo, { eqElo }) => {
+    const m = hamisMedia(), jel = [], e = eqElo(m, x => jel.push(x), hamisKevero(naplo)); m.paused = false; naplo.keveroHiba = hol;
+    e.zene({ mod: 'be' }, { nev: 'd' }, 12);
+    await csendben(() => { e.gesztus(); e.zeneIndit(1, false); e.zeneIndit(2, false); });
+    assert.deepEqual(naplo.szurok[4].kotesek, [naplo.kontextusok[0].destination], hol); assert.equal(jel.at(-1), true, hol); assert.equal(naplo.kevero.hiv.at(-1)[0], 'lezar');
+    e.zene({ mod: 'ki' }, null, 12); assert.equal(jel.at(-1), false, 'zene nélkül nincs mihez eltérni');
+  });
+  await kornyezet(async (naplo, { eqElo }) => {
+    const m = hamisMedia(), e = eqElo(m, null, hamisKevero(naplo)); e.zene({ mod: 'be' }, { nev: 'd' }, 12); m.paused = false; e.gesztus();
+    const src = naplo.forrasok[0], jo = src.connect; let egyszer = true; src.connect = x => { if (egyszer) { egyszer = false; throw new Error('kotes'); } jo(x); };
+    await csendben(() => { e.megkerul(true); e.megkerul(false); }); const k = naplo.kevero;
+    assert.ok(k.hiv.some(x => x[0] === 'megall'));
+  });
+});
+
 // ---------- eqElo.csere: a videó saját hangja helyett a zajszűrt hang (12-20, Task 8) ----------
 t('🔊 eqElo.csere: a szűrt hang a szűrőkön át szól, a videó saját hangja elnémul (de köt: különben a kép megállna); null = vissza', async () => {
   await alkalmazKornyezet(async (naplo, { eqElo }) => {

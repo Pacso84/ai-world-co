@@ -66,7 +66,8 @@ t('🔒 a kapcsoló KI (BE csak a user előnézet utáni „igen”-jére, Task 
     { id: 'csend', alap: 'kozepes', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },
     { id: 'felirat', alap: 'ki', opc: ['ki', 'beegetve', 'srt'] },
     { id: 'zaj', alap: 'ki', opc: ['ki', 'be'] },
-    { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] }
+    { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] },
+    { id: 'zene', alap: 'ki', opc: ['ki', 'be'] }
   ]);
 });
 
@@ -316,22 +317,24 @@ const MINTA_IKON = {
   csend: ['M3 9.5v5M6 7v10M9 10v4', 'M15 8v8M18 10.5v3M21 9v6', 'M12 4v2.2M12 10.9v2.2M12 17.8V20'],
   felirat: ['<rect x="2.8" y="4.5" width="18.4" height="15" rx="3.2"/>', 'M7 12.5h6.5M15.8 12.5H17M7 16h3M12.3 16H17'],
   zaj: ['M3 10.5v3M6.5 8v8M10 5.5v13M13.5 9v6', 'M18.5 3.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z', 'M18 14.5v4'],
-  eq: ['M6 3.5v6M6 14.5v6M12 3.5v1.5M12 9.5v11M18 3.5v8.5M18 16.5v4', '<circle cx="6" cy="12" r="2.4"/>', '<circle cx="12" cy="7.2" r="2.4"/>', '<circle cx="18" cy="14.2" r="2.4"/>']
+  eq: ['M6 3.5v6M6 14.5v6M12 3.5v1.5M12 9.5v11M18 3.5v8.5M18 16.5v4', '<circle cx="6" cy="12" r="2.4"/>', '<circle cx="12" cy="7.2" r="2.4"/>', '<circle cx="18" cy="14.2" r="2.4"/>'],
+  zene: ['M9 17.6V6l10.5-2.4v11.7M9 9.9l10.5-2.4', '<circle cx="6.4" cy="17.6" r="2.6"/>', '<circle cx="16.9" cy="15.3" r="2.6"/>']   // 12-24 (2. kör): ugyanaz a rács és vonal, saját rajz
 };
 // …és a mini-előképek jellegzetes részei (a minta .D szakaszából)
 const MINTA_KEP = {
   csend: ['class="sz-kep-vag"', 'M8 20v6M13 15v16M18 18v10M23 21v4', 'M51 17v12M56 13v20M61 19v8M66 21v4'],
   felirat: ['<rect x="19" y="26" width="23" height="5" rx="2.5" fill="currentColor"/>', '<rect x="25" y="33" width="24" height="3.6" rx="1.8" fill="currentColor" opacity=".55"/>'],
   zaj: ['M6 21v4M9 18v9M12 20v6M15 16v13M18 19v7M21 17v11M24 20v5M27 18v9M30 21v4', 'M42 21v4M48 14v18M54 18v10M60 12v22M66 20v6', 'M33.5 23h4.5m-2-2.2 2.2 2.2-2.2 2.2'],
-  eq: ['<rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/>', 'M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26']
+  eq: ['<rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/>', 'M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26'],
+  zene: ['M9 14v4M15 10v12M21 13v6M27 8v16M33 12v8M39 14v4M45 9v14M51 12v8M57 14v4M63 11v10', 'M7 40l10-9h40l10 9z']
 };
 // a régi (gagyinak ítélt) ikonok egy-egy jellegzetes darabja — ezek nem jöhetnek vissza
 const REGI_IKON = ['M20 4L8.1 15.9', 'M10 10.5a2 2 0 100 3', 'M3 12h2l2-5 3 10 3-8 2 6 2-3h4', 'M6 4v6M6 14v6M12 4v2M12 10v10'];
-const MINTA_SZIN = { csend: ['#a07a2c', '#d2ad62'], felirat: ['#4f6f93', '#8fb0d4'], zaj: ['#7d5d87', '#bb9bc4'], eq: ['#a85c3e', '#dc8f6f'] };
+const MINTA_SZIN = { csend: ['#a07a2c', '#d2ad62'], felirat: ['#4f6f93', '#8fb0d4'], zaj: ['#7d5d87', '#bb9bc4'], eq: ['#a85c3e', '#dc8f6f'], zene: ['#a24e76', '#dc93b4'] };
 /** color-mix(in srgb, a p, b) — a böngésző gamma-kódolt sRGB-keverése, #rrggbb-re kerekítve. */
 const keverd = (a, b, p) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)).toString(16).padStart(2, '0')).join('');
 
-t('🎨 dizájn 1: mind a 4 eszköz a „D” minta új ikonját kapja — telefonos ikonsor, panel-fej, bemutató-kártya; a régi rajz sehol, 3 nyelven', () => {
+t('🎨 dizájn 1: minden eszköz a „D” minta szerinti ikont kapja — telefonos ikonsor, panel-fej, bemutató-kártya; a régi rajz sehol, 3 nyelven', () => {
   for (const ny of NYELVEK) {
     const h = LAP[ny];
     for (const { id } of ESZKOZOK) {
@@ -412,7 +415,7 @@ t('📱 dizájn 1: telefonon az alsó ikonsor a minta ikonjaival; a kijelölt ik
   const felirat = szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-eszk-sz b');
   assert.ok(/color: var\(--sz-c-szoveg\)/.test(felirat) && felirat === szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-allapot'), 'a kijelölt felirat + állapot a szöveg-színben');
   assert.ok(/min-height: 44px/.test(szabaly(tel, '.sz-ib')), 'az ikon-gomb érintési célja ≥ 44 px marad');
-  for (const ny of NYELVEK) assert.equal(db(/class="sz-ib sz-t-(csend|felirat|zaj|eq)"/g, elem(LAP[ny], 'szIkonsor').html), 4, ny + ': 4 színes ikon-gomb');
+  for (const ny of NYELVEK) assert.equal(db(/class="sz-ib sz-t-(csend|felirat|zaj|eq|zene)"/g, elem(LAP[ny], 'szIkonsor').html), ESZKOZOK.length, ny + ': eszközönként egy színes ikon-gomb');
 });
 
 t('🌗 dizájn 1: az eszközszínek szöveg-párjai ≥ 4,5:1 minden háttéren (világos + sötét), a telt csempén az ikon ≥ 3:1', () => {
@@ -682,6 +685,52 @@ t('🌗 a kijelölés kerete és a beszúrásjelző ≥ 3:1 (nem szöveg) a kár
   const keret = szabaly(ids, '.ids-darab[aria-selected="true"]::after');
   assert.ok(/border: 3px solid var\(--sz-kijelol\)/.test(keret) && /inset 0 0 0 \d(\.\d)?px var\(--paper\)/.test(keret), keret);
   assert.ok(/background: var\(--sz-beszur\)/.test(szabaly(ids, '.ids-beszur')));
+});
+
+// ── ZENE (2026-12-24, 2. kör, Task 4): a user: saját zene a videó alá, a dal tetszőleges részével, két külön hangerővel ──
+t('🎵 a Zene panel: választó, dal-sor, húzható ablak, két hangerő, kapcsolók, hangszín — mind felirattal; a jogi sor szó szerint, 3 nyelven', () => {
+  const JOG = { en: 'Only use music you have the rights to.', hu: 'Csak olyan zenét használj, amihez jogod van.', es: 'Usa solo música para la que tengas derechos.' };
+  for (const ny of NYELVEK) {
+    const sec = elem(LAP[ny], 'szPanel').html.match(/<section[^>]*data-panel="zene"[\s\S]*?<\/section>/)[0], T = vagoSzoveg(ny).szerk.eszk.zene;
+    const z = n => { const m = sec.match(new RegExp('<([a-z]+)[^>]*data-z="' + n + '"[^>]*>')); assert.ok(m, ny + ': data-z=' + n); return m[0]; };
+    assert.ok(sec.includes(JOG[ny]), ny + ': jogi sor');
+    assert.ok(/type="file"/.test(z('fajl')) && /accept="audio\/\*"/.test(z('fajl')) && !/multiple/.test(z('fajl')));
+    for (const n of ['uzenet', 'ures', 'valassz', 'korlat', 'dal', 'nev', 'hossz', 'csere', 'torol', 'be', 'hullam', 'ablak', 'fej', 'resz', 'hallgat', 'innen', 'videoSor', 'videoHangero', 'videoHangeroKi', 'hangero', 'hangeroKi', 'csakZene', 'ismetlesDoboz', 'ismetles', 'eq', 'eqSajat']) z(n);
+    assert.ok(/role="status"/.test(z('uzenet')) && /role="slider"/.test(z('ablak')) && /tabindex="0"/.test(z('ablak')) && /aria-label="[^"]+"/.test(z('ablak')));
+    for (const n of ['csakZene', 'ismetles']) assert.ok(/role="switch"/.test(z(n)) && /aria-checked="false"/.test(z(n)), ny + ' ' + n);
+    for (const n of ['videoHangero', 'hangero']) assert.ok(/type="range" min="0" max="100"/.test(z(n)) && /aria-label="[^"]+"/.test(z(n)), ny + ' ' + n);
+    for (const n of ['dal', 'be']) assert.ok(/\shidden>/.test(z(n)), 'dal nélkül rejtve: ' + n);
+    assert.equal(db(/data-sav="/g, sec), 5); assert.deepEqual([...sec.matchAll(/role="radio" data-opc="([a-z]+)"/g)].map(m => m[1]), ['ki', 'be', 'ki', 'halk', 'elenk', 'sajat']);
+    for (const k of ['valassz', 'csere', 'torol', 'hallgat', 'innen', 'videoHangero', 'hangero', 'csakZene', 'ismetles', 'eqCim']) assert.ok(lathato(sec).includes(T[k]), ny + ' látható: ' + k);
+    for (const id of ['zaj', 'eq']) { const p = LAP[ny].match(new RegExp('<section[^>]*data-panel="' + id + '"[\\s\\S]*?</section>'))[0]; assert.ok(p.includes('<p class="sz-info sz-hatastalan" hidden>' + esc(T.hatastalan) + '</p>'), ny + ' ' + id); }
+    assert.ok(T.hibaKorlat.includes('{perc}') && T.hibaKorlat.includes('{mb}') && T.korlat.includes('{perc}') && T.korlat.includes('{mb}'), 'a szám a zene.js-ből jön, nem a szövegből');
+    assert.equal(/\{(perc|mb)\}/.test(lathato(LAP[ny])), false, 'nyers helyőrző a lapon');
+    assert.equal(/spotify|youtube|tiktok|suno/i.test(JSON.stringify(T)), false, 'márkanév');
+  }
+  assert.equal(new Set(NYELVEK.map(ny => vagoSzoveg(ny).szerk.eszk.zene.magyaraz)).size, 3);
+});
+
+t('📱 hat eszközig a telefonos ikonsor görgetés nélkül kifér 360 px-en: egyenlő oszlopok, cél ≥ 44 px, rövid feliratok (az állapot szövege helyett a ✓ jel)', () => {
+  const { torzs } = telefonCss(), sor = szabaly(torzs, '.sz-ikonsor'), ib = szabaly(torzs, '.sz-ib');
+  assert.ok(/display: grid/.test(sor) && /grid-auto-flow: column/.test(sor) && /grid-auto-columns: minmax\(0, 1fr\)/.test(sor), sor); assert.equal(/overflow/.test(sor), false);
+  const koz = Number(sor.match(/gap: (\d+)px/)[1]), szel = Number(sor.match(/padding: \d+px (\d+)px/)[1]);
+  assert.ok((360 - 2 * szel - 5 * koz) / 6 >= 44, 'hat oszlop 360 px-en'); assert.ok(/min-height: 44px/.test(ib) && /min-width: 0/.test(ib));
+  for (const ny of NYELVEK) for (const { id } of ESZKOZOK) {
+    const T = vagoSzoveg(ny).szerk.eszk[id], g = elem(LAP[ny], 'szIkonsor').html.match(new RegExp('<button[^>]*data-eszk="' + id + '"[\\s\\S]*?</button>'))[0], r = T.rovid || T.nev;
+    assert.ok(r.length <= 10, ny + ' ' + id + ': ' + r); assert.ok(T.nev.toLowerCase().includes(r.toLowerCase()), 'a rövid felirat a teljes név része (hangvezérlés): ' + r);
+    if (T.rovid) assert.ok(g.includes('<b class="sz-rovid" aria-hidden="true">' + esc(r) + '</b>') && g.includes('<b class="sz-teljesnev">' + esc(T.nev) + '</b>'), g);
+  }
+  assert.ok(/@media \(max-width: 480px\) \{/.test(css(html)));
+});
+
+t('🔇 „Csak a zene” alatt a hatástalan eszköz halvány; a kapcsoló kerete és a dal ablaka ≥ 3:1, minden cél ≥ 44 px', () => {
+  const c = css(html).replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const s of ['.sz-eszk[aria-disabled="true"]', '.sz-ib[aria-disabled="true"]', '.sz-valaszto[aria-disabled="true"]']) assert.ok(/opacity: \.\d+/.test(szabaly(c, s)), s);
+  for (const s of ['.sz-zkapcs', '.sz-zhullam', '.sz-zcsuszka input']) assert.ok(Number((szabaly(c, s).match(/(?:min-)?height: (\d+)px/) || [])[1]) >= 44, s);
+  assert.ok(/border: 2px solid var\(--sz-c\)/.test(szabaly(c, '.sz-zablak')));
+  for (const [f, hatterek] of [[ESZK_SZIN.zene.vil, ['#fbf9f4', '#f2ede4', '#eae3d6']], [ESZK_SZIN.zene.sot, ['#201d16', '#17150f', '#262219']]]) for (const h of hatterek) assert.ok(kontraszt(f, h) >= 3, f + ' / ' + h);
+  for (const [f, h] of [['#6b6454', '#fbf9f4'], ['#9a9388', '#201d16']]) assert.ok(kontraszt(f, h) >= 3, 'a kikapcsolt kapcsoló kerete');
+  assert.ok(/background: var\(--sz-halvany\)/.test(szabaly(c, '.sz-zkapcs i')) && /background: var\(--sz-c\)/.test(szabaly(c, '.sz-zkapcs[aria-checked="true"] i')));
 });
 
 // ===== a build-bekötés (forrás-vizsgálat, mint a videovago-oldal.test.js) =====

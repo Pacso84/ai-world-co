@@ -39,6 +39,9 @@
 // DARABOS CSÍK (2026-12-24, 2. kör): a user: „a sorrendbe rakás úgy nézzen ki, hogy egy hosszú egyenes és ezt lehessen feldarabolni és
 // egérrel helyezgetni” → az idősáv fölött ✂ ⧉ 🗑 (telefonon ◀ ▶ is) + „Kész hossz”; a csík az idosav.js-ben, a műveletek a
 // darabok.js-ben. Spec: docs/superpowers/specs/2026-12-22-szerkeszto-2-kor-design.md (5.1, 5.4)
+//
+// ZENE (2026-12-24, 2. kör, Task 4): a user 12-21-én: saját zene a videó alá, „elindítja a zenét ott ahol akarja és azt a részt tudja
+// berakni” → 5. eszköz; a panel elemei data-z nevűek, a vezérlőjük a zene-panel.js (spec 5.2). A telefonos ikonsor hat eszközre készült.
 // ===================================================================
 
 import { betoltoJs, VAGO_UTAK, STILUSOK, NYELVEK, LICENCEK } from './videovago-oldal.js';
@@ -60,7 +63,8 @@ export const ESZKOZOK = [
   { id: 'csend', alap: 'kozepes', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },
   { id: 'felirat', alap: 'ki', opc: ['ki', 'beegetve', 'srt'] },
   { id: 'zaj', alap: 'ki', opc: ['ki', 'be'] },
-  { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] }
+  { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] },
+  { id: 'zene', alap: 'ki', opc: ['ki', 'be'] }
 ];
 
 /**
@@ -74,7 +78,8 @@ export const ESZK_SZIN = {
   csend: { vil: '#a07a2c', vilSz: '#7c6026', sot: '#d2ad62', sotSz: '#d2ad62' },   // okker
   felirat: { vil: '#4f6f93', vilSz: '#496685', sot: '#8fb0d4', sotSz: '#8fb0d4' }, // palakék
   zaj: { vil: '#7d5d87', vilSz: '#76587f', sot: '#bb9bc4', sotSz: '#bb9bc4' },     // szilva
-  eq: { vil: '#a85c3e', vilSz: '#935238', sot: '#dc8f6f', sotSz: '#dc8f6f' }       // agyag
+  eq: { vil: '#a85c3e', vilSz: '#935238', sot: '#dc8f6f', sotSz: '#dc8f6f' },      // agyag
+  zene: { vil: '#a24e76', vilSz: '#8f4568', sot: '#dc93b4', sotSz: '#dc93b4' }     // mályva
 };
 /** Telt eszköz-csempén (panel-fej, BE ikon telefonon, ✓) az ikon/jel színe: világosban fehér, sötétben a sötét papír. */
 export const ESZK_RA = { vil: '#ffffff', sot: '#17150f' };
@@ -103,6 +108,10 @@ const IKON = {
   felirat: eszkSvg('<rect x="2.8" y="4.5" width="18.4" height="15" rx="3.2"/><path d="M7 12.5h6.5M15.8 12.5H17M7 16h3M12.3 16H17"/>'),
   zaj: eszkSvg('<path d="M3 10.5v3M6.5 8v8M10 5.5v13M13.5 9v6"/><path d="M18.5 3.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M18 14.5v4"/>'),
   eq: eszkSvg('<path d="M6 3.5v6M6 14.5v6M12 3.5v1.5M12 9.5v11M18 3.5v8.5M18 16.5v4"/><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="7.2" r="2.4"/><circle cx="18" cy="14.2" r="2.4"/>'),
+  zene: eszkSvg('<path d="M9 17.6V6l10.5-2.4v11.7M9 9.9l10.5-2.4"/><circle cx="6.4" cy="17.6" r="2.6"/><circle cx="16.9" cy="15.3" r="2.6"/>'),
+  // a Zene panel gombjai: a meghallgatás ▶ / ■ (egyszerre egy látszik), és a gombostű
+  hallgat: svg('<path class="sz-z-play" d="M8 5l11 7-11 7z" fill="currentColor"/><path class="sz-z-stop" d="M7 7h10v10H7z" fill="currentColor"/>'),
+  innen: svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
   uj: svg('<path d="M12 5v14M5 12h14"/>'),
   sugo: svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/>'),
   letolt: svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
@@ -134,7 +143,9 @@ const ELOKEP = {
   csend: '<i class="sz-kep-vag"></i>' + kepSvg('<g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M8 20v6M13 15v16M18 18v10M23 21v4"/><path d="M51 17v12M56 13v20M61 19v8M66 21v4"/></g>'),
   felirat: kepSvg('<rect x="9" y="6" width="56" height="34" rx="4" fill="currentColor" opacity=".16"/><rect x="19" y="26" width="23" height="5" rx="2.5" fill="currentColor"/><rect x="45" y="26" width="10" height="5" rx="2.5" fill="currentColor" opacity=".55"/><rect x="25" y="33" width="24" height="3.6" rx="1.8" fill="currentColor" opacity=".55"/>'),
   zaj: kepSvg('<g stroke="currentColor" stroke-linecap="round" fill="none"><path stroke-width="1.4" opacity=".55" d="M6 21v4M9 18v9M12 20v6M15 16v13M18 19v7M21 17v11M24 20v5M27 18v9M30 21v4"/><path stroke-width="2.6" d="M42 21v4M48 14v18M54 18v10M60 12v22M66 20v6"/></g><path d="M33.5 23h4.5m-2-2.2 2.2 2.2-2.2 2.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
-  eq: kepSvg('<g fill="currentColor"><rect x="11" y="24" width="7" height="14" rx="2" opacity=".35"/><rect x="22" y="16" width="7" height="22" rx="2" opacity=".35"/><rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/><rect x="44" y="18" width="7" height="20" rx="2" opacity=".35"/><rect x="55" y="26" width="7" height="12" rx="2" opacity=".35"/></g><path d="M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
+  eq: kepSvg('<g fill="currentColor"><rect x="11" y="24" width="7" height="14" rx="2" opacity=".35"/><rect x="22" y="16" width="7" height="22" rx="2" opacity=".35"/><rect x="33" y="12" width="7" height="26" rx="2" opacity=".35"/><rect x="44" y="18" width="7" height="20" rx="2" opacity=".35"/><rect x="55" y="26" width="7" height="12" rx="2" opacity=".35"/></g><path d="M14.5 24C21 14 28 12 36.5 12S50 15 58.5 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>'),
+  // fent a videó hangja, alatta végig a zene sávja, a szélein elhalkulva
+  zene: kepSvg('<path d="M9 14v4M15 10v12M21 13v6M27 8v16M33 12v8M39 14v4M45 9v14M51 12v8M57 14v4M63 11v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".5"/><path d="M7 40l10-9h40l10 9z" fill="currentColor"/>')
 };
 
 /** A darabos csík gombjai; `tel`: csak telefonon látszik (asztalon a húzás a rendezés). Mind tiltva indul, a vezérlő engedi. */
@@ -152,9 +163,11 @@ function eszkozGomb(e, sz, fajta) {
   const pipa = '<span class="sz-pipa" aria-hidden="true">✓</span>';   // a BE állapot jele (a [data-be] mutatja)
   // asztalon a mini-előkép, telefonon (ott nem fér el) az ikon-csempe
   const kep = fajta === 'lista' ? `<span class="sz-kep">${ELOKEP[e.id]}${pipa}</span>` : `<span class="sz-ik">${IKON[e.id]}${pipa}</span>`;
+  // telefonon hat eszköz fér egymás mellé: a hosszú név rövid alakja látszik (a felolvasott név a teljes)
+  const nev = fajta === 'ikon' && s.rovid ? `<b class="sz-teljesnev">${esc(s.nev)}</b><b class="sz-rovid" aria-hidden="true">${esc(s.rovid)}</b>` : `<b>${esc(s.nev)}</b>`;
   return `<button type="button" class="${osztaly} sz-t-${e.id}" data-eszk="${e.id}"${be ? ' data-be' : ''} aria-expanded="${nyitva}" aria-controls="szPanel" aria-label="${esc(s.nev)}" aria-describedby="${allId}" title="${esc(s.nev)}">`
     + kep
-    + `<span class="sz-eszk-sz"><b>${esc(s.nev)}</b><small class="sz-allapot" id="${allId}">${esc(s.opc[e.alap])}</small></span></button>`;
+    + `<span class="sz-eszk-sz">${nev}<small class="sz-allapot" id="${allId}">${esc(s.opc[e.alap])}</small></span></button>`;
 }
 
 /** A panel első sora: „Ki · …” választó (role=radiogroup), az alap kijelölve. */
@@ -162,6 +175,51 @@ function valaszto(e, sz, cimId) {
   const s = sz.eszk[e.id];
   return `<div class="sz-valaszto" role="radiogroup" aria-labelledby="${cimId}">${e.opc.map(o =>
     `<button type="button" role="radio" data-opc="${o}" aria-checked="${o === e.alap}" tabindex="${o === e.alap ? 0 : -1}">${esc(s.opc[o])}</button>`).join('')}</div>`;
+}
+
+/** Az 5 hangszín-csúszka (±EQ_MAX_DB, 1 dB-es lépés), a sávok a core/szerkeszto-mag.js EQ_SAVOK-ja szerint — a videóé és a zenéé. */
+const hz = f => f >= 1000 ? (f / 1000) + ' kHz' : f + ' Hz';
+const eqCsuszkak = s => `<p class="sz-mag">${esc(s.sajatTipp)}</p>
+          <div class="sz-eq-savok">${EQ_SAVOK.map((sav, i) =>
+            `<label class="sz-eq-sav"><input type="range" min="-${EQ_MAX_DB}" max="${EQ_MAX_DB}" step="1" value="0" data-sav="${i}" aria-label="${esc(s.savNev[i])}"><span>${esc(s.savNev[i])}</span><small>${hz(sav.f)}</small><b class="sz-eq-db" aria-hidden="true">0 dB</b></label>`).join('')}</div>`;
+
+/** „Csak a zene” alatt a Zajszűrés és a Hangszín panelen ez a mondat mondja meg, miért halvány. */
+const hatastalan = sz => `<p class="sz-info sz-hatastalan" hidden>${esc(sz.eszk.zene.hatastalan)}</p>`;
+
+/** A Zene panel (spec 5.2). Az elemeket a zene-panel.js a data-z nevükön éri el. */
+function zeneTorzs(sz) {
+  const s = sz.eszk.zene;
+  const gomb = (z, ikon, szoveg, osztaly = 'mas') => `<button type="button" class="sz-gomb sz-gomb--${osztaly}" data-z="${z}">${ikon}<span class="sz-gomb-l">${esc(szoveg)}</span></button>`;
+  const csuszka = (z, sor, nev, ertek) => `<label class="sz-zcsuszka" data-z="${sor}"><span>${esc(nev)}</span><b data-z="${z}Ki" aria-hidden="true">${ertek}%</b><input type="range" min="0" max="100" step="1" value="${ertek}" data-z="${z}" aria-label="${esc(nev)}"></label>`;
+  const kapcsolo = (z, nev) => `<button type="button" class="sz-zkapcs" role="switch" aria-checked="false" data-z="${z}"><span>${esc(nev)}</span><i aria-hidden="true"></i></button>`;
+  return `<input type="file" class="sz-rejtett" data-z="fajl" accept="audio/*" tabindex="-1" aria-label="${esc(s.valassz)}">
+        <p class="sz-info" data-z="uzenet" role="status"></p>
+        <div class="sz-zures" data-z="ures">
+          <p class="sz-mag">${esc(s.magyaraz)}</p>
+          ${gomb('valassz', IKON.zene, s.valassz, 'fo')}
+          <p class="sz-mag"><span class="sz-zhuzd">${esc(s.huzd)} </span><span data-z="korlat"></span></p>
+        </div>
+        <div class="sz-zdal" data-z="dal" hidden>
+          <p class="sz-znev"><b data-z="nev"></b> <span data-z="hossz"></span></p>
+          ${gomb('csere', '', s.csere)}${gomb('torol', '', s.torol)}
+        </div>
+        <div class="sz-zbe" data-z="be" hidden>
+          <div class="sz-zresz">
+            <div class="sz-zhullam" data-z="hullam"><svg viewBox="0 0 399 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-z="ut" d=""/></svg><div class="sz-zablak" data-z="ablak" role="slider" tabindex="0" aria-label="${esc(s.ablak)}" aria-valuemin="0"></div><i class="sz-zfej" data-z="fej" hidden></i></div>
+            <p class="sz-info" data-z="resz"></p>
+            <div class="sz-zketto">${gomb('hallgat', IKON.hallgat, s.hallgat)}${gomb('innen', IKON.innen, s.innen)}</div>
+            <p class="sz-mag">${esc(s.tipp)}</p>
+          </div>
+          <div class="sz-zresz" data-z="ismetlesDoboz" hidden>${kapcsolo('ismetles', s.ismetles)}<p class="sz-mag">${esc(s.ismetlesTipp)}</p></div>
+          <div class="sz-zresz">${csuszka('hangero', 'zeneSor', s.hangero, 40)}${csuszka('videoHangero', 'videoSor', s.videoHangero, 100)}${kapcsolo('csakZene', s.csakZene)}</div>
+          <div class="sz-zresz">
+            <p class="sz-cimke" id="szZeneEqC">${esc(s.eqCim)}</p>
+            <div class="sz-valaszto" data-z="eq" role="radiogroup" aria-labelledby="szZeneEqC">${['ki', 'halk', 'elenk', 'sajat'].map((o, i) =>
+              `<button type="button" role="radio" data-opc="${o}" aria-checked="${i === 0}" tabindex="${i ? -1 : 0}">${esc(s.eqOpc[o])}</button>`).join('')}</div>
+            <div class="sz-eq" data-z="eqSajat" hidden>${eqCsuszkak(sz.eszk.eq)}</div>
+          </div>
+        </div>
+        <p class="sz-figy"><span aria-hidden="true">⚠️</span> ${esc(s.jog)}</p>`;
 }
 
 /** Az eszközök panel-tartalma a választósor alatt. */
@@ -195,19 +253,15 @@ function panelTorzs(id, sz, v) {
         <p class="sz-figy"><span aria-hidden="true">⚠️</span> ${esc(v.ai)}</p>`;
   }
   if (id === 'zaj') {
-    return `<p class="sz-mag">${esc(s.magyaraz)}</p>
-        <div class="sz-hallgat">
+    return `${hatastalan(sz)}<p class="sz-mag">${esc(s.magyaraz)}</p>
+        <div class="sz-hallgat" data-nemul>
           <button type="button" class="sz-gomb sz-gomb--mas" id="szZajEredeti">${esc(s.eredeti)}</button>
           <button type="button" class="sz-gomb sz-gomb--mas" id="szZajSzurt" disabled>${esc(s.szurve)}</button>
         </div>`;
   }
-  // eq — „Saját”: 5 csúszka (±EQ_MAX_DB, 1 dB-es lépés), a sávok a core/szerkeszto-mag.js EQ_SAVOK-ja szerint
-  const hz = f => f >= 1000 ? (f / 1000) + ' kHz' : f + ' Hz';
-  return `<p class="sz-mag">${esc(s.magyaraz)}</p>
-        <div class="sz-eq" id="szEqSajat" hidden>
-          <p class="sz-mag">${esc(s.sajatTipp)}</p>
-          <div class="sz-eq-savok">${EQ_SAVOK.map((sav, i) =>
-            `<label class="sz-eq-sav"><input type="range" min="-${EQ_MAX_DB}" max="${EQ_MAX_DB}" step="1" value="0" data-sav="${i}" aria-label="${esc(s.savNev[i])}"><span>${esc(s.savNev[i])}</span><small>${hz(sav.f)}</small><b class="sz-eq-db" aria-hidden="true">0 dB</b></label>`).join('')}</div>
+  if (id === 'zene') return zeneTorzs(sz);
+  return `${hatastalan(sz)}<p class="sz-mag">${esc(s.magyaraz)}</p>
+        <div class="sz-eq" id="szEqSajat" data-nemul hidden>${eqCsuszkak(s)}
         </div>`;
 }
 
@@ -245,7 +299,7 @@ ${SZIN_CSS}
 .sz-top { padding-bottom: 4px; }
 .sz-top .fx-h1 { font-size: clamp(28px, 3.8vw, 44px); }
 .sz-top .fx-lead { margin-bottom: 6px; font-size: 17px; }
-.sz-akta-sor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sz-akta-sor { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .sz-akta-sor li { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; font-size: 12.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--ink); }
 .sz-hiany { margin: 18px 0; padding: 16px 18px; border: 2px solid var(--c-creative, #b7791f); border-radius: 16px; background: color-mix(in srgb, var(--c-creative, #b7791f) 14%, var(--card)); color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.45; }
 .sz-hiany p { margin: 0 0 12px; }
@@ -376,6 +430,42 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-eq-sav small { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sz-halvany); }
 .sz-eq-db { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* „Csak a zene” alatt nincs mire hatniuk: halványak (a mondat, ami megmondja, miért, nem) */
+.sz-eszk[aria-disabled="true"], .sz-ib[aria-disabled="true"], .sz-valaszto[aria-disabled="true"], .sz-p [inert] { opacity: .45; }
+.sz-valaszto[aria-disabled="true"] button { cursor: default; }
+.sz-hatastalan { line-height: 1.45; }
+
+/* Zene panel (12-24) */
+.sz-zures { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.sz-zdal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sz-znev { flex: 1 0 100%; display: flex; gap: 8px; min-width: 0; margin: 0; font-size: 14.5px; color: var(--ink); }
+.sz-znev b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sz-znev span { flex: none; font-variant-numeric: tabular-nums; color: var(--sz-halvany); }
+.sz-zdal .sz-gomb { flex: 1; font-size: 14px; }
+.sz-zbe { display: flex; flex-direction: column; gap: 14px; }
+.sz-zresz { display: flex; flex-direction: column; gap: 8px; }
+.sz-zresz + .sz-zresz { padding-top: 14px; border-top: 1px solid var(--line); }
+/* az egész dal; a keretes rész szól a videó alatt */
+.sz-zhullam { position: relative; height: 56px; overflow: hidden; border-radius: 10px; background: var(--paper-2); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sz-zhullam svg { display: block; width: 100%; height: 100%; fill: var(--sz-halvany); }
+.sz-zablak { position: absolute; top: 0; bottom: 0; box-sizing: border-box; min-width: 8px; border: 2px solid var(--sz-c); border-radius: 8px; background: color-mix(in srgb, var(--sz-c) 26%, transparent); cursor: grab; }
+.sz-zablak:active { cursor: grabbing; }
+.sz-zablak:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+.sz-zfej { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 0 1px var(--card); pointer-events: none; }
+.sz-zketto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sz-zketto .sz-gomb { min-width: 0; padding: 4px 8px; font-size: 14px; white-space: normal; }
+.sz-zketto svg.sz-i { width: 18px; height: 18px; }
+.sz-zketto [data-z="hallgat"]:not([data-szol]) .sz-z-stop, .sz-zketto [data-szol] .sz-z-play { display: none; }
+.sz-zcsuszka { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: 14px; font-weight: 700; color: var(--ink); }
+.sz-zcsuszka b { font-variant-numeric: tabular-nums; }
+.sz-zcsuszka input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--sz-akc); }
+.sz-zcsuszka:has(input:disabled) { opacity: .45; }
+.sz-zkapcs { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+.sz-zkapcs i { position: relative; flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--sz-halvany); transition: background .15s; }
+.sz-zkapcs i::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--card); transition: transform .15s; }
+.sz-zkapcs[aria-checked="true"] i { background: var(--sz-c); }
+.sz-zkapcs[aria-checked="true"] i::before { transform: translateX(18px); }
+
 /* idősáv (alul) — a tartalmát a vezérlő rajzolja (Task 6, idosav.js) */
 .sz-idosav { grid-area: ido; position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; padding: 8px 16px 10px; overflow: hidden; background: var(--card); border-top: 1px solid var(--line); }
 .sz-idosav-t { flex: 1; min-width: 0; min-height: 0; }
@@ -432,12 +522,13 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-fogo { display: block; flex: none; width: 40px; height: 5px; margin: 0 auto; border-radius: 99px; background: var(--line-strong); }
   .sz-p-fej { gap: 10px; font-size: 16px; }
   .sz-p-ik { width: 36px; height: 36px; border-radius: 10px; }   /* a felcsúszó lapban a csempe kisebb: a lapnak minden pixel kell */
-  .sz-ikonsor { order: 6; display: flex; flex: none; gap: 4px; padding: 6px 6px 8px; background: var(--card); border-top: 1px solid var(--line); }
-  .sz-ib { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 44px; padding: 2px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; }
+  .sz-ikonsor { order: 6; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); flex: none; gap: 2px; padding: 6px 4px 8px; background: var(--card); border-top: 1px solid var(--line); }
+  .sz-ib { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 44px; padding: 2px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; }
   .sz-ib .sz-ik { width: 46px; height: 46px; border-radius: 13px; }
   .sz-ib .sz-eszk-sz { align-items: center; }
   .sz-ib .sz-eszk-sz b { font-size: 12.5px; }
   .sz-ib .sz-allapot { font-size: 12px; }
+  .sz-zhuzd { display: none; }   /* telefonon nincs mit behúzni */
   /* a kijelölt (nyitott lapú) ikon + felirata az eszköz színében */
   .sz-ib[aria-expanded="true"] .sz-ik { outline: 3px solid color-mix(in srgb, var(--sz-c) 55%, transparent); outline-offset: 2px; }
   .sz-ib[aria-expanded="true"] .sz-eszk-sz b, .sz-ib[aria-expanded="true"] .sz-allapot { color: var(--sz-c-szoveg); }
@@ -452,6 +543,13 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   #szApp[data-allapot="ures"] .sz-fej, #szApp[data-allapot="ures"] .sz-idosav, #szApp[data-allapot="ures"] .sz-panel,
   #szApp[data-allapot="ures"] .sz-ikonsor, #szApp[data-allapot="ures"] .sz-huzd-sz { display: none; }
   .sz-huzd { min-height: 260px; }
+}
+/* telefonon egymás mellett hat eszközig: rövid név, az állapot szövege helyett a ✓ jel (a felolvasónak a szöveg is megmarad) */
+.sz-rovid { display: none; }
+@media (max-width: 480px) {
+  .sz-ib .sz-teljesnev { display: none; }
+  .sz-ib .sz-rovid { display: inline; }
+  .sz-ib .sz-allapot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 /* alacsony telefonon nyitott lapnál a rávezető sáv enged: a ▶, a videó és az ikonsor marad, a lapnak is jut hely (csukva visszajön) */
 @media (max-width: 1023px) and (max-height: 760px) {
@@ -485,7 +583,7 @@ ${SOTET_SZINPAD}
   #szApp[data-teljes] .sz-rav .sz-gomb { flex: none; }
 }
 @keyframes sz-teljes-be { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .sz-sav > i { transition: none; } #szApp[data-teljes] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sz-sav > i, .sz-zkapcs i, .sz-zkapcs i::before { transition: none; } #szApp[data-teljes] { animation: none; } }
 `;
 
 /**

@@ -34,7 +34,10 @@ const IGAZITO_ESEMENYEK = ['playing', 'pause', 'waiting', 'seeking', 'seeked', '
  * Élő lánc egy <video>/<audio> elemhez: forrás → 5 szűrő → kimenet.
  * @param {HTMLMediaElement} media
  * @param {(igen: boolean) => void} [elter]  változáskor: igen = most nem a beállított hang hallatszik (a kész fájl ettől még jó)
- * @returns {{atvett(): boolean, gesztus(): void, beallit(dbk: number[]|null): void, csere(h: {pcm: Float32Array, sampleRate: number}|null): void, megkerul(igen: boolean): void, bezar(): void}}
+ * @param {(ctx: AudioContext) => object} [keveroKeszit]  a zene keverője (zene.js zeneEloLetrehoz) a lánc kontextusában: az utolsó szűrő után ül
+ * @returns {{atvett(): boolean, gesztus(): void, beallit(dbk: number[]|null): void, csere(h: {pcm: Float32Array, sampleRate: number}|null): void, megkerul(igen: boolean): void, bezar(): void,
+ *   zene(zene: object|null, dal: object|null, videoHossz: number): void, zeneIndit(keszIdo: number, varakozik: boolean): void, zeneAll(): void, zeneUgras(keszIdo: number): void}}
+ *   zene…() = a keverő azonos nevű műveletei. A zene() a lánc előtt is hívható (megjegyzi); a többi keverő nélkül, és amíg az eredeti szól, nem tesz semmit.
  *   gesztus() = a hangkimenet indítása: CSAK valódi koppintás / billentyű kezelőjéből hívható, e nélkül nincs hanglánc (a többi hívás csak megjegyzi
  *   a kért beállítást). Amíg a kontextus nem fut, az elem érintetlen: a saját hangja szól, és a következő gesztus() újra próbálja.
  *   beallit(null) = minden sáv 0 dB (a hang változatlan); megkerul(true) = a szűrők kihagyva (összehasonlításhoz).
@@ -42,7 +45,7 @@ const IGAZITO_ESEMENYEK = ['playing', 'pause', 'waiting', 'seeking', 'seeked', '
  *   Ha a lánc nem építhető fel (nincs Web Audio, vagy az elem forrása már foglalt), az elem a szokásos módon,
  *   szűretlenül szól tovább, és a beállítások ártalmatlan üres műveletek.
  */
-export function eqElo(media, elter) {
+export function eqElo(media, elter, keveroKeszit) {
   let ctx = null, szurok = [];   // a gesztusnál jönnek létre
   let forras = null;       // az elem átirányított hangja — csak FUTÓ kontextusnál vesszük át, különben az elem elnémulna
   let ertekek = null;      // a kért dB-értékek (a lánc létrejötte előtt is megjegyezzük)
@@ -57,6 +60,8 @@ export function eqElo(media, elter) {
   let puffer = null;       // ugyanez AudioBufferként (a lánc létrejötte után)
   let szolo = null;        // { node, eltolas }: a most szóló puffer; eltolas = a hang ideje mínusz a kontextus órája
 
+  let kevero = null, zeneKert = [null, null, 0];   // a zene keverője (a lánccal jön létre) és a legutóbb kért beállítása
+
   let elozoT = -1;         // a kép órája az előző igazításkor: ebből látszik, hogy a kép tényleg halad
   let keret = 0;
   let jelzett = false, ora = 0;   // az elter() legutóbbi értéke; a késleltetett jelzés időzítője
@@ -64,9 +69,10 @@ export function eqElo(media, elter) {
   /** Jelez, ha van beállított hang, de a lánc nem tudja adni. Az álló hangkimenet csak lejátszás közben számít, és csak INDUL_MS után.
    *  12-21 (végső átnézés, I1): ha az elem hangja már a láncon megy (forras), beállítás nélkül is jelez — álló kontextusnál a videó néma. */
   function jelez(lejart) {
-    const tartos = hibas || kotesHiba || (!!forras && !!csereHang && !puffer);
+    const vanZene = !!(zeneKert[0] && zeneKert[1] && zeneKert[0].mod === 'be');
+    const tartos = hibas || kotesHiba || (!!forras && !!csereHang && !puffer) || (vanZene && !!ctx && !kevero);
     const all = !media.paused && !(forras && ctx.state === 'running');
-    const rossz = !bezart && (!!(ertekek || csereHang) || !!forras) && (tartos || all);
+    const rossz = !bezart && (!!(ertekek || csereHang) || vanZene || !!forras) && (tartos || all);
     if (rossz && !tartos && !jelzett && !lejart) {
       if (!ora) ora = setTimeout(function () { ora = 0; jelez(true); }, INDUL_MS);
       return;
@@ -150,6 +156,30 @@ export function eqElo(media, elter) {
     try { forras.disconnect(); } catch (e2) { /* nem volt kötve */ }
     forras.connect(ctx.destination);
     szoloAll();
+    keverovel(function (k) { k.megall(); });
+  }
+
+  /** A keverő egy művelete. Ha hibázik, a videó hangja nélküle, közvetlenül szól tovább (a kép és a szerkesztő sem állhat meg miatta). */
+  function keverovel(fv) {
+    if (!kevero) return;
+    try { fv(kevero); } catch (e) {
+      console.warn('[eq] zene:', e);
+      const k = kevero, vege = szurok[szurok.length - 1];
+      kevero = null;
+      vege.disconnect();
+      vege.connect(ctx.destination);
+      try { k.lezar(); } catch (e2) { /* már nem szól */ }
+      jelez();
+    }
+  }
+
+  function keverotKeszit() {
+    if (!keveroKeszit) return;
+    try { kevero = keveroKeszit(ctx); } catch (e) { console.warn('[eq] zene:', e); return; }
+    const vege = szurok[szurok.length - 1];
+    vege.disconnect();
+    vege.connect(kevero.videoBemenet);
+    keverovel(function (k) { k.beallit(...zeneKert); });
   }
 
   function gainFrissit() {
@@ -170,6 +200,7 @@ export function eqElo(media, elter) {
       for (let i = 0; i < sz.length - 1; i++) sz[i].connect(sz[i + 1]);
       sz[sz.length - 1].connect(c.destination);
       ctx = c; szurok = sz;
+      keverotKeszit();
       c.onstatechange = allapot;
     } catch (e) { elvet(c, e); }
   }
@@ -177,7 +208,8 @@ export function eqElo(media, elter) {
   /** A lánc nem építhető fel: az elem a saját hangján szól tovább. */
   function elvet(c, e) {
     console.warn('[eq] élő hanglánc:', e);
-    hibas = true; ujraProba = false; ctx = null; szurok = [];
+    keverovel(function (k) { k.lezar(); });
+    hibas = true; ujraProba = false; ctx = null; szurok = []; kevero = null;
     if (c && !lancok.has(media)) c.close().catch(function () { /* már zárva */ });
   }
 
@@ -222,7 +254,7 @@ export function eqElo(media, elter) {
   }
 
   media.addEventListener('play', folytat);   // a már kész lánc folytatása; építeni csak a gesztus() épít
-  const igazit = function () { 
+  const igazit = function () {
     if (media.paused) { ujraProba = true; altat(); }   // szünet volt: egy hiba után a következő koppintás újra próbálkozhat
     biztosIgazit();
     jelez();
@@ -254,7 +286,18 @@ export function eqElo(media, elter) {
       if (megkerulve === !!igen) return;   // fölösleges újrakötés lejátszás közben kattanna
       megkerulve = !!igen;
       bekot();
+      if (megkerulve) keverovel(function (k) { k.megall(); });
     },
+    zene(zene, dal, videoHossz) {
+      zeneKert = [zene, dal, videoHossz];
+      keverovel(function (k) { k.beallit(zene, dal, videoHossz); });
+      jelez();
+    },
+    zeneIndit(keszIdo, varakozik) {
+      if (forras && !kotesHiba && !megkerulve && !media.paused) keverovel(function (k) { k.indit(keszIdo, varakozik); });
+    },
+    zeneAll() { keverovel(function (k) { k.megall(); }); },
+    zeneUgras(keszIdo) { keverovel(function (k) { k.ugras(keszIdo); }); },
     bezar() {
       bezart = true;
       clearTimeout(alvas);
@@ -271,7 +314,8 @@ export function eqElo(media, elter) {
       try { forras.disconnect(); } catch (e) { /* már leválasztva */ }
       szurok.forEach(function (f) { try { f.disconnect(); } catch (e) { /* már leválasztva */ } });
       try { forras.connect(ctx.destination); } catch (e) { /* a kontextus már nincs */ }
-      ctx = null; forras = null; szurok = []; puffer = null;
+      keverovel(function (k) { k.lezar(); });   // csak miután az elem hangja már a kimeneten van
+      ctx = null; forras = null; szurok = []; puffer = null; kevero = null;
     }
   };
 }

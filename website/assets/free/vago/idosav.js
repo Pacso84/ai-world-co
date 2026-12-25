@@ -9,8 +9,8 @@
 // a KÉSZ sorrendjükben. Spec: docs/superpowers/specs/2026-12-22-szerkeszto-2-kor-design.md (5.1, 5.4)
 //
 // Csak RAJZOL és SZÓL, állapota nincs. A TENGELY a darabok teljes hossza, a csendekkel együtt (szerkeszto-idovonal.js): a vonalzó,
-// mindhárom sor és a lejátszófej ezen áll; kifelé viszont mindig (darab, forrásidő) megy. Asztalon 3 sor (Videó / Hang / Felirat)
-// és egy vonalzó, telefonon 1 sor (videó-csík, rajta halványan a hullám).
+// minden sor és a lejátszófej ezen áll; kifelé viszont mindig (darab, forrásidő) megy. Asztalon 3 sor (Videó / Hang / Felirat)
+// és egy vonalzó, telefonon 1 sor (videó-csík, rajta halványan a hullám). Ha szól zene, a csík alatt egy vékony 🎵 sáv is (12-24, spec 5.2).
 //   darabon:  egérrel húzás = áthelyezés · ujjal 300 ms nyomva tartás, majd húzás = áthelyezés (előtte a csík görget)
 //   máshol (és ha csak egy darab van):  húzás = a lejátszófej megy · koppintás = ugrás, darabon kijelölés is
 //   kivágott csenden:  koppintás = vissza / újra ki; több darabnál előbb a darabot jelöli ki (rövid darabot a csík célterülete egészen elfedhet)
@@ -51,6 +51,12 @@ const CSS = `
 .ids-vag[data-megtartva] i { border: 2px dashed var(--sz-feher); background: rgba(0, 0, 0, .28); }
 .ids-vag i:hover { outline: 2px solid var(--ink); outline-offset: -2px; }
 .ids .ids-vag:focus-visible { outline-offset: -3px; }
+.ids[data-zene] .ids-cimkek, .ids[data-zene] .ids-ter { grid-template-rows: 14px 48px 10px minmax(12px, 1fr) 38px; }
+.ids-cimkek .ids-zcimke { font-size: 11.5px; line-height: 10px; }
+.ids[data-zene] .ids-szo { top: 5px; bottom: 5px; }
+.ids-sor--zene { border-radius: 4px; background: var(--paper-2); }
+.ids-sor--zene svg { display: block; width: 100%; height: 100%; fill: var(--sz-c); }
+.ids-zhatar { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--card); }
 .ids-hang { position: absolute; top: 0; bottom: 0; pointer-events: none; }
 .ids-hang svg { display: block; width: 100%; height: 100%; fill: var(--sz-halvany); }
 .ids-arny { position: absolute; top: 0; bottom: 0; background: var(--card); opacity: .72; pointer-events: none; }
@@ -67,7 +73,9 @@ const CSS = `
 .ids[data-mobil] .ids-gorgo { scrollbar-width: none; }
 .ids[data-mobil] .ids-ter { display: block; height: 48px; }
 .ids[data-mobil] .ids-sor--video { height: 48px; }
-.ids[data-mobil] .ids-sor--hang { position: absolute; inset: 11px 0; pointer-events: none; opacity: .55; }
+.ids[data-mobil][data-zene], .ids[data-mobil][data-zene] .ids-ter { height: 59px; }
+.ids[data-mobil] .ids-sor--zene { position: absolute; left: 0; right: 0; top: 51px; height: 8px; }
+.ids[data-mobil] .ids-sor--hang { position: absolute; inset: 11px 0 auto; height: 26px; pointer-events: none; opacity: .55; }
 .ids[data-mobil][data-mozog] .ids-sor--hang { opacity: 0; }
 .ids[data-mobil] .ids-hang svg { fill: var(--sz-feher); }
 .ids[data-mobil] .ids-arny { display: none; }
@@ -93,7 +101,7 @@ function uj(tag, osztaly, szulo) {
 }
 
 /** A teljes hullámforma tükrözött sávként (0…1 csúcsértékek); a leghangosabb rész tölti ki a magasságot. '' = nincs hang. */
-function hullamUt(h) {
+export function hullamUt(h) {
   const max = h.reduce((m, v) => Math.max(m, v), 0);
   if (!(max > 0)) return '';
   const y = (v, jel) => (50 + jel * Math.max(1, v / max * 48)).toFixed(1);
@@ -115,11 +123,12 @@ function tengelySzel(darabok, keret) {
  * @param {{ugras(k:number, forras:number, nyil?:boolean):void, vagasValt(k:number, i:number):void, szoKattint(id:number):void, kijelol(k:number):void,
  *   mozgat(honnan:number, hova:number):void, torol(k:number):void,
  *   meretezve():void}} cb   meretezve: más széles lett a tengely (átméretezés) → friss adatot (más számú bélyegképet) kér · k: a darab indexe; hova: az elvétel UTÁNI lista indexe; nyil: a lejátszófej billentyűi
- * @param {{video:string, hang:string, felirat:string, poz:string, kivagva:string, megtartva:string, ures:string, reszek:string, darab:string, billentyu:string,
+ * @param {{video:string, hang:string, felirat:string, zene:string, poz:string, kivagva:string, megtartva:string, ures:string, reszek:string, darab:string, billentyu:string,
  *   kivagvaKijelol:string, megtartvaKijelol:string}} szoveg   (…Kijelol: a csík neve, amíg a koppintás a darabot jelöli ki)
  * @returns {{frissit(a:{hosszS:number, darabok:{id:string,start:number,end:number,visszavont:number[]}[], kijelolt:number|null, huzhato:boolean,
  *   cs:{start:number,end:number}[], hullam:number[], szavak:{id:number,w:string,start:number,end:number}[], mobil:boolean,
- *   kepek:Map<string, (ImageBitmap|null)[]>}):void, fej(k:number, forras:number):void, szel(darabok:object[]):number, lattat(k:number, fokusz:boolean):void}}
+ *   kepek:Map<string, (ImageBitmap|null)[]>, zene?:{a:number, b:number, pontok:{t:number, ero:number}[]}[]}):void, fej(k:number, forras:number):void, szel(darabok:object[]):number, lattat(k:number, fokusz:boolean):void}}
+ *   zene: a zene szakaszai a TENGELY idejében (a..b), a hangerő-görbéjük töréspontjaival; üres = nincs sáv
  *   hosszS: a FORRÁSvideó hossza (a hullámforma és a szavak ezen állnak) · szel: a tengely szélessége képpontban ezekkel a darabokkal
  */
 export function idosavLetrehoz(gyoker, cb, szoveg) {
@@ -130,7 +139,8 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   }
   const doboz = uj('div', 'ids', gyoker);
   const cimkek = uj('div', 'ids-cimkek', doboz);
-  ['', szoveg.video, szoveg.hang, szoveg.felirat].forEach((c) => { uj('span', '', cimkek).textContent = c; });
+  const cimke = ['', szoveg.video, szoveg.zene, szoveg.hang, szoveg.felirat].map((c) => { const e = uj('span', '', cimkek); e.textContent = c; return e; });
+  cimke[2].className = 'ids-zcimke';
   const gorgo = uj('div', 'ids-gorgo', doboz);
   const ter = uj('div', 'ids-ter', gorgo);
   const vonalzo = uj('div', 'ids-sor ids-vonalzo', ter);
@@ -144,6 +154,9 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   reszek.setAttribute('role', 'row');
   const beszur = uj('div', 'ids-beszur', video);
   beszur.hidden = true;
+  const zene = uj('div', 'ids-sor ids-sor--zene sz-t-zene', ter);   // az eszköz színe (szerkeszto-oldal.js ESZK_SZIN)
+  zene.setAttribute('role', 'img');
+  zene.setAttribute('aria-label', szoveg.zene);
   const hang = uj('div', 'ids-sor ids-sor--hang', ter);
   const felirat = uj('div', 'ids-sor ids-sor--felirat', ter);
   const fejE = uj('div', 'ids-fej', ter);
@@ -155,7 +168,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   tipp.id = 'idsBillentyu';
   tipp.textContent = szoveg.billentyu;
 
-  let a = { hosszS: 0, darabok: [], kijelolt: null, huzhato: false, cs: [], hullam: [], szavak: [], mobil: false, kepek: new Map() };
+  let a = { hosszS: 0, darabok: [], kijelolt: null, huzhato: false, cs: [], hullam: [], szavak: [], mobil: false, kepek: new Map(), zene: [] };
   let ossz = 0, szel = 0;        // a tengely hossza (mp) és szélessége (px)
   let vagasok = [];              // darabonként a tényleges kivágások (a visszatettek is)
   let most = 0, fejX = null;     // a lejátszófej a tengelyen (mp); az utoljára látott helye (px), null = ne kövesse a görgetés
@@ -268,6 +281,21 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
       g.setAttribute('aria-label', felirata);
       g.setAttribute('title', felirata);
     });
+  }
+
+  // ── 🎵 zene ───────────────────────────────────────────────────────────────────
+  /** Hol szól a zene: szakaszonként a hangerő alakja (a szélein elhalkul); ismétlésnél a határt vékony rés jelzi. */
+  function zeneRajz() {
+    const sz = ossz > 0 && a.zene ? a.zene : [];
+    doboz.toggleAttribute('data-zene', sz.length > 0);
+    zene.hidden = cimke[2].hidden = !sz.length;
+    zene.replaceChildren();
+    if (!sz.length) return;
+    const x = (t) => (t / ossz * 1000).toFixed(2);
+    uj('div', '', zene).innerHTML = '<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+      + sz.map((s) => '<path d="M' + x(s.a) + ' 100L' + s.pontok.map((p) => x(p.t) + ' ' + (100 - 100 * p.ero).toFixed(1)).join('L') + 'L' + x(s.b) + ' 100Z"/>').join('') + '</svg>';
+    zene.firstElementChild.style.height = '100%';
+    sz.slice(1).forEach((s, i) => { uj('div', 'ids-zhatar', zene).style.left = szazalek((s.a + sz[i].b) / 2); });
   }
 
   // ── Hang, vonalzó, Felirat ───────────────────────────────────────────────────────
@@ -406,6 +434,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     if (masSzel) { kovessen(); sajatBal = gorgo.scrollLeft; }   // a rövidebb csíkon a böngésző maga is odébb görget
     cimkek.style.paddingBottom = nyulik ? (gorgo.offsetHeight - gorgo.clientHeight || 0) + 'px' : '';   // a görgetősáv helye
     darabRajz();
+    zeneRajz();
     const valtozott = (...k) => k.some((x) => rajzolt[x] !== a[x]);
     if (rajzolt.szel !== szel || valtozott('darabok')) vonalzoRajz();
     if (valtozott('darabok', 'hullam', 'hosszS', 'cs')) hangRajz();

@@ -5,6 +5,7 @@
 // Terv: docs/superpowers/plans/2026-12-17-kreator-szerkeszto-1-resz.md (Task 6)
 //
 // A hang is olyan, amilyen a kész videóé lesz (12-20, Task 8): a zajszűrt hang, ha kész, és a Hangszín (eq.js eqElo); a ◫ mindkettőt kihagyja.
+// 12-24 (2. kör, Task 4): a zene is — a KÉSZ idő szerint, minden képkockánál igazítva (zene.js); a ◫ alatt nem szól.
 //
 // A forrásvideó (rejtett <video>) kockái + a felirat a vásznon, a kivágott részek átugrásával. A szerkesztő állapotát
 // (`st`) CSAK OLVASSA: lista, sorok, hosszS, beall.stilus, beall.hely, beall.darabok.
@@ -16,6 +17,7 @@ import { feliratRajzol } from './felirat-rajz.js';
 import { darabLista, listaEltolas, aktivSzakasz } from './szerkeszto-idovonal.js';
 import { mmss } from './idosav.js';
 import { eqElo } from './eq.js';
+import { zeneEloLetrehoz } from './zene.js';
 
 const VISSZA_S = 0.1;   // ennyivel a szakasz eleje ELŐTT még a tekerés pontatlansága (a ráhagyáson belül), nem külső visszatekerés
 const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész videó felbontásától független)
@@ -24,9 +26,10 @@ const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész vide�
  * @param {{vaszon:HTMLCanvasElement, play:HTMLElement, elotte:HTMLElement, ido:HTMLElement}} el
  * @param {object} S   a lap szövegei (S.szerk.play, S.szerk.pause)
  * @param {object} st  a szerkesztő élő állapota
- * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, hangKell():boolean, hangElter(igen:boolean):void}} cb
+ * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, zene():[object, object|null, number], hangKell():boolean, hangElter(igen:boolean):void}} cb
  *   fej: a lejátszófej az idősávon (a darab indexe + forrásidő) · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
- *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj vagy a Hangszín
+ *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj, a Hangszín vagy a zene
+ *   zene: [a zene beállítása, a dal, a kész videó hossza] — a keverő beallit() paraméterei
  *   hangElter: az előnézetben most nem a beállított hang hallatszik (igen), vagy már rendben van
  * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(k:number, forras:number, nyil?:boolean):void, idoKiir(t:number):void,
  *   hangIgazit():void, megall():void, most():number, hely():{k:number, forras:number}}}
@@ -75,7 +78,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
       cb.hiba();
     });
     document.body.appendChild(video);
-    eq = eqElo(video, cb.hangElter);
+    eq = eqElo(video, cb.hangElter, (ctx) => zeneEloLetrehoz(ctx, ctx.destination));
     return video;
   }
 
@@ -84,7 +87,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     eloMegall();
     Object.assign(elo, { video: null, ctx: null, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [] });
     el.elotte.setAttribute('aria-pressed', 'false');
-    if (eq) { eq.csere(null); eq.beallit(null); }   // a régi fájl szűrt hangja felszabadul
+    if (eq) { eq.csere(null); eq.beallit(null); eq.zene(null, null, 0); }   // a régi fájl szűrt hangja és a dal felszabadul
     if (v) { v.removeAttribute('src'); v.load(); }
     if (elo.url) URL.revokeObjectURL(elo.url);
     elo.url = '';
@@ -156,6 +159,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     }
     ideAll(i);
     v.currentTime = cel;
+    eq.zeneUgras(keszIdo());
     cb.fej(elo.k, cel);
   }
 
@@ -217,6 +221,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
       if (folytonos && benne(x, t)) ideAll(kov); else ideUgrik(kov);
     }
     eloRajzol();
+    if (!elo.eredeti) eq.zeneIndit(keszIdo(), v.seeking || v.readyState < 3);   // álló képnél a keverő kis türelemmel elhallgat
     elo.raf = requestAnimationFrame(eloLep);
   }
 
@@ -233,6 +238,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     eq.megkerul(!!elo.eredeti);
     eq.csere(cb.tiszta());
     eq.beallit(cb.eq());
+    eq.zene(...cb.zene());
   }
 
   /** A hanglánc EGYETLEN indítója: egy koppintás vagy billentyű a szerkesztőben, ha a videó játszik és a hang be van állítva (a ▶ is ide jut,
@@ -262,7 +268,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
 
   function eloMegall() {
     cancelAnimationFrame(elo.raf);
-    if (elo.video) elo.video.pause();
+    if (elo.video) { elo.video.pause(); eq.zeneAll(); }
     playGomb(false);
   }
 

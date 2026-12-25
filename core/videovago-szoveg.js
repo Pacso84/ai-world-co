@@ -190,7 +190,7 @@ const EN = {
         hely: { lent: 'Bottom', kozep: 'Middle', fent: 'Top' }
       },
       zaj: {
-        nev: 'Noise filter',
+        nev: 'Noise filter', rovid: 'Noise',   // rovid: a telefonos ikonsoré (hat eszköz 360 px-en)
         magyaraz: 'Turns down background noise such as hum, fans and street sound.',
         opc: { ki: 'Off', be: 'On' },
         eredeti: '▶ Play original',
@@ -198,12 +198,40 @@ const EN = {
         hallgatHiba: "The clip couldn't be played this time. Tap the button again to retry."
       },
       eq: {
-        nev: 'Sound tone',
+        nev: 'Sound tone', rovid: 'Sound',
         magyaraz: 'Makes the sound clearer or deeper. You can also set it yourself.',
         opc: { ki: 'Off', tiszta: 'Clearer speech', mely: 'Deeper voice', sajat: 'Custom' },
         savNev: ['Low', 'Low-mid', 'Mid', 'High-mid', 'High'],
         sajatTipp: 'Drag a slider up to raise that part of the sound, or down to lower it.',
         hibaHiba: "The sound tone couldn't be applied, so your video was exported without it."
+      },
+      zene: {
+        nev: 'Music',
+        magyaraz: 'Puts your own music under your video.',
+        opc: { ki: 'Off', be: 'On' },
+        valassz: 'Choose music',
+        huzd: 'or drag the file here.',
+        korlat: 'Up to {perc} minutes and {mb} MB.',
+        tolt: 'Opening the music…',
+        hibaKorlat: 'This music is too long or too large. Choose a file of up to {perc} minutes and {mb} MB.',
+        hibaDekod: 'This file could not be opened as music. Try an MP3 or M4A file.',
+        csere: 'Replace',
+        torol: 'Remove',
+        ablak: 'Which part of the song plays',
+        resz: 'This part plays: {a}–{b}',
+        tipp: 'Drag the marked part, or listen to the song and tap “Start here” at the right moment.',
+        hallgat: 'Listen',
+        leall: 'Stop',
+        innen: 'Start here',
+        videoHangero: 'Video sound',
+        hangero: 'Music volume',
+        csakZene: 'Music only',
+        ismetles: 'Repeat',
+        ismetlesTipp: 'The music is shorter than your video. Repeat starts it again from the part you chose.',
+        eqCim: 'Music tone',
+        eqOpc: { ki: 'Off', halk: 'Less bass', elenk: 'Brighter', sajat: 'Custom' },
+        jog: 'Only use music you have the rights to.',
+        hatastalan: 'Only the music plays now, so this has no effect. Turn off “Music only” in the Music tool to use it.'
       }
     },
     inAppLetolt: "If it doesn't download: ⋯ → Open in Chrome."
@@ -380,7 +408,7 @@ const HU = {
         hely: { lent: 'Lent', kozep: 'Középen', fent: 'Fent' }
       },
       zaj: {
-        nev: 'Zajszűrés',
+        nev: 'Zajszűrés', rovid: 'Zaj',
         magyaraz: 'Halkítja a háttérzajt: zúgást, ventilátort, utcazajt.',
         opc: { ki: 'Ki', be: 'Be' },
         eredeti: '▶ Eredeti hang',
@@ -388,12 +416,40 @@ const HU = {
         hallgatHiba: 'A részletet most nem sikerült lejátszani. Koppints újra a gombra, ha megpróbálnád még egyszer.'
       },
       eq: {
-        nev: 'Hangszín',
+        nev: 'Hangszín', rovid: 'Hangszín',
         magyaraz: 'Tisztábbá vagy mélyebbé teszi a hangot. Magad is beállíthatod.',
         opc: { ki: 'Ki', tiszta: 'Tisztább beszéd', mely: 'Mélyebb hang', sajat: 'Saját' },
         savNev: ['Mély', 'Mély-közép', 'Közép', 'Magas-közép', 'Magas'],
         sajatTipp: 'Húzd följebb a csúszkát, ha erősíteni szeretnéd a hang azon részét, vagy lejjebb, ha halkítani.',
         hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videó hangszín nélkül készült el.'
+      },
+      zene: {
+        nev: 'Zene',
+        magyaraz: 'Saját zenét tesz a videód alá.',
+        opc: { ki: 'Ki', be: 'Be' },
+        valassz: 'Zene kiválasztása',
+        huzd: 'vagy húzd ide a fájlt.',
+        korlat: 'Legfeljebb {perc} perc és {mb} MB.',
+        tolt: 'A zene megnyitása…',
+        hibaKorlat: 'Ez a zene túl hosszú vagy túl nagy. Válassz legfeljebb {perc} perces és {mb} MB-os fájlt.',
+        hibaDekod: 'Ezt a fájlt nem sikerült zeneként megnyitni. Próbáld MP3- vagy M4A-fájllal.',
+        csere: 'Csere',
+        torol: 'Eltávolítás',
+        ablak: 'A dal melyik része szóljon',
+        resz: 'Ez a rész szól: {a}–{b}',
+        tipp: 'Húzd arrébb a kijelölt részt, vagy hallgasd meg a dalt, és a jó helyen koppints az „Innen kezdődjön” gombra.',
+        hallgat: 'Meghallgatom',
+        leall: 'Megállítom',
+        innen: 'Innen kezdődjön',
+        videoHangero: 'Videó hangja',
+        hangero: 'Zene hangereje',
+        csakZene: 'Csak a zene',
+        ismetles: 'Ismétlés',
+        ismetlesTipp: 'A zene rövidebb a videódnál. Az ismétlés a kiválasztott résztől újraindítja.',
+        eqCim: 'Zene hangszíne',
+        eqOpc: { ki: 'Ki', halk: 'Halkabb mély', elenk: 'Élénkebb', sajat: 'Saját' },
+        jog: 'Csak olyan zenét használj, amihez jogod van.',
+        hatastalan: 'Most csak a zene szól, ezért ennek nincs hatása. Ha mégis kell, a Zene eszköznél kapcsold ki a „Csak a zene” gombot.'
       }
     },
     inAppLetolt: 'Ha nem töltődik le: ⋯ → Megnyitás Chrome-ban.'
@@ -570,7 +626,7 @@ const ES = {
         hely: { lent: 'Abajo', kozep: 'En el centro', fent: 'Arriba' }
       },
       zaj: {
-        nev: 'Filtro de ruido',
+        nev: 'Filtro de ruido', rovid: 'Ruido',
         magyaraz: 'Reduce el ruido de fondo: zumbidos, ventiladores y ruido de la calle.',
         opc: { ki: 'Desactivado', be: 'Activado' },
         eredeti: '▶ Oír el original',
@@ -578,12 +634,40 @@ const ES = {
         hallgatHiba: 'Esta vez no se pudo reproducir el fragmento. Toca el botón otra vez para volver a intentarlo.'
       },
       eq: {
-        nev: 'Tono del sonido',
+        nev: 'Tono del sonido', rovid: 'Tono',
         magyaraz: 'Hace el sonido más claro o más grave. También puedes ajustarlo tú.',
         opc: { ki: 'Desactivado', tiszta: 'Voz más clara', mely: 'Voz más grave', sajat: 'Personalizado' },
         savNev: ['Graves', 'Medios-graves', 'Medios', 'Medios-agudos', 'Agudos'],
         sajatTipp: 'Sube el control deslizante para realzar esa parte del sonido, o bájalo para reducirla.',
         hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu vídeo se exportó sin él.'
+      },
+      zene: {
+        nev: 'Música',
+        magyaraz: 'Pone tu propia música de fondo en el vídeo.',
+        opc: { ki: 'Desactivado', be: 'Activado' },
+        valassz: 'Elegir música',
+        huzd: 'o arrastra el archivo aquí.',
+        korlat: 'Hasta {perc} minutos y {mb} MB.',
+        tolt: 'Abriendo la música…',
+        hibaKorlat: 'Esta música es demasiado larga o pesada. Elige un archivo de hasta {perc} minutos y {mb} MB.',
+        hibaDekod: 'No se pudo abrir este archivo como música. Prueba con un archivo MP3 o M4A.',
+        csere: 'Cambiar',
+        torol: 'Quitar',
+        ablak: 'Qué parte de la canción suena',
+        resz: 'Suena esta parte: {a}–{b}',
+        tipp: 'Arrastra la parte marcada, o escucha la canción y toca «Empezar aquí» en el momento justo.',
+        hallgat: 'Escuchar',
+        leall: 'Parar',
+        innen: 'Empezar aquí',
+        videoHangero: 'Sonido del vídeo',
+        hangero: 'Volumen de la música',
+        csakZene: 'Solo la música',
+        ismetles: 'Repetir',
+        ismetlesTipp: 'La música es más corta que tu vídeo. Al repetirla, vuelve a empezar desde la parte elegida.',
+        eqCim: 'Tono de la música',
+        eqOpc: { ki: 'Desactivado', halk: 'Menos graves', elenk: 'Más viva', sajat: 'Personalizado' },
+        jog: 'Usa solo música para la que tengas derechos.',
+        hatastalan: 'Ahora solo suena la música, así que esto no tiene efecto. Si lo necesitas, desactiva «Solo la música» en la herramienta Música.'
       }
     },
     inAppLetolt: 'Si no se descarga: ⋯ → Abrir en Chrome.'
