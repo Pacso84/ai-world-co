@@ -139,6 +139,7 @@ const EN = {
     rav3: '3 Download it',
     ravBezar: 'Got it',
     priv: 'Your video and music are processed on your own device and are never uploaded. The first time you use it, your browser downloads a speech-recognition model from Hugging Face and the processing code from jsDelivr; like any website you visit, these services can see your IP address.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
+    allas: { be: 'This is on.', ki: 'This is off. Choose an option above to turn it on.', zene: 'This is off. Choose a song to turn it on.' },
     sugo: 'Help',
     sugoSzoveg: '1 Add your video. 2 Turn on what you want with the icons. 3 Download the result. Everything stays on your device.',
     letolt: 'Download',
@@ -377,6 +378,8 @@ const HU = {
     rav3: '3 Töltsd le',
     ravBezar: 'Értem',
     priv: 'A videódat és a zenédet a saját eszközöd dolgozza fel, egyik sem töltődik fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások — mint minden meglátogatott weboldal — látják az IP-címedet.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
+    // 12-25, a user: „lehessen látni, melyik van bekapcsolva” — az ikon csak megnyitja az eszközt, ezt a panel ki is írja
+    allas: { be: 'Be van kapcsolva.', ki: 'Most ki van kapcsolva. Válassz fent, és bekapcsol.', zene: 'Most ki van kapcsolva. Válassz egy zenét, és bekapcsol.' },
     sugo: 'Súgó',
     sugoSzoveg: '1 Add hozzá a videódat. 2 Az ikonokkal kapcsold be, amit kérsz. 3 Töltsd le az eredményt. Minden a gépeden marad.',
     letolt: 'Letöltés',
@@ -613,6 +616,7 @@ const ES = {
     rav3: '3 Descárgalo',
     ravBezar: 'Entendido',
     priv: 'Tu vídeo y tu música se procesan en tu propio dispositivo y nunca se suben. La primera vez que lo usas, tu navegador descarga un modelo de reconocimiento de voz desde Hugging Face y el código de procesamiento desde jsDelivr; como cualquier sitio web que visitas, estos servicios pueden ver tu dirección IP.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
+    allas: { be: 'Está activado.', ki: 'Está desactivado. Elige una opción arriba para activarlo.', zene: 'Está desactivado. Elige una canción para activarlo.' },
     sugo: 'Ayuda',
     sugoSzoveg: '1 Añade tu vídeo. 2 Activa lo que quieras con los iconos. 3 Descarga el resultado. Todo se queda en tu dispositivo.',
     letolt: 'Descargar',

@@ -376,12 +376,18 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 /* ikon-csempe (bemutató-kártya, telefonos ikonsor): halvány az eszköz színében; BE kapcsolva telt, rajta fehér (sötétben sötét) ikon */
 .sz-ik { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--sz-c) 15%, var(--card)); color: var(--sz-c); }
 [data-be] > .sz-ik { background: var(--sz-c); color: var(--sz-c-ra); }
-.sz-pipa { position: absolute; right: -5px; top: -5px; display: none; place-items: center; width: 18px; height: 18px; border: 2px solid var(--card); border-radius: 50%; background: var(--sz-c-szoveg); color: var(--sz-c-ra); font-size: 11px; font-weight: 900; line-height: 1; }
+.sz-pipa { position: absolute; right: -7px; top: -7px; display: none; place-items: center; width: 22px; height: 22px; border: 2px solid var(--card); border-radius: 50%; background: var(--sz-c-szoveg); color: var(--sz-c-ra); font-size: 13px; font-weight: 900; line-height: 1; }
 [data-be] .sz-pipa { display: grid; }
 .sz-eszk-sz { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .sz-eszk-sz b { font-size: 15px; }
 .sz-allapot { font-size: 13px; font-weight: 600; color: var(--sz-halvany); }
-[data-be] .sz-allapot { color: var(--sz-c-szoveg); }   /* a BE eszköz állapota („Közepes”) az eszköz szöveg-színében */
+/* a BE eszköz állapota („Közepes”) telt címke az eszköz színében: a megnyitott, de kikapcsolt eszköztől ránézésre elválik (12-25, user) */
+[data-be] .sz-allapot { padding: 0 8px; border-radius: 10px; background: var(--sz-c-szoveg); color: var(--sz-c-ra); }
+.sz-eszk[data-be] .sz-allapot { align-self: flex-start; }
+.sz-allas { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--paper-2); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.35; }
+.sz-allas::before { content: ''; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 2px solid var(--sz-halvany); border-radius: 50%; }
+.sz-allas[data-be] { background: color-mix(in srgb, var(--sz-c) 14%, var(--card)); }
+.sz-allas[data-be]::before { content: '✓'; color: var(--sz-c-szoveg); width: auto; height: auto; border: 0; font-weight: 900; }
 .sz-also { margin-top: auto; padding: 10px 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.45; color: var(--sz-halvany); }
 .sz-also p { margin: 0 0 6px; }
 
@@ -565,7 +571,7 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-zhuzd { display: none; }   /* telefonon nincs mit behúzni */
   /* a kijelölt (nyitott lapú) ikon + felirata az eszköz színében */
   .sz-ib[aria-expanded="true"] .sz-ik { outline: 3px solid color-mix(in srgb, var(--sz-c) 55%, transparent); outline-offset: 2px; }
-  .sz-ib[aria-expanded="true"] .sz-eszk-sz b, .sz-ib[aria-expanded="true"] .sz-allapot { color: var(--sz-c-szoveg); }
+  .sz-ib[aria-expanded="true"] .sz-eszk-sz b, .sz-ib[aria-expanded="true"]:not([data-be]) .sz-allapot { color: var(--sz-c-szoveg); }
   /* EQ telefonon: vízszintes csúszkák soronként (görgethető lapban a függőleges csúszka a görgetéssel ütközne) */
   .sz-eq-savok { flex-direction: column; gap: 2px; padding: 6px 10px; }
   .sz-eq-sav { flex-direction: row; gap: 8px; text-align: left; font-size: 12.5px; }
@@ -651,6 +657,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
   const panel = e => `<section class="sz-p sz-t-${e.id}" data-panel="${e.id}" aria-labelledby="szP-${e.id}"${e.id === 'csend' ? '' : ' hidden'}>
         <h2 class="sz-p-fej" id="szP-${e.id}"><span class="sz-p-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</h2>
         ${valaszto(e, s, 'szP-' + e.id)}
+        <p class="sz-allas" data-allas>${esc(e.id === 'zene' ? s.allas.zene : s.allas.ki)}</p>
         ${panelTorzs(e.id, s, v)}
       </section>`;
   return `<style id="szCss">${CSS}</style>

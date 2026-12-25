@@ -403,7 +403,9 @@ t('🌈 dizájn 1: eszközszínek a minta értékeivel (világos + sötét), CSA
   const szovegben = [...c.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => /(^|[;\s])color: var\(--sz-c\)/.test(m[2])).flatMap(m => m[1].split(',').map(x => x.trim()));
   const IKONON = ['.sz-eszk[aria-expanded="true"] .sz-kep', '.sz-eszk[data-be] .sz-kep', '.sz-ik'];
   for (const s of szovegben) assert.ok(IKONON.includes(s), 'a nyers eszközszín csak ikon/előkép színe lehet, szöveg nem: ' + s);
-  assert.ok(/color: var\(--sz-c-szoveg\)/.test(szabaly(c, '[data-be] .sz-allapot')), 'a BE eszköz állapota („Közepes”) a szöveg-változattal');
+  // 12-25: telt címke; a --sz-c-ra / --sz-c-szoveg kontrasztját (≥ 4,5:1) lent a ✓ sora számolja
+  assert.ok(/background: var\(--sz-c-szoveg\); color: var\(--sz-c-ra\)/.test(szabaly(c, '[data-be] .sz-allapot')), 'a BE eszköz állapota („Közepes”) telt címke');
+  assert.ok(c.includes('.sz-ib[aria-expanded="true"]:not([data-be]) .sz-allapot'), 'a megnyitott BE eszköznél ne olvadjon a szöveg a címkébe');
   assert.ok(/color: var\(--sz-c-szoveg\)/.test(szabaly(c, '.sz-valaszto button[aria-checked="true"]')), 'a választó kijelölt gombja az eszköz szöveg-színével');
   assert.ok(/color: var\(--ink\)/.test(szabaly(c, '.sz-valaszto button[data-opc="ki"][aria-checked="true"]')), 'a kijelölt „Ki” marad ink');
   // az akcentus máshol változatlan
@@ -417,7 +419,7 @@ t('📱 dizájn 1: telefonon az alsó ikonsor a minta ikonjaival; a kijelölt ik
   const tel = css(html).replace(/\/\*[\s\S]*?\*\//g, '').match(/@media \(max-width: 1023px\) \{([\s\S]*?)\n\}/)[1];
   assert.ok(/var\(--sz-c\) 55%/.test(szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-ik')), 'a kijelölt ikon-csempe kerete az eszköz színében');
   const felirat = szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-eszk-sz b');
-  assert.ok(/color: var\(--sz-c-szoveg\)/.test(felirat) && felirat === szabaly(tel, '.sz-ib[aria-expanded="true"] .sz-allapot'), 'a kijelölt felirat + állapot a szöveg-színben');
+  assert.ok(/color: var\(--sz-c-szoveg\)/.test(felirat) && felirat === szabaly(tel, '.sz-ib[aria-expanded="true"]:not([data-be]) .sz-allapot'), 'a kijelölt felirat + állapot a szöveg-színben');
   assert.ok(/min-height: 44px/.test(szabaly(tel, '.sz-ib')), 'az ikon-gomb érintési célja ≥ 44 px marad');
   for (const ny of NYELVEK) assert.equal(db(/class="sz-ib sz-t-(csend|felirat|zaj|eq|zene|kep)"/g, elem(LAP[ny], 'szIkonsor').html), ESZKOZOK.length, ny + ': eszközönként egy színes ikon-gomb');
 });

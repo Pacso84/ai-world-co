@@ -166,7 +166,12 @@ function feluletFrissit() {
     g.toggleAttribute('data-be', all !== 'ki');
     g.querySelector('.sz-allapot').textContent = S.szerk.eszk[id].opc[all];
   });
-  el.panel.querySelectorAll('[data-panel]').forEach((p) => valasztoJelol(p.querySelector('.sz-valaszto').querySelectorAll('[data-opc]'), allas(p.dataset.panel)));
+  el.panel.querySelectorAll('[data-panel]').forEach((p) => {
+    const id = p.dataset.panel, be = allas(id) !== 'ki', sor = p.querySelector('[data-allas]'), T = S.szerk.allas;
+    valasztoJelol(p.querySelector('.sz-valaszto').querySelectorAll('[data-opc]'), allas(id));
+    sor.toggleAttribute('data-be', be);
+    sor.textContent = be ? T.be : id === 'zene' && !st.zeneDal ? T.zene : T.ki;
+  });
   csendInfo.textContent = vago.csendInfo();
   el.vissza.disabled = !vanVissza(st.tort);
   el.elore.disabled = !vanElore(st.tort);

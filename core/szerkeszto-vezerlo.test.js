@@ -2932,7 +2932,11 @@ t('✓ betöltés után minden eszköz KI, sehol nincs pipa, a videó vágatlan;
   const be = () => v.body.querySelectorAll('button[data-eszk]').filter(b => b.hasAttribute('data-be')).map(b => b.dataset.eszk);
   const hossz = () => v.st.lista.reduce((o, x) => o + x.end - x.start, 0);
   assert.deepEqual(be(), []); assert.equal(v.st.beall.csend, 'ki'); assert.ok(Math.abs(hossz() - v.st.hosszS) < 1e-6);
-  v.opc('csend', 'kozepes'); assert.deepEqual([...new Set(be())], ['csend']); assert.ok(hossz() < v.st.hosszS);
+  const sor = id => v.panel(id).querySelector('[data-allas]'), A = SZ.szerk.allas;
+  v.body.querySelectorAll('button[data-eszk]').find(b => b.dataset.eszk === 'kep').click(); assert.deepEqual(be(), [], 'a megnyitás még nem bekapcsolás'); assert.equal(sor('kep').textContent, A.ki, 'és ezt a panel ki is írja');
+  assert.equal(sor('zene').textContent, A.zene);
+  v.opc('csend', 'kozepes'); assert.deepEqual([...new Set(be())], ['csend']); assert.ok(hossz() < v.st.hosszS); assert.deepEqual([sor('csend').textContent, sor('csend').hasAttribute('data-be')], [A.be, true]);
+  v.opc('csend', 'ki'); assert.deepEqual(be(), []); assert.equal(sor('csend').textContent, A.ki);
 });
 
 t('🩹 átnézés (12-25): zene-hiba után zajszűrés alatt nincs fölösleges kódolás; a „Ki” nem kapcsolódik vissza a betöltődő dallal; ↶ után a képmérés nem ír új lépést', async () => {
