@@ -272,7 +272,7 @@ const corebol = f => pathToFileURL(join(ROOT, 'core', f)).href;
 
 /** A szerkeszto.js friss példánya az ál-lapon. Vissza: fogantyúk az ál-kódolóhoz, az időzítőkhöz, az idősávhoz.
  *  `atir`: a forrás módosítása futtatás előtt (pl. egy Task 7–8-as kampó ál-törzse). */
-async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false, kepernyo = null, allapot = null, idosav = false, nincsGl = false, atir = (s) => s } = {}) {
+async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false, kepernyo = null, allapot = null, idosav = false, nincsGl = false, csendAlap = 'kozepes', atir = (s) => s } = {}) {
   peldany++;
   const v = { body: lapDom(), idok: [], renderek: [], mentesek: [], ido: [], hang: [], teljes: [], tisztit: [], ctxk: [], keretek: [], dalok: [], kevero: null, mintak: [], arnyalat: [20, 60, 40, 70], kj: { epit: [], rajzol: [], zart: 0, eredmeny: () => ({ javitott: true }) }, nincsGl, dok: {}, videok: 0, workerek: [], url: 0, zarak: 0, ablak: {}, canShare: () => true };
   const media = { matches: mobil, figy: [], addEventListener(n, f) { if (n === 'change') media.figy.push(f); } };
@@ -409,7 +409,9 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   const CIM = "new URL('./felismero-worker.js', import.meta.url)";   // data:-modulban nincs mihez viszonyítani
   assert.ok(FEL.includes(CIM), 'a worker a modul mellől jön');
   csere['./felirat.js'] = adat(importok(FEL.replace(CIM, "'felismero-worker.js'")));
-  await import(adat(importok(atir(VEZ))));
+  assert.equal(VEZ.split("return { csend: 'ki',").length, 2);
+  // a próbák nagy része a csendvágásra épül: ott bekapcsolva indul (a látogatónál 12-25 óta KI; ezt a csendAlap: 'ki' próba nézi)
+  await import(adat(importok(atir(VEZ.replace("return { csend: 'ki',", `return { csend: '${csendAlap}',`)))));
   v.lep = async (max = 5000) => {   // az élő (nem törölt) időzítők lefuttatása; a felismerés perces korlátai csak külön kérésre
     for (const i of v.idok.filter(x => x.f && x.ms <= max)) { const f = i.f; i.f = null; f(); }
     await nyugszik();
@@ -2923,6 +2925,14 @@ t('⬛ álló videónál a fekete kocka (elfoglalt videókártya) magától újr
     jo = false; v.video.esemeny('seeked'); for (let i = 0; i < 12; i++) await v.lep(260); assert.equal(kepek, 4 + 6, 'nem próbálja örökké');
     v.$('szPlay').click(); const n = olvas; v.kocka(1); v.kocka(1.1); assert.equal(olvas, n);
   } finally { Elem.prototype.getContext = regi; }
+});
+
+t('✓ betöltés után minden eszköz KI, sehol nincs pipa, a videó vágatlan; a „Közepes” bekapcsolja a csendvágást és a pipát (12-25, user)', async () => {
+  const v = await betoltve({ csendAlap: 'ki', atir: s => s.replace('const st = {', 'const st = globalThis.__v.st = {') });
+  const be = () => v.body.querySelectorAll('button[data-eszk]').filter(b => b.hasAttribute('data-be')).map(b => b.dataset.eszk);
+  const hossz = () => v.st.lista.reduce((o, x) => o + x.end - x.start, 0);
+  assert.deepEqual(be(), []); assert.equal(v.st.beall.csend, 'ki'); assert.ok(Math.abs(hossz() - v.st.hosszS) < 1e-6);
+  v.opc('csend', 'kozepes'); assert.deepEqual([...new Set(be())], ['csend']); assert.ok(hossz() < v.st.hosszS);
 });
 
 t('🩹 átnézés (12-25): zene-hiba után zajszűrés alatt nincs fölösleges kódolás; a „Ki” nem kapcsolódik vissza a betöltődő dallal; ↶ után a képmérés nem ír új lépést', async () => {

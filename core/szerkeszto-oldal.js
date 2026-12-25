@@ -19,7 +19,7 @@
 //
 // SZABÁLYOK: COOP/COEP TILOS · oldalanként EGY H1 és EGY hirdetés, a hirdetés a szerkesztőablak UTÁN · hu/es lapon nincs
 // angol mondat · ár, összehasonlítás, „lájkolj/oszd meg” kérés NINCS · az MI-jelölés és az ígéret szó szerint (vago.ai,
-// vago.promise) · semmit nem tárolunk · alapból CSAK a csendvágás BE (semmi nem töltődik le kérés nélkül) · minden
+// vago.promise) · semmit nem tárolunk · alapból MINDEN KI, a csendvágás is (12-25, user: a pipa csak ott legyen, ahol a látogató kapcsolt be valamit; semmi nem töltődik le kérés nélkül) · minden
 // érintési cél ≥ 44 px · színek: akcentus #43705d (fehér betűvel 5,65:1), halvány szöveg #6b6454; sötét módban
 // halvány #9a9388, akcentus-szöveg #7fb39b — a lap --accent-je (#5f8a76, fehérrel 3,9:1) a szerkesztőben NEM.
 //
@@ -54,13 +54,13 @@ export const SZERKESZTO_BE = true;   // ✅ 2026-12-25, a user az előnézet ut�
 export const SZERK_VEZERLO = '/assets/free/vago/szerkeszto.js';
 
 /**
- * Az 1. rész eszközei (sorrend = a lista és az ikonsor sorrendje). `alap`: a kezdő állapot — CSAK a csendvágás BE,
+ * Az 1. rész eszközei (sorrend = a lista és az ikonsor sorrendje). `alap`: a kezdő állapot — 12-25 óta mind KI (a Csendek is),
  * a Felirat (41–77 MB-os modell), a Zajszűrés és a Hangszín KI. `opc`: a panel első sora (az első mindig a „Ki”).
  * Új eszköz = új bejegyzés itt + ikon (IKON) + szín (ESZK_SZIN) + mini-előkép (ELOKEP) + szöveg (szerk.eszk.<id>)
  * + panel-tartalom (panelTorzs).
  */
 export const ESZKOZOK = [
-  { id: 'csend', alap: 'kozepes', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },
+  { id: 'csend', alap: 'ki', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },
   { id: 'felirat', alap: 'ki', opc: ['ki', 'beegetve', 'srt'] },
   { id: 'zaj', alap: 'ki', opc: ['ki', 'be'] },
   { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] },

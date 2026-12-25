@@ -63,7 +63,7 @@ t('🔓 a kapcsoló BE (a user 12-25-i „igen, élesítsd!”-jére; kikapcsoln
   assert.equal(SZERKESZTO_BE, true);
   assert.equal(SZERK_VEZERLO, '/assets/free/vago/szerkeszto.js');
   assert.deepEqual(ESZKOZOK, [
-    { id: 'csend', alap: 'kozepes', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },
+    { id: 'csend', alap: 'ki', opc: ['ki', 'enyhe', 'kozepes', 'eros'] },
     { id: 'felirat', alap: 'ki', opc: ['ki', 'beegetve', 'srt'] },
     { id: 'zaj', alap: 'ki', opc: ['ki', 'be'] },
     { id: 'eq', alap: 'ki', opc: ['ki', 'tiszta', 'mely', 'sajat'] },
@@ -138,7 +138,7 @@ t('🎛️ panelenként a választósor: role=radiogroup, a gombok role=radio + 
     assert.deepEqual(gomb.filter(g => g[2] === 'true').map(g => g[1]), [alap], id + ': csak az alap kijelölt');
   }
   // alapból CSAK a csendvágás BE — semmi nem töltődik le kérés nélkül
-  assert.deepEqual(ESZKOZOK.filter(e => e.alap !== 'ki').map(e => e.id), ['csend']);
+  assert.deepEqual(ESZKOZOK.filter(e => e.alap !== 'ki').map(e => e.id), []);
 });
 
 t('💬 a Felirat panel: 3 fül, mondatlista, 3 stílus, 3 hely (lent/kozep/fent), nyelv-select, .srt, méret-sor', () => {

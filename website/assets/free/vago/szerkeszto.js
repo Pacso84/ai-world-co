@@ -60,9 +60,9 @@ const telefon = matchMedia('(max-width: 1023px)');   // ugyanaz a töréspont, m
 const tolt = (szoveg, ertekek) => Object.entries(ertekek).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), szoveg);
 
 // ── állapot ──────────────────────────────────────────────────────────────────
-/** A kezdő beállítások (= az ESZKOZOK alapértékei): CSAK a csendvágás BE. `darabok`: null, amíg nem vágtak (szerkeszto-idovonal.js). */
+/** A kezdő beállítások (= az ESZKOZOK alapértékei): mind KI. `darabok`: null, amíg nem vágtak (szerkeszto-idovonal.js). */
 function ujBeall() {
-  return { csend: 'kozepes', felirat: 'ki', stilus: 'klasszikus', hely: 'lent', nyelv: S.vago.nyelvAlap, javitas: {}, zaj: 'ki', eq: 'ki', eqSajat: [0, 0, 0, 0, 0], visszavont: [], darabok: null,
+  return { csend: 'ki', felirat: 'ki', stilus: 'klasszikus', hely: 'lent', nyelv: S.vago.nyelvAlap, javitas: {}, zaj: 'ki', eq: 'ki', eqSajat: [0, 0, 0, 0, 0], visszavont: [], darabok: null,
     zene: { mod: 'ki', kezdS: 0, hangero: 40, videoHangero: 100, csakZene: false, ismetles: false, eq: 'ki', eqSajat: [0, 0, 0, 0, 0] },
     kep: { mod: 'ki', fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 } };
 }
