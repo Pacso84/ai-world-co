@@ -763,7 +763,7 @@ t('🌗 a Kép panel: négy csúszka a spec szerinti tartománnyal, felirattal; 
 t('🔒 az adatvédelmi kártya a zenét is említi, de csak a szerkesztővel együtt él; a mondat többi része a régi', () => {
   const Z = { en: ['Your video and music are processed on your own device and are never uploaded.', 'music'], hu: ['A videódat és a zenédet a saját eszközöd dolgozza fel, egyik sem töltődik fel sehova.'], es: ['Tu vídeo y tu música se procesan en tu propio dispositivo y nunca se suben.'] };
   for (const ny of NYELVEK) { const sz = vagoSzoveg(ny), veg = x => x.slice(x.indexOf('. ')); assert.ok(sz.szerk.priv.startsWith(Z[ny][0]), ny); assert.equal(veg(sz.szerk.priv), veg(sz.priv.p), ny); }
-  assert.ok(BUILD.includes('SZERKESZTO_BE ? vagoSzoveg(LANG).szerk.priv : vagoSzoveg(LANG).priv.p'));
+  assert.ok(BUILD.includes('SZERKESZTO_BE ? szerkSzoveg(vagoSzoveg(LANG), fotoResz(LANG)).priv : vagoSzoveg(LANG).priv.p'));
 });
 
 t('🌗 a fény/szín eszköz neve megmondja, mire való (12-25, a user: „a kép ikonnál a név nem jó”), és a hibaüzenet is ezt a nevet használja', () => {
@@ -777,8 +777,8 @@ t('🔌 a build: SZERKESZTO_BE ? szerkesztoHtml : vagoHtml, a cím/meta/név BE 
   const fv = BUILD.slice(BUILD.indexOf('function buildVideoCutterPage()'), BUILD.indexOf('function buildCreatorsPage()'));
   assert.ok(fv.length > 0, 'buildVideoCutterPage');
   assert.ok(/SZERKESZTO_BE\s*\?\s*szerkesztoHtml\(sz,/.test(fv) && /:\s*vagoHtml\(sz,/.test(fv), 'a kapcsoló választ a két lap között');
-  assert.ok(/SZERKESZTO_BE\s*\?\s*sz\.szerk\.title/.test(fv) && /SZERKESZTO_BE\s*\?\s*sz\.szerk\.meta/.test(fv), 'cím + meta a sz.szerk-ből');
-  assert.ok(/eszkozJsonLd\(nev,/.test(fv) && /SZERKESZTO_BE\s*\?[^\n]*sz\.szerk/.test(fv), 'a JSON-LD név is');
+  assert.ok(/szerk = szerkSzoveg\(sz, foto\)/.test(fv) && /SZERKESZTO_BE\s*\?\s*szerk\.title/.test(fv) && /SZERKESZTO_BE\s*\?\s*szerk\.meta/.test(fv), 'cím + meta a sz.szerk-ből');
+  assert.ok(/eszkozJsonLd\(nev,/.test(fv) && /SZERKESZTO_BE\s*\?[^\n]*szerk\.title\.split/.test(fv), 'a JSON-LD név is');
 });
 
 await Promise.all(jobb);

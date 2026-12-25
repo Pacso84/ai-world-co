@@ -144,6 +144,18 @@ export function reszek(jeloltek, max = RESZ_MAX) {
   return ki.sort((a, b) => b.tema - a.tema).slice(0, max);
 }
 
+/** Rajta fekszik-e a rész a fő témán (toll a papíron)? A képpontjai legalább felének két ellentétes oldalán is ott a fő téma. Az ilyen
+ *  rész a háttér kivételekor magától megmarad: nélküle a témában egy tárgy alakú lyuk tátongana (12-25, a papír és a toll). */
+export function rajtaVan(r, fo) {
+  const { w, h, d } = fo, n = w * h, irany = [new Uint8Array(n), new Uint8Array(n), new Uint8Array(n), new Uint8Array(n)];
+  const fut = (t, kezd, lep, db) => { let volt = 0; for (let i = 0, p = kezd; i < db; i++, p += lep) { if (d[p] > 0) volt = 1; t[p] = volt; } };
+  for (let y = 0; y < h; y++) { fut(irany[0], y * w, 1, w); fut(irany[1], y * w + w - 1, -1, w); }
+  for (let x = 0; x < w; x++) { fut(irany[2], x, w, h); fut(irany[3], x + w * (h - 1), -w, h); }
+  let ossz = 0, benn = 0;
+  for (let i = 0; i < n; i++) if (r.d[i] > 0) { ossz++; if ((irany[0][i] && irany[1][i]) || (irany[2][i] && irany[3][i])) benn++; }
+  return ossz > 0 && benn / ossz >= .5;
+}
+
 /** Az előre bejelölt fő téma indexe, −1, ha minden találat háttér. */
 export const foTema = lista => lista.findIndex(r => !r.hatter);
 
@@ -164,4 +176,21 @@ export function alfa(m, W, H, puha = .6) {
     }
   }
   return ki;
+}
+
+/** Kép-e a fájl (a típusa, vagy típus nélkül a kiterjesztése szerint). */
+export const kepFajl = f => !!f && (/^image\//.test(f.type || '') || (!f.type && /\.(jpe?g|png|webp|gif|avif|bmp|heic|heif)$/i.test(f.name || '')));
+
+/** Melyik maszkot kapja a látogató egy koppintásra? Elsőre a legmegbízhatóbbat; ha a már kijelölt részre koppint újra (`benne`),
+ *  a legnagyobb olyat, ami annak egy érezhetően kisebb darabja. Nincs ilyen → null. */
+export function valaszt(jeloltek, benne = null) {
+  if (!benne) return jeloltek.length ? jeloltek.reduce((a, b) => (b.jo > a.jo ? b : a)).m : null;
+  const n = maszkMeret(benne).px, jo = jeloltek.filter(j => { const px = maszkMeret(j.m).px; return px < .75 * n && kozos(j.m, benne) > BENNE * px; });
+  return jo.length ? jo.reduce((a, b) => (b.ter > a.ter ? b : a)).m : null;
+}
+
+/** Elvételnél a koppintott darab: a legnagyobb, ami a részből legalább a harmadát meghagyja (különben az egész rész eltűnne). */
+export function elvesz(jeloltek, resz) {
+  const n = maszkMeret(resz).px, jo = jeloltek.filter(j => kozos(j.m, resz) < .67 * n);
+  return jo.length ? jo.reduce((a, b) => (b.ter > a.ter ? b : a)).m : null;
 }

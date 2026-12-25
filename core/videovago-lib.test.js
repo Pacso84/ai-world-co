@@ -72,9 +72,9 @@ t('🎧 hang.js: a tisztítás a lib/gtcrn/ fájljait tölti, a worklet nevét i
 t('🔗 a transformers.js a rögzített jsDelivr-címről jön (nem a gitből), a worker pontosan ezt tölti (ellenőrizve)', () => {
   assert.equal(TF_CDN, `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${TF_VERZIO}/dist/transformers.min.js`);
   assert.ok(/^\d+\.\d+\.\d+$/.test(TF_VERZIO), 'rögzített verzió kell, nem „latest”/tartomány');
-  const w = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'felismero-worker.js'), 'utf-8');
-  assert.ok(w.includes("const TF_CDN = '" + TF_CDN + "';"), 'a felismero-worker.js nem a TF_CDN-t tölti (betűre)');
-  assert.ok(w.includes("const ORT_CDN = '" + ORT_CDN + "';"), 'a felismero-worker.js nem az ORT_CDN-t ismeri (betűre)');
+  const w = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'tf-konyvtar.js'), 'utf-8');
+  assert.ok(w.includes("const TF_CDN = '" + TF_CDN + "';"), 'a tf-konyvtar.js nem a TF_CDN-t tölti (betűre)');
+  assert.ok(w.includes("const ORT_CDN = '" + ORT_CDN + "';"), 'a tf-konyvtar.js nem az ORT_CDN-t ismeri (betűre)');
   assert.ok(!existsSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'lib', 'transformers.min.js')),
     'a transformers.min.js ne legyen a repóban (a GitHub push protection téves riasztása, 12-05)');
   assert.equal(ORT_CDN, `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERZIO}/dist/`);
@@ -88,7 +88,7 @@ t('🔐 SHA-384 lenyomat a jsDelivr-kódra: a konstans sha384- alakú, a worker 
   const ortNevek = Object.keys(ORT_SHA384).sort();
   assert.deepEqual(ortNevek, ['ort-wasm-simd-threaded.asyncify.mjs', 'ort-wasm-simd-threaded.asyncify.wasm', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']);
   for (const n of ortNevek) assert.match(ORT_SHA384[n], SRI, 'ORT_SHA384 ' + n);
-  const w = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'felismero-worker.js'), 'utf-8');
+  const w = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'tf-konyvtar.js'), 'utf-8');
   const kod = w.replace(/^\s*\/\/.*$/gm, '');   // csak a teljes soros megjegyzések (a https:// címek maradnak)
   assert.equal(/^\s*import\s[^;]*from\s*'https?:/m.test(kod), false, 'nincs ellenőrizetlen statikus import a CDN-ről');
   assert.ok(kod.includes("'" + TF_SHA384 + "'"), 'a worker a lib TF_SHA384-ét használja (betűre)');
@@ -120,7 +120,7 @@ t('🧷 a szerkesztő verziózott mappából töltődik (12-25: a 4 órás gyors
     for (const x of s.matchAll(/(?:from|import\(|new URL\()\s*'(\.\/[^']+)'/g)) { db++; assert.ok(van(join(m, x[1])), f + ' → ' + x[1]); }
   }
   assert.ok(db > 30, 'importok: ' + db);
-  const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8'); assert.ok(b.includes('vezerlo: `/assets/free/vago-${vagoVerzio()}/szerkeszto.js`') && b.includes('vagoVerzioMasol(OUT_ASSETS_DIR)'));
+  const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8'); assert.ok(b.includes("vezerlo: `/assets/free/vago-${vagoVerzio()}/${foto ? FOTO_VEZERLO : 'szerkeszto.js'}`") && b.includes('vagoVerzioMasol(OUT_ASSETS_DIR)'));
 });
 
 t('🏗️ a build meghívja a vagoLibMasol-t, és nincs npm-függőség a nagy csomagokra', () => {

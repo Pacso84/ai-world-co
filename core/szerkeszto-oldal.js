@@ -97,15 +97,15 @@ export const SZINPAD = { vil: '#1c1a16', sot: '#0f0d09', szoveg: '#f0e9d8', csik
 /** ✂️ A darabos csík jelei (12-24): a kijelölt darab kerete (az akcentus) és a beszúrásjelző — nem szöveg, ≥ 3:1 (a teszt számolja). */
 export const CSIK_SZIN = { kijelol: { vil: '#43705d', sot: '#7fb39b' }, beszur: { vil: '#1c1a16', sot: '#f0e9d8' } };
 
-const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // <script>-be ágyazott JSON: a „</” nem zárhatja le idő előtt a szkriptet
-const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');
+export const jsonBe = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
 // ── Ikonok: saját vonalas SVG (currentColor), a vázlat rajzai szerint; mindig felirat mellett, aria-hidden ──
-const svg = (d, extra = '') => `<svg class="sz-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"${extra}>${d}</svg>`;
+export const svg = (d, extra = '') => `<svg class="sz-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"${extra}>${d}</svg>`;
 // az eszköz-ikonok (dizájn-kör 1): a „D” minta i-csend / i-felirat / i-zaj / i-eq rajza — 24-es rács, vonal 1,75 (.sz-i--e)
-const eszkSvg = d => `<svg class="sz-i sz-i--e" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">${d}</svg>`;
-const IKON = {
+export const eszkSvg = d => `<svg class="sz-i sz-i--e" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">${d}</svg>`;
+export const IKON = {
   csend: eszkSvg('<path d="M3 9.5v5M6 7v10M9 10v4"/><path d="M15 8v8M18 10.5v3M21 9v6"/><path d="M12 4v2.2M12 10.9v2.2M12 17.8V20"/>'),
   felirat: eszkSvg('<rect x="2.8" y="4.5" width="18.4" height="15" rx="3.2"/><path d="M7 12.5h6.5M15.8 12.5H17M7 16h3M12.3 16H17"/>'),
   zaj: eszkSvg('<path d="M3 10.5v3M6.5 8v8M10 5.5v13M13.5 9v6"/><path d="M18.5 3.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M18 14.5v4"/>'),
@@ -298,7 +298,7 @@ const SZIN_CSS = Object.entries(ESZK_SZIN).map(([id, c]) => szinSzabaly('.sz-t-'
 // A sötét vászon (teljes nézet + ⛶ teljes képernyő): ugyanaz a szabálykészlet három helyre — asztali teljes nézetben a
 // színpadra, és a teljes képernyős színpadra (:fullscreen + a régebbi Safari -webkit- alakja; külön szabályként, mert egy
 // ismeretlen álosztály a vesszős listában az egész szabályt érvénytelenítené). A vásznon a szöveg és a fókuszkeret világos.
-const sotetSzinpad = sel => `${sel} { background: var(--sz-szinpad); color: var(--sz-szinpad-szoveg); }
+export const sotetSzinpad = sel => `${sel} { background: var(--sz-szinpad); color: var(--sz-szinpad-szoveg); }
 ${sel} .sz-rav { color: var(--ink); }
 ${sel} .sz-sav { background: var(--sz-szinpad-csik-alap); }
 ${sel} .sz-sav > i { background: var(--sz-szinpad-csik); }
@@ -641,8 +641,11 @@ ${KEPERNYO}
  * @param {object} sz  vagoSzoveg(lang)
  * @param {{lp?: string, hirdetes?: string, vezerlo?: string}} [opts]  vezerlo: a vezérlő címe (élesben a verziózott mappából, core/videovago-lib.js); lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
  */
-export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO } = {}) {
-  const v = sz.vago, s = sz.szerk;
+/** A lap szövegei; a fotó móddal (core/foto-oldal.js fotoResz) a cím, a gomb és az adatvédelem a fotót is említi. */
+export const szerkSzoveg = (sz, foto) => (foto ? { ...sz.szerk, ...foto.szerk } : sz.szerk);
+
+export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO, foto = null } = {}) {
+  const v = sz.vago, s = szerkSzoveg(sz, foto);
   // a vezérlő minden szövegét az oldalból kapja (nem tölt le semmit), JSON-ként: a teljes `szerk` + a régi `vago`
   // részek, amiket a szerkesztő újrahasznosít (haladás-fázisok, hibák, modell-méret, nyelvek, stílusnevek, megosztás)
   const adat = {
@@ -660,7 +663,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
         <p class="sz-allas" data-allas>${esc(e.id === 'zene' ? s.allas.zene : s.allas.ki)}</p>
         ${panelTorzs(e.id, s, v)}
       </section>`;
-  return `<style id="szCss">${CSS}</style>
+  return `<style id="szCss">${CSS}${foto ? foto.css : ''}</style>
 <div class="fx-page sz-page">
   <a class="fx-vissza-link" href="${lp}/${VAGO_UTAK.muhely}">← ${esc(v.back)}</a>
   <section class="fx-top sz-top">
@@ -714,7 +717,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       </div>
       <div class="sz-szinpad">
         <div class="sz-huzd" id="szHuzd">
-          <input type="file" id="szFajl" class="sz-rejtett" accept="video/*" tabindex="-1" aria-label="${esc(s.valassz)}">
+          <input type="file" id="szFajl" class="sz-rejtett" accept="${foto ? foto.accept : 'video/*'}" tabindex="-1" aria-label="${esc(s.valassz)}">
           <button type="button" class="sz-gomb sz-gomb--fo sz-valassz" id="szValassz">${IKON.valassz}<span class="sz-gomb-l">${esc(s.valassz)}</span></button>
           <p class="sz-huzd-sz">${esc(s.huzd)}</p>
           <ul class="sz-sorok"><li>${esc(s.sor1)}</li><li>${esc(s.sor2)}</li><li>${esc(s.sor3)}</li></ul>
@@ -759,11 +762,11 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       <div class="sz-ikonsor" id="szIkonsor" role="group" aria-labelledby="szEszkFej">
         ${ESZKOZOK.map(e => eszkozGomb(e, s, 'ikon')).join('\n        ')}
       </div>
-    </div>
+    </div>${foto ? '\n    ' + foto.html : ''}
   </div>
   <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}</p>
   ${hirdetes}
-  <p class="sz-lab">${esc(v.lic)} ${LICENCEK.map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
+  <p class="sz-lab">${esc(v.lic)} ${[...LICENCEK, ...(foto ? foto.licencek : [])].map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
 </div>
 <script type="application/json" id="szSz">${jsonBe(adat)}</script>
 <script>${betoltoJs(vezerlo)}</script>`;

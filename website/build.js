@@ -69,7 +69,8 @@ import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
 import { vagoLibMasol, vagoVerzio, vagoVerzioMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
-import { SZERKESZTO_BE, szerkesztoHtml } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
+import { fotoResz, FOTO_VEZERLO } from '../core/foto-oldal.js';   // 📷 2026-12-25: fotó mód a szerkesztőben (FOTO_MOD_BE; KI = a mai lap)
+import { SZERKESZTO_BE, szerkesztoHtml, szerkSzoveg } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
 import { vagoSzoveg } from '../core/videovago-szoveg.js';
 import { KVIZ_BE, KVIZ_ATIRANYITAS } from '../core/kviz.js';   // 🧭 2026-12-08: a kvíz megszűnt (user) → 301 /tools
 import { MI_CIMKE_BE, MI_CIMKE_UT, miCimkeHtml } from '../core/mi-cimke-oldal.js';   // 🏷️ 2026-12-08: „Kell-e MI-címke?” segítő (a kapcsoló KI)
@@ -3492,12 +3493,13 @@ function buildPromptBuilderPage() {
 function buildVideoCutterPage() {
   const sz = vagoSzoveg(LANG);
   const opts = { lp: langPrefix(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG) };
-  const cim = SZERKESZTO_BE ? sz.szerk.title : sz.vago.title;
-  const leiras = SZERKESZTO_BE ? sz.szerk.meta : sz.vago.meta;
-  const nev = SZERKESZTO_BE ? sz.szerk.title.split(':')[0] : sz.vago.name;
+  const foto = SZERKESZTO_BE ? fotoResz(LANG) : null, szerk = szerkSzoveg(sz, foto);
+  const cim = SZERKESZTO_BE ? szerk.title : sz.vago.title;
+  const leiras = SZERKESZTO_BE ? szerk.meta : sz.vago.meta;
+  const nev = SZERKESZTO_BE ? szerk.title.split(':')[0] : sz.vago.name;
   return pageShell({ title: `${cim} — ${SITE.name}`, description: leiras, noIntro: true,
     pagePath: `${VAGO_UTAK.vago}.html`, jsonld: eszkozJsonLd(nev, leiras, VAGO_UTAK.vago),
-    bodyContent: SZERKESZTO_BE ? szerkesztoHtml(sz, { ...opts, vezerlo: `/assets/free/vago-${vagoVerzio()}/szerkeszto.js` }) : vagoHtml(sz, opts) });
+    bodyContent: SZERKESZTO_BE ? szerkesztoHtml(sz, { ...opts, foto, vezerlo: `/assets/free/vago-${vagoVerzio()}/${foto ? FOTO_VEZERLO : 'szerkeszto.js'}` }) : vagoHtml(sz, opts) });
 }
 function buildCreatorsPage() {
   const sz = vagoSzoveg(LANG);
@@ -3710,7 +3712,7 @@ function buildPrivacyPage() {
     kartya('👍', 'privFbH', 'privFbP'),
     kartya('💬', 'privCsH', 'privCsP'),
     kartya('📱', 'privLocalH', 'privLocalP'),
-    ...(KREATOR_MUHELY_BE ? [kartyaSzoveg('🎬', vagoSzoveg(LANG).priv.h, SZERKESZTO_BE ? vagoSzoveg(LANG).szerk.priv : vagoSzoveg(LANG).priv.p)] : []),   // 🎬 2026-12-06: videóvágó adatvédelmi kártya (kapcsoló mögött)
+    ...(KREATOR_MUHELY_BE ? [kartyaSzoveg('🎬', vagoSzoveg(LANG).priv.h, SZERKESZTO_BE ? szerkSzoveg(vagoSzoveg(LANG), fotoResz(LANG)).priv : vagoSzoveg(LANG).priv.p)] : []),   // 🎬 2026-12-06: videóvágó adatvédelmi kártya (kapcsoló mögött)
     SUPPORT.enabled || (PACKS.enabled && !PACKS.free) ? kartya('☕', 'privPayH', 'privPayP') : '',
     hirdetes,
     PARTNER.be ? kartya('🛒', 'privAffH', 'privAffP') : '',

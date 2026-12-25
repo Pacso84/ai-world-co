@@ -1,6 +1,6 @@
 // 📷 Fotó mód — a tiszta mag tesztjei (2026-12-25). Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
-import { maszkMeret, unio, kivon, ecset, lyukTomes, racs, pontKell, foltTisztit, jelolt, reszek, foTema, megtartott, alfa } from './foto-mag.js';
+import { maszkMeret, unio, kivon, ecset, lyukTomes, racs, pontKell, foltTisztit, jelolt, reszek, foTema, rajtaVan, megtartott, alfa } from './foto-mag.js';
 
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
@@ -55,6 +55,10 @@ t('ugyanaz kétszer = egy rész; csak hátteres kép → nincs fő téma; legfel
   assert.equal(foTema(reszek([j(doboz(0, 40, 80, 60))])), -1); assert.equal(foTema([]), -1);
   const sok = []; for (let y = 0; y < 3; y++) for (let x = 0; x < 5; x++) sok.push(j(doboz(5 + x * 14, 5 + y * 17, 13 + x * 14, 15 + y * 17)));
   assert.equal(reszek(sok).length, 8);
+});
+t('🐛 12-25 a toll a papíron megmarad a papírral; a tárgy mellett álló rész nem', () => {
+  const papir = kivon(doboz(10, 10, 70, 50), doboz(25, 20, 55, 28));
+  assert.equal(rajtaVan(doboz(25, 20, 55, 28), papir), true); assert.equal(rajtaVan(doboz(71, 15, 79, 40), papir), false); assert.equal(rajtaVan(doboz(20, 51, 60, 58), papir), false);
 });
 t('választás nélkül nincs háttérkivétel (nem lesz üres kép)', () => assert.equal(megtartott([]), null));
 t('🐛 12-25 szellemkép: az elszórt folt eltűnik, a bizonytalan háttér teljesen átlátszó; a kis KIVÁLASZTOTT tárgy marad', () => {
