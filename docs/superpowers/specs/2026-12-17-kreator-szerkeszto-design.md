@@ -178,6 +178,13 @@ kezelni.” A képre koppintás MINDIG kijelöl (első koppintáskor kérdez: �
 A kijelölés körvonallal látszik, mellette egy **művelet-sáv**: **Eltüntetés · Mozgatás · Fény · Háttér mögé**.
 Pontosítás: „**Hozzáad | Elvesz**” választó, majd újabb koppintások.
 
+**A részek listája MINDIG látszik (user, 12-25: „mutassa a rétegeket!”, „ki lehessen szedni a hátteret is!”):** nem csak
+koppintás után telik meg. „Részek megkeresése” gomb → a gép magától felkínálja a talált részeket bélyegképpel; a
+„Háttér” az első perctől külön sor, saját **Kivétel** gombbal. Soronként: be/ki (látszik-e), Eltüntetés, Fény, törlés a
+listából; két rész összevonható. Mérés 12-25: a fő tárgyakat megtalálja, de darabol és hátteret is részként ad → az
+automatikus találat csak JAVASLAT, a koppintás + Hozzáad/Elvesz + ecset pontosítja; a háttér kivétele a
+kiválasztott fő részekből számol, SOHA nem az összes automatikus találatból.
+
 | Ikon / eszköz | Panel | Modell (csak az első használatkor töltődik) |
 |---|---|---|
 | ◧ Részek a képen | bélyegképes lista; soronként: Eltüntetés · Fény (csúszkák: Fényerő, Kontraszt, Telítettség, Elmosás) | — |
