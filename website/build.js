@@ -3710,7 +3710,7 @@ function buildPrivacyPage() {
     kartya('👍', 'privFbH', 'privFbP'),
     kartya('💬', 'privCsH', 'privCsP'),
     kartya('📱', 'privLocalH', 'privLocalP'),
-    ...(KREATOR_MUHELY_BE ? [kartyaSzoveg('🎬', vagoSzoveg(LANG).priv.h, vagoSzoveg(LANG).priv.p)] : []),   // 🎬 2026-12-06: videóvágó adatvédelmi kártya (kapcsoló mögött)
+    ...(KREATOR_MUHELY_BE ? [kartyaSzoveg('🎬', vagoSzoveg(LANG).priv.h, SZERKESZTO_BE ? vagoSzoveg(LANG).szerk.priv : vagoSzoveg(LANG).priv.p)] : []),   // 🎬 2026-12-06: videóvágó adatvédelmi kártya (kapcsoló mögött)
     SUPPORT.enabled || (PACKS.enabled && !PACKS.free) ? kartya('☕', 'privPayH', 'privPayP') : '',
     hirdetes,
     PARTNER.be ? kartya('🛒', 'privAffH', 'privAffP') : '',

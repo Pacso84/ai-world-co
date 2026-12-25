@@ -138,6 +138,7 @@ const EN = {
     rav2: '2 Take a look',
     rav3: '3 Download it',
     ravBezar: 'Got it',
+    priv: 'Your video and music are processed on your own device and are never uploaded. The first time you use it, your browser downloads a speech-recognition model from Hugging Face and the processing code from jsDelivr; like any website you visit, these services can see your IP address.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
     sugo: 'Help',
     sugoSzoveg: '1 Add your video. 2 Turn on what you want with the icons. 3 Download the result. Everything stays on your device.',
     letolt: 'Download',
@@ -164,7 +165,7 @@ const EN = {
     csik: {
       csoport: 'Cut and arrange', reszek: 'Parts of the video', darab: 'Part {n}, {h}',
       vag: 'Cut here', duplaz: 'Duplicate', torol: 'Delete', balra: 'Earlier', jobbra: 'Later',
-      kesz: 'Final length: {a}', keszCsend: 'Final length: {a} ({b} with the cut silences)',
+      kesz: 'Final length: {a}', keszCsend: 'Final length: {a} ({b} including silences)',
       tippVag: 'Move the red line to the right spot, then cut.', tippEger: 'Drag the parts into the order you want.', tippUjj: 'Hold a part, then drag it to its new place.',
       kivagvaKijelol: '{a}–{b} cut — tap to select this part', megtartvaKijelol: '{a}–{b} kept — tap to select this part',
       csendTipp: 'To keep a silence, tap its part first, then the striped area.',
@@ -375,6 +376,7 @@ const HU = {
     rav2: '2 Nézd meg',
     rav3: '3 Töltsd le',
     ravBezar: 'Értem',
+    priv: 'A videódat és a zenédet a saját eszközöd dolgozza fel, és soha nem töltődnek fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások — mint minden meglátogatott weboldal — látják az IP-címedet.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
     sugo: 'Súgó',
     sugoSzoveg: '1 Add hozzá a videódat. 2 Az ikonokkal kapcsold be, amit kérsz. 3 Töltsd le az eredményt. Minden a gépeden marad.',
     letolt: 'Letöltés',
@@ -610,6 +612,7 @@ const ES = {
     rav2: '2 Míralo',
     rav3: '3 Descárgalo',
     ravBezar: 'Entendido',
+    priv: 'Tu vídeo y tu música se procesan en tu propio dispositivo y nunca se suben. La primera vez que lo usas, tu navegador descarga un modelo de reconocimiento de voz desde Hugging Face y el código de procesamiento desde jsDelivr; como cualquier sitio web que visitas, estos servicios pueden ver tu dirección IP.',   // a /privacy kártyája, amint a szerkesztő él (website/build.js); addig a priv.p
     sugo: 'Ayuda',
     sugoSzoveg: '1 Añade tu vídeo. 2 Activa lo que quieras con los iconos. 3 Descarga el resultado. Todo se queda en tu dispositivo.',
     letolt: 'Descargar',
@@ -634,7 +637,7 @@ const ES = {
     csik: {
       csoport: 'Cortar y ordenar', reszek: 'Partes del vídeo', darab: 'Parte {n}, {h}',
       vag: 'Cortar', duplaz: 'Duplicar', torol: 'Eliminar', balra: 'Adelantar', jobbra: 'Atrasar',
-      kesz: 'Duración final: {a}', keszCsend: 'Duración final: {a} ({b} con los silencios cortados)',
+      kesz: 'Duración final: {a}', keszCsend: 'Duración final: {a} ({b} contando los silencios)',
       tippVag: 'Lleva la línea roja al punto y corta.', tippEger: 'Arrastra las partes para ordenarlas.', tippUjj: 'Mantén presionada una parte y arrástrala a su sitio.',
       kivagvaKijelol: '{a}–{b} cortado: toca para seleccionar la parte', megtartvaKijelol: '{a}–{b} conservado: toca para seleccionar la parte',
       csendTipp: 'Para conservar un silencio, toca primero su parte y luego la franja rayada.',

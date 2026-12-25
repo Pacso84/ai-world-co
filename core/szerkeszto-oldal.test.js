@@ -314,6 +314,7 @@ t('🌗 a szerkesztő színpárjai ≥ 4,5:1 (WCAG AA), világos és sötét mó
 // ── DIZÁJN-KÖR 1 (2026-12-21): a user az előnézetre: „az ikonok … nagyon gagyi! kéne jobb dizájn!” → a jóváhagyott „D” minta
 // (.superpowers/sdd/2026-12-17-kreator-szerkeszto-1-resz/dizajn-D-minta.html): új ikon + eszközszín + mini-előkép.
 // A minta ikon-rajzai SZÓ SZERINT (a minta-fájl nincs a repóban, ezért itt rögzítve):
+const BUILD = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8').replace(/\r\n/g, '\n');
 const MINTA_IKON = {
   csend: ['M3 9.5v5M6 7v10M9 10v4', 'M15 8v8M18 10.5v3M21 9v6', 'M12 4v2.2M12 10.9v2.2M12 17.8V20'],
   felirat: ['<rect x="2.8" y="4.5" width="18.4" height="15" rx="3.2"/>', 'M7 12.5h6.5M15.8 12.5H17M7 16h3M12.3 16H17'],
@@ -748,8 +749,13 @@ t('🌗 a Kép panel: négy csúszka a spec szerinti tartománnyal, felirattal; 
   }
 });
 
+t('🔒 az adatvédelmi kártya a zenét is említi, de csak a szerkesztővel együtt él; a mondat többi része a régi', () => {
+  const Z = { en: ['Your video and music are processed on your own device and are never uploaded.', 'music'], hu: ['A videódat és a zenédet a saját eszközöd dolgozza fel, és soha nem töltődnek fel sehova.'], es: ['Tu vídeo y tu música se procesan en tu propio dispositivo y nunca se suben.'] };
+  for (const ny of NYELVEK) { const sz = vagoSzoveg(ny), veg = x => x.slice(x.indexOf('. ')); assert.ok(sz.szerk.priv.startsWith(Z[ny][0]), ny); assert.equal(veg(sz.szerk.priv), veg(sz.priv.p), ny); }
+  assert.ok(BUILD.includes('SZERKESZTO_BE ? vagoSzoveg(LANG).szerk.priv : vagoSzoveg(LANG).priv.p'));
+});
+
 // ===== a build-bekötés (forrás-vizsgálat, mint a videovago-oldal.test.js) =====
-const BUILD = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8').replace(/\r\n/g, '\n');
 t('🔌 a build: SZERKESZTO_BE ? szerkesztoHtml : vagoHtml, a cím/meta/név BE esetén a sz.szerk-ből', () => {
   assert.ok(/import \{[^}]*SZERKESZTO_BE[^}]*szerkesztoHtml[^}]*\} from '\.\.\/core\/szerkeszto-oldal\.js'|import \{[^}]*szerkesztoHtml[^}]*SZERKESZTO_BE[^}]*\} from '\.\.\/core\/szerkeszto-oldal\.js'/.test(BUILD), 'import');
   const fv = BUILD.slice(BUILD.indexOf('function buildVideoCutterPage()'), BUILD.indexOf('function buildCreatorsPage()'));

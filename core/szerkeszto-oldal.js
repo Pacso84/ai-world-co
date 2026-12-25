@@ -572,6 +572,8 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-ib .sz-rovid { display: inline; }
   .sz-ib .sz-allapot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+/* 360 px körül a leghosszabb nevek („Silencios” | „Subtítulos”) is elférjenek egymás mellett */
+@media (max-width: 380px) { .sz-ib .sz-eszk-sz b { font-size: 11px; letter-spacing: -.01em; } }
 /* alacsony telefonon nyitott lapnál a rávezető sáv enged: a ▶, a videó és az ikonsor marad, a lapnak is jut hely (csukva visszajön) */
 @media (max-width: 1023px) and (max-height: 760px) {
   #szApp:has(#szPanel[data-lap="nyitott"]) .sz-rav { display: none; }
