@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-25T15:31:45.164Z",
+  "at": "2026-12-25T20:27:02.528Z",
   "nap": "2026-12-25",
-  "hivasok": 93,
+  "hivasok": 102,
   "bukott": 0,
-  "osszMp": 800.8,
+  "osszMp": 903.4,
   "veszettMp": 0,
   "leglassabb": {
-    "agent": "fact-check",
+    "agent": "source-scout",
     "provider": "openrouter",
     "model": "minimax/minimax-m2.5",
-    "mp": 27.6,
+    "mp": 30.7,
     "ok": true,
     "tullepes": false
   },

@@ -1,15 +1,22 @@
 {
   "_meta": {
-    "generated_at": "2026-12-18T20:21:17.552Z",
+    "generated_at": "2026-12-25T20:25:27.740Z",
     "generated_by": "source-scout agent v3.0 (megbízhatóság-kapu)",
     "note": "JAVASLATOK új, MEGBÍZHATÓ hivatalos forrásokra. A felhasználó/főnök dönti el, melyiket adjuk a sources/rss-feeds.json-hoz (enabled:true-val). Minden jelölt megbízhatósági pontszámmal + indoklással.",
     "min_score": 100,
-    "checked_orgs": 5,
+    "checked_orgs": 15,
     "newly_discovered": 0,
     "uj_most": 0,
-    "ures_futasok": 5,
-    "rejected_count": 0,
-    "rejected_examples": []
+    "ures_futasok": 6,
+    "rejected_count": 1,
+    "rejected_examples": [
+      {
+        "name": "Grok",
+        "host": "grok.com",
+        "reason": "pont 94 < 100",
+        "score": 94
+      }
+    ]
   },
   "user_rejected_hosts": [
     "aisingapore.org",
