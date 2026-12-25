@@ -302,7 +302,7 @@ const sotetSzinpad = sel => `${sel} { background: var(--sz-szinpad); color: var(
 ${sel} .sz-rav { color: var(--ink); }
 ${sel} .sz-sav { background: var(--sz-szinpad-csik-alap); }
 ${sel} .sz-sav > i { background: var(--sz-szinpad-csik); }
-${sel} .sz-video canvas { border-radius: 8px; box-shadow: 0 8px 32px rgba(0, 0, 0, .5); }
+${sel} .sz-video canvas { border-radius: 8px; }
 ${sel} .sz-sarok button { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 1px 4px rgba(0, 0, 0, .4); }
 ${sel} button:focus-visible { outline-color: var(--sz-szinpad-szoveg); }`;
 const SOTET_SZINPAD = [
@@ -320,7 +320,7 @@ const kepernyos = sel => `#szApp ${sel} { display: flex; padding: max(10px, env(
 const KEPERNYO = ['.sz-szinpad:fullscreen', '.sz-szinpad:-webkit-full-screen', '.sz-szinpad[data-kepernyo]'].map(kepernyos).join('\n')
   + `\n#szApp .sz-szinpad[data-kepernyo] { position: fixed; inset: 0; z-index: 130; }\nhtml[data-sz-kepernyo], html[data-sz-kepernyo] body { overflow: hidden; }`;
 const CSS = `
-.sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-vaszon: #000; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e;
+.sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e;
   --sz-c: var(--sz-akc); --sz-c-szoveg: var(--sz-akc-szoveg); --sz-c-ra: var(--sz-feher); --sz-szinpad: ${SZINPAD.vil}; --sz-szinpad-szoveg: ${SZINPAD.szoveg};
   --sz-szinpad-csik: ${SZINPAD.csik}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil}; --sz-kijelol: ${CSIK_SZIN.kijelol.vil}; --sz-beszur: ${CSIK_SZIN.beszur.vil}; }
 [data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; --sz-szinpad: ${SZINPAD.sot}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot}; --sz-kijelol: ${CSIK_SZIN.kijelol.sot}; --sz-beszur: ${CSIK_SZIN.beszur.sot}; }
@@ -395,9 +395,10 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-sorok { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--sz-halvany); }
 .sz-rav { align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 6px 8px 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 700; }
 .sz-rav ol { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
-/* 12-25 (user: „a videó ablak lehetne nagyobb”): a vászon a saját képpontméreténél nagyobbra is nő, kitölti a helyet; --sz-kepar: szélesség / magasság (elonezet.js) */
-.sz-video { position: relative; flex: 1; align-self: stretch; min-height: 0; container-type: size; }
-.sz-video canvas { position: absolute; inset: 0; display: block; width: min(100cqw, 100cqh * var(--sz-kepar, 1.7778)); height: auto; max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; border-radius: 12px; background: var(--sz-vaszon); touch-action: manipulation; }
+/* 12-25 (user: „a videó ablak lehetne nagyobb”): a vászon a saját képpontméreténél nagyobbra is nő, kitölti a helyet.
+   NEM cqw/cqh egységgel: telefonon, magas panel mellett a böngésző 0-nak vette, és a videó eltűnt (12-25, élesben) */
+.sz-video { position: relative; flex: 1; align-self: stretch; min-height: 0; }
+.sz-video canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 12px; touch-action: manipulation; }
 .sz-sarok { position: absolute; top: 8px; right: 8px; z-index: 1; display: flex; gap: 6px; }
 .sz-sarok button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .2); cursor: pointer; }
 .sz-sarok button:disabled { opacity: .45; cursor: default; }

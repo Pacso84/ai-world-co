@@ -236,7 +236,7 @@ const EN = {
         hatastalan: 'Only the music plays now, so this has no effect. Turn off “Music only” in the Music tool to use it.'
       },
       kep: {
-        nev: 'Picture',
+        nev: 'Light & color', rovid: 'Light',
         magyaraz: 'Makes your video brighter, sharper or more colorful.',
         opc: { ki: 'Off', auto: 'Automatic', sajat: 'Custom' },
         fenyero: 'Brightness',
@@ -248,7 +248,7 @@ const EN = {
         meri: 'Checking the picture…',
         nincsMit: 'The picture already looks good, so nothing was changed. You can still adjust it yourself.',
         hibaAuto: "The picture couldn't be checked this time. Use the sliders instead, or tap “Automatic” again.",
-        hibaKesz: "The picture couldn't be adjusted, so the video isn't ready. Try again, or turn the Picture tool off.",
+        hibaKesz: "The picture couldn't be adjusted, so the video isn't ready. Try again, or turn the Light & color tool off.",
         nincs: "Picture adjustments aren't available in this browser."
       }
     },
@@ -472,7 +472,7 @@ const HU = {
         hatastalan: 'Most csak a zene szól, ezért ennek nincs hatása. Ha mégis kell, a Zene eszköznél kapcsold ki a „Csak a zene” gombot.'
       },
       kep: {
-        nev: 'Kép',
+        nev: 'Fény és szín', rovid: 'Fény',   // 12-25, a user: a „Kép” nem mondja meg, mire való
         magyaraz: 'Világosabbá, élesebbé vagy színesebbé teszi a videódat.',
         opc: { ki: 'Ki', auto: 'Automatikus', sajat: 'Saját' },
         fenyero: 'Fényerő',
@@ -484,7 +484,7 @@ const HU = {
         meri: 'A kép vizsgálata…',
         nincsMit: 'A kép így is jó, ezért nem változott semmi. Kézzel azért állíthatsz rajta.',
         hibaAuto: 'Most nem sikerült megvizsgálni a képet. Állítsd be a csúszkákkal, vagy koppints újra az „Automatikus” gombra.',
-        hibaKesz: 'A képet nem sikerült kijavítani, ezért a videó nem készült el. Próbáld újra, vagy kapcsold ki a Kép eszközt.',
+        hibaKesz: 'A képet nem sikerült kijavítani, ezért a videó nem készült el. Próbáld újra, vagy kapcsold ki a Fény és szín eszközt.',
         nincs: 'Ebben a böngészőben a képjavítás nem érhető el.'
       }
     },
@@ -708,7 +708,7 @@ const ES = {
         hatastalan: 'Ahora solo suena la música, así que esto no tiene efecto. Si lo necesitas, desactiva «Solo la música» en la herramienta Música.'
       },
       kep: {
-        nev: 'Imagen',
+        nev: 'Luz y color', rovid: 'Luz',
         magyaraz: 'Hace que tu vídeo se vea más claro, nítido o colorido.',
         opc: { ki: 'Desactivado', auto: 'Automático', sajat: 'Personalizado' },
         fenyero: 'Brillo',
@@ -720,7 +720,7 @@ const ES = {
         meri: 'Revisando la imagen…',
         nincsMit: 'La imagen ya se ve bien, así que no cambió nada. Aun así, puedes ajustarla tú.',
         hibaAuto: 'Esta vez no se pudo revisar la imagen. Usa los controles deslizantes o toca «Automático» otra vez.',
-        hibaKesz: 'No se pudo ajustar la imagen, así que el vídeo no está listo. Inténtalo de nuevo o desactiva la herramienta Imagen.',
+        hibaKesz: 'No se pudo ajustar la imagen, así que el vídeo no está listo. Inténtalo de nuevo o desactiva la herramienta Luz y color.',
         nincs: 'Los ajustes de imagen no están disponibles en este navegador.'
       }
     },

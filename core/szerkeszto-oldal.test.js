@@ -222,7 +222,7 @@ t('🎨 a CSS: telefon-töréspont 1023 px, 100svh, max-height: 45%, asztali rá
   assert.equal(/var\(--accent\b/.test(c), false, 'a lap --accent-je (#5f8a76) helyett a szerkesztő saját akcentusa');
   assert.ok(c.includes('#43705d') && c.includes('#6b6454'), 'a világos akcentus és halvány szöveg');
   assert.ok(/\[data-theme="dark"\] \.sz-[^{]*\{[^}]*#9a9388/.test(c) && /\[data-theme="dark"\] \.sz-[^{]*\{[^}]*#7fb39b/.test(c), 'sötét mód: [data-theme="dark"] .sz-… halvány + akcentus-szöveg');
-  assert.ok(/max-width: 100%/.test(c) && /max-height: 100%/.test(c) && /object-fit: contain/.test(c), 'a canvas kifér');
+  assert.ok(/\.sz-video canvas \{[^}]*width: 100%; height: 100%; object-fit: contain/.test(c), 'a canvas kifér');
   assert.ok(/min-height: 44px/.test(c), 'érintési cél ≥ 44 px');
 });
 
@@ -585,7 +585,8 @@ t('🖥️ teljes nézet a lapon: ✕ a felső sáv BAL szélén, ⤢ a felső s
 
 t('🖥️ a videó kitölti a helyét (a kis felbontású is), a teljes képernyő mindhárom alakja kap tekerősávot (12-25, user: „a videó ablak lehetne nagyobb”)', () => {
   const c = css(html);
-  assert.ok(c.includes('container-type: size') && c.includes('width: min(100cqw, 100cqh * var(--sz-kepar, 1.7778))'));
+  assert.match(c, /\.sz-video canvas \{ position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain;/);
+  assert.ok(!/\d+cq[wh]\b/.test(c.replace(/\/\*[\s\S]*?\*\//g, '')), 'cqw/cqh TILOS: telefonon nyitott panelnél a videó 0×0 lett (12-25, élesben)');
   for (const s of [':fullscreen', ':-webkit-full-screen', '[data-kepernyo]']) assert.ok(c.includes('#szApp .sz-szinpad' + s + ' .sz-tekero { display: block'), s);
 });
 
@@ -761,6 +762,11 @@ t('🔒 az adatvédelmi kártya a zenét is említi, de csak a szerkesztővel eg
   const Z = { en: ['Your video and music are processed on your own device and are never uploaded.', 'music'], hu: ['A videódat és a zenédet a saját eszközöd dolgozza fel, egyik sem töltődik fel sehova.'], es: ['Tu vídeo y tu música se procesan en tu propio dispositivo y nunca se suben.'] };
   for (const ny of NYELVEK) { const sz = vagoSzoveg(ny), veg = x => x.slice(x.indexOf('. ')); assert.ok(sz.szerk.priv.startsWith(Z[ny][0]), ny); assert.equal(veg(sz.szerk.priv), veg(sz.priv.p), ny); }
   assert.ok(BUILD.includes('SZERKESZTO_BE ? vagoSzoveg(LANG).szerk.priv : vagoSzoveg(LANG).priv.p'));
+});
+
+t('🌗 a fény/szín eszköz neve megmondja, mire való (12-25, a user: „a kép ikonnál a név nem jó”), és a hibaüzenet is ezt a nevet használja', () => {
+  const nevek = { en: ['Light & color', 'Light'], hu: ['Fény és szín', 'Fény'], es: ['Luz y color', 'Luz'] };
+  for (const ny of NYELVEK) { const k = vagoSzoveg(ny).szerk.eszk.kep; assert.deepEqual([k.nev, k.rovid], nevek[ny]); assert.ok(k.hibaKesz.includes(k.nev), ny); }
 });
 
 // ===== a build-bekötés (forrás-vizsgálat, mint a videovago-oldal.test.js) =====

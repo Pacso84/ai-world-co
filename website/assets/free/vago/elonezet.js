@@ -88,7 +88,6 @@ export function elonezetLetrehoz(el, S, st, cb) {
       const k = Math.min(1, (matchMedia('(min-width: 1024px)').matches ? ELO_ASZTAL : ELO_MAX) / Math.max(vw, vh));
       elo.w = Math.max(2, Math.round(vw * k)); elo.h = Math.max(2, Math.round(vh * k));
       el.vaszon.width = elo.w; el.vaszon.height = elo.h;
-      el.vaszon.style.setProperty('--sz-kepar', String(elo.w / elo.h));   // a CSS ebből tudja kitölteni a helyet
       elo.ctx = el.vaszon.getContext('2d');
       kepEldob();
       eloPoziciora();
