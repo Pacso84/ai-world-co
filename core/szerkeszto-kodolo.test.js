@@ -166,6 +166,20 @@ await t('🛟 zene-hiba (keverés, modul, memória, nincs hangkódoló): az expo
   await zenevel({ hang: HANG, kever: rossz }, { zeneHiba: () => { throw new Error('felület'); } }); jo(minta()); await zenevel({ hang: HANG, kever: rossz }, { zeneHiba: undefined }); jo(minta());
 });
 
+// 12-24, döntés: amit a látogató elnémított vagy lehalkított, az zene-hibánál sem kerülhet teljes hangerővel a megosztott fájlba
+await t('🔇 zene-hibánál a videó hangja a beállított hangerővel megy tovább; elnémítva (Csak a zene, 0 %) a kész videó néma', async () => {
+  const vart = vartIdok(ATRENDEZETT), rossz = async () => { throw new Error('memoria'); };
+  for (const [nev, f] of [['keverés', { kever: rossz }], ['modul', { nincsModul: true }], ['memória a gyűjtésnél', { puffHiba: true }]]) for (const video of [0, 0.5, 1]) {
+    const { k, jelez } = await zenevel({ hang: HANG, ...f }, { zene: { ...DAL, gain: { video, zene: 1 } } }), m = minta(), n = nev + ' ' + video;
+    assert.deepEqual(jelez, ['hiba'], n); assert.equal(k.hangZar, 1, n); assert.ok(k.ki.length > 200, n);
+    if (!video) { assert.equal(m.length, 0, n + ': semmi nem íródik a hangsávba'); continue; }
+    assert.equal(m.length, vart.length, n); m.forEach((x, i) => assert.ok(Math.abs(x - vart[i] * video) < 1e-6, n + ' ' + i + '. minta: ' + x));
+    assert.ok(k.hangKi.every(b => b.savok.every((s, c) => !c || s.every((x, i) => x === b.savok[0][i]))), n + ': minden csatorna');
+  }
+  const { k, jelez } = await zenevel({ kever: rossz }, { zene: { ...DAL, gain: { video: 0, zene: 1 } } }); assert.deepEqual(jelez, ['hiba'], 'hang nélküli videó'); assert.equal(k.hangKi.length, 0); assert.equal(k.hangZar, 1);
+  const { k: jo } = await zenevel({ hang: HANG }, { zene: { ...DAL, gain: { video: 0.5, zene: 1 } } }); assert.ok(minta().every(x => Math.abs(x - 0.7) < 1e-6), 'sikeres keverésnél nincs második halkítás'); assert.ok(Math.abs(jo.kevert.v.savok[0][100] - vart[100]) < 1e-6, 'a keverő a teljes hangerejű hangot kapja');
+});
+
 await t('⏹️ megszakítás keverés közben: AbortError, a zene-hiba nem szól, a hang nem íródik ki; a haladás közben is mozog', async () => {
   const c = new AbortController(); let kapott;
   const lassu = async (v, h, sr, z, jel) => { kapott = jel; await new Promise(r => setTimeout(r, 30)); c.abort(); throw new Error('leallt'); };
