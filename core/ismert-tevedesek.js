@@ -535,6 +535,36 @@ export const TEVEDESEK = [
       hu: { mind: [/egyéni utasítás/iu, /csak (?:az )?[*_]*új[*_]* beszélgetés/iu] },
       es: { mind: [/instrucciones personalizadas/iu, /(?:solo|sólo|únicamente) (?:se aplican|funcionan) (?:a|en) (?:los |las )?(?:[*_]*nuev[oa]s[*_]* (?:conversaciones|chats)|(?:conversaciones|chats) [*_]*nuev[oa]s)/iu] }
     }
+  },
+  // ── 2026-12-26, 2. kör (user: „írd át és javítsd mindhármat az őrrel együtt”) ──
+  {
+    id: 'alexa-szoba-menu-rutin',
+    leiras: 'Alexa: a szoba menüjéből nyíló „Add to Routine” — a rutin a More → Routines → Plus úton készül, a több szobás zene a Devices → Plus → Combine Speakers → Multi-Room Music úton (amazon.com/gp/help/customer/display.html?nodeId=GZ5U38E9GGBBWEM8; 12-26).',
+    javitas: 'Alexa app: there is no "Add to Routine" option in a room menu. Multi-room music: Devices → Plus → Combine Speakers → Multi-Room Music. Routines: More → Routines → Plus → Add an event → Add an action → Save.',
+    szovegben: /Alexa/,
+    nyelvek: { '*': { mind: [/Add to Routine(?![\p{L}])/u] }, hu: { mind: [/„?Hozzáadás rutinhoz/iu] }, es: { mind: [/(?:Añadir|Agregar) a (?:la |una )?rutina/iu] } }
+  },
+  {
+    id: 'genmoji-kisallat-foto',
+    leiras: 'Genmoji: „kisállatról nem választható fotó, csak szöveggel írható le” — az Apple szerint más dologról, például kisállatról készült fotó is hozzáadható (support.apple.com/guide/iphone/iph4e76f5667; 12-26).',
+    javitas: 'Genmoji can start from a photo of a pet, too ("Add a photo of something else, like a pet, nature, or food") — never say pets only work with a text description.',
+    szovegben: /Genmoji/,
+    nyelvek: {
+      en: { mind: [], egyik: [/(?<![\p{L}])pets (?:aren['’]t|are not|can['’]t be|cannot be) (?:selectable|selected|added)/iu, /for pets, (?:you['’]ll )?use a text description instead/iu, /(?<![\p{L}])pets[*_]*, because there['’]s no/iu] },
+      hu: { mind: [], egyik: [/(?:háziállatok|kisállatok) nem választhatók/iu, /(?:háziállatoknál|kisállatoknál) szöveges leírást/iu] },
+      es: { mind: [], egyik: [/mascotas no se pueden (?:seleccionar|elegir|añadir)/iu, /para mascotas, (?:usarás|usa) una descripción/iu] }
+    }
+  },
+  {
+    id: 'vscode-copilot-oldalsav-ikon',
+    leiras: 'VS Code: bejelentkezés a „bal oldalsáv Copilot ikonjával” — a belépés a címsor Sign In gombja, az Accounts menü vagy az állapotsor Copilot-ikonja (code.visualstudio.com/docs/setup/copilot; 12-26).',
+    javitas: 'VS Code: sign in to Copilot via Sign In in the title bar, the Accounts menu, or the Copilot icon in the Status Bar — not a Copilot icon in the left sidebar.',
+    szovegben: /VS Code|Visual Studio Code/,
+    nyelvek: {
+      en: { mind: [/Copilot[*_]* icon in (?:the )?(?:left )?sidebar/iu] },
+      hu: { mind: [/Copilot[*_]* ikon(?:t|ra|nál)? (?:a |az )?(?:bal )?oldal(?:i sáv|sáv)/iu] },
+      es: { mind: [/icono de [*_]*Copilot[*_]* en la barra lateral/iu] }
+    }
   }
 ];
 

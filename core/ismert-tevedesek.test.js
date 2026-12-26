@@ -487,6 +487,23 @@ await t('🕳️ 12-26 találgató útmutatók: megszűnt Cohere-funkciók, Grok
   van('chatgpt-egyeni-utasitas-csak-uj', 'Az egyéni utasítások csak az *új* beszélgetésekre érvényesek.', 'hu');
   van('chatgpt-egyeni-utasitas-csak-uj', 'Las instrucciones personalizadas solo se aplican a conversaciones nuevas.', 'es');
   // helyes megfogalmazások
+  // 12-26, 2. kör — a cikkekből kivett valódi hibás mondatok
+  van('alexa-szoba-menu-rutin', 'In the Alexa app, tap Add to Routine (or the equivalent option in your app version).', 'en');
+  van('alexa-szoba-menu-rutin', 'Az Alexa alkalmazásban koppints a **Hozzáadás rutinhoz** lehetőségre.', 'hu');
+  van('alexa-szoba-menu-rutin', 'En la app de Alexa, toca **Añadir a rutina**.', 'es');
+  van('genmoji-kisallat-foto', "Genmoji: For pets, you'll use a text description instead — see Step 6.", 'en');
+  van('genmoji-kisallat-foto', 'Genmoji: A háziállatok nem választhatók ki a Személy fülön.', 'hu');
+  van('genmoji-kisallat-foto', 'Genmoji: Las mascotas no se pueden seleccionar en la pestaña Persona.', 'es');
+  van('vscode-copilot-oldalsav-ikon', 'In VS Code, look at the Copilot icon in the left sidebar.', 'en');
+  van('vscode-copilot-oldalsav-ikon', 'A VS Code-ban keresd meg a **Copilot** ikont a bal oldali sávban.', 'hu');
+  van('vscode-copilot-oldalsav-ikon', 'En VS Code, mira el icono de **Copilot** en la barra lateral izquierda.', 'es');
+  nincs('In the Alexa app, open More, select Routines, then select Plus.', 'en');
+  nincs('Az Alexa alkalmazásban adj hozzá egy műveletet, majd mentsd el a rutint.', 'hu');
+  nincs('Genmoji can start from a photo of something else, like a pet, nature, or food.', 'en');
+  nincs('A Genmojihoz a kisállatod fotóját is hozzáadhatod.', 'hu');
+  nincs('In VS Code, select the Copilot icon in the Status Bar at the bottom.', 'en');
+  nincs('A VS Code állapotsorában lévő Copilot ikonnal is bejelentkezhetsz.', 'hu');
+  nincs('En VS Code, selecciona el icono de Copilot en la barra de estado.', 'es');
   nincs('Cohere can summarize long text in the Chat Playground.', 'en');
   nincs('Cohere retired the Coral web interface, and coral.cohere.com is no longer available.', 'en');
   nincs('What are the main causes of Coral reef decline since 2000?', 'en');
