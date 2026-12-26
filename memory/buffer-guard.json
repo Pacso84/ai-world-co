@@ -1,13 +1,21 @@
 {
-  "at": "2026-12-25T21:27:43.683Z",
-  "kikuldve": 0,
-  "keres": 0,
+  "at": "2026-12-26T04:34:53.656Z",
+  "kikuldve": 10,
+  "keres": 10,
   "csatornak": [
     "tiktok",
     "threads"
   ],
   "problems": [],
   "tiktokMa": {
+    "nap": "2026-12-26",
+    "db": 5,
+    "plafon": 12,
+    "video": 1,
+    "foto": 4,
+    "ok": "nincs miből több videót gyártani: az elmúlt 7 nap minden videózható útmutatójából készült már videó"
+  },
+  "tiktokElozo": {
     "nap": "2026-12-25",
     "db": 8,
     "plafon": 12,
