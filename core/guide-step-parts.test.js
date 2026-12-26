@@ -153,5 +153,31 @@ t('12-08: kettősponttal záró félkövér címke → nincs árva „**:**" a d
     'the chat box appears at the bottom.');
 });
 
+t('🔁 12-26: a doboz nem kezdi újra a saját címét („Sabrás que funcionó cuando Sabrás que ha funcionado cuando…”; 253 es + 30 hu élő lap)', () => {
+  const es = m => dobozSzoveg(m, 'siker', 'es'), hu = m => dobozSzoveg(m, 'siker', 'hu');
+  assert.equal(es('Sabrás que ha funcionado cuando VS Code ya no te pida iniciar sesión.'), 'VS Code ya no te pida iniciar sesión.');
+  assert.equal(es('Sabrás que todo ha funcionado cuando veas la lista.'), 'veas la lista.');
+  assert.equal(es('Sabrás que lo has hecho bien cuando aparezca el botón.'), 'aparezca el botón.');
+  assert.equal(es('Sabrás que ha ido bien cuando recibas el correo.'), 'recibas el correo.');
+  assert.equal(es('**Sabrás que ha funcionado cuando:** Veas la pantalla de inicio.'), 'Veas la pantalla de inicio.');
+  assert.equal(hu('Akkor tudod, hogy sikerült, amikor a lista megjelenik.'), 'a lista megjelenik.');
+  assert.equal(hu('Akkor fogod tudni, hogy működött, ha: Megjelenik egy új ablak.'), 'Megjelenik egy új ablak.');
+  assert.equal(hu('Onnan tudod, hogy sikerült, hogy a letöltés elindul.'), 'a letöltés elindul.');
+  assert.equal(hu('Onnan tudod, hogy sikerült: Az Ollama ablaka megnyílik.'), 'Az Ollama ablaka megnyílik.');
+  assert.equal(hu('Tudod, hogy sikerült, ha látsz egy választ.'), 'látsz egy választ.');
+  // ritka alakok: dőlt címke, vessző a cuando után, félkövér címke + kötőszó
+  assert.equal(es('*Sabrás que ha funcionado cuando:* La IA empiece a escribir.'), 'La IA empiece a escribir.');
+  assert.equal(dobozSzoveg("*You'll know it worked when:* The AI begins typing a reply.", 'siker', 'en'), 'The AI begins typing a reply.');
+  assert.equal(es('Sabrás que funcionó cuando, al recargar la página, veas el botón.'), 'al recargar la página, veas el botón.');
+  assert.equal(es('Sabrás que lo has logrado cuando aparezca la lista.'), 'aparezca la lista.');
+  assert.equal(hu('**Akkor tudod, hogy sikerült,** ha a lista megjelenik.'), 'a lista megjelenik.');
+  assert.equal(hu('**Onnan tudhatod, hogy működött, ha:** A lista megjelenik.'), 'A lista megjelenik.');
+  // más mondat érintetlen
+  assert.equal(es('Sabrás que tu correo tiene el tono adecuado.'), 'Sabrás que tu correo tiene el tono adecuado.');
+  // a sorszám pontja nem vágja el a mondatot; a valódi mondatvég igen
+  assert.match(lepesReszek('Nyisd meg. Akkor sikerült, ha a 3. pont is látszik a listában. Utána lépj tovább.', 'hu').siker, /3\. pont is látszik a listában\.$/);
+  assert.match(lepesReszek("Open it. You'll know it worked when you see step 3. Then continue.", 'en').siker, /step 3\.$/);
+});
+
 console.log(`\n${bukott ? '❌' : '✅'} ${pass} sikeres, ${bukott} bukott`);
 process.exit(bukott ? 1 : 0);

@@ -31,7 +31,7 @@ t('a 4 élő hiba mind lelet', () => {
 });
 t('a javított alak csendes (nincs téves riasztás)', () => {
   const k = lapSzovegHibak(lap(JO_PELDA + JO_OK + terkep('Add the AI by Zapier action…') + JO_CIMKE));
-  assert.deepEqual(k, { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '', idezojel: '' });
+  assert.deepEqual(k, { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '', idezojel: '', dupla: '' });
   // kötőjelnél vágott magyar címke nem lelet
   const huTerkep = '<nav class="g-map"><span class="g-map__lbl">Kapcsold be a naptár-…</span></nav><h3 class="g-step__h">Kapcsold be a naptár-értesítéseket</h3>';
   assert.equal(lapSzovegHibak(lap(huTerkep)).terkep, '');
@@ -67,6 +67,16 @@ t('🔴 12-25: élő <script> / megjegyzés / nyers link a 💬 dobozban → jel
   assert.ok(h('Open [openai/whisper](https://huggingface.co/openai/whisper)'));
   assert.ok(lapSzovegHibak('<article><pre><code>&lt;div class=&quot;g-prompt&quot;&gt;</code></pre></article>').doboz && lapSzovegHibak('<article><p>Ci vediamo stasera? ```</p></article>').doboz);
   assert.ok(!h('Paste <code>&lt;script src=&quot;x&quot;&gt;</code> <a href="https://x.example">x</a>'));
+});
+
+t('🔁 12-26: a ✅ doboz újrakezdi a saját címét → jelez (es, hu, en élő darab); a javított → csend', () => {
+  const d = (cim, sz) => lapSzovegHibak(lap('<div class="g-ok"><span class="g-ok__lbl">✅ ' + cim + '</span><p>' + sz + '</p></div>')).dupla;
+  assert.ok(d('Sabrás que funcionó cuando', 'Sabrás que ha funcionado cuando VS Code ya no te pida iniciar sesión.'));
+  assert.ok(d('Akkor sikerült, ha', '<strong>Akkor tudod, hogy sikerült, amikor</strong> a lista megjelenik.'));
+  assert.ok(d("You'll know it worked when", '<em>You&#39;ll know it worked when:</em> The AI begins typing a reply.'));
+  assert.equal(d('Sabrás que funcionó cuando', 'VS Code ya no te pida iniciar sesión.'), '');
+  assert.equal(d('Akkor sikerült, ha', 'a lista megjelenik.'), '');
+  assert.equal(szovegOrEllenorzes([{ f: 'es/article/x.html', h: lap('<div class="g-ok"><span class="g-ok__lbl">✅ x</span><p>Sabrás que ha funcionado cuando veas.</p></div>') }])[0].code, 'DOBOZ_DUPLA_KEZDES');
 });
 
 if (hiba) { console.log(`\n❌ szoveg-or: ${hiba} hiba`); process.exit(1); }

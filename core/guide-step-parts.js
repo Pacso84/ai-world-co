@@ -38,7 +38,7 @@ function mondatHatarok(szoveg, idx) {
     if (szoveg[i] === '\n') { eleje = i + 1; break; }
   }
   let vege = szoveg.length;
-  const m = /[.!?](?=\s|$)|\n\n/g;
+  const m = /(?<!\d)[.!?](?=\s|$)|(?<=\d)[.!?](?=\s+[^\s\p{Ll}]|\s*$)|\n\n/gu;   // „a 3. lépés" pontja nem mondatvég (12-26)
   m.lastIndex = idx;
   const t = m.exec(szoveg);
   if (t) vege = t[0] === '\n\n' ? t.index : t.index + 1;
@@ -80,8 +80,11 @@ function kiemel(md, rx, { utolso = false } = {}) {
 // different / If it looks different: …"). Ha a levágás nem biztos, marad az egész.
 const SIKER_ELEJE = {
   en: /^(?:\*\*)?you['’]ll know (?:it|this|that)(?:['’]s| has| is)? (?:worked|working|done|right)(?:\s+when\s*:?|:)\s*/i,   // 12-08: „…when: The…" kettőspontja is
-  hu: /^(?:\*\*)?akkor [^.!?]{0,60}?,?\s+ha\s+/i,   // a „…, ha" utáni rész marad (az „Akkor tudod, hogy működik, ha …" is)
-  es: /^(?:\*\*)?sabrás que (?:ha )?funcion(?:ó|a)(?:\s+cuando\s*:?|:)\s*/i
+  // 12-26 (élő hiba, 253 es + 30 hu útmutató): a „ha funcionado cuando" és az „…, amikor" alakot nem ismerte →
+  // „✅ Sabrás que funcionó cuando Sabrás que ha funcionado cuando …". Őr: core/szoveg-or.js DOBOZ_DUPLA_KEZDES.
+  // a „…, ha / amikor" utáni rész marad (az „Akkor tudod, hogy működik, ha …" is)
+  hu: /^(?:\*\*)?(?:akkor [^.!?:]{0,60}?,?\s+(?:ha|amikor)\s*:?\s+|(?:(?:akkor|onnan|abból) )?(?:tudod|tudhatod|látod|fogod tudni|tudni fogod),? hogy (?:minden )?(?:sikerült|működ[a-zöő]+|jól [a-záéíóöőúüű ]{2,20}|kész(?: vagy)?)(?:,\*{0,2}\s+(?:ha|amikor|hogy)\s*:?\s+|:\s*|\s+$))/i,
+  es: /^(?:\*\*)?sabrás (?:que|si) (?:[^.!?:,]{2,45}?,?\*{0,2}\s+cuando\s*[:,]?\s+|(?:todo )?(?:funcion(?:ó|a)|ha funcionado)(?:,?\s+si\s+|:\s*|\s+$))/i
 };
 const MASKEPP_ELEJE = {
   en: /^(?:\*\*)?if (?:it|yours|your screen|things?) looks? different[:,—–-]?\s*/i,
@@ -89,6 +92,9 @@ const MASKEPP_ELEJE = {
   es: /^(?:\*\*)?si (?:se ve|lo ves) (?:distinto|diferente)[:,—–-]?\s*/i
 };
 function eleje(mondat, rx) {
+  // Dőlt címke („*Sabrás que ha funcionado cuando:* La IA…") = ugyanaz, mint a félkövér (12-26).
+  const dolt = String(mondat).match(/^([*_])(?!\1)([^*_\n]{4,80}?)\1(?=\s)/);
+  if (dolt && rx.test(dolt[2].replace(/\s*[:,—–-]+$/, '') + ' ')) mondat = `**${dolt[2]}**` + String(mondat).slice(dolt[0].length);
   // 2026-12-04 (élő hiba, ~190 útmutató): ha CSAK A CÍMKE félkövér („**Ha máshogy néz ki:** ha nem
   // látod…"), a régi levágás a záró **-t bent hagyta és elé még egy nyitót tett → „**** ha nem látod".
   // Ilyenkor a teljes félkövér címke a doboz címe: levágjuk a ** párral együtt, a maradék sima szöveg.
@@ -99,7 +105,9 @@ function eleje(mondat, rx) {
     const lbl = cimke[1].trim().replace(/\s*[:,—–-]+$/, '') + ' ';
     const lm = lbl.match(rx);
     if (lm && lm[0].length >= lbl.length) {
-      const maradek = String(mondat).slice(cimke[0].length).replace(/^[:,—–-]\s*/, '').trim();
+      // a félkövér címke UTÁN álló kötőszó is a doboz címének része („**Akkor tudod, hogy sikerült,** ha a lista…")
+      let maradek = String(mondat).slice(cimke[0].length).replace(/^[:,—–-]\s*/, '').trim();
+      if (Object.values(SIKER_ELEJE).includes(rx) && !/\s(?:when|ha|amikor|cuando)\s*$/i.test(lbl)) maradek = maradek.replace(/^(?:when|ha|amikor|cuando)\s*[:,]?\s+/i, '');
       return maradek.length < 8 ? mondat : maradek;
     }
   }

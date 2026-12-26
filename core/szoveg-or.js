@@ -10,6 +10,7 @@
 //   TERKEP_SZOKOZEP   az útiterv-címke szó közepén vágva („…action bet…”) (~1200 lap volt)
 //   DOBOZ_NYERS_KOD   a 💬 dobozban élő <script>/<!-- --> (12-25: egy cikk közepe eltűnt) vagy nyers [link](…)
 //   DOBOZ_IDEZOJEL    a 💬 doboz szövege nyers „>” idézetjellel kezdődik (12-26: 39 útmutató, 110 doboz volt)
+//   DOBOZ_DUPLA_KEZDES a ✅ doboz szövege újrakezdi a doboz címét (12-26: 253 es + 30 hu útmutató volt)
 //   CIMKE_OSSZEFOLY   a #címkék között nincs szóköz → szövegként „#a#b” (minden angol cikk volt)
 //
 // Tiszta függvény (fájlt nem olvas) → core/szoveg-or.test.js a VALÓDI 12-08-i hibás HTML-darabokkal.
@@ -22,7 +23,7 @@ const szoveg = h => ent(String(h ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g
 export function lapSzovegHibak(h) {
   const html = String(h ?? '');
   const cikk = (html.match(/<article\b[\s\S]*?<\/article>/) || [''])[0];
-  const ki = { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '', idezojel: '' };
+  const ki = { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '', idezojel: '', dupla: '' };
   if (!cikk) return ki;
   // 1. árva ** — kód, űrlap, szkript nélkül
   const lathato = szoveg(cikk.replace(/<(pre|code|textarea|script|style)\b[\s\S]*?<\/\1>/g, ' '));
@@ -40,6 +41,11 @@ export function lapSzovegHibak(h) {
   // 2. doboz-szöveg kettősponttal kezdődik
   const kp = cikk.match(/class="g-(?:ok|diff)__lbl">[^<]*<\/span>\s*(?:<p>\s*)?(?:<strong>\s*)?:[\s\S]{0,60}/);
   if (kp) ki.kettospont = szoveg(kp[0].replace(/^[^>]*>/, ''));
+  // 2b. a ✅ doboz szövege megismétli a doboz címét („Sabrás que funcionó cuando Sabrás que ha funcionado cuando…”)
+  for (const m of cikk.matchAll(/class="g-ok__lbl">[^<]*<\/span>([\s\S]{0,300})/g)) {
+    const sz = szoveg(m[1].replace(/<[^>]*$/, ''));
+    if (/^(?:you['’]ll know (?:it|this|that)\b|sabrás (?:que|si) |akkor (?:tudod|fogod tudni|látod|sikerült|csinál)|(?:onnan |abból )?(?:tudod|tudhatod), hogy (?:sikerült|működ))/i.test(sz)) { ki.dupla = sz; break; }
+  }
   // 3. útiterv-címke szó közepén: a „…” előtti rész után a lépéscímben NEM szóköz jön
   const cimkek = [...cikk.matchAll(/class="g-map__lbl">([\s\S]*?)<\/span>/g)].map(m => szoveg(m[1]));
   const lepesek = [...cikk.matchAll(/class="g-step__h"[^>]*>([\s\S]*?)<\/h[2-4]>/g)].map(m => szoveg(m[1]));
@@ -60,12 +66,13 @@ const NEVEK = {
   terkep: ['TERKEP_SZOKOZEP', 'útmutatóban szó közepén van elvágva az útiterv-címke'],
   doboz: ['DOBOZ_NYERS_KOD', 'útmutatóban a 💬 dobozban élő HTML-kód vagy nyers link van'],
   idezojel: ['DOBOZ_IDEZOJEL', 'útmutatóban nyers „>” jellel kezdődik a 💬 doboz szövege'],
+  dupla: ['DOBOZ_DUPLA_KEZDES', 'útmutatóban a ✅ doboz szövege megismétli a doboz címét'],
   cimke: ['CIMKE_OSSZEFOLY', 'cikkben szóköz nélkül ragadnak össze a #címkék'],
 };
 
 /** @param {{f:string,h:string}[]} lapok  @returns {object[]} kimenet-őr leletek (üres = rendben) */
 export function szovegOrEllenorzes(lapok) {
-  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [], idezojel: [] };
+  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [], idezojel: [], dupla: [] };
   for (const { f, h } of lapok || []) {
     const k = lapSzovegHibak(h);
     for (const t of Object.keys(gyujt)) if (k[t]) gyujt[t].push({ f, pelda: k[t] });
