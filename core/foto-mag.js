@@ -194,6 +194,12 @@ export function alfa(m, W, H, puha = .6) {
 }
 
 /** Kép-e a fájl (a típusa, vagy típus nélkül a kiterjesztése szerint). */
+/** Kevés memóriájú eszköz: a kijelölő modell (SlimSAM) ~2 GB-ot kér (Redmin mérve 12-26). Az iPhone/iPad nem árulja el a memóriáját → óvatosan gyenge. */
+export function gyengeEszkoz({ deviceMemory, userAgent = '', maxTouchPoints = 0 } = {}) {
+  if (/iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1)) return true;
+  return deviceMemory ? deviceMemory <= 4 : /Android/.test(userAgent);
+}
+
 export const kepFajl = f => !!f && (/^image\//.test(f.type || '') || (!f.type && /\.(jpe?g|png|webp|gif|avif|bmp|heic|heif)$/i.test(f.name || '')));
 
 /** Melyik maszkot kapja a látogató egy koppintásra? Elsőre a legmegbízhatóbbat; ha a már kijelölt részre koppint újra (`benne`),

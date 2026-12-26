@@ -9,8 +9,10 @@ const en = {
     valassz: 'Choose a video or photo', huzd: 'or drag a video or photo here', sor2: '🖼 Photos: take out the background, remove an object',
     priv: 'Your video, photo and music are processed on your own device and are never uploaded. The first time you use captions or the photo tools, your browser downloads AI models from Hugging Face and the processing code from jsDelivr; like any website you visit, these services can see your IP address.'
   },
+  igeret: { badge: 'Your video or photo never leaves your device', promise: 'Your video or photo never leaves your device.', promiseTail: 'Everything happens on this page. The only things that download are AI models (from Hugging Face) and their processing code (from jsDelivr), and only the first time you use captions or the photo tools.' },
   ablak: 'Photo editor', kep: 'Your photo', ujFajl: 'New file', letolt: 'Download', megoszt: 'Share', videohoz: 'Back to the video',
   teljesKi: 'Back to the page', teljesBe: 'Full view', vissza: 'Undo', elore: 'Redo', elotte: 'Hold to see the original',
+  gyenge: { kerdes: 'This step needs a lot of memory (about 2 GB). On a phone with less memory the page may reload, and your edits would be lost. If you want to cut out a person, “Select the person” needs much less.', igen: 'Continue anyway', nem: 'Cancel' },
   kerdes: 'Start with a new file? Your edits to this photo will be lost.', igen: 'Yes, new file', nem: 'No, keep editing',
   mitKersz: 'Choose what you want with the icons.', inApp: "If it doesn't download: ⋯ → Open in Chrome.",
   ai: 'You changed this photo with an AI tool. If it shows a real person or event, say so in your post.',
@@ -26,7 +28,7 @@ const en = {
     helyere: "Put it back in its place", mozgatNyil: "Move the part: drag it, or use the arrow keys", ember: "Select the person", emberMeret: "The first time, about {mb} MB downloads.", emberNev: "Person",
     ecset: 'Brush size', lista: 'Parts', fo: 'Main subject', resz: 'Part {n}', hatter: 'Background', kivesz: 'Take out', visszatesz: 'Put back',
     eltuntet: 'Remove from the photo', visszahoz: 'Bring it back', fenye: 'Light', torol: 'Take it off the list',
-    nagy: 'This is a large part, so the filled-in area may look blurry.', arnyek: 'If a shadow stays behind, add it to the part first.',
+    nagy: 'This is a large part, so the filled-in area may look blurry.', arnyek: 'If a shadow stays behind, add it to the part first.', arnyekUtan: 'Did the shadow stay? Tap Bring it back, then Add, paint over the shadow too, and remove it again.',
     kitoltMeret: 'The first time, about {mb} MB downloads.', vizjel: "Don't remove watermarks or credits from other people's photos."
   },
   hatter: {
@@ -51,8 +53,10 @@ const hu = {
     valassz: 'Válassz videót vagy fotót', huzd: 'vagy húzd ide a videót vagy a fotót', sor2: '🖼 Fotón: a háttér kivétele, tárgyak eltüntetése',
     priv: 'A videódat, a fotódat és a zenédet a saját eszközöd dolgozza fel, egyik sem töltődik fel sehova. Amikor először használod a feliratot vagy a fotós eszközöket, a böngésződ MI-modelleket tölt le a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások – mint minden meglátogatott oldal – láthatják az IP-címedet.'
   },
+  igeret: { badge: 'A videód és a fotód nem hagyja el az eszközödet', promise: 'A videód és a fotód nem hagyja el az eszközödet.', promiseTail: 'Minden ezen az oldalon történik. Csak MI-modellek (a Hugging Face-ről) és a feldolgozó kódjuk (a jsDelivrről) töltődnek le, és azok is csak akkor, amikor először használod a feliratot vagy a fotós eszközöket.' },
   ablak: 'Fotószerkesztő', kep: 'A fotód', ujFajl: 'Új fájl', letolt: 'Letöltés', megoszt: 'Megosztás', videohoz: 'Vissza a videóhoz',
   teljesKi: 'Vissza az oldalra', teljesBe: 'Teljes nézet', vissza: 'Visszavonás', elore: 'Újra', elotte: 'Tartsd nyomva: az eredeti',
+  gyenge: { kerdes: 'Ez a lépés sok memóriát kér (kb. 2 GB). Kevesebb memóriájú telefonon az oldal újratöltődhet, és a módosításaid elvesznek. Ha embert vágnál ki, az „Ember kijelölése” sokkal kevesebbel beéri.', igen: 'Folytatom', nem: 'Mégse' },
   kerdes: 'Új fájllal kezded? A fotón végzett módosításaid elvesznek.', igen: 'Igen, új fájl', nem: 'Nem, folytatom',
   mitKersz: 'Válaszd ki az ikonokkal, mit szeretnél.', inApp: 'Ha nem töltődik le: ⋯ → Megnyitás a Chrome-ban.',
   ai: 'Ezt a képet MI-eszközzel módosítottad. Ha valódi emberről vagy eseményről szól, jelöld a posztban.',
@@ -68,7 +72,7 @@ const hu = {
     helyere: "Vissza az eredeti helyére", mozgatNyil: "A rész mozgatása: húzd, vagy használd a nyílbillentyűket", ember: "Ember kijelölése", emberMeret: "Első alkalommal kb. {mb} MB-ot tölt le.", emberNev: "Ember",
     ecset: 'Ecset mérete', lista: 'Részek', fo: 'Fő téma', resz: '{n}. rész', hatter: 'Háttér', kivesz: 'Kivétel', visszatesz: 'Visszarakás',
     eltuntet: 'Eltüntetés a képről', visszahoz: 'Visszahozás', fenye: 'Fény', torol: 'Levétel a listáról',
-    nagy: 'Ez nagy rész, ezért a kitöltött hely foltos lehet.', arnyek: 'Ha ott marad az árnyéka, előbb add hozzá a részhez.',
+    nagy: 'Ez nagy rész, ezért a kitöltött hely foltos lehet.', arnyek: 'Ha ott marad az árnyéka, előbb add hozzá a részhez.', arnyekUtan: 'Ott maradt az árnyéka? Visszahozás, majd Hozzáad: fesd be az árnyékot is, és tüntesd el újra.',
     kitoltMeret: 'Első alkalommal kb. {mb} MB-ot tölt le.', vizjel: 'Más fotójáról ne töröld le a vízjelet vagy a szerzői jelzést.'
   },
   hatter: {
@@ -93,8 +97,10 @@ const es = {
     valassz: 'Elige un vídeo o una foto', huzd: 'o arrastra aquí un vídeo o una foto', sor2: '🖼 Fotos: quita el fondo o un objeto',
     priv: 'Tu vídeo, tu foto y tu música se procesan en tu propio dispositivo y nunca se suben. La primera vez que usas los subtítulos o las herramientas de foto, tu navegador descarga modelos de IA desde Hugging Face y el código de procesamiento desde jsDelivr; como cualquier sitio web que visitas, estos servicios pueden ver tu dirección IP.'
   },
+  igeret: { badge: 'Tu vídeo o tu foto nunca sale de tu dispositivo', promise: 'Tu vídeo o tu foto nunca sale de tu dispositivo.', promiseTail: 'Todo ocurre en esta página. Lo único que se descarga son modelos de IA (desde Hugging Face) y su código de procesamiento (desde jsDelivr), y solo la primera vez que usas los subtítulos o las herramientas de foto.' },
   ablak: 'Editor de fotos', kep: 'Tu foto', ujFajl: 'Archivo nuevo', letolt: 'Descargar', megoszt: 'Compartir', videohoz: 'Volver al vídeo',
   teljesKi: 'Volver a la página', teljesBe: 'Vista completa', vissza: 'Deshacer', elore: 'Rehacer', elotte: 'Mantén pulsado para ver el original',
+  gyenge: { kerdes: 'Este paso necesita mucha memoria (unos 2 GB). En un teléfono con menos memoria la página puede recargarse y perderías tus cambios. Si quieres recortar a una persona, «Seleccionar a la persona» necesita mucha menos.', igen: 'Continuar', nem: 'Cancelar' },
   kerdes: '¿Empezar con un archivo nuevo? Se perderán los cambios de esta foto.', igen: 'Sí, archivo nuevo', nem: 'No, seguir editando',
   mitKersz: 'Elige lo que quieras con los iconos.', inApp: 'Si no se descarga: ⋯ → Abrir en Chrome.',
   ai: 'Has modificado esta foto con una herramienta de IA. Si muestra a una persona o un hecho real, indícalo en tu publicación.',
@@ -110,7 +116,7 @@ const es = {
     helyere: "Devolver a su sitio", mozgatNyil: "Mover la parte: arrástrala o usa las teclas de flecha", ember: "Seleccionar a la persona", emberMeret: "La primera vez se descargan unos {mb} MB.", emberNev: "Persona",
     ecset: 'Tamaño del pincel', lista: 'Partes', fo: 'Tema principal', resz: 'Parte {n}', hatter: 'Fondo', kivesz: 'Quitar', visszatesz: 'Restaurar',
     eltuntet: 'Eliminar de la foto', visszahoz: 'Recuperar', fenye: 'Luz', torol: 'Sacar de la lista',
-    nagy: 'Es una parte grande, así que la zona rellenada puede verse borrosa.', arnyek: 'Si queda su sombra, añádela antes a la parte.',
+    nagy: 'Es una parte grande, así que la zona rellenada puede verse borrosa.', arnyek: 'Si queda su sombra, añádela antes a la parte.', arnyekUtan: '¿Quedó la sombra? Toca «Recuperar», luego «Añadir», pinta también la sombra y vuelve a quitarla.',
     kitoltMeret: 'La primera vez se descargan unos {mb} MB.', vizjel: 'No borres marcas de agua ni créditos de fotos ajenas.'
   },
   hatter: {

@@ -4,7 +4,7 @@
 // A LÁNC: megnyit → (koppintás / keresés → foto-worker.js) → beallitas() → alkalmaz() → rajzol(). Minden változás EGY lépés a
 // történetben; az állapot csak azonosítókat tárol, a maszkok a `maszkok` térképben vannak. Kérés nélkül semmi nem töltődik le.
 // Az előnézet ≤ 1024 képpontos, a letöltött fájl a teljes méretű (≤ 2048) képből készül, ugyanazzal az összerakóval.
-import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, rajtaVan, ugyanaz, mozgasHatar, kepFajl } from './foto-mag.js';
+import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, rajtaVan, ugyanaz, mozgasHatar, kepFajl, gyengeEszkoz } from './foto-mag.js';
 import { osszerak, szinez, eltol, tagit, vanFeny, FENY_ALAP } from './foto-rajz.js';
 import { tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore } from './szerkeszto-mag.js';
 import { mentes } from './mentes.js';
@@ -82,10 +82,25 @@ function elokeszit() {
   elokeszites = kuld('kep', { tipus: 'kep', W: st.w, H: st.h, px }, [px.buffer]).then(() => { betoltve = true; });
   return elokeszites;
 }
+// ── gyenge eszköz: a nagy modell előtt egyszer megkérdezi (összeomlásnál a munka elveszne) ──
+const gyenge = gyengeEszkoz(navigator);
+app.toggleAttribute('data-gyenge', gyenge);
+let gyengeMehet = !gyenge, gyengeValasz = null;
+function gyengeZar(igen) { const v = gyengeValasz; gyengeValasz = null; $('fmGyenge').hidden = true; if (igen) gyengeMehet = true; if (v) v(igen); }
+function gyengeKerdez() {
+  if (gyengeValasz) return Promise.resolve(false);   // már ott a kérdés
+  $('fmGyenge').hidden = false;
+  $('fmGyenge').querySelector('[data-valasz="nem"]').focus();
+  return new Promise((r) => { gyengeValasz = r; });
+}
+$('fmGyenge').addEventListener('click', (e) => { const g = e.target.closest('[data-valasz]'); if (g) gyengeZar(g.dataset.valasz === 'igen'); });
+
 /** Egy kérés a modellnek; null, ha közben új kép jött vagy hiba volt (a hibát kiírja). */
 async function kerd(tipus, adat) {
   if (munka || !st.file) return null;
-  const gen = st.gen, szoveg = T.allapot[tipus === 'reszek' ? 'keres' : tipus];
+  const gen = st.gen;
+  if (tipus !== 'ember' && !gyengeMehet && (!await gyengeKerdez() || munka || gen !== st.gen)) return null;
+  const szoveg = T.allapot[tipus === 'reszek' ? 'keres' : tipus];
   dolgozik(szoveg);
   let v = null, hiba = '';
   try {
@@ -184,6 +199,7 @@ function kitoltKer() {
   // kis tárgynál lefelé bővebben (a vetett árnyék), és egy második, szűkebb kör: a próbán ez adta a tiszta eredményt (memoria/reports/foto-kapu)
   const elso = tagit(a, w, h, Math.round(M * (nagy ? .03 : .024)), nagy ? 0 : Math.round(M * .04));
   const lista = nagy ? [elso] : [elso, tagit(a, w, h, Math.round(M * .012))];
+  if (gyenge) munkasLeall();   // a két modell együtt nem férne el; a következő koppintás újra előkészíti a képet
   kitoltFut = kulcs;
   dolgozik(T.allapot.kitolt);
   kitolto = new Worker(new URL('./foto-kitolt-worker.js', import.meta.url), { type: 'module' });
@@ -310,7 +326,7 @@ function felulet() {
     $('fmHelyere').hidden = !mozdult(r) || r.eltunt;
     $('fmEltuntet').textContent = r.eltunt ? T.reszek.visszahoz : T.reszek.eltuntet;
     const nagy = maszkMeret(maszkok.get(r.m)).ter > NAGY_RESZ;
-    $('fmKitoltTipp').textContent = r.eltunt ? '' : (nagy ? T.reszek.nagy : T.reszek.arnyek) + (kitoltVolt ? '' : ' ' + $('fmKitoltTipp').dataset.elso);
+    $('fmKitoltTipp').textContent = r.eltunt ? T.reszek.arnyekUtan : (nagy ? T.reszek.nagy : T.reszek.arnyek) + (kitoltVolt ? '' : ' ' + $('fmKitoltTipp').dataset.elso);
     $('fmFenye').disabled = r.eltunt;
   }
   [['fmKeres', 'fmMeret'], ['fmKeres2', 'fmMeret2']].forEach(([g, m]) => { $(g).querySelector('.sz-gomb-l').textContent = van ? T.reszek.keresUjra : T.reszek.keres; $(m).hidden = betoltve; });
@@ -366,6 +382,7 @@ export async function megnyit(file, visszahivasok) {
   hatterBelyeg = c.toDataURL('image/jpeg', .8);
   $('fmNev').textContent = $('fmNev').title = file.name;
   $('fmKerdes').hidden = true;
+  gyengeZar(false);
   panelMutat('reszek', true);
   alkalmaz();
   if (telefon.matches) app.scrollIntoView({ block: 'start' }); else teljes(true);
@@ -548,6 +565,7 @@ let fuggo = null;   // a kiválasztott új fájl, amíg a látogató a kérdésr
 const nyit = (f) => { if (kepFajl(f)) megnyit(f, kapu); else { teljes(false); kapu.videoNyit(f); } };
 function ujFajl(f) {
   csuszkaLezar();
+  gyengeZar(false);
   if (kepFajl(f) && vanVissza(st.tort)) { fuggo = f; $('fmKerdes').hidden = false; $('fmKerdes').querySelector('[data-valasz="nem"]').focus(); } else nyit(f);
 }
 $('fmUjFajl').addEventListener('click', () => { $('fmFajl').value = ''; $('fmFajl').click(); });
@@ -576,6 +594,6 @@ $('fmTeljesKi').addEventListener('click', () => { teljes(false); app.scrollIntoV
 $('fmTeljesBe').addEventListener('click', () => teljes(true));
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || app.hidden) return;
-  if (!$('fmKerdes').hidden) $('fmKerdes').querySelector('[data-valasz="nem"]').click(); else teljes(false);
+  if (gyengeValasz) gyengeZar(false); else if (!$('fmKerdes').hidden) $('fmKerdes').querySelector('[data-valasz="nem"]').click(); else teljes(false);
 });
 addEventListener('beforeunload', (e) => { if (vanVissza(st.tort)) { e.preventDefault(); e.returnValue = ''; } });

@@ -7,7 +7,7 @@ import { FOTO_MOD_BE, FOTO_VEZERLO, HATTEREK, fotoResz } from './foto-oldal.js';
 import { fotoSzoveg, FOTO_NYELVEK } from './foto-szoveg.js';
 import { szerkesztoHtml, szerkSzoveg } from './szerkeszto-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
-import { kepFajl, valaszt, elvesz, jelolt } from './foto-mag.js';
+import { kepFajl, valaszt, elvesz, jelolt, gyengeEszkoz } from './foto-mag.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), olvas = f => readFileSync(join(ROOT, 'website/assets/free/vago', f), 'utf-8');
 const MOD = olvas('foto-mod.js'), KAPU = olvas('foto-kapu.js'), WORKER = olvas('foto-worker.js'), KITOLT = olvas('foto-kitolt-worker.js');
@@ -67,5 +67,18 @@ t('👆 koppintás: elsőre a legbiztosabb maszk, újra koppintva egy kisebb dar
   assert.equal(valaszt(l), kicsi.m); assert.equal(valaszt(l, egesz.m), fel.m); assert.equal(valaszt([egesz], egesz.m), null); assert.equal(valaszt([]), null);
   assert.equal(elvesz(l, egesz.m), fel.m); assert.equal(elvesz([egesz], egesz.m), null);
 });
+t('📱 12-26: gyenge eszköz (≤ 4 GB vagy iPhone) → a 2 GB-os modell előtt kérdés, az emberkijelölő elöl; az erős telefon nem kap kérdést', () => {
+  const A = 'Mozilla/5.0 (Linux; Android 16) Chrome/159', I = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)', M = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';
+  assert.deepEqual([{ deviceMemory: 8, userAgent: A }, { deviceMemory: 4, userAgent: A }, { deviceMemory: 2, userAgent: A }, { userAgent: A }, { userAgent: I, maxTouchPoints: 5 }, { userAgent: M, maxTouchPoints: 5 }, { userAgent: M, maxTouchPoints: 0 }, { deviceMemory: 16, userAgent: 'Windows NT 10.0' }].map(x => gyengeEszkoz(x)), [false, true, true, true, true, true, false, false]);
+  const k = MOD.slice(MOD.indexOf('async function kerd('), MOD.indexOf('// ── a beállítások')); assert.ok(k.indexOf('gyengeKerdez()') > 0 && k.indexOf('gyengeKerdez()') < k.indexOf('munkasIndit()'), 'a kérdés a modell előtt van'); assert.ok(k.includes("tipus !== 'ember' && !gyengeMehet"), 'az emberkijelölő nem kérdez');
+  assert.ok(/if \(gyenge\) munkasLeall\(\)/.test(MOD) && /data-gyenge\] [^\n]*#fmEmber/.test(lap('hu')));
+});
+t('🌑 12-26: eltüntetés után a felület megmondja, mit tegyen az ottmaradt árnyékkal — a valódi gombnevekkel', () => {
+  assert.ok(MOD.includes('r.eltunt ? T.reszek.arnyekUtan')); for (const ny of FOTO_NYELVEK) { const r = fotoSzoveg(ny).reszek; assert.ok(r.arnyekUtan.includes(r.visszahoz) && r.arnyekUtan.includes(r.mod.add), ny); assert.ok(fotoSzoveg(ny).gyenge.kerdes.includes(r.ember), ny); }
+});
+t('🔒 12-26: a lap adatvédelmi mondata a fotós modellekre is igaz — a „csak a beszédfelismerő modell töltődik le” nem maradhat', () => {
+  for (const ny of FOTO_NYELVEK) { const h = lap(ny), v = vagoSzoveg(ny).vago, i = fotoSzoveg(ny).igeret; for (const k of ['badge', 'promise', 'promiseTail']) { assert.ok(h.includes(i[k]), ny + ' ' + k); assert.ok(!h.includes(v[k]), ny + ': a csak videós mondat maradt: ' + k); } }
+});
+t('🔛 a kapcsoló BE (user 12-26: „élesítsd”) — kikapcsolni csak user-döntéssel', () => assert.equal(FOTO_MOD_BE, true));
 if (hiba) { console.log(`\n❌ ${hiba} hiba`); process.exit(1); }
 console.log('\n✅ fotó-oldal rendben');

@@ -645,7 +645,7 @@ ${KEPERNYO}
 export const szerkSzoveg = (sz, foto) => (foto ? { ...sz.szerk, ...foto.szerk } : sz.szerk);
 
 export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO, foto = null } = {}) {
-  const v = sz.vago, s = szerkSzoveg(sz, foto);
+  const v = foto ? { ...sz.vago, ...foto.igeret } : sz.vago, s = szerkSzoveg(sz, foto);
   // a vezérlő minden szövegét az oldalból kapja (nem tölt le semmit), JSON-ként: a teljes `szerk` + a régi `vago`
   // részek, amiket a szerkesztő újrahasznosít (haladás-fázisok, hibák, modell-méret, nyelvek, stílusnevek, megosztás)
   const adat = {

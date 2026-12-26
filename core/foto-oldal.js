@@ -11,7 +11,7 @@
 import { esc, jsonBe, svg, eszkSvg, IKON, sotetSzinpad } from './szerkeszto-oldal.js';
 import { fotoSzoveg } from './foto-szoveg.js';
 
-export const FOTO_MOD_BE = false;
+export const FOTO_MOD_BE = true;   // user 2026-12-26: „igen, csináld meg a két javítást és élesítsd”; kikapcsolni csak user-döntéssel
 export const FOTO_VEZERLO = 'foto-kapu.js';
 /** Az első használat letöltése, MB (mérve 12-25, tömörítve): kijelölő = SlimSAM 13,8 + futtató 4,9; kitöltő = MI-GAN 28,1 + 2,8; ember = MODNet 6,3 + 4,9. */
 export const FOTO_MB = { kijelolo: 19, kitolto: 31, ember: 12 };
@@ -43,6 +43,11 @@ const CSS = `
 [data-van] > #fmKeres, [data-van] > #fmEmber, [data-van] > #fmEmberMeret { order: 3; }
 [data-van] > #fmKeres { background: var(--paper-2); color: var(--ink); }
 [data-van] > .fm-ai { order: 4; }
+/* gyengébb telefonon (foto-mag.js gyengeEszkoz) az emberkijelölő az első ajánlat: harmadannyi memória kell hozzá */
+#fmApp[data-gyenge] .sz-p:not([data-van]) > .sz-p-fej { order: -3; }
+#fmApp[data-gyenge] .sz-p:not([data-van]) > :is(#fmEmber, #fmEmber2) { order: -2; background: var(--sz-akc); color: var(--sz-feher); }
+#fmApp[data-gyenge] .sz-p:not([data-van]) > #fmEmberMeret { order: -1; }
+#fmApp[data-gyenge] .sz-p:not([data-van]) > :is(#fmKeres, #fmKeres2) { background: var(--paper-2); color: var(--ink); }
 .fm-lista { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .fm-sor { display: flex; align-items: center; gap: 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); }
 .fm-sor[data-kij] { border-color: var(--sz-c); background: color-mix(in srgb, var(--sz-c) 10%, var(--card)); }
@@ -73,7 +78,7 @@ ${sotetSzinpad('#fmApp .sz-szinpad')}
 }
 @media (max-width: 1023px) {
   #fmApp { height: 100svh; min-height: 560px; z-index: 95; border-radius: 0; scroll-margin-top: 0; }
-  #fmPanel[data-lap="zart"], #fmApp:has(#fmKerdes:not([hidden])) #fmPanel { display: none; }
+  #fmPanel[data-lap="zart"], #fmApp:has(.sz-kerdes:not([hidden])) #fmPanel { display: none; }
   #fmPanel { max-height: 50%; }
   /* a ↶ ↷ ◫ a kép ALATT, az állapotsor jobb szélén: kis telefonon a képen állva a témát takarnák (12-25) */
   #fmApp .sz-sarok { top: auto; bottom: -52px; right: 0; }
@@ -142,6 +147,9 @@ function fotoHtml(T) {
       <div class="sz-lebego"><div class="sz-kerdes" id="fmKerdes" role="group" aria-labelledby="fmKerdesSz" hidden>
         <p id="fmKerdesSz">${esc(T.kerdes)}</p>
         <div class="sz-kerdes-gombok"><button type="button" class="sz-gomb sz-gomb--fo" data-valasz="igen">${esc(T.igen)}</button><button type="button" class="sz-gomb sz-gomb--mas" data-valasz="nem">${esc(T.nem)}</button></div>
+      </div><div class="sz-kerdes" id="fmGyenge" role="group" aria-labelledby="fmGyengeSz" hidden>
+        <p id="fmGyengeSz">${esc(T.gyenge.kerdes)}</p>
+        <div class="sz-kerdes-gombok"><button type="button" class="sz-gomb sz-gomb--fo" data-valasz="igen">${esc(T.gyenge.igen)}</button><button type="button" class="sz-gomb sz-gomb--mas" data-valasz="nem">${esc(T.gyenge.nem)}</button></div>
       </div></div>
       <div class="sz-oldal" id="fmEszkozok" role="group" aria-label="${esc(T.mitKersz)}">
         <p class="sz-oldal-fej">${esc(T.mitKersz)}</p>
@@ -177,6 +185,6 @@ function fotoHtml(T) {
 /** Amit a szerkesztőlap (core/szerkeszto-oldal.js szerkesztoHtml) `foto` néven kap; kikapcsolva null → a lap bájtra a mai. */
 export function fotoResz(lang, { be = FOTO_MOD_BE } = {}) {
   if (!be) return null;
-  const T = fotoSzoveg(lang), { szerk, ...lap } = T;
-  return { szerk, css: CSS, html: fotoHtml(lap), accept: 'video/*,image/*', licencek: FOTO_LICENCEK };
+  const T = fotoSzoveg(lang), { szerk, igeret, ...lap } = T;
+  return { szerk, igeret, css: CSS, html: fotoHtml(lap), accept: 'video/*,image/*', licencek: FOTO_LICENCEK };
 }
