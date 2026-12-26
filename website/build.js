@@ -70,6 +70,7 @@ import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
 import { vagoLibMasol, vagoVerzio, vagoVerzioMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
+import { idezetDobozba, SORTORES } from '../core/idezet-doboz.js';   // 💬 2026-12-26: „>” jel a példa-dobozban
 import { fotoResz, FOTO_VEZERLO } from '../core/foto-oldal.js';   // 📷 2026-12-25: fotó mód a szerkesztőben (FOTO_MOD_BE; KI = a mai lap)
 import { SZERKESZTO_BE, szerkesztoHtml, szerkSzoveg } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
 import { vagoSzoveg } from '../core/videovago-szoveg.js';
@@ -2597,7 +2598,7 @@ function stripInlineMd(s) {
 // 🧩 2026-10-29 (core/kitoltheto-regi.js): az ÉPPEN épülő útmutató régi promptjainak mezői ({kulcs: [mezok]}), az oldal
 // NYELVÉN (11-05 óta hu/es is: a fordított prompt saját kulcsot és saját jelölést kap), a buildGuidePage állítja be.
 let REGI_MEZOK = null;
-const regiMezok = szoveg => (REGI_MEZOK && REGI_MEZOK[promptKulcs(szoveg)]) || [];
+const regiMezok = szoveg => (REGI_MEZOK && REGI_MEZOK[promptKulcs(String(szoveg).split(SORTORES).join('\n'))]) || [];
 
 function guideSectionHtml(bodyMd) {
   // Fölösleges ön-hivatkozó markdown-link [X](X) → X (2026-07-21 audit): a modell
@@ -2609,7 +2610,7 @@ function guideSectionHtml(bodyMd) {
   // user-lelet: a ```text jelölő szó szerint látszott a dobozban 152 oldalon —
   // az (1) szabály a kerítés-sort ragasztotta a címkéhez, és a pár nélkül
   // maradt záró ``` a doboz utáni szöveget kódblokká nyelte)
-  let pre = (bodyMd || '').replace(
+  let pre = idezetDobozba(bodyMd).replace(
     /^[ \t>]*💬[ \t]*(?:\*\*[^*\n]{1,40}\*\*[ \t]*:?[ \t]*|(?:example|p[ée]lda(?:[ \t]*prompt)?|ejemplo|beispiel|exemple)[ \t]*:?[ \t]*)?[ \t]*\n+[ \t]*```[^\n]*\n([\s\S]*?)\n[ \t]*```[ \t]*$/gmi,
     (m, body) => {
       // behúzott kerítés-tartalom (van író, aki 4 szóközzel tolja) → kihúzzuk
@@ -2634,7 +2635,7 @@ function guideSectionHtml(bodyMd) {
       const { prompt: isPrompt, szoveg: txt } = promptJelolt(eredeti);
       const lbl = isPrompt ? tr('tryTyping') : tr('exampleLabel');
       const send = isPrompt ? '<span class="g-prompt__send">➤</span>' : '';
-      const box = peldaSorkozi(isPrompt ? mezosites(kitolthetoHtml(escapeHtml(txt)), regiMezok(txt), { escaped: true }) : escapeHtml(txt));   // 🧹 12-08
+      const box = peldaSorkozi(isPrompt ? mezosites(kitolthetoHtml(escapeHtml(txt)), regiMezok(txt), { escaped: true }) : escapeHtml(txt)).split(SORTORES).join('<br>');   // 🧹 12-08
       return '\n\n<div class="g-prompt"><span class="g-prompt__lbl">💬 ' + lbl + '</span>' + kitoltesTipp(box) + '<span class="g-prompt__box">' + box + send + '</span>' + masolGomb(isPrompt) + '</div>\n\n';
     });
   return wrapTables(nincsH1(marked.parse(pre)));   // 🔠 2026-11-05: útmutatóban sincs 2. H1

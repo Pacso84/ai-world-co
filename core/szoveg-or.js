@@ -9,6 +9,7 @@
 //   ARVA_KETTOSPONT   a ✅/🔄 doboz szövege kettősponttal kezdődik („: You see…”) (41 lap volt)
 //   TERKEP_SZOKOZEP   az útiterv-címke szó közepén vágva („…action bet…”) (~1200 lap volt)
 //   DOBOZ_NYERS_KOD   a 💬 dobozban élő <script>/<!-- --> (12-25: egy cikk közepe eltűnt) vagy nyers [link](…)
+//   DOBOZ_IDEZOJEL    a 💬 doboz szövege nyers „>” idézetjellel kezdődik (12-26: 39 útmutató, 110 doboz volt)
 //   CIMKE_OSSZEFOLY   a #címkék között nincs szóköz → szövegként „#a#b” (minden angol cikk volt)
 //
 // Tiszta függvény (fájlt nem olvas) → core/szoveg-or.test.js a VALÓDI 12-08-i hibás HTML-darabokkal.
@@ -21,12 +22,15 @@ const szoveg = h => ent(String(h ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g
 export function lapSzovegHibak(h) {
   const html = String(h ?? '');
   const cikk = (html.match(/<article\b[\s\S]*?<\/article>/) || [''])[0];
-  const ki = { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '' };
+  const ki = { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '', idezojel: '' };
   if (!cikk) return ki;
   // 1. árva ** — kód, űrlap, szkript nélkül
   const lathato = szoveg(cikk.replace(/<(pre|code|textarea|script|style)\b[\s\S]*?<\/\1>/g, ' '));
   const cs = lathato.match(/.{0,30}\*\*.{0,30}/);
   if (cs) ki.csillag = cs[0].trim();
+  // 1a. nyers „>” idézetjel a 💬 doboz elején
+  const ij = cikk.match(/class="g-prompt__box">\s*(&gt;\s[\s\S]{0,80})/);
+  if (ij) ki.idezojel = szoveg(ij[1]);
   // 1b. a 💬 dobozban élő HTML (a példakód lefutna / eltűnne) vagy nyers markdown-link
   for (const m of cikk.matchAll(/class="g-prompt__box">([\s\S]{0,4000}?)<\/span>(?:<button|<\/div>)/g)) {
     const h2 = m[1].match(/<(?:script|style|iframe|!--)[\s\S]{0,60}/i) || m[1].replace(/<code>[\s\S]*?<\/code>/g, '').match(/\[[^\]\n]{1,80}\]\(https?:[^)]{0,60}/);
@@ -55,12 +59,13 @@ const NEVEK = {
   kettospont: ['ARVA_KETTOSPONT', 'lapon kettősponttal kezdődik a ✅/🔄 doboz szövege'],
   terkep: ['TERKEP_SZOKOZEP', 'útmutatóban szó közepén van elvágva az útiterv-címke'],
   doboz: ['DOBOZ_NYERS_KOD', 'útmutatóban a 💬 dobozban élő HTML-kód vagy nyers link van'],
+  idezojel: ['DOBOZ_IDEZOJEL', 'útmutatóban nyers „>” jellel kezdődik a 💬 doboz szövege'],
   cimke: ['CIMKE_OSSZEFOLY', 'cikkben szóköz nélkül ragadnak össze a #címkék'],
 };
 
 /** @param {{f:string,h:string}[]} lapok  @returns {object[]} kimenet-őr leletek (üres = rendben) */
 export function szovegOrEllenorzes(lapok) {
-  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [] };
+  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [], idezojel: [] };
   for (const { f, h } of lapok || []) {
     const k = lapSzovegHibak(h);
     for (const t of Object.keys(gyujt)) if (k[t]) gyujt[t].push({ f, pelda: k[t] });

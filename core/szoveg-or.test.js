@@ -31,7 +31,7 @@ t('a 4 élő hiba mind lelet', () => {
 });
 t('a javított alak csendes (nincs téves riasztás)', () => {
   const k = lapSzovegHibak(lap(JO_PELDA + JO_OK + terkep('Add the AI by Zapier action…') + JO_CIMKE));
-  assert.deepEqual(k, { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '' });
+  assert.deepEqual(k, { csillag: '', kettospont: '', terkep: '', cimke: '', doboz: '', idezojel: '' });
   // kötőjelnél vágott magyar címke nem lelet
   const huTerkep = '<nav class="g-map"><span class="g-map__lbl">Kapcsold be a naptár-…</span></nav><h3 class="g-step__h">Kapcsold be a naptár-értesítéseket</h3>';
   assert.equal(lapSzovegHibak(lap(huTerkep)).terkep, '');
