@@ -495,6 +495,46 @@ export const TEVEDESEK = [
       es: { mind: [alak(['Premium+', 'Premium Plus'])], egyik: [alak(['solo', 'sólo', 'únicamente', 'exclusivamente', 'nivel más alto', 'actualizar'])],
         nem: [alak(['gratis', 'gratuita', 'gratuito', 'no necesitas', 'no hace falta'])] }
     }
+  },
+  // ── 2026-12-26: a „találgató útmutatók” átnézése (user: „javítsd a többit az őrrel együtt”) ──
+  {
+    id: 'cohere-summarize-megszunt',
+    leiras: 'A Cohere „Summarize” sablonja és a „Extractiveness” beállítása — 2025-09-15-én megszűnt (docs.cohere.com/docs/deprecations; 12-26).',
+    javitas: 'Cohere retired its Summarize tool (with the Extractiveness setting) in September 2025 — summarize with a normal prompt in the Chat Playground instead.',
+    nyelvek: { '*': { mind: [/(?<![\p{L}])Extractiveness(?![\p{L}])|Cohere(?:['’]s)? Summarize (?:Playground|tool|template|endpoint)|Cohere Summarize(?![\p{L}])/u], nem: [MEGSZUNT.en, MEGSZUNT.hu, MEGSZUNT.es] } }
+  },
+  {
+    id: 'cohere-coral-megszunt',
+    leiras: 'A Cohere „Coral” webes felülete — 2025-09-15-én megszűnt (docs.cohere.com/docs/deprecations; 12-26).',
+    javitas: 'The Coral web interface (coral.cohere.com, chat.cohere.com) was retired in September 2025 — use the Playground in the Cohere dashboard.',
+    nyelvek: { '*': { mind: [/(?=.*(?<![\p{L}])Cohere(?![\p{L}]))(?<![\p{L}])Coral(?![\p{L}])|(?=.*(?<![\p{L}])Coral(?![\p{L}])).*(?<![\p{L}])Cohere(?![\p{L}])|(?:chat|coral)\.cohere\.com/u], nem: [MEGSZUNT.en, MEGSZUNT.hu, MEGSZUNT.es] } }
+  },
+  {
+    id: 'grok-fun-mode',
+    leiras: 'A Grok „Fun Mode” / „Standard” kapcsolója — a hivatalos leírás nem ismeri, személyiség csak a hangmódban választható (docs.grok.com/grok/faq; 12-26).',
+    javitas: 'Grok has no documented "Fun Mode" / "Standard" switch in chat — set the tone in the prompt itself.',
+    nyelvek: {
+      '*': { mind: [/(?<![\p{L}])(?:Fun [Mm]ode|["“„«]Fun[,.]?["”»] (?:mode|mód|módban|módot))(?![\p{L}])|["“„«]Standard["”»] (?:and|or|és|vagy|y|o)(?: a)? ["“„«]Fun[,.]?["”»]|modo «?Fun»?(?![\p{L}])/u], nem: [MEGSZUNT.en, MEGSZUNT.hu, MEGSZUNT.es] },
+      // csak a funkciónév (idézőjelben / nagybetűvel): „szórakoztató módja annak…” és „un modo divertido de…” ártatlan (12-26, élő korpusz-esetek)
+      hu: { mind: [/[„“"'‘]Szórakoztató mód(?:ot|ját|ban|hoz)?(?![\p{L}])/u] },
+      es: { mind: [/Modo Divertido(?![\p{L}])/u] }
+    }
+  },
+  {
+    id: 'claude-regi-cim',
+    leiras: '„claude.anthropic.com” — nem ez a Claude címe, hanem a claude.ai (support.claude.com; 12-26).',
+    javitas: 'The Claude web app is at claude.ai — never write claude.anthropic.com.',
+    nyelvek: { '*': { mind: [/claude\.anthropic\.com/i] } }
+  },
+  {
+    id: 'chatgpt-egyeni-utasitas-csak-uj',
+    leiras: 'A ChatGPT egyéni utasításai „csak az új beszélgetésekre” hatnak — a már megkezdettek új válaszaira is (help.openai.com/en/articles/8096356; 12-26).',
+    javitas: 'Changes to ChatGPT custom instructions apply to new responses in existing conversations too — never say they only work in new chats.',
+    nyelvek: {
+      en: { mind: [alak(['custom instructions']), /only (?:apply|work)s? (?:to|in|for) [*_]*new[*_]* (?:conversations|chats)/iu] },
+      hu: { mind: [/egyéni utasítás/iu, /csak (?:az )?[*_]*új[*_]* beszélgetés/iu] },
+      es: { mind: [/instrucciones personalizadas/iu, /(?:solo|sólo|únicamente) (?:se aplican|funcionan) (?:a|en) (?:los |las )?(?:[*_]*nuev[oa]s[*_]* (?:conversaciones|chats)|(?:conversaciones|chats) [*_]*nuev[oa]s)/iu] }
+    }
   }
 ];
 

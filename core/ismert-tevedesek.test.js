@@ -472,6 +472,32 @@ await t('📅 LEJÁRAT: a „GPT Store bezárt” 2026-12-11-ig téves, onnan ig
   for (const x of TEVEDESEK) if (x.lejar) assert.match(x.lejar, /^\d{4}-\d{2}-\d{2}$/, x.id + ': hibás lejárat');
 });
 
+await t('🕳️ 12-26 találgató útmutatók: megszűnt Cohere-funkciók, Grok Fun Mode, régi Claude-cím, ChatGPT-utasítás (élő hibás mondatok)', () => {
+  van('cohere-summarize-megszunt', "Remember, the Cohere Summarize tool processes text you provide; it can't directly open your PDF file itself.", 'en');
+  van('cohere-summarize-megszunt', 'Általában találsz beállításokat a „Length”, „Format” és „Extractiveness” számára.', 'hu');
+  van('cohere-coral-megszunt', "If Cohere shows you an assistant named Coral or similar, that's the right place too.", 'en');
+  van('cohere-coral-megszunt', 'Si Cohere te muestra un asistente llamado Coral o algo parecido, también es el sitio correcto.', 'es');
+  van('grok-fun-mode', 'You might also see a toggle or option for different response styles (like "Fun Mode").', 'en');
+  van('grok-fun-mode', "WHAT YOU SEE: You'll typically see \"Standard\" and \"Fun\" listed as choices.", 'en');
+  van('grok-fun-mode', 'Láthatsz egy kapcsolót is (például "Szórakoztató mód").', 'hu');
+  van('grok-fun-mode', 'Gyakran „Standard” vagy „Fun” felirattal van ellátva.', 'hu');
+  van('grok-fun-mode', "Prueba el 'Modo Divertido' de Grok.", 'es');
+  van('claude-regi-cim', 'Open your browser, go to claude.anthropic.com, and click the Log in button.', 'en');
+  van('chatgpt-egyeni-utasitas-csak-uj', 'Custom instructions only apply to *new* conversations.', 'en');
+  van('chatgpt-egyeni-utasitas-csak-uj', 'Az egyéni utasítások csak az *új* beszélgetésekre érvényesek.', 'hu');
+  van('chatgpt-egyeni-utasitas-csak-uj', 'Las instrucciones personalizadas solo se aplican a conversaciones nuevas.', 'es');
+  // helyes megfogalmazások
+  nincs('Cohere can summarize long text in the Chat Playground.', 'en');
+  nincs('Cohere retired the Coral web interface, and coral.cohere.com is no longer available.', 'en');
+  nincs('What are the main causes of Coral reef decline since 2000?', 'en');
+  nincs('Make learning fun: mode and median are easy to mix up.', 'en');
+  nincs('A standard and fun way to practice vocabulary.', 'en');
+  nincs('Szórakoztató módja annak, hogy kipróbáld!', 'hu');
+  nincs('Es un modo divertido de practicar.', 'es');
+  nincs('Go to claude.ai and sign in; the docs are on docs.anthropic.com.', 'en');
+  nincs('Your custom instructions apply to new responses, including in existing conversations.', 'en');
+});
+
 await t('🧾 minden tévedésnek van legalább egy pozitív példája ebben a tesztben', () => {
   // a lejárt szabályt (ervenyes = false) a pozitív példája sem fogja → az nem hiány
   const hiany = TEVEDESEK.filter(x => ervenyes(x)).map(x => x.id).filter(id => !lefedett.has(id));
