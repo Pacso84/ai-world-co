@@ -1,0 +1,35 @@
+{
+  "slug": "turn-meeting-notes-into-an-action-item-table-you-can-paste-into-a-spre",
+  "keszult": "2026-12-26T14:45:12.913Z",
+  "promptok": {
+    "1964087f41b8": [
+      {
+        "eredeti": "row 3",
+        "hely": "row number"
+      },
+      {
+        "eredeti": "Maria will send the draft",
+        "hely": "owner name and task"
+      }
+    ],
+    "445917c0ed1a": []
+  },
+  "promptok_hu": {
+    "fd4abcaf203f": [
+      {
+        "eredeti": "felelős Mária",
+        "hely": "a felelős neve"
+      }
+    ],
+    "4ff20cf8b297": []
+  },
+  "promptok_es": {
+    "0cf96d74e3b4": [
+      {
+        "eredeti": "borrador",
+        "hely": "tu entregable"
+      }
+    ],
+    "82be7835648a": []
+  }
+}
