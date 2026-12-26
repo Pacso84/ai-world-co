@@ -71,6 +71,7 @@ import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '..
 import { vagoLibMasol, vagoVerzio, vagoVerzioMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
 import { idezetDobozba, SORTORES } from '../core/idezet-doboz.js';   // 💬 2026-12-26: „>” jel a példa-dobozban
+import { levettSzabalyok } from '../core/levett-cimek.js';   // 🪦 2026-12-26: utód nélkül levett cikk → gyűjtőoldal
 import { fotoResz, FOTO_VEZERLO } from '../core/foto-oldal.js';   // 📷 2026-12-25: fotó mód a szerkesztőben (FOTO_MOD_BE; KI = a mai lap)
 import { SZERKESZTO_BE, szerkesztoHtml, szerkSzoveg } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
 import { vagoSzoveg } from '../core/videovago-szoveg.js';
@@ -4444,7 +4445,7 @@ Original content by ${SITE.name} — written and quality-checked by an autonomou
   // fő-domaines kérést 301-gyel átküld. A halott sorokat kivettük, hogy ne
   // keltsenek hamis biztonságérzetet. Az őrszem: core/live-guard.js kintről
   // méri a www-t ÉS a pages.dev-et minden futásban.
-  writeFileSync(join(OUT_DIR, '_redirects'), `${verifyRule}${renameRules}${retiredLangRules}${kiRules}${startRules}`, 'utf-8');
+  writeFileSync(join(OUT_DIR, '_redirects'), `${verifyRule}${levettSzabalyok(PROJECT_ROOT, SITE_LANGS)}${renameRules}${retiredLangRules}${kiRules}${startRules}`, 'utf-8');
   console.log('✅ _redirects generálva (pages.dev → saját domain, 301)');
 
   // _headers — biztonsági fejlécek (CF Security Center javaslat, 2026-07-11):
