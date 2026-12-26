@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-describe-lighting-and-camera-angles-in-plain-words-fo",
+    "company": "",
+    "tool": "",
+    "icon": "💡",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": {
+      "kifejezes": "ai photo prompts",
+      "forras": [
+        "google-javaslat"
+      ],
+      "datum": "2026-12-25"
+    },
+    "extra_slot": null,
+    "written_at": "2026-12-26T04:20:17.247Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0047485,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-26T04:20:23.031Z",
+    "slug": "how-to-describe-lighting-and-camera-angles-in-plain-words-for-ai-image",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1588
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent beginner guide with clear comparisons for lighting and angles, appropriate fallbacks, and well-structured steps. The friendly tone, concrete examples, and 'before you start' section prepare readers well. No prohibited content, US English is correct, and the mandatory structure (hook, main content, 'What this means for you', wrap-up) is complete.",
+      "_aiCost": 0.0045126,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-26T04:21:21.057Z",
+    "seo": {
+      "keywords": [
+        "describe lighting for AI images",
+        "camera angle prompt AI image",
+        "how to describe camera angles to AI",
+        "AI image generator plain language prompts",
+        "describe photo lighting to AI tool",
+        "refine AI generated pictures step by step"
+      ],
+      "seo_title": "Describe Lighting and Camera Angles for AI Images",
+      "meta_description": "Swap photo jargon for everyday comparisons, like soft window light on a cloudy afternoon, so an AI image tool understands the look you want.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-26T04:21:56.793Z"
+    },
+    "fact_verified_at": "2026-12-26T04:22:48.137Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Describe Lighting and Camera Angles in Plain Words for AI Images\"\nsubtitle: \"Swap photo jargon for everyday comparisons so an AI image tool understands the look you want.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"ai-images\", \"prompts\", \"beginners\"]\n---\n\n# How to Describe Lighting and Camera Angles in Plain Words for AI Images\n\n> **In short:** You can describe the light and camera angle of an AI-made picture by comparing them to everyday moments, like \"soft window light on a cloudy afternoon.\" Most AI image tools respond well to that. The one thing to know: the result is a close guess, not an exact match, so you refine it step by step.\n\nWords like \"key light\" or \"three-quarter view\" are shorthand that photographers use. Most people have never needed them, and an AI image tool doesn't need them either. What it needs is a clear picture of the scene in your head. By the end of this guide, you'll be able to describe the lighting and camera angle of a picture using comparisons you already understand, and you'll know how to adjust one detail at a time when the result is close but not quite right.\n\n## Before you start\n- **An AI tool that makes pictures from text.** Many AI chat assistants can create images, and some apps focus only on pictures. Check whether image-making is included in the free version or needs a paid plan, because the official help page of the app will say.\n- **Any phone or computer** with a web browser or the app installed.\n- **About 20 minutes** for the whole guide, including a few test pictures.\n\n## Step 1 — Decide the one scene you want\nBefore you think about light or angles, write down the basic picture in one sentence: who or what is in it, and where. Keep it simple, such as \"a ceramic coffee mug on a wooden table.\" Open your AI tool and find the message box at the bottom of the screen, where you normally type. Type your sentence there and send it. The tool will create a picture of the basic scene, usually with flat, default lighting. Look at the result and notice what it gets right and what feels missing, like mood or warmth. That gap is what the next steps fill. If you don't see a message box, look for a text field or a \"create image\" button, since app layouts vary.\n\n💬 Example: \"Create a picture of [your subject] sitting on [a surface or place].\"\n\nYou'll know it worked when a picture appears that clearly shows your subject, even if the lighting looks plain.\n\n## Step 2 — Describe the light with a everyday comparison\nThink about where the light is coming from and how strong or soft it feels. Instead of technical words, use a moment you've lived through. Soft window light on a cloudy afternoon is gentle, with few hard shadows. Harsh midday sun is bright and creates sharp, dark shadows, like a parking lot at noon. Golden hour is the warm glow just before sunset. A single lamp in a dim room gives a cozy, low-light feeling. Pick the one that matches your mood and add it to your sentence. The AI will not measure the light exactly, but these comparisons give it a strong direction to work from.\n\n💬 Example: \"Create a picture of [your subject] on [a surface or place], lit by soft window light like a cloudy afternoon.\"\n\nYou'll know it worked when the new picture looks noticeably softer or warmer than the first one, with shadows that feel gentler.\n\n## Step 3 — Describe the camera angle the same way\nThe camera angle is simply where the camera sits compared to the subject. Explain it by comparing it to a position you know. Eye level feels like standing next to someone and looking straight at them. A high angle looks down from a step ladder, like a bird perched above a table. A low angle looks up from the floor, the way a child sees a grown-up. Write one of these comparisons into your sentence. Keep it to one angle at a time, because combining several can confuse the tool and give you a strange picture. If the result seems off, the tool may have chosen its own angle, so repeat your phrase more clearly in the next attempt.\n\n💬 Example: \"Create a picture of [your subject] on [a surface or place], seen from above like a bird looking down at a table.\"\n\nYou'll know it worked when the picture seems to be taken from the angle you described, such as higher up or lower down than before.\n\n## Step 4 — Set the distance with a framing comparison\nFraming controls how much of the scene fits in the picture. A close-up is like looking at something a few inches from your face, filling the frame. A medium shot is like seeing someone from the waist up in a conversation. A wide shot is like watching a park from the far end of a bench, with lots of space around the subject. Choose one of these and add it to your sentence. Framing and angle often work together, so a close-up from eye level feels personal, while a wide shot from above feels like a map of the room. If the tool cuts off something important, ask for a wider frame in your next try.\n\n💬 Example: \"Create a close-up picture of [your subject], filling most of the frame as if you were a few inches away.\"\n\nYou'll know it worked when your subject takes up more or less of the picture, matching the distance you described.\n\n## Step 5 — Put the parts together in one clear sentence\nNow combine the four parts into a single, natural sentence: the scene, the light, the angle, and the framing. Keep it in the order that makes sense to you, and avoid stacking too many comparisons, because three or four well-chosen ones work better than ten vague ones. Type the full sentence in the message box and send it. The tool usually takes a little while to create the picture, and it may show several options or one result, depending on the app. Look at the image and compare it to the mood you had in mind. Change only one part of the sentence if you need a fix, such as swapping \"soft window light\" for \"warm lamp light,\" so you can see what that single change does.\n\n💬 Example: \"Create a medium shot of [your subject] at [a place], lit by warm lamp light like a cozy evening, seen at eye level.\"\n\nYou'll know it worked when the picture matches most of your description, and you can point to the light and angle you asked for.\n\n## Step 6 — Adjust one detail at a time\nSometimes the picture is close but not quite right. Resist the urge to rewrite everything. Keep the sentence you liked, and change just one comparison, such as \"make the light a little brighter, like a sunny morning\" or \"move the angle lower, like a child looking up.\" Save the versions that work so you can reuse them later. Be honest with yourself about the limits: an AI tool cannot see the light the way a real camera does, and it may add details you didn't ask for or get small things, like hands or text, wrong. If the result is far from what you want, simplify your sentence rather than adding more words.\n\n💬 Example: \"Keep the same picture of [your subject], but make the light a little brighter, like a sunny morning.\"\n\nYou'll know it worked when the picture changes in just the way you asked, and the rest of the scene stays mostly the same.\n\n## Common mistakes\n- **Using photo jargon the tool may not expect.** Words like \"rim light\" or \"Dutch angle\" can produce odd results. Fix it by switching to a comparison you'd explain to a friend, such as \"light from behind, like a sunset glowing around someone's hair.\"\n- **Asking for several angles and lights at once.** This often muddles the picture. Fix it by choosing one light and one angle per attempt, then adjusting.\n- **Expecting an exact match on the first try.** AI images are a close guess, and they can vary each time you generate. Fix it by treating the first result as a draft and refining one detail at a time.\n\n## What this means for you\n- **In everyday life:** You can create a picture for a birthday card, a family recipe card, or a classroom poster by describing the mood you want, such as \"warm kitchen light like a Sunday morning.\"\n- **For your business or work:** If you make simple flyers or social posts, describing light and angle in plain words helps you get a look you can share with a designer, even without knowing photography terms.\n- **If you're just getting started:** Begin with one scene and one comparison for the light. Once that feels comfortable, add the camera angle, then the framing.\n\n## Try it now\nPick something on your desk, then write one sentence describing it with soft window light like a cloudy afternoon and a view from eye level. Send it to your AI image tool and compare the result to your sentence. You've just done the whole process in plain words.",
+  "original_title": "How to Describe Lighting and Camera Angles in Plain Words for AI Images"
+}

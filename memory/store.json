@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-25T21:20:38.128Z"
+    "updated": "2026-12-26T04:21:56.984Z"
   },
   "items": [
     {
@@ -12,9 +12,9 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 1094,
-      "salience": 0.9997685837962963,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 1099,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -26,9 +26,9 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 1563,
-      "salience": 0.9997685837962963,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 1568,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-25T21:20:38.128Z",
-      "accessCount": 424,
+      "lastAccessed": "2026-12-26T04:21:56.984Z",
+      "accessCount": 425,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-25T21:20:38.128Z",
-      "accessCount": 421,
+      "lastAccessed": "2026-12-26T04:21:56.984Z",
+      "accessCount": 422,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-25T21:20:38.128Z",
-      "accessCount": 414,
+      "lastAccessed": "2026-12-26T04:21:56.984Z",
+      "accessCount": 415,
       "salience": 1,
       "tier": "hot"
     },
@@ -2059,9 +2059,9 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-25T04:22:10.555Z",
-      "accessCount": 360,
-      "salience": 0.9998498717592592,
+      "lastAccessed": "2026-12-26T04:19:55.807Z",
+      "accessCount": 362,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -2567,9 +2567,9 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 947,
-      "salience": 0.9997685837962963,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 952,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -3503,9 +3503,9 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-25T04:22:10.555Z",
-      "accessCount": 370,
-      "salience": 0.9998498717592592,
+      "lastAccessed": "2026-12-26T04:19:55.807Z",
+      "accessCount": 372,
+      "salience": 1,
       "tier": "hot",
       "repeats": 21,
       "lastRepeat": "2026-12-23T15:30:42.145Z"
@@ -3950,9 +3950,9 @@
         "article"
       ],
       "created": "2026-07-25T01:52:03.838Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 647,
-      "salience": 0.9997685837962963,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 652,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -4543,9 +4543,9 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 646,
-      "salience": 0.9997685837962963,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 651,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -6098,9 +6098,9 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 181,
-      "salience": 0.9997685833333333,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 186,
+      "salience": 1,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -6321,9 +6321,9 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-25T04:22:36.747Z",
-      "accessCount": 393,
-      "salience": 0.9998619972222222,
+      "lastAccessed": "2026-12-26T04:19:55.807Z",
+      "accessCount": 395,
+      "salience": 1,
       "tier": "hot",
       "repeats": 58,
       "lastRepeat": "2026-12-25T04:22:36.747Z"
@@ -6717,9 +6717,9 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-25T04:22:10.555Z",
-      "accessCount": 367,
-      "salience": 0.9998498712962963,
+      "lastAccessed": "2026-12-26T04:19:55.807Z",
+      "accessCount": 369,
+      "salience": 1,
       "tier": "hot",
       "repeats": 25,
       "lastRepeat": "2026-12-20T03:23:12.113Z"
@@ -11718,9 +11718,9 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 159,
-      "salience": 0.9997685833333333,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 164,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12134,10 +12134,12 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-25T04:22:10.555Z",
-      "accessCount": 89,
-      "salience": 0.9998498712962963,
-      "tier": "hot"
+      "lastAccessed": "2026-12-26T04:20:23.046Z",
+      "accessCount": 92,
+      "salience": 1,
+      "tier": "hot",
+      "repeats": 1,
+      "lastRepeat": "2026-12-26T04:20:23.046Z"
     },
     {
       "id": "m1795236545041957",
@@ -12389,9 +12391,9 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-25T04:22:10.555Z",
-      "accessCount": 61,
-      "salience": 0.9998498712962963,
+      "lastAccessed": "2026-12-26T04:19:55.807Z",
+      "accessCount": 63,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12419,9 +12421,9 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-25T04:22:10.555Z",
-      "accessCount": 61,
-      "salience": 0.9998498712962963,
+      "lastAccessed": "2026-12-26T04:19:55.807Z",
+      "accessCount": 63,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12434,9 +12436,9 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-25T04:22:10.555Z",
-      "accessCount": 54,
-      "salience": 0.9998498712962963,
+      "lastAccessed": "2026-12-26T04:19:55.807Z",
+      "accessCount": 56,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -12974,9 +12976,9 @@
         "article"
       ],
       "created": "2026-12-15T19:12:17.000Z",
-      "lastAccessed": "2026-12-25T04:19:14.973Z",
-      "accessCount": 61,
-      "salience": 0.9997685833333333,
+      "lastAccessed": "2026-12-26T04:18:30.712Z",
+      "accessCount": 66,
+      "salience": 1,
       "tier": "hot"
     },
     {
@@ -13202,6 +13204,51 @@
       "lastAccessed": "2026-12-24T04:39:35.069Z",
       "accessCount": 0,
       "salience": 0.9600847847222223,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798258708929129",
+      "scope": "iro",
+      "text": "MCP connection setup glossed over: 'takes a couple of minutes' with no steps or link to Picsart's guide",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-26T04:18:28.929Z",
+      "lastAccessed": "2026-12-26T04:18:28.929Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798258708933188",
+      "scope": "iro",
+      "text": "AI Playground mentioned as how to access GPT Image 2.6 but never explained what it is or how to reach it",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-26T04:18:28.933Z",
+      "lastAccessed": "2026-12-26T04:18:28.933Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798258708937388",
+      "scope": "iro",
+      "text": "Claude Code terminal/CLI interface not explained: where does the user type the example prompts?",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-26T04:18:28.937Z",
+      "lastAccessed": "2026-12-26T04:18:28.937Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

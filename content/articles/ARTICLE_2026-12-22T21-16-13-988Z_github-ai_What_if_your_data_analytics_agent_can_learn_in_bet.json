@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "written_at": "2026-12-26T04:18:09.997Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0037476,
+    "original_draft": "2026-12-22T21-16-13-988Z_github-ai_What_if_your_data_analytics_agent_can_learn_in_bet.json",
+    "source_id": "github-ai",
+    "source_name": "GitHub AI & ML (hivatalos)",
+    "source_link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+    "source_links": [
+      "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+    ],
+    "source_snippet_len": 170,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "ffb8039bd30c7831",
+    "source_overlap_words": 13,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-26T04:18:23.383Z",
+    "slug": "how-github-s-data-assistant-learns-from-its-own-past-work",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 807
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Strong explainer with excellent plain-language explanations of data warehouse, database queries, and session logs. The analyst analogy makes the concept accessible. The 'What this means for you' section provides three practical takeaway levels. One minor note: the 'about three times faster' claim on the curated context layer should ideally trace back more explicitly to GitHub's stated results rather than sounding like independent measurement.",
+      "_aiCost": 0.0033384,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-26T04:19:18.180Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a case study about GitHub's internal tool (Qubot) that is not available for external use",
+    "image_v": 2,
+    "image_at": "2026-12-26T04:20:51.391Z",
+    "seo": {
+      "keywords": [
+        "GitHub Qubot",
+        "GitHub data assistant",
+        "Qubot AI agent",
+        "GitHub Copilot data agent",
+        "AI agent learns from past queries",
+        "GitHub data warehouse AI",
+        "AI agent failed sessions fixes"
+      ],
+      "seo_title": "How GitHub's Qubot Learns From Past Queries",
+      "meta_description": "GitHub's Qubot now studies old queries nightly and failed sessions weekly to answer data questions better. See how its two automated learning loops work.",
+      "keresesek": [],
+      "v": 2,
+      "eles": true,
+      "optimised_at": "2026-12-26T04:21:38.745Z"
+    },
+    "fact_verified_at": "2026-12-26T04:23:34.357Z"
+  },
+  "article_markdown": "---\ntitle: \"How GitHub's Data Assistant Learns From Its Own Past Work\"\nsubtitle: \"GitHub's internal analytics agent, Qubot, now studies old queries and failed sessions overnight and each week to get better at answering questions.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"ai-agents\", \"data-analytics\", \"github\", \"workplace-ai\", \"copilot\"]\n---\n\n# How GitHub's Data Assistant Learns From Its Own Past Work\n\n> **In short:** GitHub says its Copilot-powered data agent, Qubot, now runs two automated learning loops between user requests: a nightly job that builds a library of useful past queries, and a weekly job that reviews failed sessions and proposes fixes. GitHub reports much better accuracy on hard questions.\n\nPicture a new analyst on a team. The first week is slow, because every question means digging through old spreadsheets to see how someone answered it before. Then, slowly, the analyst builds a mental list of what worked and what kept going wrong. GitHub has tried to give its AI helper a version of that habit.\n\n## What Qubot is\n\nQubot is an AI agent (a program that can read a question, pick tools, run them, and report back) that GitHub built on Copilot. Its job is to let staff pull data and insights from the company's data warehouse, which is a large storage system where business data is kept for analysis. Staff ask questions in plain language, and Qubot writes and runs the database queries (short instructions that ask a database for specific information) needed to answer them.\n\nEarlier, GitHub added a curated context layer, a set of organized notes about tables and definitions, to help Qubot. The company says this made answers more accurate and about three times faster in its experiments.\n\n## The two learning loops\n\nGitHub noticed that some of the most useful knowledge was not in that catalog. It sat in two places: the queries people wrote every day, and Qubot's own session logs, which record its reasoning, tool calls, errors, retries, and user corrections. Reading all of that by hand would take far too long, so GitHub built two automated jobs.\n\n**The nightly job: a library of good queries.** Many logged queries are repetitive, such as dashboard refreshes or health checks. The nightly job filters them in stages:\n\n- It keeps successful, human-written queries with real analytical structure and drops queries produced by scheduling tools.\n- It treats queries that differ only by date, limit, or formatting as one pattern, which stops one repeated query from flooding the library.\n- It ranks candidates by how many people ran them, over how many days, and how recent they are. It also caps how much any single person or data area can dominate.\n\nAn AI then writes a short description of the business question each query answers. Qubot searches these descriptions by intent, not by SQL text. When a past query matches, Qubot can reuse its table choices and joins, sometimes with small changes.\n\nGitHub reports that, in its offline test suite, accuracy on hard questions rose by about 20 percentage points with no meaningful slowdown.\n\n**The weekly job: fixes from failures.** The second loop looks for patterns across a week of session logs, such as the same error showing up again, a user repeatedly correcting the same thing, or a missing instruction. When it finds one, it checks whether the repository already handles it and, if not, opens a single pull request (a proposed change that a human reviews before it is merged).\n\n## Three rules for what gets kept\n\nGitHub says every learned item must be actionable (it should really improve future behavior), generalizable (it should apply to a class of tasks, not one example), and non-obvious (it should add something Qubot doesn't already know). Anything that fails these tests is treated as noise, since it wastes processing and can mislead the agent. GitHub describes its goal as better lessons, not simply more stored context.\n\n## What this means for you\n\n- **In everyday life**: The core idea transfers to your own habits. Keep a short list of questions you ask repeatedly and the approaches that worked, so you stop rebuilding them from scratch.\n- **For your business or work**: If your team uses an AI tool for reports, track where it fails. Repeated corrections are a signal that the tool needs better instructions or clearer definitions.\n- **If you're just getting started**: Notice what you keep correcting in AI answers. Write those corrections down once, and reuse them in your next request.\n\nGitHub presents this as a first step toward a self-improving agent. Qubot itself is an internal tool, so the lessons here are the patterns, not a feature you can download. The next step you can take today is simple: pick one question you ask an AI tool every week, and write down the one correction you always end up making.",
+  "original_title": "What if your data analytics agent can learn in between requests?"
+}

@@ -11749,10 +11749,11 @@
       "audience": "business",
       "level": "intermediate",
       "angle": "Ask for a table with columns for task, owner, due date and status, then format it so it pastes cleanly into Google Sheets or Excel.",
-      "status": "todo",
+      "status": "done",
       "icon": "📊",
       "proposed_at": "2026-12-25T04:21:53.287Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-26T04:19:55.006Z"
     },
     {
       "id": "how-to-ask-questions-across-a-long-pdf-without-re-reading-th",
@@ -11814,7 +11815,7 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Swap photography jargon for everyday comparisons, such as 'soft window light like a cloudy afternoon', so any AI assistant understands the look you want.",
-      "status": "todo",
+      "status": "done",
       "icon": "💡",
       "proposed_at": "2026-12-25T04:22:05.953Z",
       "proposed_by": "trend-kutato",
@@ -11825,7 +11826,8 @@
           "google-javaslat"
         ],
         "datum": "2026-12-25"
-      }
+      },
+      "written_at": "2026-12-26T04:20:17.248Z"
     }
   ],
   "trend_proba": [
