@@ -1669,7 +1669,8 @@ function pageShell({ title, description, bodyContent, isArticle = false, noIntro
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css?v=${ASSET_V}">
-  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/style.css?v=${ASSET_V}">
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(SITE.name)} RSS" href="${LP}/feed.xml">
   ${VERIFY.google ? `<meta name="google-site-verification" content="${escapeHtml(VERIFY.google)}">` : ''}
@@ -1682,7 +1683,7 @@ function pageShell({ title, description, bodyContent, isArticle = false, noIntro
   ${isArticle ? '<div class="progress-bar" id="progressBar"></div>' : ''}
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="${homePath}" class="navbar__logo"><img src="/assets/logo.svg" alt="${escapeHtml(SITE.name)} logo" class="navbar__mark">${SITE.name}<span class="navbar__dot">.</span></a>
+      <a href="${homePath}" class="navbar__logo"><img src="/assets/logo.png" width="30" height="30" alt="${escapeHtml(SITE.name)} logo" class="navbar__mark">${SITE.name}<span class="navbar__dot">.</span></a>
       <nav class="navbar__nav" id="navMenu">
         <a href="${homePath}">${T.news}</a>
         <a href="${LP}/trending">🔥 ${tr('trNav')}</a>${CSALAS_FIGYELO_BE ? `<a href="${LP}/scams">🛡️ ${tr('scNav')}</a>` : ''}
@@ -2372,7 +2373,7 @@ function buildArticlePage(a, { teljes = false } = {}) {
     author: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/about` },
     publisher: {
       '@type': 'Organization', name: SITE.name, url: SITE.url,
-      logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/logo.svg` }
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/logo-512.png` }
     },
     mainEntityOfPage: canonical,
     keywords: a.seoKeywords || undefined
@@ -2872,7 +2873,7 @@ function buildGuidePage(a) {
     author: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/about` },
     publisher: {
       '@type': 'Organization', name: SITE.name, url: SITE.url,
-      logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/logo.svg` }
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/logo-512.png` }
     },
     mainEntityOfPage: canonical,
     inLanguage: HTML_LANG[LANG] || 'en',
@@ -3693,7 +3694,7 @@ function buildAboutPage(allLoc) {
     noIntro: true, pagePath: 'about.html', bodyContent: body,
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Organization',
-      name: SITE.name, url: SITE.url, logo: `${SITE.url}/assets/logo.svg`,
+      name: SITE.name, url: SITE.url, logo: `${SITE.url}/assets/logo-512.png`,
       description: SITE.description,
       sameAs: [FB_URL, IG_URL, TH_URL, TT_URL].filter(Boolean)
     }
@@ -3911,11 +3912,13 @@ function main() {
   mkdirSync(OUT_ARTICLE_DIR, { recursive: true });
   mkdirSync(OUT_ASSETS_DIR, { recursive: true });
 
+  // logo*.png (2026-12-27, user: „a régi nagyon ronda volt”): a földgömb-logó; a logo.png a fejlécé és a böngészőfülé (szorosra vágva, élénkítve,
+  // mert 16–30 px-en az eredeti sötét folt), a logo-512.png a keresőknek (JSON-LD), az apple-touch-icon.png a telefon kezdőképernyőjére.
   // Asset-ek másolása (CSS + JS + logó + saját betű-CSS + OG-alapkép)
   // og-default.jpg (2026-07-25): a kép nélküli oldalak OG-előnézete + a social/
   // pinterest poszterek VÉGSŐ tartalék-képe. Eddig kimaradt a másolásból → 404
   // élőben (kép nélküli megosztás/pin, ha valaha ez a tartalék jön).
-  for (const asset of ['style.css', 'app.js', 'logo.svg', 'fonts.css', 'chat.js', 'og-default.jpg']) {
+  for (const asset of ['style.css', 'app.js', 'logo.png', 'logo-512.png', 'apple-touch-icon.png', 'fonts.css', 'chat.js', 'og-default.jpg']) {
     const src = join(ASSETS_SRC, asset);
     if (existsSync(src)) {
       copyFileSync(src, join(OUT_ASSETS_DIR, asset));
