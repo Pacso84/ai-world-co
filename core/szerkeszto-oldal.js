@@ -40,6 +40,10 @@
 // egérrel helyezgetni” → az idősáv fölött ✂ ⧉ 🗑 (telefonon ◀ ▶ is) + „Kész hossz”; a csík az idosav.js-ben, a műveletek a
 // darabok.js-ben. Spec: docs/superpowers/specs/2026-12-22-szerkeszto-2-kor-design.md (5.1, 5.4)
 //
+// DIZÁJN-KÖR 2 (2026-12-27): a user a mintarajzra: „kezdheted az új kinézetet a mintarajz szerint” → telefonon nyitott panelnél majdnem
+// kétszer akkora előnézet (a vágógombok ilyenkor elbújnak, a ↶ ↷ ◫ ⛶ a ▶ sorában, a panel feje egysoros, bezáró nyíllal); asztalon
+// nagyítható idősáv (szNagy…), rajta egész mondatok. Mintarajz: memoria/reports/szerkeszto-dizajn/.
+//
 // ZENE (2026-12-24, 2. kör, Task 4): a user 12-21-én: saját zene a videó alá, „elindítja a zenét ott ahol akarja és azt a részt tudja
 // berakni” → 5. eszköz; a panel elemei data-z nevűek, a vezérlőjük a zene-panel.js (spec 5.2). A telefonos ikonsor hat eszközre készült.
 // ===================================================================
@@ -151,6 +155,10 @@ export const IKON = {
   torol: eszkSvg('<path d="M4 6.8h16M9.2 6.8V4.6a1.1 1.1 0 011.1-1.1h3.4a1.1 1.1 0 011.1 1.1v2.2M6.2 6.8l.9 12a1.8 1.8 0 001.8 1.7h6.2a1.8 1.8 0 001.8-1.7l.9-12M10.2 11v5.5M13.8 11v5.5"/>'),
   balra: eszkSvg('<path d="M14.5 5.5L8 12l6.5 6.5"/>'),
   jobbra: eszkSvg('<path d="M9.5 5.5L16 12l-6.5 6.5"/>'),
+  // idősáv-nagyítás (nagyító − / +) és a telefonos panel bezáró nyila (12-27)
+  kicsinyit: svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>'),
+  nagyit: svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/>'),
+  le: svg('<path d="M6 9.5l6 6 6-6"/>'),
   hely: y => svg(`<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 ${y}h8"/>`)
 };
 const HELYEK = [['lent', 16], ['kozep', 12], ['fent', 8]];   // a felirat helye (core/videovago-mag.js feliratAlja) + a jel magassága
@@ -471,6 +479,7 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 /* a panel feje a „D” minta .panelfej-e: telt csempe az eszköz színében + vonalas ikon + név */
 .sz-p-fej { display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: var(--ink); }
 .sz-p-ik { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--sz-c); color: var(--sz-c-ra); }
+.sz-p-zar { display: none; }   /* csak telefonon: ott a panel felcsúszó lap */
 .sz-valaszto { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--paper-2); }
 .sz-valaszto button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; cursor: pointer; }
 .sz-valaszto button[aria-checked="true"] { background: var(--card); color: var(--sz-c-szoveg); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
@@ -563,7 +572,13 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-csikg--serult:hover:not(:disabled) { background: color-mix(in srgb, var(--sz-serult) 24%, var(--card)); }
 .sz-csikg--serult:not([hidden]) ~ .sz-csiktipp { display: none; }
 .sz-csiktipp { flex: 0 1 auto; min-width: 0; padding: 0 10px; font-size: 13px; line-height: 1.3; color: var(--sz-halvany); }
-.sz-keszhossz { flex: 0 1 auto; min-width: 0; margin-left: auto; font-size: 13.5px; line-height: 1.3; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+/* az idősáv nagyítása (csak asztalon; a teker és a vág gombokhoz képest halkabb) */
+.sz-nagyito { display: flex; flex: none; align-items: center; margin-left: auto; }
+.sz-nagyito button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.sz-nagyito button:hover:not(:disabled) { background: var(--paper-2); }
+.sz-nagyito button:disabled { cursor: default; opacity: .4; }
+.sz-nagyito input { width: 110px; height: 44px; margin: 0; accent-color: var(--sz-akc); cursor: pointer; }
+.sz-keszhossz { flex: 0 1 auto; min-width: 0; margin-left: 12px; font-size: 13.5px; line-height: 1.3; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
 .sz-ikonsor { display: none; }
 .sz-lab { margin: 18px 0 8px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
 .sz-lab a { color: inherit; }
@@ -591,8 +606,15 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-szinpad { order: 3; flex: 1 1 auto; min-height: min-content; gap: 8px; padding: 8px; }
   .sz-rav { order: -1; }
   .sz-video { min-height: 120px; }
-  .sz-allapotsor { order: 1; max-width: none; padding: 0 4px; }
-  .sz-lejatszo { order: 2; align-self: stretch; }
+  .sz-lejatszo { order: 1; align-self: stretch; }
+  .sz-allapotsor { order: 2; max-width: none; padding: 0 4px; }
+  /* a ↶ ↷ ◫ a ▶ sorában, a ⛶ mellett (a fotó módban is a kép alatt): kis előnézetnél a képet takarnák. Teljes képernyőn maradnak a sarokban */
+  #szApp .sz-allapotsor { min-height: 18px; font-size: 12.5px; gap: 8px; }
+  #szApp .sz-allapotsor .sz-sav { height: 5px; }
+  #szApp .sz-szinpad:not([data-kepernyo]):not(:fullscreen) .sz-sarok { top: auto; bottom: -52px; right: 50px; }
+  #szApp .sz-szinpad:not([data-kepernyo]):not(:fullscreen) .sz-sarok button { border-radius: 50%; background: var(--paper-2); box-shadow: none; }
+  #szApp .sz-szinpad:not([data-kepernyo]):not(:fullscreen) .sz-kepgomb { width: 44px; padding: 0; }
+  #szApp .sz-szinpad:not([data-kepernyo]):not(:fullscreen) .sz-kepgomb .sz-gomb-l { display: none; }
   .sz-idosav { order: 4; flex: none; min-height: 48px; padding: 6px 12px; }
   .sz-idosav-t { flex: none; min-height: 48px; }
   /* a gombok ikon + kis felirat, egyenlő szélesen; alattuk a kész hossz, és amíg új, a súgósor */
@@ -601,15 +623,31 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-csikg svg.sz-i { width: 20px; height: 20px; }
   .sz-csikg--tel { display: flex; }
   .sz-csikg--serult { flex: 1 0 100%; order: 1; flex-direction: row; gap: 7px; min-height: 44px; font-size: 13.5px; }
+  .sz-nagyito { display: none; }
   .sz-csiktipp, .sz-keszhossz { order: 2; }
   .sz-csiktipp, .sz-keszhossz { flex: 1 0 100%; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.3; text-align: center; }
-  .sz-panel { order: 5; flex: 0 1 auto; max-height: 45%; gap: 10px; padding: 8px 14px 12px; border-left: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, .14); }
+  .sz-panel { order: 5; flex: 0 1 auto; max-height: 38%; gap: 8px; padding: 10px 14px 12px; border-left: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, .14); }
   #szPanel[data-lap="zart"] { display: none; }
   /* a kérdés idejére a lap enged: kis kijelzőn (360×620) különben a kérdés a ▶ gombra érne */
   #szApp:has(#szUjFajlKerdes:not([hidden])) #szPanel { display: none; }
   .sz-fogo { display: block; flex: none; width: 40px; height: 5px; margin: 0 auto; border-radius: 99px; background: var(--line-strong); }
   .sz-p-fej { gap: 10px; font-size: 16px; }
   .sz-p-ik { width: 36px; height: 36px; border-radius: 10px; }   /* a felcsúszó lapban a csempe kisebb: a lapnak minden pixel kell */
+  /* a lap feje EGY sor: csempe + név | „Be van kapcsolva” | bezáró nyíl; a kikapcsolt eszköz hosszabb mondata a választó alatt marad */
+  #szApp .sz-fogo { display: none; }
+  #szApp .sz-p { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+  #szApp .sz-p > * { grid-column: 1 / -1; min-width: 0; }
+  #szApp .sz-p > .sz-p-fej { grid-area: 1 / 1; min-height: 32px; gap: 8px; line-height: 1.15; }
+  #szApp .sz-p > .sz-allas[data-be] { grid-area: 1 / 2; align-self: center; padding: 4px 11px 4px 9px; border-radius: 99px; font-size: 12.5px; gap: 6px; }
+  #szApp .sz-p > .sz-p-zar { grid-area: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -8px -6px -6px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .sz-p-zar svg.sz-i { box-sizing: border-box; width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--paper-2); stroke-width: 2.6; }
+  #szApp .sz-p-ik { width: 30px; height: 30px; border-radius: 9px; }
+  #szApp .sz-p-ik svg.sz-i { width: 18px; height: 18px; }
+  /* nyitott lapnál a vágógombok, a kész hossz és a rávezető helye a videóé; a „Sérült rész kivágása” ilyenkor is kell */
+  #szApp:has(#szPanel[data-lap="nyitott"]) .sz-rav, #szApp:has(#szPanel[data-lap="nyitott"]) .sz-csiksor:not(:has(.sz-csikg--serult:not([hidden]))),
+  #szApp:has(#szPanel[data-lap="nyitott"]) .sz-csiksor > :not(.sz-csikg--serult) { display: none; }
+  /* címsoros böngészőben (~390×660) a 120 px-es alsó határ maradna: a lap adjon helyet, az görgethető */
+  #szApp:has(#szPanel[data-lap="nyitott"]) .sz-video { min-height: max(120px, 26svh); }
   .sz-ikonsor { order: 6; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); flex: none; gap: 2px; padding: 6px 4px 8px; background: var(--card); border-top: 1px solid var(--line); }
   .sz-ib { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 44px; padding: 2px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; }
   .sz-ib .sz-ik { width: 46px; height: 46px; border-radius: 13px; }
@@ -640,7 +678,11 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-ib .sz-allapot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 /* 360 px körül a leghosszabb nevek („Silencios” | „Subtítulos”) is elférjenek egymás mellett */
-@media (max-width: 380px) { .sz-ib .sz-eszk-sz b { font-size: 11px; letter-spacing: -.01em; } }
+@media (max-width: 380px) {
+  .sz-ib .sz-eszk-sz b { font-size: 11px; letter-spacing: -.01em; }
+  #szApp .sz-lejatszo { gap: 7px; font-size: 13px; }   /* az óra ne érjen a gombokhoz */
+  #szApp .sz-szinpad:not([data-kepernyo]):not(:fullscreen) .sz-sarok { gap: 3px; right: 47px; }
+}
 /* alacsony telefonon nyitott lapnál a rávezető sáv enged: a ▶, a videó és az ikonsor marad, a lapnak is jut hely (csukva visszajön) */
 @media (max-width: 1023px) and (max-height: 760px) {
   #szApp:has(#szPanel[data-lap="nyitott"]) .sz-rav { display: none; }
@@ -671,6 +713,11 @@ ${SOTET_SZINPAD}
     border-color: transparent; border-radius: 24px; font-size: 12.5px; }
   #szApp[data-teljes] .sz-rav ol { flex: 0 1 auto; gap: 0 14px; }
   #szApp[data-teljes] .sz-rav .sz-gomb { flex: none; }
+}
+/* keskeny asztali ablakban a hosszú állapotszöveg („Creando tu vídeo…”) három sorba tört: a ⛶ gombnak ott csak az ikonja marad */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  #szApp[data-teljes] .sz-kepgomb { width: 44px; padding: 0; }
+  #szApp[data-teljes] .sz-kepgomb .sz-gomb-l { display: none; }
 }
 ${KEPERNYO}
 @media (max-width: 480px) {
@@ -731,6 +778,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
   const cimNev = s.title.split(':')[0];
   const panel = e => `<section class="sz-p sz-t-${e.id}" data-panel="${e.id}" aria-labelledby="szP-${e.id}"${e.id === 'csend' ? '' : ' hidden'}>
         <h2 class="sz-p-fej" id="szP-${e.id}"><span class="sz-p-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</h2>
+        <button type="button" class="sz-p-zar" data-lapzar aria-label="${esc(s.panelZar)}" title="${esc(s.panelZar)}">${IKON.le}</button>
         ${valaszto(e, s, 'szP-' + e.id)}
         <p class="sz-allas" data-allas>${esc(e.id === 'zene' ? s.allas.zene : s.allas.ki)}</p>
         ${panelTorzs(e.id, s, v)}
@@ -828,6 +876,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
           ${CSIK_GOMBOK.map(g => csikGomb(s.csik, g)).join('\n          ')}
           <button type="button" class="sz-csikg sz-csikg--serult" id="szSerultVag" title="${esc(s.serult.tipp)}" hidden>${IKON.serult}<span></span></button>
           <span class="sz-csiktipp" id="szCsikTipp" hidden></span>
+          <div class="sz-nagyito" role="group" aria-label="${esc(s.csik.nagyitas)}"><button type="button" id="szNagyKi" aria-label="${esc(s.csik.kicsinyit)}" title="${esc(s.csik.kicsinyit)}" disabled>${IKON.kicsinyit}</button><input type="range" id="szNagy" min="0" max="100" step="1" value="0" aria-label="${esc(s.csik.nagyitas)}"><button type="button" id="szNagyBe" aria-label="${esc(s.csik.nagyit)}" title="${esc(s.csik.nagyit)}">${IKON.nagyit}</button></div>
           <span class="sz-keszhossz" id="szKeszHossz"></span>
         </div>
         <div class="sz-idosav-t" id="szIdosav"></div>

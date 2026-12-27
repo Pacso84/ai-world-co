@@ -210,12 +210,12 @@ t('♻️ a régi lap: a vagoHtml ugyanazt a betöltőt kapja a régi vezérlőv
   assert.equal(regi.includes('id="szApp"'), false);
 });
 
-t('🎨 a CSS: telefon-töréspont 1023 px, 100svh, max-height: 45%, asztali rács; nincs #5f8a76 / --accent a szerkesztő gombjain', () => {
+t('🎨 a CSS: telefon-töréspont 1023 px, 100svh, max-height: 38%, asztali rács; nincs #5f8a76 / --accent a szerkesztő gombjain', () => {
   for (const ny of NYELVEK) assert.equal(db(/<style id="szCss">/g, LAP[ny]), 1, ny + ': egy beágyazott stíluslap');
   const c = css(html);
   assert.ok(c.includes('@media (max-width: 1023px)'), 'töréspont');
   assert.ok(c.includes('100svh'), '100svh');
-  assert.ok(c.includes('max-height: 45%'), 'a felcsúszó lap legfeljebb 45%');
+  assert.ok(c.includes('max-height: 38%'), 'a felcsúszó lap legfeljebb 38% (12-27, dizájn-kör 2: a videóé a nagyobb rész)');
   assert.ok(c.includes('grid-template-columns: 240px 1fr 320px') && c.includes('grid-template-rows: 60px 1fr 214px'), 'asztali rács');
   assert.ok(c.includes('min(78vh, 760px)'), 'asztali magasság');
   assert.equal(/#5f8a76/i.test(c), false, 'a halvány #5f8a76 (fehér betűvel 3,9:1) tilos');
@@ -265,7 +265,7 @@ t('📱 telefonon a színpad nem mehet a tartalma alá (a ▶ mindig szabad): cs
   assert.equal(/min-height: 0/.test(szinpad), false, 'a színpad nem zsugorodhat nullára');
   assert.ok(/min-height: 120px/.test(szabaly(torzs, '.sz-video')), 'a videó legalább 120 px');
   const panel = szabaly(torzs, '.sz-panel');
-  assert.ok(/flex: 0 1 auto/.test(panel) && /max-height: 45%/.test(panel), 'a panel zsugorodik, legfeljebb 45%');
+  assert.ok(/flex: 0 1 auto/.test(panel) && /max-height: 38%/.test(panel), 'a panel zsugorodik, legfeljebb 38%');
   const alap = szabaly(telefonCss().kivul, '.sz-panel');
   assert.ok(/min-height: 0/.test(alap) && /overflow: auto/.test(alap), 'a panel görgethető');
   for (const s of ['.sz-idosav', '.sz-ikonsor', '.sz-fej']) assert.ok(/flex: none/.test(szabaly(torzs, s)), s + ' nem zsugorodik');
@@ -695,6 +695,29 @@ t('✂️ a csík gombjai ≥ 44 px (asztal és telefon); a ◀ ▶ csak telefon
   assert.ok(/display: none/.test(szabaly(kivul, '.sz-csikg--tel')), 'asztalon a húzás a rendezés');
   assert.ok(/display: flex/.test(szabaly(torzs, '.sz-csikg--tel')), 'telefonon tartalék');
   assert.ok(/max-height: 760px\) \{[^@]*#szApp:has\(#szPanel\[data-lap="nyitott"\]\) \.sz-csiksor/.test(css(html)), 'alacsony telefonon nyitott lapnál a lapnak kell a hely');
+});
+
+// 🎨 12-27 (dizájn-kör 2): telefonon nyitott panelnél az előnézet csak 68×120 px volt.
+t('📱 nyitott panelnél a hely a videóé: a vágógombok elbújnak, a ↶ ↷ ◫ a ▶ sorában; a „Sérült rész kivágása” és a teljes képernyő sarka marad', () => {
+  const { torzs, kivul } = telefonCss(), ny = '#szApp:has(#szPanel[data-lap="nyitott"])';
+  assert.ok(torzs.includes(ny + ' .sz-csiksor:not(:has(.sz-csikg--serult:not([hidden])))') && torzs.includes(ny + ' .sz-csiksor > :not(.sz-csikg--serult) { display: none; }'));
+  assert.ok(torzs.includes(ny + ' .sz-video { min-height: max(120px, 26svh); }'), 'alacsony képernyőn is legalább a negyede a videóé');
+  assert.ok(torzs.includes('#szApp .sz-szinpad:not([data-kepernyo]):not(:fullscreen) .sz-sarok { top: auto; bottom: -52px;'), 'csak a szerkesztőben; teljes képernyőn a sarokban');
+  assert.ok(/display: none/.test(szabaly(torzs, '.sz-nagyito')) && /display: none/.test(szabaly(kivul, '.sz-p-zar')), 'a nagyítás csak asztalon, a bezáró nyíl csak telefonon');
+  const zar = szabaly(torzs, '#szApp .sz-p > .sz-p-zar'); assert.ok(/width: 44px; height: 44px/.test(zar), zar);
+});
+
+t('🖥️ keskeny asztali ablakban (1024–1199 px) a ⛶ gomb csak ikon: a spanyol állapotszöveg különben három sorba tör', () => {
+  assert.ok(/@media \(min-width: 1024px\) and \(max-width: 1199px\) \{\s*#szApp\[data-teljes\] \.sz-kepgomb \{ width: 44px;[^@]*\.sz-gomb-l \{ display: none; \}/.test(css(html)));
+});
+
+t('🔍 a nagyító gombjai és a panel bezáró nyila nyelvenként megnevezve; a cél ≥ 44 px', () => {
+  for (const ny of NYELVEK) {
+    const s = vagoSzoveg(ny).szerk, l = LAP[ny];
+    for (const [id, n] of [['szNagyKi', s.csik.kicsinyit], ['szNagyBe', s.csik.nagyit], ['szNagy', s.csik.nagyitas]]) assert.ok(n && new RegExp('id="' + id + '"[^>]*aria-label="' + esc(n) + '"').test(l), ny + ' ' + id);
+    assert.equal(db(/data-lapzar/g, l), db(/<section class="sz-p sz-t-[a-z]+" data-panel=/g, l), ny + ': minden panelen van nyíl');
+  }
+  assert.ok(/width: 44px; height: 44px/.test(szabaly(css(html), '.sz-nagyito button')));
 });
 
 t('🌗 a kijelölés kerete és a beszúrásjelző ≥ 3:1 (nem szöveg) a kártyán, a paper-2-n és a kép nélküli darabon, világosban és sötétben', () => {

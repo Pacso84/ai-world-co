@@ -8,13 +8,17 @@
 // feldarabolni és egérrel helyezgetni” · „telefonnál ujjal lehessen rendezni a részeket, pc-n meg egérrel!” → a Videó sor a darabok
 // a KÉSZ sorrendjükben. Spec: docs/superpowers/specs/2026-12-22-szerkeszto-2-kor-design.md (5.1, 5.4)
 //
-// Csak RAJZOL és SZÓL, állapota nincs. A TENGELY a darabok teljes hossza, a csendekkel együtt (szerkeszto-idovonal.js): a vonalzó,
+// NAGYÍTÁS, MONDATOK (2026-12-27, dizájn-kör 2, a user a mintarajzra: „kezdheted az új kinézetet”): a felirat sávja egész mondatokat ír ki,
+// mert a szavak kis nagyításnál olvashatatlan töredékek; nagyítva szavanként. Az épp elhangzó sárga. A nagyítás csak asztalon.
+//
+// Csak RAJZOL és SZÓL, a nagyításon kívül állapota nincs. A TENGELY a darabok teljes hossza, a csendekkel együtt (szerkeszto-idovonal.js): a vonalzó,
 // minden sor és a lejátszófej ezen áll; kifelé viszont mindig (darab, forrásidő) megy. Asztalon 3 sor (Videó / Hang / Felirat)
 // és egy vonalzó, telefonon 1 sor (videó-csík, rajta halványan a hullám). Ha szól zene, a csík alatt egy vékony 🎵 sáv is (12-24, spec 5.2).
 //   darabon:  egérrel húzás = áthelyezés · ujjal 300 ms nyomva tartás, majd húzás = áthelyezés (előtte a csík görget)
 //   máshol (és ha csak egy darab van):  húzás = a lejátszófej megy · koppintás = ugrás, darabon kijelölés is
 //   kivágott csenden:  koppintás = vissza / újra ki; több darabnál előbb a darabot jelöli ki (rövid darabot a csík célterülete egészen elfedhet)
 //                      a keskeny csík gombja 44 px széles, de csak a látható része (legalább CSIK_KOPP_PX) vált, a többi a lejátszófejé
+import { sorokba } from './mag.js';
 import { csikCelpontok, idoX, xIdo } from './szerkeszto-mag.js';
 import { darabVagasok, tengelyHossz, tengelyBol, tengelyre } from './szerkeszto-idovonal.js';
 
@@ -68,6 +72,8 @@ const CSS = `
 .ids-sor--felirat { display: flex; align-items: center; overflow: hidden; border-radius: 8px; background: var(--paper-2); }
 .ids-nincs { position: sticky; left: 0; padding: 0 10px; font-size: 13px; color: var(--sz-halvany); }
 .ids-szo { position: absolute; top: 8px; bottom: 8px; box-sizing: border-box; padding: 0 3px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--card); color: var(--ink); font-size: 12px; line-height: 26px; white-space: nowrap; pointer-events: none; }
+.ids-szo--sor { padding: 0 8px; text-overflow: ellipsis; }
+.ids-szo[data-most] { border-color: color-mix(in srgb, var(--sz-kiemel) 55%, #000); background: var(--sz-kiemel); color: var(--sz-csempe); font-weight: 700; }
 .ids-fej { position: absolute; top: 0; bottom: 0; left: 0; z-index: 6; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--sz-fej); box-shadow: 0 0 0 1px var(--card); pointer-events: none; }
 .ids-fej::before { content: ""; position: absolute; top: 0; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--sz-fej); }
 .ids-fej:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; }
@@ -97,6 +103,10 @@ const CSIK_KOPP_PX = 24;     // a keskeny csík koppintható szélessége (a WCA
 const SZEL_PX = 44, GORGET_PX = 14, VEGIG_KOCKA = 240;   // húzás közben ennyire a széltől görget, képkockánként ennyit, széles csíkon annyit, hogy ~4 mp alatt végigérjen
 const KEZI_MS = 4000;        // kézi görgetés után ennyi ideig nem követi a lejátszófejet
 const LEPES_S = 1, NAGY_LEPES_S = 5;
+const NAGY_MAX = 12, NAGY_LEPES = 1.6;   // a legnagyobb nagyítás, és a + / − egy lépése
+const BETU_PX = 6.6, SZO_SZEL_PX = 7;    // egy betű átlagos szélessége a szó-dobozban, és a doboz széle
+const SZAVANKENT = 0.75;     // ha a szavak ekkora része kifér, szavanként; különben mondatonként
+const MIN_SOR_PX = 60, SOR_HEZAG_S = 0.6;   // az ennél keskenyebb mondat-töredék a közvetlenül előtte állóhoz olvad
 
 function uj(tag, osztaly, szulo) {
   const e = document.createElement(tag);
@@ -130,13 +140,14 @@ function tengelySzel(darabok, keret) {
  *   meretezve():void}} cb   meretezve: más széles lett a tengely (átméretezés) → friss adatot (más számú bélyegképet) kér · k: a darab indexe; hova: az elvétel UTÁNI lista indexe; nyil: a lejátszófej billentyűi
  * @param {{video:string, hang:string, felirat:string, zene:string, serult:string, poz:string, kivagva:string, megtartva:string, ures:string, reszek:string, darab:string, billentyu:string,
  *   kivagvaKijelol:string, megtartvaKijelol:string}} szoveg   (…Kijelol: a csík neve, amíg a koppintás a darabot jelöli ki)
+ * @param {{ki:HTMLElement, be:HTMLElement, csuszka:HTMLInputElement}} [nagyito]  a − és + gomb és a köztük lévő csúszka (0…100)
  * @returns {{frissit(a:{hosszS:number, darabok:{id:string,start:number,end:number,visszavont:number[]}[], kijelolt:number|null, huzhato:boolean,
  *   cs:{start:number,end:number}[], hullam:number[], szavak:{id:number,w:string,start:number,end:number}[], mobil:boolean,
  *   kepek:Map<string, (ImageBitmap|null)[]>, zene?:{a:number, b:number, pontok:{t:number, ero:number}[]}[], serult?:{k:number, start:number, end:number}[]}):void, fej(k:number, forras:number):void, szel(darabok:object[]):number, lattat(k:number, fokusz:boolean):void}}
  *   zene: a zene szakaszai a TENGELY idejében (a..b), a hangerő-görbéjük töréspontjaival; üres = nincs sáv
  *   hosszS: a FORRÁSvideó hossza (a hullámforma és a szavak ezen állnak) · szel: a tengely szélessége képpontban ezekkel a darabokkal
  */
-export function idosavLetrehoz(gyoker, cb, szoveg) {
+export function idosavLetrehoz(gyoker, cb, szoveg, nagyito) {
   if (!document.getElementById('idsCss')) {
     const stilus = uj('style', '', document.head);
     stilus.id = 'idsCss';
@@ -181,8 +192,13 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   let sajatBal = 0, kezi = 0;    // ahová mi görgettünk (px); a kézi görgetés órája (0 = a csík a fejet követi)
   let rajzolt = {};              // amit nem kell újrarajzolni, ha nem változott
 
+  let nagy = 1;                  // nagyítás (1 = az egész videó kifér)
+  let buborek = [], sarga = null;   // a Felirat sor dobozai { t0, t1, e } és közülük az épp elhangzó
+
   const szazalek = (t) => idoX(t, ossz, 100) + '%';
   const keret = () => Math.max(0, gorgo.clientWidth - 2 * SZEGELY_PX);
+
+  const nagyitva = (d) => Math.min(MAX_TENGELY_PX, Math.round(tengelySzel(d, keret()) * (a.mobil ? 1 : nagy)));
 
   // ── a Videó sor ──────────────────────────────────────────────────────────────
   function ujDarab(id) {
@@ -356,18 +372,41 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
 
   function szavakRajz() {
     felirat.replaceChildren();
+    buborek = [];
+    sarga = undefined;
     if (!a.szavak.length) {
       uj('span', 'ids-nincs', felirat).textContent = ossz > 0 ? szoveg.ures : '';
       return;
     }
     // a szavak egy percnyi videónál pár képpont szélesek → nem külön gombok: a SOR koppintható, a legközelebbi szó nyílik
     // (a billentyűzetes út a Felirat panel mondatlistája)
-    szavakDarabonkent().forEach(({ sz, t0, t1 }) => {
-      const e = uj('span', 'ids-szo', felirat);
-      e.textContent = sz.w;
-      e.style.left = szazalek(t0);
-      e.style.width = szazalek(t1 - t0);
+    buborek = buborekok().map((b) => {
+      const e = uj('span', b.sor ? 'ids-szo ids-szo--sor' : 'ids-szo', felirat);
+      e.textContent = b.w;
+      e.style.left = szazalek(b.t0);
+      e.style.width = szazalek(b.t1 - b.t0);
+      return { t0: b.t0, t1: b.t1, e };
     });
+  }
+
+  /** Szavanként, ha (szinte) mind kifér a dobozába; különben mondatonként, mint a kész feliratban. Mondat nem nyúlik át másik darabba. */
+  function buborekok() {
+    const szavak = szavakDarabonkent().map((x) => ({ k: x.k, w: x.sz.w, start: x.t0, end: x.t1 })), px = (t) => t / ossz * szel;
+    const elfer = szavak.filter((x) => px(x.end - x.start) >= x.w.length * BETU_PX + SZO_SZEL_PX).length;
+    if (elfer >= szavak.length * SZAVANKENT) return szavak.map((x) => ({ w: x.w, t0: x.start, t1: x.end }));
+    return a.darabok.flatMap((_, k) => sorokba(szavak.filter((x) => x.k === k)).reduce((ki, r) => {
+      const w = r.szavak.map((x) => x.w).join(' '), elozo = ki[ki.length - 1];
+      if (elozo && r.start - elozo.t1 < SOR_HEZAG_S && Math.min(px(r.end - r.start), px(elozo.t1 - elozo.t0)) < MIN_SOR_PX) { elozo.w += ' ' + w; elozo.t1 = r.end; } else ki.push({ sor: true, w, t0: r.start, t1: r.end });
+      return ki;
+    }, []));
+  }
+
+  function sargit(t) {
+    const uj = buborek.findLast ? buborek.findLast((b) => t >= b.t0 && t < b.t1) : buborek.filter((b) => t >= b.t0 && t < b.t1).pop();
+    if (uj === sarga) return;
+    if (sarga) sarga.e.removeAttribute('data-most');
+    if (uj) uj.e.setAttribute('data-most', '');
+    sarga = uj;
   }
 
   /** A szavak a tengelyen: abban a darabban, amelyikbe a közepük esik (mint a kész feliratban, szavakListan); a másolatban újra. */
@@ -375,7 +414,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     return a.darabok.flatMap((d, k) => a.szavak.filter((sz) => {
       const kozep = (sz.start + sz.end) / 2;
       return kozep >= d.start && (kozep < d.end || d.end >= a.hosszS);
-    }).map((sz) => ({ sz, t0: tengelyre(k, sz.start, a.darabok), t1: tengelyre(k, sz.end, a.darabok) })));
+    }).map((sz) => ({ sz, k, t0: tengelyre(k, sz.start, a.darabok), t1: tengelyre(k, sz.end, a.darabok) })));
   }
 
   // ── a lejátszófej ───────────────────────────────────────────────────────────────
@@ -388,6 +427,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     fejE.style.left = szazalek(t);
     fejE.setAttribute('aria-valuenow', String(Math.round(t)));
     fejE.setAttribute('aria-valuetext', mmss(t));
+    sargit(t);
     const x = idoX(t, ossz, szel);
     if (fejX !== null && !kezi && Math.abs(x - fejX) > 0.5) idegorget(x, x);
     fejX = x;
@@ -437,6 +477,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     if (huzas && (mas || (huzas.darab && !adat.huzhato))) huzasVege(false);   // más lett az ujj alatt
     a = adat;
     ossz = tengelyHossz(a.darabok);
+    if (!(ossz > 0) && nagy > 1) nagyAllit(1);   // új fájl: újra az egész videó látszik
     vagasok = a.darabok.map((d) => darabVagasok(d, a.cs));
     doboz.toggleAttribute('data-mobil', a.mobil);
     doboz.toggleAttribute('data-ures', !(ossz > 0));
@@ -448,7 +489,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   }
 
   function rajz() {
-    const ujSzel = tengelySzel(a.darabok, keret()), nyulik = ujSzel > keret();
+    const ujSzel = nagyitva(a.darabok), nyulik = ujSzel > keret();
     const masSzel = ujSzel !== szel;
     if (nyulik && masSzel) fejX = -1;   // …csak ha a nagyítás is változott: akkor a fejhez áll
     szel = ujSzel;
@@ -461,7 +502,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
     const valtozott = (...k) => k.some((x) => rajzolt[x] !== a[x]);
     if (rajzolt.szel !== szel || valtozott('darabok')) vonalzoRajz();
     if (valtozott('darabok', 'hullam', 'hosszS', 'cs')) hangRajz();
-    if (valtozott('darabok', 'szavak', 'hosszS')) szavakRajz();
+    if (rajzolt.szel !== szel || valtozott('darabok', 'szavak', 'hosszS')) szavakRajz();
     Object.assign(rajzolt, { darabok: a.darabok, hullam: a.hullam, szavak: a.szavak, hosszS: a.hosszS, cs: a.cs, szel });
   }
 
@@ -588,9 +629,35 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   if (typeof ResizeObserver === 'function') {
     new ResizeObserver(() => {
       if (huzas && huzas.mod === 'mozgat') return;
-      if (tengelySzel(a.darabok, keret()) !== szel) cb.meretezve(); else rajz();
+      if (nagyitva(a.darabok) !== szel) cb.meretezve(); else rajz();
     }).observe(gorgo);
   }
 
-  return { frissit, fej, lattat, szel: (darabok) => tengelySzel(darabok, keret()) };
+  // ── nagyítás ───────────────────────────────────────────────────────────────────
+  function nagyAllit(z) {
+    nagy = Math.max(1, Math.min(NAGY_MAX, z));
+    if (!nagyito) return;
+    nagyito.csuszka.value = String(Math.round(Math.log(nagy) / Math.log(NAGY_MAX) * 100));
+    nagyito.csuszka.setAttribute('aria-valuetext', Math.round(nagy * 100) + '%');
+    nagyito.ki.disabled = nagy <= 1;
+    nagyito.be.disabled = nagy >= NAGY_MAX;
+  }
+  /** A piros vonal a nagyítás közben ott marad a képernyőn, ahol volt (ha kilógott az ablakból: középre kerül). */
+  function nagyit(z) {
+    if (!(ossz > 0)) return;
+    huzasVege(false);
+    const ablak = keret(), volt = idoX(most, ossz, szel) - gorgo.scrollLeft;
+    nagyAllit(z);
+    cb.meretezve();
+    kovessen();
+    gorget(Math.max(0, idoX(most, ossz, szel) - (volt >= 0 && volt <= ablak ? volt : ablak / 2)));
+  }
+  if (nagyito) {
+    nagyAllit(1);
+    nagyito.be.addEventListener('click', () => nagyit(nagy * NAGY_LEPES));
+    nagyito.ki.addEventListener('click', () => nagyit(nagy / NAGY_LEPES));
+    nagyito.csuszka.addEventListener('input', () => nagyit(NAGY_MAX ** (Number(nagyito.csuszka.value) / 100)));
+  }
+
+  return { frissit, fej, lattat, szel: nagyitva };
 }
