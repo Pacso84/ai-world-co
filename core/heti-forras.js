@@ -58,3 +58,14 @@ export function hetiForras(writerData, { hetiCikkek = alapCikkek } = {}) {
     };
   } catch { return null; }
 }
+
+/**
+ * 2026-12-27: az ÍRÓ (agents/digest) is a cikkek teljes szövegét kapja. Előtte csak címet + alcímet látott, és a többit
+ * kitalálta (a D-ID-avatár „leolvassa az arckifejezésed”, a Together AI „azonnal mindent töröl”, a Samsung „leírta, milyen
+ * adatot gyűjt a tévé” — egyik sincs a cikkeinkben).
+ */
+export function hetiIroLista(items) {
+  return (items || []).map((it, i) =>
+    `--- Article ${i + 1}: "${it.title}" — ${it.subtitle} (source: ${it.source}) [link: ${it.url}] ---\n${tisztaTorzs(it.markdown).slice(0, CIKK_MAX)}`
+  ).join('\n\n');
+}

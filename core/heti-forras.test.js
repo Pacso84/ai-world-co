@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hetiForras } from './heti-forras.js';
+import { hetiForras, hetiIroLista } from './heti-forras.js';
 import { truthGate } from './truth-gate.js';
 import { biraloForrasInfo, tevesNevKifogas } from './biralo-forrasinfo.js';
 
@@ -81,6 +81,23 @@ await t('bekötés: az átdolgozó és az ellenőrző is a heti forrást haszná
   const rework = iro.slice(iro.indexOf('async function reworkArticle'), iro.indexOf('function isReviewerSideFailure'));
   assert.ok(/hetiForras\(rejectedData\)/.test(rework), 'az átdolgozó a heti cikket forrás nélkül javítja');
   assert.ok(/hetiForras\(writerData\)/.test(ell.slice(ell.indexOf('const nevForras'), ell.indexOf('const nevOpt'))), 'az ellenőrző név-szűrője nem kapja meg a heti forrást');
+});
+
+// 2026-12-27: a heti cikk ÍRÓJA csak címet + alcímet kapott (1794 token 12 cikkhez) → kitalálta a részleteket.
+await t('a heti cikk írója a cikkek teljes szövegét kapja, nem csak a címet és az alcímet', () => {
+  const lista = hetiIroLista(cikkek.map(c => ({ title: c.original_title, subtitle: '', source: 'x', url: 'https://aiworldhq.com/article/' + c._meta.slug, markdown: c.article_markdown })));
+  const sima = lista.replace(/\s+/g, ' ');
+  for (const c of cikkek) {
+    assert.ok(lista.includes('/article/' + c._meta.slug), 'hiányzó link: ' + c._meta.slug);
+    assert.ok(sima.includes(c.article_markdown.trim().slice(-60).replace(/\s+/g, ' ')), 'levágva: ' + c._meta.slug);
+  }
+  assert.ok(!/^title:/m.test(lista), 'a frontmatter bent maradt');
+});
+
+await t('bekötés: a digest agent a teljes szöveget adja az írónak', () => {
+  const d = readFileSync(join(ITT, '..', 'agents', 'digest', 'agent.js'), 'utf-8');
+  assert.ok(/markdown: md,/.test(d.slice(d.indexOf('items.push'), d.indexOf('items.sort'))), 'a gyűjtő nem adja tovább a cikk szövegét');
+  assert.ok(/const list = hetiIroLista\(items\)/.test(d), 'a prompt nem a teljes szövegű listát kapja');
 });
 
 if (hiba) { console.log(`\n❌ heti-forras.test: ${hiba} bukott`); process.exit(1); }

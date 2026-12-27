@@ -21,6 +21,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { digestFuthat, hetKulcs } from '../../core/heti-utemezes.js';   // 🗓️ 2026-11-16 vasárnapi hét-jelző + pótlás
+import { hetiIroLista } from '../../core/heti-forras.js';   // 📰 2026-12-27: az író a cikkek teljes szövegéből dolgozik
 import { digestLinkJavit } from '../../core/digest-link-javito.js';   // 🔗 2026-12-06: az AI a levágott slugot „kiegészítette” → 404
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -69,6 +70,7 @@ function collectWeek() {
       if (!title) continue;
       items.push({
         title, subtitle,
+        markdown: md,
         // A RÖGZÍTETT slug a kanonikus cím (09-26): a címből képzett slug ~11%-ban
         // eltér tőle → halott link. A .html nélküli alak a kanonikus.
         url: `${SITE_URL}/article/${d._meta?.slug || slugify(title)}`,
@@ -81,7 +83,7 @@ function collectWeek() {
   return items.slice(0, 12);
 }
 
-const SYSTEM_PROMPT = `You are the Weekly Digest Writer for AI World HQ (aiworldhq.com), a site that explains AI news for everyday people. (Primary audience: the United States — but written so ANYONE, anywhere can read it; never address readers by nationality and never say "here in <country>".) Plain, warm, jargon-free English. Every technical word explained on first use. Honest: never invent facts beyond the summaries you are given. Never state a price, fee or dollar amount for any product or plan (we never publish prices), and never say a price is "not yet known".`;
+const SYSTEM_PROMPT = `You are the Weekly Digest Writer for AI World HQ (aiworldhq.com), a site that explains AI news for everyday people. (Primary audience: the United States — but written so ANYONE, anywhere can read it; never address readers by nationality and never say "here in <country>".) Plain, warm, jargon-free English. Every technical word explained on first use. Honest: use only facts stated in the article texts you are given — no features, reasons, exceptions, numbers or predictions of your own — and keep each limit or exception the article states. Never state a price, fee or dollar amount for any product or plan (we never publish prices), and never say a price is "not yet known".`;
 
 // HITELESSÉG-JAVÍTÓ (2026-07-26): az AI néha elrontja a SAJÁT domainünket a
 // belső linkekben (pl. "aiworldhq..com", "aiworldhq. com") — a slug/útvonal
@@ -127,10 +129,10 @@ function linkJavit(md, items) {
 }
 
 function buildPrompt(items, exactTitle, dateStr) {
-  const list = items.map((it, i) => `${i + 1}. "${it.title}" — ${it.subtitle} (source: ${it.source}) [link: ${it.url}]`).join('\n');
+  const list = hetiIroLista(items);
   return `Below are this week's articles from our own site. Pick the FIVE most important for everyday readers (variety matters: different companies/topics), then write our weekly roundup article.
 
-THIS WEEK'S ARTICLES:
+THIS WEEK'S ARTICLES (full text — the only facts you may use):
 ${list}
 
 REQUIREMENTS:
@@ -146,7 +148,7 @@ tags: ["weekly-digest"]
 - Immediately after the closing "---" of the frontmatter, repeat the title as an H1 markdown heading on its own line: # ${exactTitle}
 - Right after the H1, a one-line summary box on its own line: > **In short:** <1-2 plain sentences naming this week's five stories>
 - Then a warm 2-3 sentence intro (what kind of week it was).
-- Then the 5 picks, each as a NUMBERED "## 1. <short catchy heading>" … "## 5. <short catchy heading>" section with 2-4 sentences: WHAT happened and WHY a normal person should care. End each section with a markdown link to OUR article, exactly in this form: [Read the full story](<the link I gave you>).
+- Then the 5 picks, each as a NUMBERED "## 1. <short catchy heading>" … "## 5. <short catchy heading>" section with 2-4 sentences: WHAT happened and WHY a normal person should care. Every claim, including the heading, must be stated in that article's text; attribute company claims ("Samsung says"). End each section with a markdown link to OUR article, exactly in this form: [Read the full story](<the link I gave you>).
 - Use ONLY the links I provided above — never invent URLs.
 - Finish with a "## What this means for you" section (3-4 sentences, practical takeaway for the week).
 - 700-1000 words total. Output the markdown only — no commentary.
