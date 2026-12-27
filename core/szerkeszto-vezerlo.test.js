@@ -2600,15 +2600,16 @@ async function idosavval(ad = {}) {
   globalThis.clearTimeout = id => { if (id) idok[id - 1].f = null; };
   globalThis.requestAnimationFrame = f => kepkockak.push(f);
   peldany++;
-  const { idosavLetrehoz } = await import(adat(IDO.replace(/'\.\/(szerkeszto-[a-z]+\.js)'/g, (m, f) => JSON.stringify(corebol(f)))));
+  const { idosavLetrehoz } = await import(adat(IDO.replace(/'\.\/(szerkeszto-[a-z]+\.js)'/g, (m, f) => JSON.stringify(corebol(f))).replace("'./mag.js'", JSON.stringify(corebol('videovago-mag.js')))));
   const gy = new Elem('div'), n = [], T = SZ.szerk;
   const cb = Object.fromEntries(['ugras', 'vagasValt', 'szoKattint', 'kijelol', 'mozgat', 'torol', 'meretezve'].map(k => [k, (...x) => n.push([k, ...x.map(y => (typeof y === 'number' ? Math.round(y * 10) / 10 : y))])]));
-  const s = idosavLetrehoz(gy, cb, Object.assign({ felirat: 'Felirat', zene: 'Zene', ures: '' }, T.csik, T.ido));
+  const nagyito = { ki: new Elem('button'), be: new Elem('button'), csuszka: new Elem('input') };
+  const s = idosavLetrehoz(gy, cb, Object.assign({ felirat: 'Felirat', zene: 'Zene', ures: '' }, T.csik, T.ido), nagyito);
   const a = Object.assign({ hosszS: 44, darabok: [drb('d0', 0, 44)], kijelolt: null, huzhato: true, cs: [], hullam: [0, 0.5, 1], szavak: [], mobil: false, kepek: new Map(), zene: [] }, ad);
   s.frissit(a);
   const ter = gy.querySelector('.ids-ter'), reszek = () => gy.querySelectorAll('.ids-darab');
   const mutato = (elem, tipus, x, m = {}) => elem.esemeny(tipus, Object.assign({ pointerId: 1, clientX: x, clientY: 0, button: 0, buttons: tipus === 'pointerup' ? 0 : 1 }, m));
-  return { gy, n, s, a, ter, reszek, mutato, idok, kepkockak, ki: () => n.splice(0), gorgo: gy.querySelector('.ids-gorgo') };
+  return { gy, n, s, a, nagyito, ter, reszek, mutato, idok, kepkockak, ki: () => n.splice(0), gorgo: gy.querySelector('.ids-gorgo') };
 }
 
 t('⏱️ idősáv: a csík felolvasható gomb, koppintásra szól, az elem megmarad; húzás = ugrás, nem koppintás; billentyűk; szavak', async () => {
@@ -2654,6 +2655,56 @@ t('⏱️ idősáv: a csík felolvasható gomb, koppintásra szól, az elem megm
   s.frissit(Object.assign({}, a, { hosszS: 0, darabok: [drb('d0', 0, 0)], mobil: true }));
   assert.equal(gombok().length, 0);
   assert.equal(reszek().length, 0, 'fájl nélkül nincs darab');
+});
+
+// ===== 🎨 dizájn-kör 2 (2026-12-27): a user a mintarajzra: „kezdheted az új kinézetet a mintarajz szerint” =====
+const MONDATOK = 'Hi everyone, welcome back to my kitchen. Today I will show you three ways.'.split(' ').map((w, i) => ({ id: i, w, start: i * 0.4 + (i > 6 ? 5 : 0), end: i * 0.4 + 0.38 + (i > 6 ? 5 : 0) }));
+
+t('💬 az idősáv felirata kis nagyításnál egész mondat (nem töredék), nagyítva szavanként; az elhangzó sárga, egyszerre egy', async () => {
+  const { gy, s, a, nagyito, n } = await idosavval({ szavak: MONDATOK });
+  const doboz = () => gy.querySelectorAll('.ids-szo'), sarga = () => doboz().filter(e => e.hasAttribute('data-most')).map(e => e.textContent);
+  assert.deepEqual(doboz().map(e => e.textContent), ['Hi everyone, welcome back to my kitchen.', 'Today I will show you three ways.']);
+  assert.ok(doboz().every(e => /ids-szo--sor/.test(e.className)));
+  s.fej(0, 1); assert.deepEqual(sarga(), ['Hi everyone, welcome back to my kitchen.']);
+  s.fej(0, 5); assert.deepEqual(sarga(), [], 'szünetben nincs sárga');
+  s.fej(0, 8); assert.deepEqual(sarga(), ['Today I will show you three ways.']);
+  nagyito.csuszka.value = '100'; nagyito.csuszka.esemeny('input');
+  assert.deepEqual(n.splice(0), [['meretezve']], 'friss bélyegképeket kér'); s.frissit(Object.assign({}, a));
+  assert.equal(doboz().length, MONDATOK.length, 'nagyítva szavanként');
+  assert.ok(sarga().length <= 1, 'újrarajzolás után is legfeljebb egy');
+  s.fej(0, 0.9); assert.deepEqual(sarga(), ['welcome']);
+});
+
+t('💬 a mondat nem nyúlik át másik darabba, és az apró mondat-töredék az előzőhöz olvad', async () => {
+  const { gy, s, a } = await idosavval({ szavak: MONDATOK, darabok: [drb('a', 0, 1.19), drb('b', 1.19, 44)] });
+  assert.deepEqual(gy.querySelectorAll('.ids-szo').map(e => e.textContent), ['Hi everyone, welcome', 'back to my kitchen.', 'Today I will show you three ways.']);
+  const apro = [{ id: 1, w: 'Ez itt egy hosszabb mondat.', start: 0, end: 9 }, { id: 2, w: 'Igen, persze, hogyne.', start: 9.1, end: 9.6 }];
+  s.frissit(Object.assign({}, a, { szavak: apro }));
+  assert.deepEqual(gy.querySelectorAll('.ids-szo').map(e => e.textContent), ['Ez itt egy hosszabb mondat. Igen, persze, hogyne.']);
+});
+
+t('🔍 idősáv-nagyítás: a két gomb és a csúszka együtt jár, a széleken tilt; a piros vonal a helyén marad; új fájlnál és telefonon 1×', async () => {
+  const { s, a, nagyito: g, n, gorgo, ter } = await idosavval({});
+  const alap = s.szel(a.darabok), frissul = () => { assert.deepEqual(n.splice(0), [['meretezve']]); };
+  assert.deepEqual([g.ki.disabled, g.be.disabled], [true, false]);
+  // a valódi hívás meretezve → frissit; itt a cb-t kézzel kötjük vissza
+  const push = n.push.bind(n); n.push = (x) => { push(x); if (x[0] === 'meretezve') s.frissit(Object.assign({}, a)); return n.length; };
+  s.fej(0, 22); g.be.click(); frissul();
+  assert.equal(s.szel(a.darabok), Math.round(alap * 1.6)); assert.equal(g.ki.disabled, false); assert.ok(Number(g.csuszka.value) > 0);
+  assert.ok(Math.abs(gorgo.scrollLeft - (alap * 1.6 / 2 - alap / 2)) <= 1, 'a fej a képernyőn nem mozdul');
+  for (let i = 0; i < 8; i++) g.be.click();
+  n.splice(0); assert.equal(s.szel(a.darabok), alap * 12); assert.deepEqual([g.be.disabled, g.csuszka.value], [true, '100']);
+  g.ki.click(); n.splice(0); assert.equal(g.be.disabled, false);
+  assert.equal(ter.style.width, s.szel(a.darabok) + 'px');
+  s.frissit(Object.assign({}, a, { mobil: true })); assert.equal(s.szel(a.darabok), alap, 'telefonon nincs nagyítás');
+  s.frissit(Object.assign({}, a, { hosszS: 0, darabok: [drb('d0', 0, 0)] })); assert.deepEqual([g.csuszka.value, g.ki.disabled], ['0', true], 'új fájl: újra az egész');
+});
+
+t('📱 a panel fejében lévő nyíl bezárja a lapot, és a fókusz az eszköz ikonjára kerül', async () => {
+  const v = await betoltve(), ikon = v.$('szIkonsor').querySelector('[data-eszk="eq"]');
+  ikon.click(); assert.equal(v.$('szPanel').dataset.lap, 'nyitott');
+  v.$('szPanel').querySelector('[data-panel="eq"]').querySelector('[data-lapzar]').click();
+  assert.equal(v.$('szPanel').dataset.lap, 'zart'); assert.equal(document.activeElement, ikon);
 });
 
 t('📍 idősáv darabokkal: mindhárom sor, a fej és a nyilak UGYANAZON a tengelyen; a darab neve sorszám + hossz; a másolat csendje külön', async () => {

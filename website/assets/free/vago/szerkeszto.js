@@ -559,7 +559,7 @@ el.panel.addEventListener('click', (e) => {
 
 valasztoBillentyuk(el.panel);
 
-lapLehuzas(el.panel, telefon, () => panelMutat(nyitottPanel, false));
+lapLehuzas(el.panel, telefon, (gombbal) => { panelMutat(nyitottPanel, false); if (gombbal) el.ikonsor.querySelector('[data-eszk="' + nyitottPanel + '"]').focus(); });   // a fókusz ne vesszen el
 
 // ── történet, súgó, rávezető, kilépés ──────────────────────────────────────────────
 el.vissza.addEventListener('click', () => { lezar(); kep.megse(); tortenetre(tortenetVissza(st.tort)); });
@@ -590,7 +590,7 @@ addEventListener('beforeunload', (e) => {
 const idosav = idosavLetrehoz(el.idosav, {
   ugras: elonezet.ugras, vagasValt: vago.vagasValt, kijelol: vago.kijelol, mozgat: vago.mozgat, torol: vago.torol, meretezve: idosavFrissit,
   szoKattint(id) { panelMutat('felirat', false); felirat.szoNyit(id); }
-}, Object.assign({ felirat: S.szerk.eszk.felirat.nev, zene: S.szerk.eszk.zene.nev, serult: S.szerk.serult.egy, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.csik, S.szerk.ido));
+}, Object.assign({ felirat: S.szerk.eszk.felirat.nev, zene: S.szerk.eszk.zene.nev, serult: S.szerk.serult.egy, ures: S.szerk.eszk.felirat.uresMondat }, S.szerk.csik, S.szerk.ido), { ki: $('szNagyKi'), be: $('szNagyBe'), csuszka: $('szNagy') });
 el.inApp.hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 telefon.addEventListener('change', () => { feluletFrissit(); elonezet.rajzol(); });   // elforgatás / ablakméret: 3 sor ↔ 1 sor; az óra marad
 alkalmaz();

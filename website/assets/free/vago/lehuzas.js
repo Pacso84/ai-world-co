@@ -3,9 +3,10 @@
 
 const KUSZOB_PX = 50;   // ennyi után zár
 
-/** @param {HTMLElement} panel @param {MediaQueryList} telefon @param {() => void} zar */
+/** A lap fejében lévő nyíl (data-lapzar) is zár. @param {HTMLElement} panel @param {MediaQueryList} telefon @param {(gombbal?: boolean) => void} zar */
 export function lapLehuzas(panel, telefon, zar) {
   let lehuzas = null;
+  panel.addEventListener('click', (e) => { if (e.target.closest('[data-lapzar]')) zar(true); });
   panel.addEventListener('touchstart', (e) => {
     const kezd = telefon.matches && panel.scrollTop <= 0 && !e.target.closest('input,select,textarea,.sz-zhullam');
     lehuzas = kezd ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0 } : null;
