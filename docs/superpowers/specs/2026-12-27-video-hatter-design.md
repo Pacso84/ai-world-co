@@ -1,7 +1,7 @@
 # Videó-háttércsere a szerkesztőben — terv (2026-12-27)
 
 Alap: `2026-12-17-kreator-szerkeszto-design.md` 6.3 (jóváhagyva 12-17). Ez a doksi azt pontosítja a 12-27-i mérés után.
-Mérés: `memoria/reports/video-hatter-kapu/EREDMENY.md` (asztali; a telefonos a 7. pont 0. kapuja).
+Mérés: `memoria/reports/video-hatter-kapu/EREDMENY.md` (asztali + valódi telefon).
 
 ## 1. Miért és kinek
 A user a videóban is háttércserét kért (12-17). Célközönség: kezdő, aki telefonnal vagy webkamerával magát veszi fel, és
@@ -26,7 +26,7 @@ rendetlen vagy zavaró a háttere. Siker: bekapcsolja, azonnal látja, letölti;
     Szín:       ● ● ● ● ● ●  [ egyéni ]
     Saját kép:  [ Kép kiválasztása ]   (kitölti a képet, a felesleg középről levágva)
     Csak emberrel működik jól. A kézben tartott tárgy eltűnhet.
-    Első alkalommal kb. 19 MB-ot tölt le, utána gyorsabb.
+    Első alkalommal 4–19 MB-ot tölt le (telefonon általában 4), utána gyorsabb.
 
 - Mért letöltés tömörítve: nagy modell 15,1 + motor 3,4 = 18,5 MB; csak a kicsivel 3,6 MB (a build ellenőrizze újra).
 - Bekapcsoláskor „Letöltés… X%”, majd az álló kocka azonnal frissül. Addig az eredeti kép látszik.
@@ -40,9 +40,10 @@ rendetlen vagy zavaró a háttere. Siker: bekapcsolja, azonnal látja, letölti;
 - **Motor:** `@mediapipe/tasks-vision` **0.10.35 rögzítve** (az 1.x használati adatot küld), változatlan fájlok saját tárhelyről
   (`website/assets/free/vago/lib/mediapipe/`: bundle, wasm-betöltő, wasm, két modell, LICENSE, NOTICE). A nagy fájlok
   a NEM verziózott `/assets/free/vago/lib/…` címről jönnek, hogy egy kódfrissítés miatt ne töltődjenek le újra.
-- **Választás:** ha van működő WebGL-gyorsítás, a nagy modell töltődik, és kb. 10 próbakockán mérjük. Ha a középérték a küszöb
-  (kiindulás: 60 ms, a telefonos mérés véglegesíti) felett van, hibázik, vagy szoftveres a videókártya → kicsi modell.
-  A nagy modellt videókártya nélkül SOHA nem futtatjuk (7 perc / 1 perc videó). A döntés az oldal bezárásáig érvényes.
+- **Választás (12-27, a telefonos mérés után):** MINDIG a kicsi modell töltődik először, és kb. 10 próbakockán mérjük. Ha videókártyával
+  a középérték ≤ 15 ms (asztali gép: 9, Redmi: 26), akkor a nagy is letöltődik és átveszi a helyét; ha az hibázik vagy 60 ms felett
+  van, marad a kicsi. Így a telefon nem tölt le 15 MB-ot feleslegesen. A nagyot videókártya nélkül SOHA nem futtatjuk.
+  A döntés az oldal bezárásáig érvényes.
 - **Egy kocka útja:** eredeti kocka → 256×256 maszk → képjavítás a kockán → háttér összerakása → felirat. A maszk mindig az
   eredeti kockából készül; a képjavítás a saját háttérképet nem változtatja.
 - **Összerakás** (új `hatter-rajz.js`, WebGL): a maszk élkövető nagyítása; kis elszigetelt foltok kiszűrése; időbeli simítás a
@@ -67,8 +68,8 @@ rendetlen vagy zavaró a háttere. Siker: bekapcsolja, azonnal látja, letölti;
 `hatter-rajz.js`, bekötés: `szerkeszto.js` (állapot, renderKulcs), `elonezet.js`, `kodolo.js` (csak a rácsos úton).
 
 ## 7. Sorrend és elfogadás
-0. **Telefonos kapu** (user Redmi, `mer.mjs <adb>`): 1 perces 1080p videó ≤ 5 perc valamelyik modellel → építés. Ha csak
-   720p-n fér bele: telefonon 720p kimenet; ha úgy sem: a user dönt (pl. csak gépen). Memória is mérve.
+0. ✅ **Telefonos kapu, 12-27 (user Redmi):** 1 perces 1080p videó a kicsivel 2,5 perc (≤ 5 → mehet), a naggyal 6,4 perc (telefonon nem).
+   Csúcsmemória kb. 470 MB lap + 700 MB videókártya-folyamat.
 1. Összerakó + maszk-modul, valódi mozgó felvételen nézve (villogás, haj, kéz). 2. Panel + előnézet. 3. Letöltés + jelölés.
 4. Átnézés, közös előnézet a usernek (gép + 390 px + Redmi) → „igen” → kapcsoló BE.
 - Tesztek: tiszta függvények Node-ban (modellválasztás, foltszűrés, simítás újraindulása, megjegyzés); oldalteszt 3 nyelven;
@@ -84,4 +85,4 @@ rendetlen vagy zavaró a háttere. Siker: bekapcsolja, azonnal látja, letölti;
 
 ## 9. Claude döntései (a user felülírhatja)
 Az eszköz neve „Háttér”; 6 kész szín + egyéni; a saját kép kitölt és középről vág; a képjavítás nem hat a saját háttérképre;
-a modellválasztás nem látszik a felületen; a 60 ms-os küszöb a telefonos mérésig ideiglenes.
+a modellválasztás nem látszik a felületen; a 15 / 60 ms-os küszöbök a telefonos és asztali mérésből.
