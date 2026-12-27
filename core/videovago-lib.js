@@ -38,6 +38,18 @@ export const VAGO_VENDOR = [
   'free/vago/lib/gtcrn/LICENSE'                // MIT (sapphi-red); a GTCRN és a pffft szövege a worklet fejlécében
 ];
 
+/** 🖼 Videó-háttércsere (2026-12-27): a felismerő fájljai VÁLTOZATLANUL, SHA-256-tal. NEM a free/vago/ alatt: a verziózott mappa minden
+ *  kódfrissítésnél új címet kapna, és a látogató újra letöltené a 28 MB-ot. A csomag 0.10.35-nél RÖGZÍTVE: az 1.x használati adatot küld a
+ *  gyártónak. A modellek a storage.googleapis.com/mediapipe-models/image_segmenter/ alól (float32 / latest). */
+export const HATTER_LIB = {
+  'LICENSE': 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30',
+  'vision_bundle.mjs': '55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe',
+  'vision_wasm_internal.js': 'e7fd9858e8e8f221d9b96eddc11f8e077f263e0b7bbd79d3cbe882b134274f8c',
+  'vision_wasm_internal.wasm': '6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc',
+  'selfie_segmenter.tflite': '191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b',
+  'selfie_multiclass_256x256.tflite': 'c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0'
+};
+
 /** A transformers.js — a felismerő worker innen importálja (a címnek BETŰRE egyeznie kell, teszt). */
 export const TF_VERZIO = '4.3.2';
 export const TF_CDN = `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${TF_VERZIO}/dist/transformers.min.js`;
@@ -62,6 +74,7 @@ export const VAGO_LIB = [
   { from: 'core/foto-rajz.js', to: 'free/vago/foto-rajz.js' },
   { from: 'core/videovago-mag.js', to: 'free/vago/mag.js' },   // ugyanaz a kód fut a Node-tesztben és a böngészőben
   { from: 'core/szerkeszto-mag.js', to: 'free/vago/szerkeszto-mag.js' },   // 🪟 szerkesztőablak (2026-12-17): történet, EQ, idősáv — ugyanígy
+  { from: 'core/szerkeszto-hatter.js', to: 'free/vago/szerkeszto-hatter.js' },   // 🖼 videó-háttércsere (2026-12-27): mikor melyik felismerő, maszk-javítás
   { from: 'core/szerkeszto-idovonal.js', to: 'free/vago/szerkeszto-idovonal.js' }   // ✂ 2. kör (2026-12-23): darabok, lejátszási lista, tengely
 ];
 

@@ -8,7 +8,7 @@ import { createHash } from 'crypto';
 import { join, dirname } from 'path';
 import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
-import { VAGO_LIB, VAGO_VENDOR, ORT_VERZIO, ORT_CDN, TF_VERZIO, TF_CDN, TF_SHA384, ORT_SHA384, vagoLibMasol, vagoVerzio, vagoVerzioMasol } from './videovago-lib.js';
+import { VAGO_LIB, VAGO_VENDOR, HATTER_LIB, ORT_VERZIO, ORT_CDN, TF_VERZIO, TF_CDN, TF_SHA384, ORT_SHA384, vagoLibMasol, vagoVerzio, vagoVerzioMasol } from './videovago-lib.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MAX = 25 * 1024 * 1024;   // Cloudflare Pages: fájlonként legfeljebb 25 MiB
@@ -55,6 +55,21 @@ t('🎧 zajszűrő (GTCRN): a 3 fájl a gitben, VÁLTOZATLANUL (SHA-256), a lice
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
   assert.equal((pkg.dependencies || {})['@sapphi-red/web-noise-suppressor'], undefined, 'nincs npm-függőség (ledger 12-06)');
   assert.equal((pkg.devDependencies || {})['@sapphi-red/web-noise-suppressor'], undefined);
+});
+
+t('🖼 háttércsere: a felismerő fájljai változatlanok (SHA-256), ≤ 25 MiB, a megjegyzés-fájl megvan, és nincs bennük adatküldő kód', () => {
+  const MAP = join(ROOT, 'website', 'assets', 'free', 'hatter-lib');
+  assert.deepEqual(lista(MAP).sort(), [...Object.keys(HATTER_LIB), 'NOTICE.txt'].sort());
+  for (const [nev, sha] of Object.entries(HATTER_LIB)) {
+    const bajt = readFileSync(join(MAP, nev)), bin = /\.(wasm|tflite)$/.test(nev);
+    assert.ok(bajt.length <= MAX, 'túl nagy: ' + nev);
+    assert.equal(createHash('sha256').update(bin ? bajt : Buffer.from(bajt.toString('utf-8').split('\r\n').join('\n'), 'utf-8')).digest('hex'), sha, nev + ' nem a rögzített fájl');
+    // az 1.x csomag a Google-nek jelent; ha egy frissítés behozná, a „semmi nem megy ki” ígéret hazug lenne
+    if (!nev.endsWith('.tflite')) assert.ok(!/odml\.pa\.googleapis|play\.googleapis\.com\/log|mediapipeLogger/i.test(bajt.toString('latin1')), 'adatküldő kód: ' + nev);
+  }
+  assert.ok(/0\.10\.35/.test(readFileSync(join(MAP, 'NOTICE.txt'), 'utf-8')));
+  const m = readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'hatter-maszk.js'), 'utf-8');
+  assert.ok(m.includes("'/assets/free/hatter-lib/'") && !/https?:\/\//.test(m), 'csak saját címről tölt');
 });
 
 t('🎧 hang.js: a tisztítás a lib/gtcrn/ fájljait tölti, a worklet nevét ismeri, nincs tárolás, egyetlen saját kérés', () => {
