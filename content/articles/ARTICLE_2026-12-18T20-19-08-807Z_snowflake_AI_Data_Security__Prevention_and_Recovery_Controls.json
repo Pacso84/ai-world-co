@@ -49,20 +49,21 @@
     "image_at": "2026-12-20T03:24:04.007Z",
     "seo": {
       "keywords": [
-        "Snowflake AI agent security",
-        "Snowflake data export controls",
+        "Snowflake AI data controls",
+        "Snowflake data export limits",
         "Snowflake multi-party approval",
         "Snowflake retention lock backups",
-        "Snowflake Data Movement Policies",
-        "protect company data from AI agents",
-        "AI agent data leaks"
+        "AI agent data security",
+        "Snowflake WORM backups",
+        "Snowflake admin account protection"
       ],
       "seo_title": "Snowflake AI Agent Data Controls Explained",
-      "meta_description": "Snowflake outlines three built-in controls for AI agents: export limits, approval rules for risky admin changes, and backups that cannot be deleted.",
+      "meta_description": "Snowflake outlines three controls: export limits that cover AI agent queries, admin approval for risky changes, and backups that admin roles cannot erase.",
       "keresesek": [],
       "v": 2,
+      "iro": 3,
       "eles": true,
-      "optimised_at": "2026-12-20T03:25:05.330Z"
+      "optimised_at": "2026-12-27T21:20:01.447Z"
     },
     "fact_verified_at": "2026-12-20T03:27:16.582Z",
     "social": true,
