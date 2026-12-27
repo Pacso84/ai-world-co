@@ -92,7 +92,9 @@ export function zenePanelLetrehoz(app, S, st, cb) {
 
   // ── a dal ablaka ──────────────────────────────────────────────────────────────
   function ablakra(t) {
-    huz = Object.assign({}, huz, { kezdS: Math.round(Math.max(0, Math.min(dalHossz() - MIN_DAL_S, t)) * 10) / 10 });
+    // előbb tizedre kerekít, aztán határol (lefelé): fölfelé kerekítve 1 mp-nél kevesebb maradna a dalból, és az Ismétlés némán kikapcsolna
+    const max = Math.floor((dalHossz() - MIN_DAL_S) * 10) / 10;
+    huz = Object.assign({}, huz, { kezdS: Math.max(0, Math.min(max, Math.round(t * 10) / 10)) });
     rajzol();   // élőben csak elengedve hallatszik: húzás közben másodpercenként hatvanszor kezdődne újra a zene
   }
 
@@ -186,7 +188,7 @@ export function zenePanelLetrehoz(app, S, st, cb) {
     el.ablak.setAttribute('aria-valuemax', String(Math.floor(hossz)));
     el.ablak.setAttribute('aria-valuenow', String(Math.round(a.kezd)));
     el.ablak.setAttribute('aria-valuetext', mmss(a.kezd) + '–' + mmss(a.veg));
-    el.resz.textContent = resz;
+    el.resz.textContent = st.file ? resz : '';   // videó előtt még nincs mihez mérni: „0:00–0:00” úgy hangzana, mintha nem szólna
     ['hangero', 'videoHangero'].forEach((nev) => {
       el[nev].value = String(z[nev]);
       el[nev].setAttribute('aria-valuetext', z[nev] + '%');

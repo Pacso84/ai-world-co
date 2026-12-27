@@ -1350,7 +1350,7 @@ t('💬 „Csak .srt”: a felismerés alatt is letölthető az MP4, a kódoló 
   assert.equal(v.$('szSrt').disabled, false);
   atir(v, 0, 'Helló világ.');
   v.$('szSrt').click();
-  assert.equal(v.mentesek[0].nev, 'elso.srt');
+  assert.equal(v.mentesek[0].nev, 'elso-cut.srt', 'a felirat neve egyezik a videóéval: a lejátszó csak így találja meg');
   const srt = await v.mentesek[0].blob.text();
   assert.ok(srt.startsWith('1\n00:00:00,') && srt.includes('Helló világ.') && srt.includes('Ez jó.'), 'a javított szöveg: ' + srt);
   v.opc('csend', 'ki'); await v.lep();   // az MP4 tényleg felirat nélküli marad, ha újra is kódol
@@ -1526,7 +1526,7 @@ t('🔁 felismerési hiba (üzenet, worker-hiba, 4 perc csend, 15 perc): a Letö
 
 t('🔇 beszéd nélküli videó → nincsBeszed, a videó letölthető, nem próbálja újra; hang nélkülinél worker sem indul', async () => {
   const v = await feliratos(); await szoBe(v, 0, [{ w: '[Music]', start: 0, end: 3 }]);
-  assert.equal(v.allapot(), SZ.vago.hibak.nincsBeszed);
+  assert.equal(v.allapot(), SZ.szerk.eszk.felirat.nincsBeszed);
   assert.deepEqual(v.letolt(), LETOLTES); assert.deepEqual(mondatok(v), []);
   v.opc('csend', 'eros'); await v.lep(); await kesz(v, 1);
   assert.equal(v.workerek.length, 1);
@@ -1698,6 +1698,18 @@ async function zenes(hossz = 180, opc = {}) {
   await zvalaszt(v); await zkesz(v, dal('dal.mp3', hossz));
   return v;
 }
+
+t('🎵 rövid, nem kerek hosszú dal: a végére tolva is marad 1 mp belőle, és az Ismétlés nem tűnik el (12-27: 3,07 mp-es dalnál némán kikapcsolt)', async () => {
+  for (const hossz of [3.07, 3.04, 2.96]) {
+    const v = await zenes(hossz); Z(v, 'ablak').esemeny('keydown', { key: 'End' });
+    assert.ok(hossz - zbe(v).kezdS >= 1, hossz + ' mp-ből innen: ' + zbe(v).kezdS); assert.ok(hossz - zbe(v).kezdS < 1.1);
+  }
+});
+t('🎵 dal videó előtt: nem írja ki, hogy „0:00–0:00”; és a felület nem állít valótlant (nincs „kivágtuk” kikapcsolt vágásnál)', async () => {
+  const v = await indit(ZST); await v.lep(); await zvalaszt(v); await zkesz(v, dal('dal.mp3', 60));
+  assert.equal(Z(v, 'resz').textContent, '');
+  assert.doesNotMatch(SZ.szerk.eszk.felirat.nincsBeszed, /kivágtuk|csend/i); assert.doesNotMatch(SZ.szerk.eszk.zaj.hiba, /eszközön/i);
+});
 
 t('🎵 dal nélkül a panel csak a választót mutatja, a „Be” is azt nyitja; betöltve bekapcsol: EGY lépés, új kódolás; a dal puffere nincs a történetben', async () => {
   const v = await betoltve(ZST); await v.lep(); await kesz(v, 0);
@@ -2010,7 +2022,7 @@ t('🖼 Háttér: saját kép — választásig nem tölt semmit; a hibás képe
 });
 
 // ===== 🎧 Task 8: zajszűrés és hangszín (2026-12-20) =====
-const TISZTIT = SZ.vago.fazis.tisztit, ZAJ_HIBA = SZ.vago.hibak.tisztitHiba, EQ_SZ = SZ.szerk.eszk.eq;
+const TISZTIT = SZ.vago.fazis.tisztit, ZAJ_HIBA = SZ.szerk.eszk.zaj.hiba, EQ_SZ = SZ.szerk.eszk.eq;
 const TELJES = () => ({ pcm: new Float32Array(16), hosszS: 6, teljes: new Float32Array(6 * 48000).fill(0.9) });
 const SZURT = () => ({ ok: true, pcm: new Float32Array(6 * 48000).fill(0.2) });
 async function zajos(opc) {   // a szűretlen videó kész, a Zaj most lett bekapcsolva (a 48 kHz-es hang kinyerése fut)

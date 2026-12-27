@@ -189,6 +189,8 @@ const EN = {
         nev: 'Captions',
         magyaraz: 'Writes what is said as text on your video. An AI makes it, so read it through.',
         opc: { ki: 'Off', beegetve: 'On the video', srt: 'Only a .srt file' },
+        opcRovid: {"srt":".srt"},   // az eszközlista keskeny jelvényén
+        nincsBeszed: "We couldn't find any speech, so there are no captions. You can still download the video.",
         meret: 'The first time, about {mb} MB downloads, then it is faster. Your video goes nowhere.',
         ful: { szoveg: 'Text', kinezet: 'Look', nyelv: 'Language' },
         uresMondat: 'No captions yet.',
@@ -201,6 +203,7 @@ const EN = {
         nev: 'Noise filter', rovid: 'Noise',   // rovid: a telefonos ikonsoré (hat eszköz 360 px-en)
         magyaraz: 'Turns down background noise such as hum, fans and street sound.',
         opc: { ki: 'Off', be: 'On' },
+        hiba: "Noise reduction didn't work this time, so the original sound was kept. Tap “On” to try again.",
         eredeti: '▶ Play original',
         szurve: '▶ Play filtered',
         hallgatHiba: "The clip couldn't be played this time. Tap the button again to retry."
@@ -455,6 +458,8 @@ const HU = {
         nev: 'Felirat',
         magyaraz: 'Szövegként ráírja a videóra, ami elhangzik. MI készíti, ezért olvasd át.',
         opc: { ki: 'Ki', beegetve: 'Beleégetve', srt: 'Csak .srt fájl' },
+        opcRovid: {"srt":".srt"},   // az eszközlista keskeny jelvényén
+        nincsBeszed: "Nem találtunk beszédet, ezért nincs felirat. A videót így is letöltheted.",
         meret: 'Első alkalommal kb. {mb} MB-ot tölt le, utána gyorsabb. A videód nem megy sehova.',
         ful: { szoveg: 'Szöveg', kinezet: 'Kinézet', nyelv: 'Nyelv' },
         uresMondat: 'Még nincs felirat.',
@@ -467,6 +472,7 @@ const HU = {
         nev: 'Zajszűrés', rovid: 'Zaj',
         magyaraz: 'Halkítja a háttérzajt: zúgást, ventilátort, utcazajt.',
         opc: { ki: 'Ki', be: 'Be' },
+        hiba: "A zajszűrés most nem sikerült, ezért az eredeti hang maradt. Koppints újra a „Be” gombra, ha megpróbálnád még egyszer.",
         eredeti: '▶ Eredeti hang',
         szurve: '▶ Szűrt hang',
         hallgatHiba: 'A részletet most nem sikerült lejátszani. Koppints újra a gombra, ha megpróbálnád még egyszer.'
@@ -676,10 +682,10 @@ const ES = {
     sugo: 'Ayuda',
     sugoSzoveg: '1 Añade tu vídeo. 2 Activa lo que quieras con los iconos. 3 Descarga el resultado. Todo se queda en tu dispositivo.',
     letolt: 'Descargar',
-    varj: 'Espera, se está creando… {p}%',
+    varj: 'Espera… {p}%',
     keszul: 'Creando… {p}%',
     megoszt: 'Compartir',
-    srtLetolt: 'Descargar solo los subtítulos (.srt)',
+    srtLetolt: 'Solo los subtítulos (.srt)',
     elotte: 'Mantén presionado para ver el original',
     vissza: 'Deshacer',
     elore: 'Rehacer',
@@ -720,6 +726,8 @@ const ES = {
         nev: 'Subtítulos',
         magyaraz: 'Escribe sobre tu vídeo lo que se dice. Los crea una IA, así que léelos con calma.',
         opc: { ki: 'Desactivado', beegetve: 'Incrustados en el vídeo', srt: 'Solo un archivo .srt' },
+        opcRovid: {"beegetve":"En el vídeo","srt":".srt"},   // az eszközlista keskeny jelvényén
+        nincsBeszed: "No hemos encontrado voz, así que no hay subtítulos. Aun así, puedes descargar el vídeo.",
         meret: 'La primera vez se descargan unos {mb} MB y después va más rápido. Tu vídeo no sale de tu dispositivo.',
         ful: { szoveg: 'Texto', kinezet: 'Aspecto', nyelv: 'Idioma' },
         uresMondat: 'Todavía no hay subtítulos.',
@@ -732,6 +740,7 @@ const ES = {
         nev: 'Filtro de ruido', rovid: 'Ruido',
         magyaraz: 'Reduce el ruido de fondo: zumbidos, ventiladores y ruido de la calle.',
         opc: { ki: 'Desactivado', be: 'Activado' },
+        hiba: "La reducción de ruido no ha funcionado esta vez, así que se mantiene el sonido original. Toca «Activado» para volver a intentarlo.",
         eredeti: '▶ Oír el original',
         szurve: '▶ Oír el filtrado',
         hallgatHiba: 'Esta vez no se pudo reproducir el fragmento. Toca el botón otra vez para volver a intentarlo.'
@@ -740,6 +749,7 @@ const ES = {
         nev: 'Tono del sonido', rovid: 'Tono',
         magyaraz: 'Hace el sonido más claro o más grave. También puedes ajustarlo tú.',
         opc: { ki: 'Desactivado', tiszta: 'Voz más clara', mely: 'Voz más grave', sajat: 'Personalizado' },
+        opcRovid: {"sajat":"Propio"},
         savNev: ['Graves', 'Medios-graves', 'Medios', 'Medios-agudos', 'Agudos'],
         sajatTipp: 'Sube el control deslizante para realzar esa parte del sonido, o bájalo para reducirla.',
         hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu vídeo se exportó sin él.'

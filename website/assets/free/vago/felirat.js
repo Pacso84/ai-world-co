@@ -313,7 +313,7 @@ export function feliratLetrehoz(el, S, st, cb) {
   el.srt.addEventListener('click', () => {
     lezar();
     const most = sorok();
-    if (most.length) mentes(new Blob([srt(most)], { type: 'application/x-subrip;charset=utf-8' }), cb.nev() + '.srt');
+    if (most.length) mentes(new Blob([srt(most)], { type: 'application/x-subrip;charset=utf-8' }), cb.nev() + '-cut.srt');
   });
   modellValaszt().then((m) => { el.meret.textContent = T.meret.replace('{mb}', String(MODELL_MB[m])); });
 
@@ -323,7 +323,7 @@ export function feliratLetrehoz(el, S, st, cb) {
     uzenet() {
       if (hibas) return T.hiba;
       const f = aktiv();
-      return f && !f.szavak.length ? S.vago.hibak.nincsBeszed : '';
+      return f && !f.szavak.length ? T.nincsBeszed : '';
     },
     elbukott: () => !!hibas,
     dolgozik: () => !!fut,

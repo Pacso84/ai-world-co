@@ -401,9 +401,9 @@ svg.sz-i--e { width: 25px; height: 25px; stroke-width: 1.75; }   /* az eszköz-i
 .sz-kerdes-gombok { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* eszközlista (bal) */
-.sz-oldal { grid-area: oldal; display: flex; flex-direction: column; gap: 4px; min-height: 0; padding: 14px 10px; overflow: auto; background: var(--card); border-right: 1px solid var(--line); }
+.sz-oldal { grid-area: oldal; display: flex; flex-direction: column; gap: 4px; min-height: 0; padding: 14px 10px; overflow: hidden auto; scrollbar-width: thin; background: var(--card); border-right: 1px solid var(--line); }
 .sz-oldal-fej { margin: 2px 8px 8px; font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--sz-halvany); }
-.sz-eszk { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.sz-eszk { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .sz-eszk:hover { background: var(--paper-2); }
 .sz-eszk[aria-expanded="true"] { background: color-mix(in srgb, var(--sz-c) 9%, var(--card)); border-color: color-mix(in srgb, var(--sz-c) 38%, transparent); }
 /* mini-előkép (asztal): halvány az eszköz színében; kijelölve vagy BE kapcsolva telt */
@@ -423,7 +423,7 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-allapot { font-size: 13px; font-weight: 600; color: var(--sz-halvany); }
 /* a BE eszköz állapota („Közepes”) telt címke az eszköz színében: a megnyitott, de kikapcsolt eszköztől ránézésre elválik (12-25, user) */
 [data-be] .sz-allapot { padding: 0 8px; border-radius: 10px; background: var(--sz-c-szoveg); color: var(--sz-c-ra); }
-.sz-eszk[data-be] .sz-allapot { align-self: flex-start; }
+.sz-eszk[data-be] .sz-allapot { align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: 0 6px; overflow-wrap: anywhere; }
 .sz-allas { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--paper-2); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.35; }
 .sz-allas::before { content: ''; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 2px solid var(--sz-halvany); border-radius: 50%; }
 .sz-allas[data-be] { background: color-mix(in srgb, var(--sz-c) 14%, var(--card)); }
@@ -650,7 +650,7 @@ ${SOTET_SZINPAD}
   html[data-sz-teljes], html[data-sz-teljes] body { overflow: hidden; }
   #szApp[data-allapot="kesz"]:not([data-teljes]) #szTeljesBe, #szApp[data-teljes] #szTeljesKi { display: inline-flex; }
   #szApp[data-teljes] { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100vh; height: 100dvh; min-height: 0; margin: 0;
-    border: 0; border-radius: 0; box-shadow: none; grid-template-columns: 212px minmax(0, 1fr) 296px; grid-template-rows: 60px minmax(0, 1fr) 214px;
+    border: 0; border-radius: 0; box-shadow: none; grid-template-columns: 232px minmax(0, 1fr) 296px; grid-template-rows: 60px minmax(0, 1fr) 214px;
     grid-template-areas: "fej fej fej" "oldal szinpad panel" "ido ido ido"; animation: sz-teljes-be .16s ease-out; }
   /* a színpad rácsa: felül a rávezető, középen a videó (minden maradék hely), alul EGY sorban a ▶ + óra és az állapotsor */
   #szApp[data-teljes] .sz-szinpad { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;

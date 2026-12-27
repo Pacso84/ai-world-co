@@ -168,7 +168,7 @@ function feluletFrissit() {
   document.querySelectorAll('button[data-eszk]').forEach((g) => {
     const id = g.dataset.eszk, all = allas(id);
     g.toggleAttribute('data-be', all !== 'ki');
-    g.querySelector('.sz-allapot').textContent = S.szerk.eszk[id].opc[all];
+    g.querySelector('.sz-allapot').textContent = (S.szerk.eszk[id].opcRovid || {})[all] || S.szerk.eszk[id].opc[all];
   });
   el.panel.querySelectorAll('[data-panel]').forEach((p) => {
     const id = p.dataset.panel, be = allas(id) !== 'ki', sor = p.querySelector('[data-allas]'), T = S.szerk.allas;
@@ -372,7 +372,7 @@ const hatter = hatterPanelLetrehoz(el.app, S, st, { beallitas, alkalmaz, munkaIn
   hiba(szoveg) { st.figy.hatter = szoveg; atir((b) => ({ hatter: Object.assign({}, b.hatter, { mod: 'ki' }) })); } });
 /** A zajszűrés elbukott: a Zaj „Ki”-re áll. */
 function zajHiba() {
-  st.figy.zaj = S.vago.hibak.tisztitHiba;
+  st.figy.zaj = S.szerk.eszk.zaj.hiba;
   atir(() => ({ zaj: 'ki' }));
 }
 /** A beleégetendő felirat elbukott: ilyenkor a Letöltés az újrapróba, nem a felirat nélküli videó. */
