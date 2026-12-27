@@ -1,17 +1,17 @@
 // 📂 Szerkesztőablak — a kiválasztott videó ellenőrzése, mielőtt bármi nehéz indulna (2026-12-25; a szerkeszto.js-ből kiemelve).
 // MIÉRT VAN: hibás, túl hosszú vagy ezen a gépen lejátszhatatlan fájlnál a látogató azonnal megtudja, mi a baj, és a nyitott munkája megmarad.
 import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
+import { hossz as videoHossz } from './olvaso.js';
 import { korlatEllenor } from './mag.js';
 
-/** A hossz, és hogy a böngésző dekódolni tudja-e a kép- (és ha van, a hang-) sávot — mielőtt bármi nehéz indulna. */
+/** A hossz, és hogy a böngésző dekódolni tudja-e a képsávot — mielőtt bármi nehéz indulna. Az olvashatatlan hang nem akadály (12-27): a videó
+ *  hang nélkül szerkeszthető, a látogató jelzést kap róla. */
 async function fajlVizsgal(file) {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   try {
     const video = await input.getPrimaryVideoTrack();
     if (!video) throw new Error('NINCS_VIDEO');
-    const hossz = await input.computeDuration();
-    const hang = await input.getPrimaryAudioTrack();
-    return { hossz, dekodolhato: (await video.canDecode()) && (!hang || await hang.canDecode()) };
+    return { hossz: await videoHossz(input), dekodolhato: await video.canDecode() };
   } finally {
     try { if (typeof input.dispose === 'function') input.dispose(); } catch (e) { /* nem kritikus */ }
   }

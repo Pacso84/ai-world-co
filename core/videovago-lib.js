@@ -75,6 +75,7 @@ export const VAGO_LIB = [
   { from: 'core/videovago-mag.js', to: 'free/vago/mag.js' },   // ugyanaz a kód fut a Node-tesztben és a böngészőben
   { from: 'core/szerkeszto-mag.js', to: 'free/vago/szerkeszto-mag.js' },   // 🪟 szerkesztőablak (2026-12-17): történet, EQ, idősáv — ugyanígy
   { from: 'core/szerkeszto-hatter.js', to: 'free/vago/szerkeszto-hatter.js' },   // 🖼 videó-háttércsere (2026-12-27): mikor melyik felismerő, maszk-javítás
+  { from: 'core/hang-atalakit.js', to: 'free/vago/hang-atalakit.js' },   // 🔊 a hang átalakítása (2026-12-27), ha a böngésző az eredeti alakját nem tudja kódolni
   { from: 'core/h264-vagas.js', to: 'free/vago/h264-vagas.js' },   // 🎬 a kép szélének kiegészítése (2026-12-27): nincs zöld csík
   { from: 'core/szerkeszto-idovonal.js', to: 'free/vago/szerkeszto-idovonal.js' }   // ✂ 2. kör (2026-12-23): darabok, lejátszási lista, tengely
 ];

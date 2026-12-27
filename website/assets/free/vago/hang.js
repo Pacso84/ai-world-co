@@ -1,7 +1,8 @@
 // 🎬 Videóvágó — a hangsáv kinyerése 16 kHz-es monó mintákká (2026-12-04), és a hang tisztítása (2026-12-07).
 // A videó a látogató gépén marad: a Mediabunny a fájlt helyben olvassa (BlobSource).
 // Terv: docs/superpowers/plans/2026-12-04-kreator-muhely-vago.md (Task 3)
-import { Input, BlobSource, ALL_FORMATS, AudioBufferSink } from './lib/mediabunny.min.mjs';
+import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
+import { hossz, hangSav, hangAlak, hangDarabok } from './olvaso.js';
 import {
   osszefuz, TISZTITO_HZ, TISZTITO_KESES, TISZTITO_VARAKOZAS_MS, tisztitasHossz, tisztitasKesesLevag, tisztitasLepesek, tisztitasFutatas
 } from './mag.js';
@@ -11,23 +12,27 @@ export const MINTA_HZ = 16000;   // a Whisper ezt várja
 /**
  * @param {File} file
  * @param {{teljes?: boolean}} [opciok]  teljes: a zajszűrőnek még egy 48 kHz-es monó másolat is kell (`teljes` mező)
- * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array }>}
+ * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array, olvashatatlan?: boolean }>}
+ *   üres pcm = nincs használható hang; olvashatatlan: van hangsáv, de ez a böngésző nem tudja beolvasni
  */
 export async function hangKinyer(file, opciok) {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const hosszS = await input.computeDuration();
-  const sav = await input.getPrimaryAudioTrack();
-  if (!sav || !(hosszS > 0)) return { pcm: new Float32Array(0), sampleRate: MINTA_HZ, hosszS: hosszS || 0 };
+  const hosszS = await hossz(input), { sav, olvashatatlan } = await hangSav(input);
+  const nincs = (o) => ({ pcm: new Float32Array(0), sampleRate: MINTA_HZ, hosszS: hosszS || 0, olvashatatlan: o });
+  if (!sav || !(hosszS > 0)) return nincs(olvashatatlan);
   // 12-05: a dekódolt darabokat EGY sávba fűzzük (core/videovago-mag.js osszefuz), és a böngésző
   // átmintavételezője egyetlen forrásból kever monóra / 16 kHz-re — darabonként külön forrással
   // egy 53 s-os videónál 6,6 s volt, így ~25 ms.
-  const sr = sav.sampleRate, cs = sav.numberOfChannels;
+  const { sr, csat: cs } = await hangAlak(sav);
   const cel = osszefuz([], sr, cs, hosszS);
-  for await (const { buffer, timestamp } of new AudioBufferSink(sav).buffers()) {
+  let van = false;
+  for await (const { buffer, timestamp } of hangDarabok(sav, 0, hosszS)) {
+    van = true;
     const csatornak = [];
     for (let c = 0; c < Math.min(cs, buffer.numberOfChannels); c++) csatornak.push(buffer.getChannelData(c));
     osszefuz([{ timestamp, csatornak }], sr, cs, hosszS, cel);
   }
+  if (!van) return nincs(true);
   const egesz = new AudioBuffer({ length: cel[0].length, numberOfChannels: cs, sampleRate: sr });
   for (let c = 0; c < cs; c++) egesz.copyToChannel(cel[c], c);
   const ki = { pcm: await monoRender(egesz, MINTA_HZ, hosszS), sampleRate: MINTA_HZ, hosszS };

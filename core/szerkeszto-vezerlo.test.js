@@ -372,14 +372,14 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
         __v.renderek.push({ file, megt, sorok, stilus, onHalad, jel, tiszta, extra, ok, bukik });
         jel.addEventListener('abort', () => { if (!__v.nemAllLe) bukik(Object.assign(new Error('MEGSZAKITVA'), { name: 'AbortError' })); });
       }); }`),
+    './olvaso.js': adat(`export const hossz = (i) => i.computeDuration(); export const egyKocka = async (s, o, t) => { __v.mintak.push(t); if (__v.mintaVar) await __v.mintaVar; if (__v.rossz === 'minta') throw new Error('minta');
+      const { width: w, height: h } = o, a = __v.arnyalat; return { width: w, height: h, getContext: () => ({ getImageData: () => ({ data: Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => (i % 4 === 3 ? 255 : a[(i >> 2) % a.length])) }) }) }; };`),   // a VALÓDI: szerkeszto-olvaso.test.js
     './mentes.js': adat('export function mentes(blob, nev) { __v.mentesek.push({ blob, nev }); }'),
     './felirat-rajz.js': adat('export function feliratRajzol() {}'),
     './lib/mediabunny.min.mjs': adat(`export const ALL_FORMATS = []; export class BlobSource { constructor(f) { this.f = f; } }
       export class Input { constructor(o) { this.f = o.source.f; }
         async getPrimaryVideoTrack() { await this.f.vizsgalat; if (this.f.rossz) throw new Error('x'); return this.f.nincsVideo ? null : { canDecode: async () => !this.f.kodek, getDisplayWidth: async () => 720, getDisplayHeight: async () => 1280, getFirstTimestamp: async () => 0 }; }
-        async computeDuration() { return this.f.hossz; } async getPrimaryAudioTrack() { return null; } dispose() {} }
-      export class CanvasSink { constructor(s, o) { this.o = o; } async getCanvas(t) { __v.mintak.push(t); if (__v.mintaVar) await __v.mintaVar; if (__v.rossz === 'minta') throw new Error('minta');
-        const { width: w, height: h } = this.o, a = __v.arnyalat; return { canvas: { getContext: () => ({ getImageData: () => ({ data: Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => (i % 4 === 3 ? 255 : a[(i >> 2) % a.length])) }) }) } }; } }`)
+        async computeDuration() { return this.f.hossz; } async getPrimaryAudioTrack() { return null; } dispose() {} }`)
   };
   const importok = s => s.replace(/from '(\.[^']+)'/g, (m, u) => {
     if (!csere[u]) throw new Error('a teszt nem ismeri ezt az importot: ' + u);
@@ -410,6 +410,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   csere['./darabok.js'] = adat(importok(DAR));
   csere['./ebren.js'] = adat(EBR);
   csere['./valaszto.js'] = adat(VAL);
+  csere['./lehuzas.js'] = adat(olvas('lehuzas.js'));
   csere['./eq.js'] = adat(importok(EQ));   // a VALÓDI lánc, ál Web Audióval
   csere['./elonezet.js'] = adat(importok(ELO));
   csere['./hangpanel.js'] = adat(importok(PAN));
@@ -456,6 +457,14 @@ function beszed() {
   return { pcm, sampleRate: 16000, hosszS: 6 };
 }
 const kesz = async (v, i, tartalom = 'kesz') => { v.renderek[i].ok(new Blob([tartalom])); await nyugszik(); };
+/** A készítés kétszer egymás után elbukik: az elsőnél magától újraindul, a látogató csak a másodikat látja. */
+const ketBukas = (v, uzenet) => figyelmeztetesek(Array(2).fill('[szerkeszto] renderelés: ' + uzenet), async () => {
+  const n = v.renderek.length;
+  v.renderek.at(-1).bukik(new Error(uzenet)); await nyugszik(); await v.lep();
+  assert.equal(v.renderek.length, n + 1, 'magától újraindul');
+  v.renderek.at(-1).bukik(new Error(uzenet)); await nyugszik(); await v.lep();
+  assert.equal(v.renderek.length, n + 1, 'harmadszor már nem');
+});
 async function betoltve(opc) {
   const v = await indit(opc);
   await v.valaszt(fajl('elso.mp4'));
@@ -635,9 +644,9 @@ t('🚫 hibák az állapotsorban, sosem néma: túl hosszú, túl nagy, nem vide
   assert.equal(v.allapot(), H.hiba);
   assert.equal(v.zarak, 0);
   const r = await betoltve(); await r.lep();
-  await figyelmeztetesek(['[szerkeszto] renderelés: kódoló'], async () => { r.renderek[0].bukik(new Error('kódoló')); await nyugszik(); });
+  await ketBukas(r, 'kódoló');
   assert.equal(r.allapot(), H.hiba);
-  r.opc('csend', 'ki'); await r.lep(); await kesz(r, 1);
+  r.opc('csend', 'ki'); await r.lep(); await kesz(r, 2);
   assert.equal(r.allapot(), 'Kész', 'a következő próba után a hiba eltűnik');
 });
 
@@ -652,21 +661,52 @@ t('🔇 hang nélküli videó: a nincsHang szöveg az állapotsorban, a letölt�
   v.hang[0].ok({ pcm: new Float32Array(0), sampleRate: 16000, hosszS: 6 }); await nyugszik(); await v.lep();
   assert.deepEqual(v.renderek[0].megt, [{ start: 0, end: 6, k: 0 }]);
   await kesz(v, 0);
-  assert.equal(v.allapot(), SZ.vago.hibak.nincsHang);
+  assert.equal(v.allapot(), SZ.szerk.hangJelzes.nincs);
   assert.deepEqual(v.letolt(), LETOLTES);
   await v.valaszt(fajl('rossz.mp4', { rossz: true }));
   assert.equal(v.allapot(), SZ.vago.hibak.nemVideo, 'az elutasított fájl hibája egyedül (a kettő együtt telefonon 4-5 sor)');
   v.opc('csend', 'ki');
-  assert.equal(v.allapot(), SZ.vago.hibak.nincsHang, 'a következő lépésnél a nyitott videó jelzése jön vissza');
+  assert.equal(v.allapot(), SZ.szerk.hangJelzes.nincs, 'a következő lépésnél a nyitott videó jelzése jön vissza');
+});
+
+t('🔊 olvashatatlan hang, nem menthető hang, sérült rész: mindegyikről szól, egyszer, és a videó letölthető', async () => {
+  const J = SZ.szerk.hangJelzes, v = await indit();
+  await v.valaszt(fajl('ac3.mp4')); v.hang[0].ok({ pcm: new Float32Array(0), sampleRate: 16000, hosszS: 6, olvashatatlan: true }); await nyugszik(); await v.lep();
+  v.renderek[0].extra.jelez('hangNelkul'); v.renderek[0].extra.jelez('serult', 'hang'); await kesz(v, 0);
+  assert.equal(v.allapot(), J.nemOlvas); assert.deepEqual(v.letolt(), LETOLTES);
+  const w = await betoltve(); await w.lep();
+  w.renderek[0].extra.jelez('hangNelkul'); w.renderek[0].extra.jelez('serult', 'hang'); w.renderek[0].extra.jelez('serult', 'kep'); await kesz(w, 0);
+  assert.equal(w.allapot(), J.nemMentheto + ' ' + J.serult); assert.deepEqual(w.letolt(), LETOLTES);
+  w.opc('csend', 'ki'); await w.lep(); await kesz(w, 1); assert.equal(w.allapot(), 'Kész', 'a jelzés az elkészült fájlhoz tartozik');
+});
+
+t('🖼️ tekerés után a később megjelenő új kocka is kirajzolódik (a seeked néha előbb jön); húzásnál egyszer, lejátszás közben nem', async () => {
+  const el = [], P = Elem.prototype;
+  P.requestVideoFrameCallback = f => el.push(f); P.cancelVideoFrameCallback = i => { if (i) el[i - 1] = null; };
+  try {
+    const v = await betoltve(), vid = v.video; let kep = 0;
+    v.$('szVaszon').getContext = () => ({ fillRect() {}, drawImage() { kep++; } }); vid.videoWidth = 640; vid.videoHeight = 360; vid.readyState = 4; vid.esemeny('loadedmetadata');
+    vid.esemeny('seeking'); vid.esemeny('seeking'); vid.esemeny('seeked'); kep = 0;
+    assert.equal(el.filter(Boolean).length, 1); el.at(-1)(); assert.equal(kep, 1, 'az új kocka kint van');
+    vid.esemeny('seeking'); vid.paused = false; kep = 0; el.at(-1)(); assert.equal(kep, 0);
+  } finally { delete P.requestVideoFrameCallback; delete P.cancelVideoFrameCallback; }
+});
+
+t('🔁 egyszeri készítési hiba: magától újraindul, a látogató nem lát hibát; új videónál újra jár az ingyen próba', async () => {
+  const v = await betoltve(); await v.lep();
+  const bukik = () => figyelmeztetesek(['[szerkeszto] renderelés: kódoló'], async () => { v.renderek.at(-1).bukik(new Error('kódoló')); await nyugszik(); });
+  await bukik(); assert.equal(v.allapotP(), SZ.vago.fazis.render + ' 0%'); assert.equal(v.letolt().tilt, true);
+  await v.lep(); assert.equal(v.renderek.length, 2); await kesz(v, 1); assert.equal(v.allapot(), 'Kész'); assert.deepEqual(v.letolt(), LETOLTES);
+  await v.valaszt(fajl('b.mp4')); v.hang[1].ok(beszed()); await nyugszik(); await v.lep(); await bukik(); await v.lep(); assert.equal(v.renderek.length, 4);
 });
 
 // 12-27: „…a videó nem készült el. … Letöltheted így is.” — a kettő együtt ellentmondás volt
 t('🔇 hang nélküli videó, és a készítés nem sikerül: csak a hiba látszik, nem ígéri, hogy így is letölthető', async () => {
   const v = await indit();
   await v.valaszt(fajl('nema.mp4')); v.hang[0].ok({ pcm: new Float32Array(0), sampleRate: 16000, hosszS: 6 }); await nyugszik(); await v.lep();
-  await figyelmeztetesek(['[szerkeszto] renderelés: NINCS_HATTER'], async () => { v.renderek[0].bukik(new Error('NINCS_HATTER')); await nyugszik(); });
+  await ketBukas(v, 'NINCS_HATTER');
   assert.equal(v.allapot(), SZ.videoHatter.hibaKesz);
-  v.$('szLetolt').click(); await v.lep(); await kesz(v, 1); assert.equal(v.allapot(), SZ.vago.hibak.nincsHang, 'ha elkészült, a jelzés visszajön'); assert.deepEqual(v.letolt(), LETOLTES);
+  v.$('szLetolt').click(); await v.lep(); await kesz(v, 2); assert.equal(v.allapot(), SZ.szerk.hangJelzes.nincs, 'ha elkészült, a jelzés visszajön'); assert.deepEqual(v.letolt(), LETOLTES);
 });
 
 t('🖱️ behúzás: az első videó megy; más típus → nemVideo, a nyitott videó megmarad; szerkesztés után rákérdez', async () => {
@@ -1142,8 +1182,7 @@ t('📂 elutasított fájl nem zárja be a nyitott videót; a vizsgálat alatt a
 
 t('🔁 „Próbáld újra”: hiba után a Letöltés gomb és az opció újraválasztása is újraindítja (fájl-újraválasztás nélkül)', async () => {
   const H = SZ.vago.hibak, v = await betoltve(); await v.lep();
-  const elront = i => figyelmeztetesek(['[szerkeszto] renderelés: kódoló'], async () => { v.renderek[i].bukik(new Error('kódoló')); await nyugszik(); });
-  await elront(0);
+  await ketBukas(v, 'kódoló');
   assert.equal(v.allapot(), H.hiba);
   assert.deepEqual(v.letolt(), LETOLTES, 'hibánál a gomb az újrapróba');
   v.$('szLetolt').click();
@@ -1151,16 +1190,16 @@ t('🔁 „Próbáld újra”: hiba után a Letöltés gomb és az opció újrav
   assert.deepEqual(v.letolt(), { felirat: 'Készül… 0%', tilt: true });
   assert.equal(v.allapotP(), SZ.vago.fazis.render + ' 0%', 'a hibaszöveg eltűnik');
   await v.lep();
-  assert.equal(v.renderek.length, 2);
-  await elront(1);
+  assert.equal(v.renderek.length, 3);
+  await ketBukas(v, 'kódoló');
   v.opc('csend', 'kozepes');   // ugyanaz az opció
   await v.lep();
-  assert.equal(v.renderek.length, 3);
+  assert.equal(v.renderek.length, 5);
   assert.equal(v.$('szVissza').disabled, true, 'az újrapróba nem történet-lépés');
-  await kesz(v, 2);
+  await kesz(v, 4);
   assert.equal(v.allapot(), 'Kész');
   v.opc('csend', 'kozepes'); await v.lep();
-  assert.equal(v.renderek.length, 3, 'hiba nélkül az újraválasztás semmit nem indít');
+  assert.equal(v.renderek.length, 5, 'hiba nélkül az újraválasztás semmit nem indít');
   for (const ujra of [w => w.$('szLetolt').click(), w => w.opc('csend', 'kozepes'), w => w.opc('csend', 'eros')]) {
     const w = await indit();
     await w.valaszt(fajl('e.mp4'));
@@ -1497,7 +1536,7 @@ t('🔇 beszéd nélküli videó → nincsBeszed, a videó letölthető, nem pr�
   await n.valaszt(fajl('nema.mp4')); n.hang[0].ok({ pcm: new Float32Array(0), sampleRate: 16000, hosszS: 6 }); await nyugszik();
   n.opc('felirat', 'beegetve'); await nyugszik(); await n.lep(); await kesz(n, 0);
   assert.equal(n.workerek.length, 0);
-  assert.equal(n.allapot(), SZ.vago.hibak.nincsHang); assert.deepEqual(n.letolt(), LETOLTES);
+  assert.equal(n.allapot(), SZ.szerk.hangJelzes.nincs); assert.deepEqual(n.letolt(), LETOLTES);
 });
 
 // ===== 12-20, a Task 7 átnézése utáni javító kör =====
@@ -1902,7 +1941,7 @@ t('🚫 Kép: WebGL nélkül az eszköz halvány, a panel megmondja, miért; ha 
   const v = await kepes({ nincsGl: true }); assert.equal(K(v, 'nincs').hidden, false); for (const g of v.body.querySelectorAll('button[data-eszk="kep"]')) assert.equal(g.getAttribute('aria-disabled'), 'true');
   v.opc('kep', 'auto'); v.opc('kep', 'sajat'); assert.equal(kbe(v).mod, 'ki'); assert.equal(v.mintak.length, 0); assert.deepEqual(v.letolt(), LETOLTES);
   const w = await kepes(); w.opc('kep', 'sajat'); kcsuszka(w, 'fenyero', 40); K(w, 'fenyero').esemeny('change'); await w.lep();
-  await figyelmeztetesek(['[szerkeszto] renderelés: NINCS_KEPJAVITO'], async () => { w.renderek.at(-1).bukik(new Error('NINCS_KEPJAVITO')); await nyugszik(); });
+  await ketBukas(w, 'NINCS_KEPJAVITO');
   assert.equal(w.allapot(), KT.hibaKesz); const n = w.renderek.length; w.$('szLetolt').click(); await w.lep(); assert.equal(w.renderek.length, n + 1);
 });
 
@@ -1945,8 +1984,10 @@ t('🚫 Háttér: ha a felismerő nem indul, „Ki”-re áll és megmondja; kie
   await figyelmeztetesek(['[szerkeszto] háttér: LETOLTES 503'], async () => { v.motorok[0].bukik(new Error('LETOLTES 503')); await betolt(); });
   assert.equal(hbe(v).mod, 'ki'); assert.ok(v.allapot().includes(HT.hiba)); await v.lep(); assert.equal(v.renderek.length, 1, 'az eredeti hátterű fájl már kész');
   v.opc('hatter', 'elmosas'); await betolt(); assert.equal(v.motorok.length, 2, 'újra koppintva újrapróbálja'); await motorJon(v, 1); assert.equal(v.allapot().includes(HT.hiba), false); await v.lep();
-  await figyelmeztetesek(['[szerkeszto] renderelés: NINCS_HATTER'], async () => { v.renderek.at(-1).bukik(new Error('NINCS_HATTER')); await nyugszik(); }); assert.equal(v.allapot(), HT.hibaKesz); assert.equal(v.letolt().tilt, false, 'a gomb az újrapróba'); const nR = v.renderek.length;
-  v.$('szLetolt').click(); await betolt(); assert.equal(v.motorok.length, 3, 'a hibás felismerő helyett új'); await v.lep(); assert.equal(v.renderek.length, nR, 'addig nem kódol (eredeti háttérrel sem)'); await motorJon(v, 2); await v.lep(); v.renderek.at(-1).extra.nincsEmber(); await kesz(v, v.renderek.length - 1); assert.equal(v.allapot(), HT.nincsEmber); assert.deepEqual(v.letolt(), LETOLTES);
+  const kiesik = () => figyelmeztetesek(['[szerkeszto] renderelés: NINCS_HATTER'], async () => { v.renderek.at(-1).bukik(new Error('NINCS_HATTER')); await betolt(); });
+  await kiesik(); assert.equal(v.motorok.length, 3, 'magától új felismerőt tölt'); assert.equal(v.allapot().includes(HT.hibaKesz), false); await motorJon(v, 2); await v.lep();
+  await kiesik(); assert.equal(v.motorok.length, 3, 'másodszor már nem'); assert.equal(v.allapot(), HT.hibaKesz); assert.equal(v.letolt().tilt, false, 'a gomb az újrapróba'); const nR = v.renderek.length;
+  v.$('szLetolt').click(); await betolt(); assert.equal(v.motorok.length, 4, 'a hibás felismerő helyett új'); await v.lep(); assert.equal(v.renderek.length, nR, 'addig nem kódol (eredeti háttérrel sem)'); await motorJon(v, 3); await v.lep(); v.renderek.at(-1).extra.nincsEmber(); await kesz(v, v.renderek.length - 1); assert.equal(v.allapot(), HT.nincsEmber); assert.deepEqual(v.letolt(), LETOLTES);
   const w = await hatteres({ nincsGl: true }); assert.equal(H(w, 'nincs').hidden, false); w.opc('hatter', 'elmosas'); await betolt(); assert.equal(hbe(w).mod, 'ki'); assert.equal(w.motorok.length, 0);
 });
 

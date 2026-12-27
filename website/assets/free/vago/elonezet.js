@@ -133,6 +133,12 @@ export function elonezetLetrehoz(el, S, st, cb) {
       eloPoziciora();
     });
     ['loadeddata', 'seeked'].forEach((n) => video.addEventListener(n, () => { if (enyem()) eloRajzol(true); }));
+    // 12-27: a `seeked` néha előbb jön, mint az új kocka, és a RÉGI kép maradt a vásznon (mérve: 50 tekerésből 3). Az új kocka megjelenésekor újra.
+    let kockaVar = 0;   // húzás közben sok ugrás jön: egyszerre egy kérés él, különben ugyanazt a kockát többször rajzolná
+    if (video.requestVideoFrameCallback) video.addEventListener('seeking', () => {
+      video.cancelVideoFrameCallback(kockaVar);
+      kockaVar = video.requestVideoFrameCallback(() => { if (enyem() && video.paused) eloRajzol(true); });
+    });
     video.addEventListener('ended', () => { if (enyem()) fajlVege(); });
     // a böngésző maga is megállíthatja vagy folytathatja (hívás, fülhallgató-gomb, másik hang) — a gomb kövesse;
     // a `paused` a most érvényes állapot: egy későn érkező esemény így nem zavar bele. A videó végén az `ended` dönt (fajlVege)

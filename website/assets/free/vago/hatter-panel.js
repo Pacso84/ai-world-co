@@ -5,7 +5,8 @@
 // A felismerő (hatter-maszk.js, 4–19 MB) csak akkor töltődik le, ha a látogató hátteret kér, és addig él, amíg „Ki” vagy új videó nem jön.
 // Az előnézet (elo) és a letöltés (kesz) ugyanazt a felismerőt és összerakót kapja. A saját kép a fájlhoz tartozik (mint a dal), a
 // történetben csak a beállítások vannak. A panel csak a VIDEO_HATTER_BE kapcsolóval van a lapon; nélküle minden hívás hatástalan.
-import { Input, BlobSource, ALL_FORMATS, CanvasSink } from './lib/mediabunny.min.mjs';
+import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
+import { egyKocka } from './olvaso.js';
 import { hatterUres } from './szerkeszto-hatter.js';
 import { maszkoloLetrehoz } from './hatter-maszk.js';
 import { hatterRajzLetrehoz } from './hatter-rajz.js';
@@ -21,10 +22,9 @@ async function mintaKocka(file) {
   try {
     const sav = await input.getPrimaryVideoTrack(), w0 = await sav.getDisplayWidth(), h0 = await sav.getDisplayHeight();
     const k = Math.min(1, MINTA_PX / Math.max(w0, h0));
-    const sink = new CanvasSink(sav, { width: Math.max(2, Math.round(w0 * k)), height: Math.max(2, Math.round(h0 * k)), fit: 'fill' });
-    const kocka = await sink.getCanvas(await sav.getFirstTimestamp());
+    const kocka = await egyKocka(sav, { width: Math.max(2, Math.round(w0 * k)), height: Math.max(2, Math.round(h0 * k)), fit: 'fill' }, await sav.getFirstTimestamp());
     if (!kocka) throw new Error('NINCS_KOCKA');
-    return kocka.canvas;
+    return kocka;
   } finally {
     try { if (typeof input.dispose === 'function') input.dispose(); } catch (e) { /* nem kritikus */ }
   }

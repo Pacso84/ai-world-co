@@ -36,6 +36,7 @@ import { kepPanelLetrehoz } from './kep-panel.js';
 import { hatterPanelLetrehoz } from './hatter-panel.js';
 import { HATTER_ALAP } from './szerkeszto-hatter.js';
 import { teljesNezetLetrehoz } from './teljes-nezet.js';
+import { lapLehuzas } from './lehuzas.js';
 import { valasztoBillentyuk, valasztoJelol } from './valaszto.js';
 
 const $ = (id) => document.getElementById(id);
@@ -43,7 +44,6 @@ const S = JSON.parse($('szSz').textContent);   // a lap szövegei (nyelvenként 
 const ABLAK_S = 0.02;
 const HULLAM_OSZLOP = 400;
 const RENDER_KESES_MS = 900;        // ennyi nyugalom után indul a renderelés (gyors egymás utáni kapcsolgatásnál csak az utolsóra)
-const LEHUZAS_PX = 50;
 const NINCS_SZO = [];                // ugyanaz az üres lista: az idősáv ebből tudja, hogy nem változott
 
 const el = {
@@ -78,14 +78,16 @@ const st = {
   szavak: null, sorok: [],   // a felismert, javított szavak (eredeti idő; null = nincs); a képre kerülő sorok
   tiszta: null,           // a zajszűrt hang { pcm, sampleRate }: a FÁJLHOZ tartozik, Ki → Be nem számol újra
   zeneDal: null,          // a dal { nev, buffer, hullam }: a fájlhoz tartozik, a történetben csak a beállításai vannak
+  nemOlvas: false,        // van hangja, de ez a böngésző nem tudja beolvasni
   varni: false,           // a felirat / a zajszűrés még dolgozik: a régi beállítással készült fájl sem tölthető le
   figy: {},               // figyelmeztetések kulcs szerint (figyelmeztet)
   beall: ujBeall(), tort: null
 };
 st.tort = tortenetUj(st.beall);
 
-// kor: minden új kérésnél / leállításnál nő; sor: az egymás után futó renderelések lánca; kesz: { kulcs, blob, fajl, eqHiba, zeneHiba, hatterHiba }; kezd: a kódolás indulása
-const render = { kor: 0, idozito: 0, sor: Promise.resolve(), ctrl: null, kulcs: '', fuggo: false, szazalek: 0, kesz: null, hiba: false, kezd: 0 };
+// kor: minden új kérésnél / leállításnál nő; sor: az egymás után futó renderelések lánca; kesz: { kulcs, blob, fajl, eqHiba, zeneHiba, hatterHiba, jelzes }; kezd: a kódolás indulása;
+// ujra: ennek a kulcsnak a hibája után már magától újraindult egyszer (kiesett videókártya, elvett kódoló: a második próba többnyire sikerül)
+const render = { kor: 0, idozito: 0, sor: Promise.resolve(), ctrl: null, kulcs: '', fuggo: false, szazalek: 0, kesz: null, hiba: false, kezd: 0, ujra: '' };
 
 /** A félbehagyott szerkesztés (nyitott felirat-mező, húzott csúszka) mentése, külön lépésként. MINDEN művelet ezzel kezd. */
 function lezar() { felirat.lezar(); hang.lezar(); zene.lezar(); kep.lezar(); hatter.lezar(); }
@@ -214,6 +216,7 @@ function allapotFrissit() {
   st.figy.eq = kesz ? kesz.eqHiba : '';
   st.figy.zeneKesz = kesz ? kesz.zeneHiba : '';
   st.figy.hatterKesz = kesz ? kesz.hatterHiba : '';
+  st.figy.jelzes = kesz ? kesz.jelzes : '';
   let fut = null;
   if (vizsgal) fut = { szoveg: S.vago.fazis.hang, szazalek: null };
   else if (munka.size) fut = munka.values().next().value;
@@ -271,7 +274,7 @@ function reset(beall = ujBeall()) {
   elonezet.leallit();
   belyeg.torol();
   vago.uj();
-  Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], tiszta: null, figy: {}, beall, tort: tortenetUj(beall) });
+  Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], tiszta: null, figy: {}, nemOlvas: false, beall, tort: tortenetUj(beall) });
   el.app.dataset.allapot = 'ures';
   el.nev.textContent = '';
   el.kerdes.hidden = true;
@@ -322,13 +325,14 @@ async function elemez(file, gen) {
   let h = null;
   try { h = await hangKinyer(file); } catch (e) { console.warn('[szerkeszto] hang:', e); }
   if (gen !== st.gen) return;
+  st.nemOlvas = !!h && !!h.olvashatatlan;
   if (h) {
     if (h.hosszS) hosszIgazit(h.hosszS);
     st.pcm16 = h.pcm;
     if (h.pcm.length) {
       st.rms = rmsAblakok(h.pcm, MINTA_HZ, ABLAK_S);
       st.hullam = hullam(h.pcm, HULLAM_OSZLOP);
-    } else st.figy.hang = S.vago.hibak.nincsHang;
+    } else st.figy.hang = st.nemOlvas ? S.szerk.hangJelzes.nemOlvas : S.szerk.hangJelzes.nincs;
   } else st.figy.hang = S.vago.hibak.hiba;
   st.elemzes = h ? 'kesz' : 'hiba';
   munka.delete('hang');
@@ -393,11 +397,12 @@ function eqDb(sajat) {
 /** A szűrt hang, ha a Zajszűrés be van kapcsolva és elkészült; null = az eredeti hang. */
 function kimenetiHang() { return st.beall.zaj === 'be' ? st.tiszta : null; }
 
-/** A kódoló bővíthető paraméterei. eqHiba('hiba') / zeneHiba('hiba'): a hangszín / a zene kimaradt a fájlból; nincsEmber: csupa háttér. racs: a kész videó kockái (szerkeszto-idovonal.js). */
-function renderExtra(eqHiba, zeneHiba, nincsEmber) {
+/** A kódoló bővíthető paraméterei. eqHiba('hiba') / zeneHiba('hiba'): a hangszín / a zene kimaradt a fájlból; nincsEmber: csupa háttér. jelez(kod, mi): mi nem volt olvasható vagy menthető (kodolo.js).
+ *  racs: a kész videó kockái (szerkeszto-idovonal.js). */
+function renderExtra(eqHiba, zeneHiba, nincsEmber, jelez) {
   const lista = st.lista;
   return { hely: st.beall.hely, eq: eqDb(st.beall.eqSajat), eqHiba, racs: (fps) => kockaRacs(lista, fps),
-    zene: zene.leiras(), zeneHiba, kep: kep.kesz(), hatter: hatter.kesz(), nincsEmber };
+    zene: zene.leiras(), zeneHiba, kep: kep.kesz(), hatter: hatter.kesz(), nincsEmber, jelez };
 }
 
 function keszFriss() { return !!render.kesz && render.kesz.kulcs === renderKulcs(); }
@@ -432,7 +437,7 @@ async function renderMenet(kor) {
   render.ctrl = ctrl;
   render.kesz = null;   // az elavult kész videót a renderelés ELŐTT eldobjuk (memória)
   render.kezd = performance.now();
-  let eqHiba = '', zeneHiba = '', hatterHiba = '';   // a fájllal együtt tároljuk: az elavult kódolás jelzése így nem ragad át
+  let eqHiba = '', zeneHiba = '', hatterHiba = '', jelzes = '';   // a fájllal együtt tároljuk: az elavult kódolás jelzése így nem ragad át
   try {
     const blob = await renderel(st.file, st.lista, st.sorok, st.beall.stilus, (x) => {
       const szaz = Math.min(99, Math.floor(x * 100));
@@ -440,13 +445,25 @@ async function renderMenet(kor) {
       render.szazalek = szaz;
       allapotFrissit();
     }, ctrl.signal, kimenetiHang(), renderExtra(() => { eqHiba = S.szerk.eszk.eq.hibaHiba; }, () => { zeneHiba = S.szerk.eszk.zene.hibaKesz; },
-      () => { hatterHiba = S.szerk.eszk.hatter.nincsEmber; }));
+      () => { hatterHiba = S.szerk.eszk.hatter.nincsEmber; }, (kod, mi) => {
+        const T = S.szerk.hangJelzes;
+        const uj = kod === 'serult' ? T.serult : T.nemMentheto;
+        if (!(st.nemOlvas && mi !== 'kep') && !jelzes.includes(uj)) jelzes = (jelzes + ' ' + uj).trim();   // az olvashatatlan hangról az elemzés óta szól
+      }));
     if (kor !== render.kor) return;   // közben más beállítás vagy új fájl jött: ez az eredmény már nem kell
-    render.kesz = { kulcs, blob, eqHiba, zeneHiba, hatterHiba, fajl: new File([blob], letoltesNev(), { type: 'video/mp4' }) };
+    render.kesz = { kulcs, blob, eqHiba, zeneHiba, hatterHiba, jelzes, fajl: new File([blob], letoltesNev(), { type: 'video/mp4' }) };
+    render.ujra = '';
   } catch (e) {
     if (kor !== render.kor) return;
     console.warn('[szerkeszto] renderelés:', e);
-    render.hiba = true; if (e.message === 'NINCS_HATTER') hatter.eldob();
+    if (e.message === 'NINCS_HATTER') hatter.eldob();
+    if (render.ujra !== kulcs) {   // 12-27: elsőre magunk próbáljuk újra; a látogató csak a második hibáról tud
+      Object.assign(render, { ctrl: null, kulcs: '', fuggo: false, szazalek: 0, ujra: kulcs });
+      alkalmaz();
+      return;
+    }
+    render.hiba = true;
+    render.ujra = '';
     st.figy.render = e.message === 'NINCS_KEPJAVITO' ? S.szerk.eszk.kep.hibaKesz : e.message === 'NINCS_HATTER' ? S.szerk.eszk.hatter.hibaKesz : S.vago.hibak.hiba;
   }
   Object.assign(render, { ctrl: null, kulcs: '', fuggo: false, szazalek: 0 });
@@ -543,24 +560,7 @@ el.panel.addEventListener('click', (e) => {
 
 valasztoBillentyuk(el.panel);
 
-// telefonon a lap lehúzással is zárható — csak a tetejére görgetve, és a csúszkákon, szövegmezőn nem
-let lehuzas = null;
-el.panel.addEventListener('touchstart', (e) => {
-  const kezd = telefon.matches && el.panel.scrollTop <= 0 && !e.target.closest('input,select,textarea,.sz-zhullam');
-  lehuzas = kezd ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0 } : null;
-}, { passive: true });
-el.panel.addEventListener('touchmove', (e) => {
-  if (!lehuzas) return;
-  const dy = e.touches[0].clientY - lehuzas.y;
-  if (dy < Math.abs(e.touches[0].clientX - lehuzas.x)) { lehuzas = null; return; }   // felfelé vagy oldalra: nem lehúzás
-  lehuzas.dy = dy;
-  if (e.cancelable) e.preventDefault();   // ne az oldal görögjön a lap alatt
-}, { passive: false });
-el.panel.addEventListener('touchend', () => {
-  if (lehuzas && lehuzas.dy > LEHUZAS_PX) panelMutat(nyitottPanel, false);
-  lehuzas = null;
-});
-el.panel.addEventListener('touchcancel', () => { lehuzas = null; });
+lapLehuzas(el.panel, telefon, () => panelMutat(nyitottPanel, false));
 
 // ── történet, súgó, rávezető, kilépés ──────────────────────────────────────────────
 el.vissza.addEventListener('click', () => { lezar(); kep.megse(); tortenetre(tortenetVissza(st.tort)); });

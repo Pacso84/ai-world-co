@@ -19,7 +19,11 @@ const tmp = mkdtempSync(join(tmpdir(), 'vago-hang-'));
 mkdirSync(join(tmp, 'lib'));
 writeFileSync(join(tmp, 'hang.js'), readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'hang.js'), 'utf-8'));
 writeFileSync(join(tmp, 'mag.js'), readFileSync(join(ROOT, 'core', 'videovago-mag.js'), 'utf-8'));
-writeFileSync(join(tmp, 'lib', 'mediabunny.min.mjs'), 'export const Input = class {}, BlobSource = class {}, ALL_FORMATS = [], AudioBufferSink = class {};');
+writeFileSync(join(tmp, 'olvaso.js'), readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'olvaso.js'), 'utf-8'));
+writeFileSync(join(tmp, 'lib', 'mediabunny.min.mjs'), `export const ALL_FORMATS = []; export class BlobSource {} export class CanvasSink {} export class EncodedPacketSink {}
+export class Input { async computeDuration() { return 3; } async getTracks() { return []; } async getPrimaryAudioTrack() { return __sav; } async getAudioTracks() { return __sav ? [__sav] : []; } }
+export class AudioBufferSink { constructor(s) { this.s = s; } async *buffers(a = 0, b = Infinity) { const s = this.s;   // 0,5 mp-es darabok
+  for (let i = Math.floor(a * 2 + 1e-6); i < Math.min(6, Math.ceil(b * 2 - 1e-6)); i++) { if (s.rossz(i)) throw new Error('Decoding error.'); const buffer = new AudioBuffer({ length: s.sr / 2, sampleRate: s.sr, numberOfChannels: s.csat }); for (let c = 0; c < s.csat; c++) buffer.copyToChannel(new Float32Array(s.sr / 2).fill(0.5), c); yield { buffer, timestamp: i / 2, duration: 0.5 }; } } }`);
 
 // ── hamis böngésző ──
 const HZ = 48000, KESES = 1536;
@@ -33,7 +37,7 @@ globalThis.fetch = async (url) => {
   return { ok: true, arrayBuffer: async () => new ArrayBuffer(16) };
 };
 globalThis.AudioBuffer = class {
-  constructor(o) { this.length = o.length; this.sampleRate = o.sampleRate; this.csat = [new Float32Array(o.length)]; }
+  constructor(o) { this.length = o.length; this.sampleRate = o.sampleRate; this.numberOfChannels = o.numberOfChannels || 1; this.csat = Array.from({ length: this.numberOfChannels }, () => new Float32Array(o.length)); }
   copyToChannel(arr, c) { this.csat[c].set(arr); }
   getChannelData(c) { return this.csat[c]; }
 };
@@ -67,7 +71,7 @@ const figyelmeztetesek = [];
 console.warn = (...a) => figyelmeztetesek.push(a);   // a hibaágak diagnosztikája: a teszt kimenete ne zajos, a tartalmát ellenőrizzük
 globalThis.setTimeout = (fn, ms, ...a) => { naplo.varakozas.push(ms); return setTimeoutEredeti(fn, 0, ...a); };   // a várakozás hosszát rögzítjük, de nem várjuk ki
 
-const { tisztit } = await import(pathToFileURL(join(tmp, 'hang.js')).href);
+const { tisztit, hangKinyer } = await import(pathToFileURL(join(tmp, 'hang.js')).href);
 
 const hang = (n, a = 0.3) => Float32Array.from({ length: n }, (_, i) => a * Math.sin(i / 9));
 const alap = () => { naplo.fetch = []; naplo.kontextus = []; naplo.varakozas = []; naplo.resume = 0; naplo.suspend = 0; naplo.startRendering = 0; naplo.destroy = 0; naplo.modul = []; fetchHiba = false; };
@@ -176,6 +180,21 @@ await t('🛑 a .wasm nem tölthető → ok:false, nincs kontextus; a következ�
   const r2 = await friss.tisztit(be, HZ);
   assert.equal(r2.ok, true, 'a hibás letöltés nem ragad be');
   assert.equal(naplo.fetch.length, 2);
+});
+
+// 12-27: egyetlen rossz hangcsomag vagy ismeretlen hangkodek miatt az elemzés elbukott, és a videó nem készülhetett el
+await t('🩹 hangKinyer: a sérült rész csend, a többi a helyén marad; a dekódolt mintavétel számít, nem a leírásé', async () => {
+  const eredeti = globalThis.OfflineAudioContext; let kapott;
+  globalThis.OfflineAudioContext = class { constructor(cs, n, hz) { this.n = n; } createBufferSource() { return { set buffer(b) { kapott = b; }, connect() {}, start() {} }; } async startRendering() { return { getChannelData: () => new Float32Array(this.n) }; } };
+  try {
+    globalThis.__sav = { sr: 8000, csat: 2, rossz: i => i === 2, canDecode: async () => true, sampleRate: 4000, numberOfChannels: 1 };
+    const h = await hangKinyer({}); assert.equal(h.hosszS, 3); assert.equal(h.pcm.length, 48000); assert.ok(!h.olvashatatlan);
+    assert.deepEqual([kapott.sampleRate, kapott.numberOfChannels, kapott.length], [8000, 2, 24000]);
+    const d = kapott.getChannelData(1); for (const [mp, v] of [[0.2, 0.5], [0.9, 0.5], [1.2, 0], [1.6, 0.5], [2.9, 0.5]]) assert.equal(d[Math.round(mp * 8000)], v, mp + ' mp');
+    for (const [sav, olvashatatlan] of [[null, false], [{ canDecode: async () => false }, true], [{ sr: 8000, csat: 1, rossz: () => true, canDecode: async () => true, getSampleRate: async () => 8000, getNumberOfChannels: async () => 1 }, true]]) {
+      globalThis.__sav = sav; const n = await hangKinyer({}); assert.equal(n.pcm.length, 0); assert.equal(n.hosszS, 3); assert.equal(n.olvashatatlan, olvashatatlan);
+    }
+  } finally { globalThis.OfflineAudioContext = eredeti; }
 });
 
 globalThis.setTimeout = setTimeoutEredeti;

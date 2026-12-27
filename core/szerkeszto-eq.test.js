@@ -52,7 +52,7 @@ t('🎧 a kódolóban az eqRender a két hangszál KÖZÖS kimenetén fut (nem c
 });
 
 t('🟰 extra.eq nélkül / üresen / csupa 0-nál a hangút a régi: a hangKi azonnal továbbad, az eqRender nem hívódik', () => {
-  assert.ok(/async function hangKi\(buf\) \{\s*if \(!eqDb\) \{ await aForras\.add\(buf\); return; \}/.test(KOD), 'EQ nélkül azonnali add');
+  assert.ok(/async function hangTovabb\(buf\) \{\s*if \(!buf\) return;\s*if \(!eqDb\) \{ await aForras\.add\(buf\); return; \}/.test(KOD), 'EQ nélkül azonnali add');
   assert.ok(/const eqDb = Array\.isArray\(extra\.eq\)/.test(KOD), 'az extra.eq-ból jön, tömbnek kell lennie');
   assert.ok(/if \(eqDb && eqGyujto\.length\)/.test(KOD), 'az eqRender csak EQ-val és gyűjtött hanggal fut');
   assert.ok(/1 s-os szeletek/.test(KOD) && /i \+= sr\)/.test(KOD), '1 s-os szeletek az aForras-ba');

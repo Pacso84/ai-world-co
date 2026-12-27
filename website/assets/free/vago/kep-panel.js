@@ -4,7 +4,8 @@
 //
 // A képet a kepjavito.js számolja (az előnézetben és a letöltésben ugyanaz); ez a panel a `beall.kep`-et írja, és megmondja a többieknek,
 // mi érvényes most (elo) és mi kerül a fájlba (kesz). „Ki” módban a csúszkák értéke megmarad, de null megy tovább: a kép érintetlen.
-import { Input, BlobSource, ALL_FORMATS, CanvasSink } from './lib/mediabunny.min.mjs';
+import { Input, BlobSource, ALL_FORMATS } from './lib/mediabunny.min.mjs';
+import { egyKocka } from './olvaso.js';
 import { kepAuto, kepUres } from './szerkeszto-mag.js';
 import { kepjavitoLetrehoz, statAtlag, statSzamol } from './kepjavito.js';
 
@@ -28,10 +29,10 @@ async function mintak(file, idok) {
   try {
     const sav = await input.getPrimaryVideoTrack(), w0 = await sav.getDisplayWidth(), h0 = await sav.getDisplayHeight();
     const k = Math.min(1, MINTA_PX / Math.max(w0, h0)), w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k));
-    const elso = await sav.getFirstTimestamp(), sink = new CanvasSink(sav, { width: w, height: h, fit: 'fill' }), ki = [];
+    const elso = await sav.getFirstTimestamp(), ki = [];
     for (const t of idok) {
-      const kocka = await sink.getCanvas(Math.max(t, elso));
-      if (kocka) ki.push(statSzamol(kocka.canvas.getContext('2d').getImageData(0, 0, w, h).data, w, h));
+      const kocka = await egyKocka(sav, { width: w, height: h, fit: 'fill' }, Math.max(t, elso));
+      if (kocka) ki.push(statSzamol(kocka.getContext('2d').getImageData(0, 0, w, h).data, w, h));
     }
     if (!ki.length) throw new Error('NINCS_KOCKA');
     return statAtlag(ki);
