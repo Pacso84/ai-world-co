@@ -76,7 +76,7 @@ export function hatterPanelLetrehoz(app, S, st, cb) {
 
   const most = () => Object.assign({}, st.beall.hatter, huz);
   const ervenyes = (h) => (!hatterUres(h)
-    ? { hatter: { mod: h.mod, ero: h.ero, szin: h.szin }, kep: h.mod === 'kep' ? sajat.kep : null, motor, rajz: hatterRajzLetrehoz } : null);
+    ? { hatter: { mod: h.mod, ero: h.ero, szin: h.szin }, kep: h.mod === 'kep' ? sajat.kep : null, motor, ujMotor, rajz: hatterRajzLetrehoz } : null);
 
   function beallit(uj) {
     lezar();
@@ -125,6 +125,18 @@ export function hatterPanelLetrehoz(app, S, st, cb) {
     uzenet.textContent = '';
     cb.munkaVege('hatter');
     cb.alkalmaz();
+  }
+
+  /** A letöltés közben kiesett felismerő helyett új, hogy a készítés onnan folytatódjon, ahol tartott; null = nem megy. */
+  async function ujMotor(jel) {
+    const regi = motor;
+    try {
+      const m = await maszkoloLetrehoz({ minta: await mintaKocka(st.file), jel });
+      if (motor !== regi || (jel && jel.aborted)) { m.lezar(); return null; }   // közben „Ki”, új videó, vagy az előnézet már cserélte
+      if (regi) regi.lezar();
+      motor = m;
+      return m;
+    } catch (e) { console.warn('[szerkeszto] háttér:', e); return null; }
   }
 
   function kell() {

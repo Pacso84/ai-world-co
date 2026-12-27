@@ -160,6 +160,7 @@ export async function hossz(input) {
 
 /** A hang alakja, ahogy a dekódoló adja: a HE-AAC leírása a felét is mondhatja a valódi mintavételnek. */
 export async function hangAlak(sav, jel) {
-  for await (const b of hangDarabok(sav, 0, 2, { jel })) return { sr: b.buffer.sampleRate, csat: b.buffer.numberOfChannels };
+  const t = sav.getFirstTimestamp ? Math.max(0, await sav.getFirstTimestamp()) : 0;   // a később kezdődő hangnál is az első valódi darab számít
+  for await (const b of hangDarabok(sav, t, t + 2, { jel })) return { sr: b.buffer.sampleRate, csat: b.buffer.numberOfChannels };
   return { sr: await sav.getSampleRate(), csat: await sav.getNumberOfChannels() };
 }

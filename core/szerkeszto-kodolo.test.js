@@ -38,12 +38,14 @@ export class BufferTarget { constructor() { this.buffer = new ArrayBuffer(1); } 
 export class AudioBufferSink { async *buffers(a, b) { const { sr, csat, jel, rossz } = K.hang, S = Math.floor(a), E = Math.min(K.db / K.fps, Math.ceil(b)); for (let m = S; m < E; m++) { if (rossz === m) throw new Error('Decoding error.');
   const buffer = new AudioBuffer({ length: sr, numberOfChannels: csat, sampleRate: sr }); for (let c = 0; c < csat; c++) buffer.copyToChannel(Float32Array.from({ length: sr }, (_, i) => jel(m + i / sr)), c); yield { timestamp: m, duration: 1, buffer }; } } }
 export class AudioBufferSource { constructor(o) { K.hangKodek = o.codec; } async add(b) { K.hangKi.push(b); } close() { K.hangZar++; } }
-export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; } addAudioTrack() { K.hangSav = true; } setMetadataTags(m) { K.megj = m.comment; } async start() {} async cancel() {} async finalize() { if (K.vegen) K.utolso.kiad(); } }
+export class NullTarget {} export class EncodedVideoPacketSource { constructor() { K.fajl = []; } async add(p, meta) { if (!K.fajl.length) K.fajlMeta = meta; K.fajl.push(p); } close() { K.kepZar = (K.kepZar || 0) + 1; } }
+export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; this.v = s; } addAudioTrack() { K.hangSav = true; } setMetadataTags(m) { K.megj = m.comment; } async start() {} async cancel() {} async finalize() { if (K.vegen && this.v.kiad) this.v.kiad(); } }
 const ue = (n) => { const x = (n + 1).toString(2); return '0'.repeat(x.length - 1) + x; };
 const leiras = (w, h) => { const b = '01100111' + '01000010' + '00000000' + '00011110' + '1111' + '010' + '0' + ue(w / 16 - 1) + ue(h / 16 - 1) + '11001', s = b.padEnd(Math.ceil(b.length / 8) * 8, '0').match(/.{8}/g).map((x) => parseInt(x, 2)); return Uint8Array.from([1, 66, 0, 30, 255, 225, 0, s.length, ...s, 1, 0, 1, 104]); };
-export class CanvasSource { constructor(c, o) { K.forras = c; K.forrasDb = (K.forrasDb || 0) + 1; this.o = o; K.utolso = this; }
-  kiad() { if (!this.volt && this.o.onEncodedPacket) { this.volt = 1; this.o.onEncodedPacket({ type: 'key', data: Uint8Array.from(K.csomag) }, K.meta = K.nincsLeiras ? undefined : { decoderConfig: { description: K.rosszLeiras ? Uint8Array.from([1, 2, 3]) : leiras(K.forras.w, K.forras.h), codedWidth: K.forras.w, codedHeight: K.forras.h, displayAspectWidth: K.forras.w, displayAspectHeight: K.forras.h } }); } }
-  async add(t, d) { if (K.kodoloHiba && K.kodoloHiba(K.forras, K.ki.length)) throw new Error('This specific encoder configuration is not supported by this browser.'); for (let v; K.kepVar && (v = K.kepVar());) await v; if (!K.vegen) this.kiad(); K.ki.push({ t: Math.round(t * K.racs) / K.racs, kep: K.kep, d }); } close() {} }`;
+export class CanvasSource { constructor(c, o) { K.forras = c; K.forrasDb = (K.forrasDb || 0) + 1; this.o = o; this.sor = []; }   // kulcskocka 2 mp-enként, mint a könyvtárban
+  kiad() { for (const { t, d, kep } of this.sor.splice(0)) { const resz = Math.floor(t / 2 + 1e-9), type = resz !== this.resz ? 'key' : 'delta', elso = this.resz === undefined; this.resz = resz; if (!this.o.onEncodedPacket) continue;
+    const p = { type, data: Uint8Array.from(K.csomag), timestamp: t, duration: d, kep }; if (!elso) { this.o.onEncodedPacket(p); continue; } this.o.onEncodedPacket(p, K.meta = K.nincsLeiras ? undefined : { decoderConfig: { description: K.rosszLeiras ? Uint8Array.from([1, 2, 3]) : leiras(K.forras.w, K.forras.h + (K.masLeiras && K.masLeiras() ? 16 : 0)), codedWidth: K.forras.w, codedHeight: K.forras.h, displayAspectWidth: K.forras.w, displayAspectHeight: K.forras.h } }); } }
+  async add(t, d) { if (K.kodoloHiba && K.kodoloHiba(K.forras, K.ki.length)) throw new Error('This specific encoder configuration is not supported by this browser.'); for (let v; K.kepVar && (v = K.kepVar());) await v; const kk = Math.round(t * K.racs) / K.racs; if (!(K.elveszt && K.elveszt(K.ki.length))) this.sor.push({ t: kk, d, kep: K.kep }); K.ki.push({ t: kk, kep: K.kep, d }); if (!K.vegen) this.kiad(); } close() {} }`;
 const nal = (...l) => l.flatMap(x => [0, 0, 0, x.length, ...x]), KOCKA = nal([6, 0x67, 7, 0x67], [0x65, 0, 0, 0, 1, 0x67, 7]);   // SEI + kép: a 7-es csak az egység ELSŐ bájtjában jelent leírást
 const pont = (x, y) => (0xff000000 | (y + 1) << 12 | (x + 1)) >>> 0;   // minden képpont színe a saját helye
 const jav = f => ({ eredeti: f.eredeti, kesz: true }), hanyas = l => l.map(f => f.eredeti);   // a javított kép tudja, melyik eredeti kockából lett
@@ -61,7 +63,7 @@ async function fut(lista, extra, forras = {}) {
       };
     }
   };
-  const lib = adat(LIB + '//' + Math.random()), csere = { './lib/mediabunny.min.mjs': lib, './olvaso.js': adat(olvas('olvaso.js').replace("'./lib/mediabunny.min.mjs'", JSON.stringify(lib))), './hang-atalakit.js': corebol('hang-atalakit.js'), './felirat-rajz.js': adat('export const feliratRajzol = () => { (globalThis.__k.rajz = globalThis.__k.rajz || []).push("felirat"); }, aktivSor = () => null;'), './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
+  const lib = adat(LIB + '//' + Math.random()), csere = { './lib/mediabunny.min.mjs': lib, './kepsav.js': adat(olvas('kepsav.js').replace("'./lib/mediabunny.min.mjs'", JSON.stringify(lib))), './hang-egyforma.js': adat(olvas('hang-egyforma.js').replace("'./hang-atalakit.js'", JSON.stringify(corebol('hang-atalakit.js')))), './olvaso.js': adat(olvas('olvaso.js').replace("'./lib/mediabunny.min.mjs'", JSON.stringify(lib))), './hang-atalakit.js': corebol('hang-atalakit.js'), './felirat-rajz.js': adat('export const feliratRajzol = () => { (globalThis.__k.rajz = globalThis.__k.rajz || []).push("felirat"); }, aktivSor = () => null;'), './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
     './kepjavito.js': adat('export const kepjavitoLetrehoz = (...a) => globalThis.__k.kepjavito(...a);'), './mag.js': corebol('videovago-mag.js'), './szerkeszto-hatter.js': corebol('szerkeszto-hatter.js'), './h264-vagas.js': corebol('h264-vagas.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
     './zene.js': adat(K.nincsModul ? 'throw new Error("halozat");//' + Math.random() : 'export const zeneKever = (...a) => globalThis.__k.kever(...a);') };
   const { renderel } = await import(adat(olvas('kodolo.js').replace(/(from |import\()'(\.[^']+)'/g, (m, e, u) => e + JSON.stringify(csere[u])) + '\n//' + Math.random()));
@@ -153,7 +155,7 @@ await t('🟩 16-tal osztható méretnél és a régi lapon (nincs `racs`) semmi
   const l = [{ start: 0, end: 0.2, k: 0 }];
   for (const [extra, meret] of [[{ racs: f => kockaRacs(l, f) }, [720, 1280]], [{}, [1080, 1920]]]) {
     await fut(l, extra, { meret }); const K = globalThis.__k;
-    assert.deepEqual([K.forras.w, K.forras.h], meret); assert.equal(K.meta, undefined); assert.equal(K.szel, undefined); assert.equal(K.forrasDb, 1);
+    assert.deepEqual([K.forras.w, K.forras.h], meret); if (extra.racs) assert.equal(K.meta.decoderConfig.codedHeight, meret[1]); else assert.equal(K.meta, undefined); assert.equal(K.szel, undefined); assert.equal(K.forrasDb, 1);
   }
 });
 
@@ -179,7 +181,7 @@ await t('🛟 ha a kódoló a kiegészített méretet nem vállalja, a videó az
   await fut(CSENDES, { racs }, { kodoloHiba: c => c.h > 360 }); let K = globalThis.__k;
   assert.equal(K.forrasDb, 2); assert.deepEqual([K.forras.w, K.forras.h], [640, 360]); assert.equal(K.ki.length, 223);
   await assert.rejects(fut(CSENDES, { racs }, { kodoloHiba: () => true }), /not supported/); assert.equal(globalThis.__k.forrasDb, 2);
-  await assert.rejects(fut(CSENDES, { racs }, { kodoloHiba: (c, n) => n > 20 }), /not supported/); assert.equal(globalThis.__k.forrasDb, 1, 'menet közbeni hibánál nem kezdi elölről');
+  await assert.rejects(fut(CSENDES, { racs }, { kodoloHiba: (c, n) => n > 20 }), /not supported/); assert.equal(globalThis.__k.forrasDb, 3, 'ugyanonnan kétszer próbálja, aztán a valódi hiba; nem vált a régi útra'); assert.equal(globalThis.__k.forras.h, 368);
 }));
 
 await t('🛟 a csomagot csak a legvégén adó kódolónál (nagyon rövid videó) is a leírás dönt', () => csendben(async () => {
@@ -389,7 +391,49 @@ await t('🎞️ amit a videókártya nem tud dekódolni, szoftveresen készül 
   const ki = await fut(l3, { racs: r3 }, { kepHiba: (x, o) => o.decoderOptions?.hardwareAcceleration !== 'prefer-software' }); assert.deepEqual(ki.map(k => k.kep), Array.from({ length: 90 }, (_, i) => i));
 });
 await t('🟩 csak a képkódoló hibája vált a régi (zöld csíkos) útra: a hang vagy a kép olvasásának hibája nem', async () => {
-  await assert.rejects(fut(l3, { racs: r3 }, { kepHiba: () => true }), /Decoding error/); assert.equal(globalThis.__k.forrasDb, 1);
+  await assert.rejects(fut(l3, { racs: r3 }, { kepHiba: () => true }), /Decoding error/); assert.equal(globalThis.__k.forrasDb, undefined, 'a kódolóig el sem jut, és nem kezdi újra');
+});
+
+// ---- 🔁 12-27: „nem túl profi”: kiesésnél a több perces készítés 0%-ról indult újra ----
+const FOLYT = { racs: f => kockaRacs(CSENDES, f) };
+/** A FÁJLBA került kockák: mind egyszer, a helyén, a saját képével. */
+function fajlEp(nev) { const k = globalThis.__k; ellenoriz(k.fajl.map(p => ({ t: p.timestamp, kep: p.kep })), CSENDES, 30, nev); assert.equal(k.fajl.length, 223, nev); assert.equal(k.fajl[0].type, 'key'); assert.ok(k.fajlMeta, 'leírás'); assert.equal(k.kepZar, 1); }
+await t('🔁 a kódoló kiesik: ugyanonnan folytatja, a kész részt nem kódolja újra, a százalék nem ugrik vissza, a hang egyszer kerül be', () => csendben(async () => {
+  for (const hol of [70, 150, 222]) {
+    let volt = 0; const h = []; await fut(CSENDES, FOLYT, { hang: HANG, halad: x => h.push(x), kodoloHiba: (c, n) => n === hol && !volt++ });
+    const k = globalThis.__k; fajlEp('kiesés ' + hol); assert.equal(k.forrasDb, 2); assert.ok(k.ki.length - 223 <= 60, 'újra: ' + (k.ki.length - 223));
+    assert.ok(h.every((x, i) => !i || x >= h[i - 1])); assert.equal(k.hangKi.reduce((s, b) => s + b.length, 0), Math.round(ossz(CSENDES) * 1000));
+  }
+}));
+await t('🔁 szó nélkül elveszett kockák (a könyvtár a kiesett kódoló helyett újat nyit, a sorban állók eltűnnek): észreveszi és pótolja', () => csendben(async () => {
+  for (const [a, b] of [[100, 103], [220, 223]]) { let db = 0; await fut(CSENDES, FOLYT, { elveszt: n => n >= a && n < b && db++ < b - a }); fajlEp('elveszett ' + a); assert.equal(globalThis.__k.forrasDb, 2); }
+}));
+await t('🔁 új kódoló más leírással: nem kever össze két félét, a valódi hiba megy ki (a szerkesztő elölről kezdi)', () => csendben(async () => {
+  let volt = 0; await assert.rejects(fut(CSENDES, FOLYT, { kodoloHiba: (c, n) => n === 100 && !volt++, masLeiras: () => volt }), /NINCS_FOLYTATAS/);
+}));
+await t('🔁 a kiesett háttér-felismerő és képjavító helyett új jön, és a készítés folytatódik; ha nem megy, NINCS_HATTER', () => csendben(async () => {
+  const epit = () => { let n = 0, uj = 0; const motor = hibas => ({ koveto: () => ({ maszk: () => { if (hibas && ++n === 90) throw new Error('VIDEOKARTYA_KIESETT'); return { m: new Uint8ClampedArray(1), arany: 0.3 }; } }) });
+    return { hatter: { mod: 'szin' }, kep: null, motor: motor(true), rajz: () => ({ rajzol: f => f, lezar() {} }), ujMotor: async () => { uj++; return motor(false); }, get uj() { return uj; } }; };
+  let h = epit(); await fut(CSENDES, { ...FOLYT, hatter: h }); fajlEp('háttér'); assert.equal(h.uj, 1);
+  h = epit(); await assert.rejects(fut(CSENDES, { ...FOLYT, hatter: { ...h, ujMotor: async () => null } }), /NINCS_HATTER/);
+}));
+await t('⏹️ képhiba után a hang sem dolgozik tovább', async () => {
+  let olvas_ = 0; const hang = { ...HANG, jel: x => { olvas_++; return HANG.jel(x); } };
+  await assert.rejects(fut(CSENDES, { ...FOLYT, eq: [3, 0, 0, 0, 0] }, { hang, eq: async l => ({ lista: l, ok: null }), kepHiba: () => true })); const most = olvas_; await new Promise(r => setTimeout(r, 30)); assert.equal(olvas_, most);
+});
+await t('📐 páratlan méretnél a széle marad le, nem nyúlik (nem életlenedik) a kép; nagy videó kicsinyítése változatlan', async () => {
+  for (const [meret, w, h, crop] of [[[1081, 607], 1080, 606, true], [[640, 361], 640, 360, true], [[640, 360], 640, 360, false], [[3841, 2161], 1920, 1080, false]]) {
+    await fut([{ start: 0, end: 0.2, k: 0 }], { racs: f => kockaRacs([{ start: 0, end: 0.2, k: 0 }], f) }, { meret }); const o = globalThis.__k.olvaso;
+    assert.deepEqual([o.width, o.height], [w, h]); assert.deepEqual(o.crop, crop ? { left: 0, top: 0, width: w, height: h } : undefined);
+  }
+});
+await t('🔊 menet közben váltó hang (monó → sztereó, más mintavétel): egyforma alakban, a helyén kerül a videóba', async () => {
+  const { egyformaHang } = await import(adat(olvas('hang-egyforma.js').replace("'./hang-atalakit.js'", JSON.stringify(corebol('hang-atalakit.js')))));
+  const d = (t, sr, csat) => { const buffer = new AudioBuffer({ length: sr / 10, numberOfChannels: csat, sampleRate: sr }); for (let c = 0; c < csat; c++) buffer.copyToChannel(Float32Array.from({ length: sr / 10 }, (_, i) => SIN(100)(t + i / sr)), c); return { buffer, timestamp: t, duration: 0.1 }; };
+  const be = [d(0, 48000, 2), d(0.1, 48000, 1), d(0.2, 24000, 2), d(0.3, 24000, 2), d(0.4, 48000, 2), d(0.9, 24000, 2)], ki = new Float32Array(48000);
+  for await (const { buffer: b, timestamp } of egyformaHang((async function* () { yield* be; })(), { sr: 48000, csat: 2 })) { assert.deepEqual([b.sampleRate, b.numberOfChannels], [48000, 2]); ki.set(b.getChannelData(1), Math.round(timestamp * 48000)); }
+  for (const [a, b] of [[0, 0.195], [0.21, 0.39], [0.41, 0.5], [0.91, 0.99]]) for (let i = Math.round(a * 48000); i < b * 48000; i += 7) assert.ok(Math.abs(ki[i] - SIN(100)(i / 48000)) < 0.01, i / 48000 + ': ' + ki[i]);
+  assert.ok(ki.slice(24000, 43200).every(x => !x), 'a hézag csend');
 });
 
 if (hiba) { console.log(`\n❌ szerkeszto-kodolo.test: ${hiba} hiba`); process.exit(1); }
