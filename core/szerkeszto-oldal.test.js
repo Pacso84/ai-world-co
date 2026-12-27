@@ -655,6 +655,15 @@ t('🌗 teljes nézet: a sötét vásznon a szöveg és a fókuszkeret ≥ 4,5:1
 
 // ── DARABOS CSÍK (2026-12-24, 2. kör): a user: „a sorrendbe rakás úgy nézzen ki, hogy egy hosszú egyenes és ezt lehessen feldarabolni és
 // egérrel helyezgetni”, „telefonnál ujjal lehessen rendezni a részeket, pc-n meg egérrel!”
+t('⚠️ „Sérült rész kivágása”: alapból rejtve, magyarázattal; telefonon saját, 44 px-es sorban; a szövegek mindhárom nyelven, helyőrzővel', () => {
+  for (const ny of ['hu', 'en', 'es']) {
+    const S = vagoSzoveg(ny), T = S.szerk.serult, h = szerkesztoHtml(S, { lp: ny === 'en' ? '' : '/' + ny, hirdetes: '' }), g = h.match(/<button[^>]*id="szSerultVag"[^>]*>/)[0];
+    assert.ok(/ hidden>/.test(g) && g.includes('title="' + T.tipp + '"'), g);
+    for (const k of ['egy', 'tobb', 'meg']) assert.ok(T[k].includes('{l}'), ny + ' ' + k); assert.ok(T.meg.includes('{n}') && T.hianyos.includes('{a}'), ny);
+    assert.ok(/\.sz-csikg\[hidden\] \{ display: none; \}/.test(h), 'a display: flex mellett is rejtve'); assert.ok(/\.sz-csikg--serult \{ flex: 1 0 100%;[^}]*min-height: 44px/.test(h));
+  }
+});
+
 const CSIK_GOMBOK = [['szVag', 'vag'], ['szDuplaz', 'duplaz'], ['szTorol', 'torol'], ['szBalra', 'balra'], ['szJobbra', 'jobbra']];
 t('✂️ a csík gombjai: látható felirat = aria-label = title, vonalas ikon, alapból tiltva, az idősáv dobozában; 3 nyelven saját szöveg', () => {
   const szovegek = {};

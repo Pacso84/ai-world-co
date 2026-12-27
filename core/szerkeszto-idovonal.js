@@ -67,6 +67,51 @@ export function darabIgazit(darabok, regiHossz, ujHossz) {
   return ki.length ? ki : null;
 }
 
+// ---------- ⚠️ sérült (olvashatatlan) részek, forrásidőben: { start, end } ----------
+const OSSZEER_S = 0.05;   // ennél közelebbi két sérült rész egynek számít (a kép és a hang sérülése ritkán egyezik pontosan)
+
+/** Időrendben, az egymásba érők összevonva. */
+export function serultEgyben(reszek) {
+  const ki = [];
+  for (const { start, end } of reszek.filter((r) => r.end > r.start).sort((a, b) => a.start - b.start)) {
+    const elozo = ki[ki.length - 1];
+    if (elozo && start <= elozo.end + OSSZEER_S) elozo.end = Math.max(elozo.end, end);
+    else ki.push({ start, end });
+  }
+  return ki;
+}
+
+/** A sérült részekből ami a `lista` szakaszaiba (vagy darabjaiba) esik: { k, start, end } sorban. `k`: a szakasz darabja, ill. a lista indexe. */
+export function serultListan(lista, reszek) {
+  const mind = serultEgyben(reszek), ki = [];
+  lista.forEach((s, n) => mind.forEach((r) => {
+    const k = s.k === undefined ? n : s.k, start = Math.max(s.start, r.start), end = Math.min(s.end, r.end), elozo = ki[ki.length - 1];
+    if (end - start <= 1e-3) return;
+    if (elozo && elozo.k === k && start - elozo.end <= OSSZEER_S && start >= elozo.start) elozo.end = end; else ki.push({ k, start, end });
+  }));
+  return ki;
+}
+
+/** A darabok a sérült részek nélkül. Az első megmaradó rész megtartja a darab id-jét, a többi `ujId()`-t kap; a MIN_MEGTART_S-nél rövidebb
+ *  maradék kiesik. null, ha nincs mit kivágni, vagy semmi nem maradna. */
+export function serultKivag(darabok, reszek, ujId) {
+  if (!serultListan(darabok, reszek).length) return null;
+  const mind = serultEgyben(reszek);
+  const ki = darabok.flatMap((d) => {
+    const marad = [];
+    let t = d.start;
+    for (const r of mind) {
+      if (r.end <= t || r.start >= d.end) continue;
+      marad.push([t, r.start]);
+      t = r.end;
+    }
+    if (t === d.start) return [d];   // ép darab: változatlan (a rövid is)
+    marad.push([t, d.end]);
+    return marad.filter(([a, b]) => b - a >= MIN_MEGTART_S).map(([start, end], i) => ({ ...d, id: i ? ujId() : d.id, start, end, visszavont: d.visszavont.slice() }));
+  });
+  return ki.length ? ki : null;
+}
+
 // ---------- 🤫 csendek darabonként ----------
 /** A darab tartományára vágott csendek, az eredeti indexükkel (a visszatettek is). */
 export function darabCsendek(darab, cs) {

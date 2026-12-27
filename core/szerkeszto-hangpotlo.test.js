@@ -97,8 +97,8 @@ await t('📼 AMR: rész közepéről ugyanaz a hang jön, mint az elejéről; a
 });
 await t('📼 AMR: sérült, csonka, üres csomag helye csend, egyszer szól, a többi pontosan a helyén; hézagos időbélyegnél sem csúszik el', async () => {
   const l = nbCsomagok(); l[45][2] = new Uint8Array(13).fill(0xff); l[46][2] = l[46][2].slice(0, 7); l[47][2] = new Uint8Array([0x7c]);   // 0x7c: szabályos „nincs adat” keret
-  let szolt = 0; const jo = (await hang((await hangSav(ujBe(await amr(nbCsomagok())))).sav, 0, 1.2)).ki[0], d = (await hang((await hangSav(ujBe(await amr(l)))).sav, 0, 1.2, { serult: () => { szolt++; } })).ki[0];
-  assert.equal(szolt, 1); assert.equal(ero(d, 8000, 0.9, 0.94), 0); assert.deepEqual(d.slice(0, 7200), jo.slice(0, 7200)); kozel(hz(d, 8000, 1.05, 1.18), 440, 6);
+  let szolt = 0, hol; const jo = (await hang((await hangSav(ujBe(await amr(nbCsomagok())))).sav, 0, 1.2)).ki[0], d = (await hang((await hangSav(ujBe(await amr(l)))).sav, 0, 1.2, { serult: (a, b) => { szolt++; hol = [a, b]; } })).ki[0];
+  assert.equal(szolt, 1); kozel(hol[0], 0.9, 1e-6); kozel(hol[1], 0.94, 1e-6); assert.equal(ero(d, 8000, 0.9, 0.94), 0); assert.deepEqual(d.slice(0, 7200), jo.slice(0, 7200)); kozel(hz(d, 8000, 1.05, 1.18), 440, 6);
   const h = await hang((await hangSav(ujBe(await amr(nbCsomagok().map(([a, b, c], i) => [i < 20 ? a : a + 0.5, i === 19 ? b + 0.5 : b, c]))))).sav, 0, 1.7);
   assert.ok(ero(h.ki[0], 8000, 0.45, 0.88) < 1e-6, 'a hézag csend'); kozel(hz(h.ki[0], 8000, 1.4, 1.65), 440, 4); kozel(h.veg, 1.7, 1e-3);
 });

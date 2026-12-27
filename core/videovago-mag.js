@@ -274,6 +274,24 @@ export function hangVeg(kurzor, szakVeg) {
   return Math.max(0, szakVeg - kurzor);
 }
 
+/** 12-27: vágásnál a két rész hullámformája nem ott folytatódik, ahol abbamaradt — ez hallhatóan kattan. A valódi varratok (varratok()) mellett
+ *  5 ms alatt halkul el és jön vissza a hang. csatornak: a szakasz egy darabja, helyben módosul; pos: hol kezdődik a szakaszon belül;
+ *  n: a szakasz hossza mintában; v: { be, ki } — az elején / a végén van-e varrat. */
+export function varratHalk(csatornak, pos, n, sr, v) {
+  const h = Math.min(Math.round(0.005 * sr), n >> 1);
+  if (!h || !(v.be || v.ki)) return;
+  for (const d of csatornak) {
+    if (v.be) for (let i = 0; i < d.length && pos + i < h; i++) d[i] *= (pos + i) / h;
+    if (v.ki) for (let i = Math.max(0, n - h - pos); i < d.length; i++) d[i] *= Math.max(0, n - 1 - pos - i) / h;
+  }
+}
+
+/** Hol van valódi varrat: a videó eleje, vége és az egymás után folytatódó részek közt nincs. */
+export function varratok(megt) {
+  const ugras = (a, b) => !!a && !!b && Math.abs(a.end - b.start) > 1e-4;
+  return megt.map((d, i) => ({ be: ugras(megt[i - 1], d), ki: ugras(d, megt[i + 1]) }));
+}
+
 /** Hány darabban dolgozza fel a Whisper-csővezeték a hangot (chunk_length_s / stride_length_s) — az
  *  átírási haladás-jelzéshez. A transformers.js ciklusával egyezik: lépés = chunk − 2·stride. */
 export function darabSzam(mintaSzam, sampleRate, chunkS, strideS) {

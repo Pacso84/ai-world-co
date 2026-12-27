@@ -6,7 +6,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   ERO_FOKOK, RAHAGYAS_S, MIN_MEGTART_S, MAX_HOSSZ_S, MAX_BAJT,
-  rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg,
+  varratHalk, varratok, rmsAblakok, csendek, megtartott, atszamol, szavakAt, sorokba, srt, aktivIndex, aktivSor, osszefuz, beszedSzavak, hangIllesztes, hangVeg, darabSzam, korlatEllenor, kepessegek, probaSzoveg, idotullepesSzoveg,
   alapModell, alapEszkoz, szavakSzerkesztve, forrasIdo, mobilEszkoz, MODELL_MB, feliratElrendez,
   feliratAlja, TISZTITO_HZ, TISZTITO_KESES, TISZTITO_VARAKOZAS_MS, pcmRms, tisztitasNema, tisztitasHossz, tisztitasKesesLevag, tisztitasLepesek, tisztitasFutatas, pcmSzelet
 } from './videovago-mag.js';
@@ -215,6 +215,14 @@ function hangSzalSzimulacio(puffer, szakaszok, sr) {
   return ki;
 }
 
+t('🔇 vágás varrata (12-27): nem kattan, darabokban is; a folytonos részek közt, a videó elején és végén nincs halkítás', () => {
+  const megt = [{ start: 0, end: 1 }, { start: 3, end: 4 }, { start: 4, end: 5 }];
+  assert.deepEqual(varratok(megt), [{ be: false, ki: true }, { be: true, ki: false }, { be: false, ki: false }]);
+  const n = 4800, egy = new Float32Array(n).fill(1), a = new Float32Array(100).fill(1), b = new Float32Array(n - 100).fill(1), v = { be: true, ki: true };
+  varratHalk([egy], 0, n, 48000, v); varratHalk([a], 0, n, 48000, v); varratHalk([b], 100, n, 48000, v);
+  assert.deepEqual([...a, ...b], [...egy]); assert.deepEqual([egy[0], egy[n - 1], egy[300], egy[n - 300]], [0, 0, 1, 1]);
+  assert.ok(egy.every((x, i) => !i || Math.abs(x - egy[i - 1]) < 0.005)); const e = new Float32Array(9).fill(1); varratHalk([e], 0, 9, 48000, { be: false, ki: false }); assert.ok(e.every(x => x === 1));
+});
 t('🧩 hangIllesztes: a hang 0,05 s-mal a szakasz után indul → 50 csendminta elé, a szakasz hossza marad', () => {
   const p = hangIllesztes(0, 50, 1000, 0, 1000);   // sr = 1000 Hz
   assert.deepEqual(p, { nulla: 50, tol: 0, ig: 950, kurzor: 1000 });

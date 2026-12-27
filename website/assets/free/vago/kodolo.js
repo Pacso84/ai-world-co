@@ -7,7 +7,7 @@ import {
   QUALITY_HIGH, QUALITY_MEDIUM, canEncodeAudio
 } from './lib/mediabunny.min.mjs';
 import { feliratRajzol, aktivSor } from './felirat-rajz.js';
-import { hangIllesztes, hangVeg, pcmSzelet } from './mag.js';
+import { hangIllesztes, varratHalk, varratok, hangVeg, pcmSzelet } from './mag.js';
 import { eqAlkalmaz } from './eq.js';
 import { kepUres } from './szerkeszto-mag.js';
 import { mp4Megjegyzes } from './szerkeszto-hatter.js';
@@ -158,7 +158,7 @@ function zeneJelez(extra) {
  *   `hatter` (12-27): háttércsere (hatter-panel.js kesz: { hatter, kep, motor, rajz }) vagy null; csak a `racs`-os úton, a képjavítás UTÁN, a
  *   felirat ELŐTT. Ha a felismerő vagy a videókártya kiesik, Error('NINCS_HATTER') — eredeti hátterű videó nem készül el csendben: a
  *   látogató azt hiszi, a szobája nem látszik. `nincsEmber()`: szinte egyetlen kockán sem volt ember, a kész videó csupa háttér.
- *   `jelez(kod, mi)` (12-27): 'serult' = a videó egy része olvashatatlan volt (mi: 'kep', ott a kép áll · 'hang', ott csend van) · 'hangNelkul' = a videó hangja nem
+ *   `jelez(kod, mi, hol)` (12-27): 'serult' = a videó egy része olvashatatlan volt (mi: 'kep', ott a kép áll · 'hang', ott csend van; hol: { tol, ig } a forrás idejében, részenként egyszer) · 'hangNelkul' = a videó hangja nem
  *   olvasható vagy nem kódolható, a kész videóból kimaradt. Mindegyik legfeljebb egyszer.
  * @returns {Promise<Blob>} video/mp4
  */
@@ -184,8 +184,8 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
   const vSav = await input.getPrimaryVideoTrack();
   if (!vSav) throw new Error('NINCS_VIDEO');
   const { sav: aSav, olvashatatlan } = await hangSav(input);
-  const szolt = new Set(), jelez = (kod, mi) => { if (typeof extra.jelez === 'function' && !szolt.has(kod + mi)) { szolt.add(kod + mi); extra.jelez(kod, mi); } };
-  const olvas = (mi) => ({ jel, serult: () => jelez('serult', mi) });
+  const szolt = new Set(), jelez = (kod, mi, hol) => { const kulcs = [kod, mi, hol && hol.tol].join(); if (typeof extra.jelez === 'function' && !szolt.has(kulcs)) { szolt.add(kulcs); extra.jelez(kod, mi, hol); } };
+  const olvas = (mi) => ({ jel, serult: (tol, ig) => jelez('serult', mi, { tol, ig }) });
   if (olvashatatlan) jelez('hangNelkul');
 
   const dw = await vSav.getDisplayWidth(), dh = await vSav.getDisplayHeight();
@@ -397,6 +397,12 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
     if (!eqDb) { await aForras.add(buf); return; }
     eqGyujto.push(buf);
   }
+  const varrat = varratok(megt);
+  /** A vágott hang egy darabja a varratoknál elhalkítva; pos: a k. szakaszon belül. */
+  function halkVarrat(buf, pos, n, k) {
+    varratHalk(Array.from({ length: buf.numberOfChannels }, (_, c) => buf.getChannelData(c)), pos, n, buf.sampleRate, varrat[k]);
+    return buf;
+  }
   // Egy puffer 1 s-os szeletekben az aForras-ba (megszakítható).
   async function szeletKi(buf) {
     const sr = buf.sampleRate;
@@ -422,7 +428,7 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
   async function tisztaHangSzal() {
     const sr = tisztaHang.sampleRate, pcm = tisztaHang.pcm;
     let kum = 0;
-    for (const d of megt) {
+    for (const [k, d] of megt.entries()) {
       const n = Math.round((kum + d.end - d.start) * sr) - Math.round(kum * sr);   // ugyanaz a kumulatív kerekítés, mint lent
       kum += d.end - d.start;
       const S = Math.round(d.start * sr);
@@ -431,7 +437,7 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
         const j = Math.min(S + n, i + sr);
         const buf = new AudioBuffer({ length: j - i, numberOfChannels: 1, sampleRate: sr });
         buf.copyToChannel(pcmSzelet(pcm, i, j), 0);
-        await hangKi(buf);
+        await hangKi(halkVarrat(buf, i - S, n, k));
       }
     }
     await hangLezar();
@@ -443,7 +449,7 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
     if (tisztaHang && tisztaHang.pcm && tisztaHang.pcm.length) return tisztaHangSzal();
     const { sr, csat } = hangBe;
     let kum = 0;   // a kimenet eddigi hossza (s) — a mintaszám kumulatívan kerekítve, hogy ne halmozódjon a hiba
-    for (const d of megt) {
+    for (const [k, d] of megt.entries()) {
       // 12-05 (átnézés): a hang az IDŐBÉLYEG szerint kerül a kimenetbe (hangIllesztes, tiszta, Node-teszttel):
       // a hangsáv késői kezdete / egy hézag csenddel pótolódik, a túllógó rész levágódik, így minden szakasz
       // hangja pontosan a kép hosszával egyezik, és a vágások után sem csúszik el semmi.
@@ -455,7 +461,7 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
         if (jel && jel.aborted) throw megszakitva();
         const p = hangIllesztes(kurzor, Math.round(b.timestamp * sr), b.buffer.length, S, E);
         if (p.nulla > 0) await hangKi(csendPuffer(p.nulla, csat, sr));
-        if (p.ig > p.tol) await hangKi(hangSzelet(b.buffer, p.tol, p.ig));
+        if (p.ig > p.tol) await hangKi(halkVarrat(hangSzelet(b.buffer, p.tol, p.ig), p.kurzor - (p.ig - p.tol) - S, n, k));
         kurzor = p.kurzor;
       }
       const hiany = hangVeg(kurzor, E);

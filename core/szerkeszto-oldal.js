@@ -145,6 +145,7 @@ export const IKON = {
   teljes: svg('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),
   kepernyo: svg('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'),
   // a darabos csík gombjai (12-24): olló · két lap · kuka · ◀ ▶
+  serult: eszkSvg('<path d="M12 4.2L21 19.5H3z"/><path d="M12 10v4.2M12 16.9v.2"/>'),   // ⚠️ sérült rész (12-27)
   vag: eszkSvg('<circle cx="7" cy="18" r="2.7"/><circle cx="17" cy="18" r="2.7"/><path d="M8.5 15.7L16.2 3.8M15.5 15.7L7.8 3.8"/>'),
   duplaz: eszkSvg('<rect x="8.5" y="8.5" width="12" height="12" rx="2.6"/><path d="M15.5 5.2A2.2 2.2 0 0013.3 3.5H5.8a2.3 2.3 0 00-2.3 2.3v7.5a2.2 2.2 0 001.7 2.2"/>'),
   torol: eszkSvg('<path d="M4 6.8h16M9.2 6.8V4.6a1.1 1.1 0 011.1-1.1h3.4a1.1 1.1 0 011.1 1.1v2.2M6.2 6.8l.9 12a1.8 1.8 0 001.8 1.7h6.2a1.8 1.8 0 001.8-1.7l.9-12M10.2 11v5.5M13.8 11v5.5"/>'),
@@ -362,8 +363,8 @@ const KEPERNYO = ['.sz-szinpad:fullscreen', '.sz-szinpad:-webkit-full-screen', '
 const CSS = `
 .sz-page { --sz-akc: #43705d; --sz-akc-szoveg: #43705d; --sz-halvany: #6b6454; --sz-feher: #fff; --sz-csempe: #1b1b1b; --sz-kiemel: #ffd400; --sz-fej: #c0392b; --sz-arany: #b08a3e;
   --sz-c: var(--sz-akc); --sz-c-szoveg: var(--sz-akc-szoveg); --sz-c-ra: var(--sz-feher); --sz-szinpad: ${SZINPAD.vil}; --sz-szinpad-szoveg: ${SZINPAD.szoveg};
-  --sz-szinpad-csik: ${SZINPAD.csik}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil}; --sz-kijelol: ${CSIK_SZIN.kijelol.vil}; --sz-beszur: ${CSIK_SZIN.beszur.vil}; }
-[data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; --sz-szinpad: ${SZINPAD.sot}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot}; --sz-kijelol: ${CSIK_SZIN.kijelol.sot}; --sz-beszur: ${CSIK_SZIN.beszur.sot}; }
+  --sz-szinpad-csik: ${SZINPAD.csik}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.vil}; --sz-kijelol: ${CSIK_SZIN.kijelol.vil}; --sz-beszur: ${CSIK_SZIN.beszur.vil}; --sz-serult: #c2410c; --sz-serult-szoveg: #b23a0a; }
+[data-theme="dark"] .sz-page { --sz-akc-szoveg: #7fb39b; --sz-halvany: #9a9388; --sz-szinpad: ${SZINPAD.sot}; --sz-szinpad-csik-alap: ${SZINPAD.csikAlap.sot}; --sz-kijelol: ${CSIK_SZIN.kijelol.sot}; --sz-beszur: ${CSIK_SZIN.beszur.sot}; --sz-serult-szoveg: #ff9a5c; }
 ${SZIN_CSS}
 .sz-page [hidden] { display: none !important; }
 .sz-top { padding-bottom: 4px; }
@@ -555,7 +556,12 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
 .sz-csikg svg.sz-i { width: 22px; height: 22px; color: var(--sz-akc-szoveg); }
 .sz-csikg:hover:not(:disabled) { background: color-mix(in srgb, var(--sz-akc) 16%, var(--card)); }
 .sz-csikg:disabled { cursor: default; opacity: .45; }
-.sz-csikg--tel { display: none; }
+.sz-csikg--tel, .sz-csikg[hidden] { display: none; }
+/* ⚠️ csak sérült videónál látszik; a súgósor addig enged */
+.sz-csikg--serult { background: color-mix(in srgb, var(--sz-serult) 14%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--sz-serult); }
+.sz-csikg.sz-csikg--serult svg.sz-i { color: var(--sz-serult-szoveg); }
+.sz-csikg--serult:hover:not(:disabled) { background: color-mix(in srgb, var(--sz-serult) 24%, var(--card)); }
+.sz-csikg--serult:not([hidden]) ~ .sz-csiktipp { display: none; }
 .sz-csiktipp { flex: 0 1 auto; min-width: 0; padding: 0 10px; font-size: 13px; line-height: 1.3; color: var(--sz-halvany); }
 .sz-keszhossz { flex: 0 1 auto; min-width: 0; margin-left: auto; font-size: 13.5px; line-height: 1.3; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
 .sz-ikonsor { display: none; }
@@ -594,6 +600,8 @@ svg.sz-kep-svg { display: block; width: 78px; height: 48px; }   /* a 80×50-es k
   .sz-csikg { flex: 1 1 0; flex-direction: column; gap: 2px; min-width: 44px; min-height: 48px; padding: 4px 2px; font-size: 12px; }
   .sz-csikg svg.sz-i { width: 20px; height: 20px; }
   .sz-csikg--tel { display: flex; }
+  .sz-csikg--serult { flex: 1 0 100%; order: 1; flex-direction: row; gap: 7px; min-height: 44px; font-size: 13.5px; }
+  .sz-csiktipp, .sz-keszhossz { order: 2; }
   .sz-csiktipp, .sz-keszhossz { flex: 1 0 100%; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.3; text-align: center; }
   .sz-panel { order: 5; flex: 0 1 auto; max-height: 45%; gap: 10px; padding: 8px 14px 12px; border-left: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, .14); }
   #szPanel[data-lap="zart"] { display: none; }
@@ -818,6 +826,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       <div class="sz-idosav">
         <div class="sz-csiksor" role="group" aria-label="${esc(s.csik.csoport)}">
           ${CSIK_GOMBOK.map(g => csikGomb(s.csik, g)).join('\n          ')}
+          <button type="button" class="sz-csikg sz-csikg--serult" id="szSerultVag" title="${esc(s.serult.tipp)}" hidden>${IKON.serult}<span></span></button>
           <span class="sz-csiktipp" id="szCsikTipp" hidden></span>
           <span class="sz-keszhossz" id="szKeszHossz"></span>
         </div>

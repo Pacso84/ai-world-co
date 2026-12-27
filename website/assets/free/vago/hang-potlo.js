@@ -40,8 +40,13 @@ function amrSav(sav, { sr, fej, meret }, dekoder) {
   /** A [tol, ig) rész legfeljebb 1 mp-es darabokban, a fájl időbélyegeivel. A sérült keret helye üres marad (a hívónál csend lesz). */
   async function* darabok(tol, ig, { jel, serult } = {}) {
     const csomagok = new EncodedPacketSink(sav), dek = await dekoder();
-    let db = [], kezd = 0, szolt = false;
-    const hiba = () => { if (!szolt && serult) serult(); szolt = true; };
+    let db = [], kezd = 0, itt = tol;
+    const resek = [];   // a kieső részek a forrás idejében, az egymás utániak egyben
+    const hiba = (a, b) => {
+      const u = resek[resek.length - 1], x = Math.max(tol, a), y = Math.min(ig, b);
+      if (y <= x) return;
+      if (u && x - u.ig < TURES_S + 1e-6) u.ig = Math.max(u.ig, y); else resek.push({ tol: x, ig: y });
+    };
     function darab() {
       const n = db.reduce((a, x) => a + x.length, 0), buffer = new AudioBuffer({ length: n, numberOfChannels: 1, sampleRate: sr });
       let hol = 0;
@@ -56,9 +61,10 @@ function amrSav(sav, { sr, fej, meret }, dekoder) {
         megallt(jel);
         if (p.timestamp >= ig) break;
         const d = p.data;
+        itt = p.timestamp;
         for (let o = 0, t = p.timestamp; o < d.length; t += KERET_S) {   // egy csomagban több keret is lehet
           const m = (d[o] & 0x83) === 0 ? meret[d[o] >> 3 & 15] : 0;
-          if (!m || o + m > d.length) { hiba(); break; }
+          if (!m || o + m > d.length) { hiba(t, Math.max(t + KERET_S, p.timestamp + (p.duration || 0))); break; }
           const x = dek.decode(d.subarray(o, o + m)).channelData[0];
           o += m;
           if (!x || t + KERET_S <= tol + 1e-6 || t >= ig) continue;
@@ -71,9 +77,10 @@ function amrSav(sav, { sr, fej, meret }, dekoder) {
       megallt(jel);
       if (eltunt(e)) throw e;
       console.warn('[szerkeszto] AMR:', e);
-      hiba();   // innen olvashatatlan; ami eddig megvan, az megmarad
+      hiba(itt, ig);   // innen olvashatatlan; ami eddig megvan, az megmarad
     } finally { dek.free(); }
     if (db.length) yield darab();
+    if (serult) resek.forEach((r) => serult(r.tol, r.ig));
   }
   return { darabok, getSampleRate: async () => sr, getNumberOfChannels: async () => 1 };
 }

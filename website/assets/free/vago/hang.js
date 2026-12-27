@@ -12,8 +12,9 @@ export const MINTA_HZ = 16000;   // a Whisper ezt várja
 /**
  * @param {File} file
  * @param {{teljes?: boolean}} [opciok]  teljes: a zajszűrőnek még egy 48 kHz-es monó másolat is kell (`teljes` mező)
- * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array, olvashatatlan?: boolean, elo?: { csatornak: Float32Array[], sampleRate: number } }>}
+ * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array, olvashatatlan?: boolean, serult?: {start:number,end:number}[], elo?: { csatornak: Float32Array[], sampleRate: number } }>}
  *   üres pcm = nincs használható hang; olvashatatlan: van hangsáv, de nem tudjuk beolvasni;
+ *   serult: a hang olvashatatlan részei (zajszűrésnél a kódoló már nem olvassa az eredeti hangot, ezért itt derül ki)
  *   elo: a 48 kHz-es hang az előnézetnek, ha a <video> elem ezt a hangot nem tudja lejátszani (hang-potlo.js)
  */
 export async function hangKinyer(file, opciok) {
@@ -26,8 +27,9 @@ export async function hangKinyer(file, opciok) {
   // egy 53 s-os videónál 6,6 s volt, így ~25 ms.
   const { sr, csat: cs } = await hangAlak(sav);
   const cel = osszefuz([], sr, cs, hosszS);
+  const serult = [];
   let van = false;
-  for await (const { buffer, timestamp } of hangDarabok(sav, 0, hosszS)) {
+  for await (const { buffer, timestamp } of hangDarabok(sav, 0, hosszS, { serult: (start, end) => serult.push({ start, end }) })) {
     van = true;
     const csatornak = [];
     for (let c = 0; c < Math.min(cs, buffer.numberOfChannels); c++) csatornak.push(buffer.getChannelData(c));
@@ -36,7 +38,7 @@ export async function hangKinyer(file, opciok) {
   if (!van) return nincs(true);
   const egesz = new AudioBuffer({ length: cel[0].length, numberOfChannels: cs, sampleRate: sr });
   for (let c = 0; c < cs; c++) egesz.copyToChannel(cel[c], c);
-  const ki = { pcm: await monoRender(egesz, MINTA_HZ, hosszS), sampleRate: MINTA_HZ, hosszS };
+  const ki = { pcm: await monoRender(egesz, MINTA_HZ, hosszS), sampleRate: MINTA_HZ, hosszS, serult };
   if (potolt) {   // 12-27: e nélkül az előnézet néma volna, pedig a kész videónak van hangja
     try { const b = await render(egesz, TISZTITO_HZ, hosszS, Math.min(2, cs)); ki.elo = { csatornak: Array.from({ length: Math.min(2, cs) }, (_, c) => b.getChannelData(c)), sampleRate: TISZTITO_HZ }; }
     catch (e) { console.warn('[vago] előnézeti hang:', e); /* nincs rá memória: a kész fájl így is jó */ }
