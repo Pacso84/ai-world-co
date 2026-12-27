@@ -11,6 +11,7 @@ import { hangIllesztes, hangVeg, pcmSzelet } from './mag.js';
 import { eqAlkalmaz } from './eq.js';
 import { kepUres } from './szerkeszto-mag.js';
 import { mp4Megjegyzes } from './szerkeszto-hatter.js';
+import { avccVag, belsoSps, tizenhatra } from './h264-vagas.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 
@@ -146,6 +147,18 @@ function zeneJelez(extra) {
  * @returns {Promise<Blob>} video/mp4
  */
 export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
+  const elso = new AbortController(), le = () => elso.abort();
+  if (jel && jel.aborted) le(); else if (jel) jel.addEventListener('abort', le, { once: true });
+  try { return await keszit(true, file, megt, sorok, stilus, onHalad, elso.signal, tisztaHang, extra); } catch (e) {
+    if (e.message !== 'NINCS_VAGAS') throw e;
+    // ezzel a kódolóval a kép széle nem egészíthető ki: inkább 1 képpontnyi csík, mint hogy ne legyen videó (az első kockánál kiderül)
+    console.warn('[kodolo] a kép széle nem egészíthető ki, a régi módon készül');
+    le();   // az első próbálkozás hangszála még dolgozhat
+  } finally { if (jel) jel.removeEventListener('abort', le); }
+  return keszit(false, file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra);
+}
+
+async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra) {
   const megszakitva = () => { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; return e; };
   if (jel && jel.aborted) throw megszakitva();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -160,19 +173,52 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   if (extra.racs) { try { fps = await jellemzoFps(vSav, jel); } catch (e) { /* marad 30 */ } }
   else try { const st = await vSav.computePacketStats(120); if (st.averagePacketRate > 0) fps = Math.min(60, Math.round(st.averagePacketRate)); } catch (e) { /* marad 30 */ }
 
-  const vaszon = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
+  // 12-27 (zöld csík): a H.264 16-os tömbökben tárol. 1080-nál a videókártya kódolója a hiányzó 8 képpontot nullával (zöld) tölti ki, és
+  // lejátszáskor ebből 1 képpontnyi a kép szélére szivárog. Ezért a vászon 16-ra kiegészített, a szélén túl a szélső képponttal
+  // kitöltve (szegely); a látható méret a leírásba kerül (vagas). A régi lap útja (nincs `racs`) változatlan.
+  const kiegeszitve = kiegeszit && !!extra.racs, kw = kiegeszitve ? tizenhatra(w) : w, kh = kiegeszitve ? tizenhatra(h) : h, kell = kw !== w || kh !== h;
+  const ujVaszon = (a, b) => (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(a, b) : Object.assign(document.createElement('canvas'), { width: a, height: b }));
+  const vaszon = ujVaszon(kw, kh);
   // 12-24: rácsos úton (szerkesztő) a vászon a processzoré. Mérve (Chrome, Intel grafika): a videókártyán lévő vászonról néha TELJESEN
   // FEKETE kocka került a kész fájlba (1–8 db / 370, terhelés alatt); így 6 mérésből egyszer sem, és nem lassabb.
   const ctx = vaszon.getContext('2d', extra.racs ? { willReadFrequently: true } : undefined);
+  let vagva = !kell, vagasHiba = false;
+  function vagas(csomag, meta) {
+    if (belsoSps(csomag.data)) vagasHiba = true;
+    const d = meta && meta.decoderConfig;
+    if (!d) return;
+    try { d.description = avccVag(d.description, w, h); d.codedWidth = d.displayAspectWidth = w; d.codedHeight = d.displayAspectHeight = h; vagva = true; } catch (e) { vagasHiba = true; console.warn('[kodolo] vágás:', e); }
+  }
+  const jobb = kw > w ? ctx.createImageData(kw - w, h) : null, also = kh > h ? ctx.createImageData(kw, kh - h) : null;
+  /** A kép szélén túli pár képpont a szélső képpont színével. Csak ezt írja: az egész kép másolása telefonon kockánként 3–19 ms volt. */
+  function szegely() {
+    if (jobb) {
+      const n = kw - w, be = new Uint32Array(ctx.getImageData(w - 1, 0, 1, h).data.buffer), ki = new Uint32Array(jobb.data.buffer);
+      for (let y = 0; y < h; y++) ki.fill(be[y], y * n, y * n + n);
+      ctx.putImageData(jobb, w, 0);
+    }
+    if (also) {
+      const be = new Uint32Array(ctx.getImageData(0, h - 1, kw, 1).data.buffer), ki = new Uint32Array(also.data.buffer);
+      for (let y = 0; y < kh - h; y++) ki.set(be, y * kw);
+      ctx.putImageData(also, 0, h);
+    }
+  }
+  async function kockaKi(t, tartam) {
+    if (kell) szegely();
+    await vForras.add(t, tartam);
+    if (vagasHiba) throw new Error('NINCS_VAGAS');
+  }
   // 🌗 még az output.start() előtt: hibánál nincs mit leállítani. A régi lap nem tölti le a modult.
   const kep = extra.racs && !kepUres(extra.kep) ? (await import('./kepjavito.js')).kepjavitoLetrehoz(w, h) : null;
   if (!kep && !kepUres(extra.kep)) throw new Error('NINCS_KEPJAVITO');
   const hatter = extra.racs && extra.hatter && extra.hatter.motor ? { rajz: extra.hatter.rajz(w, h), koveto: extra.hatter.motor.koveto(HATTER_KERES), ember: 0, forras: -1 } : null;
   if (extra.hatter && !(hatter && hatter.rajz)) { if (kep) kep.lezar(); throw new Error('NINCS_HATTER'); }
+  // a képjavító és a háttércsere pontosan a kép méretét várja, a kiegészített vásznat nem
+  const nyers = kell && (kep || hatter) ? ujVaszon(w, h) : vaszon, nyersCtx = nyers === vaszon ? ctx : nyers.getContext('2d', { willReadFrequently: true });
   const elenged = () => { if (kep) kep.lezar(); if (hatter) hatter.rajz.lezar(); };
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target });
-  const vForras = new CanvasSource(vaszon, { codec: 'avc', bitrate: QUALITY_HIGH });
+  const vForras = new CanvasSource(vaszon, { codec: 'avc', bitrate: QUALITY_HIGH, onEncodedPacket: kell ? vagas : undefined });
   output.addVideoTrack(vForras, { frameRate: fps });
   let aForras = null;
   if (aSav || extra.zene) {
@@ -212,12 +258,12 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     let javult = false;
     for (let i = 0; i < 30; i++) {
       if (jel && jel.aborted) throw megszakitva();
-      const j = kep ? kep.rajzol(vaszon, extra.kep) : vaszon;
+      const j = kep ? kep.rajzol(nyers, extra.kep) : nyers;
       javult = !!j;
       const v = j && hatter ? hatter.rajz.rajzol(j, maszk, extra.hatter.hatter, extra.hatter.kep) : j;
       if (v) return v;
       await new Promise(function (r) { setTimeout(r, 100); });
-      ctx.drawImage(kocka, 0, 0, w, h);   // a kiesés a vásznat is kiürítheti
+      nyersCtx.drawImage(kocka, 0, 0, w, h);   // a kiesés a vásznat is kiürítheti
     }
     throw new Error(javult ? 'NINCS_HATTER' : 'NINCS_KEPJAVITO');
   }
@@ -230,11 +276,11 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
       if (jel && jel.aborted) throw megszakitva();
       const { t, forras } = racs[n++];
       if (k) {
-        ctx.drawImage(k.canvas, 0, 0, w, h);
+        nyersCtx.drawImage(k.canvas, 0, 0, w, h);
         if (kep || hatter) ctx.drawImage(await javitott(k.canvas, forras), 0, 0);
       }
       if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h, extra.hely);
-      await vForras.add(t, 1 / fps);
+      await kockaKi(t, 1 / fps);
       onHalad(Math.min(0.999, n / racs.length));
     }
     if (hatter && hatter.ember < racs.length * 0.03 && extra.nincsEmber) extra.nincsEmber();
@@ -252,7 +298,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
         const tartam = Math.max(1 / 240, Math.min(k.duration, d.end - k.timestamp));
         ctx.drawImage(k.canvas, 0, 0, w, h);
         if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h, extra.hely);
-        await vForras.add(t, tartam);
+        await kockaKi(t, tartam);
         utolso = t;
         onHalad(Math.min(0.999, (t + tartam) / osszHossz));
       }
@@ -283,6 +329,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
       // az EQ SOSE buktathatja az exportot: hibánál (pl. memória) a szűretlen hang megy tovább,
       // az okot az extra.eqHiba('hiba') jelzi a felületnek (a megszakítás viszont megszakít)
       const r = await eqAlkalmaz(eqGyujto, eqDb, jel);
+      if (jel && jel.aborted) throw megszakitva();
       if (r.ok && typeof extra.eqHiba === 'function') { try { extra.eqHiba(r.ok); } catch (e) { /* a jelzés hibája nem állítja meg az exportot */ } }
       for (const b of r.lista) await szeletKi(b);
     }
@@ -340,9 +387,12 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     await Promise.all([kepSzal(), hangSzal()]);
     if (jel && jel.aborted) throw megszakitva();
     await output.finalize();
+    if (!vagva || vagasHiba) throw new Error('NINCS_VAGAS');   // rövid videónál a kódoló csak a végén ad csomagot
   } catch (e) {
     leall();
-    throw (jel && jel.aborted) ? megszakitva() : e;
+    if (jel && jel.aborted) throw megszakitva();
+    // még egy csomag sem jött ki: lehet, hogy a kódoló a kiegészített méretet nem vállalja
+    throw !vagva && !/^NINCS_/.test(e.message) ? new Error('NINCS_VAGAS') : e;
   } finally {
     if (jel) jel.removeEventListener('abort', leall);
     elenged();

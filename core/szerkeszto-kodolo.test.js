@@ -5,9 +5,11 @@
 // A kodolo.js itt TÉNYLEGESEN fut, a rácsra kerekítő ál-kódolóval.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'fs';
+import { getEventListeners } from 'events';
 import { join, dirname } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { kockaRacs } from './szerkeszto-idovonal.js';
+import { spsMeret, tizenhatra } from './h264-vagas.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VAGO = join(ROOT, 'website/assets/free/vago');
@@ -22,7 +24,7 @@ console.log('\n🧪 szerkeszto-kodolo');
 const LIB = `
 const K = globalThis.__k;
 export class BlobSource {} export const ALL_FORMATS = [], QUALITY_HIGH = 1, QUALITY_MEDIUM = 2; export const canEncodeAudio = async () => !K.nincsKodek;
-export class Input { async getPrimaryAudioTrack() { return K.hang ? { getSampleRate: async () => K.hang.sr, getNumberOfChannels: async () => K.hang.csat } : null; } async getPrimaryVideoTrack() { return { getDisplayWidth: async () => 640, getDisplayHeight: async () => 360,
+export class Input { async getPrimaryAudioTrack() { return K.hang ? { getSampleRate: async () => K.hang.sr, getNumberOfChannels: async () => K.hang.csat } : null; } async getPrimaryVideoTrack() { return { getDisplayWidth: async () => (K.meret || [640, 360])[0], getDisplayHeight: async () => (K.meret || [640, 360])[1],
   getFirstTimestamp: async () => K.elso, computePacketStats: async (n) => ({ averagePacketRate: K.idok ? n / (K.idok[n] - K.idok[0]) : K.fps }) }; } }
 const ido = (i) => (K.idok ? K.idok[i] ?? K.vege : K.elso + i / K.fps), kocka = (i) => ({ canvas: i, timestamp: ido(i), duration: K.idok ? ido(i + 1) - ido(i) : 1 / K.fps });
 export class EncodedPacketSink { async *packets(a, b, o) { if (K.csomagHiba) throw new Error('csomag'); K.csakAdat = o && o.metadataOnly;
@@ -35,13 +37,30 @@ export class BufferTarget { constructor() { this.buffer = new ArrayBuffer(1); } 
 export class AudioBufferSink { async *buffers(a, b) { const { sr, csat, jel } = K.hang, S = Math.floor(a), E = Math.min(K.db / K.fps, Math.ceil(b)); for (let m = S; m < E; m++) {
   const buffer = new AudioBuffer({ length: sr, numberOfChannels: csat, sampleRate: sr }); for (let c = 0; c < csat; c++) buffer.copyToChannel(Float32Array.from({ length: sr }, (_, i) => jel(m + i / sr)), c); yield { timestamp: m, buffer }; } } }
 export class AudioBufferSource { async add(b) { K.hangKi.push(b); } close() { K.hangZar++; } }
-export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; } addAudioTrack() { K.hangSav = true; } setMetadataTags(m) { K.megj = m.comment; } async start() {} async cancel() {} async finalize() {} }
-export class CanvasSource { async add(t, d) { K.ki.push({ t: Math.round(t * K.racs) / K.racs, kep: K.kep, d }); } close() {} }`;
+export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; } addAudioTrack() { K.hangSav = true; } setMetadataTags(m) { K.megj = m.comment; } async start() {} async cancel() {} async finalize() { if (K.vegen) K.utolso.kiad(); } }
+const ue = (n) => { const x = (n + 1).toString(2); return '0'.repeat(x.length - 1) + x; };
+const leiras = (w, h) => { const b = '01100111' + '01000010' + '00000000' + '00011110' + '1111' + '010' + '0' + ue(w / 16 - 1) + ue(h / 16 - 1) + '11001', s = b.padEnd(Math.ceil(b.length / 8) * 8, '0').match(/.{8}/g).map((x) => parseInt(x, 2)); return Uint8Array.from([1, 66, 0, 30, 255, 225, 0, s.length, ...s, 1, 0, 1, 104]); };
+export class CanvasSource { constructor(c, o) { K.forras = c; K.forrasDb = (K.forrasDb || 0) + 1; this.o = o; K.utolso = this; }
+  kiad() { if (!this.volt && this.o.onEncodedPacket) { this.volt = 1; this.o.onEncodedPacket({ type: 'key', data: Uint8Array.from(K.csomag) }, K.meta = K.nincsLeiras ? undefined : { decoderConfig: { description: K.rosszLeiras ? Uint8Array.from([1, 2, 3]) : leiras(K.forras.w, K.forras.h), codedWidth: K.forras.w, codedHeight: K.forras.h, displayAspectWidth: K.forras.w, displayAspectHeight: K.forras.h } }); } }
+  async add(t, d) { if (K.kodoloHiba && K.kodoloHiba(K.forras, K.ki.length)) throw new Error('This specific encoder configuration is not supported by this browser.'); for (let v; K.kepVar && (v = K.kepVar());) await v; if (!K.vegen) this.kiad(); K.ki.push({ t: Math.round(t * K.racs) / K.racs, kep: K.kep, d }); } close() {} }`;
+const nal = (...l) => l.flatMap(x => [0, 0, 0, x.length, ...x]), KOCKA = nal([6, 0x67, 7, 0x67], [0x65, 0, 0, 0, 1, 0x67, 7]);   // SEI + kép: a 7-es csak az egység ELSŐ bájtjában jelent leírást
+const pont = (x, y) => (0xff000000 | (y + 1) << 12 | (x + 1)) >>> 0;   // minden képpont színe a saját helye
 async function fut(lista, extra, forras = {}) {
-  const K = globalThis.__k = Object.assign({ fps: 30, elso: 0, db: 396, ki: [], kep: null, hangKi: [], hangZar: 0 }, forras);
-  globalThis.OffscreenCanvas = class { getContext(m, o) { K.vaszon = o; return { drawImage(c) { (K.rajz = K.rajz || []).push(c); if (c !== 'javitott') K.kep = c; } }; } };
+  const K = globalThis.__k = Object.assign({ fps: 30, elso: 0, db: 396, ki: [], kep: null, hangKi: [], hangZar: 0, csomag: KOCKA }, forras);
+  globalThis.OffscreenCanvas = class {
+    constructor(w, h) { this.w = w; this.h = h; if (K.kepes) this.px = new Uint32Array(w * h); }
+    getContext(m, o) {
+      K.vaszon = o; const { w, h } = this, v = this;
+      return {
+        drawImage(c, x, y, cw = w, ch = h) { (K.rajz = K.rajz || []).push(c); (K.hova = K.hova || []).push([c, w, h].join()); if (c !== 'javitott') K.kep = c; if (v.px) for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) v.px[j * w + i] = pont(i, j); },
+        createImageData: (a, b) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }),
+        getImageData(x, y, a, b) { const ki = new Uint32Array(a * b); if (v.px) for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) ki[j * a + i] = v.px[(y + j) * w + x + i]; return { data: new Uint8ClampedArray(ki.buffer) }; },
+        putImageData(d, x, y) { (K.szel = K.szel || []).push([x, y, d.width, d.height]); if (v.px) { const be = new Uint32Array(d.data.buffer); for (let j = 0; j < d.height; j++) for (let i = 0; i < d.width; i++) v.px[(y + j) * w + x + i] = be[j * d.width + i]; } }
+      };
+    }
+  };
   const csere = { './lib/mediabunny.min.mjs': adat(LIB + '//' + Math.random()), './felirat-rajz.js': adat('export const feliratRajzol = () => { (globalThis.__k.rajz = globalThis.__k.rajz || []).push("felirat"); }, aktivSor = () => null;'), './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
-    './kepjavito.js': adat('export const kepjavitoLetrehoz = (...a) => globalThis.__k.kepjavito(...a);'), './mag.js': corebol('videovago-mag.js'), './szerkeszto-hatter.js': corebol('szerkeszto-hatter.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
+    './kepjavito.js': adat('export const kepjavitoLetrehoz = (...a) => globalThis.__k.kepjavito(...a);'), './mag.js': corebol('videovago-mag.js'), './szerkeszto-hatter.js': corebol('szerkeszto-hatter.js'), './h264-vagas.js': corebol('h264-vagas.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
     './zene.js': adat(K.nincsModul ? 'throw new Error("halozat");//' + Math.random() : 'export const zeneKever = (...a) => globalThis.__k.kever(...a);') };
   const { renderel } = await import(adat(olvas('kodolo.js').replace(/(from |import\()'(\.[^']+)'/g, (m, e, u) => e + JSON.stringify(csere[u])) + '\n//' + Math.random()));
   await renderel({}, lista, K.sorok || [], 'klasszikus', K.halad || (() => {}), K.jel, K.tiszta, extra);
@@ -105,6 +124,74 @@ await t('🕰️ változó sebességnél is: `racs` nélkül (régi lap) a sebes
 });
 
 // 12-24, mérve: a kártyán lévő vászonról (Chrome, Intel) 370 kockából 1–8 teljesen feketén került a fájlba; a processzoré nem
+// 12-27 (user: „tessék kijavitani!”): a videókártya kódolója a 16-os tömb hiányzó részét nullázta, és a zöld a kép szélére szivárgott
+await t('🟩 a kódoló 16-ra kiegészített képet kap, a szélén túl a szélső képponttal (a sarokban is); a fájl látható mérete változatlan', async () => {
+  const l = [{ start: 0, end: 0.2, k: 0 }];
+  for (const [w, h] of [[640, 360], [22, 32], [32, 18], [22, 18], [406, 720], [1080, 1920]]) {
+    const ki = await fut(l, { racs: f => kockaRacs(l, f) }, { meret: [w, h], kepes: w < 100 }), K = globalThis.__k, d = K.meta.decoderConfig, kw = tizenhatra(w), kh = tizenhatra(h), nev = w + 'x' + h;
+    assert.deepEqual([K.forras.w, K.forras.h], [kw, kh], nev); assert.equal(ki.length, 6);
+    assert.deepEqual([d.codedWidth, d.codedHeight], [w, h], nev);
+    assert.deepEqual([d.displayAspectWidth, d.displayAspectHeight], [w, h], 'a megjelenítési arány is (Chrome: 1088 maradt → a kész videó 1088 széles lett)');
+    assert.deepEqual(spsMeret(d.description.slice(8, 8 + d.description[7])), { cw: kw, ch: kh, w, h }, nev);
+    // csak a hiányzó szegély íródik, minden kockánál: az egész kép másolása telefonon kockánként 3–19 ms volt
+    const vart = [...(kw > w ? [[w, 0, kw - w, h]] : []), ...(kh > h ? [[0, h, kw, kh - h]] : [])];
+    assert.deepEqual(K.szel, Array.from({ length: 6 }, () => vart).flat(), nev);
+    if (K.kepes) for (let y = 0; y < kh; y++) for (let x = 0; x < kw; x++) assert.equal(K.forras.px[y * kw + x], pont(Math.min(x, w - 1), Math.min(y, h - 1)), `${nev}: ${x},${y}`);
+  }
+});
+
+await t('🟩 a képjavító és a háttércsere pontosan a kép méretét kapja, nem a kiegészített vásznat (különben 0,7%-kal elcsúszna a kivágás)', async () => {
+  const l = [{ start: 0, end: 0.2, k: 0 }], kapott = [];
+  await fut(l, { racs: f => kockaRacs(l, f), kep: { fenyero: 30, kontraszt: 0, szinek: 0, elesseg: 0 } }, { meret: [1080, 1920], kepjavito: (w, h) => ({ rajzol(f) { kapott.push([w, h, f.w, f.h].join()); return 'javitott'; }, lezar() {} }) });
+  assert.deepEqual([...new Set(kapott)], ['1080,1920,1080,1920']); assert.equal(globalThis.__k.forras.w, 1088);
+});
+
+await t('🟩 16-tal osztható méretnél és a régi lapon (nincs `racs`) semmi nem változik: nincs kiegészítés, a leíráshoz nem nyúl', async () => {
+  const l = [{ start: 0, end: 0.2, k: 0 }];
+  for (const [extra, meret] of [[{ racs: f => kockaRacs(l, f) }, [720, 1280]], [{}, [1080, 1920]]]) {
+    await fut(l, extra, { meret }); const K = globalThis.__k;
+    assert.deepEqual([K.forras.w, K.forras.h], meret); assert.equal(K.meta, undefined); assert.equal(K.szel, undefined); assert.equal(K.forrasDb, 1);
+  }
+});
+
+await t('🛟 ismeretlen kódoló-leírásnál a videó a régi módon készül el, dupla kocka és hiba nélkül', async () => {
+  const eredeti = console.warn; console.warn = () => {};
+  try {
+    await fut(CSENDES, { racs: f => kockaRacs(CSENDES, f) }, { rosszLeiras: true }); const K = globalThis.__k;
+    assert.equal(K.forrasDb, 2); assert.deepEqual([K.forras.w, K.forras.h], [640, 360]); assert.equal(K.ki.length, 1 + 223);
+  } finally { console.warn = eredeti; }
+});
+
+// 12-27, független átnézés: három helyzet, amikor a kiegészített út nem járható
+const csendben = async fn => { const e = console.warn; console.warn = () => {}; try { return await fn(); } finally { console.warn = e; } };
+await t('🛟 ha a kódoló a képek közé is tesz leírást (Windowsos Firefox), az felülírná a miénket: a videó a régi módon készül, nem 1088 képpontosan', () => csendben(async () => {
+  const racs = f => kockaRacs(CSENDES, f);
+  await fut(CSENDES, { racs }, { csomag: nal([9, 0x10], [0x67, 66, 0, 30], [0x68, 1], [0x65, 1, 2]) }); let K = globalThis.__k;
+  assert.equal(K.forrasDb, 2); assert.deepEqual([K.forras.w, K.forras.h], [640, 360]);
+  await fut(CSENDES, { racs }); K = globalThis.__k; assert.equal(K.forrasDb, 1, 'rendes képkocka: marad a kiegészített út'); assert.equal(K.forras.h, 368);
+}));
+
+await t('🛟 ha a kódoló a kiegészített méretet nem vállalja, a videó az eredeti méretben készül el; ha azt sem, a valódi hibát kapjuk', () => csendben(async () => {
+  const racs = f => kockaRacs(CSENDES, f);
+  await fut(CSENDES, { racs }, { kodoloHiba: c => c.h > 360 }); let K = globalThis.__k;
+  assert.equal(K.forrasDb, 2); assert.deepEqual([K.forras.w, K.forras.h], [640, 360]); assert.equal(K.ki.length, 223);
+  await assert.rejects(fut(CSENDES, { racs }, { kodoloHiba: () => true }), /not supported/); assert.equal(globalThis.__k.forrasDb, 2);
+  await assert.rejects(fut(CSENDES, { racs }, { kodoloHiba: (c, n) => n > 20 }), /not supported/); assert.equal(globalThis.__k.forrasDb, 1, 'menet közbeni hibánál nem kezdi elölről');
+}));
+
+await t('🛟 a csomagot csak a legvégén adó kódolónál (nagyon rövid videó) is a leírás dönt', () => csendben(async () => {
+  const racs = f => kockaRacs(CSENDES, f);
+  await fut(CSENDES, { racs }, { vegen: true }); assert.equal(globalThis.__k.forrasDb, 1); assert.equal(globalThis.__k.meta.decoderConfig.codedHeight, 360);
+  for (const f of [{ rosszLeiras: true }, { nincsLeiras: true }]) { await fut(CSENDES, { racs }, { vegen: true, ...f }); assert.equal(globalThis.__k.forrasDb, 2, JSON.stringify(f)); assert.equal(globalThis.__k.forras.h, 360); }
+}));
+
+await t('⏹️ ha a látogató az első próbálkozás közben (vagy már előtte) szakít meg, nem indul második', async () => {
+  const c = new AbortController(); let db = 0;
+  await assert.rejects(fut(CSENDES, { racs: f => kockaRacs(CSENDES, f) }, { jel: c.signal, halad: () => { if (++db === 20) c.abort(); } }), { name: 'AbortError' });
+  assert.equal(globalThis.__k.forrasDb, 1); assert.equal(globalThis.__k.ki.length, 20); assert.equal(getEventListeners(c.signal, 'abort').length, 0);
+  await assert.rejects(fut(CSENDES, { racs: f => kockaRacs(CSENDES, f) }, { jel: c.signal }), { name: 'AbortError' }); assert.equal(globalThis.__k.forrasDb, undefined);
+});
+
 await t('⬛ a szerkesztő kódolója a processzor vásznára rajzol (a videókártyáéról fekete kockák kerültek a kész fájlba)', async () => {
   await fut(CSENDES, { racs: f => kockaRacs(CSENDES, f) }); assert.deepEqual(globalThis.__k.vaszon, { willReadFrequently: true });
   await fut(CSENDES, {}); assert.equal(globalThis.__k.vaszon, undefined, 'a régi lap útja változatlan');
@@ -170,6 +257,7 @@ await t('🖼 a háttér kiesésénél NEM készül csendben eredeti hátterű v
 await t('🌗 ha a videókártya egy pillanatra kiesik, a kódoló megvárja, és a kockát is újrarajzolja; megszakításkor is felszabadul', async () => {
   const l = [{ start: 0, end: 0.2, k: 0 }], racs = f => kockaRacs(l, f), j = javito(n => (n === 2 ? null : 'javitott'));
   assert.equal((await fut(l, { racs, kep: ALLAS }, { kepjavito: j.uj })).length, 6); assert.equal(j.hiv, 7); assert.deepEqual(globalThis.__k.rajz.slice(0, 5), [0, 'javitott', 1, 1, 'javitott']);
+  assert.deepEqual(globalThis.__k.hova.slice(0, 5), ['0,640,360', 'javitott,640,368', '1,640,360', '1,640,360', 'javitott,640,368'], 'a kocka a kép méretű vászonra, a kész kép a kiegészítettre');
   const c = new AbortController(), m = javito(() => { c.abort(); return null; }); await assert.rejects(fut(l, { racs, kep: ALLAS }, { kepjavito: m.uj, jel: c.signal }), /MEGSZAKITVA/); assert.equal(m.zart, 1);
 });
 
@@ -230,8 +318,23 @@ await t('⏹️ megszakítás keverés közben: AbortError, a zene-hiba nem szó
   const c = new AbortController(); let kapott;
   const lassu = async (v, h, sr, z, jel) => { kapott = jel; await new Promise(r => setTimeout(r, 30)); c.abort(); throw new Error('leallt'); };
   const jelez = [], h = []; await assert.rejects(fut(CSENDES, { racs: f => kockaRacs(CSENDES, f), zene: DAL, zeneHiba: x => jelez.push(x) }, { hang: HANG, kever: lassu, jel: c.signal, halad: x => h.push(x) }), { name: 'AbortError' });
-  assert.equal(kapott, c.signal, 'a keverő is megkapja a jelet'); assert.deepEqual(jelez, []); assert.equal(globalThis.__k.hangKi.length, 0); assert.ok(h.length > 200 && !h.includes(1));
+  assert.equal(kapott.aborted, true, 'a keverő is megkapja a jelet'); assert.deepEqual(jelez, []); assert.equal(globalThis.__k.hangKi.length, 0); assert.ok(h.length > 200 && !h.includes(1));
 });
+
+// 12-27: a kép elbukik (új próbálkozás kell), miközben az első hangszál épp kever vagy szűr
+await t('⏹️ újrakezdésnél az első próbálkozás hangja leáll: nem kerül kétszer a fájlba, és nem jelez téves hibát; a hívó jelén nem marad figyelő', () => csendben(async () => {
+  const racs = f => kockaRacs(CSENDES, f), n = Math.round(ossz(CSENDES) * 1000), var_ = ms => new Promise(r => setTimeout(r, ms)), hossz = () => globalThis.__k.hangKi.reduce((s, b) => s + b.length, 0);
+  for (const mi of ['zene', 'eq']) {
+    const c = new AbortController(), jelek = [], jelez = []; let hiv = 0;
+    const kever = async (v, h, sr, z, jel) => { hiv++; jelek.push(jel); await var_(20); if (jel.aborted) throw new Error('memoria'); return v; };
+    const eq = async l => { const elso = !hiv++; await var_(20); return { lista: l.slice(), ok: elso ? 'hiba' : null }; };
+    const extra = mi === 'zene' ? { zene: DAL, zeneHiba: x => jelez.push(x) } : { eq: [3, 0, 0, 0, 0], eqHiba: x => jelez.push(x) };
+    await fut(CSENDES, { racs, ...extra }, { hang: HANG, kever, eq, rosszLeiras: true, jel: c.signal, kepVar: () => (hiv ? null : var_(2)) }); await var_(40);
+    assert.equal(globalThis.__k.forrasDb, 2, mi); assert.equal(hiv, 2, mi); assert.deepEqual(jelez, [], mi + ': téves hibajelzés'); assert.equal(hossz(), n, mi + ': a hang pontosan egyszer');
+    if (mi === 'zene') assert.deepEqual(jelek.map(j => j.aborted), [true, false]);
+    assert.equal(getEventListeners(c.signal, 'abort').length, 0, mi);
+  }
+}));
 
 await t('🕰️ `zene` nélkül a hangút a régi: darabonként, gyűjtés nélkül; a régi lap a zene moduljait nem tölti le', async () => {
   await fut(CSENDES, {}, { hang: HANG, nincsModul: true }); const m = minta(), vart = vartIdok(CSENDES);
