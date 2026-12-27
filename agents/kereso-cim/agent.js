@@ -19,13 +19,13 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
-import { seoKapuk, cimEgyediKapu } from '../../core/seo-kapuk.js';
-import { seoBemenet, seoPrompt, seoValasz, javaslatMagok, hasznosKeresesek } from '../../core/seo-iro.js';
+import { seoKor } from '../../core/seo-kor.js';
+import { seoBemenet } from '../../core/seo-iro.js';
 import { googleJavaslatok } from '../../core/trend-kutato.js';
 import { toUS } from '../../core/us-spelling.js';
 import {
-  KERESO_CIM_BE, HETI_MAX, BING_CIMKE, ablak, jeloltek, ertekel, eloKor, korEllenorzes, ujKor,
-  bingKeresesek, keresoFejOsszes, isoHet, orszem, kevertKeresesek, hetEredmeny,
+  KERESO_CIM_BE, HETI_MAX, ablak, jeloltek, ertekel, eloKor, korEllenorzes, ujKor,
+  bingKeresesek, keresoFejOsszes, isoHet, orszem, hetEredmeny,
 } from '../../core/kereso-cim.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -82,36 +82,27 @@ async function bing(metodus, params) {
 // (agents/seo/agent.js keresesekLeker): ingyenes, kulcs nélküli; 1–2 mag a cikk kulcsszavaiból / címéből;
 // hiba (403/429/hálózat) → a futás hátralevő részében kihagyjuk, a cikk a Bing-szavakkal megy tovább.
 const GOOGLE = { be: true, hiba: '', lekert: 0 };
-async function googleLeker(c, b, teljesSzoveg) {
-  if (!GOOGLE.be) return [];
-  const magok = javaslatMagok({ keywords: c.meta.seo?.keywords, cim: b.cim });
-  if (!magok.length) return [];
+async function googleLeker(magok) {
+  if (!GOOGLE.be) return { talalat: [] };
   if (GOOGLE.lekert++) await new Promise(r => setTimeout(r, 1000));
   try {
     const r = await googleJavaslatok(magok, { hatarido: Date.now() + 30000 });
-    if (r.hiba) { GOOGLE.be = false; GOOGLE.hiba = r.hiba; return []; }
-    return hasznosKeresesek(r.talalat, teljesSzoveg);
-  } catch (e) { GOOGLE.be = false; GOOGLE.hiba = String(e.message).slice(0, 60); return []; }
+    if (r.hiba) { GOOGLE.be = false; GOOGLE.hiba = r.hiba; }
+    return r;
+  } catch (e) { GOOGLE.be = false; GOOGLE.hiba = String(e.message).slice(0, 60); return { talalat: [] }; }
 }
 
-/** Új cím + leírás egy oldalra: 1 hívás + legfeljebb 1 újrapróba a kapu-hibákkal. */
-async function optimalizal(c, elo, keresesek) {
-  const b = seoBemenet(c.data.article_markdown || '');
-  let hibak = [], koltseg = 0, utolso = null;
-  for (let kor = 1; kor <= 2; kor++) {
-    let r;
-    try { r = await ask(seoPrompt(b, { hibak, regi: elo, keresesek, keresesCimke: BING_CIMKE }), { agentName: AGENT_NAME, systemPrompt: SYSTEM, maxTokens: 1500, jsonMode: true }); }
-    catch (e) { console.log(`   ⚠️ AI-hiba: ${String(e.message).slice(0, 100)}`); return { ok: null, koltseg }; }
-    koltseg += r?.costUsd || 0;
-    const v = seoValasz(r?.text);
-    if (!v) continue;
-    const cim = toUS(v.seo_title).text, leiras = toUS(v.meta_description).text;
-    hibak = seoKapuk({ cim, leiras, cikkMd: c.md, regiCim: elo.cim, regiLeiras: elo.leiras })
-      .concat(cimEgyediKapu(cim, cikkek().filter(x => x.slug !== c.slug).map(x => x.meta.seo?.seo_title).filter(Boolean)));
-    utolso = { cim, leiras };
-    if (!hibak.length) return { ok: true, cim, leiras, koltseg };
-  }
-  return { ok: false, ...(utolso || {}), hibak, koltseg };
+/** Új cím + leírás egy oldalra — ugyanaz a kör, mint az új cikkeknél (core/seo-kor.js, 12-27), a valódi Bing-keresésekkel elöl. */
+async function optimalizal(c, elo, bingSzavak) {
+  try {
+    const r = await seoKor({
+      b: seoBemenet(c.data.article_markdown || ''), cikkMd: c.md, regiCim: elo.cim, regiLeiras: elo.leiras, elsoKeresesek: bingSzavak, sajatCim: false,
+      foglalt: [elo.cim, ...cikkek().filter(x => x.slug !== c.slug).map(x => x.meta.seo?.seo_title).filter(Boolean)],
+      javaslat: googleLeker, javit: s => toUS(s).text,
+      kerdez: p => ask(p, { agentName: AGENT_NAME, systemPrompt: SYSTEM, maxTokens: 1500, jsonMode: true })
+    });
+    return { ok: r.ok, cim: r.v?.seo_title, leiras: r.v?.meta_description, hibak: r.hibak, koltseg: r.koltseg, keresesek: r.keresesek, cel: r.v?.cel };
+  } catch (e) { console.log(`   ⚠️ AI-hiba: ${String(e.message).slice(0, 100)}`); return { ok: null, koltseg: 0 }; }
 }
 
 async function main() {
@@ -165,14 +156,12 @@ async function main() {
     catch (e) { console.log(`   ⚠️ keresőszavak nem jöttek (${String(e.message).slice(0, 60)}) — nélkülük megy`); }
     const teljesSzoveg = [b.cim, b.alcim, c.md].join(' ');
     const bingSzavak = bingKeresesek(qrows, a, teljesSzoveg);
-    const googleSzavak = await googleLeker(c, b, teljesSzoveg);
-    const keresesek = kevertKeresesek(bingSzavak, googleSzavak);
     console.log(`\n   • ${j.slug}\n     Bing 4 hét: ${j.megj} megjelenés, ${j.katt} kattintás (${pct(j.arany)}), átl. helyezés ${j.poz}`);
     console.log(`     mostani cím:   ${elo.cim}\n     mostani leírás: ${elo.leiras}`);
     console.log(`     Bing-keresések: ${bingSzavak.slice(0, 6).join(' · ') || '—'}`);
-    console.log(`     Google-javaslatok: ${googleSzavak.slice(0, 6).join(' · ') || (GOOGLE.hiba ? 'kiesett (' + GOOGLE.hiba + ')' : '—')}`);
     if (NO_AI) continue;
-    const r = await optimalizal(c, elo, keresesek);
+    const r = await optimalizal(c, elo, bingSzavak);
+    if (r.keresesek) console.log(`     Keresések (Bing + Google): ${r.keresesek.join(' · ') || '—'}${GOOGLE.hiba ? ' · Google kiesett: ' + GOOGLE.hiba : ''}\n     cél: ${r.cel || '—'}`);
     probalt++; if (r.ok === null) valaszNelkul++;
     koltseg += r.koltseg;
     if (!r.ok) { console.log(`     ⏭️ nincs új cím (${r.ok === null ? 'válasz nélkül' : 'minőségkapu: ' + (r.hibak || []).map(h => h.split(':')[0]).join(', ')}) — a következő jelölt jön`); continue; }

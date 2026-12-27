@@ -31,6 +31,10 @@ export const LEIRAS_MAX = 158;
 
 const OSSZEHASONLITAS = /\b(best|vs\.?|versus|better than|compared|comparison|alternatives?|top \d+)\b|#1\b/i;
 const SABLON = /\bour (step-by-step|easy|simple|complete|beginner'?s?|quick)\b|\bwith our guide\b|\bin this guide\b/i;
+// 12-27: a leírások 18%-a „Learn how/what…” volt — a keresőben az első szavak számítanak, ott a válasz legyen.
+const LEIRAS_NYITO = /^(learn|see how|discover|find out|this (article|guide)|a (step-by-step |practical |beginner'?s )?guide)\b/i;
+// 12-27: „How Perplexity Credits Work: Official Guide” — független oldal vagyunk, nem a cég.
+const HIVATALOS = /\bofficial (guide|page|site|help|tutorial|instructions?)\b/i;
 const VADASZ = /!|you won'?t believe|\bshocking\b|\bsecret\b/i;
 const NAGYBETU_KIVETEL = new Set(['AI', 'PDF', 'USB', 'FAQ', 'API', 'GPT', 'CEO', 'HTML', 'CSS', 'RTX', 'NVIDIA', 'IBM',
   'AWS', 'SQL', 'URL', 'MCP', 'LLM', 'LLMS', 'GPU', 'CPU', 'PC', 'TV', 'SMS', 'NPU', 'SEO', 'UK', 'US', 'USA', 'HDR', 'IOS',
@@ -39,7 +43,8 @@ const TILTOSZO = new Set(['how', 'what', 'your', 'with', 'from', 'that', 'this',
   'using', 'step', 'steps', 'simple', 'easy', 'free', 'more', 'make', 'made', 'help', 'tips', 'ways', 'does', 'have', 'will',
   'they', 'them', 'their', 'about', 'without', 'there', 'here', 'than', 'then', 'just', 'also', 'each', 'every', 'need',
   'know', 'should', 'could', 'would', 'want', 'like', 'some', 'most', 'much', 'many', 'only', 'over', 'after', 'before',
-  'while', 'beginner', 'beginners', 'quick', 'quickly', 'better', 'start', 'started', 'getting', 'today', 'home']);
+  'while', 'beginner', 'beginners', 'quick', 'quickly', 'better', 'start', 'started', 'getting', 'today', 'home',
+  'news']);   // 12-27: a heti összefoglaló címét a „news” miatt dobta el — hírportálon ez nem ígéret
 
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const szohatarral = (szoveg, szo) => new RegExp('(^|[^a-z0-9])' + esc(szo.toLowerCase()) + '(?![a-z0-9])').test(szoveg);
@@ -58,7 +63,8 @@ export function igeretKapuk(cim, cikkMd) {
     .map(w => w.replace(/'s$/, '').replace(/^'+|'+$/g, ''))
     .filter(w => w.length >= 4 && !TILTOSZO.has(w)))];
   if (szavak.length) {
-    const hiany = szavak.filter(w => !szohatarral(sz, w));
+    // egyes/többes szám ugyanaz az ígéret (prompt – prompts)
+    const hiany = szavak.filter(w => ![w, w + 's', w.replace(/s$/, '')].some(x => szohatarral(sz, x)));
     if ((szavak.length - hiany.length) / szavak.length < 0.8) {
       hibak.push(`IGERET_SZAVAK: a cím szavai közül ezek nincsenek a cikkben: ${hiany.join(', ')} — csak azt ígérd, amit a cikk megad`);
     }
@@ -81,6 +87,8 @@ export function seoKapuk({ cim, leiras, cikkMd, regiCim, regiLeiras } = {}) {
   const nagy = (c.match(/\b[A-Z]{3,}\b/g) || []).filter(w => !NAGYBETU_KIVETEL.has(w));
   if (VADASZ.test(mindketto) || nagy.length) hibak.push(`KATTINTASVADASZ: kattintásvadász elem (${nagy.length ? 'CSUPA NAGY: ' + nagy.join(', ') : 'felkiáltójel / bulvár-kifejezés'})`);
   if (SABLON.test(mindketto)) hibak.push('SABLON: sablonos önreklám („with our guide”, „our step-by-step”) — mondd ki, mit kap az olvasó');
+  if (HIVATALOS.test(c)) hibak.push('HIVATALOS: a cím úgy hangzik, mintha a cég hivatalos oldala lennénk — független kiadó vagyunk');
+  if (LEIRAS_NYITO.test(l)) hibak.push('LEIRAS_NYITO: sablonos kezdés („Learn how”, „See how”, „Discover”) — a leírás a válasszal vagy a kézzelfogható eredménnyel kezdődjön');
   hibak.push(...igeretKapuk(c, cikkMd));
   if (regiCim && c === String(regiCim).trim() && regiLeiras && l === String(regiLeiras).trim()) hibak.push('VALTOZATLAN: ugyanaz, mint a mostani cím és leírás');
   hibak.push(...markaKapu(c, regiCim));

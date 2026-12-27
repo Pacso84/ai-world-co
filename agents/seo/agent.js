@@ -11,6 +11,7 @@
 // FUTTATÁS:
 //   node agents/seo/agent.js                    új cikkek (nincs SEO, vagy 48 órán belül megjelent és még nem v2)
 //   node agents/seo/agent.js --atiras 100       tömeges átírás: a legolvasottabb v1-es cikkek (védett-lista kell)
+//        … --napi 90                            naponta legfeljebb ennyi régi cikk
 //   node agents/seo/agent.js --dry --minta 10 [--slug x] [--ki fajl.json]
 //                                               előnézet: régi vs új, cikkfájlt NEM ír
 //
@@ -24,8 +25,9 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { notify } from '../../core/ops.js';
-import { seoKapuk, cimEgyediKapu, withBrand, SEO_ELES_BE } from '../../core/seo-kapuk.js';
-import { seoBemenet, seoPrompt, seoValasz, forgalom30, atirasSorrend, vedettFriss, javaslatMagok, hasznosKeresesek, seoOrszem } from '../../core/seo-iro.js';
+import { withBrand, SEO_ELES_BE } from '../../core/seo-kapuk.js';
+import { seoBemenet, forgalom30, atirasSorrend, vedettFriss, seoOrszem } from '../../core/seo-iro.js';
+import { seoKor, IRO_VERZIO } from '../../core/seo-kor.js';
 import { googleJavaslatok } from '../../core/trend-kutato.js';
 import { cimTag } from '../../core/title-tag.js';
 import { buildMetaDescription } from '../../core/meta-description.js';
@@ -39,6 +41,7 @@ const argv = process.argv.slice(2);
 const ertek = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
 const DRY = argv.includes('--dry');
 const ATIRAS = ertek('--atiras') ? Math.max(0, parseInt(ertek('--atiras'), 10) || 0) : 0;
+const NAPI = ertek('--napi') ? Math.max(1, parseInt(ertek('--napi'), 10) || 0) : 0;
 const MINTA = ertek('--minta') ? Math.max(1, parseInt(ertek('--minta'), 10) || 10) : 0;
 const SLUG = ertek('--slug');
 const KI = ertek('--ki');
@@ -60,36 +63,24 @@ const JAVASLAT = { be: true, hiba: '', lekert: 0 };
 const CIKK_SZUNET_MS = 1000;
 const alszik = ms => new Promise(r => setTimeout(r, ms));
 
-async function keresesekLeker(data, b) {
-  if (!JAVASLAT.be) return [];
-  const magok = javaslatMagok({ keywords: data._meta?.seo?.keywords, cim: b.cim });
-  if (!magok.length) return [];
+async function javaslat(magok) {
+  if (!JAVASLAT.be) return { talalat: [] };
   if (JAVASLAT.lekert++) await alszik(CIKK_SZUNET_MS);
   const r = await googleJavaslatok(magok, { hatarido: Date.now() + 30000 });
   if (r.hiba) { JAVASLAT.be = false; JAVASLAT.hiba = r.hiba; console.log(`   ⚠️ Google-javaslat kiesett (${r.hiba}) — a futás többi cikke nélküle megy`); }
-  return hasznosKeresesek(r.talalat, [b.cim, b.alcim, data.article_markdown || ''].join(' '));
+  return r;
 }
 
-/** Egy cikk optimalizálása: 1 hívás + legfeljebb 1 újrapróba a kapu-hibákkal. */
+/** Egy cikk optimalizálása (v3, 12-27): kulcsszavak → Google → 3 jelölt → kapuk → szerkesztő-bíró. A logika: core/seo-kor.js. */
 async function optimalizal(data) {
   const md = data.article_markdown || '';
   const b = seoBemenet(md);
   const regi = { cim: cimTag(withBrand(b.cim)), leiras: buildMetaDescription(b.alcim, torzsBol(md)) };
-  const keresesek = await keresesekLeker(data, b);
-  let hibak = [], koltseg = 0, utolso = null, valaszVolt = false;
-  for (let kor = 1; kor <= 2; kor++) {
-    const r = await ask(seoPrompt(b, { hibak, regi, keresesek }), { agentName: AGENT_NAME, systemPrompt: SYSTEM, maxTokens: 1500, jsonMode: true });
-    koltseg += r?.costUsd || 0;
-    const v = seoValasz(r?.text);
-    if (!v) continue;                                   // üres / nem JSON → újra (nem kapu-bukás)
-    valaszVolt = true;
-    v.seo_title = toUS(v.seo_title).text; v.meta_description = toUS(v.meta_description).text;
-    hibak = seoKapuk({ cim: v.seo_title, leiras: v.meta_description, cikkMd: torzsBol(md), regiCim: b.cim, regiLeiras: regi.leiras })
-      .concat(cimEgyediKapu(v.seo_title, foglaltCimek(data._meta?.slug)));
-    utolso = v;
-    if (!hibak.length) return { ok: true, v, koltseg, regi, keresesek };
-  }
-  return valaszVolt ? { ok: false, v: utolso, hibak, koltseg, regi, keresesek } : { ok: null, koltseg, regi, keresesek };
+  const r = await seoKor({
+    b, cikkMd: torzsBol(md), elozoCim: data._meta?.seo?.eles ? data._meta.seo.seo_title : '', regiLeiras: regi.leiras, foglalt: foglaltCimek(data._meta?.slug), javaslat, javit: s => toUS(s).text,
+    kerdez: p => ask(p, { agentName: AGENT_NAME, systemPrompt: SYSTEM, maxTokens: 1500, jsonMode: true })
+  });
+  return { ...r, regi };
 }
 
 function cikkek() {
@@ -121,23 +112,27 @@ async function main() {
   const minden = cikkek();
   const vedettJson = olvas(join(ROOT, 'memory', 'seo-vedett.json'));
   const vedett = new Set(vedettJson?.vedett || []);
+  const lathato = new Set(vedettJson?.lathato || []);
+  const sorAdat = ({ data: { _meta: m } }) => ({ slug: m.slug, v: m.seo?.v, iro: m.seo?.iro, eles: m.seo?.eles, megtartva: m.seo?.megtartva, keresesDb: m.seo?.keresesek?.length || 0 });
   const forgalom = forgalom30(olvas(join(ROOT, 'memory', 'traffic-log.json')) || {});
 
   let lista, megtartva = [];
   if (DRY) {
-    const sor = atirasSorrend(minden.map(c => ({ slug: c.data._meta.slug, v: c.data._meta.seo?.v })), forgalom, vedett).sor;
-    const slugok = SLUG ? [SLUG] : sor.slice(0, MINTA || 10);
+    const sor = atirasSorrend(minden.map(sorAdat), forgalom, vedett, lathato).sor;
+    const slugok = SLUG ? SLUG.split(',') : sor.slice(0, MINTA || 10);
     lista = slugok.map(s => minden.find(c => c.data._meta.slug === s)).filter(Boolean);
   } else if (ATIRAS) {
     if (!SEO_ELES_BE) { orszemIr({ kikapcsolva: true }); console.log('⏭️  SEO_ELES_BE=false — a tömeges kör nem indul'); return; }
-    const r = atirasSorrend(minden.map(c => ({ slug: c.data._meta.slug, v: c.data._meta.seo?.v })), forgalom, vedett);
+    const r = atirasSorrend(minden.map(sorAdat), forgalom, vedett, lathato);
     if (!vedettFriss(vedettJson)) {
       orszemIr({ kesz: 0, bukott: 0, hiba: 0, maradt: r.sor.length, javaslatHiba: 'nincs friss Bing-védett lista (memory/seo-vedett.json) — a kör áll' });
       console.log('⏭️  nincs friss védett-lista (memory/seo-vedett.json, ≤14 nap) — a tömeges kör nem indul'); return;
     }
     atirasHatra = r.sor.length;
     megtartva = r.megtartva.map(s => minden.find(c => c.data._meta.slug === s)).filter(Boolean);
-    lista = r.sor.slice(0, ATIRAS).map(s => minden.find(c => c.data._meta.slug === s)).filter(Boolean);
+    // Napi plafon (--napi N): sok kézi futásnál se vigye el a napi költségkeretet.
+    const ma = olvas(ORSZEM_UT), maiKesz = ma?.nap === new Date().toISOString().slice(0, 10) ? (Number(ma.kesz) || 0) + (Number(ma.bukott) || 0) : 0;
+    lista = r.sor.slice(0, NAPI ? Math.max(0, Math.min(ATIRAS, NAPI - maiKesz)) : ATIRAS).map(s => minden.find(c => c.data._meta.slug === s)).filter(Boolean);
   } else {
     const hatar = new Date(Date.now() - UJ_ABLAK_ORA * 3600000).toISOString();
     lista = minden.filter(c => !c.data._meta.seo || (c.data._meta.seo.v !== 2 && String(c.data._meta.published_at || '') >= hatar));
@@ -161,13 +156,15 @@ async function main() {
     const seo = {
       keywords: (r.v.keywords?.length ? r.v.keywords : regiSeo.keywords) || [],
       seo_title: r.v.seo_title, meta_description: r.v.meta_description,
-      keresesek: r.keresesek || [],
-      v: 2, eles: r.ok, ...(r.ok ? {} : { kapu_hibak: r.hibak }),
+      keresesek: r.keresesek || [], ...(r.v.cel ? { cel: r.v.cel } : {}),
+      v: 2, iro: IRO_VERZIO, eles: r.ok, ...(r.ok ? {} : { kapu_hibak: r.hibak }),
       optimised_at: new Date().toISOString()
     };
     if (r.ok) { kesz++; console.log(`   ✅ „${seo.seo_title}” (${seo.seo_title.length}) · leírás ${seo.meta_description.length} kar.`); }
     else { bukott++; console.log(`   ⛔ kapun elbukott, a régi marad: ${r.hibak.map(h => h.split(':')[0]).join(', ')}`); }
-    if (DRY) mintak.push({ slug: c.data._meta.slug, latogatas30: forgalom.get(c.data._meta.slug) || 0, regi: r.regi, uj: { cim: seo.seo_title, leiras: seo.meta_description }, keresesek: seo.keresesek, ok: r.ok, hibak: r.hibak || [] });
+    if (DRY) mintak.push({ slug: c.data._meta.slug, latogatas30: forgalom.get(c.data._meta.slug) || 0, regi: r.regi, uj: { cim: seo.seo_title, leiras: seo.meta_description }, elozo: { cim: regiSeo.seo_title, leiras: regiSeo.meta_description }, keresesek: seo.keresesek, cel: seo.cel, magok: r.magok, koltseg: r.koltseg, ok: r.ok, hibak: r.hibak || [] });
+    // Újraírásnál, ha nem született jobb: a most élő cím marad (csak a kiadás-jelzés frissül, hogy ne kerüljön újra sorra).
+    else if (!r.ok && regiSeo.v === 2 && regiSeo.eles) ir(c, { ...regiSeo, iro: IRO_VERZIO });
     else ir(c, seo);
   }
 

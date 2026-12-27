@@ -7,7 +7,6 @@
 // értelmezése és a tömeges átírás sorrendje. Az agents/seo/agent.js csak összeköt.
 // ===================================================================
 
-import { CIM_MIN, CIM_MAX, LEIRAS_MIN, LEIRAS_MAX } from './seo-kapuk.js';
 import { normal, szavak, OSSZEHASONLITAS_RX, TENY_RX, TILTOTT_RX } from './trend-kutato.js';
 
 const NAP = 86400000;
@@ -79,51 +78,6 @@ export function hasznosKeresesek(talalat, cikkSzoveg, max = KERESES_MAX) {
   return ki;
 }
 
-/** A Google-javaslatok címkéje a promptban (a heti Bing-kör saját címkét ad: core/kereso-cim.js BING_CIMKE). */
-export const GOOGLE_CIMKE = 'What people type into Google (real autocomplete searches). Use these words in the title or description only if the article covers them; never add a topic the article does not explain';
-
-/** A prompt: a cikk + a szabályok (+ újrapróbánál a kapu-hibák; + a valódi Google-keresések, ha vannak). */
-export function seoPrompt(b, { hibak = [], regi = null, keresesek = [], keresesCimke = GOOGLE_CIMKE } = {}) {
-  return `You write the search-result title and meta description for one article on AI World HQ (plain-language AI news and how-to guides for everyday people).
-
-RULES (all required):
-- Use only facts stated in the article. Do not promise anything the article does not deliver.
-- seo_title: ${CIM_MIN}-${CIM_MAX} characters, a natural, grammatical English headline (not a keyword list: "Google's New Gemini Tools for Small Businesses", never "Gemini New Tools for Small Business Owners"). Put the words a searcher would type first (e.g. "Where to Find Google Meet Recordings" rather than "A Practical Guide to..."). No brand suffix — it is added automatically.
-- Keep every product or tool name from the article title in seo_title (for example "Hugging Face", "Qwen", "GitHub Copilot") — people search for the name.
-- meta_description: ${LEIRAS_MIN}-${LEIRAS_MAX} characters, one or two plain sentences that say what the reader gets.
-- no prices, no plan prices, no credit counts, no dollar amounts.
-- no comparisons and no superlatives: never "best", "vs", "versus", "better than", "compared", "alternative", "top 5", "#1".
-- No clickbait: no exclamation marks, no ALL CAPS words, no "you won't believe", no "secret".
-- No self-promotion like "with our guide" or "our step-by-step guide".
-- American English spelling.
-- keywords: 5-8 realistic search phrases people type.
-${keresesek.length ? `\n${keresesCimke}:\n${keresesek.map(k => '- ' + k).join('\n')}\n` : ''}${hibak.length ? `\nYOUR PREVIOUS ANSWER WAS REJECTED. Fix every problem:\n${hibak.map(h => '- ' + h).join('\n')}\n` : ''}${regi ? `\nCurrent search title: ${regi.cim || '-'}\nCurrent description: ${regi.leiras || '-'}\n` : ''}
-ARTICLE
-Title: ${b.cim}
-Subtitle: ${b.alcim}
-In short: ${b.roviden}
-Section headings: ${b.h2k.join(' | ')}
-Text: ${b.torzs}
-
-Respond ONLY with JSON: {"seo_title": "...", "meta_description": "...", "keywords": ["...", "..."]}`;
-}
-
-/** Az AI válasza → objektum; üres / hiányos / nem JSON → null (ez NEM kapu-bukás). */
-export function seoValasz(text) {
-  if (!text) return null;
-  let s = String(text).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-  const a = s.indexOf('{'), z = s.lastIndexOf('}');
-  if (a === -1 || z <= a) return null;
-  try {
-    const j = JSON.parse(s.slice(a, z + 1));
-    const seo_title = typeof j.seo_title === 'string' ? j.seo_title.trim() : '';
-    const meta_description = typeof j.meta_description === 'string' ? j.meta_description.trim() : '';
-    if (!seo_title || !meta_description) return null;
-    const keywords = Array.isArray(j.keywords) ? j.keywords.filter(k => typeof k === 'string' && k.trim()).map(k => k.trim()) : [];
-    return { seo_title, meta_description, keywords };
-  } catch { return null; }
-}
-
 /** Az utolsó 30 nap látogatása angol cikkoldalanként (memory/traffic-log.json `days`). */
 export function forgalom30(trafficLog, most = Date.now()) {
   const tol = new Date(most - 30 * NAP).toISOString().slice(0, 10);
@@ -138,12 +92,21 @@ export function forgalom30(trafficLog, most = Date.now()) {
   return ki;
 }
 
-/** A tömeges átírás sorrendje: v<2 cikkek a 30 napos látogatás szerint csökkenőn; a védettek külön. */
-export function atirasSorrend(cikkek, forgalom, vedett) {
-  const jeloltek = (cikkek || []).filter(c => c && c.slug && c.v !== 2);
+/** A SEO-író mostani kiadása: az ennél régebbivel írt címek a tömeges körben újra sorra kerülnek (12-27: v3 — core/seo-kor.js). */
+export const IRO_VERZIO = 3;
+
+/**
+ * A tömeges átírás sorrendje: a még v<2 cikkek ÉS a régi íróval készültek (iro < IRO_VERZIO); elöl, amelyik valódi
+ * keresés nélkül vagy bukott címmel maradt, azon belül a 30 napos látogatás szerint. `lathato`: amit a Bing most mutat —
+ * azokhoz a mért heti kör nyúl (agents/kereso-cim), itt kimaradnak. A védett v1-es cikk megtartva; a már megtartott marad.
+ */
+export function atirasSorrend(cikkek, forgalom, vedett, lathato = new Set()) {
+  const jeloltek = (cikkek || []).filter(c => c && c.slug && (c.v !== 2
+    || (!c.megtartva && (Number(c.iro) || 0) < IRO_VERZIO && !vedett?.has(c.slug) && !lathato.has(c.slug))));
+  const gyenge = c => (c.v !== 2 || c.eles === false || !c.keresesDb ? 1 : 0);
   const megtartva = jeloltek.filter(c => vedett?.has(c.slug)).map(c => c.slug);
   const sor = jeloltek.filter(c => !vedett?.has(c.slug))
-    .sort((x, y) => (forgalom?.get(y.slug) || 0) - (forgalom?.get(x.slug) || 0))
+    .sort((x, y) => gyenge(y) - gyenge(x) || (forgalom?.get(y.slug) || 0) - (forgalom?.get(x.slug) || 0))
     .map(c => c.slug);
   return { sor, megtartva };
 }
@@ -181,4 +144,4 @@ export function seoRiportSor(e, ma) {
     + (e.javaslatHiba ? ` · ⚠️ Google-javaslat kiesett: ${String(e.javaslatHiba).slice(0, 60)}` : '');
 }
 
-export default { seoBemenet, seoPrompt, seoValasz, forgalom30, atirasSorrend, vedettFriss, javaslatMagok, hasznosKeresesek, seoOrszem, seoRiportSor };
+export default { seoBemenet, forgalom30, atirasSorrend, vedettFriss, javaslatMagok, hasznosKeresesek, seoOrszem, seoRiportSor };

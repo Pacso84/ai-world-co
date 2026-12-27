@@ -8,7 +8,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import {
   KERESO_CIM_BE, ablak, oldalStat, eloKor, eloFejKezdete, jeloltek, ertekel, szovegUjj, keresoFejOsszes,
-  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, hetEredmeny, BING_CIMKE, keresoFriss, kevertKeresesek,
+  korEllenorzes, ujKor, bingKeresesek, isoHet, orszem, riportSor, hetEredmeny, keresoFriss,
 } from './kereso-cim.js';
 import { keresoFej } from './seo-kapuk.js';
 
@@ -232,15 +232,6 @@ t('riportSor: csere, visszamérés, hiba — csak aznap; info-sorban nincs hibaj
   assert.equal(riportSor(null, ma), null);
 });
 
-{
-  const { seoPrompt } = await import('./seo-iro.js');
-  const b = { cim: 'T', alcim: 'S', roviden: 'R', h2k: [], torzs: 'X' };
-  t('seoPrompt: Bing-címke', () => {
-    const p = seoPrompt(b, { keresesek: ['where to find google meet recordings'], keresesCimke: BING_CIMKE });
-    assert.ok(p.includes(BING_CIMKE)); assert.ok(!p.includes('Google (real autocomplete'));
-    assert.ok(seoPrompt(b, { keresesek: ['x'] }).includes('What people type into Google (real autocomplete searches)'));
-  });
-}
 
 // ── 4. FELADAT: IndexNow — a friss heti kör angol lapját be kell jelenteni (a „Frissítve” nem mozdul)
 t('keresoFriss: élő kör az ablakon belül → igen; régebbi / kikapcsolva / nincs kör → nem', () => {
@@ -260,15 +251,6 @@ t('indexnow.js: a nem friss cikk angol lapját a friss heti kör bejelenti (csak
 });
 
 // ── Google-keresőjavaslatok is (user 12-02: „de a google trend is benne van?”)
-t('kevertKeresesek: Bing elöl, utána a Google-javaslatok, ismétlés nélkül, max 15', () => {
-  assert.deepEqual(kevertKeresesek(['a b', 'c'], ['c', 'd', 'A B ']), ['a b', 'c', 'd']);
-  assert.deepEqual(kevertKeresesek([], ['x']), ['x']);
-  assert.equal(kevertKeresesek(Array.from({ length: 12 }, (_, i) => 'b' + i), Array.from({ length: 12 }, (_, i) => 'g' + i)).length, 15);
-  assert.deepEqual(kevertKeresesek(undefined, undefined), []);
-});
-t('BING_CIMKE: mindkét forrást megnevezi (Bing + Google autocomplete)', () => {
-  assert.match(BING_CIMKE, /Bing/); assert.match(BING_CIMKE, /Google autocomplete/);
-});
 
 // VALÓDI ADAT: minden élő cikk meta-ja feldolgozható (nem omlik össze, ma senkinek nincs körje)
 t('valódi cikkek: eloFejKezdete / eloKor minden élő cikken lefut', () => {

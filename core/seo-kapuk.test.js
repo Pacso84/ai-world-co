@@ -162,7 +162,8 @@ t('build: a withBrand a core-ból jön (egy igazság a buildben és az őrben)',
       if (m?.status === 'published' && m.seo?.seo_title && m.seo.eles !== false) (db[m.seo.seo_title.toLowerCase()] ||= []).push(m.slug);
     }
     assert.deepEqual(Object.values(db).filter(x => x.length > 1), [], 'azonos keresőcímű élő cikkek');
-    for (const a of ['seo', 'kereso-cim']) assert.ok(readFileSync(join(ROOT, 'agents', a, 'agent.js'), 'utf8').includes('.concat(cimEgyediKapu('), a + ': nincs bekötve');
+    for (const a of ['seo', 'kereso-cim']) assert.ok(readFileSync(join(ROOT, 'agents', a, 'agent.js'), 'utf8').includes('await seoKor({') && /foglalt: /.test(readFileSync(join(ROOT, 'agents', a, 'agent.js'), 'utf8')), a + ': nincs bekötve');
+    assert.ok(readFileSync(join(ROOT, 'core', 'seo-kor.js'), 'utf8').includes('.concat(cimEgyediKapu(cim, foglalt))'), 'seo-kor: nincs bekötve');
     pass++; console.log('  ✅ keresőcím-egyediség: kapu + bekötés + valódi korpusz');
   } catch (e) { bukott++; console.log('  ❌ keresőcím-egyediség: ' + e.message); }
 }
