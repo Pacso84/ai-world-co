@@ -26,10 +26,10 @@ const K = globalThis.__k;
 export class BlobSource {} export const ALL_FORMATS = [], QUALITY_HIGH = 1, QUALITY_MEDIUM = 2; export const canEncodeAudio = async () => !K.nincsKodek;
 export class Input { async getPrimaryAudioTrack() { return K.hang ? { getSampleRate: async () => K.hang.sr, getNumberOfChannels: async () => K.hang.csat } : null; } async getPrimaryVideoTrack() { return { getDisplayWidth: async () => (K.meret || [640, 360])[0], getDisplayHeight: async () => (K.meret || [640, 360])[1],
   getFirstTimestamp: async () => K.elso, computePacketStats: async (n) => ({ averagePacketRate: K.idok ? n / (K.idok[n] - K.idok[0]) : K.fps }) }; } }
-const ido = (i) => (K.idok ? K.idok[i] ?? K.vege : K.elso + i / K.fps), kocka = (i) => ({ canvas: i, timestamp: ido(i), duration: K.idok ? ido(i + 1) - ido(i) : 1 / K.fps });
+const ido = (i) => (K.idok ? K.idok[i] ?? K.vege : K.elso + i / K.fps), kocka = (i) => ({ canvas: { eredeti: i }, timestamp: ido(i), duration: K.idok ? ido(i + 1) - ido(i) : 1 / K.fps });
 export class EncodedPacketSink { async *packets(a, b, o) { if (K.csomagHiba) throw new Error('csomag'); K.csakAdat = o && o.metadataOnly;
   for (let i = 0; i < K.db; i++) { K.olvasott = i + 1; yield kocka(i % 3 === 1 && i + 1 < K.db ? i + 1 : i % 3 === 2 ? i - 1 : i); } } }   // dekódolási sorrend (B-kockák)
-export class CanvasSink {
+export class CanvasSink { constructor(v, o) { K.olvaso = o; }
   async *canvases(a, b) { for (let i = 0; i < K.db; i++) { const k = kocka(i); if (k.timestamp + k.duration > a + 1e-9 && k.timestamp < b - 1e-9) yield k; } }
   async *canvasesAtTimestamps(idok) { for await (const x of idok) { const i = K.idok ? K.idok.filter((y) => y <= x + 1e-9).length - 1 : Math.min(K.db - 1, Math.floor((x - K.elso) * K.fps + 1e-9)); yield i < 0 ? null : kocka(i); } }
 }
@@ -45,14 +45,15 @@ export class CanvasSource { constructor(c, o) { K.forras = c; K.forrasDb = (K.fo
   async add(t, d) { if (K.kodoloHiba && K.kodoloHiba(K.forras, K.ki.length)) throw new Error('This specific encoder configuration is not supported by this browser.'); for (let v; K.kepVar && (v = K.kepVar());) await v; if (!K.vegen) this.kiad(); K.ki.push({ t: Math.round(t * K.racs) / K.racs, kep: K.kep, d }); } close() {} }`;
 const nal = (...l) => l.flatMap(x => [0, 0, 0, x.length, ...x]), KOCKA = nal([6, 0x67, 7, 0x67], [0x65, 0, 0, 0, 1, 0x67, 7]);   // SEI + kép: a 7-es csak az egység ELSŐ bájtjában jelent leírást
 const pont = (x, y) => (0xff000000 | (y + 1) << 12 | (x + 1)) >>> 0;   // minden képpont színe a saját helye
+const jav = f => ({ eredeti: f.eredeti, kesz: true }), hanyas = l => l.map(f => f.eredeti);   // a javított kép tudja, melyik eredeti kockából lett
 async function fut(lista, extra, forras = {}) {
   const K = globalThis.__k = Object.assign({ fps: 30, elso: 0, db: 396, ki: [], kep: null, hangKi: [], hangZar: 0, csomag: KOCKA }, forras);
   globalThis.OffscreenCanvas = class {
-    constructor(w, h) { this.w = w; this.h = h; if (K.kepes) this.px = new Uint32Array(w * h); }
+    constructor(w, h) { this.w = w; this.h = h; K.vaszonDb = (K.vaszonDb || 0) + 1; if (K.kepes) this.px = new Uint32Array(w * h); }
     getContext(m, o) {
       K.vaszon = o; const { w, h } = this, v = this;
       return {
-        drawImage(c, x, y, cw = w, ch = h) { (K.rajz = K.rajz || []).push(c); (K.hova = K.hova || []).push([c, w, h].join()); if (c !== 'javitott') K.kep = c; if (v.px) for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) v.px[j * w + i] = pont(i, j); },
+        drawImage(c, x, y, cw = w, ch = h) { (K.rajz = K.rajz || []).push(c); (K.hova = K.hova || []).push([w, h, x, y, cw, ch].join()); K.kep = c.eredeti; if (v.px) for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) v.px[j * w + i] = pont(i, j); },
         createImageData: (a, b) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }),
         getImageData(x, y, a, b) { const ki = new Uint32Array(a * b); if (v.px) for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) ki[j * a + i] = v.px[(y + j) * w + x + i]; return { data: new Uint8ClampedArray(ki.buffer) }; },
         putImageData(d, x, y) { (K.szel = K.szel || []).push([x, y, d.width, d.height]); if (v.px) { const be = new Uint32Array(d.data.buffer); for (let j = 0; j < d.height; j++) for (let i = 0; i < d.width; i++) v.px[(y + j) * w + x + i] = be[j * d.width + i]; } }
@@ -142,8 +143,9 @@ await t('🟩 a kódoló 16-ra kiegészített képet kap, a szélén túl a szé
 
 await t('🟩 a képjavító és a háttércsere pontosan a kép méretét kapja, nem a kiegészített vásznat (különben 0,7%-kal elcsúszna a kivágás)', async () => {
   const l = [{ start: 0, end: 0.2, k: 0 }], kapott = [];
-  await fut(l, { racs: f => kockaRacs(l, f), kep: { fenyero: 30, kontraszt: 0, szinek: 0, elesseg: 0 } }, { meret: [1080, 1920], kepjavito: (w, h) => ({ rajzol(f) { kapott.push([w, h, f.w, f.h].join()); return 'javitott'; }, lezar() {} }) });
-  assert.deepEqual([...new Set(kapott)], ['1080,1920,1080,1920']); assert.equal(globalThis.__k.forras.w, 1088);
+  await fut(l, { racs: f => kockaRacs(l, f), kep: { fenyero: 30, kontraszt: 0, szinek: 0, elesseg: 0 } }, { meret: [1080, 1920], kepjavito: (w, h) => ({ rajzol(f) { kapott.push([w, h, f.eredeti, !!f.kesz].join()); return jav(f); }, lezar() {} }) });
+  const K = globalThis.__k; assert.deepEqual([K.olvaso.width, K.olvaso.height], [1080, 1920], 'a kiolvasott kocka mérete'); assert.equal(K.forras.w, 1088);
+  assert.deepEqual(kapott, [0, 1, 2, 3, 4, 5].map(i => `1080,1920,${i},false`), 'maga a kiolvasott kocka'); assert.deepEqual([...new Set(K.hova)], ['1088,1920,0,0,1080,1920'], 'a kész kép a kép helyére, nem széthúzva');
 });
 
 await t('🟩 16-tal osztható méretnél és a régi lapon (nincs `racs`) semmi nem változik: nincs kiegészítés, a leíráshoz nem nyúl', async () => {
@@ -217,12 +219,14 @@ await t('🕰️ `racs` nélkül (az élő régi lap) a kimenet bájtra a régi:
 
 // ---- 🌗 képjavítás a letöltött videóban (12-25, Task 6b) ----
 const ALLAS = { fenyero: 30, kontraszt: 0, szinek: 0, elesseg: 0 };
-const javito = (rajzol = () => 'javitott') => { const k = { meret: null, hiv: 0, zart: 0 }; k.uj = (w, h) => { k.meret = [w, h]; return { rajzol: (f, a) => { k.hiv++; k.allas = a; return rajzol(k.hiv); }, lezar: () => { k.zart++; } }; }; return k; };
+const javito = (rajzol = jav) => { const k = { meret: null, hiv: 0, zart: 0, forras: [] }; k.uj = (w, h) => { k.meret = [w, h]; return { rajzol: (f, a) => { k.hiv++; k.allas = a; k.forras.push(f); return rajzol(f, k.hiv); }, lezar: () => { k.zart++; } }; }; return k; };
+// 12-27, mérve: az eredeti kocka külön átmásolása a processzorhoz telefonon a háttércserés készítés ~30%-a volt. A kocka a videókártyán marad, csak a kész kép jön át.
+const egyszer = (r, ki, nev) => { assert.equal(r.length, 2 * ki.length, nev + ': kockánként csak a kész kép és a felirat'); ki.forEach((k, i) => assert.ok(r[2 * i].kesz && r[2 * i].eredeti === k.kep && r[2 * i + 1] === 'felirat', nev + ' ' + i)); assert.equal(globalThis.__k.vaszonDb, 1, nev + ': nincs köztes vászon'); };
 await t('🌗 minden kocka javítva kerül a fájlba, a felirat ELŐTT; a kockák száma és ideje változatlan; a végén a videókártya felszabadul', async () => {
   const racs = f => kockaRacs(ATRENDEZETT, f), alap = await fut(ATRENDEZETT, { racs }), j = javito();
   const ki = await fut(ATRENDEZETT, { racs, kep: ALLAS }, { kepjavito: j.uj, sorok: [{}] }), r = globalThis.__k.rajz;
   assert.deepEqual(ki, alap); assert.equal(j.hiv, ki.length); assert.deepEqual([j.meret, j.allas, j.zart], [[640, 360], ALLAS, 1]);
-  for (let i = 0; i < r.length; i += 3) assert.ok(typeof r[i] === 'number' && r[i + 1] === 'javitott' && r[i + 2] === 'felirat', i + ': ' + r.slice(i, i + 3));
+  egyszer(r, ki, 'képjavítás'); assert.deepEqual(hanyas(j.forras), ki.map(k => k.kep));
 });
 await t('🌗 csupa 0-nál (vagy „Ki”) a videókártyához nem nyúl; ha nem elérhető, NINCS_KEPJAVITO — nem készül csendben javítatlan videó', async () => {
   const racs = f => kockaRacs(CSENDES, f), tilos = () => { throw new Error('nem kellett volna'); };
@@ -231,15 +235,15 @@ await t('🌗 csupa 0-nál (vagy „Ki”) a videókártyához nem nyúl; ha nem
 });
 // ---- 🖼 háttércsere a letöltött videóban (12-27) ----
 const hatterO = (o = {}) => { const k = { ugras: [], forras: [], kapott: [], zart: 0, hiv: 0 }; k.extra = { hatter: { mod: 'szin' }, kep: null,
-  rajz: () => (o.nincsRajz ? null : { rajzol: (f, m) => { k.hiv++; k.forras.push(f); k.kapott.push(m); return o.rajzol ? o.rajzol(k.hiv) : 'javitott'; }, lezar: () => { k.zart++; } }),
+  rajz: () => (o.nincsRajz ? null : { rajzol: (f, m) => { k.hiv++; k.forras.push(f); k.kapott.push(m); return o.rajzol ? o.rajzol(f, k.hiv) : jav(f); }, lezar: () => { k.zart++; } }),
   motor: { koveto: () => ({ maszk: (f, u) => { if (o.maszk) o.maszk(); k.ugras.push(u); return { kocka: f, arany: o.arany ?? 0.3 }; } }) } }; return k; };
 await t('🖼 háttércsere: a maszk az EREDETI kockából, a javítás után, a felirat előtt; vágásnál a követés újraindul; az MP4 jelölve', async () => {
-  const racs = f => kockaRacs(ATRENDEZETT, f), alap = await fut(ATRENDEZETT, { racs }), h = hatterO(), j = javito(() => 'fenyesebb'); let nincs = 0;
+  const racs = f => kockaRacs(ATRENDEZETT, f), alap = await fut(ATRENDEZETT, { racs }), h = hatterO(), j = javito(f => ({ eredeti: f.eredeti, fenyes: true })); let nincs = 0;
   assert.equal(globalThis.__k.megj, undefined, 'háttér és felirat nélkül nincs MI-jelölés');
   const ki = await fut(ATRENDEZETT, { racs, kep: ALLAS, hatter: h.extra, nincsEmber: () => { nincs++; } }, { kepjavito: j.uj, sorok: [{}] }), r = globalThis.__k.rajz;
   assert.deepEqual(ki, alap); assert.equal(h.zart, 1); assert.equal(nincs, 0);
-  assert.ok(h.forras.every(f => f === 'fenyesebb'), 'a javított képre kerül'); assert.ok(h.kapott.every((m, i) => m.kocka === ki[i].kep), 'a maszk az eredeti kockáé');
-  for (let i = 0; i < r.length; i += 3) assert.ok(typeof r[i] === 'number' && r[i + 1] === 'javitott' && r[i + 2] === 'felirat');
+  assert.ok(h.forras.every((f, i) => f.fenyes && f.eredeti === ki[i].kep), 'a javított képre kerül'); assert.ok(h.kapott.every((m, i) => !m.kocka.fenyes && m.kocka.eredeti === ki[i].kep), 'a maszk az eredeti kockáé');
+  egyszer(r, ki, 'háttércsere');
   const vagas = ki.map((k, i) => i === 0 || k.kep < ki[i - 1].kep || k.kep - ki[i - 1].kep > 12);
   assert.ok(vagas.filter(Boolean).length > 1); assert.deepEqual(h.ugras, vagas);
   assert.equal(globalThis.__k.megj, 'Captions generated with AI · Background edited with AI · aiworldhq.com');
@@ -251,13 +255,13 @@ await t('🖼 a háttér kiesésénél NEM készül csendben eredeti hátterű v
   await assert.rejects(fut(l, { hatter: hatterO().extra }), /NINCS_HATTER/, 'a régi úton nincs háttércsere');
   const m = hatterO({ maszk: () => { throw new Error('kiesett'); } }), eredeti = console.warn; console.warn = () => {};
   try { await assert.rejects(fut(l, { racs, hatter: m.extra }), /NINCS_HATTER/); } finally { console.warn = eredeti; } assert.equal(m.zart, 1);
-  const h = hatterO({ rajzol: n => (n === 2 ? null : 'javitott') }); assert.equal((await fut(l, { racs, hatter: h.extra })).length, 6); assert.equal(h.hiv, 7);
+  const h = hatterO({ rajzol: (f, n) => (n === 2 ? null : jav(f)) }); assert.equal((await fut(l, { racs, hatter: h.extra })).length, 6); assert.deepEqual(hanyas(h.forras), [0, 1, 1, 2, 3, 4, 5]); assert.ok(globalThis.__k.rajz.every(c => c.kesz), 'eredeti hátterű kocka nem kerül a videóba');
   let nincs = 0; await fut(l, { racs, hatter: hatterO({ arany: 0 }).extra, nincsEmber: () => { nincs++; } }); assert.equal(nincs, 1);
 });
-await t('🌗 ha a videókártya egy pillanatra kiesik, a kódoló megvárja, és a kockát is újrarajzolja; megszakításkor is felszabadul', async () => {
-  const l = [{ start: 0, end: 0.2, k: 0 }], racs = f => kockaRacs(l, f), j = javito(n => (n === 2 ? null : 'javitott'));
-  assert.equal((await fut(l, { racs, kep: ALLAS }, { kepjavito: j.uj })).length, 6); assert.equal(j.hiv, 7); assert.deepEqual(globalThis.__k.rajz.slice(0, 5), [0, 'javitott', 1, 1, 'javitott']);
-  assert.deepEqual(globalThis.__k.hova.slice(0, 5), ['0,640,360', 'javitott,640,368', '1,640,360', '1,640,360', 'javitott,640,368'], 'a kocka a kép méretű vászonra, a kész kép a kiegészítettre');
+await t('🌗 ha a videókártya egy pillanatra kiesik, a kódoló megvárja, és ugyanazt a kockát kéri újra; megszakításkor is felszabadul', async () => {
+  const l = [{ start: 0, end: 0.2, k: 0 }], racs = f => kockaRacs(l, f), j = javito((f, n) => (n === 2 ? null : jav(f)));
+  const ki = await fut(l, { racs, kep: ALLAS }, { kepjavito: j.uj }); assert.deepEqual(ki.map(k => k.kep), [0, 1, 2, 3, 4, 5]); assert.deepEqual(hanyas(j.forras), [0, 1, 1, 2, 3, 4, 5]);
+  assert.ok(globalThis.__k.rajz.length === 6 && globalThis.__k.rajz.every(c => c.kesz), 'javítatlan kocka nem kerül a videóba'); assert.deepEqual([...new Set(globalThis.__k.hova)], ['640,368,0,0,640,360']);
   const c = new AbortController(), m = javito(() => { c.abort(); return null; }); await assert.rejects(fut(l, { racs, kep: ALLAS }, { kepjavito: m.uj, jel: c.signal }), /MEGSZAKITVA/); assert.equal(m.zart, 1);
 });
 

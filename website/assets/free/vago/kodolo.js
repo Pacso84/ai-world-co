@@ -213,8 +213,6 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
   if (!kep && !kepUres(extra.kep)) throw new Error('NINCS_KEPJAVITO');
   const hatter = extra.racs && extra.hatter && extra.hatter.motor ? { rajz: extra.hatter.rajz(w, h), koveto: extra.hatter.motor.koveto(HATTER_KERES), ember: 0, forras: -1 } : null;
   if (extra.hatter && !(hatter && hatter.rajz)) { if (kep) kep.lezar(); throw new Error('NINCS_HATTER'); }
-  // a képjavító és a háttércsere pontosan a kép méretét várja, a kiegészített vásznat nem
-  const nyers = kell && (kep || hatter) ? ujVaszon(w, h) : vaszon, nyersCtx = nyers === vaszon ? ctx : nyers.getContext('2d', { willReadFrequently: true });
   const elenged = () => { if (kep) kep.lezar(); if (hatter) hatter.rajz.lezar(); };
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target });
@@ -252,18 +250,18 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
     }
   }
 
-  /** A vászonra rajzolt kocka javítva, új háttérrel. Ha a videókártya kiesik, megvárjuk (~3 s): egy érintetlen kocka a kész videóban villanna. */
+  /** A kiolvasott kocka (pontosan w×h) javítva, új háttérrel. A videókártyán marad, a vászonra csak a kész kép kerül: a nyers kocka
+   *  külön átmásolása telefonon kockánként ~75 ms volt (12-27). Ha a kártya kiesik, megvárjuk (~3 s): egy érintetlen kocka villanna. */
   async function javitott(kocka, forras) {
     const maszk = hatter ? hatterMaszk(kocka, forras) : null;
     let javult = false;
     for (let i = 0; i < 30; i++) {
       if (jel && jel.aborted) throw megszakitva();
-      const j = kep ? kep.rajzol(nyers, extra.kep) : nyers;
+      const j = kep ? kep.rajzol(kocka, extra.kep) : kocka;
       javult = !!j;
       const v = j && hatter ? hatter.rajz.rajzol(j, maszk, extra.hatter.hatter, extra.hatter.kep) : j;
       if (v) return v;
       await new Promise(function (r) { setTimeout(r, 100); });
-      nyersCtx.drawImage(kocka, 0, 0, w, h);   // a kiesés a vásznat is kiürítheti
     }
     throw new Error(javult ? 'NINCS_HATTER' : 'NINCS_KEPJAVITO');
   }
@@ -275,10 +273,7 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
     for await (const k of kepek.canvasesAtTimestamps(racs.map(function (x) { return Math.max(x.forras, elso); }))) {
       if (jel && jel.aborted) throw megszakitva();
       const { t, forras } = racs[n++];
-      if (k) {
-        nyersCtx.drawImage(k.canvas, 0, 0, w, h);
-        if (kep || hatter) ctx.drawImage(await javitott(k.canvas, forras), 0, 0);
-      }
+      if (k) ctx.drawImage(kep || hatter ? await javitott(k.canvas, forras) : k.canvas, 0, 0, w, h);
       if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h, extra.hely);
       await kockaKi(t, 1 / fps);
       onHalad(Math.min(0.999, n / racs.length));
