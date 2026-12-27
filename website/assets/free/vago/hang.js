@@ -12,12 +12,13 @@ export const MINTA_HZ = 16000;   // a Whisper ezt várja
 /**
  * @param {File} file
  * @param {{teljes?: boolean}} [opciok]  teljes: a zajszűrőnek még egy 48 kHz-es monó másolat is kell (`teljes` mező)
- * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array, olvashatatlan?: boolean }>}
- *   üres pcm = nincs használható hang; olvashatatlan: van hangsáv, de ez a böngésző nem tudja beolvasni
+ * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array, olvashatatlan?: boolean, elo?: { csatornak: Float32Array[], sampleRate: number } }>}
+ *   üres pcm = nincs használható hang; olvashatatlan: van hangsáv, de nem tudjuk beolvasni;
+ *   elo: a 48 kHz-es hang az előnézetnek, ha a <video> elem ezt a hangot nem tudja lejátszani (hang-potlo.js)
  */
 export async function hangKinyer(file, opciok) {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const hosszS = await hossz(input), { sav, olvashatatlan } = await hangSav(input);
+  const hosszS = await hossz(input), { sav, olvashatatlan, potolt } = await hangSav(input);
   const nincs = (o) => ({ pcm: new Float32Array(0), sampleRate: MINTA_HZ, hosszS: hosszS || 0, olvashatatlan: o });
   if (!sav || !(hosszS > 0)) return nincs(olvashatatlan);
   // 12-05: a dekódolt darabokat EGY sávba fűzzük (core/videovago-mag.js osszefuz), és a böngésző
@@ -36,6 +37,10 @@ export async function hangKinyer(file, opciok) {
   const egesz = new AudioBuffer({ length: cel[0].length, numberOfChannels: cs, sampleRate: sr });
   for (let c = 0; c < cs; c++) egesz.copyToChannel(cel[c], c);
   const ki = { pcm: await monoRender(egesz, MINTA_HZ, hosszS), sampleRate: MINTA_HZ, hosszS };
+  if (potolt) {   // 12-27: e nélkül az előnézet néma volna, pedig a kész videónak van hangja
+    try { const b = await render(egesz, TISZTITO_HZ, hosszS, Math.min(2, cs)); ki.elo = { csatornak: Array.from({ length: Math.min(2, cs) }, (_, c) => b.getChannelData(c)), sampleRate: TISZTITO_HZ }; }
+    catch (e) { console.warn('[vago] előnézeti hang:', e); /* nincs rá memória: a kész fájl így is jó */ }
+  }
   // 12-07: a zajszűrő bemenete a TELJES minőségű (48 kHz) hang — a 16 kHz-es Whisper-hangot nem szabad kimenetnek használni
   if (opciok && opciok.teljes) {
     try { ki.teljes = await monoRender(egesz, TISZTITO_HZ, hosszS); }
@@ -44,16 +49,16 @@ export async function hangKinyer(file, opciok) {
   return ki;
 }
 
-// Az AudioBuffer monóra keverve, a megadott mintavételre átmintavételezve (a böngésző végzi).
-async function monoRender(egesz, hz, hosszS) {
-  const ctx = new OfflineAudioContext(1, Math.max(1, Math.ceil(hosszS * hz)), hz);
+// Az AudioBuffer a megadott csatornaszámra keverve és mintavételre átmintavételezve (a böngésző végzi).
+async function render(egesz, hz, hosszS, csat) {
+  const ctx = new OfflineAudioContext(csat, Math.max(1, Math.ceil(hosszS * hz)), hz);
   const src = ctx.createBufferSource();
   src.buffer = egesz;
-  src.connect(ctx.destination);   // több csatornát a böngésző monóra kever
+  src.connect(ctx.destination);   // a csatornákat a böngésző keveri össze
   src.start(0);
-  const kesz = await ctx.startRendering();
-  return kesz.getChannelData(0);
+  return ctx.startRendering();
 }
+async function monoRender(egesz, hz, hosszS) { return (await render(egesz, hz, hosszS, 1)).getChannelData(0); }
 
 // ===================================================================
 // 🎧 HANG TISZTÍTÁSA (GTCRN, @sapphi-red/web-noise-suppressor 0.4.2) — 2026-12-07

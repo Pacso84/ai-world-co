@@ -32,9 +32,10 @@ const ELO_ASZTAL = 1280;   // asztalon (12-25): a nagy és a teljes képernyős 
  * @param {{vaszon:HTMLCanvasElement, play:HTMLElement, elotte:HTMLElement, ido:HTMLElement}} el
  * @param {object} S   a lap szövegei (S.szerk.play, S.szerk.pause)
  * @param {object} st  a szerkesztő élő állapota
- * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, zene():[object, object|null, number], kep():object|null, hatter():object|null, hatterKiesett(motor:object):void, hatterEmber(van:boolean):void, hangKell():boolean, hangElter(igen:boolean):void}} cb
+ * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, potHang():{csatornak:Float32Array[],sampleRate:number}|null, zene():[object, object|null, number], kep():object|null, hatter():object|null, hatterKiesett(motor:object):void, hatterEmber(van:boolean):void, hangKell():boolean, hangElter(igen:boolean):void}} cb
  *   fej: a lejátszófej az idősávon (a darab indexe + forrásidő) · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
  *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj, a Hangszín vagy a zene
+ *   potHang: a videó saját hangja, ha a <video> elem nem tudja lejátszani (hang.js `elo`), különben null
  *   zene: [a zene beállítása, a dal, a kész videó hossza] — a keverő beallit() paraméterei
  *   kep: a most érvényes képjavítás (null = a kép érintetlen)
  *   hatter: a most érvényes háttércsere (hatter-panel.js elo; null = az eredeti háttér)
@@ -345,10 +346,11 @@ export function elonezetLetrehoz(el, S, st, cb) {
   /** Az szóljon, ami a kész fájlba kerül. Háttérmunkából és csúszkáról is hívható: hangkimenetet nem nyit, csak a beállítást adja át. */
   function hangIgazit() {
     if (!elo.video) return;
-    eq.megkerul(!!elo.eredeti);
-    eq.csere(cb.tiszta());
-    eq.beallit(cb.eq());
-    eq.zene(...cb.zene());
+    const pot = elo.eredeti && cb.potHang();   // 12-27: a <video> elem ezt a hangot nem tudja, így a ◫ alatt is ez az eredeti (hangszín és zene nélkül)
+    eq.megkerul(!!elo.eredeti && !pot);
+    eq.csere(pot || cb.tiszta() || cb.potHang());
+    eq.beallit(pot ? null : cb.eq());
+    eq.zene(...(pot ? [null, null, 0] : cb.zene()));
   }
 
   /** A hanglánc EGYETLEN indítója: egy koppintás vagy billentyű a szerkesztőben, ha a videó játszik és a hang be van állítva (a ▶ is ide jut,
@@ -356,7 +358,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
    *  12-21 (végső átnézés, I1): ha a lánc egyszer felépült, az elem hangja a Zaj és a Hangszín „Ki”-je mellett is csak rajta át szól —
    *  egy rendszer-megszakítás (hívás, appváltás) után a koppintásnak ilyenkor is folytatnia kell, különben a videó némán fut. */
   function hangGesztus() {
-    if (elo.video && !elo.video.paused && (cb.hangKell() || eq.atvett())) eq.gesztus();
+    if (elo.video && !elo.video.paused && (cb.hangKell() || cb.potHang() || eq.atvett())) eq.gesztus();
   }
   ['pointerdown', 'pointerup', 'click', 'keydown'].forEach((n) => el.app.addEventListener(n, hangGesztus));
 

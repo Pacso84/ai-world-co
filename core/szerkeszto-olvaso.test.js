@@ -63,7 +63,7 @@ export class AudioBufferSink {   // 0,1 mp-es darabok; 2 darabbal jár előre
     }
   }
 }`;
-const { kockak, egyKocka, hangDarabok, hangSav, hossz } = await import(adat(readFileSync(join(VAGO, 'olvaso.js'), 'utf8').replace(/from '\.\/lib\/mediabunny\.min\.mjs'/, 'from ' + JSON.stringify(adat(LIB)))));
+const { kockak, egyKocka, hangDarabok, hangSav, hossz } = await import(adat(readFileSync(join(VAGO, 'olvaso.js'), 'utf8').replace(/from '\.\/lib\/mediabunny\.min\.mjs'/, 'from ' + JSON.stringify(adat(LIB))).replace("'./hang-potlo.js'", JSON.stringify(adat('export const potSav = async (l) => { globalThis.__pot = (globalThis.__pot || 0) + 1; return l.find((s) => s.nev === "p") || null; }, sajat = async (s) => s.nev === "p";')))));
 
 const sav = (o = {}) => Object.assign({ db: 60, rossz: [], modok: [], dek: 0, nyitott: 0 }, o);
 const racs = (a, b) => Array.from({ length: b - a }, (_, i) => (a + i) / 10);
@@ -145,6 +145,9 @@ await t('🔊 az első olvasható hangsáv (iPhone: térhatású + sima sáv); h
   assert.deepEqual(await hangSav(be([a, b], b)), { sav: b, olvashatatlan: false }, 'az elsődleges az első');
   assert.equal((await hangSav(be([r, d, a]))).sav, a); assert.deepEqual(await hangSav(be([r, d])), { sav: null, olvashatatlan: true });
   assert.deepEqual(await hangSav(be([])), { sav: null, olvashatatlan: false });
+  // 12-27: a saját dekódoló (hang-potlo.js) csak akkor jön, ha a böngésző egyiket sem tudja
+  const p = hs('p', false); globalThis.__pot = 0; assert.equal((await hangSav(be([p, a]))).sav, a); assert.equal((await hangSav(be([]))).sav, null); assert.equal(globalThis.__pot, 0, 'fölöslegesen nem töltődik le');
+  assert.deepEqual(await hangSav(be([r, p])), { sav: p, olvashatatlan: false, potolt: true }); assert.equal((await hangSav(be([hs('p', true)]))).potolt, true, 'a második videónál is');
 });
 await t('⏱️ félbeszakadt MP4: ha a könyvtár 0 hosszt mond, a megmaradt csomagokból számol; különben nem olvassa végig', async () => {
   const f = (d, l) => ({ computeDuration: async () => { if (d === 'dob') throw new Error('x'); return d; }, getTracks: async () => l.map(csomagok => ({ csomagok })) });

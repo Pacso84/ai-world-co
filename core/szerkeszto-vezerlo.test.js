@@ -680,6 +680,21 @@ t('🔊 olvashatatlan hang, nem menthető hang, sérült rész: mindegyikről sz
   w.opc('csend', 'ki'); await w.lep(); await kesz(w, 1); assert.equal(w.allapot(), 'Kész', 'a jelzés az elkészült fájlhoz tartozik');
 });
 
+t('🔊 a böngészőnek ismeretlen hang (AC-3, AMR): az előnézet a saját dekódolónk hangját adja, a ◫ alatt is; a kész fájl nem ebből készül; új fájlnál eltűnik', async () => {
+  const v = await indit(), elo = { csatornak: [new Float32Array(288000).fill(0.4), new Float32Array(288000).fill(0.4)], sampleRate: 48000 };
+  await v.valaszt(fajl('ac3.mp4')); v.hang[0].ok(Object.assign(beszed(), { elo })); await nyugszik();
+  assert.notEqual(v.allapot(), SZ.szerk.hangJelzes.nemOlvas, 'a hang megvan: nincs mire figyelmeztetni');
+  const sajat = (h, mi) => { assert.deepEqual(h.map(x => [x.mi, x.hz, x.elso]), [['puffer', 48000, Math.fround(0.4)]], mi); return h[0].db; };
+  jatszik(v); assert.deepEqual(sajat(szol(v), 'lejátszás'), [0, 0, 0, 0, 0], 'beállított Zaj és Hangszín nélkül is szól');
+  assert.equal(v.ctxk[0].forrasok.at(-1).buffer.numberOfChannels, 2, 'sztereó marad');
+  v.opc('eq', 'mely'); assert.ok(sajat(szol(v), 'hangszínnel').some(Boolean));
+  v.$('szElotte').esemeny('pointerdown', { button: 0, pointerId: 1 }); assert.deepEqual(sajat(szol(v), '◫'), [0, 0, 0, 0, 0], 'a ◫ alatt az eredeti: hangszín nélkül, de nem némán');
+  v.$('szElotte').esemeny('pointerup'); assert.ok(sajat(szol(v), '◫ után').some(Boolean));
+  v.$('szZajEredeti').click(); const r = szol(v); assert.deepEqual(r.map(x => [x.hz, x.hossz, x.elso]), [[48000, 5, Math.fround(0.4)]], 'az „Eredeti hang” is ebből, teljes minőségben');
+  await v.lep(); assert.equal(v.renderek.at(-1).tiszta, null, 'a kész fájl a kódolóban, az eredeti sztereó hangból készül');
+  await v.valaszt(fajl('sima.mp4')); v.hang[1].ok(beszed()); await nyugszik(); jatszik(v); assert.deepEqual(szol(v).map(x => x.mi), ['video']);
+});
+
 t('🖼️ tekerés után a később megjelenő új kocka is kirajzolódik (a seeked néha előbb jön); húzásnál egyszer, lejátszás közben nem', async () => {
   const el = [], P = Elem.prototype;
   P.requestVideoFrameCallback = f => el.push(f); P.cancelVideoFrameCallback = i => { if (i) el[i - 1] = null; };

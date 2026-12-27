@@ -61,7 +61,7 @@ async function fut(lista, extra, forras = {}) {
       };
     }
   };
-  const lib = adat(LIB + '//' + Math.random()), csere = { './lib/mediabunny.min.mjs': lib, './olvaso.js': adat(olvas('olvaso.js').replace("'./lib/mediabunny.min.mjs'", JSON.stringify(lib))), './hang-atalakit.js': corebol('hang-atalakit.js'), './felirat-rajz.js': adat('export const feliratRajzol = () => { (globalThis.__k.rajz = globalThis.__k.rajz || []).push("felirat"); }, aktivSor = () => null;'), './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
+  const lib = adat(LIB + '//' + Math.random()), csere = { './lib/mediabunny.min.mjs': lib, './olvaso.js': adat(olvas('olvaso.js').replace("'./lib/mediabunny.min.mjs'", JSON.stringify(lib)).replace("'./hang-potlo.js'", JSON.stringify(adat('export const potSav = async () => null, sajat = async () => false;')))), './hang-atalakit.js': corebol('hang-atalakit.js'), './felirat-rajz.js': adat('export const feliratRajzol = () => { (globalThis.__k.rajz = globalThis.__k.rajz || []).push("felirat"); }, aktivSor = () => null;'), './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
     './kepjavito.js': adat('export const kepjavitoLetrehoz = (...a) => globalThis.__k.kepjavito(...a);'), './mag.js': corebol('videovago-mag.js'), './szerkeszto-hatter.js': corebol('szerkeszto-hatter.js'), './h264-vagas.js': corebol('h264-vagas.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
     './zene.js': adat(K.nincsModul ? 'throw new Error("halozat");//' + Math.random() : 'export const zeneKever = (...a) => globalThis.__k.kever(...a);') };
   const { renderel } = await import(adat(olvas('kodolo.js').replace(/(from |import\()'(\.[^']+)'/g, (m, e, u) => e + JSON.stringify(csere[u])) + '\n//' + Math.random()));

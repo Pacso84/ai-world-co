@@ -78,7 +78,7 @@ const st = {
   szavak: null, sorok: [],   // a felismert, javított szavak (eredeti idő; null = nincs); a képre kerülő sorok
   tiszta: null,           // a zajszűrt hang { pcm, sampleRate }: a FÁJLHOZ tartozik, Ki → Be nem számol újra
   zeneDal: null,          // a dal { nev, buffer, hullam }: a fájlhoz tartozik, a történetben csak a beállításai vannak
-  nemOlvas: false,        // van hangja, de ez a böngésző nem tudja beolvasni
+  nemOlvas: false, potHang: null,   // van hangja, de nem tudjuk beolvasni · csak a saját dekódolónk tudta (hang-potlo.js): az előnézetben ez szól
   varni: false,           // a felirat / a zajszűrés még dolgozik: a régi beállítással készült fájl sem tölthető le
   figy: {},               // figyelmeztetések kulcs szerint (figyelmeztet)
   beall: ujBeall(), tort: null
@@ -274,7 +274,7 @@ function reset(beall = ujBeall()) {
   elonezet.leallit();
   belyeg.torol();
   vago.uj();
-  Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], tiszta: null, figy: {}, nemOlvas: false, beall, tort: tortenetUj(beall) });
+  Object.assign(st, { file: null, hosszS: 0, elemzes: '', pcm16: null, rms: null, hullam: [], tiszta: null, figy: {}, nemOlvas: false, potHang: null, beall, tort: tortenetUj(beall) });
   el.app.dataset.allapot = 'ures';
   el.nev.textContent = '';
   el.kerdes.hidden = true;
@@ -325,7 +325,7 @@ async function elemez(file, gen) {
   let h = null;
   try { h = await hangKinyer(file); } catch (e) { console.warn('[szerkeszto] hang:', e); }
   if (gen !== st.gen) return;
-  st.nemOlvas = !!h && !!h.olvashatatlan;
+  Object.assign(st, { nemOlvas: !!h && !!h.olvashatatlan, potHang: (h && h.elo) || null });
   if (h) {
     if (h.hosszS) hosszIgazit(h.hosszS);
     st.pcm16 = h.pcm;
@@ -342,7 +342,7 @@ async function elemez(file, gen) {
 // ── az előnézet (elonezet.js): a `st`-t csak olvassa ─────────────────────────────────────
 const elonezet = elonezetLetrehoz(el, S, st, {
   fej(k, forras) { idosav.fej(k, forras); vago.gombok(); }, vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet),
-  indul: () => hallgato.stop(), kep: () => kep.elo(), hatter: () => hatter.elo(), hatterKiesett: (m) => hatter.kiesett(m), hatterEmber: (van) => hatter.ember(van), zene: () => zene.elo(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang,
+  indul: () => hallgato.stop(), kep: () => kep.elo(), hatter: () => hatter.elo(), hatterKiesett: (m) => hatter.kiesett(m), hatterEmber: (van) => hatter.ember(van), zene: () => zene.elo(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang, potHang: () => st.potHang,
   hangKell: () => st.beall.zaj !== 'ki' || st.beall.eq !== 'ki' || zene.hangKell(),
   hangElter: (igen) => figyelmeztet('eloHang', igen ? S.szerk.eloHang : '')
 });

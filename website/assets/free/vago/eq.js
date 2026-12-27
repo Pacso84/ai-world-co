@@ -56,7 +56,7 @@ export function eqElo(media, elter, keveroKeszit) {
   let kotesHiba = false;   // az átvett hangot nem sikerült a szűrőkre kötni → közvetlenül szól; a következő gesztus() újra próbálja
   let alvas = 0, altatva = false;   // az elaltatás időzítője; mi altattuk el (a suspend() még úton is lehet)
 
-  let csereHang = null;    // { pcm, sampleRate }: ez szól az elem saját hangja helyett
+  let csereHang = null;    // { pcm, sampleRate } (monó) vagy { csatornak, sampleRate }: ez szól az elem saját hangja helyett
   let puffer = null;       // ugyanez AudioBufferként (a lánc létrejötte után)
   let szolo = null;        // { node, eltolas }: a most szóló puffer; eltolas = a hang ideje mínusz a kontextus órája
 
@@ -88,8 +88,8 @@ export function eqElo(media, elter, keveroKeszit) {
     puffer = null;
     if (!csereHang) return;
     try {
-      const b = new AudioBuffer({ length: csereHang.pcm.length, numberOfChannels: 1, sampleRate: csereHang.sampleRate });
-      b.copyToChannel(csereHang.pcm, 0);
+      const cs = csereHang.csatornak || [csereHang.pcm], b = new AudioBuffer({ length: cs[0].length, numberOfChannels: cs.length, sampleRate: csereHang.sampleRate });
+      cs.forEach(function (x, c) { b.copyToChannel(x, c); });
       puffer = b;
     } catch (e) { console.warn('[eq] a szűrt hang előnézete:', e); /* nem fért a memóriába: az eredeti szól, a kész fájl így is a szűrt hangot kapja */ }
   }

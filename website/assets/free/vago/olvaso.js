@@ -8,11 +8,11 @@ const UJRA_MAX = 3;          // ennyiszer próbáljuk egy helyben újra az elvet
 const FOLYTATAS_S = 0.5;     // ennél nagyobb ugrás: másik jelenet, az utolsó kép nem tartható ki rá
 const ABLAK_S = 0.25, RAFUTAS_S = 0.06, JO_ABLAK = 8;   // sérült hang: ekkora részek; a dekódoló bemelegedése; ennyi jó rész után újra egyben
 
-function megallt(jel) { if (jel && jel.aborted) { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; throw e; } }
+export function megallt(jel) { if (jel && jel.aborted) { const e = new Error('MEGSZAKITVA'); e.name = 'AbortError'; throw e; } }
 /** A rendszer vette el a dekódolót (háttérbe tett lap, sok megnyitott videó): a fájl ép. */
 const elvett = (e) => /InvalidState|QuotaExceeded|reclaim/i.test(e.name + ' ' + e.message);
 /** Maga a fájl tűnt el vagy zárult el: itt nincs mit átugrani. */
-const eltunt = (e) => /NotReadable|NotFound|NotAllowed|Security/.test(e.name);
+export const eltunt = (e) => /NotReadable|NotFound|NotAllowed|Security/.test(e.name);
 
 /**
  * A kért időpontok képei, ugyanannyi és ugyanabban a sorrendben. Az időpontok visszafelé is ugorhatnak (átrendezett darabok).
@@ -113,6 +113,7 @@ export async function egyKocka(sav, meret, t, opc) {
  * a hívó az időbélyegek szerint helyezi el a darabokat, így ott csend lesz, és semmi nem csúszik el.
  */
 export async function* hangDarabok(sav, tol, ig, { jel, serult } = {}) {
+  if (sav.darabok) { yield* sav.darabok(tol, ig, { jel, serult }); return; }   // hang-potlo.js: a könyvtár nem ismeri ezt a hangot
   let t = tol, utolso = -Infinity, jo = JO_ABLAK, elozoRossz = false, elvettDb = 0, szolt = false;
   while (t < ig) {
     const egyben = jo >= JO_ABLAK, veg = egyben ? ig : Math.min(ig, t + ABLAK_S);
@@ -139,11 +140,22 @@ export async function* hangDarabok(sav, tol, ig, { jel, serult } = {}) {
   }
 }
 
-/** Az első olvasható hangsáv, az elsődlegessel kezdve (az új iPhone a térhatású mellé sima sávot is ment). */
+let potlo = null;   // a hang-potlo.js, miután egyszer kellett
+
+/** Az első olvasható hangsáv, az elsődlegessel kezdve (az új iPhone a térhatású mellé sima sávot is ment). Ha a böngésző egyiket sem ismeri,
+ *  a saját dekódolóink (hang-potlo.js) következnek; `potolt`: a <video> elem ezt a hangot nem adja, az előnézetnek külön kell. */
 export async function hangSav(input) {
   const elso = await input.getPrimaryAudioTrack(), mind = await input.getAudioTracks();
-  for (const s of [elso, ...mind.filter((x) => x !== elso)]) {
-    try { if (s && await s.canDecode()) return { sav: s, olvashatatlan: false }; } catch (e) { /* a következő sáv */ }
+  const sorban = [elso, ...mind.filter((x) => x !== elso)].filter(Boolean), jo = (sav, potolt) => Object.assign({ sav, olvashatatlan: false }, potolt && { potolt });
+  for (const s of sorban) {
+    try { if (await s.canDecode()) return jo(s, !!potlo && await potlo.sajat(s)); } catch (e) { /* a következő sáv */ }
+  }
+  if (sorban.length) {
+    try {
+      potlo = await import('./hang-potlo.js');
+      const s = await potlo.potSav(sorban);
+      if (s) return jo(s, true);
+    } catch (e) { console.warn('[szerkeszto] hang-pótló:', e); /* nem töltődött le: hang nélkül, jelezve */ }
   }
   return { sav: null, olvashatatlan: mind.length > 0 };
 }
