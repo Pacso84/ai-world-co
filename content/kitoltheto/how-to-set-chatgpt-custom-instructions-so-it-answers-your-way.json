@@ -1,0 +1,52 @@
+{
+  "slug": "how-to-set-chatgpt-custom-instructions-so-it-answers-your-way",
+  "keszult": "2026-12-27T04:08:32.714Z",
+  "promptok": {
+    "72f6a151e0a0": [
+      {
+        "eredeti": "three",
+        "hely": "how many ideas"
+      },
+      {
+        "eredeti": "lunch",
+        "hely": "your meal type"
+      },
+      {
+        "eredeti": "15 minutes",
+        "hely": "your time limit"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "6254cbfb725f": [
+      {
+        "eredeti": "három",
+        "hely": "az ötletek száma"
+      },
+      {
+        "eredeti": "ebédötletet",
+        "hely": "az étkezés témája"
+      },
+      {
+        "eredeti": "15 percen",
+        "hely": "a főzési időd"
+      }
+    ]
+  },
+  "promptok_es": {
+    "91b7ab4e47d7": [
+      {
+        "eredeti": "tres",
+        "hely": "cuántas ideas quieres"
+      },
+      {
+        "eredeti": "almuerzo",
+        "hely": "tu tema de comida"
+      },
+      {
+        "eredeti": "15 minutos",
+        "hely": "tu tiempo máximo"
+      }
+    ]
+  }
+}

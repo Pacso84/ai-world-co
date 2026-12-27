@@ -1,0 +1,88 @@
+{
+  "slug": "create-a-custom-genmoji-of-a-friend-or-pet-for-your-next-message",
+  "keszult": "2026-12-27T04:08:32.714Z",
+  "promptok": {
+    "1fd7a653e2b0": [
+      {
+        "eredeti": "sunglasses",
+        "hely": "your accessory"
+      },
+      {
+        "eredeti": "coffee cup",
+        "hely": "your object"
+      }
+    ],
+    "26efff30f46a": [
+      {
+        "eredeti": "fluffy orange tabby cat",
+        "hely": "your pet description"
+      },
+      {
+        "eredeti": "tiny wizard hat",
+        "hely": "your accessory"
+      }
+    ],
+    "864fbced984b": [
+      {
+        "eredeti": "blue",
+        "hely": "your color"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "a27b00457a17": [
+      {
+        "eredeti": "napszemüveget",
+        "hely": "a kedvenc kiegészítőd"
+      },
+      {
+        "eredeti": "csésze kávét",
+        "hely": "a kedvenc italod"
+      }
+    ],
+    "c56a171e192f": [
+      {
+        "eredeti": "macska",
+        "hely": "a kedvenc állatod"
+      },
+      {
+        "eredeti": "varázslósüveggel",
+        "hely": "a kedvenc tárgyad"
+      }
+    ],
+    "b7583da13c88": [
+      {
+        "eredeti": "kék",
+        "hely": "a kedvenc színed"
+      },
+      {
+        "eredeti": "süveg",
+        "hely": "a fejfedőd"
+      }
+    ]
+  },
+  "promptok_es": {
+    "b93b549fdf07": [
+      {
+        "eredeti": "café",
+        "hely": "tu bebida favorita"
+      }
+    ],
+    "48cf3bc503fd": [
+      {
+        "eredeti": "gato",
+        "hely": "tu mascota"
+      },
+      {
+        "eredeti": "sombrerito",
+        "hely": "tu accesorio"
+      }
+    ],
+    "296e1f07dc25": [
+      {
+        "eredeti": "azul",
+        "hely": "tu color favorito"
+      }
+    ]
+  }
+}

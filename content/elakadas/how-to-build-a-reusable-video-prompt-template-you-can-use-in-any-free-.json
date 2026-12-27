@@ -1,0 +1,72 @@
+{
+  "slug": "how-to-build-a-reusable-video-prompt-template-you-can-use-in-any-free-",
+  "probalva": "2026-12-27T04:08:05.083Z",
+  "doboz": {
+    "keszult": "2026-12-27T04:08:05.083Z",
+    "enHash": "fc6ab2542451378f29961ab6d8439891d2278f4c",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/16126339": "Generate videos with Gemini Apps - Computer",
+      "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq": "ChatGPT Free Tier FAQ"
+    },
+    "en": [
+      {
+        "symptom": "Gemini removed my video, or didn't generate it at all.",
+        "why": "Gemini Apps may remove videos when Google's systems detect a possible violation of Google's Terms of Service, including the Prohibited Use Policy.",
+        "fix": "In Gemini: Do not generate or share videos to deceive, harass, or harm others. Use your discretion before you rely on, publish, or use videos that Gemini Apps generate.",
+        "source": "https://support.google.com/gemini/answer/16126339"
+      },
+      {
+        "symptom": "My Gemini video is too short or too long for what I need.",
+        "why": "Videos can be from 3 seconds to up to 10 seconds long or up to 15 seconds for users with an AI Ultra subscription. Video length is set by the plan you have.",
+        "fix": "In Gemini: After generating a video, enter a prompt to extend the video length up to another 10 seconds. Extending is available across the full video.",
+        "source": "https://support.google.com/gemini/answer/16126339"
+      },
+      {
+        "symptom": "A ChatGPT summary dropped the exact wording of my fixed style phrase.",
+        "why": "A summary that carries over may leave out an earlier instruction or the exact wording of something you wrote. That summary can bring over some context.",
+        "fix": "In ChatGPT: Start a separate chat from the sidebar. Send just the question or passage you want to work on, and add earlier instructions as you need them.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Gemini eltávolította a videómat, vagy egyáltalán nem is készítette el.",
+        "why": "A Gemini Apps eltávolíthat videókat, amikor a Google rendszerei a Google Általános Szerződési Feltételeinek lehetséges megsértését észlelik, beleértve a Prohibited Use Policy megsértését is.",
+        "fix": "A Geminiben: Ne készíts vagy ossz meg videókat mások megtévesztésére, zaklatására vagy bántalmazására. Mérlegeld körültekintően, mielőtt a Gemini Apps által készített videókra hagyatkozol, közzéteszed vagy felhasználod őket.",
+        "source": "https://support.google.com/gemini/answer/16126339"
+      },
+      {
+        "symptom": "A Gemini-videóm túl rövid vagy túl hosszú ahhoz, amire szükségem van.",
+        "why": "A videók hossza 3 másodperctől legfeljebb 10 másodpercig, illetve AI Ultra-előfizetéssel rendelkező felhasználóknál legfeljebb 15 másodpercig terjedhet. A videó hosszát az általad használt csomag határozza meg.",
+        "fix": "A Geminiben: Miután elkészítettél egy videót, írj be egy promptot, amellyel a videó hossza további legfeljebb 10 másodperccel meghosszabbítható. A meghosszabbítás a teljes videó hosszában elérhető.",
+        "source": "https://support.google.com/gemini/answer/16126339"
+      },
+      {
+        "symptom": "A ChatGPT összefoglalója kihagyta a rögzített stílusmondatom pontos megfogalmazását.",
+        "why": "Az átvitt összefoglaló kihagyhat egy korábbi utasítást vagy valaminek a pontos megfogalmazását, amit leírtál. Az összefoglaló bizonyos háttérinformációkat átvihet.",
+        "fix": "A ChatGPT-ben: Indíts külön csevegést az oldalsávból. Csak azt a kérdést vagy szövegrészletet küldd el, amelyen dolgozni szeretnél, és szükség szerint add hozzá a korábbi utasításokat.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Gemini eliminó mi video o no lo generó en absoluto.",
+        "why": "Gemini Apps puede eliminar videos cuando los sistemas de Google detectan una posible infracción de las Condiciones del Servicio de Google, incluida la Política de uso prohibido.",
+        "fix": "En Gemini: No generes ni compartas videos para engañar, acosar o perjudicar a otras personas. Usa tu criterio antes de basarte en videos generados por Gemini Apps, publicarlos o utilizarlos.",
+        "source": "https://support.google.com/gemini/answer/16126339"
+      },
+      {
+        "symptom": "Mi video de Gemini es demasiado corto o demasiado largo para lo que necesito.",
+        "why": "Los videos pueden durar desde 3 segundos hasta un máximo de 10 segundos, o hasta 15 segundos para usuarios con una suscripción AI Ultra. La duración del video la determina el plan que tienes.",
+        "fix": "En Gemini: Después de generar un video, escribe una instrucción para ampliar su duración hasta otros 10 segundos. La ampliación está disponible en todo el video.",
+        "source": "https://support.google.com/gemini/answer/16126339"
+      },
+      {
+        "symptom": "Un resumen de ChatGPT omitió la redacción exacta de mi frase de estilo fija.",
+        "why": "Un resumen que se transfiere puede omitir una instrucción anterior o la redacción exacta de algo que escribiste. Ese resumen puede conservar parte del contexto.",
+        "fix": "En ChatGPT: Inicia un chat separado desde la barra lateral. Envía solo la pregunta o el fragmento en el que quieras trabajar y añade las instrucciones anteriores cuando las necesites.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ]
+  }
+}

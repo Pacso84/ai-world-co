@@ -1,6 +1,6 @@
 {
   "slug": "organise-your-work-with-claude-projects-a-step-by-step-beginner-s-guid",
-  "keszult": "2026-11-17T17:20:18.231Z",
+  "keszult": "2026-12-27T04:08:32.714Z",
   "promptok": {
     "64d994a6949b": [
       {
@@ -16,6 +16,20 @@
       {
         "eredeti": "three",
         "hely": "number of options"
+      }
+    ],
+    "6f5b99809199": [
+      {
+        "eredeti": "campaign brief",
+        "hely": "your document type"
+      },
+      {
+        "eredeti": "five",
+        "hely": "number of bullets"
+      },
+      {
+        "eredeti": "three",
+        "hely": "number of headlines"
       }
     ]
   },
@@ -35,6 +49,20 @@
         "eredeti": "három",
         "hely": "a kért címsorok száma"
       }
+    ],
+    "327a459585f0": [
+      {
+        "eredeti": "kampány",
+        "hely": "a projekted"
+      },
+      {
+        "eredeti": "öt",
+        "hely": "a pontok száma"
+      },
+      {
+        "eredeti": "három",
+        "hely": "a címsorok száma"
+      }
     ]
   },
   "promptok_es": {
@@ -52,6 +80,20 @@
       {
         "eredeti": "tres",
         "hely": "cantidad de titulares"
+      }
+    ],
+    "db79905ab413": [
+      {
+        "eredeti": "campaña",
+        "hely": "tu proyecto"
+      },
+      {
+        "eredeti": "cinco",
+        "hely": "cuántos puntos"
+      },
+      {
+        "eredeti": "tres",
+        "hely": "cuántos titulares"
       }
     ]
   }

@@ -922,6 +922,7 @@
     "emojik",
     "emojikat",
     "emojiként",
+    "emojira",
     "emojisorok",
     "emojit",
     "emojival",
@@ -2075,6 +2076,7 @@
     "nagyobbahoz",
     "nagysebességű",
     "nagyteljesítményű",
+    "nagyítgatva",
     "namecheap",
     "napirendsegéddévé",
     "napről",
@@ -3356,6 +3358,7 @@
     "videómemóriájába",
     "videóminőséget",
     "videóprojektjedben",
+    "videóprompt-sablont",
     "videópromptra",
     "videóstream",
     "vietnami",
@@ -6913,11 +6916,16 @@
       "correct": "bokmål",
       "at": "2026-12-09",
       "mondattal": true
+    },
+    "lekicsinyednek": {
+      "correct": "lecsökkennek vagy kisebbednek",
+      "at": "2026-12-27",
+      "mondattal": true
     }
   },
   "scan": {
-    "at": "2026-12-26",
-    "files": 1096,
-    "candidates": 0
+    "at": "2026-12-27",
+    "files": 1097,
+    "candidates": 4
   }
 }

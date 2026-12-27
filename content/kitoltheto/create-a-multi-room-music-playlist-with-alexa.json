@@ -1,11 +1,22 @@
 {
   "slug": "create-a-multi-room-music-playlist-with-alexa",
-  "keszult": "2026-11-14T14:50:21.505Z",
+  "keszult": "2026-12-27T04:08:32.714Z",
   "promptok": {
     "2fa5c0d0c8a9": [
       {
         "eredeti": "dinner playlist",
         "hely": "your playlist name"
+      }
+    ],
+    "acb14a6bdf88": [],
+    "92dac1e2d0df": [
+      {
+        "eredeti": "dinner playlist",
+        "hely": "your playlist name"
+      },
+      {
+        "eredeti": "downstairs",
+        "hely": "your room"
       }
     ]
   },
@@ -15,9 +26,36 @@
         "eredeti": "vacsora",
         "hely": "a lejátszási listád neve"
       }
+    ],
+    "4435033f849d": [],
+    "cf1381ce089a": [
+      {
+        "eredeti": "dinner playlist",
+        "hely": "a lejátszási listád neve"
+      },
+      {
+        "eredeti": "downstairs",
+        "hely": "a szobád neve"
+      }
     ]
   },
   "promptok_es": {
-    "30bb47a43175": []
+    "30bb47a43175": [],
+    "e20192bcd401": [
+      {
+        "eredeti": "everywhere",
+        "hely": "tu habitación"
+      }
+    ],
+    "22179c403c8b": [
+      {
+        "eredeti": "dinner",
+        "hely": "tu tipo de lista"
+      },
+      {
+        "eredeti": "downstairs",
+        "hely": "tu planta de casa"
+      }
+    ]
   }
 }
