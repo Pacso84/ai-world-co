@@ -6,7 +6,7 @@
 //
 // Minden változtatás egy `beallitas({ darabok })` = EGY lépés a történetben. A KIJELÖLÉS nem szerkesztés: nem lép, a darab id-jén ül
 // (áthelyezéskor vele megy, ↶ után eltűnt darabnál megszűnik).
-import { darabLista, darabVag, darabTorol, darabDuplaz, darabMozgat, darabVagasok, csendValt, tengelyHossz } from './szerkeszto-idovonal.js';
+import { darabLista, darabVag, darabTorol, darabDuplaz, darabMozgat, darabVagasok, csendValt, tengelyHossz, serultKivag } from './szerkeszto-idovonal.js';
 import { mmss } from './idosav.js';
 
 /**
@@ -55,6 +55,16 @@ export function darabokLetrehoz(el, S, st, cb) {
     if (!uj) return;
     lep(uj, lista()[k].id === kijeloltId ? '' : kijeloltId);
     cb.lattat(Math.min(k, uj.length - 1), true);   // a fókusz a helyére lépő darabra: a gomb, amin állt, most tiltva
+  }
+
+  /** ⚠️ Az összes sérült rész ki, egyetlen lépésben. Van-e mit (és marad-e utána videó): `proba`. */
+  function serultKi(reszek, proba) {
+    const elotte = lista(), uj = szabad() && serultKivag(elotte, reszek, proba ? () => '' : ujId);
+    if (!uj || proba) return !!uj;
+    const k = uj.findIndex((d, i) => !elotte[i] || d.id !== elotte[i].id || d.start !== elotte[i].start || d.end !== elotte[i].end);
+    lep(uj);
+    cb.lattat(Math.max(0, Math.min(k, uj.length - 1)), true);   // a gomb eltűnik: a fókusz az első vágás darabjára
+    return true;
   }
 
   function mozgat(honnan, hova) {
@@ -121,7 +131,7 @@ export function darabokLetrehoz(el, S, st, cb) {
   el.balra.addEventListener('click', () => mozgat(kijelolt(), kijelolt() - 1));
   el.jobbra.addEventListener('click', () => mozgat(kijelolt(), kijelolt() + 1));
 
-  return { frissit, gombok, kijelol, kijelolt, szabad, vagasValt, mozgat, torol, csendInfo,
+  return { frissit, gombok, kijelol, kijelolt, szabad, vagasValt, mozgat, torol, serultKi, csendInfo,
     /** Új fájl: a kijelölés elfelejtve. */
     uj() { kijeloltId = ''; }
   };

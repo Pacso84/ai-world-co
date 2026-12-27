@@ -9,7 +9,7 @@ import { javitottakPotlasa } from './szerkeszto-mag.js';
 import * as I from './szerkeszto-idovonal.js';
 const {
   MIN_MEGTART_S, RAHAGYAS_S, darabLista, darabVag, darabTorol, darabDuplaz, darabMozgat, darabCsendek, csendValt,
-  lejatszasiLista, listaHossz, listaEltolas, tengelyHossz, tengelyBol, tengelyre, aktivSzakasz, szavakListan, darabVagasok, darabIgazit
+  lejatszasiLista, listaHossz, listaEltolas, tengelyHossz, tengelyBol, tengelyre, aktivSzakasz, szavakListan, darabVagasok, darabIgazit, serultEgyben, serultListan, serultKivag
 } = I;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -231,6 +231,40 @@ t('📏 darabIgazit: a videó pontosított hosszához a régi végig érő darab
   assert.equal(darabIgazit([d[0]], 10, 3), null, 'nem maradt darab → a vágatlan videó');
   assert.equal(darabIgazit(null, 10, 9), null);
   assert.equal(d[0].end, 10, 'a bemenet érintetlen');
+});
+
+// ⚠️ 12-27 (sérült részek)
+const D = (id, start, end, visszavont = []) => ({ id, start, end, visszavont });
+const R = (...l) => l.map(([start, end]) => ({ start, end }));
+const ki = (d, r) => { let n = 0; const x = serultKivag(fagyaszt(d), fagyaszt(r), () => 'u' + (++n)); return x && x.map((y) => [y.id, y.start, y.end]); };
+
+t('⚠️ az egymásba érő sérült részek (kép + hang) egynek számítanak; a listán darabonként, csak ami bele is kerül', () => {
+  assert.deepEqual(serultEgyben(R([5, 6], [1, 2], [1.5, 2.5], [2.52, 3], [4, 4])), R([1, 3], [5, 6]));
+  const l = [{ start: 0, end: 1.5, k: 0 }, { start: 2, end: 4, k: 0 }, { start: 1, end: 2, k: 1 }];
+  assert.deepEqual(serultListan(l, R([1.2, 2.3], [8, 9])), [{ k: 0, start: 1.2, end: 1.5 }, { k: 0, start: 2, end: 2.3 }, { k: 1, start: 1.2, end: 2 }]);
+  assert.deepEqual(serultListan([D('a', 0, 5), D('b', 0, 5)], R([1, 2])), [{ k: 0, start: 1, end: 2 }, { k: 1, start: 1, end: 2 }], 'darabokon is, a másolatban újra');
+  assert.deepEqual(serultListan([{ start: 0, end: 2, k: 0 }, { start: 2, end: 4, k: 1 }], R([2, 3])).map((x) => x.k), [1], 'a határon érintkező rész nem számít');
+});
+
+t('⚠️ kivágás: az eredeti id az első maradéké, a visszatett csendek mindkettőben megmaradnak; a bemenet nem változik', () => {
+  assert.deepEqual(ki([D('d0', 0, 10)], R([3, 4])), [['d0', 0, 3], ['u1', 4, 10]]);
+  assert.deepEqual(ki([D('d0', 0, 10)], R([3, 4], [6, 7], [3.5, 4.5])), [['d0', 0, 3], ['u1', 4.5, 6], ['u2', 7, 10]]);
+  assert.deepEqual(ki([D('d0', 0, 10)], R([0, 4])), [['d0', 4, 10]], 'sérült kezdet'); assert.deepEqual(ki([D('d0', 0, 10)], R([8, Infinity])), [['d0', 0, 8]], 'a videó végéig');
+  const x = serultKivag([D('d0', 0, 10, [1, 2])], R([3, 4]), () => 'u'); assert.deepEqual(x.map((d) => d.visszavont), [[1, 2], [1, 2]]); assert.notEqual(x[0].visszavont, x[1].visszavont);
+});
+
+t('⚠️ kivágás vágott, átrendezett, duplázott darabokból: minden másolatból; az ép darab ugyanaz az objektum', () => {
+  const d = [D('c', 6, 10), D('a', 0, 3), D('b', 3, 6), D('a2', 0, 3)];
+  assert.deepEqual(ki(d, R([1, 2], [3, 6])), [['c', 6, 10], ['a', 0, 1], ['u1', 2, 3], ['a2', 0, 1], ['u2', 2, 3]]);
+  const x = serultKivag(d, R([1, 2]), () => 'u'); assert.equal(x[0], d[0]);
+  assert.deepEqual(serultListan(serultKivag(d, R([1, 2], [3, 6]), () => 'u'), R([1, 2], [3, 6])), [], 'utána nincs több sérült rész');
+});
+
+t('⚠️ kivágás: a túl rövid maradék kiesik; ha semmi nem maradna vagy nincs mit kivágni: null', () => {
+  assert.deepEqual(ki([D('d0', 0, 10)], R([0.1, 4], [4.1, 5])), [['d0', 5, 10]]);
+  assert.equal(ki([D('d0', 0, 10)], R([0, 10])), null); assert.equal(ki([D('d0', 0, 10)], R([0.1, 9.9])), null, 'csak morzsák maradnának');
+  assert.equal(ki([D('d0', 0, 10)], []), null); assert.equal(ki([D('d0', 0, 5)], R([6, 7])), null, 'a sérült rész már nincs a videóban');
+  assert.deepEqual(ki([D('a', 0, 0.1), D('b', 1, 5)], R([2, 3])), [['a', 0, 0.1], ['b', 1, 2], ['u1', 3, 5]], 'a rövid, de ép darab marad');
 });
 
 t('🔒 import nélküli modul; a konstansok egyeznek a videovago-mag-gal', () => {

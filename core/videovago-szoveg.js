@@ -162,8 +162,13 @@ const EN = {
     hangJelzes: {
       nincs: "This video has no sound, so there are no silences to cut and nothing to caption. All the other tools work.",
       nemOlvas: "Your browser can't read this video's sound. You can still edit the video, but the finished file won't have its original sound.",
-      nemMentheto: "This browser can't save the video's sound, so the finished video is silent.",
-      serult: 'Part of this file is damaged. Where it can\'t be read, the picture freezes or the sound goes quiet.'
+      nemMentheto: "This browser can't save the video's sound, so the finished video is silent."
+    },
+    // ⚠️ sérült részek (12-27, serult-panel.js): {l} = időpontok az idősávon, pl. „0:12–0:13, 0:40–0:41”
+    serult: {
+      egy: 'Damaged part: {l}.', tobb: 'Damaged parts: {l}.', meg: '{l} and {n} more',
+      gomb: 'Cut the damaged part', gombok: 'Cut the damaged parts', tipp: 'The picture freezes or the sound goes quiet there. You can undo the cut.',
+      hianyos: 'This file is incomplete. It ends at {a}.'
     },
     csendInfo: '{n} parts cut · {a} → {b}',
     // az idősáv (website/assets/free/vago/idosav.js): sornevek + a kivágott csíkok felolvasott szövege
@@ -430,8 +435,12 @@ const HU = {
     hangJelzes: {
       nincs: 'Ebben a videóban nincs hang, ezért nincs kivágható csend és feliratozható beszéd. A többi eszköz működik.',
       nemOlvas: 'A böngésződ nem tudja beolvasni ennek a videónak a hangját. A videót így is szerkesztheted, de a kész fájlban nem lesz benne az eredeti hang.',
-      nemMentheto: 'Ez a böngésző nem tudja elmenteni a videó hangját, ezért a kész videó néma.',
-      serult: 'A fájl egy része sérült. Ahol nem olvasható, ott a kép megáll, vagy a hang elhallgat.'
+      nemMentheto: 'Ez a böngésző nem tudja elmenteni a videó hangját, ezért a kész videó néma.'
+    },
+    serult: {
+      egy: 'Sérült rész: {l}.', tobb: 'Sérült részek: {l}.', meg: '{l} és még {n}',
+      gomb: 'Sérült rész kivágása', gombok: 'Sérült részek kivágása', tipp: 'Ott a kép megáll, vagy csend van. A kivágás visszavonható.',
+      hianyos: 'Ez a fájl hiányos: {a}-ig van meg belőle.'
     },
     csendInfo: '{n} rész kivágva · {a} → {b}',
     ido: { video: 'Videó', hang: 'Hang', poz: 'Pozíció a videóban', kivagva: '{a}–{b} kivágva — koppints, ha maradjon', megtartva: '{a}–{b} megtartva — koppints, ha mégis kivágnád' },
@@ -695,8 +704,12 @@ const ES = {
     hangJelzes: {
       nincs: 'Este vídeo no tiene sonido, así que no hay silencios que cortar ni voz que subtitular. Las demás herramientas funcionan.',
       nemOlvas: 'Tu navegador no puede leer el sonido de este vídeo. Puedes editarlo igualmente, pero el archivo final no tendrá el sonido original.',
-      nemMentheto: 'Este navegador no puede guardar el sonido del vídeo, así que el vídeo final no tiene sonido.',
-      serult: 'Una parte de este archivo está dañada. Donde no se puede leer, la imagen se detiene o el sonido se corta.'
+      nemMentheto: 'Este navegador no puede guardar el sonido del vídeo, así que el vídeo final no tiene sonido.'
+    },
+    serult: {
+      egy: 'Parte dañada: {l}.', tobb: 'Partes dañadas: {l}.', meg: '{l} y {n} más',
+      gomb: 'Cortar la parte dañada', gombok: 'Cortar las partes dañadas', tipp: 'Ahí la imagen se detiene o el sonido se corta. Puedes deshacer el corte.',
+      hianyos: 'Este archivo está incompleto: solo llega hasta {a}.'
     },
     csendInfo: '{n} partes cortadas · {a} → {b}',
     ido: { video: 'Imagen', hang: 'Sonido', poz: 'Posición en el vídeo', kivagva: '{a}–{b} cortado: toca para conservarlo', megtartva: '{a}–{b} conservado: toca para cortarlo' },

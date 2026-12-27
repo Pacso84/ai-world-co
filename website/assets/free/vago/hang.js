@@ -12,8 +12,9 @@ export const MINTA_HZ = 16000;   // a Whisper ezt várja
 /**
  * @param {File} file
  * @param {{teljes?: boolean}} [opciok]  teljes: a zajszűrőnek még egy 48 kHz-es monó másolat is kell (`teljes` mező)
- * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array, olvashatatlan?: boolean }>}
+ * @returns {Promise<{ pcm: Float32Array, sampleRate: number, hosszS: number, teljes?: Float32Array, olvashatatlan?: boolean, serult?: {start:number,end:number}[] }>}
  *   üres pcm = nincs használható hang; olvashatatlan: van hangsáv, de ez a böngésző nem tudja beolvasni
+ *   serult: a hang olvashatatlan részei (zajszűrésnél a kódoló már nem olvassa az eredeti hangot, ezért itt derül ki)
  */
 export async function hangKinyer(file, opciok) {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -25,8 +26,9 @@ export async function hangKinyer(file, opciok) {
   // egy 53 s-os videónál 6,6 s volt, így ~25 ms.
   const { sr, csat: cs } = await hangAlak(sav);
   const cel = osszefuz([], sr, cs, hosszS);
+  const serult = [];
   let van = false;
-  for await (const { buffer, timestamp } of hangDarabok(sav, 0, hosszS)) {
+  for await (const { buffer, timestamp } of hangDarabok(sav, 0, hosszS, { serult: (start, end) => serult.push({ start, end }) })) {
     van = true;
     const csatornak = [];
     for (let c = 0; c < Math.min(cs, buffer.numberOfChannels); c++) csatornak.push(buffer.getChannelData(c));
@@ -35,7 +37,7 @@ export async function hangKinyer(file, opciok) {
   if (!van) return nincs(true);
   const egesz = new AudioBuffer({ length: cel[0].length, numberOfChannels: cs, sampleRate: sr });
   for (let c = 0; c < cs; c++) egesz.copyToChannel(cel[c], c);
-  const ki = { pcm: await monoRender(egesz, MINTA_HZ, hosszS), sampleRate: MINTA_HZ, hosszS };
+  const ki = { pcm: await monoRender(egesz, MINTA_HZ, hosszS), sampleRate: MINTA_HZ, hosszS, serult };
   // 12-07: a zajszűrő bemenete a TELJES minőségű (48 kHz) hang — a 16 kHz-es Whisper-hangot nem szabad kimenetnek használni
   if (opciok && opciok.teljes) {
     try { ki.teljes = await monoRender(egesz, TISZTITO_HZ, hosszS); }

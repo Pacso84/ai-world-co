@@ -155,7 +155,7 @@ function zeneJelez(extra) {
  *   `hatter` (12-27): háttércsere (hatter-panel.js kesz: { hatter, kep, motor, rajz }) vagy null; csak a `racs`-os úton, a képjavítás UTÁN, a
  *   felirat ELŐTT. Ha a felismerő vagy a videókártya kiesik, Error('NINCS_HATTER') — eredeti hátterű videó nem készül el csendben: a
  *   látogató azt hiszi, a szobája nem látszik. `nincsEmber()`: szinte egyetlen kockán sem volt ember, a kész videó csupa háttér.
- *   `jelez(kod, mi)` (12-27): 'serult' = a videó egy része olvashatatlan volt (mi: 'kep', ott a kép áll · 'hang', ott csend van) · 'hangNelkul' = a videó hangja nem
+ *   `jelez(kod, mi, hol)` (12-27): 'serult' = a videó egy része olvashatatlan volt (mi: 'kep', ott a kép áll · 'hang', ott csend van; hol: { tol, ig } a forrás idejében, részenként egyszer) · 'hangNelkul' = a videó hangja nem
  *   olvasható vagy nem kódolható, a kész videóból kimaradt. Mindegyik legfeljebb egyszer.
  * @returns {Promise<Blob>} video/mp4
  */
@@ -178,8 +178,8 @@ async function keszit(kiegeszit, file, megt, sorok, stilus, onHalad, jel, tiszta
   const vSav = await input.getPrimaryVideoTrack();
   if (!vSav) throw new Error('NINCS_VIDEO');
   const { sav: aSav, olvashatatlan } = await hangSav(input);
-  const szolt = new Set(), jelez = (kod, mi) => { if (typeof extra.jelez === 'function' && !szolt.has(kod + mi)) { szolt.add(kod + mi); extra.jelez(kod, mi); } };
-  const olvas = (mi) => ({ jel, serult: () => jelez('serult', mi) });
+  const szolt = new Set(), jelez = (kod, mi, hol) => { const kulcs = [kod, mi, hol && hol.tol].join(); if (typeof extra.jelez === 'function' && !szolt.has(kulcs)) { szolt.add(kulcs); extra.jelez(kod, mi, hol); } };
+  const olvas = (mi) => ({ jel, serult: (tol, ig) => jelez('serult', mi, { tol, ig }) });
   if (olvashatatlan) jelez('hangNelkul');
 
   const dw = await vSav.getDisplayWidth(), dh = await vSav.getDisplayHeight();

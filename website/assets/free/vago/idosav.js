@@ -19,6 +19,8 @@ import { csikCelpontok, idoX, xIdo } from './szerkeszto-mag.js';
 import { darabVagasok, tengelyHossz, tengelyBol, tengelyre } from './szerkeszto-idovonal.js';
 
 export const mmss = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+/** „0:12–0:13”: a vége felfelé kerekítve, mint a kivágott csendeké; a videó végén a pár ezredmásodpercnyi hangtöbblet nem kerekít fel. */
+export const serultIdo = (a, b) => mmss(a) + '–' + mmss(Math.max(Math.floor(a) + 1, Math.ceil(b - 0.1)));
 
 const CSS = `
 .ids { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 12px; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -44,6 +46,9 @@ const CSS = `
 .ids-darab:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--paper); }
 .ids[data-mozog] .ids-darab { z-index: 1; cursor: grabbing; transition: transform .15s ease-out; }
 .ids[data-mozog] .ids-darab[data-fogva] { z-index: 4; transition: none; opacity: .92; }
+.ids-serult { position: absolute; top: 2px; bottom: 2px; z-index: 2; box-sizing: border-box; min-width: 4px; border: solid var(--sz-serult); border-width: 0 2px; border-radius: 3px; pointer-events: none;
+  background: repeating-linear-gradient(45deg, var(--sz-serult) 0 3px, rgba(0, 0, 0, .35) 3px 8px); }
+.ids-serult i { position: absolute; top: 12px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--sz-serult); box-shadow: 0 0 0 2px var(--card); color: var(--sz-feher); font-size: 14px; font-style: normal; font-weight: 900; line-height: 20px; text-align: center; }
 .ids-darab[data-fogva] .ids-lap { box-shadow: 0 5px 16px rgba(0, 0, 0, .45); }
 .ids-beszur { position: absolute; top: -3px; bottom: -3px; z-index: 5; width: 4px; margin-left: -2px; border-radius: 3px; background: var(--sz-beszur); box-shadow: 0 0 0 1.5px var(--card); pointer-events: none; }
 .ids-vag { position: absolute; top: 2px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -123,11 +128,11 @@ function tengelySzel(darabok, keret) {
  * @param {{ugras(k:number, forras:number, nyil?:boolean):void, vagasValt(k:number, i:number):void, szoKattint(id:number):void, kijelol(k:number):void,
  *   mozgat(honnan:number, hova:number):void, torol(k:number):void,
  *   meretezve():void}} cb   meretezve: más széles lett a tengely (átméretezés) → friss adatot (más számú bélyegképet) kér · k: a darab indexe; hova: az elvétel UTÁNI lista indexe; nyil: a lejátszófej billentyűi
- * @param {{video:string, hang:string, felirat:string, zene:string, poz:string, kivagva:string, megtartva:string, ures:string, reszek:string, darab:string, billentyu:string,
+ * @param {{video:string, hang:string, felirat:string, zene:string, serult:string, poz:string, kivagva:string, megtartva:string, ures:string, reszek:string, darab:string, billentyu:string,
  *   kivagvaKijelol:string, megtartvaKijelol:string}} szoveg   (…Kijelol: a csík neve, amíg a koppintás a darabot jelöli ki)
  * @returns {{frissit(a:{hosszS:number, darabok:{id:string,start:number,end:number,visszavont:number[]}[], kijelolt:number|null, huzhato:boolean,
  *   cs:{start:number,end:number}[], hullam:number[], szavak:{id:number,w:string,start:number,end:number}[], mobil:boolean,
- *   kepek:Map<string, (ImageBitmap|null)[]>, zene?:{a:number, b:number, pontok:{t:number, ero:number}[]}[]}):void, fej(k:number, forras:number):void, szel(darabok:object[]):number, lattat(k:number, fokusz:boolean):void}}
+ *   kepek:Map<string, (ImageBitmap|null)[]>, zene?:{a:number, b:number, pontok:{t:number, ero:number}[]}[], serult?:{k:number, start:number, end:number}[]}):void, fej(k:number, forras:number):void, szel(darabok:object[]):number, lattat(k:number, fokusz:boolean):void}}
  *   zene: a zene szakaszai a TENGELY idejében (a..b), a hangerő-görbéjük töréspontjaival; üres = nincs sáv
  *   hosszS: a FORRÁSvideó hossza (a hullámforma és a szavak ezen állnak) · szel: a tengely szélessége képpontban ezekkel a darabokkal
  */
@@ -181,7 +186,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
 
   // ── a Videó sor ──────────────────────────────────────────────────────────────
   function ujDarab(id) {
-    const e = { doboz: uj('div', 'ids-darab', reszek), csikok: [], k: 0, kepek: null, kepSzel: 0 };
+    const e = { doboz: uj('div', 'ids-darab', reszek), csikok: [], serult: [], k: 0, kepek: null, kepSzel: 0 };
     e.vaszon = uj('canvas', '', uj('div', 'ids-lap', e.doboz));
     e.szam = uj('span', 'ids-szam', e.doboz);
     e.szam.setAttribute('aria-hidden', 'true');
@@ -218,6 +223,7 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
       e.szam.hidden = a.darabok.length < 2;
       kepRajz(e, a.kepek.get(d.id) || null, hossz / ossz * szel);
       csikRajz(e, d, vagasok[k], hossz / ossz * szel);
+      serultRajz(e, k, hossz / ossz * szel);
     });
     // az áthelyezett DOM-elem elveszti a fókuszt: a billentyűzettel mozgató a darabján maradjon
     if (fokuszban && reszek.contains(fokuszban) && document.activeElement !== fokuszban) fokuszban.focus({ preventScroll: true });
@@ -246,6 +252,23 @@ export function idosavLetrehoz(gyoker, cb, szoveg) {
   function mellette(e, g, clientX) {
     const d = ter.getBoundingClientRect(), x = clientX - d.left - idoX(tengelyre(e.k, a.darabok[e.k].start, a.darabok), ossz, d.width);
     return x < g.kopp[0] || x > g.kopp[1];
+  }
+
+  /** ⚠️ A sérült részek a darabon: csíkozás és egy „!” jel. Koppintani nem lehet rájuk (a darabot takarnák), a gomb a csík fölött van. */
+  function serultRajz(e, k, px) {
+    e.serult.forEach((x) => x.remove());
+    const d = a.darabok[k], eleje = tengelyre(k, d.start, a.darabok);
+    let elozo = -Infinity;
+    e.serult = (a.serult || []).filter((r) => r.k === k).map((r) => {
+      const s = uj('span', 'ids-serult', e.doboz), x0 = (r.start - d.start) / ossz * szel, x1 = (r.end - d.start) / ossz * szel;
+      s.style.left = Math.min(x0, px - 4) + 'px';
+      s.style.width = (x1 - x0) + 'px';
+      s.setAttribute('role', 'img');
+      s.setAttribute('aria-label', szoveg.serult.replace('{l}', serultIdo(eleje + r.start - d.start, eleje + r.end - d.start)));
+      const kozep = Math.max(12, Math.min(px - 12, (x0 + x1) / 2));   // a jel a darabon belül marad, és két közeli jel nem fedi egymást
+      if (kozep - elozo >= 24) { const j = uj('i', '', s); j.textContent = '!'; j.setAttribute('aria-hidden', 'true'); j.style.left = (kozep - Math.min(x0, px - 4) - 2) + 'px'; elozo = kozep; }
+      return s;
+    });
   }
 
   function csikRajz(e, d, lista, px) {
