@@ -255,6 +255,28 @@ const EN = {
     },
     inAppLetolt: "If it doesn't download: ⋯ → Open in Chrome."
   },
+  // 🖼 háttércsere a videón: csak a VIDEO_HATTER_BE mögött kerül a lapra (szerkeszto-oldal.js szerkSzoveg → szerk.eszk.hatter)
+  videoHatter: {
+    nev: 'Background', rovid: 'Backdrop',
+    ki: 'Off', elmosas: 'Blur', szin: 'Color', kep: 'My picture',
+    ero: 'Blur strength',
+    szinek: ['White', 'Black', 'Teal', 'Beige', 'Yellow', 'Light blue'],
+    sajatSzin: 'Another color',
+    valassz: 'Choose a background picture', mas: 'Choose another picture',
+    leiras: 'Changes what is behind the person in your video. It only works well with people. An object held in the hand may disappear.',
+    letolt: 'The first time, it downloads 4–19 MB (usually 4 on a phone). After that it starts faster.',
+    toltes: 'Downloading… {x}%',
+    indul: 'Getting the background tool ready…',
+    nincsEmber: 'No person was found here, so only the new background is showing.',
+    hiba: "The background tool couldn't start. Check your connection, then tap your choice again.",
+    hibaKesz: "The background couldn't be changed, so the video isn't ready. Try again, or turn the Background tool off.",
+    nincsGpu: "Changing the background isn't available in this browser.",
+    rosszKep: "This picture can't be opened. Try a JPG or PNG file.",
+    lassu: 'About {n} min. Keep this page open.',
+    jeloles: 'You changed the background with AI. If the video shows a real person or event, say so in your post.',
+    priv: 'The background tool for videos also runs on your device; the first time you use it, its AI model downloads from our own website.',
+    igeret: 'The background tool for videos also downloads its AI model the first time you use it, from our own website.'
+  },
   priv: {
     h: 'Video cutter',
     p: 'Your video is processed on your own device and is never uploaded. The first time you use it, your browser downloads a speech-recognition model from Hugging Face and the processing code from jsDelivr; like any website you visit, these services can see your IP address.'
@@ -493,6 +515,28 @@ const HU = {
     },
     inAppLetolt: 'Ha nem töltődik le: ⋯ → Megnyitás Chrome-ban.'
   },
+  // 🖼 háttércsere a videón: csak a VIDEO_HATTER_BE mögött kerül a lapra (szerkeszto-oldal.js szerkSzoveg → szerk.eszk.hatter)
+  videoHatter: {
+    nev: 'Háttér', rovid: 'Háttér',
+    ki: 'Ki', elmosas: 'Elmosás', szin: 'Szín', kep: 'Saját kép',
+    ero: 'Az elmosás erőssége',
+    szinek: ['Fehér', 'Fekete', 'Türkiz', 'Bézs', 'Sárga', 'Világoskék'],
+    sajatSzin: 'Másik szín',
+    valassz: 'Háttérkép választása', mas: 'Másik kép választása',
+    leiras: 'Lecseréli azt, ami a videódban az ember mögött van. Csak emberrel működik jól. A kézben tartott tárgy eltűnhet.',
+    letolt: 'Első alkalommal 4–19 MB-ot tölt le (telefonon általában 4-et), utána gyorsabban indul.',
+    toltes: 'Letöltés… {x}%',
+    indul: 'A háttércsere előkészítése…',
+    nincsEmber: 'Itt nem találtam embert, ezért csak az új háttér látszik.',
+    hiba: 'A háttércsere nem indult el. Nézd meg az internetkapcsolatot, aztán koppints újra a választásodra.',
+    hibaKesz: 'Nem sikerült lecserélni a hátteret, ezért a videó nem készült el. Próbáld újra, vagy kapcsold ki a Háttér eszközt.',
+    nincsGpu: 'Ebben a böngészőben a háttércsere nem érhető el.',
+    rosszKep: 'Ezt a képet nem lehet megnyitni. Próbáld JPG vagy PNG fájllal.',
+    lassu: 'Kb. {n} perc, hagyd nyitva ezt a lapot.',
+    jeloles: 'A hátteret MI-vel cserélted le. Ha a videó valódi emberről vagy eseményről szól, jelöld a posztban.',
+    priv: 'A videó háttércseréje is a saját eszközödön fut; amikor először használod, az MI-modellje a saját oldalunkról töltődik le.',
+    igeret: 'A videó háttércseréje is letölti az MI-modelljét, amikor először használod: ez a saját oldalunkról érkezik.'
+  },
   priv: {
     h: 'Videóvágó',
     p: 'A videódat a saját eszközöd dolgozza fel, és soha nem töltődik fel sehova. Az első használatkor a böngésződ letölt egy beszédfelismerő modellt a Hugging Face-ről és a feldolgozó kódot a jsDelivrről; ezek a szolgáltatások — mint minden meglátogatott weboldal — látják az IP-címedet.'
@@ -729,6 +773,28 @@ const ES = {
       }
     },
     inAppLetolt: 'Si no se descarga: ⋯ → Abrir en Chrome.'
+  },
+  // 🖼 háttércsere a videón: csak a VIDEO_HATTER_BE mögött kerül a lapra (szerkeszto-oldal.js szerkSzoveg → szerk.eszk.hatter)
+  videoHatter: {
+    nev: 'Fondo', rovid: 'Fondo',
+    ki: 'No', elmosas: 'Desenfoque', szin: 'Color', kep: 'Mi imagen',
+    ero: 'Intensidad del desenfoque',
+    szinek: ['Blanco', 'Negro', 'Turquesa', 'Beige', 'Amarillo', 'Azul claro'],
+    sajatSzin: 'Otro color',
+    valassz: 'Elegir una imagen de fondo', mas: 'Elegir otra imagen',
+    leiras: 'Cambia lo que hay detrás de la persona en tu vídeo. Solo funciona bien con personas. Un objeto que tengas en la mano puede desaparecer.',
+    letolt: 'La primera vez descarga entre 4 y 19 MB (en el móvil suelen ser 4). Después se abre más rápido.',
+    toltes: 'Descargando… {x} %',
+    indul: 'Preparando el cambio de fondo…',
+    nincsEmber: 'Aquí no se ha encontrado a ninguna persona, así que solo se ve el fondo nuevo.',
+    hiba: 'El cambio de fondo no ha podido iniciarse. Revisa tu conexión y vuelve a tocar tu opción.',
+    hibaKesz: 'No se ha podido cambiar el fondo, así que el vídeo no está listo. Inténtalo otra vez o desactiva la herramienta Fondo.',
+    nincsGpu: 'El cambio de fondo no está disponible en este navegador.',
+    rosszKep: 'No se puede abrir esta imagen. Prueba con un archivo JPG o PNG.',
+    lassu: 'Unos {n} min. Deja esta página abierta.',
+    jeloles: 'Has cambiado el fondo con IA. Si el vídeo muestra a una persona o un hecho real, indícalo en tu publicación.',
+    priv: 'El cambio de fondo de los vídeos también funciona en tu dispositivo; la primera vez que lo usas, su modelo de IA se descarga desde nuestro propio sitio web.',
+    igeret: 'El cambio de fondo de los vídeos también descarga su modelo de IA la primera vez que lo usas, desde nuestro propio sitio web.'
   },
   priv: {
     h: 'Cortador de vídeo',

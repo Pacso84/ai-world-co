@@ -386,8 +386,8 @@ t('🎚️ a csúszka: pointercancel és change is elengedi a húzást (M1)', ()
   assert.ok(m, 'a csúszka elengedő eseményei egy listában');
   for (const ev of ['pointerup', 'pointercancel', 'change']) assert.ok(m[1].includes("'" + ev + "'"), 'a csúszka: ' + ev);
 });
-t('🏷️ az MP4 MI-megjegyzése csak felirattal kerül a fájlba (M3)', () => {
-  assert.ok(/if \(sorok\.length\) output\.setMetadataTags\(/.test(KOD), 'csak ha van feliratsor');
+t('🏷️ az MP4 MI-megjegyzése csak felirattal (M3) vagy cserélt háttérrel (12-27) kerül a fájlba', () => {
+  assert.ok(/const megjegyzes = mp4Megjegyzes\(sorok\.length > 0, !!hatter\);\s*if \(megjegyzes\) output\.setMetadataTags\(\{ comment: megjegyzes \}\)/.test(KOD), 'csak ha van feliratsor vagy háttércsere');
 });
 
 // ── 12-07: 🎧 „Hang tisztítása” (GTCRN zajszűrő) ──

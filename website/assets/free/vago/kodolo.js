@@ -10,12 +10,13 @@ import { feliratRajzol, aktivSor } from './felirat-rajz.js';
 import { hangIllesztes, hangVeg, pcmSzelet } from './mag.js';
 import { eqAlkalmaz } from './eq.js';
 import { kepUres } from './szerkeszto-mag.js';
+import { mp4Megjegyzes } from './szerkeszto-hatter.js';
 
 export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
-export const MI_MEGJEGYZES = 'Captions generated with AI · aiworldhq.com';
 
 const MAX_FPS = 60;                                  // efölött a gyenge telefon nem bírná
 const SZOKASOS_FPS = [15, 24, 25, 30, 50, 60], KOZELI = 0.015;   // a 29,97 és a 23,976 is „30”, „24”
+const UGRAS_S = 0.4;                                 // ekkora ugrás a forrásidőben: vágás (a háttércsere maszkja újraindul)
 const ZENE_HZ = 48000;                               // a hangsáv mintavétele, ha a videónak nincs hangja, csak a zene szól
 const MAX_CSOMAG = 50000;                            // ennyi kockaidőből már látszik a jellemző (a 3 perces korlát 240 kép/s-nál 43 200)
 
@@ -125,7 +126,7 @@ function zeneJelez(extra) {
  *   eredeti idővonalon, 0-tól). Ha megvan, a kimeneti hangsáv ebből készül (az eredeti sáv helyett); a vágás-idővonalat
  *   nem érinti, mert a tisztított hang időben pontosan egyezik az eredetivel (hang.js tisztit). null = az eredeti hang.
  * @param {{hely?: 'lent'|'kozep'|'fent', eq?: number[]|null, eqHiba?: (ok: 'hiba') => void, racs?: (fps: number) => {t:number, forras:number}[],
- *   zene?: object|null, zeneHiba?: (ok: 'hiba') => void, kep?: object|null}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
+ *   zene?: object|null, zeneHiba?: (ok: 'hiba') => void, kep?: object|null, hatter?: object|null, nincsEmber?: () => void}} [extra]  12-17 (szerkesztőablak): `hely` = a felirat
  *   helye (nélküle a régi kinézet); `eq` = a hang 5 sávos hangszíne (dB-értékek);
  *   ha van, a hangsáv (eredeti VAGY tisztított) EGY AudioBuffer-be gyűlik, azon fut egyszer az EQ (eq.js eqAlkalmaz → eqRender; darabhatáron nem kattan). Hibánál
  *   a SZŰRETLEN hang megy tovább (az export nem bukik), és `extra.eqHiba('hiba')` szól a felületnek.
@@ -138,6 +139,9 @@ function zeneJelez(extra) {
  *   zene nélkül, a beállított hangerővel (gain.video) megy tovább; 0-nál a kész videó néma.
  *   `kep` (12-25): a képjavítás négy értéke (kepjavito.js) vagy null; csak a `racs`-os úton hat, minden kockára a felirat ELŐTT. Ha a
  *   videókártya nem tudja (vagy menet közben végleg kiesik), Error('NINCS_KEPJAVITO') — javítatlan videó nem készül el csendben.
+ *   `hatter` (12-27): háttércsere (hatter-panel.js kesz: { hatter, kep, motor, rajz }) vagy null; csak a `racs`-os úton, a képjavítás UTÁN, a
+ *   felirat ELŐTT. Ha a felismerő vagy a videókártya kiesik, Error('NINCS_HATTER') — eredeti hátterű videó nem készül el csendben: a
+ *   látogató azt hiszi, a szobája nem látszik. `nincsEmber()`: egyetlen kockán sem volt ember, a kész videó csupa háttér.
  * @returns {Promise<Blob>} video/mp4
  */
 export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
@@ -162,6 +166,9 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   // 🌗 még az output.start() előtt: hibánál nincs mit leállítani. A régi lap nem tölti le a modult.
   const kep = extra.racs && !kepUres(extra.kep) ? (await import('./kepjavito.js')).kepjavitoLetrehoz(w, h) : null;
   if (!kep && !kepUres(extra.kep)) throw new Error('NINCS_KEPJAVITO');
+  const hatter = extra.racs && extra.hatter ? { rajz: extra.hatter.rajz(w, h), koveto: extra.hatter.motor.koveto(), ember: false, forras: -1 } : null;
+  if (extra.hatter && !(hatter && hatter.rajz)) { if (kep) kep.lezar(); throw new Error('NINCS_HATTER'); }
+  const elenged = () => { if (kep) kep.lezar(); if (hatter) hatter.rajz.lezar(); };
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target });
   const vForras = new CanvasSource(vaszon, { codec: 'avc', bitrate: QUALITY_HIGH });
@@ -172,9 +179,10 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     if (kodek) { aForras = new AudioBufferSource({ codec: kodek, bitrate: QUALITY_MEDIUM }); output.addAudioTrack(aForras); }
     else if (extra.zene) zeneJelez(extra);   // nincs hangkódoló: a kész videó néma
   }
-  // 12-06 (M3): az „MI-felirat” megjegyzés csak akkor kerül a fájlba, ha tényleg van felirat
-  if (sorok.length) output.setMetadataTags({ comment: MI_MEGJEGYZES });
-  try { await output.start(); } catch (e) { if (kep) kep.lezar(); throw e; }
+  // 12-06 (M3): az MI-megjegyzés csak akkor kerül a fájlba, ha tényleg van felirat, ill. (12-27) cserélt háttér
+  const megjegyzes = mp4Megjegyzes(sorok.length > 0, !!hatter);
+  if (megjegyzes) output.setMetadataTags({ comment: megjegyzes });
+  try { await output.start(); } catch (e) { elenged(); throw e; }
   // megszakításkor az Output azonnal leáll: a függő add()-ok felszabadulnak, a puffer eldobódik
   const leall = () => { output.cancel().catch(function () { /* már leállt */ }); };
   if (jel) jel.addEventListener('abort', leall, { once: true });
@@ -183,16 +191,34 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   if (aForras && extra.zene) aForras = zeneGyujto(aForras, osszHossz, extra, jel, megszakitva);   // a hangszálak ugyanúgy írnak bele
   const kepek = new CanvasSink(vSav, { width: w, height: h, fit: 'contain', poolSize: 2 });
 
-  /** A vászonra rajzolt kocka javítva. Ha a videókártya kiesik, megvárjuk (~3 s): egy javítatlan kocka a kész videóban villanna. */
-  async function javitott(kocka) {
+  /** Hol az ember az eredeti kockán. */
+  function hatterMaszk(kocka, forras) {
+    try {
+      const m = hatter.koveto.maszk(kocka, hatter.forras < 0 || forras < hatter.forras || forras - hatter.forras > UGRAS_S);
+      hatter.forras = forras;
+      if (m.arany > 0) hatter.ember = true;
+      return m;
+    } catch (e) {
+      if (jel && jel.aborted) throw megszakitva();
+      console.warn('[kodolo] háttér:', e);
+      throw new Error('NINCS_HATTER');
+    }
+  }
+
+  /** A vászonra rajzolt kocka javítva, új háttérrel. Ha a videókártya kiesik, megvárjuk (~3 s): egy érintetlen kocka a kész videóban villanna. */
+  async function javitott(kocka, forras) {
+    const maszk = hatter ? hatterMaszk(kocka, forras) : null;
+    let javult = false;
     for (let i = 0; i < 30; i++) {
       if (jel && jel.aborted) throw megszakitva();
-      const v = kep.rajzol(vaszon, extra.kep);
+      const j = kep ? kep.rajzol(vaszon, extra.kep) : vaszon;
+      javult = !!j;
+      const v = j && hatter ? hatter.rajz.rajzol(j, maszk, extra.hatter.hatter, extra.hatter.kep) : j;
       if (v) return v;
       await new Promise(function (r) { setTimeout(r, 100); });
       ctx.drawImage(kocka, 0, 0, w, h);   // a kiesés a vásznat is kiürítheti
     }
-    throw new Error('NINCS_KEPJAVITO');
+    throw new Error(javult ? 'NINCS_HATTER' : 'NINCS_KEPJAVITO');
   }
 
   /** Egyenletes rácson: minden kimeneti kocka a saját forrásidejének képét kapja. */
@@ -201,15 +227,16 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     let n = 0;
     for await (const k of kepek.canvasesAtTimestamps(racs.map(function (x) { return Math.max(x.forras, elso); }))) {
       if (jel && jel.aborted) throw megszakitva();
-      const t = racs[n++].t;
+      const { t, forras } = racs[n++];
       if (k) {
         ctx.drawImage(k.canvas, 0, 0, w, h);
-        if (kep) ctx.drawImage(await javitott(k.canvas), 0, 0);
+        if (kep || hatter) ctx.drawImage(await javitott(k.canvas, forras), 0, 0);
       }
       if (sorok.length) feliratRajzol(ctx, aktivSor(sorok, t), t, stilus, w, h, extra.hely);
       await vForras.add(t, 1 / fps);
       onHalad(Math.min(0.999, n / racs.length));
     }
+    if (hatter && !hatter.ember && extra.nincsEmber) extra.nincsEmber();
     vForras.close();
   }
 
@@ -317,7 +344,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     throw (jel && jel.aborted) ? megszakitva() : e;
   } finally {
     if (jel) jel.removeEventListener('abort', leall);
-    if (kep) kep.lezar();
+    elenged();
   }
   onHalad(1);
   return new Blob([target.buffer], { type: 'video/mp4' });

@@ -24,17 +24,19 @@ import { kepjavitoLetrehoz } from './kepjavito.js';
 const VISSZA_S = 0.1;   // ennyivel a szakasz eleje ELŐTT még a tekerés pontatlansága (a ráhagyáson belül), nem külső visszatekerés
 const ELO_MAX = 720;   // az előnézet-vászon hosszabbik oldala (a kész videó felbontásától független)
 const FEKETE_UJRA = 6, FEKETE_MS = 250;   // álló, teljesen fekete kocka: ennyiszer, ekkora szünettel rajzoljuk újra
+const UGRAS_S = 0.4;   // ekkora ugrás a videó idejében már vágás vagy tekerés: a háttércsere maszkja újraindul
 const ELO_ASZTAL = 1280;   // asztalon (12-25): a nagy és a teljes képernyős előnézet is éles legyen
 
 /**
  * @param {{vaszon:HTMLCanvasElement, play:HTMLElement, elotte:HTMLElement, ido:HTMLElement}} el
  * @param {object} S   a lap szövegei (S.szerk.play, S.szerk.pause)
  * @param {object} st  a szerkesztő élő állapota
- * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, zene():[object, object|null, number], kep():object|null, hangKell():boolean, hangElter(igen:boolean):void}} cb
+ * @param {{fej(k:number, forras:number):void, vagottHossz():number, hiba():void, indul():void, eq():number[]|null, tiszta():{pcm:Float32Array,sampleRate:number}|null, zene():[object, object|null, number], kep():object|null, hatter():object|null, hangKell():boolean, hangElter(igen:boolean):void}} cb
  *   fej: a lejátszófej az idősávon (a darab indexe + forrásidő) · hiba: a böngésző nem tudja lejátszani a fájlt · indul: a videó lejátszása indul
  *   eq, tiszta: a most érvényes hangszín és zajszűrt hang (null = nincs) · hangKell: be van-e kapcsolva a Zaj, a Hangszín vagy a zene
  *   zene: [a zene beállítása, a dal, a kész videó hossza] — a keverő beallit() paraméterei
  *   kep: a most érvényes képjavítás (null = a kép érintetlen)
+ *   hatter: a most érvényes háttércsere (hatter-panel.js elo; null = az eredeti háttér)
  *   hangElter: az előnézetben most nem a beállított hang hallatszik (igen), vagy már rendben van
  * @returns {{keszit(file:File):void, leallit():void, poziciora():void, rajzol():void, ugras(k:number, forras:number, nyil?:boolean):void, idoKiir(t:number):void,
  *   hangIgazit():void, megall():void, most():number, hely():{k:number, forras:number}}}
@@ -43,7 +45,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   // eredeti: amíg a ◫ nyomva van: { t, darab, allt } (hol tartott, állt-e) — ilyenkor nincs átugrás és felirat
   // akt: a lejátszási lista épp játszott eleme; k, darab: a darabjának indexe és id-je; darabok: amikor ez beállt (a lista cseréje után
   // ezekből találjuk meg a helyét)
-  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [], kep: null, kepUjra: 0, fekete: 0, feketeUjra: 0 };
+  const elo = { video: null, url: '', ctx: null, w: 0, h: 0, raf: 0, hiba: false, eredeti: null, akt: 0, k: 0, darab: '', darabok: [], kep: null, kepUjra: 0, fekete: 0, feketeUjra: 0, hat: null };
   let minta = null;   // apró vászon a fekete kocka felismeréséhez
   // a videóelem EGY, a fájlváltást is túléli: a hangja elemenként csak egyszer vezethető át a hangszín-láncba (createMediaElementSource)
   let elem = null, eq = null;
@@ -52,6 +54,42 @@ export function elonezetLetrehoz(el, S, st, cb) {
     clearTimeout(elo.kepUjra);
     if (elo.kep) elo.kep.lezar();
     elo.kep = null;
+    if (elo.hat && elo.hat.rajz) elo.hat.rajz.lezar();
+    elo.hat = null;
+  }
+
+  /** 🖼 Hol az ember a vászonra rajzolt EREDETI kockán (12-27): { h, maszk } vagy null, ha nincs háttércsere. Ugyanarra a kockára nem
+   *  számol újra (a képernyő sűrűbben frissül, mint a videó); a videókártya által feketén adott kocka nem számít. */
+  function hatterMaszk(v) {
+    const h = elo.eredeti ? null : cb.hatter();
+    if (!h) return null;
+    if (!elo.hat || elo.hat.motor !== h.motor) {
+      if (elo.hat && elo.hat.rajz) elo.hat.rajz.lezar();
+      elo.hat = { motor: h.motor, rajz: h.rajz(elo.w, elo.h), koveto: h.motor.koveto(), maszk: null, kulcs: '', t: -1 };
+    }
+    const x = elo.hat, t = v.currentTime, q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality().totalVideoFrames : t;
+    const kulcs = (v.paused ? t : 'f') + ':' + q;
+    if (x.maszk && x.kulcs === kulcs) return { h, maszk: x.maszk };
+    try {
+      x.maszk = x.koveto.maszk(el.vaszon, v.paused || !x.maszk || t < x.t || t - x.t > UGRAS_S);
+    } catch (e) { console.warn('[szerkeszto] háttér-előnézet:', e); x.maszk = null; return null; }
+    x.t = t;
+    x.kulcs = elo.fekete ? '' : kulcs;
+    return { h, maszk: x.maszk };
+  }
+
+  /** Az új háttér a (javított) kocka mögé, a felirat ELŐTT. */
+  function hatterRajz(c, m) {
+    if (!m || !elo.hat.rajz) return;
+    const j = elo.hat.rajz.rajzol(el.vaszon, m.maszk, m.h.hatter, m.h.kep);
+    if (j) c.drawImage(j, 0, 0); else ujraHaAll();
+  }
+
+  /** A videókártya épp kiesett: álló képnél nincs következő kocka, ami pótolná. */
+  function ujraHaAll() {
+    if (!elo.video.paused) return;
+    clearTimeout(elo.kepUjra);
+    elo.kepUjra = setTimeout(() => eloRajzol(), 600);
   }
 
   /** A vászonra rajzolt kocka javítása, a felirat ELŐTT. Ha a videókártya épp nem tud dolgozni, az eredeti kocka marad. */
@@ -61,10 +99,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
     if (elo.kep === null) elo.kep = kepjavitoLetrehoz(elo.w, elo.h) || false;   // false: nem megy, ne próbálja kockánként
     const j = elo.kep && elo.kep.rajzol(el.vaszon, k);
     if (j) c.drawImage(j, 0, 0);
-    else if (elo.kep && elo.video.paused) {   // álló képnél nincs következő kocka, ami pótolná
-      clearTimeout(elo.kepUjra);
-      elo.kepUjra = setTimeout(() => eloRajzol(), 600);
-    }
+    else if (elo.kep) ujraHaAll();
   }
 
   const PLAY_IKON = el.play.innerHTML;
@@ -236,7 +271,9 @@ export function elonezetLetrehoz(el, S, st, cb) {
       c.fillStyle = '#000'; c.fillRect(0, 0, elo.w, elo.h);
       try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
       feketeOr(v);
+      const m = hatterMaszk(v);   // az eredeti kockából: a képjavítás ne ronthassa a felismerést
       kepJavit(c);
+      hatterRajz(c, m);
       if (!elo.eredeti && st.sorok.length) feliratRajzol(c, aktivSor(st.sorok, t), t, st.beall.stilus, elo.w, elo.h, st.beall.hely);
     }
     const h = hely();

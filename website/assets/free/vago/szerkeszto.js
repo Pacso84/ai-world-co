@@ -33,6 +33,8 @@ import { hangpanelLetrehoz } from './hangpanel.js';
 import { hallgatoLetrehoz } from './hallgato.js';
 import { zenePanelLetrehoz } from './zene-panel.js';
 import { kepPanelLetrehoz } from './kep-panel.js';
+import { hatterPanelLetrehoz } from './hatter-panel.js';
+import { HATTER_ALAP } from './szerkeszto-hatter.js';
 import { teljesNezetLetrehoz } from './teljes-nezet.js';
 import { valasztoBillentyuk, valasztoJelol } from './valaszto.js';
 
@@ -64,7 +66,7 @@ const tolt = (szoveg, ertekek) => Object.entries(ertekek).reduce((s, [k, v]) => 
 function ujBeall() {
   return { csend: 'ki', felirat: 'ki', stilus: 'klasszikus', hely: 'lent', nyelv: S.vago.nyelvAlap, javitas: {}, zaj: 'ki', eq: 'ki', eqSajat: [0, 0, 0, 0, 0], visszavont: [], darabok: null,
     zene: { mod: 'ki', kezdS: 0, hangero: 40, videoHangero: 100, csakZene: false, ismetles: false, eq: 'ki', eqSajat: [0, 0, 0, 0, 0] },
-    kep: { mod: 'ki', fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 } };
+    kep: { mod: 'ki', fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 }, hatter: Object.assign({}, HATTER_ALAP) };
 }
 
 const st = {
@@ -82,11 +84,11 @@ const st = {
 };
 st.tort = tortenetUj(st.beall);
 
-// kor: minden új kérésnél / leállításnál nő; sor: az egymás után futó renderelések lánca; kesz: { kulcs, blob, fajl, eqHiba, zeneHiba }
-const render = { kor: 0, idozito: 0, sor: Promise.resolve(), ctrl: null, kulcs: '', fuggo: false, szazalek: 0, kesz: null, hiba: false };
+// kor: minden új kérésnél / leállításnál nő; sor: az egymás után futó renderelések lánca; kesz: { kulcs, blob, fajl, eqHiba, zeneHiba, hatterHiba }; kezd: a kódolás indulása
+const render = { kor: 0, idozito: 0, sor: Promise.resolve(), ctrl: null, kulcs: '', fuggo: false, szazalek: 0, kesz: null, hiba: false, kezd: 0 };
 
 /** A félbehagyott szerkesztés (nyitott felirat-mező, húzott csúszka) mentése, külön lépésként. MINDEN művelet ezzel kezd. */
-function lezar() { felirat.lezar(); hang.lezar(); zene.lezar(); kep.lezar(); }
+function lezar() { felirat.lezar(); hang.lezar(); zene.lezar(); kep.lezar(); hatter.lezar(); }
 
 /** A beállítások EGYETLEN írási útja: egy hívás = egy lépés a történetben. Fájl nélkül nincs mit visszavonni. */
 function beallitas(uj) {
@@ -112,7 +114,7 @@ function tortenetre(t) {
   if (t !== st.tort) {
     st.tort = t;
     st.beall = t.most;
-    st.figy.fajl = st.figy.zaj = '';    // a „nem videó” és a „nem sikerült a zajszűrés” jelzés a következő lépésnél okafogyott
+    st.figy.fajl = st.figy.zaj = st.figy.hatter = '';    // a „nem videó”, a „nem sikerült a zajszűrés” és a „nem indult el a háttércsere” jelzés a következő lépésnél okafogyott
     alkalmaz();
   }
   if (!(csakVagtak && st.elemzes === 'hiba')) ujraProba();   // elemzési hibánál a vágás ne indítsa újra az elemzést: közben a csík tiltva lenne
@@ -136,9 +138,9 @@ function alkalmaz() {
   feluletFrissit();
   elonezet.poziciora();
   elonezet.hangIgazit();
-  // mindkét kampó lefut; amíg bármelyik dolgozik, a renderelés vár (a munka végén újra alkalmaz() jön). Egyszerre EGY nehéz munka fut:
+  // mindegyik kampó lefut; amíg bármelyik dolgozik, a renderelés vár (a munka végén újra alkalmaz() jön). Egyszerre EGY nehéz munka fut:
   // ha mindkettő kell, a rövidebb zajszűrés az első; a már futó felismerést viszont nem szakítja meg
-  st.varni = [felirat.kell(hang.zajHianyzik()), zajKell()].includes(true);
+  st.varni = [felirat.kell(hang.zajHianyzik()), zajKell(), hatter.kell()].includes(true);
   st.figy.felirat = felirat.uzenet();
   if (st.varni) renderLeallit(); else renderKer();
   allapotFrissit();
@@ -159,7 +161,7 @@ function lejatszas() {
 function vagottHossz() { return listaHossz(st.lista); }
 
 // ── a felület frissítése ───────────────────────────────────────────────────────
-const allas = (id) => st.beall[id].mod || st.beall[id];   // a Zene és a Kép állása objektum
+const allas = (id) => st.beall[id].mod || st.beall[id];   // a Zene, a Kép és a Háttér állása objektum
 function feluletFrissit() {
   document.querySelectorAll('button[data-eszk]').forEach((g) => {
     const id = g.dataset.eszk, all = allas(id);
@@ -181,6 +183,7 @@ function feluletFrissit() {
   hang.frissit();
   zene.frissit();
   kep.frissit();
+  hatter.frissit();
   elonezet.idoKiir(0);
 }
 
@@ -210,10 +213,11 @@ function allapotFrissit() {
   const kesz = letoltheto() ? render.kesz : null;   // ami a kész fájlból kimaradt: amíg ez a fájl tölthető le, látszik
   st.figy.eq = kesz ? kesz.eqHiba : '';
   st.figy.zeneKesz = kesz ? kesz.zeneHiba : '';
+  st.figy.hatterKesz = kesz ? kesz.hatterHiba : '';
   let fut = null;
   if (vizsgal) fut = { szoveg: S.vago.fazis.hang, szazalek: null };
   else if (munka.size) fut = munka.values().next().value;
-  else if (render.fuggo) fut = { szoveg: S.vago.fazis.render, szazalek: render.szazalek };
+  else if (render.fuggo) fut = { szoveg: hatter.lassu(render) || S.vago.fazis.render, szazalek: render.szazalek };
   // az új fájl vizsgálata és hibája elsőbb a nyitott videó régi jelzéseinél (azok a következő lépésnél visszajönnek)
   let szoveg = vizsgal || st.figy.fajl ? st.figy.fajl : Object.entries(st.figy)
     .filter(([k, x]) => x && !(k === 'eloHang' && (st.figy.eq || st.figy.zeneKesz))).map((x) => x[1]).join(' ');   // ami a fájlból is kimaradt, azt nem ígérjük
@@ -234,7 +238,7 @@ function allapotFrissit() {
 function letoltesFrissit() {
   const szaz = (nev) => (munka.has(nev) ? munka.get(nev).szazalek || 0 : null);
   // „Csak .srt” módban a felismerés nem tartja fel az MP4-et (kivéve, ha a zajszűrés épp rá vár)
-  const g = letoltesGomb({ felismeres: st.beall.felirat === 'beegetve' || st.varni ? szaz('felirat') : null, zaj: szaz('zaj'), render: render.fuggo ? render.szazalek : null, kesz: letoltheto() });
+  const g = letoltesGomb({ felismeres: st.beall.felirat === 'beegetve' || st.varni ? szaz('felirat') ?? szaz('hatter') : null, zaj: szaz('zaj'), render: render.fuggo ? render.szazalek : null, kesz: letoltheto() });
   const ujra = st.elemzes === 'hiba' || render.hiba || feliratHianyzik();   // hiba után a gomb az újrapróba
   const all = !st.file || ujra;                         // nincs mi készüljön → nem „Készül… 0%”
   let gombSzoveg = S.szerk.letolt;
@@ -259,6 +263,7 @@ function reset(beall = ujBeall()) {
   felirat.torol();
   hang.torol();
   kep.torol();
+  hatter.torol();
   hallgato.stop();
   if (st.file) zene.torol();   // az első videó előtt választott zene megmarad (mint a többi beállítás)
   renderLeallit();
@@ -333,7 +338,7 @@ async function elemez(file, gen) {
 // ── az előnézet (elonezet.js): a `st`-t csak olvassa ─────────────────────────────────────
 const elonezet = elonezetLetrehoz(el, S, st, {
   fej(k, forras) { idosav.fej(k, forras); vago.gombok(); }, vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet),
-  indul: () => hallgato.stop(), kep: () => kep.elo(), zene: () => zene.elo(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang,
+  indul: () => hallgato.stop(), kep: () => kep.elo(), hatter: () => hatter.elo(), zene: () => zene.elo(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang,
   hangKell: () => st.beall.zaj !== 'ki' || st.beall.eq !== 'ki' || zene.hangKell(),
   hangElter: (igen) => figyelmeztet('eloHang', igen ? S.szerk.eloHang : '')
 });
@@ -358,6 +363,9 @@ const hang = hangpanelLetrehoz({ eredeti: $('szZajEredeti'), szurt: $('szZajSzur
 const zene = zenePanelLetrehoz(el.app, S, st, { beallitas, atir, hallgato, csuszik: elonezet.hangIgazit, videoAll: elonezet.megall, vagottHossz });
 /** A kép javítása (kep-panel.js); a csúszka húzása az álló kockát is újrarajzolja. */
 const kep = kepPanelLetrehoz(el.app, S, st, { beallitas, atir, csuszik: () => elonezet.rajzol() });
+/** 🖼 Az új háttér (hatter-panel.js); ha a felismerő nem indul el, a Háttér „Ki”-re áll. */
+const hatter = hatterPanelLetrehoz(el.app, S, st, { beallitas, alkalmaz, munkaIndit, munkaHalad, munkaVege, csuszik: () => elonezet.rajzol(),
+  hiba(szoveg) { st.figy.hatter = szoveg; atir((b) => ({ hatter: Object.assign({}, b.hatter, { mod: 'ki' }) })); } });
 /** A zajszűrés elbukott: a Zaj „Ki”-re áll. */
 function zajHiba() {
   st.figy.zaj = S.vago.hibak.tisztitHiba;
@@ -373,7 +381,7 @@ function renderKulcs() {
   // a felirat kinézete csak akkor számít, ha van mit a képre írni — különben fölöslegesen kódolna újra
   const sorok = st.sorok.map((s) => [s.start, s.end, s.szavak.map((x) => [x.w, x.start, x.end])]);
   const tiszta = !!kimenetiHang();
-  return JSON.stringify([st.lista.map((x) => [x.start, x.end]), sorok.length ? [sorok, b.stilus, b.hely] : null, eqDb(b.eqSajat), tiszta, zene.kulcs(), kep.kesz()]);
+  return JSON.stringify([st.lista.map((x) => [x.start, x.end]), sorok.length ? [sorok, b.stilus, b.hely] : null, eqDb(b.eqSajat), tiszta, zene.kulcs(), kep.kesz(), hatter.kulcs()]);
 }
 
 /** A hangszín dB-értékei a megadott „Saját” csúszkákkal; null = változatlan hang (a csupa 0 dB is, ezért nem kódol újra). */
@@ -385,11 +393,11 @@ function eqDb(sajat) {
 /** A szűrt hang, ha a Zajszűrés be van kapcsolva és elkészült; null = az eredeti hang. */
 function kimenetiHang() { return st.beall.zaj === 'be' ? st.tiszta : null; }
 
-/** A kódoló bővíthető paraméterei. eqHiba('hiba') / zeneHiba('hiba'): a hangszín / a zene kimaradt a fájlból. racs: a kész videó kockái (szerkeszto-idovonal.js). */
-function renderExtra(eqHiba, zeneHiba) {
+/** A kódoló bővíthető paraméterei. eqHiba('hiba') / zeneHiba('hiba'): a hangszín / a zene kimaradt a fájlból; nincsEmber: csupa háttér. racs: a kész videó kockái (szerkeszto-idovonal.js). */
+function renderExtra(eqHiba, zeneHiba, nincsEmber) {
   const lista = st.lista;
   return { hely: st.beall.hely, eq: eqDb(st.beall.eqSajat), eqHiba, racs: (fps) => kockaRacs(lista, fps),
-    zene: zene.leiras(), zeneHiba, kep: kep.kesz() };
+    zene: zene.leiras(), zeneHiba, kep: kep.kesz(), hatter: hatter.kesz(), nincsEmber };
 }
 
 function keszFriss() { return !!render.kesz && render.kesz.kulcs === renderKulcs(); }
@@ -423,21 +431,23 @@ async function renderMenet(kor) {
   const ctrl = new AbortController(), kulcs = render.kulcs;
   render.ctrl = ctrl;
   render.kesz = null;   // az elavult kész videót a renderelés ELŐTT eldobjuk (memória)
-  let eqHiba = '', zeneHiba = '';   // a fájllal együtt tároljuk: az elavult kódolás jelzése így nem ragad át
+  render.kezd = performance.now();
+  let eqHiba = '', zeneHiba = '', hatterHiba = '';   // a fájllal együtt tároljuk: az elavult kódolás jelzése így nem ragad át
   try {
     const blob = await renderel(st.file, st.lista, st.sorok, st.beall.stilus, (x) => {
       const szaz = Math.min(99, Math.floor(x * 100));
       if (kor !== render.kor || szaz === render.szazalek) return;
       render.szazalek = szaz;
       allapotFrissit();
-    }, ctrl.signal, kimenetiHang(), renderExtra(() => { eqHiba = S.szerk.eszk.eq.hibaHiba; }, () => { zeneHiba = S.szerk.eszk.zene.hibaKesz; }));
+    }, ctrl.signal, kimenetiHang(), renderExtra(() => { eqHiba = S.szerk.eszk.eq.hibaHiba; }, () => { zeneHiba = S.szerk.eszk.zene.hibaKesz; },
+      () => { hatterHiba = S.szerk.eszk.hatter.nincsEmber; }));
     if (kor !== render.kor) return;   // közben más beállítás vagy új fájl jött: ez az eredmény már nem kell
-    render.kesz = { kulcs, blob, eqHiba, zeneHiba, fajl: new File([blob], letoltesNev(), { type: 'video/mp4' }) };
+    render.kesz = { kulcs, blob, eqHiba, zeneHiba, hatterHiba, fajl: new File([blob], letoltesNev(), { type: 'video/mp4' }) };
   } catch (e) {
     if (kor !== render.kor) return;
     console.warn('[szerkeszto] renderelés:', e);
     render.hiba = true;
-    st.figy.render = e.message === 'NINCS_KEPJAVITO' ? S.szerk.eszk.kep.hibaKesz : S.vago.hibak.hiba;
+    st.figy.render = e.message === 'NINCS_KEPJAVITO' ? S.szerk.eszk.kep.hibaKesz : e.message === 'NINCS_HATTER' ? S.szerk.eszk.hatter.hibaKesz : S.vago.hibak.hiba;
   }
   Object.assign(render, { ctrl: null, kulcs: '', fuggo: false, szazalek: 0 });
   allapotFrissit();
@@ -528,7 +538,7 @@ el.panel.addEventListener('click', (e) => {
   const g = e.target.closest('[data-opc]');
   if (!g || g.getAttribute('aria-disabled') === 'true') return;   // „Csak a zene” alatt a Zaj és a Hangszín hatástalan
   const id = g.closest('[data-panel]').dataset.panel;
-  if (id === 'zene') zene.valaszt(g); else if (id === 'kep') kep.valaszt(g); else beallitas({ [id]: g.dataset.opc });
+  if (id === 'zene') zene.valaszt(g); else if (id === 'kep') kep.valaszt(g); else if (id === 'hatter') hatter.valaszt(g); else beallitas({ [id]: g.dataset.opc });
 });
 
 valasztoBillentyuk(el.panel);

@@ -50,6 +50,10 @@ import { EQ_SAVOK, EQ_MAX_DB } from './szerkeszto-mag.js';
 /** 🔒 Kapcsoló: az új szerkesztőablak élesben. KI = a régi lap változatlanul. Csak user-jóváhagyással `true` (Task 9). */
 export const SZERKESZTO_BE = true;   // ✅ 2026-12-25, a user az előnézet után: „igen, élesítsd!”
 
+/** 🖼 Kapcsoló: háttércsere a videón (2026-12-27; spec: docs/superpowers/specs/2026-12-27-video-hatter-design.md). KI = a lap bájtra a régi.
+ *  Csak a user előnézet utáni „igen”-jére `true`. A szöveg a videovago-szoveg.js `videoHatter` ágában: KI-nél a kliens sem kapja meg. */
+export const VIDEO_HATTER_BE = false;
+
 /** A szerkesztő vezérlője (ES-modul; a beágyazott ES5-betöltő tölti, a képesség-ellenőrzés után). */
 export const SZERK_VEZERLO = '/assets/free/vago/szerkeszto.js';
 
@@ -68,6 +72,10 @@ export const ESZKOZOK = [
   { id: 'kep', alap: 'ki', opc: ['ki', 'auto', 'sajat'] }
 ];
 
+/** 🖼 A hetedik eszköz, csak a VIDEO_HATTER_BE mögött. A szöveg opc-ját a szerkSzoveg rakja össze. */
+export const HATTER_ESZKOZ = { id: 'hatter', alap: 'ki', opc: ['ki', 'elmosas', 'szin', 'kep'] };
+const eszkozok = hatter => (hatter ? [...ESZKOZOK, HATTER_ESZKOZ] : ESZKOZOK);
+
 /**
  * 🎨 Eszközszínek (dizájn-kör 1, a jóváhagyott „D” minta értékei). `vil`/`sot`: a felület-szín (ikon, csempe, előkép)
  * világos / sötét módban — ez nem szöveg, maradhat a minta színe. `vilSz`/`sotSz`: ha a szín SZÖVEG (a BE eszköz
@@ -83,6 +91,9 @@ export const ESZK_SZIN = {
   zene: { vil: '#a24e76', vilSz: '#8f4568', sot: '#dc93b4', sotSz: '#dc93b4' },    // mályva
   kep: { vil: '#2f7d86', vilSz: '#296c74', sot: '#74bcc4', sotSz: '#74bcc4' }      // türkiz
 };
+export const HATTER_SZIN = { vil: '#6c7a2b', vilSz: '#596523', sot: '#b4c46a', sotSz: '#b4c46a' };   // moha (a teszt ugyanúgy számolja)
+/** Az egyszínű háttér kész színei; a nevük nyelvenként a videoHatter.szinek-ben, ugyanebben a sorrendben. */
+export const HATTER_SZINEK = ['#ffffff', '#1c1c1e', '#2f7d86', '#e8dcc8', '#f2c14e', '#c9ddf2'];
 /** Telt eszköz-csempén (panel-fej, BE ikon telefonon, ✓) az ikon/jel színe: világosban fehér, sötétben a sötét papír. */
 export const ESZK_RA = { vil: '#ffffff', sot: '#17150f' };
 /**
@@ -96,6 +107,8 @@ export const SZINPAD = { vil: '#1c1a16', sot: '#0f0d09', szoveg: '#f0e9d8', csik
 
 /** ✂️ A darabos csík jelei (12-24): a kijelölt darab kerete (az akcentus) és a beszúrásjelző — nem szöveg, ≥ 3:1 (a teszt számolja). */
 export const CSIK_SZIN = { kijelol: { vil: '#43705d', sot: '#7fb39b' }, beszur: { vil: '#1c1a16', sot: '#f0e9d8' } };
+
+const HATTER_LICENCEK = [['MediaPipe', 'https://github.com/google-ai-edge/mediapipe', 'Apache-2.0']];   // a felismerő és a modelljei (free/hatter-lib/, licenccel)
 
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // <script>-be ágyazott JSON: a „</” nem zárhatja le idő előtt a szkriptet
@@ -113,6 +126,8 @@ export const IKON = {
   zene: eszkSvg('<path d="M9 17.6V6l10.5-2.4v11.7M9 9.9l10.5-2.4"/><circle cx="6.4" cy="17.6" r="2.6"/><circle cx="16.9" cy="15.3" r="2.6"/>'),
   // nap, félig telt koronggal: világosítás és kontraszt
   kep: eszkSvg('<circle cx="12" cy="12" r="4.4"/><path d="M12 7.6a4.4 4.4 0 010 8.8z" fill="currentColor"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'),
+  // ember a keretben, mögötte a cserélhető háttér
+  hatter: eszkSvg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="10.6" r="2.7"/><path d="M6.8 20c.3-3.3 2.4-5.2 5.2-5.2s4.9 1.9 5.2 5.2M3.2 10.5L8 4.3M16 4.3l4.8 6.2"/>'),
   // a Zene panel gombjai: a meghallgatás ▶ / ■ (egyszerre egy látszik), és a gombostű
   hallgat: svg('<path class="sz-z-play" d="M8 5l11 7-11 7z" fill="currentColor"/><path class="sz-z-stop" d="M7 7h10v10H7z" fill="currentColor"/>'),
   innen: svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
@@ -151,7 +166,9 @@ const ELOKEP = {
   // fent a videó hangja, alatta végig a zene sávja, a szélein elhalkulva
   zene: kepSvg('<path d="M9 14v4M15 10v12M21 13v6M27 8v16M33 12v8M39 14v4M45 9v14M51 12v8M57 14v4M63 11v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".5"/><path d="M7 40l10-9h40l10 9z" fill="currentColor"/>'),
   // ugyanaz a táj kétszer: balra fakón, jobbra erősen
-  kep: kepSvg('<g fill="currentColor"><g opacity=".35"><circle cx="16" cy="14" r="4"/><path d="M6 38l11-14 7 8 5-5 5 5v6z"/></g><circle cx="50" cy="14" r="4"/><path d="M40 38l11-14 7 8 5-5 5 5v6z"/></g><path d="M37 7v32" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>')
+  kep: kepSvg('<g fill="currentColor"><g opacity=".35"><circle cx="16" cy="14" r="4"/><path d="M6 38l11-14 7 8 5-5 5 5v6z"/></g><circle cx="50" cy="14" r="4"/><path d="M40 38l11-14 7 8 5-5 5 5v6z"/></g><path d="M37 7v32" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>'),
+  // az ember erős, mögötte a háttér halvány
+  hatter: kepSvg('<g fill="currentColor"><g opacity=".3"><rect x="9" y="5" width="56" height="36" rx="4"/><circle cx="54" cy="13" r="4"/></g><circle cx="33" cy="18" r="6"/><path d="M20 41c1-9 6-13.5 13-13.5S45 32 46 41z"/></g>')
 };
 
 /** A darabos csík gombjai; `tel`: csak telefonon látszik (asztalon a húzás a rendezés). Mind tiltva indul, a vezérlő engedi. */
@@ -242,6 +259,27 @@ function kepTorzs(sz) {
         </div>`;
 }
 
+/** 🖼 A Háttér panel. Az elemeket a hatter-panel.js a data-k / data-hatter-* nevükön éri el; a sorokból egyszerre egy látszik. */
+function hatterTorzs(sz) {
+  const s = sz.eszk.hatter;
+  return `<p class="sz-info" data-k="hatter-nincs" hidden>${esc(s.nincsGpu)}</p>
+        <p class="sz-mag">${esc(s.leiras)}</p>
+        <p class="sz-info" data-k="hatter-allapot" role="status" aria-live="polite"></p>
+        <div class="sz-zresz" data-hatter-sor="elmosas" hidden>
+          <label class="sz-zcsuszka"><span>${esc(s.ero)}</span><b data-k="hatter-ero-ki" aria-hidden="true">50</b><input type="range" min="0" max="100" step="1" value="50" data-k="hatter-ero" aria-label="${esc(s.ero)}"></label>
+        </div>
+        <div class="sz-zresz" data-hatter-sor="szin" hidden>
+          <div class="sz-hszinek">${HATTER_SZINEK.map((c, i) => `<button type="button" data-hatter-szin="${c}" aria-label="${esc(s.szinek[i])}" title="${esc(s.szinek[i])}" aria-pressed="false" style="background:${c}"></button>`).join('')}</div>
+          <label class="sz-hsajat"><span>${esc(s.sajatSzin)}</span><input type="color" value="#2f7d86" data-k="hatter-szin"></label>
+        </div>
+        <div class="sz-zresz" data-hatter-sor="kep" hidden>
+          <input type="file" class="sz-rejtett" data-k="hatter-fajl" accept="image/*" tabindex="-1" aria-label="${esc(s.valassz)}">
+          <button type="button" class="sz-gomb sz-gomb--mas" data-k="hatter-kepgomb">${IKON.hatter}<span class="sz-gomb-l">${esc(s.valassz)}</span></button>
+        </div>
+        <p class="sz-meret">${esc(s.letolt)}</p>
+        <p class="sz-figy" data-k="hatter-jeloles" hidden><span aria-hidden="true">⚠️</span> ${esc(s.jeloles)}</p>`;
+}
+
 /** Az eszközök panel-tartalma a választósor alatt. */
 function panelTorzs(id, sz, v) {
   const s = sz.eszk[id];
@@ -281,6 +319,7 @@ function panelTorzs(id, sz, v) {
   }
   if (id === 'zene') return zeneTorzs(sz);
   if (id === 'kep') return kepTorzs(sz);
+  if (id === 'hatter') return hatterTorzs(sz);
   return `${hatastalan(sz)}<p class="sz-mag">${esc(s.magyaraz)}</p>
         <div class="sz-eq" id="szEqSajat" data-nemul hidden>${eqCsuszkak(s)}
         </div>`;
@@ -293,8 +332,9 @@ function panelTorzs(id, sz, v) {
 // Eszközszín (dizájn-kör 1): az eszköz elemein (lista-sor, ikon, panel, bemutató-kártya) a .sz-t-<id> osztály adja a
 // --sz-c (felület), --sz-c-szoveg (szöveg, ≥ 4,5:1) és --sz-c-ra (telt csempén az ikon) változót — az ESZK_SZIN-ből.
 const szinSzabaly = (sel, c, sz, ra) => `${sel} { --sz-c: ${c}; --sz-c-szoveg: ${sz}; --sz-c-ra: ${ra}; }`;
-const SZIN_CSS = Object.entries(ESZK_SZIN).map(([id, c]) => szinSzabaly('.sz-t-' + id, c.vil, c.vilSz, ESZK_RA.vil) + '\n'
+const szinCss = szinek => Object.entries(szinek).map(([id, c]) => szinSzabaly('.sz-t-' + id, c.vil, c.vilSz, ESZK_RA.vil) + '\n'
   + szinSzabaly('[data-theme="dark"] .sz-t-' + id, c.sot, c.sotSz, ESZK_RA.sot)).join('\n');
+const SZIN_CSS = szinCss(ESZK_SZIN);
 // A sötét vászon (teljes nézet + ⛶ teljes képernyő): ugyanaz a szabálykészlet három helyre — asztali teljes nézetben a
 // színpadra, és a teljes képernyős színpadra (:fullscreen + a régebbi Safari -webkit- alakja; külön szabályként, mert egy
 // ismeretlen álosztály a vesszős listában az egész szabályt érvénytelenítené). A vásznon a szöveg és a fókuszkeret világos.
@@ -636,16 +676,38 @@ ${KEPERNYO}
 @media (prefers-reduced-motion: reduce) { .sz-sav > i, .sz-zkapcs i, .sz-zkapcs i::before { transition: none; } #szApp[data-teljes] { animation: none; } }
 `;
 
+/** 🖼 Csak bekapcsolt háttércserével megy a lapra. A telefonos ikonsor hat eszközre készült: a hetedikkel kisebb csempe és betű kell. */
+const HATTER_CSS = szinCss({ hatter: HATTER_SZIN }) + `
+.sz-hszinek { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 8px; }
+.sz-hszinek button { min-width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+.sz-hszinek button[aria-pressed="true"] { outline: 3px solid var(--sz-c-szoveg); outline-offset: 2px; }
+.sz-hsajat { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.sz-hsajat input { width: 64px; height: 44px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); cursor: pointer; }
+@media (max-width: 480px) {
+  .sz-ikonsor { grid-auto-columns: auto; gap: 0; padding-left: 2px; padding-right: 2px; }   /* a hosszabb név („Subtítulos”) szélesebb oszlopot kap */
+  .sz-ib { padding: 2px 0; }
+  .sz-ib .sz-ik { width: 42px; height: 42px; }
+  .sz-ib .sz-eszk-sz b { font-size: 11px; letter-spacing: -.02em; }
+}
+@media (max-width: 380px) { .sz-ib .sz-eszk-sz b { font-size: 10px; letter-spacing: -.03em; } }
+`;
+
 /**
  * A szerkesztőablakos /video-cutter lap törzse (a pageShell <main>-jébe).
  * @param {object} sz  vagoSzoveg(lang)
  * @param {{lp?: string, hirdetes?: string, vezerlo?: string}} [opts]  vezerlo: a vezérlő címe (élesben a verziózott mappából, core/videovago-lib.js); lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
  */
-/** A lap szövegei; a fotó móddal (core/foto-oldal.js fotoResz) a cím, a gomb és az adatvédelem a fotót is említi. */
-export const szerkSzoveg = (sz, foto) => (foto ? { ...sz.szerk, ...foto.szerk } : sz.szerk);
+/** A lap szövegei; a fotó móddal (core/foto-oldal.js fotoResz) a cím, a gomb és az adatvédelem a fotót is említi; `hatter`: a videó-háttércsere szövegeivel. */
+export const szerkSzoveg = (sz, foto, hatter = VIDEO_HATTER_BE) => {
+  const s = foto ? { ...sz.szerk, ...foto.szerk } : sz.szerk;
+  if (!hatter) return s;
+  const { priv, igeret, ...h } = sz.videoHatter;
+  return { ...s, priv: s.priv + ' ' + priv, eszk: { ...s.eszk, hatter: { ...h, opc: { ki: h.ki, elmosas: h.elmosas, szin: h.szin, kep: h.kep } } } };
+};
 
-export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO, foto = null } = {}) {
-  const v = foto ? { ...sz.vago, ...foto.igeret } : sz.vago, s = szerkSzoveg(sz, foto);
+export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO, foto = null, videoHatter } = {}) {
+  const hatter = videoHatter ?? VIDEO_HATTER_BE, ESZK = eszkozok(hatter);
+  const v = foto ? { ...sz.vago, ...foto.igeret } : sz.vago, s = szerkSzoveg(sz, foto, hatter);
   // a vezérlő minden szövegét az oldalból kapja (nem tölt le semmit), JSON-ként: a teljes `szerk` + a régi `vago`
   // részek, amiket a szerkesztő újrahasznosít (haladás-fázisok, hibák, modell-méret, nyelvek, stílusnevek, megosztás)
   const adat = {
@@ -663,7 +725,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
         <p class="sz-allas" data-allas>${esc(e.id === 'zene' ? s.allas.zene : s.allas.ki)}</p>
         ${panelTorzs(e.id, s, v)}
       </section>`;
-  return `<style id="szCss">${CSS}${foto ? foto.css : ''}</style>
+  return `<style id="szCss">${CSS}${foto ? foto.css : ''}${hatter ? HATTER_CSS : ''}</style>
 <div class="fx-page sz-page">
   <a class="fx-vissza-link" href="${lp}/${VAGO_UTAK.muhely}">← ${esc(v.back)}</a>
   <section class="fx-top sz-top">
@@ -674,7 +736,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
     </div>
     <div class="fx-akta" aria-hidden="true">
       <span class="fx-akta-fej"><span class="fx-akta-ai">AI</span>${esc(cimNev)}</span>
-      <ul class="sz-akta-sor">${ESZKOZOK.map(e => `<li class="sz-t-${e.id}"${e.alap !== 'ki' ? ' data-be' : ''}><span class="sz-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>
+      <ul class="sz-akta-sor">${ESZK.map(e => `<li class="sz-t-${e.id}"${e.alap !== 'ki' ? ' data-be' : ''}><span class="sz-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>
     </div>
   </section>
   <p class="sz-hiany" id="vgHiany" role="alert" hidden data-betoltes="${esc(v.betoltesHiba)}">${esc(v.hiany)}</p>
@@ -683,7 +745,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
     <button type="button" class="sz-gomb sz-gomb--mas" id="vgInAppTovabb">${esc(v.inAppTovabb)}</button>
   </div>
   <div id="vgApp">
-    <div class="sz-app" id="szApp" data-allapot="ures">
+    <div class="sz-app" id="szApp" data-allapot="ures"${hatter ? ' data-video-hatter="1"' : ''}>
       <div class="sz-fej">
         <button type="button" class="sz-gomb sz-gomb--mas sz-teljes-gomb" id="szTeljesKi" aria-label="${esc(s.teljesKi)}" title="${esc(s.teljesKi)}">${IKON.bezar}<span class="sz-gomb-l">${esc(s.teljesKi)}</span></button>
         <button type="button" class="sz-gomb sz-gomb--mas sz-gomb--tel-ikon" id="szUjFajl" aria-label="${esc(s.ujFajl)}" title="${esc(s.ujFajl)}">${IKON.uj}<span class="sz-gomb-l">${esc(s.ujFajl)}</span></button>
@@ -709,7 +771,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       </div>
       <div class="sz-oldal" id="szEszkozok" role="group" aria-labelledby="szEszkFej">
         <p class="sz-oldal-fej" id="szEszkFej">${esc(s.mitKersz)}</p>
-        ${ESZKOZOK.map(e => eszkozGomb(e, s, 'lista')).join('\n        ')}
+        ${ESZK.map(e => eszkozGomb(e, s, 'lista')).join('\n        ')}
         <div class="sz-also">
           <p><span aria-hidden="true">🔒</span> ${esc(v.promise)}</p>
           <p><span aria-hidden="true">⚠️</span> ${esc(v.ai)}</p>
@@ -749,7 +811,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       </div>
       <aside class="sz-panel" id="szPanel" data-lap="zart" aria-labelledby="szEszkFej">
         <div class="sz-fogo" aria-hidden="true"></div>
-      ${ESZKOZOK.map(panel).join('\n      ')}
+      ${ESZK.map(panel).join('\n      ')}
       </aside>
       <div class="sz-idosav">
         <div class="sz-csiksor" role="group" aria-label="${esc(s.csik.csoport)}">
@@ -760,13 +822,13 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
         <div class="sz-idosav-t" id="szIdosav"></div>
       </div>
       <div class="sz-ikonsor" id="szIkonsor" role="group" aria-labelledby="szEszkFej">
-        ${ESZKOZOK.map(e => eszkozGomb(e, s, 'ikon')).join('\n        ')}
+        ${ESZK.map(e => eszkozGomb(e, s, 'ikon')).join('\n        ')}
       </div>
     </div>${foto ? '\n    ' + foto.html : ''}
   </div>
-  <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}</p>
+  <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}${hatter ? ' ' + esc(sz.videoHatter.igeret) : ''}</p>
   ${hirdetes}
-  <p class="sz-lab">${esc(v.lic)} ${[...LICENCEK, ...(foto ? foto.licencek : [])].map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
+  <p class="sz-lab">${esc(v.lic)} ${[...LICENCEK, ...(foto ? foto.licencek : []), ...(hatter ? HATTER_LICENCEK : [])].map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
 </div>
 <script type="application/json" id="szSz">${jsonBe(adat)}</script>
 <script>${betoltoJs(vezerlo)}</script>`;

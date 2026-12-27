@@ -35,13 +35,13 @@ export class BufferTarget { constructor() { this.buffer = new ArrayBuffer(1); } 
 export class AudioBufferSink { async *buffers(a, b) { const { sr, csat, jel } = K.hang, S = Math.floor(a), E = Math.min(K.db / K.fps, Math.ceil(b)); for (let m = S; m < E; m++) {
   const buffer = new AudioBuffer({ length: sr, numberOfChannels: csat, sampleRate: sr }); for (let c = 0; c < csat; c++) buffer.copyToChannel(Float32Array.from({ length: sr }, (_, i) => jel(m + i / sr)), c); yield { timestamp: m, buffer }; } } }
 export class AudioBufferSource { async add(b) { K.hangKi.push(b); } close() { K.hangZar++; } }
-export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; } addAudioTrack() { K.hangSav = true; } setMetadataTags() {} async start() {} async cancel() {} async finalize() {} }
+export class Output { addVideoTrack(s, o) { K.racs = o.frameRate; } addAudioTrack() { K.hangSav = true; } setMetadataTags(m) { K.megj = m.comment; } async start() {} async cancel() {} async finalize() {} }
 export class CanvasSource { async add(t, d) { K.ki.push({ t: Math.round(t * K.racs) / K.racs, kep: K.kep, d }); } close() {} }`;
 async function fut(lista, extra, forras = {}) {
   const K = globalThis.__k = Object.assign({ fps: 30, elso: 0, db: 396, ki: [], kep: null, hangKi: [], hangZar: 0 }, forras);
   globalThis.OffscreenCanvas = class { getContext(m, o) { K.vaszon = o; return { drawImage(c) { (K.rajz = K.rajz || []).push(c); if (c !== 'javitott') K.kep = c; } }; } };
   const csere = { './lib/mediabunny.min.mjs': adat(LIB + '//' + Math.random()), './felirat-rajz.js': adat('export const feliratRajzol = () => { (globalThis.__k.rajz = globalThis.__k.rajz || []).push("felirat"); }, aktivSor = () => null;'), './szerkeszto-mag.js': corebol('szerkeszto-mag.js'),
-    './kepjavito.js': adat('export const kepjavitoLetrehoz = (...a) => globalThis.__k.kepjavito(...a);'), './mag.js': corebol('videovago-mag.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
+    './kepjavito.js': adat('export const kepjavitoLetrehoz = (...a) => globalThis.__k.kepjavito(...a);'), './mag.js': corebol('videovago-mag.js'), './szerkeszto-hatter.js': corebol('szerkeszto-hatter.js'), './eq.js': adat('export const eqAlkalmaz = (...a) => globalThis.__k.eq(...a);'),
     './zene.js': adat(K.nincsModul ? 'throw new Error("halozat");//' + Math.random() : 'export const zeneKever = (...a) => globalThis.__k.kever(...a);') };
   const { renderel } = await import(adat(olvas('kodolo.js').replace(/(from |import\()'(\.[^']+)'/g, (m, e, u) => e + JSON.stringify(csere[u])) + '\n//' + Math.random()));
   await renderel({}, lista, K.sorok || [], 'klasszikus', K.halad || (() => {}), K.jel, K.tiszta, extra);
@@ -141,6 +141,30 @@ await t('🌗 csupa 0-nál (vagy „Ki”) a videókártyához nem nyúl; ha nem
   const racs = f => kockaRacs(CSENDES, f), tilos = () => { throw new Error('nem kellett volna'); };
   for (const kep of [null, undefined, { fenyero: 0, kontraszt: 0, szinek: 0, elesseg: 0 }]) await fut(CSENDES, { racs, kep }, { kepjavito: tilos });
   await assert.rejects(fut(CSENDES, { racs, kep: ALLAS }, { kepjavito: () => null }), /NINCS_KEPJAVITO/);
+});
+// ---- 🖼 háttércsere a letöltött videóban (12-27) ----
+const hatterO = (o = {}) => { const k = { ugras: [], forras: [], kapott: [], zart: 0, hiv: 0 }; k.extra = { hatter: { mod: 'szin' }, kep: null,
+  rajz: () => (o.nincsRajz ? null : { rajzol: (f, m) => { k.hiv++; k.forras.push(f); k.kapott.push(m); return o.rajzol ? o.rajzol(k.hiv) : 'javitott'; }, lezar: () => { k.zart++; } }),
+  motor: { koveto: () => ({ maszk: (f, u) => { if (o.maszk) o.maszk(); k.ugras.push(u); return { kocka: f, arany: o.arany ?? 0.3 }; } }) } }; return k; };
+await t('🖼 háttércsere: a maszk az EREDETI kockából, a javítás után, a felirat előtt; vágásnál a követés újraindul; az MP4 jelölve', async () => {
+  const racs = f => kockaRacs(ATRENDEZETT, f), alap = await fut(ATRENDEZETT, { racs }), h = hatterO(), j = javito(() => 'fenyesebb'); let nincs = 0;
+  assert.equal(globalThis.__k.megj, undefined, 'háttér és felirat nélkül nincs MI-jelölés');
+  const ki = await fut(ATRENDEZETT, { racs, kep: ALLAS, hatter: h.extra, nincsEmber: () => { nincs++; } }, { kepjavito: j.uj, sorok: [{}] }), r = globalThis.__k.rajz;
+  assert.deepEqual(ki, alap); assert.equal(h.zart, 1); assert.equal(nincs, 0);
+  assert.ok(h.forras.every(f => f === 'fenyesebb'), 'a javított képre kerül'); assert.ok(h.kapott.every((m, i) => m.kocka === ki[i].kep), 'a maszk az eredeti kockáé');
+  for (let i = 0; i < r.length; i += 3) assert.ok(typeof r[i] === 'number' && r[i + 1] === 'javitott' && r[i + 2] === 'felirat');
+  const vagas = ki.map((k, i) => i === 0 || k.kep < ki[i - 1].kep || k.kep - ki[i - 1].kep > 12);
+  assert.ok(vagas.filter(Boolean).length > 1); assert.deepEqual(h.ugras, vagas);
+  assert.equal(globalThis.__k.megj, 'Captions generated with AI · Background edited with AI · aiworldhq.com');
+});
+await t('🖼 a háttér kiesésénél NEM készül csendben eredeti hátterű videó; kis kiesést megvár; a „nincs ember” jelzést ad', async () => {
+  const l = [{ start: 0, end: 0.2, k: 0 }], racs = f => kockaRacs(l, f);
+  await assert.rejects(fut(l, { racs, hatter: hatterO({ nincsRajz: true }).extra }), /NINCS_HATTER/);
+  await assert.rejects(fut(l, { hatter: hatterO().extra }), /NINCS_HATTER/, 'a régi úton nincs háttércsere');
+  const m = hatterO({ maszk: () => { throw new Error('kiesett'); } }), eredeti = console.warn; console.warn = () => {};
+  try { await assert.rejects(fut(l, { racs, hatter: m.extra }), /NINCS_HATTER/); } finally { console.warn = eredeti; } assert.equal(m.zart, 1);
+  const h = hatterO({ rajzol: n => (n === 2 ? null : 'javitott') }); assert.equal((await fut(l, { racs, hatter: h.extra })).length, 6); assert.equal(h.hiv, 7);
+  let nincs = 0; await fut(l, { racs, hatter: hatterO({ arany: 0 }).extra, nincsEmber: () => { nincs++; } }); assert.equal(nincs, 1);
 });
 await t('🌗 ha a videókártya egy pillanatra kiesik, a kódoló megvárja, és a kockát is újrarajzolja; megszakításkor is felszabadul', async () => {
   const l = [{ start: 0, end: 0.2, k: 0 }], racs = f => kockaRacs(l, f), j = javito(n => (n === 2 ? null : 'javitott'));
