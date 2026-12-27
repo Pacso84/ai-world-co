@@ -16,6 +16,9 @@ export function hatterUres(h) { return !h || !h.mod || h.mod === 'ki'; }
 
 /** Érdemes-e letölteni a nagy felismerőt? Csak videókártyával, és ha a kicsi már gyors. */
 export function nagyKell({ gpu, kicsiMs } = {}) { return !!gpu && kicsiMs > 0 && kicsiMs <= NAGY_HA_KICSI_MS; }
+/** A mért kockaidőkből az, amelyik a gépre jellemző: a harmadik leggyorsabb. A terhelés vagy az ébredő videókártya csak lassítani tud, ezért
+ *  a középérték ugyanazon a gépen hol 30, hol 68 ms volt (12-27), és a letöltött nagy felismerő kárba ment. */
+export function jellemzoMs(l) { return l.slice().sort((a, b) => a - b)[Math.min(2, l.length - 1)]; }
 export function nagyMarad(ms) { return ms > 0 && ms <= NAGY_MAX_MS; }
 
 /** A különálló kis foltok (lámpa, ablak, táblarészlet) törlése, helyben. Visszaadja, a kép mekkora része ember (0…1).
@@ -87,6 +90,29 @@ export function kivagas(doboz, elozo, W, H) {
   const e = elozo, r = 0.05, elfer = (e.x <= 0 || doboz.x - e.x > r * e.w) && (e.y <= 0 || doboz.y - e.y > r * e.h)
     && (e.x + e.w >= W - 0.5 || e.x + e.w - doboz.x - doboz.w > r * e.w) && (e.y + e.h >= H - 0.5 || e.y + e.h - doboz.y - doboz.h > r * e.h);
   return elfer && e.w * e.h < 1.7 * uj.w * uj.h ? elozo : uj;
+}
+
+const TAGAN = 30;   // ennyi kockáig marad a teljes kép, ha a kivágásban elveszett az ember
+/** Az embert követő kivágás egy nézőnek (előnézet, letöltés). `nez(ter)`: lefuttatja a felismerőt a kép `ter` részén, és az ember dobozát adja
+ *  (vagy null). A lep() UTOLJÁRA azon a részen futtatja, amelyiket visszaadja. `koz`: ennyi kockánként a teljes képet is átnézi (új ember). */
+export function kovetoLetrehoz(nez, koz) {
+  let ter = null, szam = 0, tagan = 0;
+  return function lep(W, H, ugras) {
+    const teljes = { x: 0, y: 0, w: W, h: H }, egesz = (t) => t.w === W && t.h === H;
+    if (ugras || !ter) { ter = teljes; szam = tagan = 0; }
+    const uj = (d) => (tagan ? (egesz(ter) ? ter : teljes) : kivagas(d, ter, W, H));
+    if (tagan) tagan--;
+    let hol = ter, doboz = nez(ter), utolso = hol, talalt = egesz(hol) && !!doboz;
+    ter = uj(doboz);
+    if (++szam % koz === 0 && !egesz(hol)) {
+      const d = nez(utolso = teljes);
+      talalt = !!d;
+      ter = uj(burok(doboz, d));
+    }
+    for (let i = 0; i < 3 && (ter !== hol || utolso !== hol); i++) { hol = utolso = ter; doboz = nez(ter); ter = uj(doboz); }
+    if (!doboz && talalt && !egesz(hol)) { nez(hol = ter = teljes); tagan = TAGAN; }   // csak a teljes képen látszik: az a maszk jó
+    return hol;
+  };
 }
 
 /** A kivágás maszkja a teljes kép maszkjába (azonos oldalú négyzet), helyben a `cel`-ba; a kivágáson kívül 0. Visszaadja: hányad része ember. */

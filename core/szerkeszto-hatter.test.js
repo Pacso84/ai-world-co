@@ -1,6 +1,6 @@
 // 🖼 Videó-háttércsere — a döntések tesztjei (2026-12-27). Ingyenes, hálózat nélküli. Terv: docs/superpowers/plans/2026-12-27-video-hatter.md
 import assert from 'node:assert/strict';
-import { hatterUres, nagyKell, nagyMarad, foltSzur, belsoKitolt, emberDoboz, burok, kivagas, beilleszt, maszkSimit, kitoltes, mp4Megjegyzes, HATTER_ALAP } from './szerkeszto-hatter.js';
+import { hatterUres, nagyKell, nagyMarad, jellemzoMs, foltSzur, belsoKitolt, emberDoboz, burok, kivagas, kovetoLetrehoz, beilleszt, maszkSimit, kitoltes, mp4Megjegyzes, HATTER_ALAP } from './szerkeszto-hatter.js';
 
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
@@ -21,6 +21,10 @@ t('nagy felismerő: csak videókártyával, ha a kicsi ≤ 15 ms; 60 ms felett v
   for (const x of [0, NaN, undefined]) assert.equal(nagyKell({ gpu: true, kicsiMs: x }), false);
   assert.equal(nagyKell(), false);
   assert.equal(nagyMarad(60), true); assert.equal(nagyMarad(60.1), false); assert.equal(nagyMarad(NaN), false);
+  const terhelt = [68, 31, 75, 30, 66, 32, 70, 61];   // 12-27: a középérték (66) elvetette volna a nagyot egy 30 ms-os gépen
+  assert.equal(jellemzoMs(terhelt), 32); assert.equal(terhelt[0], 68, 'a bemenetet nem rendezi át');
+  assert.equal(nagyMarad(jellemzoMs(terhelt)), true); assert.equal(nagyMarad(jellemzoMs([90, 95, 88, 91, 99, 93, 90, 97])), false);
+  assert.equal(jellemzoMs([5]), 5); assert.equal(nagyMarad(jellemzoMs([])), false);
 });
 
 t('foltszűrés: a kis különálló folt eltűnik, a második (kisebb) ember és a haj halvány pereme marad', () => {
@@ -85,6 +89,20 @@ t('kivágás: két távoli ember közös burka mindkettőt tartalmazza', () => {
   const k = kivagas(burok(p, q), null, 1280, 720);
   assert.ok(k.x <= 100 && k.x + k.w >= 950);
   assert.equal(burok(null, p), p); assert.equal(burok(p, null), p); assert.equal(burok(null, null), null);
+});
+
+t('követő: vágás után beáll, kis embernél a kivágáson fut, a belépő embert legfeljebb `koz` kocka múlva látja, és azt a részt adja vissza, amin utoljára futott', () => {
+  const W = 1280, H = 720; let emberek = [{ x: 200, y: 200, w: 60, h: 300 }], utolso = null, db = 0;
+  const nez = (t) => { db++; utolso = t; return emberek.filter((e) => e.x + e.w / 2 > t.x && e.x + e.w / 2 < t.x + t.w).reduce((a, b) => burok(a, b), null); };
+  const lep = kovetoLetrehoz(nez, 3), fut = (u) => { const h = lep(W, H, u); assert.equal(h, utolso); return h; };
+  assert.ok(fut(true).w < 500); db = 0; fut(false); assert.equal(db, 1, 'egy kocka = egy futtatás');
+  emberek.push({ x: 1000, y: 200, w: 60, h: 300 }); let k = 0; while (fut(false).w < 850) k++; assert.ok(k < 3, 'belépő ember: ' + k);
+  emberek = []; fut(false); const h = fut(false); assert.equal(h.w, W, 'üres kép: teljes'); db = 0; fut(false); assert.equal(db, 1);
+});
+
+t('követő: ha az ember csak a teljes képen ismerhető fel, a teljes kép maszkja marad, és nem fut kockánként négyszer', () => {
+  let db = 0, utolso = null; const nez = (t) => { db++; utolso = t; return t.w === 1280 ? { x: 200, y: 200, w: 60, h: 300 } : null; }, lep = kovetoLetrehoz(nez, 3);
+  assert.equal(lep(1280, 720, true).w, 1280); assert.equal(utolso.w, 1280); db = 0; for (let i = 0; i < 25; i++) assert.equal(lep(1280, 720, false).w, 1280); assert.equal(db, 25);
 });
 
 t('beillesztés és doboz: a kivágás maszkja oda kerül vissza, ahonnan jött; kívül 0', () => {

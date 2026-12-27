@@ -124,7 +124,7 @@ function tortenetre(t) {
 function ujraProba() {
   if (st.elemzes === 'hiba') { elemzesIndit(); vago.frissit(); idosavFrissit(); }
   else if (felirat.elbukott()) { felirat.ujra(); alkalmaz(); }
-  else if (render.hiba) { renderKer(); allapotFrissit(); }
+  else if (render.hiba) alkalmaz();
   else if (!st.varni && render.kesz && render.kesz.zeneHiba) { render.kesz = null; renderKer(); allapotFrissit(); }   // a fájlból kimaradt a zene: változatlan beállításnál is készüljön újra
 }
 
@@ -220,7 +220,7 @@ function allapotFrissit() {
   else if (render.fuggo) fut = { szoveg: hatter.lassu(render) || S.vago.fazis.render, szazalek: render.szazalek };
   // az új fájl vizsgálata és hibája elsőbb a nyitott videó régi jelzéseinél (azok a következő lépésnél visszajönnek)
   let szoveg = vizsgal || st.figy.fajl ? st.figy.fajl : Object.entries(st.figy)
-    .filter(([k, x]) => x && !(k === 'eloHang' && (st.figy.eq || st.figy.zeneKesz))).map((x) => x[1]).join(' ');   // ami a fájlból is kimaradt, azt nem ígérjük
+    .filter(([k, x]) => x && !(k === 'eloHang' && (st.figy.eq || st.figy.zeneKesz)) && !(k === 'hang' && (munka.has('hatter') || (render.fuggo && hatter.lassu(render))))).map((x) => x[1]).join(' ');   // ami a fájlból is kimaradt, azt nem ígérjük
   const halad = !szoveg && fut;
   if (halad) szoveg = fut.szoveg;
   if (!szoveg && st.file) szoveg = letoltheto() ? S.szerk.allapotKesz : S.szerk.mitKersz;
@@ -338,7 +338,7 @@ async function elemez(file, gen) {
 // ── az előnézet (elonezet.js): a `st`-t csak olvassa ─────────────────────────────────────
 const elonezet = elonezetLetrehoz(el, S, st, {
   fej(k, forras) { idosav.fej(k, forras); vago.gombok(); }, vagottHossz, hiba: () => figyelmeztet('elonezet', S.vago.hibak.nincsElonezet),
-  indul: () => hallgato.stop(), kep: () => kep.elo(), hatter: () => hatter.elo(), zene: () => zene.elo(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang,
+  indul: () => hallgato.stop(), kep: () => kep.elo(), hatter: () => hatter.elo(), hatterKiesett: (m) => hatter.kiesett(m), hatterEmber: (van) => hatter.ember(van), zene: () => zene.elo(), eq: () => eqDb(hang.huzott() || st.beall.eqSajat), tiszta: kimenetiHang,
   hangKell: () => st.beall.zaj !== 'ki' || st.beall.eq !== 'ki' || zene.hangKell(),
   hangElter: (igen) => figyelmeztet('eloHang', igen ? S.szerk.eloHang : '')
 });
@@ -446,7 +446,7 @@ async function renderMenet(kor) {
   } catch (e) {
     if (kor !== render.kor) return;
     console.warn('[szerkeszto] renderelés:', e);
-    render.hiba = true;
+    render.hiba = true; if (e.message === 'NINCS_HATTER') hatter.eldob();
     st.figy.render = e.message === 'NINCS_KEPJAVITO' ? S.szerk.eszk.kep.hibaKesz : e.message === 'NINCS_HATTER' ? S.szerk.eszk.hatter.hibaKesz : S.vago.hibak.hiba;
   }
   Object.assign(render, { ctrl: null, kulcs: '', fuggo: false, szazalek: 0 });

@@ -53,14 +53,15 @@ function epit(w, h) {
 }
 
 /**
- * @returns {{rajzol(forras:HTMLCanvasElement|OffscreenCanvas, maszk:{m:Uint8ClampedArray, kis:CanvasImageSource}, hatter:{mod:'elmosas'|'szin'|'kep', ero:number, szin:string}, kep?:ImageBitmap|null):HTMLCanvasElement|null, lezar():void}|null}
+ * @returns {{rajzol(forras:HTMLCanvasElement|OffscreenCanvas, maszk:{m:Uint8ClampedArray}, hatter:{mod:'elmosas'|'szin'|'kep', ero:number, szin:string}, kep?:ImageBitmap|null):HTMLCanvasElement|null, lezar():void}|null}
  *   null: nincs WebGL. rajzol: a kész kocka a KÖVETKEZŐ hívásig érvényes; null = a videókártya épp kiesett (a hívó próbálja újra).
  *   forras: a (már képjavított) kocka w×h méretben; a maszk az EREDETI kockából készüljön.
  */
 export function hatterRajzLetrehoz(w, h) {
   let g = epit(w, h), ujra = 0, lezarva = false, feltoltott = null;
   if (!g) return null;
-  const kicsi = ujVaszon(g.kw, g.kh).getContext('2d'), folt = ujVaszon(6, 6).getContext('2d'), maszkV = ujVaszon(MASZK_OLDAL, MASZK_OLDAL).getContext('2d');
+  // kis: a kapott (talán már javított) kocka 256-osban. Az élkövetés ehhez hasonlít: az eredetihez mérve a kivilágosított haj széle kilyukadt
+  const kis = ujVaszon(MASZK_OLDAL, MASZK_OLDAL).getContext('2d'), kicsi = ujVaszon(g.kw, g.kh).getContext('2d'), folt = ujVaszon(6, 6).getContext('2d'), maszkV = ujVaszon(MASZK_OLDAL, MASZK_OLDAL).getContext('2d');
   const maszkKep = maszkV.createImageData(MASZK_OLDAL, MASZK_OLDAL);
 
   function elo() {
@@ -117,7 +118,8 @@ export function hatterRajzLetrehoz(w, h) {
         c.width = c.height = 1; feltoltott = kep;
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.useProgram(g.ossze);
-      kepFel(0, T.elol, forras); kepFel(1, T.kis, maszk.kis); fel(3, hatul);
+      kis.drawImage(forras, 0, 0, MASZK_OLDAL, MASZK_OLDAL);
+      kepFel(0, T.elol, forras); kepFel(1, T.kis, kis.canvas); fel(3, hatul);
       fel(2, T.maszk);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, MASZK_OLDAL, MASZK_OLDAL, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, new Uint8Array(maszk.m.buffer, maszk.m.byteOffset, maszk.m.length));
     } catch (e) { return null; }
@@ -133,6 +135,6 @@ export function hatterRajzLetrehoz(w, h) {
 
   return {
     rajzol,
-    lezar() { if (lezarva) return; lezarva = true; g.elenged(); for (const c of [kicsi, folt, maszkV]) c.canvas.width = c.canvas.height = 1; }
+    lezar() { if (lezarva) return; lezarva = true; g.elenged(); for (const c of [kis, kicsi, folt, maszkV]) c.canvas.width = c.canvas.height = 1; }
   };
 }

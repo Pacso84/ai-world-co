@@ -678,8 +678,10 @@ ${KEPERNYO}
 
 /** 🖼 Csak bekapcsolt háttércserével megy a lapra. A telefonos ikonsor hat eszközre készült: a hetedikkel kisebb csempe és betű kell. */
 const HATTER_CSS = szinCss({ hatter: HATTER_SZIN }) + `
-.sz-hszinek { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 8px; }
-.sz-hszinek button { min-width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+@media (min-width: 1024px) { [data-panel="hatter"] .sz-valaszto { display: grid; grid-template-columns: 1fr 1fr; } }   /* a keskeny oldalsávban 3+1-be tört */
+.sz-hszinek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 390px) and (max-width: 1023px) { .sz-hszinek { grid-template-columns: repeat(6, 1fr); } }
+.sz-hszinek button { min-width: 44px; height: 44px; padding: 0; border: 1px solid var(--muted, var(--line-strong)); border-radius: 10px; cursor: pointer; }
 .sz-hszinek button[aria-pressed="true"] { outline: 3px solid var(--sz-c-szoveg); outline-offset: 2px; }
 .sz-hsajat { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
 .sz-hsajat input { width: 64px; height: 44px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); cursor: pointer; }

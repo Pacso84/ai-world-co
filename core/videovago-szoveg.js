@@ -273,7 +273,7 @@ const EN = {
     nincsGpu: "Changing the background isn't available in this browser.",
     rosszKep: "This picture can't be opened. Try a JPG or PNG file.",
     lassu: 'About {n} min. Keep this page open.',
-    jeloles: 'You changed the background with AI. If the video shows a real person or event, say so in your post.',
+    jeloles: "You changed the background with AI. If the video shows a real person or event, mention in your post that the background isn't real.",
     priv: 'The background tool for videos also runs on your device; the first time you use it, its AI model downloads from our own website.',
     igeret: 'The background tool for videos also downloads its AI model the first time you use it, from our own website.'
   },
@@ -533,7 +533,7 @@ const HU = {
     nincsGpu: 'Ebben a böngészőben a háttércsere nem érhető el.',
     rosszKep: 'Ezt a képet nem lehet megnyitni. Próbáld JPG vagy PNG fájllal.',
     lassu: 'Kb. {n} perc, hagyd nyitva ezt a lapot.',
-    jeloles: 'A hátteret MI-vel cserélted le. Ha a videó valódi emberről vagy eseményről szól, jelöld a posztban.',
+    jeloles: 'A hátteret MI-vel cserélted le. Ha a videó valódi emberről vagy eseményről szól, írd oda a posztodhoz, hogy a háttér nem valódi.',
     priv: 'A videó háttércseréje is a saját eszközödön fut; amikor először használod, az MI-modellje a saját oldalunkról töltődik le.',
     igeret: 'A videó háttércseréje is letölti az MI-modelljét, amikor először használod: ez a saját oldalunkról érkezik.'
   },
@@ -792,7 +792,7 @@ const ES = {
     nincsGpu: 'El cambio de fondo no está disponible en este navegador.',
     rosszKep: 'No se puede abrir esta imagen. Prueba con un archivo JPG o PNG.',
     lassu: 'Unos {n} min. Deja esta página abierta.',
-    jeloles: 'Has cambiado el fondo con IA. Si el vídeo muestra a una persona o un hecho real, indícalo en tu publicación.',
+    jeloles: 'Has cambiado el fondo con IA. Si el vídeo muestra a una persona o un hecho real, indica en tu publicación que el fondo no es real.',
     priv: 'El cambio de fondo de los vídeos también funciona en tu dispositivo; la primera vez que lo usas, su modelo de IA se descarga desde nuestro propio sitio web.',
     igeret: 'El cambio de fondo de los vídeos también descarga su modelo de IA la primera vez que lo usas, desde nuestro propio sitio web.'
   },

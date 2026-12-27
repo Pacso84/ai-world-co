@@ -160,6 +160,7 @@ await t('🖼 háttércsere: a maszk az EREDETI kockából, a javítás után, a
 await t('🖼 a háttér kiesésénél NEM készül csendben eredeti hátterű videó; kis kiesést megvár; a „nincs ember” jelzést ad', async () => {
   const l = [{ start: 0, end: 0.2, k: 0 }], racs = f => kockaRacs(l, f);
   await assert.rejects(fut(l, { racs, hatter: hatterO({ nincsRajz: true }).extra }), /NINCS_HATTER/);
+  await assert.rejects(fut(l, { racs, hatter: { ...hatterO().extra, motor: null } }), /NINCS_HATTER/, 'felismerő nélkül sincs csendes eredeti háttér');
   await assert.rejects(fut(l, { hatter: hatterO().extra }), /NINCS_HATTER/, 'a régi úton nincs háttércsere');
   const m = hatterO({ maszk: () => { throw new Error('kiesett'); } }), eredeti = console.warn; console.warn = () => {};
   try { await assert.rejects(fut(l, { racs, hatter: m.extra }), /NINCS_HATTER/); } finally { console.warn = eredeti; } assert.equal(m.zart, 1);

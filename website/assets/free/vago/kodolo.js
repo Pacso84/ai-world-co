@@ -17,6 +17,7 @@ export const MAX_OLDAL = 1920;   // a hosszabbik oldal felső határa (1080p)
 const MAX_FPS = 60;                                  // efölött a gyenge telefon nem bírná
 const SZOKASOS_FPS = [15, 24, 25, 30, 50, 60], KOZELI = 0.015;   // a 29,97 és a 23,976 is „30”, „24”
 const UGRAS_S = 0.4;                                 // ekkora ugrás a forrásidőben: vágás (a háttércsere maszkja újraindul)
+const HATTER_KERES = 3, MIN_EMBER = 0.002;           // ennyi kockánként néz körül új emberért; ekkora részt kitöltő alak már ember
 const ZENE_HZ = 48000;                               // a hangsáv mintavétele, ha a videónak nincs hangja, csak a zene szól
 const MAX_CSOMAG = 50000;                            // ennyi kockaidőből már látszik a jellemző (a 3 perces korlát 240 kép/s-nál 43 200)
 
@@ -141,7 +142,7 @@ function zeneJelez(extra) {
  *   videókártya nem tudja (vagy menet közben végleg kiesik), Error('NINCS_KEPJAVITO') — javítatlan videó nem készül el csendben.
  *   `hatter` (12-27): háttércsere (hatter-panel.js kesz: { hatter, kep, motor, rajz }) vagy null; csak a `racs`-os úton, a képjavítás UTÁN, a
  *   felirat ELŐTT. Ha a felismerő vagy a videókártya kiesik, Error('NINCS_HATTER') — eredeti hátterű videó nem készül el csendben: a
- *   látogató azt hiszi, a szobája nem látszik. `nincsEmber()`: egyetlen kockán sem volt ember, a kész videó csupa háttér.
+ *   látogató azt hiszi, a szobája nem látszik. `nincsEmber()`: szinte egyetlen kockán sem volt ember, a kész videó csupa háttér.
  * @returns {Promise<Blob>} video/mp4
  */
 export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHang, extra = {}) {
@@ -166,7 +167,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
   // 🌗 még az output.start() előtt: hibánál nincs mit leállítani. A régi lap nem tölti le a modult.
   const kep = extra.racs && !kepUres(extra.kep) ? (await import('./kepjavito.js')).kepjavitoLetrehoz(w, h) : null;
   if (!kep && !kepUres(extra.kep)) throw new Error('NINCS_KEPJAVITO');
-  const hatter = extra.racs && extra.hatter ? { rajz: extra.hatter.rajz(w, h), koveto: extra.hatter.motor.koveto(), ember: false, forras: -1 } : null;
+  const hatter = extra.racs && extra.hatter && extra.hatter.motor ? { rajz: extra.hatter.rajz(w, h), koveto: extra.hatter.motor.koveto(HATTER_KERES), ember: 0, forras: -1 } : null;
   if (extra.hatter && !(hatter && hatter.rajz)) { if (kep) kep.lezar(); throw new Error('NINCS_HATTER'); }
   const elenged = () => { if (kep) kep.lezar(); if (hatter) hatter.rajz.lezar(); };
   const target = new BufferTarget();
@@ -196,7 +197,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
     try {
       const m = hatter.koveto.maszk(kocka, hatter.forras < 0 || forras < hatter.forras || forras - hatter.forras > UGRAS_S);
       hatter.forras = forras;
-      if (m.arany > 0) hatter.ember = true;
+      if (m.arany > MIN_EMBER) hatter.ember++;
       return m;
     } catch (e) {
       if (jel && jel.aborted) throw megszakitva();
@@ -236,7 +237,7 @@ export async function renderel(file, megt, sorok, stilus, onHalad, jel, tisztaHa
       await vForras.add(t, 1 / fps);
       onHalad(Math.min(0.999, n / racs.length));
     }
-    if (hatter && !hatter.ember && extra.nincsEmber) extra.nincsEmber();
+    if (hatter && hatter.ember < racs.length * 0.03 && extra.nincsEmber) extra.nincsEmber();
     vForras.close();
   }
 
