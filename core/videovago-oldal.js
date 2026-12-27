@@ -49,7 +49,10 @@ export const LICENCEK = [
   ['Mediabunny', 'https://mediabunny.dev', 'MPL-2.0'],
   ['transformers.js', 'https://github.com/huggingface/transformers.js', 'Apache-2.0'],
   ['Whisper', 'https://github.com/openai/whisper', 'MIT'],
-  ['GTCRN', 'https://github.com/Xiaobin-Rong/gtcrn', 'MIT']   // a zajszűrő modellje (12-07; a fájl: free/vago/lib/gtcrn/, licenccel)
+  ['GTCRN', 'https://github.com/Xiaobin-Rong/gtcrn', 'MIT'],   // a zajszűrő modellje (12-07; a fájl: free/vago/lib/gtcrn/, licenccel)
+  // 12-27: a böngészőnek ismeretlen hangok dekódolói (free/vago/lib/ac3/ és amr/, licencekkel)
+  ['FFmpeg', 'https://ffmpeg.org', 'LGPL-2.1'],
+  ['OpenCORE AMR', 'https://github.com/audiojs/decode', 'Apache-2.0']
 ];
 
 // ── A BEÁGYAZOTT BETÖLTŐ (ES5!) ──────────────────────────────────────────────

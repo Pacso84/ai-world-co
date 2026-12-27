@@ -18,6 +18,9 @@
 // workletProcessor.js 8,9 kB + gtcrn.wasm 197 kB + LICENSE) — npm-függőség NÉLKÜL (kicsi, így nincs build-lépés és hálózat; ledger 12-06).
 // A worklet fejléc-megjegyzése (GTCRN-MIT, pffft) benne marad. Frissítés: `npm pack @sapphi-red/web-noise-suppressor@<verzió> --ignore-scripts`
 // egy ÜRES mappába, a dist/gtcrn/workletProcessor.js + dist/gtcrn.wasm + LICENSE ide; VERSIONS.txt + a teszt SHA-256 lenyomatai.
+// 12-27 (hang-pótló): a böngészőnek ismeretlen hangok dekódolói a lib/ac3/ (@mediabunny/ac3 1.66.8) és a lib/amr/ (@audio/decode-amr 1.3.1)
+// alatt, licencekkel. Az ac3-fájlban EGY sztring van átírva: a csupasz from"mediabunny" a saját példányunkra mutat (böngészőben a csupasz név
+// nem töltődne be); a teszt visszaírva az eredeti SHA-256-ot követeli. A hang-potlo.js csak akkor tölti le őket, ha a videó hangjához kellenek.
 // Frissítés: mediabunny: npm pack → a dist-fájl + LICENSE ide; transformers: TF_VERZIO + a hozzá tartozó
 // ORT_VERZIO (a dist/transformers.min.js-ben keresd); mindkettőnél VERSIONS.txt.
 // ===================================================================
@@ -35,7 +38,15 @@ export const VAGO_VENDOR = [
   'free/vago/lib/LICENSE-mediabunny.txt',
   'free/vago/lib/gtcrn/workletProcessor.js',   // 🎧 zajszűrő: AudioWorklet-modul (a hang.js addModule-lal tölti)
   'free/vago/lib/gtcrn/gtcrn.wasm',            // a GTCRN modell + futtató (a hang.js fetch-eli, a worklet kapja)
-  'free/vago/lib/gtcrn/LICENSE'                // MIT (sapphi-red); a GTCRN és a pffft szövege a worklet fejlécében
+  'free/vago/lib/gtcrn/LICENSE',               // MIT (sapphi-red); a GTCRN és a pffft szövege a worklet fejlécében
+  'free/vago/lib/ac3/mediabunny-ac3.min.mjs',  // 🔊 AC-3 / E-AC-3 (MPL-2.0, benne az FFmpeg kódja: LGPL-2.1+)
+  'free/vago/lib/ac3/LICENSE',
+  'free/vago/lib/ac3/LICENSE-ffmpeg.md',
+  'free/vago/lib/ac3/COPYING.LGPLv2.1',
+  'free/vago/lib/ac3/NOTICE.txt',              // az átírás, az FFmpeg forrása és újraépítése
+  'free/vago/lib/amr/decode-amr.js',           // 📼 AMR-NB / AMR-WB (Apache-2.0)
+  'free/vago/lib/amr/src/amr.wasm.js',
+  'free/vago/lib/amr/LICENSE'
 ];
 
 /** 🖼 Videó-háttércsere (2026-12-27): a felismerő fájljai VÁLTOZATLANUL, SHA-256-tal. NEM a free/vago/ alatt: a verziózott mappa minden

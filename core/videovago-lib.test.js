@@ -57,6 +57,25 @@ t('🎧 zajszűrő (GTCRN): a 3 fájl a gitben, VÁLTOZATLANUL (SHA-256), a lice
   assert.equal((pkg.devDependencies || {})['@sapphi-red/web-noise-suppressor'], undefined);
 });
 
+t('🔊 hang-pótló: az AC-3 és az AMR dekódoló a hivatalos csomag fájlja (SHA-256); az egyetlen átírás a könyvtár címe; licencek, VERSIONS.txt', () => {
+  const MAP = join(ROOT, 'website', 'assets', 'free', 'vago', 'lib'), be = (f) => readFileSync(join(MAP, f), 'utf-8').split('\r\n').join('\n'), sha = (s) => createHash('sha256').update(Buffer.from(s, 'utf-8')).digest('hex');
+  const SHA = {
+    'ac3/LICENSE': '3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04',
+    'ac3/LICENSE-ffmpeg.md': 'e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8',
+    'ac3/COPYING.LGPLv2.1': '246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30',
+    'amr/decode-amr.js': '0efd841e0ef7395f5d514564425a618212efc376ee3c76e039116c7d91556fdb',
+    'amr/src/amr.wasm.js': 'c4f3eada53683897ad26252f29bf5a5cde526298555475d69aa03390130e1f08',
+    'amr/LICENSE': '8b3f1762349248d444ab9acbafe73941254e36e1064954da56bb9ddbd5873ddb'
+  };
+  for (const [nev, x] of Object.entries(SHA)) { assert.ok(VAGO_VENDOR.includes('free/vago/lib/' + nev), 'nincs a VAGO_VENDOR-ban: ' + nev); assert.equal(sha(be(nev)), x, nev + ' nem a hivatalos csomag fájlja'); }
+  const ac3 = be('ac3/mediabunny-ac3.min.mjs'), UJ = 'from"../mediabunny.min.mjs"', REGI = 'from"mediabunny"';
+  assert.equal(ac3.split(UJ).length - 1, 3); assert.ok(!ac3.includes(REGI), 'csupasz import: a böngésző nem tudná betölteni');
+  assert.equal(sha(ac3.split(UJ).join(REGI)), '91d0f04c5c0176a7ef658ea9e74ec5fc3f238652f8282350640efc7b86937de1', 'az AC-3 dekódoló nem az 1.66.8-as csomag fájlja');
+  for (const f of ['ac3/mediabunny-ac3.min.mjs', 'ac3/NOTICE.txt']) assert.ok(VAGO_VENDOR.includes('free/vago/lib/' + f), f);
+  const n = be('ac3/NOTICE.txt'); assert.ok(n.includes(UJ) && /LGPL v2\.1/.test(n) && n.includes('60a2818f76dcd1fee3155b1791304af104a0fc1b'), 'NOTICE');
+  const v = be('VERSIONS.txt'); assert.ok(v.includes('@mediabunny/ac3 1.66.8') && v.includes('@audio/decode-amr 1.3.1') && v.includes('LGPL'), 'VERSIONS.txt');
+});
+
 t('🖼 háttércsere: a felismerő fájljai változatlanok (SHA-256), ≤ 25 MiB, a megjegyzés-fájl megvan, és nincs bennük adatküldő kód', () => {
   const MAP = join(ROOT, 'website', 'assets', 'free', 'hatter-lib');
   assert.deepEqual(lista(MAP).sort(), [...Object.keys(HATTER_LIB), 'NOTICE.txt'].sort());

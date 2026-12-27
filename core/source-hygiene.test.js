@@ -36,6 +36,8 @@ import { fileURLToPath } from 'url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // A generált/behozott könyvtárak kimaradnak: ott nem MI írjuk a bájtokat.
 const SKIP = new Set(['node_modules', '.git', 'public', 'content', 'memory', 'logs', 'vendor']);
+// 12-27: két behozott dekódoló a gépi kódját szövegként, vezérlőbájtokkal hordozza. Csak ez a két fájl; a bájtjaikat a videovago-lib.test.js SHA-256-tal őrzi.
+const BEHOZOTT = new Set(['website/assets/free/vago/lib/ac3/mediabunny-ac3.min.mjs', 'website/assets/free/vago/lib/amr/src/amr.wasm.js']);
 const EXT = /\.(css|js|mjs|json|md|html|yml|yaml|txt)$/i;
 
 // Tiltott: 0x00-0x08, 0x0B, 0x0C, 0x0E-0x1F. Engedett: tab(09), LF(0A), CR(0D).
@@ -51,7 +53,7 @@ function scan(dir, out = []) {
     const p = join(dir, e);
     let st; try { st = statSync(p); } catch { continue; }
     if (st.isDirectory()) { scan(p, out); continue; }
-    if (!EXT.test(e)) continue;
+    if (!EXT.test(e) || BEHOZOTT.has(relative(ROOT, p).replace(/\\/g, '/'))) continue;
     let txt; try { txt = readFileSync(p, 'utf-8'); } catch { continue; }
     if (!hasControl(txt)) continue;
     txt.split(/\r?\n/).forEach((line, i) => {

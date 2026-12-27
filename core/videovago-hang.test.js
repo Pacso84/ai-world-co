@@ -20,6 +20,8 @@ mkdirSync(join(tmp, 'lib'));
 writeFileSync(join(tmp, 'hang.js'), readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'hang.js'), 'utf-8'));
 writeFileSync(join(tmp, 'mag.js'), readFileSync(join(ROOT, 'core', 'videovago-mag.js'), 'utf-8'));
 writeFileSync(join(tmp, 'olvaso.js'), readFileSync(join(ROOT, 'website', 'assets', 'free', 'vago', 'olvaso.js'), 'utf-8'));
+// a pótló itt ál: a „pot” jelű sávot olvassa (a valódit a szerkeszto-hangpotlo.test.js méri)
+writeFileSync(join(tmp, 'hang-potlo.js'), `export const sajat = async (s) => !!s.pot; export const potSav = async (l) => { const s = l.find((x) => x.pot); if (s) s.canDecode = async () => true; return s || null; };`);
 writeFileSync(join(tmp, 'lib', 'mediabunny.min.mjs'), `export const ALL_FORMATS = []; export class BlobSource {} export class CanvasSink {} export class EncodedPacketSink {}
 export class Input { async computeDuration() { return 3; } async getTracks() { return []; } async getPrimaryAudioTrack() { return __sav; } async getAudioTracks() { return __sav ? [__sav] : []; } }
 export class AudioBufferSink { constructor(s) { this.s = s; } async *buffers(a = 0, b = Infinity) { const s = this.s;   // 0,5 mp-es darabok
@@ -188,12 +190,14 @@ await t('🩹 hangKinyer: a sérült rész csend, a többi a helyén marad; a de
   globalThis.OfflineAudioContext = class { constructor(cs, n, hz) { this.n = n; } createBufferSource() { return { set buffer(b) { kapott = b; }, connect() {}, start() {} }; } async startRendering() { return { getChannelData: () => new Float32Array(this.n) }; } };
   try {
     globalThis.__sav = { sr: 8000, csat: 2, rossz: i => i === 2, canDecode: async () => true, sampleRate: 4000, numberOfChannels: 1 };
-    const h = await hangKinyer({}); assert.equal(h.hosszS, 3); assert.equal(h.pcm.length, 48000); assert.ok(!h.olvashatatlan);
+    const h = await hangKinyer({}); assert.equal(h.elo, undefined, 'amit a <video> lejátszik, ahhoz nem készül külön hang'); assert.equal(h.hosszS, 3); assert.equal(h.pcm.length, 48000); assert.ok(!h.olvashatatlan);
     assert.deepEqual([kapott.sampleRate, kapott.numberOfChannels, kapott.length], [8000, 2, 24000]);
     const d = kapott.getChannelData(1); for (const [mp, v] of [[0.2, 0.5], [0.9, 0.5], [1.2, 0], [1.6, 0.5], [2.9, 0.5]]) assert.equal(d[Math.round(mp * 8000)], v, mp + ' mp');
     for (const [sav, olvashatatlan] of [[null, false], [{ canDecode: async () => false }, true], [{ sr: 8000, csat: 1, rossz: () => true, canDecode: async () => true, getSampleRate: async () => 8000, getNumberOfChannels: async () => 1 }, true]]) {
-      globalThis.__sav = sav; const n = await hangKinyer({}); assert.equal(n.pcm.length, 0); assert.equal(n.hosszS, 3); assert.equal(n.olvashatatlan, olvashatatlan);
+      globalThis.__sav = sav; const n = await hangKinyer({}); assert.equal(n.elo, undefined); assert.equal(n.pcm.length, 0); assert.equal(n.hosszS, 3); assert.equal(n.olvashatatlan, olvashatatlan);
     }
+    // 12-27: saját dekódolóval olvasott hang → 48 kHz-es, legfeljebb sztereó hang az előnézetnek is (mindkét kinyerésnél)
+    for (const csat of [1, 2, 6]) { globalThis.__sav = { pot: true, sr: 8000, csat, rossz: () => false, canDecode: async () => false }; for (let i = 0; i < 2; i++) { const x = await hangKinyer({}, { teljes: !!i }); assert.equal(x.olvashatatlan, undefined); assert.equal(x.pcm.length, 48000); assert.deepEqual([x.elo.sampleRate, x.elo.csatornak.length, x.elo.csatornak[0].length], [48000, Math.min(2, csat), 144000]); } }
   } finally { globalThis.OfflineAudioContext = eredeti; }
 });
 

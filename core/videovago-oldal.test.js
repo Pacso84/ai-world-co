@@ -413,6 +413,10 @@ t('🎧 a kapcsoló: #vgTisztit jelölőnégyzet, alapból KI, címke + egysoros
   assert.equal(vagoSzoveg('hu').vago.tisztitInfo, 'Halkítja a háttérzajt: zúgást, ventilátort, utcazajt.');
 });
 
+t('📄 a licenc-lábjegyzet: az AC-3 (FFmpeg) és az AMR dekódolója is linkkel szerepel', () => {
+  for (const x of ['<a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a> (LGPL-2.1)', '>OpenCORE AMR</a> (Apache-2.0)']) assert.ok(html.includes(x), x);
+});
+
 t('📄 a licenc-lábjegyzet: a GTCRN zajszűrő (MIT) is linkkel szerepel', () => {
   assert.ok(/<a [^>]*href="https:\/\/[^"]+"[^>]*>GTCRN<\/a>[^<]*MIT/.test(html), 'GTCRN MIT linkkel');
 });

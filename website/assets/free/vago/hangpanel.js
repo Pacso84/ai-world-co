@@ -24,7 +24,7 @@ export function dbKiir(doboz, ertekek) {
 /**
  * @param {{eredeti:HTMLButtonElement, szurt:HTMLButtonElement, sajat:HTMLElement}} el  a meghallgató gombok és a „Saját” csúszkák doboza
  * @param {object} S   a lap szövegei
- * @param {object} st  a szerkesztő élő állapota (file, elemzes, pcm16, tiszta, beall)
+ * @param {object} st  a szerkesztő élő állapota (file, elemzes, pcm16, potHang, tiszta, beall)
  * @param {{beallitas(uj:object):void, munkaIndit(nev:string, szoveg:string, leallit:()=>void):void, munkaHalad(nev:string, szazalek:number):void,
  *   munkaVege(nev:string):void, zajKesz(tiszta:{pcm:Float32Array, sampleRate:number}):void, zajHiba():void,
  *   hallgato:{indit:Function, stop():void}, csuszik():void, fej():number, videoAll():void}} cb
@@ -86,26 +86,26 @@ export function hangpanelLetrehoz(el, S, st, cb) {
   }
 
   // ── meghallgatás: 5 mp a lejátszófejtől ───────────────────────────────────────────
-  function reszlet(pcm, hz) {
-    const kezd = Math.round(Math.max(0, Math.min(cb.fej(), pcm.length / hz - RESZLET_S)) * hz);   // a videó végén is legyen mit hallgatni
-    const resz = pcm.slice(kezd, kezd + RESZLET_S * hz);
-    const puffer = new AudioBuffer({ length: resz.length, numberOfChannels: 1, sampleRate: hz });
-    puffer.copyToChannel(resz, 0);
+  function reszlet(csatornak, hz) {
+    const kezd = Math.round(Math.max(0, Math.min(cb.fej(), csatornak[0].length / hz - RESZLET_S)) * hz);   // a videó végén is legyen mit hallgatni
+    const resz = csatornak.map((x) => x.slice(kezd, kezd + RESZLET_S * hz));
+    const puffer = new AudioBuffer({ length: resz[0].length, numberOfChannels: resz.length, sampleRate: hz });
+    resz.forEach((x, c) => puffer.copyToChannel(x, c));
     return { puffer, tol: 0 };
   }
 
-  function hallgat(gomb, pcm, hz) {
+  function hallgat(gomb, csatornak, hz) {
     const ujra = gomb.getAttribute('aria-pressed') === 'true';
     cb.hallgato.stop();
     if (ujra) return;   // újra koppintva leáll
     cb.videoAll();
-    const szol = cb.hallgato.indit(() => reszlet(pcm, hz), () => gomb.setAttribute('aria-pressed', 'false'));
+    const szol = cb.hallgato.indit(() => reszlet(csatornak, hz), () => gomb.setAttribute('aria-pressed', 'false'));
     gomb.setAttribute('aria-pressed', String(szol));
   }
 
   [el.eredeti, el.szurt].forEach((g) => g.setAttribute('aria-pressed', 'false'));
-  el.eredeti.addEventListener('click', () => hallgat(el.eredeti, st.pcm16, MINTA_HZ));
-  el.szurt.addEventListener('click', () => hallgat(el.szurt, st.tiszta.pcm, st.tiszta.sampleRate));
+  el.eredeti.addEventListener('click', () => { if (st.potHang) hallgat(el.eredeti, st.potHang.csatornak, st.potHang.sampleRate); else hallgat(el.eredeti, [st.pcm16], MINTA_HZ); });
+  el.szurt.addEventListener('click', () => hallgat(el.szurt, [st.tiszta.pcm], st.tiszta.sampleRate));
 
   // ── Hangszín: a „Saját” csúszkák ──────────────────────────────────────────────────
   const csuszkak = [...el.sajat.querySelectorAll('[data-sav]')];
