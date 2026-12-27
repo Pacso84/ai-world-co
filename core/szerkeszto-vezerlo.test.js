@@ -729,7 +729,8 @@ t('🔊 a böngészőnek ismeretlen hang (AC-3, AMR): az előnézet a saját dek
   await v.valaszt(fajl('ac3.mp4')); v.hang[0].ok(Object.assign(beszed(), { elo })); await nyugszik();
   assert.notEqual(v.allapot(), SZ.szerk.hangJelzes.nemOlvas, 'a hang megvan: nincs mire figyelmeztetni');
   const sajat = (h, mi) => { assert.deepEqual(h.map(x => [x.mi, x.hz, x.elso]), [['puffer', 48000, Math.fround(0.4)]], mi); return h[0].db; };
-  jatszik(v); assert.deepEqual(sajat(szol(v), 'lejátszás'), [0, 0, 0, 0, 0], 'beállított Zaj és Hangszín nélkül is szól');
+  jatszik(v); v.ctxk[0].currentTime += 0.05; await v.lep(100);   // a hangóra elindult
+  assert.deepEqual(sajat(szol(v), 'lejátszás'), [0, 0, 0, 0, 0], 'beállított Zaj és Hangszín nélkül is szól');
   assert.equal(v.ctxk[0].forrasok.at(-1).buffer.numberOfChannels, 2, 'sztereó marad');
   v.opc('eq', 'mely'); assert.ok(sajat(szol(v), 'hangszínnel').some(Boolean));
   v.$('szElotte').esemeny('pointerdown', { button: 0, pointerId: 1 }); assert.deepEqual(sajat(szol(v), '◫'), [0, 0, 0, 0, 0], 'a ◫ alatt az eredeti: hangszín nélkül, de nem némán');
@@ -737,6 +738,16 @@ t('🔊 a böngészőnek ismeretlen hang (AC-3, AMR): az előnézet a saját dek
   v.$('szZajEredeti').click(); const r = szol(v); assert.deepEqual(r.map(x => [x.hz, x.hossz, x.elso]), [[48000, 5, Math.fround(0.4)]], 'az „Eredeti hang” is ebből, teljes minőségben');
   await v.lep(); assert.equal(v.renderek.at(-1).tiszta, null, 'a kész fájl a kódolóban, az eredeti sztereó hangból készül');
   await v.valaszt(fajl('sima.mp4')); v.hang[1].ok(beszed()); await nyugszik(); jatszik(v); assert.deepEqual(szol(v).map(x => x.mi), ['video']);
+});
+
+t('🔊 saját dekódolós hangnál a kép megvárja a hangkimenet ébredését (12-27: az első ~1 mp néma volt); a szünet közben is szünet; sima videó nem vár', async () => {
+  const v = await indit(), elo = { csatornak: [new Float32Array(288000).fill(0.4)], sampleRate: 48000 };
+  await v.valaszt(fajl('dts.mkv')); v.hang[0].ok(Object.assign(beszed(), { elo })); await nyugszik(); v.video.esemeny('loadedmetadata');
+  v.$('szPlay').click(); await v.lep(100); assert.equal(v.video.paused, true, 'a hangóra még áll');
+  const c = v.ctxk[0]; c.state = 'running'; await v.lep(100); assert.equal(v.video.paused, true, 'a running még nem hang');
+  c.currentTime += 0.05; await v.lep(100); assert.equal(v.video.paused, false); v.$('szPlay').click(); assert.equal(v.video.paused, true);
+  v.$('szPlay').click(); await nyugszik(); assert.equal(v.video.paused, false, 'másodszorra már nincs mire várni');
+  await v.valaszt(fajl('sima.mp4')); v.hang[1].ok(beszed()); await nyugszik(); v.video.esemeny('loadedmetadata'); v.$('szPlay').click(); assert.equal(v.video.paused, false);
 });
 
 t('🖼️ tekerés után a később megjelenő új kocka is kirajzolódik (a seeked néha előbb jön); húzásnál egyszer, lejátszás közben nem', async () => {

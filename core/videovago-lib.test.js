@@ -67,13 +67,17 @@ t('🔊 hang-pótló: az AC-3 és az AMR dekódoló a hivatalos csomag fájlja (
     'amr/src/amr.wasm.js': 'c4f3eada53683897ad26252f29bf5a5cde526298555475d69aa03390130e1f08',
     'amr/LICENSE': '8b3f1762349248d444ab9acbafe73941254e36e1064954da56bb9ddbd5873ddb'
   };
+  for (const m of ['dts', 'truehd']) for (const f of ['LICENSE', 'LICENSE-ffmpeg.md', 'COPYING.LGPLv2.1']) SHA[m + '/' + f] = SHA['ac3/' + f];
   for (const [nev, x] of Object.entries(SHA)) { assert.ok(VAGO_VENDOR.includes('free/vago/lib/' + nev), 'nincs a VAGO_VENDOR-ban: ' + nev); assert.equal(sha(be(nev)), x, nev + ' nem a hivatalos csomag fájlja'); }
-  const ac3 = be('ac3/mediabunny-ac3.min.mjs'), UJ = 'from"../mediabunny.min.mjs"', REGI = 'from"mediabunny"';
-  assert.equal(ac3.split(UJ).length - 1, 3); assert.ok(!ac3.includes(REGI), 'csupasz import: a böngésző nem tudná betölteni');
-  assert.equal(sha(ac3.split(UJ).join(REGI)), '91d0f04c5c0176a7ef658ea9e74ec5fc3f238652f8282350640efc7b86937de1', 'az AC-3 dekódoló nem az 1.66.8-as csomag fájlja');
-  for (const f of ['ac3/mediabunny-ac3.min.mjs', 'ac3/NOTICE.txt']) assert.ok(VAGO_VENDOR.includes('free/vago/lib/' + f), f);
-  const n = be('ac3/NOTICE.txt'); assert.ok(n.includes(UJ) && /LGPL v2\.1/.test(n) && n.includes('60a2818f76dcd1fee3155b1791304af104a0fc1b'), 'NOTICE');
-  const v = be('VERSIONS.txt'); assert.ok(v.includes('@mediabunny/ac3 1.66.8') && v.includes('@audio/decode-amr 1.3.1') && v.includes('LGPL'), 'VERSIONS.txt');
+  const UJ = 'from"../mediabunny.min.mjs"', REGI = 'from"mediabunny"';
+  for (const [m, x] of [['ac3', '91d0f04c5c0176a7ef658ea9e74ec5fc3f238652f8282350640efc7b86937de1'], ['dts', '5aa5d46702b62b0c8f0cfdc00e9ba51c218ad47660ab7e425f54f68229aa01ac'], ['truehd', '7ff02932da1f5c6f2c9112ee1162feaa49006bf43ec708f12aa0b33d30966f04']]) {
+  const kd = be(`${m}/mediabunny-${m}.min.mjs`);
+  assert.equal(kd.split(UJ).length - 1, 3); assert.ok(!kd.includes(REGI), 'csupasz import: a böngésző nem tudná betölteni');
+  assert.equal(sha(kd.split(UJ).join(REGI)), x, m + ' nem az 1.66.8-as csomag fájlja');
+  for (const f of [`${m}/mediabunny-${m}.min.mjs`, m + '/NOTICE.txt']) assert.ok(VAGO_VENDOR.includes('free/vago/lib/' + f), f);
+  const n = be(m + '/NOTICE.txt'); assert.ok(n.includes(UJ) && /LGPL v2\.1/.test(n) && n.includes('60a2818f76dcd1fee3155b1791304af104a0fc1b'), 'NOTICE');
+  }
+  const v = be('VERSIONS.txt'); assert.ok(['ac3', 'dts', 'truehd'].every((m) => v.includes(`@mediabunny/${m} 1.66.8`)) && v.includes('@audio/decode-amr 1.3.1') && v.includes('LGPL'), 'VERSIONS.txt');
 });
 
 t('🖼 háttércsere: a felismerő fájljai változatlanok (SHA-256), ≤ 25 MiB, a megjegyzés-fájl megvan, és nincs bennük adatküldő kód', () => {

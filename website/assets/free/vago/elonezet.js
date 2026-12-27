@@ -363,14 +363,21 @@ export function elonezetLetrehoz(el, S, st, cb) {
   }
   ['pointerdown', 'pointerup', 'click', 'keydown'].forEach((n) => el.app.addEventListener(n, hangGesztus));
 
+  let inditas = 0;   // a legutóbbi indítás sorszáma
   function eloIndit() {
     const v = elo.video;
     cb.indul();
     hangIgazit();
-    const p = v.play();
-    // a böngésző nem engedte (vagy közben megállították) — a gomb visszaáll, a következő koppintás újra próbálja
-    if (p && p.catch) p.catch(() => { if (elo.video === v && v.paused) eloMegall(); });
-    eloFut();
+    const ez = ++inditas, varj = cb.potHang() && eq.ebreszt();
+    const lejatsz = () => {
+      if (ez !== inditas || elo.video !== v) return;   // közben megállították, vagy új fájl jött
+      const p = v.play();
+      // a böngésző nem engedte (vagy közben megállították) — a gomb visszaáll, a következő koppintás újra próbálja
+      if (p && p.catch) p.catch(() => { if (elo.video === v && v.paused) eloMegall(); });
+      eloFut();
+    };
+    // 12-27: a <video> itt néma, a hang a miénk → a hangkimenet ébredése alatt a kép várjon, különben az első ~1 mp hang nélkül menne
+    if (varj) varj.then(lejatsz); else lejatsz();
   }
 
   function eloFut() {
@@ -380,6 +387,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
   }
 
   function eloMegall() {
+    inditas++;
     cancelAnimationFrame(elo.raf);
     if (elo.video) { elo.video.pause(); eq.zeneAll(); }
     playGomb(false);
