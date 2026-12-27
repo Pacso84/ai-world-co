@@ -131,6 +131,18 @@ function wrapTitle(title, maxChars = 26, maxLines = 3) {
   return lines;
 }
 
+/**
+ * 🎨 A FACEBOOK / TIKTOK KÉPES POSZT = UGYANAZ AZ ARCULAT, mint a Reeleké (2026-12-27, user: „több dizájnnal készül
+ * minden! ezt is kéne javítani”): papír alap, márka + „AI” jel, nagy címsor sárga kiemeléssel, a borító az ablakban.
+ */
+async function egysegesPoszt(src, title, fmt) {
+  const { posztSvg, POSZT_KEP } = await import('./egyseges-reel.js');
+  const kep = await sharp(src).resize(POSZT_KEP.w, POSZT_KEP.h, { fit: 'cover', position: 'attention' })
+    .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${POSZT_KEP.w}" height="${POSZT_KEP.h}"><path d="M0 0H${POSZT_KEP.w}V${POSZT_KEP.h - 32}a32 32 0 0 1 -32 32H32a32 32 0 0 1 -32 -32z" fill="#fff"/></svg>`), blend: 'dest-in' }]).png().toBuffer();
+  const { also, felso } = posztSvg(title);
+  return sharp(Buffer.from(also)).composite([{ input: kep, left: POSZT_KEP.x, top: POSZT_KEP.y }, { input: Buffer.from(felso) }]).flatten({ background: '#f2ede4' });
+}
+
 function overlaySvg(title, fmt) {
   const { w: W, h: H, grad } = fmt;
   const k = W / 1200;                                     // minden méret a szélességgel arányos
@@ -258,7 +270,8 @@ async function main() {
         let pipe = sharp(src).resize(fmt.w, fmt.h, (isWeekly && portrait)
           ? { fit: 'contain', background: { r: 13, g: 15, b: 20 } }
           : { fit: 'cover', position: isWeekly ? 'centre' : 'attention' });
-        if (!isWeekly) pipe = pipe.composite([{ input: overlaySvg(title, fmt) }]);
+        if (!isWeekly && fmt.key === 'fb') pipe = await egysegesPoszt(src, title, fmt);
+        else if (!isWeekly) pipe = pipe.composite([{ input: overlaySvg(title, fmt) }]);
 
         // ── INFOGRAFIKA-VÁLTOZAT (csak a Facebook-formátumon) ──────
         // A fotó itt NEM a főszereplő: halvány, erősen elmosott

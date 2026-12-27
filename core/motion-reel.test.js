@@ -269,23 +269,17 @@ const hamisMotion = (extra = {}) => ({
 });
 const nemaNaplo = () => {};
 try {
+  // 🎬 12-27: minden út az egységes arculat (részletes őr: core/egyseges-reel.test.js); a régi renderelő CSAK a KI-kapcsolónál
+  const fut = (o, motion = hamisMotion()) => utmutatoRenderelo({ cikkek: [cikkMinta], regi: regiRender, motion, naplo: nemaNaplo })([{ nagy: 'A', mond: 'A.' }, { nagy: 'aiworldhq\n.com', mond: 'B.' }], o);
   hivas.length = 0;
-  const r = await utmutatoRenderelo({ cikkek: [cikkMinta], regi: regiRender, motion: hamisMotion(), naplo: nemaNaplo })([], { out: 'x\\shorts\\' + cikkMinta.slug + '.mp4', workDir: 'w', kepUt: 'k.jpg' });
-  assert.equal(hivas[0][0], 'motion', 'útmutató-videóra nem a motion Reel készült (Windows-útvonal)');
-  assert.ok(SABLONOK.includes(r.sablon));
+  await fut({ out: 'x\\shorts\\' + cikkMinta.slug + '.mp4', workDir: 'w', kepUt: 'k.jpg' });
+  await fut({ out: '/x/packs-promo.mp4', kepUtak: ['a', 'b'] });
+  await fut({ out: '/x/ismeretlen.mp4' });
+  assert.deepEqual(hivas.map(h => h[0]), ['motion', 'motion', 'motion']);
   hivas.length = 0;
-  const bukik = hamisMotion({ renderMotionReel: async () => { throw new Error('Edge 403'); } });
-  const r2 = await utmutatoRenderelo({ cikkek: [cikkMinta], regi: regiRender, motion: bukik, naplo: nemaNaplo })([], { out: '/x/' + cikkMinta.slug + '.mp4' });
-  assert.deepEqual(hivas.map(h => h[0]), ['regi'], 'motion-hibánál nem a régi Reel készült');
-  assert.equal(r2.seconds, 30);
-  hivas.length = 0;
-  await utmutatoRenderelo({ cikkek: [cikkMinta], regi: regiRender, motion: hamisMotion(), naplo: nemaNaplo })([], { out: '/x/packs-promo.mp4', kepUtak: ['a', 'b'] });
-  await utmutatoRenderelo({ cikkek: [cikkMinta], regi: regiRender, motion: hamisMotion(), naplo: nemaNaplo })([], { out: '/x/ismeretlen.mp4' });
-  await utmutatoRenderelo({ cikkek: [cikkMinta], regi: regiRender, motion: hamisMotion({ MOTION_REEL_BE: false }), naplo: nemaNaplo })([], { out: '/x/' + cikkMinta.slug + '.mp4' });
-  await utmutatoRenderelo({ cikkek: [{ ...cikkMinta, md: '---\ntitle: "X"\n---\n' }], regi: regiRender, motion: hamisMotion(), naplo: nemaNaplo })([], { out: '/x/' + cikkMinta.slug + '.mp4' });
-  assert.deepEqual(hivas.map(h => h[0]), ['regi', 'regi', 'regi', 'regi'], 'reklám / ismeretlen / KI-kapcsoló / nem videózható → régi');
-  assert.equal(await videoLepesDb(MINTAK[0].md, { cards: [1, 2, 3, 4, 5, 6] }), LEPES_DB);
-  console.log('  ✅ váltó: útmutató → motion; hiba → régi; reklám / ismeretlen / KI / nem videózható → régi');
+  await fut({ out: '/x/' + cikkMinta.slug + '.mp4' }, hamisMotion({ MOTION_REEL_BE: false }));
+  assert.deepEqual(hivas.map(h => h[0]), ['regi'], 'KI-kapcsoló → régi');
+  console.log('  ✅ váltó: minden videó → egységes motion; csak a KI-kapcsoló → régi');
 } catch (e) { hiba++; console.log('  ❌ váltó\n     ' + e.message); }
 
 t('őr: a reel-post.js mindkét gyártó fázisa a váltón át renderel, a küldés rögzíti a sablont', () => {

@@ -84,21 +84,17 @@ export function pbCel(n = 0) {
 }
 
 /**
- * A videó táblái: 1 nyitó (a soros cél) + 4 közös + záró. A közös táblák az eszköz VALÓDI működését
+ * A videó táblái: 1 nyitó (a soros cél) + 2 közös + záró (12-27: 6 → 4 tábla, 32 → ~14 mp; a néző 2 mp után dönt). A közös táblák az eszköz VALÓDI működését
  * mondják (core/ingyenes-eszkozok-szoveg.js pb.lead/card): kérdések → kész prompt → másolás.
  */
 export function pbKartyak(n = 0) {
   const c = pbCel(n);
   const nyers = [
     { nagy: c.nagy, kicsi: c.kicsi, mond: c.mond },
-    { nagy: 'Short prompts get vague answers', kicsi: 'The AI has to guess what you mean',
-      mond: 'A short prompt gets a vague answer, because the AI has to guess what you mean.' },
     { nagy: 'Answer a few quick questions', kicsi: 'What you need, who it is for, the tone',
-      mond: 'So answer a few quick questions: what you need, who it is for, and the tone.' },
+      mond: 'Answer a few quick questions.' },
     { nagy: 'Get a clear, ready prompt', kicsi: 'Copy it into ChatGPT, Gemini or Claude',
-      mond: 'You get a clear, ready-to-copy prompt for ChatGPT, Gemini or Claude.' },
-    { nagy: 'Free Prompt Builder', kicsi: 'No sign-up. It runs in your browser',
-      mond: 'Our Prompt Builder is free, with no sign-up. It runs right in your browser.' }
+      mond: 'You get a clear prompt, ready to copy.' }
   ];
   const cards = nyers.map(k => ({ cimke: '', nagy: tordel(k.nagy), kicsi: k.kicsi, mond: k.mond }));
   // A záró tábla kézzel tört (tördelő nélkül), hogy a „/prompt-builder” egyben maradjon.
@@ -110,20 +106,19 @@ export function pbKartyak(n = 0) {
 /**
  * 🖼️ A táblák háttere: a PROMPTÉPÍTŐ SAJÁT képernyői (website/assets/promo/pb/, telefonos képernyőkép
  * 1080×1920 — a 12-03-i első mintában az útmutató-borítók véletlenszerűek voltak: pirulásdoboz, neonspirál).
- * Sorrend: célválasztó (a soros cél kijelölve) → gyenge prompt → kitöltött kérdések → kész prompt („great”)
- * → az eszköz fejléce („Runs in your browser”) → kész prompt. Ha bármelyik hiányzik: null (→ pbTemak tartalék).
+ * Sorrend: célválasztó (a soros cél kijelölve) → kitöltött kérdések → kész prompt („great”) → az eszköz fejléce. Ha bármelyik hiányzik: null (→ pbTemak tartalék).
  */
 export function pbKepUtak({ ROOT, join, existsSync, n = 0 }) {
   const g = pbCel(n).id;
   const dir = join(ROOT, 'website', 'assets', 'promo', 'pb');
-  const ut = ['tiles-' + g, 'weak', 'form-' + g, 'out-' + g, 'hero', 'out-' + g].map(f => join(dir, f + '.jpg'));
+  const ut = ['tiles-' + g, 'form-' + g, 'out-' + g, 'hero'].map(f => join(dir, f + '.jpg'));
   return ut.every(u => existsSync(u)) ? ut : null;
 }
 
 /** A borító-témák a táblák sorrendjében (a csomag-reklám promoKepUtak-jának adható). */
 export function pbTemak(n = 0) {
   const c = pbCel(n);
-  return [c.tema, /\b(prompt\w*)\b/i, /\b(chatgpt|gemini|claude)\b/i, /\b(prompt\w*|template)\b/i, null, null];
+  return [c.tema, /\b(chatgpt|gemini|claude)\b/i, /\b(prompt\w*|template)\b/i, null];
 }
 
 /** A Reel alá kerülő szöveg. A link a poszt egyetlen célja. */
