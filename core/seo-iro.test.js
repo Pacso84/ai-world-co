@@ -8,7 +8,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import * as seoIro from './seo-iro.js';
 import { hibaSorok } from './report-lines.js';
-const { seoBemenet, seoPrompt, seoValasz, atirasSorrend, vedettFriss, forgalom30 } = seoIro;
+const { seoBemenet, atirasSorrend, vedettFriss, forgalom30 } = seoIro;
 const javaslatMagok = (...a) => { if (!seoIro.javaslatMagok) throw new Error('javaslatMagok nincs'); return seoIro.javaslatMagok(...a); };
 const hasznosKeresesek = (...a) => { if (!seoIro.hasznosKeresesek) throw new Error('hasznosKeresesek nincs'); return seoIro.hasznosKeresesek(...a); };
 
@@ -35,25 +35,6 @@ t('seoBemenet: a valódi Meet-cikk részei', () => {
   assert.ok(b.torzs.length > 500 && b.torzs.length <= 2500);
   assert.ok(!/[*#>]/.test(b.torzs), 'a törzsben ne maradjon markdown-jel');
 });
-t('seoPrompt: a határok, a tilalmak és csak a cikk tényei', () => {
-  const p = seoPrompt(seoBemenet(MD));
-  for (const r of [/25.?60/, /120.?158/, /no prices/i, /no comparisons/i, /only facts stated in the article/i, /American English/i, /natural, grammatical/i]) assert.match(p, r);
-  assert.match(p, /How to Find Your Google Meet Recordings/);
-});
-t('seoPrompt: újrapróbánál a kapu-hibák visszamennek', () => {
-  const p = seoPrompt(seoBemenet(MD), { hibak: ['CIM_HOSSZ: a cím 64 karakter (25–60 kell)'] });
-  assert.match(p, /CIM_HOSSZ: a cím 64 karakter/);
-});
-t('seoValasz: kódblokkba csomagolt JSON is jó', () => {
-  assert.deepEqual(seoValasz('```json\n{"seo_title":"A","meta_description":"B","keywords":["k"]}\n```'), { seo_title: 'A', meta_description: 'B', keywords: ['k'] });
-});
-t('seoValasz: üres / hiányos / nem JSON → null (NEM kapu-bukás: a következő futás újrapróbálja)', () => {
-  assert.equal(seoValasz(''), null);
-  assert.equal(seoValasz('{}'), null);
-  assert.equal(seoValasz('{"seo_title":"A"}'), null);
-  assert.equal(seoValasz('sorry, I cannot'), null);
-  assert.equal(seoValasz(null), null);
-});
 t('forgalom30: az utolsó 30 nap látogatása slugonként (csak angol cikkoldal)', () => {
   const most = Date.parse('2026-11-25T12:00:00Z');
   const log = { days: {
@@ -68,12 +49,20 @@ t('forgalom30: az utolsó 30 nap látogatása slugonként (csak angol cikkoldal)
 });
 t('atirasSorrend: legolvasottabb elöl, a védett kimarad (megtartva), a v2 nem kerül sorra', () => {
   const r = atirasSorrend(
-    [{ slug: 'sok', v: 1 }, { slug: 'vedett', v: 1 }, { slug: 'nulla' }, { slug: 'kesz', v: 2 }],
+    [{ slug: 'sok', v: 1 }, { slug: 'vedett', v: 1 }, { slug: 'nulla' }, { slug: 'kesz', v: 2, iro: 3 }],
     new Map([['sok', 50], ['vedett', 5], ['kesz', 999]]),
     new Set(['vedett'])
   );
   assert.deepEqual(r.sor, ['sok', 'nulla']);
   assert.deepEqual(r.megtartva, ['vedett']);
+});
+t('atirasSorrend: a régi íróval készült cím is sorra kerül; elöl a keresés nélküli / bukott; a Bingen látható, a megtartott és az új nem', () => {
+  const r = atirasSorrend([
+    { slug: 'jo-regi', v: 2, eles: true, keresesDb: 4 }, { slug: 'keresetlen', v: 2, eles: true, keresesDb: 0 }, { slug: 'bukott', v: 2, eles: false, keresesDb: 3 },
+    { slug: 'uj', v: 2, iro: 3 }, { slug: 'bingen', v: 2 }, { slug: 'megtartott', v: 2, megtartva: true }, { slug: 'gyoztes-v2', v: 2 }
+  ], new Map([['jo-regi', 99], ['bukott', 5]]), new Set(['gyoztes-v2']), new Set(['bingen']));
+  assert.deepEqual(r.sor, ['bukott', 'keresetlen', 'jo-regi']);
+  assert.deepEqual(r.megtartva, [], 'v2-es címet a védelem NEM vehet le az oldalról');
 });
 t('vedettFriss: 13 nap még friss, 15 már nem, hiányzó nem', () => {
   const most = Date.parse('2026-11-25T12:00:00Z');
@@ -119,12 +108,6 @@ t('hasznosKeresesek: navigációs keresés ki (download, near me, login, záró 
   const k = hasznosKeresesek(['qwen chat download', 'weekend getaways near me', 'gemini notes lm', 'gemini login', 'gemini notes meeting', 'qwen chat ai']
     .map(kifejezes => ({ kifejezes })), teljes);
   assert.deepEqual(k, ['gemini notes meeting', 'qwen chat ai']);
-});
-t('seoPrompt: a valódi keresési kifejezések bekerülnek, a „csak ha a cikk lefedi” szabállyal', () => {
-  const p = seoPrompt(seoBemenet(MD), { keresesek: ['google meet recording drive'] });
-  assert.match(p, /google meet recording drive/);
-  assert.match(p, /only if the article covers/i);
-  assert.doesNotMatch(seoPrompt(seoBemenet(MD)), /What people type into Google/i, 'kifejezés nélkül a szakasz ne legyen ott');
 });
 
 // ── TÖMEGES KÖR ŐRSZEME (11-26): a napi riport sora memory/seo-tomeges.json-ból ──

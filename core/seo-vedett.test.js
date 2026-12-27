@@ -43,6 +43,9 @@ t('a /es/ és a régi (ablakon kívüli) sor nem számít', () => {
   const r = vedettLista(SOROK, { most: MOST });
   assert.ok(!r.vedett.includes('regi-gyoztes'));
 });
+t('lathato: legalább 30 megjelenés — ezekhez a tömeges újraírás nem nyúl', () => {
+  assert.deepEqual(vedettLista([...SOROK, sor('alig', '2026-11-20T00:00:00Z', 29, 0)], { most: MOST }).lathato.length, 5);
+});
 t('üres / hibás bemenet → üres lista, nem omlik össze', () => {
   assert.deepEqual(vedettLista([], { most: MOST }).vedett, []);
   assert.deepEqual(vedettLista(null, { most: MOST }).vedett, []);

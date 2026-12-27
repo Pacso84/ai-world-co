@@ -13,7 +13,8 @@ const NAP = 86400000;
 export const CIKK = /^https:\/\/aiworldhq\.com\/article\/([^/?#]+?)(?:\.html)?\/?$/;
 export const datum = s => { const m = /Date\((\d+)/.exec(String(s || '')); return m ? Number(m[1]) : NaN; };
 
-/** @returns {{atlagArany:number, vedett:string[]}} */
+/** lathato (12-27): amit a Bing az ablakban legalább 30-szor mutatott — a tömeges újraírás nem nyúl hozzá, azt a mért heti kör kezeli.
+ * @returns {{atlagArany:number, vedett:string[], lathato:string[]}} */
 export function vedettLista(rows, { most = Date.now(), hetek = 4, minMegj = 100 } = {}) {
   const tol = most - hetek * 7 * NAP;
   const oldal = new Map();
@@ -29,7 +30,8 @@ export function vedettLista(rows, { most = Date.now(), hetek = 4, minMegj = 100 
   for (const x of oldal.values()) { megj += x.megj; katt += x.katt; }
   const atlagArany = megj ? katt / megj : 0;
   const vedett = [...oldal].filter(([, x]) => x.megj >= minMegj && x.katt / x.megj >= atlagArany).map(([s]) => s);
-  return { atlagArany, vedett };
+  const lathato = [...oldal].filter(([, x]) => x.megj >= 30).map(([s]) => s);
+  return { atlagArany, vedett, lathato };
 }
 
 const kozvetlen = Boolean(process.argv[1]) && String(process.argv[1]).replace(/\\/g, '/').endsWith('core/seo-vedett.js');
