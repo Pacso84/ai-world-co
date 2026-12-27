@@ -18,7 +18,8 @@ const lap = ny => szerkesztoHtml(vagoSzoveg(ny), { foto: fotoResz(ny, { be: true
 
 t('🔒 a kapcsoló: KI → a lapon semmi fotós nincs, és bájtra ugyanaz, mint foto nélkül', () => {
   assert.equal(typeof FOTO_MOD_BE, 'boolean'); assert.equal(fotoResz('hu', { be: false }), null);
-  const ki = szerkesztoHtml(vagoSzoveg('hu'), { foto: null }); assert.equal(ki, szerkesztoHtml(vagoSzoveg('hu'))); assert.ok(!/fmApp|image\/\*/.test(ki)); assert.ok(ki.includes('accept="video/*"'));
+  const ki = szerkesztoHtml(vagoSzoveg('hu'), { foto: null }); assert.equal(ki, szerkesztoHtml(vagoSzoveg('hu'))); assert.ok(!/fmApp/.test(ki)); assert.ok(ki.includes('accept="video/*"'));
+  assert.ok(!/image\/\*/.test(szerkesztoHtml(vagoSzoveg('hu'), { foto: null, videoHatter: false })), 'képválasztó csak a videó-háttér „Saját kép” gombjához lehet (12-27)');
 });
 t('🌐 3 nyelv: azonos kulcsok, nincs üres szöveg, azonos helyőrzők, nincs közös (fordítatlan) mondat', () => {
   const alap = lapos(fotoSzoveg('en')); assert.deepEqual(FOTO_NYELVEK, ['en', 'hu', 'es']);

@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, ESZK_SZIN, ESZK_RA, SZINPAD, CSIK_SZIN, szerkesztoHtml } from './szerkeszto-oldal.js';
+import { VIDEO_HATTER_BE, SZERKESZTO_BE, SZERK_VEZERLO, ESZKOZOK, ESZK_SZIN, ESZK_RA, SZINPAD, CSIK_SZIN, szerkesztoHtml } from './szerkeszto-oldal.js';
 import { vagoHtml, betoltoJs } from './videovago-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
 import { kontraszt, EQ_MAX_DB } from './szerkeszto-mag.js';
@@ -486,7 +486,9 @@ t('🧾 a #szSz JSON: érvényes, nincs benne nyers „<”, benne a szerk-szöv
     assert.equal(nyers.includes('<'), false, ny + ': nyers < a JSON-ban');
     const j = JSON.parse(nyers);
     const sz = vagoSzoveg(ny);
-    assert.deepEqual(j.szerk, sz.szerk, ny + ': a teljes szerk');
+    const { hatter, ...eszk } = j.szerk.eszk;   // 12-27: a háttércsere szövege csak bekapcsolva megy ki
+    assert.equal(!!hatter, VIDEO_HATTER_BE, ny + ': háttér-szöveg');
+    assert.deepEqual({ ...j.szerk, eszk, priv: '' }, { ...sz.szerk, priv: '' }, ny + ': a teljes szerk'); assert.ok(j.szerk.priv.startsWith(sz.szerk.priv), ny + ': priv');
     assert.equal(j.szerk.eszk.eq.hibaHiba, sz.szerk.eszk.eq.hibaHiba, ny + ': EQ-hibaüzenet (Task 8)');
     for (const x of [j.szerk.eloHang, j.szerk.eszk.zaj.hallgatHiba]) assert.ok(x && x.length > 20, ny + ': az előnézet hanghibáinak szövege');
     for (const k of ['fazis', 'hibak', 'nyelvAlap', 'modellInfo', 'nincsMegoszt', 'srt', 'tartsd', 'vagdKi']) assert.deepEqual(j.vago[k], sz.vago[k], ny + ': vago.' + k);

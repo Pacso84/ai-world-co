@@ -51,8 +51,8 @@ import { EQ_SAVOK, EQ_MAX_DB } from './szerkeszto-mag.js';
 export const SZERKESZTO_BE = true;   // ✅ 2026-12-25, a user az előnézet után: „igen, élesítsd!”
 
 /** 🖼 Kapcsoló: háttércsere a videón (2026-12-27; spec: docs/superpowers/specs/2026-12-27-video-hatter-design.md). KI = a lap bájtra a régi.
- *  Csak a user előnézet utáni „igen”-jére `true`. A szöveg a videovago-szoveg.js `videoHatter` ágában: KI-nél a kliens sem kapja meg. */
-export const VIDEO_HATTER_BE = false;
+ *  BE: user, 2026-12-27 (előnézet után: „igen, kapcsold be”). Kikapcsolni csak user-döntéssel. A szöveg a videovago-szoveg.js `videoHatter` ágában: KI-nél a kliens sem kapja meg. */
+export const VIDEO_HATTER_BE = true;
 
 /** A szerkesztő vezérlője (ES-modul; a beágyazott ES5-betöltő tölti, a képesség-ellenőrzés után). */
 export const SZERK_VEZERLO = '/assets/free/vago/szerkeszto.js';

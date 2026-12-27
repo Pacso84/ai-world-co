@@ -1,7 +1,7 @@
 // 🖼 Videó-háttércsere — a lap része (2026-12-27). Ingyenes, hálózat nélküli. Terv: docs/superpowers/plans/2026-12-27-video-hatter.md (Task 2)
 // KI: a látogató semmit sem kap belőle; BE: a hatter-panel.js minden horga pontosan egyszer, három nyelven.
 import assert from 'node:assert/strict';
-import { szerkesztoHtml, szerkSzoveg, ESZKOZOK, HATTER_ESZKOZ, HATTER_SZIN, HATTER_SZINEK, ESZK_SZIN, ESZK_RA } from './szerkeszto-oldal.js';
+import { VIDEO_HATTER_BE, szerkesztoHtml, szerkSzoveg, ESZKOZOK, HATTER_ESZKOZ, HATTER_SZIN, HATTER_SZINEK, ESZK_SZIN, ESZK_RA } from './szerkeszto-oldal.js';
 import { vagoSzoveg } from './videovago-szoveg.js';
 import { fotoResz } from './foto-oldal.js';
 import { kontraszt } from './szerkeszto-mag.js';
@@ -18,6 +18,8 @@ const keverd = (a, b, p) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice
 const ikonsor = h => h.slice(h.indexOf('id="szIkonsor"')).split('</div>')[0];
 
 console.log('\n🧪 szerkeszto-hatter-oldal');
+
+t('🔛 a kapcsoló BE (user 12-27: „igen, kapcsold be”) — kikapcsolni csak user-döntéssel', () => assert.equal(VIDEO_HATTER_BE, true));
 
 t('🔒 KI: a lapon, a stílusban és a kliens szövegei között sincs nyoma; hat eszköz marad', () => {
   for (const ny of NYELVEK) for (const foto of fotok(ny)) {
