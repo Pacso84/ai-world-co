@@ -159,10 +159,15 @@ export function hatterPanelLetrehoz(app, S, st, cb) {
   [ero, szin].forEach((e) => e.addEventListener('change', lezar));
   szinek.forEach((g) => g.addEventListener('click', () => { huz = null; beallit({ szin: g.dataset.hatterSzin }); }));
   kepgomb.addEventListener('click', () => fajl.click());
-  fajl.addEventListener('change', async () => {
-    const f = fajl.files[0], ez = ++kepSor;
+  fajl.addEventListener('change', () => {
+    const f = fajl.files[0];
     fajl.value = '';   // ugyanaz a kép újra választva is szóljon
-    if (!f) return;
+    if (f) betolt(f);
+  });
+  /** A választott vagy a panelre ejtett saját háttérkép. */
+  async function betolt(f) {
+    if (!elerheto) return;
+    const ez = ++kepSor;
     uzenet.textContent = '';
     try {
       const kep = await kepBetolt(f);
@@ -174,7 +179,7 @@ export function hatterPanelLetrehoz(app, S, st, cb) {
       return;
     }
     if (st.beall.hatter.mod !== 'kep') beallit({ mod: 'kep' }); else cb.alkalmaz();
-  });
+  }
 
   function rajzol() {
     const h = most();
@@ -198,7 +203,7 @@ export function hatterPanelLetrehoz(app, S, st, cb) {
   }
 
   return {
-    valaszt, frissit, lezar, kell,
+    valaszt, betolt, frissit, lezar, kell,
     elo: () => (motor ? ervenyes(most()) : null),
     kesz: () => ervenyes(st.beall.hatter),
     /** Ami a kész fájlon múlik; null = az eredeti háttér. */

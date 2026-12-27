@@ -5,8 +5,9 @@
 // történetben; az állapot csak azonosítókat tárol, a maszkok a `maszkok` térképben vannak. Kérés nélkül semmi nem töltődik le.
 // Az előnézet ≤ 1024 képpontos, a letöltött fájl a teljes méretű (≤ 2048) képből készül, ugyanazzal az összerakóval.
 import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, rajtaVan, ugyanaz, mozgasHatar, kepFajl, gyengeEszkoz } from './foto-mag.js';
-import { osszerak, szinez, eltol, tagit, vanFeny, FENY_ALAP } from './foto-rajz.js';
+import { osszerak, szinez, eltol, tagit, vanFeny, attetszo, FENY_ALAP } from './foto-rajz.js';
 import { tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore } from './szerkeszto-mag.js';
+import { ablakNezetLetrehoz, KERESO } from './ablak-nezet.js';
 import { mentes } from './mentes.js';
 import { ebrenTart, ebrenEngedd } from './ebren.js';
 import { valasztoBillentyuk, valasztoJelol } from './valaszto.js';
@@ -252,7 +253,7 @@ function kirajzol() {
   const { w, h } = st, g = vaszon.getContext('2d');
   const px = st.eredeti ? st.px : osszerak(kepLeiras(w, h, st.px, alfaja));
   g.clearRect(0, 0, w, h);
-  if (st.beall.hatter.mod === 'atlatszo' && !st.eredeti) {   // kockás alap: itt átlátszó lesz a kép
+  if (st.lyukas || (st.beall.hatter.mod === 'atlatszo' && !st.eredeti)) {   // kockás alap: itt átlátszó lesz a kép
     const k = Math.max(8, Math.round(w / 50));
     for (let y = 0; y < h; y += k) for (let x = 0; x < w; x += k) { g.fillStyle = (x / k + y / k) % 2 ? '#d9d5cb' : '#ffffff'; g.fillRect(x, y, k, k); }
   }
@@ -376,7 +377,7 @@ export async function megnyit(file, visszahivasok) {
   const meret = (x, a) => Math.max(1, Math.round(x * a));
   Object.assign(st, { file, bitmap, W: meret(bitmap.width, k), H: meret(bitmap.height, k), w: meret(bitmap.width, e), h: meret(bitmap.height, e), beall: ujBeall(), kij: null, mod: 'uj', uzenet: k < 1 ? tolt(T.allapot.kicsinyit, { n: MAX }) : '', eredeti: false });
   st.tort = tortenetUj(st.beall);
-  st.px = kepPx(bitmap, st.w, st.h);
+  st.px = kepPx(bitmap, st.w, st.h); st.lyukas = attetszo(st.px);
   [vaszon, jelol].forEach((c) => { c.width = st.w; c.height = st.h; });
   const c = document.createElement('canvas'); c.width = 112; c.height = Math.max(1, Math.round(112 * st.h / st.w)); c.getContext('2d').drawImage(bitmap, 0, 0, c.width, c.height);
   hatterBelyeg = c.toDataURL('image/jpeg', .8);
@@ -385,22 +386,28 @@ export async function megnyit(file, visszahivasok) {
   gyengeZar(false);
   panelMutat('reszek', true);
   alkalmaz();
-  if (telefon.matches) app.scrollIntoView({ block: 'start' }); else teljes(true);
+  folytat();
+}
+/** A videóról visszatérve a megnyitott fotó. */
+export function folytat() { if (telefon.matches) app.scrollIntoView({ block: 'start' }); else ablak.belep(); }
+/** Új fotó a videós felületről: a szerkesztett régit kérdés nélkül nem dobja el. */
+export function kinal(file, visszahivasok) {
+  kapu = visszahivasok;
+  if (!st.file || !vanVissza(st.tort)) { megnyit(file, kapu); return; }
+  felulet(); folytat(); ujFajl(file);
 }
 
 // ── letöltés, megosztás ──────────────────────────────────────────────────────
-const atlatszo = () => st.beall.hatter.mod === 'atlatszo' && lathato().some((r) => r.tart);
-const fajlNev = () => (st.file.name.replace(/\.[^.]+$/, '') || 'photo') + '-edit' + (atlatszo() ? '.png' : '.jpg');
 async function keszFajl() {
   csuszkaLezar();
   dolgozik(T.allapot.ment);
   await new Promise((r) => setTimeout(r, 30));   // a felirat előbb kirajzolódik: a teljes méret összerakása megakasztja a lapot
   try {
-    const { W, H } = st, px = osszerak(kepLeiras(W, H, kepPx(st.bitmap, W, H), (id) => alfa(maszkok.get(id), W, H))), c = vaszonra(px, W, H), tipus = atlatszo() ? 'image/png' : 'image/jpeg';
+    const { W, H } = st, px = osszerak(kepLeiras(W, H, kepPx(st.bitmap, W, H), (id) => alfa(maszkok.get(id), W, H))), png = attetszo(px), c = vaszonra(px, W, H), tipus = png ? 'image/png' : 'image/jpeg';
     const blob = await new Promise((r) => c.toBlob(r, tipus, .93));
     if (!blob) throw new Error('NINCS_BLOB');
     dolgozik(null);
-    return new File([blob], fajlNev(), { type: tipus });
+    return new File([blob], (st.file.name.replace(/\.[^.]+$/, '') || 'photo') + '-edit' + (png ? '.png' : '.jpg'), { type: tipus });
   } catch (e) { console.warn('[foto] mentés:', e); dolgozik(null); uzen(T.hiba.ment); return null; }
 }
 $('fmLetolt').addEventListener('click', async () => { const f = await keszFajl(); if (f) mentes(f, f.name); });
@@ -562,7 +569,7 @@ $('fmElotte').addEventListener('keyup', () => eredetit(false));
 $('fmElotte').addEventListener('contextmenu', (e) => e.preventDefault());
 
 let fuggo = null;   // a kiválasztott új fájl, amíg a látogató a kérdésre válaszol
-const nyit = (f) => { if (kepFajl(f)) megnyit(f, kapu); else { teljes(false); kapu.videoNyit(f); } };
+const nyit = (f) => { if (kepFajl(f)) megnyit(f, kapu); else { ablak.kilep(false); kapu.videoNyit(f); } };   // a videó megnyitása a fotót nem érinti: a „Vissza a fotóhoz” visszahozza
 function ujFajl(f) {
   csuszkaLezar();
   gyengeZar(false);
@@ -577,7 +584,7 @@ $('fmKerdes').addEventListener('click', (e) => {
   fuggo = null;
   if (g.dataset.valasz === 'igen' && f) nyit(f); else $('fmUjFajl').focus();
 });
-$('fmVideohoz').addEventListener('click', () => { teljes(false); kapu.vissza(); });
+$('fmVideohoz').addEventListener('click', () => { ablak.kilep(false); kapu.vissza(); });
 const fajlos = (e) => !!e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
 app.addEventListener('dragover', (e) => { if (fajlos(e)) { e.preventDefault(); app.setAttribute('data-huzas', ''); } });
 app.addEventListener('dragleave', (e) => { if (!app.contains(e.relatedTarget)) app.removeAttribute('data-huzas'); });
@@ -589,11 +596,11 @@ app.addEventListener('drop', (e) => {
   if (f) ujFajl(f); else uzen(T.hiba.kep);
 });
 
-function teljes(be) { app.toggleAttribute('data-teljes', be); document.documentElement.toggleAttribute('data-fm-teljes', be); }
-$('fmTeljesKi').addEventListener('click', () => { teljes(false); app.scrollIntoView({ block: 'nearest' }); });
-$('fmTeljesBe').addEventListener('click', () => teljes(true));
+const ablak = ablakNezetLetrehoz({ app, ki: $('fmTeljesKi'), be: $('fmTeljesBe'), htmlJel: 'data-fm-teljes', lehet: () => !!st.file });
+let keresoben = false;   // a nyitott kereső Esc-je a keresőé (ld. teljes-nezet.js)
+document.addEventListener('keydown', () => { const k = $(KERESO); keresoben = !!k && !k.hidden; }, true);
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || app.hidden) return;
-  if (gyengeValasz) gyengeZar(false); else if (!$('fmKerdes').hidden) $('fmKerdes').querySelector('[data-valasz="nem"]').click(); else teljes(false);
+  if (e.key !== 'Escape' || app.hidden || keresoben) return;
+  if (gyengeValasz) gyengeZar(false); else if (!$('fmKerdes').hidden) $('fmKerdes').querySelector('[data-valasz="nem"]').click(); else ablak.kilep();
 });
 addEventListener('beforeunload', (e) => { if (vanVissza(st.tort)) { e.preventDefault(); e.returnValue = ''; } });

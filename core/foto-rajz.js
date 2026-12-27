@@ -96,9 +96,12 @@ function athelyez(ki, px, W, H, { alfa, dx, dy, feny }, egesz) {
   szinez(f, alfa, egesz); szinez(f, alfa, feny);
   for (let y = Math.max(0, dy); y < Math.min(H, H + dy); y++) for (let x = Math.max(0, dx); x < Math.min(W, W + dx); x++) {
     const i = (y - dy) * W + x - dx, a = alfa[i] / 255, o = (y * W + x) * 4;
-    if (a) for (let c = 0; c < 3; c++) ki[o + c] += (f[i * 4 + c] - ki[o + c]) * a;
+    if (a) { for (let c = 0; c < 3; c++) ki[o + c] += (f[i * 4 + c] - ki[o + c]) * a; ki[o + 3] = Math.max(ki[o + 3], px[i * 4 + 3] * a); }   // átlátszó helyre húzva is látszik
   }
 }
+
+/** Van-e a képen átlátszó képpont (a kész fájl ilyenkor PNG: a JPG-ben fekete lenne a helye). */
+export const attetszo = (px) => { for (let i = 3; i < px.length; i += 4) if (px[i] < 250) return true; return false; };
 
 /** '#rrggbb' → [r, g, b]; hibásra fehér. */
 export const szinRgb = s => { const m = /^#([0-9a-f]{6})$/i.exec(s || ''); return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : [255, 255, 255]; };
@@ -115,13 +118,15 @@ export function osszerak({ px, W, H, kitolt = null, egesz = null, fenyek = [], m
   for (const f of fenyek) szinez(ki, f.alfa, f.feny);
   for (const m of mozgok) athelyez(ki, px, W, H, m, egesz);
   if (!tart || hatter.mod === 'ki') return ki;
-  if (hatter.mod === 'atlatszo') { for (let i = 0; i < tart.length; i++) ki[i * 4 + 3] = tart[i]; return ki; }
+  if (hatter.mod === 'atlatszo') { for (let i = 0; i < tart.length; i++) ki[i * 4 + 3] = tart[i] * ki[i * 4 + 3] / 255; return ki; }
   const [r, g, b] = szinRgb(hatter.szin), mogotte = hatter.mod === 'elmosas' ? elmos(ki, W, H, tart, hatter.ero || 50) : hatter.mod === 'kep' ? hatter.px : null;
   if (hatter.mod === 'kep' && !mogotte) return ki;
+  const kitolto = hatter.mod !== 'elmosas';
   for (let i = 0, o = 0; i < tart.length; i++, o += 4) {
-    const a = 1 - tart[i] / 255;
+    const a = 1 - tart[i] / 255 * (kitolto ? ki[o + 3] / 255 : 1);   // az átlátszó forrásnál a lyukakon is az új háttér látszik
     if (!a) continue;
     ki[o] += ((mogotte ? mogotte[o] : r) - ki[o]) * a; ki[o + 1] += ((mogotte ? mogotte[o + 1] : g) - ki[o + 1]) * a; ki[o + 2] += ((mogotte ? mogotte[o + 2] : b) - ki[o + 2]) * a;
+    if (kitolto) ki[o + 3] = 255;
   }
   return ki;
 }

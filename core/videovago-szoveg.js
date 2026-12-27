@@ -165,7 +165,7 @@ const EN = {
       nemMentheto: "This browser can't save the video's sound, so the finished video is silent.",
       serult: 'Part of this file is damaged. Where it can\'t be read, the picture freezes or the sound goes quiet.'
     },
-    csendInfo: '{n} parts cut · {a} → {b}',
+    csendInfo: '{n} parts cut · {a} → {b}', csakCsend: 'Only silence is left, so nothing is cut from it.',
     // az idősáv (website/assets/free/vago/idosav.js): sornevek + a kivágott csíkok felolvasott szövege
     ido: { video: 'Video', hang: 'Sound', poz: 'Position in the video', kivagva: '{a}–{b} cut — tap to keep it', megtartva: '{a}–{b} kept — tap to cut it' },
     // a darabos csík (12-24, a user: „egy hosszú egyenes és ezt lehessen feldarabolni és egérrel helyezgetni”); darab: a rész felolvasott neve
@@ -189,7 +189,7 @@ const EN = {
         nev: 'Captions',
         magyaraz: 'Writes what is said as text on your video. An AI makes it, so read it through.',
         opc: { ki: 'Off', beegetve: 'On the video', srt: 'Only a .srt file' },
-        opcRovid: {"srt":".srt"},   // az eszközlista keskeny jelvényén
+        opcRovid: {"beegetve":"On video","srt":".srt"},   // az eszközlista keskeny jelvényén
         nincsBeszed: "We couldn't find any speech, so there are no captions. You can still download the video.",
         meret: 'The first time, about {mb} MB downloads, then it is faster. Your video goes nowhere.',
         ful: { szoveg: 'Text', kinezet: 'Look', nyelv: 'Language' },
@@ -211,7 +211,7 @@ const EN = {
       eq: {
         nev: 'Sound tone', rovid: 'Sound',
         magyaraz: 'Makes the sound clearer or deeper. You can also set it yourself.',
-        opc: { ki: 'Off', tiszta: 'Clearer speech', mely: 'Deeper voice', sajat: 'Custom' },
+        opc: { ki: 'Off', tiszta: 'Clearer speech', mely: 'Deeper voice', sajat: 'Custom' }, opcRovid: { sajat: 'Custom' },
         savNev: ['Low', 'Low-mid', 'Mid', 'High-mid', 'High'],
         sajatTipp: 'Drag a slider up to raise that part of the sound, or down to lower it.',
         hibaHiba: "The sound tone couldn't be applied, so your video was exported without it."
@@ -436,7 +436,7 @@ const HU = {
       nemMentheto: 'Ez a böngésző nem tudja elmenteni a videó hangját, ezért a kész videó néma.',
       serult: 'A fájl egy része sérült. Ahol nem olvasható, ott a kép megáll, vagy a hang elhallgat.'
     },
-    csendInfo: '{n} rész kivágva · {a} → {b}',
+    csendInfo: '{n} rész kivágva · {a} → {b}', csakCsend: 'Csak csendes rész maradt, ezért ebből nem vágunk ki semmit.',
     ido: { video: 'Videó', hang: 'Hang', poz: 'Pozíció a videóban', kivagva: '{a}–{b} kivágva — koppints, ha maradjon', megtartva: '{a}–{b} megtartva — koppints, ha mégis kivágnád' },
     csik: {
       csoport: 'Vágás és sorrend', reszek: 'A videó részei', darab: '{n}. rész, {h}',
@@ -458,7 +458,7 @@ const HU = {
         nev: 'Felirat',
         magyaraz: 'Szövegként ráírja a videóra, ami elhangzik. MI készíti, ezért olvasd át.',
         opc: { ki: 'Ki', beegetve: 'Beleégetve', srt: 'Csak .srt fájl' },
-        opcRovid: {"srt":".srt"},   // az eszközlista keskeny jelvényén
+        opcRovid: {"beegetve":"Beleégetve","srt":".srt"},   // az eszközlista keskeny jelvényén
         nincsBeszed: "Nem találtunk beszédet, ezért nincs felirat. A videót így is letöltheted.",
         meret: 'Első alkalommal kb. {mb} MB-ot tölt le, utána gyorsabb. A videód nem megy sehova.',
         ful: { szoveg: 'Szöveg', kinezet: 'Kinézet', nyelv: 'Nyelv' },
@@ -480,7 +480,7 @@ const HU = {
       eq: {
         nev: 'Hangszín', rovid: 'Hangszín',
         magyaraz: 'Tisztábbá vagy mélyebbé teszi a hangot. Magad is beállíthatod.',
-        opc: { ki: 'Ki', tiszta: 'Tisztább beszéd', mely: 'Mélyebb hang', sajat: 'Saját' },
+        opc: { ki: 'Ki', tiszta: 'Tisztább beszéd', mely: 'Mélyebb hang', sajat: 'Saját' }, opcRovid: { sajat: 'Saját' },
         savNev: ['Mély', 'Mély-közép', 'Közép', 'Magas-közép', 'Magas'],
         sajatTipp: 'Húzd följebb a csúszkát, ha erősíteni szeretnéd a hang azon részét, vagy lejjebb, ha halkítani.',
         hibaHiba: 'A hangszínt nem sikerült alkalmazni, ezért a videó hangszín nélkül készült el.'
@@ -704,7 +704,7 @@ const ES = {
       nemMentheto: 'Este navegador no puede guardar el sonido del vídeo, así que el vídeo final no tiene sonido.',
       serult: 'Una parte de este archivo está dañada. Donde no se puede leer, la imagen se detiene o el sonido se corta.'
     },
-    csendInfo: '{n} partes cortadas · {a} → {b}',
+    csendInfo: '{n} partes cortadas · {a} → {b}', csakCsend: 'Solo queda silencio, así que no se corta nada.',
     ido: { video: 'Imagen', hang: 'Sonido', poz: 'Posición en el vídeo', kivagva: '{a}–{b} cortado: toca para conservarlo', megtartva: '{a}–{b} conservado: toca para cortarlo' },
     csik: {
       csoport: 'Cortar y ordenar', reszek: 'Partes del vídeo', darab: 'Parte {n}, {h}',
@@ -749,7 +749,7 @@ const ES = {
         nev: 'Tono del sonido', rovid: 'Tono',
         magyaraz: 'Hace el sonido más claro o más grave. También puedes ajustarlo tú.',
         opc: { ki: 'Desactivado', tiszta: 'Voz más clara', mely: 'Voz más grave', sajat: 'Personalizado' },
-        opcRovid: {"sajat":"Propio"},
+        opcRovid: { sajat: 'Propio' },
         savNev: ['Graves', 'Medios-graves', 'Medios', 'Medios-agudos', 'Agudos'],
         sajatTipp: 'Sube el control deslizante para realzar esa parte del sonido, o bájalo para reducirla.',
         hibaHiba: 'No se pudo aplicar el tono del sonido, así que tu vídeo se exportó sin él.'

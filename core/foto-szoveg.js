@@ -2,6 +2,7 @@
 // `szerk`: ami a közös szerkesztőlapon a videós szöveg HELYÉRE lép, amíg a fotó mód él (cím, gomb, adatvédelem).
 const en = {
   szerk: {
+    fotohoz: 'Back to the photo',
     title: 'Video & Photo Editor in Your Browser: Captions, Backgrounds',
     h1: 'Edit your video or photo right in your browser',
     lead: 'Pick a video or a photo, then choose what you want with the icons. Everything happens on this page, and your file never leaves your device.',
@@ -46,6 +47,7 @@ const en = {
 };
 const hu = {
   szerk: {
+    fotohoz: 'Vissza a fotóhoz',
     title: 'Videó- és fotószerkesztő a böngésződben: felirat, háttér',
     h1: 'Szerkeszd a videódat vagy a fotódat a böngésződben',
     lead: 'Válassz egy videót vagy fotót, aztán az ikonokkal azt, amit szeretnél. Minden ezen az oldalon történik, a fájlod nem hagyja el az eszközödet.',
@@ -90,6 +92,7 @@ const hu = {
 };
 const es = {
   szerk: {
+    fotohoz: 'Volver a la foto',
     title: 'Editor de video y foto en tu navegador: subtítulos y fondos',
     h1: 'Edita tu vídeo o tu foto en el navegador',
     lead: 'Elige un vídeo o una foto y después lo que quieras con los iconos. Todo ocurre en esta página y tu archivo nunca sale de tu dispositivo.',

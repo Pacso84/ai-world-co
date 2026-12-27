@@ -415,6 +415,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
   csere['./elonezet.js'] = adat(importok(ELO));
   csere['./hangpanel.js'] = adat(importok(PAN));
   csere['./zene-panel.js'] = adat(importok(ZP));
+  csere['./ablak-nezet.js'] = adat(olvas('ablak-nezet.js'));
   csere['./teljes-nezet.js'] = adat(importok(TN));
   const CIM = "new URL('./felismero-worker.js', import.meta.url)";   // data:-modulban nincs mihez viszonyítani
   assert.ok(FEL.includes(CIM), 'a worker a modul mellől jön');
@@ -914,6 +915,12 @@ t('🤫 csupa csend: a lejátszási lista nem üres (a teljes videó, ill. a tel
   }
 });
 
+t('🤫 csak néma rész marad: nem vág, és a felület sem mond kivágást (12-27: „1 rész kivágva”, a csík csíkozott, a fájlban mégis benne volt)', async () => {
+  const v = await darabolva([drb('a', 1.9, 2.2)]); v.opc('csend', 'kozepes'); await v.lep();
+  assert.equal(v.panel('csend').querySelector('[data-info="csend"]').textContent, SZ.szerk.csakCsend);
+  assert.deepEqual(v.renderek.at(-1).megt, [{ start: 1.9, end: 2.2, k: 0 }]); assert.equal(v.ido.at(-1).cs.length, 0);
+});
+
 t('🔀 felirat duplázott, átrendezett darabokkal: a sor mindkét példányban a helyén, külön koppintható; a javítás mindkettőben él', async () => {
   const v = await darabolva([drb('b', 3, 6), drb('a', 0, 2), drb('c', 0, 2)]);
   v.opc('felirat', 'beegetve'); await nyugszik();
@@ -1128,6 +1135,13 @@ t('◫ az eredeti közben a fej azon a darabon jár, amelyikben a mutatott kocka
   v.kocka(1); assert.deepEqual(v.fej, [1, 1]);
   v.kocka(5); assert.deepEqual(v.fej, [0, 5]);
   v.$('szElotte').esemeny('pointerup'); assert.deepEqual(v.fej, [0, 3]);
+});
+t('◫ lejátszás közben, több részen átfutva: elengedve onnan megy tovább, ahol a kép jár (12-27: 5,0-ról 2,1-re ugrott vissza)', async () => {
+  for (const [d, mp] of [[[drb('a', 0, 2), drb('b', 2, 3), drb('c', 3, 6)], 5], [[drb('b', 3, 6), drb('a', 0, 2), drb('c', 2, 3)], 2.5]]) {
+    const v = await darabolva(d); v.$('szPlay').click(); v.kocka(d[0].start + 0.5);
+    v.$('szElotte').esemeny('pointerdown', { button: 0, pointerId: 1 }); v.kocka(mp);
+    v.$('szElotte').esemeny('pointerup'); v.kepkocka(); assert.equal(v.video.currentTime, mp); assert.equal(v.video.paused, false);
+  }
 });
 
 // ===== 12-19, az átnézés utáni javító kör =====
@@ -2017,8 +2031,15 @@ t('🖼 Háttér: saját kép — választásig nem tölt semmit; a hibás képe
     await figyelmeztetesek(['[szerkeszto] háttérkép: kep'], () => kepet({ rossz: true })); assert.equal(H(v, 'allapot').textContent, HT.rosszKep); assert.deepEqual([v.motorok.length, hbe(v).mod], [0, 'ki']);
     await kepet({ name: 'part.jpg' }); assert.equal(v.motorok.length, 1); await motorJon(v); assert.equal(v.hatterRajz.at(-1).k.nev, 'part.jpg'); assert.ok(H(v, 'kepgomb').textContent.includes(HT.mas)); await v.lep(); const n = v.renderek.length;
     await kepet({ name: 'hegy.jpg' }); await v.lep(); assert.equal(v.renderek.length, n + 1, 'másik kép: új fájl'); assert.equal(v.renderek.at(-1).extra.hatter.kep.nev, 'hegy.jpg');
+    const kp = { name: 'to.jpg', type: 'image/jpeg' }; H(v, 'kepgomb').esemeny('drop', { dataTransfer: { types: ['Files'], files: [kp] } }); await betolt(); await v.lep();
+    assert.equal(v.renderek.at(-1).extra.hatter.kep.nev, 'to.jpg', 'a Háttér panelre ejtett kép háttér lesz (12-27: a fotó módba vitt)');
     await v.valaszt(fajl('b.mp4')); v.opc('hatter', 'kep'); await betolt(); assert.equal(v.motorok.length, 1, 'nincs kép: nincs letöltés'); assert.ok(H(v, 'kepgomb').textContent.includes(HT.valassz));
   } finally { globalThis.createImageBitmap = regi; }
+});
+
+t('🖼 álló képnél az új kocka mindig ÚJ maszkot kap, azonos idő és kockaszám mellett is (12-27: a régi kocka kivágása látszott)', async () => {
+  const v = await hatteres(); v.opc('hatter', 'szin'); await betolt(); await motorJon(v); v.video.currentTime = 1; v.video.esemeny('seeked');
+  const h = v.maszkok.at(-1).hiv, n = h.length; v.video.esemeny('seeked'); assert.equal(h.length, n + 1);
 });
 
 // ===== 🎧 Task 8: zajszűrés és hangszín (2026-12-20) =====

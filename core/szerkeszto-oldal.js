@@ -750,7 +750,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
     <div class="sz-app" id="szApp" data-allapot="ures"${hatter ? ' data-video-hatter="1"' : ''}>
       <div class="sz-fej">
         <button type="button" class="sz-gomb sz-gomb--mas sz-teljes-gomb" id="szTeljesKi" aria-label="${esc(s.teljesKi)}" title="${esc(s.teljesKi)}">${IKON.bezar}<span class="sz-gomb-l">${esc(s.teljesKi)}</span></button>
-        <button type="button" class="sz-gomb sz-gomb--mas sz-gomb--tel-ikon" id="szUjFajl" aria-label="${esc(s.ujFajl)}" title="${esc(s.ujFajl)}">${IKON.uj}<span class="sz-gomb-l">${esc(s.ujFajl)}</span></button>
+        <button type="button" class="sz-gomb sz-gomb--mas sz-gomb--tel-ikon" id="szUjFajl" aria-label="${esc(s.ujFajl)}" title="${esc(s.ujFajl)}">${IKON.uj}<span class="sz-gomb-l">${esc(s.ujFajl)}</span></button>${foto ? `<button type="button" class="sz-gomb sz-gomb--mas sz-gomb--tel-ikon" data-fotohoz aria-label="${esc(s.fotohoz)}" title="${esc(s.fotohoz)}" hidden>${svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3 2 4-4 4 4"/>')}<span class="sz-gomb-l">${esc(s.fotohoz)}</span></button>` : ''}
         <span class="sz-nev" id="szNev"></span>
         <button type="button" class="sz-gomb sz-gomb--mas sz-teljes-gomb" id="szTeljesBe" aria-label="${esc(s.teljesBe)}" title="${esc(s.teljesBe)}">${IKON.teljes}<span class="sz-gomb-l">${esc(s.teljesBe)}</span></button>
         <button type="button" class="sz-gomb sz-gomb--mas sz-gomb--tel-ikon" id="szSugo" aria-expanded="false" aria-controls="szSugoPanel" aria-label="${esc(s.sugo)}" title="${esc(s.sugo)}">${IKON.sugo}<span class="sz-gomb-l">${esc(s.sugo)}</span></button>
@@ -782,7 +782,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       <div class="sz-szinpad">
         <div class="sz-huzd" id="szHuzd">
           <input type="file" id="szFajl" class="sz-rejtett" accept="${foto ? foto.accept : 'video/*'}" tabindex="-1" aria-label="${esc(s.valassz)}">
-          <button type="button" class="sz-gomb sz-gomb--fo sz-valassz" id="szValassz">${IKON.valassz}<span class="sz-gomb-l">${esc(s.valassz)}</span></button>
+          <button type="button" class="sz-gomb sz-gomb--fo sz-valassz" id="szValassz">${IKON.valassz}<span class="sz-gomb-l">${esc(s.valassz)}</span></button>${foto ? `<button type="button" class="sz-gomb sz-gomb--mas" data-fotohoz aria-label="${esc(s.fotohoz)}" title="${esc(s.fotohoz)}" hidden>${svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3 2 4-4 4 4"/>')}<span class="sz-gomb-l">${esc(s.fotohoz)}</span></button>` : ''}
           <p class="sz-huzd-sz">${esc(s.huzd)}</p>
           <ul class="sz-sorok"><li>${esc(s.sor1)}</li><li>${esc(s.sor2)}</li><li>${esc(s.sor3)}</li></ul>
         </div>

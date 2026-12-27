@@ -1,6 +1,6 @@
 // 📷 Fotó mód — a képpontok tesztjei (2026-12-25). Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
-import { szinez, rakever, tagit, elmos, osszerak, eltol, szinRgb } from './foto-rajz.js';
+import { attetszo, szinez, rakever, tagit, elmos, osszerak, eltol, szinRgb } from './foto-rajz.js';
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
 const W = 40, H = 30, kep = fn => { const p = new Uint8ClampedArray(W * H * 4); for (let i = 0; i < W * H; i++) p.set([...fn(i % W, i / W | 0), 255], i * 4); return p; };
@@ -29,6 +29,14 @@ t('összerakás: átlátszó, szín, saját kép; a bemenet nem változik; vála
   assert.deepEqual(pont(k({ mod: 'szin', szin: '#ff0010' }), 30, 5), [255, 0, 16, 255]); assert.deepEqual(pont(k({ mod: 'szin', szin: '#ff0010' }), 5, 5), [100, 120, 140, 255]);
   assert.deepEqual(pont(k({ mod: 'kep', px: kep(() => [1, 2, 3]) }), 30, 5), [1, 2, 3, 255]);
   assert.deepEqual(k({ mod: 'atlatszo' }, null), px); assert.deepEqual(k({ mod: 'kep' }), px, 'amíg nincs háttérkép'); assert.deepEqual(px, szurke());
+});
+t('átlátszó forrás (12-27: fekete hátterű JPG lett belőle): az átlátszóság megmarad és felismerhető; Szín / Saját kép kitölti; átlátszó helyre húzott rész látszik', () => {
+  const px = kep((x) => (x < 10 ? [100, 120, 140] : [0, 0, 0])); for (let i = 0; i < W * H; i++) if (i % W >= 10) px[i * 4 + 3] = 0;
+  const k = (o) => osszerak({ px, W, H, ...o });
+  assert.equal(attetszo(szurke()), false); assert.equal(attetszo(k({})), true); assert.deepEqual(pont(k({}), 30, 5), [0, 0, 0, 0]);
+  const sz = k({ hatter: { mod: 'szin', szin: '#ff0010' }, tart: bal }); assert.equal(attetszo(sz), false); assert.deepEqual([pont(sz, 15, 5), pont(sz, 5, 5)], [[255, 0, 16, 255], [100, 120, 140, 255]], 'a megtartott rész lyukain is a szín');
+  assert.equal(pont(k({ hatter: { mod: 'atlatszo' }, tart: bal }), 15, 5)[3], 0);
+  assert.deepEqual(pont(k({ mozgok: [{ alfa: maszk((x, y) => x < 5 && y < 5), dx: 20, dy: 0, feny: null }] }), 22, 2), [100, 120, 140, 255]);
 });
 t('összerakás: a kitöltés csak az eltüntetett helyre kerül, és a háttérkivétel előtt', () => {
   const ki = osszerak({ px: szurke(), W, H, kitolt: { px: kep(() => [9, 9, 9]), alfa: maszk((x, y) => x < 5 && y < 5) }, hatter: { mod: 'atlatszo' }, tart: bal });

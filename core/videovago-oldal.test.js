@@ -148,7 +148,7 @@ t('🎚️ a beállítások: a vágás-erősség a mag ERO_FOKOK-ja, alap közep
 
 // ── Task 6: magyar + spanyol szövegek, a Kreátor-műhely (/creators) ────────────────────────────
 // Kivétel-lista: márka-/formátumnevek és licencek, amik minden nyelven ugyanúgy íródnak.
-const KIVETEL = ['MP4', 'SRT', 'Whisper', 'Mediabunny', 'transformers.js', 'MPL-2.0', 'Apache-2.0', 'MIT'];
+const KIVETEL = ['MP4', 'SRT', '.srt', 'Whisper', 'Mediabunny', 'transformers.js', 'MPL-2.0', 'Apache-2.0', 'MIT'];
 const TILTOTT_ANGOL = /\b(the|your|and|video cutter|download|captions|share)\b/i;
 const levelek = (o, ut = '') => Object.entries(o).flatMap(([k, v]) =>
   (v && typeof v === 'object') ? levelek(v, ut + k + '.') : (typeof v === 'string' ? [[ut + k, v]] : []));

@@ -9,14 +9,7 @@
 // CSAK ÁLLAPOT: a #szApp data-teljes, a <html> data-sz-teljes (görgetés-zár) attribútuma; a kinézet a core/szerkeszto-oldal.js
 // CSS-ében. A DOM-sorrend (H1 → #szApp → hirdetés) nem változik. Semmit nem tárol.
 
-const JEL = 'szTeljes';   // a saját history-bejegyzésünk jelölője
-// 12-21 (átnézés, Important 1): a jelölő ÉRTÉKE ennek a lap-példánynak a tokenje. A history.state túléli az újratöltést és a
-// Vissza/Előre gombbal visszakapott bejegyzést (új dokumentumban) — egy puszta `true` jelölőt a ✕ a sajátjának hitt volna, és a
-// back() a lapot hagyta volna el (a munka elveszett volna). Idegen (régi) jelölőnél a belépés friss, saját bejegyzést tesz.
-const KERESO = 'searchOverlay';   // az oldal Ctrl/Cmd+K keresője: a szerkesztő FÖLÖTT nyílik (style.css), teljes nézetből is használható
-const RETEG = 100;                // a teljes nézet rétege (z-index, core/szerkeszto-oldal.js)
-const UJ_ELEM_MS = 300;           // a később a lapra kerülő elem ennyi idő alatt kapja meg a stílusát és a tartalmát
-const PELDANY = Date.now().toString(36) + Math.random().toString(36).slice(2);
+import { ablakNezetLetrehoz, KERESO } from './ablak-nezet.js';
 
 /**
  * @param {{app:HTMLElement, vaszon:HTMLElement, teljesKi:HTMLElement, teljesBe:HTMLElement, teljesKep:HTMLElement, play:HTMLElement}} el
@@ -26,78 +19,8 @@ const PELDANY = Date.now().toString(36) + Math.random().toString(36).slice(2);
  */
 export function teljesNezetLetrehoz(el, { escElnyel }, T) {
   const html = document.documentElement;
-  // 12-21 (átnézés, Minor 3): UGYANAZ a feltétel, mint a CSS teljes nézet-blokkjáé (min-width: 1024px) — a telefonos
-  // (max-width: 1023px) komplementere tört szélességnél (zoom, 1023,5 px) egyik sem lenne, és zárolt lap maradna ✕ nélkül
-  const asztal = matchMedia('(min-width: 1024px)');
-  // a gombos / Esc-es kilépés a saját bejegyzésünket visszalépteti (ne maradjon „üres” Vissza) — az ebből jövő popstate nem kilépés
-  let visszaLep = false;
-  let takart = [];   // amit a belépéskor inert-té tettünk (kilépéskor csak ezeket oldjuk fel)
-  const sajatBejegyzes = () => !!(history.state && history.state[JEL] === PELDANY);
-  const bent = () => el.app.hasAttribute('data-teljes');
-  const jelol = () => history.pushState(Object.assign({}, history.state, { [JEL]: PELDANY }), '');
-
-  /** 12-21 (átnézés, Important 2): a teljes nézet alatti lap (menüsor, H1, hirdetés, lábléc, csevegő) Tabbal és felolvasóval
-   *  se legyen elérhető: a #szApp minden ŐSÉNEK minden testvére inert, amíg bent vagyunk. A DOM-sorrend nem változik. */
-  function elszigetel(be) {
-    if (ujak) ujak.disconnect();
-    if (!be) { takart.forEach((x) => x.removeAttribute('inert')); takart = []; return; }
-    for (let e = el.app; e.parentElement && e !== document.body; e = e.parentElement) {
-      for (const x of Array.from(e.parentElement.children)) {
-        if (x !== e) takar(x);
-      }
-      if (ujak) ujak.observe(e.parentElement, { childList: true });
-    }
-  }
-  function takar(x) {
-    if (x.id === KERESO || x.hasAttribute('inert')) return;
-    x.setAttribute('inert', '');
-    takart.push(x);
-  }
-  // 12-24: ami közben kerül a lapra (csevegő-panel, süti-sáv), az is takart — kivéve, ami a szerkesztő FÖLÉ rajzolódik
-  // (pl. a hirdetések hozzájárulás-ablaka): az inert-ként kattinthatatlanul ott maradna.
-  const felette = (x) => [x, ...x.querySelectorAll('*')].some((e) => { const s = getComputedStyle(e); return s.position === 'fixed' && Number(s.zIndex) > RETEG; });
-  const ujak = typeof MutationObserver === 'function' ? new MutationObserver((valtozasok) => {
-    const jott = valtozasok.flatMap((m) => Array.from(m.addedNodes)).filter((x) => x.nodeType === 1);
-    if (jott.length) setTimeout(() => { if (bent()) jott.forEach((x) => { if (x.parentElement && !felette(x)) takar(x); }); }, UJ_ELEM_MS);
-  }) : null;
-
-  function allit(be) {
-    el.app.toggleAttribute('data-teljes', be);
-    html.toggleAttribute('data-sz-teljes', be);   // a lap görgetése zárolva, amíg teljes nézetben van
-    elszigetel(be);
-  }
-
-  /** Belépés: csak asztalon, nyitott videóval; a fókusz a nézetbe (a ✕-re) kerül. Az Előre gombbal visszakapott saját
-   *  bejegyzésre nem tesz újat. */
-  function belep() {
-    if (bent() || !asztal.matches || el.app.dataset.allapot !== 'kesz') return;
-    allit(true);
-    if (!sajatBejegyzes()) jelol();
-    el.teljesKi.focus();
-  }
-
-  /** Kilépés a kártya-nézetbe. Ha még a saját bejegyzésünkön állunk (✕, Esc, keskeny ablak), azt visszalépteti — de csak
-   *  egyszer: egy még úton lévő visszalépés mellé nem kér újat (két back() már a lapot hagyná el). A böngésző Vissza gombja
-   *  után a bejegyzés már nincs ott, ilyenkor nincs mit visszaléptetni. `fokusz`: keskeny ablakba váltva a ⤢ rejtett → nem. */
-  function kilep(fokusz = true) {
-    if (!bent()) return;
-    allit(false);
-    if (sajatBejegyzes() && !visszaLep) { visszaLep = true; history.back(); }
-    el.app.scrollIntoView({ block: 'nearest' });
-    if (fokusz) el.teljesBe.focus();   // billentyűzetről a visszalépő gombon folytatja (a ✕ eltűnt)
-  }
-
-  el.teljesKi.addEventListener('click', () => kilep());
-  el.teljesBe.addEventListener('click', belep);
-  addEventListener('popstate', () => {
-    if (visszaLep) {
-      visszaLep = false;
-      if (bent() && !sajatBejegyzes()) jelol();   // a visszalépés alatt újra belépett: a Vissza gomb továbbra is kiléptessen
-      return;
-    }
-    if (bent() && !sajatBejegyzes()) kilep();
-  });
-  asztal.addEventListener('change', () => { if (!asztal.matches) kilep(false); });   // keskeny ablakban a saját elrendezés
+  // a videó csak betöltve töltheti ki az ablakot; a be- és kilépés közös a fotó móddal
+  const { belep, kilep, bent } = ablakNezetLetrehoz({ app: el.app, ki: el.teljesKi, be: el.teljesBe, htmlJel: 'data-sz-teljes', lehet: () => el.app.dataset.allapot === 'kesz' });
 
   // ── ⛶ teljes képernyő: a színpad (videó + felirat + ▶, óra, tekerősáv) ──
   // iPhone Safariban csak <video> mehet teljes képernyőre, az pedig a vágatlan, felirat nélküli forrás lenne. Ott (és ahol a böngésző

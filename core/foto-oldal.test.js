@@ -58,6 +58,15 @@ t('🚪 a kapuőr elfogó fázisban dönt, a videót a változatlan vezérlőnek
   assert.equal(FOTO_VEZERLO, 'foto-kapu.js'); assert.equal((KAPU.match(/\}, true\);/g) || []).length, 2); assert.ok(KAPU.includes("await import('./szerkeszto.js')"));
   assert.ok(kepFajl({ type: 'image/png', name: 'a' }) && kepFajl({ type: '', name: 'IMG.HEIC' }) && !kepFajl({ type: 'video/mp4', name: 'a.jpg.mp4' }) && !kepFajl(null) && !kepFajl(undefined));
 });
+t('🛟 12-27: a szerkesztett fotó nem vész el: visszaút a videóról, új fotónál kérdés; a teljes nézet a közös modulé', () => {
+  for (const [ny, sz] of [['en', 'Back to the photo'], ['hu', 'Vissza a fotóhoz'], ['es', 'Volver a la foto']]) {
+    const g = lap(ny).match(/<button[^>]*data-fotohoz[^>]*>/g); assert.equal(g.length, 2, 'fejlécben és az üres választónál'); assert.ok(g.every(x => x.includes(sz) && / hidden>/.test(x)), ny);
+  }
+  assert.ok(!szerkesztoHtml(vagoSzoveg('hu'), { foto: null }).includes('data-fotohoz'));
+  assert.ok(KAPU.includes('mod.kinal(file,') && !KAPU.includes('.megnyit('), 'a kapuőr csak a kérdező úton nyithat fotót');
+  assert.ok(MOD.includes("ablakNezetLetrehoz({ app") && !/toggleAttribute\('data-teljes'/.test(MOD), 'a Vissza gomb és a Tab-zár a közös modulból');
+  assert.ok(/tipus = png \?/.test(MOD) && MOD.includes('png = attetszo(px)'), 'átlátszó képből PNG');
+});
 t('🐛 12-25: a videós vezérlő a lap ÖSSZES [data-eszk] gombját kezeli → a fotós ablakban ilyen nem lehet (attól a szerkesztő el sem indult)', () => {
   const h = lap('hu'), fm = h.slice(h.indexOf('id="fmApp"'), h.indexOf('id="fmSz"')); assert.ok(fm.includes('data-feszk="reszek"') && !fm.includes('data-eszk='));
   assert.ok(/document\.querySelectorAll\('button\[data-eszk\]'\)/.test(olvas('szerkeszto.js')), 'ha ez már nem lapszintű, a szabály elhagyható');

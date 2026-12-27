@@ -623,7 +623,7 @@ t('🖥️ teljes nézet CSS: asztalon fix, az egész ablak (100dvh, tartalék 1
   assert.ok(/overflow: hidden/.test(szabaly(a, 'html[data-sz-teljes]')) && /overflow: hidden/.test(szabaly(a, 'html[data-sz-teljes] body')), 'görgetés-zár, csak teljes nézetben');
   // átnézés, Minor 3: a zár CSAK az asztali blokkban — tört szélességnél (zoom) sosem zárolt a lap ✕/⤢ gomb nélkül; a JS ugyanezt nézi
   assert.equal((c.match(/html\[data-sz-teljes\]/g) || []).length, (a.match(/html\[data-sz-teljes\]/g) || []).length, 'nincs zár a min-width: 1024px blokkon kívül');
-  const tn2 = readFileSync(join(ROOT, 'website/assets/free/vago/teljes-nezet.js'), 'utf-8');
+  const tn2 = readFileSync(join(ROOT, 'website/assets/free/vago/ablak-nezet.js'), 'utf-8');
   assert.ok(tn2.includes("matchMedia('(min-width: 1024px)')") && !/max-width/.test(tn2.replace(/\/\/.*$/gm, '')), 'a vezérlő ugyanazt a lekérdezést nézi, mint a CSS');
   assert.ok(/display: none/.test(szabaly(c, '.sz-teljes-gomb')), 'a ✕/⤢ alapból (telefonon) rejtve');
   assert.ok(/display: inline-flex/.test(szabaly(a, '#szApp[data-allapot="kesz"]:not([data-teljes]) #szTeljesBe')) && /display: inline-flex/.test(szabaly(a, '#szApp[data-teljes] #szTeljesKi')), 'asztalon: ⤢ a kártyán (videóval), ✕ teljes nézetben');

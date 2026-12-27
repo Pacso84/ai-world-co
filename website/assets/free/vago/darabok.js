@@ -111,6 +111,7 @@ export function darabokLetrehoz(el, S, st, cb) {
 
   function csendInfo() {
     if (!st.rms || st.beall.csend === 'ki') return '';
+    if (st.csakCsend) return S.szerk.csakCsend;
     if (!st.cs.length) return S.vago.nincsVagas;
     return S.szerk.csendInfo.replace('{n}', vagasDb()).replace('{a}', mmss(tengelyHossz(lista()))).replace('{b}', mmss(cb.vagottHossz()));
   }

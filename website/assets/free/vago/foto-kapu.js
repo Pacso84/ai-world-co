@@ -7,16 +7,26 @@ const $ = (id) => document.getElementById(id);
 const videoApp = $('szApp'), fotoApp = $('fmApp');
 let foto = null;   // a foto-mod.js csak az első képnél töltődik le
 
-function valt(fotora) { videoApp.hidden = fotora; fotoApp.hidden = !fotora; }
+const vissza = Array.from(document.querySelectorAll('[data-fotohoz]'));   // „Vissza a fotóhoz” a videós fejlécben és az üres választóban
 
-async function fotoNyit(file) {
-  // a nyitott videó megmarad (Vissza a videóhoz), de ne szóljon, és a teljes nézete ne zárolja a lapot
+function valt(fotora) {
+  videoApp.hidden = fotora; fotoApp.hidden = !fotora;
+  if (fotora) vissza.forEach((g) => { g.hidden = false; });
+}
+
+/** A fotó mód előtérbe: a nyitott videó megmarad (Vissza a videóhoz), de ne szóljon, és a teljes nézete ne zárolja a lapot. */
+function fotora() {
   const play = $('szPlay'), S = JSON.parse($('szSz').textContent).szerk;
   if (play.getAttribute('aria-label') === S.pause) play.click();
   if (videoApp.hasAttribute('data-teljes')) $('szTeljesKi').click();
   valt(true);
+}
+vissza.forEach((g) => g.addEventListener('click', async () => { if (foto) { fotora(); (await foto).folytat(); } }));
+
+async function fotoNyit(file) {
+  fotora();
   const mod = await (foto = foto || import('./foto-mod.js'));
-  mod.megnyit(file, { videoNyit, vissza: () => valt(false), vanVideo: () => videoApp.dataset.allapot === 'kesz' });
+  mod.kinal(file, { videoNyit, vissza: () => valt(false), vanVideo: () => videoApp.dataset.allapot === 'kesz' });
 }
 
 /** A fotó módban választott videó a videós szerkesztőbe kerül, ugyanazon az úton, mint a behúzott fájl (ott kérdez, ha van mit elveszíteni). */
@@ -36,7 +46,7 @@ document.addEventListener('change', (e) => {
 }, true);
 
 document.addEventListener('drop', (e) => {
-  if (!videoApp.contains(e.target) || !e.dataTransfer) return;
+  if (!videoApp.contains(e.target) || !e.dataTransfer || e.target.closest('[data-panel="hatter"]')) return;   // a Háttér panelre ejtett kép háttér lesz
   const fajlok = Array.from(e.dataTransfer.files), file = fajlok.find(kepFajl);
   if (!file || fajlok.some((f) => f.type.startsWith('video/'))) return;
   e.preventDefault();

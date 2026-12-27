@@ -134,7 +134,8 @@ function ujraProba() {
 function alkalmaz() {
   const b = st.beall;
   st.cs = st.rms && b.csend !== 'ki' ? csendek(st.rms, ABLAK_S, b.csend) : [];
-  st.lista = lejatszas();
+  st.lista = lejatszas(); st.csakCsend = !st.lista.length;
+  if (st.csakCsend) { st.cs = []; st.lista = lejatszas(); }   // csak néma rész maradt: abból nem vágunk, és a felület se mondja azt
   st.szavak = felirat.szavak();
   st.sorok = b.felirat === 'beegetve' ? felirat.sorok() : [];
   feluletFrissit();
@@ -154,11 +155,8 @@ function zajKell() {
 }
 
 function darabok() { return darabLista(st.beall, st.hosszS); }
-/** Amit sorban le kell játszani és kódolni: a darabok a csendek nélkül. Soha nem üres: ha minden csend, a teljes darabok maradnak. */
-function lejatszas() {
-  const l = lejatszasiLista(darabok(), st.cs);
-  return l.length ? l : darabok().map((d, k) => ({ start: d.start, end: d.end, k }));
-}
+/** Amit sorban le kell játszani és kódolni: a darabok a csendek nélkül. */
+function lejatszas() { return lejatszasiLista(darabok(), st.cs); }
 
 function vagottHossz() { return listaHossz(st.lista); }
 
@@ -529,6 +527,7 @@ el.app.addEventListener('drop', (e) => {
   const dal = fajta('audio/') || (e.target.closest('[data-panel="zene"]') && fajlok[0]);   // a Zene panelre ejtve az ismeretlen típus is zene
   if (file) ujFajlKer(file);
   else if (dal) { panelMutat('zene', telefon.matches); zene.betolt(dal); }
+  else if (e.target.closest('[data-panel="hatter"]') && fajlok[0]) hatter.betolt(fajlok[0]);   // a kapuőr (foto-kapu.js) ezt nem viszi a fotó módba
   else figyelmeztet('fajl', S.vago.hibak.nemVideo);
 });
 

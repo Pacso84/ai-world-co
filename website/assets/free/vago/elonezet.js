@@ -282,6 +282,7 @@ export function elonezetLetrehoz(el, S, st, cb) {
       c.fillStyle = '#000'; c.fillRect(0, 0, elo.w, elo.h);
       try { c.drawImage(v, 0, 0, elo.w, elo.h); } catch (e) { /* a kocka még nem kész */ }
       feketeOr(v);
+      if (kesz && elo.hat) elo.hat.kulcs = '';   // új kocka jött: a maszk a régié lehet (ugyanaz az idő és kockaszám mellett is)
       const m = hatterMaszk(v);   // az eredeti kockából: a képjavítás ne ronthassa a felismerést
       kepJavit(c);
       hatterRajz(c, m);
@@ -412,6 +413,8 @@ export function elonezetLetrehoz(el, S, st, cb) {
   function eredetiKi() {
     const volt = elo.eredeti;
     if (!volt) return;
+    // közben vágásokon is átfutott: onnan folytatja, ahol a kép jár, nem abból a részből, ahol a gombot megnyomták
+    if (!volt.allt) { const h = hely(), d = elo.darabok[h.k]; if (d) Object.assign(elo, { k: h.k, darab: d.id }); }
     elo.eredeti = null;
     el.elotte.setAttribute('aria-pressed', 'false');
     if (volt.allt) { eloMegall(); elo.darab = volt.darab; elo.video.currentTime = volt.t; }
