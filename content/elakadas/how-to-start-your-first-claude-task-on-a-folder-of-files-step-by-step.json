@@ -1,5 +1,89 @@
 {
   "slug": "how-to-start-your-first-claude-task-on-a-folder-of-files-step-by-step",
-  "probalva": "2026-11-27T06:07:49.277Z",
-  "doboz": null
+  "probalva": "2026-12-27T13:25:17.782Z",
+  "doboz": {
+    "keszult": "2026-12-27T13:25:17.782Z",
+    "enHash": "4c458cf9400550947ec6d1467110f5409c36c5b5",
+    "forrasok": {
+      "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them": "Send files to connected apps and save files from them"
+    },
+    "en": [
+      {
+        "symptom": "Claude says it can't send or save my files in this chat.",
+        "why": "Some chats, including many older ones, can't send or save files.",
+        "fix": "Update the Claude app to the latest version. Then start a new session or chat.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "I asked Claude to send my whole folder, and it didn't work.",
+        "why": "Claude can send files but not folders. Each file has to be dragged in, attached, or named one at a time.",
+        "fix": "Drag in or attach a file, or tell Claude which file to send. Name the file and where it should go, for example \"Put this in my Receipts folder.\"",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude won't take all my files at once.",
+        "why": "In chats, you can send up to 10 files at a time, up to 500 MB in total. On the Free plan, files you attach can be up to 30 MB each.",
+        "fix": "If several files are too large together, ask Claude to send them one at a time. Keep each file under the size limit for your plan.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude's answer follows instructions I never wrote, hidden in a file.",
+        "why": "A file from an app can contain text written to mislead Claude.",
+        "fix": "Connect only apps you trust. Check the file and the app before you allow Claude to send or save it.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Claude azt mondja, hogy ebben a csevegésben nem tudja elküldeni vagy menteni a fájljaimat.",
+        "why": "Egyes csevegésekben, köztük sok régebbiben, nem lehet fájlokat küldeni vagy menteni.",
+        "fix": "Frissítsd a Claude alkalmazást a legújabb verzióra. Ezután indíts új munkamenetet vagy csevegést.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Megkértem Claude-ot, hogy küldje el az egész mappámat, de nem működött.",
+        "why": "Claude fájlokat tud küldeni, mappákat azonban nem. Minden fájlt egyenként kell behúzni, csatolni vagy megnevezni.",
+        "fix": "Húzz be vagy csatolj egy fájlt, vagy mondd meg Claude-nak, melyik fájlt küldje el. Nevezd meg a fájlt és azt is, hová kerüljön, például: „Tedd ezt a Receipts mappámba.”",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude nem fogadja el egyszerre az összes fájlomat.",
+        "why": "A csevegésekben egyszerre legfeljebb 10 fájlt küldhetsz, összesen legfeljebb 500 MB méretben. A Free csomagban a csatolt fájlok egyenként legfeljebb 30 MB méretűek lehetnek.",
+        "fix": "Ha több fájl együtt túl nagy, kérd meg Claude-ot, hogy egyenként küldje el őket. Minden fájl maradjon a csomagodhoz tartozó méretkorláton belül.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude olyan utasításokat követő választ ad, amelyeket nem én írtam, hanem egy fájlban voltak elrejtve.",
+        "why": "Egy alkalmazásból származó fájl olyan szöveget tartalmazhat, amely Claude megtévesztésére szolgál.",
+        "fix": "Csak olyan alkalmazásokat csatlakoztass, amelyekben megbízol. Ellenőrizd a fájlt és az alkalmazást, mielőtt engedélyezed Claude-nak, hogy elküldje vagy mentse.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Claude dice que no puede enviar ni guardar mis archivos en este chat.",
+        "why": "Algunos chats, incluidos muchos antiguos, no pueden enviar ni guardar archivos.",
+        "fix": "Actualiza la aplicación Claude a la última versión. Después, inicia una sesión o un chat nuevos.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Le pedí a Claude que enviara toda mi carpeta y no funcionó.",
+        "why": "Claude puede enviar archivos, pero no carpetas. Cada archivo debe arrastrarse, adjuntarse o nombrarse de uno en uno.",
+        "fix": "Arrastra o adjunta un archivo, o dile a Claude qué archivo debe enviar. Indica el nombre del archivo y dónde debe colocarse; por ejemplo, «Pon esto en mi carpeta Recibos».",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude no acepta todos mis archivos a la vez.",
+        "why": "En los chats, puedes enviar hasta 10 archivos a la vez, con un máximo total de 500 MB. En el plan Free, los archivos que adjuntes pueden pesar hasta 30 MB cada uno.",
+        "fix": "Si varios archivos son demasiado grandes juntos, pídele a Claude que los envíe de uno en uno. Mantén cada archivo por debajo del límite de tamaño de tu plan.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "La respuesta de Claude sigue instrucciones que yo nunca escribí, ocultas en un archivo.",
+        "why": "Un archivo de una aplicación puede contener texto escrito para engañar a Claude.",
+        "fix": "Conecta solo aplicaciones en las que confíes. Comprueba el archivo y la aplicación antes de permitir que Claude lo envíe o lo guarde.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ]
+  }
 }

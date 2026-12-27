@@ -1,0 +1,52 @@
+{
+  "slug": "how-to-build-a-reusable-video-prompt-template-you-can-use-in-any-free-",
+  "keszult": "2026-12-27T13:26:17.117Z",
+  "promptok": {
+    "95eb2e7ad1e2": [
+      {
+        "eredeti": "6 second",
+        "hely": "video length"
+      },
+      {
+        "eredeti": "ceramic teapot",
+        "hely": "your object"
+      },
+      {
+        "eredeti": "sunny kitchen",
+        "hely": "your location"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "b2200011107e": [
+      {
+        "eredeti": "6 másodperces",
+        "hely": "a videód hossza"
+      },
+      {
+        "eredeti": "kerámia teáskannáról",
+        "hely": "a választott tárgyad"
+      },
+      {
+        "eredeti": "napfényes konyhában",
+        "hely": "a helyszíned"
+      }
+    ]
+  },
+  "promptok_es": {
+    "2f2c44bd7d3b": [
+      {
+        "eredeti": "6 segundos",
+        "hely": "tu duración"
+      },
+      {
+        "eredeti": "tetera de cerámica",
+        "hely": "tu objeto"
+      },
+      {
+        "eredeti": "cocina soleada",
+        "hely": "tu lugar"
+      }
+    ]
+  }
+}
