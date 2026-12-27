@@ -27,6 +27,7 @@ const lancok = new WeakMap();
 // ennél nagyobb elcsúszásnál (mp) onnan indul újra, ahol a kép áll.
 const CSUSZAS_S = 0.08;
 const INDUL_MS = 1000;   // ennyit várunk a hangkimenet indulására, mielőtt jelezzük, hogy az előnézet mást ad (rendesen pár száz ms alatt elindul)
+const EBRED_MS = 1500;   // a kép ennyit vár a hangkimenet ébredésére, ha a videó hangja csak a láncon át szól
 const ALTAT_MS = 1000;   // ennyi szünet után alszik el a hangkimenet (telefonon az akkut fogyasztaná); a rövid megállás és az ugrás nem altatja el
 const IGAZITO_ESEMENYEK = ['playing', 'pause', 'waiting', 'seeking', 'seeked', 'timeupdate', 'ended'];
 
@@ -54,6 +55,7 @@ export function eqElo(media, elter, keveroKeszit) {
   let hibas = false;       // a lánc nem épült fel → az elem érintetlen, minden hívás no-op (a következő szünetig)
   let ujraProba = false;   // hiba óta volt szünet: a gesztus() próbálkozhat (egy koppintás több esemény, ne mind próbálja újra)
   let kotesHiba = false;   // az átvett hangot nem sikerült a szűrőkre kötni → közvetlenül szól; a következő gesztus() újra próbálja
+  let ebren = null;        // ez a kontextus már szólt egyszer
   let alvas = 0, altatva = false;   // az elaltatás időzítője; mi altattuk el (a suspend() még úton is lehet)
 
   let csereHang = null;    // { pcm, sampleRate } (monó) vagy { csatornak, sampleRate }: ez szól az elem saját hangja helyett
@@ -270,6 +272,21 @@ export function eqElo(media, elter, keveroKeszit) {
       if (!ctx) felepit();
       if (kotesHiba) bekot();
       folytat();
+    },
+    /** Koppintásból: felébreszti a hangkimenetet. Ígéret, amíg nem fut (legfeljebb EBRED_MS), vagy null, ha már szól / nem építhető fel. */
+    ebreszt() {
+      this.gesztus();
+      if (!ctx || bezart) return null;
+      // a 'running' néha jóval előbb jön, mint az első minta: az órájának kell megindulnia
+      const c = ctx, t0 = c.currentTime, hatarido = Date.now() + EBRED_MS;
+      if (c.state === 'running' && !altatva && ebren === c) return null;
+      return new Promise(function (ok) {
+        (function nez() {
+          if (c.state === 'running' && c.currentTime > t0) ebren = c;
+          else if (Date.now() < hatarido) { setTimeout(nez, 20); return; }
+          ok();
+        })();
+      });
     },
     beallit(dbk) {
       ertekek = Array.isArray(dbk) ? dbk.slice() : null;

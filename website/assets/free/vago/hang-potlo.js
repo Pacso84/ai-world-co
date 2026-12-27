@@ -1,6 +1,6 @@
 // 🔊 Szerkesztőablak — saját hangdekódolók (2026-12-27), amikor a böngésző egyetlen hangsávot sem tud olvasni.
-// MIÉRT VAN: az AC-3 / E-AC-3 (kamerák, tévéfelvételek) és az AMR (régi telefonok) hangját a böngészők nem ismerik, és a kész videó néma lett.
-// A user: „gyenge szerkesztőért nem fizet senki”. Az olvaso.js csak ilyenkor tölti be, a dekódoló pedig csak a fájlhoz illő (lib/ac3, lib/amr).
+// MIÉRT VAN: az AC-3 / E-AC-3 (kamerák, tévéfelvételek), a DTS / TrueHD (lemezről mentett filmek) és az AMR (régi telefonok) hangját a böngészők nem ismerik, és a kész videó néma lett.
+// A user: „gyenge szerkesztőért nem fizet senki”. Az olvaso.js csak ilyenkor tölti be, a dekódoló pedig csak a fájlhoz illő (lib/ac3, lib/dts, lib/truehd, lib/amr).
 import { EncodedPacketSink } from './lib/mediabunny.min.mjs';
 import { megallt, eltunt } from './olvaso.js';
 
@@ -13,18 +13,26 @@ const AMR = {
   sawb: { sr: 16000, fej: '#!AMR-WB\n', meret: [18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 0, 0, 0, 0, 1, 1] }
 };
 
-let ac3 = false;   // a regisztrálás a lap végéig szól: a második videónál a canDecode már magától igaz
+/** Amit a könyvtár a fájlból kiolvas, csak dekódolni nem tud: a kiegészítője regisztrálja magát, utána a canDecode igaz. */
+const ac3 = async () => (await import('./lib/ac3/mediabunny-ac3.min.mjs')).registerAc3Decoder();
+const KIEG = {
+  ac3, eac3: ac3,
+  dts: async () => (await import('./lib/dts/mediabunny-dts.min.mjs')).registerDtsDecoder(),
+  truehd: async () => (await import('./lib/truehd/mediabunny-truehd.min.mjs')).registerTrueHdDecoder()
+};
+const kesz = new Set();   // a már regisztrált kiegészítők: a lap végéig szól, a második videónál a canDecode már magától igaz
 
 /** Ezt a sávot a mi dekódolónk olvassa, nem a böngésző → a <video> elem némán játssza, az előnézetnek külön hang kell. */
-export async function sajat(sav) { return ac3 && /^e?ac3$/.test(await sav.getCodec()); }
+export async function sajat(sav) { return kesz.has(KIEG[await sav.getCodec()]); }
 
 /** Az első sáv, amit saját dekódolóval olvasni tudunk, vagy null. Hibát nem dob: ha ez sem megy, a videó hang nélkül szerkeszthető. */
 export async function potSav(savok) {
   for (const sav of savok) {
     try {
-      if (/^e?ac3$/.test(await sav.getCodec())) {
-        (await import('./lib/ac3/mediabunny-ac3.min.mjs')).registerAc3Decoder();
-        ac3 = true;
+      const kieg = KIEG[await sav.getCodec()];
+      if (kieg) {
+        if (!kesz.has(kieg)) await kieg();
+        kesz.add(kieg);
         if (await sav.canDecode()) return sav;
       }
       const fajta = AMR[await sav.getInternalCodecId()];

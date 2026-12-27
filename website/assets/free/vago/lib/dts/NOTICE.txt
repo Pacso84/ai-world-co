@@ -1,0 +1,9 @@
+mediabunny-dts.min.mjs — @mediabunny/dts 1.66.8 (MPL-2.0, see LICENSE), dist/bundles/mediabunny-dts.min.mjs.
+Only change: the bare import "mediabunny" points to our own copy: from"mediabunny" -> from"../mediabunny.min.mjs" (3 places).
+Source code: https://github.com/Vanilagy/mediabunny/tree/main/packages/dts · https://www.npmjs.com/package/@mediabunny/dts/v/1.66.8
+
+The file contains FFmpeg's DTS coders compiled to WebAssembly. FFmpeg is licensed under the LGPL v2.1 or later
+(COPYING.LGPLv2.1, LICENSE-ffmpeg.md); no GPL, version 3 or nonfree components are enabled.
+FFmpeg source (unmodified): https://github.com/FFmpeg/FFmpeg/commit/60a2818f76dcd1fee3155b1791304af104a0fc1b
+The npm package also holds the bridge code (src/bridge.c) and the exact build commands (README.md), so the module can be rebuilt with a
+modified FFmpeg.

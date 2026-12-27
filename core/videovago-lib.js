@@ -18,8 +18,8 @@
 // workletProcessor.js 8,9 kB + gtcrn.wasm 197 kB + LICENSE) — npm-függőség NÉLKÜL (kicsi, így nincs build-lépés és hálózat; ledger 12-06).
 // A worklet fejléc-megjegyzése (GTCRN-MIT, pffft) benne marad. Frissítés: `npm pack @sapphi-red/web-noise-suppressor@<verzió> --ignore-scripts`
 // egy ÜRES mappába, a dist/gtcrn/workletProcessor.js + dist/gtcrn.wasm + LICENSE ide; VERSIONS.txt + a teszt SHA-256 lenyomatai.
-// 12-27 (hang-pótló): a böngészőnek ismeretlen hangok dekódolói a lib/ac3/ (@mediabunny/ac3 1.66.8) és a lib/amr/ (@audio/decode-amr 1.3.1)
-// alatt, licencekkel. Az ac3-fájlban EGY sztring van átírva: a csupasz from"mediabunny" a saját példányunkra mutat (böngészőben a csupasz név
+// 12-27 (hang-pótló): a böngészőnek ismeretlen hangok dekódolói a lib/ac3/, lib/dts/, lib/truehd/ (@mediabunny/… 1.66.8) és a lib/amr/ (@audio/decode-amr 1.3.1)
+// alatt, licencekkel. E három fájlban EGY-EGY sztring van átírva: a csupasz from"mediabunny" a saját példányunkra mutat (böngészőben a csupasz név
 // nem töltődne be); a teszt visszaírva az eredeti SHA-256-ot követeli. A hang-potlo.js csak akkor tölti le őket, ha a videó hangjához kellenek.
 // Frissítés: mediabunny: npm pack → a dist-fájl + LICENSE ide; transformers: TF_VERZIO + a hozzá tartozó
 // ORT_VERZIO (a dist/transformers.min.js-ben keresd); mindkettőnél VERSIONS.txt.
@@ -44,6 +44,16 @@ export const VAGO_VENDOR = [
   'free/vago/lib/ac3/LICENSE-ffmpeg.md',
   'free/vago/lib/ac3/COPYING.LGPLv2.1',
   'free/vago/lib/ac3/NOTICE.txt',              // az átírás, az FFmpeg forrása és újraépítése
+  'free/vago/lib/dts/mediabunny-dts.min.mjs',  // 🔊 DTS (MPL-2.0, benne az FFmpeg kódja: LGPL-2.1+)
+  'free/vago/lib/dts/LICENSE',
+  'free/vago/lib/dts/LICENSE-ffmpeg.md',
+  'free/vago/lib/dts/COPYING.LGPLv2.1',
+  'free/vago/lib/dts/NOTICE.txt',
+  'free/vago/lib/truehd/mediabunny-truehd.min.mjs',  // 🔊 TrueHD / MLP (MPL-2.0, benne az FFmpeg kódja: LGPL-2.1+)
+  'free/vago/lib/truehd/LICENSE',
+  'free/vago/lib/truehd/LICENSE-ffmpeg.md',
+  'free/vago/lib/truehd/COPYING.LGPLv2.1',
+  'free/vago/lib/truehd/NOTICE.txt',
   'free/vago/lib/amr/decode-amr.js',           // 📼 AMR-NB / AMR-WB (Apache-2.0)
   'free/vago/lib/amr/src/amr.wasm.js',
   'free/vago/lib/amr/LICENSE'

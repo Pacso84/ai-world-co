@@ -52,11 +52,12 @@ const ero = (d, sr, a, b) => { const x = d.subarray(Math.round(a * sr), Math.rou
 const hz = (d, sr, a, b) => { let n = 0, el = 0, ut = 0; for (let i = Math.round(a * sr) + 1; i < b * sr; i++) if (d[i - 1] < 0 && d[i] >= 0) { const h = i - 1 + d[i - 1] / (d[i - 1] - d[i]); if (!n++) el = h; ut = h; } return (n - 1) * sr / (ut - el); };
 const kozel = (a, b, tures, mi) => assert.ok(Math.abs(a - b) <= tures, `${mi || ''} ${a} ≉ ${b}`);
 
-const AC3 = await modul('lib/ac3/mediabunny-ac3.min.mjs'); AC3.registerAc3Encoder();   // csak a próbafájlhoz; a dekódolót a hang-potlo.js regisztrálja
+const AC3 = await modul('lib/ac3/mediabunny-ac3.min.mjs'); AC3.registerAc3Encoder();
+for (const [m, f] of [['dts', 'registerDtsEncoder'], ['truehd', 'registerTrueHdEncoder']]) (await modul(`lib/${m}/mediabunny-${m}.min.mjs`))[f]();   // csak a próbafájlhoz; a dekódolót a hang-potlo.js regisztrálja
 /** 3 mp sztereó: bal 440 Hz, jobb 880 Hz, 1–2 mp között csend. `ront`: ezek a csomagok véletlen bájtok. */
-async function ac3(codec, ront = []) {
+async function ac3(codec, ront = [], forma = 'Mp4') {
   const n = 144000, d = new Float32Array(n * 2); for (let i = 0; i < n; i++) if (i < 48000 || i >= 96000) { d[i] = 0.3 * Math.sin(2 * Math.PI * 440 * i / 48000); d[n + i] = 0.3 * Math.sin(2 * Math.PI * 880 * i / 48000); }
-  const cel = new M.BufferTarget(), o = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target: cel }), s = new M.AudioSampleSource({ codec, bitrate: 192000 }), m = new M.AudioSample({ data: d, format: 'f32-planar', numberOfChannels: 2, sampleRate: 48000, timestamp: 0 });
+  const cel = new M.BufferTarget(), o = new M.Output({ format: forma === 'Mkv' ? new M.MkvOutputFormat() : new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target: cel }), s = new M.AudioSampleSource({ codec, bitrate: codec === 'dts' ? 1509000 : 192000 }), m = new M.AudioSample({ data: d, format: 'f32-planar', numberOfChannels: 2, sampleRate: 48000, timestamp: 0 });
   o.addAudioTrack(s); await o.start(); await s.add(m); m.close(); s.close(); await o.finalize();
   if (!ront.length) return cel.buffer;
   const a = await ujBe(cel.buffer).getPrimaryAudioTrack(), l = [];
@@ -74,6 +75,16 @@ await t('🔊 AC-3 és E-AC-3: a kiegészítő az 1.66.5-ös könyvtárral dekó
   for (const kd of ['ac3', 'eac3']) {
     const f = await ac3(kd);
     for (let i = 0; i < 2; i++) { const r = await hangSav(ujBe(f)); assert.equal(r.potolt, true, kd); assert.equal(r.olvashatatlan, false); let szolt = 0; const h = await hang(r.sav, 0, 3, { serult: () => { szolt++; } }); assert.equal(szolt, 0); if (!i) sztereoJo(h); }
+  }
+});
+await t('🔊 DTS és TrueHD (12-27, user: „ezt kéne javitani”): MP4-ben és MKV-ben is; jó hangmagasság, hangerő, időzítés, sztereó; a videó közepéről indulva is', async () => {
+  for (const [kd, forma] of [['dts', 'Mp4'], ['dts', 'Mkv'], ['truehd', 'Mkv']]) {
+    const f = await ac3(kd, [], forma);
+    for (let i = 0; i < 2; i++) {
+      const r = await hangSav(ujBe(f)); assert.deepEqual([r.potolt, r.olvashatatlan], [true, false], kd); let szolt = 0;
+      const h = await hang(r.sav, 0, 3, { serult: () => { szolt++; } }); assert.equal(szolt, 0, kd + ' sérültnek jelzi'); sztereoJo(h);
+      const k = await hang(r.sav, 2.3, 2.9); kozel(k.elso, 2.3, 0.03); kozel(hz(k.ki[1], k.sr, 2.35, 2.85), 880, 1, kd + ' középről');
+    }
   }
 });
 await t('🔊 AC-3 sérült csomagokkal: a többi a helyén marad', async () => {
@@ -119,7 +130,7 @@ await t('🔇 amit mi sem ismerünk: marad a „nem olvasható” jelzés, hiba 
 });
 await t('📦 csak akkor töltődik le, ha kell: sehol nincs rá közvetlen (statikus) import, és semmi nem jön idegen címről', () => {
   const be = (f) => readFileSync(join(VAGO, f), 'utf8').replace(/^\s*(\/\/|\*|\/\*).*$/gm, '');
-  assert.ok(be('olvaso.js').includes("await import('./hang-potlo.js')")); assert.ok(!/^import .*(hang-potlo|lib\/(ac3|amr))/m.test(be('olvaso.js') + be('hang-potlo.js')));
+  assert.ok(be('olvaso.js').includes("await import('./hang-potlo.js')")); assert.ok(!/^import .*(hang-potlo|lib\/(ac3|dts|truehd|amr))/m.test(be('olvaso.js') + be('hang-potlo.js')));
   assert.ok(be('hang-potlo.js').includes("await import('./lib/ac3/mediabunny-ac3.min.mjs')") && be('hang-potlo.js').includes("await import('./lib/amr/decode-amr.js')"));
   assert.ok(!/https?:/.test(be('hang-potlo.js')));
 });
