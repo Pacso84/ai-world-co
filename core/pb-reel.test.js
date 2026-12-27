@@ -49,10 +49,10 @@ t('a cél körbejár a 6 célon, egymás után sosem ugyanaz', () => {
   assert.equal(pbCel('x').id, pbCel(0).id);
 });
 
-t('táblák: 6 db, nyitó a soros cél, záró a /prompt-builder címmel, a témák száma egyezik', () => {
+t('táblák: 4 db (12-27: rövidebb videó), nyitó a soros cél, záró a /prompt-builder címmel, a témák száma egyezik', () => {
   for (let n = 0; n < 6; n++) {
     const { cards, cel } = pbKartyak(n);
-    assert.equal(cards.length, 6);
+    assert.equal(cards.length, 4);
     assert.equal(cel, pbCel(n).id);
     assert.equal(cards[0].mond, pbCel(n).mond);
     assert.match(cards.at(-1).nagy, /\/prompt-builder$/);

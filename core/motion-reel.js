@@ -155,10 +155,10 @@ export function idovonal(szegmensek, hangok) {
       if (!kimondott.length) return t0 + j * h.hossz / Math.max(1, kepDb);
       if (egyezik) {
         // a képen látszó j. szó = a kimondott (elotag + j.) szó; a „Full guide:” stb. írásjelei nem számítanak
-        const k = Math.min(kimondott.length - 1, s.elotag + j);
+        const k = Math.min(kimondott.length - 1, (s.elotag || 0) + j);
         return t0 + kimondott[k].t;
       }
-      const k = Math.min(kimondott.length - 1, Math.floor((j + s.elotag) * kimondott.length / (kepDb + s.elotag)));
+      const k = Math.min(kimondott.length - 1, Math.floor((j + (s.elotag || 0)) * kimondott.length / (kepDb + (s.elotag || 0))));
       return t0 + kimondott[k].t;
     };
     const seg = { ...s, kezd: t0, veg: t0 + h.hossz + SZUNET_MP, szavak: kepSzavak.map((w, j) => ({ w, t: kezdet(j) })) };
@@ -409,7 +409,7 @@ async function felolvas(et, kesz, voice, szoveg, dir, nev) {
  * @param {{out:string, workDir:string, kepUt?:string, sablon?:string, voice?:string, nema?:boolean}} o
  *   nema = true → NINCS felolvasás (helyi dizájn-próba): becsült szóidőzítés + csend.
  */
-export async function renderMotionReel(szegmensek, { out, workDir, kepUt = '', sablon = 'tinta', voice = 'en-US-AvaMultilingualNeural', nema = false, csakKockak = null }) {
+export async function renderMotionReel(szegmensek, { out, workDir, kepUt = '', sablon = 'tinta', voice = 'en-US-AvaMultilingualNeural', nema = false, csakKockak = null, jelenet = null }) {
   const sharp = (await import('sharp')).default;
   // a betű-őrszem (core/video-font.js) ugyanúgy mér, mint a régi Reelnél → memory/reel-guard.json → napi riport
   const betu = await betuRendben(sharp);
@@ -451,13 +451,22 @@ export async function renderMotionReel(szegmensek, { out, workDir, kepUt = '', s
   const iv = idovonal(szegmensek, hangok);
 
   // 2) képkockák
-  const hatter = await hatterKeszito(sharp, sablon, kepUt);
+  // 🎬 12-27: `jelenet` = az EGYSÉGES arculat (core/egyseges-reel.js) — minden éles videó ezt kapja; a sablonok csak visszakapcsoláshoz
+  let kocka;
+  if (jelenet) { kocka = await (await import('./egyseges-reel.js')).egysegesRajzolo(sharp, iv, jelenet); sablon = 'egyseges'; }
+  else {
+    const hatter = await hatterKeszito(sharp, sablon, kepUt);
+    kocka = async t => {
+      const h = await hatter(t, iv.osszes, t >= iv.hangVege);
+      return sharp(h.data, { raw: nyers(h.info) }).composite([{ input: kockaSvg(iv, t, sablon) }]).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    };
+  }
   if (Array.isArray(csakKockak)) {   // dizájn-próba: csak a kért időpontok PNG-ben, videó nélkül
     const kepek = [];
     for (const t of csakKockak) {
       const ut = out.replace(/.mp4$/, '') + `-${t}s.png`;
-      const h = await hatter(t, iv.osszes, t >= iv.hangVege);
-      await sharp(h.data, { raw: nyers(h.info) }).composite([{ input: kockaSvg(iv, t, sablon) }]).png().toFile(ut);
+      const k = await kocka(t);
+      await sharp(k.data, { raw: nyers(k.info) }).png().toFile(ut);
       kepek.push(ut);
     }
     return { kepek, idovonal: iv, seconds: iv.osszes };
@@ -465,9 +474,8 @@ export async function renderMotionReel(szegmensek, { out, workDir, kepUt = '', s
   const kockaDb = Math.ceil(iv.osszes * FPS);
   for (let f = 0; f < kockaDb; f++) {
     const t = f / FPS;
-    const hurok = t >= iv.hangVege;
-    const h = await hatter(t, iv.osszes, hurok);
-    await sharp(h.data, { raw: nyers(h.info) }).composite([{ input: kockaSvg(iv, t, sablon) }])
+    const k = await kocka(t);
+    await sharp(k.data, { raw: nyers(k.info) })
       .jpeg({ quality: 88 }).toFile(join(workDir, `f${String(f).padStart(5, '0')}.jpg`));
   }
 

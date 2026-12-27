@@ -415,24 +415,27 @@ async function main() {
 // A meglévő gyártási helyek (fő ág, újragyártás, TikTok-extra, a nap korábbi Reelje) VÁLTOZATLANUL a
 // `renderVideo(cards, { out, kepUt, workDir })` hívást teszik — ez a váltó adja nekik a renderelőt:
 //   • útmutató-videó (az `out` fájlneve egy útmutató slugja) + MOTION_REEL_BE → core/motion-reel.js (12–18 mp)
-//   • csomag-reklám (kepUtak), ismeretlen slug, nem videózható útmutató → a RÉGI renderVideo
-//   • a motion-gyártás BÁRMILYEN hibája → a RÉGI renderVideo (inkább a régi Reel, mint semmi)
+// 🎬 12-27 (user: „motion dizájn legyen mindegyik!”): MINDEN videó az egységes arculatot kapja (core/egyseges-reel.js) —
+//   az útmutató, a csomag-, a Promptépítő- és a Videóvágó-reklám is. Hiba esetén NEM a régi, álló táblás videó megy,
+//   hanem ugyanaz az arculat a kártyákból; ha az sem készül el, a hiba felszáll (őrszem → napi riport).
+//   A `regi` csak akkor él, ha a MOTION_REEL_BE kapcsoló KI van.
 export function utmutatoRenderelo({ cikkek, regi, motion, naplo = console.log }) {
   const szerint = new Map((cikkek || []).map(c => [c.slug, c]));
   return async (cards, o = {}) => {
     const slug = String(o.out || '').replace(/\\/g, '/').split('/').pop().replace(/\.mp4$/, '');
     const c = szerint.get(slug);
-    if (!motion?.MOTION_REEL_BE || !c || o.kepUtak) return regi(cards, o);
-    const { szegmensek } = motion.trukkSzkript(c.md || '');
-    if (!szegmensek) return regi(cards, o);
-    const sablon = motion.sablonCikkhez(c, cikkek);
-    try {
-      const r = await motion.renderMotionReel(szegmensek, { out: o.out, workDir: o.workDir, kepUt: o.kepUt, sablon });
-      naplo('   🎬 motion Reel [' + sablon + ']' + (r?.felolvaso === 'kokoro' ? ' — 🤗 Kokoro-hanggal (tartalék)' : ''));
+    if (!motion?.MOTION_REEL_BE) return regi(cards, o);
+    const { reelJelenet, kartyaJelenet } = await import('./egyseges-reel.js');
+    const gyart = async ({ szegmensek, jelenet }) => {
+      const r = await motion.renderMotionReel(szegmensek, { out: o.out, workDir: o.workDir, jelenet });
+      naplo('   🎬 egységes motion Reel [' + jelenet.fajta + ']' + (r?.felolvaso === 'kokoro' ? ' — 🤗 Kokoro-hanggal (tartalék)' : ''));
       return r;
+    };
+    try {
+      return await gyart(reelJelenet({ cards, md: c?.md || '', slug, kepUtak: o.kepUtak, kepUt: o.kepUt, kerdes: cards?.[0]?.kerdes || '', lepesRovid: motion.lepesRovid }));
     } catch (e) {
-      naplo('   ⚠️ motion Reel hiba (' + String(e?.message || e).slice(0, 160) + ') → a régi Reel készül');
-      return regi(cards, o);
+      naplo('   ⚠️ Reel hiba (' + String(e?.message || e).slice(0, 160) + ') → ugyanaz az arculat, a kártyákból');
+      return gyart(kartyaJelenet(cards, { kepUt: o.kepUt }));
     }
   };
 }
@@ -440,6 +443,8 @@ export function utmutatoRenderelo({ cikkek, regi, motion, naplo = console.log })
 /** A leírásban ígért lépésszám ellenőrzéséhez: a videó ennyi lépést mutat. */
 export async function videoLepesDb(md, kartyak) {
   const m = await import('./motion-reel.js');
+  const { utmutatoJelenet } = await import('./egyseges-reel.js');
+  if (m.MOTION_REEL_BE && utmutatoJelenet(md, { lepesRovid: m.lepesRovid }).jelenet?.fajta === 'csevego') return null;   // a csevegős videó nem mutat lépésszámot
   return m.motionLepesDb(md) ?? (kartyak?.cards ? kartyak.cards.length - 2 : null);
 }
 
@@ -650,7 +655,9 @@ async function csalasVideoGyart(ROOT, join, c, out) {
   mkdirSync(dirname(out), { recursive: true });
   const workDir = join(ROOT, '.video-munka');
   try {
-    return await renderMotionReel(szegmensek, { out, workDir, kepUt: kartyaUt, sablon: 'csalas' });
+    const { csalasJelenet } = await import('./egyseges-reel.js');   // 🎬 12-27: ugyanaz az arculat, piros címkével
+    const j = csalasJelenet(szegmensek, kartyaUt);
+    return await renderMotionReel(j.szegmensek, { out, workDir, jelenet: j.jelenet });
   } finally {
     try { rmSync(workDir, { recursive: true, force: true }); } catch { /* */ }
   }
@@ -1165,8 +1172,9 @@ export async function send(ROOT, join, dry) {
     // a 2 hetes sablon-méréshez (11-15): ugyanaz a determinisztikus választás, amivel a videó készült
     try {
       const m = await import('./motion-reel.js');
-      if (m.MOTION_REEL_BE && m.trukkSzkript(cikk.article_markdown || '').szegmensek) {
-        cikk._meta.video_sablon = m.sablonCikkhez({ slug: slug || pending.slug, published_at: cikk._meta.published_at || cikk.published_at || '' }, await cikkekBetolt(ROOT, join));
+      if (m.MOTION_REEL_BE) {   // 12-27: az egységes arculat jelenete (egyseges-csevego / egyseges-lista) — a visszaméréshez
+        const { utmutatoJelenet } = await import('./egyseges-reel.js');
+        cikk._meta.video_sablon = 'egyseges-' + (utmutatoJelenet(cikk.article_markdown || '', { lepesRovid: m.lepesRovid }).jelenet?.fajta || 'kep');
       }
     } catch { /* a mérés nem akadályozhatja a jelölést */ }
     writeFileSync(cikkPath, JSON.stringify(cikk, null, 2), 'utf-8');
