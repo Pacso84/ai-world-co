@@ -1,7 +1,7 @@
 {
   "_comment": "GÉPI FÁJL — ne szerkeszd kézzel. Előállítás: node core/packs-data.js --write",
   "live": true,
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-27",
   "currency": "USD",
   "shop_url": "https://ko-fi.com/aiworldhq/shop",
   "packs": [
@@ -9,11 +9,11 @@
       "id": "work",
       "price": 3,
       "en": {
-        "pages": 151,
+        "pages": 150,
         "guides": 30
       },
       "es": {
-        "pages": 165,
+        "pages": 162,
         "guides": 30
       },
       "urls": {
@@ -25,7 +25,7 @@
       "id": "home",
       "price": 3,
       "en": {
-        "pages": 147,
+        "pages": 146,
         "guides": 30
       },
       "es": {
@@ -61,7 +61,7 @@
         "guides": 30
       },
       "es": {
-        "pages": 162,
+        "pages": 161,
         "guides": 30
       },
       "urls": {
@@ -73,7 +73,7 @@
       "id": "explain",
       "price": 3,
       "en": {
-        "pages": 138,
+        "pages": 137,
         "guides": 30
       },
       "es": {
@@ -89,11 +89,11 @@
       "id": "create",
       "price": 3,
       "en": {
-        "pages": 141,
+        "pages": 142,
         "guides": 30
       },
       "es": {
-        "pages": 158,
+        "pages": 160,
         "guides": 30
       },
       "urls": {
@@ -105,11 +105,11 @@
       "id": "automate",
       "price": 3,
       "en": {
-        "pages": 74,
+        "pages": 76,
         "guides": 14
       },
       "es": {
-        "pages": 82,
+        "pages": 85,
         "guides": 14
       },
       "urls": {
@@ -121,7 +121,7 @@
       "id": "money",
       "price": 3,
       "en": {
-        "pages": 105,
+        "pages": 106,
         "guides": 21
       },
       "es": {
@@ -137,12 +137,12 @@
       "id": "all",
       "price": 9,
       "en": {
-        "pages": 1760,
-        "guides": 384
+        "pages": 1778,
+        "guides": 387
       },
       "es": {
-        "pages": 1930,
-        "guides": 384
+        "pages": 1947,
+        "guides": 387
       },
       "urls": {
         "en": "https://ko-fi.com/s/4af412de02",
