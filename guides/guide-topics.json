@@ -11763,10 +11763,11 @@
       "audience": "both",
       "level": "intermediate",
       "angle": "Upload a long document, ask targeted questions, and require page or section references so you can check each answer quickly in the original.",
-      "status": "todo",
+      "status": "done",
       "icon": "📄",
       "proposed_at": "2026-12-25T04:21:54.094Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-27T03:59:59.831Z"
     },
     {
       "id": "how-to-build-a-three-step-prompt-chain-for-rewriting-a-diffi",
@@ -11828,17 +11829,31 @@
         "datum": "2026-12-25"
       },
       "written_at": "2026-12-26T04:20:17.248Z"
+    },
+    {
+      "id": "how-to-build-a-reusable-video-prompt-template-you-can-use-in",
+      "company": "",
+      "tool": "",
+      "title": "How to Build a Reusable Video Prompt Template You Can Use in Any Free Tool",
+      "audience": "both",
+      "level": "intermediate",
+      "angle": "Create a fill-in template with slots for subject, camera move, setting, mood and length, so you can produce a batch of consistent clips in minutes.",
+      "status": "done",
+      "icon": "🧩",
+      "proposed_at": "2026-12-27T03:59:35.004Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "free ai video makers",
+        "forras": [
+          "bing-lehetoseg"
+        ],
+        "datum": "2026-12-27"
+      },
+      "written_at": "2026-12-27T04:00:26.528Z"
     }
   ],
   "trend_proba": [
-    {
-      "kifejezes": "how to use claude code",
-      "at": "2026-10-27T03:06:07.150Z"
-    },
-    {
-      "kifejezes": "how to use claude cowork",
-      "at": "2026-10-28T03:05:13.472Z"
-    },
     {
       "kifejezes": "how to use claude duet",
       "at": "2026-10-29T03:32:46.882Z"
@@ -11966,6 +11981,10 @@
     {
       "kifejezes": "ai photo prompts",
       "at": "2026-12-25T04:21:56.574Z"
+    },
+    {
+      "kifejezes": "free ai video makers",
+      "at": "2026-12-27T03:59:21.855Z"
     }
   ]
 }
