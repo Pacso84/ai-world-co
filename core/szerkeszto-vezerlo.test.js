@@ -29,7 +29,9 @@ const fv = nev => {   // egy felső szintű függvény törzse (a sor eleji zár
   return V.slice(i, V.indexOf('}\n\n', i) + 1);
 };
 let hiba = 0, sor = Promise.resolve();   // sorban futnak: az ál-DOM a globalThis-en ül
+const CSAK = process.env.CSAK;   // fejlesztéshez: CSAK=<névrészlet> node core/szerkeszto-vezerlo.test.js (a teljes fájl ~35 mp)
 const t = (nev, fn) => {
+  if (CSAK && !nev.includes(CSAK)) return;
   sor = sor.then(async () => {
     try { await fn(); console.log('  ✅ ' + nev); }
     catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + (e.stack || e.message).replace(/data:text[^\s)]*?(:\d+:\d+)/g, '(modul)$1').split('\n').slice(0, 8).join('\n     ')); }
@@ -656,6 +658,15 @@ t('🔇 hang nélküli videó: a nincsHang szöveg az állapotsorban, a letölt�
   assert.equal(v.allapot(), SZ.vago.hibak.nemVideo, 'az elutasított fájl hibája egyedül (a kettő együtt telefonon 4-5 sor)');
   v.opc('csend', 'ki');
   assert.equal(v.allapot(), SZ.vago.hibak.nincsHang, 'a következő lépésnél a nyitott videó jelzése jön vissza');
+});
+
+// 12-27: „…a videó nem készült el. … Letöltheted így is.” — a kettő együtt ellentmondás volt
+t('🔇 hang nélküli videó, és a készítés nem sikerül: csak a hiba látszik, nem ígéri, hogy így is letölthető', async () => {
+  const v = await indit();
+  await v.valaszt(fajl('nema.mp4')); v.hang[0].ok({ pcm: new Float32Array(0), sampleRate: 16000, hosszS: 6 }); await nyugszik(); await v.lep();
+  await figyelmeztetesek(['[szerkeszto] renderelés: NINCS_HATTER'], async () => { v.renderek[0].bukik(new Error('NINCS_HATTER')); await nyugszik(); });
+  assert.equal(v.allapot(), SZ.videoHatter.hibaKesz);
+  v.$('szLetolt').click(); await v.lep(); await kesz(v, 1); assert.equal(v.allapot(), SZ.vago.hibak.nincsHang, 'ha elkészült, a jelzés visszajön'); assert.deepEqual(v.letolt(), LETOLTES);
 });
 
 t('🖱️ behúzás: az első videó megy; más típus → nemVideo, a nyitott videó megmarad; szerkesztés után rákérdez', async () => {
@@ -3122,4 +3133,4 @@ t('📏 tört szélességnél (zoom, 1023,5 px: sem telefon, sem asztal) nem lé
 await sor;
 Object.assign(globalThis, VALODI);
 if (hiba) { console.log(`\n❌ szerkeszto-vezerlo.test: ${hiba} hiba`); process.exit(1); }
-console.log('✅ szerkeszto-vezerlo.test: mind rendben');
+console.log('✅ szerkeszto-vezerlo.test: ' + (CSAK ? 'CSAK a szűrt tesztek futottak (' + CSAK + ')' : 'mind rendben'));

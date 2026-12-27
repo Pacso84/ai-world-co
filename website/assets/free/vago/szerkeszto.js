@@ -220,7 +220,7 @@ function allapotFrissit() {
   else if (render.fuggo) fut = { szoveg: hatter.lassu(render) || S.vago.fazis.render, szazalek: render.szazalek };
   // az új fájl vizsgálata és hibája elsőbb a nyitott videó régi jelzéseinél (azok a következő lépésnél visszajönnek)
   let szoveg = vizsgal || st.figy.fajl ? st.figy.fajl : Object.entries(st.figy)
-    .filter(([k, x]) => x && !(k === 'eloHang' && (st.figy.eq || st.figy.zeneKesz)) && !(k === 'hang' && (munka.has('hatter') || (render.fuggo && hatter.lassu(render))))).map((x) => x[1]).join(' ');   // ami a fájlból is kimaradt, azt nem ígérjük
+    .filter(([k, x]) => x && !(k === 'eloHang' && (st.figy.eq || st.figy.zeneKesz)) && !(k === 'hang' && (st.figy.render || munka.has('hatter') || (render.fuggo && hatter.lassu(render))))).map((x) => x[1]).join(' ');   // ami a fájlból is kimaradt vagy el sem készült, azt nem ígérjük
   const halad = !szoveg && fut;
   if (halad) szoveg = fut.szoveg;
   if (!szoveg && st.file) szoveg = letoltheto() ? S.szerk.allapotKesz : S.szerk.mitKersz;
