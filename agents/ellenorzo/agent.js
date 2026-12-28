@@ -50,6 +50,7 @@ import { sugoSzoveg } from '../../core/sugo-tar.js';
 import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
 import { findBritish } from '../../core/us-spelling.js';
 import { skillsBlock } from '../../core/skills.js';
+import { ellentmondasJavito } from '../../core/ellentmondas.js';   // ⚖️ 12-28
 import { valodiProba, kitalalasVago } from '../../core/iro-minoseg.js';   // ✍️ 12-28
 
 // ===================================================================
@@ -972,6 +973,22 @@ async function main() {
         stats.kitalalas_vagva = (stats.kitalalas_vagva || 0) + vago.torolt.length;
         vago.torolt.forEach(m => console.log(`   ✂️ kivágva (nem igazolható): ${m.slice(0, 140)}`));
       } else console.log('   ✂️ kitalálás-vágó: nincs kivágandó mondat');
+      // ⚖️ ELLENTMONDÁS-JAVÍTÓ (12-28, core/ellentmondas.js): amit a cikk MÁSKÉPP mond, mint a forrása. Útmutatónál csak az író
+      // hangos gondolkodását keresi (a súgóhoz mérést a hitelesség-bíró végzi).
+      const em = await ellentmondasJavito({ md: markdown, forras: writerData._meta?.type === 'guide' ? '' : (cikkForrasSzovege(writerData._meta) || ''), ask });
+      stats.total_cost_usd += em.koltseg;
+      em.maradt.forEach(x => console.log(`   ⚖️ nem javítva (${x.ok}): ${x.s.slice(0, 140)}`));
+      if (em.vissza.length) {
+        const rejectedName = moveToRejected(writerFilename, writerData, autoCheckResult, { decision: 'FAIL', overall_score: 5, issues: em.vissza, verdict: 'Ellentmond a forrásának: ' + em.vissza.length });
+        console.log(`   ⚖️ VISSZA AZ ÍRÓNAK — ${em.vissza[0].slice(0, 200)} → ${rejectedName}\n`);
+        stats.failed++;
+        stats.by_article.push({ writer: writerFilename, rejected: rejectedName, decision: 'FAIL', reason: 'ellentmondas', cost_usd: em.koltseg });
+        continue;
+      }
+      if (em.javitott.length) {
+        markdown = vizsgaltMd = writerData.article_markdown = em.md;
+        em.javitott.forEach(x => console.log(`   ⚖️ a forráshoz igazítva: ${x.volt.slice(0, 200)} → ${x.lett.slice(0, 200)}`));
+      } else console.log('   ⚖️ ellentmondás-javító: a cikk egyezik a forrásával');
     }
 
     // 4b. AI review (Gemini Pro ingyenes 50/nap)
