@@ -1,26 +1,25 @@
 {
-  "at": "2026-12-27T21:54:14.608Z",
-  "kikuldve": 0,
-  "keres": 0,
+  "at": "2026-12-28T04:47:07.009Z",
+  "kikuldve": 8,
+  "keres": 8,
   "csatornak": [
     "tiktok",
     "threads"
   ],
   "problems": [],
   "tiktokMa": {
+    "nap": "2026-12-28",
+    "db": 4,
+    "plafon": 12,
+    "video": 2,
+    "foto": 2
+  },
+  "tiktokElozo": {
     "nap": "2026-12-27",
     "db": 4,
     "plafon": 12,
     "video": 1,
     "foto": 2,
-    "ok": "nincs miből több videót gyártani: az elmúlt 7 nap minden videózható útmutatójából készült már videó"
-  },
-  "tiktokElozo": {
-    "nap": "2026-12-26",
-    "db": 7,
-    "plafon": 12,
-    "video": 2,
-    "foto": 4,
     "ok": "nincs miből több videót gyártani: az elmúlt 7 nap minden videózható útmutatójából készült már videó"
   },
   "potlas": {

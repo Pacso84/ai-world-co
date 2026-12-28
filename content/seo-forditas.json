@@ -1461,24 +1461,30 @@
   },
   "mistral-s-clipstral-puts-photos-videos-and-text-in-one-searchable-spac": {
     "es": {
-      "cim": "Clipstral de Mistral relaciona fotos, vídeos y texto",
-      "leiras": "El modelo de pesos abiertos Clipstral de Mistral reúne imágenes, vídeos y texto multilingüe en un mismo espacio. Sus pesos están en Hugging Face.",
-      "ujj": "104be407dabf",
-      "at": "2026-12-01T13:07:59.124Z"
+      "cim": "Busca imágenes con texto usando Clipstral",
+      "leiras": "Escribe una frase para encontrar fotos y vídeos relacionados en cualquier idioma con Clipstral, el modelo de pesos abiertos de Mistral.",
+      "ujj": "82afd68cf79b",
+      "at": "2026-12-28T04:38:54.030Z"
     },
     "hu": {
-      "cim": "A Mistral Clipstral egy térbe hozza a fotókat és szöveget",
-      "leiras": "A nyílt súlyú Clipstral a Mistraltól képeket, videókat és többnyelvű szöveget kapcsol össze. Súlyai Apache 2.0 licenccel elérhetők a Hugging Face-en.",
-      "ujj": "104be407dabf",
-      "at": "2026-12-01T13:08:01.477Z"
+      "cim": "Képek keresése szöveggel a Mistral Clipstralban",
+      "leiras": "Írj be egy mondatot, hogy bármilyen nyelven megtaláld a hozzá illő fotókat és videókat a Mistral Hugging Face-en közzétett modelljével.",
+      "ujj": "82afd68cf79b",
+      "at": "2026-12-28T04:38:51.564Z"
     }
   },
   "how-to-get-a-plain-language-explanation-of-a-technical-term-from-lumo": {
     "es": {
       "cim": "Explica términos técnicos con Lumo",
-      "leiras": "Pide a Lumo, el asistente de IA de Proton, que explique la jerga con palabras sencillas y una analogía cotidiana; revísalo antes de compartirlo.",
-      "ujj": "ed7ae993ca17",
-      "at": "2026-12-01T13:08:00.673Z"
+      "leiras": "Pide a Lumo que explique un término laboral con palabras sencillas y una analogía cotidiana, y comprueba la precisión antes de compartirlo.",
+      "ujj": "fecdf04a923c",
+      "at": "2026-12-28T04:38:54.027Z"
+    },
+    "hu": {
+      "cim": "Hogyan magyaráz szakmai kifejezéseket a Lumo",
+      "leiras": "Kérd meg a Lumót, hogy hétköznapi szavakkal és egy egyszerű hasonlattal magyarázza el a szakmai kifejezést, majd ellenőrizd.",
+      "ujj": "fecdf04a923c",
+      "at": "2026-12-28T04:38:51.557Z"
     }
   },
   "how-to-move-your-openai-agent-builder-workflows-to-zapier-before-novem": {
@@ -8967,44 +8973,44 @@
   },
   "ai-can-do-the-work-but-a-person-still-owns-the-results": {
     "es": {
-      "cim": "Quién responde por los errores de los agentes de IA",
-      "leiras": "Emily Mabie, de Zapier, explica por qué una persona debe responder por el trabajo de un agente de IA y propone cuatro hábitos para supervisarlo.",
-      "ujj": "ad20ec2338be",
-      "at": "2026-12-05T05:56:51.609Z"
+      "cim": "Quién responde por los resultados de la IA",
+      "leiras": "Los agentes de IA pueden hacer tareas, pero una persona debe responder por el resultado. Conoce la propuesta de Zapier para mantener el control.",
+      "ujj": "419775b00381",
+      "at": "2026-12-28T04:38:54.029Z"
     },
     "hu": {
-      "cim": "Ki felel az AI-ügynökök hibáiért?",
-      "leiras": "Tudd meg, miért kell egy embernek felelősséget vállalnia az AI-ügynökök munkájáért, és ismerj meg négy szokást az eredmények ellenőrzésére.",
-      "ujj": "ad20ec2338be",
-      "at": "2026-12-05T05:56:55.914Z"
+      "cim": "Ki felel az AI döntéseiért és eredményeiért?",
+      "leiras": "Az AI-ügynök elvégezheti a feladatot, de egy név szerint kijelölt ember felel az eredményért. Ismerd meg a Zapier javaslatát.",
+      "ujj": "419775b00381",
+      "at": "2026-12-28T04:38:51.561Z"
     }
   },
   "snowflake-coco-bots-what-the-always-on-data-agents-do-and-who-they-re-": {
     "es": {
-      "cim": "Qué hacen los CoCo Bots de Snowflake",
-      "leiras": "Los CoCo Bots de Snowflake supervisan canalizaciones de datos, rastrean fallos y proponen soluciones para que una persona las revise.",
-      "ujj": "cc1221a4f888",
-      "at": "2026-12-05T05:56:51.610Z"
+      "cim": "Snowflake CoCo Bots vigilan tus datos",
+      "leiras": "Snowflake presenta CoCo Bots, agentes de IA que supervisan canalizaciones de datos y proponen soluciones para que una persona las revise.",
+      "ujj": "ce9393a66372",
+      "at": "2026-12-28T04:38:54.029Z"
     },
     "hu": {
-      "cim": "Mire képesek a Snowflake CoCo Botjai?",
-      "leiras": "Ismerd meg, hogyan figyelik a Snowflake CoCo Botjai az adatfolyamatokat, követik vissza a hibákat, és javasolnak ember által ellenőrizhető javításokat.",
-      "ujj": "cc1221a4f888",
-      "at": "2026-12-05T05:56:55.915Z"
+      "cim": "Snowflake CoCo Bots: ügynökök az adatfolyamatokhoz",
+      "leiras": "A Snowflake szerint a CoCo Bots folyamatosan figyeli az adatfolyamatokat, és javításokat javasol, amelyeket egy ember ellenőrizhet.",
+      "ujj": "ce9393a66372",
+      "at": "2026-12-28T04:38:51.563Z"
     }
   },
   "what-openai-s-california-agreement-means-for-state-and-local-public-se": {
     "es": {
-      "cim": "El acuerdo de OpenAI con California explicado",
-      "leiras": "El acuerdo estatal de OpenAI permite que empleados públicos usen ChatGPT Enterprise; descubre qué incluye y cómo pueden informarse las agencias.",
-      "ujj": "02c16e48781b",
-      "at": "2026-12-05T05:56:51.610Z"
+      "cim": "Qué implica el acuerdo de OpenAI en California",
+      "leiras": "OpenAI afirma que el acuerdo permite al personal público de California usar ChatGPT Enterprise para tareas habituales y ofrece un seminario para agencias.",
+      "ujj": "ab33158f5e90",
+      "at": "2026-12-28T04:38:50.379Z"
     },
     "hu": {
-      "cim": "Az OpenAI kaliforniai megállapodása",
-      "leiras": "Ismerd meg, mit tesz elérhetővé a kaliforniai közszolgálati dolgozóknak szóló OpenAI-megállapodás, és hogyan tájékozódhatnak a szervezetek.",
-      "ujj": "02c16e48781b",
-      "at": "2026-12-05T05:56:57.041Z"
+      "cim": "OpenAI-eszközök a kaliforniai közszolgálatban",
+      "leiras": "Egy kaliforniai megállapodás alapján az állami és helyi dolgozók rutinfeladatokra használhatják a ChatGPT Enterprise-t; egy webinár is segít az ügynökségeknek.",
+      "ujj": "ab33158f5e90",
+      "at": "2026-12-28T04:38:52.877Z"
     }
   },
   "flux-3-1-image-in-picsart-what-it-does-and-who-can-use-it": {
@@ -12549,16 +12555,16 @@
   },
   "how-an-airport-planning-firm-uses-microsoft-copilot-to-map-passenger-f": {
     "es": {
-      "cim": "Microsoft Copilot ayuda a planificar aeropuertos",
-      "leiras": "Descubre cómo daa International usa Microsoft Copilot y agentes de Copilot Studio para simular y planificar el flujo de pasajeros.",
-      "ujj": "c660075e499e",
-      "at": "2026-12-07T05:56:56.281Z"
+      "cim": "Cómo daa International usa Microsoft Copilot",
+      "leiras": "Descubre cómo daa International usa Microsoft Copilot y sus agentes para simular el flujo de pasajeros, con revisión humana de los cálculos.",
+      "ujj": "4d732d8eb494",
+      "at": "2026-12-28T04:38:54.028Z"
     },
     "hu": {
-      "cim": "Így tervezi a repülőtereket a Microsoft Copilot",
-      "leiras": "Ismerd meg, hogyan használja a daa International a Microsoft Copilotot és a Copilot Studio ügynökeit az utasforgalom szimulációs tervezéséhez.",
-      "ujj": "c660075e499e",
-      "at": "2026-12-07T05:56:57.459Z"
+      "cim": "Utasforgalom feltérképezése Copilottal a repülőtereken",
+      "leiras": "A daa International Microsoft Copilottal és Copilot Studio-ügynökökkel szimulálja az utasforgalmat, miközben minden számítást ellenőriznek.",
+      "ujj": "4d732d8eb494",
+      "at": "2026-12-28T04:38:51.561Z"
     }
   },
   "why-tax-firms-are-going-all-in-on-ai-and-4-lessons-for-your-job": {
@@ -13403,16 +13409,16 @@
   },
   "how-to-draft-reply-templates-for-customer-questions-without-sounding-r": {
     "es": {
-      "cim": "Plantillas de respuesta que suenan naturales",
-      "leiras": "Enseña a un asistente de IA cómo hablas con preguntas y respuestas reales, y edita sus borradores para que sigan sonando a ti.",
-      "ujj": "ebaa0394faed",
-      "at": "2026-12-09T00:21:44.886Z"
+      "cim": "Crea respuestas para clientes que suenen naturales",
+      "leiras": "Da a un asistente de IA cinco preguntas habituales y respuestas reales, y revisa sus borradores en tres pasadas antes de utilizarlos.",
+      "ujj": "fc12afc2fced",
+      "at": "2026-12-28T04:38:49.249Z"
     },
     "hu": {
-      "cim": "Ügyfélválaszok természetes hangon, sablonosan nem",
-      "leiras": "Tanítsd meg az AI-asszisztensnek a saját hangodat gyakori kérdésekkel és korábbi válaszokkal, majd szerkeszd át a piszkozatait.",
-      "ujj": "ebaa0394faed",
-      "at": "2026-12-09T00:21:44.911Z"
+      "cim": "Emberi hangú válaszsablonok ügyfélkérdésekhez",
+      "leiras": "Adj az AI-asszisztensnek öt gyakori kérdést és néhány valódi választ, majd három körben szerkeszd át a piszkozatait használat előtt.",
+      "ujj": "fc12afc2fced",
+      "at": "2026-12-28T04:38:51.041Z"
     }
   },
   "how-to-practice-for-a-job-interview-with-duck-ai": {
@@ -13725,16 +13731,16 @@
   },
   "what-brand-shopping-agents-are-and-why-stores-are-adding-them": {
     "es": {
-      "cim": "Qué son los agentes de compras de las marcas",
-      "leiras": "Estos asistentes de IA responden en la voz de la marca usando datos de productos e inventario en su propia tienda online. Así funcionan.",
-      "ujj": "a3a9ee06cdf0",
-      "at": "2026-12-12T01:17:07.967Z"
+      "cim": "Qué es un agente de marca en una tienda online",
+      "leiras": "Un agente de marca es un asistente de IA que responde con la voz de una tienda en su web. Salesforce dice que ya lo usa un tercio de minoristas.",
+      "ujj": "4ce6c029402f",
+      "at": "2026-12-28T04:38:50.379Z"
     },
     "hu": {
-      "cim": "Mik a márkaalapú vásárlási asszisztensek?",
-      "leiras": "A márkaalapú vásárlási asszisztensek az áruház weboldalán, a márka hangján válaszolnak a termék- és készletadatok alapján. Így működnek.",
-      "ujj": "a3a9ee06cdf0",
-      "at": "2026-12-12T01:17:09.214Z"
+      "cim": "Mi az a márkaügynök az áruházak oldalain?",
+      "leiras": "A márkaügynök az áruház saját oldalán válaszoló AI-segítő, amely a márka hangján szólal meg. A Salesforce szerint sok kereskedő már használ ilyet.",
+      "ujj": "4ce6c029402f",
+      "at": "2026-12-28T04:38:52.876Z"
     }
   },
   "gemini-app-plugins-explained-what-they-are-and-who-can-use-them": {
@@ -13992,15 +13998,15 @@
   "github-copilot-automations-copy-share-and-attach-results": {
     "es": {
       "cim": "Copia y comparte automatizaciones de GitHub Copilot",
-      "leiras": "Copia automatizaciones de GitHub Copilot en otros repositorios y compártelas mediante un enlace, con resultados en incidencias y solicitudes.",
-      "ujj": "81a5e52dd86a",
-      "at": "2026-12-15T19:16:34.256Z"
+      "leiras": "Ahora puedes copiar Copilot Automations a otros repositorios o compartirlas mediante un enlace. El enlace conserva la versión de su creación.",
+      "ujj": "fc8c156e0b35",
+      "at": "2026-12-28T04:38:50.378Z"
     },
     "hu": {
       "cim": "GitHub Copilot-automatizálások másolása és megosztása",
-      "leiras": "Másold a GitHub Copilot-automatizálásokat más tárhelyekre, oszd meg őket linken, és engedd, hogy eredményeket írjanak a feladatokhoz és pull requestekhez.",
-      "ujj": "81a5e52dd86a",
-      "at": "2026-12-15T19:16:36.168Z"
+      "leiras": "A Copilot Automations most más tárhelyekre is másolható, illetve linkkel megosztható. A link az elkészítésekor érvényes változatot őrzi.",
+      "ujj": "fc8c156e0b35",
+      "at": "2026-12-28T04:38:52.876Z"
     }
   },
   "how-to-turn-on-prioritize-my-inbox-with-copilot-in-outlook-step-by-ste": {
@@ -14187,16 +14193,16 @@
   },
   "what-elevenlabs-eleven-lipsync-does-for-dubbed-videos": {
     "es": {
-      "cim": "ElevenLabs: qué hace Eleven Lipsync",
-      "leiras": "Descubre cómo Eleven Lipsync adapta las bocas en pantalla a una pista de audio traducida, para quién está pensada y qué implica para ti.",
-      "ujj": "bc53456f92a6",
-      "at": "2026-12-17T14:54:49.454Z"
+      "cim": "Qué hace Eleven Lipsync de ElevenLabs",
+      "leiras": "Eleven Lipsync adapta las bocas en pantalla al audio traducido. ElevenLabs afirma que conserva las expresiones originales en las reacciones.",
+      "ujj": "59fe011fd14a",
+      "at": "2026-12-28T04:38:50.377Z"
     },
     "hu": {
-      "cim": "ElevenLabs Eleven Lipsync: így működik",
-      "leiras": "Ismerd meg, hogyan igazítja az ElevenLabs Eleven Lipsync a szereplők szájmozgását a lefordított hangsávhoz, és kinek szól az eszköz.",
-      "ujj": "bc53456f92a6",
-      "at": "2026-12-17T14:54:49.929Z"
+      "cim": "Mit tud az ElevenLabs Eleven Lipsync videóknál?",
+      "leiras": "Az Eleven Lipsync a lefordított hangsávhoz igazítja a szereplők szájmozgását, miközben a reakciókban megőrzi eredeti arckifejezésüket.",
+      "ujj": "59fe011fd14a",
+      "at": "2026-12-28T04:38:52.874Z"
     }
   },
   "what-the-new-google-finance-app-on-ios-offers-and-who-it-s-for": {
@@ -14271,16 +14277,16 @@
   },
   "google-workspace-update-turn-a-doc-into-a-video-and-filter-sheets-in-o": {
     "es": {
-      "cim": "Novedades de Google Workspace: documentos en vídeo",
-      "leiras": "Google Vids convierte documentos de Google y PDF en vídeos, mientras Google Sheets añade un filtro «Solo» con un clic. Descubre cómo funcionan.",
-      "ujj": "5eebef42c081",
-      "at": "2026-12-18T03:52:57.013Z"
+      "cim": "Convierte un documento en vídeo con Google Vids",
+      "leiras": "Google Vids convierte un Google Doc o PDF en un vídeo y, según Google, incorpora al resultado imágenes relevantes del documento.",
+      "ujj": "bb6e96679f74",
+      "at": "2026-12-28T04:38:49.252Z"
     },
     "hu": {
-      "cim": "Google Workspace: dokumentumból videó egy kattintással",
-      "leiras": "A Google Vids Google-dokumentumból vagy PDF-ből videót készít, a Google Sheets pedig új szűrőt kapott. Ismerd meg mindkét változás használatát.",
-      "ujj": "5eebef42c081",
-      "at": "2026-12-18T03:52:57.245Z"
+      "cim": "Google-dokumentumból videó a Google Vidsben",
+      "leiras": "A Google Vids Google-dokumentumból vagy PDF-ből videót készít, és a Google szerint a dokumentumban található képeket is felhasználja.",
+      "ujj": "bb6e96679f74",
+      "at": "2026-12-28T04:38:51.043Z"
     }
   },
   "how-scientists-really-use-ai-according-to-google-s-new-research": {
@@ -14747,16 +14753,16 @@
   },
   "openai-now-requires-safety-cases-before-its-research-runs": {
     "es": {
-      "cim": "OpenAI exige evaluaciones de seguridad",
-      "leiras": "OpenAI afirma que toda investigación con modelos necesita una evaluación de seguridad escrita y aprobada. Descubre cómo funciona y qué coste tiene.",
-      "ujj": "9414262a76ce",
-      "at": "2026-12-23T04:39:56.087Z"
+      "cim": "Qué es un caso de seguridad en OpenAI",
+      "leiras": "Un caso de seguridad es un argumento escrito sobre riesgos y medidas de protección. OpenAI lo exige antes de iniciar investigaciones de modelos.",
+      "ujj": "114e5e9dc3fe",
+      "at": "2026-12-28T04:38:49.248Z"
     },
     "hu": {
-      "cim": "Az OpenAI biztonsági indoklást kér a kutatásokhoz",
-      "leiras": "Az OpenAI szerint minden modellalapú kutatáshoz jóváhagyott, írásos biztonsági indoklás kell. Ismerd meg a folyamatot és a hatását.",
-      "ujj": "9414262a76ce",
-      "at": "2026-12-23T04:39:56.521Z"
+      "cim": "Mi az a biztonsági indoklás az OpenAI-nál?",
+      "leiras": "A biztonsági indoklás írásos érvelés a kockázatokról és a védelemről. Az OpenAI ezt kéri a modellkutatás elindítása előtt.",
+      "ujj": "114e5e9dc3fe",
+      "at": "2026-12-28T04:38:51.039Z"
     }
   },
   "what-google-s-gemini-neon-and-helium-models-mean-for-everyday-users": {
@@ -14789,16 +14795,16 @@
   },
   "ibm-s-voting-trick-for-smarter-ai-answers-explained-simply": {
     "es": {
-      "cim": "El método de IBM para mejorar respuestas de IA",
-      "leiras": "IBM Research explica cómo varias copias temporales de un modelo votan una respuesta. Es un estudio preliminar, no una herramienta disponible todavía.",
-      "ujj": "9c6e70fb9f08",
-      "at": "2026-12-23T04:39:56.091Z"
+      "cim": "El método de IBM para fiabilizar respuestas de IA",
+      "leiras": "IBM Research explica cómo varias copias temporales de un modelo pueden votar una respuesta. Es un estudio preliminar, aún no una función habitual.",
+      "ujj": "2a2d82f9670f",
+      "at": "2026-12-28T04:38:49.249Z"
     },
     "hu": {
-      "cim": "Az IBM szavazásos trükkje megbízhatóbb AI-válaszokhoz",
-      "leiras": "Az IBM Research módszerében ideiglenes AI-másolatok szavaznak a válaszról. Ez még kutatási előtanulmány, nem használható eszköz.",
-      "ujj": "9c6e70fb9f08",
-      "at": "2026-12-23T04:39:56.529Z"
+      "cim": "Az IBM szavazásos trükkje megbízhatóbb válaszokhoz",
+      "leiras": "Az IBM Research módszerében ideiglenes modellmásolatok szavaznak a válaszról, és a leggyakoribb nyer. Ez még csak előzetes kutatás.",
+      "ujj": "2a2d82f9670f",
+      "at": "2026-12-28T04:38:51.040Z"
     }
   },
   "picsart-s-firegoat-1-0-what-the-new-ai-video-model-can-make": {
@@ -14831,16 +14837,16 @@
   },
   "how-to-summarize-an-uploaded-report-into-a-short-brief-with-grok": {
     "es": {
-      "cim": "Resume un informe con Grok",
-      "leiras": "Sube un informe largo a Grok, recibe un resumen en cinco puntos y tres decisiones sugeridas, y comprueba las cifras clave con el original.",
-      "ujj": "c372be4610bd",
-      "at": "2026-12-24T04:47:47.782Z"
+      "cim": "Cómo subir un PDF a Grok y resumirlo",
+      "leiras": "Sube un PDF a Grok, obtén cinco puntos clave y tres decisiones sugeridas, y comprueba después las cifras: Grok no garantiza todos los datos.",
+      "ujj": "67ff3236f2f7",
+      "at": "2026-12-28T04:38:49.236Z"
     },
     "hu": {
-      "cim": "Jelentés összefoglalása röviden a Grokkal",
-      "leiras": "Tölts fel egy hosszú jelentést a Grokba, kérj öt pontból álló összefoglalót és három döntési javaslatot, majd ellenőrizd a számokat.",
-      "ujj": "c372be4610bd",
-      "at": "2026-12-24T04:47:48.527Z"
+      "cim": "PDF összefoglalása a Grok segítségével",
+      "leiras": "Tölts fel egy PDF-et a Grokba, kérj öt fő pontot és három javasolt döntést, majd ellenőrizd a számokat, mert nem mindegyik pontos.",
+      "ujj": "67ff3236f2f7",
+      "at": "2026-12-28T04:38:51.037Z"
     }
   },
   "how-to-upload-a-pdf-to-chatgpt-and-ask-questions-about-its-contents": {
@@ -14901,16 +14907,16 @@
   },
   "shopping-through-instinct-how-amazon-s-alexa-for-shopping-now-works-in": {
     "es": {
-      "cim": "Alexa for Shopping de Amazon llega a Instinct",
-      "leiras": "Desde el 21 de diciembre de 2026, usuarios estadounidenses de Instinct recibirán ideas de productos de Amazon en iMessage y RCS, sin configurar nada.",
-      "ujj": "cd796293582c",
-      "at": "2026-12-24T04:47:47.798Z"
+      "cim": "Alexa for Shopping llega a los mensajes de Instinct",
+      "leiras": "Desde el 21 de diciembre de 2026, usuarios de Instinct en EE. UU. recibirán ideas de productos en iMessage y RCS sin iniciar sesión en Amazon.",
+      "ujj": "9e6f4f5a7a6b",
+      "at": "2026-12-28T04:38:49.250Z"
     },
     "hu": {
-      "cim": "Amazon Alexa for Shopping az üzeneteidben",
-      "leiras": "Ismerd meg, hogyan kaphatnak az amerikai Instinct-felhasználók Amazon-termékötleteket iMessage- és RCS-üzenetekben, külön beállítás nélkül.",
-      "ujj": "cd796293582c",
-      "at": "2026-12-24T04:47:48.534Z"
+      "cim": "Alexa for Shopping az Instinct üzeneteiben",
+      "leiras": "2026. december 21-től az amerikai Instinct-felhasználók termékötleteket kaphatnak az Alexa for Shoppingtól iMessage-ben és RCS-ben.",
+      "ujj": "9e6f4f5a7a6b",
+      "at": "2026-12-28T04:38:51.042Z"
     }
   },
   "how-to-save-reusable-custom-instructions-for-new-chatgpt-chats": {
@@ -15115,6 +15121,62 @@
       "leiras": "Cseréld le a nehezen olvasható PDF-étlapot egy telefonbarát linkre, amelyet gyorsan frissíthetsz, a vendégek pedig QR-kóddal nyithatnak meg.",
       "ujj": "c72350b64801",
       "at": "2026-12-27T04:07:16.692Z"
+    }
+  },
+  "translate-a-foreign-language-message-in-messenger-with-meta-ai": {
+    "hu": {
+      "cim": "Idegen üzenet fordítása Messengerben Meta AI-val",
+      "leiras": "Említsd meg a @Meta AI-t a Messenger-beszélgetésben, és kérd meg az üzenet lefordítására. A választ közvetlenül a kérésed alatt kapod.",
+      "ujj": "b75f8cab2b0e",
+      "at": "2026-12-28T04:38:51.559Z"
+    },
+    "es": {
+      "cim": "Traduce mensajes en Messenger con Meta AI",
+      "leiras": "Menciona a @Meta AI en el chat de Messenger y pídele que traduzca el mensaje. Recibirás la respuesta sin copiar ni pegar.",
+      "ujj": "b75f8cab2b0e",
+      "at": "2026-12-28T04:38:54.027Z"
+    }
+  },
+  "how-to-turn-a-script-into-shot-by-shot-instructions-for-a-free-ai-vide": {
+    "hu": {
+      "cim": "Forgatókönyv felbontása jelenetekre AI-val",
+      "leiras": "Bontsd fel a rövid forgatókönyvet számozott jelenetekre egy általános AI-csevegővel, hogy külön-külön bemásolhasd őket a videókészítőbe.",
+      "ujj": "010cdc956996",
+      "at": "2026-12-28T04:38:51.564Z"
+    },
+    "es": {
+      "cim": "Crea una lista de planos con IA",
+      "leiras": "Divide un guion corto en planos numerados con un chatbot de IA. Cada plano debe entenderse por separado antes de usarlo en vídeo.",
+      "ujj": "010cdc956996",
+      "at": "2026-12-28T04:38:54.031Z"
+    }
+  },
+  "what-samsung-s-agentic-ai-vision-for-tv-could-mean-for-your-living-roo": {
+    "hu": {
+      "cim": "A Samsung tévéjei később helyetted is cselekedhetnek",
+      "leiras": "A Samsung szerint a jövő okostévéi a te irányításoddal cselekedhetnek helyetted. A részleteket a CES 2027-en ígérik, funkciók nélkül.",
+      "ujj": "b61455c03a33",
+      "at": "2026-12-28T04:38:51.565Z"
+    },
+    "es": {
+      "cim": "La IA agéntica de Samsung en tu televisor",
+      "leiras": "Samsung imagina televisores que podrían actuar por ti sin quitarte el control. La empresa dará más detalles en el CES 2027.",
+      "ujj": "b61455c03a33",
+      "at": "2026-12-28T04:38:54.032Z"
+    }
+  },
+  "what-ai-means-for-creativity-pixlr-s-view-of-the-year-ahead": {
+    "hu": {
+      "cim": "Hogyan alakítja át az AI a kreatív munkát?",
+      "leiras": "A Pixlr szerint az AI-eszközök egyszerű leírásból is elindíthatják az alkotást, így a szoftveres tudás helyett az ötletek és döntések számítanak.",
+      "ujj": "787e27d3431f",
+      "at": "2026-12-28T04:38:51.566Z"
+    },
+    "es": {
+      "cim": "Cómo la IA está cambiando la creatividad",
+      "leiras": "Pixlr explica cómo la IA puede iniciar un trabajo creativo a partir de una descripción y dar más peso a las ideas y al criterio.",
+      "ujj": "787e27d3431f",
+      "at": "2026-12-28T04:38:54.032Z"
     }
   }
 }

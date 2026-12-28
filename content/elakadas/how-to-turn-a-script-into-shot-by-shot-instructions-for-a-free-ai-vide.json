@@ -1,0 +1,53 @@
+{
+  "slug": "how-to-turn-a-script-into-shot-by-shot-instructions-for-a-free-ai-vide",
+  "probalva": "2026-12-28T04:39:30.880Z",
+  "doboz": {
+    "keszult": "2026-12-28T04:39:30.880Z",
+    "enHash": "15d32af3818452e2392d472a29f2a6d2c1e2560f",
+    "forrasok": {
+      "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq": "ChatGPT Free Tier FAQ"
+    },
+    "en": [
+      {
+        "symptom": "ChatGPT says my chat is full, so I can't keep going.",
+        "why": "\"Context window full\" and \"Chat memory full\" refer to how much information ChatGPT can use in the current conversation. Your messages and ChatGPT's replies both take up space.",
+        "fix": "In ChatGPT: on the Free tier, you can start a new chat right away from the sidebar. Send just the question or passage you want to work on.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "The new chat after the full-chat notice is missing my earlier instructions.",
+        "why": "If the notice offers to start a new chat with a summary, that summary can bring over some context. It may leave out an earlier instruction or the exact wording of something you wrote.",
+        "fix": "In ChatGPT: paste the passage you want to revise into the new chat and tell it where you'd like to pick up.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A ChatGPT azt írja, hogy megtelt a csevegésem, ezért nem tudom folytatni.",
+        "why": "A „Context window full” és a „Chat memory full” arra utal, hogy a ChatGPT mennyi információt tud felhasználni az aktuális beszélgetésben. Az üzeneteid és a ChatGPT válaszai egyaránt helyet foglalnak.",
+        "fix": "A ChatGPT-ben: az ingyenes csomagban az oldalsávból azonnal új csevegést indíthatsz. Csak azt a kérdést vagy szövegrészt küldd el, amellyel dolgozni szeretnél.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "A megtelt csevegésről szóló értesítés után indított új csevegésben nem szerepelnek a korábbi utasításaim.",
+        "why": "Ha az értesítés felajánlja, hogy összefoglalóval indíts új csevegést, az összefoglaló átvihet valamennyi kontextust. Előfordulhat, hogy kihagy egy korábbi utasítást vagy valaminek a pontos megfogalmazását, amit írtál.",
+        "fix": "A ChatGPT-ben: illeszd be az új csevegésbe az átdolgozni kívánt szövegrészt, és mondd meg neki, honnan szeretnéd folytatni.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "ChatGPT dice que mi chat está lleno, así que no puedo continuar.",
+        "why": "\"Ventana de contexto llena\" y \"Memoria del chat llena\" se refieren a cuánta información puede usar ChatGPT en la conversación actual. Tus mensajes y las respuestas de ChatGPT ocupan espacio.",
+        "fix": "En ChatGPT: en el nivel Free, puedes iniciar un chat nuevo de inmediato desde la barra lateral. Envía solo la pregunta o el pasaje en el que quieres trabajar.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "Al chat nuevo que aparece después del aviso de chat lleno le faltan mis instrucciones anteriores.",
+        "why": "Si el aviso ofrece iniciar un chat nuevo con un resumen, ese resumen puede transferir parte del contexto. Puede omitir una instrucción anterior o la redacción exacta de algo que escribiste.",
+        "fix": "En ChatGPT: pega en el chat nuevo el pasaje que quieres revisar y dile desde dónde te gustaría continuar.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ]
+  }
+}
