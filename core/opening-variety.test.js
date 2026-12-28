@@ -224,4 +224,39 @@ t('az alapértékek épek', () => {
   assert.ok(MAX_SAME >= 1, 'egy véletlen egyezés ne riasszon');
 });
 
+// ── NYITÓ-KAPU (12-28) — valódi, kiment nyitásokból ──
+const { tiltottNyitas, nyitasJavito, nyitasKifogas } = await import('./opening-variety.js');
+const REGI = 'Most people who try an AI video generator run into the same problem. The first clip is almost right, so you tweak the prompt and render again, then again, and suddenly the budget is gone.';
+const NYCIKK = '---\ntitle: "x"\n---\n\n# How to Make AI Videos Fast\n\n> **In short:** Plan your takes.\n\n' + REGI + '\n\n## Plan\n\nPicsart has two Firegoat models. A clip lasts 4 seconds.\n';
+const JO = 'Every re-render of an almost-right clip spends more credits, and the budget can vanish before you have a result you like. Once you plan your takes, the cost becomes predictable.';
+const kap = (...v) => { let i = 0; return async () => ({ text: JSON.stringify({ opening: v[Math.min(i++, v.length - 1)] }), costUsd: 0.001 }); };
+t('nyitó-kapu: a valódi kopott kezdéseket felismeri, a jókat nem', () => {
+  for (const s of ['Have you ever repeated your problem to a chatbot three times?', 'If you have used an AI chatbot and wondered', "Imagine you're texting a friend about a gift", 'Think about a task you repeat every week', "You've probably asked a chatbot to draft an email", 'Picture a 90-page lease', 'Most of us search', 'Many guests scan a QR code']) assert.ok(tiltottNyitas('# T\n\n' + s + ' and more words here.'), s);
+  for (const s of ['A forty-page report lands in your inbox at four.', 'Job scams are common, and they often look polite.', 'Google has a newer setting.', 'Almost nobody on Picsart was asking an AI agent.']) assert.ok(!tiltottNyitas('# T\n\n' + s), s);
+});
+{
+  const r = await nyitasJavito({ md: NYCIKK, ask: kap(JO) });
+  const kikapcsolva = await nyitasJavito({ md: NYCIKK, ask: kap(JO), be: false });
+  const rossz = await nyitasJavito({ md: NYCIKK, ask: kap('Most people waste credits on clips that are almost right, and that is a real problem for them.') });
+  const masodik = await nyitasJavito({ md: NYCIKK, ask: kap('Have you wasted credits on clips again and again without any result that you like?', JO) });
+  const hiba = await nyitasJavito({ md: NYCIKK, ask: async () => { throw new Error('x'); } });
+  t('🔑 nyitó-kapu: CSAK a nyitó bekezdés változik; rossz válasznál, hibánál, kikapcsolva marad az eredeti', () => {
+    assert.ok(r.atirt); assert.equal(r.md, NYCIKK.replace(REGI, JO));
+    assert.ok(masodik.atirt && masodik.md === r.md, 'a második próba számít');
+    for (const x of [kikapcsolva, rossz, hiba]) assert.equal(x.md, NYCIKK);
+  });
+}
+t('🔑 nyitó-kapu: új szám, új név, link, töltelékmondat nem mehet be', () => {
+  const k = s => nyitasKifogas(s, REGI, NYCIKK);
+  assert.equal(k(JO), '');
+  assert.equal(k(JO + ' It saves 40 percent.'), 'új szám');
+  assert.equal(k(JO + ' The tool by Adobe helps.'), 'új név');
+  assert.equal(k(JO + ' See https://x.example for more.'), 'formázás');
+  assert.equal(k(JO + ' The sections below explain how.'), 'töltelékmondat');
+});
+t('🔌 nyitó-kapu bekötve, a kitalálás-vágó ELŐTT', () => {
+  const s = readFileSync(new URL('../agents/ellenorzo/agent.js', import.meta.url), 'utf-8');
+  assert.ok(s.indexOf('await nyitasJavito(') > 0 && s.indexOf('await nyitasJavito(') < s.indexOf('await kitalalasVago('));
+});
+
 console.log('\n✅ opening-variety.test: mind a ' + pass + ' eset rendben');

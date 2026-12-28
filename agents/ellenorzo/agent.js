@@ -30,7 +30,7 @@ import { remember } from '../../core/memory-manager.js';
 import { truthGate, logGate } from '../../core/truth-gate.js';
 import { message, resolveNeed } from '../../core/ops.js';
 import { lengthIssue, HOWTO_MIN, HOWTO_MAX, GATE_MAX } from '../../core/article-length.js';
-import { repetitionIssue, firstParagraph, frissNyitasokMappabol, WINDOW as OPENING_WINDOW } from '../../core/opening-variety.js';
+import { repetitionIssue, firstParagraph, frissNyitasokMappabol, nyitasJavito, WINDOW as OPENING_WINDOW } from '../../core/opening-variety.js';
 import { blockingIssues, advisoryIssues, lessonFor, autoCheckCimke } from '../../core/auto-check-codes.js';
 import { ismeretlenPromptForma } from '../../core/prompt-library.js';
 import { guideClaimIssues, sugoNelkuliFeluletJelzes, SUGO_NELKULI_FELULET_BE } from '../../core/guide-claims.js';
@@ -949,6 +949,13 @@ async function main() {
     // ✍️ KITALÁLÁS-VÁGÓ (2026-12-28, core/iro-minoseg.js): a nem igazolható mondatokat a KÓD törli; ha túl sok, a cikk visszamegy.
     // A csalás-hírnek (kitalált példaüzenet a sablon része) és a heti cikknek saját kapuja van.
     if (!csalasE && !hetiForras(writerData)) {
+      // ♻️ NYITÓ-KAPU (12-28, core/opening-variety.js): kopott kezdésnél csak a nyitó bekezdés íródik át; a vágó ezt is átnézi
+      const ny = await nyitasJavito({ md: markdown, ask });
+      stats.total_cost_usd += ny.koltseg;
+      if (ny.atirt) {
+        markdown = vizsgaltMd = writerData.article_markdown = ny.md;
+        console.log(`   ♻️ nyitás átírva: „${ny.regi.slice(0, 80)}…” → „${ny.uj.slice(0, 120)}…”`);
+      } else if (ny.ok) console.log(`   ♻️ nyitás: maradt az eredeti (${ny.ok})`);
       const vago = await kitalalasVago({ md: markdown, forras: writerData._meta?.type === 'guide' ? szovegek.join('\n\n') : (cikkForrasSzovege(writerData._meta) || cikkKivonat(writerData._meta) || ''), ask });
       stats.total_cost_usd += vago.koltseg;
       if (vago.vissza.length) {

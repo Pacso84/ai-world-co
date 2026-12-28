@@ -202,8 +202,71 @@ export function nyitasSzabalyBlokk(recent) {
     ? `\n- Also overused in our latest ${WINDOW} articles — do NOT start the opening paragraph with: ${kopott.map(s => `"${nagyKezdo(s)}…"`).join(', ')}.`
     : '';
   return `\n\nOPENING PARAGRAPH — HARD RULE (the first normal paragraph after the "In short" box):
-- Do NOT open by addressing the reader with a question or a hypothetical. Banned openings: ${ALLANDO_TILTOTT.map(s => `"${nagyKezdo(s)}…"`).join(', ')}, and any variant ("If you've ever…", "Have you ever wondered…", "Think about the last time…").${elo}
+- Do NOT open by addressing the reader with a question or a hypothetical. Banned openings: ${ALLANDO_TILTOTT.map(s => `"${nagyKezdo(s)}…"`).join(', ')}, "Picture a…", "Most people…", "Most of us…", "Many…" (a claim about what people usually do needs a source), and any variant ("If you've ever…", "Have you ever wondered…", "Think about the last time…").${elo}
 - Open instead with the most concrete thing you have: what changed and for whom, a specific fact or number from the source, or a short scene told in the third person. Vary it — do not reuse the same first two words as the articles before.`;
+}
+
+// ===================================================================
+// NYITÓ-KAPU (2026-12-28): a tiltott nyitás NEM jelenik meg
+// ===================================================================
+// VISSZAMÉRVE 12-20–28 (44 cikk): a szabály 50%-ról 16%-ra vitte le a kopott kezdéseket, a cél 10% volt; és új szokás jött:
+// „Most people / Most of us / Most short videos / Many guests” 9×, ami ráadásul forrás nélküli gyakoriság-állítás.
+// Ezért a KÓD felismeri, a modell CSAK a nyitó bekezdést írja át, és a KÓD ellenőrzi (nincs új szám, név, link).
+// Az ellenőrzőben a kitalálás-vágó ELŐTT fut, tehát az új bekezdést az is átnézi. Hiba vagy rossz válasz → marad az eredeti.
+export const NYITAS_KAPU_BE = true;   // ⏪ false = csak a prompt-szabály, mint 12-28 előtt
+const TILTOTT_NYITAS = /^["“'‘]?(?:if you(?:['’](?:ve|re|d))?|have you|think (?:about|of)|imagine|picture (?:this|a|an|your|yourself|the)|ever (?:wanted|wished|wondered|tried)|you(?:['’]ve| have| may have) probably|most|many|we['’]ve all|let['’]s face it)\b/i;
+/** A nyitó bekezdés tiltott formával indul-e? */
+export const tiltottNyitas = md => TILTOTT_NYITAS.test(firstParagraph(md));
+
+const NYITAS_PROMPT = `You rewrite ONLY the opening paragraph of an article. The current one starts with a worn-out formula.
+
+Rules:
+- Use only facts that are already in the ARTICLE below. Add no new fact, number, name, scene, person, example or claim about what people usually do.
+- Start with the most concrete thing the article has: what changed, what the tool or feature does, or the specific problem it solves. State it directly.
+- Do not start with If you, Have you, Think about, Imagine, Picture, Most, Many, Ever, You've probably, or a question.
+- Keep the purpose of the old paragraph and lead smoothly into the text that follows it. Same length or shorter, 2 to 4 plain sentences, contractions are fine.
+- If the old paragraph says what the reader will learn or be able to do, keep that promise as it is.
+- No signpost sentence about the article itself ("The sections below explain…", "Below, we look at…", "This article covers…").
+- Do not repeat a sentence that already stands elsewhere in the article.
+- Plain text only: no heading, list, link, bold or quotation marks around it.
+Reply with ONE JSON object only: {"opening":"…"}`;
+
+/** Kifogás az új nyitásra; üres = jó. */
+export function nyitasKifogas(uj, regi, md) {
+  const s = String(uj || '').trim(), szoDb = x => String(x).split(/\s+/).filter(Boolean).length;
+  if (szoDb(s) < 12 || szoDb(s) > Math.max(75, szoDb(regi) * 1.3)) return 'hossz';
+  if (/\n|https?:|[*#[\]|>]/.test(s)) return 'formázás';
+  if (TILTOTT_NYITAS.test(s) || /^[^.!]*\?/.test(s)) return 'megint tiltott kezdés';
+  if (/\b(?:most|many) (?:of us|people|users|guests|businesses)\b/i.test(s)) return 'forrás nélküli gyakoriság';
+  if (/\b(?:the )?sections? below\b|\bbelow,? (?:we|you|I)\b|\bthis article (?:explains|covers|looks)\b/i.test(s) && !/\bbelow\b|this article/i.test(regi)) return 'töltelékmondat';
+  const alap = String(md).toLowerCase();
+  if ((s.match(/\d[\d.,]*/g) || []).some(n => !alap.includes(n.replace(/[.,]$/, '')))) return 'új szám';
+  // nem mondatkezdő nagybetűs szó = név: csak olyan lehet, ami a cikkben is szerepel
+  const nevek = [...s.matchAll(/\b[A-Z][\w’'-]+/g)].filter(m => !/(?:^|[.!?:]["”’)]?\s+)$/.test(s.slice(0, m.index))).map(m => m[0].toLowerCase().replace(/['’](?:s|m|ve|ll|d)$/, ''));
+  if (nevek.some(n => n !== 'i' && !alap.includes(n))) return 'új név';
+  return '';
+}
+
+/** @returns {{md:string, atirt:boolean, regi:string, uj:string, ok:string, koltseg:number}} */
+export async function nyitasJavito({ md, ask, be = NYITAS_KAPU_BE }) {
+  const regi = firstParagraph(md), ki = { md, atirt: false, regi, uj: '', ok: '', koltseg: 0 };
+  if (!be || !tiltottNyitas(md)) return ki;
+  // a nyers bekezdés (a firstParagraph a formázást leveszi) — csak ha megtalálható és nincs benne link
+  const nyers = String(md).split(/\n\s*\n/).map(b => b.trim()).find(b => b.replace(/[*_`]/g, '').trim() === regi);
+  if (!nyers || /\]\(|https?:/.test(nyers)) return { ...ki, ok: 'link vagy nem található' };
+  try {
+    for (let i = 0; i < 2; i++) {
+      const ujra = ki.ok ? `\n\nYour last try was refused: "${ki.uj.slice(0, 200)}". Follow the rules exactly.` : '';
+      const r = await ask(`OLD OPENING:\n${regi}\n\nARTICLE:\n${md}${ujra}`, { agentName: 'guide', systemPrompt: NYITAS_PROMPT, maxTokens: 600, jsonMode: true, tiszta: true });
+      ki.koltseg += r?.costUsd || 0;
+      let uj = '';
+      try { const t = String(r?.text || ''); uj = String(JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).opening || '').trim(); } catch { /* rossz válasz */ }
+      ki.uj = uj;
+      ki.ok = nyitasKifogas(uj, regi, md);
+      if (!ki.ok) return { ...ki, atirt: true, md: String(md).replace(nyers, () => uj) };
+    }
+  } catch (e) { ki.ok = 'hiba: ' + String(e?.message || e).slice(0, 60); }
+  return ki;
 }
 
 export default {
