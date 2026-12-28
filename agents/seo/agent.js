@@ -25,7 +25,8 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { notify } from '../../core/ops.js';
-import { withBrand, SEO_ELES_BE } from '../../core/seo-kapuk.js';
+import { withBrand, SEO_ELES_BE, cimEgyediKapu } from '../../core/seo-kapuk.js';
+import { savokban, egyenkent } from '../../core/savok.js';
 import { seoBemenet, forgalom30, atirasSorrend, vedettFriss, seoOrszem } from '../../core/seo-iro.js';
 import { seoKor, IRO_VERZIO } from '../../core/seo-kor.js';
 import { googleJavaslatok } from '../../core/trend-kutato.js';
@@ -50,6 +51,7 @@ const KI = ertek('--ki');
 const PERC = ertek('--perc') ? Math.max(1, Number(ertek('--perc')) || 0) : 0;
 const INDULAS = Date.now();
 const UJ_ABLAK_ORA = 48;
+const SAV_DB = 3;   // 12-28: ennyi cikken dolgozik egyszerre (core/savok.js)
 
 const SYSTEM = 'You are a careful SEO editor. You only state facts that are in the article. You answer with JSON only.';
 
@@ -63,13 +65,14 @@ const JAVASLAT = { be: true, hiba: '', lekert: 0 };
 const CIKK_SZUNET_MS = 1000;
 const alszik = ms => new Promise(r => setTimeout(r, ms));
 
-async function javaslat(magok) {
+// Sorban (egyenkent): három sáv mellett se kopogtassunk a Google-nél egyszerre.
+const javaslat = egyenkent(async magok => {
   if (!JAVASLAT.be) return { talalat: [] };
   if (JAVASLAT.lekert++) await alszik(CIKK_SZUNET_MS);
   const r = await googleJavaslatok(magok, { hatarido: Date.now() + 30000 });
   if (r.hiba) { JAVASLAT.be = false; JAVASLAT.hiba = r.hiba; console.log(`   ⚠️ Google-javaslat kiesett (${r.hiba}) — a futás többi cikke nélküle megy`); }
   return r;
-}
+});
 
 /** Egy cikk optimalizálása (v3, 12-27): kulcsszavak → Google → 3 jelölt → kapuk → szerkesztő-bíró. A logika: core/seo-kor.js. */
 async function optimalizal(data) {
@@ -145,13 +148,13 @@ async function main() {
 
   let kesz = 0, bukott = 0, hiba = 0, koltseg = 0;
   const mintak = [];
-  let idoKifutott = 0;
-  for (const [i, c] of lista.entries()) {
-    if (PERC && Date.now() - INDULAS > PERC * 60000) { idoKifutott = lista.length - i; console.log(`⏱️ ${PERC} perces keret letelt — ${idoKifutott} cikk a következő futásra marad`); break; }
-    console.log(`🔎 ${c.data._meta.slug.slice(0, 70)}`);
+  const idoKifutott = await savokban(lista, SAV_DB, async c => {
     const r = await optimalizal(c.data);
     koltseg += r.koltseg || 0;
-    if (r.ok === null) { hiba++; console.log('   ❌ nem jött érvényes válasz — a következő futás újrapróbálja'); continue; }
+    console.log(`🔎 ${c.data._meta.slug.slice(0, 70)}`);   // az eredménnyel együtt, hogy a sávok sorai ne keveredjenek
+    if (r.ok === null) { hiba++; console.log('   ❌ nem jött érvényes válasz — a következő futás újrapróbálja'); return; }
+    // Egy másik sáv közben megkaphatta ugyanezt a címet → ez a cikk a következő futásban új címet kap.
+    if (r.ok && !DRY && cimEgyediKapu(r.v.seo_title, foglaltCimek(c.data._meta.slug)).length) { hiba++; console.log('   ↩️ a címet közben egy másik cikk kapta meg — a következő futás újrapróbálja'); return; }
     const regiSeo = c.data._meta.seo || {};
     const seo = {
       keywords: (r.v.keywords?.length ? r.v.keywords : regiSeo.keywords) || [],
@@ -166,7 +169,11 @@ async function main() {
     // Újraírásnál, ha nem született jobb: a most élő cím marad (csak a kiadás-jelzés frissül, hogy ne kerüljön újra sorra).
     else if (!r.ok && regiSeo.v === 2 && regiSeo.eles) ir(c, { ...regiSeo, iro: IRO_VERZIO });
     else ir(c, seo);
-  }
+  }, {
+    mehet: () => !PERC || Date.now() - INDULAS <= PERC * 60000,
+    hiba: (e, c) => { hiba++; console.log(`🔎 ${c.data._meta.slug.slice(0, 70)}\n   ❌ hiba: ${String(e?.message || e).slice(0, 120)}`); }
+  });
+  if (idoKifutott) console.log(`⏱️ ${PERC} perces keret letelt — ${idoKifutott} cikk a következő futásra marad`);
 
   if (DRY && KI) writeFileSync(KI, JSON.stringify(mintak, null, 2), 'utf-8');
   console.log('\n' + '─'.repeat(60));
