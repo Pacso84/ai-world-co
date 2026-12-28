@@ -14,6 +14,19 @@
 // nélküli poszt elfogyasztja a Make-műveletet és nem ad semmit cserébe.
 // ===================================================================
 
+/**
+ * A cikk linkje a poszt szövegébe (2026-12-28). A modell a {LINK} jelet 47/446 posztban hozzáragasztotta az előző
+ * mondathoz („…and more.https://aiworldhq.com/…”), 6-ban pedig kihagyta → link nélküli poszt ment ki.
+ * Mindig PONTOSAN egy link, előtte és utána szóköz vagy sortörés.
+ */
+export function linkBe(szoveg, url) {
+  const [eleje, ...tobbi] = String(szoveg || '').split('{LINK}');
+  const vege = tobbi.join(' ').replace(/[ \t]{2,}/g, ' ');
+  if (eleje.includes(url) || vege.includes(url)) return (eleje + ' ' + vege).replace(/[ \t]{2,}/g, ' ').replace(/([^\s(])(?=https?:\/\/)/g, '$1 ').trim();
+  const bal = eleje.replace(/[ \t]+$/, ''), jobb = /^\s/.test(vege) ? vege.trimEnd() : vege.replace(/^[.,!?;:)]+/, '').trimEnd();
+  return bal + (bal && !/\n$/.test(bal) ? ' ' : '') + url + (jobb && !/^\s/.test(jobb) ? ' ' : '') + jobb;
+}
+
 export const CHANNELS = {
   // Az X minden linket t.co-ra rövidít, és FIXEN 23 karakternek számol —
   // hiába 78 karakteres a mi URL-ünk. Ha a valódi hosszal számolnánk,

@@ -30,6 +30,7 @@ import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { skillsBlock } from '../../core/skills.js';
 import { message } from '../../core/ops.js';
+import { linkBe } from '../../core/social-text.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -129,7 +130,7 @@ Write the post. Output the JSON only.`;
     if (!p || !str(p.facebook)) { console.log(`⚠️  ${title.slice(0, 45)}… — nem sikerült`); continue; }
     p.facebook = str(p.facebook); p.image_idea = str(p.image_idea);
 
-    const fb = (p.facebook || '').replace('{LINK}', url);
+    const fb = linkBe(p.facebook, url);   // szóközzel, és akkor is, ha a modell kihagyta
     const pack = { slug, title, url, type: isGuide ? 'guide' : 'news', facebook: fb, image_idea: p.image_idea || '', generated_at: new Date().toISOString() };
     writeFileSync(join(SOCIAL_DIR, `${slug}.json`), JSON.stringify(pack, null, 2), 'utf-8');
 

@@ -218,4 +218,21 @@ assert.equal(composePost({ text: 'a', url: '', channel: 'x' }), null,
     '🔴 a Buffer-poszter a kapcsolót megkerülve, közvetlenül a cfg.videoField-et olvassa');
 }
 
+// 🔗 12-28: a link szóközzel, pontosan egyszer (valódi kiment posztokból)
+{
+  const { linkBe } = await import('./social-text.js');
+  const U = 'https://aiworldhq.com/article/x';
+  assert.equal(linkBe('actual plans — for budgets, workouts, travel, and more.{LINK}', U), 'actual plans — for budgets, workouts, travel, and more. ' + U);
+  assert.equal(linkBe("Here's how to get started.", U), "Here's how to get started. " + U, 'link nélkül menne ki');
+  assert.equal(linkBe('Try it. {LINK} #YouTube #Shorts', U), 'Try it. ' + U + ' #YouTube #Shorts');
+  assert.equal(linkBe('Try it.\n\n{LINK}#AI', U), 'Try it.\n\n' + U + ' #AI');
+  assert.equal(linkBe('Guide: {LINK}.', U), 'Guide: ' + U);
+  const { readFileSync, readdirSync } = await import('fs');
+  const { fileURLToPath } = await import('url');
+  const d = fileURLToPath(new globalThis.URL('../content/social/', import.meta.url));
+  const rossz = readdirSync(d).filter(f => f.endsWith('.json')).filter(f => { const t = JSON.parse(readFileSync(d + f, 'utf-8')).facebook || ''; return t && (/[^\s(]https?:/.test(t) || !/https?:/.test(t)); });   // üres = pótolt csomag (_potolva)
+  assert.deepEqual(rossz, [], '🔴 tapadó vagy hiányzó link a poszt-csomagban');
+  assert.ok(readFileSync(fileURLToPath(new globalThis.URL('../agents/social/agent.js', import.meta.url)), 'utf-8').includes('linkBe(p.facebook, url)'));
+}
+
 console.log('✅ social-text: minden teszt átment');
