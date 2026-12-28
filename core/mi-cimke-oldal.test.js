@@ -192,4 +192,8 @@ t('🌗 kontraszt: a halvány --muted nem szövegszín (2,6–2,9:1 volt), ALL C
   assert.ok(!/\.mc-kartya a \{[^}]*color: var\(--accent,/.test(c), 'a forráslink halvány zsályazöld (3,7:1)');
 });
 
+t('🔒 12-28: TikTok — magánszemély képmása beleegyezés nélkül címkével sem megy (3 nyelven kiírva)', () => {
+  for (const [l, re] of [['en', /without their consent/], ['hu', /beleegyezése nélkül/], ['es', /sin su consentimiento/]]) assert.match(miCimkeSzoveg(l).ok.arc.tiktok, re, l);
+});
+
 console.log('\n✅ mi-cimke-oldal.test: mind a ' + pass + ' eset rendben');

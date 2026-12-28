@@ -22,7 +22,9 @@
 // ===================================================================
 
 /** Az utolsó kézi egyeztetés a hivatalos oldalakkal (ISO). A lap is mutatja. */
-export const ELLENORIZVE = '2026-12-08';
+// 12-28: mindhárom oldal újraolvasva, ítélet NEM változott (TikTok „Last updated: Sep 26, 2026”, csak böngészőben olvasható,
+// curl-lel üres JS-héj). Pótolva: TikTok — magánszemély képmása beleegyezés nélkül címkével sem engedett.
+export const ELLENORIZVE = '2026-12-28';
 
 export const PLATFORMOK = ['meta', 'tiktok', 'youtube'];
 export const HELYZETEK = ['arc', 'jelenet', 'hang', 'zene', 'sajathang', 'narrator', 'rajz', 'szerk', 'segit'];
@@ -74,7 +76,7 @@ const EN = {
   ok: {
     arc: {
       meta: 'Meta asks people to disclose realistic AI content: photorealistic images and videos, and realistic-sounding audio.',
-      tiktok: 'TikTok requires disclosure when a face is replaced with someone else’s, or when AI makes it look like someone said something they didn’t.',
+      tiktok: 'TikTok requires disclosure when a face is replaced with someone else’s, or when AI makes it look like someone said something they didn’t. A label isn’t enough for a private person: TikTok doesn’t allow AI content that shows them without their consent.',
       youtube: 'YouTube requires disclosure when AI makes a real person appear to say or do something they didn’t do.'
     },
     jelenet: {
@@ -166,7 +168,7 @@ const HU = {
   ok: {
     arc: {
       meta: 'A Meta kéri, hogy jelöld a valósághű MI-tartalmat: a fotószerű képeket és videókat, és a valósághű hangot.',
-      tiktok: 'A TikTok megköveteli a jelölést, ha egy arcot valaki máséra cseréltél, vagy ha az MI miatt úgy tűnik, valaki olyat mondott, amit nem.',
+      tiktok: 'A TikTok megköveteli a jelölést, ha egy arcot valaki máséra cseréltél, vagy ha az MI miatt úgy tűnik, valaki olyat mondott, amit nem. Magánszemélynél a címke nem elég: a TikTok nem engedi, hogy a beleegyezése nélkül szerepeljen MI-tartalomban.',
       youtube: 'A YouTube megköveteli a jelölést, ha az MI miatt úgy tűnik, hogy egy valódi ember olyat mond vagy tesz, amit nem.'
     },
     jelenet: {
@@ -258,7 +260,7 @@ const ES = {
   ok: {
     arc: {
       meta: 'Meta pide indicar el contenido de IA realista: imágenes y vídeos fotorrealistas y audio que suena real.',
-      tiktok: 'TikTok exige indicarlo cuando se cambia una cara por la de otra persona o cuando la IA hace parecer que alguien dijo algo que no dijo.',
+      tiktok: 'TikTok exige indicarlo cuando se cambia una cara por la de otra persona o cuando la IA hace parecer que alguien dijo algo que no dijo. Con una persona particular, la etiqueta no basta: TikTok no permite contenido de IA que la muestre sin su consentimiento.',
       youtube: 'YouTube exige indicarlo cuando la IA hace parecer que una persona real dice o hace algo que no hizo.'
     },
     jelenet: {
