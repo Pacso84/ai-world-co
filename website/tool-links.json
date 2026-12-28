@@ -67,6 +67,7 @@
   "_ceg_eszkozok_comment": "2026-12-15: CSAK a 'Hivatalos oldal' gombhoz (core/hivatalos-link.js), cégenként, a csempén álló rövid névvel. Külön a 'tools'-tól, mert azt hiteles termeknev-listakent olvassak az orok (Meet, Docs = kozneve). Minden cim eloben ellenorizve 12-15.",
   "ceg_eszkozok": {
     "Google": {
+      "Google Search": "https://search.google/",
       "Meet": "https://workspace.google.com/products/meet/",
       "Google Meet": "https://workspace.google.com/products/meet/",
       "Docs": "https://workspace.google.com/products/docs/",

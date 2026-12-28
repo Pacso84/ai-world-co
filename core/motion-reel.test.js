@@ -99,12 +99,14 @@ t('a hossz a 12–18 mp-es célon belül (becslés, valódi útmutatókon)', () 
 // A lépés végén lógó névelő/elöljáró. Kivétel az igekötős ige: „Sign in”, „Turn on”, és a KETTÉVÁLT alak is
 // („Turn customization on”, 12-25-i éles lépés) — ott az on/off/in/out/up az igéhez tartozik, nem lóg.
 const IGEKOTOS = /^(sign|log|turn|switch|opt|plug|check|set|zoom)\s(?:\S+\s){0,3}(in|on|out|up)$/i;
-const logoVegu = kep => !IGEKOTOS.test(kep) && !/^.*\s(sign|log|turn|switch|opt|plug|check|set|zoom)\s(in|on|out|up)$/i.test(kep)
+// „… is turned on/off” (12-28): állapot, kész mondat — nem lógó elöljáró
+const ALLAPOT = /\s(is|are|stays?)\s(turned|switched)\s(on|off)$/i;
+const logoVegu = kep => !IGEKOTOS.test(kep) && !ALLAPOT.test(kep) && !/^.*\s(sign|log|turn|switch|opt|plug|check|set|zoom)\s(in|on|out|up)$/i.test(kep)
   && /\s(a|an|the|and|or|for|to|of|in|on|with|by|from|your|any)$/i.test(kep);
 
 t('a lógó-vég őr: az igekötős ige (egyben és kettéválva) jó, a valóban lógó vég hiba', () => {
-  for (const jo of ['Turn customization on', 'Turn on', 'Sign in', 'Open settings and sign in', 'Attach your selfie']) assert.equal(logoVegu(jo), false, jo);
-  for (const rossz of ['Ask for the likely cause of', 'Turn customization on for your', 'Click the button on', 'Turn the page to', 'Open a']) assert.equal(logoVegu(rossz), true, rossz);
+  for (const jo of ['Turn customization on', 'Turn on', 'Sign in', 'Open settings and sign in', 'Attach your selfie', 'Confirm Search Services History is turned on']) assert.equal(logoVegu(jo), false, jo);
+  for (const rossz of ['Ask for the likely cause of', 'Turn customization on for your', 'Click the button on', 'Check what is turned on for', 'Turn the page to', 'Open a']) assert.equal(logoVegu(rossz), true, rossz);
 });
 
 t('a hosszú lépés az első tagmondatig rövidül, és nem lóg a végén névelő/elöljáró', () => {

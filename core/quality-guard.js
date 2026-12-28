@@ -84,6 +84,9 @@ export function chipKifogas(tool, company) {
   if (hivatalosTeljesNev(t)) return null;
   if (GENERIC_RX.test(t)) return 'generikus';
   const c = String(company || '').trim();
+  // 12-28: „<cég> Search” (Google Search, Brave Search): a canonicalChip SZÁNDÉKOSAN nem vágja „Search”-re (köznév), ezért
+  // a duplázás-jelzés követhetetlen tanács volt a napi riportban.
+  if (c && t.toLowerCase() === c.toLowerCase() + ' search') return null;
   // ⚠️ SZÓHATÁRON, nem puszta előtagként: a „Meta" nem előtagja a „Metaphor"-nak.
   if (c && t.toLowerCase().startsWith(c.toLowerCase() + ' ')) return 'cegnev-dupla';
   return null;

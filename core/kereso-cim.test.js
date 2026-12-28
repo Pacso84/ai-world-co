@@ -145,7 +145,7 @@ t('keresoFejOsszes: kapcsoló KI → pontosan a 2. rész keresoFej-e (valódi ci
   for (const f of fajlok) {
     const d = JSON.parse(readFileSync(join(D, f), 'utf-8'));
     const md = String(d.article_markdown || '');
-    assert.deepEqual(keresoFejOsszes(d._meta, { lang: 'en', cikkMd: md }), keresoFej(d._meta, { lang: 'en', cikkMd: md }), f);
+    assert.deepEqual(keresoFejOsszes(d._meta, { lang: 'en', cikkMd: md, be: false }), keresoFej(d._meta, { lang: 'en', cikkMd: md }), f);
   }
   assert.deepEqual(keresoFejOsszes(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD, be: false }), keresoFej(fejMeta([JO]), { lang: 'en', cikkMd: FEJ_MD }));
 });

@@ -85,6 +85,12 @@ t('a hivatalos teljes alakot NEM kapja el (mindkét irány egy helyen)', () => {
   ]) assert.equal(chipKifogas(tool, company), null, tool + ' hamisan kifogásolva');
 });
 
+t('🔎 „<cég> Search” nem duplázás: rövidítve köznév lenne (12-28, Google Search)', () => {
+  assert.equal(chipKifogas('Google Search', 'Google'), null);
+  assert.equal(chipKifogas('Brave Search', 'Brave'), null);
+  assert.equal(chipKifogas('Google Search Gemini', 'Google'), 'cegnev-dupla', 'csak a pontos alak kivétel');
+});
+
 t('⚠️ SZÓHATÁRON illeszt, nem puszta előtagként', () => {
   // A „Meta" nem előtagja a „Metaphor"-nak — a projekt kemény szabálya
   // (az analysis→analyzis csapda kétszer megfogott).
