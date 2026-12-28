@@ -9,6 +9,8 @@
 //
 // ⚠️ CSAK VALÓDI KÉPESSÉG (core/videovago-szoveg.js): csendvágás, MI-felirat javítható szavakkal, zajszűrés, MP4-letöltés,
 //    a videó nem hagyja el az eszközt, legfeljebb 3 perc, béta. Ár, lájk/megosztás-kérés TILOS (a teszt őrzi).
+// 🎬 12-28: a vágó a Kreátor-műhelybe költözött (/video-cutter → 301 /creators) → a Reel az új nevet, címet és képet mutatja.
+//    A VAGO_SLUG csak a videó belső fájlneve, marad.
 // KI: VAGO_REEL_BE = false → minden sorszám a Promptépítőé, mint 12-16 előtt.
 // ===================================================================
 import { tordel } from './short-video.js';
@@ -19,12 +21,12 @@ export const VAGO_REEL_BE = true;   // ✅ BE 2026-12-16 (user a három mintavid
 
 /** A videó fájlneve (website/assets/video/shorts/video-cutter.mp4) és az eszköz oldala. */
 export const VAGO_SLUG = 'video-cutter';
-export const VAGO_REEL_UT = '/video-cutter';
+export const VAGO_REEL_UT = '/creators';
 
-const ZARO = { nagy: 'aiworldhq.com\n/video-cutter', kicsi: 'Free · stays on your device', kep: 'oldal', kesz: true,
-  mond: 'It is free, and your video never leaves your device. Try it at aiworldhq dot com.' };
+const ZARO = { nagy: 'aiworldhq.com\n/creators', kicsi: 'Free · stays on your device', kep: 'oldal', kesz: true,
+  mond: 'It is free, and your video never leaves your device. Find it in the Creator Workshop, at aiworldhq dot com.' };
 const VAGAS = { nagy: 'Cut the silences', kicsi: 'It finds the pauses for you', kep: 'vagva',
-  mond: 'The Video Cutter finds the pauses and trims them for you.' };
+  mond: 'Our free video editor finds the pauses and trims them for you.' };
 const FELIRAT = { nagy: 'Add captions', kicsi: 'Written by AI, easy to fix', kep: 'felirat',
   mond: 'It writes the captions too. Tap any word to fix it.' };
 
@@ -33,11 +35,11 @@ export const VAGO_CELOK = [
   { id: 'csend', tablak: [{ nagy: 'Too many pauses in your video?', kicsi: 'Trimming them by hand is slow', kep: 'csend',
     mond: 'Too many long pauses in your video?' }, VAGAS, FELIRAT, ZARO] },
   { id: 'felirat', tablak: [{ nagy: 'No captions on your video?', kicsi: 'Typing them by hand is slow', kep: 'nincsfelirat',
-    mond: 'No captions on your video yet?' }, { ...FELIRAT, mond: 'The Video Cutter writes them for you. Tap any word to fix it.' },
+    mond: 'No captions on your video yet?' }, { ...FELIRAT, mond: 'Our free video editor writes them for you. Tap any word to fix it.' },
     { ...VAGAS, mond: 'It finds the long pauses too, and trims them.' }, ZARO] },
   { id: 'zaj', tablak: [{ nagy: 'Noisy sound in your video?', kicsi: 'A fan, a hum, the street', kep: 'zaj',
     mond: 'Noisy sound in your video? A fan, a hum, or the street?' },
-    { nagy: 'Clean up the audio', kicsi: 'Turns down background noise', kep: 'tiszta', mond: 'The Video Cutter turns down the background noise.' },
+    { nagy: 'Clean up the audio', kicsi: 'Turns down background noise', kep: 'tiszta', mond: 'Our free video editor turns down the background noise.' },
     { ...FELIRAT, nagy: 'Trim pauses, add captions', mond: 'It trims the pauses and writes the captions too.' }, ZARO] }
 ];
 
@@ -58,7 +60,7 @@ export function vagoKepUtak({ ROOT, join, existsSync, i = 0 }) {
   return ut.every(u => existsSync(u)) ? ut : null;
 }
 
-const vagoTorzs = i => `${vagoCel(i).tablak[0].mond} Our free Video Cutter (beta) trims the pauses, cleans up the sound and adds AI captions you can fix word by word. For videos up to 3 minutes. It runs in your browser, so your video never leaves your device.`;
+const vagoTorzs = i => `${vagoCel(i).tablak[0].mond} The free video editor (beta) in our Creator Workshop trims the pauses, cleans up the sound and adds AI captions you can fix word by word. For videos up to 3 minutes. It runs in your browser, so your video never leaves your device.`;
 
 export function vagoCaption({ site = 'https://aiworldhq.com', i = 0 } = {}) {
   return `${vagoTorzs(i)}\n\n👉 ${String(site).replace(/\/$/, '')}${VAGO_REEL_UT}\n\n${AI_JELOLES}`;

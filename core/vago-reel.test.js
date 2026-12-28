@@ -38,18 +38,18 @@ t('hibás sorszám nem dob', () => { for (const x of [undefined, -3, 'x', NaN, 2
 
 t('a Reel egy ÉLŐ oldalra visz (bekapcsolt vágó, egyező útvonal)', () => {
   assert.equal(KREATOR_MUHELY_BE, true, 'a Videóvágó KI van kapcsolva → VAGO_REEL_BE is legyen false');
-  assert.equal(VAGO_REEL_UT, '/' + VAGO_UTAK.vago);
+  assert.equal(VAGO_REEL_UT, '/' + VAGO_UTAK.muhely);
   assert.equal(VAGO_SLUG, VAGO_UTAK.vago);
 });
 
-t('táblák: 4 db, kitöltve, legfeljebb 3 sor, záró a /video-cutter címmel, becsült hossz 8–22 mp', () => {
+t('táblák: 4 db, kitöltve, legfeljebb 3 sor, záró a /creators címmel, becsült hossz 8–22 mp', () => {
   for (let i = 0; i < 3; i++) {
     const { cards } = vagoKartyak(i);
     assert.equal(cards.length, 4);
     for (const c of cards) { assert.ok(c.nagy && c.kicsi && c.mond); assert.ok(c.nagy.split('\n').length <= 3, c.nagy);
       // 12-16, az első mintán: a 35+ karakteres alcímet a táblarajzoló némán elhagyta → a KÉSZ táblán nézzük, hogy ott van-e
       assert.ok(tablaSvg(c, 0, 4, { kartya: true }).toString().includes('>' + c.kicsi + '</text>'), '🔴 az alcím nem fér ki, lemarad a tábláról: ' + c.kicsi); }
-    assert.match(cards.at(-1).nagy, /\/video-cutter$/);
+    assert.match(cards.at(-1).nagy, /\/creators$/);
     const mp = becsultHossz(cards);
     assert.ok(mp >= 8 && mp <= 22, vagoCel(i).id + ': ' + mp.toFixed(1) + ' mp');
   }
@@ -72,10 +72,11 @@ t('ár, lájk/megosztás-kérés sehol; MI-jelölés és link mindenhol; Threads
   for (let n = 1; n < 6; n += 2) {
     const r = reklamReel(n, be), tk = pbBufferSzoveg('tiktok', n, be), th = pbBufferSzoveg('threads', n, be);
     for (const s of [r.caption, tk, th]) {
-      assert.match(s, /aiworldhq\.com\/video-cutter/); assert.match(s, /Written by AI/);
+      assert.match(s, /aiworldhq\.com\/creators/); assert.match(s, /Written by AI/);
       assert.ok(!/prompt/i.test(s), 'a Promptépítő szövege keveredett bele');
     }
     const mind = JSON.stringify(r.cards) + r.caption + tk + th;
+    assert.ok(!/video[\s-]?cutter/i.test(mind), '🔴 12-28: a megszűnt „Video Cutter” név / cím a reklámban');
     assert.ok(!/[$€£]|\b(dollars?|USD|price|cost)\b/i.test(mind), 'ár-jellegű szó');
     assert.ok(!/\b(like|share|follow|comment|subscribe)\b/i.test(mind), 'lájk/megosztás-kérés');
     assert.ok(th.length > 0 && th.length <= 500, 'Threads: ' + th.length);
