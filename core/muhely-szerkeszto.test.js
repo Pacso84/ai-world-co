@@ -67,5 +67,13 @@ t('a build a szerkesztőt a műhelybe ágyazza, és a Rólunk lap is a mai nevet
   assert.ok(/for \(const dir of \[[^\]]*'muhely'/.test(b), 'a build nem másolja ki a lépések képeit');
 });
 
+t('a régi /video-cutter cím a műhely szerkesztőjéhez visz (user 12-28): 301 mindhárom nyelven, külön lap és sitemap-sor nélkül', () => {
+  const b = readFileSync(new URL('../website/build.js', import.meta.url), 'utf8');
+  assert.ok(b.includes("KREATOR_MUHELY_BE && SZERKESZTO_BE ? SITE_LANGS.flatMap(l => ['', '.html'].map(v => `${langPrefix(l)}/${VAGO_UTAK.vago}${v} ${langPrefix(l)}/${VAGO_UTAK.muhely}#szApp 301`))"), 'nincs átirányítás');
+  assert.ok(/if \(KREATOR_MUHELY_BE && !SZERKESZTO_BE\) writeFileSync\(join\(outBase, VAGO_UTAK\.vago/.test(b), 'a régi lap is elkészül — a statikus fájl és a 301 ütközne');
+  assert.ok(/Object\.values\(VAGO_UTAK\)\.filter\(u => !SZERKESZTO_BE \|\| u !== VAGO_UTAK\.vago\)\) sitemapUrls/.test(b), 'az átirányított cím a sitemapban');
+  assert.ok(b.includes("SZERKESZTO_BE ? VAGO_UTAK.muhely + '#szApp' : VAGO_UTAK.vago}\">✂️"), 'az útmutatók linkje a régi címre visz');
+});
+
 console.log(`\n${ok} rendben, ${bukott} bukott`);
 process.exit(bukott ? 1 : 0);

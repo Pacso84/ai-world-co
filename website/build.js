@@ -2669,7 +2669,7 @@ function buildGuidePage(a) {
   // végére egy jelölő kerül; a dobozt az autolinkek UTÁN tesszük a helyére, hogy a szótár-/útmutató-link
   // ne a doboz szövegébe essen (és ne vegye el a cikk egyetlen szótár-linkjét).
   const PB_JEL = '<!--PBDOBOZ-->';
-  const tovVago = KREATOR_MUHELY_BE && videoUtmutatoE(a) ? `<a class="g-tovabb__a" href="../${VAGO_UTAK.vago}">✂️ ${escapeHtml(vagoSzoveg(LANG).vago.tov)}</a>` : '';   // 🎬 videós útmutató → videóvágó (kapcsoló mögött)
+  const tovVago = KREATOR_MUHELY_BE && videoUtmutatoE(a) ? `<a class="g-tovabb__a" href="../${SZERKESZTO_BE ? VAGO_UTAK.muhely + '#szApp' : VAGO_UTAK.vago}">✂️ ${escapeHtml(vagoSzoveg(LANG).vago.tov)}</a>` : '';   // 🎬 videós útmutató → videóvágó (kapcsoló mögött)
   const pbUjFajta = PB_UJ_BE && PB_DOBOZ_UJ_BE ? pbDobozFajta({ tool: a.tool, company: a.company, slug: a.slug }) : '';
   const pbDoboz = PB_UJ_BE && PB_DOBOZ_UJ_BE ? (pbUjFajta ? pbDobozUjHtml(pbDobozAdat(LANG, pbUjFajta), '../' + ESZKOZ_UTAK.pb) : '') : pbDobozKell({ tool: a.tool, company: a.company, slug: a.slug }) ? pbDobozHtml(eszkozSzoveg(LANG).pb, '../' + ESZKOZ_UTAK.pb) : '';
   let pbKesz = false;
@@ -4090,7 +4090,7 @@ function main() {
     if (CSALAS_FIGYELO_BE) writeFileSync(join(outBase, 'scams.html'), buildScamsPage([...loc, ...locArchiv]), 'utf-8');   // 🛡️ /scams (2026-11-27, kapcsoló mögött)
     writeFileSync(join(outBase, ESZKOZ_UTAK.sp + '.html'), buildSafePastePage(), 'utf-8');   // 🧰 Ingyenes eszközök (2026-10-21; a gyűjtő a Prompt-tár)
     writeFileSync(join(outBase, ESZKOZ_UTAK.pb + '.html'), buildPromptBuilderPage(), 'utf-8');
-    if (KREATOR_MUHELY_BE) writeFileSync(join(outBase, VAGO_UTAK.vago + '.html'), buildVideoCutterPage(), 'utf-8');   // 🎬 2026-12-06 (kapcsoló mögött)
+    if (KREATOR_MUHELY_BE && !SZERKESZTO_BE) writeFileSync(join(outBase, VAGO_UTAK.vago + '.html'), buildVideoCutterPage(), 'utf-8');   // 🎬 2026-12-06 (kapcsoló mögött)
     if (KREATOR_MUHELY_BE) writeFileSync(join(outBase, VAGO_UTAK.muhely + '.html'), buildCreatorsPage(), 'utf-8');
     if (MI_CIMKE_BE) writeFileSync(join(outBase, MI_CIMKE_UT + '.html'), buildAiLabelPage(), 'utf-8');   // 🏷️ 2026-12-08 (kapcsoló mögött)
     if (KVIZ_BE) writeFileSync(join(outBase, 'wizard.html'), buildWizardPage(), 'utf-8');   // 🧭 12-08: KI → 301 /tools       // Melyik AI való neked?
@@ -4180,7 +4180,7 @@ function main() {
       if (CSALAS_FIGYELO_BE) sitemapUrls.push({ loc: `${SITE.url}${lp}/scams`, date: gyujtoLastmod([...loc.filter(a => a.csalas), ...locArchiv]) });   // 🛡️
       if (KVIZ_BE) sitemapUrls.push({ loc: `${SITE.url}${lp}/wizard`, date: null });   // 🧭 12-08: kvíz KI
       for (const ut of Object.values(ESZKOZ_UTAK)) sitemapUrls.push({ loc: `${SITE.url}${lp}/${ut}`, date: null });   // 🧰
-      if (KREATOR_MUHELY_BE) for (const ut of Object.values(VAGO_UTAK)) sitemapUrls.push({ loc: `${SITE.url}${lp}/${ut}`, date: null });   // 🎬 2026-12-06 (kapcsoló mögött)
+      if (KREATOR_MUHELY_BE) for (const ut of Object.values(VAGO_UTAK).filter(u => !SZERKESZTO_BE || u !== VAGO_UTAK.vago)) sitemapUrls.push({ loc: `${SITE.url}${lp}/${ut}`, date: null });   // 🎬 2026-12-06 (kapcsoló mögött)
       if (MI_CIMKE_BE) sitemapUrls.push({ loc: `${SITE.url}${lp}/${MI_CIMKE_UT}`, date: null });   // 🏷️ 2026-12-08 (kapcsoló mögött)
       sitemapUrls.push({ loc: `${SITE.url}${lp}/about`, date: null });
       sitemapUrls.push({ loc: `${SITE.url}${lp}/privacy`, date: null });
@@ -4438,7 +4438,9 @@ Original content by ${SITE.name} — written and quality-checked by an autonomou
   const startRules = SITE_LANGS.map(l => `${langPrefix(l)}/start ${langPrefix(l)}/about 301`).join('\n') + '\n'
     // 🧭 12-08: a kvíz megszűnt (core/kviz.js) → a régi /wizard (és .html) a /tools oldalra
     + (KVIZ_BE ? '' : SITE_LANGS.map(l => [`${langPrefix(l)}/wizard ${langPrefix(l)}/${KVIZ_ATIRANYITAS} 301`,
-      `${langPrefix(l)}/wizard.html ${langPrefix(l)}/${KVIZ_ATIRANYITAS} 301`].join('\n')).join('\n') + '\n');
+      `${langPrefix(l)}/wizard.html ${langPrefix(l)}/${KVIZ_ATIRANYITAS} 301`].join('\n')).join('\n') + '\n')
+    // 🎬 12-28 (user): a szerkesztő a /creators lapon ül → a régi külön cím (Reelek, megosztott linkek) egyenesen a szerkesztőhöz visz
+    + (KREATOR_MUHELY_BE && SZERKESZTO_BE ? SITE_LANGS.flatMap(l => ['', '.html'].map(v => `${langPrefix(l)}/${VAGO_UTAK.vago}${v} ${langPrefix(l)}/${VAGO_UTAK.muhely}#szApp 301`)).join('\n') + '\n' : '');
 
   // HOST-EGYESÍTÉS (www + pages.dev → fő domain): NEM ITT történik!
   //
