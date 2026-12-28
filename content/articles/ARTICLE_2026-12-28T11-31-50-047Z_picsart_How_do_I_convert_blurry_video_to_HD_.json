@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "written_at": "2026-12-28T11:32:26.316Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0063039,
+    "original_draft": "2026-12-28T11-31-50-047Z_picsart_How_do_I_convert_blurry_video_to_HD_.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/how-do-i-convert-blurry-video-to-hd/",
+    "source_links": [
+      "https://picsart.com/blog/how-do-i-convert-blurry-video-to-hd/"
+    ],
+    "source_snippet_len": 365,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "4c082cfa6d106133",
+    "source_overlap_words": 26,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-28T11:32:40.620Z",
+    "slug": "how-to-convert-blurry-video-to-hd-with-picsart-s-ai-converter",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1244
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured guide that explains blur types, tool selection criteria, and common mistakes with specific examples; reader value is high with actionable decision points throughout and a practical What this means for you section.",
+      "_aiCost": 0.003897,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-28T11:32:51.408Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-use-picsart-s-unblur-video-tool-to-fix-blurry-footage",
+    "image_v": 2,
+    "image_at": "2026-12-28T11:33:03.628Z",
+    "seo": {
+      "keywords": [
+        "convert blurry video to HD",
+        "Picsart video converter",
+        "make blurry video HD online",
+        "upscale video to 4K with AI",
+        "fix blurry video",
+        "Picsart AI converter",
+        "sharpen blurry video"
+      ],
+      "seo_title": "How to Convert Blurry Video to HD with Picsart",
+      "meta_description": "Upload the clip in your browser, pick HD or 4K, then download. Picsart's AI redraws each frame, but blur from camera shake gets only slight help.",
+      "keresesek": [],
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-28T11:33:27.966Z"
+    },
+    "fact_verified_at": "2026-12-28T11:40:40.564Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Convert Blurry Video to HD with Picsart's AI Converter\"\nsubtitle: \"Upload a clip in your browser, choose HD or 4K, compare the result with the original, and download the sharper file.\"\ncategory: \"how-to\"\naudience: \"personal\"\nread_time_minutes: 6\ntags: [\"video\", \"ai-upscaling\", \"picsart\", \"getting-started\"]\n---\n\n# How to Convert Blurry Video to HD with Picsart's AI Converter\n\n> **In short:** Picsart's browser converter uses AI to redraw each frame of a blurry clip at a higher resolution instead of simply stretching it. You upload the video, pick HD or 4K, compare it with the original, then download. It works best on low-resolution or heavily compressed footage.\n\nA basic enlarger only makes the pixels you already have bigger, so the blur grows along with them. An AI converter studies each frame, adds detail where edges, faces and textures should be, and keeps that detail steady from one frame to the next. That difference matters most when the blur came from low resolution or heavy compression. Here is how to try it, step by step.\n\n## Check what kind of blur you have first\n\nBefore you spend any credits, look at the clip itself. Pause it on a busy frame and examine edges, text and faces. The pattern tells you whether conversion is likely to help.\n\n- **The whole frame is evenly soft.** This usually means low recording resolution, such as an old phone or standard-definition footage. Conversion helps most here.\n- **Blocky skies, smeared hair or color bands.** This is compression, which often comes from messaging apps and reposts. Conversion cleans up these marks.\n- **Grainy dark areas.** This is low light. Light grain improves, but heavy grain needs its own pass. A separate guide on removing grain from video covers that.\n- **Streaks or double edges in one direction, or a sharp background with a soft subject.** These usually come from camera shake or missed focus. Conversion helps only a little, because that detail was never recorded. Unblur Video is built for this kind of softness.\n\nIt also helps to know the target sizes. HD means at least 720 pixels tall. Full HD (1080p) is what most people mean by HD today, and 4K (2160p) is the highest of the three options here. Anything below 720 pixels counts as standard definition, which is where most blurry footage begins.\n\n## What you need before you start\n\n- **The video file on your device.** Ideally, the original one, not a copy.\n- **Access to Picsart's website.** The converter runs in your browser, so there is nothing to install.\n- **Picsart credits.** Each conversion is paid for with credits, so check that your account has some before you start a job.\n\n## Step 1: Find the cleanest copy of the clip\n\nStart with the earliest version you can find. That might be the file on the phone or camera that recorded it, the first export from your video editor, or the digital copy of an old tape. Every time a video passes through a messaging app or a social platform, it gets compressed again.\n\n💬 *Look for the original file, not the one you saved from a group chat.*\n\n## Step 2: Upload the clip to the converter\n\nOpen the converter on the Picsart website and add your blurry video. It runs inside the AI Playground, so you do not need to download a separate program. Use the cleanest copy from Step 1. The better the starting file, the more convincing the HD version looks.\n\n## Step 3: Pick HD or 4K\n\nChoose the output size. The right choice depends on where the clip will be watched.\n\n- **HD** is enough for phone screens and social feeds. The files stay small enough to send through messaging apps.\n- **4K** shows the most detail on TVs, large monitors and projectors.\n\nTiny or badly damaged sources improve at either size, but they will not match footage that was recorded in HD to begin with.\n\n💬 *Phone clip for social media: HD. Clip for a big living-room TV: 4K.*\n\n## Step 4: Choose a model\n\nThree models are available, and each one runs in the AI Playground. Picking the right one matters as much as picking the size.\n\n- **Topaz Video Upscale** outputs HD or 4K and removes grain and the blocky marks compression leaves behind. It suits most blurry clips, including standard-definition footage, old phone video and reposts.\n- **Flux Video Upscale** enlarges a clip by a factor between 1.5x and 3x, with precise and creative modes. It is meant for short clips of up to 20 seconds, where you want to set the scale yourself.\n- **Topaz Generative Upscale** sharpens a single image, including blur, grain and soft-looking faces. Use it on one still frame or a thumbnail taken from the video.\n\n💬 *A 30-second clip from an old phone: Topaz Video Upscale. A 10-second clip where you want exact control over the scale: Flux Video Upscale.*\n\n## Step 5: Start the job and wait for the result\n\nStart the conversion. The converter rebuilds the video one frame at a time, so the process takes longer for longer clips. The announcement does not give a time estimate, so plan for a wait, especially on longer videos.\n\n## Step 6: Compare the new version with the original\n\nPlay the HD or 4K version next to the original, and look closely at four things:\n\n- **Faces.** Skin should keep its natural texture, not look plastic or waxy.\n- **Text and logos.** Signs, captions and numbers should read cleanly, with no invented letters.\n- **Edges.** Hair, fences and patterns should stay steady from frame to frame.\n- **Motion.** Timing and camera movement should match the original.\n\nYou'll know the conversion worked when faces and text look cleaner than before without new wobbling or distortion. If something looks off, run the clip again with the other video model, or choose HD instead of 4K.\n\n## Step 7: Download and export at the highest quality\n\nWhen the result looks right, download the sharper clip to your device. Then keep its quality when you share it. Export and upload at the highest quality the platform allows. If the platform recompresses the video, some of the improvement can disappear.\n\n## Common mistakes that keep a converted video blurry\n\n- **Converting a repost.** A repost has already lost detail to compression. If the original file exists, convert that instead.\n- **Sharpening the clip in another app first.** Sharpening adds halos and crunchy edges, and the converter enlarges those along with everything else. Convert the cleanest copy you have without pre-sharpening it.\n- **Picking 4K for a tiny clip.** A clean HD result often looks more natural than an overworked 4K one, so start with HD for small sources.\n\n## What this means for you\n\n- Early phone clips, low-resolution downloads and reposted videos are the best candidates. Shaky or out-of-focus footage will still look soft afterward, so check the blur type before you convert.\n- Keep the original file. The converted version is a new copy, and you can always run the original through a different model or size later.\n- **If you already use it**: when a converted clip looks wrong, run the same source through the other video model before you give up. If the 4K version looks overworked, try HD from the same original.",
+  "original_title": "How do I convert blurry video to HD?"
+}
