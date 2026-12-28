@@ -254,7 +254,7 @@ async function main() {
     // KÖZELI-TÉMA-ŐR (2026-07-18): a szó szerinti egyezésen túl a JELENTÉSBEN
     // közeli témát is kiszűrjük ("Clear Action Plans" ≈ "Action Plans") — a hír
     // a legközelebbi meglévő guide-ra mutat, NEM születik ismétlődő téma.
-    const near = await isNearDuplicateTitle(parsed.title || n.data.original_title || '', existingTitles);
+    const near = await isNearDuplicateTitle(parsed.title || n.data.original_title || '', existingTitles, { feladat: true });
     if (near.duplicate) {
       console.log(`🔁 KÖZELI TÉMA már van, nem duplikálok: ${title}…\n     → hasonló: "${near.closest?.title?.slice(0, 50)}" (${(near.closest?.score || 0).toFixed(2)})`);
       if (!args.dry) {

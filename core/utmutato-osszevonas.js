@@ -34,7 +34,7 @@ export const HET_NAP = 6;
 
 const STOP = new Set('a an the to for with in on of and or your you how use using any into from by at is it its that this one get gets make step steps guide beginner beginners minutes minute quick quickly simple easy free ai chatbot assistant assistants app apps tool tools new set setup turn ask first under without like more all can do best way ways about everyday daily'.split(' '));
 const ESZKOZ = new Set('chatgpt gemini claude copilot perplexity alexa meta deepseek qwen mistral le chat grok cohere hugging face huggingface picsart canva midjourney suno zapier notion google microsoft openai anthropic echo amazon chatrtx nvidia'.split(' '));
-const tokenek = s => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/)
+export const tokenek = s => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/)
   .filter(w => w.length > 2 && !STOP.has(w) && !ESZKOZ.has(w)).map(w => w.replace(/(ing|ed|es|s)$/, '')));
 const jac = (a, b) => { let k = 0; for (const x of a) if (b.has(x)) k++; return k / (a.size + b.size - k || 1); };
 

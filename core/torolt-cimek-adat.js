@@ -1094,15 +1094,15 @@ export const TOROLT = {
  },
  "practice-answers-for-your-next-job-interview-with-meta-ai": {
   "cim": "Practice answers for your next job interview with Meta AI",
-  "hova": "article/practice-job-interview-questions-with-deepseek"
+  "hova": "article/practice-job-interview-questions-with-qwen-before-the-real-interview"
  },
  "practice-a-job-interview-with-le-chat-5-sample-questions-and-instant-f": {
   "cim": "Practice a Job Interview With Le Chat: 5 Sample Questions and Instant Feedback",
-  "hova": "article/practice-job-interview-questions-with-deepseek"
+  "hova": "article/practice-job-interview-questions-with-qwen-before-the-real-interview"
  },
  "how-to-practice-for-a-job-interview-with-duck-ai": {
   "cim": "How to Practice for a Job Interview With Duck.ai",
-  "hova": "article/practice-job-interview-questions-with-deepseek"
+  "hova": "article/practice-job-interview-questions-with-qwen-before-the-real-interview"
  },
  "how-to-practice-for-a-job-interview-with-an-ai-mock-interviewer-tonigh": {
   "cim": "How to practice for a job interview with an AI mock interviewer tonight",
@@ -1142,7 +1142,7 @@ export const TOROLT = {
  },
  "how-to-plan-a-simple-weekly-meal-prep-with-one-ai-made-grocery-list": {
   "cim": "How to plan a simple weekly meal prep with one AI-made grocery list",
-  "hova": "article/how-to-plan-a-full-week-of-family-dinners-and-one-smart-shopping-list"
+  "hova": "article/plan-a-week-of-family-dinners-and-a-matching-grocery-list-with-qwen"
  },
  "plan-a-week-long-trip-itinerary-with-copilot-from-a-simple-destination": {
   "cim": "Plan a week-long trip itinerary with Copilot from a simple destination list",
@@ -1190,7 +1190,7 @@ export const TOROLT = {
  },
  "fact-check-a-viral-claim-with-perplexity-before-you-share-it": {
   "cim": "Fact-check a viral claim with Perplexity before you share it",
-  "hova": "article/how-to-fact-check-a-viral-claim-or-breaking-news-story-with-perplexity"
+  "hova": "article/how-to-fact-check-a-viral-news-story-with-gemini-before-you-share-it"
  },
  "turn-a-voice-memo-into-a-polished-meeting-summary-with-hugging-face-s-": {
   "cim": "Turn a voice memo into a polished meeting summary with Hugging Face’s free speech-to-text",
@@ -1218,15 +1218,15 @@ export const TOROLT = {
  },
  "turn-long-pdfs-or-word-files-into-a-quick-summary-with-mistral-ai": {
   "cim": "Turn long PDFs or Word files into a quick summary with Mistral AI",
-  "hova": "article/how-to-upload-a-long-pdf-and-get-a-plain-english-summary-from-claude"
+  "hova": "article/how-to-turn-a-long-pdf-contract-into-a-plain-english-summary-in-5-minu"
  },
  "how-to-get-quick-summaries-from-long-documents-with-claude": {
   "cim": "How to Get Quick Summaries from Long Documents with Claude",
-  "hova": "article/how-to-upload-a-long-pdf-and-get-a-plain-english-summary-from-claude"
+  "hova": "article/how-to-turn-a-long-pdf-contract-into-a-plain-english-summary-in-5-minu"
  },
  "use-claude-to-pull-out-the-key-points-of-a-long-research-paper": {
   "cim": "Use Claude to Pull Out the Key Points of a Long Research Paper",
-  "hova": "article/how-to-upload-a-long-pdf-and-get-a-plain-english-summary-from-claude"
+  "hova": "article/how-to-turn-a-long-pdf-contract-into-a-plain-english-summary-in-5-minu"
  },
  "help-your-child-with-homework-when-you-don-t-remember-the-topic": {
   "cim": "Help Your Child with Homework When You Don't Remember the Topic",

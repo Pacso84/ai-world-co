@@ -68,6 +68,13 @@ export async function isNearDuplicateTitle(candidate, existingTitles, opts = {})
   const cand = String(candidate || '').trim();
   if (!cand || !existingTitles?.length) return { duplicate: false, closest: null };
 
+  // 0) UGYANAZ A FELADAT MÁS ESZKÖZZEL (12-28, core/feladat-ismetles.js) — csak útmutató-témánál (a hír-író nem kéri).
+  if (opts.feladat) {
+    const { azonosFeladat } = await import('./feladat-ismetles.js');
+    const r = azonosFeladat(cand, existingTitles);
+    if (r) return { duplicate: true, closest: r };
+  }
+
   const cw = words(cand);
   // 1) KULCSSZÓ-ELŐSZŰRÉS: csak a legalább 2 jelentős szót osztó címek gyanúsak
   const suspects = [];

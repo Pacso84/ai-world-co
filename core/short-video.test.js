@@ -1201,14 +1201,21 @@ t('📐 ISMERT POZITÍV: a RÉGI, fix 52 px-es alcímmel a fésű elbukna', () =
   // átmegy, és a csupa-zöld mérce a vaktól megkülönböztethetetlen. Itt
   // ugyanazzal a `szovegSzeles`-sel mérünk, csak a kicsinyítés NÉLKÜL.
   const HATAR = W - 2 * 20;
+  // 12-28: RÖGZÍTETT, valódi alcímek. Előtte az élő cikkeket számolta (≥20), és 11 ismétlődő
+  // útmutató összevonása után 18-ra esett — a mérce jó volt, a minta fogyott el alóla.
+  const SZELES = ['that tells Cohere who you are and what tone you need', 'with video, especially video that asks for something',
+    'to remember your preferences for next time', 'with a second adult through Amazon Family', 'and describe your messy Downloads folder',
+    "at photos, but don't rely on your eyes alone", 'for realism and cut anything too ambitious', 'that names the facts, the tone, and the ask',
+    'to research trending angles for your topic', "about the parts you still don't understand", 'and café suggestions that match the plan',
+    'to question the source and the evidence'];
+  assert.ok(szovegSzeles('for your next trip', ALCIM_MERET).px <= HATAR, 'a rövid alcímnek ki kell férnie');
   let regiKifut = 0, regiLegszelesebb = 0;
-  for (const { c } of VALODI.kartyak) {
-    if (!c.kicsi) continue;
-    const { px } = szovegSzeles(c.kicsi.replace(/‑/g, '-'), ALCIM_MERET);
+  for (const alcim of SZELES) {
+    const { px } = szovegSzeles(alcim, ALCIM_MERET);
     if (px > regiLegszelesebb) regiLegszelesebb = px;
     if (px > HATAR) regiKifut++;
   }
-  assert.ok(regiKifut >= 20, 'a fix ' + ALCIM_MERET + ' px-es alcímmel több tucat élő alcímnek ki '
+  assert.equal(regiKifut, SZELES.length, 'a fix ' + ALCIM_MERET + ' px-es betűvel mindegyik széles alcímnek ki '
     + 'kellene futnia, de a mérce csak ' + regiKifut + '-at lát — vak a mérce');
   assert.ok(regiLegszelesebb > W, 'a legrosszabb régi alcím szélesebb volt a teljes vászonnál, '
     + 'a mérce szerint viszont csak ' + regiLegszelesebb.toFixed(0) + ' px');

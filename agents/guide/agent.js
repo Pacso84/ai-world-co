@@ -44,6 +44,7 @@ import { tartalomKapcsolok, maiKozepDb, szintSorrend } from '../../core/content-
 import { fokuszConfigbol, maiFokuszDb, fokuszElsoHely, fokuszHiany, fokuszOtletPrompt, fokuszCimOk } from '../../core/guide-focus.js';
 import { aktivTrendek, trendFelvetelKell, trendProbaJegyez, kertTema, maiTrendTema, trendPrompt } from '../../core/trend-kutato.js';
 import { megszuntTema, MEGSZUNT_ESZKOZOK } from '../../core/megszunt-eszkozok.js';
+import { feladatSzuro, eloUtmutatoCimek } from '../../core/feladat-ismetles.js';
 import { fekezett as fekezettE, fekSzuro, fekAllapotIr, fekOsszegzo } from '../../core/fek.js';   // 🧯 2026-11-12 FÉK: súgó nélküli eszközről nincs új/átírt útmutató
 import { cegLefedettseg } from '../../core/ceg-lefedettseg.js';   // 🏢 2026-11-05 őrszem
 import { sugoBlokk, sugoForrasok } from '../../core/sugo-parositas.js';   // 📘 2026-11-11 hír → útmutató CSAK a hivatalos súgóból
@@ -162,6 +163,10 @@ function pickTopics(store, args) {
   store = { ...store, topics: store.topics.filter(t => !horgonyVarE(t)) };
   if (args.id) return store.topics.filter(t => t.id === args.id);
   if (args.title) return store.topics.filter(t => t.title === args.title);
+  // 🔁 UGYANAZ A FELADAT (12-28): ami más eszközzel már kint van, azt a várólistáról sem írjuk meg újra (a kért téma mehet).
+  const fel = feladatSzuro(store.topics, eloUtmutatoCimek());
+  for (const x of fel.kihagyva) console.log(`🔁 kihagyva: „${String(x.tema).slice(0, 60)}” — ugyanez a feladat már megvan: „${String(x.meglevo).slice(0, 60)}”`);
+  store = { ...store, topics: fel.mehet };
   // KÖZÉPSZINT (2026-09-29, user): napi 1 középszintű a 2-ből → ha ma még nincs,
   // az első középszintű téma ELŐRE kerül; ha már van, mára kimaradnak. Kapcsoló:
   // config.json content.intermediate_guides (core/content-switches.js).
@@ -375,7 +380,7 @@ Return ONLY the JSON array (${total} items), each with the correct "company" and
     if (megszuntTema({ tool: it.tool, title, angle: it.angle })) continue;   // 🪦 megszűnt eszközről nem
     if (fekezettE({ tool: it.tool, company: it.company, title }).fek) { console.log(`   🧯 kihagyva: ${title.slice(0, 70)} — nincs jóváhagyott súgó`); continue; }   // 🧯 FÉK (2026-11-12)
     if (seenTitles.has(normTitle(title))) continue;
-    const near = await isNearDuplicateTitle(title, dedupRef);
+    const near = await isNearDuplicateTitle(title, dedupRef, { feladat: true });
     if (near.duplicate) {
       nearDupSkipped++;
       // A bejegyzés alakja a `core/topic-dedup.js`-ben él (ott tesztelhető):
@@ -580,7 +585,7 @@ Return ONLY the JSON array (${count + 4} items).`;
     if (existingTitles.has(normTitle(title))) continue;     // már van ilyen (szó szerint)
     if (fokusz && !fokuszCimOk(title, fokusz)) continue;    // fókusz-módban csak a fókusz-eszközről
     // JELENTÉSBEN közeli-e valamely meglévő guide-hoz? (dedupRef + a batch eddigi címei)
-    const near = await isNearDuplicateTitle(title, dedupRef);
+    const near = await isNearDuplicateTitle(title, dedupRef, { feladat: true });
     if (near.duplicate) {
       nearDupSkipped++;
       // `by` + `unresolved` is a naplóba (2026-09-06): ebből derül ki, hogy a
