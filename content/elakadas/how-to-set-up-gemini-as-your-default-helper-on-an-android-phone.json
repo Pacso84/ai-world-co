@@ -1,5 +1,53 @@
 {
   "slug": "how-to-set-up-gemini-as-your-default-helper-on-an-android-phone",
-  "probalva": "2026-11-28T16:39:03.487Z",
-  "doboz": null
+  "probalva": "2026-12-28T18:39:28.060Z",
+  "doboz": {
+    "keszult": "2026-12-28T18:39:28.060Z",
+    "enHash": "f4affec47323f35ae10efdf7bb4b7d671bde6336",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/15575143": "Make calls with the Gemini mobile app on Android"
+    },
+    "en": [
+      {
+        "symptom": "Gemini doesn't use the Phone app when I ask it to call someone.",
+        "why": "By default, the Gemini mobile app uses the last app it used to call the same contact. Gemini uses your default phone app when it uses the Phone app.",
+        "fix": "If Gemini doesn't use the Phone app, add @Phone to your prompt. If the app isn't connected, you'll get the option to connect it, so follow the on-screen instructions.",
+        "source": "https://support.google.com/gemini/answer/15575143"
+      },
+      {
+        "symptom": "Gemini calls the wrong app when I ask it to make a phone call.",
+        "why": "If the Gemini app uses the Phone app, it uses your default phone app on your Android device. Some steps may vary by device and Android version.",
+        "fix": "In Settings, tap Apps, then Default apps or Choose default apps. Tap Phone app and select the phone app you want to use.",
+        "source": "https://support.google.com/gemini/answer/15575143"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Gemini nem a Phone alkalmazást használja, amikor arra kérem, hogy hívjon fel valakit.",
+        "why": "Alapértelmezés szerint a Gemini mobilalkalmazás azt az alkalmazást használja, amellyel legutóbb ugyanazt a névjegyet hívta. Amikor a Gemini a Phone alkalmazást használja, az alapértelmezett telefonalkalmazásodat használja.",
+        "fix": "Ha a Gemini nem a Phone alkalmazást használja, add hozzá a @Phone kifejezést a promptodhoz. Ha az alkalmazás nincs csatlakoztatva, megjelenik a csatlakoztatás lehetősége, ezért kövesd a képernyőn megjelenő utasításokat.",
+        "source": "https://support.google.com/gemini/answer/15575143"
+      },
+      {
+        "symptom": "A Gemini rossz alkalmazást hív meg, amikor arra kérem, hogy indítson telefonhívást.",
+        "why": "Ha a Gemini alkalmazás a Phone alkalmazást használja, akkor az Android-eszközödön beállított alapértelmezett telefonalkalmazást használja. Egyes lépések az eszköztől és az Android verziójától függően eltérhetnek.",
+        "fix": "A Settings menüben koppints az Apps, majd a Default apps vagy a Choose default apps lehetőségre. Koppints a Phone app elemre, majd válaszd ki a használni kívánt telefonalkalmazást.",
+        "source": "https://support.google.com/gemini/answer/15575143"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Gemini no usa la aplicación Phone cuando le pido que llame a alguien.",
+        "why": "De forma predeterminada, la aplicación móvil Gemini usa la última aplicación que utilizó para llamar al mismo contacto. Gemini usa tu aplicación de teléfono predeterminada cuando utiliza la aplicación Phone.",
+        "fix": "Si Gemini no usa la aplicación Phone, añade @Phone a tu instrucción. Si la aplicación no está conectada, aparecerá la opción de conectarla; sigue las instrucciones que aparecen en pantalla.",
+        "source": "https://support.google.com/gemini/answer/15575143"
+      },
+      {
+        "symptom": "Gemini llama desde la aplicación equivocada cuando le pido que haga una llamada telefónica.",
+        "why": "Si la aplicación Gemini usa la aplicación Phone, utiliza la aplicación de teléfono predeterminada de tu dispositivo Android. Algunos pasos pueden variar según el dispositivo y la versión de Android.",
+        "fix": "En Settings, toca Apps y, después, Default apps o Choose default apps. Toca Phone app y selecciona la aplicación de teléfono que quieras usar.",
+        "source": "https://support.google.com/gemini/answer/15575143"
+      }
+    ]
+  }
 }

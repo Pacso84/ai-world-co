@@ -1,5 +1,71 @@
 {
   "slug": "how-to-prepare-for-your-next-job-interview-using-free-ai-tools",
-  "probalva": "2026-11-28T16:39:03.487Z",
-  "doboz": null
+  "probalva": "2026-12-28T18:39:28.060Z",
+  "doboz": {
+    "keszult": "2026-12-28T18:39:28.060Z",
+    "enHash": "85f2db631a3d6269a215fbcbe4f0b8bd39d22ae6",
+    "forrasok": {
+      "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq": "ChatGPT Free Tier FAQ"
+    },
+    "en": [
+      {
+        "symptom": "ChatGPT says my chat is full and won't take my next message.",
+        "why": "“Context window full” and “Chat memory full” refer to how much information ChatGPT can use in the current conversation. Your messages and ChatGPT’s replies both take up space.",
+        "fix": "In ChatGPT: on the Free tier, you can start a new chat right away, because the full-chat notice doesn’t give a reset time for the original conversation. You don’t need to turn off Memory, delete saved memories, or clear other chats.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "I can't send another message in my practice interview chat.",
+        "why": "You can still read earlier messages even when you can’t send another one in that chat. A few long exchanges can take up more room than many short ones, so there’s no fixed number of messages per chat.",
+        "fix": "In ChatGPT: if the conversation is saved in your history, open it and copy any details you need. If you continued with a summary and hit the limit again, start a separate chat from the sidebar and send just the question or passage you want to work on.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "ChatGPT won't let me upload my CV or create an image right now.",
+        "why": "These tools have separate usage limits: data analysis with ChatGPT, file and image uploads, and creating images in ChatGPT. If you reach a limit for one tool, the other tools may still be available.",
+        "fix": "In ChatGPT: when you reach a limit, it shows when you can try again. If you reach a limit for one tool, wait until its limit resets before using it again.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A ChatGPT azt írja, hogy a csevegésem megtelt, és nem fogadja el a következő üzenetemet.",
+        "why": "A „Context window full” és a „Chat memory full” arra utal, hogy a ChatGPT mennyi információt tud felhasználni az aktuális beszélgetésben. Az üzeneteid és a ChatGPT válaszai egyaránt helyet foglalnak.",
+        "fix": "A ChatGPT-ben: az ingyenes csomagban azonnal új csevegést indíthatsz, mert a megtelt csevegésről szóló értesítés nem adja meg, mikor áll vissza az eredeti beszélgetés. Nem kell kikapcsolnod a Memory funkciót, törölnöd a mentett emlékeket vagy törölnöd más csevegéseket.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "Nem tudok újabb üzenetet küldeni a gyakorlóinterjús csevegésemben.",
+        "why": "A korábbi üzeneteket akkor is elolvashatod, amikor már nem tudsz újabbat küldeni abban a csevegésben. Néhány hosszú üzenetváltás több helyet foglalhat, mint sok rövid, ezért nincs rögzített üzenetszám csevegésenként.",
+        "fix": "A ChatGPT-ben: ha a beszélgetés el van mentve az előzményeid közé, nyisd meg, és másold ki a szükséges részleteket. Ha egy összefoglalóval folytattad, és ismét elérted a korlátot, indíts külön csevegést az oldalsávból, és csak azt a kérdést vagy szövegrészletet küldd el, amin dolgozni szeretnél.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "A ChatGPT most nem engedi, hogy feltöltsem az önéletrajzomat, vagy képet készítsek.",
+        "why": "Ezeknek az eszközöknek külön használati korlátaik vannak: az adatelemzésnek a ChatGPT-ben, a fájl- és képfeltöltéseknek, valamint a képek készítésének a ChatGPT-ben. Ha eléred az egyik eszköz korlátját, a többi eszköz még elérhető lehet.",
+        "fix": "A ChatGPT-ben: amikor eléred a korlátot, megjelenik, hogy mikor próbálkozhatsz újra. Ha az egyik eszköznél eléred a korlátot, várj, amíg annak korlátja visszaáll, mielőtt újra használnád.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "ChatGPT dice que mi chat está lleno y no acepta mi siguiente mensaje.",
+        "why": "«Ventana de contexto llena» y «Memoria del chat llena» se refieren a cuánta información puede usar ChatGPT en la conversación actual. Tus mensajes y las respuestas de ChatGPT ocupan espacio.",
+        "fix": "En ChatGPT: en el nivel Free, puedes iniciar un chat nuevo de inmediato, porque el aviso de chat lleno no indica un tiempo de restablecimiento para la conversación original. No necesitas desactivar Memory, eliminar los recuerdos guardados ni borrar otros chats.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "No puedo enviar otro mensaje en mi chat de entrevista de práctica.",
+        "why": "Puedes seguir leyendo los mensajes anteriores aunque no puedas enviar otro en ese chat. Unos pocos intercambios largos pueden ocupar más espacio que muchos intercambios cortos, así que no hay un número fijo de mensajes por chat.",
+        "fix": "En ChatGPT: si la conversación está guardada en tu historial, ábrela y copia los detalles que necesites. Si continuaste con un resumen y volviste a alcanzar el límite, inicia un chat separado desde la barra lateral y envía solo la pregunta o el pasaje en el que quieras trabajar.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      },
+      {
+        "symptom": "ChatGPT no me permite subir mi CV ni crear una imagen ahora mismo.",
+        "why": "Estas herramientas tienen límites de uso independientes: análisis de datos con ChatGPT, carga de archivos e imágenes, y creación de imágenes en ChatGPT. Si alcanzas el límite de una herramienta, es posible que las demás sigan disponibles.",
+        "fix": "En ChatGPT: cuando alcanzas un límite, muestra cuándo puedes volver a intentarlo. Si alcanzas el límite de una herramienta, espera hasta que se restablezca antes de volver a usarla.",
+        "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+      }
+    ]
+  }
 }
