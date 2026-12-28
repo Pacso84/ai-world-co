@@ -89,7 +89,8 @@ const EN = {
     title: 'Creator Workshop: 9 Simple Steps From Idea to Finished Video',
     meta: 'Nine steps from idea to finished video: idea, recording, sound, cutting, captions, upright format, voice-over, AI label and posting — with practical tips.',
     h1: 'Creator workshop: from idea to finished video',
-    lead: 'Edit your video or photo right here on this page. Below the editor, nine short steps take you from the first idea to posting.',
+    lead: 'Nine short steps take you from the first idea to posting. Right below them, on this same page, you can edit your video or photo.',
+    szerkCim: 'Now edit your video or photo',
     lepesCim: 'The nine steps',
     vagoBtn: 'Go to the editor', tobb: 'More tips', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup', cimkeBtn: 'Check if you need an AI label',
     lepesek: [
@@ -368,7 +369,8 @@ const HU = {
     title: 'Kreátor-műhely: 9 lépés az ötlettől a kész videóig',
     meta: 'Kilenc lépés az ötlettől a kész videóig: ötlet, felvétel, hang, vágás, felirat, álló formátum, narráció, MI-jelölés és posztolás — gyakorlati tippekkel.',
     h1: 'Kreátor-műhely: az ötlettől a kész videóig',
-    lead: 'Itt, ezen az oldalon megszerkesztheted a videódat vagy a fotódat. A szerkesztő alatt kilenc rövid lépés vezet végig az ötlettől a posztolásig.',
+    lead: 'Kilenc rövid lépés vezet végig az ötlettől a posztolásig. Alattuk, ugyanezen az oldalon meg is szerkesztheted a videódat vagy a fotódat.',
+    szerkCim: 'Most szerkeszd meg a videódat vagy a fotódat',
     lepesCim: 'A kilenc lépés',
     vagoBtn: 'Ugrás a szerkesztőhöz', tobb: 'Bővebben', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást', cimkeBtn: 'Megnézem, kell-e MI-címke',
     lepesek: [
@@ -642,7 +644,8 @@ const ES = {
     title: 'Taller para creadores: 9 pasos de la idea al vídeo terminado',
     meta: 'Nueve pasos de la idea al vídeo terminado: idea, grabación, sonido, corte, subtítulos, formato vertical, locución, aviso de IA y publicación, con consejos prácticos.',
     h1: 'Taller para creadores: de la idea al vídeo terminado',
-    lead: 'Edita tu vídeo o tu foto aquí mismo, en esta página. Debajo del editor, nueve pasos breves te llevan de la primera idea a la publicación.',
+    lead: 'Nueve pasos breves te llevan de la primera idea a la publicación. Justo debajo, en esta misma página, puedes editar tu vídeo o tu foto.',
+    szerkCim: 'Ahora edita tu vídeo o tu foto',
     lepesCim: 'Los nueve pasos',
     vagoBtn: 'Ir al editor', tobb: 'Más consejos', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio', cimkeBtn: 'Comprobar si necesito etiqueta de IA',
     lepesek: [

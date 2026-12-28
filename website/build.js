@@ -3515,7 +3515,7 @@ function buildCreatorsPage() {
     jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: sz.muhely.name, description: sz.muhely.meta,
       url: `${SITE.url}${lp}/${VAGO_UTAK.muhely}`, isAccessibleForFree: true, inLanguage: HTML_LANG[LANG] || LANG },
     bodyContent: SZERKESZTO_BE
-      // 🪟 12-28 (user): a szerkesztő MAGÁN a műhely lapján, alatta a kilenc lépés csempékben
+      // 🪟 12-28 (user): a szerkesztő MAGÁN a műhely lapján; FÖLÖTTE a kilenc lépés csempékben („vagy nem fogják elolvasni”)
       ? szerkesztoHtml(sz, { lp, foto: fotoResz(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG), vezerlo: `/assets/free/vago-${vagoVerzio()}/${FOTO_VEZERLO}`,
         beagyazva: muhelyBeagyazva(sz, { pbHref, cimkeHref }) })
       : muhelyHtml(sz, { hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref, cimkeHref }) });

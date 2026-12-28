@@ -104,8 +104,9 @@ export function betoltoJs(vezerlo) {
 const MUHELY_CSS = `/* — a Kreátor-műhely (/creators) csempéi (12-28, user: „inkább csempékbe… és ugyanezen az oldalon” a szerkesztő) — */
 .mh-fej { padding-bottom: 0; }
 .mh-fej .fx-h1 { font-size: clamp(28px, 3.8vw, 44px); }
-.mh-fej .fx-lead { max-width: 62ch; margin-bottom: 4px; }
-.mh-cim { margin: 44px 0 16px; font-family: 'Schibsted Grotesk', sans-serif; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.015em; color: var(--ink, #1c1c1c); }
+.mh-fej .fx-lead { max-width: 62ch; margin-bottom: 16px; }
+.mh-fej .fx-btn { min-height: 48px; text-decoration: none; }
+.mh-cim { margin: 34px 0 16px; font-family: 'Schibsted Grotesk', sans-serif; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.015em; color: var(--ink, #1c1c1c); }
 .mh-lepesek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 22px; padding: 0; list-style: none; }
 .mh-lepes { --mh-c: #a07a2c; display: flex; flex-direction: column; margin: 0; padding: 20px; border: 1px solid var(--line, #ddd); border-top: 5px solid var(--mh-c); border-radius: 18px; background: var(--card, #fff); }
 .mh-lepes:nth-child(7n+2) { --mh-c: #4f6f93; } .mh-lepes:nth-child(7n+3) { --mh-c: #7d5d87; } .mh-lepes:nth-child(7n+4) { --mh-c: #a85c3e; }
@@ -312,8 +313,8 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
 const LEPES_ESZKOZ = { 2: 'zaj', 3: 'csend', 4: 'felirat' };
 
 /**
- * A /creators (Kreátor-műhely) részei: a fejléc és a kilenc lépés CSEMPÉKBEN. A szerkesztő a kettő KÖZÉ kerül, ugyanarra a lapra
- * (12-28, user: „nem kéne külön oldalon megjeleníteni a szerkesztőt, hanem ugyanezen az oldalon”) — szerkeszto-oldal.js szerkesztoHtml
+ * A /creators (Kreátor-műhely) részei: a fejléc és a kilenc lépés CSEMPÉKBEN. A szerkesztő a csempék ALÁ kerül, ugyanarra a lapra
+ * (12-28, user: „nem kéne külön oldalon megjeleníteni a szerkesztőt, hanem ugyanezen az oldalon”; „a 9 lépést szeretném felülre … vagy nem fogják elolvasni”) — szerkeszto-oldal.js szerkesztoHtml
  * `beagyazva`. Csempénként az első mondat látszik, a többi JS nélkül lenyitható. A lépések csak általános, platformfüggetlen tippek (terv 9/b 2.).
  * @param {{pbHref: string, vagoHref?: string, cimkeHref?: string}} opts  vagoHref: a szerkesztő helye ('#szApp' a lapon); cimkeHref nélkül a 8. lépésnek nincs gombja
  */
@@ -338,14 +339,15 @@ export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' }
       <p class="fx-badges"><span class="fx-beta">🧪 ${esc(sz.beta)}</span></p>
       <h1 class="fx-h1">${esc(m.h1)}</h1>
       <p class="fx-lead">${esc(m.lead)}</p>
+      <a class="fx-btn" href="${esc(vagoHref)}"><span class="fx-btn-l">${esc(m.vagoBtn)}</span></a>
   </section>`,
     csempek: `<section aria-labelledby="mhLepesek">
   <h2 class="mh-cim" id="mhLepesek">${esc(m.lepesCim)}</h2>
   <ol class="mh-lepesek">
     ${m.lepesek.map(lepes).join('\n    ')}
   </ol>
-  </section>
-  <section class="mh-halado" aria-labelledby="mhHalado">
+  </section>`,
+    halado: `<section class="mh-halado" aria-labelledby="mhHalado">
     <h2 id="mhHalado">${esc(m.haladok.cim)}</h2>
     <p>${esc(m.haladok.szoveg)}</p>
   </section>`
@@ -355,10 +357,10 @@ export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' }
 /** A lépések gombja a lapon ülő szerkesztő megfelelő eszközét is kiválasztja (csak asztalon, ahol az eszközlista látszik). */
 const MUHELY_JS = "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-mh-eszk]');if(!a||!window.matchMedia('(min-width: 1024px)').matches)return;var g=document.querySelector('#szEszkozok [data-eszk=\"'+a.getAttribute('data-mh-eszk')+'\"]');if(g&&g.getAttribute('aria-expanded')!=='true')g.click();});";
 
-/** A szerkesztőbe ágyazáshoz (szerkesztoHtml `beagyazva`): a szerkesztő fölé és alá kerülő rész. */
+/** A szerkesztőbe ágyazáshoz (szerkesztoHtml `beagyazva`): fölé a fejléc + a kilenc csempe, alá a haladó tipp. */
 export function muhelyBeagyazva(sz, opts) {
   const r = muhelyReszek(sz, opts);
-  return { fejlec: `<style id="mhCss">${r.css}</style>\n  ` + r.fejlec, utana: r.csempek + `\n  <script>${MUHELY_JS}</script>` };
+  return { fejlec: `<style id="mhCss">${r.css}</style>\n  ` + r.fejlec + '\n  ' + r.csempek + `\n  <h2 class="mh-cim">${esc(sz.muhely.szerkCim)}</h2>`, utana: r.halado + `\n  <script>${MUHELY_JS}</script>` };
 }
 
 /** A /creators lap a szerkesztőablak NÉLKÜL (SZERKESZTO_BE = false): a lépések a külön eszközoldalra visznek; szkriptet nem tölt. */
@@ -368,6 +370,7 @@ export function muhelyHtml(sz, { hirdetes = '', ...opts } = {}) {
 <div class="fx-page vg-page">
   ${r.fejlec}
   ${r.csempek}
+  ${r.halado}
   ${hirdetes}
 </div>`;
 }

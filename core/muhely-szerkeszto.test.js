@@ -24,7 +24,9 @@ t('a szerkesztő MAGÁN a műhely lapján ül, minden eszközével (user 12-28: 
     assert.ok(panelek(kulon).length >= 7, ny + ': a szerkesztő eszközei nem olvashatók ki');
     assert.deepEqual(panelek(h), panelek(kulon), ny + ': a műhely szerkesztőjéből hiányzik eszköz');
     const [app, csempe, hird] = [h.indexOf('id="szApp"'), h.indexOf('class="mh-lepesek"'), h.indexOf('adsbygoogle')];
-    assert.ok(app > 0 && h.indexOf('<h1') < app && app < csempe && csempe < hird, ny + ': a sorrend nem fejléc → szerkesztő → csempék → hirdetés');
+    assert.ok(csempe > 0 && h.indexOf('<h1') < csempe && csempe < app && app < hird, ny + ': a sorrend nem fejléc → csempék → szerkesztő → hirdetés (user 12-28: különben nem olvassák el a lépéseket)');
+    const ugras = h.indexOf('href="#szApp"');
+    assert.ok(ugras > 0 && ugras < csempe, ny + ': a csempék fölött nincs ugrás a szerkesztőhöz');
     assert.equal(db(/<h1[\s>]/g, h), 1, ny + ': H1');
     assert.equal(szerkesztoElrendezesEllenorzes([{ f: ny, h }]), null, ny + ': a kimenet-őr szerint rossz az elrendezés');
     const idk = [...h.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
