@@ -153,8 +153,9 @@ oldalon. Az ellenőrző ezt ma már azonnal elutasítja.)*
 
 ### Amitől emberi lesz
 
-1. **KONKRÉT a általános helyett.** „Sok időt spórolsz" → „A háromoldalas
-   jelentésből 20 másodperc alatt lesz öt mondat."
+1. **KONKRÉT az általános helyett, de csak valós adattal.** A konkrétum a forrásból
+   jön. Ha nincs rá adat, a mondat kimarad: kitalált számot, időt, eredményt SOHA
+   (2026-12-28, user: „hallucinálni nem lehet … hozzáírni se semmit, ami nem valós").
 2. **VÁLTOZÓ mondathossz.** Rövid mondat. Aztán egy hosszabb, ami végigvezet
    egy gondolaton, és csak a végén ér célba. *(Mérés: a mi szórásunk 8,6 —
    az emberi írás jellemzően 8-12. Van hova javulni.)*
@@ -168,7 +169,7 @@ oldalon. Az ellenőrző ezt ma már azonnal elutasítja.)*
    2026-09-26, lásd legal-rules-ai.md. (Korábban itt az állt példaként: „a kettő
    közül a második a jobb kezdés" — ez termék-összehasonlításra is bátorított.)
 5. **NE minden cikk induljon ugyanúgy.** Néha egy tény vagy szám, néha az, hogy
-   mi változott és kinek, néha egy harmadik személyű apró jelenet. NE az
+   mi változott és kinek, néha egy korlát vagy feltétel. Kitalált jelenet, szereplő soha. NE az
    olvasóhoz intézett kérdéssel vagy feltétellel („Have you ever…", „If you…",
    „Think about…") — 12-08-án a cikkek FELE így indult. Az író a promptjában
    minden írás előtt megkapja a legutóbbi 20 cikk kopott kezdéseit is.
@@ -234,11 +235,8 @@ was on a slide. It's part of "Take notes for me", and no date has been given yet
 │ - Példák                                 │
 │ - Magyarázat (mit jelent ez nekünk?)     │
 ├─────────────────────────────────────────┤
-│ "Mit jelent ez számodra?" szekció        │  ← KÖTELEZŐ!
-│ Gyakorlati alkalmazás 2-3 pontban        │
-├─────────────────────────────────────────┤
-│ ZÁRÁS (1 bekezdés)                       │
-│ Összefoglalás + következő lépés          │
+│ "Mit jelent ez számodra?" szekció        │  ← a CÍM kötelező
+│ 1-3 pont, ami CSAK ebből a hírből jön    │
 └─────────────────────────────────────────┘
 ```
 
@@ -301,15 +299,15 @@ Ha a cím vagy a felvezető azt ígéri, hogy az olvasó **meg tud csinálni** v
 
 1. **4-7 külön, számozott lépés-szakasz** (`## Step 1 — …`) — NEM egyetlen
    összevont „lépésről lépésre" bekezdés.
-2. **Lépésenként 60-140 szó**, önmagában érthetően: mit kell megnyomni és **hol
+2. **Lépésenként annyi szó, amennyi kell (legfeljebb 140)**, önmagában érthetően: mit kell megnyomni és **hol
    találja**, mit fog **LÁTNI** utána, és egy konkrét, **másolható 💬 példa**
    (prompt, beállítás-név, menü-útvonal), ahol értelmes.
-3. **Sikerellenőrzés** a lépés végén: „Akkor sikerült, ha…" — hogy az olvasó
-   tudja, jó úton jár-e, mielőtt továbbmegy.
+3. **Sikerellenőrzés** („Akkor sikerült, ha…") CSAK ott, ahol az olvasó tényleg
+   bizonytalan lehet — cikkenként jellemzően egy-két lépésnél (2026-12-28).
 4. **Előfeltételek az ELSŐ lépés előtt** (fiók, alkalmazás, fizetős csomag,
    telefon-verzió) — soha ne a 4. lépésnél derüljön ki, hogy nem tud továbbmenni.
-5. **„Common mistakes" szakasz**: legalább 3 tétel, mindegyik megnevezi a hibát
-   **ÉS a megoldást**.
+5. **„Common mistakes" szakasz**: 2-3, ehhez a feladathoz tartozó hiba,
+   mindegyik **a megoldással együtt**. Általános tanács nem hiba-tétel.
 6. **Hossz: 1000-1400 szó** (≈5-7 perc olvasás). A hír/magyarázó 400-700 szavas
    kerete ilyenkor nem érvényes — az ígéret többet kíván.
    *A szám EGY helyen él: `core/article-length.js`. Ide NE írj konkrét értéket,
@@ -485,14 +483,11 @@ A cikk **legtetején**, **félkövéren**:
 - > **Blokk-idézet** fontos idézetnél vagy CTA-nál
 
 ### "Mit jelent ez számodra?" szekció — KÖTELEZŐ!
-Minden cikk végén (rövideknél is!):
-```
-## What this means for you
-
-- If you're a [casual user]: [practical advice]
-- If you work in [field]: [specific use case]
-- If you're worried about [common concern]: [reassurance + facts]
-```
+A címsor minden cikkben kötelező, a tartalma NEM űrlap (2026-12-28: 196 cikkből
+196-ban ugyanaz a három olvasótípus állt). 1-3 pont, ami CSAK ebből a hírből
+következik: mi változik, kinek, mit tegyen vagy nézzen meg. Tilos a sablon-címke
+(„In everyday life", „For your business or work", „If you're just getting started").
+Utána nincs összefoglaló bekezdés.
 
 ### Olvasási idő
 - Cikk tetején: *"5 min read"* vagy *"10 min read"*

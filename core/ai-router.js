@@ -884,7 +884,7 @@ export async function ask(prompt, options = {}) {
   let sysWithLessons = systemPrompt;
   try {
     const { lessonsBlock } = await import('./memory-manager.js');
-    const lb = lessonsBlock(agentName);
+    const lb = options.tiszta ? '' : lessonsBlock(agentName);   // 12-28: a valódi próbánál (core/iro-minoseg.js) a modell CSAK a kérést kapja
     if (lb) sysWithLessons = (systemPrompt || 'You are a helpful assistant.') + lb;
   } catch { /* tanulság nélkül is megy */ }
 

@@ -1,0 +1,227 @@
+// ✍️ ÍRÓ-MINŐSÉG (2026-12-28, user: „az írót is kéne valamit vele csinálni, hogy jobb cikkeket írjon” → „rád bízom a döntést is”)
+//
+// MÉRÉS (11-28 – 12-28, 138 hír + 58 útmutató): a „What this means for you” 196/196 cikkben ugyanazzal a három
+// olvasótípussal, a „You'll know it worked” 58/58 útmutatóban, átlag 5,7×; valódi mintaválasz 2/58-ban; és
+// 9 pontot kapott olyan hír is, amiből az olvasó semmit nem tud használni (egy cég új irodája).
+//
+//   1. hirHaszon()    — írás ELŐTT: tud-e az olvasó bármit kezdeni a bejelentéssel? Ha nem, nem lesz belőle cikk.
+//   2. valodiProba()  — megjelenés ELŐTT: az útmutató egyik példakérését tényleg lefuttatjuk, és a kapott választ
+//                       KÓD teszi be szó szerint. A modell nem írhat „mintaválaszt” a fejéből.
+//
+// Mindkettő NYITVA bukik: ha a hívás nem sikerül, minden a régi úton megy tovább. Tiszta függvények, az `ask` kívülről jön.
+import { vanAr } from './ar-tilalom.js';
+
+export const HIR_HASZON_BE = true;     // ⏪ false = minden hír megíródik, mint 12-28 előtt
+export const VALODI_PROBA_BE = true;   // ⏪ false = nincs valódi válasz az útmutatókban
+export const VALASZ_MAX_SZO = 130;
+
+function jsonBol(szoveg) {
+  const s = String(szoveg || ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(s.slice(a, b + 1)); } catch { return null; }
+}
+const szavak = s => String(s || '').trim().split(/\s+/).filter(Boolean);
+
+// ── 0. VAN-E ELÉG FORRÁS? ───────────────────────────────────────────
+// 12-28 (user: „hallucinálni nem lehet a cikkekben”): 3 hír 19, 68 és 149 karakteres forrásból készült, mert az oldal
+// nem töltődött le. Ennyiből az író csak kitalálni vagy üresen írni tud → nem ír. A legrövidebb valódi forrás 693 volt.
+export const FORRAS_MIN_KAR = 300;
+export const elegForras = szoveg => String(szoveg || '').replace(/\s+/g, ' ').trim().length >= FORRAS_MIN_KAR;
+
+// ── 1. HÍR-HASZON ───────────────────────────────────────────────────
+export const HIR_HASZON_PROMPT = `You decide whether an official company announcement deserves an article on a site for everyday people who use AI tools (home, study, small business, office work). Developers are not the audience.
+
+Answer "write" if the source text itself contains at least ONE of these:
+- something the reader can use, try, turn on, turn off or do differently now or on a stated date;
+- a change that affects their privacy, safety, money, account or a tool they may already use;
+- concrete findings, methods or explanations (specific facts, not slogans) that teach how AI works, fails or is best used.
+
+Answer "skip" if it is mainly:
+- a new office, hiring, a partnership, an award, funding, an event or a teaser without any specific feature;
+- a vision or opinion piece, or marketing that stays general;
+- a customer success story with nothing a reader could copy;
+- release notes or infrastructure that only developers or large-company IT teams can use.
+
+Judge the substance, not the headline. When you are truly unsure, answer "write".
+Reply with ONE JSON object only: {"verdict":"write" or "skip","gain":"one plain sentence: what exactly the reader can do or learn, taken from the source; empty if skip","reason":"at most 15 words"}`;
+
+/** @returns {{ir:boolean, haszon:string, ok:string, koltseg:number}} — hiba esetén ir:true (nyitva bukik). */
+export async function hirHaszon({ cim, szoveg, ask, agentName = 'iro', be = HIR_HASZON_BE }) {
+  const igen = { ir: true, haszon: '', ok: '', koltseg: 0 };
+  if (!be || !String(szoveg || '').trim()) return igen;
+  try {
+    const r = await ask(`TITLE: ${cim}\n\nSOURCE TEXT:\n${String(szoveg).slice(0, 6000)}`, { agentName, systemPrompt: HIR_HASZON_PROMPT, maxTokens: 400, jsonMode: true });
+    const koltseg = r?.costUsd || 0, j = jsonBol(r?.text);
+    if (!j || !/^(write|skip)$/i.test(String(j.verdict))) return { ...igen, koltseg };
+    const ir = !/^skip$/i.test(j.verdict);
+    return { ir, haszon: ir ? String(j.gain || '').slice(0, 300) : '', ok: String(j.reason || '').slice(0, 160), koltseg };
+  } catch { return igen; }
+}
+
+/** Az író promptjába: mire építse a cikket. */
+export const haszonBlokk = h => h ? `\nTHE READER'S GAIN (build the article around this; it must still be supported by the source): ${h}\n` : '';
+
+// ── 2. VALÓDI PRÓBA ─────────────────────────────────────────────────
+/** A 💬 sorok, amelyek idézőjellel kezdődő, beírandó kérést adnak. [{ sor, prompt }] */
+export function probaJeloltek(md) {
+  return String(md || '').split('\n').map((s, sor) => {
+    const m = s.match(/^[ \t]*💬[ \t]*(?:\*\*)?Example:?(?:\*\*)?:?[ \t]*["“](.{30,1200})["”][ \t]*$/i);
+    return m ? { sor, prompt: m[1] } : null;
+  }).filter(Boolean);
+}
+
+/** Melyik modellen futtassuk? null = ehhez az eszközhöz nem mutatunk más modellről jövő választ. */
+export function probaAgent({ company = '', tool = '' } = {}) {
+  const c = `${company} ${tool}`.trim();
+  if (!c || /openai|chatgpt/i.test(c)) return 'translator';   // GPT-5.6 Luna
+  return /anthropic|claude/i.test(c) ? 'guide' : null;        // Claude Haiku
+}
+
+export function modellNev(id) {
+  const m = String(id || '').split('/').pop();
+  if (/^gpt-5\.6-luna/.test(m)) return 'GPT-5.6 Luna';
+  const h = m.match(/^claude-(haiku|sonnet|opus)-([\d.]+)/);
+  return h ? `Claude ${h[1][0].toUpperCase()}${h[1].slice(1)} ${h[2]}` : '';
+}
+
+/** A nyers válasz megjeleníthető eleje: egész sorok, legfeljebb VALASZ_MAX_SZO szó. A szavakon NEM változtat. */
+export function valaszKivonat(nyers, max = VALASZ_MAX_SZO) {
+  const sorok = String(nyers || '').replace(/\r/g, '').split('\n')
+    .map(s => s.replace(/^\s*#{1,6}\s+/, '').replace(/^\s*>\s?/, '').replace(/\*\*|__|`/g, '').trim())
+    .filter(s => s && !/^(-{3,}|\|[\s:|-]+\|)$/.test(s));
+  const ki = [];
+  let db = 0;
+  for (const s of sorok) {
+    const n = szavak(s).length;
+    if (db + n > max) break;
+    ki.push(s); db += n;
+  }
+  return { sorok: ki, szo: db, rovidult: ki.length < sorok.length };
+}
+
+/** Megmutatható-e? Üres szöveg = igen, különben az ok. */
+export function valaszKifogas(k) {
+  const t = k.sorok.join('\n');
+  if (k.szo < 20) return 'túl rövid vagy egyetlen túl hosszú bekezdés';
+  if (/\|/.test(t)) return 'táblázat';
+  if (/https?:|www\.|<[a-z/!]/i.test(t)) return 'link vagy HTML';
+  if (vanAr(t)) return 'ár';
+  // csak a válasz ELEJÉN: egy megírt levélben a „please provide a refund” rendben van (12-28, próba)
+  if (/\bas an ai\b/i.test(t) || /\b(i can['’]t|i cannot|i['’]m unable|i don['’]t (?:see|have)|please (?:paste|provide|share|upload|send))\b/i.test(k.sorok[0])) return 'a modell nem oldotta meg a kérést';
+  return '';
+}
+
+const HONAP = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export function probaBlokk({ modell, kitoltott, kivonat, megjegyzes, most = new Date() }) {
+  const datum = `${HONAP[most.getUTCMonth()]} ${most.getUTCDate()}, ${most.getUTCFullYear()}`;
+  const beker = szavak(kitoltott).join(' ');
+  const sorok = kivonat.sorok.map(s => '> ' + s.replace(/^[*•]\s+/, '- '));
+  return [
+    `**A real answer to this prompt.** Our system sent it to the ${modell} model on ${datum}, filled in like this: *${beker.replace(/[*_]/g, '')}*`,
+    '',
+    `${kivonat.rovidult ? 'The answer began:' : 'The answer:'}`,
+    '',
+    sorok.join('\n>\n'),
+    '',
+    `**What to notice:** ${megjegyzes} Your own answer will be worded differently.`,
+  ].join('\n');
+}
+
+const TERV_PROMPT = `You prepare a real test run of ONE example prompt from a how-to guide.
+Pick the example whose answer best shows the reader what they will get. It must work in a plain text chat: no uploaded file, photo, web search, app, account, device or earlier chat message needed, and the answer must be TEXT that can be useful within about 120 words.
+Then fill every [bracket] with realistic, clearly fictional details. If the prompt asks the reader to paste text, write a natural fictional sample of 40-80 words in its place. No real people or companies, no prices, no medical, legal or financial topic. Do not change any other word of the prompt.
+Reply with ONE JSON object only: {"index": <number from the list, or -1 if none fits>, "filled": "the complete filled-in prompt"}`;
+
+const NEZES_PROMPT = `You get a prompt and the exact answer an AI model gave. In ONE or TWO plain sentences (max 45 words) tell a beginner what to notice in THIS answer: a concrete strength, and any real weakness you can see (something invented, missed, too long, too vague, not what was asked). Point to specific words in the answer. If there is no weakness, do not make one up. Say only what can be checked by reading the prompt and the answer; no claims about how the model works or what it usually does. No praise words, no advice about other tools.
+Reply with ONE JSON object only: {"usable": true or false, "note": "…"} — usable is false if the answer is wrong, unsafe or would mislead a reader.`;
+
+/**
+ * Lefuttat egy példakérést, és a valódi választ beteszi a kérés alá.
+ * @returns {{md:string, betett:boolean, ok:string, koltseg:number, meta:object|null}} hiba esetén a `md` változatlan.
+ */
+export async function valodiProba({ md, meta = {}, ask, be = VALODI_PROBA_BE, most = new Date() }) {
+  let koltseg = 0;
+  const nem = ok => ({ md, betett: false, ok, koltseg, meta: null });
+  if (!be) return nem('kikapcsolva');
+  if (/^\*\*A real answer to this prompt\.\*\*/m.test(md)) return nem('már van benne');
+  const agent = probaAgent(meta), lista = probaJeloltek(md);
+  if (!agent) return nem('más cég eszköze');
+  if (!lista.length) return nem('nincs futtatható példa');
+  const hiv = async (p, o) => { const r = await ask(p, o); koltseg += r?.costUsd || 0; return r; };
+  try {
+    const terv = jsonBol((await hiv(lista.map((x, i) => `${i}. ${x.prompt}`).join('\n\n'), { agentName: 'guide', systemPrompt: TERV_PROMPT, maxTokens: 1200, jsonMode: true }))?.text);
+    const v = lista[terv?.index], kitoltott = String(terv?.filled || '').trim();
+    if (!v || kitoltott.length < 30) return nem('egyik példa sem futtatható sima csevegésben');
+    if (/\[[^\]\n]{2,60}\]/.test(kitoltott) || szavak(kitoltott).length > 170 || vanAr(kitoltott)) return nem('a kitöltött kérés nem megfelelő');
+    const r = await hiv(kitoltott, { agentName: agent, maxTokens: 1500, tiszta: true });
+    const modell = modellNev(r?.model);
+    if (!r?.text || !modell) return nem('nem jött válasz ismert modelltől');
+    const kivonat = valaszKivonat(r.text), baj = valaszKifogas(kivonat);
+    if (baj) return nem('a válasz nem mutatható: ' + baj);
+    const n = jsonBol((await hiv(`PROMPT:\n${kitoltott}\n\nANSWER${kivonat.rovidult ? ' (only this first part is shown to the reader)' : ''}:\n${kivonat.sorok.join('\n')}`, { agentName: 'guide', systemPrompt: NEZES_PROMPT, maxTokens: 400, jsonMode: true }))?.text);
+    const megjegyzes = String(n?.note || '').replace(/\s+/g, ' ').trim();
+    if (n?.usable !== true || szavak(megjegyzes).length < 5 || szavak(megjegyzes).length > 65) return nem('az utóellenőrzés nem engedte át');
+    const sorok = md.split('\n');
+    sorok.splice(v.sor + 1, 0, '', probaBlokk({ modell, kitoltott, kivonat, megjegyzes, most }), '');
+    return { md: sorok.join('\n'), betett: true, ok: '', koltseg, meta: { at: most.toISOString(), model: r.model, prompt: kitoltott, answer: r.text.slice(0, 4000) } };
+  } catch (e) { return nem('hiba: ' + String(e?.message || e).slice(0, 80)); }
+}
+
+// ── 3. KITALÁLÁS-VÁGÓ (12-28, user: „hozzá se lehet írni semmit, ami nem valós”) ──────────────
+// A próbaírásban valós történetként írt kitalált szereplő („Maria's blender arrived…”) és forrás nélküli állítás
+// („the most common reason a plan does not fit”) is átment az eddigi kapukon. A modell CSAK KIJELÖL, szó szerint;
+// a KÓD töröl. Hozzáírni így nem tud. Ha túl sok a kijelölt mondat, a cikk visszamegy az írónak.
+export const KITALALAS_VAGO_BE = true;   // ⏪ false = nincs vágás
+export const VAGAS_MAX = 8;
+
+const VAGO_PROMPT = `You protect readers from invented content. You get an ARTICLE and, if there is one, its OFFICIAL SOURCE. List the sentences that state something as real which nothing supports. Copy each sentence EXACTLY, character for character.
+
+List a sentence if it contains:
+- a person, story, scene or personal experience told as if it happened ("Maria's blender arrived cracked"). An openly hypothetical example is fine ("Suppose your blender arrived cracked", "for example", a sample list or sample text called a sample);
+- a claim about how often, how many or how fast that has no source: "the most common reason", "most people", "usually saves an hour";
+- a claimed test, result or typical AI answer ("a likely result is…", "you will get a better reply");
+- with a SOURCE: a fact, number, name, feature, limit, date or motive that the source does not contain, or a "the announcement does not say…" that is untrue;
+- without a SOURCE: a specific claim about how a named product behaves, what a plan includes, or a statistic.
+
+Do NOT list: instructions to the reader ("keep a human in the loop"), hedged directions ("look for a button like…", "usually an arrow icon", "your reply appears below your message"), a rough total time for the reader's own work, "a free plan is often enough", plain logic the reader can check, definitions of common terms, general knowledge about AI chat assistants (they only see what you type, they can make mistakes, answers vary), opinions about the reader's own choice, headings, prompts the reader copies, attributed company claims that are in the source.
+Reply with ONE JSON object only: {"invented":[{"s":"exact sentence","why":"max 8 words"}]} — an empty list if there is none.`;
+
+/** Kód-oldali törlés: csak szó szerint egyező, sima szövegben álló mondat. Címet, 💬 sort, Röviden-dobozt, fejlécet nem bánt. */
+export function mondatTorles(md, mondatok) {
+  const torolt = [], maradt = [];
+  const fejVege = (String(md).match(/^---\n[\s\S]*?\n---\n/) || [''])[0].length;
+  const fej = String(md).slice(0, fejVege);
+  let sorok = String(md).slice(fejVege).split('\n');
+  for (const nyers of mondatok) {
+    const m = String(nyers || '').trim();
+    const i = m.length < 15 ? -1 : sorok.findIndex(s => s.includes(m) && !/^\s*(#|>|💬|\`\`\`)/.test(s));
+    if (i < 0) { maradt.push(m); continue; }
+    const uj = sorok[i].replace(m, () => '').replace(/ {2,}/g, ' ').trimEnd();
+    // üres bekezdés / puszta félkövér listacímke nem maradhat
+    if (!uj.replace(/^\s*(?:[-*]|\d+\.)\s*/, '').replace(/\*\*[^*]*\*\*/g, '').trim()) sorok.splice(i, 1);
+    else sorok[i] = uj.replace(/^ +(?=[A-Z])/, '');
+    torolt.push(m);
+  }
+  return { md: fej + sorok.join('\n').replace(/\n{3,}/g, '\n\n'), torolt, maradt };
+}
+
+/** Szerkezet-őr: a vágás után nem maradhat üres szakasz (címsor közvetlenül címsor előtt vagy a végén). */
+export const uresSzakasz = md => /^#{2,3} [^\n]+\n\s*(?=#{2,3} |$(?![\s\S]))/m.test(String(md).trimEnd() + '\n');
+
+/** @returns {{md:string, torolt:string[], vissza:string[], koltseg:number}} vissza = ezért menjen vissza az írónak */
+export async function kitalalasVago({ md, forras = '', ask, be = KITALALAS_VAGO_BE }) {
+  const semmi = { md, torolt: [], vissza: [], koltseg: 0 };
+  if (!be) return semmi;
+  try {
+    const r = await ask(`${forras ? `OFFICIAL SOURCE:\n${String(forras).slice(0, 10000)}\n\n` : 'There is NO official source for this article.\n\n'}ARTICLE:\n${md}`, { agentName: 'guide', systemPrompt: VAGO_PROMPT, maxTokens: 2500, jsonMode: true, tiszta: true });
+    const koltseg = r?.costUsd || 0, lista = jsonBol(r?.text)?.invented;
+    if (!Array.isArray(lista) || !lista.length) return { ...semmi, koltseg };
+    const mondatok = lista.map(x => String(x?.s || '').trim()).filter(s => s && String(md).includes(s));
+    if (!mondatok.length) return { ...semmi, koltseg };
+    const leiras = lista.filter(x => mondatok.includes(String(x?.s || '').trim())).map(x => `Invented or unsupported, remove it: "${String(x.s).slice(0, 160)}" (${String(x.why || '').slice(0, 60)})`);
+    const v = mondatTorles(md, mondatok);
+    // sok mondat, nem törölhető helyen áll (cím, Röviden-doboz, 💬), vagy üres szakasz maradna → átdolgozás
+    if (mondatok.length > VAGAS_MAX || v.maradt.length || uresSzakasz(v.md)) return { md, torolt: [], vissza: leiras.slice(0, 8), koltseg };
+    return { md: v.md, torolt: v.torolt, vissza: [], koltseg };
+  } catch { return semmi; }
+}

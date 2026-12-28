@@ -469,6 +469,13 @@ export function repeatLine(stats) {
   return `🔁 Ismétlés-őr: ${db} cikk NEM jelent meg, mert már írtunk róla\n${reszek.join('\n')}${tobb}`;
 }
 
+/** ✍️ Hír-haszon szűrő (2026-12-28): amiből az olvasó semmit nem tud használni, abból nem készül cikk. */
+export function uselessLine(lista) {
+  const l = Array.isArray(lista) ? lista : [];
+  const reszek = l.slice(0, 3).map(x => `   • „${String(x?.cim || '?').slice(0, 70)}"`);
+  return `✍️ Hírszűrő: ${l.length} céges bejelentésből nem készült cikk, mert az olvasó nem tudna vele mit kezdeni\n${reszek.join('\n')}${l.length > 3 ? `\n   …és még ${l.length - 3}` : ''}`;
+}
+
 // ===================================================================
 // 👥 LÁTOGATÓSZÁM (2026-08-28, user-döntés)
 // ===================================================================

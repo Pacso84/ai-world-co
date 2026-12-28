@@ -30,6 +30,7 @@ import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { aktivTrendek, trendElore, trendTalalat } from '../../core/trend-kutato.js';
 import { elsobbsegiSorrend, valogat, tervRendez, forrasOlvasottsag, termekSzint } from '../../core/hir-elsobbseg.js';   // 📰 11-09: az olvasók döntenek
+import { hirHaszon, haszonBlokk, elegForras } from '../../core/iro-minoseg.js';   // ✍️ 12-28
 import { normalizeArticleMarkdown } from '../../core/markdown-normalize.js';
 import { recallSemantic } from '../../core/memory-manager.js';
 import { skillsBlock } from '../../core/skills.js';
@@ -258,7 +259,7 @@ const HIR_HALADO_PONT = tartalomKapcsolok().hirHalado
 // 09-30: a sablon példapontját az író NEM követte (az első 4 hírből 0 kapta meg) —
 // a kötelező szabályok közé is be kell írni, kifejezett címkével.
 const HIR_HALADO_SZABALY = tartalomKapcsolok().hirHalado
-  ? `\n     — and END that section with one bullet that starts EXACTLY with "**If you already use it**:" (1-2 sentences: a concrete, slightly more advanced use for readers who already use this tool), whenever the story is about a tool or feature people can use today. Skip it only if nothing is usable yet (e.g. research, funding, policy news).`
+  ? `\n     — you may end that section with one bullet that starts EXACTLY with "**If you already use it**:" (1-2 sentences: a concrete, slightly more advanced use for readers who already use this tool), ONLY when you have a specific one that the source supports. A generic tip is worse than no bullet.`
   : '';
 
 const WRITER_SYSTEM_PROMPT = `You are the Writer Agent for AI World HQ, a site that teaches everyday people how to use AI in daily life. (Primary audience: the United States — but written so ANYONE, anywhere can read it; never address readers by nationality and never say "here in <country>".)
@@ -302,9 +303,34 @@ OTHER RULES:
    - Opening: 1-2 sentences — why this is useful to know. Plain prose; NEVER
      print a structural label ("Hook:", "Intro:") into the article — those words
      are for you, not for the reader.
-   - Main content: practical, step-by-step or example-driven (2-4 short sections)
-   - "What this means for you" section (mandatory!) with practical advice for different reader types${HIR_HALADO_SZABALY}
-   - Closing: 1 paragraph — summary + a next step the reader can take today
+   - Main content: 1-4 short sections in the order THIS story needs. Headings name
+     the actual point ("Files stay for 7 days unless you delete them"), never a
+     generic slot ("What it is", "Why it matters", "Getting started").
+   - "## What this means for you" section (the heading is mandatory, the content is
+     NOT a form to fill in): 1-3 points that follow ONLY from this story. Say what
+     changes, for whom, and what to do or check. Do NOT use the stock labels "In
+     everyday life", "For your business or work", "If you're just getting started".
+     If one honest sentence is enough, write one sentence.${HIR_HALADO_SZABALY}
+   - Stop when you have said it. No "Wrap-up" section and no closing paragraph that
+     repeats the article.
+
+4a. EARN EVERY PARAGRAPH (2026-12-28 — our articles read as if one form had been
+   filled in again and again):
+   - Lead with the single most useful or surprising fact in the source, not with
+     background about how people use AI.
+   - Each paragraph must add a fact, a consequence, a limit or an example that is not
+     already in the article. Delete any sentence that would fit under any other AI story.
+   - Name the catch: who does not get it, what it does not cover, what the company
+     left unsaid. Take it from the source.
+   - Never pad with general advice ("start small", "keep a human in charge", "check
+     important facts") unless this story gives a specific reason for it.
+   - NOTHING INVENTED (the site owner's first rule; it beats every other instruction
+     here, including being specific): every fact, limit, reason, example of use and
+     consequence comes from the source or is plain logic the reader can check from it.
+     No invented scenes or people, no guessed effects, numbers or motives. Say "the
+     announcement does not say…" only after checking that it really does not.
+     If you run out of supported facts, stop writing.
+   - A short article that says something beats a long one: 250 good words are fine.
 
 4b. IF YOUR ARTICLE PROMISES INSTRUCTIONS, YOU MUST DELIVER THEM.
    This applies whenever the title or hook promises the reader will be able to
@@ -314,16 +340,16 @@ OTHER RULES:
    In that case ALL of the following are mandatory:
    - 4-7 separate numbered step sections ("## Step 1 — …"), NOT one merged
      "step-by-step" paragraph.
-   - Each step 60-140 words and self-contained: what to tap/click and WHERE to
+   - Each step as long as it needs (up to 140 words) and self-contained: what to tap/click and WHERE to
      find it, what the reader will SEE, and one concrete 💬 example line they
      can copy (a prompt, a setting name, a menu path) wherever it applies.
-   - End each step with a plain success check ("You'll know it worked when…"),
-     so the reader can tell they are on track before moving on.
+   - Add a success check ("You'll know it worked when…") ONLY to steps where the
+     reader could really be unsure whether it worked — usually one or two per article.
    - Name any requirement (account, app, paid plan, phone version) BEFORE the
      first step, never as a surprise at step 4.
-   - A short "Common mistakes" section: at least 3 entries, each naming the
-     mistake AND the fix.
-   - Length for such articles: ${HOWTO_RANGE} words (the 400-700 range below is for
+   - A short "Common mistakes" section: only mistakes specific to THIS task, each
+     with the fix. Two real ones beat three generic ones.
+   - Length for such articles: ${HOWTO_RANGE} words (the 250-700 range below is for
      news and explainers only).
    If you cannot write real, verifiable steps for the tool — because you are not
    certain of its actual menus and screens — then DO NOT promise them: write it
@@ -360,28 +386,21 @@ tags: ["voice-ai", "productivity", "getting-started"]
 
 # How to Use AI Voice Assistants in Your Daily Routine
 
-One or two plain sentences that make a busy person want to keep reading — a real
-situation, not a label. (Never print words like "Hook:", "Intro:" or "Body:" in
+One or two plain sentences with the most useful fact from the source — no invented
+scene, no label. (Never print words like "Hook:", "Intro:" or "Body:" in
 the article itself; those are instructions to you, not text for the reader.)
 
-## Getting started
+## A heading that states the first real point
 
-Practical, original guidance. Explain any technical term immediately.
+The facts and what follows from them. Explain any technical term immediately.
 
-## A few ways to use it
+## A heading that states the next point, the limit or the catch
 
-- Concrete, everyday example 1
-- Concrete, everyday example 2
+Only as many sections as the story needs.
 
 ## What this means for you
 
-- **In everyday life**: a concrete personal use (home, study, daily tasks)
-- **For your business or work**: a concrete professional/entrepreneur use
-- **If you're just getting started**: an easy first step${HIR_HALADO_PONT}
-
-## Wrap-up
-
-One paragraph: summary + a next step to try today.`;
+1-3 points that follow only from this story: what changes, for whom, what to do or check.${HIR_HALADO_PONT}`;
 
 // ===================================================================
 // EGY VAGY TÖBB DRAFTBÓL EGY CIKK
@@ -390,7 +409,7 @@ One paragraph: summary + a next step to try today.`;
 // csalas (2026-11-24): { utasitas, hibak(md) → string[] } — a csalás-sablon utasítása a promptba, és a szerkezet-
 // /kép-őr hibái 1 nyomatékos újrapróbát kérnek. Ha az újrapróba után is hibás, a válasz `__csalasHibak`-ot kap
 // (a hívó NEM menti). Csalás nélkül a viselkedés pontosan a régi.
-async function writeArticle(drafts, brandContext, theme = null, forras = null, csalas = null) {
+async function writeArticle(drafts, brandContext, theme = null, forras = null, csalas = null, haszon = '') {
   // TÖBB HÍRBŐL EGY CIKK (2026-08-18, user-kérés). A `drafts` mindig tömb —
   // egyelemű is lehet, akkor a viselkedés pontosan a régi.
   const lista = Array.isArray(drafts) ? drafts : [drafts];
@@ -426,7 +445,7 @@ for everyday people.
 
   const topicSignal = `
 Topic area: ${fo._meta.relevance?.category || 'AI'}
-${kozos}${lapSzoveg}${jelzesek}
+${kozos}${lapSzoveg}${haszonBlokk(haszon)}${jelzesek}
 `;
 
   const lessons = await loadLessons();   // szemantikus memória (async)
@@ -442,9 +461,9 @@ WHAT TO DO:
 REMEMBER:
 - US English
 - Teaching + friendly + explanatory tone; explain every technical term
-- Mandatory "What this means for you" section
+- "## What this means for you" heading is mandatory; its content follows only from this story (no stock reader types)
 - Markdown output with YAML frontmatter (as in the system prompt)
-- 400-700 words — BUT if you promise instructions (a "How to…" / "Try X in five
+- 250-700 words, no padding — BUT if you promise instructions (a "How to…" / "Try X in five
   minutes" style piece), rule 4b applies instead: ${HOWTO_RANGE} words with 4-7 real,
   numbered steps. Promise only what you deliver.
 
@@ -741,14 +760,14 @@ RULES (still apply):
 - Facts only from the official source; your own words; the company's self-claims attributed ("X says…"); no news outlet, no "Source:" line, no external links.
 - No comparisons between companies or products — not "better", not "worse", not "the best".
 - US English; teaching + friendly tone; explain every technical term.
-- Mandatory "## What this means for you" section.
+- Mandatory "## What this means for you" heading; 1-3 points that follow only from this story, no stock reader types, no wrap-up that repeats the article.
 - Markdown output with YAML frontmatter (title, subtitle, category, audience, read_time_minutes, tags).
-- 400-700 words — UNLESS the article promises instructions ("How to…", "Try X in
+- 250-700 words, no padding — UNLESS the article promises instructions ("How to…", "Try X in
   five minutes", "Set up…"). Then it MUST deliver them: ${HOWTO_RANGE} words with 4-7
-  separate numbered steps ("## Step 1 — …"), each 60-140 words saying what to
+  separate numbered steps ("## Step 1 — …"), each up to 140 words, saying what to
   tap and WHERE, what the reader will SEE, a copy-ready 💬 example where it
-  applies, and a "You'll know it worked when…" check; plus a "Common mistakes"
-  section with 3+ entries (mistake AND fix). If you cannot write real, verifiable
+  applies, and a "You'll know it worked when…" check only where the result is not obvious;
+  plus a "Common mistakes" section with task-specific entries (mistake AND fix). If you cannot write real, verifiable
   steps, do not promise them — retitle it honestly as an explainer.
 ${forrasBlokk}${hetiCikkE(rejectedData) ? hetiAtdolgozasSzabaly(rejectedData.original_title) : ''}
 THE ARTICLE TO FIX (rewrite it fully, corrected):
@@ -964,6 +983,10 @@ async function main() {
     // helyesírás-őrnél: a néma siker és a néma vakság egyformán néz ki.
     skipped_repeat: 0,
     repeats: [],
+    // ✍️ HÍR-HASZON (2026-12-28, core/iro-minoseg.js): amiből az olvasó semmit nem tud használni, abból nem lesz cikk.
+    skipped_no_source: 0,
+    skipped_useless: 0,
+    useless: [],
     // 🔎 FORRÁSSZÖVEG (2026-11-01): honnan jött a ténybázis, vázlatonként. MINDIG itt van (0 is), hogy a
     // „nem volt letöltés" és a „el sem indult" ne nézzen ki ugyanúgy.
     source_via: { hirfolyam: 0, html: 0, rss: 0, kivonat: 0 },
@@ -1082,8 +1105,30 @@ async function main() {
       console.log(`   📄 Forrás${lista.length > 1 ? ` [${i + 1}]` : ''}: ${FORRAS_CIMKE[r.via] || r.via}, ${r.text.length} kar.${r.letoltve ? ' (most letöltve)' : ''}${r.hiba ? ` — ⚠️ ${r.hiba}, rövid forrással ír` : ''}`);
     });
 
+    // 🧯 NINCS ELÉG FORRÁS (2026-12-28) → nem írunk; a vázlat marad, a következő futás újra letölti (7 nap után kiesik).
+    if (!elegForras(forras.osszes)) {
+      stats.skipped_no_source++;
+      stats.by_article.push({ draft: egyseg.ids[0], success: false, reason: 'no-source', source_chars: forras.osszes.length });
+      console.log(`   🧯 NEM ÍRJUK MEG — a forrás szövege csak ${forras.osszes.length} karakter; kitalálni nem szabad. A vázlat vár.\n`);
+      continue;
+    }
+
+    // ✍️ HÍR-HASZON (2026-12-28): írás ELŐTT, a teljes forrásszövegen. Hiba esetén a cikk megíródik (nyitva bukik).
+    const haszon = await hirHaszon({ cim: egyseg.theme || lista[0].title, szoveg: forras.osszes, ask, agentName: AGENT_NAME });
+    stats.total_cost_usd += haszon.koltseg;
+    if (!haszon.ir) {
+      stats.skipped_useless++;
+      stats.useless.push({ cim: lista[0].title, ok: haszon.ok });
+      stats.by_article.push({ draft: egyseg.ids[0], success: false, reason: 'useless', why: haszon.ok, cost_usd: haszon.koltseg });
+      console.log(`   🗑️ NEM ÍRJUK MEG — az olvasó nem tud vele mit kezdeni: ${haszon.ok}\n`);
+      for (const d of lista) {
+        try { unlinkSync(join(DRAFTS_DIR, d.__filename)); } catch { /* már nincs ott */ }
+      }
+      continue;
+    }
+
     const startTime = Date.now();
-    const response = await writeArticle(lista, brandContext, egyseg.theme, forras);
+    const response = await writeArticle(lista, brandContext, egyseg.theme, forras, null, haszon.haszon);
     const elapsedMs = Date.now() - startTime;
 
     if (!response) {

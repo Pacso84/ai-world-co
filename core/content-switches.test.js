@@ -64,9 +64,9 @@ t('🔑 a két író TÉNYLEG ezt a modult kérdezi (és a prompt-szövegek a ka
   const i = readFileSync(join(ROOT, 'agents', 'iro', 'agent.js'), 'utf-8');
   assert.match(i, /import \{ tartalomKapcsolok \} from '\.\.\/\.\.\/core\/content-switches\.js';/);
   assert.match(i, /const HIR_HALADO_PONT = tartalomKapcsolok\(\)\.hirHalado/);
-  assert.match(i, /an easy first step\$\{HIR_HALADO_PONT\}/);
+  assert.match(i, /what to do or check\.\$\{HIR_HALADO_PONT\}/);
   // 09-30: a sablon példapontját az író NEM követte (4 hírből 0) → kifejezett szabály is kell
-  assert.match(i, /with practical advice for different reader types\$\{HIR_HALADO_SZABALY\}/);
+  assert.match(i, /write one sentence\.\$\{HIR_HALADO_SZABALY\}/);
   assert.match(i, /const HIR_HALADO_SZABALY = tartalomKapcsolok\(\)\.hirHalado/);
 });
 

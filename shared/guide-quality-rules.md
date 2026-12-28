@@ -16,9 +16,11 @@
 
 ---
 
-## 1. The six parts of EVERY step
+## 1. The parts of a step
 
-Each `## Step N — …` section must contain, woven into natural prose:
+Every `## Step N — …` section contains 1-3, woven into natural prose. Parts 4-6 are
+used ONLY where the step needs them (2026-12-28: as a refrain in every step they
+made all guides sound the same):
 
 1. **ACTION** — exactly ONE main action, concretely stated.
    ✅ "Open the ChatGPT app and tap your profile picture in the bottom-left corner."
@@ -29,7 +31,7 @@ Each `## Step N — …` section must contain, woven into natural prose:
 3. **WHAT HAPPENS NEXT** — what the tool does after the action (a reply starts
    typing, a new panel opens, a file downloads). Never leave the reader
    wondering whether anything worked.
-4. **IF IT LOOKS DIFFERENT** — apps change and vary between phone, tablet and
+4. **IF IT LOOKS DIFFERENT** (only where screens really differ) — apps change and vary between phone, tablet and
    computer. Give a fallback: "If you don't see the ⋯ icon, look for a gear
    icon or a menu with three lines instead."
 5. **💬 Example** — a concrete, copy-paste-ready example wherever the step
@@ -40,11 +42,14 @@ Each `## Step N — …` section must contain, woven into natural prose:
    `💬 Example: "Write a polite refund request to [store name] for [product]."`
    1–5 brackets, each 1–4 plain words ([your city], [job title], [paste your text here]);
    the rest stays a complete sentence. Never [REDACTED] or [X].
-6. **SUCCESS CHECK** — end the step with a sentence like
-   "You'll know it worked when …" so the reader can verify before moving on.
+6. **SUCCESS CHECK** (usually one or two steps per guide) — "You'll know it worked
+   when …", only where the reader could be unsure whether it worked.
 
-A step that is just two thin sentences is NOT acceptable. Each step should be
-roughly **60–140 words** (plus the example line).
+A step is as long as the task needs, up to **140 words** (plus the example line).
+Never leave the reader guessing, never pad. Say WHY a step is done this way and how
+a weak version differs from a good one. Never write a sample AI answer yourself:
+our system runs one prompt for real and inserts the genuine answer
+(`core/iro-minoseg.js`).
 
 ## 2. Honesty rules — never mislead a beginner
 
@@ -86,14 +91,14 @@ roughly **60–140 words** (plus the example line).
   the word cap, median 1475. Measured 2026-08-16.)*
   **The number lives in ONE place: `core/article-length.js`.** Do not hardcode it
   here or in any prompt — it drifted across ten locations before.
-- **4–7 steps**, each following the six parts above.
+- **4–7 steps**, following section 1.
 - `read_time_minutes`: set to 5–7 — this and the word count must always agree.
 - **"Before you start" lists EVERYTHING needed** — account, app or website,
   device, plan, and roughly how long the whole thing takes — so nobody
   discovers a blocker at Step 4.
 - Explain EVERY technical term at first use: plain words + a relatable,
   everyday analogy (see style-guide.md section 5).
-- **Common mistakes**: 3 entries minimum, each naming the mistake AND the fix.
+- **Common mistakes**: 2-3 entries specific to this task, each with the fix.
 
 ## 4. The three clarity tests (the Reviewer runs these)
 

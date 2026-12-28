@@ -29,7 +29,7 @@ import { summarizeRuns, describeFailures } from './make-health.js';
 // A forgatókönyv-azonosítók EGY helyen élnek (ott a művelet-keret is őket
 // összegzi) — egy kimásolt szám matematikai biztonsággal csúszik szét.
 import { FB_SCENARIO_ID, REEL_SCENARIO_ID } from './make-budget.js';
-import { describePosts, describeRepeat, ismetlesSuru, describeTranslationGaps, mergeLine, termekHirLine,huSpellingLine, elakadasLine, kitolthetoRegiLine, tenyellenorzoLine, nevVedesLine, idezetVedesLine, repeatLine, visitorLine, orFutott, zaroSor, rovidCim, fonokiDontesSor, kimenetOrSor, fekLine, horgonyLine, felfedezettSzamok, deployLine, eloOrszemLine } from './report-lines.js';
+import { describePosts, describeRepeat, ismetlesSuru, describeTranslationGaps, mergeLine, termekHirLine,huSpellingLine, elakadasLine, kitolthetoRegiLine, tenyellenorzoLine, nevVedesLine, idezetVedesLine, repeatLine, uselessLine, visitorLine, orFutott, zaroSor, rovidCim, fonokiDontesSor, kimenetOrSor, fekLine, horgonyLine, felfedezettSzamok, deployLine, eloOrszemLine } from './report-lines.js';
 import { bodyLooksUntranslated } from './translation-guard.js';
 import { shouldSendReport, sikeresKuldes, riportNap, riportFejlec } from './report-window.js';
 import { szurZajt, csendesSor } from './report-noise.js';
@@ -505,6 +505,15 @@ async function main() {
 
     lines.push(repeatLine(orFutott({ writerNaplok, dedupMai }) ? napi : {}));
   } catch { lines.push(repeatLine({})); }
+  // ✍️ 12-28 (core/iro-minoseg.js): bejelentések, amikből szándékosan nem lett cikk
+  try {
+    const kimaradt = [];
+    for (const f of readdirSync(join(ROOT, 'logs'))) {
+      if (!f.startsWith('writer_') || !f.endsWith('.json') || !f.includes(RIPORT_NAP)) continue;
+      try { kimaradt.push(...(JSON.parse(readFileSync(join(ROOT, 'logs', f), 'utf-8')).useless || [])); } catch { /* romlott napló */ }
+    }
+    if (kimaradt.length) lines.push(uselessLine(kimaradt));
+  } catch { /* nincs naplómappa */ }
   // 📝 MAGYAR HELYESÍRÁS (2026-08-20): csak az kerül ide, amit a gép nem
   // javíthatott magától. Az őrszem csak akkor őr, ha odaszól, ahol nézed.
   try {

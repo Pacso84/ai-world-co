@@ -130,10 +130,10 @@ function upgradePrompt(md, brandContext, forras = null) {
 
 MANDATORY for this rewrite:
 - 4-7 separate numbered step sections ("## Step 1 — …"), NOT one merged "step-by-step" paragraph.
-- Each step 60-140 words and self-contained: what to tap or click and WHERE to find it, what the reader will SEE after doing it, and one concrete 💬 example line they can copy (a prompt, a setting name, a menu path) wherever it applies.
-- End each step with a plain success check ("You'll know it worked when…").
+- Each step up to 140 words and self-contained: what to tap or click and WHERE to find it, what the reader will SEE after doing it, and one concrete 💬 example line they can copy (a prompt, a setting name, a menu path) wherever it applies.
+- Add a success check ("You'll know it worked when…") only where the reader could be unsure whether the step worked.
 - Name any requirement (account, app, paid plan, phone version) BEFORE the first step — never as a surprise at step 4.
-- A "## Common mistakes" section with at least 3 entries, each naming the mistake AND the fix.
+- A "## Common mistakes" section with 2-3 entries specific to this task, each naming the mistake AND the fix.
 - Keep the mandatory "## What this means for you" section.
 - ${HOWTO_RANGE} words total.
 

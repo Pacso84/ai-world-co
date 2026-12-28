@@ -50,6 +50,7 @@ import { sugoSzoveg } from '../../core/sugo-tar.js';
 import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
 import { findBritish } from '../../core/us-spelling.js';
 import { skillsBlock } from '../../core/skills.js';
+import { valodiProba, kitalalasVago } from '../../core/iro-minoseg.js';   // ✍️ 12-28
 
 // ===================================================================
 // SETUP
@@ -442,7 +443,7 @@ YOU MUST CHECK:
 2. AUDIENCE FIT: Is this for everyday people (not developers)? Is the language accessible?
 3. US ENGLISH: Are spellings correct (color, organization, center)?
 4. NO PROHIBITED CONTENT: No politics, medical/financial advice, celebrities, gambling, military. No comparisons or rankings between companies/products (not better, not worse, not "the best", not "which one to pick"); a company's claims about itself only attributed ("X says…").
-5. STRUCTURE: Is there a hook, main content, "What this means for you" section, and wrap-up?
+5. STRUCTURE: Is there an opening, main content and a "What this means for you" section? A wrap-up, a success check in every step or advice for several reader types is NOT required — never ask for them.
 6. FACTUAL ACCURACY: Any obvious hallucinations or invented facts, quotes, names, UI or prices? (Do NOT demand citations or a "Source:" line — our articles have none by design; the official source is checked separately.)
 7. NO CLICHÉS: Is the writing fresh? No "game changer", "in today's fast-paced world", etc.
 8. RESPECT: Does it avoid putting anyone down? Is it kind and non-judgmental?
@@ -454,6 +455,12 @@ YOU MUST CHECK:
    - a prerequisite that first appears mid-guide instead of in "Before you start";
    - steps so thin (a sentence or two) that the reader is left guessing.
    Score it as clarity_score 1-10: could a smart 70-year-old who never used this tool follow EVERY step without help and without being misled?
+10. READER VALUE (this decides the difference between 7, 8 and 9): after reading, does the person know or can they do something SPECIFIC they could not get from the headline alone?
+   - 9-10: specific facts, limits, reasons or worked examples in nearly every section; almost nothing could be moved into another article unchanged.
+   - 8: clearly useful and specific, with a little general advice.
+   - 7 or lower (= FAIL): mostly general statements or advice that would fit any AI article, sections that repeat each other, or an announcement retold without anything the reader can use, check or learn.
+   Specific must also mean TRUE: an invented result, number, scene, tested claim or tool behavior is worse than a general sentence — FAIL it under point 6. Never ask the writer to add facts, examples or details that are not in the article or its source; ask to cut or tighten instead.
+   When you fail an article for this, name the exact section or sentence that is filler, so the writer can cut or replace it. Being short is never a fault.
 
 Respond with ONLY a single JSON object — no markdown fences, no commentary before or after — in EXACTLY this flat shape:
 {"overall_score": <integer 1-10>, "clarity_score": <integer 1-10 for guides, null for news>, "decision": "PASS" or "FAIL", "issues": ["short issue", "short issue"], "verdict": "1-2 sentence reasoning"}
@@ -836,7 +843,7 @@ async function main() {
 
     const writerPath = join(DRAFTS_DIR, writerFilename);
     const writerData = JSON.parse(readFileSync(writerPath, 'utf-8'));
-    const markdown = writerData.article_markdown;
+    let markdown = writerData.article_markdown;
 
     // ZOMBI-VÉDELEM (2026-07-19, SkillOpt-tanulság): LEVETT témájú guide SOHA
     // nem publikálható újra — bármilyen úton került is ide, töröljük.
@@ -857,7 +864,7 @@ async function main() {
     // forrás-kapuk + az AI-bíró a példaüzenet NÉLKÜLI szöveget kapják (a kitalált üzenet nem tényállítás). Az igazság-
     // kapu ugyanezt maga teszi (core/truth-gate.js). Nem csalás-hírnél semmi nem változik.
     const csalasE = csalasHir(writerData._meta);
-    const vizsgaltMd = csalasE ? peldaBlokkNelkul(markdown) : markdown;
+    let vizsgaltMd = csalasE ? peldaBlokkNelkul(markdown) : markdown;
     if (csalasE) {
       const szerkezet = csalasSzerkezetHiba(markdown);
       if (szerkezet.length) { autoCheckResult.issues.push(`SCAM_TEMPLATE_MISSING: ${szerkezet.join('; ')}`); autoCheckResult.passed = false; }
@@ -937,6 +944,25 @@ async function main() {
         skipped_ai: true
       });
       continue;
+    }
+
+    // ✍️ KITALÁLÁS-VÁGÓ (2026-12-28, core/iro-minoseg.js): a nem igazolható mondatokat a KÓD törli; ha túl sok, a cikk visszamegy.
+    // A csalás-hírnek (kitalált példaüzenet a sablon része) és a heti cikknek saját kapuja van.
+    if (!csalasE && !hetiForras(writerData)) {
+      const vago = await kitalalasVago({ md: markdown, forras: writerData._meta?.type === 'guide' ? szovegek.join('\n\n') : (cikkForrasSzovege(writerData._meta) || cikkKivonat(writerData._meta) || ''), ask });
+      stats.total_cost_usd += vago.koltseg;
+      if (vago.vissza.length) {
+        const rejectedName = moveToRejected(writerFilename, writerData, autoCheckResult, { decision: 'FAIL', overall_score: 5, issues: vago.vissza, verdict: 'Kitalált vagy nem igazolható mondatok: ' + vago.vissza.length });
+        console.log(`   ✂️ VISSZA AZ ÍRÓNAK — ${vago.vissza.length} nem igazolható mondat: ${vago.vissza[0].slice(0, 140)} → ${rejectedName}\n`);
+        stats.failed++;
+        stats.by_article.push({ writer: writerFilename, rejected: rejectedName, decision: 'FAIL', reason: 'kitalalas', cost_usd: vago.koltseg });
+        continue;
+      }
+      if (vago.torolt.length) {
+        markdown = vizsgaltMd = writerData.article_markdown = vago.md;
+        stats.kitalalas_vagva = (stats.kitalalas_vagva || 0) + vago.torolt.length;
+        vago.torolt.forEach(m => console.log(`   ✂️ kivágva (nem igazolható): ${m.slice(0, 140)}`));
+      } else console.log('   ✂️ kitalálás-vágó: nincs kivágandó mondat');
     }
 
     // 4b. AI review (Gemini Pro ingyenes 50/nap)
@@ -1108,6 +1134,14 @@ async function main() {
         continue;
       }
       if (gate.warnings.length) console.log(`   ⚠️  kapu-figyelmeztetés (nem blokkol): ${gate.warnings[0].slice(0, 90)}`);
+      // ✍️ VALÓDI PRÓBA (2026-12-28, core/iro-minoseg.js): az útmutató egyik példakérését lefuttatjuk, a kapott választ KÓD teszi be.
+      // Itt, a kapuk UTÁN: így egy átdolgozás már nem írhatja át a valódi választ. Hiba esetén a cikk próba nélkül megy ki.
+      if (writerData._meta?.type === 'guide') {
+        const proba = await valodiProba({ md: writerData.article_markdown, meta: writerData._meta, ask });
+        stats.total_cost_usd += proba.koltseg;
+        if (proba.betett) { writerData.article_markdown = proba.md; writerData._meta.valodi_proba = proba.meta; stats.valodi_proba = (stats.valodi_proba || 0) + 1; }
+        console.log(proba.betett ? `   🧪 valódi próba betéve (${proba.meta.model})` : `   🧪 valódi próba nélkül: ${proba.ok}`);
+      }
       const articleName = moveToArticles(writerFilename, writerData, autoCheckResult, aiReviewResult);
       console.log(`   ✅ PUBLIKÁLVA: ${articleName}`);
 

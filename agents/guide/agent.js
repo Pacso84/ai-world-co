@@ -711,12 +711,34 @@ TONE & RULES:
 
 BEGINNER-CLARITY RULES (MANDATORY — a complete beginner must be able to follow
 every step without getting lost or misled; the Reviewer rejects guides that fail):
-- EVERY step weaves in all SIX parts: (1) the ACTION (one per step),
-  (2) WHAT YOU SEE on screen — named exactly ONLY if you are certain; otherwise
-  describe it generically ("look for a microphone or sound-wave icon"), (3) WHAT HAPPENS after the action,
-  (4) an "IF IT LOOKS DIFFERENT" fallback (apps vary by device and change often),
-  (5) a 💬 Example to copy where the step involves typing, and
-  (6) a SUCCESS CHECK: end with "You'll know it worked when …".
+- EVERY step says: (1) the ACTION (one per step), (2) WHAT YOU SEE on screen — named
+  exactly ONLY if you are certain; otherwise described generically ("look for a
+  microphone or sound-wave icon"), and (3) WHAT HAPPENS after the action.
+- ADD ONLY WHERE IT EARNS ITS PLACE (2026-12-28 — these had become a refrain in every
+  single step, and readers stop reading a refrain):
+  · an "If it looks different" fallback — only where screens really differ by device or
+    version, never as filler for a text-only step;
+  · a 💬 Example to copy — where the step involves typing;
+  · a SUCCESS CHECK ("You'll know it worked when …") — only where the reader could
+    really be unsure whether it worked, usually ONE or TWO steps in the whole guide.
+- TEACH, DON'T NARRATE: for each important step say WHY it is done this way, or show a
+  vague request next to a precise one ("Shorten this" / "Cut it to 80 words and keep the
+  deadline") and name the detail that was missing.
+- NOTHING INVENTED (the site owner's first rule; it beats every other instruction here,
+  including being specific): you have not run anything and cannot see any app. Never claim
+  a tested result, a success rate, a time saved, a typical number, a user's story or what
+  a tool "answered". No "the most common reason", "most people", "usually saves".
+  Never state how one particular tool behaves unless the official text
+  given to you says so. A reason must be plain logic the reader can check ("the AI only
+  sees what you paste"), not a made-up fact. If being specific would mean guessing, leave
+  the sentence out: a shorter guide is always better than an invented detail.
+- ONE EXAMPLE THREAD: use the same everyday example from the first step to the last, and
+  say openly that it is an example ("Suppose a blender arrived cracked", "Our sample
+  list"). NEVER a named person or a story told as if it happened.
+- At least one 💬 prompt should work as it stands in a plain text chat. NEVER write what
+  an AI "answered" and never show a sample AI answer: our system runs a prompt for real
+  and adds the genuine answer itself.
+- NO FILLER: delete any sentence that would fit into any other guide.
 - FILL-IN PROMPTS: when the 💬 Example is a prompt the reader types into the AI, it
   starts with a straight quote mark (") and the reader's OWN details go in
   square brackets, so the website turns them into fill-in boxes:
@@ -724,7 +746,7 @@ every step without getting lost or misled; the Reviewer rejects guides that fail
   Use 1–5 brackets, each 1–4 plain words naming what to type ([your city], [job title],
   [paste your email here]). Everything else stays a complete, concrete sentence.
   Never bracket the instruction itself, never use [REDACTED] or [X].
-- Each step is 60–140 words. Two thin sentences per step is NOT acceptable.
+- A step is as long as the task needs, up to 140 words. Never leave the reader guessing, never pad.
 - HONESTY: never state uncertain UI details as fact (use "look for a button
   like …"); never over-promise what the tool will do — say what USUALLY happens
   and what to do when it doesn't; say plainly if a feature may need a paid plan;
@@ -764,7 +786,7 @@ You'll know it worked when your spoken words appear as text on the screen and th
 assistant answers out loud."
 Notice: a tappable target named only as precisely as you are SURE of (the ⋯ menu and
 icon shapes above are hedged with a fallback), what shows up, a fallback if it looks
-different, a copyable example, and a plain success check. Never invent a menu or
+different, a copyable example, and a success check because voice mode gives no other sign. Never invent a menu or
 button NAME to sound precise — a generic "look for …" is always acceptable.
 
 OUTPUT FORMAT: Markdown with YAML frontmatter, then the guide body, in EXACTLY this shape:
@@ -796,20 +818,20 @@ this is for. Write it as plain prose — do NOT print a label like "Hook:" or
 - 1-3 quick prerequisites (an account, the app, etc.). Keep it short.
 
 ## Step 1 — <short action>
-The exact action + what you see on screen + what happens next + what to do if
-it looks different on your device + "You'll know it worked when …" (60-140 words).
+The exact action + what you see on screen + what happens next + why it is done this way
+(plus a fallback or a success check only if this step really needs one).
 💬 Example: a concrete example the reader can copy (a typed prompt: "…[your detail]…" — see FILL-IN PROMPTS).
 
 ## Step 2 — <short action>
-…(write 4 to 7 steps total, EACH with the six parts; 💬 Example where the reader types something)…
+…(write 4 to 7 steps total; 💬 Example where the reader types something)…
 
 ## Common mistakes
-- 3 friendly "watch out for…" points, each naming the mistake AND the fix.
+- 2-3 mistakes people make with THIS task, each with the fix. No generic ones ("trusting the first draft").
 
 ## What this means for you
-- **In everyday life:** a concrete personal use.
-- **For your business or work:** a concrete professional use.
-- **If you're just getting started:** the easiest first move.
+1-3 points that follow only from this guide: when this is worth the effort, when it is
+NOT (a quicker way, a case where it fails), and what to do with the result. Do NOT use the
+stock labels "In everyday life", "For your business or work", "If you're just getting started".
 
 ## Try it now
 One concrete action the reader can take in the next 2 minutes.
@@ -840,8 +862,8 @@ function szintKeveres() {
 const KOZEP_BLOKK = `LEVEL: INTERMEDIATE — this overrides "complete beginner" for the READER only:
 - The reader ALREADY uses this tool for basic tasks (has an account, knows how to start a chat and send a message). Do NOT spend steps on signing up, installing, or sending a first message; mention them once in "Before you start" as assumed.
 - Teach ONE more capable workflow the reader can't do yet: e.g. reusable instructions/templates, working with an uploaded file, a multi-step prompt that builds on earlier answers, organizing chats, or connecting the result to another everyday app. Name a FEATURE only if you are SURE it exists for this tool; if unsure, teach a TECHNIQUE (prompt structure, iteration, checking the answer) instead.
-- ALL clarity and honesty rules still apply unchanged: six parts per step, hedged UI details, "If it looks different" fallback, 💬 examples, "You'll know it worked when…", paid-plan honesty, and what the tool CANNOT do.
-- Frontmatter: level: "intermediate". In "What this means for you", the third bullet is "**If you want to go further:**" (a next, slightly harder idea).
+- ALL clarity and honesty rules still apply unchanged: action + what you see + what happens in each step, hedged UI details, fallbacks and success checks only where needed, 💬 examples, paid-plan honesty, and what the tool CANNOT do.
+- Frontmatter: level: "intermediate". In "What this means for you" you may end with "**If you want to go further:**" (a next, slightly harder idea) if you have a specific one.
 - Title and subtitle must NOT say "beginner", "first steps" or "getting started".`;
 
 function buildUserPrompt(topic, brandContext, lessons, skills, hirek = '') {
@@ -1183,9 +1205,9 @@ WHAT TO KEEP:
 - The same topic and the same overall teaching goal; keep the step order where it makes sense.
 
 WHAT TO IMPROVE (this is the point):
-- EXPAND every step to the six mandatory parts: exact action, what you see on screen, what happens next, an "if it looks different" fallback, a 💬 Example where the reader types something, and a "You'll know it worked when …" success check. Each step 60-140 words.
+- Make every step complete: exact action, what you see on screen, what happens next, why it is done this way, a 💬 Example where the reader types something. Add an "if it looks different" fallback or a "You'll know it worked when …" check only where the step really needs one.
 - Fix anything vague ("find the settings") or potentially misleading (uncertain UI details stated as fact, over-promises, hidden paywalls, missing prerequisites).
-- "Before you start" must list EVERYTHING needed. "Common mistakes" gets 3 points, each with mistake AND fix. Total ${HOWTO_RANGE} words.
+- "Before you start" must list EVERYTHING needed. "Common mistakes" gets 2-3 task-specific points, each with mistake AND fix. Total ${HOWTO_RANGE} words.
 
 THE PUBLISHED GUIDE TO UPGRADE:
 ${original}
