@@ -34,6 +34,16 @@ t('a szerkesztő MAGÁN a műhely lapján ül, minden eszközével (user 12-28: 
   }
 });
 
+t('📢 EGY hirdetés, KÖZVETLENÜL a szerkesztő alatt (user 12-28); előtte csak az adatvédelmi sor, a haladó rész utána', () => {
+  // Fölé nem kerülhet: a később betöltő / eltűnő reklám munka közben ellökné a gombokat → véletlen kattintás.
+  for (const ny of ['en', 'hu', 'es']) {
+    const { h } = lap(ny), hird = h.indexOf(HIRDETES), halado = h.indexOf('class="mh-halado"');
+    assert.equal(db(/adsbygoogle/g, h), 1, ny + ': nem pontosan egy hirdetés');
+    assert.match(h.slice(0, hird), /<p class="fx-priv">(?:(?!<\/p>)[\s\S])*<\/p>\s*$/, ny + ': a hirdetés előtt nem közvetlenül az adatvédelmi sor áll');
+    assert.ok(hird > h.indexOf('id="szApp"') && halado > hird, ny + ': a haladó rész a szerkesztő és a hirdetés közé ékelődött');
+  }
+});
+
 t('kilenc csempe; a szerkesztős lépések a lapon ülő szerkesztőre visznek, létező eszközre', () => {
   for (const ny of ['en', 'hu', 'es']) {
     const { sz, h } = lap(ny), cs = [...h.matchAll(/<li class="mh-lepes"[^>]*>[\s\S]*?<\/li>/g)].map(m => m[0]);

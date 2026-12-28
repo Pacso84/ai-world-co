@@ -752,7 +752,7 @@ const HATTER_CSS = szinCss({ hatter: HATTER_SZIN }) + `
 /**
  * A szerkesztőablakos /video-cutter lap törzse (a pageShell <main>-jébe).
  * @param {object} sz  vagoSzoveg(lang)
- * @param {{lp?: string, hirdetes?: string, vezerlo?: string, beagyazva?: {fejlec: string, utana: string}}} [opts]  beagyazva: a Kreátor-műhelyben (12-28) a saját fejléc helyett `fejlec`, a szerkesztő és a hirdetés közé `utana`; vezerlo: a vezérlő címe (élesben a verziózott mappából, core/videovago-lib.js); lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
+ * @param {{lp?: string, hirdetes?: string, vezerlo?: string, beagyazva?: {fejlec: string, utana: string}}} [opts]  beagyazva: a Kreátor-műhelyben (12-28) a saját fejléc helyett `fejlec`, a hirdetés UTÁN `utana` (12-28, user: „hirdetés a szerkesztő fölé vagy alá” → közvetlenül alá: fölötte a betöltő reklám ellökné a gombokat); vezerlo: a vezérlő címe (élesben a verziózott mappából, core/videovago-lib.js); lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
  */
 /** A lap szövegei; a fotó móddal (core/foto-oldal.js fotoResz) a cím, a gomb és az adatvédelem a fotót is említi; `hatter`: a videó-háttércsere szövegeivel. */
 export const szerkSzoveg = (sz, foto, hatter = VIDEO_HATTER_BE) => {
@@ -886,8 +886,8 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       </div>
     </div>${foto ? '\n    ' + foto.html : ''}
   </div>
-  <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}${hatter ? ' ' + esc(sz.videoHatter.igeret) : ''}</p>${beagyazva ? '\n  ' + beagyazva.utana : ''}
-  ${hirdetes}
+  <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}${hatter ? ' ' + esc(sz.videoHatter.igeret) : ''}</p>
+  ${hirdetes}${beagyazva ? '\n  ' + beagyazva.utana : ''}
   <p class="sz-lab">${esc(v.lic)} ${[...LICENCEK, ...(foto ? foto.licencek : []), ...(hatter ? HATTER_LICENCEK : [])].map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
 </div>
 <script type="application/json" id="szSz">${jsonBe(adat)}</script>
