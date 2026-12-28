@@ -62,7 +62,7 @@ export function rosszBejelento(markdown, linkek) {
 }
 
 // „Google's official guide says / Google's own guidance walks through” — kinek a hivatalos útmutatójára hivatkozik?
-const UTMUTATOJA = /\b([A-Z][\w.+-]*)['’]s (?:(?:own|official) )*(?:guide|guidance|documentation|instructions|walkthrough|tutorial)\b[^.!?\n]{0,25}?\b(?:says?|notes?|describes?|explains?|recommends?|warns?|points? out|walks?|calls?|suggests?|states?)\b/g;
+const UTMUTATOJA = /\b([A-Z][\w.+-]*)['’]s (?:(?:own|official|new|latest) )*(?:announcement|guide|guidance|documentation|instructions|walkthrough|tutorial)\b[^.!?\n]{0,25}?\b(?:says?|notes?|describes?|explains?|recommends?|warns?|points? out|walks?|calls?|suggests?|states?)\b|\bAccording to ([A-Z][\w.+-]*)['’]s (?:(?:own|official|new|latest) )*(?:announcement|guide|documentation)\b/g;
 /**
  * HAMIS HIVATALOS ÚTMUTATÓ (2026-12-28): a Gemini Canvas-cikk forrása a ZAPIER blogja volt, a szöveg mégis négyszer
  * „Google's official guide”-ra hivatkozott. Jelez, ha az útmutató „gazdája” egyik forráslink kiadója sem, és a
@@ -73,10 +73,10 @@ export function hamisUtmutato(markdown, linkek, forras) {
   if (!cegek.length || cegek.some(c => !c.length) || !String(forras || '').trim()) return null;
   const db = {};
   for (const m of String(markdown || '').replace(/^---[\s\S]*?\n---/, '').matchAll(UTMUTATOJA)) {
-    const n = lapos(m[1]);
+    const nev = m[1] || m[2], n = lapos(nev);
     if (cegek.flat().some(c => c.includes(n) || n.includes(c))) continue;
-    if (new RegExp(m[1].replace(/[.+]/g, '\\$&') + String.raw`['’]s (?:\w+ ){0,3}(?:guid|documentation|instructions|walkthrough|tutorial)`, 'i').test(forras)) continue;
-    db[m[1]] = (db[m[1]] || 0) + 1;
+    if (new RegExp(nev.replace(/[.+]/g, '\\$&') + String.raw`['’]s (?:\w+ ){0,3}(?:announce|guid|documentation|instructions|walkthrough|tutorial)`, 'i').test(forras)) continue;
+    db[nev] = (db[nev] || 0) + 1;
   }
   const [ceg, n] = Object.entries(db).sort((a, b) => b[1] - a[1])[0] || [];
   return n >= MIN_IDEGEN ? { ceg, kiado: [...new Set(cegek.flat())], n } : null;
@@ -123,7 +123,7 @@ export function hamisHiany(markdown, forras) {
 export function hamisHianyJelzesek(markdown, linkek, forras) {
   const out = [], r = rosszBejelento(markdown, linkek), u = hamisUtmutato(markdown, linkek, forras), h = hamisHiany(markdown, forras);
   if (r) out.push(`WRONG_ANNOUNCER: The article credits "${r.idegen}" with the announcement, but it was published by "${r.kiado.join('" / "')}", which the article never names. Fix: name the real publisher and say whose product it is.`);
-  if (u) out.push(`WRONG_ANNOUNCER: The article cites "${u.ceg}'s" own/official guide ${u.n} times, but the source was published by "${u.kiado.join('" / "')}" and mentions no such guide. Fix: attribute these statements to the real publisher or state them without attribution.`);
+  if (u) out.push(`WRONG_ANNOUNCER: The article cites "${u.ceg}'s" own/official guide or announcement ${u.n} times, but the source was published by "${u.kiado.join('" / "')}" and mentions no such guide. Fix: attribute these statements to the real publisher or state them without attribution.`);
   if (h.length) out.push('FALSE_UNKNOWN: The article says something is not announced, but the source states it. '
     + h.slice(0, 3).map(x => `"${x.mondat.slice(0, 140)}" ↔ source: "…${x.bizonyitek}…"`).join(' | ') + (h.some(x => x.tema === 'ár') ? ' (Never print the price itself: just drop the sentence.)' : '')
     + (h.some(x => x.tema === 'letöltés') ? ' (Send readers to the official page linked in the source; never invent a URL.)' : ''));

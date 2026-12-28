@@ -52,6 +52,13 @@ t('📖 a cég saját oldala, a forrásban említett útmutató és a „nézd m
   assert.equal(hamisUtmutato(CANVAS, ['https://zapier.com/blog/x'], "According to Google's prompting guide, be specific."), null);
   assert.equal(hamisUtmutato("Check Google's official documentation. See Google's guide before you start.", ['https://zapier.com/blog/x'], 'x'), null);
 });
+t('📖 Gemini Omni: Zapier-cikk „Google bejelentéseként”, bár a Zapiert is megnevezi → jelez', () => {
+  const o = "Google's new announcement suggests those easy giveaways are fading. Google's announcement says AI video models can now produce footage that looks really good. According to the Zapier guide this article is based on, Omni works in Flow.";
+  const l = ['https://zapier.com/blog/gemini-omni'];
+  assert.equal(hamisUtmutato(o, l, "Gemini Omni, Google's latest model, is no exception.").n, 2);
+  assert.equal(hamisUtmutato(o, ['https://blog.google/x'], 'x'), null);
+  assert.equal(hamisUtmutato(o, l, "In Google's announcement of Omni, the company said…"), null);
+});
 t('⬇️ GitHub Copilot app: „nem nevez meg letöltési oldalt” a forrás ellenében → jelez', () => {
   const f = 'Download the GitHub Copilot app and sign in. Start a local session in a repository you trust.';
   assert.deepEqual(hamisHiany('The announcement does not name a download page or app store listing for the GitHub Copilot app.', f).map(x => x.tema), ['letöltés']);
