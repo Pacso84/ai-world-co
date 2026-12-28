@@ -69,11 +69,11 @@ import { hirdetesBeallitas, fejKod, hirdetesBlokk, adsTxt, hirdetesHirbe, hirdet
 import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
 import { vagoLibMasol, vagoVerzio, vagoVerzioMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
-import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
+import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, muhelyBeagyazva, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
 import { idezetDobozba, SORTORES } from '../core/idezet-doboz.js';   // 💬 2026-12-26: „>” jel a példa-dobozban
 import { levettSzabalyok } from '../core/levett-cimek.js';   // 🪦 2026-12-26: utód nélkül levett cikk → gyűjtőoldal
 import { fotoResz, FOTO_VEZERLO } from '../core/foto-oldal.js';   // 📷 2026-12-25: fotó mód a szerkesztőben (FOTO_MOD_BE; KI = a mai lap)
-import { SZERKESZTO_BE, szerkesztoHtml, szerkSzoveg, muhelySzerkKartya } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
+import { SZERKESZTO_BE, szerkesztoHtml, szerkSzoveg } from '../core/szerkeszto-oldal.js';   // 🪟 2026-12-17: az új szerkesztőablak a /video-cutter-en (a kapcsoló KI = a régi lap)
 import { vagoSzoveg } from '../core/videovago-szoveg.js';
 import { KVIZ_BE, KVIZ_ATIRANYITAS } from '../core/kviz.js';   // 🧭 2026-12-08: a kvíz megszűnt (user) → 301 /tools
 import { MI_CIMKE_BE, MI_CIMKE_UT, miCimkeHtml } from '../core/mi-cimke-oldal.js';   // 🏷️ 2026-12-08: „Kell-e MI-címke?” segítő (a kapcsoló KI)
@@ -3508,14 +3508,17 @@ function buildVideoCutterPage() {
 }
 function buildCreatorsPage() {
   const sz = vagoSzoveg(LANG);
-  const lp = langPrefix(LANG);
+  const lp = langPrefix(LANG), pbHref = `${lp}/${ESZKOZ_UTAK.pb}?cel=script`;
+  const cimkeHref = MI_CIMKE_BE ? `${lp}/${MI_CIMKE_UT}` : '';   // 🏷️ a 8. lépés gombja CSAK bekapcsolt segítővel
   return pageShell({ title: `${sz.muhely.title} — ${SITE.name}`, description: sz.muhely.meta, noIntro: true,
     pagePath: `${VAGO_UTAK.muhely}.html`,
     jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: sz.muhely.name, description: sz.muhely.meta,
       url: `${SITE.url}${lp}/${VAGO_UTAK.muhely}`, isAccessibleForFree: true, inLanguage: HTML_LANG[LANG] || LANG },
-    bodyContent: muhelyHtml(sz, { lp, hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref: `${lp}/${ESZKOZ_UTAK.pb}?cel=script`,
-      szerkKartya: SZERKESZTO_BE ? muhelySzerkKartya(sz, fotoResz(LANG), { href: `${lp}/${VAGO_UTAK.vago}` }) : '',
-      cimkeHref: MI_CIMKE_BE ? `${lp}/${MI_CIMKE_UT}` : '' }) });   // 🏷️ a 8. lépés gombja CSAK bekapcsolt segítővel
+    bodyContent: SZERKESZTO_BE
+      // 🪟 12-28 (user): a szerkesztő MAGÁN a műhely lapján, alatta a kilenc lépés csempékben
+      ? szerkesztoHtml(sz, { lp, foto: fotoResz(LANG), hirdetes: hirdetesBlokk(HIRDETES, LANG), vezerlo: `/assets/free/vago-${vagoVerzio()}/${FOTO_VEZERLO}`,
+        beagyazva: muhelyBeagyazva(sz, { pbHref, cimkeHref }) })
+      : muhelyHtml(sz, { hirdetes: hirdetesBlokk(HIRDETES, LANG), vagoHref: `${lp}/${VAGO_UTAK.vago}`, pbHref, cimkeHref }) });
 }
 // 🏷️ „KELL-E MI-CÍMKE?” SEGÍTŐ (2026-12-08) — CSAK a MI_CIMKE_BE kapcsolóval készül el (alapból KI); EGY hirdetés, az eszköz alatt.
 function buildAiLabelPage() {

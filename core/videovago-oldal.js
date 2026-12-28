@@ -101,6 +101,32 @@ export function betoltoJs(vezerlo) {
 // A közös `fx-` osztályok (fejléc, gomb, jelvény, papírlap, számozott sáv) a style.css-ből jönnek;
 // itt csak az, ami a videóvágóra jellemző. Mobilon (390 px) nagy koppintási felület (≥ 48 px), asztalon
 // a tartalom 920 px-nél nem szélesebb. A színek a lap változóiból jönnek (sötét módban is jók).
+const MUHELY_CSS = `/* — a Kreátor-műhely (/creators) csempéi (12-28, user: „inkább csempékbe… és ugyanezen az oldalon” a szerkesztő) — */
+.mh-fej { padding-bottom: 0; }
+.mh-fej .fx-h1 { font-size: clamp(28px, 3.8vw, 44px); }
+.mh-fej .fx-lead { max-width: 62ch; margin-bottom: 4px; }
+.mh-cim { margin: 44px 0 16px; font-family: 'Schibsted Grotesk', sans-serif; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.015em; color: var(--ink, #1c1c1c); }
+.mh-lepesek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 22px; padding: 0; list-style: none; }
+.mh-lepes { --mh-c: #a07a2c; display: flex; flex-direction: column; margin: 0; padding: 20px; border: 1px solid var(--line, #ddd); border-top: 5px solid var(--mh-c); border-radius: 18px; background: var(--card, #fff); }
+.mh-lepes:nth-child(7n+2) { --mh-c: #4f6f93; } .mh-lepes:nth-child(7n+3) { --mh-c: #7d5d87; } .mh-lepes:nth-child(7n+4) { --mh-c: #a85c3e; }
+.mh-lepes:nth-child(7n+5) { --mh-c: #a24e76; } .mh-lepes:nth-child(7n+6) { --mh-c: #2f7d86; } .mh-lepes:nth-child(7n+7) { --mh-c: #6c7a2b; }
+.mh-teteje { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+.mh-ikon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: color-mix(in srgb, var(--mh-c) 18%, var(--card, #fff)); font-size: 27px; line-height: 1; }
+.mh-szam { font-family: 'Schibsted Grotesk', sans-serif; font-size: 30px; font-weight: 800; line-height: 1; color: color-mix(in srgb, var(--mh-c) 55%, var(--card, #fff)); }
+.mh-lepes h3 { margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink, #1c1c1c); }
+.mh-lepes p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink, #1c1c1c); }
+.mh-lepes details { margin: 6px 0 0; }
+.mh-lepes summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ink, #1c1c1c); cursor: pointer; list-style: none; }
+.mh-lepes summary::-webkit-details-marker { display: none; }
+.mh-lepes summary::after { content: '+'; margin-left: 7px; font-size: 19px; line-height: 1; text-decoration: none; }
+.mh-lepes details[open] summary::after { content: '–'; }
+.mh-lepes .fx-btn { align-self: flex-start; margin-top: auto; min-height: 46px; padding-inline: 18px; font-size: 15px; text-decoration: none; }
+.mh-halado { margin: 24px 0 8px; padding: 18px 20px; border: 2px dashed var(--line-strong, #bbb); border-radius: 16px; background: var(--paper-2, #f6f6f3); }
+.mh-halado h2 { margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 800; color: var(--ink, #1c1c1c); }
+.mh-halado p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink, #1c1c1c); }
+@media (max-width: 1023px) { .mh-lepesek { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .mh-lepesek { grid-template-columns: minmax(0, 1fr); } .mh-lepes { padding: 18px; } .mh-cim { margin-top: 32px; } }
+`;
 const CSS = `
 .vg-page { max-width: 920px; margin-inline: auto; }
 .vg-page [hidden] { display: none !important; }
@@ -173,20 +199,7 @@ const CSS = `
   .vg-csempe { min-height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .vg-halad-sav > i { transition: none; } }
-/* — a Kreátor-műhely (/creators) lépései: ugyanez a stíluslap, külön másolat nincs — */
-.mh-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
-.mh-chips li { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong, #bbb); border-radius: 50%; background: var(--paper, #fff); font-size: 19px; }
-.mh-lepesek { display: grid; gap: 14px; margin: 22px 0; padding: 0; list-style: none; }
-.mh-lepes { margin: 0; padding: 18px 20px; border: 1px solid var(--line, #ddd); border-radius: 16px; background: var(--card, #fff); }
-.mh-lepes-fej { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink, #1c1c1c); }
-.mh-lepes-fej .fx-num { box-shadow: none; }
-.mh-ikon { font-size: 22px; line-height: 1; }
-.mh-lepes p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink, #1c1c1c); }
-.mh-lepes .fx-btn { margin-top: 14px; min-height: 48px; text-decoration: none; }
-.mh-halado { margin: 24px 0 8px; padding: 18px 20px; border: 2px dashed var(--line-strong, #bbb); border-radius: 16px; background: var(--paper-2, #f6f6f3); }
-.mh-halado h2 { margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 800; color: var(--ink, #1c1c1c); }
-.mh-halado p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink, #1c1c1c); }
-`;
+${MUHELY_CSS}`;
 
 /** A fejléc-hős papírlapja: a vágás képe (előtte csíkos szünetekkel, utána tömören) + egy minta-felirat. */
 function mintaLap(v) {
@@ -295,51 +308,66 @@ export function vagoHtml(sz, { lp = '', hirdetes = '' } = {}) {
 <script>${betoltoJs(VAGO_VEZERLO)}</script>`;
 }
 
-/** A Kreátor-műhely papírlapja: a kilenc lépés ikonjai egy sorban (dísz, a szöveg a lépéslistában van). */
-function muhelyLap(m) {
-  return `<div class="fx-akta vg-minta" aria-hidden="true">
-      <span class="fx-akta-fej"><span class="fx-akta-ai">AI</span>${esc(m.name)}</span>
-      <ul class="mh-chips">${m.lepesek.map(l => `<li>${l.ikon}</li>`).join('')}</ul>
-    </div>`;
-}
+/** Melyik lépés gombja melyik eszközt nyissa meg a lapon ülő szerkesztőben (asztalon; telefonon csak odagördül). */
+const LEPES_ESZKOZ = { 2: 'zaj', 3: 'csend', 4: 'felirat' };
 
 /**
- * A /creators (Kreátor-műhely) lap törzse: 9 lépés, az 1. a Promptépítőre, a 3–5. a szerkesztőre mutat; fölöttük a szerkesztő-kártya.
- * A kilenc lépés csak általános, platformfüggetlen gyakorlati tipp (terv 9/b 2.) — szkriptet nem tölt.
- * @param {object} sz  vagoSzoveg(lang)
- * @param {{lp?: string, hirdetes?: string, vagoHref: string, pbHref: string}} opts
- *   szerkKartya: a szerkesztő kész kártyája (szerkeszto-oldal.js muhelySzerkKartya; azért kapjuk, mert az a modul importálja ezt)
- *   hirdetes: a kész hirdetés-blokk; vagoHref / pbHref: a két eszköz nyelvi előtaggal ellátott útvonala
+ * A /creators (Kreátor-műhely) részei: a fejléc és a kilenc lépés CSEMPÉKBEN. A szerkesztő a kettő KÖZÉ kerül, ugyanarra a lapra
+ * (12-28, user: „nem kéne külön oldalon megjeleníteni a szerkesztőt, hanem ugyanezen az oldalon”) — szerkeszto-oldal.js szerkesztoHtml
+ * `beagyazva`. Csempénként az első mondat látszik, a többi JS nélkül lenyitható. A lépések csak általános, platformfüggetlen tippek (terv 9/b 2.).
+ * @param {{pbHref: string, vagoHref?: string, cimkeHref?: string}} opts  vagoHref: a szerkesztő helye ('#szApp' a lapon); cimkeHref nélkül a 8. lépésnek nincs gombja
  */
-export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref, cimkeHref = '', szerkKartya = '' } = {}) {
+export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' } = {}) {
   const m = sz.muhely;
-  // a 3. lépés (hang) a szerkesztőhöz visz (12-25: a régi vágó #vgTisztit horgonya az új szerkesztőben nem létezik)
-  // 🏷️ 2026-12-08: a 8. lépés (MI-címke) gombja CSAK, ha a build átadja a cimkeHref-et (MI_CIMKE_BE) — nélküle nincs gomb
   const href = { vago: vagoHref, pb: pbHref, tisztit: vagoHref, cimke: cimkeHref };
   const gomb = { vago: m.vagoBtn, pb: m.pbBtn, tisztit: m.tisztitBtn, cimke: m.cimkeBtn };
-  const lepes = (l, i) => `<li class="mh-lepes">
-      <h2 class="mh-lepes-fej"><span class="fx-num">${i + 1}</span><span class="mh-ikon" aria-hidden="true">${l.ikon}</span>${esc(l.cim)}</h2>
-      <p>${esc(l.szoveg)}</p>${l.link && href[l.link] ? `
-      <a class="fx-btn" href="${esc(href[l.link])}"><span class="fx-btn-l">${esc(gomb[l.link])}</span></a>` : ''}
+  const lepes = (l, i) => {
+    const [, elso, tobbi] = /^([\s\S]*?[.!?])\s+([\s\S]+)$/.exec(l.szoveg) || [null, l.szoveg, ''];
+    const eszk = vagoHref.startsWith('#') && LEPES_ESZKOZ[i] ? ` data-mh-eszk="${LEPES_ESZKOZ[i]}"` : '';
+    return `<li class="mh-lepes">
+      <div class="mh-teteje" aria-hidden="true"><span class="mh-ikon">${l.ikon}</span><span class="mh-szam">${i + 1}</span></div>
+      <h3>${esc(l.cim)}</h3>
+      <p>${esc(elso)}</p>${tobbi ? `
+      <details><summary>${esc(m.tobb)}</summary><p>${esc(tobbi)}</p></details>` : ''}${l.link && href[l.link] ? `
+      <a class="fx-btn" href="${esc(href[l.link])}"${eszk}><span class="fx-btn-l">${esc(gomb[l.link])}</span></a>` : ''}
     </li>`;
-  return `<style id="vgCss">${CSS}</style>
-<div class="fx-page vg-page">
-  <section class="fx-top">
-    <div class="fx-top-t">
+  };
+  return {
+    css: MUHELY_CSS,
+    fejlec: `<section class="mh-fej">
       <p class="fx-badges"><span class="fx-beta">🧪 ${esc(sz.beta)}</span></p>
       <h1 class="fx-h1">${esc(m.h1)}</h1>
       <p class="fx-lead">${esc(m.lead)}</p>
-    </div>
-    ${muhelyLap(m)}
-  </section>
-  ${szerkKartya}
-  <ol class="mh-lepesek" aria-label="${esc(m.lepesCim)}">
+  </section>`,
+    csempek: `<section aria-labelledby="mhLepesek">
+  <h2 class="mh-cim" id="mhLepesek">${esc(m.lepesCim)}</h2>
+  <ol class="mh-lepesek">
     ${m.lepesek.map(lepes).join('\n    ')}
   </ol>
+  </section>
   <section class="mh-halado" aria-labelledby="mhHalado">
     <h2 id="mhHalado">${esc(m.haladok.cim)}</h2>
     <p>${esc(m.haladok.szoveg)}</p>
-  </section>
+  </section>`
+  };
+}
+
+/** A lépések gombja a lapon ülő szerkesztő megfelelő eszközét is kiválasztja (csak asztalon, ahol az eszközlista látszik). */
+const MUHELY_JS = "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-mh-eszk]');if(!a||!window.matchMedia('(min-width: 1024px)').matches)return;var g=document.querySelector('#szEszkozok [data-eszk=\"'+a.getAttribute('data-mh-eszk')+'\"]');if(g&&g.getAttribute('aria-expanded')!=='true')g.click();});";
+
+/** A szerkesztőbe ágyazáshoz (szerkesztoHtml `beagyazva`): a szerkesztő fölé és alá kerülő rész. */
+export function muhelyBeagyazva(sz, opts) {
+  const r = muhelyReszek(sz, opts);
+  return { fejlec: `<style id="mhCss">${r.css}</style>\n  ` + r.fejlec, utana: r.csempek + `\n  <script>${MUHELY_JS}</script>` };
+}
+
+/** A /creators lap a szerkesztőablak NÉLKÜL (SZERKESZTO_BE = false): a lépések a külön eszközoldalra visznek; szkriptet nem tölt. */
+export function muhelyHtml(sz, { hirdetes = '', ...opts } = {}) {
+  const r = muhelyReszek(sz, opts);
+  return `<style id="vgCss">${CSS}</style>
+<div class="fx-page vg-page">
+  ${r.fejlec}
+  ${r.csempek}
   ${hirdetes}
 </div>`;
 }

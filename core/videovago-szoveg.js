@@ -82,19 +82,16 @@ const EN = {
     lic: 'Open-source parts used here:'
   },
   // A Kreátor-műhely (/creators): 9 lépés, CSAK általános, platformfüggetlen gyakorlati tipp (terv 9/b 2.).
-  // link: 'pb' = Promptépítő, 'vago' = a szerkesztő (/video-cutter). `szerk` = a szerkesztő-kártya a lap tetején; az ESZKÖZÖK nevét
-  // nem itt írjuk: a kártya a szerkesztő saját listájából veszi (szerkeszto-oldal.js muhelySzerkKartya, 12-28). Lépésenként 2–4 mondat (nem vékony tartalom).
+  // link: 'pb' = Promptépítő, 'vago' = a szerkesztő (/video-cutter). A szerkesztő 12-28 óta MAGÁN a /creators lapon ül (szerkesztoHtml `beagyazva`).
   muhely: {
     name: 'Creator Workshop', emoji: '🎬', menu: 'Make Videos',
     card: 'Nine simple steps from idea to finished video, with a free video and photo editor built in.',
     title: 'Creator Workshop: 9 Simple Steps From Idea to Finished Video',
     meta: 'Nine steps from idea to finished video: idea, recording, sound, cutting, captions, upright format, voice-over, AI label and posting — with practical tips.',
     h1: 'Creator workshop: from idea to finished video',
-    lead: 'Whether you film with a phone or a camera, these nine steps take you from the first idea to posting. Each one has short, practical tips, and a few come with a free tool built right in.',
-    szerk: { cim: 'Edit your video or photo right here', szoveg: 'Pick a file, tap what you want, and download the result. It is free, there is nothing to install, and your file never leaves your device.',
-      foto: 'With a photo: take out the background or remove an object' },
+    lead: 'Edit your video or photo right here on this page. Below the editor, nine short steps take you from the first idea to posting.',
     lepesCim: 'The nine steps',
-    vagoBtn: 'Open the editor', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup', cimkeBtn: 'Check if you need an AI label',
+    vagoBtn: 'Go to the editor', tobb: 'More tips', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup', cimkeBtn: 'Check if you need an AI label',
     lepesek: [
       { ikon: '💡', cim: 'Start with one idea', link: 'pb',
         szoveg: 'Pick one idea for one video. Write it as a few short sentences you can say out loud, with the main point first. If you want help shaping the script, the Prompt Builder turns a rough idea into a clear request for an AI assistant.' },
@@ -371,11 +368,9 @@ const HU = {
     title: 'Kreátor-műhely: 9 lépés az ötlettől a kész videóig',
     meta: 'Kilenc lépés az ötlettől a kész videóig: ötlet, felvétel, hang, vágás, felirat, álló formátum, narráció, MI-jelölés és posztolás — gyakorlati tippekkel.',
     h1: 'Kreátor-műhely: az ötlettől a kész videóig',
-    lead: 'Akár telefonnal, akár kamerával forgatsz, ez a kilenc lépés végigvezet az ötlettől a posztolásig. Mindegyikhez rövid, gyakorlati tippet kapsz, néhányhoz pedig ingyenes, beépített eszközt is.',
-    szerk: { cim: 'Szerkeszd itt a videódat vagy a fotódat', szoveg: 'Válassz egy fájlt, koppints arra, amit szeretnél, és töltsd le a kész változatot. Ingyenes, nem kell telepíteni semmit, és a fájlod nem hagyja el az eszközödet.',
-      foto: 'Fotón: a háttér kivétele, tárgyak eltüntetése' },
+    lead: 'Itt, ezen az oldalon megszerkesztheted a videódat vagy a fotódat. A szerkesztő alatt kilenc rövid lépés vezet végig az ötlettől a posztolásig.',
     lepesCim: 'A kilenc lépés',
-    vagoBtn: 'Megnyitom a szerkesztőt', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást', cimkeBtn: 'Megnézem, kell-e MI-címke',
+    vagoBtn: 'Ugrás a szerkesztőhöz', tobb: 'Bővebben', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást', cimkeBtn: 'Megnézem, kell-e MI-címke',
     lepesek: [
       { ikon: '💡', cim: 'Indulj egyetlen ötlettel', link: 'pb',
         szoveg: 'Válassz egy ötletet egyetlen videóhoz. Írd le néhány rövid mondatban, amit hangosan is el tudsz mondani, és a lényeggel kezdj. Ha segítség kell a forgatókönyvhöz, a Promptépítő a nyers ötletedből világos kérést formál egy MI-asszisztensnek.' },
@@ -647,11 +642,9 @@ const ES = {
     title: 'Taller para creadores: 9 pasos de la idea al vídeo terminado',
     meta: 'Nueve pasos de la idea al vídeo terminado: idea, grabación, sonido, corte, subtítulos, formato vertical, locución, aviso de IA y publicación, con consejos prácticos.',
     h1: 'Taller para creadores: de la idea al vídeo terminado',
-    lead: 'Ya sea que grabes con el teléfono o con una cámara, estos nueve pasos te acompañan desde la primera idea hasta la publicación. Cada uno trae consejos breves y prácticos, y algunos incluyen una herramienta gratuita integrada.',
-    szerk: { cim: 'Edita aquí tu vídeo o tu foto', szoveg: 'Elige un archivo, toca lo que quieras hacer y descarga el resultado. Es gratis, no hay que instalar nada y tu archivo nunca sale de tu dispositivo.',
-      foto: 'Con una foto: quita el fondo o elimina un objeto' },
+    lead: 'Edita tu vídeo o tu foto aquí mismo, en esta página. Debajo del editor, nueve pasos breves te llevan de la primera idea a la publicación.',
     lepesCim: 'Los nueve pasos',
-    vagoBtn: 'Abrir el editor', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio', cimkeBtn: 'Comprobar si necesito etiqueta de IA',
+    vagoBtn: 'Ir al editor', tobb: 'Más consejos', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio', cimkeBtn: 'Comprobar si necesito etiqueta de IA',
     lepesek: [
       { ikon: '💡', cim: 'Empieza con una sola idea', link: 'pb',
         szoveg: 'Elige una idea para un solo vídeo. Escríbela en unas frases cortas que puedas decir en voz alta, con lo más importante primero. Si quieres ayuda con el guion, el Creador de prompts convierte una idea sin pulir en una petición clara para un asistente de IA.' },

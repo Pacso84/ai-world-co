@@ -752,7 +752,7 @@ const HATTER_CSS = szinCss({ hatter: HATTER_SZIN }) + `
 /**
  * A szerkesztőablakos /video-cutter lap törzse (a pageShell <main>-jébe).
  * @param {object} sz  vagoSzoveg(lang)
- * @param {{lp?: string, hirdetes?: string, vezerlo?: string}} [opts]  vezerlo: a vezérlő címe (élesben a verziózott mappából, core/videovago-lib.js); lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
+ * @param {{lp?: string, hirdetes?: string, vezerlo?: string, beagyazva?: {fejlec: string, utana: string}}} [opts]  beagyazva: a Kreátor-műhelyben (12-28) a saját fejléc helyett `fejlec`, a szerkesztő és a hirdetés közé `utana`; vezerlo: a vezérlő címe (élesben a verziózott mappából, core/videovago-lib.js); lp: nyelvi előtag (pl. '/hu'); hirdetes: a kész hirdetés-blokk (core/ads.js)
  */
 /** A lap szövegei; a fotó móddal (core/foto-oldal.js fotoResz) a cím, a gomb és az adatvédelem a fotót is említi; `hatter`: a videó-háttércsere szövegeivel. */
 export const szerkSzoveg = (sz, foto, hatter = VIDEO_HATTER_BE) => {
@@ -762,43 +762,7 @@ export const szerkSzoveg = (sz, foto, hatter = VIDEO_HATTER_BE) => {
   return { ...s, priv: s.priv + ' ' + priv, eszk: { ...s.eszk, hatter: { ...h, opc: { ki: h.ki, elmosas: h.elmosas, szin: h.szin, kep: h.kep } } } };
 };
 
-/** 🎬 A Kreátor-műhely szerkesztő-kártyájának stílusa (12-28). */
-const MUHELY_CSS = `
-.mhs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px 30px; align-items: center; margin: 22px 0 6px; padding: 26px; border: 2px solid var(--ink); border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: 7px 7px 0 var(--accent); }
-.mhs h2 { margin: 0 0 10px; font-family: 'Schibsted Grotesk', sans-serif; font-size: clamp(23px, 3vw, 29px); font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; }
-.mhs p { margin: 0; font-size: 16.5px; line-height: 1.55; }
-.mhs .fx-btn { margin-top: 18px; min-height: 52px; padding-inline: 28px; font-size: 17px; text-decoration: none; }
-.mhs ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; margin: 0; padding: 0; list-style: none; }
-.mhs li { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
-.mhs-ik { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: var(--sz-c); color: var(--sz-c-ra); }
-.mhs-ik .sz-i { width: 28px; height: 28px; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.mhs .mhs-foto { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-strong); font-size: 15px; font-weight: 600; }
-@media (max-width: 760px) { .mhs { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; box-shadow: 5px 5px 0 var(--accent); margin-right: 5px; } .mhs .fx-btn { display: flex; justify-content: center; } }
-@media (max-width: 359px) { .mhs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-`;
-
-/**
- * 🎬 A szerkesztő kártyája a Kreátor-műhely (/creators) tetején. Az eszközök neve, ikonja és színe a SZERKESZTŐ saját listájából
- * jön (ESZKOZOK + háttér), ezért új eszköznél magától bővül. MIÉRT: 12-28-án a user vette észre, hogy a műhely még a régi
- * „Videóvágót” és három eszközt ígért, miközben a szerkesztő már hét eszközzel és fotó móddal élt.
- */
-export function muhelySzerkKartya(sz, foto, { href, hatter = VIDEO_HATTER_BE } = {}) {
-  const s = szerkSzoveg(sz, foto, hatter), m = sz.muhely;
-  return `<style id="mhsCss">${szinCss({ ...ESZK_SZIN, ...(hatter ? { hatter: HATTER_SZIN } : {}) })}${MUHELY_CSS}</style>
-  <section class="mhs" aria-labelledby="mhsCim">
-    <div>
-      <h2 id="mhsCim">${esc(m.szerk.cim)}</h2>
-      <p>${esc(m.szerk.szoveg)}</p>
-      <a class="fx-btn" href="${esc(href)}"><span class="fx-btn-l">${esc(m.vagoBtn)}</span></a>
-    </div>
-    <div>
-      <ul>${eszkozok(hatter).map(e => `<li class="sz-t-${e.id}" data-eszk="${e.id}"><span class="mhs-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>${foto ? `
-      <p class="mhs-foto"><span aria-hidden="true">🖼️</span> ${esc(m.szerk.foto)}</p>` : ''}
-    </div>
-  </section>`;
-}
-
-export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO, foto = null, videoHatter } = {}) {
+export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO, foto = null, videoHatter, beagyazva = null } = {}) {
   const hatter = videoHatter ?? VIDEO_HATTER_BE, ESZK = eszkozok(hatter);
   const v = foto ? { ...sz.vago, ...foto.igeret } : sz.vago, s = szerkSzoveg(sz, foto, hatter);
   // a vezérlő minden szövegét az oldalból kapja (nem tölt le semmit), JSON-ként: a teljes `szerk` + a régi `vago`
@@ -821,7 +785,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       </section>`;
   return `<style id="szCss">${CSS}${foto ? foto.css : ''}${hatter ? HATTER_CSS : ''}</style>
 <div class="fx-page sz-page">
-  <a class="fx-vissza-link" href="${lp}/${VAGO_UTAK.muhely}">← ${esc(v.back)}</a>
+  ${beagyazva ? beagyazva.fejlec : `<a class="fx-vissza-link" href="${lp}/${VAGO_UTAK.muhely}">← ${esc(v.back)}</a>
   <section class="fx-top sz-top">
     <div class="fx-top-t">
       <p class="fx-badges"><span class="fx-badge"><span aria-hidden="true">🔒</span> ${esc(v.badge)}</span><span class="fx-beta">🧪 ${esc(sz.beta)}</span></p>
@@ -832,7 +796,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       <span class="fx-akta-fej"><span class="fx-akta-ai">AI</span>${esc(cimNev)}</span>
       <ul class="sz-akta-sor">${ESZK.map(e => `<li class="sz-t-${e.id}"${e.alap !== 'ki' ? ' data-be' : ''}><span class="sz-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>
     </div>
-  </section>
+  </section>`}
   <p class="sz-hiany" id="vgHiany" role="alert" hidden data-betoltes="${esc(v.betoltesHiba)}">${esc(v.hiany)}</p>
   <div class="sz-hiany" id="vgInApp" role="alert" hidden>
     <p>${esc(v.inApp)}</p>
@@ -922,7 +886,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
       </div>
     </div>${foto ? '\n    ' + foto.html : ''}
   </div>
-  <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}${hatter ? ' ' + esc(sz.videoHatter.igeret) : ''}</p>
+  <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}${hatter ? ' ' + esc(sz.videoHatter.igeret) : ''}</p>${beagyazva ? '\n  ' + beagyazva.utana : ''}
   ${hirdetes}
   <p class="sz-lab">${esc(v.lic)} ${[...LICENCEK, ...(foto ? foto.licencek : []), ...(hatter ? HATTER_LICENCEK : [])].map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
 </div>

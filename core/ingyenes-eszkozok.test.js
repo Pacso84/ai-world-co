@@ -261,7 +261,7 @@ t('🎬 a beágyazott szkript: ES5, több célcsoport, ?cel= mélylink', () => {
 t('🎬 a build: kreator: KREATOR_MUHELY_BE-ből, a műhely pbHref-je ?cel=script-tel végződik', () => {
   const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
   assert.match(b, /promptEpitoHtml\(sz, \{[^}\n]*kreator: KREATOR_MUHELY_BE[^}\n]*\}\)/);
-  assert.match(b, /pbHref: `\$\{lp\}\/\$\{ESZKOZ_UTAK\.pb\}\?cel=script`/);
+  assert.match(b, /pbHref = `\$\{lp\}\/\$\{ESZKOZ_UTAK\.pb\}\?cel=script`/);
 });
 
 if (hiba) { console.log(`\n❌ ingyenes-eszkozok.test: ${hiba} hiba`); process.exit(1); }

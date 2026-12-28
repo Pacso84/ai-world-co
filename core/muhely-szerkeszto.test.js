@@ -4,27 +4,43 @@
 import assert from 'assert/strict';
 import { readFileSync } from 'fs';
 import { vagoSzoveg } from './videovago-szoveg.js';
-import { muhelyHtml } from './videovago-oldal.js';
-import { muhelySzerkKartya, szerkSzoveg, szerkesztoHtml, SZERKESZTO_BE, esc } from './szerkeszto-oldal.js';
+import { muhelyBeagyazva } from './videovago-oldal.js';
+import { szerkesztoHtml, SZERKESZTO_BE } from './szerkeszto-oldal.js';
+import { szerkesztoElrendezesEllenorzes } from './output-guard.js';
 import { fotoResz } from './foto-oldal.js';
 
 let ok = 0, bukott = 0;
 const t = (nev, fn) => { try { fn(); ok++; console.log('  ✅ ' + nev); } catch (e) { bukott++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
 const REGI = /videóvágó|video cutter|cortador de v[ií]deo/i;
-const lap = ny => { const sz = vagoSzoveg(ny), href = (ny === 'en' ? '' : '/' + ny) + '/video-cutter';
-  return { sz, href, h: muhelyHtml(sz, { vagoHref: href, pbHref: '/pb', szerkKartya: muhelySzerkKartya(sz, fotoResz(ny), { href }) }) }; };
+const HIRDETES = '<ins class="adsbygoogle"></ins>';
+const db = (re, x) => (x.match(re) || []).length;
+const lap = ny => { const sz = vagoSzoveg(ny);
+  return { sz, h: szerkesztoHtml(sz, { foto: fotoResz(ny), hirdetes: HIRDETES, beagyazva: muhelyBeagyazva(sz, { pbHref: '/pb', cimkeHref: '/ai-label' }) }) }; };
+const panelek = h => [...h.matchAll(/<section class="sz-p [^>]*data-panel="([a-z]+)"/g)].map(m => m[1]);
 
-t('a műhely minden eszközt felsorol, ami az élő szerkesztőben van — ugyanazzal a névvel', () => {
+t('a szerkesztő MAGÁN a műhely lapján ül, minden eszközével (user 12-28: „ugyanezen az oldalon”)', () => {
   for (const ny of ['en', 'hu', 'es']) {
-    const { sz, h, href } = lap(ny), foto = fotoResz(ny), s = szerkSzoveg(sz, foto);
-    // a szerkesztő KÉSZ (videós) lapjából olvassuk ki az eszközöket, nem a közös listából; a fotó mód paneljei külön sorban állnak
-    const elo = [...new Set([...szerkesztoHtml(sz).matchAll(/<section class="sz-p [^>]*data-panel="([a-z]+)"/g)].map(m => m[1]))];
-    const muhely = [...h.matchAll(/<li class="sz-t-[a-z]+" data-eszk="([a-z]+)"/g)].map(m => m[1]);
-    assert.ok(elo.length >= 7, ny + ': az élő szerkesztőből csak ' + elo.length + ' eszköz olvasható ki');
-    assert.deepEqual(muhely, elo, ny + ': a műhely eszközlistája eltér a szerkesztőétől');
-    for (const id of elo) assert.ok(h.includes('</span>' + esc(s.eszk[id].nev) + '</li>'), ny + ': hiányzik a neve: ' + id);
-    assert.ok(h.includes('class="fx-btn" href="' + href + '"'), ny + ': nincs gomb a szerkesztőre');
-    assert.ok(h.includes(esc(sz.muhely.szerk.foto)), ny + ': a fotó mód nincs megemlítve');
+    const { sz, h } = lap(ny), kulon = szerkesztoHtml(sz, { foto: fotoResz(ny) });
+    assert.ok(panelek(kulon).length >= 7, ny + ': a szerkesztő eszközei nem olvashatók ki');
+    assert.deepEqual(panelek(h), panelek(kulon), ny + ': a műhely szerkesztőjéből hiányzik eszköz');
+    const [app, csempe, hird] = [h.indexOf('id="szApp"'), h.indexOf('class="mh-lepesek"'), h.indexOf('adsbygoogle')];
+    assert.ok(app > 0 && h.indexOf('<h1') < app && app < csempe && csempe < hird, ny + ': a sorrend nem fejléc → szerkesztő → csempék → hirdetés');
+    assert.equal(db(/<h1[\s>]/g, h), 1, ny + ': H1');
+    assert.equal(szerkesztoElrendezesEllenorzes([{ f: ny, h }]), null, ny + ': a kimenet-őr szerint rossz az elrendezés');
+    const idk = [...h.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(idk).size, idk.length, ny + ': kettős id');
+  }
+});
+
+t('kilenc csempe; a szerkesztős lépések a lapon ülő szerkesztőre visznek, létező eszközre', () => {
+  for (const ny of ['en', 'hu', 'es']) {
+    const { h } = lap(ny), cs = [...h.matchAll(/<li class="mh-lepes">[\s\S]*?<\/li>/g)].map(m => m[0]);
+    assert.equal(cs.length, 9, ny);
+    assert.equal(/href="[^"]*video-cutter/.test(h), false, ny + ': a műhely másik oldalra küld a szerkesztőért');
+    const eszk = [...h.matchAll(/href="#szApp" data-mh-eszk="([a-z]+)"/g)].map(m => m[1]);
+    assert.deepEqual(eszk, ['zaj', 'csend', 'felirat'], ny);
+    for (const e of eszk) assert.ok(panelek(h).includes(e), ny + ': nincs ilyen eszköz: ' + e);
+    for (const c of cs) assert.ok(/<p>[^<]{20,}<\/p>/.test(c) && /<details><summary>[^<]+<\/summary><p>[^<]{20,}<\/p>/.test(c), ny + ': hiányos csempe');
   }
 });
 
@@ -35,11 +51,11 @@ t('a régi „Videóvágó” név sehol nincs a műhelyben, a kártyáin és az
   }
 });
 
-t('a build átadja a kártyát a műhelynek, és a Rólunk lap is a mai nevet írja', () => {
+t('a build a szerkesztőt a műhelybe ágyazza, és a Rólunk lap is a mai nevet írja', () => {
   const b = readFileSync(new URL('../website/build.js', import.meta.url), 'utf8');
   const f = b.slice(b.indexOf('function buildCreatorsPage'), b.indexOf('function buildAiLabelPage'));
   assert.equal((REGI.exec((b.match(/aboutToolsP: '[^']*'/g) || []).join(' ')) || [])[0], undefined, 'a Rólunk lap a régi nevet írja');
-  assert.ok(SZERKESZTO_BE && /szerkKartya: SZERKESZTO_BE \? muhelySzerkKartya\(sz, fotoResz\(LANG\)/.test(f), 'a buildCreatorsPage nem adja át a szerkKartya-t');
+  assert.ok(SZERKESZTO_BE && /beagyazva: muhelyBeagyazva\(sz/.test(f), 'a buildCreatorsPage nem ágyazza be a szerkesztőt');
 });
 
 console.log(`\n${ok} rendben, ${bukott} bukott`);
