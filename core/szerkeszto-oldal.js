@@ -762,6 +762,41 @@ export const szerkSzoveg = (sz, foto, hatter = VIDEO_HATTER_BE) => {
   return { ...s, priv: s.priv + ' ' + priv, eszk: { ...s.eszk, hatter: { ...h, opc: { ki: h.ki, elmosas: h.elmosas, szin: h.szin, kep: h.kep } } } };
 };
 
+/** 🎬 A Kreátor-műhely szerkesztő-kártyájának stílusa (12-28). */
+const MUHELY_CSS = `
+.mhs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px 30px; align-items: center; margin: 22px 0 6px; padding: 26px; border: 2px solid var(--ink); border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: 7px 7px 0 var(--accent); }
+.mhs h2 { margin: 0 0 10px; font-family: 'Schibsted Grotesk', sans-serif; font-size: clamp(23px, 3vw, 29px); font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; }
+.mhs p { margin: 0; font-size: 16.5px; line-height: 1.55; }
+.mhs .fx-btn { margin-top: 18px; min-height: 52px; padding-inline: 28px; font-size: 17px; text-decoration: none; }
+.mhs ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; margin: 0; padding: 0; list-style: none; }
+.mhs li { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.mhs-ik { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: var(--sz-c); color: var(--sz-c-ra); }
+.mhs-ik .sz-i { width: 28px; height: 28px; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mhs .mhs-foto { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-strong); font-size: 15px; font-weight: 600; }
+@media (max-width: 760px) { .mhs { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; box-shadow: 5px 5px 0 var(--accent); margin-right: 5px; } .mhs .fx-btn { display: flex; justify-content: center; } }
+`;
+
+/**
+ * 🎬 A szerkesztő kártyája a Kreátor-műhely (/creators) tetején. Az eszközök neve, ikonja és színe a SZERKESZTŐ saját listájából
+ * jön (ESZKOZOK + háttér), ezért új eszköznél magától bővül. MIÉRT: 12-28-án a user vette észre, hogy a műhely még a régi
+ * „Videóvágót” és három eszközt ígért, miközben a szerkesztő már hét eszközzel és fotó móddal élt.
+ */
+export function muhelySzerkKartya(sz, foto, { href, hatter = VIDEO_HATTER_BE } = {}) {
+  const s = szerkSzoveg(sz, foto, hatter), m = sz.muhely;
+  return `<style id="mhsCss">${szinCss({ ...ESZK_SZIN, ...(hatter ? { hatter: HATTER_SZIN } : {}) })}${MUHELY_CSS}</style>
+  <section class="mhs" aria-labelledby="mhsCim">
+    <div>
+      <h2 id="mhsCim">${esc(m.szerk.cim)}</h2>
+      <p>${esc(m.szerk.szoveg)}</p>
+      <a class="fx-btn" href="${esc(href)}"><span class="fx-btn-l">${esc(m.vagoBtn)}</span></a>
+    </div>
+    <div>
+      <ul>${eszkozok(hatter).map(e => `<li class="sz-t-${e.id}" data-eszk="${e.id}"><span class="mhs-ik">${IKON[e.id]}</span>${esc(s.eszk[e.id].nev)}</li>`).join('')}</ul>${foto ? `
+      <p class="mhs-foto"><span aria-hidden="true">🖼️</span> ${esc(m.szerk.foto)}</p>` : ''}
+    </div>
+  </section>`;
+}
+
 export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZERLO, foto = null, videoHatter } = {}) {
   const hatter = videoHatter ?? VIDEO_HATTER_BE, ESZK = eszkozok(hatter);
   const v = foto ? { ...sz.vago, ...foto.igeret } : sz.vago, s = szerkSzoveg(sz, foto, hatter);

@@ -304,13 +304,14 @@ function muhelyLap(m) {
 }
 
 /**
- * A /creators (Kreátor-műhely) lap törzse: 9 lépés, az 1. a Promptépítőre, a 3. a Videóvágó hangtisztítására, a 4–5. a Videóvágóra mutat.
+ * A /creators (Kreátor-műhely) lap törzse: 9 lépés, az 1. a Promptépítőre, a 3–5. a szerkesztőre mutat; fölöttük a szerkesztő-kártya.
  * A kilenc lépés csak általános, platformfüggetlen gyakorlati tipp (terv 9/b 2.) — szkriptet nem tölt.
  * @param {object} sz  vagoSzoveg(lang)
  * @param {{lp?: string, hirdetes?: string, vagoHref: string, pbHref: string}} opts
+ *   szerkKartya: a szerkesztő kész kártyája (szerkeszto-oldal.js muhelySzerkKartya; azért kapjuk, mert az a modul importálja ezt)
  *   hirdetes: a kész hirdetés-blokk; vagoHref / pbHref: a két eszköz nyelvi előtaggal ellátott útvonala
  */
-export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref, cimkeHref = '' } = {}) {
+export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref, cimkeHref = '', szerkKartya = '' } = {}) {
   const m = sz.muhely;
   // a 3. lépés (hang) a szerkesztőhöz visz (12-25: a régi vágó #vgTisztit horgonya az új szerkesztőben nem létezik)
   // 🏷️ 2026-12-08: a 8. lépés (MI-címke) gombja CSAK, ha a build átadja a cimkeHref-et (MI_CIMKE_BE) — nélküle nincs gomb
@@ -331,6 +332,7 @@ export function muhelyHtml(sz, { lp = '', hirdetes = '', vagoHref, pbHref, cimke
     </div>
     ${muhelyLap(m)}
   </section>
+  ${szerkKartya}
   <ol class="mh-lepesek" aria-label="${esc(m.lepesCim)}">
     ${m.lepesek.map(lepes).join('\n    ')}
   </ol>
