@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Forrás-bizonyítvány: frissesség + termés + megbízhatóság forrásonként. Gyártja: core/source-report-card.js",
-    "updated": "2026-12-28T11:20:34.136Z",
+    "updated": "2026-12-28T11:50:59.521Z",
     "thresholds": {
       "DEAD_FEED_DAYS": 365,
       "MIN_SAMPLE": 8,
@@ -652,7 +652,7 @@
     },
     "xai-news": {
       "name": "xAI (hivatalos, Google News szűrve)",
-      "feedAgeDays": 3,
+      "feedAgeDays": null,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -665,7 +665,7 @@
     },
     "perplexity-news": {
       "name": "Perplexity (hivatalos, Google News szűrve)",
-      "feedAgeDays": 1,
+      "feedAgeDays": null,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
@@ -791,7 +791,7 @@
     },
     "qwen-news": {
       "name": "Qwen / Alibaba (hivatalos, Google News szűrve)",
-      "feedAgeDays": 1,
+      "feedAgeDays": null,
       "published30d": 0,
       "published30dAfterAgeGuard": 0,
       "truthBlocks": 0,
@@ -881,14 +881,14 @@
     },
     "picsart": {
       "name": "PicsArt Blog (hivatalos)",
-      "feedAgeDays": 3,
-      "published30d": 17,
-      "published30dAfterAgeGuard": 17,
+      "feedAgeDays": 0,
+      "published30d": 18,
+      "published30dAfterAgeGuard": 18,
       "truthBlocks": 0,
       "truthUnfixed": 0,
-      "totalAttempts": 13,
+      "totalAttempts": 14,
       "alreadyDisabled": false,
-      "lastArticle": "2026-12-27",
+      "lastArticle": "2026-12-28",
       "verdict": "ok",
       "reason": ""
     },
