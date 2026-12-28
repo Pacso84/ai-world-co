@@ -90,7 +90,7 @@ const EN = {
     meta: 'Nine steps from idea to finished video: idea, recording, sound, cutting, captions, upright format, voice-over, AI label and posting — with practical tips.',
     h1: 'Creator workshop: from idea to finished video',
     lead: 'Nine short steps take you from the first idea to posting. Right below them, on this same page, you can edit your video or photo.',
-    szerkCim: 'Now edit your video or photo',
+    szerkCim: 'Now edit your video or photo', kepJel: 'The pictures were made with AI.',
     lepesCim: 'The nine steps',
     vagoBtn: 'Go to the editor', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup', cimkeBtn: 'Check if you need an AI label',
     lepesek: [
@@ -370,7 +370,7 @@ const HU = {
     meta: 'Kilenc lépés az ötlettől a kész videóig: ötlet, felvétel, hang, vágás, felirat, álló formátum, narráció, MI-jelölés és posztolás — gyakorlati tippekkel.',
     h1: 'Kreátor-műhely: az ötlettől a kész videóig',
     lead: 'Kilenc rövid lépés vezet végig az ötlettől a posztolásig. Alattuk, ugyanezen az oldalon meg is szerkesztheted a videódat vagy a fotódat.',
-    szerkCim: 'Most szerkeszd meg a videódat vagy a fotódat',
+    szerkCim: 'Most szerkeszd meg a videódat vagy a fotódat', kepJel: 'A képek MI-vel készültek.',
     lepesCim: 'A kilenc lépés',
     vagoBtn: 'Ugrás a szerkesztőhöz', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást', cimkeBtn: 'Megnézem, kell-e MI-címke',
     lepesek: [
@@ -645,7 +645,7 @@ const ES = {
     meta: 'Nueve pasos de la idea al vídeo terminado: idea, grabación, sonido, corte, subtítulos, formato vertical, locución, aviso de IA y publicación, con consejos prácticos.',
     h1: 'Taller para creadores: de la idea al vídeo terminado',
     lead: 'Nueve pasos breves te llevan de la primera idea a la publicación. Justo debajo, en esta misma página, puedes editar tu vídeo o tu foto.',
-    szerkCim: 'Ahora edita tu vídeo o tu foto',
+    szerkCim: 'Ahora edita tu vídeo o tu foto', kepJel: 'Las imágenes se crearon con IA.',
     lepesCim: 'Los nueve pasos',
     vagoBtn: 'Ir al editor', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio', cimkeBtn: 'Comprobar si necesito etiqueta de IA',
     lepesek: [

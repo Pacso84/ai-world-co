@@ -114,19 +114,20 @@ const MUHELY_CSS = `/* — a Kreátor-műhely (/creators) csempéi (12-28, user:
 .mh-lepes summary { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 9px; cursor: pointer; list-style: none; border-radius: 14px; }
 .mh-lepes summary::-webkit-details-marker { display: none; }
 .mh-lepes summary:focus-visible { outline: 3px solid var(--accent, #5f8a76); outline-offset: 4px; }
-.mh-kocka { position: relative; display: block; overflow: hidden; height: 92px; border-radius: 14px; background: var(--mh-c); }
-.mh-kocka svg { display: block; width: 100%; height: 100%; }
-.mh-kocka::after { content: '+'; position: absolute; top: 7px; right: 7px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, .3); color: #fff; font: 700 16px/1 system-ui, sans-serif; }
+.mh-kocka { position: relative; display: block; overflow: hidden; height: 122px; border-radius: 14px; background: var(--mh-c); }
+.mh-kocka img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mh-jel { margin: -8px 0 0; font-size: 13.5px; color: var(--muted, #666); }
+.mh-kocka::after { content: '+'; position: absolute; z-index: 2; top: 7px; right: 7px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, .3); color: #fff; font: 700 16px/1 system-ui, sans-serif; }
 .mh-lepes summary:hover .mh-kocka::after { background: rgba(0, 0, 0, .55); }
 .mh-lepes details[open] .mh-kocka::after { content: '–'; }
 .mh-lepes h3 { margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 16.5px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink, #1c1c1c); }
 .mh-lepes details:not([open]) .mh-elso { display: none; }
 .mh-lepes details[open] { padding: 14px; border-radius: 18px; background: var(--card, #fff); }
-.mh-lepes details[open] summary { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; row-gap: 5px; }
-.mh-lepes details[open] .mh-kocka { grid-row: 1 / span 2; height: 62px; }
+.mh-lepes details[open] summary { grid-template-columns: 148px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; row-gap: 5px; }
+.mh-lepes details[open] .mh-kocka { grid-row: 1 / span 2; height: 84px; }
 .mh-lepes details[open] h3 { font-size: 21px; }
 .mh-elso { font-size: 16px; line-height: 1.5; color: var(--ink, #1c1c1c); }
-.mh-tobbi { padding-left: 122px; }
+.mh-tobbi { padding-left: 166px; }
 .mh-tobbi p { max-width: 72ch; margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink, #1c1c1c); }
 .mh-tobbi .fx-btn { margin-top: 12px; min-height: 46px; padding-inline: 18px; font-size: 15px; text-decoration: none; }
 .mh-halado { margin: 24px 0 8px; padding: 18px 20px; border: 2px dashed var(--line-strong, #bbb); border-radius: 16px; background: var(--paper-2, #f6f6f3); }
@@ -135,7 +136,7 @@ const MUHELY_CSS = `/* — a Kreátor-műhely (/creators) csempéi (12-28, user:
 @media (max-width: 1023px) { .mh-lepesek { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mh-lepes.mh-lepes { grid-column: span 1; } }
 @media (max-width: 640px) {
   .mh-lepesek { gap: 14px 9px; } .mh-cim { margin: 24px 0 12px; }
-  .mh-kocka { height: 66px; border-radius: 12px; }
+  .mh-kocka { height: 76px; border-radius: 12px; }
   .mh-kocka::after { top: 4px; right: 4px; width: 18px; height: 18px; font-size: 13px; }
   .mh-lepes summary { row-gap: 6px; }
   .mh-lepes details:not([open]) h3 { font-size: 14px; line-height: 1.2; overflow-wrap: break-word; }
@@ -331,7 +332,7 @@ const LEPES_ESZKOZ = { 2: 'zaj', 3: 'csend', 4: 'felirat' };
 /**
  * A /creators (Kreátor-műhely) részei: a fejléc és a kilenc lépés CSEMPÉKBEN. A szerkesztő a csempék ALÁ kerül, ugyanarra a lapra
  * (12-28, user: „nem kéne külön oldalon megjeleníteni a szerkesztőt, hanem ugyanezen az oldalon”; „a 9 lépést szeretném felülre … vagy nem fogják elolvasni”) — szerkeszto-oldal.js szerkesztoHtml
- * `beagyazva`. TÖMÖR csempe (user 12-28: „telefonon ez nagyon hosszú … az ikonokat kisebbre”): gépen két sor (5 + 4), telefonon 3 × 3, csukva egy rajzolt képkocka (core/muhely-rajzok.js) + cím; a szöveg és a gomb JS nélkül, teljes szélességben nyílik, egyszerre egy. A lépések csak általános, platformfüggetlen tippek (terv 9/b 2.).
+ * `beagyazva`. TÖMÖR csempe (user 12-28: „telefonon ez nagyon hosszú … az ikonokat kisebbre”): gépen két sor (5 + 4), telefonon 3 × 3, csukva egy rajzfilmes képkocka (core/muhely-kepek.js) + cím; a szöveg és a gomb JS nélkül, teljes szélességben nyílik, egyszerre egy. A lépések csak általános, platformfüggetlen tippek (terv 9/b 2.).
  * @param {{pbHref: string, vagoHref?: string, cimkeHref?: string}} opts  vagoHref: a szerkesztő helye ('#szApp' a lapon); cimkeHref nélkül a 8. lépésnek nincs gombja
  */
 export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' } = {}) {
@@ -342,7 +343,7 @@ export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' }
     const [, elso, tobbi] = /^([\s\S]*?[.!?])\s+([\s\S]+)$/.exec(l.szoveg) || [null, l.szoveg, ''];
     const eszk = vagoHref.startsWith('#') && LEPES_ESZKOZ[i] ? ` data-mh-eszk="${LEPES_ESZKOZ[i]}"` : '';
     return `<li class="mh-lepes" style="--mh-c:${LEPES_KOCKA[i].szin};--mh-i:${i}"><details name="mh-lepes">
-      <summary><span class="mh-kocka">${LEPES_KOCKA[i].svg}</span><h3>${i + 1}. ${esc(l.cim)}</h3><span class="mh-elso">${esc(elso)}</span></summary>
+      <summary><span class="mh-kocka">${LEPES_KOCKA[i].html(esc(l.cim))}</span><h3>${i + 1}. ${esc(l.cim)}</h3><span class="mh-elso">${esc(elso)}</span></summary>
       <div class="mh-tobbi">${tobbi ? `<p>${esc(tobbi)}</p>` : ''}${l.link && href[l.link] ? `<a class="fx-btn" href="${esc(href[l.link])}"${eszk}><span class="fx-btn-l">${esc(gomb[l.link])}</span></a>` : ''}</div>
     </details></li>`;
   };
@@ -359,6 +360,7 @@ export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' }
   <ol class="mh-lepesek">
     ${m.lepesek.map(lepes).join('\n    ')}
   </ol>
+  <p class="mh-jel">${esc(m.kepJel)}</p>
   </section>`,
     halado: `<section class="mh-halado" aria-labelledby="mhHalado">
     <h2 id="mhHalado">${esc(m.haladok.cim)}</h2>
@@ -387,4 +389,4 @@ export function muhelyHtml(sz, { hirdetes = '', ...opts } = {}) {
   ${hirdetes}
 </div>`;
 }
-import { LEPES_KOCKA, LEPES_MOZGAS_CSS } from './muhely-rajzok.js';
+import { LEPES_KOCKA, LEPES_MOZGAS_CSS } from './muhely-kepek.js';

@@ -2,7 +2,7 @@
 // MIÉRT: a szerkesztő 12-17…12-27 között hét eszközt, fotó módot és új nevet kapott, a /creators viszont a régi „Videóvágót”
 // ígérte három eszközzel, három nyelven — a user vette észre, egyetlen teszt sem nézte a két lapot EGYÜTT.
 import assert from 'assert/strict';
-import { readFileSync } from 'fs';
+import { readFileSync, existsSync, statSync } from 'fs';
 import { vagoSzoveg } from './videovago-szoveg.js';
 import { muhelyBeagyazva } from './videovago-oldal.js';
 import { szerkesztoHtml, SZERKESZTO_BE } from './szerkeszto-oldal.js';
@@ -36,12 +36,14 @@ t('a szerkesztő MAGÁN a műhely lapján ül, minden eszközével (user 12-28: 
 
 t('kilenc csempe; a szerkesztős lépések a lapon ülő szerkesztőre visznek, létező eszközre', () => {
   for (const ny of ['en', 'hu', 'es']) {
-    const { h } = lap(ny), cs = [...h.matchAll(/<li class="mh-lepes"[^>]*>[\s\S]*?<\/li>/g)].map(m => m[0]);
+    const { sz, h } = lap(ny), cs = [...h.matchAll(/<li class="mh-lepes"[^>]*>[\s\S]*?<\/li>/g)].map(m => m[0]);
     assert.equal(cs.length, 9, ny);
     assert.equal(/href="[^"]*video-cutter/.test(h), false, ny + ': a műhely másik oldalra küld a szerkesztőért');
-    const rajz = cs.map(c => (/<span class="mh-kocka">(<svg[\s\S]*?<\/svg>)/.exec(c) || [])[1]);
-    assert.ok(rajz.every(Boolean) && new Set(rajz).size === 9, ny + ': nem mind a kilenc lépésnek van saját rajza (user 12-28: „nagyon csúnyák”)');
-    assert.ok(rajz.every(x => /class="mm-[a-z]+"/.test(x)) && /prefers-reduced-motion: no-preference\) \{\s*\.mh-lejatszik/.test(h), ny + ': mozdulatlan rajz, vagy a mozgás nem tiszteli a csökkentett mozgást');
+    const kep = cs.map(c => (/<span class="mh-kocka"><img src="([^"]+)" alt="[^"]{5,}"/.exec(c) || [])[1]);
+    assert.ok(new Set(kep).size === 9 && kep.every(k => k && existsSync(new URL('../website' + k, import.meta.url))), ny + ': nem mind a kilenc lépésnek van saját, létező képe');
+    assert.ok(kep.reduce((o, k) => o + statSync(new URL('../website' + k, import.meta.url)).size, 0) < 300_000, 'a kilenc kép együtt túl nagy (telefonon lassú)');
+    assert.ok(sz.muhely.kepJel && h.includes(sz.muhely.kepJel), ny + ': nincs jelölve, hogy a képek MI-vel készültek');
+    assert.ok(/prefers-reduced-motion: no-preference\) \{\s*\.mh-lejatszik/.test(h), ny + ': a mozgás nem tiszteli a csökkentett mozgást');
     const eszk = [...h.matchAll(/href="#szApp" data-mh-eszk="([a-z]+)"/g)].map(m => m[1]);
     assert.deepEqual(eszk, ['zaj', 'csend', 'felirat'], ny);
     for (const e of eszk) assert.ok(panelek(h).includes(e), ny + ': nincs ilyen eszköz: ' + e);
@@ -62,6 +64,7 @@ t('a build a szerkesztőt a műhelybe ágyazza, és a Rólunk lap is a mai nevet
   const f = b.slice(b.indexOf('function buildCreatorsPage'), b.indexOf('function buildAiLabelPage'));
   assert.equal((REGI.exec((b.match(/aboutToolsP: '[^']*'/g) || []).join(' ')) || [])[0], undefined, 'a Rólunk lap a régi nevet írja');
   assert.ok(SZERKESZTO_BE && /beagyazva: muhelyBeagyazva\(sz/.test(f), 'a buildCreatorsPage nem ágyazza be a szerkesztőt');
+  assert.ok(/for \(const dir of \[[^\]]*'muhely'/.test(b), 'a build nem másolja ki a lépések képeit');
 });
 
 console.log(`\n${ok} rendben, ${bukott} bukott`);
