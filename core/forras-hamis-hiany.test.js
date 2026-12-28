@@ -1,7 +1,7 @@
 // A 2026-12-28-i 18 cikkes átnézés VALÓDI hibás mondatai (user: „ezeknek a hibáknak is kell szabály!”)
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { rosszBejelento, hamisHiany, hamisHianyJelzesek, kiadoNevek } from './forras-hamis-hiany.js';
+import { rosszBejelento, hamisUtmutato, hamisHiany, hamisHianyJelzesek, kiadoNevek } from './forras-hamis-hiany.js';
 import { forrasHirJelzesek } from './forras-tema.js';
 import { BLOCKING_CODES } from './auto-check-codes.js';
 import { utmutatoE } from './guide-kind.js';
@@ -40,6 +40,22 @@ t('🕳️ igaz hiány, „though” utáni állítás és feltételes mondat �
   assert.equal(hamisHiany('The announcement does not say when it will arrive.', 'We are testing the tool with partners.').length, 0);
   assert.equal(hamisHiany("The announcement doesn't spell out license terms, though it does say where the model is available now.", 'are available today on Kimi.com').length, 0);
   assert.equal(hamisHiany("If an app you want isn't listed yet, the announcement doesn't say when it will arrive.", 'Available to all Google Workspace customers').length, 0);
+});
+const CANVAS = "Google's own guidance walks through each step. Google's official guide notes that the option can sit under that menu. Google's guide describes it as more complicated than it needs to be.";
+t('📖 Gemini Canvas: Zapier-cikk „Google hivatalos útmutatójaként” → jelez és elutasít', () => {
+  const r = hamisUtmutato(CANVAS, ['https://zapier.com/blog/gemini-canvas'], 'Gemini Canvas: What it is and how to use it By Sara J. Nguyen');
+  assert.equal(r.ceg, 'Google'); assert.equal(r.n, 3); assert.deepEqual(r.kiado, ['zapier']);
+  assert.match(hamisHianyJelzesek(CANVAS, ['https://zapier.com/blog/gemini-canvas'], 'x')[0], /^WRONG_ANNOUNCER: /);
+});
+t('📖 a cég saját oldala, a forrásban említett útmutató és a „nézd meg a súgót” → csend', () => {
+  assert.equal(hamisUtmutato(CANVAS, ['https://blog.google/x'], 'x'), null);
+  assert.equal(hamisUtmutato(CANVAS, ['https://zapier.com/blog/x'], "According to Google's prompting guide, be specific."), null);
+  assert.equal(hamisUtmutato("Check Google's official documentation. See Google's guide before you start.", ['https://zapier.com/blog/x'], 'x'), null);
+});
+t('⬇️ GitHub Copilot app: „nem nevez meg letöltési oldalt” a forrás ellenében → jelez', () => {
+  const f = 'Download the GitHub Copilot app and sign in. Start a local session in a repository you trust.';
+  assert.deepEqual(hamisHiany('The announcement does not name a download page or app store listing for the GitHub Copilot app.', f).map(x => x.tema), ['letöltés']);
+  assert.equal(hamisHiany('The announcement does not name a download page.', 'We are testing an app.').length, 0);
 });
 t('🔌 BEKÖTVE: a hír jelzései közt van, elutasít; útmutatóra nem fut; az író is megkapta a szabályt', () => {
   const j = { article_markdown: YT, original_title: 'x', _meta: { source_links: PICSART } };

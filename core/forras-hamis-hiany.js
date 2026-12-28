@@ -61,10 +61,31 @@ export function rosszBejelento(markdown, linkek) {
   return n >= MIN_IDEGEN ? { kiado, idegen, n } : null;
 }
 
+// „Google's official guide says / Google's own guidance walks through” — kinek a hivatalos útmutatójára hivatkozik?
+const UTMUTATOJA = /\b([A-Z][\w.+-]*)['’]s (?:(?:own|official) )*(?:guide|guidance|documentation|instructions|walkthrough|tutorial)\b[^.!?\n]{0,25}?\b(?:says?|notes?|describes?|explains?|recommends?|warns?|points? out|walks?|calls?|suggests?|states?)\b/g;
+/**
+ * HAMIS HIVATALOS ÚTMUTATÓ (2026-12-28): a Gemini Canvas-cikk forrása a ZAPIER blogja volt, a szöveg mégis négyszer
+ * „Google's official guide”-ra hivatkozott. Jelez, ha az útmutató „gazdája” egyik forráslink kiadója sem, és a
+ * forrás sem beszél az illető cég útmutatójáról. → { ceg, kiado, n } vagy null.
+ */
+export function hamisUtmutato(markdown, linkek, forras) {
+  const cegek = (linkek || []).map(kiadoNevek);
+  if (!cegek.length || cegek.some(c => !c.length) || !String(forras || '').trim()) return null;
+  const db = {};
+  for (const m of String(markdown || '').replace(/^---[\s\S]*?\n---/, '').matchAll(UTMUTATOJA)) {
+    const n = lapos(m[1]);
+    if (cegek.flat().some(c => c.includes(n) || n.includes(c))) continue;
+    if (new RegExp(m[1].replace(/[.+]/g, '\\$&') + String.raw`['’]s (?:\w+ ){0,3}(?:guid|documentation|instructions|walkthrough|tutorial)`, 'i').test(forras)) continue;
+    db[m[1]] = (db[m[1]] || 0) + 1;
+  }
+  const [ceg, n] = Object.entries(db).sort((a, b) => b[1] - a[1])[0] || [];
+  return n >= MIN_IDEGEN ? { ceg, kiado: [...new Set(cegek.flat())], n } : null;
+}
+
 const TAGAD = String.raw`(?:does ?n[o'’]t|do ?n[o'’]t|did ?n[o'’]t|has ?n[o'’]t|have ?n[o'’]t|does not|do not|did not|has not|have not|is not|are not|is ?n[o'’]t|are ?n[o'’]t)`;
 const ALANY = String.raw`(?:[Aa]nnouncement|[Pp]ost|[Bb]log|[Cc]ompany|[Aa]rticle|[Pp]age|[Dd]etails?|[Ss]ource|It|[A-Z][\w.]*[a-z]\w*)`;
 const HIANY = [
-  new RegExp(String.raw`\b${ALANY}\b[^.!?]{0,70}\b${TAGAD}\b\s+(?:yet\s+|every\s+|fully\s+)?(?:say|give|list|spell|include|specif\w*|mention|announced?|share|publish\w*|cover|published yet|confirmed)\b`),
+  new RegExp(String.raw`\b${ALANY}\b[^.!?]{0,70}\b${TAGAD}\b\s+(?:yet\s+|every\s+|fully\s+)?(?:say|give|name|list|spell|include|specif\w*|mention|announced?|share|publish\w*|cover|published yet|confirmed)\b`),
   /\bno (?:word|details?) (?:yet )?(?:on|about)\b/i, /\bnot (?:yet )?(?:been )?(?:announced|published|confirmed)\b/i, /\bNothing is confirmed\b/i
 ];
 // téma: amit a cikk ismeretlennek mond (cikk) ↔ amiből látszik, hogy a forrás megírta (forras)
@@ -74,6 +95,8 @@ const TEMAK = [
   { nev: 'csomag', cikk: /\b(?:which (?:plan|account|tier|subscription)s?|plans? or accounts?|which exact subscription|who can use|who gets)/i,
     forras: /\b(?:on|for|to|across) (?:all|every)\b[^.]{0,30}\b(?:plans?|users|tiers)\b|\b(?:Free|Plus|Pro|Business|Enterprise)\b[^.]{0,50}\b(?:plans?|tiers?|subscribers)\b/ },
   { nev: 'ár', cikk: /\b(?:pricing|prices?|costs?)\b/i, forras: /[$€£]\s?\d|\b\d+(?:\.\d+)?\s?\$|\bpriced at\b/i },
+  // GitHub Copilot app: „does not name a download page”, a forrásban: „Download the GitHub Copilot app and sign in”
+  { nev: 'letöltés', cikk: /\bdownload/i, forras: /\b[Dd]ownload (?:the|our) [^.]{0,40}\bapp\b|\bavailable (?:for|to) download\b/ },
   { nev: 'licenc', cikk: /\blicen[sc]e\b/i, forras: /\b(?:licen[sc]ed under|(?:available|released)(?: to use)? under)\b/i }
 ];
 // Itt NINCS legkisebb forráshossz: a jelzés mindig a forrásban MEGTALÁLT bizonyítékon áll, ez kivonatból is érvényes.
@@ -98,11 +121,13 @@ export function hamisHiany(markdown, forras) {
 
 /** Az Ellenőrző jelzései egy HÍRRE (az útmutatót és a saját cikket a hívó zárja ki). */
 export function hamisHianyJelzesek(markdown, linkek, forras) {
-  const out = [], r = rosszBejelento(markdown, linkek), h = hamisHiany(markdown, forras);
+  const out = [], r = rosszBejelento(markdown, linkek), u = hamisUtmutato(markdown, linkek, forras), h = hamisHiany(markdown, forras);
   if (r) out.push(`WRONG_ANNOUNCER: The article credits "${r.idegen}" with the announcement, but it was published by "${r.kiado.join('" / "')}", which the article never names. Fix: name the real publisher and say whose product it is.`);
+  if (u) out.push(`WRONG_ANNOUNCER: The article cites "${u.ceg}'s" own/official guide ${u.n} times, but the source was published by "${u.kiado.join('" / "')}" and mentions no such guide. Fix: attribute these statements to the real publisher or state them without attribution.`);
   if (h.length) out.push('FALSE_UNKNOWN: The article says something is not announced, but the source states it. '
-    + h.slice(0, 3).map(x => `"${x.mondat.slice(0, 140)}" ↔ source: "…${x.bizonyitek}…"`).join(' | ') + (h.some(x => x.tema === 'ár') ? ' (Never print the price itself: just drop the sentence.)' : ''));
+    + h.slice(0, 3).map(x => `"${x.mondat.slice(0, 140)}" ↔ source: "…${x.bizonyitek}…"`).join(' | ') + (h.some(x => x.tema === 'ár') ? ' (Never print the price itself: just drop the sentence.)' : '')
+    + (h.some(x => x.tema === 'letöltés') ? ' (Send readers to the official page linked in the source; never invent a URL.)' : ''));
   return out;
 }
 
-export default { kiadoNevek, hianyzoKiado, rosszBejelento, hamisHiany, hamisHianyJelzesek };
+export default { kiadoNevek, hianyzoKiado, rosszBejelento, hamisUtmutato, hamisHiany, hamisHianyJelzesek };
