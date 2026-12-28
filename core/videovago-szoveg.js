@@ -92,7 +92,7 @@ const EN = {
     lead: 'Nine short steps take you from the first idea to posting. Right below them, on this same page, you can edit your video or photo.',
     szerkCim: 'Now edit your video or photo',
     lepesCim: 'The nine steps',
-    vagoBtn: 'Go to the editor', tobb: 'More tips', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup', cimkeBtn: 'Check if you need an AI label',
+    vagoBtn: 'Go to the editor', pbBtn: 'Open the Prompt Builder', tisztitBtn: 'Try the audio cleanup', cimkeBtn: 'Check if you need an AI label',
     lepesek: [
       { ikon: '💡', cim: 'Start with one idea', link: 'pb',
         szoveg: 'Pick one idea for one video. Write it as a few short sentences you can say out loud, with the main point first. If you want help shaping the script, the Prompt Builder turns a rough idea into a clear request for an AI assistant.' },
@@ -372,7 +372,7 @@ const HU = {
     lead: 'Kilenc rövid lépés vezet végig az ötlettől a posztolásig. Alattuk, ugyanezen az oldalon meg is szerkesztheted a videódat vagy a fotódat.',
     szerkCim: 'Most szerkeszd meg a videódat vagy a fotódat',
     lepesCim: 'A kilenc lépés',
-    vagoBtn: 'Ugrás a szerkesztőhöz', tobb: 'Bővebben', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást', cimkeBtn: 'Megnézem, kell-e MI-címke',
+    vagoBtn: 'Ugrás a szerkesztőhöz', pbBtn: 'Megnyitom a Promptépítőt', tisztitBtn: 'Kipróbálom a hangtisztítást', cimkeBtn: 'Megnézem, kell-e MI-címke',
     lepesek: [
       { ikon: '💡', cim: 'Indulj egyetlen ötlettel', link: 'pb',
         szoveg: 'Válassz egy ötletet egyetlen videóhoz. Írd le néhány rövid mondatban, amit hangosan is el tudsz mondani, és a lényeggel kezdj. Ha segítség kell a forgatókönyvhöz, a Promptépítő a nyers ötletedből világos kérést formál egy MI-asszisztensnek.' },
@@ -647,7 +647,7 @@ const ES = {
     lead: 'Nueve pasos breves te llevan de la primera idea a la publicación. Justo debajo, en esta misma página, puedes editar tu vídeo o tu foto.',
     szerkCim: 'Ahora edita tu vídeo o tu foto',
     lepesCim: 'Los nueve pasos',
-    vagoBtn: 'Ir al editor', tobb: 'Más consejos', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio', cimkeBtn: 'Comprobar si necesito etiqueta de IA',
+    vagoBtn: 'Ir al editor', pbBtn: 'Abrir el Creador de prompts', tisztitBtn: 'Probar la limpieza del audio', cimkeBtn: 'Comprobar si necesito etiqueta de IA',
     lepesek: [
       { ikon: '💡', cim: 'Empieza con una sola idea', link: 'pb',
         szoveg: 'Elige una idea para un solo vídeo. Escríbela en unas frases cortas que puedas decir en voz alta, con lo más importante primero. Si quieres ayuda con el guion, el Creador de prompts convierte una idea sin pulir en una petición clara para un asistente de IA.' },

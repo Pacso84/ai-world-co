@@ -107,26 +107,36 @@ const MUHELY_CSS = `/* — a Kreátor-műhely (/creators) csempéi (12-28, user:
 .mh-fej .fx-lead { max-width: 62ch; margin-bottom: 16px; }
 .mh-fej .fx-btn { min-height: 48px; text-decoration: none; }
 .mh-cim { margin: 34px 0 16px; font-family: 'Schibsted Grotesk', sans-serif; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.015em; color: var(--ink, #1c1c1c); }
-.mh-lepesek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 22px; padding: 0; list-style: none; }
-.mh-lepes { --mh-c: #a07a2c; display: flex; flex-direction: column; margin: 0; padding: 20px; border: 1px solid var(--line, #ddd); border-top: 5px solid var(--mh-c); border-radius: 18px; background: var(--card, #fff); }
+.mh-lepesek { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); grid-auto-flow: dense; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.mh-lepes { --mh-c: #a07a2c; grid-column: span 4; margin: 0; border: 1px solid var(--line, #ddd); border-left: 4px solid var(--mh-c); border-radius: 12px; background: var(--card, #fff); }
 .mh-lepes:nth-child(7n+2) { --mh-c: #4f6f93; } .mh-lepes:nth-child(7n+3) { --mh-c: #7d5d87; } .mh-lepes:nth-child(7n+4) { --mh-c: #a85c3e; }
 .mh-lepes:nth-child(7n+5) { --mh-c: #a24e76; } .mh-lepes:nth-child(7n+6) { --mh-c: #2f7d86; } .mh-lepes:nth-child(7n+7) { --mh-c: #6c7a2b; }
-.mh-teteje { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
-.mh-ikon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: color-mix(in srgb, var(--mh-c) 18%, var(--card, #fff)); font-size: 27px; line-height: 1; }
-.mh-szam { font-family: 'Schibsted Grotesk', sans-serif; font-size: 30px; font-weight: 800; line-height: 1; color: color-mix(in srgb, var(--mh-c) 55%, var(--card, #fff)); }
-.mh-lepes h3 { margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink, #1c1c1c); }
-.mh-lepes p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink, #1c1c1c); }
-.mh-lepes details { margin: 6px 0 0; }
-.mh-lepes summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ink, #1c1c1c); cursor: pointer; list-style: none; }
+.mh-lepes:nth-child(n+6) { grid-column: span 5; }
+.mh-lepes.mh-lepes:has(details[open]) { grid-column: 1 / -1; }
+.mh-lepes details { height: 100%; }
+.mh-lepes summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: 48px; box-sizing: border-box; padding: 9px 12px; cursor: pointer; list-style: none; }
 .mh-lepes summary::-webkit-details-marker { display: none; }
-.mh-lepes summary::after { content: '+'; margin-left: 7px; font-size: 19px; line-height: 1; text-decoration: none; }
+.mh-lepes summary::after { content: '+'; grid-column: 3; grid-row: 1; font-size: 20px; font-weight: 700; line-height: 1; color: var(--muted, #666); }
 .mh-lepes details[open] summary::after { content: '–'; }
-.mh-lepes .fx-btn { align-self: flex-start; margin-top: auto; min-height: 46px; padding-inline: 18px; font-size: 15px; text-decoration: none; }
+.mh-ikon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--mh-c) 18%, var(--card, #fff)); font-size: 16px; line-height: 1; }
+.mh-lepes h3 { margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 16.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink, #1c1c1c); }
+.mh-lepes details:not([open]) .mh-elso { display: none; }
+.mh-elso { grid-column: 2 / -1; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: var(--ink, #1c1c1c); }
+.mh-tobbi { padding: 0 12px 12px 52px; }
+.mh-tobbi p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink, #1c1c1c); }
+.mh-tobbi .fx-btn { margin-top: 10px; min-height: 44px; padding-inline: 16px; font-size: 14.5px; text-decoration: none; }
 .mh-halado { margin: 24px 0 8px; padding: 18px 20px; border: 2px dashed var(--line-strong, #bbb); border-radius: 16px; background: var(--paper-2, #f6f6f3); }
 .mh-halado h2 { margin: 0 0 8px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 800; color: var(--ink, #1c1c1c); }
 .mh-halado p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink, #1c1c1c); }
-@media (max-width: 1023px) { .mh-lepesek { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .mh-lepesek { grid-template-columns: minmax(0, 1fr); } .mh-lepes { padding: 18px; } .mh-cim { margin-top: 32px; } }
+@media (max-width: 1023px) { .mh-lepesek { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mh-lepes.mh-lepes { grid-column: span 1; } }
+@media (max-width: 640px) {
+  .mh-lepesek { gap: 7px; } .mh-cim { margin: 24px 0 12px; }
+  .mh-lepes { border-left-width: 1px; border-top: 4px solid var(--mh-c); }
+  .mh-lepes details:not([open]) summary { grid-template-columns: 26px minmax(0, 1fr); align-content: start; row-gap: 6px; height: 100%; padding: 8px; }
+  .mh-lepes details:not([open]) summary::after { grid-column: 2; justify-self: end; }
+  .mh-lepes details:not([open]) .mh-ikon { width: 26px; height: 26px; font-size: 14px; }
+  .mh-lepes details:not([open]) h3 { grid-column: 1 / -1; font-size: 14px; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+}
 `;
 const CSS = `
 .vg-page { max-width: 920px; margin-inline: auto; }
@@ -315,7 +325,7 @@ const LEPES_ESZKOZ = { 2: 'zaj', 3: 'csend', 4: 'felirat' };
 /**
  * A /creators (Kreátor-műhely) részei: a fejléc és a kilenc lépés CSEMPÉKBEN. A szerkesztő a csempék ALÁ kerül, ugyanarra a lapra
  * (12-28, user: „nem kéne külön oldalon megjeleníteni a szerkesztőt, hanem ugyanezen az oldalon”; „a 9 lépést szeretném felülre … vagy nem fogják elolvasni”) — szerkeszto-oldal.js szerkesztoHtml
- * `beagyazva`. Csempénként az első mondat látszik, a többi JS nélkül lenyitható. A lépések csak általános, platformfüggetlen tippek (terv 9/b 2.).
+ * `beagyazva`. TÖMÖR csempe (user 12-28: „telefonon ez nagyon hosszú … az ikonokat kisebbre”): gépen két sor (5 + 4), telefonon 3 × 3, csukva csak kis ikon + cím; a szöveg és a gomb JS nélkül, teljes szélességben nyílik, egyszerre egy. A lépések csak általános, platformfüggetlen tippek (terv 9/b 2.).
  * @param {{pbHref: string, vagoHref?: string, cimkeHref?: string}} opts  vagoHref: a szerkesztő helye ('#szApp' a lapon); cimkeHref nélkül a 8. lépésnek nincs gombja
  */
 export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' } = {}) {
@@ -325,13 +335,10 @@ export function muhelyReszek(sz, { vagoHref = '#szApp', pbHref, cimkeHref = '' }
   const lepes = (l, i) => {
     const [, elso, tobbi] = /^([\s\S]*?[.!?])\s+([\s\S]+)$/.exec(l.szoveg) || [null, l.szoveg, ''];
     const eszk = vagoHref.startsWith('#') && LEPES_ESZKOZ[i] ? ` data-mh-eszk="${LEPES_ESZKOZ[i]}"` : '';
-    return `<li class="mh-lepes">
-      <div class="mh-teteje" aria-hidden="true"><span class="mh-ikon">${l.ikon}</span><span class="mh-szam">${i + 1}</span></div>
-      <h3>${esc(l.cim)}</h3>
-      <p>${esc(elso)}</p>${tobbi ? `
-      <details><summary>${esc(m.tobb)}</summary><p>${esc(tobbi)}</p></details>` : ''}${l.link && href[l.link] ? `
-      <a class="fx-btn" href="${esc(href[l.link])}"${eszk}><span class="fx-btn-l">${esc(gomb[l.link])}</span></a>` : ''}
-    </li>`;
+    return `<li class="mh-lepes"><details name="mh-lepes">
+      <summary><span class="mh-ikon" aria-hidden="true">${l.ikon}</span><h3>${i + 1}. ${esc(l.cim)}</h3><span class="mh-elso">${esc(elso)}</span></summary>
+      <div class="mh-tobbi">${tobbi ? `<p>${esc(tobbi)}</p>` : ''}${l.link && href[l.link] ? `<a class="fx-btn" href="${esc(href[l.link])}"${eszk}><span class="fx-btn-l">${esc(gomb[l.link])}</span></a>` : ''}</div>
+    </details></li>`;
   };
   return {
     css: MUHELY_CSS,

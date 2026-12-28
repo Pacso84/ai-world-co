@@ -42,7 +42,8 @@ t('kilenc csempe; a szerkesztős lépések a lapon ülő szerkesztőre visznek, 
     const eszk = [...h.matchAll(/href="#szApp" data-mh-eszk="([a-z]+)"/g)].map(m => m[1]);
     assert.deepEqual(eszk, ['zaj', 'csend', 'felirat'], ny);
     for (const e of eszk) assert.ok(panelek(h).includes(e), ny + ': nincs ilyen eszköz: ' + e);
-    for (const c of cs) assert.ok(/<p>[^<]{20,}<\/p>/.test(c) && /<details><summary>[^<]+<\/summary><p>[^<]{20,}<\/p>/.test(c), ny + ': hiányos csempe');
+    for (const c of cs) assert.ok(/<summary>[\s\S]*<h3>\d\. [^<]+<\/h3><span class="mh-elso">[^<]{20,}<\/span><\/summary>\s*<div class="mh-tobbi"><p>[^<]{20,}<\/p>/.test(c), ny + ': hiányos csempe');
+    assert.ok(/details:not\(\[open\]\) \.mh-elso \{ display: none/.test(h) && /repeat\(20,/.test(h) && /max-width: 1023px\) \{ \.mh-lepesek \{ grid-template-columns: repeat\(3,/.test(h), ny + ': a lépések nem férnek ki gépen két sorban, telefonon 3 × 3-ban (user 12-28: „telefonon ez nagyon hosszú”)');
   }
 });
 
