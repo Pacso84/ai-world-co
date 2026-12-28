@@ -774,6 +774,7 @@ const MUHELY_CSS = `
 .mhs-ik .sz-i { width: 28px; height: 28px; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .mhs .mhs-foto { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-strong); font-size: 15px; font-weight: 600; }
 @media (max-width: 760px) { .mhs { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; box-shadow: 5px 5px 0 var(--accent); margin-right: 5px; } .mhs .fx-btn { display: flex; justify-content: center; } }
+@media (max-width: 359px) { .mhs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 `;
 
 /**
