@@ -22,6 +22,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { utmutatoE } from './guide-kind.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NAPLO = join(ROOT, 'content', 'osszevonas-naplo.json');
@@ -108,7 +109,7 @@ export function osszevontUrlek(naplo, site, nyelvek, now = Date.now(), oraHatar 
 
 // ---------- I/O (csak a CI; --dry helyben) ----------
 
-function betolt() {
+function betolt({ hir = false } = {}) {
   const olv = new Map(), olv60 = new Map();
   try {
     const tl = JSON.parse(readFileSync(join(ROOT, 'memory', 'traffic-log.json'), 'utf-8')).days || {};
@@ -121,13 +122,13 @@ function betolt() {
   } catch { /* nincs napló — olvasottság nélkül is megy */ }
   const ki = [];
   for (const f of readdirSync(join(ROOT, 'content', 'articles'))) {
-    if (!f.includes('_GUIDE_') || !f.endsWith('.json')) continue;
+    if (!f.endsWith('.json') || (!hir && !f.includes('_GUIDE_'))) continue;
     try {
       const j = JSON.parse(readFileSync(join(ROOT, 'content', 'articles', f), 'utf-8')); const m = j._meta || {}; const md = j.article_markdown || '';
-      if (!m.slug) continue;
+      if (!m.slug || (hir && utmutatoE(f, j))) continue;
       const cim = ((md.match(/^title:\s*["']?(.+?)["']?\s*$/m) || [])[1]) || m.slug;
       ki.push({ f, slug: m.slug, cim, tool: m.tool || '', olv: olv.get(m.slug) || 0, olv60: olv60.get(m.slug) || 0, pub: m.published_at || '',
-        torzs: md.replace(/^---[\s\S]*?---/, '').slice(0, 1500) });
+        torzs: md.replace(/^---[\s\S]*?---/, '').slice(0, hir ? undefined : 1500) });
     } catch { /* sérült fájl */ }
   }
   return ki;
@@ -147,18 +148,20 @@ async function gyanusLista({ dry }) {
   let maradhat = [];
   try { maradhat = JSON.parse(readFileSync(join(ROOT, 'content', 'osszevonas-maradhat.json'), 'utf-8')); } catch { /* még nincs ilyen lista */ }
   const parok = gyanusParok(betolt(), maradhat);
-  for (const x of parok.flatMap(p => [p.a, p.b])) {
+  const { hasonloHirek } = await import('./hir-ismetles.js');
+  const hirParok = hasonloHirek(betolt({ hir: true }), maradhat);   // 📰 12-28
+  for (const x of [...parok, ...hirParok].flatMap(p => [p.a, p.b])) {
     x.olv = x.olv60;
     try { x.cimHu = (JSON.parse(readFileSync(join(ROOT, 'content', 'translations', x.f), 'utf-8')).hu.match(/^title:\s*["']?(.+?)["']?\s*$/m) || [])[1]; } catch { /* nincs magyar fordítás → angol cím */ }
   }
-  const uzenet = gyanusUzenet(parok);
+  const uzenet = gyanusUzenet(parok, hirParok);
   if (dry) { console.log(uzenet); return; }
   const { sendMessage } = await import('./telegram.js');
   const r = await sendMessage(uzenet);
   if (!r?.ok) { console.log('🔎 gyanús-lista: a Telegram nem fogadta el — a következő futás újraküldi'); return; }
   naplo.gyanusAt = new Date().toISOString();
   writeFileSync(NAPLO, JSON.stringify(naplo, null, 2) + '\n', 'utf-8');
-  console.log(`🔎 gyanús-lista elküldve: ${parok.length} pár`);
+  console.log(`🔎 gyanús-lista elküldve: ${parok.length} útmutató- és ${hirParok.length} hírpár`);
 }
 
 async function fut({ dry }) {

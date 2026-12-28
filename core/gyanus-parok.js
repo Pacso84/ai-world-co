@@ -30,11 +30,16 @@ export function gyanusParok(utmutatok, maradhat = []) {
 
 const tiszta = s => String(s || '').replace(/[*_`\[\]]/g, '').trim();
 /** A heti üzenet. Üres listánál is küldünk egy sort: a csend így hibát jelent, nem azt, hogy nincs mit nézni. */
-export function gyanusUzenet(parok) {
-  if (!parok.length) return '🔎 Hasonló útmutatók (heti lista): most nincs gyanús pár.';
+export function gyanusUzenet(parok, hirParok = []) {
+  // 📰 12-28: a hírek is (core/hir-ismetles.js) — a két Google Meet-cikk hónapokig állt kint, mert a lista csak útmutatót nézett.
+  const hirResz = '\n\n' + (hirParok.length
+    ? `📰 Hasonló hírek: ${hirParok.length} pár\n\n` + hirParok.slice(0, MAX_LISTA).map((p, i) => `${i + 1}. ${tiszta(p.a.cimHu || p.a.cim)}\n    ↔ ${tiszta(p.b.cimHu || p.b.cim)}`).join('\n')
+    : '📰 Hasonló hírek: most nincs gyanús pár.');
+  if (!parok.length) return '🔎 Hasonló útmutatók (heti lista): most nincs gyanús pár.' + hirResz;
   const sor = x => `${tiszta(x.cimHu || x.cim)} (${x.olv || 0} olvasó)`;
   return `🔎 Hasonló útmutatók (heti lista): ${parok.length} pár — semmit nem vontam össze.\n\n`
     + parok.slice(0, MAX_LISTA).map((p, i) => `${i + 1}. ${sor(p.a)}\n    ↔ ${sor(p.b)}`).join('\n')
     + (parok.length > MAX_LISTA ? `\n…és még ${parok.length - MAX_LISTA} pár.` : '')
-    + '\n\nAz olvasószám az utolsó 60 napra szól. Ha átnézetnéd, írd meg Claude-nak: „nézd át a hasonló útmutatókat”.';
+    + hirResz
+    + '\n\nAz olvasószám az utolsó 60 napra szól. Ha átnézetnéd, írd meg Claude-nak: „nézd át a hasonló cikkeket”.';
 }

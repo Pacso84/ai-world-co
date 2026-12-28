@@ -605,6 +605,12 @@ async function ismetlesE(markdown, drafts, theme) {
     for (const c of (await import('../../core/torolt-cimek.js')).toroltCimek()) jeloltek.push({ cim: c });   // 🧹 12-28: törölt cikket nem írunk újra
     if (!jeloltek.length) return null;
 
+    // 🎯 UGYANAZ A TÁRGY (12-28, core/hir-ismetles.js): AI nélkül, akkor is fog, ha a beágyazás kiesik. Csak hírhez mérünk —
+    // az útmutató a hír természetes párja.
+    const { azonosTargy } = await import('../../core/hir-ismetles.js');
+    const targy = azonosTargy(cim, jeloltek.filter(x => x.type !== 'guide').map(x => x.cim));
+    if (targy) return { cim, mar: targy.title, pont: targy.score, by: targy.by, theme: theme || null };
+
     const r = await isNearDuplicateTitle(cim, jeloltek.map(x => x.cim), { cosineThreshold: REPEAT_COSINE });
     if (!r.duplicate || !r.closest) return null;
     return { cim, mar: r.closest.title, pont: r.closest.score, by: r.closest.by, theme: theme || null };
@@ -776,6 +782,7 @@ RULES (still apply):
 - Facts only from the official source; your own words; the company's self-claims attributed ("X says…"); no news outlet, no "Source:" line, no external links.
 - No comparisons between companies or products — not "better", not "worse", not "the best".
 - US English; teaching + friendly tone; explain every technical term.
+- Stay on the SAME news as the original title: "${String(rejectedData.original_title || '').slice(0, 160)}". Never turn it into a general overview of the product ("What X actually does") — we already have those. If a claim is disputed, keep only what the official source says about this news and make the article shorter.
 - Mandatory "## What this means for you" heading; 1-3 points that follow only from this story, no stock reader types, no wrap-up that repeats the article.
 - Markdown output with YAML frontmatter (title, subtitle, category, audience, read_time_minutes, tags).
 - 250-700 words, no padding — UNLESS the article promises instructions ("How to…", "Try X in
@@ -937,6 +944,21 @@ async function runReworkMode(brandContext) {
         continue;
       }
       response.text = h.text;
+    } else {
+      // 🔁 AZ ÁTDOLGOZOTT HÍR IS ÁTMEGY AZ ISMÉTLÉS-ŐRÖN (12-28): a két „Gemini in Google Meet” cikk így jutott ki — az
+      // átdolgozás konkrét hírből általános bemutatót írt, és azt már senki nem mérte a kint lévőkhöz.
+      const ism = await ismetlesE(response.text, [data], null);
+      if (ism) {
+        console.log(`   🔁 ISMÉTLÉS az átdolgozás után — nem küldöm tovább: "${ism.cim.slice(0, 60)}" (már megvan: "${ism.mar.slice(0, 60)}")\n`);
+        try {
+          const { logDedup, dedupBejegyzes } = await import('../../core/topic-dedup.js');
+          logDedup(dedupBejegyzes('hir-atdolgozas', ism.cim, { closest: { title: ism.mar, score: ism.pont, by: ism.by } }));
+        } catch { /* a napló nem kritikus */ }
+        try { unlinkSync(join(REJECTED_DIR, filename)); } catch { /* már nincs ott */ }
+        cost += response.costUsd || 0;
+        gaveUp++;
+        continue;
+      }
     }
     const writerName = saveBackToReview(filename, data, {
       text: response.text, provider: response.provider, model: response.model, costUsd: response.costUsd
