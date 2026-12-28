@@ -12,6 +12,9 @@
 //      NO_FRONTMATTER-t dobott jó cikkekre.
 //   3. Hiányzó H1: ha van frontmatter title, de a törzsben nincs "# Cím",
 //      beszúrjuk a title-ből. Determinisztikus, ingyen — elutasítás helyett.
+//   4. Forrás-nyom („in the text we have”, link nélküli „a separate guide covers that”) → core/forras-nyom.js (12-28).
+import { forrasNyomTisztit } from './forras-nyom.js';
+
 export function normalizeArticleMarkdown(md) {
   if (!md || typeof md !== 'string') return md;
   let out = md;
@@ -34,5 +37,5 @@ export function normalizeArticleMarkdown(md) {
     }
   }
 
-  return out;
+  return forrasNyomTisztit(out).text;
 }

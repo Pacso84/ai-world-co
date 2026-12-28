@@ -330,6 +330,10 @@ OTHER RULES:
      No invented scenes or people, no guessed effects, numbers or motives. Say "the
      announcement does not say…" only after checking that it really does not.
      If you run out of supported facts, stop writing.
+   - The reader never sees your source. Never write "the source", "the text we have" or
+     "I can't see". In a how-to article do not write "the announcement does not say" either:
+     tell the reader what to check and where. Do not mention another guide or tutorial
+     unless you link to it.
    - A short article that says something beats a long one: 250 good words are fine.
 
 4b. IF YOUR ARTICLE PROMISES INSTRUCTIONS, YOU MUST DELIVER THEM.

@@ -20,6 +20,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync } from 'fs';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname, join } from 'path';
 import { toUS } from './us-spelling.js';
+import { forrasNyomTisztit } from './forras-nyom.js';
 import { slugUtkozesek } from './slug-collisions.js';
 import { utmutatoE } from './guide-kind.js';
 
@@ -326,6 +327,14 @@ export async function applyQualityFixes() {
         if (spelled.fixed.length) {
           d.article_markdown = spelled.text;
           fixes.push(`helyesírás ${f.slice(14, 50)}: ${spelled.fixed.join(', ')}`);
+          dirty = true;
+        }
+
+        // 2a/2) FORRÁS-NYOM (12-28): „in the text we have”, link nélküli „a separate guide covers that”
+        const nyom = forrasNyomTisztit(d.article_markdown || '');
+        if (nyom.fixed.length) {
+          d.article_markdown = nyom.text;
+          fixes.push(`forrás-nyom ${f.slice(14, 50)}: ${nyom.fixed.join(' | ')}`);
           dirty = true;
         }
 

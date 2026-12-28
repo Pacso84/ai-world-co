@@ -12,8 +12,11 @@
 //   DOBOZ_IDEZOJEL    a 💬 doboz szövege nyers „>” idézetjellel kezdődik (12-26: 39 útmutató, 110 doboz volt)
 //   DOBOZ_DUPLA_KEZDES a ✅ doboz szövege újrakezdi a doboz címét (12-26: 253 es + 30 hu útmutató volt)
 //   CIMKE_OSSZEFOLY   a #címkék között nincs szóköz → szövegként „#a#b” (minden angol cikk volt)
+//   FORRAS_NYOM       „in the text we have”, „A forrás nem írja…”, nem létező „külön útmutatónk” (12-28)
 //
 // Tiszta függvény (fájlt nem olvas) → core/szoveg-or.test.js a VALÓDI 12-08-i hibás HTML-darabokkal.
+
+import { forrasNyom } from './forras-nyom.js';
 
 const ent = s => String(s ?? '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
@@ -29,6 +32,9 @@ export function lapSzovegHibak(h) {
   const lathato = szoveg(cikk.replace(/<(pre|code|textarea|script|style)\b[\s\S]*?<\/\1>/g, ' '));
   const cs = lathato.match(/.{0,30}\*\*.{0,30}/);
   if (cs) ki.csillag = cs[0].trim();
+  // 1c. az író munkapéldányára utaló mondat (a másolható 💬 doboz és az idézet nélkül)
+  const nyom = forrasNyom(szoveg(cikk.replace(/<(pre|code|textarea|script|style|blockquote)\b[\s\S]*?<\/\1>/g, ' ').replace(/class="g-prompt__box">[\s\S]*?<\/span>/g, '>')));
+  if (nyom) ki.forras = nyom;
   // 1a. nyers „>” idézetjel a 💬 doboz elején
   const ij = cikk.match(/class="g-prompt__box">\s*(&gt;\s[\s\S]{0,80})/);
   if (ij) ki.idezojel = szoveg(ij[1]);
@@ -67,12 +73,13 @@ const NEVEK = {
   doboz: ['DOBOZ_NYERS_KOD', 'útmutatóban a 💬 dobozban élő HTML-kód vagy nyers link van'],
   idezojel: ['DOBOZ_IDEZOJEL', 'útmutatóban nyers „>” jellel kezdődik a 💬 doboz szövege'],
   dupla: ['DOBOZ_DUPLA_KEZDES', 'útmutatóban a ✅ doboz szövege megismétli a doboz címét'],
+  forras: ['FORRAS_NYOM', 'lapon az író munkaanyagára utaló mondat van'],
   cimke: ['CIMKE_OSSZEFOLY', 'cikkben szóköz nélkül ragadnak össze a #címkék'],
 };
 
 /** @param {{f:string,h:string}[]} lapok  @returns {object[]} kimenet-őr leletek (üres = rendben) */
 export function szovegOrEllenorzes(lapok) {
-  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [], idezojel: [], dupla: [] };
+  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [], idezojel: [], dupla: [], forras: [] };
   for (const { f, h } of lapok || []) {
     const k = lapSzovegHibak(h);
     for (const t of Object.keys(gyujt)) if (k[t]) gyujt[t].push({ f, pelda: k[t] });
