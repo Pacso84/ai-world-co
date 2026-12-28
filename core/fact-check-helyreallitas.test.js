@@ -78,7 +78,8 @@ t('🏷️ minden „Le Chat” útmutatóban ott a névváltozás-jegyzet (Vibe
     const tr = JSON.parse(readFileSync(join(ROOT, 'content', 'translations', fn), 'utf-8'));
     for (const [nyelv, s] of [['en', a.article_markdown], ['hu', tr.hu], ['es', tr.es]]) assert.ok(s.includes('**Vibe**'), fn + ' [' + nyelv + ']: nincs névváltozás-jegyzet');
   }
-  assert.ok(db >= 8, 'kevés Le Chat-útmutató: ' + db);
+  assert.ok(db >= 3,   // 12-28: az ismétlődő útmutatók törlése után 4 maradt
+     'kevés Le Chat-útmutató: ' + db);
 });
 
 t('🛡️ emberOk: 180 napig kikerül az automata sorból; lejárat után visszakerül; hibás dátum nem véd', () => {

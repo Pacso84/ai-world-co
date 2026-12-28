@@ -217,7 +217,7 @@ function keret(md, kulcs) {
   return s ? s[1].trim().replace(/^["']|["']$/g, '') : '';
 }
 
-t('🔑 VALÓDI ADAT: egyetlen élő útmutató sem ad ismeretlen szintet; a „nincs” 30–60 db', () => {
+t('🔑 VALÓDI ADAT: egyetlen élő útmutató sem ad ismeretlen szintet; a „nincs” 15–60 db (12-28: ismétlődők törölve)', () => {
   const dir = new URL('../content/articles/', import.meta.url);
   const szintek = new Set(Object.values(SZINT));
   let nincs = 0, ossz = 0;
@@ -234,7 +234,7 @@ t('🔑 VALÓDI ADAT: egyetlen élő útmutató sem ad ismeretlen szintet; a „
     if (r.szint === 'nincs') { nincs++; nincsCegek[tool + '/' + company] = (nincsCegek[tool + '/' + company] || 0) + 1; }
   }
   assert.ok(ossz > 300, 'túl kevés útmutatót olvasott: ' + ossz);
-  assert.ok(nincs >= 30 && nincs <= 60, '🔴 a „nincs” szintű útmutatók száma ' + nincs + ' (várt 30–60): ' + JSON.stringify(nincsCegek));
+  assert.ok(nincs >= 15 && nincs <= 60, '🔴 a „nincs” szintű útmutatók száma ' + nincs + ' (várt 15–60): ' + JSON.stringify(nincsCegek));
 });
 
 t('megjelenített eszköznevek (cég-katalógus): „Amazon Alexa+” és „Le Chat (Mistral)” ugyanaz, mint az Alexa+ / Le Chat — nem „nincs”', () => {

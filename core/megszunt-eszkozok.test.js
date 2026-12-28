@@ -46,7 +46,7 @@ t('🪦 Egyedi GPT-téma kiszűrve (2026-12-11-én kivezetik) — a GPT-5 / Chat
 
 t('📜 VALÓDI témalista: egyetlen ChatRTX-téma sem vár írásra', () => {
   const topics = JSON.parse(readFileSync(new URL('../guides/guide-topics.json', import.meta.url), 'utf-8')).topics;
-  const varo = topics.filter(x => x.status !== 'done' && megszuntTema(x));
+  const varo = topics.filter(x => !['done', 'removed'].includes(x.status) && megszuntTema(x));
   assert.deepEqual(varo.map(x => x.id), []);
 });
 

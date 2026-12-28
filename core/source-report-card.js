@@ -30,6 +30,7 @@ const ROOT = join(__dirname, '..');
 const FEEDS_PATH = join(ROOT, 'sources', 'rss-feeds.json');
 const STATS_PATH = join(ROOT, 'sources', 'source-stats.json');
 const ARTICLES_DIR = join(ROOT, 'content', 'articles');
+const TOROLT_CIKKEK = join(ROOT, 'core', 'torolt-cikkek.json');
 const TRUTH_LOG_PATH = join(ROOT, 'memory', 'truth-gate-log.json');
 
 // --- Küszöbök (egy helyen hangolhatók) ---
@@ -260,6 +261,9 @@ export function collectArticleStats({
   // ABLAKBAN megjelent cikkeket tartalmazza, tehát egy ablak előtt megjelent,
   // majd újraellenőrzött cikkre tévesen azt mondaná, hogy „nem jött rendbe".
   const eloAlapnevek = new Set();
+  // 🧹 12-28: a kézzel törölt hír RENDBEN megjelent — a törlés nem a forrás kudarca (különben az openai-blog „nem jön rendbe”).
+  const torolt = articlesDir === ARTICLES_DIR ? readJson(TOROLT_CIKKEK, []) : [];
+  for (const x of torolt) eloAlapnevek.add(baseName(x.f));
   if (existsSync(articlesDir)) {
     for (const f of readdirSync(articlesDir)) {
       if (f.startsWith('ARTICLE_') && f.endsWith('.json')) eloAlapnevek.add(baseName(f));
@@ -288,9 +292,9 @@ export function collectArticleStats({
   //    (az a hiteles), a dedup kulcsa viszont az alapnév, hogy a naplóbeli
   //    blokkal össze tudjon esni.
   if (existsSync(articlesDir)) {
-    for (const f of readdirSync(articlesDir)) {
+    for (const [f, kesz] of [...readdirSync(articlesDir).map(f => [f, null]), ...torolt.map(x => [x.f, { _meta: x }])]) {
       if (!f.startsWith('ARTICLE_')) continue;
-      const d = readJson(join(articlesDir, f), null); if (!d) continue;
+      const d = kesz || readJson(join(articlesDir, f), null); if (!d) continue;
       const id = d._meta?.source_id, at = (d._meta?.published_at || '').slice(0, 10);
       if (!id || NEM_HIRFORRAS.has(id)) continue;
       const a = get(id);

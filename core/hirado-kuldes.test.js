@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { fbFelirat, bufferSzoveg, hatravan, automataMehet, hiradoPotlas, BUFFER_MEZO, HIRADO_DIR } from './hirado-kuldes.js';
 import { BIO_LINE, AI_JELOLES, THREADS_VIDEO_BE } from './social-text.js';
+import { TOROLT } from './torolt-cimek-adat.js';
 import { hiradoVideoCsatornak } from './heti-csak-video.js';
 
 let hiba = 0;
@@ -46,7 +47,8 @@ t('📁 minden content/hirado/*.json teljes: dátum, videó, VALÓDI cikk, szöv
     const h = JSON.parse(readFileSync(new URL('../content/hirado/' + f, import.meta.url), 'utf-8'));
     assert.equal(f, h.datum + '.json', f + ': a fájlnév nem a dátum');
     assert.match(h.video_slug, /^[a-z0-9-]+$/, f + ': hibás video_slug');
-    assert.ok(cikkSlugok.has(h.cikk_slug), f + ': 🔴 a cikk nem létezik — halott link menne ki: ' + h.cikk_slug);
+    assert.ok(cikkSlugok.has(h.cikk_slug) || Object.hasOwn(TOROLT, h.cikk_slug),   // törölt cikk régi címe átirányít (12-28)
+       f + ': 🔴 a cikk nem létezik — halott link menne ki: ' + h.cikk_slug);
     assert.ok(String(h.szoveg || '').length > 20, f + ': nincs szöveg');
   }
 });
