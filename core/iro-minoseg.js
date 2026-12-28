@@ -208,20 +208,72 @@ export function mondatTorles(md, mondatok) {
 /** Szerkezet-őr: a vágás után nem maradhat üres szakasz (címsor közvetlenül címsor előtt vagy a végén). */
 export const uresSzakasz = md => /^#{2,3} [^\n]+\n\s*(?=#{2,3} |$(?![\s\S]))/m.test(String(md).trimEnd() + '\n');
 
+// ── BIZONYÍTÉK-LÉPÉS (12-28): az első éles hírből a vágó HAT IGAZ mondatot törölt (Google, 2027-es fogadalmak), mert egy
+// magyarázó félmondatuk („Plaid, a service many banking apps use”) nem volt a forrásban → „that connection” a semmire utalt.
+// A modell a kijelölt mondathoz SZÓ SZERINTI forrás-idézetet ad, és csak TÖRÖLHET a mondatból; mindkettőt a KÓD ellenőrzi.
+const BIZONYITEK_PROMPT = `You get an OFFICIAL SOURCE and numbered SENTENCES from an article about it. Another checker suspects each sentence contains something the source does not support. Check each one again.
+
+For every sentence return:
+- "evidence": the passage of the source that supports its main statement, copied EXACTLY, character for character (one continuous passage). Empty if the source does not support the main statement.
+- "kept": the sentence with every unsupported word deleted. You may ONLY delete words. Never add, replace or reorder words. It must still be a complete, correct sentence. If everything in it is supported (a paraphrase counts as supported), repeat the sentence unchanged. Empty if no correct sentence remains.
+
+An explanation of a term, a frequency, a motive or a detail that the source does not contain is unsupported: delete just that part.
+Reply with ONE JSON object only: {"checked":[{"n":1,"evidence":"…","kept":"…"}]}`;
+
+const szoLista = s => String(s || '').toLowerCase().replace(/[’‘]/g, "'").match(/[\p{L}\p{N}]+(?:['.,-][\p{L}\p{N}]+)*/gu) || [];
+const TAGADAS = /^(not|no|never|without|only|unless|cannot|.*n't)$/;
+/** Csak törölt-e a modell? (a megtartott szavak sorrendben az eredetiből valók, tagadás nem tűnt el) */
+export function csakTorolt(eredeti, uj) {
+  const e = szoLista(eredeti), u = szoLista(uj);
+  if (u.length < 5 || !/^[\p{Lu}\p{N}"“*]/u.test(String(uj).trim()) || !/[.!?]["”*)]*$/.test(String(uj).trim())) return false;
+  let i = 0;
+  for (const w of u) { while (i < e.length && e[i] !== w) i++; if (i++ >= e.length) return false; }
+  return e.filter(w => TAGADAS.test(w)).length === u.filter(w => TAGADAS.test(w)).length;
+}
+/** Tényleg benne van-e a forrásban az idézet? */
+export function forrasbanVan(idezet, forras) {
+  const i = szoLista(idezet);
+  return i.length >= 5 && (' ' + szoLista(forras).join(' ') + ' ').includes(' ' + i.join(' ') + ' ');
+}
+/** A törölt mondat után álló mondat a töröltre utal-e vissza („In the U.S., that connection can…”)? */
+export function logoUtalas(md, mondat) {
+  const i = String(md).indexOf(mondat);
+  if (i < 0) return false;
+  const utana = String(md).slice(i + mondat.length);
+  if (/^\s*\n\s*(#|[-*] |\d+\. |>|💬|\|)/.test(utana)) return false;
+  return szoLista(utana.trim().slice(0, 90)).slice(0, 6).some(w => /^(that|this|these|those|it|its|they|them|their|both)$/.test(w));
+}
+
 /** @returns {{md:string, torolt:string[], vissza:string[], koltseg:number}} vissza = ezért menjen vissza az írónak */
 export async function kitalalasVago({ md, forras = '', ask, be = KITALALAS_VAGO_BE }) {
   const semmi = { md, torolt: [], vissza: [], koltseg: 0 };
   if (!be) return semmi;
   try {
     const r = await ask(`${forras ? `OFFICIAL SOURCE:\n${String(forras).slice(0, 10000)}\n\n` : 'There is NO official source for this article.\n\n'}ARTICLE:\n${md}`, { agentName: 'guide', systemPrompt: VAGO_PROMPT, maxTokens: 2500, jsonMode: true, tiszta: true });
-    const koltseg = r?.costUsd || 0, lista = jsonBol(r?.text)?.invented;
+    let koltseg = r?.costUsd || 0;
+    const lista = jsonBol(r?.text)?.invented;
     if (!Array.isArray(lista) || !lista.length) return { ...semmi, koltseg };
-    const mondatok = lista.map(x => String(x?.s || '').trim()).filter(s => s && String(md).includes(s));
+    let mondatok = [...new Set(lista.map(x => String(x?.s || '').trim()).filter(s => s && String(md).includes(s)))];
     if (!mondatok.length) return { ...semmi, koltseg };
+    const eredeti = md, igazolt = [], szukitett = [];
+    if (forras) {
+      const b = await ask(`OFFICIAL SOURCE:\n${String(forras).slice(0, 10000)}\n\nSENTENCES:\n${mondatok.map((m, i) => `${i + 1}. ${m}`).join('\n')}`, { agentName: 'guide', systemPrompt: BIZONYITEK_PROMPT, maxTokens: 3000, jsonMode: true, tiszta: true });
+      koltseg += b?.costUsd || 0;
+      const valasz = jsonBol(b?.text)?.checked;
+      mondatok = mondatok.filter((m, i) => {
+        const x = Array.isArray(valasz) ? valasz.find(v => Number(v?.n) === i + 1) : null, kept = String(x?.kept || '').trim();
+        if (!x || !forrasbanVan(x.evidence, forras) || !csakTorolt(m, kept)) return true;
+        if (szoLista(m).join(' ') === szoLista(kept).join(' ')) { igazolt.push(m); return false; }
+        md = md.replace(m, () => kept); szukitett.push({ volt: m, lett: kept });
+        return false;
+      });
+      if (!mondatok.length) return { md, torolt: [], vissza: [], koltseg, igazolt, szukitett };
+    }
     const leiras = lista.filter(x => mondatok.includes(String(x?.s || '').trim())).map(x => `Invented or unsupported, remove it: "${String(x.s).slice(0, 160)}" (${String(x.why || '').slice(0, 60)})`);
+    const logo = mondatok.filter(m => logoUtalas(md, m) && !mondatok.some(x => x !== m && md.slice(md.indexOf(m) + m.length).trimStart().startsWith(x)));
     const v = mondatTorles(md, mondatok);
     // sok mondat, nem törölhető helyen áll (cím, Röviden-doboz, 💬), vagy üres szakasz maradna → átdolgozás
-    if (mondatok.length > VAGAS_MAX || v.maradt.length || uresSzakasz(v.md)) return { md, torolt: [], vissza: leiras.slice(0, 8), koltseg };
-    return { md: v.md, torolt: v.torolt, vissza: [], koltseg };
-  } catch { return semmi; }
+    if (mondatok.length > VAGAS_MAX || v.maradt.length || logo.length || uresSzakasz(v.md)) return { md: eredeti, torolt: [], vissza: leiras.slice(0, 8), koltseg };
+    return { md: v.md, torolt: v.torolt, vissza: [], koltseg, igazolt, szukitett };
+  } catch { return semmi; }   // a `semmi` az EREDETI szöveget adja vissza
 }

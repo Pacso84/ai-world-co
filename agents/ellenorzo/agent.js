@@ -958,8 +958,10 @@ async function main() {
         stats.by_article.push({ writer: writerFilename, rejected: rejectedName, decision: 'FAIL', reason: 'kitalalas', cost_usd: vago.koltseg });
         continue;
       }
+      (vago.igazolt || []).forEach(m => console.log(`   ✂️ marad (a forrás igazolja): ${m.slice(0, 140)}`));
+      (vago.szukitett || []).forEach(x => console.log(`   ✂️ szűkítve: ${x.volt.slice(0, 200)} → ${x.lett.slice(0, 200)}`));
+      if (vago.md !== markdown) markdown = vizsgaltMd = writerData.article_markdown = vago.md;
       if (vago.torolt.length) {
-        markdown = vizsgaltMd = writerData.article_markdown = vago.md;
         stats.kitalalas_vagva = (stats.kitalalas_vagva || 0) + vago.torolt.length;
         vago.torolt.forEach(m => console.log(`   ✂️ kivágva (nem igazolható): ${m.slice(0, 140)}`));
       } else console.log('   ✂️ kitalálás-vágó: nincs kivágandó mondat');

@@ -1,7 +1,7 @@
 // ✍️ Író-minőség (2026-12-28): üres hírből nem lesz cikk, kitalált mondat nem marad, a „valódi válasz” tényleg valódi.
 import assert from 'assert/strict';
 import { readFileSync } from 'fs';
-import { elegForras, hirHaszon, probaJeloltek, probaAgent, modellNev, valaszKivonat, valaszKifogas, valodiProba, mondatTorles, kitalalasVago, uresSzakasz, haszonBlokk } from './iro-minoseg.js';
+import { elegForras, hirHaszon, probaJeloltek, probaAgent, modellNev, valaszKivonat, valaszKifogas, valodiProba, mondatTorles, kitalalasVago, csakTorolt, forrasbanVan, logoUtalas, uresSzakasz, haszonBlokk } from './iro-minoseg.js';
 
 let bukott = 0;
 const t = async (nev, fn) => { try { await fn(); console.log('  ✅ ' + nev); } catch (e) { bukott++; console.log('  ❌ ' + nev + '\n     ' + String(e.message).slice(0, 400)); } };
@@ -69,6 +69,27 @@ await t('🔑 ha a hiba a Röviden-dobozban van, túl sok, vagy üres szakasz ma
 await t('a vágó nem létező mondatra, hibára nem változtat; címet és 💬 sort nem töröl', async () => {
   for (const ask of [dob, async () => null, js({ invented: [] }), js({ invented: [{ s: 'Nincs ilyen mondat a cikkben.' }] })]) assert.equal((await kitalalasVago({ md: MD, ask })).md, MD);
   assert.equal(mondatTorles(MD, ['Write a short, polite complaint email to [store name]']).torolt.length, 0);
+});
+
+// 12-28, az első éles hír (google-search-s-new-tools-for-your-2027-resolutions-explained): hat IGAZ mondat esett ki.
+const GF = 'In the U.S., you can opt in to securely connect Google Wallet to Personal Intelligence in AI Mode in Search (with optional account linking via Plaid) to map out financial milestones, spot ways to trim unnecessary spending. Use Canvas in AI Mode to create a custom training schedule that keeps you on track.';
+const G1 = 'Google says you can opt in to connect Google Wallet to Personal Intelligence, a feature that lets AI Mode use information from your connected apps.', G2 = 'You can ask it for a custom training schedule.', G3 = 'Anna, a nurse from Ohio, learned Spanish in six weeks.';
+const GMD = `# T\n\n## Money\n\n${G1}\n\nIn the U.S., that connection can help you map savings milestones.\n\n## Workouts\n\n${G2} Google also suggests a playlist. ${G3} Translate has a practice option.\n`;
+const ketLepes = checked => async (p, o) => ({ text: JSON.stringify(/Another checker suspects/.test(o.systemPrompt) ? { checked } : { invented: [G1, G2, G3].map(s => ({ s, why: 'x' })) }), costUsd: 0.001 });
+const E1 = 'you can opt in to securely connect Google Wallet to Personal Intelligence', E2 = 'Use Canvas in AI Mode to create a custom training schedule';
+await t('🔑 a forrásban szereplő mondat MARAD, a félig igazból csak a hozzáköltött rész esik ki, a kitalált kikerül', async () => {
+  const r = await kitalalasVago({ md: GMD, forras: GF, ask: ketLepes([{ n: 1, evidence: E1, kept: 'Google says you can opt in to connect Google Wallet to Personal Intelligence.' }, { n: 2, evidence: E2, kept: G2 }, { n: 3, evidence: '', kept: '' }]) });
+  assert.ok(r.md.includes('Personal Intelligence.\n\nIn the U.S., that connection') && r.md.includes(G2) && !r.md.includes('Anna'));
+  assert.deepEqual([r.torolt.length, r.igazolt.length, r.szukitett.length, r.vissza.length], [1, 1, 1, 0]);
+});
+await t('🔑 a modell nem csalhat: hamis idézet vagy hozzáírt szó nem ment meg mondatot; lógó utalásnál a cikk visszamegy, érintetlenül', async () => {
+  for (const x of [{ n: 1, evidence: 'Google Wallet is the best way to save money', kept: G1 }, { n: 1, evidence: E1, kept: 'Google says you can safely opt in to connect Google Wallet to Personal Intelligence.' }]) {
+    const r = await kitalalasVago({ md: GMD, forras: GF, ask: ketLepes([x, { n: 2, evidence: E2, kept: G2 }]) });
+    assert.ok(r.vissza.length && r.md === GMD, '„that connection” a semmire utalna');
+  }
+  assert.ok(logoUtalas(GMD, G1)); assert.ok(!logoUtalas(GMD, G3));
+  assert.ok(!csakTorolt('Google does not say when it will reach Europe.', 'Google does say when it will reach Europe.'), 'eltűnt tagadás');
+  assert.ok(forrasbanVan(E2.toUpperCase(), GF) && !forrasbanVan('Canvas', GF));
 });
 
 const VALASZ = 'Subject: Damaged lamp, order LH-48213\n\nDear Lumora team,\n\nMy ceramic lamp arrived damaged on March 3. Please provide a replacement within 10 days. I can send photos if they help you.\n\nKind regards,\n[Your Name]';
