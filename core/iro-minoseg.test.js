@@ -1,7 +1,7 @@
 // ✍️ Író-minőség (2026-12-28): üres hírből nem lesz cikk, kitalált mondat nem marad, a „valódi válasz” tényleg valódi.
 import assert from 'assert/strict';
 import { readFileSync } from 'fs';
-import { elegForras, hirHaszon, probaJeloltek, probaAgent, modellNev, valaszKivonat, valaszKifogas, valodiProba, mondatTorles, kitalalasVago, csakTorolt, forrasbanVan, logoUtalas, uresSzakasz, haszonBlokk } from './iro-minoseg.js';
+import { elegForras, hirHaszon, probaJeloltek, probaAgent, modellNev, valaszKivonat, valaszKifogas, valodiProba, mondatTorles, kitalalasVago, csakTorolt, forrasbanVan, logoUtalas, tisztaVagas, uresSzakasz, haszonBlokk } from './iro-minoseg.js';
 
 let bukott = 0;
 const t = async (nev, fn) => { try { await fn(); console.log('  ✅ ' + nev); } catch (e) { bukott++; console.log('  ❌ ' + nev + '\n     ' + String(e.message).slice(0, 400)); } };
@@ -89,6 +89,20 @@ await t('🔑 a modell nem csalhat: hamis idézet vagy hozzáírt szó nem ment 
   }
   assert.ok(logoUtalas(GMD, G1)); assert.ok(!logoUtalas(GMD, G3));
   assert.ok(!csakTorolt('Google does not say when it will reach Europe.', 'Google does say when it will reach Europe.'), 'eltűnt tagadás');
+  // valódi csonkítások a 81 híres mérésből
+  for (const [a, b] of [
+    ['GitHub Copilot is an AI helper that works inside the tools many people use to write and check software.', 'GitHub Copilot is an AI helper that works inside the tools.'],
+    ["Those were the most common exclusions in Picsart's marketing data.", "Those were the exclusions in Picsart's marketing data."],
+    ['Each generation runs 5 to 20 seconds, and the company says output can reach 4K.', 'Each generation runs 5 to 20 seconds, and output can reach 4K.'],
+    ['Asking for specific outfit ideas, plus a reminder about the terrain, saves guests a lot of guessing.', 'Asking for specific outfit ideas, plus a reminder about the terrain.'],
+    ['ByteDance notes that Flash does not offer native 4K.', 'Flash does not offer native 4K.'],
+  ]) assert.ok(!tisztaVagas(a, b), b);
+  for (const [a, b] of [
+    [G1, 'Google says you can opt in to connect Google Wallet to Personal Intelligence.'],
+    ['Opting in is your choice, and you can review what you connect before you do it.', 'Opting in is your choice.'],
+    ['In Gemini, a plugin packages a set of skills (ready-made abilities tuned for one kind of task) and connected apps.', 'In Gemini, a plugin packages a set of skills and connected apps.'],
+  ]) assert.ok(tisztaVagas(a, b), b);
+  assert.equal(mondatTorles('# T\n\nIt combines two features:\n\n- **Notes**: it records.\n- **Voice**: it types.\n', ['It combines two features:', '- **Notes**: it records.']).torolt.length, 0, 'lista nem csonkulhat');
   assert.ok(forrasbanVan(E2.toUpperCase(), GF) && !forrasbanVan('Canvas', GF));
 });
 

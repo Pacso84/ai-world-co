@@ -194,7 +194,8 @@ export function mondatTorles(md, mondatok) {
   let sorok = String(md).slice(fejVege).split('\n');
   for (const nyers of mondatok) {
     const m = String(nyers || '').trim();
-    const i = m.length < 15 ? -1 : sorok.findIndex(s => s.includes(m) && !/^\s*(#|>|💬|\`\`\`)/.test(s));
+    // listát bevezető mondat („…two features:”) és egész listaelem nem törölhető: a lista értelme veszne el
+    const i = m.length < 15 || /:$/.test(m) || /^[-*] /.test(m) ? -1 : sorok.findIndex(s => s.includes(m) && !/^\s*(#|>|💬|\`\`\`)/.test(s));
     if (i < 0) { maradt.push(m); continue; }
     const uj = sorok[i].replace(m, () => '').replace(/ {2,}/g, ' ').trimEnd();
     // üres bekezdés / puszta félkövér listacímke nem maradhat
@@ -230,6 +231,29 @@ export function csakTorolt(eredeti, uj) {
   for (const w of u) { while (i < e.length && e[i] !== w) i++; if (i++ >= e.length) return false; }
   return e.filter(w => TAGADAS.test(w)).length === u.filter(w => TAGADAS.test(w)).length;
 }
+// 12-28, 81 decemberi híren mérve: a modell a „csak törölhetsz” szabállyal is csonkít („an AI helper that works inside the tools.”,
+// „Those were the exclusions in Picsart's data.”) és a „the company says”-t is elhagyja (állításból tény lesz). Ezért a szűkítés
+// csak TISZTA VÁGÁS lehet: EGY összefüggő rész esik ki, írásjelnél kezdődik, és a mondat végéig vagy a következő írásjelig tart.
+const FORRASJEL = /\b(?:says?|said|notes?|according to|describes?|calls?|claims?|reports?|suggests?|lists?|estimates?)\b/gi;
+/** @returns {boolean} a `kept` a `volt` egyetlen, írásjelek közti részének elhagyásával állt-e elő */
+export function tisztaVagas(volt, kept) {
+  const sima = s => String(s).trim().replace(/\s+/g, ' ');
+  const v = sima(volt), k = sima(kept);
+  if ((v.match(FORRASJEL) || []).length !== (k.match(FORRASJEL) || []).length) return false;
+  let e = 0;
+  while (e < k.length && v[e] === k[e]) e++;
+  // a közös elejét addig húzzuk vissza, amíg a kivágott rész írásjelnél kezdődik
+  for (let i = e; i > 0; i--) {
+    const resz = v.length - k.length;
+    if (v.slice(0, i) + v.slice(i + resz) !== k) continue;
+    const ki = v.slice(i, i + resz), utana = v.slice(i + resz);
+    // vessző után csak mellékmondat / értelmező eshet ki, állítmány nem („…, saves guests a lot of guessing”)
+    if (/^,/.test(ki) && !/^,\s+(?:an?|the|which|who|whose|where|when|while|so|and|but|or|because|since|although|though|as|if|including|such|not|like|especially)\b/i.test(ki)) continue;
+    if (/^\s?[,;:(–—]/.test(ki) && (/^[.!?,;:)–—]/.test(utana) || /\)$/.test(ki))) return true;
+  }
+  return false;
+}
+
 /** Tényleg benne van-e a forrásban az idézet? */
 export function forrasbanVan(idezet, forras) {
   const i = szoLista(idezet);
@@ -263,7 +287,13 @@ export async function kitalalasVago({ md, forras = '', ask, be = KITALALAS_VAGO_
       mondatok = mondatok.filter((m, i) => {
         const x = Array.isArray(valasz) ? valasz.find(v => Number(v?.n) === i + 1) : null, kept = String(x?.kept || '').trim();
         if (!x || !forrasbanVan(x.evidence, forras) || !csakTorolt(m, kept)) return true;
+        // nem tiszta vágás: a lényeget a forrás igazolja → a mondat marad, ahogy volt; kivéve, ha a kieső rész tény (szám, név)
         if (szoLista(m).join(' ') === szoLista(kept).join(' ')) { igazolt.push(m); return false; }
+        if (!tisztaVagas(m, kept)) {
+          const kiesett = szoLista(kept).reduce((l, w) => { const i = l.indexOf(w); if (i >= 0) l.splice(i, 1); return l; }, (m.match(/[\p{L}\p{N}][\p{L}\p{N}.,'’-]*/gu) || []).slice(1).filter(w => /\d|^\p{Lu}/u.test(w)).map(w => w.toLowerCase().replace(/[.,'’-]+$/, '')));
+          if (kiesett.length) return true;
+          igazolt.push(m); return false;
+        }
         md = md.replace(m, () => kept); szukitett.push({ volt: m, lett: kept });
         return false;
       });
