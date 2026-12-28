@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { forrasNyomTisztit, forrasNyom } from './forras-nyom.js';
 import { normalizeArticleMarkdown } from './markdown-normalize.js';
+import { hozzatoldottSajat } from './translation-guard.js';
 import { lapSzovegHibak } from './szoveg-or.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +44,18 @@ t('a kész lapon a kimenet-őr is jelez, en/hu/es', () => {
     'Egy külön útmutatónk a videók szemcsézettségének eltávolításával foglalkozik.', 'Az általunk látott szöveg nem tartalmaz árakat.',
     'A forrás nem írja, melyik GitHub-csomag szükséges.', 'La fuente no indica qué plan de GitHub requiere la aplicación.']) assert.ok(lapSzovegHibak(lap(s)).forras, s);
   assert.equal(lapSzovegHibak(lap('The announcement does not say when it reaches Europe.')).forras, undefined);
+});
+t('a fordító nem csinálhat „a guide”-ból „útmutatónk”-at', () => {
+  const HU = 'Egy külön útmutatónk a videók szemcsézettségének eltávolításával foglalkozik.';
+  assert.equal(hozzatoldottSajat(SZEMCSE, HU), 'útmutatónk');
+  assert.ok(hozzatoldottSajat(SZEMCSE, 'Nuestra guía explica cómo eliminar el grano.'));
+  assert.equal(hozzatoldottSajat('Read our guide on grain.', HU), '');
+  assert.equal(hozzatoldottSajat(SZEMCSE, 'Egy külön útmutató foglalkozik a szemcsézettséggel.'), '');
+});
+t('mindhárom író-agent utasításában benne van a szabály, és a fordító kapuja be van kötve', () => {
+  const o = f => readFileSync(join(ROOT, 'agents', f, 'agent.js'), 'utf-8');
+  for (const f of ['iro', 'guide']) { assert.match(o(f), /The reader never sees your source/); assert.match(o(f), /another guide or tutorial\s+unless you link to it/); }
+  assert.match(o('translator'), /ADD NOTHING/); assert.match(o('translator'), /if \(hozzatoldottSajat\(parts\.body, body\)\) return/);
 });
 // Csak FIGYELMEZTET: egy friss fordítás szóválasztása ne állítsa meg a CI-t; az élő lapot a kimenet-őr (FORRAS_NYOM) jelzi.
 t('a mostani cikkek és fordítások átnézve', () => {

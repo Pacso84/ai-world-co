@@ -129,6 +129,7 @@ export const FAIL = {
   ENGLISH_BODY: 'a törzs angolul maradt',
   ENGLISH_TITLE: 'a cím angolul maradt',
   PROMPT_LEAK: 'a válasz a promptot vagy a modell gondolkodását tartalmazza',
+  OWN_GUIDE: 'a fordítás „a mi útmutatónkat” említi, az angol eredeti nem',
   FOREIGN_SCRIPT: 'kínai/japán/koreai írásjel szivárgott a fordításba',
   // 🛡️ 2026-11-24 (csalás-figyelő 7. rész): a csalás-hír példaüzenete széttört, megváltozott benne egy
   // kitalált domain/telefonszám, vagy angolul maradt (core/csalas-sablon.js forditasEgyezik)
@@ -156,6 +157,15 @@ const CJK_RE = /[぀-ヿ㐀-鿿가-힯豈-﫿]/g;
 export function idegenIrasBeszivargas(eredeti, forditas) {
   const forras = new Set(String(eredeti || '').match(CJK_RE) || []);
   return [...new Set((String(forditas || '').match(CJK_RE) || []).filter(c => !forras.has(c)))];
+}
+
+// HOZZÁTOLDOTT SAJÁT ÚTMUTATÓ (2026-12-28, user: „ezek a hibák ne forduljanek elő”): az angol „A separate guide …"
+// (a Picsarté volt) magyarul „Egy külön útmutatónk…" lett — nem létező saját anyagot ígért. Mérve 1530 élő
+// fordításon: 0 téves találat.
+const SAJAT_UTMUTATO = /(?<!\p{L})(?:útmutatónk|cikkünk|leírásunk|oktatóanyagunk)\p{L}*|(?<!\p{L})nuestr[ao]s? (?:propi[ao]s? )?(?:guías?|artículos?|tutorial(?:es)?)(?!\p{L})/iu;
+export function hozzatoldottSajat(eredeti, forditas) {
+  if (/\b(?:our|ours|we|us|AI World)\b/i.test(String(eredeti || ''))) return '';
+  return (String(forditas || '').match(SAJAT_UTMUTATO) || [''])[0];
 }
 
 // ===================================================================

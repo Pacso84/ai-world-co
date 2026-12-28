@@ -732,6 +732,8 @@ every step without getting lost or misled; the Reviewer rejects guides that fail
   given to you says so. A reason must be plain logic the reader can check ("the AI only
   sees what you paste"), not a made-up fact. If being specific would mean guessing, leave
   the sentence out: a shorter guide is always better than an invented detail.
+- The reader never sees your source. Never write "the source", "the text we have" or
+  "I can't see your screen". Do not mention another guide or tutorial unless you link to it.
 - ONE EXAMPLE THREAD: use the same everyday example from the first step to the last, and
   say openly that it is an example ("Suppose a blender arrived cracked", "Our sample
   list"). NEVER a named person or a story told as if it happened.

@@ -26,7 +26,7 @@ import { ask } from '../../core/ai-router.js';
 import {
   titleLooksUntranslated, bodyLooksUntranslated,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_WAIT_MS, looksLikePromptLeak,
-  idegenIrasBeszivargas
+  idegenIrasBeszivargas, hozzatoldottSajat
 } from '../../core/translation-guard.js';
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
 import { applyFixes } from '../../core/hu-proofread.js';
@@ -132,6 +132,8 @@ TITLES AND SUBTITLES: never translate word-for-word. Rewrite them as a NATIVE he
 READER ADDRESS — MANDATORY, SITE-WIDE CONVENTION (2026-07-14, never mix within one article):
 - Hungarian: INFORMAL (tegeződés) throughout — "kattints", "nyisd meg", "hozd létre". NEVER "Ön", "kattintson", "nyissa meg".
 - Spanish: INFORMAL "tú" throughout — never "usted".
+ADD NOTHING: every statement in the translation must be in the English text. "A guide" is never "our guide"
+(NEVER "útmutatónk", "cikkünk", "nuestra guía" unless the English says "our"). Never mention the source text you were given.
 PLAIN WORDS over jargon: prefer common local words everyday readers know (e.g. Hungarian: "platform" → "oldal/szolgáltatás", "avatár" → "digitális másolat" where natural). Keep brand names as-is.
 
 Output EXACTLY this format, nothing else (keep the three labels in English, each on its own line):
@@ -199,6 +201,8 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   if (idegenIrasBeszivargas(`${enTitle}\n${enSub}\n${parts.body}`, `${title}\n${sub}\n${body}`).length) {
     return { reason: FAIL.FOREIGN_SCRIPT, cost: r.costUsd || 0 };
   }
+  // HOZZÁTOLDOTT SAJÁT ÚTMUTATÓ (2026-12-28): „a guide” ≠ „útmutatónk”
+  if (hozzatoldottSajat(parts.body, body)) return { reason: FAIL.OWN_GUIDE, cost: r.costUsd || 0 };
   // NEM-FORDÍTÁS VÉDELEM (2026-07-25): a modell néha visszaadja az ANGOLT (nem
   // fordít) → angol csúszna a fordítás-slotba (10 ilyen es/fr cikk volt). Az angol
   // funkciószó-sűrűség jól elválik: JÓ fordítás ≤0.016, ANGOLUL-MARADT ~0.16.
