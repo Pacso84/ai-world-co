@@ -472,6 +472,20 @@ await t('📅 LEJÁRAT: a „GPT Store bezárt” 2026-12-11-ig téves, onnan ig
   for (const x of TEVEDESEK) if (x.lejar) assert.match(x.lejar, /^\d{4}-\d{2}-\d{2}$/, x.id + ': hibás lejárat');
 });
 
+await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audio kamerával (élő hibás mondatok)', () => {
+  van('excel-python-idezojeles-kod', `💬 Example: \`=PY("df = xl('A1:D50')")\``, 'en');
+  van('excel-python-idezojeles-kod', `   =PY("xl('A1:D500').groupby('Product')['Amount'].mean()")`, 'hu');
+  van('ray-ban-meta-audio-kamera', 'The Ray-Ban Meta Audio glasses have open-ear speakers, a microphone, and a tiny camera built into the frame.', 'en');
+  van('ray-ban-meta-audio-kamera', 'Ray-Ban Meta Audio: a keretükben van egy nyitott hangszóró, egy mikrofon és egy apró kamera.', 'hu');
+  van('ray-ban-meta-audio-kamera', 'Las Ray-Ban Meta Audio incorporan altavoces abiertos, un micrófono y una diminuta cámara integrada en la montura.', 'es');
+  // helyes megfogalmazások
+  nincs('Type =PY( in a cell, write the code, and press Ctrl+Enter.', 'en');
+  nincs('=PY(xl("A1:D500", headers=True)', 'en');
+  nincs("The Ray-Ban Meta Audio announcement doesn't mention a camera.", 'en');
+  nincs('A Ray-Ban Meta Audio bejelentése nem említ kamerát; egyes Ray-Ban Meta modelleken kamera van.', 'hu');
+  nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
+});
+
 await t('🕳️ 12-26 találgató útmutatók: megszűnt Cohere-funkciók, Grok Fun Mode, régi Claude-cím, ChatGPT-utasítás (élő hibás mondatok)', () => {
   van('cohere-summarize-megszunt', "Remember, the Cohere Summarize tool processes text you provide; it can't directly open your PDF file itself.", 'en');
   van('cohere-summarize-megszunt', 'Általában találsz beállításokat a „Length”, „Format” és „Extractiveness” számára.', 'hu');

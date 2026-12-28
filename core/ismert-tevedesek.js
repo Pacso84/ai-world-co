@@ -565,6 +565,24 @@ export const TEVEDESEK = [
       hu: { mind: [/Copilot[*_]* ikon(?:t|ra|nál)? (?:a |az )?(?:bal )?oldal(?:i sáv|sáv)/iu] },
       es: { mind: [/icono de [*_]*Copilot[*_]* en la barra lateral/iu] }
     }
+  },
+  // ── 2026-12-28 (szeptemberi hírek ↔ hivatalos forrás) ──
+  {
+    id: 'excel-python-idezojeles-kod',
+    leiras: 'Python az Excelben: „=PY("kód")” — a =PY( után (vagy Tab) a cella Python-módba vált, a kódot idézőjel NÉLKÜL kell írni, és Ctrl+Enter futtatja; idézőjelben csak szöveg lenne belőle (support.microsoft.com/en-us/office/get-started-with-python-in-excel-a33fbcbe-065b-41d3-82cf-23d05397f53d; a szeptemberi cikk mind a 3 mintája ilyen volt; 12-28).',
+    javitas: 'Python in Excel: type =PY( in a cell, then write the Python code WITHOUT quotation marks around it and press Ctrl+Enter, e.g. xl("A1:D500", headers=True). Never write =PY("...").',
+    nyelvek: { '*': { mind: [/=PY\(\s*["'“„‘]/] } }
+  },
+  {
+    id: 'ray-ban-meta-audio-kamera',
+    leiras: 'Ray-Ban Meta Audio: „apró kamera van a keretben, videózni is lehet vele” — a Meta bejelentése zenét, hívást és MI-asszisztenst ír, kamerát nem említ (about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse; 12-28).',
+    javitas: 'Ray-Ban Meta Audio glasses: Meta announced music, podcasts, calls and the AI assistant, and mentions no camera — never say they take photos or videos.',
+    szovegben: /Ray-Ban Meta Audio/i,
+    nyelvek: {
+      en: { mind: [/(?<![\p{L}])tiny camera(?![\p{L}])/iu] },
+      hu: { mind: [/(?<![\p{L}])apró kamer(?:a|ával|át)(?![\p{L}])/iu] },
+      es: { mind: [/(?<![\p{L}])(?:diminuta|pequeña) cámara(?![\p{L}])/iu] }
+    }
   }
 ];
 
