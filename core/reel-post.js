@@ -41,6 +41,7 @@ import { guideMeta, findArticleBySlug } from './frontmatter.js';
 import { utmutatoE } from './guide-kind.js';
 import { friss } from './cikk-kint.js';
 import { csalasHir } from './csalas-figyelo.js';
+import { VILAG_BE, fajlTar, memTar, kiosztVilag, kiosztott } from './reel-forgatas.js';
 
 export const SITE = 'https://aiworldhq.com';
 
@@ -418,32 +419,40 @@ async function main() {
 // 🎬 12-27 (user: „motion dizájn legyen mindegyik!”): MINDEN videó az egységes arculatot kapja (core/egyseges-reel.js) —
 //   az útmutató, a csomag-, a Promptépítő- és a Videóvágó-reklám is. Hiba esetén NEM a régi, álló táblás videó megy,
 //   hanem ugyanaz az arculat a kártyákból; ha az sem készül el, a hiba felszáll (őrszem → napi riport).
+// 🎨 12-28 (user: „mind a hat kinézet felváltva”): a kinézetet a core/reel-forgatas.js osztja ki, a core/reel-vilagok.js rajzolja.
 //   A `regi` csak akkor él, ha a MOTION_REEL_BE kapcsoló KI van.
-export function utmutatoRenderelo({ cikkek, regi, motion, naplo = console.log }) {
+export function utmutatoRenderelo({ cikkek, regi, motion, naplo = console.log, tar = memTar(), ma = () => new Date().toISOString().slice(0, 10) }) {
   const szerint = new Map((cikkek || []).map(c => [c.slug, c]));
   return async (cards, o = {}) => {
     const slug = String(o.out || '').replace(/\\/g, '/').split('/').pop().replace(/\.mp4$/, '');
     const c = szerint.get(slug);
     if (!motion?.MOTION_REEL_BE) return regi(cards, o);
-    const { reelJelenet, kartyaJelenet } = await import('./egyseges-reel.js');
+    const { reelJelenet, kartyaJelenet, alkalmasVilagok, vilagJelenet } = await import('./egyseges-reel.js');
     const gyart = async ({ szegmensek, jelenet }) => {
       const r = await motion.renderMotionReel(szegmensek, { out: o.out, workDir: o.workDir, jelenet });
-      naplo('   🎬 egységes motion Reel [' + jelenet.fajta + ']' + (r?.felolvaso === 'kokoro' ? ' — 🤗 Kokoro-hanggal (tartalék)' : ''));
+      naplo('   🎬 motion Reel, kinézet: ' + (jelenet.vilag ? jelenet.vilag + ' (' + (jelenet.paletta + 1) + '. szín)' : 'egységes [' + jelenet.fajta + ']') + (r?.felolvaso === 'kokoro' ? ' — 🤗 Kokoro-hanggal (tartalék)' : ''));
       return r;
     };
+    const be = { cards, md: c?.md || '', slug, kepUtak: o.kepUtak, kepUt: o.kepUt, kerdes: cards?.[0]?.kerdes || '', lepesRovid: motion.lepesRovid };
     try {
-      return await gyart(reelJelenet({ cards, md: c?.md || '', slug, kepUtak: o.kepUtak, kepUt: o.kepUt, kerdes: cards?.[0]?.kerdes || '', lepesRovid: motion.lepesRovid }));
+      if (!VILAG_BE) return await gyart(reelJelenet(be));
+      // a reklám fájlneve mindig ugyanaz → naponta új videónak számít
+      return await gyart(vilagJelenet(kiosztVilag(tar, { kulcs: c ? slug : slug + '@' + ma(), alkalmas: alkalmasVilagok({ ...be, kepUt: kepVan(o.kepUt) }) }), be));
     } catch (e) {
-      naplo('   ⚠️ Reel hiba (' + String(e?.message || e).slice(0, 160) + ') → ugyanaz az arculat, a kártyákból');
-      return gyart(kartyaJelenet(cards, { kepUt: o.kepUt }));
+      naplo('   ⚠️ Reel hiba (' + String(e?.message || e).slice(0, 160) + ') → tartalék: óriásbetűs kinézet, a kártyákból');
+      const { szegmensek, jelenet } = kartyaJelenet(cards, { kepUt: o.kepUt });
+      return gyart({ szegmensek, jelenet: VILAG_BE ? { ...jelenet, vilag: 'orias', paletta: 0 } : jelenet });
     }
   };
 }
 
-/** A leírásban ígért lépésszám ellenőrzéséhez: a videó ennyi lépést mutat. */
-export async function videoLepesDb(md, kartyak) {
+const kepVan = ut => ut && require$('fs').existsSync(ut) ? ut : '';
+
+/** A leírásban ígért lépésszám ellenőrzéséhez: a videó ennyi lépést mutat. `vilag` = a kiosztott kinézet (ha van). */
+export async function videoLepesDb(md, kartyak, vilag = '') {
   const m = await import('./motion-reel.js');
   const { utmutatoJelenet } = await import('./egyseges-reel.js');
+  if (m.MOTION_REEL_BE && vilag) return vilag === 'chat' ? null : m.motionLepesDb(md);
   if (m.MOTION_REEL_BE && utmutatoJelenet(md, { lepesRovid: m.lepesRovid }).jelenet?.fajta === 'csevego') return null;   // a csevegős videó nem mutat lépésszámot
   return m.motionLepesDb(md) ?? (kartyak?.cards ? kartyak.cards.length - 2 : null);
 }
@@ -746,7 +755,7 @@ export async function prepareVideoPotlas(ROOT, join) {
   const kellenek = await potlandoVideoCikkek(ROOT, join);
   if (!kellenek.length) return;
   const sv = await import('./short-video.js');
-  const renderVideo = utmutatoRenderelo({ cikkek: await cikkekBetolt(ROOT, join), regi: sv.renderVideo, motion: await import('./motion-reel.js') });
+  const renderVideo = utmutatoRenderelo({ cikkek: await cikkekBetolt(ROOT, join), regi: sv.renderVideo, motion: await import('./motion-reel.js'), tar: fajlTar(ROOT) });
   const kiDir = join(ROOT, 'website', 'assets', 'video', 'shorts');
   mkdirSync(kiDir, { recursive: true });
   for (const c of kellenek) {
@@ -782,7 +791,7 @@ async function prepareTiktokExtra(ROOT, join) {
   const { cardsFromGuide, horogSlugbol } = sv;
   const cikkek = await cikkekBetolt(ROOT, join);
   const motion = await import('./motion-reel.js');
-  const renderVideo = utmutatoRenderelo({ cikkek, regi: sv.renderVideo, motion });   // 🎬 11-15
+  const renderVideo = utmutatoRenderelo({ cikkek, regi: sv.renderVideo, motion, tar: fajlTar(ROOT) });   // 🎬 11-15
   const kiDir = join(ROOT, 'website', 'assets', 'video', 'shorts');
   const gyart = async (c) => {
     // 2026-10-25: az új nyitókép (fájdalom-kérdés) — lásd core/short-video.js UJ_NYITOKEP_BE
@@ -846,7 +855,7 @@ async function prepareReel(ROOT, join) {
 
   const { maiReelCikkek } = await import('./reel-queue.js');
   const cikkek = await cikkekBetolt(ROOT, join);
-  const renderVideo = utmutatoRenderelo({ cikkek, regi: sv.renderVideo, motion: await import('./motion-reel.js') });   // 🎬 11-15
+  const renderVideo = utmutatoRenderelo({ cikkek, regi: sv.renderVideo, motion: await import('./motion-reel.js'), tar: fajlTar(ROOT) });   // 🎬 11-15
 
   // ── CSOMAG-REKLÁM (2026-09-20) ────────────────────────────────────
   //
@@ -1152,8 +1161,9 @@ export async function send(ROOT, join, dry) {
   const cikk = JSON.parse(readFileSync(cikkPath, 'utf-8'));
 
   const { slug } = guideMeta(cikk);
+  const vilag = kiosztott(fajlTar(ROOT), slug || pending.slug)?.vilag || '';
   const kartyak = cardsFromGuide(cikk.article_markdown || '');
-  const caption = reelCaption(cikk, { videoSteps: await videoLepesDb(cikk.article_markdown || '', kartyak) });
+  const caption = reelCaption(cikk, { videoSteps: await videoLepesDb(cikk.article_markdown || '', kartyak, vilag) });
   const video = reelVideoUrl(slug || pending.slug);
   const hook = (process.env.MAKE_REEL_WEBHOOK_URL || '').trim();
 
@@ -1174,7 +1184,7 @@ export async function send(ROOT, join, dry) {
       const m = await import('./motion-reel.js');
       if (m.MOTION_REEL_BE) {   // 12-27: az egységes arculat jelenete (egyseges-csevego / egyseges-lista) — a visszaméréshez
         const { utmutatoJelenet } = await import('./egyseges-reel.js');
-        cikk._meta.video_sablon = 'egyseges-' + (utmutatoJelenet(cikk.article_markdown || '', { lepesRovid: m.lepesRovid }).jelenet?.fajta || 'kep');
+        cikk._meta.video_sablon = vilag ? 'vilag-' + vilag : 'egyseges-' + (utmutatoJelenet(cikk.article_markdown || '', { lepesRovid: m.lepesRovid }).jelenet?.fajta || 'kep');
       }
     } catch { /* a mérés nem akadályozhatja a jelölést */ }
     writeFileSync(cikkPath, JSON.stringify(cikk, null, 2), 'utf-8');
@@ -1286,7 +1296,7 @@ export async function sendTiktokExtraFb(ROOT, join, dry) {
   const cikkPath = join(ROOT, 'content', 'articles', c.file);
   const cikk = JSON.parse(readFileSync(cikkPath, 'utf-8'));
   const kartyak = cardsFromGuide(cikk.article_markdown || '');
-  const caption = reelCaption(cikk, { videoSteps: await videoLepesDb(cikk.article_markdown || '', kartyak) });
+  const caption = reelCaption(cikk, { videoSteps: await videoLepesDb(cikk.article_markdown || '', kartyak, kiosztott(fajlTar(ROOT), c.slug)?.vilag) });
   const video = reelVideoUrl(c.slug);
   const hook = (process.env.MAKE_REEL_WEBHOOK_URL || '').trim();
 

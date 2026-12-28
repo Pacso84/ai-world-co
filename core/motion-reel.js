@@ -453,7 +453,8 @@ export async function renderMotionReel(szegmensek, { out, workDir, kepUt = '', s
   // 2) képkockák
   // 🎬 12-27: `jelenet` = az EGYSÉGES arculat (core/egyseges-reel.js) — minden éles videó ezt kapja; a sablonok csak visszakapcsoláshoz
   let kocka;
-  if (jelenet) { kocka = await (await import('./egyseges-reel.js')).egysegesRajzolo(sharp, iv, jelenet); sablon = 'egyseges'; }
+  if (jelenet?.vilag) { kocka = await (await import('./reel-vilagok.js')).vilagRajzolo(sharp, iv, jelenet); sablon = 'vilag-' + jelenet.vilag; }   // 🎨 12-28: hat kinézet felváltva
+  else if (jelenet) { kocka = await (await import('./egyseges-reel.js')).egysegesRajzolo(sharp, iv, jelenet); sablon = 'egyseges'; }
   else {
     const hatter = await hatterKeszito(sharp, sablon, kepUt);
     kocka = async t => {
@@ -558,7 +559,8 @@ async function main() {
         // a kártyát a CI-próba KÜLÖN lépésben, normál betűvel rajzolja (mint élesben a csalás-képek lépése); ha nincs, itt
         const kartya = join(kiDir, 'csalas-kartya.png');
         if (!existsSync(kartya)) await sharp(Buffer.from(csalasKartyaSvg(pelda, { lang: 'en', maxMag: 640 }).svg)).png().toFile(kartya);
-        const r = await renderMotionReel(szegmensek, { out: join(kiDir, 'csalas-minta.mp4'), workDir: join(kiDir, '.munka-' + n), sablon: 'csalas', nema, csakKockak, kepUt: kartya });
+        const j = (await import('./egyseges-reel.js')).csalasJelenet(szegmensek, kartya);   // ugyanaz, mint élesben
+        const r = await renderMotionReel(j.szegmensek, { out: join(kiDir, 'csalas-minta.mp4'), workDir: join(kiDir, '.munka-' + n), nema, csakKockak, jelenet: j.jelenet });
         rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
         console.log(r.kepek ? '🖼️  ' + r.kepek.length + ' kocka' : `✅ ${r.file} — ${r.seconds.toFixed(1)} mp, ${r.kockak} kocka`);
         console.log('📝 leírás:\n' + cr.csalasReelCaption({ slug: f.slug, title: 'Scammers Are Using the 2026 Midterm Elections to Run Fake Campaign Schemes', subtitle: 'Learn how fake donations, merchandise, and voter-registration messages work, and how to spot them before you click.', jelek: pelda.magyarazat }));
@@ -603,6 +605,26 @@ async function main() {
         rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
         console.log(`✅ vago-minta-${i}-${rk.cel}.mp4 — ${r.seconds.toFixed(1)} mp`);
       } catch (e) { hiba++; console.log('💥 vago-minta: ' + e.message.slice(0, 300)); }
+      continue;
+    }
+    // 🎨 12-28: „<slug>:orias|chat|cetli|figura|foto|nyugta” = az éles kinézet próbája (core/reel-vilagok.js)
+    const { VILAGOK } = await import('./reel-forgatas.js');
+    if (VILAGOK.includes(sab)) {
+      try {
+        const cikk = findArticleBySlug(join(ROOT, 'content', 'articles'), kulcs)?.article;
+        if (!cikk) throw new Error('nincs ilyen cikk');
+        const slug = cikk._meta?.slug || kulcs, md = cikk.article_markdown || '';
+        const { vilagJelenet } = await import('./egyseges-reel.js');
+        const { cardsFromGuide, horogSlugbol } = await import('./short-video.js');
+        const { cards } = cardsFromGuide(md, { horog: horogSlugbol(ROOT, slug) });
+        const j = vilagJelenet({ vilag: sab, paletta: n % 3 }, { cards, md, slug, kepUt: join(ROOT, 'website', 'assets', 'images', slug + '.jpg'), kerdes: cards?.[0]?.kerdes || '', lepesRovid });
+        console.log(`🎨 ${slug} [${sab}] — becsült ${becsultHossz(j.szegmensek).toFixed(1)} mp`);
+        if (dry) continue;
+        const kezd = Date.now();
+        const r = await renderMotionReel(j.szegmensek, { out: join(kiDir, `${sab}-${slug.slice(0, 40)}.mp4`), workDir: join(kiDir, '.munka-' + n), nema, csakKockak, jelenet: j.jelenet });
+        rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
+        console.log(r.kepek ? '🖼️  ' + r.kepek.length + ' kocka' : `✅ ${r.file} — ${r.seconds.toFixed(1)} mp, ${r.kockak} kocka, ${Math.round((Date.now() - kezd) / 1000)} mp gyártás, betű: ${JSON.stringify(r.betu)}`);
+      } catch (e) { hiba++; console.log('💥 ' + cel + ': ' + e.message.slice(0, 300)); }
       continue;
     }
     const sablon = SABLONOK.includes(sab) ? sab : SABLONOK[n % SABLONOK.length];

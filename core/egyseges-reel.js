@@ -19,6 +19,7 @@ import { BETU_CSALAD } from './video-font.js';
 import { horogCimbol, horogSzeles, nagybetusHorog, W, H, SAV_FELSO } from './short-video.js';
 import { promptokCikkbol, FOLYTATAS } from './prompt-library.js';
 import { fm } from './frontmatter.js';
+import { VILAG_BE } from './reel-forgatas.js';
 
 export const SZ = { papir: '#f2ede4', ablak: '#fffdf8', tinta: '#1c1a16', zsalya: '#5f8a76', vilagos: '#dfeae4', sarga: '#f5d547', vaz: '#e4ddd0', piros: '#b8442c', halk: '#6b655b' };
 export const X = 90, SZ_W = 820;                                   // jobbra a Facebook gombsávja szabad
@@ -76,11 +77,11 @@ export function reelHorog(md, kerdes = '') {
  * Útmutató → szegmensek. `lepesRovid` a core/motion-reel.js-ből jön (körkörös import nélkül).
  * @returns {{szegmensek: object[]|null, jelenet: object|null, reason: string}}
  */
-export function utmutatoJelenet(md, { kerdes = '', lepesRovid = s => s } = {}) {
+export function utmutatoJelenet(md, { kerdes = '', lepesRovid = s => s, forma = '' } = {}) {
   if (typeof md !== 'string' || !md.trim()) return { szegmensek: null, jelenet: null, reason: 'nincs szöveg' };
   const horog = reelHorog(md, kerdes);
   if (!horog) return { szegmensek: null, jelenet: null, reason: 'nincs cím' };
-  const keres = reelKeres(md);
+  const keres = forma === 'lista' ? '' : reelKeres(md);   // 12-28: a kinézet dönti el, a kérést vagy a lépéseket mutatja
   if (keres) {
     const sajat = /\[[^\]]+\]/.test(keres);
     return { reason: '', jelenet: { fajta: 'csevego', keres }, szegmensek: [
@@ -132,12 +133,27 @@ export function reelJelenet({ cards, md = '', slug = '', kepUtak = null, kepUt =
   return kartyaJelenet(cards, { kepUtak, kepUt });
 }
 
+/** 🎨 12-28: melyik kinézetekkel készülhet ez a videó? (core/reel-vilagok.js; a csevegéshez kérés, a teljes képhez kép kell) */
+export function alkalmasVilagok({ md = '', kepUtak = null, kepUt = '', lepesRovid } = {}) {
+  const utmutato = md && !kepUtak, lista = utmutato ? !!utmutatoJelenet(md, { lepesRovid, forma: 'lista' }).szegmensek : true;
+  const kep = kepUtak ? kepUtak.length > 0 && kepUtak.every(Boolean) : !!kepUt;
+  return [...(lista ? ['orias', 'cetli', 'figura', 'nyugta'] : []), ...(utmutato && reelKeres(md) ? ['chat'] : []), ...(kep && lista ? ['foto'] : [])];
+}
+/** 🎨 A kiosztott kinézet jelenete ugyanabból a tartalomból. */
+export function vilagJelenet({ vilag, paletta = 0 }, { cards, md = '', slug = '', kepUtak = null, kepUt = '', kerdes = '', lepesRovid } = {}) {
+  let j;
+  if (slug === 'packs' && cards?.length >= 5) j = csomagJelenet(cards);
+  else if (!kepUtak && md) j = utmutatoJelenet(md, { kerdes, lepesRovid, forma: vilag === 'chat' ? '' : 'lista' });
+  if (!j?.szegmensek) j = kartyaJelenet(cards, { kepUtak, kepUt });
+  return { szegmensek: j.szegmensek, jelenet: { ...j.jelenet, vilag, paletta, ...(vilag === 'foto' ? { kepek: kepUtak || [kepUt] } : {}) } };
+}
+
 /** 🛡️ Csalás-szkript (core/csalas-reel.js) → ugyanez az elrendezés, piros címkével, az üzenet-kártyával az ablakban. */
 export function csalasJelenet(szegmensek, kartyaUt) {
   return { szegmensek: szegmensek.map(s => {
     const url = (String(s.kep).match(/aiworldhq\.com\/\S+/i) || [])[0];
     return url ? { ...s, kep: 'See the full warning', url } : s;
-  }), jelenet: { fajta: 'kep', egesz: true, szin: SZ.piros, kepek: szegmensek.map(() => kartyaUt) } };
+  }), jelenet: { fajta: 'kep', egesz: true, ...(VILAG_BE ? { vilag: 'riaszto' } : {}), szin: SZ.piros, kepek: szegmensek.map(() => kartyaUt) } };
 }
 
 // ── CÍMSOR ──────────────────────────────────────────────────────────
