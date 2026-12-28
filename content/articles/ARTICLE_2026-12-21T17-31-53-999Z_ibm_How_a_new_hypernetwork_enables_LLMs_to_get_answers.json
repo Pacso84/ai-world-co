@@ -49,20 +49,23 @@
     "image_at": "2026-12-23T04:35:41.376Z",
     "seo": {
       "keywords": [
-        "IBM voting AI answers",
-        "IBM Research distributional hypernetwork",
-        "more reliable AI answers",
-        "AI model consensus voting",
-        "IBM LLM consensus method",
+        "IBM distributional hypernetwork",
+        "IBM AI voting method",
         "how AI models give consistent answers",
+        "IBM Research LLM consensus",
+        "catastrophic forgetting AI model",
+        "IBM hypernetwork LoRA",
         "IBM ICLR 2027 preprint"
       ],
       "seo_title": "IBM's Voting Trick for More Reliable AI Answers",
-      "meta_description": "IBM Research explains how temporary AI model copies vote on an answer. It is a research preprint, not a tool you can use yet.",
-      "keresesek": [],
+      "meta_description": "IBM Research says temporary copies of an AI model can vote on an answer, with the most common one winning. It is a preprint, so not yet in everyday apps.",
+      "keresesek": [
+        "most reliable ai for answers"
+      ],
       "v": 2,
+      "iro": 3,
       "eles": true,
-      "optimised_at": "2026-12-23T04:36:44.590Z"
+      "optimised_at": "2026-12-28T04:30:09.325Z"
     },
     "fact_verified_at": "2026-12-23T04:38:50.278Z",
     "social": true,

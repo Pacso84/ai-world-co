@@ -9443,9 +9443,9 @@
       },
       "created_at": "2026-11-21T04:47:39.624Z",
       "horgony": {
-        "at": "2026-12-12T01:10:25.176Z",
+        "at": "2026-12-28T04:25:07.204Z",
         "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
+        "ok_ok": "nincs illő súgócikk"
       }
     },
     {
@@ -10114,7 +10114,7 @@
       "proposed_at": "2026-11-25T06:06:03.711Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-12-13T11:19:48.358Z",
+        "at": "2026-12-28T04:25:07.204Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -10358,11 +10358,11 @@
       "id": "how-to-opt-out-of-ai-training-on-your-google-search-activity",
       "company": "Google",
       "tool": "Search",
-      "title": "How to opt out of AI training on your Google Search activity",
+      "title": "How to opt out of AI training on your Search Services History",
       "audience": "personal",
       "level": "beginner",
       "angle": "Focus on step-by-step instructions for finding the new opt-out toggle in Search Services History and explaining what it does.",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-11-30T19-10-32-966Z_google-ai-blog_We_re_rolling_out_a_new_model_training_control_for.json",
@@ -10370,10 +10370,18 @@
       },
       "created_at": "2026-11-30T19:13:05.741Z",
       "horgony": {
-        "at": "2026-12-12T01:10:25.176Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
-      }
+        "at": "2026-12-28T04:25:07.204Z",
+        "ok": true,
+        "url": "https://support.google.com/websearch/answer/18989250"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/websearch/answer/18989250",
+          "title": "Manage how your Search Services History is used to train Google generative AI models"
+        }
+      ],
+      "written_at": "2026-12-28T04:26:15.358Z"
     },
     {
       "id": "how-to-save-a-repeated-request-as-a-template-you-can-reuse-i",
@@ -11851,13 +11859,31 @@
         "datum": "2026-12-27"
       },
       "written_at": "2026-12-27T04:00:26.528Z"
+    },
+    {
+      "id": "how-to-turn-a-short-script-into-shot-by-shot-instructions-fo",
+      "company": "",
+      "tool": "",
+      "title": "How to Turn a Short Script Into Shot-by-Shot Instructions for a Free AI Video Tool",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Paste your script into any mainstream AI assistant and ask it to split the story into numbered shots, each with a plain-language scene description you can paste into a free AI video generator.",
+      "status": "done",
+      "icon": "🎬",
+      "proposed_at": "2026-12-28T04:25:07.172Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "free ai video tools",
+        "forras": [
+          "bing-lehetoseg"
+        ],
+        "datum": "2026-12-28"
+      },
+      "written_at": "2026-12-28T04:25:51.835Z"
     }
   ],
   "trend_proba": [
-    {
-      "kifejezes": "how to use claude duet",
-      "at": "2026-10-29T03:32:46.882Z"
-    },
     {
       "kifejezes": "gemini prompt for linkedin profile picture",
       "at": "2026-11-01T03:10:20.277Z"
@@ -11985,6 +12011,10 @@
     {
       "kifejezes": "free ai video makers",
       "at": "2026-12-27T03:59:21.855Z"
+    },
+    {
+      "kifejezes": "free ai video tools",
+      "at": "2026-12-28T04:24:54.681Z"
     }
   ]
 }

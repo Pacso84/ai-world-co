@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-turn-a-short-script-into-shot-by-shot-instructions-fo",
+    "company": "",
+    "tool": "",
+    "icon": "🎬",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": {
+      "kifejezes": "free ai video tools",
+      "forras": [
+        "bing-lehetoseg"
+      ],
+      "datum": "2026-12-28"
+    },
+    "extra_slot": null,
+    "written_at": "2026-12-28T04:25:51.835Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0051655,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-28T04:27:10.503Z",
+    "slug": "how-to-turn-a-script-into-shot-by-shot-instructions-for-a-free-ai-vide",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1615
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured beginner guide with clear steps, helpful examples, and practical troubleshooting boxes. The writing is friendly and non-judgmental, explains technical terms like text prompt and plain text, and includes all required sections including What this means for you and a next-step wrap-up. No factual concerns detected.",
+      "_aiCost": 0.0037566,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-28T04:27:56.484Z",
+    "seo": {
+      "keywords": [
+        "how to make a shot list from a script",
+        "shot script example",
+        "free ai video from script generator",
+        "script to shot list with ai",
+        "split script into shots with chatgpt",
+        "numbered shot list from script",
+        "ai shot list from script"
+      ],
+      "seo_title": "How to Make a Shot List From a Script With AI",
+      "meta_description": "Split a short script into numbered shots with any mainstream AI chatbot. Each shot must stand alone, since the video tool cannot read the whole script.",
+      "keresesek": [
+        "how to make a shot list from a script",
+        "free ai video from script generator",
+        "shot script example"
+      ],
+      "cel": "how to make a shot list from a script",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-28T04:29:19.451Z"
+    },
+    "fact_verified_at": "2026-12-28T04:37:07.792Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Turn a Script Into Shot-by-Shot Instructions for a Free AI Video Tool\"\nsubtitle: \"Use a general AI assistant to split your short script into numbered shots you can paste into a free video generator, one at a time.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"ai-video\", \"scripts\", \"beginner\"]\n---\n\n# How to Turn a Script Into Shot-by-Shot Instructions for a Free AI Video Tool\n\n> **In short:** You can use any mainstream AI chatbot to split a short script into numbered shots, each with a plain scene description you paste into an AI video generator. The main limit: the video tool cannot read your whole script at once, so each shot must describe everything itself.\n\nA short script is easy to write and hard to film. You know the story you want, but AI video tools work best when you give them one clear scene at a time. By the end of this guide, you will have a numbered list of shots, each ready to paste into a free AI video generator. It suits anyone with a short story, a product idea, a school project or a family video. It takes about 30 minutes.\n\n## Before you start\n\n- **An AI assistant account.** Any mainstream chatbot works for this step, such as ChatGPT, Gemini, Claude or Copilot. A free plan is usually enough for a short script.\n- **A free AI video generator account.** Free plans often limit clip length and how many videos you can make per day. Check that tool's own pricing page for current limits, because they change.\n- **Your script,** about 100 to 300 words, in a notes app or document.\n- **A phone or computer,** with an internet connection.\n- **Total time:** about 30 minutes.\n\n## Step 1 — Tidy your script into beats\n\nOpen your script in a plain text document. Put each moment of the story on its own line, so one line equals one thing that happens. For example, \"A girl opens a box. Light spills out. She smiles.\" becomes three lines. This is the most useful thing you can do, because the assistant will turn each line into a shot.\n\nRemove stage directions you can't film, such as \"the audience feels nostalgic.\" Keep anything you can see or hear, such as \"a dog runs across the kitchen.\"\n\nIf you copy from a word processor, the text may carry hidden formatting that confuses later steps. Paste it as plain text instead. Many programs offer a \"paste as plain text\" option, often through a menu or a keyboard shortcut like Ctrl+Shift+V on Windows or Command+Shift+V on a Mac.\n\n**If it looks different:** If your script is in a table or has headings, just copy the story lines and leave out the labels.\n\nYou'll know it worked when your script is a clean list of short lines, each describing one thing you could film.\n\n## Step 2 — Ask the assistant for numbered shots\n\nOpen your AI assistant and start a new chat. You should see a message box at the bottom of the screen. Tap it, then paste your tidied script into your prompt. Replace the bracketed parts with your own details. Most assistants will answer below your message within a few seconds.\n\n💬 Example: \"Split the script below into numbered shots. For each shot, write a plain scene description of one or two sentences: who is in it, where it happens, what they do, and whether the camera is close or far. Keep each shot to about [number] seconds of action. Script: [paste your script here]\"\n\n**If it looks different:** If the assistant asks a question before answering, reply in a sentence, such as \"Yes, use about 5 seconds per shot.\" If the answer is cut off, type \"continue\" in the message box.\n\nYou'll know it worked when you see a numbered list where each shot has its own description. An assistant can't guarantee the shots look exactly as you pictured, but it can give you a solid first draft to refine.\n\n## Step 3 — Check the shots against your story\n\nRead the shot list slowly and compare each shot with your original lines. Ask yourself three things: Does every important moment appear? Did the assistant invent a new character or place? Are the names the same throughout?\n\nIf the assistant changed something, ask for a fix in the same chat. You can type a correction in the message box. Keep your corrections short and specific.\n\n💬 Example: \"Shot 3 adds a second character I didn't write. Remove that person and keep only the girl and the dog. Also, use the same name, [character name], in every shot.\"\n\n**If it looks different:** If the shots are much longer than the script, ask the assistant to combine lines that happen in the same place.\n\nYou'll know it worked when every shot matches a line in your script and no new people, objects or places have appeared.\n\n## Step 4 — Make every shot stand on its own\n\nMost AI video tools don't remember earlier shots. If shot 4 says \"the same girl as before,\" the generator has no idea who she is. So every description must repeat the important details: the character's look, the setting and the mood.\n\nAsk the assistant to fix this for the whole list at once. A good shot description might say, \"A girl with a red raincoat and short black hair stands at a bus stop on a rainy street, looking up.\" Notice that it names the raincoat and the hair every time.\n\n💬 Example: \"Rewrite every shot so it can stand alone. In each one, repeat the main character's [describe look in four words] and the setting. Remove phrases like 'as before' or 'the same as above.'\"\n\n**If it looks different:** If the assistant only fixes some shots, ask it to \"check all shots again and list any that still refer to earlier shots.\"\n\nYou'll know it worked when you can read any single shot without needing to look at the others.\n\n## Step 5 — Convert the list into plain text\n\nSome video tools don't handle bold text, headings or bullet symbols well. Ask the assistant to output a clean version that you can paste without formatting problems.\n\n💬 Example: \"Give me the final shot list as plain text, with no bold, no headings and no bullet symbols. Each shot should have a line starting with 'Shot' and a number, then one line with the description, and then a blank line before the next shot.\"\n\nThen copy the whole answer into your notes app, so you have a safe backup. Splitting the list into separate notes for each shot is also helpful.\n\n**If it looks different:** If the output still has symbols, delete them by hand. They are usually easy to spot, such as stars or pound signs.\n\nYou'll know it worked when your notes show a clean, numbered list with one description under each number.\n\n## Step 6 — Generate one shot at a time\n\nOpen your AI video generator and look for a box where you can describe a video, often labeled as a text prompt or something similar. Copy shot 1 from your notes and paste it in. Start the generation. Most tools take a few minutes and then show you a short preview.\n\nWatch the preview and ask whether it matches the description. If it doesn't, change one detail at a time, such as the setting or the camera distance, and generate again. Don't change everything at once, or you won't know what made the difference.\n\n**If it looks different:** Free plans may limit how many clips you can make per day. If you hit that limit, pause and continue tomorrow. Some tools let you download a finished clip; others ask you to save it right away.\n\nYou'll know it worked when shot 1 is a short video that reflects your description. Repeat the process for each shot, then edit the clips together in a simple video editor.\n\n**One honest limit:** An AI assistant can organize your story, but it cannot film it, and the video generator may not keep the same face or outfit perfectly from shot to shot. Plan on trying a few versions of tricky shots.\n\n## Common mistakes\n\n- **Writing shots that depend on each other.** Phrases like \"same as before\" confuse video tools. The fix is to repeat the character and setting in every description, as in Step 4.\n- **Trusting the first draft without reading it.** Assistants sometimes add people or props you never wrote. The fix is to compare each shot with your script, as in Step 3.\n- **Asking for too much in one clip.** A shot with five actions often produces a messy result. The fix is to keep each shot to one clear action and a short time span.\n\n## What this means for you\n\n- **In everyday life:** Turn a family story, a holiday memory or a school assignment into a short video with a clear plan before you press any buttons.\n- **For your business or work:** Draft a 30-second product explainer or training clip, and share the shot list with a colleague for feedback before anything is filmed or generated.\n- **If you're just getting started:** Begin with a script of three to five lines. A small story teaches you the whole process quickly.\n\n## Try it now\n\nPick three lines from something you have already written, paste them into your AI assistant, and ask for three numbered shots with one-sentence descriptions. You'll have a working shot list in under two minutes.",
+  "original_title": "How to Turn a Short Script Into Shot-by-Shot Instructions for a Free AI Video Tool"
+}
