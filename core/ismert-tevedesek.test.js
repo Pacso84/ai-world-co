@@ -478,6 +478,13 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   van('ray-ban-meta-audio-kamera', 'The Ray-Ban Meta Audio glasses have open-ear speakers, a microphone, and a tiny camera built into the frame.', 'en');
   van('ray-ban-meta-audio-kamera', 'Ray-Ban Meta Audio: a keretükben van egy nyitott hangszóró, egy mikrofon és egy apró kamera.', 'hu');
   van('ray-ban-meta-audio-kamera', 'Las Ray-Ban Meta Audio incorporan altavoces abiertos, un micrófono y una diminuta cámara integrada en la montura.', 'es');
+  van('sora-hasznalhato-eszkoz', 'A new wave of AI video tools (Sora 2 from OpenAI, Veo from Google, Runway, Kling, and others) can now generate picture and sound.', 'en');
+  van('sora-hasznalhato-eszkoz', 'Sok generátor, például a Sora, a Veo, a Runway vagy a Pika e-mail-címes regisztrációt kér.', 'hu');
+  van('sora-hasznalhato-eszkoz', 'Herramientas de vídeo con IA como Runway, Pika y Sora de OpenAI pueden convertir un logo en un clip.', 'es');
+  van('sora-hasznalhato-eszkoz', 'Open Sora and type a short description of your scene.', 'en');
+  nincs('OpenAI ended the Sora app on April 26, 2026.', 'en');
+  nincs('OpenAI shut down Sora in April 2026; Runway and Veo are still available.', 'en');
+  nincs('A Runway sora a táblázatban az ötödik.', 'hu');
   // helyes megfogalmazások
   nincs('Type =PY( in a cell, write the code, and press Ctrl+Enter.', 'en');
   nincs('=PY(xl("A1:D500", headers=True)', 'en');

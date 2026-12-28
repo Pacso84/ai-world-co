@@ -30,6 +30,14 @@ export const MEGSZUNT_ESZKOZOK = [
     minta: /\bcustom\s+GPTs?\b|\bGPT\s+(?:Store|builder)\b|\b(?:Explore|My)\s+GPTs\b|\b(?:build|create|make|set\s+up)\s+(?:your\s+own\s+|a\s+(?:simple\s+|custom\s+)?)?GPTs?\b(?![-\d])/i,
     datum: '2026-12-11',
     forras: 'https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq'
+  },
+  {
+    // 2026-12-28: négy élő cikk még használható videókészítőként sorolta fel. A web és az app 2026-04-26-án leállt, az API
+    // kivezetése 2026-09-24-re volt kiírva. Kis-nagybetű-érzékeny: a magyar „sora” szó nem az eszköz.
+    nev: 'Sora (OpenAI)',
+    minta: /\bSora\b/,
+    datum: '2026-04-26',
+    forras: 'https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation'
   }
 ];
 

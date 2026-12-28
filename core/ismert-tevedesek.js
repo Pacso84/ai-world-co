@@ -583,6 +583,13 @@ export const TEVEDESEK = [
       hu: { mind: [/(?<![\p{L}])apró kamer(?:a|ával|át)(?![\p{L}])/iu] },
       es: { mind: [/(?<![\p{L}])(?:diminuta|pequeña) cámara(?![\p{L}])/iu] }
     }
+  },
+  {
+    id: 'sora-hasznalhato-eszkoz',
+    leiras: 'A Sora a ma használható videókészítők között (Runway, Pika, Veo, Kling mellett) — az OpenAI megszüntette, a web és az app 2026-04-26-án leállt (help.openai.com/en/articles/20001152; 12-28).',
+    javitas: 'OpenAI discontinued Sora (web and app ended April 26, 2026) — never list it among AI video tools the reader can use.',
+    nyelvek: { '*': { mind: [/(?<![\p{L}])Sora(?![\p{L}])/u, alak(['Runway', 'Pika', 'Veo', 'Kling', 'Luma', 'OpenAI', 'ChatGPT', 'open', 'use', 'try', 'nyisd meg', 'használd', 'próbáld ki', 'abre', 'usa', 'prueba'], true)],
+      nem: [MEGSZUNT.en, MEGSZUNT.hu, MEGSZUNT.es, alak(['ended', 'ending', 'discontinuation', 'discontinues', 'shutting down', 'shutdown', 'leállt', 'leáll', 'leállítja', 'megszüntetése', 'finalizó', 'dejará de', 'cierre', 'descontinuó'], false)] } }
   }
 ];
 

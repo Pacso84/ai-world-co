@@ -86,5 +86,10 @@ t('⏸️ a szünetelő eszköz NEM kerül az író-prompt „end of life” lis
   assert.doesNotMatch(src, /SZUNETELO_ESZKOZOK\.map\(e => `\$\{e\.nev\} \(end of life/);
 });
 
+t('🪦 Sora (OpenAI, leállt 2026-04-26): nem készül róla útmutató; a magyar „sora” szó nem akad fenn', () => {
+  assert.match(megszuntTema({ tool: 'ChatGPT', title: 'How to make your first video with Sora' })?.nev || '', /Sora/);
+  assert.match(megszuntTema({ tool: 'Sora 2', title: 'Write a video prompt' })?.nev || '', /Sora/);
+  assert.equal(megszuntTema({ tool: 'Gemini', title: 'A táblázat sora kimarad' }), null);
+});
 
 console.log(`\n✅ ${pass} eset rendben`);
