@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "written_at": "2026-12-28T18:30:36.438Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0038129,
+    "original_draft": "2026-12-28T18-30-10-994Z_google-ai-blog_6_ways_to_stick_to_your_2027_resolutions_with_Sear.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+    "source_links": [
+      "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+    ],
+    "source_snippet_len": 122,
+    "source_text_via": [
+      "html"
+    ],
+    "source_text_len": 5999,
+    "source_text_key": "e31032ab48b730a8",
+    "source_overlap_words": 8,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "published_at": "2026-12-28T18:30:49.209Z",
+    "slug": "google-search-s-new-tools-for-your-2027-resolutions-explained",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 588
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "The article is well-structured with clear sections, explains AI features accessibly for everyday readers, attributes all claims to Google appropriately, and provides practical reader value through specific examples like the meal prep prompt and actionable next steps in What this means for you. No factual issues or prohibited content found.",
+      "_aiCost": 0.002694,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-28T18:30:56.501Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a news roundup of 6 different use cases for AI Mode rather than one specific named feature with a concrete action",
+    "image_v": 2,
+    "image_at": "2026-12-28T18:31:07.183Z",
+    "seo": {
+      "keywords": [
+        "ai new year resolution",
+        "google ai mode new year resolutions",
+        "ai budget plan google search",
+        "ai workout plan google",
+        "google search live cooking help",
+        "ai meal prep plan google",
+        "google ai mode flight price tracking"
+      ],
+      "seo_title": "Google Search's AI Helps with New Year Resolutions",
+      "meta_description": "Google says AI Mode in Search can turn New Year goals into plans for budgets, workouts, travel, and cooking. Money features are U.S.-only and require opt-in.",
+      "keresesek": [
+        "ai new year resolution"
+      ],
+      "cel": "ai new year resolution",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-28T18:31:24.968Z"
+    },
+    "fact_verified_at": "2026-12-28T18:34:55.011Z"
+  },
+  "article_markdown": "---\ntitle: \"Google Search's New Tools for Your 2027 Resolutions, Explained\"\nsubtitle: \"Google outlines six ways AI Mode and related tools can help with budgets, workouts, travel, and more, and which parts are limited to the U.S.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"google-search\", \"ai-mode\", \"new-year-resolutions\", \"personal-productivity\"]\n---\n\n# Google Search's New Tools for Your 2027 Resolutions, Explained\n\n> **In short:** Google says Search's AI Mode can now help you turn New Year's goals into plans, covering budgets, workouts, classes, travel, language practice, and cooking. Some money features are U.S.-only and require you to opt in.\n\nGoogle's announcement, published December 28, 2026, is a pitch for keeping those goals alive with help from Search.\n\n## Money: connect your wallet to make a plan\n\nIn the U.S., that connection can help you map savings milestones, find places to cut spending, review subscriptions, and get more out of credit card rewards.\n\n## Workouts, classes, and meals: plans you can use right away\n\nGoogle also suggests connecting YouTube Music to generate a workout playlist.\n\nFor getting out of the house, AI Mode can find local classes, such as tennis clinics or cooking workshops, and Google says you can add them to Google Calendar through Personal Intelligence. It can also help you find tickets for nearby concerts or games.\n\nFor meals, Google gives an example prompt: a three-day meal prep plan with healthy, budget-friendly lunches and a grocery list sorted by store aisle. The Search Live feature in the Google app can also help while you cook. You turn on your camera and ask out loud.\n\n## Language practice and travel planning\n\nGoogle Translate, on iOS and Android, has a practice option. You set your skill level and goals, and Translate creates listening and speaking scenarios. Google also says AI Mode can track flight prices if you ask it to, look up points and miles rates for supported airlines and hotels, and let you book hotels with checkout through Google Pay.\n\nGoogle's post does not give dates or availability for each feature in every country. If a tool is missing from your app, check the Google app's updates before you assume it is not coming.\n\n## What this means for you\n\n- **Start with one goal.** A budget plan, a workout schedule, or a meal plan is easier to follow than all six at once.\n- **Check the privacy choices before you link accounts.** The Wallet and Plaid connections are optional, and Google notes that the Wallet link is for U.S. users.\n- **If you already use AI Mode**: Try asking it to track a flight price you care about, then compare its suggestions against the dates you can actually travel.",
+  "original_title": "6 ways to stick to your 2027 resolutions with Search"
+}

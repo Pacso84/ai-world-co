@@ -474,7 +474,8 @@
     "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
     "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
     "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-    "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+    "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
   ],
   "meta-ai": [
     "https://about.fb.com/news/2026/06/creator-assistant-more-languages-for-ai-translations-on-facebook/",
@@ -1299,12 +1300,10 @@
     "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
     "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
     "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
-    "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+    "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+    "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/implementing-synthetic-monitoring-using-amazon-nova-act/",
-    "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-expands-claude-model-availability-to-india-cross-region-inference/",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-anthropic-models-on-amazon-bedrock-for-in-region-inference-in-seoul-and-singapore/",
     "https://aws.amazon.com/blogs/machine-learning/bring-near-astra-intelligence-to-everyday-work-with-gpt-6-1-sol-on-amazon-bedrock/",
     "https://aws.amazon.com/blogs/machine-learning/building-an-ai-powered-contract-intelligence-platform-with-amazon-quick-and-amazon-bedrock-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/how-conde-nast-built-multimodal-video-discovery-with-amazon-bedrock/",
@@ -1601,7 +1600,10 @@
     "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
     "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
-    "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
+    "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+    "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -3653,16 +3655,6 @@
     "https://pixlr.com/blog/2027-the-year-we-rethink-creativity/?utm_source=rss&utm_medium=rss&utm_campaign=2027-the-year-we-rethink-creativity"
   ],
   "picsart": [
-    "https://picsart.com/blog/i-take-a-lot-of-pictures-trend/",
-    "https://picsart.com/blog/elevenlabs-tts-models-compared/",
-    "https://picsart.com/blog/day-in-my-life-trend/",
-    "https://picsart.com/blog/seedance-2-5-launch/",
-    "https://picsart.com/blog/gpt-image-2-vs-nano-banana-2/",
-    "https://picsart.com/blog/seedance-2-5-vs-flux-3/",
-    "https://picsart.com/blog/how-to-become-a-content-creator/",
-    "https://picsart.com/blog/spider-web-edit-trend/",
-    "https://picsart.com/blog/how-to-print-your-photos-in-1-hour/",
-    "https://picsart.com/blog/nano-banana-workflow-examples/",
     "https://picsart.com/blog/hand-tracking-glitch-trend/",
     "https://picsart.com/blog/content-ideas-for-creators/",
     "https://picsart.com/blog/which-ai-generation-tool-should-you-use/",
@@ -3952,7 +3944,17 @@
     "https://picsart.com/blog/make-fast-and-cheap-ai-videos-with-firegoat/",
     "https://picsart.com/blog/how-to-make-a-live-wallpaper/",
     "https://picsart.com/blog/how-to-make-a-video-invitation/",
-    "https://picsart.com/blog/how-do-i-convert-blurry-video-to-hd/"
+    "https://picsart.com/blog/how-do-i-convert-blurry-video-to-hd/",
+    "https://picsart.com/blog/types-of-video-files/",
+    "https://picsart.com/blog/what-is-hdr-video/",
+    "https://picsart.com/blog/how-to-add-text-to-a-video/",
+    "https://picsart.com/blog/how-to-resize-a-video-for-instagram/",
+    "https://picsart.com/blog/what-is-video-resolution/",
+    "https://picsart.com/blog/how-to-remove-text-from-a-video/",
+    "https://picsart.com/blog/how-to-remove-people-from-a-video/",
+    "https://picsart.com/blog/how-to-change-the-background-of-a-video/",
+    "https://picsart.com/blog/how-to-blur-background-in-video/",
+    "https://picsart.com/blog/how-to-make-a-video-transparent/"
   ],
   "zapier-blog": [
     "https://zapier.com/blog/slack-quote-message-in-reply",
