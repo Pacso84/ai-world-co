@@ -36,9 +36,12 @@ t('a szerkesztő MAGÁN a műhely lapján ül, minden eszközével (user 12-28: 
 
 t('kilenc csempe; a szerkesztős lépések a lapon ülő szerkesztőre visznek, létező eszközre', () => {
   for (const ny of ['en', 'hu', 'es']) {
-    const { h } = lap(ny), cs = [...h.matchAll(/<li class="mh-lepes">[\s\S]*?<\/li>/g)].map(m => m[0]);
+    const { h } = lap(ny), cs = [...h.matchAll(/<li class="mh-lepes"[^>]*>[\s\S]*?<\/li>/g)].map(m => m[0]);
     assert.equal(cs.length, 9, ny);
     assert.equal(/href="[^"]*video-cutter/.test(h), false, ny + ': a műhely másik oldalra küld a szerkesztőért');
+    const rajz = cs.map(c => (/<span class="mh-kocka">(<svg[\s\S]*?<\/svg>)/.exec(c) || [])[1]);
+    assert.ok(rajz.every(Boolean) && new Set(rajz).size === 9, ny + ': nem mind a kilenc lépésnek van saját rajza (user 12-28: „nagyon csúnyák”)');
+    assert.ok(rajz.every(x => /class="mm-[a-z]+"/.test(x)) && /prefers-reduced-motion: no-preference\) \{\s*\.mh-lejatszik/.test(h), ny + ': mozdulatlan rajz, vagy a mozgás nem tiszteli a csökkentett mozgást');
     const eszk = [...h.matchAll(/href="#szApp" data-mh-eszk="([a-z]+)"/g)].map(m => m[1]);
     assert.deepEqual(eszk, ['zaj', 'csend', 'felirat'], ny);
     for (const e of eszk) assert.ok(panelek(h).includes(e), ny + ': nincs ilyen eszköz: ' + e);
