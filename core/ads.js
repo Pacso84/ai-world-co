@@ -75,19 +75,35 @@ export function helyreallitasKod(h) {
 /** Ennyi ideig vár a látogató képernyőjén a hirdetésre, mielőtt az üres dobozt elrejti. */
 export const URES_VARAS_MS = 20000;
 
+// ── 🧑 CSAK EMBERNEK KÉRÜNK HIRDETÉST (2026-12-28, user: „utána majd folytatjuk”) ──
+// MÉRVE (AdSense 12-21–27): 960 oldal, 462 kérés, 32 megjelenés = 6,9%. Chrome 388 kérésből 12 (3%), Safari + Edge +
+// Firefox 35-ből 20 (57%) → a „Chrome” zöme Chrome-nak álcázott robot; a navigator.webdriver ezeket nem fogja meg.
+// Bekapcsolva a kérés az ELSŐ valódi mozdulatig vár: érintés, kattintás, görgő, billentyű vagy TÉNYLEG elmozduló egér
+// (a Chrome betöltéskor álló egérnél is küld egy mousemove-ot → két különböző hely kell). A puszta „scroll” nem elég:
+// azt a window.scrollTo is kiváltja, és egy #horgony is.
+// SZABÁLY (support.google.com/adsense 1354736, 16737, 9042142, újraolvasva 12-28): a kérés késleltetése nincs tiltva,
+// a robotforgalom kiszűrése a mi dolgunk; tilos az elrejtés és a kattintásra terelés — ez egyiket sem teszi: a doboz a
+// helyén marad, az üresség-időzítő csak a kérés UTÁN indul (elrejtett dobozba így sosem kérünk).
+export const HIRDETES_EMBER_BE = false;   // true = élesben is; false = minden oldalbetöltés azonnal kér (12-28 előtti mód)
+const EMBER_KOD = `var k=[],kesz=0,p=null,N=['touchstart','pointerdown','wheel','keydown','mousemove'];`
+  + `function el(e){if(kesz||!e.isTrusted)return;if(e.type==='mousemove'){var h=e.screenX+','+e.screenY;if(p===null||p===h){p=h;return;}}`
+  + `kesz=1;N.forEach(function(n){window.removeEventListener(n,el,true);});ker();k.forEach(function(f){f();});}`
+  + `N.forEach(function(n){window.addEventListener(n,el,{capture:true,passive:true});});if(a)a.adUtan=function(f){kesz?f():k.push(f);};`;
+
 /** Az EGYETLEN hirdetés-egység a cikk aljára — vagy üres, ha nincs egység. */
-export function hirdetesBlokk(h, lang) {
+export function hirdetesBlokk(h, lang, { ember = HIRDETES_EMBER_BE } = {}) {
   if (!h || !h.be || !h.slot) return '';
   const cimke = CIMKE[lang] || CIMKE.en;
   return `<aside class="ad-slot" aria-label="${cimke}">
       <p class="ad-slot__label">${cimke}</p>
       <ins class="adsbygoogle" style="display:block" data-ad-client="${h.kliens}" data-ad-slot="${h.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      <script>(function(a){if(navigator.webdriver){if(a)a.classList.add('ad-slot--ures');return;}(window.adsbygoogle=window.adsbygoogle||[]).push({});})(document.currentScript&&document.currentScript.parentNode);</script>
+      <script>(function(a){if(navigator.webdriver){if(a)a.classList.add('ad-slot--ures');return;}${ember ? `function ker(){(window.adsbygoogle=window.adsbygoogle||[]).push({});}${EMBER_KOD}` : '(window.adsbygoogle=window.adsbygoogle||[]).push({});'}})(document.currentScript&&document.currentScript.parentNode);</script>
       <script>(function(a){if(!a||!window.MutationObserver)return;var i=a.querySelector('ins.adsbygoogle');if(!i)return;`
     + `function nez(){var s=i.getAttribute('data-ad-status');if(s==='filled'){a.classList.add('ad-slot--tele');a.classList.remove('ad-slot--ures');}else if(s==='unfilled'){a.classList.add('ad-slot--ures');}}`
     + `new MutationObserver(nez).observe(i,{attributes:true,attributeFilter:['data-ad-status']});nez();`
     + `function var_(){setTimeout(function(){if(!a.classList.contains('ad-slot--tele')&&!i.getAttribute('data-ad-status'))a.classList.add('ad-slot--ures');},${URES_VARAS_MS});}`
-    + `if(window.IntersectionObserver){var o=new IntersectionObserver(function(e){if(e[0]&&e[0].isIntersecting){o.disconnect();var_();}});o.observe(a);}else var_();`
+    + `function indul(){if(window.IntersectionObserver){var o=new IntersectionObserver(function(e){if(e[0]&&e[0].isIntersecting){o.disconnect();var_();}});o.observe(a);}else var_();}`
+    + (ember ? `a.adUtan?a.adUtan(indul):indul();` : `indul();`)
     + `})(document.currentScript&&document.currentScript.parentNode);</script>
     </aside>`;
 }

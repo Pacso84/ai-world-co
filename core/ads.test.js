@@ -77,6 +77,34 @@ t('🤖 11-13: automatizált böngésző (navigator.webdriver) NEM kér hirdeté
   assert.equal((hirdetesBlokk(h, 'en').match(/\.push\(\{\}\)/g) || []).length, 1, 'pontosan EGY kérés-hely');
 });
 
+t('🧑 12-28: ember-szűrő — a kérés az első VALÓDI mozdulatig vár, pontosan egyszer; kapcsoló nélkül a régi mód', () => {
+  const h = hirdetesBeallitas({ ads: { enabled: true, client: KLIENS, slot: '9876543210' } });
+  const futtat = opts => {
+    const kodok = [...hirdetesBlokk(h, 'en', opts).matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    const figyelok = {}, osztaly = new Set(), idok = [];
+    let io = null;
+    function MO() { this.observe = () => {}; }
+    function IO(cb) { io = cb; this.observe = () => {}; this.disconnect = () => {}; }
+    const win = { MutationObserver: MO, IntersectionObserver: IO, addEventListener: (n, f) => { (figyelok[n] ||= new Set()).add(f); }, removeEventListener: (n, f) => figyelok[n]?.delete(f) };
+    const aside = { querySelector: () => ({ getAttribute: () => null }), classList: { add: c => osztaly.add(c), remove: c => osztaly.delete(c), contains: c => osztaly.has(c) } };
+    for (const k of kodok) new Function('window', 'document', 'navigator', 'setTimeout', 'MutationObserver', 'IntersectionObserver', k)(win, { currentScript: { parentNode: aside } }, { webdriver: false }, f => idok.push(f), MO, IO);
+    return { ker: () => (win.adsbygoogle || []).length, jon: (type, e = {}) => [...(figyelok[type] || [])].forEach(f => f({ type, isTrusted: true, ...e })), figyel: () => figyelok, io: () => io, idok, osztaly };
+  };
+  const regi = futtat({ ember: false });
+  assert.equal(regi.ker(), 1); assert.ok(regi.io(), 'a régi módban az üresség-figyelő azonnal indul');
+  const x = futtat({ ember: true });
+  assert.equal(x.ker(), 0, '🔴 mozdulat nélkül is kér');
+  assert.equal(x.io(), null, '🔴 az üresség-időzítő a kérés előtt indul → rejtett dobozba kérnénk');
+  assert.ok(!x.figyel().scroll, 'a scroll programból is kiváltható');
+  x.jon('touchstart', { isTrusted: false }); x.jon('mousemove', { screenX: 5, screenY: 5 }); x.jon('mousemove', { screenX: 5, screenY: 5 });
+  assert.equal(x.ker(), 0, '🔴 gépi esemény vagy álló egér is elég volt');
+  x.jon('mousemove', { screenX: 9, screenY: 5 });
+  assert.equal(x.ker(), 1); assert.ok(x.io()); assert.ok(!x.osztaly.has('ad-slot--ures'));
+  x.jon('touchstart'); x.jon('keydown');
+  assert.equal(x.ker(), 1, '🔴 egy oldalon két kérés');
+  for (const n of ['touchstart', 'pointerdown', 'wheel', 'keydown']) { const y = futtat({ ember: true }); y.jon(n); assert.equal(y.ker(), 1, n); }
+});
+
 t('🫥 10-14: ÜRES DOBOZ NEM MARAD — töltve látszik; „unfilled” vagy 20 mp TELJES csend után eltűnik', () => {
   // 10-14 élőben: a személyazonosság-igazolásig a Google 280 px-t foglalt, de hirdetést
   // nem küldött → minden cikk alján üres „ADVERTISEMENT” sáv. A doboz-kód futtatva:
