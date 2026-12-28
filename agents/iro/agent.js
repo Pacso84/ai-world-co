@@ -587,6 +587,7 @@ async function ismetlesE(markdown, drafts, theme) {
       if (kizart(jelolt, masik, { pairing: false })) continue;
       jeloltek.push(masik);
     }
+    for (const c of (await import('../../core/torolt-cimek.js')).toroltCimek()) jeloltek.push({ cim: c });   // 🧹 12-28: törölt cikket nem írunk újra
     if (!jeloltek.length) return null;
 
     const r = await isNearDuplicateTitle(cim, jeloltek.map(x => x.cim), { cosineThreshold: REPEAT_COSINE });

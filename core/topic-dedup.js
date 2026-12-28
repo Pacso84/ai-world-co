@@ -14,6 +14,7 @@
 // Spec: docs/superpowers/specs/2026-07-18-kozeli-tema-or-design.md
 // ===================================================================
 
+import { toroltCimek } from './torolt-cimek.js';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -170,6 +171,7 @@ export function allExistingGuideTitles() {
       } catch { /* egy hibás fájl ne állítsa meg */ }
     }
   } catch { /* nincs cikk-mappa */ }
+  for (const c of toroltCimek()) titles.add(c);   // 🧹 12-28: a végleg törölt cikkek témáját se írjuk meg újra
   return [...titles];
 }
 

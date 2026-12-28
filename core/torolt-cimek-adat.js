@@ -1,0 +1,1363 @@
+// ADAT: core/torolt-cimek.js magyarázza. { régi-slug: { cim, hova } }
+export const TOROLT = {
+ "amazon-q-comes-to-microsoft-365-what-it-does-and-who-it-s-for": {
+  "cim": "Amazon Q Comes to Microsoft 365 — What It Does and Who It's For",
+  "hova": "archive"
+ },
+ "what-a-new-ai-center-in-indonesia-tells-us-about-ai-skills-worldwide": {
+  "cim": "What a New AI Center in Indonesia Tells Us About AI Skills Worldwide",
+  "hova": "archive"
+ },
+ "how-ai-is-reshaping-the-way-fans-watch-football": {
+  "cim": "How AI Is Reshaping the Way Fans Watch Football",
+  "hova": "archive"
+ },
+ "what-ai-infrastructure-investments-actually-mean-for-local-communities": {
+  "cim": "What AI Infrastructure Investments Actually Mean for Local Communities",
+  "hova": "archive"
+ },
+ "ai-finished-5-years-of-coding-work-in-2-weeks-what-that-means-for-the-": {
+  "cim": "AI Finished 5 Years of Coding Work in 2 Weeks — What That Means for the Rest of Us",
+  "hova": "archive"
+ },
+ "what-an-ai-startup-accelerator-actually-does-and-why-it-matters-for-yo": {
+  "cim": "What an AI Startup Accelerator Actually Does — and Why It Matters for You",
+  "hova": "archive"
+ },
+ "ai-support-agents-now-solve-more-than-half-of-support-tickets-without-": {
+  "cim": "AI Support Agents Now Solve More Than Half of Support Tickets Without Humans",
+  "hova": "archive"
+ },
+ "ai-now-helps-travelers-at-the-airport-here-s-what-that-means": {
+  "cim": "AI Now Helps Travelers at the Airport — Here's What That Means",
+  "hova": "archive"
+ },
+ "open-ai-in-your-browser-what-mozilla-and-mistral-are-building-together": {
+  "cim": "Open AI in Your Browser: What Mozilla and Mistral Are Building Together",
+  "hova": "archive"
+ },
+ "how-ai-agents-are-quietly-reshaping-college-administration": {
+  "cim": "How AI Agents Are Quietly Reshaping College Administration",
+  "hova": "archive"
+ },
+ "what-nvidia-validation-engineers-actually-do-all-day": {
+  "cim": "What NVIDIA Validation Engineers Actually Do All Day",
+  "hova": "archive"
+ },
+ "openai-apologizes-over-incidents-on-australian-government-sites": {
+  "cim": "OpenAI Apologizes Over Incidents on Australian Government Sites",
+  "hova": "archive"
+ },
+ "what-scaling-mission-ai-means-when-government-tries-to-use-ai": {
+  "cim": "What 'Scaling Mission AI' Means When Government Tries to Use AI",
+  "hova": "archive"
+ },
+ "a-social-club-reclaimed-10-15-hours-a-week-using-chatgpt-work": {
+  "cim": "A Social Club Reclaimed 10-15 Hours a Week Using ChatGPT Work",
+  "hova": "archive"
+ },
+ "what-salesforce-customers-learned-about-getting-real-results-from-ai": {
+  "cim": "What Salesforce Customers Learned About Getting Real Results From AI",
+  "hova": "archive"
+ },
+ "how-openai-tools-are-changing-work-in-three-very-different-industries": {
+  "cim": "How OpenAI Tools Are Changing Work in Three Very Different Industries",
+  "hova": "archive"
+ },
+ "salesforce-to-acquire-listen-labs-what-it-means-for-your-business": {
+  "cim": "Salesforce to Acquire Listen Labs: What It Means for Your Business",
+  "hova": "archive"
+ },
+ "github-names-the-three-skills-that-will-matter-most-with-ai": {
+  "cim": "GitHub Names the Three Skills That Will Matter Most With AI",
+  "hova": "archive"
+ },
+ "pwc-and-cohere-team-up-to-bring-secure-ai-to-businesses": {
+  "cim": "PwC and Cohere Team Up to Bring Secure AI to Businesses",
+  "hova": "archive"
+ },
+ "how-jump-trading-uses-chatgpt-for-longer-running-ai-research": {
+  "cim": "How Jump Trading Uses ChatGPT for Longer-Running AI Research",
+  "hova": "archive"
+ },
+ "anthropic-pledges-150m-to-a-u-s-science-program-what-it-means-for-you": {
+  "cim": "Anthropic Pledges $150M to a U.S. Science Program: What It Means for You",
+  "hova": "archive"
+ },
+ "how-sophos-cut-cyber-threat-investigations-by-96-with-openai-s-daybrea": {
+  "cim": "How Sophos Cut Cyber-Threat Investigations by 96% With OpenAI's Daybreak",
+  "hova": "archive"
+ },
+ "nvidia-just-pushed-ai-in-two-directions-here-s-what-that-means-for-you": {
+  "cim": "NVIDIA Just Pushed AI in Two Directions — Here's What That Means for You",
+  "hova": "archive"
+ },
+ "anthropic-opens-singapore-office-and-signs-ai-safety-agreement-with-go": {
+  "cim": "Anthropic Opens Singapore Office and Signs AI Safety Agreement with Government",
+  "hova": "archive"
+ },
+ "microsoft-s-ai-push-into-education-three-recent-pieces": {
+  "cim": "Microsoft's AI Push Into Education: Three Recent Pieces",
+  "hova": "archive"
+ },
+ "openai-says-agentic-ai-is-growing-across-european-businesses": {
+  "cim": "OpenAI Says Agentic AI Is Growing Across European Businesses",
+  "hova": "archive"
+ },
+ "ai-agents-are-already-working-in-cities-hospitals-and-sports": {
+  "cim": "AI Agents Are Already Working in Cities, Hospitals, and Sports",
+  "hova": "archive"
+ },
+ "anthropic-is-updating-how-it-brings-outside-ai-reviewers-into-its-work": {
+  "cim": "Anthropic Is Updating How It Brings Outside AI Reviewers Into Its Work",
+  "hova": "archive"
+ },
+ "how-one-bank-uses-ai-for-both-customers-and-employees-and-why-it-matte": {
+  "cim": "How One Bank Uses AI for Both Customers and Employees — And Why It Matters to You",
+  "hova": "archive"
+ },
+ "what-openai-s-latest-business-updates-mean-for-everyday-workers": {
+  "cim": "What OpenAI's Latest Business Updates Mean for Everyday Workers",
+  "hova": "archive"
+ },
+ "table-tennis-robot-ace-beats-ranked-pros-what-june-s-ai-research-news-": {
+  "cim": "Table Tennis Robot Ace Beats Ranked Pros: What June's AI Research News Means",
+  "hova": "archive"
+ },
+ "the-manager-effect-why-leadership-still-matters-as-ai-saves-time": {
+  "cim": "The Manager Effect: Why Leadership Still Matters as AI Saves Time",
+  "hova": "archive"
+ },
+ "openai-and-poland-s-nask-team-up-on-ai-safety-and-security-research": {
+  "cim": "OpenAI and Poland's NASK Team Up on AI Safety and Security Research",
+  "hova": "archive"
+ },
+ "snowflake-says-ai-cut-its-monthly-sales-forecast-from-a-week-to-hours": {
+  "cim": "Snowflake Says AI Cut Its Monthly Sales Forecast From a Week to Hours",
+  "hova": "archive"
+ },
+ "southeast-asia-s-digital-economy-is-projected-to-reach-368-billion-in-": {
+  "cim": "Southeast Asia's Digital Economy Is Projected to Reach $368 Billion in 2026",
+  "hova": "archive"
+ },
+ "how-ai-might-help-in-the-minutes-before-an-ambulance-arrives-what-micr": {
+  "cim": "How AI Might Help in the Minutes Before an Ambulance Arrives: What Microsoft Announced",
+  "hova": "archive"
+ },
+ "why-ai-training-for-employees-matters-and-a-simple-way-to-start": {
+  "cim": "Why AI Training for Employees Matters and a Simple Way to Start",
+  "hova": "archive"
+ },
+ "how-people-use-chatgpt-for-work-what-openai-s-new-data-covers": {
+  "cim": "How People Use ChatGPT for Work: What OpenAI's New Data Covers",
+  "hova": "archive"
+ },
+ "how-fanatics-is-using-openai-to-help-fans-finish-their-game-day-look": {
+  "cim": "How Fanatics Is Using OpenAI to Help Fans Finish Their Game-Day Look",
+  "hova": "archive"
+ },
+ "credit-saison-reports-954-roi-from-a-chatgpt-enterprise-pilot": {
+  "cim": "Credit Saison Reports 954% ROI From a ChatGPT Enterprise Pilot",
+  "hova": "archive"
+ },
+ "cohere-s-canada-plan-and-rerank-5-what-the-new-ai-search-tool-means-fo": {
+  "cim": "Cohere's Canada Plan and Rerank 5: What the New AI Search Tool Means for You",
+  "hova": "archive"
+ },
+ "salesforce-plans-to-acquire-cresta-to-expand-its-ai-phone-support": {
+  "cim": "Salesforce Plans to Acquire Cresta to Expand Its AI Phone Support",
+  "hova": "archive"
+ },
+ "half-of-slack-messages-now-come-from-apps-and-ai-agents-slack-says": {
+  "cim": "Half of Slack Messages Now Come From Apps and AI Agents, Slack Says",
+  "hova": "archive"
+ },
+ "how-ai-handles-the-first-draft-at-work-and-where-people-stay-in-charge": {
+  "cim": "How AI Handles the First Draft at Work — and Where People Stay in Charge",
+  "hova": "archive"
+ },
+ "get-maine-lobster-says-it-tripled-ad-revenue-with-perplexity": {
+  "cim": "Get Maine Lobster Says It Tripled Ad Revenue With Perplexity",
+  "hova": "archive"
+ },
+ "australian-universities-are-training-students-to-work-with-ai": {
+  "cim": "Australian Universities Are Training Students to Work with AI",
+  "hova": "archive"
+ },
+ "most-companies-now-use-ai-agents-but-few-let-them-work-alone": {
+  "cim": "Most Companies Now Use AI Agents, but Few Let Them Work Alone",
+  "hova": "archive"
+ },
+ "snowflake-s-audit-team-cut-fieldwork-time-in-half-with-ai": {
+  "cim": "Snowflake's Audit Team Cut Fieldwork Time in Half With AI",
+  "hova": "archive"
+ },
+ "what-salesforce-s-sales-cloud-agent-survey-says-about-time-saved-for-s": {
+  "cim": "What Salesforce's Sales Cloud Agent Survey Says About Time Saved for Sellers",
+  "hova": "archive"
+ },
+ "holiday-shoppers-are-asking-ai-first-and-retailers-need-to-be-ready": {
+  "cim": "Holiday Shoppers Are Asking AI First, and Retailers Need to Be Ready",
+  "hova": "archive"
+ },
+ "how-microsoft-s-frontier-company-aims-to-turn-ai-pilots-into-business-": {
+  "cim": "How Microsoft's Frontier Company Aims to Turn AI Pilots into Business Results",
+  "hova": "archive"
+ },
+ "ai-agents-at-work-what-holiday-extras-and-block-show-us": {
+  "cim": "AI Agents at Work: What Holiday Extras and Block Show Us",
+  "hova": "archive"
+ },
+ "copilotforce-how-salesforce-data-could-reach-your-microsoft-work-tools": {
+  "cim": "Copilotforce: How Salesforce Data Could Reach Your Microsoft Work Tools",
+  "hova": "archive"
+ },
+ "what-microsoft-researchers-say-ai-could-mean-for-the-future-of-medicin": {
+  "cim": "What Microsoft Researchers Say AI Could Mean for the Future of Medicine",
+  "hova": "archive"
+ },
+ "anthropic-completes-its-ipo-what-the-share-sale-means-for-you": {
+  "cim": "Anthropic Completes Its IPO: What the Share Sale Means for You",
+  "hova": "archive"
+ },
+ "salesforce-predicts-ai-will-influence-75-8b-in-cyber-week-sales": {
+  "cim": "Salesforce Predicts AI Will Influence $75.8B in Cyber Week Sales",
+  "hova": "archive"
+ },
+ "how-openai-s-performance-factory-uses-ai-agents-to-keep-chatgpt-fast": {
+  "cim": "How OpenAI's Performance Factory Uses AI Agents to Keep ChatGPT Fast",
+  "hova": "archive"
+ },
+ "ai-in-hiring-five-problems-teams-are-running-into-and-some-fixes-that-": {
+  "cim": "AI in Hiring: Five Problems Teams Are Running Into, and Some Fixes That Work",
+  "hova": "archive"
+ },
+ "ai-and-young-workers-why-companies-are-being-asked-to-open-the-first-d": {
+  "cim": "AI and Young Workers: Why Companies Are Being Asked to Open the First Door",
+  "hova": "archive"
+ },
+ "why-campus-ai-policies-often-fall-short-and-what-makes-them-stick": {
+  "cim": "Why Campus AI Policies Often Fall Short, and What Makes Them Stick",
+  "hova": "archive"
+ },
+ "how-a-dance-team-built-its-stage-music-with-elevenmusic": {
+  "cim": "How a Dance Team Built Its Stage Music With ElevenMusic",
+  "hova": "archive"
+ },
+ "what-openai-s-california-agreement-means-for-state-and-local-public-se": {
+  "cim": "What OpenAI's California Agreement Means for State and Local Public Servants",
+  "hova": "archive"
+ },
+ "why-salesforce-says-building-your-own-crm-with-ai-has-hidden-costs": {
+  "cim": "Why Salesforce Says Building Your Own CRM with AI Has Hidden Costs",
+  "hova": "archive"
+ },
+ "ai-can-do-the-work-but-a-person-still-owns-the-results": {
+  "cim": "AI Can Do the Work, But a Person Still Owns the Results",
+  "hova": "archive"
+ },
+ "ai-agents-are-showing-up-in-holiday-shopping-government-work-and-nonpr": {
+  "cim": "AI Agents Are Showing Up in Holiday Shopping, Government Work, and Nonprofits",
+  "hova": "archive"
+ },
+ "ai-work-cleanup-is-shrinking-but-fewer-workers-feel-more-productive": {
+  "cim": "AI Work Cleanup Is Shrinking, but Fewer Workers Feel More Productive",
+  "hova": "archive"
+ },
+ "how-an-airport-planning-firm-uses-microsoft-copilot-to-map-passenger-f": {
+  "cim": "How an Airport Planning Firm Uses Microsoft Copilot to Map Passenger Flow",
+  "hova": "archive"
+ },
+ "snowflake-cut-month-end-variance-commentary-from-hours-to-minutes-with": {
+  "cim": "Snowflake Cut Month-End Variance Commentary From Hours to Minutes With AI",
+  "hova": "archive"
+ },
+ "ryanair-says-ai-voiceovers-now-take-minutes-not-weeks-in-ad-work": {
+  "cim": "Ryanair Says AI Voiceovers Now Take Minutes, Not Weeks, in Ad Work",
+  "hova": "archive"
+ },
+ "google-research-is-co-designing-an-ai-assistant-for-policymakers": {
+  "cim": "Google Research Is Co-Designing an AI Assistant for Policymakers",
+  "hova": "archive"
+ },
+ "how-ai-search-helps-social-workers-find-local-services-faster": {
+  "cim": "How AI Search Helps Social Workers Find Local Services Faster",
+  "hova": "archive"
+ },
+ "google-says-gemini-4-is-helping-scientists-work-faster": {
+  "cim": "Google Says Gemini 4 Is Helping Scientists Work Faster",
+  "hova": "archive"
+ },
+ "what-salesforce-says-ai-agents-will-mean-for-work-shopping-and-setup": {
+  "cim": "What Salesforce Says AI Agents Will Mean for Work, Shopping and Setup",
+  "hova": "archive"
+ },
+ "why-the-gap-between-companies-using-ai-is-widening-and-what-it-means-f": {
+  "cim": "Why the Gap Between Companies Using AI Is Widening, and What It Means for You",
+  "hova": "archive"
+ },
+ "how-scientists-really-use-ai-according-to-google-s-new-research": {
+  "cim": "How Scientists Really Use AI, According to Google's New Research",
+  "hova": "archive"
+ },
+ "why-the-hardest-tasks-still-need-people-cohere-on-ai-exceptions": {
+  "cim": "Why the Hardest Tasks Still Need People: Cohere on AI Exceptions",
+  "hova": "archive"
+ },
+ "ai-at-the-end-of-2026-what-worked-what-went-wrong-and-what-to-watch-ne": {
+  "cim": "AI at the End of 2026: What Worked, What Went Wrong, and What to Watch Next",
+  "hova": "archive"
+ },
+ "what-four-companies-teach-about-using-chatgpt-and-codex-at-work": {
+  "cim": "What Four Companies Teach About Using ChatGPT and Codex at Work",
+  "hova": "archive"
+ },
+ "how-smart-tvs-became-ai-screens-and-what-samsung-says-comes-next": {
+  "cim": "How Smart TVs Became AI Screens, and What Samsung Says Comes Next",
+  "hova": "archive"
+ },
+ "what-openai-s-study-of-creative-ai-agents-tells-you-about-long-running": {
+  "cim": "What OpenAI's Study of Creative AI Agents Tells You About Long-Running AI Tasks",
+  "hova": "archive"
+ },
+ "openai-is-opening-a-toronto-office-what-the-expansion-means-for-you": {
+  "cim": "OpenAI Is Opening a Toronto Office: What the Expansion Means for You",
+  "hova": "archive"
+ },
+ "how-github-s-data-assistant-learns-from-its-own-past-work": {
+  "cim": "How GitHub's Data Assistant Learns From Its Own Past Work",
+  "hova": "archive"
+ },
+ "what-ai-means-for-creativity-pixlr-s-view-of-the-year-ahead": {
+  "cim": "What AI Means for Creativity: Pixlr's View of the Year Ahead",
+  "hova": "archive"
+ },
+ "what-samsung-s-agentic-ai-vision-for-tv-could-mean-for-your-living-roo": {
+  "cim": "What Samsung's Agentic AI Vision for TV Could Mean for Your Living Room",
+  "hova": "archive"
+ },
+ "how-ai-is-changing-data-work-and-what-that-means-for-you": {
+  "cim": "How AI Is Changing Data Work — and What That Means for You",
+  "hova": "archive"
+ },
+ "picking-the-right-ai-model-for-your-automation-workflows": {
+  "cim": "Picking the Right AI Model for Your Automation Workflows",
+  "hova": "archive"
+ },
+ "why-ai-agents-are-learning-to-talk-to-each-other-and-what-it-means-at-": {
+  "cim": "Why AI Agents Are Learning to Talk to Each Other — and What It Means at Work",
+  "hova": "archive"
+ },
+ "when-ai-picks-up-the-restaurant-phone-what-it-means-for-your-next-orde": {
+  "cim": "When AI Picks Up the Restaurant Phone: What It Means for Your Next Order",
+  "hova": "archive"
+ },
+ "claude-on-aws-bedrock-what-this-new-ai-access-path-means-for-businesse": {
+  "cim": "Claude on AWS Bedrock: What This New AI Access Path Means for Businesses",
+  "hova": "archive"
+ },
+ "ai-agents-that-read-your-files-what-deep-analysis-really-means": {
+  "cim": "AI Agents That Read Your Files: What \"Deep Analysis\" Really Means",
+  "hova": "archive"
+ },
+ "what-is-agentic-automation-a-plain-english-guide-for-business-teams": {
+  "cim": "What Is Agentic Automation? A Plain-English Guide for Business Teams",
+  "hova": "archive"
+ },
+ "parallel-ai-agents-what-github-copilot-s-new-mode-means-for-you": {
+  "cim": "Parallel AI Agents: What GitHub Copilot's New Mode Means for You",
+  "hova": "archive"
+ },
+ "how-to-turn-ai-experiments-into-real-business-results-in-90-days": {
+  "cim": "How to Turn AI Experiments Into Real Business Results (in 90 Days)",
+  "hova": "archive"
+ },
+ "agentic-ai-is-doing-real-work-now-what-that-means-for-you": {
+  "cim": "Agentic AI Is Doing Real Work Now — What That Means for You",
+  "hova": "archive"
+ },
+ "how-ai-helps-businesses-plan-around-supply-chain-uncertainty": {
+  "cim": "How AI Helps Businesses Plan Around Supply Chain Uncertainty",
+  "hova": "archive"
+ },
+ "why-ai-analytics-only-works-on-clean-data-and-what-you-can-do-about-it": {
+  "cim": "Why AI Analytics Only Works on Clean Data (And What You Can Do About It)",
+  "hova": "archive"
+ },
+ "claude-s-top-model-just-reached-aws-here-s-what-that-means-for-you": {
+  "cim": "Claude's Top Model Just Reached AWS — Here's What That Means for You",
+  "hova": "archive"
+ },
+ "ai-creative-agents-for-ads-what-they-are-and-how-they-work": {
+  "cim": "AI Creative Agents for Ads: What They Are and How They Work",
+  "hova": "archive"
+ },
+ "how-ai-is-starting-to-predict-whether-your-ad-will-work": {
+  "cim": "How AI Is Starting to Predict Whether Your Ad Will Work",
+  "hova": "archive"
+ },
+ "healthcare-ai-needs-rules-before-something-goes-wrong": {
+  "cim": "Healthcare AI Needs Rules Before Something Goes Wrong",
+  "hova": "archive"
+ },
+ "claude-sonnet-5-5-is-now-on-aws-bedrock-what-it-means": {
+  "cim": "Claude Sonnet 5.5 Is Now on AWS Bedrock — What It Means",
+  "hova": "archive"
+ },
+ "ai-agents-are-easy-to-build-now-that-s-creating-a-new-problem": {
+  "cim": "AI Agents Are Easy to Build Now — That's Creating a New Problem",
+  "hova": "archive"
+ },
+ "what-databricks-genie-ontology-means-for-the-ai-tools-you-use": {
+  "cim": "What Databricks' Genie Ontology Means for the AI Tools You Use",
+  "hova": "archive"
+ },
+ "what-is-cohere-s-north-2-and-who-is-it-for": {
+  "cim": "What Is Cohere's North 2, and Who Is It For?",
+  "hova": "archive"
+ },
+ "how-to-turn-non-technical-colleagues-into-confident-ai-builders": {
+  "cim": "How to Turn Non-Technical Colleagues Into Confident AI Builders",
+  "hova": "archive"
+ },
+ "anthropic-s-claude-haiku-5-5-is-now-on-aws-what-it-does": {
+  "cim": "Anthropic's Claude Haiku 5.5 Is Now on AWS: What It Does",
+  "hova": "archive"
+ },
+ "what-branching-databases-for-ai-coding-agents-actually-mean": {
+  "cim": "What 'Branching Databases' for AI Coding Agents Actually Mean",
+  "hova": "archive"
+ },
+ "what-amazon-s-september-ai-update-means-for-the-tools-you-use": {
+  "cim": "What Amazon's September AI Update Means for the Tools You Use",
+  "hova": "archive"
+ },
+ "when-ai-agents-become-your-customers-what-businesses-need-to-know": {
+  "cim": "When AI Agents Become Your Customers: What Businesses Need to Know",
+  "hova": "archive"
+ },
+ "sap-adds-new-ai-to-ariba-fieldglass-and-concur": {
+  "cim": "SAP Adds New AI to Ariba, Fieldglass, and Concur",
+  "hova": "archive"
+ },
+ "sap-puts-payments-consolidation-and-ai-in-one-finance-suite": {
+  "cim": "SAP Puts Payments, Consolidation, and AI in One Finance Suite",
+  "hova": "archive"
+ },
+ "sap-successfactors-2h-2026-release-what-the-agentic-ai-push-means-for-": {
+  "cim": "SAP SuccessFactors 2H 2026 Release: What the Agentic AI Push Means for HR",
+  "hova": "archive"
+ },
+ "open-source-ai-models-are-moving-to-the-big-cloud-platforms": {
+  "cim": "Open-Source AI Models Are Moving to the Big Cloud Platforms",
+  "hova": "archive"
+ },
+ "ai-in-public-services-turning-one-citizen-request-into-coordinated-act": {
+  "cim": "AI in Public Services: Turning One Citizen Request Into Coordinated Action",
+  "hova": "archive"
+ },
+ "agentic-analytics-what-snowflake-says-ai-agents-can-do-with-business-d": {
+  "cim": "Agentic Analytics: What Snowflake Says AI Agents Can Do With Business Data",
+  "hova": "archive"
+ },
+ "what-snowflake-s-real-time-fraud-detection-tools-mean-for-businesses": {
+  "cim": "What Snowflake's Real-Time Fraud Detection Tools Mean for Businesses",
+  "hova": "archive"
+ },
+ "voice-agents-are-here-what-context-means-for-everyday-customers": {
+  "cim": "Voice Agents Are Here: What Context Means for Everyday Customers",
+  "hova": "archive"
+ },
+ "why-company-ai-projects-stall-and-four-practical-fixes-to-try": {
+  "cim": "Why Company AI Projects Stall, and Four Practical Fixes to Try",
+  "hova": "archive"
+ },
+ "what-proof-driven-development-means-for-teams-using-ai-coding-agents": {
+  "cim": "What Proof-Driven Development Means for Teams Using AI Coding Agents",
+  "hova": "archive"
+ },
+ "how-ibm-is-building-rules-into-ai-agents-before-they-touch-your-data": {
+  "cim": "How IBM Is Building Rules Into AI Agents Before They Touch Your Data",
+  "hova": "archive"
+ },
+ "google-cloud-launches-gemini-for-healthcare-to-cut-paperwork": {
+  "cim": "Google Cloud Launches Gemini for Healthcare to Cut Paperwork",
+  "hova": "archive"
+ },
+ "cohere-s-model-vault-now-hosts-open-weight-ai-models-for-businesses": {
+  "cim": "Cohere's Model Vault Now Hosts Open-Weight AI Models for Businesses",
+  "hova": "archive"
+ },
+ "databricks-genie-what-the-new-context-and-ai-cowork-updates-mean-for-y": {
+  "cim": "Databricks Genie: What the New Context and AI Cowork Updates Mean for You",
+  "hova": "archive"
+ },
+ "why-cost-per-token-misleads-ai-budgets-and-what-to-measure-instead": {
+  "cim": "Why Cost Per Token Misleads AI Budgets (and What to Measure Instead)",
+  "hova": "archive"
+ },
+ "why-you-can-start-ai-before-moving-all-your-data-to-one-place": {
+  "cim": "Why You Can Start AI Before Moving All Your Data to One Place",
+  "hova": "archive"
+ },
+ "github-copilot-fusion-adds-new-models-and-wider-availability": {
+  "cim": "GitHub Copilot Fusion Adds New Models and Wider Availability",
+  "hova": "archive"
+ },
+ "what-ai-models-on-cloud-platforms-can-do-now-in-plain-language": {
+  "cim": "What AI Models on Cloud Platforms Can Do Now, in Plain Language",
+  "hova": "archive"
+ },
+ "ai-agents-that-take-action-why-your-company-s-data-comes-first": {
+  "cim": "AI Agents That Take Action: Why Your Company's Data Comes First",
+  "hova": "archive"
+ },
+ "mistral-s-clipstral-puts-photos-videos-and-text-in-one-searchable-spac": {
+  "cim": "Mistral's Clipstral Puts Photos, Videos and Text in One Searchable Space",
+  "hova": "archive"
+ },
+ "salesforce-and-aws-connect-business-data-to-the-ai-tools-teams-already": {
+  "cim": "Salesforce and AWS Connect Business Data to the AI Tools Teams Already Use",
+  "hova": "archive"
+ },
+ "ibm-s-new-granite-models-turn-document-pages-into-searchable-data": {
+  "cim": "IBM's New Granite Models Turn Document Pages Into Searchable Data",
+  "hova": "archive"
+ },
+ "claude-opus-4-8-fast-is-being-retired-in-github-copilot-what-it-means-": {
+  "cim": "Claude Opus 4.8 (fast) Is Being Retired in GitHub Copilot: What It Means for You",
+  "hova": "archive"
+ },
+ "snowflake-and-microsoft-bring-company-data-into-the-office-tools-you-a": {
+  "cim": "Snowflake and Microsoft Bring Company Data Into the Office Tools You Already Use",
+  "hova": "archive"
+ },
+ "salesforce-s-new-ai-agent-tools-what-they-mean-for-business-teams": {
+  "cim": "Salesforce's New AI Agent Tools: What They Mean for Business Teams",
+  "hova": "archive"
+ },
+ "nvidia-vera-rubin-is-now-generally-available-on-aws-what-it-means-for-": {
+  "cim": "NVIDIA Vera Rubin Is Now Generally Available on AWS: What It Means for You",
+  "hova": "archive"
+ },
+ "databricks-ai-bi-dashboards-what-they-are-and-what-one-company-learned": {
+  "cim": "Databricks AI/BI Dashboards: What They Are and What One Company Learned",
+  "hova": "archive"
+ },
+ "snowflake-coco-bots-what-the-always-on-data-agents-do-and-who-they-re-": {
+  "cim": "Snowflake CoCo Bots: What the Always-On Data Agents Do and Who They're For",
+  "hova": "archive"
+ },
+ "what-nvidia-says-physical-ai-means-for-factories-hospitals-and-your-jo": {
+  "cim": "What NVIDIA Says Physical AI Means for Factories, Hospitals and Your Job",
+  "hova": "archive"
+ },
+ "small-businesses-are-adding-ai-agents-but-many-lack-the-in-house-skill": {
+  "cim": "Small Businesses Are Adding AI Agents, But Many Lack the In-House Skills to Set Them Up",
+  "hova": "archive"
+ },
+ "why-your-ai-plan-should-start-with-a-business-question": {
+  "cim": "Why Your AI Plan Should Start With a Business Question",
+  "hova": "archive"
+ },
+ "github-copilot-s-new-decision-models-and-fusion-mode-explained": {
+  "cim": "GitHub Copilot's New Decision Models and Fusion Mode, Explained",
+  "hova": "archive"
+ },
+ "github-copilot-automations-copy-share-and-attach-results": {
+  "cim": "GitHub Copilot Automations: Copy, Share, and Attach Results",
+  "hova": "archive"
+ },
+ "github-copilot-can-now-run-and-test-your-apps-in-the-cloud": {
+  "cim": "GitHub Copilot Can Now Run and Test Your Apps in the Cloud",
+  "hova": "archive"
+ },
+ "what-github-copilot-s-agent-merge-does-for-your-pull-requests": {
+  "cim": "What GitHub Copilot's Agent Merge Does for Your Pull Requests",
+  "hova": "archive"
+ },
+ "snowflake-s-new-ai-data-controls-blocking-leaks-and-protecting-backups": {
+  "cim": "Snowflake's New AI Data Controls: Blocking Leaks and Protecting Backups",
+  "hova": "archive"
+ },
+ "databricks-2026-machine-learning-updates-explained-simply": {
+  "cim": "Databricks' 2026 Machine Learning Updates, Explained Simply",
+  "hova": "archive"
+ },
+ "when-ai-learns-to-play-table-tennis-what-it-means-for-everyday-life": {
+  "cim": "When AI Learns to Play Table Tennis: What It Means for Everyday Life",
+  "hova": "archive"
+ },
+ "why-adding-more-ai-agents-can-actually-make-things-worse": {
+  "cim": "Why Adding More AI Agents Can Actually Make Things Worse",
+  "hova": "archive"
+ },
+ "what-locked-open-ai-models-mean-for-the-apps-you-use": {
+  "cim": "What 'Locked' Open AI Models Mean for the Apps You Use",
+  "hova": "archive"
+ },
+ "what": {
+  "cim": "What \"AI for Everyone\" Really Means in 2026",
+  "hova": "archive"
+ },
+ "sign-language-ai-how-computers-are-learning-to-read-hand-signs": {
+  "cim": "Sign Language AI: How Computers Are Learning to Read Hand Signs",
+  "hova": "archive"
+ },
+ "why-ai-chatbots-are-about-to-get-much-faster": {
+  "cim": "Why AI Chatbots Are About to Get Much Faster",
+  "hova": "archive"
+ },
+ "what-ai-on-your-wrist-actually-knows-about-your-health": {
+  "cim": "What AI on Your Wrist Actually Knows About Your Health",
+  "hova": "archive"
+ },
+ "beyond-the-chat-box-why-ai-workspaces-are-the-next-big-shift-for-every": {
+  "cim": "Beyond the Chat Box: Why AI Workspaces Are the Next Big Shift for Everyday Users",
+  "hova": "archive"
+ },
+ "how-ai-learned-to-play-games-and-why-it-matters-for-you": {
+  "cim": "How AI Learned to Play Games — And Why It Matters for You",
+  "hova": "archive"
+ },
+ "the-ai-factory-what-s-actually-powering-the-ai-you-use-every-day": {
+  "cim": "The AI Factory: What's Actually Powering the AI You Use Every Day",
+  "hova": "archive"
+ },
+ "why-faster-ai-chips-matter-for-the-assistants-you-use-every-day": {
+  "cim": "Why Faster AI Chips Matter for the Assistants You Use Every Day",
+  "hova": "archive"
+ },
+ "how-ai-is-learning-to-watch-videos-more-like-humans-do": {
+  "cim": "How AI Is Learning to \"Watch\" Videos More Like Humans Do",
+  "hova": "archive"
+ },
+ "why-chatgpt-is-getting-faster-and-more-reliable-right-now": {
+  "cim": "Why ChatGPT Is Getting Faster and More Reliable Right Now",
+  "hova": "archive"
+ },
+ "why-meta-is-building-its-own-ai-chips-and-what-that-means-for-you": {
+  "cim": "Why Meta Is Building Its Own AI Chips — and What That Means for You",
+  "hova": "archive"
+ },
+ "local-ai-is-getting-faster-what-on-device-models-mean-for-you": {
+  "cim": "Local AI Is Getting Faster: What On-Device Models Mean for You",
+  "hova": "archive"
+ },
+ "what-ai-automation-really-means-and-why-most-of-it-isn-t-there-yet": {
+  "cim": "What 'AI Automation' Really Means — And Why Most of It Isn't There Yet",
+  "hova": "archive"
+ },
+ "the-two-companies-behind-most-ai-tools-you-ve-never-heard-of": {
+  "cim": "The Two Companies Behind Most AI Tools You've Never Heard Of",
+  "hova": "archive"
+ },
+ "why-big-ai-models-are-getting-cheaper-to-run-and-what-that-means-for-y": {
+  "cim": "Why Big AI Models Are Getting Cheaper to Run (and What That Means for You)",
+  "hova": "archive"
+ },
+ "why-tech-giants-keep-releasing-new-ai-models-and-which-ones-matter-to-": {
+  "cim": "Why Tech Giants Keep Releasing New AI Models (And Which Ones Matter to You)",
+  "hova": "archive"
+ },
+ "robotaxis-explained-what-s-real-what-s-hype-and-what-s-coming-to-your-": {
+  "cim": "Robotaxis Explained: What's Real, What's Hype, and What's Coming to Your City",
+  "hova": "archive"
+ },
+ "end-to-end-ai-agents-what-it-means-when-ai-does-the-whole-job": {
+  "cim": "End-to-End AI Agents: What It Means When AI Does the Whole Job",
+  "hova": "archive"
+ },
+ "how-ai-is-speeding-up-the-hunt-for-new-antibiotics-and-what-that-means": {
+  "cim": "How AI Is Speeding Up the Hunt for New Antibiotics — And What That Means for You",
+  "hova": "archive"
+ },
+ "multilingual-ai-is-getting-better-at-accents-slang-and-code-switching": {
+  "cim": "Multilingual AI Is Getting Better at Accents, Slang, and Code-Switching",
+  "hova": "archive"
+ },
+ "what-nvidia-actually-does-behind-every-ai-tool-you-use": {
+  "cim": "What NVIDIA Actually Does Behind Every AI Tool You Use",
+  "hova": "archive"
+ },
+ "what-ai-alignment-means-in-practice-and-why-it-matters-to-you": {
+  "cim": "What 'AI Alignment' Means in Practice — and Why It Matters to You",
+  "hova": "archive"
+ },
+ "why-ai-is-getting-more-specialized-and-what-that-means-for-you": {
+  "cim": "Why AI Is Getting More Specialized — and What That Means for You",
+  "hova": "archive"
+ },
+ "how-ai-is-turning-raw-data-into-visual-reports-and-what-it-means-for-y": {
+  "cim": "How AI Is Turning Raw Data Into Visual Reports (And What It Means for Your Job)",
+  "hova": "archive"
+ },
+ "ai-powered-prosthetics-how-smart-bionic-arms-work-and-who-they-re-for": {
+  "cim": "AI-Powered Prosthetics: How Smart Bionic Arms Work and Who They're For",
+  "hova": "archive"
+ },
+ "why-ai-chatbots-behave-the-way-they-do-a-plain-language-guide-to-value": {
+  "cim": "Why AI Chatbots Behave the Way They Do: A Plain-Language Guide to Value Training",
+  "hova": "archive"
+ },
+ "ai-agents-with-company-memory-what-it-means-when-your-ai-remembers-you": {
+  "cim": "AI Agents With Company Memory: What It Means When Your AI Remembers Your Files",
+  "hova": "archive"
+ },
+ "why-ai-safety-at-every-layer-matters-to-you-even-if-you-don-t-build-ai": {
+  "cim": "Why \"AI Safety at Every Layer\" Matters to You (Even If You Don't Build AI)",
+  "hova": "archive"
+ },
+ "what-ai-safety-standards-actually-mean-for-you": {
+  "cim": "What AI Safety Standards Actually Mean for You",
+  "hova": "archive"
+ },
+ "why-ai-companies-are-suddenly-talking-about-safety-and-what-it-means-f": {
+  "cim": "Why AI Companies Are Suddenly Talking About Safety — And What It Means for You",
+  "hova": "archive"
+ },
+ "ai-is-quietly-moving-from-answering-questions-to-doing-tasks": {
+  "cim": "AI Is Quietly Moving from Answering Questions to Doing Tasks",
+  "hova": "archive"
+ },
+ "anthropic-says-claude-found-a-new-enzyme-system-what-to-know": {
+  "cim": "Anthropic Says Claude Found a New Enzyme System: What to Know",
+  "hova": "archive"
+ },
+ "openai-says-its-ai-helped-tackle-open-math-problems": {
+  "cim": "OpenAI Says Its AI Helped Tackle Open Math Problems",
+  "hova": "archive"
+ },
+ "why-pairing-two-types-of-logic-could-make-ai-agents-safer": {
+  "cim": "Why Pairing Two Types of Logic Could Make AI Agents Safer",
+  "hova": "archive"
+ },
+ "meta-unveils-muse-wonder-models-built-to-power-ai-agents": {
+  "cim": "Meta Unveils Muse Wonder Models Built to Power AI Agents",
+  "hova": "archive"
+ },
+ "why-36-6-of-your-ai-time-at-work-goes-to-gathering-context": {
+  "cim": "Why 36.6% of Your AI Time at Work Goes to Gathering Context",
+  "hova": "archive"
+ },
+ "xai-publishes-a-model-card-for-grok-4-7-here-s-what-that-actually-mean": {
+  "cim": "xAI Publishes a Model Card for Grok 4.7 — Here's What That Actually Means",
+  "hova": "archive"
+ },
+ "minimax-launches-m3-1-flash-claims-3x-faster-inference-and-70-lower-co": {
+  "cim": "MiniMax Launches M3.1 Flash — Claims 3x Faster Inference and 70% Lower Cost",
+  "hova": "archive"
+ },
+ "nvidia-expands-open-ai-models-and-local-hardware-for-europe": {
+  "cim": "NVIDIA Expands Open AI Models and Local Hardware for Europe",
+  "hova": "archive"
+ },
+ "what-nvidia-earth-2-is-and-why-local-weather-forecasts-matter-to-busin": {
+  "cim": "What NVIDIA Earth-2 Is and Why Local Weather Forecasts Matter to Businesses",
+  "hova": "archive"
+ },
+ "openai-s-lifeval-test-measures-how-well-ai-handles-everyday-tasks": {
+  "cim": "OpenAI's LifeVal Test Measures How Well AI Handles Everyday Tasks",
+  "hova": "archive"
+ },
+ "why-ai-keeps-running-short-on-memory-and-how-nvidia-says-it-stretches-": {
+  "cim": "Why AI Keeps Running Short on Memory, and How NVIDIA Says It Stretches Every Byte",
+  "hova": "archive"
+ },
+ "what-openai-s-security-research-means-for-everyday-ai-users": {
+  "cim": "What OpenAI's Security Research Means for Everyday AI Users",
+  "hova": "archive"
+ },
+ "what-perplexity-s-decider-v1-3-announcement-covers-and-how-to-read-it": {
+  "cim": "What Perplexity's Decider v1.3 Announcement Covers, and How to Read It",
+  "hova": "archive"
+ },
+ "lazarus-how-a-hidden-ai-backdoor-works-and-what-microsoft-recommends": {
+  "cim": "Lazarus: How a Hidden AI Backdoor Works and What Microsoft Recommends",
+  "hova": "archive"
+ },
+ "perplexity-s-multiagent-effort-level-for-computer-what-the-announcemen": {
+  "cim": "Perplexity's Multiagent Effort Level for Computer: What the Announcement Says So Far",
+  "hova": "archive"
+ },
+ "can-ai-help-scientists-pick-promising-drug-candidates": {
+  "cim": "Can AI Help Scientists Pick Promising Drug Candidates?",
+  "hova": "archive"
+ },
+ "how-openai-says-it-guards-its-most-advanced-ai-models-explained": {
+  "cim": "How OpenAI Says It Guards Its Most Advanced AI Models, Explained",
+  "hova": "archive"
+ },
+ "lightweight-ai-tweaks-can-weaken-safety-ibm-research-finds": {
+  "cim": "Lightweight AI Tweaks Can Weaken Safety, IBM Research Finds",
+  "hova": "archive"
+ },
+ "openai-and-anthropic-find-weaknesses-in-internet-encryption-math": {
+  "cim": "OpenAI and Anthropic Find Weaknesses in Internet Encryption Math",
+  "hova": "archive"
+ },
+ "anthropic-raises-two-ai-risk-ratings-what-changed-and-why-it-matters": {
+  "cim": "Anthropic Raises Two AI Risk Ratings: What Changed and Why It Matters",
+  "hova": "archive"
+ },
+ "anthropic-adds-a-speed-limit-on-ai-self-improvement-and-updates-claude": {
+  "cim": "Anthropic Adds a Speed Limit on AI Self-Improvement and Updates Claude's Rules",
+  "hova": "archive"
+ },
+ "ibm-s-voting-trick-for-smarter-ai-answers-explained-simply": {
+  "cim": "IBM's Voting Trick for Smarter AI Answers, Explained Simply",
+  "hova": "archive"
+ },
+ "samsung-s-2027-bespoke-ai-appliances-more-space-smarter-laundry-smarte": {
+  "cim": "Samsung's 2027 Bespoke AI Appliances: More Space, Smarter Laundry, Smarter Ovens",
+  "hova": "archive"
+ },
+ "openai-now-requires-safety-cases-before-its-research-runs": {
+  "cim": "OpenAI Now Requires Safety Cases Before Its Research Runs",
+  "hova": "archive"
+ },
+ "ai-agents-explained-when-your-assistant-stops-just-answering-and-start": {
+  "cim": "AI Agents Explained: When Your Assistant Stops Just Answering and Starts Doing",
+  "hova": "archive"
+ },
+ "how-ai-turns-spoken-arabic-into-written-text-and-why-that-s-suddenly-u": {
+  "cim": "How AI Turns Spoken Arabic into Written Text — And Why That's Suddenly Useful",
+  "hova": "archive"
+ },
+ "interactive-ai-avatars-what-they-are-and-how-you-might-use-them": {
+  "cim": "Interactive AI Avatars: What They Are and How You Might Use Them",
+  "hova": "archive"
+ },
+ "google-meet-s-ai-notetaker-is-getting-screenshots-soon-what-changes-fo": {
+  "cim": "Google Meet's AI Notetaker Is Getting Screenshots Soon — What Changes for You",
+  "hova": "archive"
+ },
+ "open-source-voice-ai-just-got-a-major-upgrade-here-s-what-that-means-f": {
+  "cim": "Open-Source Voice AI Just Got a Major Upgrade — Here's What That Means for You",
+  "hova": "archive"
+ },
+ "how-students-and-teachers-can-use-ai-to-learn-and-teach-better": {
+  "cim": "How Students and Teachers Can Use AI to Learn and Teach Better",
+  "hova": "archive"
+ },
+ "how-people-are-really-using-chatgpt-and-what-that-tells-you": {
+  "cim": "How People Are Really Using ChatGPT — And What That Tells You",
+  "hova": "archive"
+ },
+ "what-are-ai-agents-and-agentic-workflows-a-plain-english-guide": {
+  "cim": "What Are AI Agents and Agentic Workflows? A Plain-English Guide",
+  "hova": "archive"
+ },
+ "why-tax-firms-are-going-all-in-on-ai-and-4-lessons-for-your-job": {
+  "cim": "Why Tax Firms Are Going All-In on AI — And 4 Lessons for Your Job",
+  "hova": "archive"
+ },
+ "ai-video-generators-like-seedance-in-picsart-what-they-actually-do": {
+  "cim": "AI Video Generators Like Seedance in Picsart: What They Actually Do",
+  "hova": "archive"
+ },
+ "what-is-an-ai-agent-really-a-plain-english-guide-for-the-curious": {
+  "cim": "What Is an AI Agent, Really? A Plain-English Guide for the Curious",
+  "hova": "archive"
+ },
+ "chatgpt-is-testing-ads-what-free-users-should-know": {
+  "cim": "ChatGPT Is Testing Ads: What Free Users Should Know",
+  "hova": "archive"
+ },
+ "what-ai-agents-are-and-why-the-right-ai-for-the-job-trend-matters-to-y": {
+  "cim": "What AI Agents Are and Why the 'Right AI for the Job' Trend Matters to You",
+  "hova": "archive"
+ },
+ "ai-video-tools-are-starting-to-generate-sound-alongside-their-clips": {
+  "cim": "AI Video Tools Are Starting to Generate Sound Alongside Their Clips",
+  "hova": "archive"
+ },
+ "multimodal-ai-tools-when-one-prompt-makes-an-image-video-and-sound": {
+  "cim": "Multimodal AI Tools: When One Prompt Makes an Image, Video, and Sound",
+  "hova": "archive"
+ },
+ "the-four-skills-that-turn-ai-image-experiments-into-paid-work": {
+  "cim": "The Four Skills That Turn AI Image Experiments Into Paid Work",
+  "hova": "archive"
+ },
+ "ai-video-generators-just-got-longer-what-30-second-clips-mean-for-you": {
+  "cim": "AI Video Generators Just Got Longer: What 30-Second Clips Mean for You",
+  "hova": "archive"
+ },
+ "how-ai-work-assistants-help-teams-share-what-they-know": {
+  "cim": "How AI Work Assistants Help Teams Share What They Know",
+  "hova": "archive"
+ },
+ "chatgpt-ads-are-expanding-across-europe-what-everyday-users-should-kno": {
+  "cim": "ChatGPT Ads Are Expanding Across Europe: What Everyday Users Should Know",
+  "hova": "archive"
+ },
+ "how-to-use-ai-to-ship-a-project-faster-at-work": {
+  "cim": "How to Use AI to Ship a Project Faster at Work",
+  "hova": "archive"
+ },
+ "what-is-agentic-ai-a-plain-english-guide-for-everyday-people": {
+  "cim": "What Is Agentic AI? A Plain-English Guide for Everyday People",
+  "hova": "archive"
+ },
+ "what-audio-visual-ai-video-means-for-everyday-creators": {
+  "cim": "What 'Audio-Visual' AI Video Means for Everyday Creators",
+  "hova": "archive"
+ },
+ "what-is-an-ai-agent-and-how-is-it-different-from-a-chatbot": {
+  "cim": "What Is an AI Agent, and How Is It Different From a Chatbot?",
+  "hova": "archive"
+ },
+ "ai-memory-games-for-dementia-care-what-families-should-know": {
+  "cim": "AI Memory Games for Dementia Care: What Families Should Know",
+  "hova": "archive"
+ },
+ "what-an-ai-creative-team-actually-does-and-how-to-start-using-one": {
+  "cim": "What an 'AI Creative Team' Actually Does — And How to Start Using One",
+  "hova": "archive"
+ },
+ "ai-transcription-explained-5-everyday-moments-it-makes-easier": {
+  "cim": "AI Transcription Explained: 5 Everyday Moments It Makes Easier",
+  "hova": "archive"
+ },
+ "ai-tools-for-teachers-what-the-classroom-shift-means-for-parents-and-s": {
+  "cim": "AI Tools for Teachers: What the Classroom Shift Means for Parents and Students",
+  "hova": "archive"
+ },
+ "how-ai-search-tools-are-changing-the-way-you-plan-a-trip": {
+  "cim": "How AI Search Tools Are Changing the Way You Plan a Trip",
+  "hova": "archive"
+ },
+ "generative-ai-for-business-what-it-does-and-doesn-t": {
+  "cim": "Generative AI for Business: What It Does (and Doesn't)",
+  "hova": "archive"
+ },
+ "your-ai-photo-editor-is-getting-sharper-here-s-what-changed": {
+  "cim": "Your AI Photo Editor Is Getting Sharper",
+  "hova": "archive"
+ },
+ "ai-video-just-hit-4k-what-it-means-for-everyday-creators": {
+  "cim": "AI Video Just Hit 4K: What It Means for Everyday Creators",
+  "hova": "archive"
+ },
+ "openai-is-backing-a-california-bill-to-protect-teens-using-ai-here-s-w": {
+  "cim": "OpenAI Is Backing a California Bill to Protect Teens Using AI — Here's What It Means",
+  "hova": "archive"
+ },
+ "chatgpt-is-starting-to-read-doctors-medical-records-here-s-what-that-m": {
+  "cim": "ChatGPT Is Starting to Read Doctors' Medical Records — Here's What That Means for You",
+  "hova": "archive"
+ },
+ "ai-agents-are-coming-to-your-hospital-what-that-means-for-you-as-a-pat": {
+  "cim": "AI Agents Are Coming to Your Hospital — What That Means for You as a Patient",
+  "hova": "archive"
+ },
+ "google-s-ai-updates-keep-coming-here-s-what-to-do-about-it": {
+  "cim": "Google's AI Updates Keep Coming — Here's What to Do About It",
+  "hova": "archive"
+ },
+ "fast-ai-video-is-finally-practical-what-to-know-and-how-to-try-it": {
+  "cim": "Fast AI Video Is Finally Practical: What to Know and How to Try It",
+  "hova": "archive"
+ },
+ "alibaba-s-qwen-ai-image-tools-are-coming-to-picsart": {
+  "cim": "Alibaba's Qwen AI Image Tools Are Coming to Picsart",
+  "hova": "archive"
+ },
+ "ai-generative-editing-on-the-canvas-what-it-means-for-everyday-photo-e": {
+  "cim": "AI Generative Editing on the Canvas: What It Means for Everyday Photo Editing",
+  "hova": "archive"
+ },
+ "agentic-image-ai-how-it-plans-before-it-draws-and-why-it-matters": {
+  "cim": "Agentic Image AI: How It Plans Before It Draws, and Why It Matters",
+  "hova": "archive"
+ },
+ "how-ai-video-is-quietly-changing-the-cost-of-making-a-video": {
+  "cim": "How AI Video Is Quietly Changing the Cost of Making a Video",
+  "hova": "archive"
+ },
+ "what-chatgpt-s-new-image-tools-mean-for-everyday-creators": {
+  "cim": "What ChatGPT's New Image Tools Mean for Everyday Creators",
+  "hova": "archive"
+ },
+ "gemini-is-spreading-across-google-workspace-what-that-means-for-you": {
+  "cim": "Gemini Is Spreading Across Google Workspace — What That Means for You",
+  "hova": "archive"
+ },
+ "voice-controlled-ai-editing-what-casual-creators-should-know-right-now": {
+  "cim": "Voice-Controlled AI Editing: What Casual Creators Should Know Right Now",
+  "hova": "archive"
+ },
+ "how-chat-ais-are-learning-to-run-other-apps-for-you-and-what-that-mean": {
+  "cim": "How Chat AIs Are Learning to Run Other Apps for You — and What That Means",
+  "hova": "archive"
+ },
+ "what-are-ai-customer-service-agents-a-plain-english-guide": {
+  "cim": "What Are AI Customer Service Agents? A Plain-English Guide",
+  "hova": "archive"
+ },
+ "alibaba-s-new-qwen-what-omni-modal-agentic-ai-means-for-you": {
+  "cim": "Alibaba's New Qwen: What 'Omni-Modal Agentic AI' Means for You",
+  "hova": "archive"
+ },
+ "ai-video-tools-are-making-ad-creation-faster-for-small-businesses": {
+  "cim": "AI Video Tools Are Making Ad Creation Faster for Small Businesses",
+  "hova": "archive"
+ },
+ "ai-creative-playgrounds-making-video-and-art-without-the-skills": {
+  "cim": "AI Creative Playgrounds: Making Video and Art Without the Skills",
+  "hova": "archive"
+ },
+ "what-makes-an-ai-image-generator-fast-and-when-speed-actually-matters-": {
+  "cim": "What Makes an AI Image Generator \"Fast\" — And When Speed Actually Matters to You",
+  "hova": "archive"
+ },
+ "what-we-actually-know-about-gpt-6-sorting-fact-from-rumor": {
+  "cim": "What We Actually Know About GPT-6: Sorting Fact from Rumor",
+  "hova": "archive"
+ },
+ "why-ai-models-are-getting-better-at-complex-spreadsheets": {
+  "cim": "Why AI Models Are Getting Better at Complex Spreadsheets",
+  "hova": "archive"
+ },
+ "chatgpt-is-getting-a-new-visual-ad-format-openai-says": {
+  "cim": "ChatGPT Is Getting a New Visual Ad Format, OpenAI Says",
+  "hova": "archive"
+ },
+ "what-learning-visibility-means-for-students-using-ai-tools": {
+  "cim": "What 'Learning-Visibility' Means for Students Using AI Tools",
+  "hova": "archive"
+ },
+ "chatgpt-ads-expands-to-26-new-countries-as-100-000-advertisers-have-us": {
+  "cim": "ChatGPT Ads Expands to 26 New Countries as 100,000+ Advertisers Have Used It",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-26-july-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (26 July 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-2-august-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (2 August 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-stories-that-matter-august-23-2026": {
+  "cim": "This Week in AI: The Stories That Matter (August 23, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-august-30-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (August 30, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-5-practical-shifts-worth-knowing": {
+  "cim": "This Week in AI: 5 Practical Shifts Worth Knowing",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-september-27-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (September 27, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-october-4-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (October 4, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-october-11-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (October 11, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-5-headlines-to-follow-october-18-2026": {
+  "cim": "This Week in AI: 5 Headlines to Follow (October 18, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-october-25-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (October 25, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-november-1-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (November 1, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-november-8-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (November 8, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-3-stories-that-matter-november-16-2026": {
+  "cim": "This Week in AI: The 3 Stories That Matter (November 16, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-5-stories-that-matter-november-22-2026": {
+  "cim": "This Week in AI: The 5 Stories That Matter (November 22, 2026)",
+  "hova": "archive"
+ },
+ "this-week-in-ai-the-4-stories-that-matter-november-29-2026": {
+  "cim": "This Week in AI: The 4 Stories That Matter (November 29, 2026)",
+  "hova": "archive"
+ },
+ "practice-answers-for-your-next-job-interview-with-meta-ai": {
+  "cim": "Practice answers for your next job interview with Meta AI",
+  "hova": "article/practice-job-interview-questions-with-deepseek"
+ },
+ "practice-a-job-interview-with-le-chat-5-sample-questions-and-instant-f": {
+  "cim": "Practice a Job Interview With Le Chat: 5 Sample Questions and Instant Feedback",
+  "hova": "article/practice-job-interview-questions-with-deepseek"
+ },
+ "how-to-practice-for-a-job-interview-with-duck-ai": {
+  "cim": "How to Practice for a Job Interview With Duck.ai",
+  "hova": "article/practice-job-interview-questions-with-deepseek"
+ },
+ "how-to-practice-for-a-job-interview-with-an-ai-mock-interviewer-tonigh": {
+  "cim": "How to practice for a job interview with an AI mock interviewer tonight",
+  "hova": "article/how-to-prepare-for-your-next-job-interview-using-free-ai-tools"
+ },
+ "how-to-draft-a-wedding-speech-when-you-have-no-idea-where-to-start": {
+  "cim": "How to Draft a Wedding Speech When You Have No Idea Where to Start",
+  "hova": "article/how-to-write-a-heartfelt-wedding-speech-using-any-ai-assistant"
+ },
+ "how-to-write-a-wedding-speech-or-toast-that-sounds-like-you": {
+  "cim": "How to write a wedding speech or toast that sounds like you",
+  "hova": "article/how-to-write-a-heartfelt-wedding-speech-using-any-ai-assistant"
+ },
+ "use-qwen-chat-to-draft-a-thank-you-note-after-a-job-interview": {
+  "cim": "Write a thank-you note after your interview with Qwen Chat",
+  "hova": "article/how-to-write-a-warm-thank-you-note-after-a-job-interview-tonight"
+ },
+ "how-to-draft-a-polite-follow-up-email-after-a-job-interview": {
+  "cim": "How to Draft a Polite Follow-up Email After a Job Interview",
+  "hova": "article/how-to-write-a-warm-thank-you-note-after-a-job-interview-tonight"
+ },
+ "write-a-polite-refund-request-email-in-2-minutes-with-chatgpt": {
+  "cim": "Write a polite refund request email in 2 minutes with ChatGPT",
+  "hova": "article/how-to-write-a-polite-but-firm-complaint-email-that-actually-gets-a-re"
+ },
+ "how-to-write-a-polite-but-firm-complaint-letter-about-bad-service": {
+  "cim": "How to Write a Polite but Firm Complaint Letter About Bad Service",
+  "hova": "article/how-to-write-a-polite-but-firm-complaint-email-that-actually-gets-a-re"
+ },
+ "draft-a-polite-but-firm-refund-email-with-le-chat": {
+  "cim": "Draft a Polite but Firm Refund Email with Le Chat",
+  "hova": "article/how-to-write-a-polite-but-firm-complaint-email-that-actually-gets-a-re"
+ },
+ "build-a-simple-weekly-meal-plan-with-grok-based-on-what-s-in-your-frid": {
+  "cim": "Build a Simple Weekly Meal Plan With Grok Based on What's in Your Fridge",
+  "hova": "article/plan-a-week-of-family-dinners-and-a-matching-grocery-list-with-qwen"
+ },
+ "how-to-plan-a-simple-weekly-meal-prep-with-one-ai-made-grocery-list": {
+  "cim": "How to plan a simple weekly meal prep with one AI-made grocery list",
+  "hova": "article/how-to-plan-a-full-week-of-family-dinners-and-one-smart-shopping-list"
+ },
+ "plan-a-week-long-trip-itinerary-with-copilot-from-a-simple-destination": {
+  "cim": "Plan a week-long trip itinerary with Copilot from a simple destination list",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "plan-your-next-holiday-create-a-custom-travel-itinerary-with-meta-ai": {
+  "cim": "Plan Your Next Holiday: Create a Custom Travel Itinerary with Meta AI",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "plan-a-budget-friendly-city-vacation-in-one-afternoon": {
+  "cim": "Plan a Budget-Friendly City Vacation in One Afternoon",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "plan-a-weekend-trip-with-le-chat-a-4-step-itinerary-for-any-city": {
+  "cim": "Plan a weekend trip with Le Chat: a 4-step itinerary for any city",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "plan-a-3-day-weekend-trip-with-deepseek-based-on-your-interests-and-bu": {
+  "cim": "Plan a 3-day weekend trip with DeepSeek, based on your interests and budget",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "quickly-compare-two-holiday-cities-using-qwen-chat": {
+  "cim": "Compare two holiday cities with Qwen Chat — step by step",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "organise-travel-planning-research-with-perplexity-s-ai-powered-q-a": {
+  "cim": "Organize Travel Planning Research with Perplexity’s AI-powered Q&A",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "how-to-plan-a-stress-free-family-road-trip-with-copilot": {
+  "cim": "How to plan a stress-free family road trip with Copilot",
+  "hova": "article/use-chatgpt-to-plan-a-road-trip-with-stops-fuel-breaks-and-drive-time"
+ },
+ "how-to-read-and-summarize-a-long-lease-or-insurance-policy-with-gemini": {
+  "cim": "How to read and summarize a long lease or insurance policy with Gemini",
+  "hova": "article/how-to-turn-a-long-pdf-contract-into-a-plain-english-summary-in-5-minu"
+ },
+ "ask-any-ai-assistant-to-explain-the-confusing-parts-of-a-lease-or-cont": {
+  "cim": "Ask any AI assistant to explain the confusing parts of a lease or contract",
+  "hova": "article/how-to-turn-a-long-pdf-contract-into-a-plain-english-summary-in-5-minu"
+ },
+ "how-to-decode-a-confusing-medical-bill-with-ai": {
+  "cim": "How to Decode a Confusing Medical Bill with AI",
+  "hova": "article/decode-any-confusing-phone-internet-or-medical-bill-in-10-minutes"
+ },
+ "fact-check-a-viral-claim-with-perplexity-before-you-share-it": {
+  "cim": "Fact-check a viral claim with Perplexity before you share it",
+  "hova": "article/how-to-fact-check-a-viral-claim-or-breaking-news-story-with-perplexity"
+ },
+ "turn-a-voice-memo-into-a-polished-meeting-summary-with-hugging-face-s-": {
+  "cim": "Turn a voice memo into a polished meeting summary with Hugging Face’s free speech-to-text",
+  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+ },
+ "turn-a-quick-voice-memo-into-a-structured-meeting-summary-with-copilot": {
+  "cim": "Turn a quick voice memo into a structured meeting summary with Copilot",
+  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+ },
+ "turn-any-messy-meeting-notes-into-a-clear-summary-with-claude": {
+  "cim": "Turn any messy meeting notes into a clear summary with Claude",
+  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+ },
+ "turn-a-meeting-transcript-into-a-to-do-list-with-owners-and-deadlines-": {
+  "cim": "Turn a meeting transcript into a to-do list with owners and deadlines using Cohere",
+  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+ },
+ "turn-a-rambling-voice-memo-transcript-into-a-clear-to-do-list-with-le-": {
+  "cim": "Turn a Rambling Voice-Memo Transcript into a Clear To-Do List with Le Chat",
+  "hova": "article/how-to-turn-messy-voice-memos-into-clean-searchable-notes"
+ },
+ "turn-a-quick-brainstorm-into-a-clear-meeting-agenda-with-deepseek": {
+  "cim": "Turn a Quick Brainstorm into a Clear Meeting Agenda with DeepSeek",
+  "hova": "article/turn-messy-notes-into-a-polite-meeting-agenda-in-five-minutes"
+ },
+ "turn-long-pdfs-or-word-files-into-a-quick-summary-with-mistral-ai": {
+  "cim": "Turn long PDFs or Word files into a quick summary with Mistral AI",
+  "hova": "article/how-to-upload-a-long-pdf-and-get-a-plain-english-summary-from-claude"
+ },
+ "how-to-get-quick-summaries-from-long-documents-with-claude": {
+  "cim": "How to Get Quick Summaries from Long Documents with Claude",
+  "hova": "article/how-to-upload-a-long-pdf-and-get-a-plain-english-summary-from-claude"
+ },
+ "use-claude-to-pull-out-the-key-points-of-a-long-research-paper": {
+  "cim": "Use Claude to Pull Out the Key Points of a Long Research Paper",
+  "hova": "article/how-to-upload-a-long-pdf-and-get-a-plain-english-summary-from-claude"
+ },
+ "help-your-child-with-homework-when-you-don-t-remember-the-topic": {
+  "cim": "Help Your Child with Homework When You Don't Remember the Topic",
+  "hova": "article/help-your-child-with-homework-using-ai-without-giving-the-answer"
+ },
+ "get-quick-answers-to-personal-finance-questions-with-mistral-le-chat": {
+  "cim": "Get quick answers to personal-finance questions with Mistral Le Chat",
+  "hova": "article/build-a-simple-personal-budget-spreadsheet-using-any-ai-assistant"
+ },
+ "create-a-simple-budget-spreadsheet-with-perplexity-s-suggestion-prompt": {
+  "cim": "Build a budget sheet in minutes with Perplexity",
+  "hova": "article/build-a-simple-personal-budget-spreadsheet-using-any-ai-assistant"
+ },
+ "build-a-simple-household-budget-calculator-with-github-copilot": {
+  "cim": "Build a Simple Household Budget Calculator with GitHub Copilot",
+  "hova": "article/build-a-simple-personal-budget-spreadsheet-using-any-ai-assistant"
+ },
+ "how-to-turn-a-bank-statement-export-into-a-monthly-spending-summary-wi": {
+  "cim": "How to Turn a Bank Statement Export Into a Monthly Spending Summary With AI",
+  "hova": "article/how-to-sort-your-monthly-spending-into-categories-using-your-own-numbe"
+ },
+ "use-ai-to-rewrite-your-resume-and-catch-a-recruiter-s-attention": {
+  "cim": "Use AI to Rewrite Your Resume and Catch a Recruiter's Attention",
+  "hova": "article/write-a-resume-from-scratch-even-with-no-work-experience"
+ },
+ "how-to-get-honest-feedback-on-your-resume-using-any-ai-assistant": {
+  "cim": "How to Get Honest Feedback on Your Resume Using Any AI Assistant",
+  "hova": "article/how-to-upload-your-resume-to-perplexity-and-get-gap-feedback-for-a-spe"
+ },
+ "how-to-use-claude-to-draft-a-polite-work-email-in-5-minutes": {
+  "cim": "How to use Claude to draft a polite work email in 5 minutes",
+  "hova": "article/how-to-use-ai-to-write-quick-polite-emails-and-replies"
+ },
+ "polish-your-emails-for-better-clarity-and-tone-using-chatgpt": {
+  "cim": "Polish your emails for better clarity and tone using ChatGPT",
+  "hova": "article/how-to-use-ai-to-write-quick-polite-emails-and-replies"
+ },
+ "how-to-clean-up-a-flooded-email-inbox-using-ai-in-one-afternoon": {
+  "cim": "How to Clean Up a Flooded Email Inbox Using AI in One Afternoon",
+  "hova": "article/how-to-triage-and-clean-up-an-overwhelming-inbox-with-copilot"
+ },
+ "how-to-organize-a-messy-email-inbox-into-simple-folders-in-one-sitting": {
+  "cim": "How to Organize a Messy Email Inbox Into Simple Folders in One Sitting",
+  "hova": "article/how-to-triage-and-clean-up-an-overwhelming-inbox-with-copilot"
+ },
+ "how-to-set-chatgpt-custom-instructions-so-it-answers-your-way": {
+  "cim": "How to set ChatGPT custom instructions so it answers your way",
+  "hova": "article/how-to-save-reusable-custom-instructions-for-new-chatgpt-chats"
+ },
+ "set-up-chatgpt-custom-instructions-so-it-stops-asking-the-same-questio": {
+  "cim": "Set up ChatGPT custom instructions so it stops asking the same questions",
+  "hova": "article/how-to-save-reusable-custom-instructions-for-new-chatgpt-chats"
+ },
+ "how-to-use-ai-to-build-a-moving-day-checklist-that-covers-everything-y": {
+  "cim": "How to use AI to build a moving day checklist that covers everything you'll forget",
+  "hova": "article/making-a-moving-house-checklist-quickly-with-any-ai-assistant"
+ },
+ "how-to-get-personalized-gift-ideas-for-someone-who-is-hard-to-shop-for": {
+  "cim": "How to get personalized gift ideas for someone who is hard to shop for",
+  "hova": "article/how-to-use-grok-to-brainstorm-gift-ideas-for-anyone-on-your-list"
+ },
+ "how-to-create-a-custom-bedtime-story-starring-your-child-with-any-ai": {
+  "cim": "How to create a custom bedtime story starring your child with any AI",
+  "hova": "article/how-to-write-a-personalized-bedtime-story-for-your-child-tonight"
+ },
+ "how-to-plan-a-kids-birthday-party-without-losing-your-mind": {
+  "cim": "How to Plan a Kids' Birthday Party Without Losing Your Mind",
+  "hova": "article/how-to-plan-a-kids-birthday-party-on-a-tight-budget-in-one-afternoon"
+ },
+ "drafting-a-polite-but-firm-resignation-letter-from-your-job": {
+  "cim": "Drafting a Polite but Firm Resignation Letter from Your Job",
+  "hova": "article/how-to-draft-a-gracious-resignation-letter-with-claude-in-10-minutes"
+ },
+ "create-a-clear-readme-in-10-minutes-with-github-copilot": {
+  "cim": "Turn a blank page into a polished README in 10 minutes",
+  "hova": "article/creating-a-polished-readme-with-github-copilot"
+ },
+ "ask-copilot-to-compare-two-product-specs-and-list-the-differences": {
+  "cim": "Compare two product specs with Copilot",
+  "hova": "article/compare-products-with-perplexity-before-you-buy"
+ },
+ "get-realistic-renovation-prices-fast-with-perplexity-ai": {
+  "cim": "Get realistic renovation prices fast with Perplexity AI",
+  "hova": "article/compare-products-with-perplexity-before-you-buy"
+ },
+ "how-to-build-a-simple-study-schedule-in-the-weeks-before-a-big-exam": {
+  "cim": "How to build a simple study schedule in the weeks before a big exam",
+  "hova": "article/build-a-simple-weekly-study-plan-with-meta-ai-in-10-minutes"
+ },
+ "draft-a-complete-faq-page-for-your-website-with-chatgpt": {
+  "cim": "Draft a Complete FAQ Page for Your Website with ChatGPT",
+  "hova": "article/how-to-write-a-simple-faq-for-a-small-shop-with-an-ai-assistant"
+ },
+ "design-a-personalized-weekly-workout-plan-with-meta-ai": {
+  "cim": "Design a personalized weekly workout plan with Meta AI",
+  "hova": "article/plan-a-20-minute-home-workout-with-gemini-no-equipment-needed"
+ },
+ "build-a-quick-project-timeline-outline-using-grok-on-x": {
+  "cim": "Build a quick project timeline outline using Grok on X",
+  "hova": "guides"
+ },
+ "build-a-reusable-alexa-pomodoro-routine-with-voice-check-ins": {
+  "cim": "Build a Reusable Alexa+ Pomodoro Routine With Voice Check-Ins",
+  "hova": "article/use-alexa-as-a-meeting-timer-and-pomodoro-helper-on-work-breaks"
+ },
+ "set-up-different-alexa-routines-for-weekday-and-weekend-mornings": {
+  "cim": "Set Up Different Alexa+ Routines for Weekday and Weekend Mornings",
+  "hova": "article/build-a-reusable-alexa-morning-routine-that-runs-the-same-way-every-we"
+ },
+ "set-up-an-alexa-routine-to-automate-your-everyday-tasks": {
+  "cim": "Set Up an Alexa+ Routine to Automate Your Everyday Tasks",
+  "hova": "article/build-a-reusable-alexa-morning-routine-that-runs-the-same-way-every-we"
+ },
+ "use-alexa-to-guide-you-through-cooking-recipes-and-manage-multiple-kit": {
+  "cim": "Use Alexa+ to guide you through cooking recipes and manage multiple kitchen timers",
+  "hova": "article/how-to-use-alexa-for-hands-free-cooking"
+ },
+ "how-to-lock-in-lower-ai-costs-with-reserved-capacity": {
+  "cim": "How to Lock In Lower AI Costs with Reserved Capacity",
+  "hova": "guides"
+ },
+ "how-to-upload-a-selfie-to-chatgpt-and-ask-for-a-professional-headshot-": {
+  "cim": "How to Upload a Selfie to ChatGPT and Ask for a Professional Headshot Look",
+  "hova": "article/turn-a-casual-selfie-into-a-clean-linkedin-headshot-with-one-gemini-pr"
+ },
+ "what-agentic-ai-means-for-your-work-and-why-it-matters-now": {
+  "cim": "",
+  "hova": "archive"
+ },
+ "what-openai-s-california-agreement-means-for-state-and-local-public-servants": {
+  "cim": "",
+  "hova": "archive"
+ }
+};

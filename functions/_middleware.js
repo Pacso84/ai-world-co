@@ -26,6 +26,7 @@
 // a háttérben (waitUntil) jelez a Worker számlálójának. A letöltést SOHA nem
 // lassítja és nem akaszthatja meg: a válasz előbb megy ki, a jel hibája néma.
 import { letoltesFajl } from '../core/pdf-download.js';
+import { toroltCel } from '../core/torolt-cimek.js';   // 🧹 2026-12-28: végleg törölt cikk régi címe → gyűjtőoldal / megmaradó pár
 
 const CANONICAL_HOST = 'aiworldhq.com';
 const DL_JEL = 'https://api.aiworldhq.com/dl-hit';
@@ -45,6 +46,8 @@ export async function onRequest({ request, next, waitUntil }) {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
+  const cel = toroltCel(url.pathname);
+  if (cel) return Response.redirect(url.origin + cel, 301);
   const res = await next();
   try {
     const f = letoltesFajl({
