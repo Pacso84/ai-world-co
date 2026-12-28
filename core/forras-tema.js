@@ -31,6 +31,7 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { utmutatoE } from './guide-kind.js';
 import { confidentUiClaims } from './guide-claims.js';
+import { hamisHianyJelzesek } from './forras-hamis-hiany.js';   // 12-28: rossz bejelentő cég + hamis „nem közölték”
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -197,6 +198,7 @@ export function forrasHirJelzesek(writerData, forrasSzoveg) {
   if (tema) out.push(tema);
   const m = writerData?._meta || {};
   if (utmutatoE('', writerData || {}) || m.source_id === 'aiworld-editorial') return out;
+  out.push(...hamisHianyJelzesek(writerData?.article_markdown, (m.source_links || []).length ? m.source_links : [m.source_link], forrasSzoveg));
   if (Array.isArray(m.source_text_via) && !m.source_text_via.every(v => TELJES_VIA.has(v))) return out;
   const f = forrasbanNemLevoFeliratok(writerData?.article_markdown, forrasSzoveg);
   if (f.hianyzo.length >= MIN_HIANYZO_FELIRAT) {

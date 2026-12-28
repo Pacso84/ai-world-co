@@ -13,10 +13,12 @@
 //   DOBOZ_DUPLA_KEZDES a ✅ doboz szövege újrakezdi a doboz címét (12-26: 253 es + 30 hu útmutató volt)
 //   CIMKE_OSSZEFOLY   a #címkék között nincs szóköz → szövegként „#a#b” (minden angol cikk volt)
 //   FORRAS_NYOM       „in the text we have”, „A forrás nem írja…”, nem létező „külön útmutatónk” (12-28)
+//   ROSSZ_NYELV       a /hu/ vagy /es/ cikklap szövege más nyelven van (12-28: két spanyol oldal magyarul volt kint)
 //
 // Tiszta függvény (fájlt nem olvas) → core/szoveg-or.test.js a VALÓDI 12-08-i hibás HTML-darabokkal.
 
 import { forrasNyom } from './forras-nyom.js';
+import { masNyelven } from './translation-guard.js';
 
 const ent = s => String(s ?? '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
@@ -35,6 +37,9 @@ export function lapSzovegHibak(h) {
   // 1c. az író munkapéldányára utaló mondat (a másolható 💬 doboz és az idézet nélkül)
   const nyom = forrasNyom(szoveg(cikk.replace(/<(pre|code|textarea|script|style|blockquote)\b[\s\S]*?<\/\1>/g, ' ').replace(/class="g-prompt__box">[\s\S]*?<\/span>/g, '>')));
   if (nyom) ki.forras = nyom;
+  const lapNyelv = (html.match(/<html[^>]*\blang="(hu|es)/) || [])[1];
+  const mas = lapNyelv && masNyelven((cikk.match(/<(?:p|li)\b[^>]*>[\s\S]*?<\/(?:p|li)>/g) || []).join(' '), lapNyelv);
+  if (mas) ki.nyelv = `${lapNyelv} oldal ${mas} szöveggel`;
   // 1a. nyers „>” idézetjel a 💬 doboz elején
   const ij = cikk.match(/class="g-prompt__box">\s*(&gt;\s[\s\S]{0,80})/);
   if (ij) ki.idezojel = szoveg(ij[1]);
@@ -74,12 +79,13 @@ const NEVEK = {
   idezojel: ['DOBOZ_IDEZOJEL', 'útmutatóban nyers „>” jellel kezdődik a 💬 doboz szövege'],
   dupla: ['DOBOZ_DUPLA_KEZDES', 'útmutatóban a ✅ doboz szövege megismétli a doboz címét'],
   forras: ['FORRAS_NYOM', 'lapon az író munkaanyagára utaló mondat van'],
+  nyelv: ['ROSSZ_NYELV', 'lap szövege nem a lap nyelvén van'],
   cimke: ['CIMKE_OSSZEFOLY', 'cikkben szóköz nélkül ragadnak össze a #címkék'],
 };
 
 /** @param {{f:string,h:string}[]} lapok  @returns {object[]} kimenet-őr leletek (üres = rendben) */
 export function szovegOrEllenorzes(lapok) {
-  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [], idezojel: [], dupla: [], forras: [] };
+  const gyujt = { csillag: [], kettospont: [], terkep: [], cimke: [], doboz: [], idezojel: [], dupla: [], forras: [], nyelv: [] };
   for (const { f, h } of lapok || []) {
     const k = lapSzovegHibak(h);
     for (const t of Object.keys(gyujt)) if (k[t]) gyujt[t].push({ f, pelda: k[t] });

@@ -61,6 +61,11 @@ export const BLOCKING_CODES = Object.freeze([
   // UI_NOT_IN_SOURCE (2026-11-10, ugyanaz a kérés): a hír 2+ magabiztos gomb-/menünevet állít, ami a teljes
   // forrásszövegben nincs (core/forras-tema.js) → a lépések emlékezetből íródtak. Mérve: 65 jó hírből 0.
   'UI_NOT_IN_SOURCE',
+  // WRONG_ANNOUNCER / FALSE_UNKNOWN (2026-12-28, user: „ezeknek a hibáknak is kell szabály!”): a hír rossz céget
+  // nevez meg bejelentőként, vagy azt írja, hogy valamit nem közöltek, pedig a forrásban ott van
+  // (core/forras-hamis-hiany.js). 18 régi cikkből 14-et kellett újraírni. Mérve: 377 élő hírből 2 jelzés.
+  'WRONG_ANNOUNCER',
+  'FALSE_UNKNOWN',
   // GUIDE_UI_NOT_IN_HELP (2026-11-11, hír-elsőbbség 3. rész, user: „CSAK hivatalos súgóból”): a HIVATALOS
   // SÚGÓCIKKBŐL írt útmutató 2+ magabiztos gomb-/menünevet állít, ami a súgóban nincs (core/sugo-parositas.js).
   'GUIDE_UI_NOT_IN_HELP',
@@ -194,6 +199,13 @@ const LESSON_TEXT = Object.freeze({
   FOREIGN_SCRIPT:
     'A Chinese, Japanese or Korean word slipped into an English sentence. Write every word in English; '
     + 'an original name in another script is fine only inside quotation marks or parentheses.',
+  WRONG_ANNOUNCER:
+    'The article credited the wrong company with the announcement. The announcer is the company that published the source. '
+    + 'If a tool works WITH YouTube, TikTok or another platform, it is still the publisher\'s tool: name the publisher in the title and the first paragraph.',
+  FALSE_UNKNOWN:
+    'The article said something was not announced (release date, availability, plans, license), but the source stated it. '
+    + 'Search the whole source before writing "the announcement does not say". If the source answers it, write the answer. '
+    + 'Prices are the exception: leave the topic out without saying the price is unknown.',
   UI_NOT_IN_SOURCE:
     'The news article named buttons, menus or screens that its official source never mentions — the steps were written '
     + 'from memory. In a news article, describe only what the source shows. If the source gives no click-by-click steps, '
@@ -268,6 +280,8 @@ const HU_NEV = Object.freeze({
   PRICE_IN_ARTICLE: 'ár a cikkben',
   KNOWN_FALSE_CLAIM: 'ismert, cáfolt állítás',
   SOURCE_TOPIC_MISMATCH: 'a cikk másról szól, mint a forrása',
+  WRONG_ANNOUNCER: 'rossz cég a bejelentő helyén',
+  FALSE_UNKNOWN: 'hamis „nem közölték” állítás',
   UI_NOT_IN_SOURCE: 'a forrásban nem szereplő gomb- és menünevek',
   SCAM_TEMPLATE_MISSING: 'hiányos csalás-sablon',
   SCAM_EXAMPLE_UNSAFE: 'nem biztonságos csalás-példa',

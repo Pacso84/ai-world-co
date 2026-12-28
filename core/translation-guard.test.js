@@ -286,4 +286,23 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   assert.ok(src.includes("idegenIrasBeszivargas(darabok[i].szoveg, s)"), "fordítás-javító darabjai: idegen írás → kimarad");
 }
 
+// ── ROSSZ CÉLNYELV (2026-12-28): két spanyol oldal magyarul volt kint ──
+{
+  const { masNyelven } = await import('./translation-guard.js');
+  const hu = 'A Bee Frontier a viselhető eszköz új generációja. A csuklódon puha szilikonpánttal viselheted, vagy a ruhádra csíptetheted. Az Amazon szerint az asszisztens akkor is megvásárolhat egy terméket, amikor az ára eléri az általad beállított összeget. A bejelentés nem közölte, hogy mikor kezdik szállítani, ezért nézd meg az oldalt, ha érdekel, és csak utána dönts.';
+  const es = 'Tienes que instalar el plugin en ChatGPT. Al principio había que escribir el nombre antes de la pregunta. Según la empresa ya no hace falta, porque con el plugin instalado lo muestra solo cuando es relevante para el viaje. Los hoteles del grupo aparecen en un mapa con una lista de servicios por hotel y con los precios para comparar.';
+  assert.equal(masNyelven(hu, 'es'), 'hu', 'az élő hiba');
+  assert.equal(masNyelven(hu, 'hu'), ''); assert.equal(masNyelven(es, 'es'), ''); assert.equal(masNyelven(es, 'hu'), 'es');
+  assert.equal(shouldRetryTranslation(FAIL.WRONG_LANGUAGE), true);
+  const dir = new URL('../content/translations/', import.meta.url), { readdirSync } = await import('node:fs');
+  const rossz = [];
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+    const T = JSON.parse(readFileSync(new URL(encodeURIComponent(f), dir), 'utf-8'));
+    for (const l of ['hu', 'es']) if (T[l] && masNyelven(T[l], l)) rossz.push(l + ' ' + f);
+  }
+  console.log(rossz.length ? '⚠️ rossz nyelvű élő fordítás: ' + rossz.join(', ') : 'élő fordítások: 0 rossz nyelvű');
+  const src = readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8');
+  assert.ok(src.includes('if (masNyelven(body, kertNyelv)) return { reason: FAIL.WRONG_LANGUAGE'), 'mentés előtt bekötve');
+}
+
 console.log('✅ translation-guard.test: minden átment');

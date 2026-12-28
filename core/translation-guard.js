@@ -120,6 +120,23 @@ export function bodyLooksUntranslated(body) {
 // pillanatnyi viselkedése, azon az újrapróba segít.
 // ===================================================================
 
+// ROSSZ CÉLNYELV (2026-12-28): két SPANYOL oldal hetekig MAGYARUL volt kint (Bee Frontier, AWS Quick), mert a
+// nyelv-őr csak az angolul maradt szöveget ismerte fel. Itt a célnyelv kötőszavainak kell a leggyakoribbnak lennie.
+const NYELV_SZAVAK = {
+  hu: /(?<![\p{L}])(?:és|hogy|nem|egy|vagy|szerint|amikor|csak|ha|az)(?![\p{L}])/giu,
+  es: /(?<![\p{L}])(?:que|los|las|para|con|una|del|por|el|es)(?![\p{L}])/giu,
+  en: /(?<![\p{L}])(?:the|and|with|that|for|your|from|this|you|of)(?![\p{L}])/giu
+};
+/** Más nyelven van a törzs, mint amire kértük? → a felismert nyelv kódja, különben ''. */
+export function masNyelven(md, lang) {
+  if (!NYELV_SZAVAK[lang]) return '';
+  const proza = stripNonProse(md).replace(/^---[\s\S]*?\n---/, ' ').replace(/^>\s*💬.*$/gm, ' ');
+  if (proza.split(/\s+/).filter(Boolean).length < MIN_WORDS) return '';
+  const db = Object.fromEntries(Object.entries(NYELV_SZAVAK).map(([k, r]) => [k, (proza.match(r) || []).length]));
+  const [elso, n] = Object.entries(db).sort((a, b) => b[1] - a[1])[0];
+  return elso !== lang && n >= 8 && n > db[lang] * 2 ? elso : '';
+}
+
 /** A fordítás elbukásának okai. A napló ÉS az újrapróba-döntés ezt használja. */
 export const FAIL = {
   NO_FRONTMATTER: 'a forrásnak nincs frontmatter-e',
@@ -128,6 +145,7 @@ export const FAIL = {
   TRUNCATED: 'csonkult fordítás (kifutott a keretből)',
   ENGLISH_BODY: 'a törzs angolul maradt',
   ENGLISH_TITLE: 'a cím angolul maradt',
+  WRONG_LANGUAGE: 'a törzs nem a kért nyelven készült',
   PROMPT_LEAK: 'a válasz a promptot vagy a modell gondolkodását tartalmazza',
   OWN_GUIDE: 'a fordítás „a mi útmutatónkat” említi, az angol eredeti nem',
   FOREIGN_SCRIPT: 'kínai/japán/koreai írásjel szivárgott a fordításba',
@@ -247,6 +265,6 @@ export function retryTokenFrame(base) {
 
 export default {
   titleLooksUntranslated, UNTRANSLATED_TITLE_THRESHOLD,
-  bodyLooksUntranslated, stripNonProse, UNTRANSLATED_BODY_THRESHOLD,
+  bodyLooksUntranslated, masNyelven, stripNonProse, UNTRANSLATED_BODY_THRESHOLD,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_TOKEN_CAP, RETRY_WAIT_MS, looksLikePromptLeak
 };

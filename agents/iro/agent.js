@@ -329,6 +329,10 @@ OTHER RULES:
      consequence comes from the source or is plain logic the reader can check from it.
      No invented scenes or people, no guessed effects, numbers or motives. Say "the
      announcement does not say…" only after checking that it really does not.
+   - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
+     makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
+   - AVAILABILITY: search the whole source for when it is available, for whom, on which plans and
+     where. If the source says it, tell the reader. Never write that it is unknown or "still to come".
      If you run out of supported facts, stop writing.
    - The reader never sees your source. Never write "the source", "the text we have" or
      "I can't see". In a how-to article do not write "the announcement does not say" either:

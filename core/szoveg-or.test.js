@@ -79,5 +79,12 @@ t('🔁 12-26: a ✅ doboz újrakezdi a saját címét → jelez (es, hu, en él
   assert.equal(szovegOrEllenorzes([{ f: 'es/article/x.html', h: lap('<div class="g-ok"><span class="g-ok__lbl">✅ x</span><p>Sabrás que ha funcionado cuando veas.</p></div>') }])[0].code, 'DOBOZ_DUPLA_KEZDES');
 });
 
+t('🌍 12-28: a spanyol lap magyarul → ROSSZ_NYELV; a jó nyelvű → csend', () => {
+  const hu = '<p>' + 'Az Amazon szerint az asszisztens akkor is megvásárolhat egy terméket, amikor az ára eléri a beállított összeget, és nem kell hozzá más. '.repeat(4) + '</p>';
+  const lapja = l => '<html lang="' + l + '"><body><article class="article">' + hu + '</article></body></html>';
+  assert.equal(szovegOrEllenorzes([{ f: 'es/article/bee.html', h: lapja('es') }])[0].code, 'ROSSZ_NYELV');
+  assert.equal(szovegOrEllenorzes([{ f: 'hu/article/bee.html', h: lapja('hu') }]).length, 0);
+});
+
 if (hiba) { console.log(`\n❌ szoveg-or: ${hiba} hiba`); process.exit(1); }
 console.log('✅ szoveg-or: minden eset zöld');

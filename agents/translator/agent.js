@@ -24,7 +24,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import {
-  titleLooksUntranslated, bodyLooksUntranslated,
+  titleLooksUntranslated, bodyLooksUntranslated, masNyelven,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_WAIT_MS, looksLikePromptLeak,
   idegenIrasBeszivargas, hozzatoldottSajat
 } from '../../core/translation-guard.js';
@@ -211,6 +211,9 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   // kihagyja: a saját angol slugjaink miatt a heti összefoglaló magyar fordítása
   // hatszor bukott el némán, és a cikk angolul ment ki.
   if (bodyLooksUntranslated(body)) return { reason: FAIL.ENGLISH_BODY, cost: r.costUsd || 0 };
+  // ROSSZ NYELV (2026-12-28): két spanyol oldal magyarul ment ki
+  const kertNyelv = Object.keys(LANGS).find(k => LANGS[k] === langName || LANGS[k]?.name === langName);
+  if (masNyelven(body, kertNyelv)) return { reason: FAIL.WRONG_LANGUAGE, cost: r.costUsd || 0 };
   // UGYANEZ A CÍMRE (2026-08-04): a fenti védelem csak a TÖRZSET nézte, a cím
   // viszont külön úton jön (TITLE: sor), és ha az hiányzik a válaszból, a
   // fenti `tm ? tm[1] : enTitle` NÉMÁN az angolt menti. Élesben 3 spanyol cím
@@ -443,7 +446,7 @@ async function main() {
     liveLangs: Object.keys(LANGS),
     isDone: (file, lang) => {
       const md = loadCache(file)[lang];
-      return !!md && looksValid(md) && !bodyLooksUntranslated(md);
+      return !!md && looksValid(md) && !bodyLooksUntranslated(md) && !masNyelven(md, lang);
     }
   });
   if (takaritott.length) {
