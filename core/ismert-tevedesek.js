@@ -585,6 +585,47 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'egyedi-gpt-keszitheto',
+    leiras: 'Egyedi GPT (Custom GPT) készítését ajánlja — az OpenAI 2026-12-11-én kivezette (help.openai.com/en/articles/20001519; 12-28 élő cikkben).',
+    javitas: 'Custom GPTs were retired on December 11, 2026 — do not tell readers to build one; ChatGPT projects with their own instructions, or skills, do this job.',
+    nyelvek: {
+      en: { mind: [/(?:build|create|make|set up|configure|use)\s+(?:a|an|your own|your)\s+custom GPTs?(?![\p{L}])/iu], nem: [MEGSZUNT.en] },
+      hu: { mind: [/(?:Custom|egyéni|egyedi|saját|személyre szabott) GPT(?![\p{L}\d]|-\d)/iu, alak(['készíts', 'készíthetsz', 'hozz létre', 'létrehozhatsz', 'építs', 'építhetsz', 'állíts be', 'használj'])], nem: [MEGSZUNT.hu] },
+      es: { mind: [/(?:crea|crear|creas|configura|configurar|usa|usar) (?:un|tu(?: propio)?) (?:GPT personalizado|Custom GPT)(?![\p{L}])/iu], nem: [MEGSZUNT.es] }
+    }
+  },
+  {
+    id: 'classroom-nem-ir-rubrikat',
+    leiras: 'A Google Classroom „maga nem készít MI-vel rubrikát” — 2026-08-05 óta a feladat oldalán a Gemini megírja a vázlatot (workspaceupdates.googleblog.com/2026/08/streamlining-rubric-generation-in-Google-Classroom-with-Gemini.html; 12-28).',
+    javitas: 'Since August 5, 2026, Gemini can draft a rubric inside Google Classroom, in the Rubrics section of the assignment page.',
+    nyelvek: {
+      en: { mind: [/Classroom(?: itself)? (?:doesn['’]t|does not|can['’]t|cannot) (?:generate|draft|write|create)(?![\p{L}])[^.]*rubric/iu] },
+      hu: { mind: [/Classroom (?:önmagában )?nem (?:készít|ír|generál|hoz létre)(?![\p{L}])[^.]*rubrik/iu] },
+      es: { mind: [/Classroom (?:por sí solo )?no (?:genera|redacta|crea|escribe)(?![\p{L}])[^.]*rúbrica/iu] }
+    }
+  },
+  {
+    id: 'vids-nem-gomb-a-diakban',
+    leiras: 'A Google Vids „nem gomb a Google Diákban” — 2026-08-20 óta a Diák jobb oldali menüjének Record pontja a Vidsszel vesz fel (workspaceupdates.googleblog.com/2026/08/record-presentations-in-google-slides-with-Google-Vids.html; 12-28).',
+    javitas: 'Since August 2026, the Record option in the right-hand menu of Google Slides records with Google Vids, for personal Google accounts too.',
+    nyelvek: {
+      en: { mind: [/(?:not|isn['’]t) a button (?:inside|in) (?:Google )?Slides/iu] },
+      hu: { mind: [/nem (?:egy )?gomb a (?:Google )?(?:Slides|Diák)/iu] },
+      es: { mind: [/no es un botón (?:dentro de|en) (?:Google Slides|Presentaciones)/iu] }
+    }
+  },
+  {
+    id: 'ai-mode-labs-feliratkozas',
+    leiras: 'A Google AI Mode-hoz „Google Labs-feliratkozás kell” — már nem, közvetlenül elérhető (google.com/ai; zapier.com/blog/google-ai-mode; 12-28).',
+    javitas: 'Google AI Mode no longer needs a Google Labs opt-in — open google.com/ai or the AI Mode tab in Search.',
+    szovegben: /AI Mode|MI-mód|AI-mód|Modo IA/u,
+    nyelvek: {
+      en: { mind: [/(?:opt in|sign up|enroll|join)(?![\p{L}])[^.]*(?<![\p{L}])Labs(?![\p{L}])/iu], nem: [alak(['no longer', "don't have to", "don't need to", 'without'])] },
+      hu: { mind: [/(?<![\p{L}])Labs(?![\p{L}])[^.]*(?:kell bekapcsolnod|kell feliratkoznod|kell jelentkezned|be kell kapcsolnod)/iu], nem: [alak(['már nem', 'nem kell'])] },
+      es: { mind: [/(?:activarl[ao]|apuntarte|registrarte|inscribirte)(?![\p{L}])[^.]*(?<![\p{L}])Labs(?![\p{L}])/iu], nem: [alak(['ya no', 'no hace falta', 'sin'])] }
+    }
+  },
+  {
     id: 'sora-hasznalhato-eszkoz',
     leiras: 'A Sora a ma használható videókészítők között (Runway, Pika, Veo, Kling mellett) — az OpenAI megszüntette, a web és az app 2026-04-26-án leállt (help.openai.com/en/articles/20001152; 12-28).',
     javitas: 'OpenAI discontinued Sora (web and app ended April 26, 2026) — never list it among AI video tools the reader can use.',

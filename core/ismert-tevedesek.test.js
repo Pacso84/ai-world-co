@@ -485,6 +485,24 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('OpenAI ended the Sora app on April 26, 2026.', 'en');
   nincs('OpenAI shut down Sora in April 2026; Runway and Veo are still available.', 'en');
   nincs('A Runway sora a táblázatban az ötödik.', 'hu');
+  // 2026-12-28: augusztusi hírek a forrásukkal összevetve (élő hibás mondatok)
+  van('egyedi-gpt-keszitheto', '- **If you’re a content creator** (blog, newsletter, social): Build a Custom GPT with your style profile.', 'en');
+  van('egyedi-gpt-keszitheto', '- **Ha tartalomgyártó vagy** (blog, hírlevél, közösségi média): Készíts egy Custom GPT-t a stílusprofiloddal.', 'hu');
+  van('egyedi-gpt-keszitheto', '- **Si creas contenido** (blog, boletín, redes): Crea un GPT personalizado con tu perfil de estilo.', 'es');
+  nincs('Custom GPTs were retired in December 2026, so use a ChatGPT project instead.', 'en');
+  nincs('Készíts képet a GPT-5.6 modellel.', 'hu');
+  van('classroom-nem-ir-rubrikat', "Google Classroom has a rubrics feature for attaching grading criteria to assignments, but Classroom itself doesn't generate rubric drafts with AI.", 'en');
+  van('classroom-nem-ir-rubrikat', 'A Google Classroomnak van rubrikafunkciója, de maga a Classroom nem készít AI-val rubrikatervezetet.', 'hu');
+  van('classroom-nem-ir-rubrikat', 'Classroom por sí solo no genera borradores de rúbricas con IA.', 'es');
+  nincs('Gemini can draft a rubric inside Google Classroom while you create an assignment.', 'en');
+  van('vids-nem-gomb-a-diakban', "It is not a button inside Google Slides — it's its own tool.", 'en');
+  van('vids-nem-gomb-a-diakban', 'Nem egy gomb a Google Slides-ban – hanem egy önálló eszköz.', 'hu');
+  van('vids-nem-gomb-a-diakban', 'No es un botón dentro de Google Slides: es una herramienta aparte.', 'es');
+  nincs('A Record option now appears in the right-hand menu of Google Slides.', 'en');
+  van('ai-mode-labs-feliratkozas', "If you don't see AI Mode, you may need to opt in through **Google Labs**.", 'en');
+  van('ai-mode-labs-feliratkozas', 'Ha nem látod az AI Mode-ot, lehet, hogy a Google Labs-on keresztül kell bekapcsolnod.', 'hu');
+  van('ai-mode-labs-feliratkozas', 'Si no ves AI Mode, puede que tengas que activarla desde Google Labs.', 'es');
+  nincs('You no longer have to sign up through Google Labs, and AI Mode works in most of the world.', 'en');
   // helyes megfogalmazások
   nincs('Type =PY( in a cell, write the code, and press Ctrl+Enter.', 'en');
   nincs('=PY(xl("A1:D500", headers=True)', 'en');
