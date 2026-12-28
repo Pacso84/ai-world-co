@@ -33,6 +33,8 @@ const LAP_JELEK = [
   /\bin the (?:text|excerpt|source text) (?:that )?we have\b/,
   /\bThe source (?:does not|doesn['’]t) (?:say|mention|specify|state|list|name|explain|give)\b/,
   /\bI (?:can['’]t|cannot) see your screen\b/,
+  // 12-28: címből írt cikkek (Perplexity-kreditek, -modellek; xAI-dokumentáció) — bevallják, hogy nem volt forrásuk
+  /\b(?:official )?material we (?:have|worked from)\b/i, /\b(?:page|post|announcement)['’]s title or summary\b/i, /\bso I can['’]t walk you through\b/,
   /Egy külön útmutatónk\b/, /\bAz általunk (?:látott|ismert) szöveg\b/, /\bA forrás nem (?:írja|említi|közli)\b/, /\bén pedig nem látom a képernyőd/,
   /\ben el texto que tenemos\b/, /\bLa fuente no (?:indica|menciona|dice|especifica)\b/, /\byo no puedo ver tu pantalla\b/,
 ];

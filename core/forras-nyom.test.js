@@ -45,6 +45,12 @@ t('a kész lapon a kimenet-őr is jelez, en/hu/es', () => {
     'A forrás nem írja, melyik GitHub-csomag szükséges.', 'La fuente no indica qué plan de GitHub requiere la aplicación.']) assert.ok(lapSzovegHibak(lap(s)).forras, s);
   assert.equal(lapSzovegHibak(lap('The announcement does not say when it reaches Europe.')).forras, undefined);
 });
+t('🔴 12-28: a címből írt cikk bevalló mondatai → a kimenet-őr jelez', () => {
+  for (const s of ["The specific numbers aren't in the page's title or summary, so check the page itself.",
+    'This article cannot name the advanced models from the material we have.', 'The official material we worked from asks which models are included.',
+    "The exact feature set lives in the technical docs, so I can't walk you through specific buttons."]) assert.ok(forrasNyom(s), s);
+  assert.equal(forrasNyom('Choose the material we recommend for your class.'), '');
+});
 t('a fordító nem csinálhat „a guide”-ból „útmutatónk”-at', () => {
   const HU = 'Egy külön útmutatónk a videók szemcsézettségének eltávolításával foglalkozik.';
   assert.equal(hozzatoldottSajat(SZEMCSE, HU), 'útmutatónk');
