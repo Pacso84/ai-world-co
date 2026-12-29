@@ -6,17 +6,16 @@
     "writer_cost_usd": 0.0035263,
     "original_draft": "2026-11-06T21-11-01-671Z_perplexity-news_Teammates_are_agents_for_complex__ongoing_work_-_P.json",
     "source_id": "perplexity-news",
-    "source_name": "Perplexity (hivatalos, Google News szűrve)",
-    "source_link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUHZqeXpxWHBHYmpybWtMWDF6ZTNGMVJTS0JOcFRIdlNlLXp5SUtVTWpEMkNZaWttaXk3WS1heElzUUZyT2JvV3phc253THZzbUhqOFVlajl4SkIyUVA1QjJ3WHVna3VzQlNRR2VPa3h6QWhMbGs0dXFQQXZqejlmMkx4LTBQQzhRTjROTHlERQ?oc=5",
+    "source_name": "Perplexity Help Center",
+    "source_link": "https://www.perplexity.ai/help-center/en/articles/2026102601-perplexity-teammates",
     "source_links": [
-      "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUHZqeXpxWHBHYmpybWtMWDF6ZTNGMVJTS0JOcFRIdlNlLXp5SUtVTWpEMkNZaWttaXk3WS1heElzUUZyT2JvV3phc253THZzbUhqOFVlajl4SkIyUVA1QjJ3WHVna3VzQlNRR2VPa3h6QWhMbGs0dXFQQXZqejlmMkx4LTBQQzhRTjROTHlERQ?oc=5"
+      "https://www.perplexity.ai/help-center/en/articles/2026102601-perplexity-teammates"
     ],
-    "source_snippet_len": 57,
+    "source_snippet_len": 24000,
     "source_text_via": [
-      "kivonat"
+      "html"
     ],
-    "source_text_len": 57,
-    "source_text_key": "9b2dea9c646f73f9",
+    "source_text_len": 24000,
     "source_overlap_words": 5,
     "merged_from": 1,
     "merged_theme": null,
@@ -27,7 +26,7 @@
     "auto_check": {
       "passed": true,
       "issues": [],
-      "wordCount": 694
+      "wordCount": 647
     },
     "ai_review": {
       "overall_score": 9,
@@ -55,8 +54,8 @@
         "ai agents for ongoing work",
         "what is an ai agent"
       ],
-      "seo_title": "Perplexity Teammates: AI Agents for Ongoing Work",
-      "meta_description": "Perplexity has announced Teammates, AI agents for complex work that runs over days or weeks. Here is what an agent is and what is still unclear.",
+      "seo_title": "Perplexity Teammates: What They Do, How to Start",
+      "meta_description": "Perplexity Teammates are AI agents that take over ongoing jobs. See which plans include them, how to create one, and how to describe its work.",
       "keresesek": [
         "what are ai agents and how do they work",
         "what are ai agents and how to use them",
@@ -65,14 +64,15 @@
       ],
       "v": 2,
       "eles": true,
-      "optimised_at": "2026-11-28T05:32:44.664Z"
+      "optimised_at": "2026-12-29T16:58:08.930Z"
     },
     "fact_check_skip": "a forrás nem olvasható (0/1: túl rövid szöveg (11 karakter))",
     "fact_check_skip_count": 3,
     "fact_check_skip_at": "2026-11-07T19:44:25.240Z",
     "social": true,
-    "social_at": "2026-11-07T03:59:30.806Z"
+    "social_at": "2026-11-07T03:59:30.806Z",
+    "fact_checked_at": "2026-12-29T16:58:08.930Z"
   },
-  "article_markdown": "---\ntitle: \"Perplexity's Teammates Are AI Agents for Ongoing Work: What It Means\"\nsubtitle: \"Perplexity has announced Teammates, AI agents built for complex work that goes on over time. Here is what that could mean for you.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 3\ntags: [\"ai-agents\", \"perplexity\", \"productivity\", \"ai-news\"]\n---\n\n# Perplexity's Teammates Are AI Agents for Ongoing Work: What It Means\n\n> **In short:** Perplexity has announced Teammates, which it describes as AI agents for complex, ongoing work. Instead of answering one question at a time, they are meant to keep track of a larger job over days or weeks. The announcement does not yet give details on how they work or who can use them.\n\nMost of us have a project that never really ends: a home renovation, a school term paper, a client account that needs attention every week. Each time you return to it, you have to remember where you left off. Perplexity's new Teammates idea is aimed at exactly that kind of problem.\n\n## What an \"agent\" is\n\nBefore we go further, it helps to know the word **agent**. An AI agent is an AI that does more than write a reply. It can work through a series of steps toward a goal, the way a helper would take a task off your plate. Think of the difference between asking a friend for one restaurant suggestion and handing them the whole job of planning a family dinner for the week.\n\nA chatbot usually waits for your next message. An agent is designed to keep going on a task you set up.\n\n## What Perplexity is saying\n\nAccording to Perplexity's announcement, Teammates are agents built for **complex, ongoing work**. Two parts of that phrase matter:\n\n- **Complex** means the job has several moving pieces, not just one question.\n- **Ongoing** means the work does not finish in a single sitting. It stretches over time, and the agent is meant to stay involved.\n\nThat is the company's own description of its product. The announcement we are working from is short, so it does not explain the specific features, how you start one, or what it costs. We will not guess at those details. For current information, read Perplexity's official announcement and any product pages it links to.\n\n## Why \"ongoing\" is the interesting part\n\nSingle questions are easy to handle. The harder part of many jobs is the continuity: remembering the goal, the earlier decisions, and what still needs doing. An assistant that can carry that thread forward could save you from re-explaining the same background every time you return to a task.\n\nHere are a few kinds of ongoing work where that idea could matter, in general terms:\n\n- A research project you revisit over several weeks\n- A recurring report that needs the same structure each time\n- A school assignment broken into stages with deadlines\n\n## What this means for you\n\n- **In everyday life**: If you often juggle a long personal project, watch for how Teammates are described in practice. A tool built for ongoing work may suit a multi-week plan better than a one-off chat.\n- **For your business or work**: If your job involves projects that run across days or weeks, the \"ongoing\" focus is the part to watch. Ask whether any new tool you consider can pick up where it left off.\n- **If you're just getting started**: You can practice the habit now with any AI chatbot. Write down a multi-step goal, the steps you have finished, and what comes next. That summary is exactly the kind of context an ongoing-work agent would need.\n\n## Wrap-up\n\nPerplexity describes Teammates as AI agents for complex, ongoing work, which is a useful reminder that AI is moving from single answers toward help with longer jobs. The announcement does not yet give the details you would need to start using them, so the sensible move is to read the official announcement directly. Today, pick one project that spans several days and write a short summary of where it stands and what comes next. That summary will help you with any AI tool you choose, now or later.",
+  "article_markdown": "---\ntitle: \"Perplexity Teammates: What These AI Agents Do and How to Create One\"\nsubtitle: \"Teammates are AI agents that take over an ongoing job, such as watching a channel or writing a weekly report. Here is who can use them and how to start.\"\ncategory: \"explainer\"\naudience: \"business\"\nread_time_minutes: 4\ntags: [\"ai-agents\", \"perplexity\", \"productivity\", \"ai-news\"]\n---\n\n# Perplexity Teammates: What These AI Agents Do and How to Create One\n\n> **In short:** A Perplexity Teammate is an AI agent with a standing job, such as sorting bug reports or tracking your numbers. It plans the tasks, keeps working between chats, and brings you the result to review. Teammates are in a research preview for individual Max and all Enterprise plans.\n\nMost of us have work that never really ends: the Monday report, the feedback channel, the market you keep meaning to follow. Perplexity's Teammates are built for that kind of job.\n\n## What a Teammate is\n\nAn **AI agent** is an AI that works through a series of steps toward a goal instead of only writing a reply. A Teammate is an agent with a fixed role. According to Perplexity, it keeps that role until you change it, schedules its own follow-ups, and remembers earlier conversations.\n\nEach Teammate has its own computer and browser, separate from yours. It can watch tools you connect, such as Slack, GitHub, or Gmail, and start work when something new arrives. For a large goal, it splits the job into tasks and runs several agents at once.\n\n## Who can use it\n\n- **Individual Max plan:** included in the research preview. Free and Pro are not.\n- **Enterprise plans:** included, but your administrator decides who gets access.\n\nA research preview means the feature is still being developed, so its behavior may change. Teammates draw on your plan's credits, and complex projects can use more of them. You can follow this on Perplexity's Usage page.\n\n## How to create a Teammate\n\nThese steps are for the Perplexity website:\n\n1. Sign in, then hover over **Teammates** in the sidebar.\n2. Select the plus button (+), labeled **Create teammate**.\n3. Enter a name in **Name or role** and choose an appearance.\n4. Open **Advanced** if you want to add instructions or first tasks. Describe the job, and add a schedule if the work repeats.\n5. Click **Create**, then finish the setup in the chat that opens.\n\nTo connect a service, ask in that chat, for example \"Connect Slack.\" Read the permissions it requests before you approve them. If GitHub asks which repositories to allow, pick only the ones this Teammate needs.\n\n## How to describe the job\n\nPerplexity suggests covering four things: where the work comes from, what you expect back, when it should happen, and who it is for.\n\n💬 Example: \"Summarize new messages in #project-updates every weekday at 9 a.m. Eastern and send the summary to this chat.\"\n\nIf the result isn't right, reply in the same chat with the change you want. The Teammate applies it to later work.\n\n## What this means for you\n\n- **If a task repeats every week:** That is the best first job for a Teammate. The source, the schedule, and the expected result are already clear to you.\n- **If you write software:** Perplexity offers 12 ready-made engineering Teammates, including a code reviewer and a release coordinator. Merges and deployments wait for your approval.\n- **If you share its chat:** People you share it with can read the conversation but can't send messages. To work with a Teammate as a group, use a Slack channel it monitors.\n\n## Wrap-up\n\nA Teammate is worth trying when you can describe the job in one sentence. Before you create one, write that sentence down: the source, the result, the schedule, and the reader. If you can't fill in all four, the task isn't ready to hand over yet.",
   "original_title": "Teammates are agents for complex, ongoing work - Perplexity"
 }

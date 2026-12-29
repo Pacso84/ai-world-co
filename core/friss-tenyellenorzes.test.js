@@ -56,7 +56,7 @@ t('🔗 összevont hír: MINDEN forrás kell (10-21 Picsart: 3 forrásból csak 
   assert.deepEqual(forrasLinkek({ source_link: 'https://x.com/y' }), ['https://x.com/y'], 'egyforrású hír');
   assert.deepEqual(forrasLinkek({}), [], 'forrás nélkül üres → nem ítélünk');
   const src = readFileSync(join(ROOT, 'agents', 'fact-check', 'agent.js'), 'utf-8');
-  assert.match(src, /await hirForrasa\(item\.data\._meta\)/, 'a hír forrása a core/tenyellenorzo-forras.js-ből (minden link kell, különben kihagyás)');
+  assert.match(src, /await hirForrasa\(item\.data\._meta[,)]/, 'a hír forrása a core/tenyellenorzo-forras.js-ből (minden link kell, különben kihagyás)');
   assert.match(HIR_RENDSZER, /supported if ANY source supports it/);
 });
 

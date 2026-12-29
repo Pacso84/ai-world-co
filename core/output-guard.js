@@ -350,6 +350,13 @@ if (kozvetlenFuttatas(process.argv[1])) {
       const rossz = elerhetetlenCikkek(elok, [TOROLT, js('content/slug-history.json'), js('content/levett-cimek.json')]);
       if (rossz.length) eredmeny.problems.unshift({ code: 'CIKK_ELERHETETLEN', uzenet: `🚪 ${rossz.length} kint lévő cikk nem nyitható meg, mert a címe átirányít: ${rossz.slice(0, 3).join(', ')}`, pelda: rossz.slice(0, 10), db: rossz.length });
     } catch (e) { eredmeny.problems.unshift({ code: 'ELERHETO_OR_HIBA', uzenet: `🚪 az elérhetőség-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
+    // 🕳️ 12-29: címből írt hír, vagy 3+ „nem közölték” mondat a kint lévő hírekben
+    try {
+      const { hianyOr } = await import('./hiany-halmozas.js');
+      const D = join(ROOT, 'content', 'articles');
+      const cikkek = readdirSync(D).filter(f => f.startsWith('ARTICLE_') && f.endsWith('.json')).map(f => { const a = JSON.parse(readFileSync(join(D, f), 'utf-8')); return { meta: a._meta || {}, md: a.article_markdown }; });
+      for (const p of hianyOr(cikkek)) eredmeny.problems.unshift(p);
+    } catch (e) { eredmeny.problems.unshift({ code: 'HIANY_OR_HIBA', uzenet: `🕳️ a „nem közölték”-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
     // 📋 12-10: a megjelent útmutatók 💬-példái — ismeretlen alakú prompt némán kimaradna a Prompt-tárból
     try {
       const { promptFormaEllenorzes } = await import('./prompt-forma-or.js');

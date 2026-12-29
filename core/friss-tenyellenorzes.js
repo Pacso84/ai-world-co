@@ -16,6 +16,7 @@
 // ===================================================================
 
 import { arAllitasok } from './ar-tilalom.js';
+import { ujraNezendo } from './idoszeru-hir.js';
 
 export const FRISS_NAP = 7;
 const NAP = 86400e3;
@@ -136,18 +137,21 @@ export function ellenorzesiSor(cikkek, now = Date.now(), { latogatas } = {}) {
       const bv = b.data._meta.fact_verified_at || b.data._meta.fact_checked_at || '';
       return av.localeCompare(bv);
     });
-  if (!(latogatas instanceof Map) || !latogatas.size) return [...friss, ...regi];
+  // 📅 12-29: a „hamarosan / csak meghívóval / december 10-ig” állítású régebbi hír a sor ELEJÉRE, futásonként EGY (core/idoszeru-hir.js).
+  const mulo = elo.filter(c => !friss.includes(c)).map(c => ({ c, k: ujraNezendo(c.data, now) })).filter(x => x.k)
+    .sort((a, b) => (a.k === 'lejart' ? 0 : 1) - (b.k === 'lejart' ? 0 : 1) || pub(b.c.data._meta) - pub(a.c.data._meta)).slice(0, 1).map(x => x.c);
+  if (!(latogatas instanceof Map) || !latogatas.size) return [...mulo, ...friss, ...regi];
   // Régi OLVASOTT hír: egyszer nézzük át (a kesz() szerint), utána kimarad — nem forog körbe, mint az útmutató.
   const olvas = m => latogatas.get(String(m.slug || '')) || 0;
   const regiHir = elo
-    .filter(c => c.data._meta.type !== 'guide' && now - pub(c.data._meta) >= FRISS_NAP * NAP && !kesz(c.data._meta) && olvas(c.data._meta) > 0)
+    .filter(c => c.data._meta.type !== 'guide' && now - pub(c.data._meta) >= FRISS_NAP * NAP && !kesz(c.data._meta) && olvas(c.data._meta) > 0 && !mulo.includes(c))
     .sort((a, b) => olvas(b.data._meta) - olvas(a.data._meta) || pub(b.data._meta) - pub(a.data._meta));
   const felvaltva = [];
   for (let i = 0; i < Math.max(regiHir.length, regi.length); i++) {
     if (i < regiHir.length) felvaltva.push(regiHir[i]);
     if (i < regi.length) felvaltva.push(regi[i]);
   }
-  return [...friss, ...felvaltva];
+  return [...mulo, ...friss, ...felvaltva];
 }
 
 /** A forrásoldal olvasható szövege (szkript, stílus, menü nélkül), legfeljebb `max` karakter. */

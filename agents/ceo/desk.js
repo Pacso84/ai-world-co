@@ -160,6 +160,7 @@ Known issues: ${issues.join('; ') || 'none recorded'}
 Article start: ${String(d.article_markdown || '').slice(0, 1200)}
 
 Our rule: SAVE, DON'T DROP — readers should read this story on OUR site, not elsewhere.
+Never ask the writer to state what the announcement does not say (12-29: such a hint produced nine "the announcement does not describe…" sentences in one how-to). Missing detail = leave it out; too little detail for steps = "rewrite-explainer".
 Reply ONLY JSON: {"action":"fix-only"|"rewrite-explainer"|"drop","hint":"<one concrete instruction to the writer>","lesson":"<one generalisable lesson for the company>"}
 "drop" is allowed ONLY if the story is factually dead (retracted/wrong) or truly unsalvageable.`;
   // maxTokens 300 → 2000 (2026-07-21): a MiniMax-váltás után a főnök-asztal is

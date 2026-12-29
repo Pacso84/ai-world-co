@@ -55,6 +55,7 @@ import {
   SKIP_MAX, ERTELMEZHETETLEN_MAX, naploTetel, tenyNaplo, latogatasTerkep, konkretKifogasok, uresKifogas
 } from '../../core/friss-tenyellenorzes.js';
 import { hirForrasa } from '../../core/tenyellenorzo-forras.js';
+import { ujraNezendo, idoszeruUtasitas } from '../../core/idoszeru-hir.js';
 import { ujTevedesek, tevesLecke } from '../../core/ismert-tevedesek.js';
 import { ujArak } from '../../core/ar-tilalom.js';
 
@@ -194,9 +195,12 @@ async function auditHir(item) {
   // 2026-11-01: a forrás a core/tenyellenorzo-forras.js-ből jön — előbb a híríró gyorsítótára, utána a közös
   // letöltő (böngésző-fejléc az OpenAI 403 ellen, újrapróba, Blogger-tartalék). Ha akár EGY forrás is hiányzik,
   // nem ítélünk, és a kihagyás oka a HTTP-státuszt is megmondja.
-  const { forras, skip, status, via } = await hirForrasa(item.data._meta);
+  // 📅 12-29: múló állítású („hamarosan”) régebbi hírnél a forrás FRISSEN jön, nem a megíráskori tárolt szöveg (core/idoszeru-hir.js).
+  const mulo = ujraNezendo(item.data);
+  if (mulo) item.data._meta.idoszeru_at = new Date().toISOString();
+  const { forras, skip, status, via } = await hirForrasa(item.data._meta, mulo ? { cacheOlvaso: () => '' } : {});
   if (skip) return { response: null, decision: null, skip, status };
-  const userPrompt = `OFFICIAL SOURCE TEXT:\n${forras}\n\nPUBLISHED ARTICLE:\n${item.data.article_markdown || ''}\n\nOutput ONLY the JSON.`;
+  const userPrompt = `OFFICIAL SOURCE TEXT:\n${forras}\n\nPUBLISHED ARTICLE:\n${item.data.article_markdown || ''}${mulo ? idoszeruUtasitas(item.data) : ''}\n\nOutput ONLY the JSON.`;
   const response = await ask(userPrompt, { agentName: AGENT_NAME, systemPrompt: HIR_RENDSZER, maxTokens: 4000, jsonMode: true });
   return { response, decision: jsonKivesz(response?.text), forras, forrasVia: via };
 }

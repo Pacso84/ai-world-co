@@ -116,7 +116,9 @@ export async function cikkForrasai(lista, { ido = { maradekMs: LETOLTES_KERET_MS
     reszek.push({ text: String(f.text || ''), via: f.via, hiba, letoltve });
   }
   const keret = forrasElosztas(reszek.map(r => r.text.length));
-  reszek.forEach((r, i) => { r.text = r.text.slice(0, keret[i]).trimEnd(); });
+  // ✂️ 12-29: `vagva` = a hivatalos szövegnek van olyan vége, amit az író NEM lát → a promptban jelezzük, különben azt hiszi,
+  // hogy ami nincs előtte, azt „nem közölték”.
+  reszek.forEach((r, i) => { r.vagva = r.via !== 'kivonat' && (r.text.length > keret[i] || r.text.length >= LETOLTES_MAX - 1); r.text = r.text.slice(0, keret[i]).trimEnd(); });
   return { reszek, osszes: forrasOsszefuz(reszek.map(r => r.text)) };
 }
 

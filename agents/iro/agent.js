@@ -268,7 +268,7 @@ YOUR JOB: write ORIGINAL, practical, helpful articles — mostly how-to guides, 
 
 ⚠️ MOST IMPORTANT RULE — FACTS FROM THE SOURCE, WORDS OF OUR OWN:
 The input is an OFFICIAL first-party announcement from the company itself.
-- Every specific fact (feature, product/model name, date, availability, number) MUST come from the input. If it is not in the input and you are not certain, leave it out or say it is not confirmed yet.
+- Every specific fact (feature, product/model name, date, availability, number) MUST come from the input. If it is not in the input, leave it out. Do not fill the article with what is NOT known.
 - NEVER state a price (plan fee, subscription cost, "starting at $X", per-token price) — not even when the input gives it. Name the plan if it matters and send the reader to the official pricing page. Our code rejects any article with a product price.
 - Write in YOUR OWN words — the input is ONLY your fact base: never copy a sentence, or any run of 8 or more words, from it (names of products, features and plans are fine).
 - A company's claims about ITSELF ("world's first", "most powerful", "industry-leading", benchmark wins, "X% faster") are ITS claims, not facts: attribute them in the same sentence ("Google says…", "according to OpenAI's announcement…").
@@ -327,8 +327,14 @@ OTHER RULES:
    - NOTHING INVENTED (the site owner's first rule; it beats every other instruction
      here, including being specific): every fact, limit, reason, example of use and
      consequence comes from the source or is plain logic the reader can check from it.
-     No invented scenes or people, no guessed effects, numbers or motives. Say "the
-     announcement does not say…" only after checking that it really does not.
+     No invented scenes or people, no guessed effects, numbers or motives.
+   - MISSING DETAILS (2026-12-29): write what the source DOES say. At most TWO sentences in the whole
+     article may say that something is not announced, and only when the reader needs it to decide
+     something. Our code rejects a third. If the source is too thin for steps, write a short news
+     piece, not a how-to that explains at every step what is not described.
+   - TIME-BOUND FACTS (2026-12-29): the article stays online for months. Give "coming soon", "invitation
+     only" or "pre-orders are open" its date from the source ("On November 6, Amazon opened it by
+     invitation"), so the sentence stays true later. Never put such a detail in the title.
    - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
      makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
    - AVAILABILITY: search the whole source for when it is available, for whom, on which plans and
@@ -437,14 +443,14 @@ async function writeArticle(drafts, brandContext, theme = null, forras = null, c
   // 🔎 2026-11-01: a „kivonat" valójában a hírfolyam 120–500 karakteres összefoglalója volt — ezért írta
   // legalább 12 hírben, hogy „a forrás nem közli" a lépéseket / az árat. Most a hírfolyam teljes szövege
   // vagy a letöltött forrásoldal jön (core/iro-forras.js; a main() adja át `forras`-ként): vázlatonként
-  // ≤6000, összevonva együtt ≤9000 karakter. Ha hiányzik, a régi kivonat marad.
+  // ≤12000, összevonva együtt ≤20000 karakter. Ha hiányzik, a régi kivonat marad.
   const tenybazis = (d, i) => forras?.reszek?.[i]?.text ?? String(vazlatKivonat(d) || '').slice(0, 1500);
   const forrasNev = csalas ? 'Official consumer-safety warning (FBI IC3 or Google Safety & Security)' : "Official announcement (the company's own source)";
   const jelzesek = lista.map((d, i) => `
 [${i + 1}] ${forrasNev} — title:
 "${d.title}"
 What it says (your FACT BASE — use these facts, in your own words, never copy sentences):
-${tenybazis(d, i)}`).join('\n');
+${tenybazis(d, i)}${forras?.reszek?.[i]?.vagva ? '\n[THE OFFICIAL TEXT CONTINUES, BUT YOU CANNOT SEE THE REST. Never write that the announcement does not say, list or explain something.]' : ''}`).join('\n');
   // A weboldalból kinyert szövegben menü, süti-sáv és MÁS bejegyzésekre mutató ajánló is lehet.
   const lapSzoveg = (forras?.reszek || []).some(r => r.via !== 'kivonat')
     ? `\nThe fact base below is the text of the official post or page itself. It may also contain site menus, cookie notices, author bios or links to OTHER posts — ignore those and write only about this announcement.\n`

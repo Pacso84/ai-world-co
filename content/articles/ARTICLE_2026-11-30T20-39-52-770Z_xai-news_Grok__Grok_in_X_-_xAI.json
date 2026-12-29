@@ -6,17 +6,16 @@
     "writer_cost_usd": 0.0032653,
     "original_draft": "2026-11-30T20-39-52-770Z_xai-news_Grok__Grok_in_X_-_xAI.json",
     "source_id": "xai-news",
-    "source_name": "xAI (hivatalos, Google News szűrve)",
-    "source_link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9nQWI0NWVvREpEMVdTaHdZbGJkaGFDVU1POERhTl9pNmpodTZvYlU2bXNzajdIZ3Q5OE1Sa2JYclVrOHM?oc=5",
+    "source_name": "xAI Docs",
+    "source_link": "https://docs.x.ai/grok-bot/tag-on-x",
     "source_links": [
-      "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9nQWI0NWVvREpEMVdTaHdZbGJkaGFDVU1POERhTl9pNmpodTZvYlU2bXNzajdIZ3Q5OE1Sa2JYclVrOHM?oc=5"
+      "https://docs.x.ai/grok-bot/tag-on-x"
     ],
-    "source_snippet_len": 19,
+    "source_snippet_len": 3468,
     "source_text_via": [
-      "kivonat"
+      "html"
     ],
-    "source_text_len": 19,
-    "source_text_key": "589e135f98ef8dd4",
+    "source_text_len": 3468,
     "source_overlap_words": 3,
     "merged_from": 1,
     "merged_theme": null,
@@ -26,11 +25,9 @@
     "published_at": "2026-12-06T05:27:13.793Z",
     "slug": "what-grok-in-x-is-and-who-it-may-help",
     "auto_check": {
-      "passed": false,
-      "issues": [
-        "OPENING_REPETITIVE: A legutóbbi 20 cikkből 6 kezdődik ugyanígy (\"if you…\"). Kezdj másképp — kérdéssel, ténnyel vagy egy konkrét helyzettel."
-      ],
-      "wordCount": 647
+      "passed": true,
+      "issues": [],
+      "wordCount": 627
     },
     "ai_review": {
       "overall_score": 9,
@@ -57,8 +54,8 @@
         "what does grok do in x",
         "what is grok in x twitter"
       ],
-      "seo_title": "What Is Grok in X and Who It May Help",
-      "meta_description": "xAI has announced Grok in X, but its features and availability are not confirmed yet. Here is what the name means and how to check the official details.",
+      "seo_title": "Grok in X: Tag @bot to Give Your Grok Bot a Task",
+      "meta_description": "Reply to a post on X with @bot and your Grok Bot starts working on it. See what you need, where tagging works, and why @bot may stay silent.",
       "keresesek": [
         "what's grok in x",
         "what is grok in x app",
@@ -69,14 +66,15 @@
       ],
       "v": 2,
       "eles": true,
-      "optimised_at": "2026-12-06T05:30:43.197Z"
+      "optimised_at": "2026-12-29T16:58:08.930Z"
     },
     "fact_check_skip": "a forrás nem olvasható (0/1: túl rövid szöveg (11 karakter))",
     "fact_check_skip_count": 3,
     "fact_check_skip_at": "2026-12-07T20:38:17.511Z",
     "social": true,
-    "social_at": "2026-12-06T05:40:39.336Z"
+    "social_at": "2026-12-06T05:40:39.336Z",
+    "fact_checked_at": "2026-12-29T16:58:08.930Z"
   },
-  "article_markdown": "---\ntitle: \"What Grok in X Is and Who It May Help\"\nsubtitle: \"xAI has announced Grok inside X. Here is what that name means and how to check the details yourself.\"\ncategory: \"ai-news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"grok\", \"xai\", \"x\", \"ai-assistant\", \"getting-started\"]\n---\n\n# What Grok in X Is and Who It May Help\n\n> **In short:** xAI has announced \"Grok in X,\" which means its AI assistant Grok is coming to the social network X. The announcement we have gives only the name, so the exact features and availability are not confirmed yet.\n\nIf you scroll through X every day, you may soon see an AI assistant built into the app. That raises a simple question: what will it actually do for you? Here is what we know, what we don't, and how to find out more.\n\n## What the announcement tells us\n\nGrok is an AI assistant from xAI, the AI company behind it. An AI assistant is a program you talk to in everyday language, and it answers, summarizes, or writes text based on what you type. Under the hood it runs on a large language model (a computer system trained on huge amounts of text to predict and produce human-like language).\n\n\"Grok in X\" suggests that this assistant will be part of X, the platform formerly known as Twitter. That is the whole fact base for this article. The announcement does not describe the buttons, the menus, or the specific tasks Grok will handle inside X, so we will not guess at them.\n\n## What we can't confirm yet\n\nSeveral things matter to an everyday user, and none of them are settled in what we have:\n\n- **Which features** are included at launch\n- **Whether it is free** or part of a paid plan (for prices, check the official pricing page rather than any article, ours included)\n- **Which countries and devices** get it first\n- **How your posts and conversations** are handled for privacy\n\nWhen an answer is missing, treat it as unknown, not as \"no.\" Official help pages usually answer these questions first.\n\n## How to check the details yourself\n\n1. Go to X's official help resources or xAI's official website.\n2. Look for the announcement page and any linked help articles.\n3. Find the sections on features, availability, and privacy.\n4. Compare what you read with what you actually see in your app.\n\nYou'll know you're on track when you can say, in one sentence, what Grok does inside X and which part is still unclear.\n\n## What this means for you\n\n- **In everyday life**: If you already read or post on X, an assistant built into the app may help you make sense of long threads or draft a reply. Wait for the official details before you rely on it.\n- **For your business or work**: If you use X to follow news or customers, keep an eye on official updates so you know what information the assistant can and cannot provide.\n- **If you're just getting started**: You don't need to do anything yet. Learn what an AI assistant is, and try a free general chatbot in a low-stakes way so you know how to ask good questions.\n- **If you already use it**: Once the feature appears in your account, read the privacy notes before you paste personal or work details into it, and test it on public content first.\n\n## Wrap-up\n\nThe main news is simple: xAI's Grok is coming into X. The details that matter most to you, such as features, cost, and privacy, are not in the announcement we have, so they are not confirmed here. Your next step is to open X's official help resources or xAI's website today, read what they say about Grok in X, and decide how you want to use it once it reaches your account.",
+  "article_markdown": "---\ntitle: \"Grok in X: How to Hand a Post to Your Grok Bot by Tagging @bot\"\nsubtitle: \"Reply to a post on X with @bot and a request, and your own Grok Bot starts working on it. Here is what you need and why it sometimes stays silent.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"grok\", \"xai\", \"x\", \"ai-assistant\", \"getting-started\"]\n---\n\n# Grok in X: How to Hand a Post to Your Grok Bot by Tagging @bot\n\n> **In short:** If you have a Grok Bot, you can tag @bot in a post or reply on X to give it that post as a task. @bot answers with a short public confirmation. The work and the result stay in your Grok Bot app.\n\nLong threads on X often hold one useful idea buried under fifty replies. Instead of copying the thread into another app, you can send it to your own AI helper with a single reply.\n\n## What happens when you tag @bot\n\nA **Grok Bot** is an AI agent, meaning an AI that carries out tasks for you rather than only answering questions. It works on its own computer in the cloud.\n\nWhen you tag @bot, your main Bot receives your post, the post you replied to, and any post either of them quotes, including still photos. Then it starts working. On X, people only see the short confirmation, not the result.\n\n💬 Example reply to a thread: \"@bot summarize this thread and send the key points to my Slack\"\n\nThe first time a request goes through, X notifies you that tagged requests start work automatically and count toward your Grok Bot usage.\n\n## What you need first\n\n1. A Grok account connected to your X account. On grok.com, open **Settings > Account** and choose **Connect** next to **𝕏 Account**.\n2. Grok Bot access on that same Grok account.\n3. At least one Bot of your own. Bots that someone shares with you can't take tagged requests.\n4. An X account in a region where tagging is available.\n\nTagging works in most countries. It is not yet available for X accounts based in Australia, the United Kingdom, the European Union, Iceland, Liechtenstein, or Norway. X uses the country on record for your account, so travel or a VPN makes no difference.\n\n## Why @bot might not answer\n\nIf @bot doesn't reply, your Bot didn't get the request. The usual reasons:\n\n- The post, the one it replies to, or a quoted post contains a video or GIF.\n- The post also tags @grok.\n- You replied in a thread that already includes @bot, but didn't tag it yourself.\n- Your account's region isn't supported yet.\n- Your weekly usage is used up.\n\nIf @bot replies that you haven't connected Grok Bot to your X yet, your accounts are linked but you don't have a Bot of your own. Create one in the Grok Bot app, then tag @bot again.\n\n## What this means for you\n\n- **If you save threads to read later:** Ask for the key points instead. You'll find them in the Grok Bot app, not on X.\n- **If your request is private:** Your reply on X is public, even though the result isn't. Leave names, client details, and plans out of it, and give those instructions inside the app.\n- **If you live in an unsupported region:** Tagging won't work, but you can still open the Grok Bot app and give your Bot the task there.\n\n## Wrap-up\n\nTagging @bot is a shortcut from a public post to your private helper. Connect your X account on grok.com, make sure you have a Bot of your own, then try it on one text-only thread and check the result in the app.",
   "original_title": "Grok: Grok in X - xAI"
 }

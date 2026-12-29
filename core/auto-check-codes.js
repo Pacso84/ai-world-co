@@ -66,6 +66,9 @@ export const BLOCKING_CODES = Object.freeze([
   // (core/forras-hamis-hiany.js). 18 régi cikkből 14-et kellett újraírni. Mérve: 377 élő hírből 2 jelzés.
   'WRONG_ANNOUNCER',
   'FALSE_UNKNOWN',
+  // MANY_UNKNOWNS (2026-12-29, user: „kellenek szabályok is, hogy ne forduljanak elő még egyszer!”): 3+ mondat csak azt írja,
+  // mi nem ismert (Skydive: 9). Mérve: 379 élő hírből 0 jelzés a javítás után (core/hiany-halmozas.js).
+  'MANY_UNKNOWNS',
   // GUIDE_UI_NOT_IN_HELP (2026-11-11, hír-elsőbbség 3. rész, user: „CSAK hivatalos súgóból”): a HIVATALOS
   // SÚGÓCIKKBŐL írt útmutató 2+ magabiztos gomb-/menünevet állít, ami a súgóban nincs (core/sugo-parositas.js).
   'GUIDE_UI_NOT_IN_HELP',
@@ -206,6 +209,9 @@ const LESSON_TEXT = Object.freeze({
     'The article said something was not announced (release date, availability, plans, license), but the source stated it. '
     + 'Search the whole source before writing "the announcement does not say". If the source answers it, write the answer. '
     + 'Prices are the exception: leave the topic out without saying the price is unknown.',
+  MANY_UNKNOWNS:
+    'The article spent three or more sentences on what the announcement does not say. Readers learn nothing from that. '
+    + 'Write what the source does say and leave the rest out; with too little material, write a short news piece instead of a how-to.',
   UI_NOT_IN_SOURCE:
     'The news article named buttons, menus or screens that its official source never mentions — the steps were written '
     + 'from memory. In a news article, describe only what the source shows. If the source gives no click-by-click steps, '
@@ -282,6 +288,7 @@ const HU_NEV = Object.freeze({
   SOURCE_TOPIC_MISMATCH: 'a cikk másról szól, mint a forrása',
   WRONG_ANNOUNCER: 'rossz cég a bejelentő helyén',
   FALSE_UNKNOWN: 'hamis „nem közölték” állítás',
+  MANY_UNKNOWNS: 'túl sok „nem közölték” mondat',
   UI_NOT_IN_SOURCE: 'a forrásban nem szereplő gomb- és menünevek',
   SCAM_TEMPLATE_MISSING: 'hiányos csalás-sablon',
   SCAM_EXAMPLE_UNSAFE: 'nem biztonságos csalás-példa',
