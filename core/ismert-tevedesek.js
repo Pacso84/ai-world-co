@@ -1100,6 +1100,48 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'chatgpt-fotot-nem-szerkeszt',
+    leiras: 'ChatGPT: „a fotódat nem tudja megszerkeszteni” — nem igaz: a feltöltött képet minden csomagban tudja szerkeszteni, csak új képet készít belőle, amelyen más részletek is változhatnak (help.openai.com/en/articles/11084440, 12-29).',
+    javitas: 'ChatGPT can edit an uploaded photo on all plans by creating a new version. Do not say it cannot edit photos; warn that other details may change and to keep the original.',
+    szovegben: /ChatGPT/u,
+    nyelvek: {
+      en: { mind: [/(?:ChatGPT|\bit) (?:cannot|can['’]t) edit (?:your|the|a) (?:photo|picture|image)|expecting ChatGPT to edit the (?:photo|picture|image)/iu] },
+      hu: { mind: [/fotó(?:dat|t)[^.\n]{0,15} nem tudja (?:helyetted )?megszerkeszteni|azt várod, hogy a ChatGPT szerkessze meg a (?:fotót|képet)/iu] },
+      es: { mind: [/^\W*(?:ChatGPT )?no puede editar (?:la|tu) (?:foto|imagen)|esperar que ChatGPT edite la (?:foto|imagen)/iu] }
+    }
+  },
+  {
+    id: 'chatgpt-nincs-elo-adat',
+    leiras: 'ChatGPT: „nem látja az aktuális árakat, menetrendet, friss információt” — elavult: minden csomagban, bejelentkezés nélkül is tud keresni a weben, és linkeket ad (help.openai.com/en/articles/9237897, 12-29).',
+    javitas: 'ChatGPT can search the web on all plans, even signed out, and cite its sources. Do not say it has no live data or cannot see current information; say that results can be outdated and the linked source must be checked.',
+    szovegben: /ChatGPT/u,
+    nyelvek: {
+      en: { mind: [/ChatGPT (?:has no live data|(?:can['’]t|cannot) (?:see|check|access|look up) (?:live|today['’]s|current|real-time)|does(?:n['’]t| not) know (?:live|today['’]s|current) (?:prices|information|news))|it can['’]t (?:see|confirm) live (?:prices|schedules|information)/iu] },
+      hu: { mind: [/ChatGPT nem (?:lát élő adat|látja (?:helyetted )?az aktuális|ismeri az aktuális árak)|nem látja az aktuális árakat vagy menetrendeket|nem tudja megerősíteni az aktuális árakat/iu] },
+      es: { mind: [/ChatGPT no (?:tiene datos en vivo|conoce los precios actuales|puede consultar información actualizada)|no puede (?:consultar|confirmar) (?:los )?precios[^.\n]{0,50}(?:en tiempo real|actuales)/iu] }
+    }
+  },
+  {
+    id: 'chatgpt-kitalalt-felirat',
+    leiras: 'ChatGPT: találgatott feliratok („Start typing…” az üzenetmezőben, „Upload a file” gomb, gemkapocs) — a súgó szerint a fájl a + ikon → „Add photos & files” (Fotók és fájlok hozzáadása) alatt csatolható (help.openai.com/en/articles/8555545, 12-29).',
+    javitas: 'In ChatGPT, files are attached with the + icon in the message box > "Add photos & files". Do not mention a paperclip, an "Upload a file" button, or quote placeholder text such as "Start typing…".',
+    szovegben: /ChatGPT/u,
+    nyelvek: {
+      '*': { mind: [/["„“«](?:Start typing(?:…|\.\.\.)|Upload a file["”»])/iu] }
+    }
+  },
+  {
+    id: 'college-planner-hozzaferes',
+    leiras: 'College Planner (ChatGPT): „nem tudjuk, kell-e fizetős csomag” / „keresd a menüben a College Planner nevet” / „nem látja a határidőket” — a súgó szerint az ingyenes csomagban is megy, de csak az USA-ban; csevegésből indul (Create my plan), és forráslinkkel keresi ki a határidőket (help.openai.com/en/articles/20001603, 12-29).',
+    javitas: 'College Planner is available in the United States on Free, Go, Plus, and Pro. It starts from a chat ("Create my plan") and then appears as "College Plan" in the sidebar. It researches requirements and deadlines with source links that must be checked.',
+    szovegben: /College Planner|Planificador universitario|továbbtanulás-tervező/iu,
+    nyelvek: {
+      en: { mind: [/(?:don['’]t|do not) know for certain whether these features require a paid plan|for an option named College Planner|cannot see your school['’]s calendar, a specific college['’]s current deadlines/iu] },
+      hu: { mind: [/nem tudjuk biztosan, hogy ezekhez a funkciókhoz szükség van-e fizetős|keresd a College Planner nevű lehetőséget|nem látja az iskolád naptárát, egy konkrét főiskola aktuális határidejét/iu] },
+      es: { mind: [/no sabemos con certeza si estas funciones requieren un plan de pago|una opción llamada College Planner|las fechas límite actuales de una universidad concreta/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

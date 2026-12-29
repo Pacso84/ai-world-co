@@ -547,6 +547,28 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('💬 12-29 ChatGPT 1. adag: fotószerkesztés, webes keresés, kitalált feliratok, College Planner (élő hibás mondatok)', () => {
+  van('chatgpt-fotot-nem-szerkeszt', "You can ask ChatGPT how to brighten a photo. It cannot edit your photo for you, and it can only see a picture if your app lets you attach one.", 'en');
+  van('chatgpt-fotot-nem-szerkeszt', "**Expecting ChatGPT to edit the photo.** It can explain the steps, but it can't change the picture on your phone.", 'en');
+  van('chatgpt-fotot-nem-szerkeszt', "Kérdezd a ChatGPT-t. A fotódat nem tudja helyetted megszerkeszteni, és csak akkor látja a képet, ha az alkalmazásod lehetővé teszi a csatolását.", 'hu');
+  van('chatgpt-fotot-nem-szerkeszt', "Pregunta a ChatGPT. No puede editar la foto por ti y solo podrá ver una imagen si tu aplicación permite adjuntarla.", 'es');
+  van('chatgpt-nincs-elo-adat', "Confirm opening hours, travel times, prices and rules with the official source, because ChatGPT can't see live information for you.", 'en');
+  van('chatgpt-nincs-elo-adat', "**Forgetting that ChatGPT has no live data.** It can't see today's gas prices, current road closures, or weather.", 'en');
+  van('chatgpt-nincs-elo-adat', "A szabályokat mindig ellenőrizd a hivatalos forrásnál, mert a ChatGPT nem látja helyetted az aktuális információkat.", 'hu');
+  van('chatgpt-nincs-elo-adat', "**Elfelejteni, hogy a ChatGPT nem lát élő adatokat.** Nem ismeri a mai üzemanyagárakat.", 'hu');
+  van('chatgpt-nincs-elo-adat', "Confirma los precios y las normas con la fuente oficial, porque ChatGPT no puede consultar información actualizada por ti.", 'es');
+  van('chatgpt-nincs-elo-adat', "**Olvidar que ChatGPT no tiene datos en vivo.** No puede ver los precios de hoy de la gasolina.", 'es');
+  van('chatgpt-kitalalt-felirat', "ChatGPT: you'll see a blank conversation window with a faint line that says \"Start typing…\" at the bottom.", 'en');
+  van('chatgpt-kitalalt-felirat', "ChatGPT: keress egy **gémkapocs** ikont vagy egy „Upload a file” feliratú gombot a szövegdoboz alatt.", 'hu');
+  van('chatgpt-kitalalt-felirat', "ChatGPT: busca el icono del **clip** o un botón con la etiqueta \"Upload a file\" debajo del cuadro de texto.", 'es');
+  van('college-planner-hozzaferes', "College Planner. We don't know for certain whether these features require a paid plan.", 'en');
+  van('college-planner-hozzaferes', "Az oldalsó menüben vagy a menüikon alatt keresd a **College Planner** nevű lehetőséget.", 'hu');
+  van('college-planner-hozzaferes', "Busca en el menú lateral o en el icono de menú una opción llamada **College Planner**.", 'es');
+  nincs("ChatGPT can also edit a photo you upload, but then it creates a new image. It can search the web, so check the linked page.", 'en');
+  nincs("A feltöltött fotót a ChatGPT maga is meg tudja szerkeszteni. Az eredeti fájlod változatlan marad, a weben pedig rá tud keresni a nyitvatartásra.", 'hu');
+  nincs("ChatGPT puede buscar en la web. El Planificador universitario está disponible en Estados Unidos con los planes Free, Go, Plus y Pro.", 'es');
+});
+
 await t('💼 12-29 Claude 2. adag: képek, online átalakító, elvesző válasz, válasz helye, fájlkészítés, napi keret (élő hibás mondatok)', () => {
   van('claude-nem-lat-kepet', "Don't paste a screenshot: Claude works with text, not images.", 'en');
   van('claude-nem-lat-kepet', "Képernyőképet ne illessz be: a Claude szöveggel dolgozik, nem képekkel.", 'hu');
