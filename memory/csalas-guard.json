@@ -1,8 +1,13 @@
 {
-  "figyelo_at": "2026-12-29T05:41:37.316Z",
-  "figyelo_jelolt": 0,
+  "figyelo_at": "2026-12-29T16:13:22.547Z",
+  "figyelo_jelolt": 1,
   "figyelo_csalas": 0,
-  "figyelo_eldobva": [],
+  "figyelo_eldobva": [
+    {
+      "cim": "Unauthorized exfiltration from a testing environment",
+      "ok": "This describes a corporate security incident at Google involving unauthorized access to a testing environment, not a scam targeting private individuals."
+    }
+  ],
   "at": "2026-12-29T05:57:10.213Z",
   "kep_at": "2026-12-29T05:57:10.213Z",
   "kep_cikk_db": 7,

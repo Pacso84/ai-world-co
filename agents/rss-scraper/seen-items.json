@@ -1301,7 +1301,8 @@
     "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
     "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
     "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
-    "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
+    "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+    "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
   ],
   "aws-ml": [
     "https://aws.amazon.com/blogs/machine-learning/bring-near-astra-intelligence-to-everyday-work-with-gpt-6-1-sol-on-amazon-bedrock/",
@@ -2176,8 +2177,6 @@
     "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
   ],
   "databricks": [
-    "https://www.databricks.com/blog/inbound-private-link-now-supports-account-level-genie-one-account-console-and-custom-urls",
-    "https://www.databricks.com/blog/busting-sql-migration-myths-how-new-sql-features-make-lift-and-shift-lakehouse-easier",
     "https://www.databricks.com/blog/connecting-retail-demand-planning-campaign-and-store-execution",
     "https://www.databricks.com/blog/run-debug-and-scale-databricks-workloads-your-local-ide",
     "https://www.databricks.com/blog/how-databricks-uses-ai-accelerate-incident-investigation",
@@ -2475,7 +2474,9 @@
     "https://www.databricks.com/blog/insights-powered-diagnostics",
     "https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data",
     "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose",
-    "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality"
+    "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality",
+    "https://www.databricks.com/blog/deconstructing-lakebase",
+    "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data"
   ],
   "snowflake": [
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-postgres-ml-online-feature-store",
@@ -3541,7 +3542,8 @@
     "https://www.d-id.com/blog/8-best-ai-visual-content-platforms-2027/",
     "https://www.d-id.com/blog/best-ai-educational-video-generator-platforms/",
     "https://www.d-id.com/blog/ai-video-localization/",
-    "https://www.d-id.com/blog/how-to-humanize-chatbots-with-ai-avatar-agents/"
+    "https://www.d-id.com/blog/how-to-humanize-chatbots-with-ai-avatar-agents/",
+    "https://www.d-id.com/blog/convert-powerpoint-to-video-ai-presenter/"
   ],
   "sony-ai": [
     "https://ai.sony/blog/gran-turismo-sophy-five-years-on-from-nature-cover-to-open-frontier",
@@ -3656,11 +3658,6 @@
     "https://pixlr.com/blog/2027-the-year-we-rethink-creativity/?utm_source=rss&utm_medium=rss&utm_campaign=2027-the-year-we-rethink-creativity"
   ],
   "picsart": [
-    "https://picsart.com/blog/hand-tracking-glitch-trend/",
-    "https://picsart.com/blog/content-ideas-for-creators/",
-    "https://picsart.com/blog/which-ai-generation-tool-should-you-use/",
-    "https://picsart.com/blog/flux-3-vs-google-omni/",
-    "https://picsart.com/blog/rolled-dress-transition-trend/",
     "https://picsart.com/blog/types-of-content-creators/",
     "https://picsart.com/blog/veo-3-1-vs-veo-3-1-fast/",
     "https://picsart.com/blog/wan-3-0-vs-wan-2-7/",
@@ -3955,7 +3952,12 @@
     "https://picsart.com/blog/how-to-remove-people-from-a-video/",
     "https://picsart.com/blog/how-to-change-the-background-of-a-video/",
     "https://picsart.com/blog/how-to-blur-background-in-video/",
-    "https://picsart.com/blog/how-to-make-a-video-transparent/"
+    "https://picsart.com/blog/how-to-make-a-video-transparent/",
+    "https://picsart.com/blog/how-to-make-a-video-collage/",
+    "https://picsart.com/blog/how-to-add-stickers-to-a-video/",
+    "https://picsart.com/blog/how-to-edit-videos-with-ai/",
+    "https://picsart.com/blog/how-to-add-ai-vfx-to-your-own-videos/",
+    "https://picsart.com/blog/how-to-make-an-animated-profile-picture/"
   ],
   "zapier-blog": [
     "https://zapier.com/blog/slack-quote-message-in-reply",
@@ -5023,7 +5025,8 @@
     "https://elevenlabs.io/blog/elevenlabs-academy",
     "https://elevenlabs.io/blog/elevenlabs-engineers-oss-fund-cycle-2",
     "https://elevenlabs.io/blog/code-switching-for-mixed-language-speech",
-    "https://elevenlabs.io/blog/transcribe-long-audio-video-files"
+    "https://elevenlabs.io/blog/transcribe-long-audio-video-files",
+    "https://elevenlabs.io/blog/ai-human-handoff"
   ],
   "pika": [
     "https://pika.art/blog/pika-h3-flex",
@@ -5069,6 +5072,7 @@
     "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
     "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
     "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
   ]
 }

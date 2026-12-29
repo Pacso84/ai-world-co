@@ -1,0 +1,89 @@
+{
+  "_meta": {
+    "written_at": "2026-12-29T16:16:26.898Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0050475,
+    "original_draft": "2026-12-29T16-13-16-253Z_picsart_How_to_add_AI_VFX_to_your_own_videos.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/how-to-add-ai-vfx-to-your-own-videos/",
+    "source_links": [
+      "https://picsart.com/blog/how-to-add-ai-vfx-to-your-own-videos/",
+      "https://picsart.com/blog/how-to-make-an-animated-profile-picture/",
+      "https://picsart.com/blog/how-to-edit-videos-with-ai/",
+      "https://picsart.com/blog/how-to-remove-text-from-a-video/"
+    ],
+    "source_snippet_len": 1469,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 9020,
+    "source_text_key": "95cc33a23df2565a",
+    "source_overlap_words": 16,
+    "merged_from": 4,
+    "merged_theme": "PicsArt AI video editing tools",
+    "trend": {
+      "kifejezes": "how to make ai videos",
+      "datum": "2026-12-29"
+    },
+    "termek_hir": true,
+    "status": "published",
+    "rejected_at": "2026-12-29T16:15:16.707Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1477
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Excellent step-by-step guide with clear explanations of technical terms (MCP), specific actionable prompts in every step, genuine rationale for each choice, and practical troubleshooting notes (checking reference sheet consistency, testing MCP connection, watching for physics errors). A reader can follow this from start to finish without guessing. The What this means for you section covers different audience types and gives a next-step extension for advanced users.",
+      "_aiCost": 0.0048492,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "The article is friendly, well-structured and avoids prohibited content, but fails the clarity check for guides. Step 1 asks readers to connect Picsart MCP to Claude with no instruction on how to do this, and Step 4 mentions the 'reference sheet' without explaining how to create it. A beginner reader will get stuck at these two points with no way forward.",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-29T16-13-16-253Z_picsart_How_to_add_AI_VFX_to_your_own_videos.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-29T16:17:33.200Z",
+    "slug": "how-to-add-an-ai-creature-to-your-own-video-without-ruining-the-shot",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-29T16:18:40.295Z",
+    "guide_worthy": false,
+    "pairing_reason": "This is a tutorial/workflow article about using multiple tools together, not a news story introducing one specific named feature",
+    "image_v": 2,
+    "image_at": "2026-12-29T16:19:18.413Z",
+    "seo": {
+      "keywords": [
+        "add ai creature to video",
+        "add ai monster to video",
+        "picsart mcp claude",
+        "how to add ai to a video you filmed",
+        "picsart claude video edit",
+        "kling 4.0 video edit",
+        "nano banana 2.1 ai image"
+      ],
+      "seo_title": "How to Add an AI Monster to Your Own Video",
+      "meta_description": "Design the AI creature separately, edit it into a still-camera clip, then restore your real people and original sound. Picsart tested it in its own office.",
+      "keresesek": [
+        "how to add ai to your app"
+      ],
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-29T16:19:54.684Z"
+    },
+    "fact_verified_at": "2026-12-29T16:26:46.094Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Add an AI Creature to Your Own Video Without Ruining the Shot\"\nsubtitle: \"A three-step method from Picsart that adds an AI monster to your clip while keeping your real people and sound intact.\"\ncategory: \"how-to\"\naudience: \"personal\"\nread_time_minutes: 6\ntags: [\"ai-video\", \"picsart\", \"vfx\", \"video-editing\", \"creative-tools\"]\n---\n\n# How to Add an AI Creature to Your Own Video Without Ruining the Shot\n\n> **In short:** Picsart says you can add an AI creature to a video you filmed yourself by designing the creature separately, editing it into a shot filmed on a still camera, and then putting your real people and original sound back. The company tested the method in its own office.\n\nPicsart's team used this method to place three small AI monsters into a clip of a real office. The monsters steal ping-pong balls, nap in desk chairs and work the \"night shift,\" while the room, the people and the sound stay as the phone recorded them. The trick is splitting the work: AI draws the creature, and your own recording keeps everything else.\n\n## Why asking for a monster in the whole clip backfires\n\nThe easy shortcut is to upload your clip to a video model and type \"add a monster.\" You will get a monster, but you will also get a slightly different version of everything around it. A video edit model redraws every frame, so people may walk with a different stride, hands may land in new places, and objects may move in ways physics would not allow. In the team's ping-pong test, the ball flew along a path no real ball could take.\n\nSo the fix is to split the jobs. AI makes the creature. Your original footage supplies the people, the room and the sound. Picsart says the last part is the one most people skip, and it is the reason its result looks filmed instead of generated.\n\n## What you need before you start\n\n- **Claude**, the AI assistant from Anthropic. The team ran the whole build inside Claude.\n- **Picsart MCP connected to Claude.** MCP (Model Context Protocol, a standard way to link an AI app to outside tools) is the link that lets Claude use Picsart's tools. The announcement points to a separate guide for this connection, so follow that guide first.\n- **Two models from the team's build:** Nano Banana 2.1 for drawing the monster and Kling 4.0 video edit for changing the shot. Start with these names.\n- **One clip you filmed yourself** on a camera that stays in one place. A still camera keeps the background from shifting between frames.\n\n## Step 1 — Connect Claude to Picsart MCP\n\nThis step is the one most likely to stop you, so take it slowly. What you need to do is make Claude able to use Picsart's tools.\n\nOpen Claude and look for a settings area where you can add outside tools or connectors. Search Claude's help pages for \"MCP\" or \"connectors\" if you cannot find it quickly. Add Picsart MCP there, following the connection guide Picsart links to.\n\n**If your Claude looks different:** the exact labels may not match this guide. The goal is the same either way. Claude has to be able to call Picsart's tools before any later step will work. If you cannot find a place to add tools at all, your version of Claude may not support MCP yet, so check its help pages before going further.\n\n💬 Once it's connected, test it with a request like: \"Use Picsart to make a plain image of a small green cube on a white background.\"\n\n## Step 2 — Design a monster, not a pet\n\nYour first prompt sets the character. The team's first attempt was \"a cute little monster that lives in our office,\" and it came back looking like a pet: sweet, and impossible to believe as a monster. The fix was to describe what makes a monster a monster. Their winning features were horns, a toothy grin, long thin fingers and a tail.\n\n💬 Try a prompt like this: \"A small monster with two curled horns, a wide toothy grin, long thin fingers and a tail, standing on a real wooden desk in a photo of my actual room.\"\n\nAsking for the monster on a real desk, in a photo of a real room, also helped the creature sit naturally in the scene. Use a photo of your own space if you can, so the lighting and surfaces match your clip.\n\n## Step 3 — Make one reference sheet from three angles\n\nA reference sheet is a single image that shows the same creature from three views: the front, the side and the back. Picsart's method uses this sheet as a guide. Think of it like the turnaround drawings an animator makes before drawing a character in motion.\n\nAsk Claude to generate the sheet from the design you approved in Step 2. The result should be one image with three views side by side. Save it to your computer, because you will upload it with your clip in the next step.\n\n💬 You can ask: \"Make one sheet showing this same monster from the front, the side and the back, with the same horns, grin and tail in all three views.\"\n\nLook closely at the sheet before moving on. If the horns, grin or tail change from one view to another, ask for the sheet again with more specific details. A sheet that disagrees with itself will make the final shot disagree with itself too.\n\n## Step 4 — Edit the creature into your still shot\n\nNow upload your clip and the reference sheet to the Kling 4.0 video edit model. Use the upload option in the tool you are working in, and check that both files are attached before you run the edit. Then write a prompt with four parts:\n\n1. **What stays:** the parts of the scene that must not change.\n2. **Who appears:** the creature, described using your sheet.\n3. **What it does:** one single action.\n4. **How big it is:** its size compared with the objects around it.\n\n💬 Here is an example you can adapt: \"Keep the room, the desk, the lighting and the people exactly as filmed. Add the monster from the reference sheet sitting on the desk. It reaches for the ping-pong ball. It is about the height of a coffee mug.\"\n\nRun the edit, then watch the whole clip. Check the people's hands and the ball's path, since those are where the redraw is most likely to go wrong. If something looks off, change only the \"what it does\" part of the prompt and try again. Rewriting the whole prompt makes it harder to tell which change helped.\n\n## Step 5 — Put the real people and the original sound back\n\nThis is the step most people skip, and it is why Picsart's result looks filmed. Take your original recording and cut the real people out of it. Lay them back over the edited shot, so the faces, bodies and movements come from your own footage rather than from the AI redraw. Then use the sound your camera recorded, not any sound generated for the edit.\n\nPicsart says this keeps the room, the people and the sound exactly as the phone captured them. Before you call the clip finished, check that the people's movements still line up with the monster's action, such as a reach toward the ball.\n\n## Common mistakes to avoid\n\n- **Asking for the creature and a full scene change in one prompt.** Keep the monster as the only change. Put the \"what stays\" part first, so the model knows what not to touch.\n- **Skipping the people restore.** If the AI-redrawn people stay in the shot, their walking, hands and the objects they touch may still look wrong, even with a good monster.\n\n## What this means for you\n\n- If you make short videos for friends, family or a hobby channel, you can add a creature to a clip without reshooting it.\n- Keep your original recording safe. Step 5 depends on it, and you cannot restore real people from a clip that has already been replaced.\n- **If you already use it:** build a second reference sheet for another creature and describe both in the \"who appears\" part of your prompt. Then check that the two creatures do not cross paths in ways your real footage cannot support.",
+  "original_title": "How to add AI VFX to your own videos"
+}

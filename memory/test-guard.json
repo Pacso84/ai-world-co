@@ -1,6 +1,13 @@
 {
-  "at": "2026-12-29T05:40:07.125Z",
+  "at": "2026-12-29T16:12:17.819Z",
   "osszes": 315,
-  "bukottak": [],
-  "problems": []
+  "bukottak": [
+    "torolt-cimek.test.js"
+  ],
+  "problems": [
+    {
+      "code": "TESZT_BUKOTT",
+      "detail": "torolt-cimek.test.js"
+    }
+  ]
 }

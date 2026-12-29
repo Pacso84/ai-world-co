@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "written_at": "2026-12-29T16:16:07.925Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.006468,
+    "original_draft": "2026-12-29T16-13-16-251Z_d-id-news_How_to_Convert_PowerPoint_to_Video_with_an_AI_Pres.json",
+    "source_id": "d-id-news",
+    "source_name": "D-ID (hivatalos)",
+    "source_link": "https://www.d-id.com/blog/convert-powerpoint-to-video-ai-presenter/",
+    "source_links": [
+      "https://www.d-id.com/blog/convert-powerpoint-to-video-ai-presenter/"
+    ],
+    "source_snippet_len": 374,
+    "source_text_via": [
+      "hirfolyam"
+    ],
+    "source_text_len": 6000,
+    "source_text_key": "c272cfaba184b553",
+    "source_overlap_words": 49,
+    "merged_from": 1,
+    "merged_theme": null,
+    "trend": null,
+    "termek_hir": false,
+    "status": "published",
+    "rejected_at": "2026-12-29T16:14:48.192Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1376
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Thorough, well-structured guide with specific examples and clear explanations of terms. Practical sections on common mistakes and reader value add genuine usefulness beyond the headline. Voice and tone are friendly and instructional throughout.",
+      "_aiCost": 0.003357,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Kitalált vagy nem igazolható mondatok: 2",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-29T16-13-16-251Z_d-id-news_How_to_Convert_PowerPoint_to_Video_with_an_AI_Pres.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-29T16:17:05.987Z",
+    "slug": "how-to-convert-powerpoint-to-video-with-an-ai-presenter",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-29T16:18:30.343Z",
+    "guide_worthy": false,
+    "pairing_reason": "This article is already a step-by-step how-to guide itself, not news that would benefit from a separate guide",
+    "image_v": 2,
+    "image_at": "2026-12-29T16:19:02.553Z",
+    "seo": {
+      "keywords": [
+        "convert powerpoint to video with ai",
+        "powerpoint to video with ai voice over",
+        "powerpoint to video ai generator",
+        "convert powerpoint to video file",
+        "convert powerpoint to video with voice over",
+        "d-id video studio powerpoint"
+      ],
+      "seo_title": "How to Convert PowerPoint to Video with an AI Presenter",
+      "meta_description": "Import your PPTX into D-ID Video Studio, use speaker notes as the narration, and check each scene before sharing. PDFs need narration added by hand.",
+      "keresesek": [
+        "convert powerpoint to video",
+        "powerpoint to video with ai voice over",
+        "convert powerpoint to video file",
+        "convert powerpoint to video with ai",
+        "convert powerpoint to video with voice over",
+        "powerpoint to video ai generator"
+      ],
+      "cel": "convert powerpoint to video with ai",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-29T16:20:02.616Z"
+    },
+    "fact_verified_at": "2026-12-29T16:26:59.214Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Convert PowerPoint to Video with an AI Presenter\"\nsubtitle: \"Trim your slides, write a spoken script in the speaker notes, and use D-ID Video Studio to build a narrated video you check before sharing.\"\ncategory: \"how-to\"\naudience: \"business\"\nread_time_minutes: 6\ntags: [\"ai-video\", \"powerpoint\", \"onboarding\", \"d-id\", \"getting-started\"]\n---\n\n# How to Convert PowerPoint to Video with an AI Presenter\n\n> **In short:** D-ID says you can turn a PowerPoint deck into a narrated video with an AI presenter. Trim the slides, write spoken speaker notes, import the PPTX into D-ID Video Studio, then review every scene before you share it.\n\nA slide deck built for a live meeting often leaves out the explanation once someone opens it alone. The bullets were cues for a speaker, so the talk itself is missing. D-ID says a narrated video can put that explanation back next to the slides. The steps below show you how to build one.\n\n## Why a narrated video can carry what slides cannot\n\nSlides built to be talked through often hold only part of the message. A recorded walkthrough keeps the two together, for three practical reasons:\n\n- **The explanation stays attached to the slides.** Anyone who opens the video gets the same walkthrough, whether that happens this week or months from now.\n- **The pacing is planned.** The narration sets how long each scene runs, and you can check that timing before anyone else watches.\n- **The presenter is reusable.** When a policy or date changes, you update that script and its visuals, then generate a new version without recording the presenter again.\n\nThere is one catch. If viewers want to ask questions while the slides play, D-ID points to a different feature, Presentation Mode. There, an AI Avatar Agent presents the deck and answers questions as they come up. That is a live, interactive presentation, not the recorded workflow this article covers.\n\n## What you need before you start\n\nGather these four things first, so you do not get stuck halfway through:\n\n- **A PowerPoint file saved as PPTX.** PPTX is the standard file type for PowerPoint. Use it if you want your speaker notes carried into the script. If you upload a PDF instead, you add or check the narration for each scene yourself.\n- **A D-ID account with access to Video Studio.** Video Studio is part of D-ID's AI Video Generator. Check the official D-ID pricing page to see what your plan includes.\n- **Speaker notes written as spoken lines.** Speaker notes are the private text box under each slide, meant for the person presenting. In this workflow, they become the script.\n- **Two or three people willing to watch a test version.** You will use their feedback before you convert the whole deck.\n\n## Step 1 — Trim the words on each slide\n\nA narrated slide needs fewer words than a slide meant to be read on its own. Keep the headline and a handful of short cues, and move the detail into the script. If a slide is packed with text, viewers end up choosing between reading it and listening to the presenter.\n\nGive each slide one idea, too. Each slide becomes its own scene in the video, so a slide that covers several topics turns into one long scene that is harder to edit later. Split it into two slides instead.\n\n💬 Example: a slide that lists \"laptop setup, benefits deadline, and meet your buddy\" should become two slides. One is titled \"Your first week\" and holds a short checklist. The other is titled \"Who to ask for help.\"\n\n**You'll know this step is done when** each slide reads as a headline with a few short cues, not as a paragraph.\n\n## Step 2 — Write a spoken script for every slide\n\nWrite what the presenter will say, using plain spoken sentences, a few for each slide. Write the way you would talk to a new colleague. Then read the script aloud. If you stumble on a sentence, it is too long, so split it.\n\nSpell out shorthand the way a person would say it. Keep the notes to words you want spoken. Delete reminders such as \"pause here,\" because they can end up in the script when you import the file.\n\n💬 Example: a slide cue that reads \"Badge pickup: Monday, front desk\" becomes a spoken line: \"Pick up your building badge at the front desk on Monday.\"\n\n## Step 3 — Import your PPTX into D-ID Video Studio\n\nStart a new video from your slides in D-ID Video Studio, then upload the PowerPoint file. Each slide becomes one scene. Because you are importing a PowerPoint file, each slide's speaker notes become that scene's script. Slides with speaker notes also get a presenter automatically.\n\nIf you would rather add a presenter inside PowerPoint, D-ID also offers a PowerPoint add-in as a separate option. This article follows the Video Studio route, because its slide import produces a finished video.\n\n**You'll know it worked when** you see one scene for each slide, and the text from your notes appears as that scene's script.\n\n## Step 4 — Choose a presenter and a voice\n\nPick a stock presenter, use a Personal Avatar, or create a custom presenter. Then choose an AI voice from the library, or clone your own voice. Voice cloning means making an AI copy of your own voice.\n\nNot every scene needs a presenter. A title slide or a diagram can stand on its own, so you can leave the presenter off those scenes.\n\nMatch the presenter and voice to your audience. A welcome video can be warmer than a policy walkthrough. If you make a series, keep the same presenter across all of it so the videos feel connected.\n\n## Step 5 — Check each scene's script and visuals\n\nThis step matters most, so do not rush it. Read each scene's text as it will be spoken. Remove anything copied from the notes by mistake, and spell out abbreviations the way you want them pronounced.\n\nThen check each scene's imported text, layout, and presenter position. Add any animations, transitions, or music you need in Video Studio before you generate the video.\n\nUse the same names the slide uses. If the slide says \"Benefits portal,\" the presenter should not say \"the HR system.\" Viewers who hear two names may wonder whether they mean two different things.\n\n## Step 6 — Generate, watch the full video, and run a pilot\n\nGenerate the video, then watch it all the way through. Note the spots where the presenter moves on too soon, or keeps talking after the point is already made. Trim long scripts, or split a scene that drags, then generate again.\n\nShow the revised version to two or three viewers before you convert the whole deck. Ask them where they got lost, and fix those spots first.\n\nWhen it is ready, the finished video is saved to your video library. From there, you can download it or create a new version later.\n\n## Common mistakes\n\n- **Leaving stage directions in the notes.** A reminder such as \"pause here\" is read aloud as if it were part of the script. Fix it by deleting those lines before you import, then check every scene's text in Step 5.\n- **Keeping one slide that covers several topics.** It becomes one long scene that drags. Fix it by splitting the slide into two before you import.\n- **Importing a PDF and expecting the notes to become narration.** Your speaker notes come across through PPTX, not PDF. Fix it by writing and checking the narration for each scene by hand.\n\n## What this means for you\n\n- If you onboard new staff or hand over training, a narrated version can reach people who were not in the room. When something changes, update that script and its visuals, then generate a new version instead of recording the presenter again.\n- Before you commit to a plan, check the official D-ID pricing page so you know what your plan includes.\n- **If you already use it**: keep the same presenter and voice across a series, and reuse the script layout of your first video as the starting point for the next one.",
+  "original_title": "How to Convert PowerPoint to Video with an AI Presenter"
+}
