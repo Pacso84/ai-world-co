@@ -547,6 +547,30 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('💼 12-29 Claude 2. adag: képek, online átalakító, elvesző válasz, válasz helye, fájlkészítés, napi keret (élő hibás mondatok)', () => {
+  van('claude-nem-lat-kepet', "Don't paste a screenshot: Claude works with text, not images.", 'en');
+  van('claude-nem-lat-kepet', "Képernyőképet ne illessz be: a Claude szöveggel dolgozik, nem képekkel.", 'hu');
+  van('claude-nem-lat-kepet', "No pegues una captura: Claude trabaja con texto, no con imágenes.", 'es');
+  van('claude-szerzodes-online-atalakito', "Claude needs the text of the policy. If yours doesn't, a free online \"PDF to text\" tool works.", 'en');
+  van('claude-szerzodes-online-atalakito', "A Claude-nak a szöveg kell. Ha a tiéden nem megy, egy ingyenes online „PDF to text\" eszköz is megteszi.", 'hu');
+  van('claude-szerzodes-online-atalakito', "Claude necesita el texto. Si el tuyo no, una herramienta online gratuita de \"PDF a texto\" funciona.", 'es');
+  van('claude-valasz-elveszik', "Claude's replies disappear if you lose the browser tab.", 'en');
+  van('claude-valasz-elveszik', "Claude válaszai eltűnnek, ha elveszted a böngészőfület.", 'hu');
+  van('claude-valasz-elveszik', "Las respuestas de Claude desaparecen si pierdes la pestaña del navegador.", 'es');
+  van('claude-valasz-prompt-folott', "Claude immediately starts typing back a response, and its message appears above your prompt in the chat window, offering a list of initial ideas.", 'en');
+  van('claude-valasz-prompt-folott', "A Claude azonnal elkezd gépelni egy választ, és az üzenete megjelenik a promptod fölött a csevegőablakban, egy kezdő ötletlistával.", 'hu');
+  van('claude-valasz-prompt-folott', "Claude empiece a escribir su respuesta de inmediato y su mensaje aparezca encima de tu prompt en la ventana de chat.", 'es');
+  van('claude-nem-keszit-fajlt', "Claude is a writing assistant; it can create the text, but it cannot send an email or save a document for you.", 'en');
+  van('claude-nem-keszit-fajlt', "A Claude szövegíró asszisztensként segít megalkotni a szöveget, de e-mailt küldeni vagy dokumentumot menteni nem tud helyetted.", 'hu');
+  van('claude-nem-keszit-fajlt', "Claude puede crear el texto, pero no puede enviar correos ni guardar documentos por ti.", 'es');
+  van('claude-napi-uzenetkeret', "Claude: the free plan is enough; a paid plan just gives you more messages per day.", 'en');
+  van('claude-napi-uzenetkeret', "Claude: az ingyenes csomag is elég; a fizetős csak több üzenetet ad naponta.", 'hu');
+  van('claude-napi-uzenetkeret', "Claude: el plan gratuito es suficiente; un plan de pago solo te da más mensajes al día.", 'es');
+  nincs("Claude can read images, so you can attach a photo or paste a screenshot. Its reply appears below your message, and the chat stays in the sidebar.", 'en');
+  nincs("A Claude letölthető Word-fájlt is készít. A beszélgetés megmarad az oldalsávban, a PDF-et pedig közvetlenül olvassa, online átalakító nem kell.", 'hu');
+  nincs("Claude lee directamente los archivos PDF y Word, así que no hace falta ningún conversor. No puede enviar el correo por ti.", 'es');
+});
+
 await t('💼 12-29 Claude 1. adag: projekt az ingyenesben is, memória, telefon, mezőfelirat, Claude Code alapmódja, artifact mentése (élő hibás mondatok)', () => {
   van('claude-projekt-csomagfuggo', "Claude does not store this library for you across chats unless you use a feature such as Projects, which may depend on your plan.", 'en');
   van('claude-projekt-csomagfuggo', "A Claude nem tárolja el neked ezt a könyvtárat a csevegések között, kivéve, ha olyan funkciót használsz, mint a Projects, amely a csomagodtól is függhet.", 'hu');

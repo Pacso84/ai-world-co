@@ -70,7 +70,10 @@ export function vazlatAdat(md, lang = 'en') {
   const nyelv = IGE[lang] ? lang : 'en';
   // A 💬 példa-sorokat a gomb-keresés nem nézi (ott a félkövér nem gomb).
   const szoveg = s.split('\n').filter(l => !/^\s*>?\s*💬/.test(l)).join('\n');
-  for (const m of szoveg.matchAll(/\*\*([^*\n]{2,40})\*\*/g)) {
+  // ⚠️ MINDEN félkövér PÁRT végigjárunk, a hosszt csak UTÁNA szűrjük (12-29): a „{2,40}”
+  // átugrotta az egyjeles **+** gombot (és a 40-nél hosszabb kiemelést), ezért a ZÁRÓ
+  // csillagoktól párosított tovább → a rajz gombján „jelre, majd a” állt.
+  for (const m of szoveg.matchAll(/\*\*([^*\n]+)\*\*/g)) {
     const elotte = szoveg.slice(Math.max(0, m.index - 60), m.index);
     if (!IGE[nyelv].test(elotte)) continue;
     const gomb = tiszta(m[1]).replace(/^["“„«]|["”»]$/g, '');

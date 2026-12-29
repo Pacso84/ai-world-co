@@ -19,9 +19,12 @@ const ESETEK = [
   ['ahol most használhatod a Gemitit', 'ahol most használhatod a Geminit'],
   ['a Geminnel és a Gemivel', 'a Geminivel és a Geminivel'],
   ['mondd a Geminek, bízd a Gemire', 'mondd a Gemininek, bízd a Geminire'],
+  // 12-29, élő cím: a néma e-re végződő névhez KÖTŐJELLEL jár a rag
+  ['az első LinkedIn-posztodat Claudedal', 'az első LinkedIn-posztodat Claude-dal'],
+  ['hogyan kell átadnod Claudenak', 'hogyan kell átadnod Claude-nak'],
   ['Gemit nyisd meg', 'Geminit nyisd meg']   // mondat eleji nagybetű megmarad
 ];
 for (const [be, ki] of ESETEK) assert.equal(applyFixes(be, store).text, ki, be);
 // a HELYES alakokhoz nem nyúl
-for (const jo of ['a Geminit', 'a Geminitől', 'a Geminivel', 'a Gemini Live', 'Google Gemini']) assert.equal(applyFixes(jo, store).text, jo);
+for (const jo of ['a Geminit', 'a Geminitől', 'a Geminivel', 'a Gemini Live', 'Google Gemini', 'a Claude-dal', 'a Claude Code']) assert.equal(applyFixes(jo, store).text, jo);
 console.log('✅ gemini-ragozas.test: minden átment');

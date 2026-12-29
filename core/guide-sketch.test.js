@@ -25,6 +25,34 @@ t('🔑 gomb: a félkövér név egy művelet-ige után, a helye a mondatból', 
     { tipus: 'koppint', gomb: 'Nuevo chat', x: 'bal', y: 'fent' });
 });
 
+t('🔑 az egyjeles **+** gomb után nem csúszik el a félkövér-pár (12-29, élő: „jelre, majd a”)', () => {
+  assert.equal(vazlatAdat('Telefonon koppints a **+** jelre, majd a **Photos** (fotók) vagy a **Files** (fájlok) elemre.', 'hu').gomb, 'Photos');
+  assert.equal(vazlatAdat('On a phone, tap **+** and pick **Photos** or **Files**.', 'en').gomb, 'Photos');
+  assert.equal(vazlatAdat('En el móvil, toca **+** y elige **Fotos** o **Archivos**.', 'es').gomb, 'Fotos');
+  assert.equal(vazlatAdat('Koppints a **+** jelre.', 'hu'), null, 'magában a + jelből nincs rajz');
+});
+
+t('🔑 KORPUSZ (en/hu/es): a rajz gombja mindig valódi félkövér név a lépésben', () => {
+  const rossz = [];
+  const nez = (md, lang, f) => {
+    for (const l of String(md || '').split(/\n(?=##\s)/)) {
+      const fo = lepesReszek(l.split('\n').slice(1).join('\n'), lang).fo;
+      const r = vazlatAdat(fo, lang);
+      if (!r || r.tipus !== 'koppint') continue;
+      const nevek = fo.split('\n').flatMap(s => s.split('**').filter((_, i) => i % 2)).map(x => x.replace(/[`*_]/g, '').replace(/\s+/g, ' ').trim());
+      if (!nevek.some(n => n.includes(r.gomb))) rossz.push(f + ' ' + lang + ': ' + r.gomb);
+    }
+  };
+  const TD = join(ROOT, 'content', 'translations');
+  for (const f of readdirSync(join(ROOT, 'content', 'articles')).filter(x => x.includes('_GUIDE_'))) {
+    nez(JSON.parse(readFileSync(join(ROOT, 'content', 'articles', f), 'utf-8')).article_markdown, 'en', f);
+    if (!existsSync(join(TD, f))) continue;
+    const d = JSON.parse(readFileSync(join(TD, f), 'utf-8'));
+    nez(d.hu, 'hu', f); nez(d.es, 'es', f);
+  }
+  assert.deepEqual(rossz, []);
+});
+
 t('🔑 félkövér IGE NÉLKÜL nem gomb (kiemelés, nem felület)', () => {
   assert.equal(vazlatAdat('This is **really important** for your privacy.', 'en'), null);
 });

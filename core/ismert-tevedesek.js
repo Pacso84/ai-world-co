@@ -1036,6 +1036,70 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'claude-nem-lat-kepet',
+    leiras: 'Claude: „szöveggel dolgozik, nem képekkel, képernyőképet ne illessz be” — nem igaz: JPEG, PNG, GIF és WebP képet is olvas, és a legfeljebb 100 oldalas PDF ábráit is látja (support.claude.com/en/articles/8241126, 12-29).',
+    javitas: 'Claude reads images (JPEG, PNG, GIF, WebP) as well as text, so screenshots and clear photos are fine. Only warn that small print in a blurry photo is easy to misread.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/Claude/u], egyik: [/works with text, not (?:with )?(?:images|pictures|photos)/iu, /Claude (?:can['’]t|cannot) (?:read|see|open) (?:images|pictures|photos|screenshots)/iu] },
+      hu: { mind: [/Claude/u], egyik: [/szöveggel dolgozik, nem (?:képekkel|fotókkal)/iu, /Claude nem (?:tud|képes) képe(?:ke)?t (?:olvasni|látni|megnyitni)/iu] },
+      es: { mind: [/Claude/u], egyik: [/trabaja con texto, no con (?:imágenes|fotos)/iu, /Claude no puede (?:leer|ver|abrir) (?:imágenes|fotos|capturas)/iu] }
+    }
+  },
+  {
+    id: 'claude-szerzodes-online-atalakito',
+    leiras: 'Claude: „egy ingyenes online PDF→szöveg eszköz is megteszi” szerződéshez, kötvényhez — veszélyes és fölösleges tanács: bizalmas iratot küldene ismeretlen oldalra, pedig a Claude a PDF-et közvetlenül olvassa (support.claude.com/en/articles/8241126 és 8325621, 12-29).',
+    javitas: 'Never send readers to an online "PDF to text" converter with a contract, policy, or other private document. Claude reads PDF and Word files directly; for a paper copy, attach clear photos.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      '*': { mind: [/PDF (?:to|a) (?:text|texto)/iu, /\bonline\b/iu, /free|ingyenes|gratuit/iu] }
+    }
+  },
+  {
+    id: 'claude-valasz-elveszik',
+    leiras: 'Claude: „a válaszok eltűnnek, ha elveszted a böngészőfület” — nem igaz: a beszélgetés a fiókban marad, az oldalsávból bármikor újranyitható, amíg nem törlöd (kivétel az inkognitó csevegés; support.claude.com/en/articles/8230524 és 12260368, 12-29).',
+    javitas: 'Claude chats stay in the account and can be reopened from the sidebar until you delete them. Only incognito chats are not kept in the history.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/(?:replies|answers|responses|chats?|conversations?) (?:will )?(?:disappears?|vanish(?:es)?|(?:is|are) lost) (?:if|when) you (?:lose|close) the (?:browser )?(?:tab|window)/iu] },
+      hu: { mind: [/(?:válasza?i?|beszélgetés(?:ek)?) (?:eltűnnek|eltűnik|elvesznek|elveszik), ha (?:elveszted|bezárod) a (?:böngésző)?(?:fület|lapot|ablakot)/iu] },
+      es: { mind: [/(?:desaparecen?|se pierden?) si (?:pierdes|cierras) la (?:pestaña|ventana)/iu] }
+    }
+  },
+  {
+    id: 'claude-valasz-prompt-folott',
+    leiras: 'Claude: „a válasz a promptod fölött jelenik meg” — nem igaz: a csevegésben a válasz az üzeneted ALATT jön (support.claude.com/en/articles/8114491, 12-29).',
+    javitas: 'In a Claude chat the reply appears below your message, not above it.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/(?:message|reply|response|answer)[^.\n]{0,30} appears? (?:directly |right )?above your (?:prompt|message)/iu] },
+      hu: { mind: [/(?:üzenet|válasz)[^.\n]{0,20} megjelenik a (?:promptod|kérésed|üzeneted) (?:fölött|felett)/iu] },
+      es: { mind: [/(?:mensaje|respuesta)[^.\n]{0,20} apare(?:ce|zca) (?:justo )?encima de tu (?:prompt|mensaje)/iu] }
+    }
+  },
+  {
+    id: 'claude-nem-keszit-fajlt',
+    leiras: 'Claude: „dokumentumot menteni nem tud helyetted” — elavult: minden csomagban készít letölthető Word-, PDF-, Excel- és PowerPoint-fájlt (support.claude.com/en/articles/12111783, 12-29).',
+    javitas: 'Claude can create downloadable Word, PDF, Excel, and PowerPoint files on all plans. Do not say it cannot save a document.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/\b(?:it|Claude) (?:cannot|can['’]t)[^.\n]{0,30}(?:save|create|make) (?:a |any )?(?:documents?|Word files?|files?)\b/iu] },
+      hu: { mind: [/dokumentumot (?:menteni|készíteni|létrehozni) nem tud/iu] },
+      es: { mind: [/no puede[^.\n]{0,30} (?:guardar|crear) (?:documentos|archivos)/iu] }
+    }
+  },
+  {
+    id: 'claude-napi-uzenetkeret',
+    leiras: 'Claude: „a fizetős csomag csak több üzenetet ad naponta” — nem igaz: a keret nem napi darabszám, hanem ötóránként újul, és a fizetős csomag mást is ad (support.claude.com/en/articles/8114491, 12-29).',
+    javitas: 'Claude usage limits are not a daily message count; the limit resets every five hours and depends on message length and files. Just say paid plans have higher usage limits.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/paid plan (?:just|only|simply)? ?gives you more messages (?:per|a|each) day/iu] },
+      hu: { mind: [/fizetős (?:csomag )?(?:csak )?több üzenetet ad naponta/iu] },
+      es: { mind: [/plan de pago (?:solo|sólo)? ?te da más mensajes al día/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',
