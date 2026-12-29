@@ -831,6 +831,67 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'alexa-plus-folyamatos-elso-lepes',
+    leiras: 'Az Alexa+-nál első lépésként be kell kapcsolni a Follow-Up Mode-ot — nem: az Alexa+-ba belépéskor magától bekapcsol, csak ellenőrizni kell (amazon.com/gp/help/customer/display.html?nodeId=G202201630, 12-29).',
+    javitas: 'Follow Up Mode is turned on automatically when someone joins Alexa+. Never make turning it on a required step; tell the reader how to check it if the signal is missing.',
+    szovegben: /Alexa\+/u,
+    nyelvek: {
+      en: { mind: [/^\s*#{0,3}\s*Step \d+ — (?:Turn on|Enable|Activate) Follow[- ]Up Mode/imu] },
+      hu: { mind: [/lépés [—–] Kapcsold be a[^\n]{0,40}Follow[- ]Up Mode/iu] },
+      es: { mind: [/Paso \d+ — Activa [^\n]{0,40}Follow[- ]Up Mode/iu] }
+    }
+  },
+  {
+    id: 'alexa-hangtanitas-kitalalt-gomb',
+    leiras: 'Alexa-hangprofil: „Set up voice recognition” / „Teach Alexa your voice” gomb — kitalált; a menüpont neve Voice ID (More → Settings → Account Management → Your Profile), vagy szóban „learn my voice” (amazon.com/gp/help/customer/display.html?nodeId=GYY4637XC2STFL9R, 12-29).',
+    javitas: 'Alexa voice profiles: say "Alexa, learn my voice" or open More > Settings > Account Management > Your Profile > Voice ID. There is no "Set up voice recognition" or "Teach Alexa your voice" button.',
+    szovegben: /Alexa/u,
+    nyelvek: {
+      en: { mind: [], egyik: [/(?:button|option|tap|select)[^.\n]{0,40}(?:Set up voice recognition|Teach Alexa your voice)/iu] },
+      hu: { mind: [], egyik: [/(?:Hangfelismerés beállítása|Alexa megtanítása a hangodra)[^.\n]{0,50}(?:gomb|lehetőség|koppint)/iu] },
+      es: { mind: [], egyik: [/(?:botón|opción|toca|selecciona)[^.\n]{0,40}(?:Configurar el reconocimiento de voz|Enseñar a Alexa tu voz)/iu] }
+    }
+  },
+  {
+    id: 'alexa-rutin-muveletkorlat',
+    leiras: 'Az Alexa-rutinba legfeljebb kb. tíz (5–8) művelet fér — kitalált szám, az Amazon súgója nem ír ilyen korlátot, csak azt, hogy több művelet is hozzáadható (amazon.com/gp/help/customer/display.html?nodeId=G2PYLKJN3XVZ55EQ, 12-29).',
+    javitas: 'Amazon gives no maximum number of actions for an Alexa routine. Do not state one; simply suggest starting small.',
+    szovegben: /Alexa/u,
+    nyelvek: {
+      en: { mind: [], egyik: [/(?:under|up to|maximum of|limit of) (?:about )?(?:ten|10) actions/iu, /aim for 5[–-]8 actions/iu] },
+      hu: { mind: [], egyik: [/(?:tíz|10) művelet alatt/iu, /tartsd 5[–-]8 műveletnél/iu] },
+      es: { mind: [], egyik: [/por debajo de (?:unas )?(?:diez|10) acciones/iu, /apunta a 5[–-]8 acciones/iu] }
+    }
+  },
+  {
+    id: 'alexa-ai-routines-menu',
+    leiras: '„Alexa+ Routines” / „AI Routines” menüpont az Alexa appban — kitalált; a menüpont neve Routines, a More alatt (amazon.com/gp/help/customer/display.html?nodeId=G2PYLKJN3XVZ55EQ, 12-29).',
+    javitas: 'The Alexa app menu item is called Routines (More > Routines). There is no "Alexa+ Routines" or "AI Routines" entry.',
+    szovegben: /Alexa/u,
+    nyelvek: { '*': { mind: [], egyik: [/["“„«](?:Alexa\+|AI) (?:Routines|Rutinok|Rutinas)["”»]/iu, /["“„«]Rutinas (?:de )?(?:Alexa\+|IA)["”»]/iu] } }
+  },
+  {
+    id: 'alexa-lista-megosztas-gomb',
+    leiras: 'Az Alexa-lista beállításaiban megosztási vagy háztartási lehetőség — az Amazon súgója nem ír ilyet: a lista a fiókhoz tartozik, és bárki használhatja, aki az Echóhoz beszél (amazon.com/gp/help/customer/display.html?nodeId=GL3D8AJQSSRGTY8B, 12-29).',
+    javitas: 'Amazon documents no sharing or household switch in an Alexa list. The list belongs to the account the Echo is signed in to; everybody at home uses it by talking to that Echo.',
+    szovegben: /Alexa/u,
+    nyelvek: {
+      en: { mind: [/list['’]s settings for a sharing/iu] },
+      hu: { mind: [/lista beállításai között a megosztási/iu] },
+      es: { mind: [/opción para compartirla[^.;]{0,40}configuración de la lista/iu] }
+    }
+  },
+  {
+    id: 'utmutato-nem-latott-gombok',
+    leiras: 'Az útmutató bevallja, hogy nem látta a gombokat („naming buttons we haven’t seen”) — ilyen mondat nem mehet ki: a hivatalos súgó gombneveit kell megadni, vagy a lépést ki kell hagyni (gyökér: súgó nélkül írt útmutató; pl. amazon.com/gp/help/customer/display.html?nodeId=G2PYLKJN3XVZ55EQ, 12-29).',
+    javitas: 'Never tell the reader that button names are unknown or unseen. Use the labels from the official help page, or leave the step out.',
+    nyelvek: {
+      en: { mind: [/buttons? we (?:haven['’]t|have not) seen/iu] },
+      hu: { mind: [/mintsem konkrét gombneveket találna ki/iu] },
+      es: { mind: [/botones que no hemos visto/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

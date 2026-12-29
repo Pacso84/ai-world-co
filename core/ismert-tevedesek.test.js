@@ -547,6 +547,31 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('🔊 12-29 Alexa-útmutatók: Follow-Up Mode első lépés, kitalált hangtanító gomb, műveletkorlát, „AI Routines”, listamegosztás, „nem látott gombok” (élő hibás mondatok)', () => {
+  van('alexa-plus-folyamatos-elso-lepes', "Alexa+ guide.\n\n## Step 1 — Turn on Follow-Up Mode\nAlexa+ is built for conversation.", 'en');
+  van('alexa-plus-folyamatos-elso-lepes', "Alexa+\n\n## 1. lépés — Kapcsold be a Követő mód funkciót (Follow-Up Mode)\nAz Alexa+ beszélgetésre készült.", 'hu');
+  van('alexa-plus-folyamatos-elso-lepes', "Alexa+\n\n## Paso 1 — Activa el Modo de seguimiento (Follow-Up Mode)\nAlexa+ está pensada para conversar.", 'es');
+  van('alexa-hangtanitas-kitalalt-gomb', "Select the profile you just created and look for a button like **Set up voice recognition** or **Teach Alexa your voice**.", 'en');
+  van('alexa-hangtanitas-kitalalt-gomb', "Válaszd ki az imént létrehozott profilt, és keresd a **Hangfelismerés beállítása** vagy az **Alexa megtanítása a hangodra** gombhoz hasonló lehetőséget.", 'hu');
+  van('alexa-hangtanitas-kitalalt-gomb', "Selecciona el perfil que acabas de crear y busca un botón como **Configurar el reconocimiento de voz** o **Enseñar a Alexa tu voz**.", 'es');
+  van('alexa-rutin-muveletkorlat', "Alexa: Keep the total under about ten actions for now.", 'en');
+  van('alexa-rutin-muveletkorlat', "Alexa: Most tartsd a teljes hosszt tíz művelet alatt.", 'hu');
+  van('alexa-rutin-muveletkorlat', "Alexa: De momento, mantén el total por debajo de unas diez acciones.", 'es');
+  van('alexa-ai-routines-menu', "If your app shows \"Alexa+ Routines\", \"AI Routines\" or anything similar instead of plain \"Routines\", that's fine.", 'en');
+  van('alexa-ai-routines-menu', "Ha az appod „Alexa+ Rutinok\", „AI Rutinok\" vagy hasonló nevet mutat sima „Rutinok\" helyett, az is jó.", 'hu');
+  van('alexa-lista-megosztas-gomb', "Alexa: If your household members can't see the list, look in the list's settings for a sharing or household option; the exact wording varies.", 'en');
+  van('alexa-lista-megosztas-gomb', "Alexa: Ha a háztartás többi tagja nem látja a listát, keresd meg a lista beállításai között a megosztási vagy háztartási lehetőséget.", 'hu');
+  van('alexa-lista-megosztas-gomb', "Alexa: Si los demás miembros del hogar no pueden ver la lista, busca una opción para compartirla o para el hogar en la configuración de la lista.", 'es');
+  van('utmutato-nem-latott-gombok', "App layouts vary by version, so this guide points to where things usually live rather than naming buttons we haven't seen.", 'en');
+  van('utmutato-nem-latott-gombok', "Az appok elrendezése verziónként eltérő, ezért ez az útmutató inkább azt mutatja meg, hol szoktak lenni a dolgok, mintsem konkrét gombneveket találna ki.", 'hu');
+  van('utmutato-nem-latott-gombok', "Esta guía señala dónde suele estar cada cosa en vez de nombrar botones que no hemos visto.", 'es');
+  nincs("## Step 2 — Check Follow Up Mode if there's no signal\nJoining Alexa+ turns Follow Up Mode on. 💬 Example: Alexa, turn on Follow Up Mode.", 'en');
+  nincs("Az Alexa+ bekapcsolásakor a Follow Up Mode is bekapcsol. Ha valaki kikapcsolta, elég ennyit mondani.", 'hu');
+  nincs("Alexa: tap **More**, then **Settings**, then **Your Profile**, and open **Voice ID**. Start with three actions.", 'en');
+  nincs("Alexa: Túl sokat akarsz egyszerre. Három művelettel kezdd.", 'hu');
+  nincs("La lista pertenece a la cuenta de Amazon con la que está registrado el Echo. Empieza con tres acciones.", 'es');
+});
+
 await t('✨ 12-29 Gemini 2. adag: fizetős képkészítés, „nem látja a visszajelzést”, másodperc×24, kitalált véleményrészlet, kijelentkezés (élő hibás mondatok)', () => {
   van('gemini-kep-fizetos', "- Access to Gemini. Image creation may sit behind a paid Google AI plan on some accounts, so check your plan if the image option is missing.", 'en');
   van('gemini-kep-fizetos', "Hozzáférés a Geminihez. Képgenerálás egyes fiókoknál csak fizetős Google AI-csomaggal érhető el.", 'hu');
