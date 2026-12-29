@@ -524,6 +524,12 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   van('ollama-wsl-kell', 'Az Ollama telepítője Windowson kérheti a **WSL** telepítésének vagy frissítésének engedélyezését is.', 'hu');
   van('ollama-wsl-kell', 'En Windows, Ollama necesita una versión moderna de WSL.', 'es');
   nincs('Ollama runs as a regular Windows app and does not need WSL.', 'en');
+  // 12-29: egy teljes útmutató épült a HuggingChat nem létező PDF-feltöltésére (a valódi mondatok)
+  van('huggingchat-pdf-feltoltes', 'Hugging Face has a free chat tool that reads any PDF you upload and answers plain-English questions about it.', 'en');
+  van('huggingchat-pdf-feltoltes', 'A Hugging Face-nek van egy ingyenes chates eszköze, amely beolvas bármilyen feltöltött PDF-et, és hétköznapi nyelven válaszol a kérdéseidre.', 'hu');
+  van('huggingchat-pdf-feltoltes', 'Hugging Face tiene una herramienta de chat gratuita que lee cualquier PDF que subas y responde preguntas en español sencillo sobre él.', 'es');
+  nincs('HuggingChat does not accept PDF uploads, only text files and images.', 'en');
+  nincs('Upload the PDF to your AI assistant and ask for the page number.', 'en');
   // helyes megfogalmazások
   nincs('Type =PY( in a cell, write the code, and press Ctrl+Enter.', 'en');
   nincs('=PY(xl("A1:D500", headers=True)', 'en');

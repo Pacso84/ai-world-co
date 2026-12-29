@@ -658,6 +658,17 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'huggingchat-pdf-feltoltes',
+    leiras: 'A Hugging Face csevegője (HuggingChat) „bármilyen feltöltött PDF-et elolvas” — nem: a fájlválasztója csak szöveget, JSON-t, XML-t, CSV-t és képet fogad (huggingface.co/chat élőben + github.com/huggingface/chat-ui src/lib/constants/mime.ts; 12-29 egy teljes útmutató épült rá).',
+    javitas: 'HuggingChat does not accept PDF uploads (only text, JSON, XML, CSV and images). For PDF questions, name an assistant whose own help page documents PDF upload.',
+    szovegben: /Hugging ?(?:Face|Chat)/u,
+    nyelvek: {
+      en: { mind: [/Hugging ?(?:Face|Chat)/u, /(?<![\p{L}])PDFs?(?![\p{L}])/u, alak(['upload', 'uploads', 'reads', 'drop', 'ask', 'attach'])], nem: [alak(["doesn't", 'does not', "can't", 'cannot', "don't", 'not'])] },
+      hu: { mind: [/Hugging ?(?:Face|Chat)/u, /(?<![\p{L}])PDF/u, alak(['feltöltesz', 'feltöltött', 'feltöltheted', 'töltsd', 'töltsd fel', 'elolvas', 'kérdezz', 'behúzni', 'csatold'])], nem: [alak(['nem', 'sem'])] },
+      es: { mind: [/Hugging ?(?:Face|Chat)/u, /(?<![\p{L}])PDFs?(?![\p{L}])/u, alak(['subas', 'subes', 'subir', 'sube', 'lee', 'pregunta', 'haz preguntas', 'adjunta'])], nem: [alak(['no'])] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',
