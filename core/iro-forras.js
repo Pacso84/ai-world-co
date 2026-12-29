@@ -31,18 +31,29 @@ import { forrasKulcs, hirfolyamSzovegOlvas, vazlatKivonat } from './forras-cache
  */
 export const FORRAS_LETOLTES_BE = true;
 
-export const DRAFT_FORRAS_MAX = 6000;       // egy hír forrásszövege a promptban (~1500 token)
-export const OSSZEVONT_FORRAS_MAX = 9000;   // összevont (több hírből álló) cikk forrásai együtt
-export const LETOLTES_MAX = 8000;           // ennyit tölt le / tisztít egy forrásból
+// 12-29: 6000 / 9000 / 8000 volt. Mérve: a decemberi 85 hírből 50 LEVÁGOTT forrásból készült (egy 4 hírből álló cikknél
+// hírenként 2250 karakter), így a hivatalos cikk vége (lépések, feltételek, GYIK) se az íróhoz, se a bíróhoz nem jutott el.
+export const DRAFT_FORRAS_MAX = 12000;      // egy hír forrásszövege a promptban (~3000 token)
+export const OSSZEVONT_FORRAS_MAX = 20000;  // összevont (több hírből álló) cikk forrásai együtt
+/** Ennyi forrást lát MINDEN ellenőrző lépés (bíró, vágó, ellentmondás-javító): az író teljes anyaga + az elválasztók. */
+export const ELLENOR_FORRAS_MAX = OSSZEVONT_FORRAS_MAX + 200;
+export const LETOLTES_MAX = 12000;          // ennyit tölt le / tisztít egy forrásból
 export const LETOLTES_KERET_MS = 150000;    // futásonkénti letöltési időkeret: ha elfogy, a többi hír a kivonatból készül
 export const ATFEDES_FIGYELMEZTET = 15;     // ennyi egymást követő közös szótól NAPLÓSOR (nem blokkol)
 
 const ELVALASZTO = '\n\n---\n\n';           // ugyanaz, mint a régi source_snippet-ben
 
-/** Vázlatonkénti plafon a promptban: 1 hír → 6000; több hír → együtt legfeljebb 9000. */
-export function forrasKeret(db) {
-  const n = Math.max(1, Math.floor(Number(db) || 1));
-  return Math.min(DRAFT_FORRAS_MAX, Math.floor(OSSZEVONT_FORRAS_MAX / n));
+/**
+ * Hírenkénti keret a promptban a szövegek hossza szerint: egy hír legfeljebb DRAFT_FORRAS_MAX, együtt legfeljebb
+ * OSSZEVONT_FORRAS_MAX. Amit egy rövid forrás nem használ ki, azt a hosszabbak kapják meg (nem vész el, mint az egyenlő osztásnál).
+ */
+export function forrasElosztas(hosszak) {
+  const ker = (hosszak || []).map(h => Math.min(DRAFT_FORRAS_MAX, Math.max(0, Math.floor(Number(h) || 0))));
+  const ki = ker.map(() => 0);
+  let marad = OSSZEVONT_FORRAS_MAX;
+  const sor = ker.map((h, i) => i).sort((a, b) => ker[a] - ker[b]);   // a legrövidebbtől: a maradéka továbbmegy
+  sor.forEach((i, k) => { ki[i] = Math.min(ker[i], Math.floor(marad / (sor.length - k))); marad -= ki[i]; });
+  return ki;
 }
 
 /**
@@ -87,7 +98,6 @@ export async function vazlatForras(d, { letoltesBe = FORRAS_LETOLTES_BE, letolto
  */
 export async function cikkForrasai(lista, { ido = { maradekMs: LETOLTES_KERET_MS }, letoltesBe = FORRAS_LETOLTES_BE, letolto = forrasLetoltes, opciok = {}, most = Date.now } = {}) {
   const vazlatok = Array.isArray(lista) ? lista : [];
-  const keret = forrasKeret(vazlatok.length);
   const reszek = [];
   for (let i = 0; i < vazlatok.length; i++) {
     const szabad = letoltesBe && !(ido.maradekMs <= 0);
@@ -103,8 +113,10 @@ export async function cikkForrasai(lista, { ido = { maradekMs: LETOLTES_KERET_MS
       else if (!tisztaUrl(vazlatok[i]?.link)) hiba = 'nincs http(s) link';
     }
     const letoltve = !!f.letoltes?.ok && (f.via === 'html' || f.via === 'rss');   // a letöltött szöveg került a promptba
-    reszek.push({ text: String(f.text || '').slice(0, keret).trimEnd(), via: f.via, hiba, letoltve });
+    reszek.push({ text: String(f.text || ''), via: f.via, hiba, letoltve });
   }
+  const keret = forrasElosztas(reszek.map(r => r.text.length));
+  reszek.forEach((r, i) => { r.text = r.text.slice(0, keret[i]).trimEnd(); });
   return { reszek, osszes: forrasOsszefuz(reszek.map(r => r.text)) };
 }
 
@@ -147,7 +159,7 @@ export function cikkKivonatSzoveg(lista) {
 /** A cikk forrásszövege EGY sztringben — a `_meta.source_text` és a bíró ezt kapja. */
 export function forrasOsszefuz(szovegek) {
   // A darabok már a keretre vágva jönnek (cikkForrasai) → ez csak védőkorlát (+ az elválasztók helye).
-  return (szovegek || []).map(s => String(s || '').trim()).filter(Boolean).join(ELVALASZTO).slice(0, OSSZEVONT_FORRAS_MAX + 200);
+  return (szovegek || []).map(s => String(s || '').trim()).filter(Boolean).join(ELVALASZTO).slice(0, ELLENOR_FORRAS_MAX);
 }
 
 // ── EREDETISÉG: szó szerinti átfedés a cikk és a forrás között ──────

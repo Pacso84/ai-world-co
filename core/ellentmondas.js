@@ -12,6 +12,7 @@
 // ===================================================================
 import { forrasbanVan } from './iro-minoseg.js';
 import { vanAr } from './ar-tilalom.js';
+import { ELLENOR_FORRAS_MAX } from './iro-forras.js';
 
 /** Kapcsoló: false → a lépés kimarad. */
 export const ELLENTMONDAS_BE = true;
@@ -61,7 +62,7 @@ export async function ellentmondasJavito({ md, forras = '', ask, be = ELLENTMOND
   if (g) ki.vissza.push(`The writer corrects itself in the published text: "${g}". Write the final sentence only.`);
   if (String(forras).trim().length < 300) return ki;
   try {
-    const f = String(forras).slice(0, 10000);
+    const f = String(forras).slice(0, ELLENOR_FORRAS_MAX);
     const r = await ask(`OFFICIAL SOURCE:\n${f}\n\nARTICLE:\n${md}`, { agentName: 'guide', systemPrompt: ELLENTMONDAS_PROMPT, maxTokens: 3000, jsonMode: true, tiszta: true });
     ki.koltseg = r?.costUsd || 0;
     const lista = jsonBol(r?.text)?.wrong;

@@ -11,8 +11,8 @@
 
 import assert from 'assert/strict';
 import {
-  FORRAS_LETOLTES_BE, DRAFT_FORRAS_MAX, OSSZEVONT_FORRAS_MAX, LETOLTES_MAX, ATFEDES_FIGYELMEZTET,
-  forrasKeret, vazlatForras, cikkForrasai, forrasOsszefuz, leghosszabbKozosSzosor, cikkForrasMeta, cikkKivonatSzoveg
+  FORRAS_LETOLTES_BE, DRAFT_FORRAS_MAX, OSSZEVONT_FORRAS_MAX, ELLENOR_FORRAS_MAX, LETOLTES_MAX, ATFEDES_FIGYELMEZTET,
+  forrasElosztas, vazlatForras, cikkForrasai, forrasOsszefuz, leghosszabbKozosSzosor, cikkForrasMeta, cikkKivonatSzoveg
 } from './iro-forras.js';
 import { forrasKulcs } from './forras-cache.js';
 import { MIN_FORRAS } from './friss-tenyellenorzes.js';
@@ -37,7 +37,7 @@ function hamisLetolto(eredmeny) {
   f.hivasok = hivasok;
   return f;
 }
-const SIKER = { ok: true, status: 200, via: 'html', text: HOSSZU(7000), hiba: null };
+const SIKER = { ok: true, status: 200, via: 'html', text: HOSSZU(25000), hiba: null };
 const BUKAS = { ok: false, status: 403, via: null, text: '', hiba: 'HTTP 403' };
 
 const vazlat = (extra = {}) => ({ title: 'New feature', link: 'https://openai.com/index/x', content_snippet: KIVONAT, content_full: KIVONAT, ...extra });
@@ -57,14 +57,27 @@ await t('🔌 kikapcsolva (letoltesBe:false) tényleg NINCS letöltés, és a na
   assert.equal(r.reszek[0].hiba, 'a letöltés ki van kapcsolva');
 });
 
-await t('keret: 1 hír → 6000, összevont cikk → együtt legfeljebb 9000', () => {
-  assert.equal(DRAFT_FORRAS_MAX, 6000);
-  assert.equal(OSSZEVONT_FORRAS_MAX, 9000);
-  assert.equal(forrasKeret(1), 6000);
-  assert.equal(forrasKeret(2), 4500);
-  assert.equal(forrasKeret(3), 3000);
-  assert.equal(forrasKeret(0), 6000);
-  assert.equal(forrasKeret(undefined), 6000);
+await t('keret: egy hír ≤ 12000, együtt ≤ 20000; a rövid forrás maradéka a hosszabbaké', () => {
+  assert.equal(DRAFT_FORRAS_MAX, 12000);
+  assert.equal(OSSZEVONT_FORRAS_MAX, 20000);
+  assert.deepEqual(forrasElosztas([9000]), [9000], 'egy átlagos hivatalos cikk (D-ID, 12-29: ~9000 kar.) nem vágódhat el');
+  assert.deepEqual(forrasElosztas([30000]), [12000]);
+  assert.deepEqual(forrasElosztas([12000, 12000]), [10000, 10000]);
+  assert.deepEqual(forrasElosztas([12000, 2000, 1000]), [12000, 2000, 1000], 'a rövid források maradékát a hosszú kapja');
+  const negy = forrasElosztas([8000, 8000, 8000, 8000]);
+  assert.ok(negy.every(x => x === 5000), '4 hír (Picsart, 12-29): hírenként 2250 volt');
+  assert.ok(forrasElosztas([12000, 7000, 7000, 400]).reduce((a, b) => a + b) <= OSSZEVONT_FORRAS_MAX);
+  assert.deepEqual(forrasElosztas([]), []);
+});
+
+await t('🔴 minden ellenőrző lépés UGYANANNYI forrást lát, mint az író (különben a helyes részlet „kitalált”)', async () => {
+  const { readFileSync } = await import('node:fs');
+  assert.ok(ELLENOR_FORRAS_MAX >= OSSZEVONT_FORRAS_MAX + 4 * 7);
+  for (const f of ['truth-gate.js', 'ellentmondas.js', 'iro-minoseg.js']) {
+    const s = readFileSync(new URL(`./${f}`, import.meta.url), 'utf-8');
+    assert.match(s, /ELLENOR_FORRAS_MAX/, f);
+    assert.doesNotMatch(s, /String\(forras\)\.slice\(0, \d+\)/, `${f}: saját, beégetett forrás-korlát`);
+  }
 });
 
 // ── (a) → (b) → (c) ────────────────────────────────────────────────
@@ -79,15 +92,15 @@ await t('(a) a hírfolyam teljes szövege (≥ MIN_FORRAS) → azt kapja, letöl
   assert.equal(r.letoltes, null);
 });
 
-await t('(b) rövid hírfolyam-szöveg + link → letöltés (levágott link, maxChars 8000)', async () => {
+await t('(b) rövid hírfolyam-szöveg + link → letöltés (levágott link, LETOLTES_MAX)', async () => {
   const l = hamisLetolto(SIKER);
   const r = await vazlatForras(vazlat({ link: '  https://blog.dropbox.com/topics/news/x ' }), { letolto: l });
   assert.equal(l.hivasok.length, 1);
   assert.equal(l.hivasok[0].url, 'https://blog.dropbox.com/topics/news/x');
   assert.equal(l.hivasok[0].opts.maxChars, LETOLTES_MAX);
-  assert.equal(LETOLTES_MAX, 8000);
+  assert.equal(LETOLTES_MAX, 12000);
   assert.equal(r.via, 'html');
-  assert.equal(r.text.length, 7000);
+  assert.equal(r.text.length, SIKER.text.length);
   assert.equal(r.letoltes.ok, true);
 });
 
@@ -151,18 +164,18 @@ await t('(c) ha a rövid hírfolyam-szöveg hosszabb a kivonatnál, azt kapja', 
 });
 
 // ── egy cikk forrásai ───────────────────────────────────────────────
-await t('egy hír: a prompt legfeljebb 6000 karaktert kap', async () => {
+await t('egy hír: a prompt legfeljebb DRAFT_FORRAS_MAX karaktert kap', async () => {
   const r = await cikkForrasai([vazlat()], { letolto: hamisLetolto(SIKER) });
   assert.equal(r.reszek.length, 1);
-  assert.ok(r.reszek[0].text.length <= 6000 && r.reszek[0].text.length >= 5990, String(r.reszek[0].text.length));
+  assert.ok(r.reszek[0].text.length <= DRAFT_FORRAS_MAX && r.reszek[0].text.length >= DRAFT_FORRAS_MAX - 10, String(r.reszek[0].text.length));
   assert.equal(r.reszek[0].letoltve, true);
   assert.equal(r.reszek[0].hiba, null);
   assert.equal(r.osszes, r.reszek[0].text);
 });
 
-await t('összevont cikk (2 hír): darabonként 4500, együtt ≤ 9000 + elválasztó', async () => {
+await t('összevont cikk (2 hír): darabonként a keret fele, együtt ≤ 20000 + elválasztó', async () => {
   const r = await cikkForrasai([vazlat(), vazlat({ link: 'https://openai.com/index/y' })], { letolto: hamisLetolto(SIKER) });
-  for (const x of r.reszek) assert.ok(x.text.length <= 4500 && x.text.length >= 4490, String(x.text.length));
+  for (const x of r.reszek) assert.ok(x.text.length <= 10000 && x.text.length >= 9990, String(x.text.length));
   assert.equal(r.osszes, r.reszek[0].text + '\n\n---\n\n' + r.reszek[1].text);
   assert.ok(r.osszes.length <= OSSZEVONT_FORRAS_MAX + 200);
 });

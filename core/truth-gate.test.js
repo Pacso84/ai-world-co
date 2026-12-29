@@ -182,7 +182,7 @@ latottPrompt = '';
 await truthGate(hir('x', { source_link: 'https://openai.com/index/mas', source_snippet: 'RÖVID KIVONAT' }), { ask: figyelo, fetcher: nincsLink });
 assert.ok(latottPrompt.includes('RÖVID KIVONAT'), 'gyorsítótár nélkül nem a kivonatra esik vissza');
 latottPrompt = '';
-forrasCacheIr(forrasKulcs(['https://openai.com/index/hosszu']), 'y'.repeat(20000));
+forrasCacheIr(forrasKulcs(['https://openai.com/index/hosszu']), 'y'.repeat(BIRO_FORRAS_MAX + 5000));
 await truthGate(hir('x', { source_link: 'https://openai.com/index/hosszu' }), { ask: figyelo, fetcher: nincsLink });
 assert.ok(latottPrompt.includes('y'.repeat(BIRO_FORRAS_MAX)) && !latottPrompt.includes('y'.repeat(BIRO_FORRAS_MAX + 1)), 'a bíró forrásszövegének nincs plafonja');
 delete process.env.FORRAS_CACHE_DIR;

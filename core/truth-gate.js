@@ -20,6 +20,7 @@ import { peldaBlokkNelkul, csalasTenyTar } from './csalas-sablon.js';   // 🛡�
 import { hetiForras } from './heti-forras.js';   // 📰 2026-12-20 a heti cikk forrása: a belinkelt saját cikkeink
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { ELLENOR_FORRAS_MAX } from './iro-forras.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -29,7 +30,7 @@ const PROBE_TIMEOUT_MS = 8000;
 const MAX_PROBES = 8;           // linkpróba-plafon cikkenként (költség: $0, de idő)
 // A bíró forrásszövegének plafonja (2026-11-01): az író összevont cikknél is legfeljebb ennyit kap
 // (core/iro-forras.js OSSZEVONT_FORRAS_MAX + az elválasztók). Régen 3000 volt — a kivonathoz elég.
-export const BIRO_FORRAS_MAX = 9200;
+export const BIRO_FORRAS_MAX = ELLENOR_FORRAS_MAX;
 // Saját + nyilvánvalóan mindig-élő domainek: próbát sem érdemelnek
 const SKIP_HOSTS_RX = /(^|\.)aiworldhq\.com$|(^|\.)aiworldco\.pages\.dev$|^localhost$/i;
 

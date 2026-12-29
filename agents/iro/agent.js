@@ -41,7 +41,7 @@ import { publishedSourceKeys, isAlreadyWritten } from '../../core/source-lock.js
 import { planWriteOrder } from '../../core/draft-clusters.js';
 import { clusterDrafts } from '../../core/cluster-runner.js';
 import { tartalomKapcsolok } from '../../core/content-switches.js';
-import { cikkForrasai, cikkForrasMeta, cikkKivonatSzoveg, leghosszabbKozosSzosor, LETOLTES_KERET_MS, ATFEDES_FIGYELMEZTET, OSSZEVONT_FORRAS_MAX } from '../../core/iro-forras.js';   // 🔎 2026-11-01 forrásszöveg
+import { cikkForrasai, cikkForrasMeta, cikkKivonatSzoveg, leghosszabbKozosSzosor, LETOLTES_KERET_MS, ATFEDES_FIGYELMEZTET, ELLENOR_FORRAS_MAX } from '../../core/iro-forras.js';   // 🔎 2026-11-01 forrásszöveg
 import { forrasCacheIr, cikkForrasSzovege, cikkKivonat, cikkKivonatIr, vazlatKivonat } from '../../core/forras-cache.js';   // 🔎 a szöveg git-en KÍVÜL
 import { tisztaUrl } from '../../core/forras-letoltes.js';
 import { csalasSzetvalaszt } from '../../core/csalas-figyelo.js';   // 🛡️ 2026-11-24 csalás-figyelő 6. rész
@@ -766,7 +766,7 @@ async function reworkArticle(rejectedData, brandContext) {
   // 📰 A heti összefoglaló forrása a belinkelt saját cikkek teljes szövege (12-20: forrás nélkül a „GPT-Live-1.2”-t
   // a modell rossz névre cserélte) — a saját cikkeknél a „ne másold a mondatait” helyett a tények egyezése a lényeg.
   const heti = hetiForras(rejectedData);
-  const forras = heti ? '' : String(cikkForrasSzovege(rejectedData._meta) || cikkKivonat(rejectedData._meta) || '').trim().slice(0, OSSZEVONT_FORRAS_MAX);
+  const forras = heti ? '' : String(cikkForrasSzovege(rejectedData._meta) || cikkKivonat(rejectedData._meta) || '').trim().slice(0, ELLENOR_FORRAS_MAX);
   const forrasBlokk = heti
     ? `\nFACT BASE — the articles from our own site that this roundup summarizes (already fact-checked; use their exact product names, versions and figures, and never replace a name with one that is not here; if the reviewer calls something invented but it appears below, KEEP it):\n${heti.sourceText}\n`
     : forras

@@ -10,6 +10,7 @@
 //
 // Mindkettő NYITVA bukik: ha a hívás nem sikerül, minden a régi úton megy tovább. Tiszta függvények, az `ask` kívülről jön.
 import { vanAr } from './ar-tilalom.js';
+import { ELLENOR_FORRAS_MAX } from './iro-forras.js';
 
 export const HIR_HASZON_BE = true;     // ⏪ false = minden hír megíródik, mint 12-28 előtt
 export const VALODI_PROBA_BE = true;   // ⏪ false = nincs valódi válasz az útmutatókban
@@ -273,7 +274,7 @@ export async function kitalalasVago({ md, forras = '', ask, be = KITALALAS_VAGO_
   const semmi = { md, torolt: [], vissza: [], koltseg: 0 };
   if (!be) return semmi;
   try {
-    const r = await ask(`${forras ? `OFFICIAL SOURCE:\n${String(forras).slice(0, 10000)}\n\n` : 'There is NO official source for this article.\n\n'}ARTICLE:\n${md}`, { agentName: 'guide', systemPrompt: VAGO_PROMPT, maxTokens: 2500, jsonMode: true, tiszta: true });
+    const r = await ask(`${forras ? `OFFICIAL SOURCE:\n${String(forras).slice(0, ELLENOR_FORRAS_MAX)}\n\n` : 'There is NO official source for this article.\n\n'}ARTICLE:\n${md}`, { agentName: 'guide', systemPrompt: VAGO_PROMPT, maxTokens: 2500, jsonMode: true, tiszta: true });
     let koltseg = r?.costUsd || 0;
     const lista = jsonBol(r?.text)?.invented;
     if (!Array.isArray(lista) || !lista.length) return { ...semmi, koltseg };
@@ -281,7 +282,7 @@ export async function kitalalasVago({ md, forras = '', ask, be = KITALALAS_VAGO_
     if (!mondatok.length) return { ...semmi, koltseg };
     const eredeti = md, igazolt = [], szukitett = [];
     if (forras) {
-      const b = await ask(`OFFICIAL SOURCE:\n${String(forras).slice(0, 10000)}\n\nSENTENCES:\n${mondatok.map((m, i) => `${i + 1}. ${m}`).join('\n')}`, { agentName: 'guide', systemPrompt: BIZONYITEK_PROMPT, maxTokens: 3000, jsonMode: true, tiszta: true });
+      const b = await ask(`OFFICIAL SOURCE:\n${String(forras).slice(0, ELLENOR_FORRAS_MAX)}\n\nSENTENCES:\n${mondatok.map((m, i) => `${i + 1}. ${m}`).join('\n')}`, { agentName: 'guide', systemPrompt: BIZONYITEK_PROMPT, maxTokens: 3000, jsonMode: true, tiszta: true });
       koltseg += b?.costUsd || 0;
       const valasz = jsonBol(b?.text)?.checked;
       mondatok = mondatok.filter((m, i) => {
