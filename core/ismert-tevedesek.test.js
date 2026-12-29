@@ -547,6 +547,26 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('💬 12-29 ChatGPT 2. adag: képet is lát, utána tud nézni, kitalált válasz-elemek (élő hibás mondatok)', () => {
+  van('chatgpt-nem-lat-kepet', "The key limit: ChatGPT cannot see you, so its guess is only as good as your description.", 'en');
+  van('chatgpt-nem-lat-kepet', "A legfontosabb korlát: a ChatGPT nem lát téged, ezért a tippje csak annyira jó, amennyire pontosan leírod magad.", 'hu');
+  van('chatgpt-nem-lat-kepet', "La principal limitación es que ChatGPT no puede verte, así que su estimación depende de la calidad de tu descripción.", 'es');
+  van('chatgpt-nem-tud-utananezni', "ChatGPT can only compare the text you paste. It can't confirm whether your original facts are true.", 'en');
+  van('chatgpt-nem-tud-utananezni', "ChatGPT can adjust a draft quickly, but it cannot know your real life unless you tell it, and it cannot check today's news on its own unless the tool you are using has that feature.", 'en');
+  van('chatgpt-nem-tud-utananezni', "A ChatGPT csak a beillesztett szöveget tudja összehasonlítani.", 'hu');
+  van('chatgpt-nem-tud-utananezni', "A ChatGPT nem ismeri a valódi életedet, hacsak el nem mondod neki, és magától a mai híreket sem tudja ellenőrizni.", 'hu');
+  van('chatgpt-nem-tud-utananezni', "ChatGPT solo puede comparar el texto que pegas.", 'es');
+  van('chatgpt-nem-tud-utananezni', "ChatGPT no puede conocer tu vida real a menos que se la cuentes, ni puede comprobar por sí solo las noticias de hoy.", 'es');
+  van('chatgpt-kitalalt-valasz-elemek', "ChatGPT: your paragraph appears in the chat and a \"typing…\" indicator shows up below it.", 'en');
+  van('chatgpt-kitalalt-valasz-elemek', "ChatGPT: Copy it with the **Copy** button at the top of the message, then paste into your notes.", 'en');
+  van('chatgpt-kitalalt-valasz-elemek', "ChatGPT: a bekezdésed megjelenik a beszélgetésben, és alatta feltűnik a „gépel…” jelzés.", 'hu');
+  van('chatgpt-kitalalt-valasz-elemek', "ChatGPT: Másold ki az üzenet tetején található **Másolás** gombbal.", 'hu');
+  van('chatgpt-kitalalt-valasz-elemek', "ChatGPT: Cópialo con el botón **Copy** en la parte superior del mensaje.", 'es');
+  nincs("ChatGPT can look at photos too, but this method works without sending it a picture of your face. In a writing block, select **Copy**.", 'en');
+  nincs("A ChatGPT fotót is meg tud nézni, de ehhez a módszerhez nem kell képet küldened. Szövegblokknál válaszd a **Másolás** lehetőséget.", 'hu');
+  nincs("ChatGPT también puede mirar fotos. En un bloque de texto, selecciona **Copiar**.", 'es');
+});
+
 await t('💬 12-29 ChatGPT 1. adag: fotószerkesztés, webes keresés, kitalált feliratok, College Planner (élő hibás mondatok)', () => {
   van('chatgpt-fotot-nem-szerkeszt', "You can ask ChatGPT how to brighten a photo. It cannot edit your photo for you, and it can only see a picture if your app lets you attach one.", 'en');
   van('chatgpt-fotot-nem-szerkeszt', "**Expecting ChatGPT to edit the photo.** It can explain the steps, but it can't change the picture on your phone.", 'en');

@@ -89,7 +89,8 @@ export function vazlatAdat(md, lang = 'en') {
   // beírandó szövegként jelent meg.
   const pelda = s.split('\n').find(l => /^\s*>?\s*💬/.test(l));
   if (pelda && IR_IGE[nyelv].test(szoveg)) {
-    const q = pelda.match(/[`"“„«]([^`"”»]{8,})[`"”»]/);
+    // `…` közt a prompt a ZÁRÓ `-ig tart: a belső idézőjel nem a vége (12-29: „Mit jelent a „kontextusablak” maradt a rajzon).
+    const q = pelda.match(/`([^`]{8,})`/) || pelda.match(/[`"“„«]([^`"”»]{8,})[`"”»]/);
     if (q && tiszta(q[1]).split(' ').length >= 4 && !NARRATIVA.test(tiszta(q[1]))) {
       let t = tiszta(q[1]);
       if (t.length > 64) t = t.slice(0, 61).replace(/\s+\S*$/, '') + '…';

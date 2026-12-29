@@ -109,6 +109,15 @@ t('ha a rangsorban nincs azonos eszköz → a legfrissebb azonos eszközös; ha 
   assert.equal(kovetkezoUtmutato(G('b', ''), [G('m1', ''), G('m2', ''), { slug: 'n', isGuide: false }], []), null, 'hírt nem ajánl');
 });
 
+t('🔑 12-29: a promptban lévő belső idézőjel nem vágja el a rajz szövegét (élő minta, hu/es)', () => {
+  const cimke = (md, l) => vazlatAdat(md, l)?.szoveg || '';
+  const lap = (szoveg, sor) => `${szoveg}\n\n${sor}\n`;
+  const hu = cimke(lap('Egyetlen homályos szó az egész összefoglalót elronthatja. Kérdezz rá külön, és azt is kérdezd meg, meddig igaz a hasonlat.', '💬 Példa: `Mit jelent a „kontextusablak”? Magyarázd el egy mondatban, hétköznapi hasonlattal.`'), 'hu');
+  assert.match(hu, /„kontextusablak”/, hu);
+  const es = cimke(lap('Un solo término sin explicar puede estropear todo el resumen. Pregunta por él aparte y pide también los límites de la comparación.', '💬 Ejemplo: `¿Qué significa «ventana de contexto»? Explícalo en una frase.`'), 'es');
+  assert.match(es, /«ventana de contexto»/, es);
+});
+
 t('🔑 a honlap TÉNYLEG használja, és mindkettő KIKAPCSOLHATÓ a config.json-ból', () => {
   const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
   assert.match(b, /import \{ vazlatHtml \} from '\.\.\/core\/guide-sketch\.js';/);

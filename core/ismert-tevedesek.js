@@ -1142,6 +1142,39 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'chatgpt-nem-lat-kepet',
+    leiras: 'ChatGPT: „nem lát téged, csak a szavaidból tud dolgozni” — félrevezető: képet minden csomagban, az ingyenesben is fogad (help.openai.com/en/articles/8400551, 12-29). Helyesen: fotó nélkül is megy, és a lámpafény vagy szűrő félrevezethet.',
+    javitas: 'ChatGPT accepts photos on all plans, including Free (+ icon > Add photos & files). Do not say it cannot see the reader; say that this method works without a photo and that lighting can mislead.',
+    szovegben: /ChatGPT/u,
+    nyelvek: {
+      en: { mind: [/ChatGPT (?:cannot|can['’]t) see (?:you|pictures|photos|images)\b/iu] },
+      hu: { mind: [/ChatGPT nem lát(?:ja)? (?:téged|a (?:képeket|fotókat)|képeket|fotókat)/iu] },
+      es: { mind: [/ChatGPT no puede (?:verte|ver (?:fotos|imágenes))/iu] }
+    }
+  },
+  {
+    id: 'chatgpt-nem-tud-utananezni',
+    leiras: 'ChatGPT: „csak a beillesztett szöveget látja, tényt nem tud ellenőrizni / a mai híreket nem tudja megnézni” — elavult: minden csomagban tud keresni a weben, forráslinkkel (help.openai.com/en/articles/9237897, 12-29).',
+    javitas: 'ChatGPT can search the web on all plans and link its sources. Do not say it can only work with pasted text or cannot check news or facts; say the linked source must be opened and checked.',
+    szovegben: /ChatGPT/u,
+    nyelvek: {
+      en: { mind: [/ChatGPT can only compare the text you paste|(?:it|ChatGPT) (?:cannot|can['’]t) (?:check today['’]s news|confirm whether your original facts)/iu] },
+      hu: { mind: [/ChatGPT csak a beillesztett szöveget tudja|a mai híreket sem tudja ellenőrizni/iu] },
+      es: { mind: [/ChatGPT solo puede comparar el texto que pegas|ni puede comprobar por sí solo las noticias de hoy/iu] }
+    }
+  },
+  {
+    id: 'chatgpt-kitalalt-valasz-elemek',
+    leiras: 'ChatGPT: kitalált képernyőelemek a válasz körül („typing…” jelzés, Másolás gomb az üzenet TETEJÉN) — a súgó a szövegblokk Copy gombját írja le (help.openai.com/en/articles/20001246, 12-29).',
+    javitas: 'Do not describe a "typing…" indicator or a Copy button at the top of a ChatGPT message. A draft in a writing block has a Copy option; otherwise select the text and copy it.',
+    szovegben: /ChatGPT/u,
+    nyelvek: {
+      en: { mind: [/["“]typing(?:…|\.\.\.)["”] indicator|Copy(?:\*\*)? button at the top of the message/iu] },
+      hu: { mind: [/„gépel(?:…|\.\.\.)[”"] jelzés|az üzenet tetején található (?:\*\*)?(?:Másolás|Copy)/iu] },
+      es: { mind: [/botón (?:\*\*)?Cop(?:y|iar)(?:\*\*)? en la parte superior del mensaje/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',
