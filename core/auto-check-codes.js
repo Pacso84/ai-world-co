@@ -69,6 +69,9 @@ export const BLOCKING_CODES = Object.freeze([
   // MANY_UNKNOWNS (2026-12-29, user: „kellenek szabályok is, hogy ne forduljanak elő még egyszer!”): 3+ mondat csak azt írja,
   // mi nem ismert (Skydive: 9). Mérve: 379 élő hírből 0 jelzés a javítás után (core/hiany-halmozas.js).
   'MANY_UNKNOWNS',
+  // PLAN_NOT_NAMED (2026-12-29, ugyanaz a kérés): a forrás csomaghoz köti a funkciót, a cikk nem szól róla
+  // (core/csomag-hiany.js). Mérve: 66 élő Google Workspace-cikkből 4 (javítva).
+  'PLAN_NOT_NAMED',
   // GUIDE_UI_NOT_IN_HELP (2026-11-11, hír-elsőbbség 3. rész, user: „CSAK hivatalos súgóból”): a HIVATALOS
   // SÚGÓCIKKBŐL írt útmutató 2+ magabiztos gomb-/menünevet állít, ami a súgóban nincs (core/sugo-parositas.js).
   'GUIDE_UI_NOT_IN_HELP',
@@ -212,6 +215,9 @@ const LESSON_TEXT = Object.freeze({
   MANY_UNKNOWNS:
     'The article spent three or more sentences on what the announcement does not say. Readers learn nothing from that. '
     + 'Write what the source does say and leave the rest out; with too little material, write a short news piece instead of a how-to.',
+  PLAN_NOT_NAMED:
+    'The source limits the feature to certain plans, but the article never said so, and readers looked for a button they cannot have. '
+    + 'Read the "Availability" part of the source and name the plans in one sentence.',
   UI_NOT_IN_SOURCE:
     'The news article named buttons, menus or screens that its official source never mentions — the steps were written '
     + 'from memory. In a news article, describe only what the source shows. If the source gives no click-by-click steps, '
@@ -289,6 +295,7 @@ const HU_NEV = Object.freeze({
   WRONG_ANNOUNCER: 'rossz cég a bejelentő helyén',
   FALSE_UNKNOWN: 'hamis „nem közölték” állítás',
   MANY_UNKNOWNS: 'túl sok „nem közölték” mondat',
+  PLAN_NOT_NAMED: 'a cikk nem írja le, melyik csomag kell hozzá',
   UI_NOT_IN_SOURCE: 'a forrásban nem szereplő gomb- és menünevek',
   SCAM_TEMPLATE_MISSING: 'hiányos csalás-sablon',
   SCAM_EXAMPLE_UNSAFE: 'nem biztonságos csalás-példa',

@@ -626,6 +626,49 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'meet-recordings-regi-mappa',
+    leiras: 'A Google Meet a „Meet Recordings” mappába ment — 2026-07-22 óta a „Google Meet” mappába, értekezletenkénti almappákba; a régi neve „Legacy Meet Recordings” (workspaceupdates.googleblog.com/2026/07/google-meet-now-organizes-…; 12-29 élő cikkben).',
+    javitas: 'Since July 2026, Google Meet saves recordings, transcripts and notes in a "Google Meet" folder with one subfolder per meeting; the old "Meet Recordings" folder is now "Legacy Meet Recordings" inside it.',
+    nyelvek: {
+      en: { mind: [/(?:folder called|folder named|saves?|saved|click into|open)(?![\p{L}])[^.]*(?<!Legacy )Meet Recordings/iu], nem: [alak(['before', 'previously', 'used to', 'legacy', 'old', 'older', 'renamed', 'renames'])] },
+      hu: { mind: [/(?<!Legacy )Meet Recordings\W{0,4}\s+(?:nevű )?mapp/iu], nem: [alak(['előtt', 'korábban', 'legacy', 'régi', 'régebbi', 'átnevezi', 'átnevezte'])] },
+      es: { mind: [/(?:carpeta (?:llamada )?|guarda[^.]*|clic en |dentro de )\W{0,4}Meet Recordings/iu], nem: [alak(['antes', 'legacy', 'antigua', 'antiguas', 'cambia el nombre'])] }
+    }
+  },
+  {
+    id: 'gmail-nem-jelzi-a-titkos-masolatot',
+    leiras: 'A Gmail „nem jelzi, ha titkos másolatban kaptad a levelet” — 2026-07-30 óta a „Válasz mindenkinek” előtt figyelmeztet, ha a címed nincs a To/CC mezőben (workspaceupdates.googleblog.com/2026/07; 12-29 élő cikkben).',
+    javitas: 'Since July 2026, Gmail shows a banner before Reply All when your address is not in the To or CC field (for example when you were BCC\'d).',
+    szovegben: /Gmail/u,
+    nyelvek: {
+      en: { mind: [/(?:don['’]t|does ?n['’]t|do(?:es)?\W{0,3}not\W{0,3})\s*(?:specifically )?(?:flag|tell|warn|show)[^.]*BCC/iu] },
+      hu: { mind: [/nem\W{0,3}\s*(?:jelz|figyelmeztet|mutat)[^.]*(?:BCC|titkos másolat)/iu] },
+      es: { mind: [/(?<![\p{L}])no\W{0,3}\s*(?:te )?(?:indican?|dicen?|avisan?|advierten?|muestran?)(?![\p{L}])[^.]*(?:CCO|BCC)/iu] }
+    }
+  },
+  {
+    id: 'forms-kviz-nem-olvas-fajlt',
+    leiras: 'A Gemini a Google Formsban „nem tud fájlból kérdést írni” — 2026-07-30 óta Drive-fájlokra (Docs, Slides, PDF) is lehet hivatkozni (workspaceupdates.googleblog.com/2026/07/use-gemini-in-google-forms-to-quickly-create-a-new-quiz.html; 12-29 élő cikkben).',
+    javitas: 'Help me create in Google Forms can use Google Drive files (Docs, Slides, PDFs) that you reference in the prompt as sources for a quiz.',
+    szovegben: /Forms|Űrlap|Formularios/u,
+    nyelvek: {
+      en: { mind: [/Gemini (?:can['’]t|cannot|can not) (?:pull|read|use|take)[^.]*(?:Google Doc|PDF|Slides?)/iu] },
+      hu: { mind: [/Gemini nem tud[^.]*(?:Google Doc|PDF|dia)/iu] },
+      es: { mind: [/Gemini no puede (?:sacar|leer|usar|extraer)[^.]*(?:Google Doc|PDF|Presentaciones)/iu] }
+    }
+  },
+  {
+    id: 'ollama-wsl-kell',
+    leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
+    javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',
+    szovegben: /Ollama/u,
+    nyelvek: {
+      en: { mind: [/(?:needs?|requires?|relies on|install or update|finish setting up|hangs on)(?![\p{L}])[^.]*(?<![\p{L}])WSL(?![\p{L}])/iu], nem: [alak(["doesn't", 'does not', 'no longer', 'without'])] },
+      hu: { mind: [/(?<![\p{L}])WSL(?![\p{L}])[^.]*(?:igényl|kell|telepítésének|beállítása|lépcső)/iu], nem: [alak(['nem kell', 'nem igényel', 'nélkül'])] },
+      es: { mind: [/(?:necesita|requiere|instalar o actualizar|configurar|paso de)(?![\p{L}])[^.]*(?<![\p{L}])WSL(?![\p{L}])/iu], nem: [alak(['no necesita', 'no requiere', 'sin'])] }
+    }
+  },
+  {
     id: 'sora-hasznalhato-eszkoz',
     leiras: 'A Sora a ma használható videókészítők között (Runway, Pika, Veo, Kling mellett) — az OpenAI megszüntette, a web és az app 2026-04-26-án leállt (help.openai.com/en/articles/20001152; 12-28).',
     javitas: 'OpenAI discontinued Sora (web and app ended April 26, 2026) — never list it among AI video tools the reader can use.',

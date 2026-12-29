@@ -503,6 +503,27 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   van('ai-mode-labs-feliratkozas', 'Ha nem látod az AI Mode-ot, lehet, hogy a Google Labs-on keresztül kell bekapcsolnod.', 'hu');
   van('ai-mode-labs-feliratkozas', 'Si no ves AI Mode, puede que tengas que activarla desde Google Labs.', 'es');
   nincs('You no longer have to sign up through Google Labs, and AI Mode works in most of the world.', 'en');
+  // 2026-12-29: júliusi hírek a forrásukkal összevetve (élő hibás mondatok)
+  van('meet-recordings-regi-mappa', "Google Meet saves recordings, transcripts, and Gemini-written notes into the meeting organizer's Google Drive, inside a folder called **Meet Recordings**.", 'en');
+  van('meet-recordings-regi-mappa', 'A Google Meet a felvételeket a szervező Google Drive-jába menti, egy **Meet Recordings** nevű mappába.', 'hu');
+  van('meet-recordings-regi-mappa', 'Google Meet guarda las grabaciones en Google Drive, dentro de una carpeta llamada **Meet Recordings**.', 'es');
+  nincs('Before this change, recordings went into a folder called **Meet Recordings**.', 'en');
+  nincs('Google moves that folder into the new Google Meet folder and renames it **Legacy Meet Recordings**.', 'en');
+  nincs('A változás előtt a felvételek a **Meet Recordings** mappába kerültek.', 'hu');
+  nincs('Antes de este cambio, las grabaciones iban a una carpeta llamada **Meet Recordings**.', 'es');
+  van('gmail-nem-jelzi-a-titkos-masolatot', "Gmail has generic Reply All warnings, but they don't specifically flag whether you were BCC'd.", 'en');
+  van('gmail-nem-jelzi-a-titkos-masolatot', 'What Gmail does *not* specifically tell you, in that warning, is whether you were added via BCC.', 'en');
+  van('gmail-nem-jelzi-a-titkos-masolatot', 'A Gmail figyelmeztetései nem jelzik külön, hogy BCC-ben kaptad a levelet.', 'hu');
+  van('gmail-nem-jelzi-a-titkos-masolatot', 'Lo que Gmail *no* te dice específicamente en ese aviso es si te añadieron mediante CCO.', 'es');
+  nincs('Gmail shows a banner before you reply to everyone if you were BCC\'d.', 'en');
+  van('forms-kviz-nem-olvas-fajlt', "In Google Forms, Gemini can't pull questions from a Google Doc, PDF, or Slide you attach.", 'en');
+  van('forms-kviz-nem-olvas-fajlt', 'Google Forms: a Gemini nem tud kérdéseket kinyerni egy Google Docból, PDF-ből vagy diából, amit csatolsz.', 'hu');
+  van('forms-kviz-nem-olvas-fajlt', 'En Google Forms, Gemini no puede sacar preguntas de un Google Doc, PDF o Presentaciones que adjuntes.', 'es');
+  nincs('In Google Forms, your prompt can reference Docs, Slides or PDFs, and Gemini uses them.', 'en');
+  van('ollama-wsl-kell', 'On Windows, Ollama needs a recent version of WSL (Windows Subsystem for Linux).', 'en');
+  van('ollama-wsl-kell', 'Az Ollama telepítője Windowson kérheti a **WSL** telepítésének vagy frissítésének engedélyezését is.', 'hu');
+  van('ollama-wsl-kell', 'En Windows, Ollama necesita una versión moderna de WSL.', 'es');
+  nincs('Ollama runs as a regular Windows app and does not need WSL.', 'en');
   // helyes megfogalmazások
   nincs('Type =PY( in a cell, write the code, and press Ctrl+Enter.', 'en');
   nincs('=PY(xl("A1:D500", headers=True)', 'en');

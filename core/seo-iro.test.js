@@ -29,9 +29,10 @@ const MD = JSON.parse(readFileSync(join(ROOT, 'content', 'articles', meetFajl), 
 t('seoBemenet: a valódi Meet-cikk részei', () => {
   const b = seoBemenet(MD);
   assert.equal(b.cim, 'How to Find Your Google Meet Recordings, Transcripts and Notes');
-  assert.match(b.alcim, /^A practical guide to locating every file/);
-  assert.match(b.roviden, /^Google Meet saves recordings, transcripts, and Gemini-written notes/);
-  assert.ok(b.h2k.length > 0 && b.h2k.includes('Before you start'));
+  // 12-29: nem a cikk szó szerinti mondata — a cikk szövege javulhat, a kinyerés a lényeg
+  assert.ok(b.alcim.length > 40 && MD.includes(`subtitle: "${b.alcim}"`), b.alcim);
+  assert.ok(b.roviden.length > 80 && !/In short|\*/.test(b.roviden) && /Google Meet/.test(b.roviden), b.roviden);
+  assert.ok(b.h2k.length > 2 && b.h2k.includes('What this means for you'));
   assert.ok(b.torzs.length > 500 && b.torzs.length <= 2500);
   assert.ok(!/[*#>]/.test(b.torzs), 'a törzsben ne maradjon markdown-jel');
 });

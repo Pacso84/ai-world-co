@@ -33,6 +33,7 @@ import { utmutatoE } from './guide-kind.js';
 import { confidentUiClaims } from './guide-claims.js';
 import { hamisHianyJelzesek } from './forras-hamis-hiany.js';   // 12-28: rossz bejelentő cég + hamis „nem közölték”
 import { hianyJelzes } from './hiany-halmozas.js';
+import { csomagHianyJelzes } from './csomag-hiany.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -201,6 +202,8 @@ export function forrasHirJelzesek(writerData, forrasSzoveg) {
   if (utmutatoE('', writerData || {}) || m.source_id === 'aiworld-editorial') return out;
   const hiany = hianyJelzes(writerData?.article_markdown);   // 12-29: 3+ „nem közölték” mondat (core/hiany-halmozas.js)
   if (hiany) out.push(hiany);
+  const csomag = csomagHianyJelzes(writerData?.article_markdown, forrasSzoveg);   // 12-29: a forrás csomaghoz köti, a cikk nem szól róla
+  if (csomag) out.push(csomag);
   out.push(...hamisHianyJelzesek(writerData?.article_markdown, (m.source_links || []).length ? m.source_links : [m.source_link], forrasSzoveg));
   if (Array.isArray(m.source_text_via) && !m.source_text_via.every(v => TELJES_VIA.has(v))) return out;
   const f = forrasbanNemLevoFeliratok(writerData?.article_markdown, forrasSzoveg);

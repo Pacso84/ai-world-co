@@ -335,6 +335,9 @@ OTHER RULES:
    - TIME-BOUND FACTS (2026-12-29): the article stays online for months. Give "coming soon", "invitation
      only" or "pre-orders are open" its date from the source ("On November 6, Amazon opened it by
      invitation"), so the sentence stays true later. Never put such a detail in the title.
+   - WHO CAN USE IT (2026-12-29): when the source limits a feature to certain plans, countries, ages or
+     devices (often under "Availability"), say so in one sentence and name the plans. Do the same for
+     "web only" and for settings that must be on. Never write that any account is enough unless the source does.
    - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
      makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
    - AVAILABILITY: search the whole source for when it is available, for whom, on which plans and
