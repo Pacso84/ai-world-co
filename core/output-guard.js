@@ -340,6 +340,16 @@ if (kozvetlenFuttatas(process.argv[1])) {
       const trend = trendFejlecEllenorzes(minden);   // 🔥 12-10
       if (trend) eredmeny.problems.unshift(trend);
     } catch (e) { eredmeny.problems.unshift({ code: 'CSOMAG_OR_HIBA', uzenet: `📘 a csomag-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
+    // 🚪 12-29: kint lévő cikk, amelynek a címéről átirányítás viszi el az olvasót
+    try {
+      const { elerhetetlenCikkek } = await import('./torolt-cimek.js');
+      const { TOROLT } = await import('./torolt-cimek-adat.js');
+      const js = p => { try { return JSON.parse(readFileSync(join(ROOT, p), 'utf-8')); } catch { return {}; } };
+      const elok = minden.map(x => x.f.match(/^article\/([^/]+)\.html$/)?.[1]).filter(Boolean)
+        .filter(s => { const h = minden.find(x => x.f === `article/${s}.html`).h; return !/http-equiv=["']?refresh/i.test(h); });
+      const rossz = elerhetetlenCikkek(elok, [TOROLT, js('content/slug-history.json'), js('content/levett-cimek.json')]);
+      if (rossz.length) eredmeny.problems.unshift({ code: 'CIKK_ELERHETETLEN', uzenet: `🚪 ${rossz.length} kint lévő cikk nem nyitható meg, mert a címe átirányít: ${rossz.slice(0, 3).join(', ')}`, pelda: rossz.slice(0, 10), db: rossz.length });
+    } catch (e) { eredmeny.problems.unshift({ code: 'ELERHETO_OR_HIBA', uzenet: `🚪 az elérhetőség-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
     // 📋 12-10: a megjelent útmutatók 💬-példái — ismeretlen alakú prompt némán kimaradna a Prompt-tárból
     try {
       const { promptFormaEllenorzes } = await import('./prompt-forma-or.js');

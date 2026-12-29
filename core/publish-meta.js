@@ -29,6 +29,8 @@
 // (azt a projekt szabálya tiltja: a puszta import pénzt költ és publikál).
 // ===================================================================
 
+import { TOROLT } from './torolt-cimek-adat.js';
+
 /** A slug hossz-plafonja. A build.js UGYANEZT a képletet használja. */
 export const SLUG_MAX = 70;
 
@@ -87,7 +89,7 @@ export function egyediSlug(alap, foglalt, fajlnev = '') {
  * @param {string} kiveve  a most publikált fájl neve (önmagát nem számítjuk)
  */
 export function foglaltSlugok(dir, { readdirSync, readFileSync, join }, kiveve = '') {
-  const ki = new Set();
+  const ki = new Set(Object.keys(TOROLT));   // 🧹 12-29: törölt cikk címe is foglalt — onnan 301 visz el, az új cikk elérhetetlen lenne
   let fajlok = [];
   try { fajlok = readdirSync(dir).filter(f => f.endsWith('.json') && f !== kiveve); } catch { return ki; }
   for (const f of fajlok) {

@@ -19,7 +19,7 @@ export function cegLefedettseg(store, katalogus, now = Date.now()) {
   const van = new Set(temak.map(t => norm(t.company)).filter(Boolean));
   const hianyzo = (katalogus || []).filter(c => !van.has(norm(c.company))).map(c => c.tool || c.company);
   const elakadt = temak
-    .filter(t => t.priority === 'coverage' && t.status !== 'done')
+    .filter(t => t.priority === 'coverage' && t.status !== 'done' && t.status !== 'removed')
     .map(t => ({ tool: t.tool || t.company, napja: Math.floor((now - Date.parse(t.proposed_at || '')) / NAP) }))
     .filter(x => Number.isFinite(x.napja) && x.napja >= ELAKADT_NAP);
   const problems = [];

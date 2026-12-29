@@ -23,7 +23,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { utmutatoE } from './guide-kind.js';
-import { varoTrendTemaE } from './tema-elerheto.js';   // ⚓ 2026-11-24: a parkolt (horgony nélküli) trend-téma sem vár
+import { lezartTema, varoTrendTemaE } from './tema-elerheto.js';   // ⚓ 2026-11-24: a parkolt (horgony nélküli) trend-téma sem vár
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NAP = 864e5;
@@ -373,7 +373,7 @@ export function kertTema(topics) {
 /** A mai trend-téma — csak ha ma még nem készült trend-útmutató. */
 export function maiTrendTema(topics, metak, ma) {
   if (maiTrendDb(metak, ma) > 0) return null;
-  return (Array.isArray(topics) ? topics : []).find(t => t && t.status !== 'done' && t.priority === 'trend') || null;
+  return (Array.isArray(topics) ? topics : []).find(t => t && !lezartTema(t) && t.priority === 'trend') || null;
 }
 
 /**

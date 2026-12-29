@@ -187,6 +187,9 @@ export function allExistingGuideTitles() {
 // Ellenőrző nem élesztheti újra — a rejected-ben maradt példány különben
 // addig fogalmazódik át, míg átcsúszik a kapun (3. próbára megtörtént!).
 export function isRemovedTopic(meta = {}, title = '') {
+  // 🧹 12-29: a végleg törölt cikkek címlistája is számít — a 'removed' jelölést a téma megírása 'done'-ra írta át, ezért nem fogott.
+  const c = normTitle(title || meta.title || '');
+  if (c && toroltCimek().some(x => normTitle(x) === c)) return true;
   try {
     const t = JSON.parse(readFileSync(join(ROOT, 'guides', 'guide-topics.json'), 'utf-8'));
     const removed = (t.topics || []).filter(x => x.status === 'removed');

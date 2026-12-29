@@ -83,7 +83,7 @@ function gatherContext() {
     }
   }
   let backlog = 0;
-  try { backlog = JSON.parse(readFileSync(TOPICS_PATH, 'utf-8')).topics.filter(t => t.status !== 'done').length; } catch { /* */ }
+  try { backlog = JSON.parse(readFileSync(TOPICS_PATH, 'utf-8')).topics.filter(t => t.status !== 'done' && t.status !== 'removed').length; } catch { /* */ }
   const b = budgetStatus();
   const perCo = Object.entries(perCompany).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c}:${n}`).join(', ') || '(nincs)';
   const last = recent.sort((a, b) => (b.t || '').localeCompare(a.t || '')).slice(0, 5)

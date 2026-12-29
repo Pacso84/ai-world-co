@@ -22,3 +22,12 @@ export function toroltCel(path, lista = TOROLT) {
 export function toroltCimek(lista = TOROLT) {
   return Object.values(lista).map(x => x.cim).filter(c => c && !/^this week in ai\b/i.test(c));
 }
+
+/**
+ * 🚪 ÉLŐ CIKK, AMIT SENKI NEM TUD MEGNYITNI (2026-12-29): kint van, de a címéről átirányítás visz el (törölt cikk, összevonás
+ * vagy levétel címlistája). Élő eset: két útmutató a törölt párja címén ment ki, FB-re és TikTokra is. A kimenet-őr hívja.
+ * @param {Iterable<string>} elok  az élő cikkek slugjai   @param {object[]} listak  { slug: … } átirányítás-listák
+ */
+export function elerhetetlenCikkek(elok, listak = [TOROLT]) {
+  return [...elok].filter(s => listak.some(l => l && Object.hasOwn(l, s)));
+}

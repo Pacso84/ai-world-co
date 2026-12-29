@@ -1,6 +1,8 @@
 // core/tema-elerheto.js — mely útmutató-téma VÁR TÉNYLEG megírásra? (2026-11-24 élesben, user: „javítani kell!”)
 // Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const forras = p => readFileSync(new URL('../' + p, import.meta.url), 'utf-8');
 import { elerhetoTemaE, elerhetoTemaDb, varoTrendTemaE } from './tema-elerheto.js';
 
 let pass = 0;
@@ -46,9 +48,18 @@ t('🔴 11-20 óta élesben: a parkolt trend-téma nem „vár” — a követke
 });
 
 
+t('🔴 12-29: a levett (törölt) téma NEM írható meg újra — se általános, se trend, se fókusz helyen', () => {
+  const nincsFek = { fekezett: () => ({ fek: false }) };
+  // a két valódi téma, ahogy a 12-28-i törlés után a guides/guide-topics.json-ban állt
+  for (const id of ['how-to-turn-a-bank-statement-export-into-a-monthly-spending-', 'how-to-upload-a-selfie-to-chatgpt-and-ask-for-a-professional'])
+    assert.equal(elerhetoTemaE({ id, status: 'removed', level: 'intermediate' }, MOST, nincsFek), false, id);
+  const a = forras('agents/guide/agent.js');
+  assert.match(a, /!megszuntTema\(t\) && t\.status !== 'removed'/, 'a témaválasztó beengedi a levett témát');
+  assert.doesNotMatch(a, /filter\(t => t\.status !== 'done'\)/);
+  assert.doesNotMatch(forras('core/trend-kutato.js'), /t\.status !== 'done' && t\.priority === 'trend'/);
+});
+
 // ── bekötés-őr (az agentet importálni tilos — a forrásszövegét nézzük) ──
-import { readFileSync } from 'node:fs';
-const forras = p => readFileSync(new URL('../' + p, import.meta.url), 'utf-8');
 t('🔌 CEO: a téma-puffer a MEGÍRHATÓ témákat számolja; trend-felvétel: a parkolt trend-téma nem vár', () => {
   const ceo = forras('agents/ceo/agent.js');
   assert.ok(/elerhetoTemaDb\(JSON\.parse\(readFileSync\(GUIDE_TOPICS_PATH/.test(ceo), '🔴 a CEO a parkolt témákat is várakozónak számolja');

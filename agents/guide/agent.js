@@ -44,6 +44,7 @@ import { tartalomKapcsolok, maiKozepDb, szintSorrend } from '../../core/content-
 import { fokuszConfigbol, maiFokuszDb, fokuszElsoHely, fokuszHiany, fokuszOtletPrompt, fokuszCimOk } from '../../core/guide-focus.js';
 import { aktivTrendek, trendFelvetelKell, trendProbaJegyez, kertTema, maiTrendTema, trendPrompt } from '../../core/trend-kutato.js';
 import { megszuntTema, MEGSZUNT_ESZKOZOK } from '../../core/megszunt-eszkozok.js';
+import { lezartTema } from '../../core/tema-elerheto.js';
 import { feladatSzuro, eloUtmutatoCimek } from '../../core/feladat-ismetles.js';
 import { fekezett as fekezettE, fekSzuro, fekAllapotIr, fekOsszegzo } from '../../core/fek.js';   // 🧯 2026-11-12 FÉK: súgó nélküli eszközről nincs új/átírt útmutató
 import { cegLefedettseg } from '../../core/ceg-lefedettseg.js';   // 🏢 2026-11-05 őrszem
@@ -131,7 +132,7 @@ function maiGuideMetak() {
 function pickTopics(store, args) {
   // 🪦 MEGSZŰNT ESZKÖZ (2026-11-04): a 2026-01-21-én megszüntetett ChatRTX-hez 10-30/31-én is írtunk
   // útmutatót — a témalistából semmilyen úton (kézi id/cím sem) nem kerülhet sorra. core/megszunt-eszkozok.js
-  store = { ...store, topics: store.topics.filter(t => !megszuntTema(t)) };
+  store = { ...store, topics: store.topics.filter(t => !megszuntTema(t) && t.status !== 'removed') };   // 🧹 12-29: a levett (törölt) téma se, kézi kérésre se
   // 🧯 FÉK (2026-11-12, TÉNYKÖZPONT 0b): amíg az eszköznek nincs jóváhagyott hivatalos súgója, róla nem írunk útmutatót —
   // a kézi --id / --title kérésre sem. A témát NEM töröljük és a státuszát NEM írjuk át: csak ebben a futásban marad ki,
   // és ha később jóváhagyunk egy súgót, magától újra sorra kerül. Az állapot a napi riportnak megy (memory/fek-allapot.json).
@@ -179,7 +180,7 @@ function pickTopics(store, args) {
   // és ha ma még nincs középszintű, EZ lesz az (core/guide-focus.js fokuszElsoHely).
   // Előtte a középszintű elvitte a reggeli egyetlen helyet → 10-09-én 0 Alexa.
   const fok = fokuszConfigbol(undefined, maNap);
-  const fk = fokuszElsoHely(store.topics.filter(t => t.status !== 'done'), fok,
+  const fk = fokuszElsoHely(store.topics.filter(t => !lezartTema(t)), fok,
     { maiFok: maiFokuszDb(metak, fok, maNap), maiKozep: maiKozepDb(metak, maNap), kozepBe });
   if (fk.tema && args.limit > 0) out.push(fk.tema);
   // KÖZÉPSZINT (2026-09-29, user): napi 1 középszintű a 2-ből → ha ma még nincs,

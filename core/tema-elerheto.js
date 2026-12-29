@@ -14,9 +14,15 @@
 import { fekezett as fekezettAlap } from './fek.js';
 import { horgonyVar, HORGONY_BE } from './sugo-horgony.js';
 
+/**
+ * Lezárt téma: elkészült ('done') VAGY levettük ('removed'). 🔴 12-29: a választó csak a 'done'-t zárta ki → a 12-28-án törölt
+ * 65 útmutató-témából kettőt másnap újra megírt és kiposztolt, a régi címükön, ahonnan a 301 elvitte az olvasót.
+ */
+export const lezartTema = t => t?.status === 'done' || t?.status === 'removed';
+
 /** Megírható-e MOST a téma? (`fekezett` csak a teszthez cserélhető) */
 export function elerhetoTemaE(tema, most = Date.now(), { fekezett = fekezettAlap, horgonyBe = HORGONY_BE } = {}) {
-  if (!tema || tema.status === 'done') return false;
+  if (!tema || lezartTema(tema)) return false;
   if (fekezett(tema).fek) return false;
   if (horgonyBe && horgonyVar(tema, most)) return false;
   return true;
