@@ -892,6 +892,72 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'alexa-drop-in-hanguzenet',
+    leiras: 'A „Drop In” a hangüzenet régebbi parancsa, és ugyanúgy működik — nem: a Drop In élő, kétirányú hívás; otthonra a közlemény („announce”), másik háztartásba az üzenet („message”) való (amazon.com/gp/help/customer/display.html?nodeId=GKACGU9SSBEYA2TX, 12-29).',
+    javitas: 'Drop In is a live two-way call, not an older name for a voice message. For one-way messages at home use "Alexa, announce…" or "tell [name] to…"; for another household use "Alexa, message [contact]".',
+    szovegben: /Alexa/u,
+    nyelvek: {
+      en: { mind: [/(?:older|old) ["“]?Drop In["”]? (?:command|wording)/iu] },
+      hu: { mind: [/(?:korábbi|régebbi|régi) [„"“]?Drop In["”]? (?:parancs|szövegez)/iu] },
+      es: { mind: [/antigu[oa] (?:comando|fórmula) [«"“]?Drop In/iu] }
+    }
+  },
+  {
+    id: 'alexa-plus-meg-terjed',
+    leiras: 'Az Alexa+ „még fokozatosan terjed / hullámokban érkezik” az USA-ban — elavult: elérhető, a Prime része, és ingyenes korlátozott változata is van (amazon.com/gp/help/customer/display.html?nodeId=ThMoqlWUxfrKndkiRr, 12-29).',
+    javitas: 'Alexa+ is available in the US (included with Prime, with a limited free version). Do not say it is still rolling out or arriving in waves; for device limits point to Amazon\'s compatibility list.',
+    szovegben: /Alexa\+/u,
+    nyelvek: {
+      en: { mind: [/Alexa\+/u], egyik: [/(?:is|are) still (?:rolling out|reaching devices in waves)/iu, /rolling out to accounts gradually/iu] },
+      hu: { mind: [/Alexa\+/u], egyik: [/még fokozatosan terjed/iu, /hullámokban jut/iu, /fokozatosan érhető el a fiók/iu] },
+      es: { mind: [/Alexa\+/u], egyik: [/todavía se está despl/iu, /llegando a los dispositivos por oleadas/iu, /activando en las cuentas de forma gradual/iu] }
+    }
+  },
+  {
+    id: 'alexa-plus-nincs-recept',
+    leiras: 'Az Alexa+-nak nincs receptfunkciója, csak szöveget olvas fel — nem igaz: az alexa.com-on link alapján menti a receptet, és az Echo Show-n lépésenként végigvezet (aboutamazon.com/news/devices/alexa-plus-web-ai-assistant, 12-29).',
+    javitas: 'Alexa+ does have recipe features: give it a recipe link at alexa.com, save it to the recipe library, and an Echo Show guides you step by step and sets timers. Never say there is no recipe mode.',
+    szovegben: /Alexa\+/u,
+    nyelvek: {
+      en: { mind: [/no dedicated recipe (?:feature|mode)/iu] },
+      hu: { mind: [/(?:nincs|nincsen)[^.]{0,25}dedikált recept(?:funkció|mód)/iu] },
+      es: { mind: [/no (?:hay una función específica|tiene un modo(?: específico| dedicado)?) de recetas/iu] }
+    }
+  },
+  {
+    id: 'alexa-jegyzet-cimke',
+    leiras: 'Az Alexa-jegyzetet („memo”) külön paranccsal címkézni kell, hogy később meglegyen — kitalált: a Remember This funkció a téma alapján találja meg („what do you remember about…”) (amazon.com/gp/help/customer/display.html?nodeId=TyCw3gp8fy2WzKtWxi, 12-29).',
+    javitas: 'Alexa+ notes work through Remember This: "Alexa, remember that…", then "What do you remember about…?". There is no "label that memo" command; put the topic into the sentence itself.',
+    szovegben: /Alexa/u,
+    nyelvek: {
+      en: { mind: [/label that memo/iu] },
+      hu: { mind: [/címkézd (?:ezt|fel ezt) a (?:hang)?jegyzetet/iu] },
+      es: { mind: [/etiqueta esa nota/iu] }
+    }
+  },
+  {
+    id: 'alexa-tv-kitalalt-kapcsolok',
+    leiras: 'Alexa és tévé: „Enable voice control” beállítás és „Supported Apps” lista az Alexa appban — kitalált; a valódi út: More → Settings → TV & Video → Fire TV → Link Your Alexa Device (amazon.com/gp/help/customer/display.html?nodeId=G7JTYZL789TQJHKV, 12-29).',
+    javitas: 'To control a TV with Alexa: More > Settings > TV & Video > Fire TV > Link Your Alexa Device, or for other brands More > + > Devices > TV. There is no "Enable voice control" switch or "Supported Apps" list.',
+    szovegben: /Alexa/u,
+    nyelvek: {
+      en: { mind: [], egyik: [/look for Enable voice control/iu, /under Supported Apps/iu] },
+      hu: { mind: [], egyik: [/Enable voice control[^.\n]{0,40}beállítás/iu, /Supported Apps[^.\n]{0,20}rész/iu] },
+      es: { mind: [], egyik: [/opción Activar control por voz/iu] }
+    }
+  },
+  {
+    id: 'alexa-beszelj-nyelven-ot-percig',
+    leiras: '„Alexa, speak Spanish for the next five minutes” — kitalált, időre szóló fordító mód; a dokumentált kérés: „how do I say … in …”, híváshoz a Call Translation (amazon.com/gp/help/customer/display.html?nodeId=TuqBsO3mAfAzv53pCC, 12-29).',
+    javitas: 'There is no timed translation mode in Alexa. Use "Alexa, how do I say [phrase] in [language]?" each time; for calls there is Call Translation.',
+    szovegben: /Alexa/u,
+    nyelvek: {
+      en: { mind: [/speak \p{L}+ for the next \p{L}+ minutes/iu] },
+      hu: { mind: [/beszélj \p{L}+ul a következő \p{L}+ percben/iu] },
+      es: { mind: [/(?:speak \p{L}+ for the next \p{L}+ minutes|habla \p{L}+ durante los próximos)/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

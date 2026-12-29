@@ -547,6 +547,31 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('🔊 12-29 Alexa 2. adag: Drop In, „még terjed”, nincs recept, jegyzetcímke, tévékapcsolók, időre szóló fordítás (élő hibás mondatok)', () => {
+  van('alexa-drop-in-hanguzenet', "Note: Alexa+ is out — if your Echo doesn't have it yet, the older \"Drop In\" command still works with similar steps.", 'en');
+  van('alexa-drop-in-hanguzenet', "Alexa: a régebbi „Drop In\" parancs ugyanúgy működik, és ugyanazokat a neveket használja.", 'hu');
+  van('alexa-drop-in-hanguzenet', "Alexa: el antiguo comando \"Drop In\" funciona igual y usa los mismos nombres.", 'es');
+  van('alexa-plus-meg-terjed', "Also, Alexa+ features are still reaching devices in waves; if a step doesn't match your screen, wait.", 'en');
+  van('alexa-plus-meg-terjed', "An active Alexa+ experience — Amazon says Alexa+ is rolling out to accounts gradually, so confirm it's on.", 'en');
+  van('alexa-plus-meg-terjed', "Fontos: az Alexa+ még fokozatosan terjed.", 'hu');
+  van('alexa-plus-meg-terjed', "Además, las funciones de Alexa+ siguen llegando a los dispositivos por oleadas.", 'es');
+  van('alexa-plus-nincs-recept', "Alexa+ has no dedicated recipe mode.", 'en');
+  van('alexa-plus-nincs-recept', "Az Alexa+-nak nincs dedikált receptmódja.", 'hu');
+  van('alexa-plus-nincs-recept', "Alexa+: No hay una función específica de recetas: simplemente lee texto en voz alta.", 'es');
+  van('alexa-jegyzet-cimke', "💬 Example: say \"Alexa, label that memo birthday party.\"", 'en');
+  van('alexa-jegyzet-cimke', "💬 Példa: mondd: „Alexa, címkézd ezt a hangjegyzetet születésnapi bulinak.\"", 'hu');
+  van('alexa-jegyzet-cimke', "💬 Ejemplo: di \"Alexa, etiqueta esa nota como fiesta de cumpleaños.\"", 'es');
+  van('alexa-tv-kitalalt-kapcsolok', "In the Alexa app, go to **Devices** → choose your TV → look for **Enable voice control** or **Video & TV** settings.", 'en');
+  van('alexa-tv-kitalalt-kapcsolok', "Az Alexa appban menj a **Devices** → válaszd ki a tévédet → keresd az **Enable voice control** vagy a **Video & TV** beállítást.", 'hu');
+  van('alexa-tv-kitalalt-kapcsolok', "En la app de Alexa, elige tu TV → busca la opción **Activar control por voz** o la configuración de **Video y TV**.", 'es');
+  van('alexa-beszelj-nyelven-ot-percig', "💬 Example: \"Alexa, speak Spanish for the next five minutes.\"", 'en');
+  van('alexa-beszelj-nyelven-ot-percig', "💬 Példa: \"Alexa, beszélj spanyolul a következő öt percben.\"", 'hu');
+  nincs("Alexa+ is included with Prime. Drop In lets you talk to another Echo right away, like an intercom.", 'en');
+  nincs("Az Alexa+ a Prime része. A sima Alexa is fordít, Alexa+ nem kell hozzá.", 'hu');
+  nincs("Alexa+ guarda lo que dijiste como nota. No necesitas etiquetas ni carpetas.", 'es');
+  nincs("Alexa+: Címke és mappa nem kell. Elég, ha a mondatban benne vannak a részletek.", 'hu');
+});
+
 await t('🔊 12-29 Alexa-útmutatók: Follow-Up Mode első lépés, kitalált hangtanító gomb, műveletkorlát, „AI Routines”, listamegosztás, „nem látott gombok” (élő hibás mondatok)', () => {
   van('alexa-plus-folyamatos-elso-lepes', "Alexa+ guide.\n\n## Step 1 — Turn on Follow-Up Mode\nAlexa+ is built for conversation.", 'en');
   van('alexa-plus-folyamatos-elso-lepes', "Alexa+\n\n## 1. lépés — Kapcsold be a Követő mód funkciót (Follow-Up Mode)\nAz Alexa+ beszélgetésre készült.", 'hu');
