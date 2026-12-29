@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "written_at": "2026-12-29T05:43:00.642Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0051591,
+    "original_draft": "2026-12-28T18-30-10-997Z_picsart_How_to_make_a_video_transparent__remove_the_backgr.json",
+    "source_id": "picsart",
+    "source_name": "PicsArt Blog (hivatalos)",
+    "source_link": "https://picsart.com/blog/how-to-make-a-video-transparent/",
+    "source_links": [
+      "https://picsart.com/blog/how-to-make-a-video-transparent/",
+      "https://picsart.com/blog/how-to-remove-people-from-a-video/",
+      "https://picsart.com/blog/how-to-change-the-background-of-a-video/",
+      "https://picsart.com/blog/how-to-blur-background-in-video/"
+    ],
+    "source_snippet_len": 1573,
+    "source_text_via": [
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam",
+      "hirfolyam"
+    ],
+    "source_text_len": 9020,
+    "source_text_key": "712d8d1fa2e9723c",
+    "source_overlap_words": 22,
+    "merged_from": 4,
+    "merged_theme": "Picsart video background editing features",
+    "trend": {
+      "kifejezes": "how to make ai videos",
+      "datum": "2026-12-29"
+    },
+    "termek_hir": false,
+    "status": "rejected",
+    "rejected_at": "2026-12-29T05:43:15.185Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1234
+    },
+    "ai_review": {
+      "decision": "FAIL",
+      "overall_score": 5,
+      "issues": [
+        "Invented or unsupported, remove it: \"The Video Background Remover is opened from Picsart's website, and the tool is free to use, according to Picsart.\" (Website location not in source; free use is)",
+        "Invented or unsupported, remove it: \"💬 Example of what you're looking for: the file name, such as *talking-head-final.mp4*, appears on screen once the upload starts.\" (Claims specific upload UI behavior not in source)",
+        "Invented or unsupported, remove it: \"**A video clip on your device.** Any short clip works, such as a talking-head video or a product demo.\" (Claims any clip works; source gives no such limit)"
+      ],
+      "verdict": "Kitalált vagy nem igazolható mondatok: 3"
+    },
+    "reason": "Kitalált vagy nem igazolható mondatok: 3",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-28T18-30-10-997Z_picsart_How_to_make_a_video_transparent__remove_the_backgr.json",
+    "requeued_unchanged": false
+  },
+  "article_markdown": "---\ntitle: \"How to Remove a Video Background with Picsart and Add a New One\"\nsubtitle: \"Picsart's free Video Background Remover uses AI to clear the backdrop from every frame, leaving your subject ready for a new background.\"\ncategory: \"how-to\"\naudience: \"personal\"\nread_time_minutes: 6\ntags: [\"video-editing\", \"background-removal\", \"picsart\", \"getting-started\"]\n---\n\n# How to Remove a Video Background with Picsart and Add a New One\n\n> **In short:** Picsart's free Video Background Remover uses AI to cut the background out of every frame of your clip. You then preview the result and download a version with the backdrop removed, so you can place your subject over a new color, image or scene.\n\nA transparent video is one where the area around your subject is empty, so whatever sits behind it in your edit shows through. Picsart says its background remover works on video clips the same way it works on photos, and you don't need editing skills or extra software to use it.\n\nThis guide walks you through the process from upload to download. It also covers the detail that trips people up most: whether the empty area stays empty once you save the file.\n\n## Before you start\n\nYou need three things:\n\n- **A video clip on your device.** Any short clip works, such as a talking-head video or a product demo.\n- **A web browser.** The Video Background Remover is opened from Picsart's website, and the tool is free to use, according to Picsart.\n- **A plan for the backdrop.** Decide whether you want a new color, a photo, or an empty background for an overlay in another editor. Your choice decides which step matters most for you.\n\n## Step 1 — Open the tool and upload your clip\n\nOpen Picsart's video background remover in your browser. Find the **Browse files** button, click it, and choose the video from your device.\n\n💬 Example of what you're looking for: the file name, such as *talking-head-final.mp4*, appears on screen once the upload starts.\n\nWait for the upload to finish before you do anything else. A longer clip takes more time, so don't close the page while the bar is moving.\n\nYou'll know it worked when your clip is loaded and the tool is ready to process it.\n\n## Step 2 — Let AI detect and remove the background\n\nOnce the clip is loaded, the AI works out which parts are your subject and which parts are background. It then removes the background. You don't trace the outline by hand, and you don't pick colors.\n\nThe removal applies to every frame of the clip. Picsart describes this as an automatic process, which is why you don't need to work through the video frame by frame. Your job here is to wait for the processing to finish.\n\n## Step 3 — Preview the cut-out before you go further\n\nPlay the background-free version of your video. Picsart recommends playing it to check the result, so don't skip this part.\n\nAs you watch, look at these areas:\n\n- **Hair**, especially loose strands at the top of the head\n- **Hands**, when they move in front of the background\n- **The outline of anything you're holding**, such as a mug or a product\n\nIf the edges look rough, fix them before you add a new background. A rough edge is easier to spot against a bright color or a busy photo than against a dark room.\n\n💬 Quick check: play the clip twice, once with the subject still and once with them moving their hands. Both versions should look clean.\n\n## Step 4 — Decide what goes behind your subject\n\nThe cut-out is the first part of the job. What goes behind your subject depends on where you plan to use the video:\n\n1. **Keep the background empty.** This is the right choice if you want to place the subject on top of other footage in a different editor. Keep in mind the file format, which Step 6 covers.\n2. **Add a solid color or an image in an editor.** If you want a finished video with a new backdrop, place a color or a photo behind the subject in the editor you use, then export.\n\n💬 Example: if you filmed yourself at a kitchen table, you might place a photo of a sunny beach behind the cut-out. A plain color is the safer choice when you want the subject to stand out.\n\nChoose an image with light and angle that match your clip, so the subject doesn't look pasted on.\n\nYou'll know it worked when your subject sits in front of the new color or image and the edges still look clean.\n\n## Step 5 — Download your video\n\nClick the **Download** button to save the clip. Then play the saved file on your computer or phone, not just in the browser. Check that the edges still look right and that the file contains what you expect.\n\n💬 Tip: give the file a clear name, such as *cutout-v1.mp4*. If you make a second version later, you won't overwrite the first one.\n\n## Step 6 — Check whether the file is transparent\n\nThis step matters only if you plan to layer the subject over other footage. If you're placing a new background behind the subject in the same edit, you can skip it.\n\nA transparent video stores its empty areas in a separate layer called the **alpha channel**. Only some file formats can hold that layer:\n\n- **WebM** (with the VP8 or VP9 codec, which is the method used to compress the video)\n- **MOV** with ProRes 4444 (a high-quality format often used in editing)\n- **Animated GIF**\n\nA standard **MP4** with H.264 (the most common video compression) cannot store transparency. If you save a regular MP4, the area behind your subject gets a solid color.\n\nTo check your file, play it over a bright test color in your editor. If you see a solid block behind your subject, the file isn't transparent. Use the new-background approach from Step 4 instead.\n\n## Common mistakes\n\n**Expecting a transparent MP4 to stay transparent.** A standard MP4 can't keep transparency, so the area behind your subject turns into a solid color when you open it in an editor. The fix is to either add the new background before exporting, or export in one of the formats listed in Step 6.\n\n**Skipping the preview and finding the problem later.** A rough edge that looks fine in a small window can be obvious on a bigger screen. The fix is to play the downloaded file on the device you plan to share from, and check hair, hands and held objects before you publish.\n\n## What this means for you\n\n- **If you make videos for friends, family or school,** you can change a cluttered room into a clean backdrop without filming again. Start with a short clip so you can check the edges before you spend time on a longer one.\n- **If you share videos online,** check the downloaded file, not just the preview. A file that looks right in the browser can still have a solid block behind the subject once it's saved.\n- **If you already use it:** keep the transparent cut-out as a reusable file, then layer the same subject over several different backgrounds. Picsart says a cut-out like this lets you reuse the same subject in many edits without reshooting.",
+  "original_title": "How to make a video transparent: remove the background with AI"
+}

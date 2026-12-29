@@ -44,20 +44,25 @@
     "image_at": "2026-08-12T09:05:08.179Z",
     "seo": {
       "keywords": [
-        "extract names emails phone numbers from text",
+        "extract info from text",
+        "extract phone numbers from text",
+        "extract email addresses from text",
+        "extract names from text",
         "pull contact info from text with AI",
-        "Cohere Playground tutorial",
-        "clean up contact list with AI",
-        "extract emails from messy text",
-        "AI contact info extraction",
-        "Cohere Command model how to use"
+        "Cohere Playground tutorial"
       ],
       "seo_title": "Extract Names, Emails, and Phone Numbers with Cohere",
-      "meta_description": "Use Cohere's Playground to pull names, emails, and phone numbers from messy text into a clean list. Check the output, since the model can miss details.",
-      "keresesek": [],
+      "meta_description": "Paste messy contact text into Cohere's Playground to get names, emails, and phone numbers as a clean list. The model can miss details, so check it.",
+      "keresesek": [
+        "extract info from text",
+        "extract phone numbers from text",
+        "extract number from text",
+        "extract email addresses from text"
+      ],
       "v": 2,
+      "iro": 3,
       "eles": true,
-      "optimised_at": "2026-11-30T19:28:18.999Z"
+      "optimised_at": "2026-12-29T05:50:44.921Z"
     },
     "social": true,
     "social_at": "2026-08-12T09:14:23.718Z",

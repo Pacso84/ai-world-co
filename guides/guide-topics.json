@@ -9089,7 +9089,7 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Show a beginner how to attach a casual selfie in ChatGPT, describe the look they want in one clear prompt, and judge the result against the original photo before using it.",
-      "status": "removed",
+      "status": "done",
       "icon": "🤳",
       "proposed_at": "2026-11-14T04:03:43.514Z",
       "proposed_by": "trend-kutato",
@@ -9101,7 +9101,19 @@
         ],
         "datum": "2026-11-14"
       },
-      "written_at": "2026-11-14T04:04:37.411Z"
+      "written_at": "2026-12-29T05:44:06.884Z",
+      "horgony": {
+        "at": "2026-12-29T05:43:15.662Z",
+        "ok": true,
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+          "title": "Images in ChatGPT"
+        }
+      ]
     },
     {
       "id": "how-to-find-your-color-season-with-chatgpt-using-words-not-p",
@@ -10948,11 +10960,11 @@
       "audience": "personal",
       "level": "intermediate",
       "angle": "Remove account numbers and names before pasting a CSV export into an AI chatbot, then ask for spending grouped by category and compare its totals with the statement to catch errors.",
-      "status": "removed",
+      "status": "done",
       "icon": "💳",
       "proposed_at": "2026-12-08T09:34:17.343Z",
       "proposed_by": "guide-ideas",
-      "written_at": "2026-12-10T12:40:37.845Z"
+      "written_at": "2026-12-29T05:43:45.307Z"
     },
     {
       "id": "how-to-use-elevencreative-for-fast-video-voiceovers-like-rya",

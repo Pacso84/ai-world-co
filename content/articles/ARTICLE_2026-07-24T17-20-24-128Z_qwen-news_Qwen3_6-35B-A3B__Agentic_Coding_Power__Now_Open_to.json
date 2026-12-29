@@ -40,20 +40,35 @@
     "pairing_reason": "This is already written as a how-to guide, not a news article. No specific new Qwen feature or release was announced - the article is general instructional content about using existing open-source models.",
     "seo": {
       "keywords": [
-        "install ollama",
-        "run qwen2.5-coder locally",
-        "qwen coding model",
-        "ollama beginner tutorial",
-        "local ai coding assistant",
-        "run qwen locally offline",
-        "ollama terminal setup"
+        "install ollama locally",
+        "ollama install windows",
+        "install qwen coder locally",
+        "run qwen 2.5 coder locally",
+        "ollama qwen coder install",
+        "install ollama locally mac",
+        "ollama install windows cmd"
       ],
-      "seo_title": "Install Ollama and Run Qwen2.5-Coder Locally",
-      "meta_description": "Follow beginner steps to install the free Ollama app and run a Qwen coding model on your own computer. Nothing is sent to a cloud server once it is set up.",
-      "keresesek": [],
+      "seo_title": "How to Install Ollama and Run Qwen2.5-Coder Locally",
+      "meta_description": "Install free Ollama, pull a Qwen2.5-Coder model, and request code in a terminal window. The 1.5B version runs comfortably on 4 GB of RAM.",
+      "keresesek": [
+        "install ollama locally",
+        "ollama install windows",
+        "install qwen coder locally",
+        "ollama qwen coder install",
+        "install ollama locally windows",
+        "ollama install windows 11",
+        "run qwen 3 coder locally",
+        "qwen coder ollama setup",
+        "install ollama locally mac",
+        "ollama install windows cmd",
+        "run qwen 2.5 coder locally",
+        "where to start coding for beginners"
+      ],
+      "cel": "install ollama locally",
       "v": 2,
+      "iro": 3,
       "eles": true,
-      "optimised_at": "2026-11-27T17:51:57.643Z"
+      "optimised_at": "2026-12-29T05:49:51.487Z"
     },
     "social": true,
     "social_at": "2026-07-27T11:34:37.128Z",
