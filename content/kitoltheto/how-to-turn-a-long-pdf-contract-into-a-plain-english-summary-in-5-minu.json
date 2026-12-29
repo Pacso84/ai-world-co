@@ -1,6 +1,6 @@
 {
   "slug": "how-to-turn-a-long-pdf-contract-into-a-plain-english-summary-in-5-minu",
-  "keszult": "2026-11-14T04:13:11.785Z",
+  "keszult": "2026-12-29T16:30:58.144Z",
   "promptok": {
     "80f27ce007ee": [],
     "97e4140e8d1d": [],
@@ -19,6 +19,16 @@
       {
         "eredeti": "sections 7, 9, and 12",
         "hely": "your section numbers"
+      }
+    ],
+    "4d7ec767206c": [
+      {
+        "eredeti": "5-sentence",
+        "hely": "number of sentences"
+      },
+      {
+        "eredeti": "the 5 most important points",
+        "hely": "number of key points"
       }
     ]
   },
@@ -46,6 +56,16 @@
         "eredeti": "12. szakaszt",
         "hely": "a szakasz számod"
       }
+    ],
+    "a14ce069f7de": [
+      {
+        "eredeti": "5 mondatos",
+        "hely": "a mondatszámod"
+      },
+      {
+        "eredeti": "5 legfontosabb pontot",
+        "hely": "a pontjaid száma"
+      }
     ]
   },
   "promptok_es": {
@@ -71,6 +91,16 @@
       {
         "eredeti": "secciones 7, 9 y 12",
         "hely": "los números de sección"
+      }
+    ],
+    "1c06528943a1": [
+      {
+        "eredeti": "5 frases",
+        "hely": "cuántas frases"
+      },
+      {
+        "eredeti": "5 puntos",
+        "hely": "cuántos puntos"
       }
     ]
   }
