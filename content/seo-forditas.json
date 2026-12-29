@@ -72,15 +72,15 @@
   "plan-a-week-of-family-dinners-and-a-matching-grocery-list-with-qwen": {
     "es": {
       "cim": "Planifica cenas semanales con Qwen",
-      "leiras": "Indica a Qwen los gustos, necesidades alimentarias y presupuesto de tu familia para crear siete cenas y una lista de compras unificada.",
-      "ujj": "ef2250be256e",
-      "at": "2026-12-29T05:53:19.916Z"
+      "leiras": "Cuenta a Qwen qué gusta en tu familia y cuánto tiempo tienes cada noche, y preparará siete cenas y una lista de la compra ordenada.",
+      "ujj": "bdddd0fe2def",
+      "at": "2026-12-29T18:13:56.747Z"
     },
     "hu": {
       "cim": "Heti vacsoraterv és bevásárlólista a Qwennel",
-      "leiras": "Mondd el Qwennek a családod ízlését, étkezési igényeit és heti keretét, ő pedig hétnapos vacsoratervet és egy bevásárlólistát készít.",
-      "ujj": "ef2250be256e",
-      "at": "2026-12-29T05:53:17.596Z"
+      "leiras": "Írd meg a Qwennek, mit szeret a családod, és mennyi időd van esténként. Hét vacsorát és egy rendezett bevásárlólistát készít belőle.",
+      "ujj": "bdddd0fe2def",
+      "at": "2026-12-29T18:13:56.747Z"
     }
   },
   "databricks-free-edition-for-teaching-and-the-new-real-time-mode-explai": {
@@ -113,10 +113,16 @@
   },
   "how-to-use-qwen-chat-to-plan-a-weekend-road-trip-without-getting-lost": {
     "hu": {
-      "cim": "Hétvégi roadtrip tervezése a Qwen Chattel",
-      "leiras": "A Qwen Chattel részletes, napokra bontott hétvégi roadtripet tervezhetsz útvonalakkal, megállókkal, időpontokkal és tartalékötletekkel.",
-      "ujj": "a0d1e772df15",
-      "at": "2026-12-01T11:24:43.151Z"
+      "cim": "Hétvégi autós út tervezése Qwen Chattel",
+      "leiras": "Kérj a Qwen Chattől napokra bontott tervet megállókkal, vezetési korláttal és esős tartalékkal, majd ellenőrizd az útvonalat a térképeden.",
+      "ujj": "9e34ce047a7a",
+      "at": "2026-12-29T18:13:56.747Z"
+    },
+    "es": {
+      "cim": "Planifica un viaje en coche con Qwen Chat",
+      "leiras": "Pide a Qwen Chat un plan por días con paradas, límite de conducción y plan B para la lluvia, y comprueba la ruta en tu app de mapas.",
+      "ujj": "9e34ce047a7a",
+      "at": "2026-12-29T18:13:56.747Z"
     }
   },
   "getting-started-with-z-ai-a-beginner-s-guide-to-the-free-chatbot": {
@@ -2044,15 +2050,15 @@
   "getting-started-with-alibaba-s-qwen-chatbot": {
     "hu": {
       "cim": "Első lépések az Alibaba Qwen chatbotjával",
-      "leiras": "Hozz létre ingyenes Qwen-fiókot, küldd el az első promptodat, majd próbáld ki a többnyelvű fordítást és a jegyzetek rendezését.",
-      "ujj": "70f3e5ef3276",
-      "at": "2026-12-02T03:27:47.917Z"
+      "leiras": "Nyisd meg a Qwent a böngésződben, küldd el az első üzeneted, és tanuld meg, hogyan fordít, rendez listát, foglal össze és keres a weben.",
+      "ujj": "615857bb0957",
+      "at": "2026-12-29T18:13:56.747Z"
     },
     "es": {
       "cim": "Cómo usar el chatbot Qwen de Alibaba",
-      "leiras": "Aprende a crear una cuenta gratuita en Qwen, enviar tu primer prompt y probar sus funciones multilingües con traducciones y notas.",
-      "ujj": "70f3e5ef3276",
-      "at": "2026-12-02T03:27:50.058Z"
+      "leiras": "Abre Qwen en el navegador, envía tu primer mensaje y aprende a traducir, ordenar listas, resumir textos y buscar en la web con el chatbot.",
+      "ujj": "615857bb0957",
+      "at": "2026-12-29T18:13:56.747Z"
     }
   },
   "getting-started-with-deepseek-for-everyday-help": {
@@ -2310,15 +2316,15 @@
   "turn-one-sentence-into-a-ready-to-use-study-timetable-with-qwen-chat": {
     "hu": {
       "cim": "Készíts tanulási órarendet Qwen Chattel",
-      "leiras": "Írd le egy mondatban a vizsgáidat, és készíts színkódos heti tanulási tervet szünetekkel a Qwen Chat webes vagy mobilappjában.",
-      "ujj": "898c79a79773",
-      "at": "2026-12-02T03:27:59.692Z"
+      "leiras": "Írd le egy üzenetben a vizsgáidat, és kérj a Qwen Chattől heti tanulási tervet szünetekkel, majd ellenőrizd, és vidd át a naptáradba.",
+      "ujj": "17c3c1d71dc5",
+      "at": "2026-12-29T18:13:56.747Z"
     },
     "es": {
       "cim": "Crea un horario de estudio con Qwen Chat",
-      "leiras": "Describe tus exámenes en una frase y obtén con Qwen Chat un horario semanal con colores y descansos, listo para seguir en tu día a día.",
-      "ujj": "898c79a79773",
-      "at": "2026-12-02T03:28:01.818Z"
+      "leiras": "Describe tus exámenes en un mensaje y pide a Qwen Chat un horario semanal con descansos. Después revísalo y pásalo a tu calendario.",
+      "ujj": "17c3c1d71dc5",
+      "at": "2026-12-29T18:13:56.747Z"
     }
   },
   "create-a-soothing-bedtime-story-routine-with-alexa": {
@@ -4834,15 +4840,15 @@
   "writing-a-heartfelt-thank-you-speech-for-a-community-award-with-qwen-c": {
     "es": {
       "cim": "Escribe un discurso de agradecimiento con Qwen Chat",
-      "leiras": "Qwen Chat te ayuda a preparar un discurso sincero para un premio comunitario, empezando por un esquema antes de redactar el texto completo.",
-      "ujj": "5d48f9ff1f18",
-      "at": "2026-12-29T05:53:33.154Z"
+      "leiras": "Reúne tus recuerdos, pide a Qwen Chat un borrador de dos minutos que no invente nada y después recorta, revisa y ensaya tu discurso.",
+      "ujj": "9655cb9c0ef5",
+      "at": "2026-12-29T18:13:56.747Z"
     },
     "hu": {
       "cim": "Köszönőbeszéd írása Qwen Chattel egy díjhoz",
-      "leiras": "A Qwen Chat segít őszinte köszönőbeszédet írni közösségi díjhoz: előbb vázlatot készít, majd kidolgozza a teljes szöveget.",
-      "ujj": "5d48f9ff1f18",
-      "at": "2026-12-29T05:53:30.369Z"
+      "leiras": "Gyűjtsd össze az emlékeidet, kérj a Qwen Chattől kétperces vázlatot, amely nem talál ki semmit, majd húzd meg, ellenőrizd és gyakorold.",
+      "ujj": "9655cb9c0ef5",
+      "at": "2026-12-29T18:13:56.747Z"
     }
   },
   "turn-a-messy-review-into-a-polished-testimonial-with-gemini": {

@@ -689,6 +689,50 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'qwen-kitalalt-felirat',
+    leiras: 'A Qwen Chat kitalált feliratai: „Ask Qwen anything”, „Message Qwen”, „Send a message to Qwen…”, „Show full route” link, „More suggestions” gomb — a mezőben „Ask Qwen” áll, a többi nem létezik (chat.qwen.ai élőben, 12-29).',
+    javitas: 'The Qwen Chat message box says "Ask Qwen". Real labels: New Chat, Log in, Sign up, the + menu (Upload attachment, Web search), Auto/Thinking/Fast. Never invent other button or placeholder names.',
+    szovegben: /Qwen/u,
+    nyelvek: {
+      en: { mind: [/Ask Qwen anything|[“„"*]Message Qwen[”"*…]|Message Qwen (?:or|vagy) |Send a message to Qwen(?:…|\.\.\.)|[“"*]Show full route|[“"*]More suggestions[”"*]/iu] },
+      hu: { mind: [/Ask Qwen anything|[“„"*]Message Qwen[”"*…]|Message Qwen (?:or|vagy) |Send a message to Qwen(?:…|\.\.\.)|[“„"*](?:Show full route|More suggestions|Teljes útvonal megjelenítése|További javaslatok)/iu] },
+      es: { mind: [/Ask Qwen anything|[“„"*«](?:Message Qwen|Escribe a Qwen)[”"*…»]|Send a message to Qwen(?:…|\.\.\.)|[“"*«](?:Show full route|More suggestions|Mostrar (?:la )?ruta completa|Más sugerencias)/iu] }
+    }
+  },
+  {
+    id: 'qwen-telefonos-fiok',
+    leiras: 'Qwen-fiókhoz telefonszám, jelszó vagy Alibaba-fiók kell — nem: e-mail-cím és ellenőrző kód, vagy Google-, GitHub-, Apple-belépés; a csevegőoldal fiók nélkül is megnyílik (chat.qwen.ai regisztrációs oldala élőben, 12-29).',
+    javitas: 'Qwen Chat opens without an account. Sign up works with an email address and a verification code, or with Google, GitHub, or Apple. It does not need a phone number or an Alibaba account.',
+    szovegben: /Qwen/u,
+    nyelvek: {
+      en: { mind: [/An Alibaba account, which|Qwen account[^.]{0,20}\([^)]*phone number|(?:phone number)[^.]{0,60}(?:free )?Qwen account|email address or phone number, verifying/iu] },
+      hu: { mind: [/Alibaba-fiók, amit|Qwen-fiók[^.]{0,20}\([^)]*(?:chat\.qwen\.ai)?[^)]*telefonszám|telefonszám[^.]{0,80}Qwen fiók|telefonszámod megadását, annak/iu] },
+      es: { mind: [/cuenta de Alibaba, que|cuenta (?:gratuita )?de Qwen[^.]{0,20}\([^)]*número de teléfono|número de teléfono[^.]{0,90}cuenta (?:gratuita )?de Qwen|número de teléfono, verificarlo/iu] }
+    }
+  },
+  {
+    id: 'qwen-nincs-webes-kereses',
+    leiras: 'A Qwen nem tud friss adatot keresni — tud: az üzenetmező melletti + menüben van Web search (webes keresés), fiók nélkül is választható (chat.qwen.ai élőben, 12-29).',
+    javitas: 'Qwen Chat has a Web search option in the + menu next to the message box. Do not say Qwen cannot search the web; say the reader should turn Web search on for current facts and check the sources.',
+    szovegben: /Qwen/u,
+    nyelvek: {
+      en: { mind: [/Qwen[^.]{0,110}(?:is not a live search engine|(?:can't|cannot|doesn't|does not) (?:search|browse) the (?:web|internet))/iu] },
+      hu: { mind: [/Qwen[^.]{0,110}(?:nem (?:egy )?élő keresőmotor|nem (?:tud|képes) (?:keresni )?(?:a weben|az interneten))/iu] },
+      es: { mind: [/Qwen[^.]{0,110}(?:no es un buscador conectado|no puede buscar en (?:la web|internet))/iu] }
+    }
+  },
+  {
+    id: 'qwen-kiskoru-pelda',
+    leiras: 'Qwen-útmutató kiskorú diáknak szóló példával (9. évfolyam) — a Qwen feltételei szerint a felhasználó legalább 18 éves (qwen.ai/termsservice, 2026-09-10-től); a példa felnőtt tanulóról szóljon.',
+    javitas: 'Qwen terms require users to be at least 18 (or older where local law says so). Use adult learners in Qwen examples and state the age limit; never a school-grade pupil.',
+    szovegben: /Qwen/u,
+    nyelvek: {
+      en: { mind: [/Qwen[^.]{0,60}(?:I'm|I am)[^.]{0,40}(?:Year \d{1,2}|\d{1,2}(?:th|st|nd|rd)[- ]grade)(?![\p{L}\d])/iu] },
+      hu: { mind: [/Qwen[^.]{0,30}(?<!\d)\d{1,2}\. ?(?:osztályos|évfolyamos|osztály|évfolyam)/iu] },
+      es: { mind: [/Qwen[^.]{0,80}(?:\d{1,2}\.?º (?:curso|grado|de ESO)|noveno (?:curso|grado|año)|\d{1,2}\.?º? de (?:la )?ESO)/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

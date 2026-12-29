@@ -547,6 +547,29 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('💬 12-29 Qwen-útmutatók: kitalált feliratok, telefonos fiók, „nincs keresés”, kiskorú példa (élő hibás mondatok)', () => {
+  van('qwen-kitalalt-felirat', "Open Qwen. You’ll see a clean white page with a big “Ask Qwen anything” box at the bottom.", 'en');
+  van('qwen-kitalalt-felirat', "In Qwen, if the directions look too short, look for a “Show full route” link or button inside the reply.", 'en');
+  van('qwen-kitalalt-felirat', "It often shows placeholder text like **Message Qwen** or **Ask anything**.", 'en');
+  van('qwen-kitalalt-felirat', "Megjelenik egy üres beszélgetődoboz, általában egy „Send a message to Qwen…\" típusú helyőrző szöveggel.", 'hu');
+  van('qwen-kitalalt-felirat', "Gyakran látsz benne valami olyasmit, hogy **Message Qwen** vagy **Ask anything**.", 'hu');
+  van('qwen-kitalalt-felirat', "Si no aparece la sección, busca un botón “More suggestions” o simplemente pídeselo otra vez a Qwen.", 'es');
+  van('qwen-telefonos-fiok', "- A free Qwen account (sign up at chat.qwen.ai with an email or phone number).", 'en');
+  van('qwen-telefonos-fiok', "- An Alibaba account, which you can set up for free on the Qwen Chat website.", 'en');
+  van('qwen-telefonos-fiok', "- Egy ingyenes Qwen-fiók (regisztrálj a chat.qwen.ai oldalon e-mail-címmel vagy telefonszámmal).", 'hu');
+  van('qwen-telefonos-fiok', "- Una cuenta de Alibaba, que puedes crear gratis en la web de Qwen Chat.", 'es');
+  van('qwen-nincs-webes-kereses', "Qwen is brilliant at writing, translating, and brainstorm-related tasks, but it is not a live search engine connected to current events.", 'en');
+  van('qwen-nincs-webes-kereses', "A Qwen zseniális az írásban, fordításban és ötletelésben, de nem egy élő keresőmotor, ami az aktuális eseményekhez kapcsolódik.", 'hu');
+  van('qwen-nincs-webes-kereses', "Qwen es excelente para redactar, traducir y ayudarte a generar ideas, pero no es un buscador conectado en directo con la actualidad.", 'es');
+  van('qwen-kiskoru-pelda', "💬 Example: *\"Hi Qwen — I'm studying for a Year 9 biology exam on cell structure.", 'en');
+  van('qwen-kiskoru-pelda', "💬 Példa: *„Szia, Qwen — a 9. osztályos biológiavizsgára készülök, a téma a sejtszerkezet.", 'hu');
+  van('qwen-kiskoru-pelda', "💬 Ejemplo: *\"Hola, Qwen: estoy preparando un examen de biología de 4.º de la ESO sobre la estructura celular.", 'es');
+  nincs("In Qwen, you'll see a message box that says **Ask Qwen**. Click the **+** and choose **Web search**.", 'en');
+  nincs("Qwen: replace names, addresses, and phone numbers with placeholders such as [name].", 'en');
+  nincs("A Qwen feltételei szerint a korhatár 18 év. Regisztrálhatsz e-mail-címmel és a kapott ellenőrző kóddal.", 'hu');
+  nincs("Qwen: puedes usar un correo y un código de verificación, o continuar con Google, GitHub o Apple.", 'es');
+});
+
 await t('🕳️ 12-26 találgató útmutatók: megszűnt Cohere-funkciók, Grok Fun Mode, régi Claude-cím, ChatGPT-utasítás (élő hibás mondatok)', () => {
   van('cohere-summarize-megszunt', "Remember, the Cohere Summarize tool processes text you provide; it can't directly open your PDF file itself.", 'en');
   van('cohere-summarize-megszunt', 'Általában találsz beállításokat a „Length”, „Format” és „Extractiveness” számára.', 'hu');
