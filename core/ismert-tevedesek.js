@@ -958,6 +958,84 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'claude-projekt-csomagfuggo',
+    leiras: 'Claude: „a Projects a csomagodtól függ / a csomagod nem tartalmazza” — nem igaz: a projektek minden csomagban, az ingyenes fiókban is elérhetők, ott legfeljebb öt (support.claude.com/en/articles/9519177, 12-29).',
+    javitas: 'Claude projects are available to all users, including free accounts (up to five projects on Free). Do not say Projects may depend on the plan or may be missing from it.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/Projects?/u], egyik: [/Projects?,? which may depend on your plan/iu, /plan that includes Projects/iu, /Projects?[^.\n]{0,40}(?:only on|requires?) (?:a )?paid/iu] },
+      hu: { mind: [/Project|projekt/u], egyik: [/Projects?, amely a csomagodtól/iu, /csomagod van, amely tartalmazza a Projects/iu] },
+      es: { mind: [/Project|proyecto/iu], egyik: [/Projects?, que puede depender de tu plan/iu, /plan que incluye Projects/iu] }
+    }
+  },
+  {
+    id: 'claude-uj-chat-tiszta-lap',
+    leiras: 'Claude: „minden új beszélgetés tiszta lappal indul” — elavult: a memória a személyes csomagokban alapból be van kapcsolva; szó szerinti utasítást viszont a projekt utasításai közé kell menteni (support.claude.com/en/articles/11817273, 12-29).',
+    javitas: 'Claude memory is on by default on Free, Pro, Max, and Ultra, so a new chat does not start from zero. For word-for-word steps, save them as project instructions or a file in the project.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/(?:each|every) new chat starts (?:fresh|from scratch|from zero)/iu] },
+      hu: { mind: [/minden új (?:csevegés|beszélgetés|chat) tiszta lappal indul/iu] },
+      es: { mind: [/cada (?:chat nuevo|nuevo chat|conversación nueva|nueva conversación) empieza desde cero/iu] }
+    }
+  },
+  {
+    id: 'claude-telefon-kotelezo',
+    leiras: 'Claude-regisztráció: „kérheti a telefonszámodat” — nem lehetőség, hanem kötelező, kihagyhatatlan lépés minden új fióknál, és internetes vagy vezetékes szám nem jó (support.claude.com/en/articles/8287232, 12-29).',
+    javitas: 'New Claude accounts must verify a phone number by text message; the step cannot be skipped, and VoIP numbers and landlines are not accepted. Do not write that Claude "may" ask for it.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      en: { mind: [/Claude may (?:also )?ask you to verify (?:a|your) phone/iu] },
+      hu: { mind: [/Claude azt is kérheti, hogy (?:a )?telefonszám/iu] },
+      es: { mind: [/Claude también puede pedirte que verifiques (?:un|tu) número de teléfono/iu] }
+    }
+  },
+  {
+    id: 'claude-mezofelirat',
+    leiras: 'Claude: találgatott felirat az üzenetmezőn („Message Claude…”, „Ask Claude anything”, „Type your message here”) — a súgó nem ír ilyen feliratot, a mező szövege változik; elég annyi, hogy üzenetmező (support.claude.com/en/articles/8114491, 12-29).',
+    javitas: 'Do not quote placeholder text inside Claude\'s message box ("Message Claude…", "Ask anything", "Type your message here"). Just call it the message box.',
+    szovegben: /Claude/u,
+    nyelvek: {
+      '*': { mind: [], egyik: [/["„“«]Message Claude/iu, /["„“«]Ask Claude anything/iu, /["„“«]Type your message here/iu] },
+      en: { mind: [/Open Claude[^.\n]{0,160}["“]Ask anything/iu] },
+      hu: { mind: [/Claude[^.\n]{0,200}„Kérdezz bármit/iu] },
+      es: { mind: [/Claude[^.\n]{0,200}[«"“]Ask anything/iu] }
+    }
+  },
+  {
+    id: 'claude-code-magatol-dolgozik',
+    leiras: 'Claude Code: „általában engedélyt kér, mielőtt fájlt módosít vagy áthelyez” — elavult és veszélyes: az alap ma az Auto mód, amely kérdés nélkül dolgozik; előbb Manual módra kell váltani (code.claude.com/docs/en/permission-modes, 12-29).',
+    javitas: 'Claude Code now starts in Auto mode in most setups and acts without asking. A guide that touches files must first tell the reader to switch to Manual mode (mode selector in the desktop app, Shift+Tab in the terminal).',
+    szovegben: /Claude Code/u,
+    nyelvek: {
+      en: { mind: [/Claude Code (?:usually|normally|always) asks (?:for )?(?:your )?permission before/iu] },
+      hu: { mind: [/Claude Code (?:általában|mindig|alapból) engedélyt kér, mielőtt/iu] },
+      es: { mind: [/Claude Code (?:normalmente|siempre|suele) (?:te )?(?:pedirá|pide|pedir) permiso antes/iu] }
+    }
+  },
+  {
+    id: 'claude-code-csak-egy-mappa',
+    leiras: 'Claude Code: „csak azt a mappát látja, amelyben megnyitod” — nem biztonsági határ: a mappán belül kérdés nélkül olvas, de azon kívül is olvashat, hacsak külön beállítás nem tiltja (code.claude.com/docs/en/permission-modes, 12-29).',
+    javitas: 'Do not promise that Claude Code can only see the folder it was opened in. It reads inside that folder without asking and can also reach files outside it. Tell readers to test on a copy and keep a backup.',
+    szovegben: /Claude Code/u,
+    nyelvek: {
+      en: { mind: [/can only see the folder you open it in/iu] },
+      hu: { mind: [/csak azt a mappát látja, amelyben megnyitod/iu] },
+      es: { mind: [/solo puede (?:ver|acceder a) la carpeta (?:en la que|donde) l[ao] abr/iu] }
+    }
+  },
+  {
+    id: 'claude-artifact-nem-mentodik',
+    leiras: 'Claude: „az artifact nem mentődik automatikusan, ha bezárod a lapot” — nem igaz: minden artifact a fiókba mentődik, és a claude.ai/artifacts oldalon (Your library) később is megvan (support.claude.com/en/articles/17153992, 12-29).',
+    javitas: 'Claude artifacts are saved automatically to the account and can be found at claude.ai/artifacts (Your library on personal plans). Do not say they are lost when the tab closes or a new chat starts.',
+    szovegben: /artifact|artefacto/iu,
+    nyelvek: {
+      en: { mind: [/your (?:creation|artifact) (?:won['’]t|will not) be saved automatically/iu] },
+      hu: { mind: [/(?:alkotásod|artifact(?:od)?) nem mentődik automatikusan/iu] },
+      es: { mind: [/tu (?:creación|artefacto|artifact) no se guardará automáticamente/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

@@ -547,6 +547,33 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('💼 12-29 Claude 1. adag: projekt az ingyenesben is, memória, telefon, mezőfelirat, Claude Code alapmódja, artifact mentése (élő hibás mondatok)', () => {
+  van('claude-projekt-csomagfuggo', "Claude does not store this library for you across chats unless you use a feature such as Projects, which may depend on your plan.", 'en');
+  van('claude-projekt-csomagfuggo', "A Claude nem tárolja el neked ezt a könyvtárat a csevegések között, kivéve, ha olyan funkciót használsz, mint a Projects, amely a csomagodtól is függhet.", 'hu');
+  van('claude-projekt-csomagfuggo', "Claude no guarda esta biblioteca por ti entre chats, a menos que uses una función como Projects, que puede depender de tu plan.", 'es');
+  van('claude-uj-chat-tiszta-lap', "**Expecting Claude to remember your library automatically.** Each new chat starts fresh unless you paste the template again or use a feature like Projects.", 'en');
+  van('claude-uj-chat-tiszta-lap', "**Azt várod, hogy a Claude automatikusan emlékezzen a könyvtáradra.** Minden új csevegés tiszta lappal indul, hacsak nem illeszted be újra a sablont.", 'hu');
+  van('claude-uj-chat-tiszta-lap', "**Esperar que Claude recuerde tu biblioteca automáticamente.** Cada chat nuevo empieza desde cero, a menos que vuelvas a pegar la plantilla.", 'es');
+  van('claude-telefon-kotelezo', "When you first sign up, Claude may also ask you to verify a phone number with a text message.", 'en');
+  van('claude-telefon-kotelezo', "Az első regisztrációkor a Claude azt is kérheti, hogy telefonszámodat szöveges üzenettel igazold.", 'hu');
+  van('claude-telefon-kotelezo', "Al registrarte por primera vez, Claude también puede pedirte que verifiques un número de teléfono con un mensaje de texto.", 'es');
+  van('claude-mezofelirat', "Open Claude and look for a text box, usually near the bottom of the screen, that says something like \"Message\" or \"Ask anything.\"", 'en');
+  van('claude-mezofelirat', "Nyisd meg a Claude-ot, és keresd meg a szövegmezőt, amely általában a képernyő alján található, és valami olyasmi szerepel rajta, mint „Üzenet” vagy „Kérdezz bármit”.", 'hu');
+  van('claude-mezofelirat', "Abre Claude y busca un cuadro de texto, normalmente cerca de la parte inferior de la pantalla, que diga algo como «Message» o «Ask anything».", 'es');
+  van('claude-mezofelirat', "The message box will always be at the very bottom of the chat, usually labeled \"Message Claude...\" or \"Type your message here.\"", 'en');
+  van('claude-code-magatol-dolgozik', "Claude Code usually asks for your permission before it edits or moves files, and it may show you each action and wait for a yes.", 'en');
+  van('claude-code-magatol-dolgozik', "A Claude Code általában engedélyt kér, mielőtt fájlokat módosítana vagy helyezne át.", 'hu');
+  van('claude-code-magatol-dolgozik', "Claude Code normalmente te pedirá permiso antes de editar o mover archivos.", 'es');
+  van('claude-code-csak-egy-mappa', "It needs a Claude account with access to Claude Code, and it can only see the folder you open it in.", 'en');
+  van('claude-code-csak-egy-mappa', "Ehhez olyan Claude-fiókra van szükséged, amelyben elérhető a Claude Code, és az eszköz csak azt a mappát látja, amelyben megnyitod.", 'hu');
+  van('claude-artifact-nem-mentodik', "The Artifacts view shows your work. If you close the browser tab or start a new chat, your creation won't be saved automatically.", 'en');
+  van('claude-artifact-nem-mentodik', "Artifact: ha bezárod a böngészőfület, vagy új beszélgetést indítasz, az alkotásod nem mentődik automatikusan.", 'hu');
+  van('claude-artifact-nem-mentodik', "Artifacts: si cierras la pestaña del navegador o empiezas un chat nuevo, tu creación no se guardará automáticamente.", 'es');
+  nincs("Claude projects are included with free accounts, up to five of them. A new chat follows your saved instructions.", 'en');
+  nincs("A Claude Code Manual módban megkérdez, mielőtt fájlt módosít vagy parancsot futtat. Auto módban kérdés nélkül dolgozik.", 'hu');
+  nincs("Un artefacto de Claude se guarda automáticamente en tu cuenta. Las cuentas nuevas de Claude tienen que verificar un número de teléfono.", 'es');
+});
+
 await t('🔊 12-29 Alexa 2. adag: Drop In, „még terjed”, nincs recept, jegyzetcímke, tévékapcsolók, időre szóló fordítás (élő hibás mondatok)', () => {
   van('alexa-drop-in-hanguzenet', "Note: Alexa+ is out — if your Echo doesn't have it yet, the older \"Drop In\" command still works with similar steps.", 'en');
   van('alexa-drop-in-hanguzenet', "Alexa: a régebbi „Drop In\" parancs ugyanúgy működik, és ugyanazokat a neveket használja.", 'hu');
