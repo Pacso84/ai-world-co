@@ -669,6 +669,26 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'hf-openai-detector',
+    leiras: 'A Hugging Face-en az „OpenAI detector” keresése működő MI-szövegdetektort ad — nem: az openai/openai-detector Space le van állítva (PAUSED), a másolatai is szinte mind hibásak (huggingface.co/spaces/openai/openai-detector élőben, 12-29).',
+    javitas: 'The "OpenAI detector" Space on Hugging Face is paused. Tell the reader to search the Spaces page for "AI text detector" and choose a card marked Running.',
+    szovegben: /Hugging ?Face/u,
+    nyelvek: {
+      '*': { mind: [/(?<![\p{L}])OpenAI[ -]detector/iu], nem: [alak(['paused', "doesn't", 'no longer', 'leállít', 'leállították', 'nem működik', 'pausado', 'no funciona', 'ya no'])] }
+    }
+  },
+  {
+    id: 'hf-space-kitalalt-jel',
+    leiras: 'A Hugging Face Space-kártyákon lakat, rakéta vagy „gradio/streamlit” címke mutatja, mi használható — nem: a kártyán állapotcímke van (Running, Running on ZERO, Sleeping, Paused, Runtime error, Build error); a futókhoz nem kell fiók (huggingface.co/spaces élőben, 12-29).',
+    javitas: 'Space cards carry a status label (Running, Running on ZERO, Sleeping, Paused, Runtime error, Build error). There is no lock or rocket icon. Tell the reader to pick a card marked Running.',
+    szovegben: /Hugging ?Face/u,
+    nyelvek: {
+      en: { mind: [/(?<![\p{L}])(?:lock icon|locked Spaces?|rocket[^.]{0,12} icon|gradio[^.]{0,8} or [^.]{0,4}streamlit)/iu] },
+      hu: { mind: [/(?<![\p{L}])(?:lakat ikon|lakatikon|lakatos Space|zárolt Space|rakéta[^.]{0,12} ikon|gradio[^.]{0,8} vagy [^.]{0,8}streamlit)/iu] },
+      es: { mind: [/(?<![\p{L}])(?:icono de(?: un)? candado|icono de cohete|icono[^.]{0,20} cohete|Spaces bloqueados|gradio[^.]{0,8} o [^.]{0,4}streamlit)/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

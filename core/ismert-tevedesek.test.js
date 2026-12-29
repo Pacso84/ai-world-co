@@ -43,7 +43,7 @@ await t('📋 a lista ép: egyedi azonosító, magyar leírás forrással, csak 
   for (const x of TEVEDESEK) {
     assert.match(x.id, /^[a-z0-9-]+$/);
     assert.ok(x.leiras && /[áéíóöőúüű]/.test(x.leiras), x.id + ': nincs magyar leírás');
-    assert.match(x.leiras, /\.(com|ai)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
+    assert.match(x.leiras, /\.(com|ai|co)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
     for (const k of Object.keys(x.nyelvek)) assert.ok(k === '*' || NYELVEK.includes(k), x.id + ': ismeretlen nyelv ' + k);
   }
 });
@@ -529,6 +529,15 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   van('huggingchat-pdf-feltoltes', 'A Hugging Face-nek van egy ingyenes chates eszköze, amely beolvas bármilyen feltöltött PDF-et, és hétköznapi nyelven válaszol a kérdéseidre.', 'hu');
   van('huggingchat-pdf-feltoltes', 'Hugging Face tiene una herramienta de chat gratuita que lee cualquier PDF que subas y responde preguntas en español sencillo sobre él.', 'es');
   nincs('HuggingChat does not accept PDF uploads, only text files and images.', 'en');
+  van('hf-openai-detector', 'On Hugging Face, click inside it and type **AI text detector** (or **OpenAI detector**), then press Enter.', 'en');
+  van('hf-openai-detector', 'A Hugging Face oldalán kattints bele, és írd be, hogy **AI text detector** (vagy **OpenAI detector**), majd nyomj Entert.', 'hu');
+  van('hf-openai-detector', 'En Hugging Face, haz clic dentro y escribe **AI text detector** (o **OpenAI detector**) y pulsa Enter.', 'es');
+  nincs('On Hugging Face, search for AI text detector and choose a card marked Running.', 'en');
+  van('hf-space-kitalalt-jel', 'Hugging Face: pick a Space that mentions English and shows no lock icon.', 'en');
+  van('hf-space-kitalalt-jel', 'A Hugging Face oldalán minden kártyán gyakran egy kis rakéta ikon is van, ami az interaktív demót jelzi.', 'hu');
+  van('hf-space-kitalalt-jel', 'En Hugging Face, elige un Space que mencione inglés y no tenga ningún icono de candado.', 'es');
+  van('hf-space-kitalalt-jel', 'On Hugging Face, click a result that shows a little **gradio** or **streamlit** label.', 'en');
+  nincs('On Hugging Face, look for a card marked **Running** or **Running on ZERO**.', 'en');
   nincs('Upload the PDF to your AI assistant and ask for the page number.', 'en');
   // helyes megfogalmazások
   nincs('Type =PY( in a cell, write the code, and press Ctrl+Enter.', 'en');
