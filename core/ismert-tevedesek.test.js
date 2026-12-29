@@ -43,7 +43,7 @@ await t('📋 a lista ép: egyedi azonosító, magyar leírás forrással, csak 
   for (const x of TEVEDESEK) {
     assert.match(x.id, /^[a-z0-9-]+$/);
     assert.ok(x.leiras && /[áéíóöőúüű]/.test(x.leiras), x.id + ': nincs magyar leírás');
-    assert.match(x.leiras, /\.(com|ai|co)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
+    assert.match(x.leiras, /\.(com|ai|co|gov)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
     for (const k of Object.keys(x.nyelvek)) assert.ok(k === '*' || NYELVEK.includes(k), x.id + ': ismeretlen nyelv ' + k);
   }
 });
@@ -545,6 +545,32 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs("The Ray-Ban Meta Audio announcement doesn't mention a camera.", 'en');
   nincs('A Ray-Ban Meta Audio bejelentése nem említ kamerát; egyes Ray-Ban Meta modelleken kamera van.', 'hu');
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
+});
+
+await t('✨ 12-29 Gemini 2. adag: fizetős képkészítés, „nem látja a visszajelzést”, másodperc×24, kitalált véleményrészlet, kijelentkezés (élő hibás mondatok)', () => {
+  van('gemini-kep-fizetos', "- Access to Gemini. Image creation may sit behind a paid Google AI plan on some accounts, so check your plan if the image option is missing.", 'en');
+  van('gemini-kep-fizetos', "Hozzáférés a Geminihez. Képgenerálás egyes fiókoknál csak fizetős Google AI-csomaggal érhető el.", 'hu');
+  van('gemini-kep-fizetos', "Gemini: La creación de imágenes puede estar incluida solo en un plan de pago de Google AI en algunas cuentas.", 'es');
+  van('gemini-kep-visszajelzes', "Gemini generates one strong guess per prompt — it doesn't \"see\" your feedback the way a designer would.", 'en');
+  van('gemini-kep-visszajelzes', "A Gemini promptonként egy merész tippet ad — nem „látja\" a visszajelzésedet úgy, mint egy tervező.", 'hu');
+  van('gemini-kep-visszajelzes', "Gemini hace una apuesta fuerte por cada prompt: no \"ve\" tu feedback como lo haría un diseñador.", 'es');
+  van('tablazat-masodperc-24', "The cell instantly shows the total. If your durations are in seconds, multiply by 24 first.", 'en');
+  van('tablazat-masodperc-24', "Ha az időtartamok másodpercben vannak, szorozd meg 24-gyel előbb.", 'hu');
+  van('tablazat-masodperc-24', "Si tus duraciones están en segundos, primero multiplica por 24.", 'es');
+  van('velemeny-kitalalt-reszlet', "**Fix:** If the initial review is sparse, add a sentence or two of extra detail about the product or service yourself when you first prompt Gemini.", 'en');
+  van('velemeny-kitalalt-reszlet', "**Megoldás:** Ha az eredeti vélemény szűkszavú, te magad adj hozzá egy-két mondatnyi extra részletet a termékről vagy szolgáltatásról.", 'hu');
+  van('velemeny-kitalalt-reszlet', "**Solución:** Si la reseña inicial es escasa, añade una o dos frases de detalles adicionales sobre el producto o servicio tú mismo.", 'es');
+  van('gemini-uj-csevegeshez-kijelentkezes', "Gemini: If you can't find the new-chat button, try logging out and back in, which also clears the slate.", 'en');
+  van('gemini-uj-csevegeshez-kijelentkezes', "Gemini: Ha nem találod az új beszélgetés gombot, próbáld meg kijelentkezni, majd újra belépni — ez is alaphelyzetbe állít mindent.", 'hu');
+  van('gemini-uj-csevegeshez-kijelentkezes', "Gemini: Si no encuentras el botón de nuevo chat, prueba a cerrar sesión y volver a entrar: también se borrará el historial.", 'es');
+  nincs("You can create images in Gemini without a paid plan. Stay in the same chat and describe the change.", 'en');
+  nincs("A Geminiben képet előfizetés nélkül is készíthetsz. A képkészítéshez legalább 13 évesnek kell lenned.", 'hu');
+  nincs("Puedes crear imágenes en Gemini sin un plan de pago.", 'es');
+  nincs("Gemini: Some extras, like the deepest research runs and the most image generations, sit behind a paid plan, but you don't need them on day one.", 'en');
+  nincs("Gemini: Egyes extrák, mint a legmélyebb kutatások vagy a legtöbb képgenerálás, fizetős csomag mögé vannak rejtve.", 'hu');
+  nincs("If the review is too short, don't fill it up with details of your own. Ask the customer a question instead.", 'en');
+  nincs("Ha a vélemény túl rövid, ne a saját részleteiddel töltsd ki. Inkább kérdezz valamit a vevőtől.", 'hu');
+  nincs("Si la reseña es muy corta, no la rellenes con detalles tuyos.", 'es');
 });
 
 await t('✨ 12-29 Gemini-útmutatók: 10 fájlos korlát, kutatás közbeni lapzárás, jegyzetfüzet, teljes bankkivonat (élő hibás mondatok)', () => {

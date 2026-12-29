@@ -777,6 +777,60 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'gemini-kep-fizetos',
+    leiras: 'A Gemini képkészítése csak fizetős csomaggal érhető el — nem: csomag nélkül is megy, bejelentkezve; készíteni 13, szerkeszteni 18 éves kortól lehet (support.google.com/gemini/answer/14286560, 12-29).',
+    javitas: 'Creating and editing images in Gemini Apps works without a paid plan. The user must be signed in, 13+ to create images and 18+ to edit them. Never name a missing paid plan as the usual reason.',
+    szovegben: /Gemini/u,
+    nyelvek: {
+      en: { mind: [/image (?:creation|generation|features)[^.]{0,90}(?:behind|require|need)s? a paid/iu], nem: [/(?:most|more|extra) image/iu] },
+      hu: { mind: [/(?:képgenerálás|képkészítés|képfunkció)\p{L}*[^.]{0,90}fizetős/iu], nem: [/legtöbb kép|több kép/iu, alak(['nélkül'])] },
+      es: { mind: [/(?:creación|generación|funciones) de (?:imágenes|imagen)[^.]{0,120}plan de pago/iu], nem: [/(?:más|mayor\p{L}*) (?:generaciones|imágenes)/iu, alak(['sin'])] }
+    }
+  },
+  {
+    id: 'gemini-kep-visszajelzes',
+    leiras: 'A Gemini nem látja a képre adott visszajelzést, mindig új üzenetben kell átírni a teljes promptot — nem igaz: ugyanabban a csevegésben szerkeszti tovább a képet, és van képszerkesztője is (support.google.com/gemini/answer/14286560, 12-29).',
+    javitas: 'Gemini can keep editing the image it just made: describe the change in the same chat, or tap the image to open the editor. Never say it cannot use feedback on an image.',
+    szovegben: /Gemini/u,
+    nyelvek: {
+      en: { mind: [/(?:doesn't|does not|can't|cannot) "?see"? your feedback|image generation is one-shot/iu] },
+      hu: { mind: [/nem [„"]?látja["”]? a visszajelzésed/iu] },
+      es: { mind: [/no [«"“]?ve["»”]? tu feedback/iu] }
+    }
+  },
+  {
+    id: 'tablazat-masodperc-24',
+    leiras: 'A Google Táblázatokban a másodpercben megadott időtartamot 24-gyel kell szorozni — hibás: a táblázat az időt a nap törtrészeként tárolja, a 24-es szorzó ebből csinál órát, a másodpercet 3600-zal kell osztani (support.google.com/docs/answer/3093669, 12-29).',
+    javitas: 'Multiplying by 24 turns a spreadsheet time value (a fraction of a day) into hours. It does not convert seconds; divide seconds by 3600. Simplest: keep hours as plain numbers and use =SUM().',
+    nyelvek: {
+      en: { mind: [/in seconds,? (?:first )?multiply by 24/iu] },
+      hu: { mind: [/másodpercben[^.]{0,30}szoroz\p{L}* (?:meg )?24/iu] },
+      es: { mind: [/en segundos,? (?:primero )?multiplica por 24/iu] }
+    }
+  },
+  {
+    id: 'velemeny-kitalalt-reszlet',
+    leiras: 'Szűkszavú vevői véleményt a vállalkozó saját részletekkel egészítsen ki — tilos: az ajánlás nem torzíthatja a vevő véleményét vagy tapasztalatát (ecfr.gov, 16 CFR 255.1, 12-29).',
+    javitas: "Never tell the reader to add their own details or praise to a customer review or testimonial. It may be shortened or lightly edited, but must keep the customer's real opinion; ask the customer for more details and for permission.",
+    szovegben: /review|testimonial|vélemény|ajánlás|reseña|testimonio/iu,
+    nyelvek: {
+      en: { mind: [/review is (?:sparse|short|brief)[^.]{0,20}add [^.]{0,80}detail[^.]{0,60}yourself/iu] },
+      hu: { mind: [/vélemény (?:szűkszavú|rövid)[^.]{0,20}(?:te magad )?(?:adj|tegyél|írj) hozzá[^.]{0,60}részlet/iu] },
+      es: { mind: [/reseña[^.]{0,20}es (?:escasa|corta|breve)[^.]{0,10}añade [^.]{0,60}detalles/iu] }
+    }
+  },
+  {
+    id: 'gemini-uj-csevegeshez-kijelentkezes',
+    leiras: 'Új Gemini-csevegéshez ki kell jelentkezni, mert az törli a régit — nem igaz: a Menü alatt ott az Új csevegés, a kijelentkezés nem töröl csevegést (support.google.com/gemini/answer/13275745, 12-29).',
+    javitas: 'To start a new Gemini chat, open the menu and choose New chat. Signing out does not clear chats, so never suggest it for that.',
+    szovegben: /Gemini/u,
+    nyelvek: {
+      en: { mind: [/(?:logging|signing) out and back in,? which also clears/iu] },
+      hu: { mind: [/kijelentkezni, majd újra belépni[^.]{0,20}(?:alaphelyzet|töröl)/iu] },
+      es: { mind: [/cerrar sesión y volver a entrar[^.]{0,20}borrar/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',
