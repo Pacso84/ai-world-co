@@ -1,5 +1,53 @@
 {
   "slug": "build-a-simple-personal-budget-spreadsheet-using-any-ai-assistant",
-  "probalva": "2026-11-29T04:43:00.598Z",
-  "doboz": null
+  "probalva": "2026-12-29T05:55:45.356Z",
+  "doboz": {
+    "keszult": "2026-12-29T05:55:45.356Z",
+    "enHash": "9d2a617a71ede6a1e5ef79d55a1e942163dd2a82",
+    "forrasok": {
+      "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them": "Send files to connected apps and save files from them"
+    },
+    "en": [
+      {
+        "symptom": "Claude says it can't send or save my spreadsheet file in this chat.",
+        "why": "Some chats, including many older ones, can't send or save files. File transfers also don't work in incognito chats.",
+        "fix": "In Claude: update the Claude app to the latest version, then start a new chat. If the chat is incognito, start a regular chat instead, because file transfers don't work in incognito chats.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude keeps asking for approval before it saves a file from an app.",
+        "why": "Claude usually asks before it saves the first file from each app, even in Auto mode. After that, saving follows the permission you set for that tool.",
+        "fix": "In Claude: when Claude asks, check the file and the app, then approve the first save from each app. Later saves follow the permission you set for that tool.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Claude azt jelzi, hogy nem tudja elküldeni vagy menteni a táblázatfájlomat ebben a csevegésben.",
+        "why": "Egyes csevegések, köztük sok régebbi csevegés, nem tudnak fájlokat küldeni vagy menteni. Az inkognitó-csevegésekben sem működik a fájlátvitel.",
+        "fix": "A Claude-ban: frissítsd a Claude alkalmazást a legújabb verzióra, majd indíts új csevegést. Ha a csevegés inkognitó módban van, inkább indíts normál csevegést, mert az inkognitó-csevegésekben nem működik a fájlátvitel.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "A Claude folyamatosan jóváhagyást kér, mielőtt elmentene egy fájlt egy alkalmazásból.",
+        "why": "A Claude általában jóváhagyást kér, mielőtt minden egyes alkalmazásból elmentené az első fájlt, még Auto módban is. Ezután a mentés az adott eszközhöz beállított engedélyt követi.",
+        "fix": "A Claude-ban: amikor a Claude kérdezi, ellenőrizd a fájlt és az alkalmazást, majd hagyd jóvá az első mentést minden egyes alkalmazásból. A későbbi mentések az adott eszközhöz beállított engedélyt követik.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Claude dice que no puede enviar ni guardar mi archivo de hoja de cálculo en este chat.",
+        "why": "Algunos chats, incluidos muchos antiguos, no pueden enviar ni guardar archivos. Las transferencias de archivos tampoco funcionan en los chats de incógnito.",
+        "fix": "En Claude: actualiza la aplicación Claude a la versión más reciente y, después, inicia un chat nuevo. Si el chat es de incógnito, inicia un chat normal en su lugar, porque las transferencias de archivos no funcionan en los chats de incógnito.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude sigue pidiendo aprobación antes de guardar un archivo de una aplicación.",
+        "why": "Claude normalmente pregunta antes de guardar el primer archivo de cada aplicación, incluso en el modo Auto. Después, el guardado sigue el permiso que estableciste para esa herramienta.",
+        "fix": "En Claude: cuando Claude pregunte, comprueba el archivo y la aplicación y, después, aprueba el primer guardado de cada aplicación. Los guardados posteriores siguen el permiso que estableciste para esa herramienta.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ]
+  }
 }

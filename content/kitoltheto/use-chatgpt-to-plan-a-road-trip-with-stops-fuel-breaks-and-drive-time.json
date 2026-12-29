@@ -1,6 +1,6 @@
 {
   "slug": "use-chatgpt-to-plan-a-road-trip-with-stops-fuel-breaks-and-drive-time",
-  "keszult": "2026-11-12T16:36:31.201Z",
+  "keszult": "2026-12-29T05:56:35.304Z",
   "promptok": {
     "68eee95b570f": [
       {
@@ -25,7 +25,13 @@
     ],
     "48920b6a9afb": [],
     "df48f4cc8fc5": [],
-    "51f99fad06a5": []
+    "51f99fad06a5": [],
+    "37580f70c2d2": [
+      {
+        "eredeti": "45-minute",
+        "hely": "your buffer length"
+      }
+    ]
   },
   "promptok_hu": {
     "81dba6ea2bcf": [
@@ -51,7 +57,13 @@
     ],
     "761afebdeb94": [],
     "35b5d8695be2": [],
-    "b01449802198": []
+    "b01449802198": [],
+    "7cf2028e63a5": [
+      {
+        "eredeti": "45 perc",
+        "hely": "a tartalékidőd"
+      }
+    ]
   },
   "promptok_es": {
     "b5cfebbc024c": [
@@ -77,6 +89,12 @@
     ],
     "a7d05ae7c957": [],
     "0ed19fd8d1d0": [],
-    "5d412ddb2dc0": []
+    "5d412ddb2dc0": [],
+    "1de168051ec7": [
+      {
+        "eredeti": "45 minutos",
+        "hely": "tus minutos de margen"
+      }
+    ]
   }
 }
