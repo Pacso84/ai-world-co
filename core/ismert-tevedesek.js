@@ -733,6 +733,50 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'gemini-tobb-mint-10-fajl',
+    leiras: 'A Geminihez egyszerre 10–20 fotót csatoltat — egy üzenethez legfeljebb 10 fájl csatolható (support.google.com/gemini/answer/14903178, 12-29).',
+    javitas: 'Gemini Apps accept up to 10 files in one prompt. Never tell the reader to attach more than 10 photos or files at once.',
+    szovegben: /Gemini/u,
+    nyelvek: {
+      en: { mind: [/(?<!\d)10 ?(?:to|–|-) ?(?:1[1-9]|[2-9]\d) photos|groups of 10 ?(?:to|–|-) ?20/iu] },
+      hu: { mind: [/(?<!\d)10 ?[–-] ?(?:1[1-9]|[2-9]\d) (?:fotót|képet|darabos)/iu] },
+      es: { mind: [/(?<!\d)10 ?(?:a|–|-) ?(?:1[1-9]|[2-9]\d) (?:fotos|imágenes)|grupos de 10 ?(?:a|–|-) ?20/iu] }
+    }
+  },
+  {
+    id: 'gemini-kutatas-lapzaras',
+    leiras: 'A Gemini Deep Research közben nem szabad bezárni a lapot, mert elvész a munka — nem igaz: ki lehet lépni a csevegésből, a Gemini értesít, ha kész a jelentés (support.google.com/gemini/answer/15719111, 12-29).',
+    javitas: 'While Gemini Deep Research runs, the reader can leave the chat; Gemini notifies them when the report is ready. Never say that closing the tab loses the work.',
+    szovegben: /Deep Research/u,
+    nyelvek: {
+      en: { mind: [/(?:do not|don't|never) close the (?:tab|browser|window)|closing the tab while (?:the )?research/iu] },
+      hu: { mind: [/ne zárd be a (?:fület|lapot|böngészőt)|bezárni a fület, amíg fut a kutatás/iu] },
+      es: { mind: [/no cierres la (?:pestaña|ventana)|cerrar la pestaña mientras la investigación/iu] }
+    }
+  },
+  {
+    id: 'gemini-jegyzetfuzet-csak-iskolaknak',
+    leiras: 'A Gemini jegyzetfüzetei csak diákoknak, oktatóknak és munkahelyi fiókoknak érkeznek — nem: személyes Google-fiókkal is elérhetők, fokozatosan; az EGT-ben kézzel kell összekapcsolni (support.google.com/gemini/answer/16972047, 12-29).',
+    javitas: 'Notebooks in Gemini Apps are rolling out gradually to signed-in users, not only to students, educators, or workplace accounts. In the European Economic Area, Gemini Notebook must be connected manually.',
+    szovegben: /Notebook/u,
+    nyelvek: {
+      en: { mind: [/Notebooks? as rolling out to students|Notebooks?[^.]{0,40}(?:only for|only available to) (?:students|schools)/iu] },
+      hu: { mind: [/Notebook\p{L}* fokozatosan válnak elérhetővé diákok|(?:Notebook|jegyzetfüzet)\p{L}*[^.]{0,40}csak (?:diákoknak|iskoláknak)/iu] },
+      es: { mind: [/Notebooks? de Gemini se están ofreciendo gradualmente a estudiantes|(?:Notebooks?|cuadernos?)[^.]{0,40}solo (?:para|a) estudiantes/iu] }
+    }
+  },
+  {
+    id: 'gemini-teljes-bankkivonat',
+    leiras: 'Teljes bankkivonat feltöltése a Geminibe — a Google azt kéri, hogy bizalmas adatot ne adjunk meg, mert a csevegések egy részét emberek is átnézik (support.google.com/gemini/answer/13594961, 12-29); csak név, cím és számlaszám nélküli sorokat másoltassunk be.',
+    javitas: 'Never tell the reader to upload a full bank statement to an AI chat. Google asks users not to enter confidential information. Have them paste only cleaned lines (date, description, amount) without name, address, account or card number.',
+    szovegben: /Gemini/u,
+    nyelvek: {
+      en: { mind: [/(?:can |— |^)upload (?:a|your|this month's) (?:monthly )?bank statement/iu] },
+      hu: { mind: [/(?:^|— |– |Geminit, )(?:töltsd fel|feltöltheted) (?:a |az |egy )?(?:havi |e havi )?(?:bank|bankszámla|számla)kivonat/iu] },
+      es: { mind: [/(?:Puedes subir|— Sube|^Sube) (?:un|tu|el) (?:estado de cuenta|extracto)/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

@@ -547,6 +547,25 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   nincs('El anuncio de las Ray-Ban Meta Audio no menciona ninguna cámara.', 'es');
 });
 
+await t('✨ 12-29 Gemini-útmutatók: 10 fájlos korlát, kutatás közbeni lapzárás, jegyzetfüzet, teljes bankkivonat (élő hibás mondatok)', () => {
+  van('gemini-tobb-mint-10-fajl', "In Gemini, pick **10 to 20 photos** that feel like they might overlap.", 'en');
+  van('gemini-tobb-mint-10-fajl', "A Geminihez válassz **10–20 fotót**, amikről érzed, hogy átfedés lehet köztük.", 'hu');
+  van('gemini-tobb-mint-10-fajl', "Para Gemini, elige **10 a 20 fotos** que sientas que pueden solaparse.", 'es');
+  van('gemini-kutatas-lapzaras', "Deep Research: **Do not close the tab** while it's running, or you'll lose the work.", 'en');
+  van('gemini-kutatas-lapzaras', "Deep Research: **Ne zárd be a fület** futás közben, mert elveszted az eddigi munkát.", 'hu');
+  van('gemini-kutatas-lapzaras', "Deep Research: **No cierres la pestaña** mientras se ejecuta o perderás el trabajo.", 'es');
+  van('gemini-jegyzetfuzet-csak-iskolaknak', "Google has described Gemini Notebooks as rolling out to students, educators and workplace accounts.", 'en');
+  van('gemini-jegyzetfuzet-csak-iskolaknak', "A Google szerint a Gemini Notebookjai fokozatosan válnak elérhetővé diákok, oktatók és munkahelyi fiókok számára.", 'hu');
+  van('gemini-jegyzetfuzet-csak-iskolaknak', "Google ha explicado que los Notebooks de Gemini se están ofreciendo gradualmente a estudiantes, docentes y cuentas de trabajo.", 'es');
+  van('gemini-teljes-bankkivonat', "You can upload a bank statement into Google's Gemini and ask plain-English questions.", 'en');
+  van('gemini-teljes-bankkivonat', "Nyisd meg a Geminit, töltsd fel a havi bankszámlakivonatodat, és másold be ezt az egyetlen utasítást.", 'hu');
+  van('gemini-teljes-bankkivonat', "Puedes subir un estado de cuenta a Gemini, de Google, y hacer preguntas en español sencillo.", 'es');
+  nincs("Gemini: Don't upload your full bank statement. You can add up to 10 files to one message.", 'en');
+  nincs("A Geminibe ne töltsd fel a teljes bankkivonatodat. Egy üzenethez legfeljebb 10 fájlt adhatsz.", 'hu');
+  nincs("No subas el extracto completo a Gemini. Puedes añadir hasta 10 archivos a un mensaje.", 'es');
+  nincs("Deep Research: You can leave the chat, and Gemini tells you when the report is ready.", 'en');
+});
+
 await t('💬 12-29 Qwen-útmutatók: kitalált feliratok, telefonos fiók, „nincs keresés”, kiskorú példa (élő hibás mondatok)', () => {
   van('qwen-kitalalt-felirat', "Open Qwen. You’ll see a clean white page with a big “Ask Qwen anything” box at the bottom.", 'en');
   van('qwen-kitalalt-felirat', "In Qwen, if the directions look too short, look for a “Show full route” link or button inside the reply.", 'en');
