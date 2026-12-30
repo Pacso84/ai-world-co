@@ -1,5 +1,53 @@
 {
   "slug": "how-to-build-or-improve-your-cv-with-ai",
-  "probalva": "2026-11-30T20:49:07.374Z",
-  "doboz": null
+  "probalva": "2026-12-30T21:57:03.520Z",
+  "doboz": {
+    "keszult": "2026-12-30T21:57:03.520Z",
+    "enHash": "3873bd6af6618551865111265cb5ed41053609cc",
+    "forrasok": {
+      "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data": "Exporting your ChatGPT history and data"
+    },
+    "en": [
+      {
+        "symptom": "My download link for my chat history says it has expired.",
+        "why": "The download link expires 24 hours after you receive it. Download a ChatGPT settings export while you are signed in to the same account that requested it.",
+        "fix": "In ChatGPT: if the link has expired and you still have access to the original workspace, request a new export through Settings under Data controls, or through the Privacy Portal.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      },
+      {
+        "symptom": "The ZIP file I downloaded won't extract.",
+        "why": "Check that the ZIP has finished downloading before you extract it. If you requested a personal export in ChatGPT settings and can't download or extract the ZIP, try requesting a new copy through the Privacy Portal.",
+        "fix": "In ChatGPT: check that the ZIP has finished downloading before you extract it. If you requested a personal export in Settings under Data controls and still can't download or extract the ZIP, request a new copy through the Privacy Portal after any pending export has finished.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A csevegési előzményeimhez kapott letöltési link azt írja, hogy lejárt.",
+        "why": "A letöltési link 24 órával azután jár le, hogy megkapod. Tölts le egy ChatGPT-beállítások exportálását, miközben ugyanabba a fiókba vagy bejelentkezve, amelyből kérted.",
+        "fix": "A ChatGPT-ben: ha a link lejárt, és továbbra is hozzáférsz az eredeti munkaterülethez, kérj új exportálást a Settings menü Data controls részén keresztül vagy a Privacy Portalon keresztül.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      },
+      {
+        "symptom": "A letöltött ZIP-fájl nem csomagolható ki.",
+        "why": "Ellenőrizd, hogy a ZIP-fájl letöltése befejeződött-e, mielőtt kicsomagolod. Ha személyes exportálást kértél a ChatGPT beállításaiban, és nem tudod letölteni vagy kicsomagolni a ZIP-fájlt, próbálj új példányt kérni a Privacy Portalon keresztül.",
+        "fix": "A ChatGPT-ben: ellenőrizd, hogy a ZIP-fájl letöltése befejeződött-e, mielőtt kicsomagolod. Ha személyes exportálást kértél a Settings menü Data controls részén keresztül, és továbbra sem tudod letölteni vagy kicsomagolni a ZIP-fájlt, kérj új példányt a Privacy Portalon keresztül, miután minden függőben lévő exportálás befejeződött.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Mi enlace de descarga de mi historial de chats indica que ha caducado.",
+        "why": "El enlace de descarga caduca 24 horas después de que lo recibes. Descarga una exportación de la configuración de ChatGPT mientras tengas iniciada la sesión en la misma cuenta que la solicitó.",
+        "fix": "En ChatGPT: si el enlace ha caducado y todavía tienes acceso al espacio de trabajo original, solicita una nueva exportación desde Settings, en Data controls, o a través de Privacy Portal.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      },
+      {
+        "symptom": "El archivo ZIP que descargué no se puede extraer.",
+        "why": "Comprueba que el ZIP haya terminado de descargarse antes de extraerlo. Si solicitaste una exportación personal en la configuración de ChatGPT y no puedes descargar o extraer el ZIP, intenta solicitar una nueva copia a través de Privacy Portal.",
+        "fix": "En ChatGPT: comprueba que el ZIP haya terminado de descargarse antes de extraerlo. Si solicitaste una exportación personal en Settings, en Data controls, y todavía no puedes descargar o extraer el ZIP, solicita una nueva copia a través de Privacy Portal después de que termine cualquier exportación pendiente.",
+        "source": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+      }
+    ]
+  }
 }

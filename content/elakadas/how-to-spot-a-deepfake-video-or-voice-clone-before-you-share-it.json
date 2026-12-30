@@ -1,5 +1,54 @@
 {
   "slug": "how-to-spot-a-deepfake-video-or-voice-clone-before-you-share-it",
-  "probalva": "2026-11-30T19:31:22.256Z",
-  "doboz": null
+  "probalva": "2026-12-30T21:57:03.520Z",
+  "doboz": {
+    "keszult": "2026-12-30T21:57:03.520Z",
+    "enHash": "c88ce4282667f9ee0f6970d21db342ccd31d6a9d",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/18941404": "Assign & track Gemini tasks through text message - Computer",
+      "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic": "Share your voice recordings with Anthropic"
+    },
+    "en": [
+      {
+        "symptom": "I got a text from Gemini asking me to verify my number. Is it real?",
+        "why": "You might get a text message from Gemini to reverify your number if it detects a new device or SIM.",
+        "fix": "In Gemini: On your computer, go to gemini.google.com, then at the bottom click Settings and Channels. On the \"Text with Gemini\" card, click the phone number you need to verify, and follow the on-screen instructions.",
+        "source": "https://support.google.com/gemini/answer/18941404"
+      },
+      {
+        "symptom": "Could someone copy my voice from my Claude voice chats?",
+        "why": "By default, we don't keep the audio from your voice mode conversations or dictated prompts. We don't use your recordings to recreate your voice or to recognize who you are from your voice.",
+        "fix": "In Claude: To stop sharing new recordings, go to Settings, then Privacy, and turn off Allow us to use your voice data. To remove recordings you've already shared, tap \"Delete shared recordings.\"",
+        "source": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Kaptam egy üzenetet a Geminitől, amelyben arra kérnek, hogy erősítsem meg a telefonszámomat. Valódi ez?",
+        "why": "A Gemini SMS-t küldhet neked, hogy újra megerősítsd a telefonszámodat, ha új eszközt vagy SIM-kártyát észlel.",
+        "fix": "A Geminiben: számítógépeden nyisd meg a gemini.google.com oldalt, majd alul kattints a Settings, aztán a Channels lehetőségre. A „Text with Gemini” kártyán kattints az ellenőrizni kívánt telefonszámra, és kövesd a képernyőn megjelenő utasításokat.",
+        "source": "https://support.google.com/gemini/answer/18941404"
+      },
+      {
+        "symptom": "Valaki lemásolhatja a hangomat a Claude-dal folytatott hangcsevegéseimből?",
+        "why": "Alapértelmezés szerint nem őrizzük meg a hangmódú beszélgetéseidből vagy diktált parancsaidból származó hanganyagot. Nem használjuk a felvételeidet a hangod újraalkotására, és arra sem, hogy a hangod alapján felismerjük, ki vagy.",
+        "fix": "A Claude-ban: az új felvételek megosztásának leállításához nyisd meg a Settings, majd a Privacy menüt, és kapcsold ki az Allow us to use your voice data lehetőséget. A már megosztott felvételek eltávolításához koppints a „Delete shared recordings” lehetőségre.",
+        "source": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Recibí un mensaje de texto de Gemini pidiéndome que verificara mi número. ¿Es real?",
+        "why": "Es posible que recibas un mensaje de texto de Gemini para volver a verificar tu número si detecta un dispositivo o una SIM nuevos.",
+        "fix": "En Gemini: En tu computadora, ve a gemini.google.com y, en la parte inferior, haz clic en Settings y Channels. En la tarjeta \"Text with Gemini\", haz clic en el número de teléfono que necesitas verificar y sigue las instrucciones que aparecen en pantalla.",
+        "source": "https://support.google.com/gemini/answer/18941404"
+      },
+      {
+        "symptom": "¿Podría alguien copiar mi voz de mis chats de voz de Claude?",
+        "why": "De forma predeterminada, no conservamos el audio de tus conversaciones en el modo de voz ni de tus indicaciones dictadas. No usamos tus grabaciones para recrear tu voz ni para reconocer quién eres por tu voz.",
+        "fix": "En Claude: Para dejar de compartir grabaciones nuevas, ve a Settings, luego a Privacy y desactiva Allow us to use your voice data. Para eliminar las grabaciones que ya compartiste, toca \"Delete shared recordings.\"",
+        "source": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
+      }
+    ]
+  }
 }
