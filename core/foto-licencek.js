@@ -1,0 +1,2 @@
+// ⚖️ A fotó mód modelljei és licenceik (a licencfájlba kerülnek: core/szerkeszto-oldal.js licencSzoveg). Csak kereskedelmi használatot engedő modell jöhet be.
+export const FOTO_LICENCEK = [['U-2-Net', 'https://github.com/xuebinqin/U-2-Net', 'Apache-2.0'], ['RF-DETR', 'https://github.com/roboflow/rf-detr', 'Apache-2.0'], ['SlimSAM', 'https://github.com/czg1225/SlimSAM', 'Apache-2.0'], ['LaMa', 'https://github.com/advimman/lama', 'Apache-2.0'], ['MODNet', 'https://github.com/ZHKKKe/MODNet', 'Apache-2.0']];

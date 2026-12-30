@@ -13,9 +13,8 @@ import { fotoSzoveg } from './foto-szoveg.js';
 
 export const FOTO_MOD_BE = true;   // user 2026-12-26: „igen, csináld meg a két javítást és élesítsd”; kikapcsolni csak user-döntéssel
 export const FOTO_VEZERLO = 'foto-kapu.js';
-/** Az első használat letöltése, MB (mérve 12-25, tömörítve): kijelölő = SlimSAM 13,8 + futtató 4,9; kitöltő = MI-GAN 28,1 + 2,8; ember = MODNet 6,3 + 4,9. */
-export const FOTO_MB = { kijelolo: 19, kitolto: 31, ember: 12 };
-export const FOTO_LICENCEK = [['SlimSAM', 'https://github.com/czg1225/SlimSAM', 'Apache-2.0'], ['MI-GAN', 'https://github.com/Picsart-AI-Research/MI-GAN', 'MIT'], ['MODNet', 'https://github.com/ZHKKKe/MODNet', 'Apache-2.0']];
+/** Az első használat letöltése, MB: fő téma = U-2-Net kicsi 4,6 + futtató 4,9; tárgyak = RF-DETR-Seg 33,2 + 4,9; kijelölő = SlimSAM 13,8 + futtató 4,9; ember = MODNet 6,3 + 4,9; szebb kitöltés = LaMa 92,6 + 2,8. A gyors kitöltés 0. */
+export const FOTO_MB = { tema: 10, targy: 38, kijelolo: 19, szebb: 95, ember: 12 };
 export const HATTEREK = ['ki', 'atlatszo', 'szin', 'elmosas', 'kep'];
 export const FOTO_ESZKOZOK = [['reszek', 'felirat'], ['hatter', 'kep'], ['feny', 'csend']];   // [azonosító, melyik eszköz színe]
 const SZINEK = ['#ffffff', '#17150f', '#e8dfcc', '#bcd4c6', '#c9d8ea', '#f0c9bd'];
@@ -23,8 +22,10 @@ const SZINEK = ['#ffffff', '#17150f', '#e8dfcc', '#bcd4c6', '#c9d8ea', '#f0c9bd'
 const RAJZ = {
   reszek: eszkSvg('<path d="M12 3.2l8.6 4.6L12 12.4 3.4 7.8z"/><path d="M3.8 12.2l8.2 4.4 8.2-4.4M3.8 16.4l8.2 4.4 8.2-4.4"/>'),
   hatter: eszkSvg('<rect x="3" y="3.6" width="18" height="16.8" rx="3"/><circle cx="12" cy="10" r="2.9"/><path d="M6.4 20.2c.5-3.6 2.7-5.4 5.6-5.4s5.1 1.8 5.6 5.4"/><path d="M3.300 9.500l3-3M3.300 14l2.500-2.500M17.800 5.500l1.600-1.600"/>'),
-  feny: IKON.kep, szem: svg('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'),
+  feny: IKON.kep,
   ember: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4.4 3.500-6.700 7.500-6.700s6.900 2.300 7.500 6.700"/>'),
+  radir: svg('<path d="M8.500 20h11M4.300 14.700l9.400-9.400a2 2 0 0 1 2.800 0l3.200 3.200a2 2 0 0 1 0 2.800L11 20H8.200l-3.900-3.900a1 1 0 0 1 0-1.400zM9 10l6 6"/>'),
+  huz: svg('<path d="M12 3v18M3 12h18M12 3L9.500 5.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500"/>'),
   keres: svg('<path d="M12 3.500l1.700 4.800 4.800 1.700-4.800 1.700L12 16.500l-1.700-4.800L5.500 10l4.800-1.700zM18.500 15.500l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/>'), video: svg('<path d="M15 6l-6 6 6 6"/>')
 };
 
@@ -35,33 +36,45 @@ const CSS = `
 #fmApp[data-mod="add"] #fmJelol, #fmApp[data-mod="ki"] #fmJelol { touch-action: none; cursor: cell; }
 #fmApp[data-mod="mozgat"] #fmJelol { touch-action: none; cursor: move; }
 #fmApp #fmJelol:focus-visible { outline: 3px solid var(--sz-szinpad-szoveg); outline-offset: -3px; }
+#fmApp[data-kij] #fmJelol { touch-action: none; }
 #fmApp .sz-allapotsor { max-width: 640px; }
 #fmApp[data-huzas] { outline: 3px dashed var(--sz-akc); outline-offset: -3px; }
 .fm-ik { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 12px; background: color-mix(in srgb, var(--sz-c) 15%, var(--card)); color: var(--sz-c); position: relative; }
 .sz-eszk[data-be] .fm-ik { background: var(--sz-c); color: var(--sz-c-ra); }
-[data-van] > .sz-mag, [data-van] > #fmMeret { display: none; }
-[data-van] > #fmKeres, [data-van] > #fmEmber, [data-van] > #fmEmberMeret { order: 3; }
-[data-van] > #fmKeres { background: var(--paper-2); color: var(--ink); }
-[data-van] > .fm-ai { order: 4; }
-/* gyengébb telefonon (foto-mag.js gyengeEszkoz) az emberkijelölő az első ajánlat: harmadannyi memória kell hozzá */
-#fmApp[data-gyenge] .sz-p:not([data-van]) > .sz-p-fej { order: -3; }
-#fmApp[data-gyenge] .sz-p:not([data-van]) > :is(#fmEmber, #fmEmber2) { order: -2; background: var(--sz-akc); color: var(--sz-feher); }
-#fmApp[data-gyenge] .sz-p:not([data-van]) > #fmEmberMeret { order: -1; }
-#fmApp[data-gyenge] .sz-p:not([data-van]) > :is(#fmKeres, #fmKeres2) { background: var(--paper-2); color: var(--ink); }
-.fm-lista { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.fm-sor { display: flex; align-items: center; gap: 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); }
-.fm-sor[data-kij] { border-color: var(--sz-c); background: color-mix(in srgb, var(--sz-c) 10%, var(--card)); }
-.fm-nev { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; min-height: 52px; padding: 4px 6px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; cursor: pointer; }
-.fm-kep { flex: none; width: 56px; height: 44px; border-radius: 8px; background: repeating-conic-gradient(#d9d5cb 0 25%, #fff 0 50%) 0 0 / 12px 12px; object-fit: contain; }
+[data-van] > #fmTipp { display: none; }
+/* a három nagy gomb: ez az egész szerkesztő annak, aki csak egy dolgot akar */
+.fm-gyors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fm-gyors[hidden] { display: none; }
+.fm-gyors .sz-gomb { flex-direction: column; gap: 6px; min-width: 0; min-height: 86px; padding: 10px 4px; border: 2px solid var(--sz-c); border-radius: 16px; background: color-mix(in srgb, var(--sz-c) 12%, var(--card)); color: var(--ink); font-size: 14px; line-height: 1.15; white-space: normal; text-align: center; }
+.fm-gyors .sz-gomb svg { width: 28px; height: 28px; color: var(--sz-c-szoveg); }
+.fm-gyors .sz-gomb .sz-gomb-l { display: block; }
+.fm-gyors .sz-gomb[aria-pressed="true"] { background: var(--sz-c-szoveg); color: var(--sz-c-ra); }
+.fm-gyors .sz-gomb[aria-pressed="true"] svg { color: inherit; }
+.fm-finom { border: 2px solid var(--line); border-radius: 12px; }
+.fm-finom[hidden] { display: none; }
+.fm-finom > summary { min-height: 48px; display: flex; align-items: center; padding: 0 14px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.fm-finom > summary::after { content: "▾"; margin-left: auto; }
+.fm-finom[open] > summary::after { content: "▴"; }
+.fm-finom > .fm-muv { padding: 4px 12px 12px; }
+.fm-lepes { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.25; }
+.fm-lepes[hidden] { display: none; }
+/* a képen lévő dolgok: képes csempék; telefonon egy oldalra húzható sor, hogy a három nagy gomb mindig látszódjon alatta */
+.fm-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fm-sor { min-width: 0; border: 3px solid var(--line); border-radius: 16px; background: var(--paper); }
+.fm-sor[data-kij] { border-color: var(--sz-c); background: color-mix(in srgb, var(--sz-c) 12%, var(--card)); }
+.fm-sor[data-darab] { border-style: dashed; }
+.fm-nev { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 86px; padding: 6px 4px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.fm-kep { flex: none; width: 100%; max-width: 84px; height: 56px; border-radius: 10px; background: repeating-conic-gradient(#d9d5cb 0 25%, #fff 0 50%) 0 0 / 12px 12px; object-fit: contain; }
 .fm-sor[data-eltunt] .fm-kep { opacity: .35; }
 .fm-sor[data-eltunt] .fm-nev span { text-decoration: line-through; }
-.fm-kis { flex: none; min-width: 44px; min-height: 44px; margin-right: 4px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-.fm-kis[aria-pressed="true"] { background: var(--sz-c-szoveg); color: var(--sz-c-ra); }
+@media (max-width: 1023px) {
+  .fm-lista { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 92px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .fm-sor { scroll-snap-align: start; }
+}
 .fm-muv { display: flex; flex-direction: column; gap: 8px; }
 .fm-muv .sz-gomb { white-space: normal; }
-.fm-ketto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.fm-ketto .sz-gomb { min-width: 0; padding: 4px 8px; font-size: 14px; }
 .fm-marad { display: flex; flex-wrap: wrap; gap: 8px; }
+.fm-marad .fm-kep { width: 56px; height: 44px; }
 .fm-marad button { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 3px 12px 3px 4px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 .fm-marad button[aria-pressed="true"] { border-color: var(--sz-c-szoveg); background: color-mix(in srgb, var(--sz-c) 14%, var(--card)); }
 .fm-marad button[aria-pressed="true"]::after { content: "✓"; color: var(--sz-c-szoveg); font-weight: 900; }
@@ -95,22 +108,32 @@ const ai = T => `<p class="sz-figy fm-ai" data-ai hidden><span aria-hidden="true
 
 function panel(id, T) {
   const mb = (s, n) => s.replace('{mb}', n);
-  if (id === 'reszek') return `<p class="sz-mag">${esc(T.reszek.tipp)}</p>
-        <button type="button" class="sz-gomb sz-gomb--fo" id="fmKeres">${RAJZ.keres}<span class="sz-gomb-l">${esc(T.reszek.keres)}</span></button>
-        <p class="sz-meret" id="fmMeret">${esc(mb(T.reszek.meret, FOTO_MB.kijelolo))}</p>
-        ${gomb('fmEmber', RAJZ.ember, T.reszek.ember)}
-        <p class="sz-meret" id="fmEmberMeret">${esc(mb(T.reszek.emberMeret, FOTO_MB.ember))}</p>
+  if (id === 'reszek') return `<p class="sz-mag" id="fmTipp">${esc(T.reszek.tipp)}</p>
+        <button type="button" class="sz-gomb sz-gomb--fo" id="fmTema">${RAJZ.keres}<span class="sz-gomb-l">${esc(T.reszek.tema)}</span></button>
+        <p class="sz-meret" id="fmTemaMeret">${esc(mb(T.reszek.meret, FOTO_MB.tema))}</p>
+        <p class="fm-lepes">${esc(T.reszek.lepes1)}</p>
         <ul class="fm-lista" id="fmLista" aria-label="${esc(T.reszek.lista)}"></ul>
-        <div class="fm-muv" id="fmMuv" hidden>
-          ${valaszto('id="fmMod"', T.reszek.modCim, ['uj', 'add', 'ki', 'mozgat'].map(k => [k, T.reszek.mod[k]]), 'uj')}
+        <p class="fm-lepes" id="fmLepes2" hidden>${esc(T.reszek.lepes2)}</p>
+        <div class="fm-gyors" id="fmGyors" hidden>
+          ${gomb('fmHatterKi', RAJZ.hatter, T.gyors.hatterKi)}
+          ${gomb('fmEltuntet', RAJZ.radir, T.gyors.eltuntet)}
+          ${gomb('fmAthuz', RAJZ.huz, T.gyors.athuz)}
+        </div>
+        <button type="button" class="sz-gomb sz-gomb--mas" id="fmSzebb" hidden><span class="sz-gomb-l">${esc(T.gyors.szebb)}</span></button>
+        <p class="sz-meret" id="fmSzebbMeret" hidden>${esc(mb(T.gyors.szebbMeret, FOTO_MB.szebb))}</p>
+        <button type="button" class="sz-gomb sz-gomb--mas" id="fmKeres" hidden>${RAJZ.keres}<span class="sz-gomb-l">${esc(T.reszek.keres)}</span></button>
+        <p class="sz-meret" id="fmMeret" hidden>${esc(mb(T.reszek.meret, FOTO_MB.targy))}</p>
+        <details class="fm-finom" id="fmFinom" hidden><summary>${esc(T.reszek.finom)}</summary><div class="fm-muv">
+          ${valaszto('id="fmMod"', T.reszek.modCim, ['uj', 'add', 'ki'].map(k => [k, T.reszek.mod[k]]), 'uj')}
           <p class="sz-mag" id="fmModTipp">${esc(T.reszek.modTipp.uj)}</p>
           <div id="fmEcsetSor" hidden>${csuszka('id="fmEcset"', T.reszek.ecset, 1, 15, 4)}</div>
           <button type="button" class="sz-gomb sz-gomb--mas" id="fmHelyere" hidden>${esc(T.reszek.helyere)}</button>
-          <button type="button" class="sz-gomb sz-gomb--mas" id="fmEltuntet">${esc(T.reszek.eltuntet)}</button>
-          <p class="sz-meret" id="fmKitoltTipp" data-elso="${esc(mb(T.reszek.kitoltMeret, FOTO_MB.kitolto))}"></p>
-          <div class="fm-ketto"><button type="button" class="sz-gomb sz-gomb--mas" id="fmFenye">${esc(T.reszek.fenye)}</button><button type="button" class="sz-gomb sz-gomb--mas" id="fmTorol">${esc(T.reszek.torol)}</button></div>
+          ${gomb('fmEmber', RAJZ.ember, T.reszek.ember)}
+          <p class="sz-meret" id="fmEmberMeret">${esc(mb(T.reszek.emberMeret, FOTO_MB.ember))}</p>
+          <button type="button" class="sz-gomb sz-gomb--mas" id="fmTorol">${esc(T.reszek.torol)}</button>
+          <p class="sz-mag">${esc(T.reszek.arnyek)}</p>
           <p class="sz-mag">${esc(T.reszek.vizjel)}</p>
-        </div>
+        </div></details>
         ${ai(T)}`;
   if (id === 'hatter') return `${valaszto('id="fmHatter"', T.eszk.hatter.nev, HATTEREK.map(k => [k, T.hatter.opc[k]]), 'ki')}
         <p class="sz-mag">${esc(T.hatter.tipp)}</p>
@@ -119,9 +142,7 @@ function panel(id, T) {
         <div data-hatter="elmosas" hidden>${csuszka('id="fmEro"', T.hatter.ero, 5, 100, 50)}</div>
         <div data-hatter="kep" hidden><button type="button" class="sz-gomb sz-gomb--mas" id="fmHatterKep">${esc(T.hatter.valassz)}</button><input type="file" id="fmHatterFajl" class="sz-rejtett" accept="image/*" tabindex="-1" aria-label="${esc(T.hatter.valassz)}"></div>
         <div id="fmMaradDoboz" hidden><p class="sz-cimke" id="fmMaradC">${esc(T.hatter.marad)}</p><div class="fm-marad" id="fmMarad" role="group" aria-labelledby="fmMaradC"></div></div>
-        <button type="button" class="sz-gomb sz-gomb--fo" id="fmKeres2">${RAJZ.keres}<span class="sz-gomb-l">${esc(T.reszek.keres)}</span></button>
-        <p class="sz-meret" id="fmMeret2">${esc(mb(T.reszek.meret, FOTO_MB.kijelolo))}</p>
-        ${gomb('fmEmber2', RAJZ.ember, T.reszek.ember)}
+        <button type="button" class="sz-gomb sz-gomb--fo" id="fmTema2">${RAJZ.keres}<span class="sz-gomb-l">${esc(T.reszek.tema)}</span></button>
         ${ai(T)}`;
   return `<p class="sz-info" id="fmFenyCel"></p>
         <button type="button" class="sz-gomb sz-gomb--mas" id="fmEgesz" hidden>${esc(T.feny.egeszGomb)}</button>
@@ -179,12 +200,12 @@ function fotoHtml(T) {
         ${FOTO_ESZKOZOK.map(e => eszkoz(T, e, 'ikon')).join('\n        ')}
       </div>
     </div>
-<script type="application/json" id="fmSz">${jsonBe(T)}</script>`;
+<script type="application/json" id="fmSz">${jsonBe({ ...T, mb: FOTO_MB })}</script>`;
 }
 
 /** Amit a szerkesztőlap (core/szerkeszto-oldal.js szerkesztoHtml) `foto` néven kap; kikapcsolva null → a lap bájtra a mai. */
 export function fotoResz(lang, { be = FOTO_MOD_BE } = {}) {
   if (!be) return null;
   const T = fotoSzoveg(lang), { szerk, igeret, ...lap } = T;
-  return { szerk, igeret, css: CSS, html: fotoHtml(lap), accept: 'video/*,image/*', licencek: FOTO_LICENCEK };
+  return { szerk, igeret, css: CSS, html: fotoHtml(lap), accept: 'video/*,image/*' };
 }

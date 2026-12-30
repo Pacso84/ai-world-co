@@ -1,5 +1,6 @@
 // 📷 Fotó mód — minden szöveg három nyelven (2026-12-25). A kulcsok nyelvenként azonosak (core/foto-oldal.test.js őrzi).
 // `szerk`: ami a közös szerkesztőlapon a videós szöveg HELYÉRE lép, amíg a fotó mód él (cím, gomb, adatvédelem).
+import { TARGY_NEVEK } from './foto-targy.js';
 const en = {
   szerk: {
     fotohoz: 'Back to the photo',
@@ -13,24 +14,24 @@ const en = {
   igeret: { badge: 'Your video or photo never leaves your device', promise: 'Your video or photo never leaves your device.', promiseTail: 'Everything happens on this page. The only things that download are AI models (from Hugging Face) and their processing code (from jsDelivr), and only the first time you use captions or the photo tools.' },
   ablak: 'Photo editor', kep: 'Your photo', ujFajl: 'New file', letolt: 'Download', megoszt: 'Share', videohoz: 'Back to the video',
   teljesKi: 'Back to the page', teljesBe: 'Full view', vissza: 'Undo', elore: 'Redo', elotte: 'Hold to see the original',
-  gyenge: { kerdes: 'This step needs a lot of memory (about 2 GB). On a phone with less memory the page may reload, and your edits would be lost. If you want to cut out a person, “Select the person” needs much less.', igen: 'Continue anyway', nem: 'Cancel' },
+  gyenge: { kerdes: 'This step needs a lot of memory (about 2 GB). On a phone with less memory the page may reload, and your edits would be lost. To handle the whole subject you don’t need this step.', igen: 'Continue anyway', nem: 'Cancel' },
   kerdes: 'Start with a new file? Your edits to this photo will be lost.', igen: 'Yes, new file', nem: 'No, keep editing',
   mitKersz: 'Choose what you want with the icons.', inApp: "If it doesn't download: ⋯ → Open in Chrome.",
   ai: 'You changed this photo with an AI tool. If it shows a real person or event, say so in your post.',
   eszk: {
-    reszek: { nev: 'Parts of the photo', rovid: 'Parts' }, hatter: { nev: 'Background', rovid: 'Background' }, feny: { nev: 'Light & color', rovid: 'Light' }
+    reszek: { nev: 'Parts of the photo', rovid: 'Parts' }, hatter: { nev: 'Swap the background', rovid: 'Swap background' }, feny: { nev: 'Light & color', rovid: 'Light' }
   },
   ki: 'Off', be: 'On', db: '{n} parts', nulla: 'None yet',
+  gyors: { hatterKi: 'Remove background', hatterVissza: 'Background back', eltuntet: 'Erase it', visszahoz: 'Bring back', athuz: 'Move it', szebb: '✨ Better fill', szebbMeret: 'For grass, wood or busy backgrounds. The first time, about {mb} MB downloads; it can take up to a minute.' },
   reszek: {
-    tipp: 'Tap anything in the photo that you want to handle separately, or let the AI look for the parts.',
-    keres: 'Find the parts', keresUjra: 'Look again', meret: 'The first time, about {mb} MB downloads. Your photo goes nowhere.',
-    modCim: 'What a tap does', mod: { uj: 'Select', add: 'Add', ki: 'Take away', mozgat: "Move" },
-    modTipp: { uj: 'Tap a thing to select it. Tap it again if you only need a smaller piece.', add: 'Tap or paint over what is missing from the selected part.', ki: 'Tap or paint over what does not belong to the selected part.', mozgat: "Drag the selected part to its new place. The empty spot gets filled in." },
+    tipp: "Tap whatever you want to change in the photo.", tema: "Select the main subject", finom: "More options", lepes1: "1. Tap a thing", lepes2: "2. What should happen to it?",
+    keres: "Find everything in the photo", szed: "Split it up: {x}", meretSzed: "The first time, about {mb} MB downloads.", meret: 'The first time, about {mb} MB downloads. Your photo goes nowhere.',
+    modCim: 'What a tap does', mod: { uj: 'Select', add: 'Add', ki: 'Take away' },
+    modTipp: { uj: 'Tap a thing to select it. Tap it again if you only need a smaller piece.', add: 'Tap or paint over what is missing from the selected part.', ki: 'Tap or paint over what does not belong to the selected part.', mozgat: "Drag it to its new place. The empty spot gets filled in." },
     helyere: "Put it back in its place", mozgatNyil: "Move the part: drag it, or use the arrow keys", ember: "Select the person", emberMeret: "The first time, about {mb} MB downloads.", emberNev: "Person",
-    ecset: 'Brush size', lista: 'Parts', fo: 'Main subject', resz: 'Part {n}', hatter: 'Background', kivesz: 'Take out', visszatesz: 'Put back',
-    eltuntet: 'Remove from the photo', visszahoz: 'Bring it back', fenye: 'Light', torol: 'Take it off the list',
-    nagy: 'This is a large part, so the filled-in area may look blurry.', arnyek: 'If a shadow stays behind, add it to the part first.', arnyekUtan: 'Did the shadow stay? Tap Bring it back, then Add, paint over the shadow too, and remove it again.',
-    kitoltMeret: 'The first time, about {mb} MB downloads.', vizjel: "Don't remove watermarks or credits from other people's photos."
+    ecset: 'Brush size', lista: 'Parts', fo: "Main subject", resz: 'Part {n}', hatter: 'Background',
+    rejtve: 'erased', torol: 'Take it off the list',
+    arnyek: "Did a shadow stay behind? Bring the part back, choose Add, paint over the shadow too, then erase it again.", vizjel: "Don't remove watermarks or credits from other people's photos."
   },
   hatter: {
     tipp: 'Takes out or changes everything behind the parts you keep.', opc: { ki: 'Original', atlatszo: 'None', szin: 'Color', elmosas: 'Blur', kep: 'My photo' },
@@ -41,9 +42,10 @@ const en = {
     kesz: 'Done', letoltes: 'Downloading the AI model…', elokeszit: 'Getting the photo ready… (only once)', keres: 'Looking for the parts…', pont: 'Selecting…', kitolt: 'Filling in the empty spot…',
     ember: "Selecting the person…", nincsEmber: "No person was found in this photo. Tap whatever you want to select.",
     ment: 'Preparing the file…', kicsinyit: 'Large photo: it was scaled down to {n} pixels.', nincsResz: 'No separate part was found. Tap what you want to keep.', semmi: 'Nothing was found here. Try tapping a little further in.',
+    tema: "Finding the main subject…", temaKesz: "Your main subject is selected. Drag it, or pick a button.", nincsTema: "Tap whatever you want to change in the photo.", reszekKesz: "Done. Tap a part in the photo or in the list.", megosztUjra: "Your photo is ready. Tap Share again.", szebb: "Making the filled spot look better…",
     elobb: 'Select a part first.'
   },
-  hiba: { kep: "This photo can't be opened in your browser. Try a JPG or PNG file.", modell: "The AI model couldn't start. Check your connection and try again.", kitolt: "The spot couldn't be filled in, so the part was put back. Try again.", ment: "The file couldn't be saved. Try again." }
+  hiba: { kep: "This photo can't be opened in your browser. Try a JPG or PNG file.", modell: "The AI model couldn't start. Check your connection and try again.", kitolt: "The spot couldn't be filled in. Undo, then try again.", szebb: "The better fill couldn't start, so the first one stays. Check your connection and try again.", ment: "The file couldn't be saved. Try again." }
 };
 const hu = {
   szerk: {
@@ -58,24 +60,24 @@ const hu = {
   igeret: { badge: 'A videód és a fotód nem hagyja el az eszközödet', promise: 'A videód és a fotód nem hagyja el az eszközödet.', promiseTail: 'Minden ezen az oldalon történik. Csak MI-modellek (a Hugging Face-ről) és a feldolgozó kódjuk (a jsDelivrről) töltődnek le, és azok is csak akkor, amikor először használod a feliratot vagy a fotós eszközöket.' },
   ablak: 'Fotószerkesztő', kep: 'A fotód', ujFajl: 'Új fájl', letolt: 'Letöltés', megoszt: 'Megosztás', videohoz: 'Vissza a videóhoz',
   teljesKi: 'Vissza az oldalra', teljesBe: 'Teljes nézet', vissza: 'Visszavonás', elore: 'Újra', elotte: 'Tartsd nyomva: az eredeti',
-  gyenge: { kerdes: 'Ez a lépés sok memóriát kér (kb. 2 GB). Kevesebb memóriájú telefonon az oldal újratöltődhet, és a módosításaid elvesznek. Ha embert vágnál ki, az „Ember kijelölése” sokkal kevesebbel beéri.', igen: 'Folytatom', nem: 'Mégse' },
+  gyenge: { kerdes: 'Ez a lépés sok memóriát kér (kb. 2 GB). Kevesebb memóriájú telefonon az oldal újratöltődhet, és a módosításaid elvesznek. Ha az egész témával dolgozol, erre a lépésre nincs szükség.', igen: 'Folytatom', nem: 'Mégse' },
   kerdes: 'Új fájllal kezded? A fotón végzett módosításaid elvesznek.', igen: 'Igen, új fájl', nem: 'Nem, folytatom',
   mitKersz: 'Válaszd ki az ikonokkal, mit szeretnél.', inApp: 'Ha nem töltődik le: ⋯ → Megnyitás a Chrome-ban.',
   ai: 'Ezt a képet MI-eszközzel módosítottad. Ha valódi emberről vagy eseményről szól, jelöld a posztban.',
   eszk: {
-    reszek: { nev: 'Részek a képen', rovid: 'Részek' }, hatter: { nev: 'Háttér', rovid: 'Háttér' }, feny: { nev: 'Fény és szín', rovid: 'Fény' }
+    reszek: { nev: 'Részek a képen', rovid: 'Részek' }, hatter: { nev: 'Háttér cseréje', rovid: 'Háttércsere' }, feny: { nev: 'Fény és szín', rovid: 'Fény' }
   },
   ki: 'Ki', be: 'Be', db: '{n} rész', nulla: 'Még nincs',
+  gyors: { hatterKi: 'Háttér ki', hatterVissza: 'Háttér vissza', eltuntet: 'Eltüntetem', visszahoz: 'Vissza', athuz: 'Áthúzom', szebb: '✨ Szebb kitöltés', szebbMeret: 'Füves, fás, mozgalmas háttérhez. Első alkalommal kb. {mb} MB-ot tölt le, és akár egy percig is tarthat.' },
   reszek: {
-    tipp: 'Koppints arra a képen, amit külön akarsz kezelni, vagy kerestesd meg a részeket az MI-vel.',
-    keres: 'Részek megkeresése', keresUjra: 'Keresés újra', meret: 'Első alkalommal kb. {mb} MB-ot tölt le. A képed nem megy sehova.',
-    modCim: 'Mit csináljon a koppintás', mod: { uj: 'Kijelöl', add: 'Hozzáad', ki: 'Elvesz', mozgat: "Mozgat" },
-    modTipp: { uj: 'Koppints egy dologra, és kijelöli. Koppints rá még egyszer, ha csak egy kisebb darabja kell.', add: 'Koppints arra vagy fesd be azt, ami a kijelölt részből hiányzik.', ki: 'Koppints arra vagy fesd be azt, ami nem tartozik a kijelölt részhez.', mozgat: "Húzd a kijelölt részt az új helyére. Az üres helyét a gép kitölti." },
+    tipp: "Koppints arra a képen, amin változtatni szeretnél.", tema: "Jelöld ki a fő témát", finom: "További lehetőségek", lepes1: "1. Bökj rá valamire", lepes2: "2. Mi legyen vele?",
+    keres: "Keress meg mindent a képen", szed: "Szedd szét: {x}", meretSzed: "Első alkalommal kb. {mb} MB-ot tölt le.", meret: 'Első alkalommal kb. {mb} MB-ot tölt le. A képed nem megy sehova.',
+    modCim: 'Mit csináljon a koppintás', mod: { uj: 'Kijelöl', add: 'Hozzáad', ki: 'Elvesz' },
+    modTipp: { uj: 'Koppints egy dologra, és kijelöli. Koppints rá még egyszer, ha csak egy kisebb darabja kell.', add: 'Koppints arra vagy fesd be azt, ami a kijelölt részből hiányzik.', ki: 'Koppints arra vagy fesd be azt, ami nem tartozik a kijelölt részhez.', mozgat: "Húzd az új helyére. Az üres helyét a gép kitölti." },
     helyere: "Vissza az eredeti helyére", mozgatNyil: "A rész mozgatása: húzd, vagy használd a nyílbillentyűket", ember: "Ember kijelölése", emberMeret: "Első alkalommal kb. {mb} MB-ot tölt le.", emberNev: "Ember",
-    ecset: 'Ecset mérete', lista: 'Részek', fo: 'Fő téma', resz: '{n}. rész', hatter: 'Háttér', kivesz: 'Kivétel', visszatesz: 'Visszarakás',
-    eltuntet: 'Eltüntetés a képről', visszahoz: 'Visszahozás', fenye: 'Fény', torol: 'Levétel a listáról',
-    nagy: 'Ez nagy rész, ezért a kitöltött hely foltos lehet.', arnyek: 'Ha ott marad az árnyéka, előbb add hozzá a részhez.', arnyekUtan: 'Ott maradt az árnyéka? Visszahozás, majd Hozzáad: fesd be az árnyékot is, és tüntesd el újra.',
-    kitoltMeret: 'Első alkalommal kb. {mb} MB-ot tölt le.', vizjel: 'Más fotójáról ne töröld le a vízjelet vagy a szerzői jelzést.'
+    ecset: 'Ecset mérete', lista: 'Részek', fo: "Fő téma", resz: '{n}. rész', hatter: 'Háttér',
+    rejtve: 'eltüntetve', torol: 'Levétel a listáról',
+    arnyek: "Ott maradt az árnyéka? Hozd vissza a részt, válaszd a Hozzáad gombot, fesd be az árnyékot is, és tüntesd el újra.", vizjel: 'Más fotójáról ne töröld le a vízjelet vagy a szerzői jelzést.'
   },
   hatter: {
     tipp: 'Kiveszi vagy lecseréli mindazt, ami a megtartott részek mögött van.', opc: { ki: 'Eredeti', atlatszo: 'Kivéve', szin: 'Szín', elmosas: 'Elmosás', kep: 'Saját kép' },
@@ -86,9 +88,10 @@ const hu = {
     kesz: 'Kész', letoltes: 'Az MI-modell letöltése…', elokeszit: 'A kép előkészítése… (csak egyszer)', keres: 'A részek keresése…', pont: 'Kijelölés…', kitolt: 'Az üres hely kitöltése…',
     ember: "Az ember kijelölése…", nincsEmber: "Ezen a képen nem találtam embert. Koppints arra, amit ki szeretnél jelölni.",
     ment: 'A fájl készítése…', kicsinyit: 'Nagy kép: {n} képpontosra kicsinyítettem.', nincsResz: 'Nem találtam külön részt. Koppints arra, amit meg akarsz tartani.', semmi: 'Itt nem találtam semmit. Próbáld kicsit beljebb.',
+    tema: "A fő téma keresése…", temaKesz: "Kijelöltem a fő témát. Húzd arrébb, vagy válassz egy gombot.", nincsTema: "Koppints arra a képen, amin változtatni szeretnél.", reszekKesz: "Kész. Koppints egy részre a képen vagy a listában.", megosztUjra: "Kész a képed. Koppints újra a Megosztásra.", szebb: "Szebbre töltöm ki a helyét…",
     elobb: 'Előbb jelölj ki egy részt.'
   },
-  hiba: { kep: 'Ezt a képet a böngésződ nem tudja megnyitni. Próbáld JPG vagy PNG fájllal.', modell: 'Az MI-modell nem indult el. Nézd meg az internetkapcsolatot, és próbáld újra.', kitolt: 'Nem sikerült kitölteni a helyét, ezért a rész visszakerült. Próbáld újra.', ment: 'Nem sikerült menteni a fájlt. Próbáld újra.' }
+  hiba: { kep: 'Ezt a képet a böngésződ nem tudja megnyitni. Próbáld JPG vagy PNG fájllal.', modell: 'Az MI-modell nem indult el. Nézd meg az internetkapcsolatot, és próbáld újra.', kitolt: "Nem sikerült kitölteni a helyét. Vond vissza, és próbáld újra.", szebb: "A szebb kitöltés nem indult el, ezért az első maradt. Nézd meg az internetkapcsolatot, és próbáld újra.", ment: 'Nem sikerült menteni a fájlt. Próbáld újra.' }
 };
 const es = {
   szerk: {
@@ -103,24 +106,24 @@ const es = {
   igeret: { badge: 'Tu vídeo o tu foto nunca sale de tu dispositivo', promise: 'Tu vídeo o tu foto nunca sale de tu dispositivo.', promiseTail: 'Todo ocurre en esta página. Lo único que se descarga son modelos de IA (desde Hugging Face) y su código de procesamiento (desde jsDelivr), y solo la primera vez que usas los subtítulos o las herramientas de foto.' },
   ablak: 'Editor de fotos', kep: 'Tu foto', ujFajl: 'Archivo nuevo', letolt: 'Descargar', megoszt: 'Compartir', videohoz: 'Volver al vídeo',
   teljesKi: 'Volver a la página', teljesBe: 'Vista completa', vissza: 'Deshacer', elore: 'Rehacer', elotte: 'Mantén pulsado para ver el original',
-  gyenge: { kerdes: 'Este paso necesita mucha memoria (unos 2 GB). En un teléfono con menos memoria la página puede recargarse y perderías tus cambios. Si quieres recortar a una persona, «Seleccionar a la persona» necesita mucha menos.', igen: 'Continuar', nem: 'Cancelar' },
+  gyenge: { kerdes: 'Este paso necesita mucha memoria (unos 2 GB). En un teléfono con menos memoria la página puede recargarse y perderías tus cambios. Para trabajar con el tema entero no necesitas este paso.', igen: 'Continuar', nem: 'Cancelar' },
   kerdes: '¿Empezar con un archivo nuevo? Se perderán los cambios de esta foto.', igen: 'Sí, archivo nuevo', nem: 'No, seguir editando',
   mitKersz: 'Elige lo que quieras con los iconos.', inApp: 'Si no se descarga: ⋯ → Abrir en Chrome.',
   ai: 'Has modificado esta foto con una herramienta de IA. Si muestra a una persona o un hecho real, indícalo en tu publicación.',
   eszk: {
-    reszek: { nev: 'Partes de la foto', rovid: 'Partes' }, hatter: { nev: 'Fondo', rovid: 'Fondo' }, feny: { nev: 'Luz y color', rovid: 'Luz' }
+    reszek: { nev: 'Partes de la foto', rovid: 'Partes' }, hatter: { nev: 'Cambiar el fondo', rovid: 'Cambiar fondo' }, feny: { nev: 'Luz y color', rovid: 'Luz' }
   },
   ki: 'No', be: 'Sí', db: '{n} partes', nulla: 'Ninguna aún',
+  gyors: { hatterKi: 'Quitar el fondo', hatterVissza: 'Devolver el fondo', eltuntet: 'Borrar', visszahoz: 'Recuperar', athuz: 'Mover', szebb: '✨ Mejor relleno', szebbMeret: 'Para césped, madera o fondos con mucho detalle. La primera vez se descargan unos {mb} MB y puede tardar hasta un minuto.' },
   reszek: {
-    tipp: 'Toca en la foto lo que quieras tratar por separado o deja que la IA busque las partes.',
-    keres: 'Buscar las partes', keresUjra: 'Buscar otra vez', meret: 'La primera vez se descargan unos {mb} MB. Tu foto no va a ninguna parte.',
-    modCim: 'Qué hace un toque', mod: { uj: 'Seleccionar', add: 'Añadir', ki: 'Quitar', mozgat: "Mover" },
-    modTipp: { uj: 'Toca una cosa para seleccionarla. Tócala otra vez si solo necesitas un trozo más pequeño.', add: 'Toca o pinta lo que le falta a la parte seleccionada.', ki: 'Toca o pinta lo que no pertenece a la parte seleccionada.', mozgat: "Arrastra la parte seleccionada a su nuevo sitio. El hueco se rellena solo." },
+    tipp: "Toca lo que quieras cambiar en la foto.", tema: "Seleccionar el tema principal", finom: "Más opciones", lepes1: "1. Toca una cosa", lepes2: "2. ¿Qué hacemos con ella?",
+    keres: "Buscar todo lo que hay en la foto", szed: "Separar en partes: {x}", meretSzed: "La primera vez se descargan unos {mb} MB.", meret: 'La primera vez se descargan unos {mb} MB. Tu foto no va a ninguna parte.',
+    modCim: 'Qué hace un toque', mod: { uj: 'Seleccionar', add: 'Añadir', ki: 'Quitar' },
+    modTipp: { uj: 'Toca una cosa para seleccionarla. Tócala otra vez si solo necesitas un trozo más pequeño.', add: 'Toca o pinta lo que le falta a la parte seleccionada.', ki: 'Toca o pinta lo que no pertenece a la parte seleccionada.', mozgat: "Arrástrala a su nuevo sitio. El hueco se rellena solo." },
     helyere: "Devolver a su sitio", mozgatNyil: "Mover la parte: arrástrala o usa las teclas de flecha", ember: "Seleccionar a la persona", emberMeret: "La primera vez se descargan unos {mb} MB.", emberNev: "Persona",
-    ecset: 'Tamaño del pincel', lista: 'Partes', fo: 'Tema principal', resz: 'Parte {n}', hatter: 'Fondo', kivesz: 'Quitar', visszatesz: 'Restaurar',
-    eltuntet: 'Eliminar de la foto', visszahoz: 'Recuperar', fenye: 'Luz', torol: 'Sacar de la lista',
-    nagy: 'Es una parte grande, así que la zona rellenada puede verse borrosa.', arnyek: 'Si queda su sombra, añádela antes a la parte.', arnyekUtan: '¿Quedó la sombra? Toca «Recuperar», luego «Añadir», pinta también la sombra y vuelve a quitarla.',
-    kitoltMeret: 'La primera vez se descargan unos {mb} MB.', vizjel: 'No borres marcas de agua ni créditos de fotos ajenas.'
+    ecset: 'Tamaño del pincel', lista: 'Partes', fo: "Tema principal", resz: 'Parte {n}', hatter: 'Fondo',
+    rejtve: 'borrado', torol: 'Sacar de la lista',
+    arnyek: "¿Quedó la sombra? Recupera la parte, elige Añadir, pinta también la sombra y vuelve a borrarla.", vizjel: 'No borres marcas de agua ni créditos de fotos ajenas.'
   },
   hatter: {
     tipp: 'Quita o cambia todo lo que hay detrás de las partes que conservas.', opc: { ki: 'Original', atlatszo: 'Sin fondo', szin: 'Color', elmosas: 'Desenfoque', kep: 'Mi foto' },
@@ -131,10 +134,12 @@ const es = {
     kesz: 'Listo', letoltes: 'Descargando el modelo de IA…', elokeszit: 'Preparando la foto… (solo una vez)', keres: 'Buscando las partes…', pont: 'Seleccionando…', kitolt: 'Rellenando el hueco…',
     ember: "Seleccionando a la persona…", nincsEmber: "No se ha encontrado a ninguna persona en esta foto. Toca lo que quieras seleccionar.",
     ment: 'Preparando el archivo…', kicsinyit: 'Foto grande: se ha reducido a {n} píxeles.', nincsResz: 'No se ha encontrado ninguna parte. Toca lo que quieras conservar.', semmi: 'Aquí no se ha encontrado nada. Prueba a tocar un poco más adentro.',
+    tema: "Buscando el tema principal…", temaKesz: "El tema principal está seleccionado. Arrástralo o elige un botón.", nincsTema: "Toca lo que quieras cambiar en la foto.", reszekKesz: "Listo. Toca una parte en la foto o en la lista.", megosztUjra: "Tu foto está lista. Toca Compartir otra vez.", szebb: "Mejorando el relleno…",
     elobb: 'Primero selecciona una parte.'
   },
-  hiba: { kep: 'Tu navegador no puede abrir esta foto. Prueba con un archivo JPG o PNG.', modell: 'El modelo de IA no ha podido iniciarse. Revisa tu conexión e inténtalo otra vez.', kitolt: 'No se ha podido rellenar el hueco, así que la parte ha vuelto a su sitio. Inténtalo otra vez.', ment: 'No se ha podido guardar el archivo. Inténtalo otra vez.' }
+  hiba: { kep: 'Tu navegador no puede abrir esta foto. Prueba con un archivo JPG o PNG.', modell: 'El modelo de IA no ha podido iniciarse. Revisa tu conexión e inténtalo otra vez.', kitolt: "No se ha podido rellenar el hueco. Deshaz el cambio e inténtalo otra vez.", szebb: "El relleno mejorado no ha podido iniciarse, así que se queda el primero. Revisa tu conexión e inténtalo otra vez.", ment: 'No se ha podido guardar el archivo. Inténtalo otra vez.' }
 };
 const MIND = { en, hu, es };
+for (const ny of Object.keys(MIND)) MIND[ny].targy = TARGY_NEVEK[ny];   // a felismert tárgyak nevei (core/foto-targy.js)
 export const fotoSzoveg = lang => MIND[lang] || en;
 export const FOTO_NYELVEK = Object.keys(MIND);

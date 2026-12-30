@@ -38,19 +38,19 @@ t('🧱 a lap: egy H1, minden azonosító egyszer, a vezérlő minden $() azonos
     for (const x of (MOD + KAPU).matchAll(/\$\('((?:fm|sz)\w+)'\)/g)) assert.ok(id.includes(x[1]), 'hiányzik: ' + x[1]);
     for (const x of MOD.matchAll(/\[('fm[^\]]+)\]/g)) for (const y of x[1].matchAll(/'(fm\w+)'/g)) assert.ok(id.includes(y[1]), 'hiányzik: ' + y[1]);
     for (const x of h.matchAll(/(?:aria-controls|aria-labelledby)="([^"]+)"/g)) assert.ok(id.includes(x[1]), 'rossz hivatkozás: ' + x[1]);
-    assert.ok(h.includes('accept="video/*,image/*"') && h.includes('SlimSAM') && h.includes('MI-GAN'));
+    assert.ok(h.includes('accept="video/*,image/*"'));
     assert.ok(!/\{mb\}/.test(h.slice(0, h.indexOf('id="fmSz"'))), 'nyers helyőrző');
   }
   assert.equal(szerkSzoveg(vagoSzoveg('hu'), fotoResz('hu', { be: true })).h1, fotoSzoveg('hu').szerk.h1);
 });
-t('🗂 user 12-25: a részek listája mindig látszik, a Háttér külön sor saját Kivétel gombbal; a háttér 5 módja', () => {
+t('🗂 user 12-25: a részek listája mindig látszik, a Háttér külön csempe; kivenni egy helyen, a nagy gombbal lehet (user 12-30: „káoszosak a funkciók”); a háttér 5 módja', () => {
   const h = lap('hu'); assert.ok(/<ul class="fm-lista" id="fmLista"[^>]*><\/ul>/.test(h) && !/id="fmLista"[^>]*hidden/.test(h));
-  assert.ok(MOD.includes("$('fmLista').replaceChildren(...sorok, h)") && MOD.includes("'data-hatter': 'valt'"));
+  assert.ok(MOD.includes("$('fmLista').replaceChildren(...sorok, h)") && /'data-hatter': 'nyit'/.test(MOD) && !/data-szem|'valt'/.test(MOD));
   for (const k of HATTEREK) assert.ok(h.includes(`data-opc="${k}"`) && fotoSzoveg('hu').hatter.opc[k], k);
 });
-t('🔐 a modellek rögzített változatból, a kitöltő lenyomattal; kérés nélkül semmi nem indul; semmi nem tárolódik', () => {
-  assert.ok(/VALTOZAT = '[0-9a-f]{40}'/.test(WORKER) && /resolve\/[0-9a-f]{40}\//.test(KITOLT) && /MIGAN_SHA384 = 'sha384-[A-Za-z0-9+/]{64}'/.test(KITOLT));
-  const nyit = MOD.slice(MOD.indexOf('export async function megnyit'), MOD.indexOf('// ── letöltés, megosztás')); assert.ok(!/elokeszit\(|keres\(|new Worker/.test(nyit), 'megnyitáskor nincs letöltés');
+t('🔐 a modellek rögzített változatból, a kitöltő lenyomattal; megnyitáskor csak a kicsi főtéma-modell indul, adattakarékos módban az sem; semmi nem tárolódik', () => {
+  assert.ok(/VALTOZAT = '[0-9a-f]{40}'/.test(WORKER) && /resolve\/[0-9a-f]{40}\//.test(KITOLT) && /LAMA_SHA384 = 'sha384-[A-Za-z0-9+/]{64}'/.test(KITOLT));
+  const nyit = MOD.slice(MOD.indexOf('export async function megnyit'), MOD.indexOf('// ── letöltés, megosztás')); assert.ok(!/elokeszit\(|keres\(|new Worker/.test(nyit), 'megnyitáskor a nagy modell nem indulhat'); assert.ok(/if \(!net\.saveData\) tema\(true\)\.then\(\(\) => \{ if \(st\.gen === gen\) targyKeres\(true\); \}\)/.test(nyit) , 'user 12-30: telefonon is magától keres; csak az adattakarékos mód állítja meg');
   for (const [n, s] of Object.entries({ MOD, KAPU, WORKER, KITOLT })) assert.ok(!/localStorage|sessionStorage|indexedDB|XMLHttpRequest|sendBeacon|\bfetch\(/.test(s), n);
   assert.ok(!/\.filter\s*=\s*['"`]/.test(MOD), 'a canvas filter az iPhone-on némán kimarad');
 });
@@ -80,11 +80,26 @@ t('👆 koppintás: elsőre a legbiztosabb maszk, újra koppintva egy kisebb dar
 t('📱 12-26: gyenge eszköz (≤ 4 GB vagy iPhone) → a 2 GB-os modell előtt kérdés, az emberkijelölő elöl; az erős telefon nem kap kérdést', () => {
   const A = 'Mozilla/5.0 (Linux; Android 16) Chrome/159', I = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)', M = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';
   assert.deepEqual([{ deviceMemory: 8, userAgent: A }, { deviceMemory: 4, userAgent: A }, { deviceMemory: 2, userAgent: A }, { userAgent: A }, { userAgent: I, maxTouchPoints: 5 }, { userAgent: M, maxTouchPoints: 5 }, { userAgent: M, maxTouchPoints: 0 }, { deviceMemory: 16, userAgent: 'Windows NT 10.0' }].map(x => gyengeEszkoz(x)), [false, true, true, true, true, true, false, false]);
-  const k = MOD.slice(MOD.indexOf('async function kerd('), MOD.indexOf('// ── a beállítások')); assert.ok(k.indexOf('gyengeKerdez()') > 0 && k.indexOf('gyengeKerdez()') < k.indexOf('munkasIndit()'), 'a kérdés a modell előtt van'); assert.ok(k.includes("tipus !== 'ember' && !gyengeMehet"), 'az emberkijelölő nem kérdez');
-  assert.ok(/if \(gyenge\) munkasLeall\(\)/.test(MOD) && /data-gyenge\] [^\n]*#fmEmber/.test(lap('hu')));
+  const k = MOD.slice(MOD.indexOf('async function kerd('), MOD.indexOf('// ── a beállítások')); assert.ok(k.indexOf('gyengeKerdez()') > 0 && k.indexOf('gyengeKerdez()') < k.indexOf('munkasIndit()'), 'a kérdés a modell előtt van'); assert.ok(k.includes('nagyModell(tipus) && !gyengeMehet') && MOD.includes("nagyModell = (tipus) => tipus === 'reszek' || tipus === 'pont'"), 'a fő téma, a tárgykereső és az ember nem kérdez');
+  // user 12-30: „ez ne kérdezzük meg, legyen automatikus, mert olyan, mintha hibás lenne” → a szebb kitöltés magától indul; a gomb csak akkor látszik, ha nem indulhatott
+  const g = MOD.slice(MOD.indexOf('function kitoltKer('), MOD.indexOf('async function szebbreVar(')); assert.ok(/kesz: data\.sik/.test(g) && /vedett/.test(g) && /szebbKer\(\)/.test(g)); assert.ok(/\$\('fmSzebb'\)\.hidden = [^;]*!szebbTilt/.test(MOD));
+  assert.ok(/\$\('fmSzebb'\)\.addEventListener\('click', \(\) => \{ st\.uzenet = '';/.test(MOD), 'sikeres újrapróbálás után ne maradjon kint a régi „nem indult el” felirat (12-30, valódi próbán derült ki)');
+  assert.ok(MOD.includes('szebbFut && szebbKell() ? T.allapot.szebb'), 'visszavonás után nem írja, hogy még tölt'); assert.ok(!/dolgozik\(T\.allapot\.szebb/.test(g), 'a szépítés közben a gombok élnek'); assert.ok(/await szebbreVar\(\)/.test(MOD.slice(MOD.indexOf('async function keszFajl'))), 'a letöltött képben sem maradhat a foltos változat');
 });
-t('🌑 12-26: eltüntetés után a felület megmondja, mit tegyen az ottmaradt árnyékkal — a valódi gombnevekkel', () => {
-  assert.ok(MOD.includes('r.eltunt ? T.reszek.arnyekUtan')); for (const ny of FOTO_NYELVEK) { const r = fotoSzoveg(ny).reszek; assert.ok(r.arnyekUtan.includes(r.visszahoz) && r.arnyekUtan.includes(r.mod.add), ny); assert.ok(fotoSzoveg(ny).gyenge.kerdes.includes(r.ember), ny); }
+t('🌑 12-26: a felület megmondja, mit tegyen az ottmaradt árnyékkal — a valódi gombnévvel', () => {
+  for (const ny of FOTO_NYELVEK) { const r = fotoSzoveg(ny).reszek; assert.ok(r.arnyek.includes(r.mod.add), ny); assert.ok(lap(ny).includes(r.arnyek.replace(/'/g, '&#39;')) || lap(ny).includes(r.arnyek), ny); }
+});
+t('🐛 12-30 (user: „nem tölti ki a helyét és vissza rakja”): az elhúzott rész hibánál SEM kerül vissza, és az alap kitöltés nem tölt le semmit', () => {
+  const k = MOD.slice(MOD.indexOf('function kitoltKer('), MOD.indexOf('// ── rajzolás')); assert.ok(k.length > 200 && !/eltunt: false|dx: 0/.test(k), 'a kitöltés hibája nem állíthatja vissza a részt');
+  assert.ok(/if \(data\.szebb\) \{ const px = await szebb\(data\)/.test(KITOLT)); assert.ok(!/ellenorzottLetoltes|https?:/.test(readFileSync(join(ROOT, 'core/foto-kitolt.js'), 'utf-8')));
+});
+t('⚖️ 12-30: nem kereskedelmi licencű modell (MI-GAN) nem kerülhet vissza a hirdetéses lapra', () => {
+  for (const [n, s] of Object.entries({ MOD, WORKER, KITOLT })) assert.ok(!/migan[_/.]|andraniksargsyan/i.test(s), n); assert.ok(!/MI-GAN/.test(lap('en')));
+});
+t('👶 12-30 (user: „egy 5 éves is tudja kezelni”): megnyitás után három nagy gomb, a ritka eszközök összecsukva; a kijelölt rész mód nélkül húzható', () => {
+  const h = lap('hu'), gy = h.slice(h.indexOf('id="fmGyors"'), h.indexOf('id="fmSzebb"')); assert.deepEqual([...gy.matchAll(/<button[^>]* id="(\w+)"/g)].map(x => x[1]), ['fmHatterKi', 'fmEltuntet', 'fmAthuz']);
+  const f = h.slice(h.indexOf('<details class="fm-finom"'), h.indexOf('</details>', h.indexOf('<details class="fm-finom"'))); for (const id of ['fmMod', 'fmEcset', 'fmEmber', 'fmTorol']) assert.ok(f.includes(`id="${id}"`), id); assert.ok(!/<details[^>]* open/.test(f));
+  assert.ok(/vonas\.huzhat = st\.mod === 'mozgat' \|\| \(st\.mod === 'uj'/.test(MOD) && /#fmApp\[data-kij\] #fmJelol \{ touch-action: none/.test(h));
 });
 t('🔒 12-26: a lap adatvédelmi mondata a fotós modellekre is igaz — a „csak a beszédfelismerő modell töltődik le” nem maradhat', () => {
   for (const ny of FOTO_NYELVEK) { const h = lap(ny), v = vagoSzoveg(ny).vago, i = fotoSzoveg(ny).igeret; for (const k of ['badge', 'promise', 'promiseTail']) { assert.ok(h.includes(i[k]), ny + ' ' + k); assert.ok(!h.includes(v[k]), ny + ': a csak videós mondat maradt: ' + k); } }

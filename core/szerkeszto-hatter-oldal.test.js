@@ -66,7 +66,7 @@ t('📜 BE: az adatvédelmi szöveg, az ígéret és a licencsor is említi (a /
     const sz = vagoSzoveg(ny), h = lap(ny, true, foto);
     assert.ok(szerkSzoveg(sz, foto, true).priv.endsWith(sz.videoHatter.priv));
     assert.ok(h.split('class="fx-priv"').some(x => x.split('</p>')[0].includes(esc(sz.videoHatter.igeret))));
-    assert.equal(db(h, '>MediaPipe</a> (Apache-2.0)'), 1);
+    assert.equal(db(h, 'LICENCES.txt'), 1);   // 12-30: a név a licencfájlban (core/szerkeszto-licenc.test.js)
   }
 });
 

@@ -579,12 +579,13 @@ export function deployLine(outcome) {
 /** Az élő-őrszem kódjai olvasható magyarul (ismeretlen kód → maga a kód). */
 export const ELO_KOD_HU = {
   FRESH_ARTICLE_DOWN: 'a ma kiadott cikk nem érhető el az oldalon (404)',
+  MODELL_ELTUNT: 'a videó- vagy fotószerkesztő egyik MI-modellje nem tölthető le',
 };
 /** memory/live-guard.json → riport-sor. A „cikk nem él” lelet 🔴 (hibajelzés), a többi 🌐 marad. */
 export function eloOrszemLine(lg) {
   const p = Array.isArray(lg?.problems) ? lg.problems : [];
   if (!p.length) return '';
-  const sulyos = p.some(x => x?.code === 'FRESH_ARTICLE_DOWN');
+  const sulyos = p.some(x => ['FRESH_ARTICLE_DOWN', 'MODELL_ELTUNT'].includes(x?.code));
   const szoveg = p.slice(0, 2).map(x => ELO_KOD_HU[x?.code] || x?.code).join(', ') + (p.length > 2 ? '…' : '');
   return `${sulyos ? '🔴' : '🌐'} ÉLŐ-ŐRSZEM: ${p.length} lelet — ${szoveg}`;
 }

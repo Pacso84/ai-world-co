@@ -24,6 +24,7 @@ import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from 
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { RETIRED_LANGS } from './retired-langs.js';
+import { osszesModellCim } from './modell-cimek.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -151,6 +152,13 @@ async function main() {
       if (/\.html<\/loc>/.test(xml)) add('SITEMAP_HTML_LIVE', '.html-es URL az élő sitemapban');
     }
   } catch (e) { add('SITEMAP_UNREACHABLE', `sitemap-próba elhalt: ${String(e.message).slice(0, 50)}`); }
+
+  // ── 6. A SZERKESZTŐ KÜLSŐ MODELLJEI megvannak-e még (2026-12-30: a kitöltőé 404 lett, a user vette észre) ──
+  // Csak a biztos „nincs” számít (404/410/401/403), kétszer kérdezve: egy hálózati zökkenő nem lelet.
+  for (const url of osszesModellCim()) {
+    const kerdez = async () => (await probe(url, { redirect: 'follow' })).status, nincs = s => [401, 403, 404, 410].includes(s);
+    if (nincs(await kerdez())) { await new Promise(r => setTimeout(r, 5000)); if (nincs(await kerdez())) add('MODELL_ELTUNT', `a szerkesztő egyik modellje nem tölthető le: ${url}`); }
+  }
 
   // ── EREDMÉNY ──────────────────────────────────────────────────────
   if (!problems.length) console.log('   ✅ Kintről nézve minden rendben (www/http 301, 404 valódi, cikk ép, sitemap tiszta).');

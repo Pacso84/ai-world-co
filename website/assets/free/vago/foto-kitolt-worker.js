@@ -1,39 +1,47 @@
-// 📷 Fotó mód — az eltüntetett rész helyének kitöltése (MI-GAN, MIT) Web Workerben (2026-12-25). Használat után a vezérlő leállítja,
-// hogy a memória felszabaduljon. A modell a szerzők saját tárából jön (andraniksargsyan/migan), rögzített változat + SHA-384.
+// 📷 Fotó mód — az eltüntetett / elhúzott rész helyének kitöltése Web Workerben (2026-12-30).
 //
-// be: { W, H, px, maszkok: [Uint8 0/255, …] }   (≤ 1024 px; maszkonként egy kör, az előző eredményén)
-// ki: { tipus: 'halad', fazis: 'letoltes'|'kitolt', szazalek } · { tipus: 'kesz', px } · { tipus: 'hiba', uzenet }
+// be: { W, H, px, maszk }                 gyors kitöltés a kép többi részéből (core/foto-kitolt.js): nincs letöltés, nem tud elbukni a hálózaton
+//     { …, vedett }                       a többi látszó rész: az árnyék keresése nem nyúlhat hozzájuk
+//     { W, H, px, maszk, szebb: true }    mintás háttérnél: LaMa (Apache-2.0, az OpenCV kiadása, ~93 MB), rögzített változat + SHA-384; a betöltött modell a következő kérésre is megmarad
+// ki: { tipus: 'halad', fazis: 'letoltes'|'kitolt'|'szebb', szazalek } · { tipus: 'kesz', px, sik, maszk } (sik: sima háttér, a gyors a végleges; maszk: a kitöltött terület az árnyékkal) · { tipus: 'hiba', uzenet }
+//
+// ⚠️ WebGPU-n NE: ezzel a modellel hibás (fehér) képet ad (12-30, mérve). 4 bitre tömörítve szintén tönkremegy.
+// 🔒 A MI-GAN NEM jöhet vissza: a betanított modellje nem kereskedelmi licencű (a készítők 12-28-i leírása), a lapon hirdetés fut.
+import { kitolt, kivagas, modellBe, modellKi, arnyekkal } from './foto-kitolt.js';
 import { ellenorzottLetoltes, jsBlobUrl, ORT_CDN, ORT_SHA384 } from './tf-konyvtar.js';
 
 const ORT_JS_SHA384 = 'sha384-cGvg0xZYs7A7hfVxOxrhV5gLw/fiYc3/gl/eU3jyPVsDX71fVmMxORUdtY3+azL/';   // ort.wasm.min.mjs
-const MIGAN = 'https://huggingface.co/andraniksargsyan/migan/resolve/406830d0fa60666da0071c342ad2fbc8f30c5c64/migan_pipeline_v2.onnx';
-const MIGAN_SHA384 = 'sha384-ULRzIKaY88cLliZ9PcWjNu3S/qNmh5dtSg+Z+TG0r7VLlint/MIg1YroD+pcbgEd';
-const MOTOR = 'ort-wasm-simd-threaded';
+const LAMA = 'https://huggingface.co/opencv/inpainting_lama/resolve/aee6d22f0a13e5e35af1c9a1c3afd62841fc6f3f/inpainting_lama_2025jan.onnx';
+const LAMA_SHA384 = 'sha384-vG+fqs0KgqmheBAkE0S0TLXUTjwIvAvakrrBZIR7b0JjNlZ6SQZzJlugzNgZwH1c';
+const MOTOR = 'ort-wasm-simd-threaded', N = 512;
 
-let munkas = null;
+let motor = null;
 async function betolt() {
+  if (motor) return motor;
   postMessage({ tipus: 'halad', fazis: 'letoltes', szazalek: null });
   const [js, mjs, wasm, modell] = await Promise.all([
     ellenorzottLetoltes(ORT_CDN + 'ort.wasm.min.mjs', ORT_JS_SHA384), ellenorzottLetoltes(ORT_CDN + MOTOR + '.mjs', ORT_SHA384[MOTOR + '.mjs']),
-    ellenorzottLetoltes(ORT_CDN + MOTOR + '.wasm', ORT_SHA384[MOTOR + '.wasm']), ellenorzottLetoltes(MIGAN, MIGAN_SHA384)
+    ellenorzottLetoltes(ORT_CDN + MOTOR + '.wasm', ORT_SHA384[MOTOR + '.wasm']), ellenorzottLetoltes(LAMA, LAMA_SHA384, { tar: 'foto-modell', halad: (szazalek) => postMessage({ tipus: 'halad', fazis: 'letoltes', szazalek }) })
   ]);
   const url = jsBlobUrl(js), ort = await import(url);
   Object.assign(ort.env.wasm, { numThreads: 1, wasmBinary: wasm, wasmPaths: { mjs: jsBlobUrl(mjs) } });
-  return { ort, ses: await ort.InferenceSession.create(modell, { executionProviders: ['wasm'] }) };
+  motor = { ort, ses: await ort.InferenceSession.create(modell, { executionProviders: ['wasm'] }) };
+  return motor;
 }
 
-addEventListener('message', async ({ data: { W, H, px, maszkok } }) => {
+async function szebb({ W, H, px, maszk }) {
+  const { ort, ses } = await betolt();
+  postMessage({ tipus: 'halad', fazis: 'szebb', szazalek: null });
+  const k = kivagas(maszk, W, H), { kep, m } = modellBe(px, W, H, maszk, k, N);
+  const ki = await ses.run({ image: new ort.Tensor('float32', kep, [1, 3, N, N]), mask: new ort.Tensor('float32', m, [1, 1, N, N]) });
+  return modellKi(px, W, H, maszk, k, N, ki[ses.outputNames[0]].data);
+}
+
+addEventListener('message', async ({ data }) => {
   try {
-    const { ort, ses } = await (munkas = munkas || betolt()), n = W * H, kep = new Uint8Array(3 * n);
-    for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) kep[c * n + i] = px[i * 4 + c];
-    for (const m of maszkok) {
-      postMessage({ tipus: 'halad', fazis: 'kitolt', szazalek: null });
-      const maszk = Uint8Array.from(m, (v) => (v > 127 ? 0 : 255));   // a modellnél 0 = kitöltendő
-      const ki = await ses.run({ [ses.inputNames[0]]: new ort.Tensor('uint8', kep, [1, 3, H, W]), [ses.inputNames[1]]: new ort.Tensor('uint8', maszk, [1, 1, H, W]) });
-      kep.set(ki[ses.outputNames[0]].data);
-    }
-    const kesz = new Uint8ClampedArray(n * 4);
-    for (let i = 0; i < n; i++) { for (let c = 0; c < 3; c++) kesz[i * 4 + c] = kep[c * n + i]; kesz[i * 4 + 3] = 255; }
-    postMessage({ tipus: 'kesz', px: kesz }, [kesz.buffer]);
-  } catch (e) { munkas = null; postMessage({ tipus: 'hiba', uzenet: String((e && e.message) || e) }); }
+    if (data.szebb) { const px = await szebb(data); postMessage({ tipus: 'kesz', px }, [px.buffer]); return; }
+    const { W, H } = data, arnyekos = arnyekkal(data.px, W, H, data.maszk, data.vedett), maszk = arnyekos || data.maszk;
+    const px = kitolt(data.px, W, H, maszk, (szazalek) => postMessage({ tipus: 'halad', fazis: 'kitolt', szazalek }), !!arnyekos);
+    postMessage({ tipus: 'kesz', px, sik: !!arnyekos, maszk }, [px.buffer]);
+  } catch (e) { postMessage({ tipus: 'hiba', uzenet: String((e && e.message) || e) }); }
 });

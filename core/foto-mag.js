@@ -37,7 +37,7 @@ export function maszkMeret(m) {
     else if (!(d[i - 1] > 0 && d[i + 1] > 0 && d[i - w] > 0 && d[i + w] > 0)) korvonal++;
   }
   return {
-    px: ter, ter: ter / (w * h), stabil: laz ? biz / laz : 0, szel: korvonal ? szel / korvonal : 0,
+    px: ter, ter: ter / (w * h), stabil: laz ? biz / laz : 0, szel: korvonal ? szel / korvonal : 0, vastag: korvonal ? ter / korvonal : 0,
     kozep: ter ? [sx / ter / w, sy / ter / h] : [.5, .5], doboz: ter ? [x0, y0, x1 + 1, y1 + 1] : null
   };
 }
@@ -114,7 +114,28 @@ export function foltTisztit(m, arany = .05) {
   }
   const min = arany * db.reduce((a, b) => Math.max(a, b), 0);
   for (let i = 0; i < d.length; i++) if (cimke[i] && db[cimke[i]] < min) d[i] = -BIZTOS;
+  // a bizonytalan derengés is csak a megtartott folt szélén maradhat: messzebb halvány pöttyként látszott a kivett háttéren (12-30)
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+    if (d[i] > 0 || d[i] < -1) continue;
+    let van = false;
+    for (let j = Math.max(0, y - 2); j <= Math.min(h - 1, y + 2) && !van; j++) for (let k = Math.max(0, x - 2); k <= Math.min(w - 1, x + 2); k++) if (d[j * w + k] > 0) { van = true; break; }
+    if (!van) d[i] = -BIZTOS;
+  }
   return { d, w, h };
+}
+
+/** A maszk különálló foltjai, amelyek az egésznek legalább `arany` részét adják (legfeljebb 4, különben nem tárgyak). */
+export function foltok(m, arany = .06) {
+  const { w, h, d } = m, cimke = new Int32Array(w * h), sor = new Int32Array(w * h), db = [0];
+  for (let s = 0; s < d.length; s++) {
+    if (cimke[s] || !(d[s] > 0)) continue;
+    const c = db.length; let e = 0, v = 0; sor[v++] = s; cimke[s] = c;
+    const be = j => { if (!cimke[j] && d[j] > 0) { cimke[j] = c; sor[v++] = j; } };
+    while (e < v) { const i = sor[e++], x = i % w; if (x) be(i - 1); if (x < w - 1) be(i + 1); if (i >= w) be(i - w); if (i < w * (h - 1)) be(i + w); }
+    db.push(v);
+  }
+  const ossz = db.reduce((a, b) => a + b, 0), nagy = db.map((n, c) => [n, c]).filter(([n]) => n > arany * ossz);
+  return nagy.length > 4 ? [] : nagy.map(([, c]) => ({ w, h, d: d.map((v, i) => (v > 0 && cimke[i] !== c ? -BIZTOS : v)) }));
 }
 
 /** A kérdezendő pontok (0..1), középről kifelé: a fő téma jön meg először. */
@@ -156,6 +177,97 @@ export function reszek(jeloltek, max = RESZ_MAX) {
   }
   for (const r of ki) r.tema = temaPont(r);
   return ki.sort((a, b) => b.tema - a.tema).slice(0, max);
+}
+
+// ── a fő téma EGÉSZE és a darabjai (2026-12-30) ─────────────────────────────
+// User 12-30, a földgömbös logóval: „nem jól szedi ki a részeket”, „a részeket nem túl jól sorolja fel”. Három gyökérok:
+// 1. a megtalált gömb MINDEN belső pontját lefedettnek vette → a kontinenseket meg sem kérdezte; 2. a megtalált darabokat a
+// reszek() az egész alá tette, és a felület sosem mutatta őket; 3. az egészet a koppintás-modellre bízta, az pedig darabol (a robotnak csak
+// a hasa, a portrénak csak a haja lett „fő téma”). Ezért az egészet külön modell adja (temaMaszk), a koppintás-modell csak a darabokat.
+
+export const DARAB_MAX = 6, KULSO_MAX = 3;
+const VEKONY = 1.6;                 // terület / körvonal: ez alatt vonal, nem rész (a gömb közepén egy rácsvonalat jelölt ki)
+
+/** A kép → a főtéma-modell bemenete (3×n×n, normálva); az átlátszó rész fehér. Átlagolva kicsinyít, DOM nélkül. */
+export function temaBemenet(px, W, H, n = 320, oszto = 0) {
+  const o = kicsinyit(px, W, H, n);
+  let max = 1;   // a főtéma-modell a kép legvilágosabb pontjával oszt, a tárgyfelismerő (`oszto`) fix 255-tel
+  for (const v of o) if (v > max) max = v;
+  if (oszto) max = oszto;
+  const kozep = [.485, .456, .406], szor = [.229, .224, .225];
+  return o.map((v, i) => { const c = i / (n * n) | 0; return (v / max - kozep[c]) / szor[c]; });
+}
+
+/** n×n-es, élsimított (háromszög-szűrős) kép RGB-síkokban, az átlátszó rész fehér. Ugyanaz a módszer, mint a modellek tanításánál:
+ *  a 12-30 előtti, egész képpontokra vágó átlagtól a felismerő kihagyta a finom részeket (a macska farkát). */
+function kicsinyit(px, W, H, n) {
+  const sulyok = (be) => {
+    const s = be / n, r = Math.max(1, s);
+    return Array.from({ length: n }, (_, i) => {
+      const k = (i + .5) * s - .5, a = Math.max(0, Math.ceil(k - r)), b = Math.min(be - 1, Math.floor(k + r)), w = [];
+      for (let j = a; j <= b; j++) w.push(Math.max(0, 1 - Math.abs(j - k) / r));
+      const o = w.reduce((x, y) => x + y, 0);
+      return { a, w: w.map((v) => v / o) };
+    });
+  };
+  const X = sulyok(W), Y = sulyok(H), t = new Float32Array(3 * n * H), o = new Float32Array(3 * n * n);
+  for (let y = 0; y < H; y++) for (let i = 0; i < n; i++) for (let j = 0, { a, w } = X[i]; j < w.length; j++) {
+    const p = (y * W + a + j) * 4, al = px[p + 3] / 255;
+    for (let c = 0; c < 3; c++) t[(c * H + y) * n + i] += w[j] * (px[p + c] * al + 255 * (1 - al));
+  }
+  for (let c = 0; c < 3; c++) for (let i = 0; i < n; i++) for (let j = 0, { a, w } = Y[i]; j < w.length; j++) for (let x = 0; x < n; x++) o[(c * n + i) * n + x] += w[j] * t[(c * H + a + j) * n + x];
+  return o;
+}
+
+/** A főtéma-modell kimenete (0..1) → maszk; null, ha nincs értékelhető téma (üres vagy az egész kép). */
+export function temaMaszk(ertek, w, h) {
+  const m = lyukTomes(foltTisztit({ w, h, d: Float32Array.from(ertek, v => (v - .5) * 3 || -.001) }, .04), .004), t = maszkMeret(m).ter;
+  return t > .004 && t < .93 ? m : null;
+}
+
+/** A kérdezendő pontok, ha ismert a téma: a dobozán belül sűrűn a témára, azon kívül ritkán. */
+export function temaPontok(tema, n = 6, kint = 4) {
+  const { w, h, d } = tema, [x0, y0, x1, y1] = maszkMeret(tema).doboz, be = [], ki = [];
+  const rajta = (x, y) => d[Math.min(h - 1, y * h | 0) * w + Math.min(w - 1, x * w | 0)] > 0;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const p = [(x0 + (x + .5) / n * (x1 - x0)) / w, (y0 + (y + .5) / n * (y1 - y0)) / h]; if (rajta(...p)) be.push(p); }
+  for (const p of racs(kint)) if (!rajta(...p)) ki.push(p);
+  return { be, ki };
+}
+
+/** Kell-e a témán ezt a pontot kérdezni? Csak akkor nem, ha már egy DARAB lefedi — az egész téma nem számít lefedésnek. */
+export const darabKell = (p, jeloltek, temaTer) => pontKell(p, jeloltek.filter(j => j.ter < .4 * temaTer));
+
+/** Jelöltek + a téma → { tema, darabok, kulsok }: a darabok nagyság szerint, a külsők csak a megbízható, különálló tárgyak. */
+export function temaReszei(jeloltek, tema) {
+  const T = maszkMeret(tema), egyedi = [];
+  for (const j of [...jeloltek].sort((a, b) => b.jo - a.jo)) {
+    if (j.vastag < VEKONY || egyedi.some(e => { const k = kozos(e.m, j.m); return k / (e.px + j.px - k) > AZONOS; })) continue;
+    egyedi.push(j);
+  }
+  const darabok = [], kulsok = [];
+  for (const j of egyedi) {
+    const benn = kozosTer(j.m, tema) / j.ter;
+    if (benn > .75) { if (j.ter < .75 * T.ter && j.ter > .012 * T.ter) darabok.push(j); }
+    else if (benn < .25 && !j.szel && j.jo >= .86 && j.ter < .25 && j.ter > .03) kulsok.push(j);
+  }
+  // ha a téma több különálló tárgy (két ember, toll és gombóc), azok külön-külön is kellenek, egészben
+  const kulon = foltok(tema, .06);
+  if (kulon.length > 1) for (const f of kulon) { const s = maszkMeret(f), i = darabok.findIndex(d => ugyanaz(d.m, f)); if (i >= 0) darabok.splice(i, 1); darabok.push({ m: f, ...s, jo: 1 }); }
+  darabok.sort((a, b) => b.ter - a.ter);
+  return { tema, darabok: darabok.slice(0, DARAB_MAX), kulsok: kulsok.sort((a, b) => b.jo * Math.sqrt(b.ter) - a.jo * Math.sqrt(a.ter)).slice(0, KULSO_MAX) };
+}
+
+/** Egy koppintás maszkja, ha ismert a téma. A témára koppintva egy valódi, jól elváló darab — vagy ha ott csak morzsa van, az EGÉSZ
+ *  téma; mellé koppintva a megbízhatóak közül a legnagyobb (a legbiztosabb többnyire csak a tárgy egy darabja volt). */
+export function koppintas(jeloltek, tema, x, y) {
+  const jo = jeloltek.filter(j => j.vastag >= VEKONY && j.szel <= SZEL_HATTER);
+  if (tema && tema.d[Math.min(tema.h - 1, y * tema.h | 0) * tema.w + Math.min(tema.w - 1, x * tema.w | 0)] > 0) {
+    const T = maszkMeret(tema).ter, l = jo.filter(j => j.iou >= IOU_MIN && j.stabil >= STABIL_MIN && j.ter > .12 * T && j.ter < .75 * T && kozosTer(j.m, tema) > .75 * j.ter);
+    return l.length ? l.reduce((a, b) => (b.jo > a.jo ? b : a)).m : tema;
+  }
+  if (!jo.length) return valaszt(jeloltek);
+  const leg = Math.max(...jo.map(j => j.jo));
+  return jo.filter(j => j.jo >= .9 * leg).reduce((a, b) => (b.ter > a.ter ? b : a)).m;
 }
 
 /** Rajta fekszik-e a rész a fő témán (toll a papíron)? A képpontjai legalább felének két ellentétes oldalán is ott a fő téma. Az ilyen
@@ -207,7 +319,7 @@ export const kepFajl = f => !!f && (/^image\//.test(f.type || '') || (!f.type &&
 export function valaszt(jeloltek, benne = null) {
   if (!benne) return jeloltek.length ? jeloltek.reduce((a, b) => (b.jo > a.jo ? b : a)).m : null;
   // arányokkal számol, mert a két maszk rácsa eltérhet
-  const n = maszkMeret(benne).ter, jo = jeloltek.filter(j => j.ter < .75 * n && kozosTer(j.m, benne) > BENNE * j.ter);
+  const n = maszkMeret(benne).ter, jo = jeloltek.filter(j => (j.vastag ?? VEKONY) >= VEKONY && j.ter < .75 * n && kozosTer(j.m, benne) > BENNE * j.ter);
   return jo.length ? jo.reduce((a, b) => (b.ter > a.ter ? b : a)).m : null;
 }
 
@@ -219,6 +331,10 @@ export function elvesz(jeloltek, resz) {
 
 /** A közös terület a kép arányában. */
 function kozosTer(a, b) { return kozos(a, b) / Math.max(a.w * a.h, b.w * b.h); }
+/** Az a rész mekkora hányada esik a b-re (0..1). */
+export const resze = (a, b) => kozosTer(a, b) / (maszkMeret(a).ter || 1);
+/** Az a rész a b-n belül van, és érezhetően kisebb nála. */
+export function bennevan(a, b) { const s = maszkMeret(a).ter; return kozosTer(a, b) > BENNE * s && s < .9 * maszkMeret(b).ter; }
 /** Ugyanaz a két rész? (átfedés / együtt) */
 export function ugyanaz(a, b) { const k = kozosTer(a, b); return k / (maszkMeret(a).ter + maszkMeret(b).ter - k) > AZONOS; }
 

@@ -48,6 +48,7 @@
 // berakni” → 5. eszköz; a panel elemei data-z nevűek, a vezérlőjük a zene-panel.js (spec 5.2). A telefonos ikonsor hat eszközre készült.
 // ===================================================================
 
+import { FOTO_LICENCEK } from './foto-licencek.js';
 import { betoltoJs, VAGO_UTAK, STILUSOK, NYELVEK, LICENCEK } from './videovago-oldal.js';
 import { EQ_SAVOK, EQ_MAX_DB } from './szerkeszto-mag.js';
 
@@ -112,6 +113,10 @@ export const SZINPAD = { vil: '#1c1a16', sot: '#0f0d09', szoveg: '#f0e9d8', csik
 /** ✂️ A darabos csík jelei (12-24): a kijelölt darab kerete (az akcentus) és a beszúrásjelző — nem szöveg, ≥ 3:1 (a teszt számolja). */
 export const CSIK_SZIN = { kijelol: { vil: '#43705d', sot: '#7fb39b' }, beszur: { vil: '#1c1a16', sot: '#f0e9d8' } };
 
+// User 12-30: „nem kell a készítő említése, az rontaná a megítélésünket” → a lapon nincs készítőnév, csak egy hivatkozás. A nevek és a licencek
+// a szövegfájlban vannak: ez a használat feltétele (MIT, Apache, MPL, LGPL), a fájl nem maradhat el (core/szerkeszto-licenc.test.js).
+export const LICENC_FAJL = '/assets/free/vago/lib/LICENCES.txt';
+export const licencSzoveg = () => ['Open-source parts used by this editor', '', ...[...LICENCEK, ...FOTO_LICENCEK, ...HATTER_LICENCEK].map(([n, u, l]) => `${n} | ${l} | ${u}`), '', 'License texts:', 'Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0', 'MIT: https://opensource.org/license/mit', 'MPL-2.0: https://www.mozilla.org/MPL/2.0/', 'LGPL-2.1: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html', ''].join('\n');
 const HATTER_LICENCEK = [['MediaPipe', 'https://github.com/google-ai-edge/mediapipe', 'Apache-2.0']];   // a felismerő és a modelljei (free/hatter-lib/, licenccel)
 
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -888,7 +893,7 @@ export function szerkesztoHtml(sz, { lp = '', hirdetes = '', vezerlo = SZERK_VEZ
   </div>
   <p class="fx-priv"><span aria-hidden="true">🔒</span> ${esc(v.promise)} ${esc(v.promiseTail)}${hatter ? ' ' + esc(sz.videoHatter.igeret) : ''}</p>
   ${hirdetes}${beagyazva ? '\n  ' + beagyazva.utana : ''}
-  <p class="sz-lab">${esc(v.lic)} ${[...LICENCEK, ...(foto ? foto.licencek : []), ...(hatter ? HATTER_LICENCEK : [])].map(([n, u, l]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a> (${l})`).join(' · ')}</p>
+  <p class="sz-lab"><a href="${LICENC_FAJL}" target="_blank" rel="noopener">${esc(v.lic.replace(/:$/, ''))}</a></p>
 </div>
 <script type="application/json" id="szSz">${jsonBe(adat)}</script>
 <script>${betoltoJs(vezerlo)}</script>`;

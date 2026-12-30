@@ -92,7 +92,9 @@ export const ORT_SHA384 = {
 /** A build által kimásolt fájlok (a repó gyökeréhez → az assets/ alá). */
 export const VAGO_LIB = [
   { from: 'core/foto-mag.js', to: 'free/vago/foto-mag.js' },   // 📷 fotó mód (2026-12-25): maszkok, részek, háttérkivétel
+  { from: 'core/foto-targy.js', to: 'free/vago/foto-targy.js' },   // 🏷 megnevezett tárgyak (2026-12-30)
   { from: 'core/foto-rajz.js', to: 'free/vago/foto-rajz.js' },
+  { from: 'core/foto-kitolt.js', to: 'free/vago/foto-kitolt.js' },   // 🩹 saját, modell nélküli kitöltő (2026-12-30)
   { from: 'core/videovago-mag.js', to: 'free/vago/mag.js' },   // ugyanaz a kód fut a Node-tesztben és a böngészőben
   { from: 'core/szerkeszto-mag.js', to: 'free/vago/szerkeszto-mag.js' },   // 🪟 szerkesztőablak (2026-12-17): történet, EQ, idősáv — ugyanígy
   { from: 'core/szerkeszto-hatter.js', to: 'free/vago/szerkeszto-hatter.js' },   // 🖼 videó-háttércsere (2026-12-27): mikor melyik felismerő, maszk-javítás

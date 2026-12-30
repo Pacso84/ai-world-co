@@ -1,6 +1,6 @@
 // 📷 Fotó mód — a tiszta mag tesztjei (2026-12-25). Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
-import { maszkMeret, unio, kivon, ecset, lyukTomes, racs, pontKell, foltTisztit, jelolt, reszek, foTema, rajtaVan, ugyanaz, mattMaszk, vanEmber, mozgasHatar, megtartott, alfa } from './foto-mag.js';
+import { maszkMeret, unio, kivon, ecset, lyukTomes, racs, pontKell, foltTisztit, jelolt, reszek, foTema, rajtaVan, ugyanaz, mattMaszk, vanEmber, mozgasHatar, megtartott, alfa, temaMaszk, temaPontok, darabKell, temaReszei, koppintas, foltok, temaBemenet } from './foto-mag.js';
 
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
@@ -61,6 +61,27 @@ t('ugyanaz kétszer = egy rész; csak hátteres kép → nincs fő téma; legfel
 t('🐛 12-25 a toll a papíron megmarad a papírral; a tárgy mellett álló rész nem', () => {
   const papir = kivon(doboz(10, 10, 70, 50), doboz(25, 20, 55, 28));
   assert.equal(rajtaVan(doboz(25, 20, 55, 28), papir), true); assert.equal(rajtaVan(doboz(71, 15, 79, 40), papir), false); assert.equal(rajtaVan(doboz(20, 51, 60, 58), papir), false);
+});
+t('🐛 12-30 földgömbös logó: a teljes gömb megtalálása után is megkérdezi a kontinenseket, és darabként fel is sorolja őket; a rácsvonal nem rész', () => {
+  const gomb = doboz(15, 5, 65, 55), afrika = j(doboz(45, 15, 60, 45)), amerika = j(doboz(20, 15, 32, 45)), egesz = j(gomb), vonal = j(doboz(40, 5, 41, 55)), T = maszkMeret(gomb).ter;
+  assert.equal(pontKell([.65, .5], [egesz]), false, 'a régi szabály itt hagyta abba'); assert.equal(darabKell([.65, .5], [egesz], T), true); assert.equal(darabKell([.65, .5], [egesz, afrika], T), false);
+  const r = temaReszei([egesz, afrika, amerika, ...(vonal ? [vonal] : [])], gomb); assert.deepEqual(r.darabok.map(x => x.m), [afrika.m, amerika.m]); assert.equal(r.tema, gomb);
+  assert.equal(koppintas([egesz, afrika].concat(vonal || []), gomb, .65, .5), afrika.m, 'Afrikára koppintva Afrika'); assert.equal(koppintas([].concat(vonal || []), gomb, .5, .5), gomb, 'a közepére koppintva az egész gömb, nem egy rácsvonal');
+  const p = temaPontok(gomb); assert.ok(p.be.length > 20 && p.ki.length > 3 && p.be.every(([x, y]) => be(gomb, Math.min(79, x * 80 | 0), Math.min(59, y * 60 | 0))));
+});
+t('🧍🧍 két különálló tárgyból álló téma: külön-külön is a listán vannak; a háttér foszlánya nem', () => {
+  const ketto = unio([doboz(5, 10, 30, 55), doboz(50, 10, 75, 55)]), r = temaReszei([j(doboz(35, 2, 44, 8))].filter(Boolean), ketto); assert.equal(r.darabok.length, 2); assert.equal(r.kulsok.length, 0); assert.equal(foltok(doboz(5, 5, 20, 20)).length, 1);
+});
+t('🎯 a főtéma-modell kimenete: üres és teljes képre null; a bemenet normált, az átlátszó rész fehér', () => {
+  assert.equal(temaMaszk(new Float32Array(400), 20, 20), null); assert.equal(temaMaszk(new Float32Array(400).fill(1), 20, 20), null); assert.ok(temaMaszk(Float32Array.from({ length: 400 }, (_, i) => (i % 20 < 10 ? 1 : 0)), 20, 20));
+  const px = new Uint8ClampedArray(16 * 16 * 4); px.set([255, 0, 0, 255]); const b = temaBemenet(px, 16, 16, 8); assert.equal(b.length, 192); assert.ok(b.every(Number.isFinite) && Math.abs(b[63] - (1 - .485) / .229) < 1e-4);
+  assert.ok(temaBemenet(px, 16, 16, 40).every(Number.isFinite), 'kis kép: nagyítás lyuk nélkül');
+});
+t('🐛 12-30 a macska farka: a kicsinyített képen minden képpont UGYANANNYI forrásból áll össze (a régi hol 2, hol 3 oszlopot vont össze → a finom rész elmosódott, a felismerő kihagyta)', () => {
+  // egyenletes átmenet: a pontosan kicsinyített kép is egyenletes, ugrás nélkül; a valódi arány 1024 → 384 (2,67)
+  const W = 256, H = 8, n = 96, px = new Uint8ClampedArray(W * H * 4); for (let i = 0; i < W * H; i++) px.set([i % W, 0, 0, 255], i * 4);
+  const b = temaBemenet(px, W, H, n, 255), lep = []; for (let x = 3; x < n - 3; x++) lep.push((b[x] - b[x - 1]) * .229 * 255);
+  assert.ok(Math.max(...lep) - Math.min(...lep) < .3, 'egyenetlen lépések: ' + Math.min(...lep).toFixed(2) + '…' + Math.max(...lep).toFixed(2));
 });
 t('👤 az ember áttetszősége változatlanul jön vissza (hajszálak); 🖐 mozgatásnál a rész fele a képen marad', () => {
   const a = alfa(mattMaszk([0, .25, .5, 1], 2, 2), 2, 2); [0, 64, 128, 255].forEach((v, i) => assert.ok(Math.abs(a[i] - v) <= 1, i + ': ' + a[i]));

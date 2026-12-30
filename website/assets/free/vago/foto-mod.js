@@ -4,7 +4,9 @@
 // A LÁNC: megnyit → (koppintás / keresés → foto-worker.js) → beallitas() → alkalmaz() → rajzol(). Minden változás EGY lépés a
 // történetben; az állapot csak azonosítókat tárol, a maszkok a `maszkok` térképben vannak. Kérés nélkül semmi nem töltődik le.
 // Az előnézet ≤ 1024 képpontos, a letöltött fájl a teljes méretű (≤ 2048) képből készül, ugyanazzal az összerakóval.
-import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, rajtaVan, ugyanaz, mozgasHatar, kepFajl, gyengeEszkoz } from './foto-mag.js';
+import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, koppintas, ugyanaz, bennevan, mozgasHatar, kepFajl, gyengeEszkoz } from './foto-mag.js';
+import { alapKeres, egyesit, lefedi } from './foto-kitolt.js';
+import { targyLista, sorszamoz, csalad, beilleszt, retegek, visszajon } from './foto-targy.js';
 import { osszerak, szinez, eltol, tagit, vanFeny, attetszo, FENY_ALAP } from './foto-rajz.js';
 import { tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore } from './szerkeszto-mag.js';
 import { ablakNezetLetrehoz, KERESO } from './ablak-nezet.js';
@@ -16,7 +18,7 @@ const $ = (id) => document.getElementById(id);
 const T = JSON.parse($('fmSz').textContent);
 const app = $('fmApp'), panel = $('fmPanel'), vaszon = $('fmVaszon'), jelol = $('fmJelol');
 const telefon = matchMedia('(max-width: 1023px)');
-const MAX = 2048, ELO = 1024, NAGY_RESZ = .08, KITOLT_MAX = 6;
+const MAX = 2048, ELO = 1024, NAGY_RESZ = .08, KITOLT_MAX = 10, HUZAS_KUSZOB = 8;
 
 const ujBeall = () => ({ reszek: [], feny: FENY_ALAP, hatter: { mod: 'ki', szin: '#ffffff', ero: 50 } });
 const st = { gen: 0, file: null, bitmap: null, W: 0, H: 0, w: 0, h: 0, px: null, beall: ujBeall(), tort: null, kij: null, mod: 'uj', panel: 'reszek', sorsz: 0, hatterKep: null, uzenet: '', eredeti: false };
@@ -30,7 +32,7 @@ const ujMaszk = (m) => { const id = 'm' + (++st.sorsz); maszkok.set(id, m); retu
 const resz = (id) => st.beall.reszek.find((r) => r.id === id);
 const kijelolt = () => resz(st.kij);
 const mozdult = (r) => !!(r.dx || r.dy);
-const nev = (r) => (r.ember ? T.reszek.emberNev : r.fo ? T.reszek.fo : tolt(T.reszek.resz, { n: r.n }));
+const nev = (r) => (r.ember ? T.reszek.emberNev : r.kulcs ? T.targy[r.kulcs] + (r.sz ? ' ' + r.sz : '') : r.tema ? T.reszek.fo : tolt(T.reszek.resz, { n: r.n }));
 const lathato = () => st.beall.reszek.filter((r) => !r.eltunt);
 const alfaja = (id) => { if (!alfak.has(id)) alfak.set(id, alfa(maszkok.get(id), st.w, st.h)); return alfak.get(id); };
 function vaszonra(px, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(px, w, h), 0, 0); return c; }
@@ -44,13 +46,15 @@ function kepPx(kep, w, h, kitolti) {   // kitolti: a képet a méretre vágja (h
 
 // ── állapotsor ───────────────────────────────────────────────────────────────
 function uzen(szoveg) { st.uzenet = szoveg; allapot(); }
-function dolgozik(szoveg, szazalek = null) { munka = szoveg ? { szoveg, szazalek } : null; if (munka) { st.uzenet = ''; ebrenTart(); } else ebrenEngedd(); allapot(); }
+function dolgozik(szoveg, szazalek = null) { munka = szoveg ? { szoveg, szazalek } : null; if (munka) { st.uzenet = ''; ebrenTart(); } else if (!szebbFut) ebrenEngedd(); allapot(); }
 function allapot() {
-  const sz = munka ? munka.szoveg : st.uzenet || (vanVissza(st.tort) ? T.allapot.kesz : T.reszek.tipp);
+  const sz = munka ? munka.szoveg + (szebbVarok.length ? szebbHalad : '') : st.halad || (szebbFut && szebbKell() ? T.allapot.szebb + szebbHalad : '') || st.uzenet || (vanVissza(st.tort) ? T.allapot.kesz : st.kij ? T.allapot.temaKesz : T.reszek.tipp);
   if ($('fmAllapot').textContent !== sz) $('fmAllapot').textContent = sz;
   $('fmSzazalek').textContent = munka && munka.szazalek !== null ? munka.szazalek + '%' : '';
   const all = !!munka || !st.file;
-  ['fmLetolt', 'fmMegoszt', 'fmKeres', 'fmKeres2', 'fmEmber', 'fmEmber2', 'fmHelyere', 'fmEltuntet'].forEach((id) => { $(id).disabled = all; });
+  ['fmLetolt', 'fmMegoszt', 'fmTema', 'fmTema2', 'fmKeres', 'fmEmber', 'fmHelyere', 'fmHatterKi', 'fmEltuntet', 'fmAthuz', 'fmSzebb'].forEach((id) => { $(id).disabled = all; });
+  app.toggleAttribute('data-szepit', !!szebbFut);
+  $('fmKeres').disabled = all || st.keresFut || (st.targyVolt && !szetszedheto());
 }
 
 // ── a kijelölő modell munkása ────────────────────────────────────────────────
@@ -63,7 +67,7 @@ function munkasLeall(hiba) {
   varok.clear();
 }
 function munkasUzenet({ data }) {
-  if (data.tipus === 'halad') { if (munka) dolgozik(T.allapot[data.fazis], data.szazalek); return; }
+  if (data.tipus === 'halad') { if (munka) dolgozik(T.allapot[data.fazis], data.szazalek); else if (st.keresFut) { st.halad = T.allapot.keres + (data.szazalek === null ? '' : ' ' + data.szazalek + '%'); allapot(); } return; }
   if (data.tipus === 'hiba') { munkasLeall(new Error(data.uzenet)); return; }
   const kulcs = data.tipus === 'kepKesz' ? 'kep' : data.id, v = varok.get(kulcs);
   varok.delete(kulcs);
@@ -79,6 +83,7 @@ function munkasIndit() {
 /** A kép előkészítése (képenként egyszer), az első alkalommal a modell letöltésével. */
 function elokeszit() {
   if (elokeszites) return elokeszites;
+  if (gyenge) szebbLeall();   // egyszerre egy nagy modell; a szépítés a keresés után magától folytatódik
   const px = new Uint8ClampedArray(st.px);
   elokeszites = kuld('kep', { tipus: 'kep', W: st.w, H: st.h, px }, [px.buffer]).then(() => { betoltve = true; });
   return elokeszites;
@@ -96,17 +101,20 @@ function gyengeKerdez() {
 }
 $('fmGyenge').addEventListener('click', (e) => { const g = e.target.closest('[data-valasz]'); if (g) gyengeZar(g.dataset.valasz === 'igen'); });
 
+/** A koppintás-modell (~2 GB) kell-e hozzá? A fő témát és az embert egy-egy kicsi modell adja, a kép előkészítése nélkül. */
+const nagyModell = (tipus) => tipus === 'reszek' || tipus === 'pont';
 /** Egy kérés a modellnek; null, ha közben új kép jött vagy hiba volt (a hibát kiírja). */
-async function kerd(tipus, adat) {
+async function kerd(tipus, adat, csendben) {
+  if (csendben) return csendesKerd(tipus, adat);
   if (munka || !st.file) return null;
   const gen = st.gen;
-  if (tipus !== 'ember' && !gyengeMehet && (!await gyengeKerdez() || munka || gen !== st.gen)) return null;
-  const szoveg = T.allapot[tipus === 'reszek' ? 'keres' : tipus];
+  if (nagyModell(tipus) && !gyengeMehet && (!await gyengeKerdez() || munka || gen !== st.gen)) return null;
+  const szoveg = T.allapot[tipus === 'reszek' || tipus === 'targy' ? 'keres' : tipus];
   dolgozik(szoveg);
   let v = null, hiba = '';
   try {
     munkasIndit();
-    if (tipus !== 'ember') await elokeszit();   // az emberkijelölőnek nem kell a koppintás-modell letöltése
+    if (nagyModell(tipus)) await elokeszit();
     if (gen !== st.gen) return null;
     dolgozik(szoveg);
     const id = 'k' + (++kerdesSzam);
@@ -119,9 +127,25 @@ async function kerd(tipus, adat) {
   return v;
 }
 
+/** A megnyitás utáni automatikus keresés: közben minden gomb él, a haladás csak az állapotsorban látszik, a hiba nem zavar senkit. */
+async function csendesKerd(tipus, adat) {
+  const gen = st.gen;
+  if (st.keresFut || (nagyModell(tipus) && !gyengeMehet)) return null;
+  st.keresFut = true; app.toggleAttribute('data-keres', true);
+  try {
+    munkasIndit();
+    if (nagyModell(tipus)) await elokeszit();
+    if (gen !== st.gen) return null;
+    const id = 'k' + (++kerdesSzam), v = await kuld(id, Object.assign({ tipus, id }, adat));
+    return gen === st.gen ? v : null;
+  } catch (e) { console.warn('[foto] automatikus keresés:', e); return null; } finally { if (gen === st.gen) { st.keresFut = false; st.halad = ''; app.toggleAttribute('data-keres', false); felulet(); } }
+}
+
 // ── a beállítások és a történet ──────────────────────────────────────────────
 function beallitas(uj) { csuszkaLezar(); tortenetre(tortenetLep(st.tort, Object.assign({}, st.beall, uj))); }
-const reszValt = (id, uj) => beallitas({ reszek: st.beall.reszek.map((r) => (r.id === id ? Object.assign({}, r, uj) : r)) });
+const reszValt = (id, uj, kikre = [id]) => beallitas({ reszek: st.beall.reszek.map((r) => (kikre.includes(r.id) ? Object.assign({}, r, uj) : r)) });
+/** Mozgatás, eltüntetés: a rész a benne lévő részekkel együtt. */
+const egyuttValt = (id, uj) => reszValt(id, uj, csalad(st.beall.reszek, resz(id), (m) => maszkok.get(m)));
 function tortenetre(t) { st.tort = t; st.beall = t.most; alkalmaz(); }
 function alkalmaz() {
   if (!kijelolt()) { st.kij = null; st.mod = 'uj'; }
@@ -131,19 +155,58 @@ function alkalmaz() {
 }
 
 /** Új rész a listába (a fő téma és a koppintott rész megmarad a háttér kivételekor). */
-const ujResz = (m, n, extra) => Object.assign({ id: 'r' + (++st.sorsz), n, m: ujMaszk(m), fo: false, tart: true, eltunt: false, dx: 0, dy: 0, feny: FENY_ALAP }, extra);
+const ujResz = (m, n, extra) => Object.assign({ id: 'r' + (++st.sorsz), n, m: ujMaszk(m), tart: true, eltunt: false, dx: 0, dy: 0, feny: FENY_ALAP }, extra);
 const kovSzam = () => st.beall.reszek.reduce((a, r) => Math.max(a, r.n), 0) + 1;
 
-async function keres() {
-  const v = await kerd('reszek');
-  if (!v) return;
-  const fo = v.reszek[v.fo], uj = v.reszek.filter((r) => !r.hatter).map((r, i) => ujResz(foltTisztit(r.m), i + 1, { fo: r === fo, tart: r === fo || (!!fo && rajtaVan(r.m, fo.m)) }));
-  // ami a látogató saját kijelölése volt, megmarad az új találatok előtt
-  const sajat = st.beall.reszek.filter((r) => r.sajat || r.eltunt || mozdult(r) || vanFeny(r.feny)).map((r, i) => Object.assign({}, r, { fo: false, n: uj.length + i + 1 }));
-  if (!uj.length) { uzen(T.allapot.nincsResz); return; }
-  st.kij = uj[0].id;
-  beallitas({ reszek: uj.concat(sajat) });
+/** A megnyitáskor magától talált részek nem számítanak módosításnak: nincs mit visszavonni rajtuk. */
+function lepes(magatol, fv) { if (magatol) { csuszkaLezar(); tortenetre(tortenetAtir(st.tort, (b) => Object.assign({}, b, fv(b)))); } else beallitas(fv(st.beall)); }
+const temaResz = () => st.beall.reszek.find((r) => r.tema);
+/** A fő téma EGÉSZE egy kijelölt részként: a kép megnyitásakor magától (nem számít módosításnak), később gombbal. */
+async function tema(magatol) {
+  if (temaResz()) return true;
+  const v = await kerd('tema', { W: st.w, H: st.h, px: new Uint8ClampedArray(st.px) });
+  if (!v) return false;
+  st.temaVolt = true;
+  if (!v.m) { felulet(); uzen(T.allapot.nincsTema); return false; }
+  const r = ujResz(v.m, 0, { tema: true });
+  st.kij = r.id;
+  st.elsoBokes = !!magatol;   // magától jelölődött ki: az első bökés rá még nem kér kisebb darabot
+  lepes(magatol, (b) => ({ reszek: [r].concat(b.reszek) }));
+  uzen(T.allapot.temaKesz);
+  return true;
 }
+// ami a látogató saját kijelölése vagy módosítása volt, megmarad az új találatok után
+const kezelt = (r) => !!(r.sajat || r.ember || r.eltunt || mozdult(r) || vanFeny(r.feny));
+/** Amit a „Szedd szét” gomb darabol: a kijelölt rész (egy darabjánál a gazdája), különben a fő téma. */
+const szetszedheto = () => { const r = kijelolt(), g = r && r.darab ? resz(r.szulo) || r : r; const t = temaResz(); return g && !g.eltunt ? g : !r && t && !t.eltunt ? t : null; };
+let targyBetoltve = false;
+/** A képen lévő egész, megnevezett tárgyak. Ha egyet sem ismer fel (logó, rajz), rögtön a téma darabjait keresi. */
+async function targyKeres(magatol) {
+  if (!temaResz() && !st.temaVolt) await tema(magatol);
+  const v = await kerd('targy', { W: st.w, H: st.h, px: new Uint8ClampedArray(st.px) }, magatol);
+  if (!v) return;
+  targyBetoltve = true; st.targyVolt = true;
+  const t = temaResz(), sajat = st.beall.reszek.filter((r) => r !== t && kezelt(r));
+  const k = targyLista(v.targyak, t ? maszkok.get(t.m) : null), lista = k.lista.filter((x) => !sajat.some((r) => ugyanaz(maszkok.get(r.m), x.m)));
+  if (!k.temaKulcs && !lista.some((x) => x.kulcs)) { felulet(); if (!magatol || !gyenge) await szetszed(magatol); return; }
+  const ujak = sorszamoz(lista, k.temaKulcs).map((x, i) => ujResz(x.m, x.kulcs ? 0 : i + 1, { kulcs: x.kulcs, sz: x.sz, tart: false }));
+  const tm = k.temaMaszk && !kezelt(t) ? { m: ujMaszk(k.temaMaszk) } : null;
+  lepes(magatol, (b) => { const bt = t && b.reszek.find((r) => r.id === t.id); return { reszek: (bt ? [Object.assign({}, bt, { kulcs: k.temaKulcs }, tm)] : []).concat(ujak, b.reszek.filter((r) => r !== bt && kezelt(r))) }; });
+  uzen(T.allapot.reszekKesz);
+}
+/** Egy rész darabjai a listán alatta; ha nincs mit darabolni, a kép különálló tárgyai. */
+async function szetszed(magatol) {
+  const g = szetszedheto(), v = await kerd('reszek', { tema: g ? maszkok.get(g.m) : null }, magatol);
+  const gm = g && resz(g.id);
+  if (!v || (g && (!gm || gm.eltunt))) return;
+  const regi = st.beall.reszek.filter((r) => !g || r.szulo !== g.id || kezelt(r)), van = (m) => regi.some((x) => ugyanaz(maszkok.get(x.m), m));
+  const uj = v.reszek.filter((r) => !g || g.tema || r.darab).map((r) => ({ m: foltTisztit(r.m), darab: r.darab })).filter((r) => !van(r.m));
+  if (!uj.length) { uzen(T.allapot.nincsResz); return; }
+  const n = regi.reduce((a, r) => Math.max(a, r.n), 0), reszei = uj.map((r, i) => ujResz(r.m, n + i + 1, { darab: r.darab, szulo: g ? g.id : '', tart: false, dx: gm && r.darab ? gm.dx : 0, dy: gm && r.darab ? gm.dy : 0 }));
+  lepes(magatol, (b) => ({ reszek: g ? beilleszt(b.reszek, g.id, reszei, kezelt) : b.reszek.concat(reszei) }));
+  uzen(T.allapot.reszekKesz);
+}
+const keres = () => (st.targyVolt ? szetszed() : targyKeres());
 
 let emberVolt = false;
 /** „Ember kijelölése”: a képen lévő ember(ek) egy részként; a háttér kivételekor ő marad (a látogató saját kijelöléseivel). */
@@ -154,7 +217,7 @@ async function ember() {
   if (!v.m) { felulet(); uzen(T.allapot.nincsEmber); return; }
   const m = foltTisztit(v.m), regi = st.beall.reszek.find((r) => !r.eltunt && !mozdult(r) && (r.ember || ugyanaz(maszkok.get(r.m), m)));
   // ami eddig is ő volt (egy korábbi találat), annak a helyére lép a pontosabb kijelölés
-  const uj = regi ? Object.assign({}, regi, { m: ujMaszk(m), ember: true, fo: false, tart: true }) : ujResz(m, kovSzam(), { ember: true });
+  const uj = regi ? Object.assign({}, regi, { m: ujMaszk(m), ember: true, tema: false, tart: true }) : ujResz(m, kovSzam(), { ember: true });
   const tobbi = st.beall.reszek.filter((r) => r !== regi).map((r) => (r.sajat || !r.tart ? r : Object.assign({}, r, { tart: false })));
   st.kij = uj.id;
   beallitas({ reszek: [uj].concat(tobbi) });
@@ -166,12 +229,14 @@ async function koppint(x, y) {
   if (mod === 'uj') {
     // a legkisebb látható rész, ami ott van; ha már az a kijelölt, egy kisebb darabját keressük
     const ott = lathato().filter((r) => benne(r, x, y)).sort((a, b) => maszkMeret(maszkok.get(a.m)).px - maszkMeret(maszkok.get(b.m)).px)[0];
-    if (ott && ott !== akt) { st.kij = ott.id; felulet(); rajzol(); return; }
-    const v = await kerd('pont', { x, y });
+    if (ott && ott !== akt) { st.kij = ott.id; st.elsoBokes = false; felulet(); rajzol(); return; }
+    if (ott && st.elsoBokes) { st.elsoBokes = false; return; }
+    const ax = ott ? ott.dx : 0, ay = ott ? ott.dy : 0;   // az elmozgatott részt az eredeti helyén ismeri a modell
+    const v = await kerd('pont', { x: x - ax, y: y - ay });
     if (!v) return;
-    const m = valaszt(v.jeloltek, ott ? maszkok.get(ott.m) : null);
+    const t = temaResz(), m = ott ? valaszt(v.jeloltek, maszkok.get(ott.m)) : koppintas(v.jeloltek, t && !t.eltunt && !mozdult(t) ? maszkok.get(t.m) : null, x, y);
     if (!m) { if (!ott) uzen(T.allapot.semmi); return; }
-    const r = ujResz(foltTisztit(m), kovSzam(), { sajat: true });
+    const r = ujResz(foltTisztit(m), kovSzam(), { sajat: true, darab: !!ott, szulo: ott ? ott.id : '', dx: ax, dy: ay, tart: !ott });
     st.kij = r.id;
     beallitas({ reszek: st.beall.reszek.concat(r) });
     return;
@@ -186,56 +251,114 @@ async function koppint(x, y) {
   reszValt(regi.id, { m: ujMaszk(mod === 'add' ? lyukTomes(unio([alap, m]), .01) : kivon(alap, m)), sajat: true });
 }
 
-// ── eltüntetés: a helyét a kitöltő modell pótolja ────────────────────────────
+// ── eltüntetés: a helyét a kitöltő pótolja ───────────────────────────────────
+// A gyors kitöltés mindig elkészül (saját számítás, letöltés nélkül): az elhúzott rész SOSEM pattan vissza. Mintás háttérnél (fű, deszka)
+// foltos lenne, ezért ott a szebb kitöltés MAGÁTÓL elindul a háttérben, és lecseréli (user 12-30: „ez ne kérdezzük meg, legyen automatikus”).
+// Közben minden gomb él; ha nem sikerül, a gyors marad, és a gomb újra kérheti. Minden új kitöltés a már KÉSZ képre épít.
 const eltuntek = () => st.beall.reszek.filter((r) => r.eltunt || mozdult(r));   // ezek eredeti helyét kell kitölteni
-const kitoltKulcs = () => eltuntek().map((r) => r.m).sort().join('+');
-let kitolto = null, kitoltFut = '', kitoltVolt = false;
+const kitoltKulcs = () => [...new Set(eltuntek().map((r) => r.m))].sort().join('+');
+let kitolto = null, kitoltFut = '';
+let szebbito = null, szebbFut = '', szebbHalad = '', szebbPihen = 0, szebbVarok = [];
+// adattakarékos mód, vagy a gyenge eszközön az előző próba alatt újratöltődött a lap (elfogyott a memória) → csak gombnyomásra
+let szebbTilt = !!(navigator.connection || {}).saveData || !!(history.state && history.state.fmSzebb);
+const szebbJel = (be) => { if (gyenge) history.replaceState(Object.assign({}, history.state, { fmSzebb: be }), ''); };
 function kitoltLeall() { if (kitolto) kitolto.terminate(); kitolto = null; kitoltFut = ''; }
+function szebbLeall() {
+  clearTimeout(szebbPihen);
+  if (szebbito) szebbito.terminate();
+  if (szebbFut) szebbJel(false);
+  szebbito = null; szebbFut = szebbHalad = '';
+  szebbVarok.splice(0).forEach((f) => f());
+}
+/** A kitöltendő terület: a rész egy kicsit kövérítve, lefelé bővebben (ott van többnyire a vetett árnyék). */
+function kitoltMaszk(idk) {
+  const { w, h } = st, m = lyukTomes(unio(idk.map((id) => foltTisztit(maszkok.get(id)))), .05), nagy = maszkMeret(m).ter > NAGY_RESZ, M = Math.max(w, h);
+  return tagit(alfa(m, w, h), w, h, Math.round(M * .014), Math.round(M * (nagy ? .012 : .04)));
+}
+/** A kitöltés bemenete: a legbővebb kész kép, és ami abban még nincs kitöltve. `alfa`: a teljes kitöltött terület. */
+function kitoltBe(kulcs) {
+  const idk = kulcs.split('+'), a = alapKeres(idk, kitoltesek);
+  if (!a) { const maszk = kitoltMaszk(idk); return { px: st.px, maszk, alfa: maszk, megvan: false }; }
+  const maszk = kitoltMaszk(idk.filter((x) => !a.idk.includes(x)));
+  return { px: a.k.px, maszk, alfa: egyesit(a.k.alfa, maszk), megvan: lefedi(a.k.alfa, maszk) };
+}
+/** A helyén álló többi rész: az árnyék keresése nem nyúlhat hozzájuk. */
+const vedettAlfa = () => { const l = lathato().filter((r) => !mozdult(r)); return l.length ? alfa(unio(l.map((r) => maszkok.get(r.m))), st.w, st.h) : null; };
+function kitoltesbe(kulcs, k) {
+  kitoltesek.delete(kulcs);
+  if (kitoltesek.size >= KITOLT_MAX) kitoltesek.delete(kitoltesek.keys().next().value);
+  kitoltesek.set(kulcs, k);
+}
 function kitoltKer() {
   const kulcs = kitoltKulcs();
   if (kitoltFut && kitoltFut !== kulcs) { kitoltLeall(); dolgozik(null); }
-  if (!kulcs || kitoltesek.has(kulcs) || kitoltFut === kulcs) return;
-  const { w, h } = st, m = lyukTomes(unio(eltuntek().map((r) => foltTisztit(maszkok.get(r.m)))), .05), nagy = maszkMeret(m).ter > NAGY_RESZ;
-  const a = alfa(m, w, h), M = Math.max(w, h);
-  // kis tárgynál lefelé bővebben (a vetett árnyék), és egy második, szűkebb kör: a próbán ez adta a tiszta eredményt (memoria/reports/foto-kapu)
-  const elso = tagit(a, w, h, Math.round(M * (nagy ? .03 : .024)), nagy ? 0 : Math.round(M * .04));
-  const lista = nagy ? [elso] : [elso, tagit(a, w, h, Math.round(M * .012))];
-  if (gyenge) munkasLeall();   // a két modell együtt nem férne el; a következő koppintás újra előkészíti a képet
+  if (!kulcs || kitoltFut === kulcs) return;
+  if (kitoltesek.has(kulcs)) { szebbKer(); return; }
+  const be = kitoltBe(kulcs);
+  if (be.megvan) { kitoltesbe(kulcs, { px: be.px, alfa: be.alfa, kesz: true }); return; }
   kitoltFut = kulcs;
   dolgozik(T.allapot.kitolt);
   kitolto = new Worker(new URL('./foto-kitolt-worker.js', import.meta.url), { type: 'module' });
-  const bukott = (e) => {
-    console.warn('[foto] kitöltés:', e);
-    kitoltLeall();
-    dolgozik(null);
-    st.tort = tortenetAtir(st.tort, (b) => Object.assign({}, b, { reszek: b.reszek.map((r) => ((r.eltunt || mozdult(r)) && !kitoltesek.has(r.m) ? Object.assign({}, r, { eltunt: false, dx: 0, dy: 0 }) : r)) }));
-    tortenetre(st.tort);
-    uzen(T.hiba.kitolt);
-  };
+  const vege = (k) => { if (k) kitoltesbe(kulcs, k); kitoltLeall(); dolgozik(null); szebbKer(); felulet(); rajzol(); };
+  const bukott = (e) => { console.warn('[foto] kitöltés:', e); vege(null); uzen(T.hiba.kitolt); };
   kitolto.onerror = (e) => bukott(e.message);
   kitolto.onmessage = ({ data }) => {
-    if (data.tipus === 'halad') { dolgozik(T.allapot[data.fazis], data.szazalek); return; }
-    if (data.tipus === 'hiba') { bukott(data.uzenet); return; }
-    if (kitoltesek.size >= KITOLT_MAX) kitoltesek.delete(kitoltesek.keys().next().value);
-    kitoltesek.set(kulcs, { px: data.px, alfa: elso });
-    kitoltVolt = true;
-    kitoltLeall();   // a modell memóriája felszabadul
-    dolgozik(null);
-    felulet();
-    rajzol();
+    if (data.tipus === 'halad') dolgozik(T.allapot[data.fazis], data.szazalek);
+    else if (data.tipus === 'hiba') bukott(data.uzenet);
+    else vege({ px: data.px, alfa: egyesit(be.alfa, data.maszk), kesz: data.sik });
   };
-  kitolto.postMessage({ W: w, H: h, px: st.px, maszkok: lista });
+  kitolto.postMessage({ W: st.w, H: st.h, px: be.px, maszk: be.maszk, vedett: vedettAlfa() });
+}
+/** A mintás háttér szebb kitöltése a háttérben. Egyszerre egy fut; ha közben más is eltűnt, utána azzal folytatja. */
+function szebbKer() {
+  const kulcs = kitoltKulcs(), k = kitoltesek.get(kulcs);
+  if (!k || k.kesz || szebbFut || szebbTilt) return;
+  if (gyenge) { if (munka || st.keresFut) return; munkasLeall(); }   // két modell együtt sok memória; a következő koppintás újra előkészíti a képet
+  const be = kitoltBe(kulcs);
+  clearTimeout(szebbPihen);
+  szebbFut = kulcs; szebbJel(true); ebrenTart();
+  if (!szebbito) szebbito = new Worker(new URL('./foto-kitolt-worker.js', import.meta.url), { type: 'module' });
+  const vege = (px) => {
+    if (px) { kitoltesbe(kulcs, { px, alfa: be.alfa, kesz: true }); szebbFut = szebbHalad = ''; szebbJel(false); szebbPihen = setTimeout(szebbLeall, gyenge ? 5e3 : 9e4); szebbVarok.splice(0).forEach((f) => f()); } else { szebbTilt = true; szebbLeall(); }
+    if (!munka) ebrenEngedd();
+    kitoltKer(); felulet(); rajzol();
+  };
+  const bukott = (e) => { console.warn('[foto] szebb kitöltés:', e); vege(null); uzen(T.hiba.szebb); };
+  szebbito.onerror = (e) => bukott(e.message);
+  szebbito.onmessage = ({ data }) => {
+    if (data.tipus === 'halad') { szebbHalad = data.szazalek === null ? '' : ' ' + data.szazalek + '%'; allapot(); } else if (data.tipus === 'hiba') bukott(data.uzenet); else vege(data.px);
+  };
+  szebbito.postMessage({ W: st.w, H: st.h, px: be.px, maszk: be.maszk, szebb: true });
+  allapot();
+}
+/** A most látható kitöltés vár-e a szebb változatra? (visszavonás után már nem, hiába fut még) */
+const szebbKell = () => { const k = kitoltesek.get(kitoltKulcs()); return !!k && !k.kesz; };
+/** Mentés előtt: a most látható kitöltés szebb változatára vár. Igaz, ha várni kellett. */
+async function szebbreVar() {
+  let vart = false;
+  for (const gen = st.gen; gen === st.gen;) {
+    const k = kitoltesek.get(kitoltKulcs());
+    if (!k || k.kesz) break;
+    szebbKer();
+    if (!szebbFut) break;
+    vart = true;
+    dolgozik(T.allapot.szebb);
+    await new Promise((r) => szebbVarok.push(r));
+    if (gen === st.gen) dolgozik(null);
+  }
+  return vart;
 }
 
 // ── rajzolás ─────────────────────────────────────────────────────────────────
-let rejtve = null;   // a húzás alatt álló rész: a képről hiányzik, a jelölő vászon mutatja az ujj alatt
+let rejtve = [];   // a húzás alatt álló rész és a benne lévők azonosítói: a képről hiányzik, a jelölő vászon mutatja az ujj alatt
 let huzott = null;   // húzás közbeni, még nem mentett beállítás (csúszka)
 /** Az összerakó bemenete az előnézethez vagy a teljes mérethez. */
 function kepLeiras(W, H, px, alf) {
   const b = huzott || st.beall, lat = b.reszek.filter((r) => !r.eltunt), all = lat.filter((r) => !mozdult(r)), tart = megtartott(all.filter((r) => r.tart).map((r) => maszkok.get(r.m)));
-  const mozgok = lat.filter((r) => mozdult(r) && r.id !== rejtve).map((r) => ({ alfa: alf(r.m), dx: Math.round(r.dx * W), dy: Math.round(r.dy * H), feny: r.feny, tart: r.tart }));
+  const kivagva = (r, lyuk) => { if (!lyuk.length) return alf(r.m); const a = new Uint8ClampedArray(alf(r.m)); lyuk.forEach((id) => { const l = alf(b.reszek.find((x) => x.id === id).m); for (let i = 0; i < a.length; i++) a[i] = Math.min(a[i], 255 - l[i]); }); return a; };
+  const mozgok = retegek(b.reszek, (m) => maszkok.get(m)).filter((x) => !rejtve.includes(x.id)).map((x) => [b.reszek.find((r) => r.id === x.id), x.lyuk]).map(([r, lyuk]) => ({ alfa: kivagva(r, lyuk), dx: Math.round(r.dx * W), dy: Math.round(r.dy * H), feny: r.feny, tart: r.tart }));
   // ami a képen marad: a helyben lévő megtartott részek és az elmozgatottak az ÚJ helyükön
-  const ujHely = b.hatter.mod === 'ki' ? [] : mozgok.filter((r) => r.tart).map((r) => eltol(r.alfa, W, H, r.dx, r.dy));
+  const ujHely = b.hatter.mod === 'ki' ? [] : mozgok.filter((r) => r.tart && (r.dx || r.dy)).map((r) => eltol(r.alfa, W, H, r.dx, r.dy));
   let marad = b.hatter.mod === 'ki' ? null : tart ? alfa(tart, W, H) : ujHely.length ? new Uint8ClampedArray(W * H) : null;
   ujHely.forEach((a) => { for (let i = 0; i < a.length; i++) if (a[i] > marad[i]) marad[i] = a[i]; });
   const k = kitoltesek.get(kitoltKulcs()), teljes = W !== st.w;
@@ -292,46 +415,56 @@ function belyeg(r) {
 // ── a felület frissítése ─────────────────────────────────────────────────────
 function elem(nevE, osztaly, adat, szoveg) { const e = document.createElement(nevE); if (osztaly) e.className = osztaly; Object.entries(adat || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (szoveg) e.textContent = szoveg; return e; }
 const kepElem = (src) => elem('img', 'fm-kep', { src, alt: '' });
-let hatterBelyeg = '';
+let hatterBelyeg = '', mutatott = null;
 function lista() {
   const fokusz = document.activeElement && document.activeElement.closest('#fmLista') ? document.activeElement.dataset.f : '';
-  const sorok = st.beall.reszek.map((r) => {
-    const li = elem('li', 'fm-sor', Object.assign({}, r.id === st.kij ? { 'data-kij': '' } : null, r.eltunt ? { 'data-eltunt': '' } : null));
-    const g = elem('button', 'fm-nev', { type: 'button', 'data-resz': r.id, 'data-f': r.id, 'aria-pressed': String(r.id === st.kij) });
+  const gorgetve = $('fmLista').scrollLeft, sorok = st.beall.reszek.map((r) => {
+    const li = elem('li', 'fm-sor', Object.assign({}, r.darab ? { 'data-darab': '' } : null, r.id === st.kij ? { 'data-kij': '' } : null, r.eltunt ? { 'data-eltunt': '' } : null));
+    const g = elem('button', 'fm-nev', { type: 'button', 'data-resz': r.id, 'data-f': r.id, 'aria-pressed': String(r.id === st.kij), 'aria-label': nev(r) + (r.eltunt ? ': ' + T.reszek.rejtve : '') });
     g.append(kepElem(belyeg(r)), elem('span', '', null, nev(r)));
-    const s = elem('button', 'fm-kis', { type: 'button', 'data-szem': r.id, 'data-f': 's' + r.id, 'aria-label': nev(r) + ': ' + (r.eltunt ? T.reszek.visszahoz : T.reszek.eltuntet), 'aria-pressed': String(!r.eltunt) }, r.eltunt ? T.ki : T.be);
-    li.append(g, s);
+    li.append(g);
     return li;
   });
-  // a háttér mindig külön sor, saját Kivétel gombbal
-  const ki = st.beall.hatter.mod === 'atlatszo', h = elem('li', 'fm-sor'), hg = elem('button', 'fm-nev', { type: 'button', 'data-hatter': 'nyit', 'data-f': 'hatter' });
+  // a háttér mindig külön csempe: a Háttér eszközt nyitja (kivenni a „Háttér ki” gombbal lehet — egy dolog egy helyen, user 12-30)
+  const h = elem('li', 'fm-sor'), hg = elem('button', 'fm-nev', { type: 'button', 'data-hatter': 'nyit', 'data-f': 'hatter' });
   hg.append(kepElem(hatterBelyeg), elem('span', '', null, T.reszek.hatter));
-  h.append(hg, elem('button', 'fm-kis', { type: 'button', 'data-hatter': 'valt', 'data-f': 'hvalt', 'aria-pressed': String(ki) }, ki ? T.reszek.visszatesz : T.reszek.kivesz));
+  h.append(hg);
   $('fmLista').replaceChildren(...sorok, h);
-  if (fokusz) { const f = $('fmLista').querySelector(`[data-f="${fokusz}"]`); if (f) f.focus(); }
+  $('fmLista').scrollLeft = gorgetve;
+  const kl = $('fmLista').querySelector('[data-kij]');
+  if (kl && st.kij !== mutatott && telefon.matches) $('fmLista').scrollLeft += Math.min(0, kl.offsetLeft - $('fmLista').offsetLeft - $('fmLista').scrollLeft) + Math.max(0, kl.offsetLeft - $('fmLista').offsetLeft + kl.offsetWidth - $('fmLista').scrollLeft - $('fmLista').clientWidth);
+  mutatott = st.kij;
+  if (fokusz) { const f = $('fmLista').querySelector(`[data-f="${fokusz}"]`); if (f) f.focus({ preventScroll: true }); }
 }
 function felulet() {
   const b = st.beall, r = kijelolt(), n = b.reszek.length, van = n > 0;
   if (st.mod === 'mozgat' && (!r || r.eltunt)) st.mod = 'uj';   // nincs mit mozgatni: a koppintás megint kijelöl
   lista();
   app.dataset.mod = st.mod;
-  $('fmMuv').hidden = !r;
+  app.toggleAttribute('data-kij', !!r && !r.eltunt);
+  $('fmGyors').hidden = $('fmFinom').hidden = $('fmLepes2').hidden = !r;
+  $('fmTema').hidden = $('fmTema2').hidden = van || st.temaVolt;
+  $('fmKeres').hidden = !van && !st.temaVolt;
   valasztoJelol($('fmMod').querySelectorAll('[data-opc]'), st.mod);
   $('fmModTipp').textContent = T.reszek.modTipp[st.mod];
   $('fmEcsetSor').hidden = st.mod !== 'add' && st.mod !== 'ki';
   // mozgatásnál a kép billentyűzettel is elérhető (nyilak)
   if (st.mod === 'mozgat' && r) { jelol.tabIndex = 0; jelol.removeAttribute('aria-hidden'); } else { jelol.removeAttribute('tabindex'); jelol.setAttribute('aria-hidden', 'true'); }
   $('fmEmberMeret').hidden = emberVolt;
-  $('fmMod').querySelector('[data-opc="mozgat"]').disabled = !r || r.eltunt;
   if (r) {
     $('fmHelyere').hidden = !mozdult(r) || r.eltunt;
-    $('fmEltuntet').textContent = r.eltunt ? T.reszek.visszahoz : T.reszek.eltuntet;
-    const nagy = maszkMeret(maszkok.get(r.m)).ter > NAGY_RESZ;
-    $('fmKitoltTipp').textContent = r.eltunt ? T.reszek.arnyekUtan : (nagy ? T.reszek.nagy : T.reszek.arnyek) + (kitoltVolt ? '' : ' ' + $('fmKitoltTipp').dataset.elso);
-    $('fmFenye').disabled = r.eltunt;
+    gombra('fmEltuntet', r.eltunt ? T.gyors.visszahoz : T.gyors.eltuntet, r.eltunt);
+    gombra('fmHatterKi', b.hatter.mod === 'atlatszo' ? T.gyors.hatterVissza : T.gyors.hatterKi, b.hatter.mod === 'atlatszo');
+    gombra('fmAthuz', T.gyors.athuz, st.mod === 'mozgat');
+    $('fmAthuz').disabled = $('fmAthuz').disabled || r.eltunt;
   }
-  [['fmKeres', 'fmMeret'], ['fmKeres2', 'fmMeret2']].forEach(([g, m]) => { $(g).querySelector('.sz-gomb-l').textContent = van ? T.reszek.keresUjra : T.reszek.keres; $(m).hidden = betoltve; });
-  $('fmKeres2').hidden = $('fmEmber2').hidden = van;
+  const k = kitoltesek.get(kitoltKulcs());
+  $('fmSzebb').hidden = $('fmSzebbMeret').hidden = !k || k.kesz || !szebbTilt;   // csak ha magától nem indulhatott vagy nem sikerült
+  szebbKer();
+  $('fmKeres').querySelector('.sz-gomb-l').textContent = st.targyVolt ? tolt(T.reszek.szed, { x: nev(szetszedheto() || { tema: true }) }) : T.reszek.keres;
+  $('fmMeret').hidden = $('fmKeres').hidden || (st.targyVolt ? betoltve : targyBetoltve);
+  $('fmMeret').textContent = tolt(st.targyVolt ? T.reszek.meretSzed : T.reszek.meret, { mb: T.mb[st.targyVolt ? 'kijelolo' : 'targy'] });
+  $('fmTemaMeret').hidden = $('fmTema').hidden;
   $('fmLista').parentElement.toggleAttribute('data-van', van);   // vannak részek → a lista kerül felülre, a kereső alá
   app.querySelectorAll('[data-ai]').forEach((x) => { x.hidden = !vanVissza(st.tort); });
   // háttér
@@ -340,7 +473,9 @@ function felulet() {
   $('fmSzinek').querySelectorAll('[data-szin]').forEach((g) => g.setAttribute('aria-pressed', String(g.dataset.szin === b.hatter.szin)));
   const lat = lathato();
   $('fmMaradDoboz').hidden = !lat.length;
+  const tf = document.activeElement && document.activeElement.dataset.tart;
   $('fmMarad').replaceChildren(...lat.map((x) => { const g = elem('button', '', { type: 'button', 'data-tart': x.id, 'aria-pressed': String(x.tart) }); g.append(kepElem(belyeg(x)), elem('span', '', null, nev(x))); return g; }));
+  if (tf) { const g = $('fmMarad').querySelector(`[data-tart="${tf}"]`); if (g) g.focus({ preventScroll: true }); }
   $('fmNincsTart').hidden = b.hatter.mod === 'ki' || lat.some((x) => x.tart);
   // fény: a kijelölt részé, különben az egész képé
   const cel = r && !r.eltunt ? r : null, f = cel ? cel.feny : b.feny;
@@ -356,26 +491,30 @@ function felulet() {
   $('fmVideohoz').hidden = !kapu.vanVideo();
   allapot();
 }
+function gombra(id, felirat, be) { const g = $(id); g.querySelector('.sz-gomb-l').textContent = felirat; g.title = felirat; g.setAttribute('aria-label', felirat); g.setAttribute('aria-pressed', String(!!be)); }
 function csuszkara(i, v) { i.value = v; i.parentElement.querySelector('[data-ki]').textContent = v; }
 
 // ── megnyitás ────────────────────────────────────────────────────────────────
+let nyitas = 0;
 /** A kapuőr hívja: egy új kép. Hibás képnél a nyitott munka megmarad. */
 export async function megnyit(file, visszahivasok) {
   kapu = visszahivasok;
   let bitmap = null;
+  const kerdes = ++nyitas;   // két gyors megnyitásnál a később választott kép nyer, nem a lassabban betöltődő
   try { bitmap = await createImageBitmap(file); } catch (e) { console.warn('[foto] kép:', e); }
+  if (kerdes !== nyitas) { if (bitmap) bitmap.close(); return; }
   if (!bitmap || !bitmap.width) {
     if (!st.file) felulet();
     uzen(T.hiba.kep);
     return;
   }
-  st.gen++;
-  munkasLeall(); kitoltLeall(); munka = null; ebrenEngedd();
+  const gen = ++st.gen;
+  munkasLeall(); kitoltLeall(); szebbLeall(); munka = null; ebrenEngedd();
   [maszkok, alfak, belyegek, kitoltesek].forEach((m) => m.clear());
   if (st.bitmap) st.bitmap.close();
   const N = Math.max(bitmap.width, bitmap.height), k = Math.min(1, MAX / N), e = Math.min(1, ELO / N);
   const meret = (x, a) => Math.max(1, Math.round(x * a));
-  Object.assign(st, { file, bitmap, W: meret(bitmap.width, k), H: meret(bitmap.height, k), w: meret(bitmap.width, e), h: meret(bitmap.height, e), beall: ujBeall(), kij: null, mod: 'uj', uzenet: k < 1 ? tolt(T.allapot.kicsinyit, { n: MAX }) : '', eredeti: false });
+  Object.assign(st, { file, bitmap, W: meret(bitmap.width, k), H: meret(bitmap.height, k), w: meret(bitmap.width, e), h: meret(bitmap.height, e), beall: ujBeall(), kij: null, mod: 'uj', temaVolt: false, targyVolt: false, keresFut: false, halad: '', elsoBokes: false, uzenet: k < 1 ? tolt(T.allapot.kicsinyit, { n: MAX }) : '', eredeti: false });
   st.tort = tortenetUj(st.beall);
   st.px = kepPx(bitmap, st.w, st.h); st.lyukas = attetszo(st.px);
   [vaszon, jelol].forEach((c) => { c.width = st.w; c.height = st.h; });
@@ -387,6 +526,10 @@ export async function megnyit(file, visszahivasok) {
   panelMutat('reszek', true);
   alkalmaz();
   folytat();
+  // user 12-30: „egy 5 éves is tudja kezelni”, telefonon is „legyen automatikus” → a fő téma, majd a kép összes tárgya magától megvan.
+  // Csak a bekapcsolt adattakarékos mód állítja meg: ott semmi nem töltődik le kérés nélkül.
+  const net = navigator.connection || {};
+  if (!net.saveData) tema(true).then(() => { if (st.gen === gen) targyKeres(true); });
 }
 /** A videóról visszatérve a megnyitott fotó. */
 export function folytat() { if (telefon.matches) app.scrollIntoView({ block: 'start' }); else ablak.belep(); }
@@ -398,8 +541,12 @@ export function kinal(file, visszahivasok) {
 }
 
 // ── letöltés, megosztás ──────────────────────────────────────────────────────
+let mentesVart = false;
 async function keszFajl() {
   csuszkaLezar();
+  const gen = st.gen;
+  mentesVart = await szebbreVar();
+  if (gen !== st.gen) return null;
   dolgozik(T.allapot.ment);
   await new Promise((r) => setTimeout(r, 30));   // a felirat előbb kirajzolódik: a teljes méret összerakása megakasztja a lapot
   try {
@@ -411,7 +558,7 @@ async function keszFajl() {
   } catch (e) { console.warn('[foto] mentés:', e); dolgozik(null); uzen(T.hiba.ment); return null; }
 }
 $('fmLetolt').addEventListener('click', async () => { const f = await keszFajl(); if (f) mentes(f, f.name); });
-$('fmMegoszt').addEventListener('click', async () => { const f = await keszFajl(); if (f) navigator.share({ files: [f] }).catch(() => { /* megszakítva */ }); });
+$('fmMegoszt').addEventListener('click', async () => { const f = await keszFajl(); if (f) navigator.share({ files: [f] }).catch((e) => { if (mentesVart && e.name === 'NotAllowedError') uzen(T.allapot.megosztUjra); }); });   // hosszú várás után a böngésző új koppintást kér
 try { $('fmMegoszt').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) { /* nincs megosztás */ }
 $('fmInApp').hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 
@@ -424,14 +571,16 @@ function hely(e) {
 const kepen = ([x, y]) => x >= 0 && y >= 0 && x < 1 && y < 1;
 /** A kijelölt rész képe a húzáshoz (a saját fényével): csak ezt toljuk, a teljes képet nem számoljuk újra minden mozdulatnál. */
 function kivagott(r) {
-  const px = szinez(szinez(new Uint8ClampedArray(st.px), null, st.beall.feny), null, r.feny), a = alfaja(r.m);
+  const px = szinez(szinez(new Uint8ClampedArray(st.px), null, st.beall.feny), null, r.feny), a = new Uint8ClampedArray(alfaja(r.m));
+  // ami már nincs rajta (eltüntetett vagy külön elhúzott darab), húzás közben se látszódjon rajta
+  st.beall.reszek.filter((x) => x !== r && (x.eltunt || x.dx !== r.dx || x.dy !== r.dy) && bennevan(maszkok.get(x.m), maszkok.get(r.m))).forEach((x) => { const l = alfaja(x.m); for (let i = 0; i < a.length; i++) a[i] = Math.min(a[i], 255 - l[i]); });
   for (let i = 0; i < a.length; i++) px[i * 4 + 3] = a[i];
   return vaszonra(px, st.w, st.h);
 }
 function mozgatas(e, v) {
   const r = resz(v.resz), p = hely(e);
   if (!r || munka) return;
-  if (!v.fest) { if (Math.hypot(e.clientX - v.x, e.clientY - v.y) < 4) return; v.fest = true; v.kep = kivagott(r); rejtve = r.id; rajzol(); }
+  if (!v.fest) { if (Math.hypot(e.clientX - v.x, e.clientY - v.y) < (st.mod === 'mozgat' ? 4 : HUZAS_KUSZOB)) return; v.fest = true; v.kep = kivagott(r); rejtve = csalad(st.beall.reszek, r, (m) => maszkok.get(m)); rajzol(); }
   v.hova = mozgasHatar(maszkok.get(r.m), r.dx + p[0] - v.utolso[0], r.dy + p[1] - v.utolso[1]);
   const g = jelol.getContext('2d');
   g.clearRect(0, 0, st.w, st.h);
@@ -442,7 +591,7 @@ jelol.addEventListener('keydown', (e) => {
   if (!l || st.mod !== 'mozgat' || !r || munka) return;
   e.preventDefault();
   const n = e.shiftKey ? .05 : .01, [dx, dy] = mozgasHatar(maszkok.get(r.m), r.dx + l[0] * n, r.dy + l[1] * n);
-  reszValt(r.id, { dx, dy });
+  egyuttValt(r.id, { dx, dy });
 });
 
 let vonas = null;   // { id, x, y, utolso, fest, maszk }
@@ -453,11 +602,14 @@ jelol.addEventListener('pointerdown', (e) => {
     const p = vonas.utolso, akt = kijelolt(), masik = !(akt && benne(akt, p[0], p[1])) && lathato().find((r) => benne(r, p[0], p[1]));
     if (masik) { st.kij = vonas.resz = masik.id; felulet(); rajzol(); }
   }
-  if (st.mod !== 'uj') jelol.setPointerCapture(e.pointerId);
+  // a kijelölt részt külön mód nélkül is el lehet húzni
+  const k = kijelolt();
+  vonas.huzhat = st.mod === 'mozgat' || (st.mod === 'uj' && !!k && !k.eltunt && benne(k, vonas.utolso[0], vonas.utolso[1]));
+  if (st.mod !== 'uj' || vonas.huzhat) jelol.setPointerCapture(e.pointerId);
 });
 jelol.addEventListener('pointermove', (e) => {
   const v = vonas, r = kijelolt();
-  if (v && v.id === e.pointerId && st.mod === 'mozgat') { mozgatas(e, v); return; }
+  if (v && v.id === e.pointerId && v.huzhat) { mozgatas(e, v); return; }
   if (!v || v.id !== e.pointerId || st.mod === 'uj' || !r || r.eltunt || munka) return;
   if (!v.fest && Math.hypot(e.clientX - v.x, e.clientY - v.y) < 6) return;
   v.fest = true;
@@ -471,16 +623,16 @@ jelol.addEventListener('pointerup', (e) => {
   vonas = null;
   if (!v || v.id !== e.pointerId) return;
   if (v.hova) {
-    rejtve = null;
+    rejtve = [];
     const [dx, dy] = v.hova;
-    if (resz(v.resz)) reszValt(v.resz, Math.hypot(dx, dy) < .004 ? { dx: 0, dy: 0 } : { dx, dy }); else rajzol();   // majdnem a helyén: pontosan a helyére
+    if (resz(v.resz)) egyuttValt(v.resz, Math.hypot(dx, dy) < .004 ? { dx: 0, dy: 0 } : { dx, dy }); else rajzol();   // majdnem a helyén: pontosan a helyére
     return;
   }
   if (v.fest) { if (v.maszk && resz(v.resz)) reszValt(v.resz, { m: ujMaszk(v.maszk), sajat: true }); return; }
   const p = hely(e);
   if (Math.hypot(e.clientX - v.x, e.clientY - v.y) < 10 && kepen(p)) koppint(p[0], p[1]);
 });
-jelol.addEventListener('pointercancel', () => { vonas = null; rejtve = null; rajzol(); });
+jelol.addEventListener('pointercancel', () => { vonas = null; rejtve = []; rajzol(); });
 
 // ── panelek ──────────────────────────────────────────────────────────────────
 function panelMutat(id, nyitva) {
@@ -507,27 +659,33 @@ panel.addEventListener('touchend', (e) => {
 });
 
 /** Eltüntetés / visszahozás; a munka alatt a gomb nem él. */
-function eltuntetValt(id) { const r = resz(id); if (r && !munka) { st.kij = id; reszValt(id, { eltunt: !r.eltunt }); } }
+function eltuntetValt(id) { const r = resz(id); if (r && !munka) { st.kij = id; if (r.eltunt) reszValt(id, { eltunt: false, vele: '' }, visszajon(st.beall.reszek, id)); else egyuttValt(id, { eltunt: true, vele: id }); } }
 async function hatterMod(mod) {
   if (mod === 'kep' && !st.hatterKep) { $('fmHatterFajl').value = ''; $('fmHatterFajl').click(); return; }
   beallitas({ hatter: Object.assign({}, st.beall.hatter, { mod }) });
-  if (mod !== 'ki' && !st.beall.reszek.length) await keres();   // van mit megtartani? különben a kép változatlan maradna
+  if (mod !== 'ki' && !st.beall.reszek.length) await tema(false);   // van mit megtartani? különben a kép változatlan maradna
+}
+/** „Háttér ki”: pontosan az marad meg, ami ki van jelölve (kijelölés nélkül a bejelöltek, végül a fő téma); újra nyomva visszajön. */
+function hatterKi() {
+  const r = kijelolt(), ki = st.beall.hatter.mod === 'atlatszo';
+  if (ki || !r || r.eltunt) { hatterMod(ki ? 'ki' : 'atlatszo'); return; }
+  beallitas({ reszek: st.beall.reszek.map((x) => (x.tart === (x === r) ? x : Object.assign({}, x, { tart: x === r }))), hatter: Object.assign({}, st.beall.hatter, { mod: 'atlatszo' }) });
 }
 $('fmLista').addEventListener('click', (e) => {
   const g = e.target.closest('button');
   if (!g) return;
   if (g.dataset.hatter === 'nyit') panelMutat('hatter', true);
-  else if (g.dataset.hatter === 'valt') hatterMod(st.beall.hatter.mod === 'atlatszo' ? 'ki' : 'atlatszo');
-  else if (g.dataset.szem) eltuntetValt(g.dataset.szem);
-  else { st.kij = st.kij === g.dataset.resz ? null : g.dataset.resz; if (!st.kij) st.mod = 'uj'; felulet(); rajzol(); }
+  else { st.kij = g.dataset.resz; felulet(); rajzol(); }   // újra rábökve sem tűnnek el a gombok (user 12-30: „5 éves is tudja”)
 });
 $('fmMod').addEventListener('click', (e) => { const g = e.target.closest('[data-opc]'); if (g) { st.mod = g.dataset.opc; felulet(); } });
 $('fmKeres').addEventListener('click', keres);
-['fmEmber', 'fmEmber2'].forEach((id) => $(id).addEventListener('click', ember));
-$('fmHelyere').addEventListener('click', () => reszValt(st.kij, { dx: 0, dy: 0 }));
-$('fmKeres2').addEventListener('click', keres);
+['fmTema', 'fmTema2'].forEach((id) => $(id).addEventListener('click', () => tema(false)));
+$('fmEmber').addEventListener('click', ember);
+$('fmHatterKi').addEventListener('click', hatterKi);
+$('fmAthuz').addEventListener('click', () => { st.mod = st.mod === 'mozgat' ? 'uj' : 'mozgat'; felulet(); uzen(st.mod === 'mozgat' ? T.reszek.modTipp.mozgat : ''); });
+$('fmSzebb').addEventListener('click', () => { st.uzenet = ''; szebbTilt = false; szebbKer(); felulet(); });
+$('fmHelyere').addEventListener('click', () => egyuttValt(st.kij, { dx: 0, dy: 0 }));
 $('fmEltuntet').addEventListener('click', () => eltuntetValt(st.kij));
-$('fmFenye').addEventListener('click', () => panelMutat('feny', true));
 $('fmTorol').addEventListener('click', () => beallitas({ reszek: st.beall.reszek.filter((r) => r.id !== st.kij) }));
 $('fmHatter').addEventListener('click', (e) => { const g = e.target.closest('[data-opc]'); if (g) hatterMod(g.dataset.opc); });
 $('fmMarad').addEventListener('click', (e) => { const g = e.target.closest('[data-tart]'); if (g) reszValt(g.dataset.tart, { tart: !resz(g.dataset.tart).tart }); });

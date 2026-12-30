@@ -11,16 +11,28 @@ export const ORT_SHA384 = {
   'ort-wasm-simd-threaded.wasm': 'sha384-LrOPe1yNsLVzhsriuQfxO06RWx/XakR0S8uiOMx7HVJP6N/IEaR1EAgJMFeTanif'
 };
 
-/** Letölti a fájlt (csak GET, süti nélkül), és visszaadja a bájtjait — de CSAK, ha a SHA-384 lenyomat egyezik. */
-export async function ellenorzottLetoltes(url, vart) {
+/** A válasz bájtjai, közben a haladás jelzésével (0…99). */
+async function beolvas(valasz, halad) {
+  const ossz = Number(valasz.headers.get('content-length')), olvaso = halad && ossz && valasz.body && valasz.body.getReader();
+  if (!olvaso) return valasz.arrayBuffer();
+  const darabok = [];
+  let kesz = 0;
+  for (let r = await olvaso.read(); !r.done; r = await olvaso.read()) { darabok.push(r.value); kesz += r.value.length; halad(Math.min(99, Math.floor(100 * kesz / ossz))); }
+  return new Blob(darabok).arrayBuffer();
+}
+/** Letölti a fájlt (csak GET, süti nélkül), és visszaadja a bájtjait — de CSAK, ha a SHA-384 lenyomat egyezik.
+ *  `tar`: a nagy modell a böngésző fájltárában marad, legközelebb nem kell letölteni (onnan is csak egyező lenyomattal fut). */
+export async function ellenorzottLetoltes(url, vart, { tar = '', halad = null } = {}) {
   if (!vart) throw new Error('INTEGRITAS: nincs lenyomat ehhez: ' + url);
-  const valasz = await fetch(url, { credentials: 'omit' });
+  const t = tar && self.caches ? await caches.open(tar).catch(() => null) : null, megvan = t && await t.match(url).catch(() => null);
+  const valasz = megvan || await fetch(url, { credentials: 'omit' });
   if (!valasz.ok) throw new Error('LETOLTES ' + valasz.status + ': ' + url);
-  const bajtok = await valasz.arrayBuffer();
+  const bajtok = await beolvas(valasz, megvan ? null : halad);
   const h = new Uint8Array(await crypto.subtle.digest('SHA-384', bajtok));
   let bin = '';
   for (let i = 0; i < h.length; i++) bin += String.fromCharCode(h[i]);
-  if ('sha384-' + btoa(bin) !== vart) throw new Error('INTEGRITAS: eltérő lenyomat: ' + url);
+  if ('sha384-' + btoa(bin) !== vart) { if (megvan) await t.delete(url); throw new Error('INTEGRITAS: eltérő lenyomat: ' + url); }
+  if (t && !megvan) await t.put(url, new Response(bajtok)).catch(() => { /* nincs hely: legközelebb újra letölti */ });
   return bajtok;
 }
 export const jsBlobUrl = (bajtok) => URL.createObjectURL(new Blob([bajtok], { type: 'text/javascript' }));
