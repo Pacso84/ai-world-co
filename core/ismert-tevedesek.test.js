@@ -908,6 +908,21 @@ await t('🎨 12-30: Picsart nem offline és nem csak fizetős, az Upscaylben ni
   nincs('Picsart allows a limited number of AI images a day for free, and more with a paid plan.', 'en');
 });
 
+await t('🍏 12-30: Apple Intelligence kitalált kapcsolói, Image Playground stílusai, Samsung-óra helye — a régi cikkek valódi mondatai', () => {
+  van('apple-intelligence-kitalalt-kapcsolok', 'You\'ll know it worked when the switch turns green and a brief banner appears saying "Apple Intelligence is now active".', 'en');
+  van('apple-intelligence-kitalalt-kapcsolok', 'Apple Intelligence settings: here you\'ll see options for **Message Drafts**, **Mail Summaries**, and **App Suggestions**.', 'en');
+  van('apple-intelligence-kitalalt-kapcsolok', 'Akkor tudod, hogy sikerült, ha a kapcsoló felirata valami olyasmi, hogy **Apple Intelligence is Ready** (Apple Intelligence készen áll).', 'hu');
+  nincs('Apple Intelligence isn\'t an app but a set of features inside apps you already use.', 'en');
+  van('image-playground-csak-harom-stilus', 'Asking Image Playground for a photorealistic image. It cannot do that — only Animation, Illustration, or Sketch.', 'en');
+  van('image-playground-csak-harom-stilus', 'Image Playground: ezt nem tudja – csak Animation, Illustration vagy Sketch stílust.', 'hu');
+  van('image-playground-csak-harom-stilus', 'Image Playground no puede hacerlo: solo Animación, Ilustración o Boceto.', 'es');
+  nincs('In Image Playground, choose one of Apple\'s styles, such as Illustration, or Any Style.', 'en');
+  van('samsung-apnoe-ora-helye', 'Sleep apnea: fasten the watch snugly on the wrist, about a finger\'s width above the wrist bone.', 'en');
+  van('samsung-apnoe-ora-helye', 'Alvási apnoé: csatold az órát szorosan a csuklódra, körülbelül egy ujjnyival a csuklócsont fölé.', 'hu');
+  van('samsung-apnoe-ora-helye', 'Apnea del sueño: ajusta el reloj aproximadamente a un dedo de distancia por encima del hueso de la muñeca.', 'es');
+  nincs('Sleep apnea: wear the watch 1 to 2 inches above your wrist bone, toward the elbow.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');

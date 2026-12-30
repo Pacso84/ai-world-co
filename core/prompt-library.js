@@ -115,6 +115,12 @@ const KOVETKEZO_SOR = /💬[^\n]*:\**[ \t]*\n+[ \t]*((?:\*{1,2}|["“„«`])[^\
 // (hu/es is: a fordított blokk ugyanígy kezdődik — a párosítás indexe így sem csúszik, mert csak a szöveg rövidül)
 const OLVASO_SOR = /^[^"“„«\n]{0,80}(\b(type|ask|say|enter|paste|send|write)\b|írd be|írj|kérdezd|mondd|illeszd be|escribe|pregunta|dile|pega|introduce)[^"“„«\n:]{0,40}:\s*$/i;
 
+// 7) „💬 Example: `…`” — a prompt a címke SORÁBAN, kódjelek között (12-30: 161 útmutató használta, 156-ból egyetlen prompt
+// sem jutott a Prompt-tárba, és az őr sem szólt, mert csak a címke UTÁNI sort nézte). Ugyanaz a minta minden nyelven → a párosítás nem csúszik.
+const SORON_BELUL_KOD = /💬[^\n:`]*:\**[ \t]*`([^`\n]{20,})`/g;
+// az őrnek: bármi, ami a címke sorában áll (a jelölést a tisztítás leszedi)
+const SORON_BELUL_BARMI = /💬[^\n:`"“„«]*:\**[ \t]*([^\n]{60,})/g;
+
 /**
  * 💬 ISMERETLEN FORMA — a megelőző őr. Egy „💬 …:” címke után (üres sorok után) álló tartalom, amit a
  * `promptJeloltek` EGYIK formája sem fog meg (pl. kódblokk-jel nélküli, sor elején idézőjeles prompt).
@@ -141,6 +147,12 @@ export function ismeretlenPromptForma(md) {
     if (mag.length < PROMPT_MIN || mag.length > PROMPT_MAX) continue;
     if (promptE(mag)) ki.push({ at: m.index, sor: sor.slice(0, 120) });
   }
+  for (const m of md.matchAll(SORON_BELUL_BARMI)) {
+    if (elfogadott.has(m.index) || NEM_BEMASOLHATO.test(m[1])) continue;
+    // csak a TELJES sort kitevő kérés számít: a „💬 Example: type "…" and press Enter” az olvasónak szóló mondat
+    const mag = tisztit(m[1].replace(/<[^>]+>/g, '').trim().replace(/^[`~]+|[`~]+$/g, ''));
+    if (mag.length >= 60 && mag.length <= PROMPT_MAX && /^[`~<]/.test(m[1].trim()) && promptE(mag)) ki.push({ at: m.index, sor: m[1].slice(0, 120) });
+  }
   return ki;
 }
 
@@ -155,6 +167,7 @@ export function promptJeloltek(md, { helyi = false } = {}) {
   for (const m of md.matchAll(KOD_BLOKK)) t.push({ at: m.index, s: tisztit(m[2].split('\n').map(l => l.startsWith(m[1]) ? l.slice(m[1].length) : l).join('\n')), blokk: true, idezet: false });
   const idezojeles = helyi ? /💬[^\n:]*:\s*\*{0,2}["“„«]([^"”»\n]{40,})["”»]/g : /💬[^\n:]*:\s*\*{0,2}["“]([^"”\n]{60,})["”]/g;
   for (const m of md.matchAll(idezojeles)) t.push({ at: m.index, s: tisztit(m[1]), blokk: false, idezet: false });
+  for (const m of md.matchAll(SORON_BELUL_KOD)) t.push({ at: m.index, s: tisztit(m[1]), blokk: false, idezet: false });
   // 4) „💬 …:” címke, a KÖVETKEZŐ sorban egy idézőjeles / dőlt / `kód` jelölésű prompt (12-10, az őr találta: 39 db)
   for (const m of md.matchAll(KOVETKEZO_SOR)) t.push({ at: m.index, s: tisztit(m[1].replace(/^`+|`+$/g, '')), blokk: false, idezet: false, kovetkezo: true });
   // 5) „💬 …:” címke, a következő sor JELÖLÉS NÉLKÜLI szöveg — a szűrő (promptE) dönti el, kérés-e

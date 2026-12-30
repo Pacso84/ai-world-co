@@ -246,6 +246,18 @@ t('🎨 stílus: a kártya, a másolás-gomb és a kereső megvan a style.css-be
     assert.ok(n > 300, 'kevés útmutatót látott: ' + n);
     assert.deepEqual(rossz, [], 'új, felismerhetetlen prompt-alak → vedd fel a promptJeloltek-be (core/prompt-library.js)');
   });
+  t('🧩 12-30: a címke SORÁBAN, kódjelek között álló kérés is prompt (161 útmutató esett ki némán) — a hu/es párjával együtt', () => {
+    const en = '💬 Example: `Summarize this page for someone who wants to switch electricity providers. For each point, quote the sentence it\'s based on.`\n';
+    const hu = '💬 Példa: `Foglald össze ezt az oldalt valakinek, aki áramszolgáltatót akar váltani. Minden ponthoz idézd azt a mondatot, amelyre épül.`\n';
+    assert.equal(promptokCikkbol(en).length, 1);
+    assert.match(promptokCikkbol(en)[0], /^Summarize this page/);
+    assert.match(helyiPromptok(en, hu)[0]?.helyi ?? '', /^Foglald össze ezt az oldalt/);
+    // jegyzet-minta ugyanebben az alakban: nem kérés → nem kerül a tárba
+    assert.deepEqual(promptokCikkbol('💬 Example: `Decided: party on June 14, in the courtyard. Open: who brings the grill? Asked of me: salad.`\n'), []);
+    // más, ismeretlen soron belüli jelölés → az őr szól
+    assert.equal(ismeretlenPromptForma('💬 Example: <kbd>Write a polite note to my landlord about the broken heater in the kitchen.</kbd>\n').length, 1);
+    assert.equal(ismeretlenPromptForma(en).length, 0);
+  });
   t('🔗 EGY felsorolás: a hu/es párosítás is a promptJeloltek-et hívja (a két külön regex-lista volt a gyökérok)', () => {
     const src = readFileSync(join(ROOT, 'core', 'prompt-library.js'), 'utf-8').replace(/\r\n/g, '\n');
     assert.match(src, /const nyersTalalatok = md => promptJeloltek\(md, \{ helyi: true \}\);/);

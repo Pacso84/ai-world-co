@@ -32,7 +32,8 @@ t('🍎 Apple Intelligence: nincs lezárt iPhone-lista (az iPhone 17 is támogat
     assert.doesNotMatch(s, /iPhone 16e|iPhone 16 Plus/, nyelv + ': a lezárt modell-lista visszajött');
     assert.match(s, /iPhone 15 Pro/, nyelv);
   }
-  assert.match(c.a.article_markdown, /iPhone 15 Pro and newer/);
+  // 12-30: az Apple iOS 27-es megfogalmazása szerint újraírva — nyitott felső határ kell (… or later), nem lezárt lista
+  assert.match(c.a.article_markdown, /iPhone 15 Pro and newer|iPhone 16 model or later/);
 });
 
 t('🤖 Asszisztens-áttekintő: a Mistral asszisztense nincs kivéve („megszűnt” téves volt), az új néven szerepel', () => {

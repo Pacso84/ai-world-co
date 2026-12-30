@@ -1348,6 +1348,37 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'apple-intelligence-kitalalt-kapcsolok',
+    leiras: 'Apple Intelligence: „Message Drafts / Mail Summaries / App Suggestions / AI Options” kapcsoló és „Apple Intelligence is now active / is Ready” felirat — az Apple iPhone-kézikönyvében egyik sincs, a funkciók az appokban vannak (support.apple.com/guide/iphone/iphc28624b81; 12-30).',
+    javitas: 'Apple Intelligence has no "Message Drafts", "Mail Summaries", "App Suggestions" or "AI Options" switches and no "Apple Intelligence is now active/ready" banner in Apple\'s guide. Its features live inside apps: Summarize in Mail, Writing Tools on selected text, Clean Up in Photos, Visual Intelligence.',
+    szovegben: /Apple Intelligence/u,
+    nyelvek: {
+      '*': { mind: [/Message Drafts|Mail Summaries|\bAI Options\b|Apple Intelligence is (?:now active|ready)\b/iu], nem: [/there(?:'|’)s no|has no|nincs ilyen|no existe/iu] }
+    }
+  },
+  {
+    id: 'image-playground-csak-harom-stilus',
+    leiras: 'Image Playground: „csak Animation, Illustration vagy Sketch, valósághű képet nem tud” — iOS 27-ben van „Any Style” is, amelynél a leírás adja a stílust, és az Apple valósághű képekről is ír (support.apple.com/guide/iphone/iph0063238b5; 12-30).',
+    javitas: 'Image Playground on iOS 27 offers Apple styles, "Any Style" (describe the look you want) and ChatGPT. Don\'t say it is limited to Animation, Illustration and Sketch or that it can\'t make realistic images.',
+    szovegben: /Image Playground/u,
+    nyelvek: {
+      en: { mind: [/only Animation, Illustration,? (?:or|and) Sketch/iu] },
+      hu: { mind: [/csak Animation, Illustration (?:vagy|és) Sketch/iu] },
+      es: { mind: [/solo Animación, Ilustración (?:o|y) Boceto/iu] }
+    }
+  },
+  {
+    id: 'samsung-apnoe-ora-helye',
+    leiras: 'Samsung alvási apnoé: „az óra egy ujjnyival a csuklócsont fölött” — a Samsung szerint 1–2 hüvelykkel (2,5–5 cm) a csuklócsont fölött, a könyök felé (samsung.com/us/support/answer/ANS10013576; 12-30).',
+    javitas: 'For Samsung\'s sleep apnea feature, wear the watch 1 to 2 inches (2.5–5 cm) above the wrist bone, toward the elbow — not a finger\'s width.',
+    szovegben: /apnea|apnoé/iu,
+    nyelvek: {
+      en: { mind: [/finger(?:'|’)s width above (?:the|your) wrist ?bone/iu] },
+      hu: { mind: [/egy ujjnyival a csuklócsont/iu] },
+      es: { mind: [/un dedo de distancia por encima del hueso de la muñeca/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',
