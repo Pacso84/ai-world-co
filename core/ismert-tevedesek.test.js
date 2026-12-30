@@ -860,6 +860,15 @@ await t('𝕏 12-30: Grok (7 útmutató): kitalált „Trending Topics” / „S
   nincs('Válassz egy felkapott témát, amelyet nem értesz, és kérdezd meg a Grokot.', 'hu');
 });
 
+await t('🏢 12-30: Cohere (4 útmutató): a Playgroundban nincs „Generate” gomb, az üzenetet az Enter vagy a Send küldi el — a régi cikkek valódi mondatai', () => {
+  van('cohere-generate-gomb', 'Cohere. You\'ll know it worked when you see a big empty text box and a button labeled something like **Generate** or **Send**.', 'en');
+  van('cohere-generate-gomb', 'Open the Cohere Playground, paste the “Fresh Harvest” prompt from Step 2, hit Generate, and watch the AI give you a ready-to-use email draft.', 'en');
+  van('cohere-generate-gomb', 'Cohere. Nyomd meg újra a **Generate** gombot.', 'hu');
+  van('cohere-generate-gomb', 'Abre el Playground de Cohere, pega la instrucción del Paso 2, pulsa Generate y mira cómo la IA te da un borrador.', 'es');
+  nincs('Cohere. Send it with Enter or the **Send** button. Generate three subject lines.', 'en');
+  nincs('Cohere. Enterrel vagy a **Send** (Küldés) gombbal küldöd el.', 'hu');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');

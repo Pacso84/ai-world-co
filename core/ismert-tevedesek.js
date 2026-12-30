@@ -1266,6 +1266,17 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'cohere-generate-gomb',
+    leiras: 'Cohere Playground: „kattints a Generate gombra” — a Chat Playgroundban az üzenet a „Message...” mezőbe kerül, és Enterrel vagy a Send gombbal megy el (docs.cohere.com/docs/playground-overview; 12-30).',
+    javitas: 'In the Cohere Chat Playground the message goes into the "Message..." box and is sent with Enter or the Send button. There is no "Generate" button — do not mention one.',
+    szovegben: /Cohere/u,
+    nyelvek: {
+      en: { mind: [/(?:\b(?:hit|[Cc]lick|[Pp]ress|like|the|a|or|as)|,) \**Generate\b/u] },
+      hu: { mind: [/(?:\b(?:a|az|egy|vagy)|,) \**Generate\b/u] },
+      es: { mind: [/(?:\b(?:[Pp]ulsar?|botón|como|o|en)|,) \**Generate\b/u] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',
