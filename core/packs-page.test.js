@@ -428,11 +428,17 @@ if (!ELO) {
   t('[kimenet] az eladó oldalon nem maradt kitöltetlen helyőrző', () => {
     assert.ok(!/\{OLDAL\}|\{DB\}|\bundefined\b|NaN/.test(html), 'helyőrző vagy undefined a kész lapon');
   });
-  t('[kimenet] mind a 9 tétel ára kint van, és a 9. a gyűjtemény ára', () => {
+  t('[kimenet] mind a 9 tétel ára kint van; ingyenes módban „Free”, dollár-ár sehol (2026-12-30)', () => {
+    // 10-07 óta ingyenes a kiadás: a próba csak kiépített lapnál fut, ezért maradt észrevétlen, hogy még árat várt.
     const j = JSON.parse(readFileSync(packsUt, 'utf-8'));
-    const arak = (html.match(/class="packs__price">\$(\d+)</g) || []).length;
-    assert.equal(arak, j.packs.length, 'a lapon ' + arak + ' ár van, ' + j.packs.length + ' helyett');
-    assert.ok(html.includes('$' + ARAK.nagy), 'a gyűjtemény ára nincs kint');
+    const arak = [...html.matchAll(/class="packs__price">([^<]*)</g)].map(m => m[1].trim());
+    assert.equal(arak.length, j.packs.length, 'a lapon ' + arak.length + ' ár-felirat van, ' + j.packs.length + ' helyett');
+    if (j.free === true) {
+      assert.ok(arak.every(a => a === PACKS_UI.en.packsFreePrice), 'ingyenes módban más ár-felirat: ' + arak.join(' | '));
+    } else {
+      assert.ok(arak.every(a => /^\$\d+$/.test(a)), 'hibás ár: ' + arak.join(' | '));
+      assert.ok(html.includes('$' + ARAK.nagy), 'a gyűjtemény ára nincs kint');
+    }
   });
 } else {
   console.log('  ⏭️  [kimenet] él, de nincs friss build — a kimenet-próbák kimaradnak');

@@ -1183,6 +1183,38 @@ export const TEVEDESEK = [
       nem: [/GitHub/u, /retired|discontinued|folded|megszűn|megszüntet|beolvaszt|retiró|integró|former|korábbi/iu] } }
   },
   {
+    id: 'copilot-word-kitalalt-uj-dokumentum-gomb',
+    leiras: 'Word: kitalált „Create a new document” / „Open in new doc” gomb a Copilot-panel válasza alatt — a súgó szerint üres dokumentumot nyitsz, és ott írod meg a kérést (support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word; 12-30).',
+    javitas: 'There is no documented "Create a new document" button under a Copilot answer in Word. Open a blank document yourself, select Copilot there, describe the draft (type / to pick a source file, if available) and select Generate.',
+    szovegben: /Copilot/u,
+    nyelvek: {
+      en: { mind: [/(?:Create a new document|Open in new doc)["”*]/u] },
+      hu: { mind: [/(?:Create a new document|Open in new doc|Új dokumentum létrehozása|Megnyitás új dokumentumban)["”*]/iu] },
+      es: { mind: [/(?:Crear un documento nuevo|Abrir en un documento nuevo)["”»*]/u] }
+    }
+  },
+  {
+    id: 'copilot-excelbe-nem-ir',
+    leiras: 'Excel: „a Copilot nem tudja a táblázatodban futtatni a képletet, neked kell bemásolnod” — az Excel Copilotja szerkesztési módban közvetlenül a munkafüzetbe ír (support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel; 12-30). A csevegésből (copilot.com) valóban másolni kell.',
+    javitas: 'In the Copilot chat you copy the formula yourself, but Copilot in Excel (with an eligible Microsoft 365 plan) opens in edit mode and changes the workbook directly. Say which of the two you mean.',
+    szovegben: /Copilot/u,
+    nyelvek: {
+      en: { mind: [/(?:cannot|can't) run that formula inside your spreadsheet/iu] },
+      hu: { mind: [/nem tudja azt automatikusan futtatni/iu, /táblázat/iu] },
+      es: { mind: [/no puede ejecutarla dentro de tu hoja/iu] }
+    }
+  },
+  {
+    id: 'atlag-nem-kozepso-ertek',
+    leiras: 'Az átlag nem „a középső érték” — az a medián (support.microsoft.com, AVERAGE és MEDIAN függvény; 12-30).',
+    javitas: 'An average (AVERAGE) is the sum divided by the count. The middle value of a sorted list is the median (MEDIAN). Do not call the average the middle value.',
+    nyelvek: {
+      en: { mind: [/\baverage\b[^.]{0,25}\bis (?:just |simply )?the middle value/iu] },
+      hu: { mind: [/átlag[^.]{0,60}középső értéke/iu], nem: [/medián/iu] },
+      es: { mind: [/(?:promedio|media)\b[^.]{0,40} es (?:solo |simplemente )?el valor (?:central|del medio|medio|intermedio)/iu], nem: [/mediana/iu] }
+    }
+  },
+  {
     id: 'copilot-word-nem-formaz',
     leiras: 'Word: „a Copilot csak a szöveggel dolgozik, a formázással, stílusokkal nem” — a Copilot a Wordben formáz is (support.microsoft.com/en-us/word/copilot/edit-rewrite-content: „create, refine, format”; 12-30).',
     javitas: 'Copilot in Word can also format and restructure a document (where editing is available). Do not claim it works only on text; you may add that Clear All Formatting on the Home tab does it without AI.',

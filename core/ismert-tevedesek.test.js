@@ -801,6 +801,22 @@ await t('🕳️ 12-26 találgató útmutatók: megszűnt Cohere-funkciók, Grok
   nincs('Your custom instructions apply to new responses, including in existing conversations.', 'en');
 });
 
+await t('🟦 12-30 (2. adag): kitalált Word-gomb, „az Excelbe nem ír”, átlag ≠ középső érték (valódi élő mondatok)', () => {
+  const w = 'Use Copilot in Word. ';
+  van('copilot-word-kitalalt-uj-dokumentum-gomb', w + 'If you see an option that says **"Create a new document"** or **"Open in new doc"**, use that.', 'en');
+  van('copilot-word-kitalalt-uj-dokumentum-gomb', w + 'Si ves una opción que diga **«Crear un documento nuevo»** o **«Abrir en un documento nuevo»**, úsala.', 'es');
+  nincs(w + 'Open a blank document, so the report stays untouched. Select Copilot and describe the page.', 'en');
+  van('copilot-excelbe-nem-ir', 'Copilot can write a formula for you, but it cannot run that formula inside your spreadsheet automatically.', 'en');
+  van('copilot-excelbe-nem-ir', 'A Copilot tud írni neked egy képletet, de nem tudja azt automatikusan futtatni is a táblázatodban — neked kell bemásolnod.', 'hu');
+  van('copilot-excelbe-nem-ir', 'Copilot puede escribir una fórmula por ti, pero no puede ejecutarla dentro de tu hoja de cálculo automáticamente.', 'es');
+  nincs('In the free chat, you copy the formula into your sheet yourself. Copilot in Excel can change the workbook directly.', 'en');
+  van('atlag-nem-kozepso-ertek', 'An **average** is just the middle value of a group of numbers (add them all up, then divide by how many there are).', 'en');
+  van('atlag-nem-kozepso-ertek', 'Az **átlag** nem más, mint egy számsor középső értéke (add össze az összeset, majd oszd el azzal, hogy hány van).', 'hu');
+  van('atlag-nem-kozepso-ertek', 'Una **media** es simplemente el valor intermedio de un grupo de números.', 'es');
+  nincs('AVERAGE adds everything up and divides by the count. MEDIAN finds the middle.', 'en');
+  nincs('Az ÁTLAG mindent összead, és elosztja a darabszámmal. A MEDIÁN a középső értéket adja meg.', 'hu');
+});
+
 await t('🟦 12-30: Microsoft Copilot — Copilot Pro csomag, „nem formáz”, kitalált PowerPoint-gomb, ingyenes alapfunkció (valódi élő mondatok)', () => {
   van('microsoft-copilot-pro-csomag', 'A paid Microsoft 365 subscription that includes Copilot (Copilot Pro for personal use, or Copilot for Microsoft 365 for business).', 'en');
   van('microsoft-copilot-pro-csomag', 'Olyan fizetős Microsoft 365-előfizetés, amely tartalmazza a Copilotot (személyes használatra a Copilot Pro, üzleti használatra pedig a Copilot for Microsoft 365).', 'hu');

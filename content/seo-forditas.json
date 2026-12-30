@@ -3989,16 +3989,16 @@
   },
   "how-to-translate-and-condense-foreign-language-articles-with-copilot": {
     "es": {
-      "cim": "Traduce artículos y PDF con Copilot",
-      "leiras": "Pega un artículo o PDF en otro idioma en Copilot, pide un resumen claro en inglés y pregunta después por las partes que más te interesan.",
-      "ujj": "5d91728c9fb9",
-      "at": "2026-12-03T09:29:51.329Z"
+      "cim": "Traduce y resume artículos en otros idiomas con Copilot",
+      "leiras": "Resume en Copilot un artículo o PDF en otro idioma, traduce los pasajes que necesitas y compara nombres, fechas y cifras con el original.",
+      "ujj": "b8779fa4ac4b",
+      "at": "2026-12-30T09:10:26.755Z"
     },
     "hu": {
-      "cim": "Idegennyelvű cikkek fordítása Copilottal",
-      "leiras": "Másolj be egy idegennyelvű cikket vagy PDF-et a Copilotba, kérj érthető magyar összefoglalót, majd kérdezz rá a számodra fontos részekre.",
-      "ujj": "5d91728c9fb9",
-      "at": "2026-12-03T09:29:54.923Z"
+      "cim": "Idegen nyelvű cikk fordítása és összefoglalása Copilottal",
+      "leiras": "Kérj magyar összefoglalót egy idegen nyelvű cikkről vagy PDF-ről a Copilottól, fordíttasd le a fontos részeket, és vesd össze az adatokat az eredetivel.",
+      "ujj": "b8779fa4ac4b",
+      "at": "2026-12-30T09:10:26.755Z"
     }
   },
   "build-a-simple-monthly-budget-from-scratch-with-any-ai-assistant": {
@@ -4171,16 +4171,16 @@
   },
   "summarise-a-long-chat-thread-into-3-bullet-points-with-copilot": {
     "es": {
-      "cim": "Resume un hilo largo con Copilot",
-      "leiras": "Aprende a condensar un chat o una cadena de correos extensa con Copilot en tres puntos que recojan las decisiones y tareas principales.",
-      "ujj": "7d4e4a680340",
-      "at": "2026-12-03T09:29:59.530Z"
+      "cim": "Resume un hilo de chat largo con Copilot",
+      "leiras": "Convierte un chat de grupo o un hilo de correo largo en tres puntos con Copilot: decisiones, tareas y dudas, comprobados con los mensajes.",
+      "ujj": "934982115261",
+      "at": "2026-12-30T09:10:26.755Z"
     },
     "hu": {
-      "cim": "Hosszú csevegés összegzése a Copilottal",
-      "leiras": "Tudd meg, hogyan sűríthetsz a Copilottal hosszú csevegéseket vagy e-mail-láncokat a legfontosabb döntések és teendők rövid összefoglalójává.",
-      "ujj": "7d4e4a680340",
-      "at": "2026-12-03T09:30:04.248Z"
+      "cim": "Hosszú csevegés összefoglalása a Copilottal",
+      "leiras": "Három pontban kérd el a Copilottól egy hosszú csoportos csevegés vagy levelezés lényegét: döntések, teendők, nyitott kérdések, majd ellenőrizd őket.",
+      "ujj": "934982115261",
+      "at": "2026-12-30T09:10:26.755Z"
     }
   },
   "getting-started-with-cohere-a-beginner-s-guide": {
@@ -6161,16 +6161,16 @@
   },
   "how-to-use-copilot-in-word-to-turn-a-long-report-into-a-one-page-summa": {
     "es": {
-      "cim": "Usa Copilot en Word para resumir informes",
-      "leiras": "Sigue estos pasos para usar Copilot en Word, resumir un informe largo y pulir el texto antes de compartirlo con tu responsable.",
-      "ujj": "5b5744f34c89",
-      "at": "2026-12-04T23:11:17.325Z"
+      "cim": "Resume un informe largo en Word con Copilot",
+      "leiras": "Usa Copilot en Word para sacar los puntos clave de un informe largo, redactar una página en un documento nuevo y comprobar cifras y fechas.",
+      "ujj": "bd2d90ee4de9",
+      "at": "2026-12-30T09:10:26.755Z"
     },
     "hu": {
-      "cim": "Hosszú jelentés összefoglalása a Copilottal Wordben",
-      "leiras": "Kövesd a lépéseket, és alakítsd a hosszú jelentést rövid összefoglalóvá a Word Copilotjával, majd szerkeszd át kézzel, mielőtt elküldöd a főnöködnek.",
-      "ujj": "5b5744f34c89",
-      "at": "2026-12-04T23:11:18.155Z"
+      "cim": "Hosszú jelentés összefoglalása a Word Copilottal",
+      "leiras": "Gyűjtesd ki a Word Copilottal egy hosszú jelentés fő pontjait, írasd meg az egyoldalas összefoglalót új dokumentumban, és ellenőrizd a számokat.",
+      "ujj": "bd2d90ee4de9",
+      "at": "2026-12-30T09:10:26.755Z"
     }
   },
   "turn-messy-notes-into-a-polite-meeting-agenda-in-five-minutes": {
@@ -8489,10 +8489,16 @@
   },
   "how-to-create-custom-images-with-copilot-for-invites-and-social-posts": {
     "hu": {
-      "cim": "Egyedi képek készítése Microsoft Designerrel a Copilotban",
-      "leiras": "A Copilotban a Microsoft Designerrel egyszerű mondatból készíthetsz egyedi képet meghívóhoz, Instagram-poszthoz vagy vision boardhoz, dizájntudás nélkül.",
-      "ujj": "11a6ed708572",
-      "at": "2026-12-06T16:52:28.144Z"
+      "cim": "Képek készítése Copilottal meghívóhoz és poszthoz",
+      "leiras": "Írd le a Copilotnak, milyen képet szeretnél, javíttasd lépésenként, töltsd le, majd írd rá a nevet és a dátumot úgy, hogy ne legyen benne elírás.",
+      "ujj": "5dbf2d6dd047",
+      "at": "2026-12-30T09:10:26.755Z"
+    },
+    "es": {
+      "cim": "Crea imágenes con Copilot para invitaciones y redes",
+      "leiras": "Describe la imagen que necesitas en Microsoft Copilot, corrígela paso a paso, descárgala y añade nombres y fechas sin errores de escritura.",
+      "ujj": "5dbf2d6dd047",
+      "at": "2026-12-30T09:10:26.755Z"
     }
   },
   "perplexity-s-ai-agents-for-email-what-they-can-do": {
@@ -8917,16 +8923,16 @@
   },
   "use-copilot-to-write-spreadsheet-formulas-without-the-tech-jargon": {
     "hu": {
-      "cim": "Excel-képletek írása Copilottal",
-      "leiras": "Kérd meg a Microsoft Copilotot Excel- és Google Sheets-képletek megírására közérthetően, majd másold be és teszteld őket a táblázatodban.",
-      "ujj": "87e41f39341f",
-      "at": "2026-12-07T05:57:03.984Z"
+      "cim": "Excel-képlet íratása a Copilottal, egyszerű szavakkal",
+      "leiras": "Mondd el a Copilotnak, mi van az oszlopaidban, kérj képletet hétköznapi szavakkal, próbáld ki egy soron, és javítsd ki a gyakori hibákat.",
+      "ujj": "1e3fc4a5e0f4",
+      "at": "2026-12-30T09:10:26.755Z"
     },
     "es": {
-      "cim": "Escribe fórmulas de Excel con Copilot",
-      "leiras": "Aprende a pedirle a Microsoft Copilot fórmulas para Excel y Google Sheets, y después a copiarlas y probarlas en tu hoja de cálculo.",
-      "ujj": "87e41f39341f",
-      "at": "2026-12-07T05:57:04.091Z"
+      "cim": "Escribe fórmulas de Excel con Copilot sin tecnicismos",
+      "leiras": "Explica a Copilot qué hay en tus columnas, pide una fórmula con palabras normales, pruébala en una fila y corrige los errores más comunes.",
+      "ujj": "1e3fc4a5e0f4",
+      "at": "2026-12-30T09:10:26.755Z"
     }
   },
   "use-qwen-to-summarise-long-policy-documents-in-plain-english": {
