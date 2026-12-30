@@ -1257,6 +1257,15 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'grok-kitalalt-felkapott-lista',
+    leiras: 'Grok: „koppints a beviteli mező feletti Trending Topics / Suggested Questions listára” — ilyen nevű részt a Grok hivatalos súgója nem ír le (docs.grok.com/grok/overview, /grok/faq; 12-30); a cikk egész lépést épített rá.',
+    javitas: 'Do not describe a "Trending Topics" or "Suggested Questions" section above the Grok message field — the official Grok help (docs.grok.com) documents no such list. Tell the reader to type a question about the topic instead.',
+    szovegben: /Grok/u,
+    nyelvek: {
+      '*': { mind: [/["“”„«'*](?:Trending Topics|Suggested Questions|Felkapott témák|Javasolt kérdések|Temas en tendencia|Preguntas sugeridas)["“”«»'*]/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',

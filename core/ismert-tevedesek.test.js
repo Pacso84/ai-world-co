@@ -852,6 +852,14 @@ await t('💬 12-30: Meta AI (5 útmutató): fordítás a közös csevegésben �
   nincs(m + 'In group chats, mentioning @Meta AI shares the messages from the past 30 days with Meta AI in countries where this feature is available.', 'en');
 });
 
+await t('𝕏 12-30: Grok (7 útmutató): kitalált „Trending Topics” / „Suggested Questions” lista — a régi cikk valódi mondatai', () => {
+  van('grok-kitalalt-felkapott-lista', 'Grok. **The exact action:** Instead of typing your own question, look for the "Trending Topics" or "Suggested Questions" section, usually located above the chat input box.', 'en');
+  van('grok-kitalalt-felkapott-lista', 'Grok. A legegyszerűbb első lépés, ha megnyitod a Grokot, és koppintasz az egyik "Felkapott témák" javaslatra.', 'hu');
+  van('grok-kitalalt-felkapott-lista', 'Grok. El primer paso más sencillo es abrir Grok y tocar una de las sugerencias de "Temas en tendencia".', 'es');
+  nincs('Use Grok on X to understand trending topics: ask what the discussion is about, then open the sources.', 'en');
+  nincs('Válassz egy felkapott témát, amelyet nem értesz, és kérdezd meg a Grokot.', 'hu');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');
