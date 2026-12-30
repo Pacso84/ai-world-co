@@ -304,6 +304,11 @@ body {
   font-size: clamp(34px, 6vw, 60px); line-height: 1.03; letter-spacing: -0.03em;
   margin: 18px 0 16px;
 }
+/* 12-30: hosszú magyar címszó („megbeszélésjegyzetből”) telefonon kilógott, 17 cikknél az egész lap oldalra csúszott → elválasztás, végső esetben törés (őr: core/hosszu-cim.test.js) */
+h1, h2, h3, h4 { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .article__title:lang(hu) { -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 14 5 4; }
+}
 .article__subtitle {
   font-size: clamp(18px, 2.6vw, 23px); color: var(--ink-soft); line-height: 1.4;
   max-width: 34ch; margin: 0 auto;
