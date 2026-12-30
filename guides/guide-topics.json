@@ -10195,7 +10195,7 @@
       },
       "created_at": "2026-11-26T05:57:01.423Z",
       "horgony": {
-        "at": "2026-12-16T03:30:40.694Z",
+        "at": "2026-12-30T04:44:04.438Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10237,9 +10237,9 @@
         "datum": "2026-11-26"
       },
       "horgony": {
-        "at": "2026-12-16T03:30:40.694Z",
+        "at": "2026-12-30T04:44:04.438Z",
         "ok": false,
-        "ok_ok": "nincs illő súgócikk"
+        "ok_ok": "a cikkből nem írható útmutató"
       }
     },
     {
@@ -10791,7 +10791,7 @@
       },
       "created_at": "2026-12-07T05:50:19.984Z",
       "horgony": {
-        "at": "2026-12-13T11:19:48.358Z",
+        "at": "2026-12-30T04:44:04.438Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -10921,7 +10921,7 @@
       "proposed_at": "2026-12-08T09:33:37.475Z",
       "proposed_by": "guide-balance",
       "horgony": {
-        "at": "2026-12-10T12:41:37.575Z",
+        "at": "2026-12-30T04:44:04.438Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -11180,10 +11180,11 @@
       "audience": "both",
       "level": "beginner",
       "angle": "Show how to ask any AI assistant to rewrite dense notices, bills, or instructions at a simpler reading level while keeping every important date and number unchanged.",
-      "status": "todo",
+      "status": "done",
       "icon": "🔤",
       "proposed_at": "2026-12-10T12:41:34.305Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2026-12-30T04:45:11.190Z"
     },
     {
       "id": "how-to-dictate-a-message-with-your-voice-instead-of-typing-i",
@@ -11686,15 +11687,28 @@
       "id": "how-to-rewrite-a-text-message-before-you-hit-send-with-duck-",
       "company": "DuckDuckGo",
       "tool": "Duck.ai",
-      "title": "How to Rewrite a Text Message Before You Hit Send With Duck.ai",
+      "title": "How to Ask Duck.ai to Rewrite a Message in a Different Tone",
       "audience": "personal",
       "level": "beginner",
       "angle": "When you're upset or in a hurry, paste the message into Duck.ai and ask for a version that is direct but kind, then choose the wording that sounds most like you.",
-      "status": "todo",
+      "status": "done",
       "icon": "💬",
       "priority": "balance",
       "proposed_at": "2026-12-25T04:21:07.324Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2026-12-30T04:44:04.438Z",
+        "ok": true,
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+          "title": "Duck.ai - DuckDuckGo Help Pages"
+        }
+      ],
+      "written_at": "2026-12-30T04:44:50.594Z"
     },
     {
       "id": "how-to-plan-a-weekend-trip-itinerary-you-can-actually-follow",

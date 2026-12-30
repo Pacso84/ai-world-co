@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "written_at": "2026-12-30T04:42:56.492Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0045205,
+    "original_draft": "2026-12-30T04-42-07-004Z_google-ai-blog_The_latest_AI_news_we_announced_in_December_2026.json",
+    "source_id": "google-ai-blog",
+    "source_name": "Google AI (hivatalos, blog.google)",
+    "source_link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+    "source_links": [
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+    ],
+    "source_snippet_len": 184,
+    "source_text_via": [
+      "html",
+      "html"
+    ],
+    "source_text_len": 20006,
+    "source_text_key": "895dda93a55b2534",
+    "source_overlap_words": 17,
+    "merged_from": 2,
+    "merged_theme": "Google AI announcements in 2026",
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "rejected_at": "2026-12-30T04:42:32.159Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 604
+    },
+    "ai_review": {
+      "overall_score": 8,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Solid news article that explains what a Gemini agent is, clearly attributes Google's claims, and gives practical examples like the coffee mug edit request that readers can actually try. No prohibited content, no clichés, and the structure is clean with good audience segmentation in the wrap-up.",
+      "_aiCost": 0.0033702,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Critical auto-check failures: FALSE_UNKNOWN: The article says something is not announced, but the source states it. \"It doesn't say the same about every part of the agent, so check the Gemini app on your phone to see what's available to you.\" ↔ source: \"…or stem without starting over. Lyria 4 is now available in Google Flow Music, the Gemini API, A…\"",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_2026-12-30T04-42-07-004Z_google-ai-blog_The_latest_AI_news_we_announced_in_December_2026.json",
+    "requeued_unchanged": false,
+    "published_at": "2026-12-30T04:43:36.095Z",
+    "slug": "google-s-year-end-ai-updates-the-gemini-agent-and-nano-banana-3-explai",
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-30T04:44:04.128Z",
+    "guide_worthy": true,
+    "related_guide_topic": "how-to-set-up-gemini-as-your-default-helper-on-an-android-ph",
+    "image_v": 2,
+    "image_at": "2026-12-30T04:45:43.645Z",
+    "seo": {
+      "keywords": [
+        "google gemini agent",
+        "google gemini agent app",
+        "google gemini agent mode",
+        "gemini agent flag urgent emails",
+        "gemini live 70 languages",
+        "google december 2026 ai updates",
+        "nano banana 3 image editing"
+      ],
+      "seo_title": "Google Gemini Agent Explained: Everyday Tasks Across Apps",
+      "meta_description": "Google says its Gemini agent flags urgent emails, coordinates your schedule and runs errands. It also says Gemini Live covers more than 70 languages.",
+      "keresesek": [
+        "google gemini agent",
+        "google gemini agent mode",
+        "google gemini agent app"
+      ],
+      "cel": "google gemini agent",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-30T04:46:43.231Z"
+    },
+    "fact_verified_at": "2026-12-30T04:53:59.272Z"
+  },
+  "article_markdown": "---\ntitle: \"Google's Year-End AI Updates: The Gemini Agent and Nano Banana 3, Explained\"\nsubtitle: \"Google's December roundup covers a Gemini agent for everyday tasks and an image model that edits one object at a time.\"\ncategory: \"news\"\naudience: \"personal\"\nread_time_minutes: 3\ntags: [\"google-gemini\", \"ai-agents\", \"image-editing\", \"nano-banana\", \"year-in-review\"]\n---\n\n# Google's Year-End AI Updates: The Gemini Agent and Nano Banana 3, Explained\n\n> **In short:** Google's December 2026 roundup describes a new Gemini agent that can flag urgent emails, coordinate your schedule, and run errands for you. Its Gemini Live upgrade is rolling out at no cost on Android and iOS. Nano Banana 3 lets you edit single objects in a picture.\n\nGoogle posted its year-end roundup on December 29, 2026. Two of the December items are worth a closer look if you use a phone or make images. One is a new kind of assistant. The other is an image tool that works on one part of a picture at a time.\n\n## A Gemini agent that handles tasks across your apps\n\nAn AI agent is a program that does things for you, not just answers questions. Google says the new Gemini agent helps with everyday tasks across your apps and the web, all from one continuous conversation. You don't have to open a new chat for each job.\n\nGoogle gives three examples. The agent proactively flags urgent emails, coordinates your schedule, and runs errands in the background. \"Proactively\" means it points things out on its own, without waiting for you to ask.\n\nGoogle also says its biggest upgrade to Gemini Live yet is rolling out globally at no cost on Android and iOS, across more than 70 languages. Gemini Live is the spoken, back-and-forth conversation mode in the Gemini app. If you already talk to Gemini out loud, this is the part of the December news that changes your everyday experience first.\n\n## Nano Banana 3 edits one object and leaves the rest alone\n\nNano Banana is the name of Google's image model family. Google calls Nano Banana 3 its most precise image generation and editing model yet. It lets you isolate one object and edit it without disturbing the rest of the scene.\n\nGoogle also says you can split a visual into editable layers. A layer is like a sheet of transparent film stacked over the picture, so you can change one sheet without touching the others. Here is an example request you could try:\n\n> 💬 \"Change only the coffee mug to blue and keep everything else exactly as it is.\"\n\nThe model can also generate transparent backgrounds, which means the subject can be placed on a different picture. Google says it keeps subjects consistent across multi-turn edits, meaning several rounds of changes in a row, and that it supports upscaling up to 8K. Upscaling makes an image larger while trying to keep its detail.\n\n## What this means for you\n\n- **If you use your phone for email and planning**, the Gemini agent is the December update to watch. Flagging urgent emails and coordinating your schedule are the examples Google gives first.\n- **If you edit photos or make graphics**, the object-level edits and transparent backgrounds are the practical gains. You can change one item, then reuse the cut-out subject in another image.\n- **If you already use Gemini Live**, the no-cost rollout on Android and iOS is the change to check in the app. Google says it works in more than 70 languages.\n\nGoogle's 2026 year-in-review lists 60 of its biggest announcements, month by month, so you can see where these December updates fit into the larger year.",
+  "original_title": "The latest AI news we announced in December 2026"
+}

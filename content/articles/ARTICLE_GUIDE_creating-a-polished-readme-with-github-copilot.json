@@ -18,25 +18,37 @@
     "published_at": "2026-06-28T21:24:19.962Z",
     "seo": {
       "keywords": [
-        "ai generate readme",
-        "make a readme ai",
         "github copilot readme",
-        "github copilot autocomplete",
-        "vs code readme file",
-        "how to write a readme file"
+        "github copilot create readme",
+        "how to make readme file",
+        "how to write readme file",
+        "how to write readme file for a project",
+        "github copilot readme prompt"
       ],
-      "seo_title": "Generate a Readme with GitHub Copilot",
-      "meta_description": "Use GitHub Copilot's AI autocomplete in VS Code to draft a project overview, installation guide, and usage examples for your Readme file.",
+      "seo_title": "Create a Readme File with GitHub Copilot",
+      "meta_description": "Open a readme file in Visual Studio Code and let GitHub Copilot autocomplete an overview, installation guide and usage examples in 15-20 minutes.",
       "keresesek": [
-        "ai generate readme",
-        "make a readme ai"
+        "how to write readme file",
+        "github copilot readme",
+        "how to write readme file in github",
+        "how to write readme file for a project",
+        "github copilot readme file",
+        "how to write readme file for python project",
+        "github copilot readme prompt",
+        "how to make readme file",
+        "how to make readme file in github",
+        "github copilot create readme",
+        "how to make readme file for github project",
+        "how to make readme file look good"
       ],
+      "cel": "github copilot create readme",
       "v": 2,
+      "iro": 3,
       "eles": false,
       "kapu_hibak": [
-        "OSSZEHASONLITAS: összehasonlító vagy felsőfokú szó (best, vs, compared, alternative, top N) — tilos"
+        "SZERKESZTO: Description: the 15-20 minute figure is the article's estimate for following the guide, not how long Copilot takes to autocomplete the text, so attributing it to Copilot misstates the article."
       ],
-      "optimised_at": "2026-12-05T05:53:13.251Z"
+      "optimised_at": "2026-12-30T04:51:05.046Z"
     },
     "rules_version": 2,
     "upgraded_from": "ARTICLE_GUIDE_creating-a-polished-readme-with-github-copilot.json",

@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-rewrite-a-text-message-before-you-hit-send-with-duck-",
+    "company": "DuckDuckGo",
+    "tool": "Duck.ai",
+    "icon": "💬",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+        "title": "Duck.ai - DuckDuckGo Help Pages"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-30T04:44:50.592Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0051523,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2026-12-30T04:45:27.494Z",
+    "slug": "how-to-ask-duck-ai-to-rewrite-a-message-in-a-different-tone",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1239
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, well-structured beginner guide with specific examples that distinguish vague vs. precise AI requests, appropriate caution on limitations, and actionable privacy tips about the Fire Button. Minor note: Step 2 could mention a fallback if the UI differs, but the existing \"usually near…\" phrasing covers most cases.",
+      "_aiCost": 0.004191,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2026-12-30T04:46:04.415Z",
+    "seo": {
+      "keywords": [
+        "duck.ai rewrite message",
+        "rewrite message different tone AI",
+        "make a message kinder with AI",
+        "duck.ai tone rewrite",
+        "AI rewrite email tone",
+        "rewrite angry message AI",
+        "duckduckgo AI chat free"
+      ],
+      "seo_title": "How to Ask Duck.ai to Rewrite a Message in a Different Tone",
+      "meta_description": "Paste a draft into Duck.ai and ask for a direct but kind version, naming any details to keep. The AI only offers drafts, so you choose the final wording.",
+      "keresesek": [],
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-30T04:46:19.882Z"
+    },
+    "fact_verified_at": "2026-12-30T04:53:48.415Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Ask Duck.ai to Rewrite a Message in a Different Tone\"\nsubtitle: \"When a message comes out sharper than you meant, paste it into Duck.ai, ask for a kinder version, and keep the wording that sounds like you.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"DuckDuckGo\"\ntool: \"Duck.ai\"\nlevel: \"beginner\"\nread_time_minutes: 5\ntags: [\"getting-started\", \"duck-ai\", \"writing\", \"email\"]\n---\n\n# How to Ask Duck.ai to Rewrite a Message in a Different Tone\n\n> **In short:** You can paste a message you've drafted into Duck.ai and ask it to rewrite the message in a different tone, such as direct but kind. The most important thing to know is that you choose the final wording: the AI only offers drafts, and it doesn't know your relationship with the person you're writing to.\n\nWhen you're annoyed or rushed, a message can come out sharper than you intended. This guide shows you how to use Duck.ai, DuckDuckGo's AI chat feature, to get a second version of that message in a calmer tone. By the end, you'll have a draft you can edit and send in your own voice. It's written for anyone new to AI chat tools.\n\n## Before you start\n\n- **A web browser** on a phone, tablet or computer, with an internet connection.\n- **The message you want to rewrite**, copied somewhere you can reach it, such as a notes app or the draft box of your email.\n- **Duck.ai itself.** DuckDuckGo says Duck.ai is free to use with several AI models. Subscription plans (Plus and Pro) add more models, but this guide works on the free version.\n- **About 5 minutes** for the whole process.\n\n## Step 1 — Open Duck.ai\n\nGo to Duck.ai directly in your browser, or use the Duck.ai button that appears on DuckDuckGo search results pages. You'll see a message box where you type your requests.\n\nWhy this matters: Duck.ai is a chat. Everything you type goes into that box, and the answer comes back in the conversation below it. If you can see a box you can type in, you're in the right place.\n\n## Step 2 — Start a fresh conversation\n\nOpen a new chat so this rewrite isn't mixed up with older conversations. Look for a way to begin a new chat, usually near the chat list or at the top of the page.\n\nWhy this matters: a new chat starts with no earlier context, so the AI only works from what you give it right now. Starting fresh also keeps your rewrite in its own place, which makes it easier to find later.\n\n## Step 3 — Paste your message and say what tone you want\n\nPaste your original message into the message box, and add one short sentence describing the tone and what must stay the same. Be specific. A request like \"make this nicer\" leaves the AI guessing about what counts as nicer. Naming the tone and the details to keep gives it something to work with.\n\nCompare these two requests. The first is vague: \"Make this message nicer.\" The second is precise: \"Rewrite this so it is direct but kind. Keep the Friday deadline and the request for a refund.\" The second names the tone and the detail that must not disappear.\n\n💬 Example: \"Rewrite the message below so it is direct but kind. Keep the deadline of [day] and the request for [what you need]. Here is my message: [paste your message here]\"\n\nOnce you send it, the reply appears below your message in the chat. Wait for the reply to finish before you do anything else.\n\n## Step 4 — Ask for a change if the first version misses\n\nRead the reply and check two things. Did it keep every fact that matters, such as dates, amounts and names? Does it sound like something you could say? If something is off, send a follow-up in the same chat. Name the exact change you want.\n\n💬 Example: \"Good start. Make it a little warmer in the first line, but keep the deadline sentence exactly as it is.\"\n\nWhy this matters: a follow-up in the same chat lets the AI work from its own earlier draft, so each change builds on the last.\n\nIf you see a way to choose a different model, you can try one. DuckDuckGo notes that each model responds to prompts differently, so a second model may give you a different tone.\n\n## Step 5 — Choose the wording and make it yours\n\nPick the version that sounds most like something you'd actually say. Then edit it: swap in a word you normally use, shorten a sentence that feels stiff, or delete a line that sounds like a stranger wrote it. Check every fact against your original message before you copy it anywhere.\n\nWhy this matters: the AI doesn't know your history with the person, what you agreed on last month, or how you usually talk. Your edits are what make the message accurate and honest. The AI gives you a draft, but you decide what gets sent.\n\nBefore you're done, you can also decide what to keep. DuckDuckGo says Duck.ai stores your recent chats on your device, not on its servers, and that chats can be deleted one at a time or all at once with the Fire Button. You can also pin up to 5 chats so they stay at the top of your list and can't be removed by the Fire Button. Pin the chat if you want to come back to it. Delete it if you don't.\n\n## Common mistakes\n\n- **Sending the AI version without reading it.** The rewrite can drop a date, change a number or soften a request you meant to keep firm. Fix it by checking every fact against your original before you copy anything.\n- **Asking for \"nicer\" without saying what to keep.** The AI may change more than you wanted. Fix it by naming the details that must stay, like the deadline or the request itself.\n- **Pasting private information you wouldn't want anywhere else.** Leave out account numbers, passwords and other sensitive details. You can rewrite the tone without them, and you can add those details yourself afterward.\n\n## What this means for you\n\n- This is most useful when you've written something in frustration and want a calmer version of the same message. It's also a good way to practice how a message sounds before it goes out.\n- It won't work well for anything that needs legal, medical or financial judgment. For those, a rewritten tone is not a substitute for talking to the right professional.\n- The AI can't send the message for you, and it can't check how the other person will feel. Treat the output as a draft you shape.\n\n## Try it now\n\nTake a message you've written but haven't sent yet. Open Duck.ai, start a fresh chat, and paste the message with this request: \"Rewrite the message below so it is direct but kind, and keep the main request exactly as it is.\" Read the reply, then change one word so it sounds like you.",
+  "original_title": "How to Ask Duck.ai to Rewrite a Message in a Different Tone"
+}

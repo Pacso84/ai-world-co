@@ -1,39 +1,4 @@
 {
-  "2026-11-15": [
-    {
-      "at": "2026-11-15T15:09:21.141Z",
-      "file": "WRITER_2026-11-15T03-56-28-510Z_aiworld-editorial_This_Week_in_AI.json",
-      "action": "block",
-      "reasons": [
-        "The article claims OpenAI and Google both rolled out tools that let their AI assistants connect directly to users' financial accounts, including checking balances, comparing prices, and guiding purchases. The source block provides no support for these specific product launches or features.",
-        "The article claims Samsung launched AI-powered eyewear with Gentle Monster and Warby Parker, uses Google's Gemini AI for real-time listening, answering, and translation, has open pre-orders, and becomes available in the U.S. and South Korea on December 10. These specifics are not supported by the source block.",
-        "The article claims a new Salesforce survey found that more shoppers than ever ask AI tools for gift recommendations and price comparisons, and that retailers are building AI helpers to answer product questions and track inventory in real time. The source block provides no support for this survey or the stated retailer practices.",
-        "The article claims Microsoft researchers published a deep dive this week about a security risk called \"Lazarus\" involving hidden triggers in AI models. The source block provides no support for this named research item or its characterization."
-      ],
-      "confidence": 9
-    },
-    {
-      "at": "2026-11-15T20:41:40.984Z",
-      "file": "WRITER_2026-11-15T18-56-13-241Z_aiworld-editorial_This_Week_in_AI.json",
-      "action": "block",
-      "reasons": [
-        "The claim that OpenAI and Google both launched assistant features connecting directly to users’ bank accounts and credit cards for spending tracking, budgeting, and purchase advice attributes fabricated financial-account integrations and privacy assurances to their assistants."
-      ],
-      "confidence": 10
-    },
-    {
-      "at": "2026-11-15T20:42:11.501Z",
-      "file": "WRITER_2026-11-15T18-56-13-241Z_aiworld-editorial_This_Week_in_AI.json",
-      "action": "block",
-      "reasons": [
-        "The headline and roundup claim there are five stories, but the article explicitly covers only four stories.",
-        "The claim that Samsung's AI smart glasses will launch on December 10, were built with Gentle Monster and Warby Parker, support voice questions, translation and directions, use Google's Gemini AI system, and have pre-orders open in the U.S. and South Korea is unsupported by the provided official source, which contains only the title and URL.",
-        "The claim that Microsoft's security team described a hidden-trigger attack technique called \"Lazarus\" is unsupported by the provided official source, which contains only the title and URL.",
-        "The claim that a new guide lists five specific practical uses for AI presenter videos is unsupported by the provided official source, which contains only the title and URL."
-      ],
-      "confidence": 9
-    }
-  ],
   "2026-11-16": [
     {
       "at": "2026-11-16T19:33:35.268Z",
@@ -311,6 +276,17 @@
         "The article names OpenAI's voice product as 'GPT Realtime' (e.g., 'OpenAI says its voice product, GPT Realtime, can now take in live video...'), but the article's own image filename and URL slug reference 'GPT Live 1.2' (gpt-live-1-2-adds-live-video-to-chatgpt-voice-chats). This internal inconsistency indicates 'GPT Realtime' is a fabricated/wrong product name being attributed to OpenAI."
       ],
       "confidence": 7
+    }
+  ],
+  "2026-12-30": [
+    {
+      "at": "2026-12-30T04:43:22.201Z",
+      "file": "WRITER_2026-12-28T18-30-10-997Z_picsart_How_to_make_a_video_transparent__remove_the_backgr.json",
+      "action": "block",
+      "reasons": [
+        "Step 6 omits MOV with ProRes 4444 from Picsart's list of formats that can carry transparency. The source explicitly lists 'WebM (VP8 or VP9), MOV with ProRes 4444 and animated GIF' as formats that can store the alpha channel, but the article only lists WebM and animated GIF, fabricating a partial/incomplete list."
+      ],
+      "confidence": 9
     }
   ]
 }

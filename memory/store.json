@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-29T16:20:02.806Z"
+    "updated": "2026-12-30T04:46:43.423Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 1111,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 1114,
       "salience": 1,
       "tier": "hot"
     },
@@ -26,8 +26,8 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 1580,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 1583,
       "salience": 1,
       "tier": "hot"
     },
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-29T16:20:02.806Z",
-      "accessCount": 446,
+      "lastAccessed": "2026-12-30T04:46:43.423Z",
+      "accessCount": 447,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-29T16:20:02.806Z",
-      "accessCount": 443,
+      "lastAccessed": "2026-12-30T04:46:43.423Z",
+      "accessCount": 444,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-29T16:20:02.806Z",
-      "accessCount": 436,
+      "lastAccessed": "2026-12-30T04:46:43.423Z",
+      "accessCount": 437,
       "salience": 1,
       "tier": "hot"
     },
@@ -1353,12 +1353,12 @@
         "truth-gate"
       ],
       "created": "2026-07-17T09:48:45.563Z",
-      "lastAccessed": "2026-12-20T14:04:26.720Z",
-      "accessCount": 111,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-30T04:43:22.207Z",
+      "accessCount": 112,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 109,
-      "lastRepeat": "2026-12-20T14:04:26.720Z"
+      "repeats": 110,
+      "lastRepeat": "2026-12-30T04:43:22.207Z"
     },
     {
       "id": "m1784307723565467",
@@ -2059,8 +2059,8 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 371,
+      "lastAccessed": "2026-12-30T04:44:50.832Z",
+      "accessCount": 373,
       "salience": 1,
       "tier": "hot"
     },
@@ -2567,8 +2567,8 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 964,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 967,
       "salience": 1,
       "tier": "hot"
     },
@@ -3503,8 +3503,8 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 381,
+      "lastAccessed": "2026-12-30T04:44:50.832Z",
+      "accessCount": 383,
       "salience": 1,
       "tier": "hot",
       "repeats": 21,
@@ -4543,8 +4543,8 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 663,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 666,
       "salience": 1,
       "tier": "hot"
     },
@@ -6098,8 +6098,8 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 198,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 201,
       "salience": 1,
       "tier": "hot",
       "repeats": 19,
@@ -6321,8 +6321,8 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 404,
+      "lastAccessed": "2026-12-30T04:44:50.832Z",
+      "accessCount": 406,
       "salience": 1,
       "tier": "hot",
       "repeats": 58,
@@ -6717,12 +6717,12 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 378,
+      "lastAccessed": "2026-12-30T04:45:33.174Z",
+      "accessCount": 381,
       "salience": 1,
       "tier": "hot",
-      "repeats": 25,
-      "lastRepeat": "2026-12-20T03:23:12.113Z"
+      "repeats": 26,
+      "lastRepeat": "2026-12-30T04:45:33.174Z"
     },
     {
       "id": "m1787273638868486",
@@ -8631,16 +8631,16 @@
     {
       "id": "m1788789085494956",
       "scope": "shared",
-      "text": "Hitelesség-kapu blokk: The article names OpenAI's voice product as 'GPT Realtime' (e.g., 'OpenAI says its voice product, GPT Realtime, can now take in live video...'), but t — kitalált felületet/linket/számot SOHA ne írj le tényként",
+      "text": "Hitelesség-kapu blokk: Step 6 omits MOV with ProRes 4444 from Picsart's list of formats that can carry transparency. The source explicitly lists 'WebM (VP8 or VP9), MOV with — kitalált felületet/linket/számot SOHA ne írj le tényként",
       "kulcs": "hitelesseg-kapu",
       "tags": [],
       "created": "2026-09-07T13:51:25.494Z",
-      "lastAccessed": "2026-12-20T14:04:26.716Z",
-      "accessCount": 69,
-      "salience": 0.05,
+      "lastAccessed": "2026-12-30T04:43:22.203Z",
+      "accessCount": 70,
+      "salience": 0.2,
       "tier": "cold",
-      "repeats": 69,
-      "lastRepeat": "2026-12-20T14:04:26.716Z"
+      "repeats": 70,
+      "lastRepeat": "2026-12-30T04:43:22.203Z"
     },
     {
       "id": "m1788833241347628",
@@ -11718,8 +11718,8 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 176,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 179,
       "salience": 1,
       "tier": "hot"
     },
@@ -12134,8 +12134,8 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 101,
+      "lastAccessed": "2026-12-30T04:44:50.832Z",
+      "accessCount": 103,
       "salience": 1,
       "tier": "hot",
       "repeats": 1,
@@ -12391,8 +12391,8 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 72,
+      "lastAccessed": "2026-12-30T04:44:50.832Z",
+      "accessCount": 74,
       "salience": 1,
       "tier": "hot"
     },
@@ -12421,8 +12421,8 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 72,
+      "lastAccessed": "2026-12-30T04:44:50.832Z",
+      "accessCount": 74,
       "salience": 1,
       "tier": "hot"
     },
@@ -12436,8 +12436,8 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-29T16:17:54.264Z",
-      "accessCount": 65,
+      "lastAccessed": "2026-12-30T04:44:50.832Z",
+      "accessCount": 67,
       "salience": 1,
       "tier": "hot"
     },
@@ -13276,8 +13276,8 @@
         "article"
       ],
       "created": "2026-12-29T05:42:38.863Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 6,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 9,
       "salience": 1,
       "tier": "hot"
     },
@@ -13381,8 +13381,8 @@
         "article"
       ],
       "created": "2026-12-29T16:14:48.202Z",
-      "lastAccessed": "2026-12-29T16:16:08.350Z",
-      "accessCount": 3,
+      "lastAccessed": "2026-12-30T04:42:47.062Z",
+      "accessCount": 6,
       "salience": 1,
       "tier": "hot"
     },
@@ -13517,6 +13517,92 @@
       ],
       "created": "2026-12-29T16:17:52.805Z",
       "lastAccessed": "2026-12-29T16:17:52.805Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798605689070755",
+      "scope": "shared",
+      "text": "Főnöki döntés tanulsága: Every sentence stating a recommendation, an ease claim, or a screen-size observation must trace to a source quote or step in Picsart's own documentation; if it cannot be traced, cut it rather than paraphrase.",
+      "tags": [],
+      "created": "2026-12-30T04:41:29.070Z",
+      "lastAccessed": "2026-12-30T04:41:29.070Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798605752170572",
+      "scope": "iro",
+      "text": "The article said something was not announced (release date, availability, plans, license), but the source stated it. Search the whole source before writing \"the announcement does not say\". If the source answers it, write the answer. Prices are the exception: leave the topic out without saying the price is unknown.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-30T04:42:32.170Z",
+      "lastAccessed": "2026-12-30T04:42:32.170Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m179860580219622",
+      "scope": "iro",
+      "text": "Step 6 omits MOV with ProRes 4444 from Picsart's list of formats that can carry transparency. The source explicitly lists 'WebM (VP8 or VP9), MOV with ProRes 4444 and animated GIF' as formats that can store the alpha channel, but the article only lists WebM and animated GIF, fabricating a partial/incomplete list.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "article"
+      ],
+      "created": "2026-12-30T04:43:22.196Z",
+      "lastAccessed": "2026-12-30T04:43:22.196Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798605933182121",
+      "scope": "guide",
+      "text": "Invented or unsupported, remove it: \"An AI chat assistant. Many offer a free account; the free version may limit how many messages you can send in a day.\" (Unsourced claim about how many services offer free accounts)",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-30T04:45:33.182Z",
+      "lastAccessed": "2026-12-30T04:45:33.182Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798605933186409",
+      "scope": "guide",
+      "text": "Invented or unsupported, remove it: \"The precise version works better because the AI knows what it is allowed to change and what it must protect.\" (Unsourced claim of a better result)",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-30T04:45:33.186Z",
+      "lastAccessed": "2026-12-30T04:45:33.186Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798605933190877",
+      "scope": "guide",
+      "text": "Invented or unsupported, remove it: \"Plain-language summaries often explain what a notice says but not what you must do.\" (Unsourced claim about how often summaries omit actions)",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-30T04:45:33.190Z",
+      "lastAccessed": "2026-12-30T04:45:33.190Z",
       "accessCount": 0,
       "salience": 1,
       "tier": "hot"

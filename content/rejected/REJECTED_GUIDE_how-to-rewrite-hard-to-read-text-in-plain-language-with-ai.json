@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-rewrite-hard-to-read-text-in-plain-language-with-ai",
+    "company": "",
+    "tool": "",
+    "icon": "🔤",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-30T04:45:11.190Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0047937,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "rejected",
+    "rejected_at": "2026-12-30T04:45:33.171Z",
+    "auto_check": {
+      "passed": false,
+      "issues": [
+        "PRICE_CLAIM_UNSOURCED: lejáró pénz-állítás forrás és árlap-hivatkozás nélkül (\"25 dollars\"). A Midjourney-próba 2023 márciusa óta nem létezik, mégis kiment egy cikkünkben."
+      ],
+      "wordCount": 1258
+    },
+    "ai_review": {
+      "decision": "FAIL",
+      "overall_score": 5,
+      "issues": [
+        "Invented or unsupported, remove it: \"An AI chat assistant. Many offer a free account; the free version may limit how many messages you can send in a day.\" (Unsourced claim about how many services offer free accounts)",
+        "Invented or unsupported, remove it: \"The precise version works better because the AI knows what it is allowed to change and what it must protect.\" (Unsourced claim of a better result)",
+        "Invented or unsupported, remove it: \"Plain-language summaries often explain what a notice says but not what you must do.\" (Unsourced claim about how often summaries omit actions)",
+        "Invented or unsupported, remove it: \"Plain summaries often remove phrases like \"unless\" or \"only if,\" and those phrases can change the meaning.\" (Unsourced claim about how often conditions are dropped)"
+      ],
+      "verdict": "Kitalált vagy nem igazolható mondatok: 4"
+    },
+    "reason": "Kitalált vagy nem igazolható mondatok: 4",
+    "can_retry": true
+  },
+  "article_markdown": "---\ntitle: \"How to Rewrite Hard-to-Read Text in Plain Language With AI\"\nsubtitle: \"Turn a confusing notice, bill or set of instructions into plain words, while keeping every date and number unchanged.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"plain-language\", \"writing\", \"ai-assistants\"]\n---\n\n# How to Rewrite Hard-to-Read Text in Plain Language With AI\n\n> **In short:** You can paste a confusing notice, bill or set of instructions into an AI chat assistant and ask for a plainer version that keeps every date and number as written. Always check the result against the original, because the AI only sees what you paste.\n\nA notice arrives that says a payment is \"due no later than the third calendar day of the following month, subject to a late-remittance charge.\" This guide shows you how to turn that kind of sentence into everyday language, using any AI chat assistant, and how to make sure the important details survive the rewrite. By the end you will have a plain-language summary you can read in a minute, plus a quick way to verify it.\n\n## Before you start\n- An AI chat assistant. Many offer a free account; the free version may limit how many messages you can send in a day.\n- The text you want to simplify, on your screen or on paper. A notice, bill, form instructions or a contract paragraph all work.\n- About 15 minutes, including checking.\n\n## Step 1 — Copy the exact text\nSelect the whole passage in your email, PDF or web page and copy it (on most computers, press Ctrl+C on Windows or Command+C on a Mac). If the text is on paper, type it out word for word.\n\nWhy this matters: the AI only sees what you paste. If you retype from memory, a date or amount can change without you noticing. Before you paste, remove anything private, such as your full account number, Social Security number or home address. Replace those with a placeholder like \"[account number removed]\".\n\n## Step 2 — Open a new chat\nOpen your AI assistant and start a new chat, so earlier conversations do not affect the answer. You should see an empty chat with a message box at the bottom of the screen. Click or tap inside that box.\n\nWhy a new chat: a fresh conversation has no leftover instructions from earlier, so the result depends only on what you send now.\n\n## Step 3 — Write a request with three parts\nType a request that does three things: names the reading level, lists what must stay unchanged, and includes the text. Here is a vague request first, and then a precise one.\n\nVague: \"Make this simpler.\"\nPrecise: \"Make this simpler, and keep every date and dollar amount exactly as written.\"\n\nThe precise version works better because the AI knows what it is allowed to change and what it must protect. Notice that the second version still misses something: it does not say to avoid adding new advice. Add that too.\n\n💬 Example: \"Rewrite the text below in plain English at a middle-school reading level. Keep every date, dollar amount, name and deadline exactly as written. Do not add any information that is not in the text. Text: [paste the notice here]\"\n\nPaste your copied text where the bracket says so, replacing the bracketed words, then send the message.\n\n## Step 4 — Read the answer\nPress Enter or the send button next to the message box. Your message appears at the bottom of the chat, and the assistant's reply appears below it after a short pause. The reply may be a few paragraphs or a bulleted list.\n\nRead it once through for meaning first. Do not check the numbers yet; that comes in the next step. If the reply is still hard to follow, you can ask for a shorter version in Step 6.\n\n## Step 5 — Check every date and number against the original\nPut the original and the rewrite side by side, then go through the rewrite line by line. Look for three things: every date, every amount, and every condition such as \"unless,\" \"only if,\" or \"after.\"\n\nSuppose a sample notice says: \"Pay by March 3 to avoid a late fee of 25 dollars.\" A good rewrite says \"Pay by March 3, or you may be charged a 25-dollar late fee.\" A bad rewrite that drops the date to \"Pay soon\" has lost the most important detail.\n\nYou'll know it worked when every date, amount and deadline in the rewrite matches the original exactly, and no condition from the original is missing. If anything is different, tell the assistant: \"The deadline in the original is March 3, not March 13. Please correct it and keep everything else the same.\"\n\n## Step 6 — Ask for the action list\nPlain-language summaries often explain what a notice says but not what you must do. Ask a follow-up question in the same chat, so the assistant keeps the context.\n\n💬 Example: \"From the original text, list only the things the reader must do, in order, with the deadline for each. If the text does not say what to do, write 'The text does not say.'\"\n\nWhy it helps: a list of actions is easier to act on than a summary of the whole notice, and the \"the text does not say\" line keeps the assistant from guessing.\n\n## Step 7 — Decide what to do next\nOnce the text is clear, take the next step yourself. If the notice is about a bill, a benefit, a legal obligation or a health matter, contact the organization that sent it using the phone number or address printed on the original. For decisions about money, legal rights or medical care, a qualified professional can look at your full situation, which an AI cannot do.\n\nThe honest limit: the AI can rewrite the words, but it cannot check your account, confirm the notice is real, or know what applies to your case. It may also misread a sentence, which is why Step 5 matters.\n\n## Common mistakes\n- **Asking for \"simpler\" without saying what must stay the same.** The AI may shorten a deadline or round a number. Fix: always name the dates, amounts and names that must be kept exactly.\n- **Dropping the conditions.** Plain summaries often remove phrases like \"unless\" or \"only if,\" and those phrases can change the meaning. Fix: in Step 5, circle every conditional word in the original and confirm it appears in the rewrite.\n- **Pasting private details.** Your full account number or ID does not need to go into a chat. Fix: replace personal identifiers with placeholders before you paste, as described in Step 1.\n\n## What this means for you\n- This works best for long, dense text where you already have the original and can check it. It is a fast way to understand what a notice is asking.\n- Do not throw away the original. Keep it until the matter is finished, because you may need the exact wording later.\n- It is not a substitute for a professional when money, legal rights or health are involved. Use the plain-language version to prepare your questions, then ask the right person.\n\n## Try it now\nFind the most confusing paragraph in your inbox or mail, copy it, and paste it into a new chat with the request from Step 3. Then spend two minutes checking the dates and amounts against the original.",
+  "original_title": "How to Rewrite Hard-to-Read Text in Plain Language With AI"
+}

@@ -18,23 +18,30 @@
     "published_at": "2026-06-28T21:24:20.327Z",
     "seo": {
       "keywords": [
-        "GitHub Copilot unit tests",
-        "generate unit tests with Copilot",
-        "GitHub Copilot VS Code",
-        "unit test VS Code",
-        "write unit tests with AI",
-        "Copilot test snippets",
-        "beginner unit testing guide"
+        "generate unit tests with github copilot",
+        "create unit tests with copilot",
+        "github copilot unit test prompt",
+        "github copilot unit test cases",
+        "github copilot unit tests visual studio",
+        "write unit tests with github copilot",
+        "unit tests with copilot in vs code"
       ],
-      "seo_title": "Unit Tests with GitHub Copilot in VS Code",
-      "meta_description": "Follow five steps to ask GitHub Copilot in VS Code to generate a unit test for your function, run it, and see it pass. No testing experience needed.",
-      "keresesek": [],
+      "seo_title": "How to Generate Unit Tests with GitHub Copilot",
+      "meta_description": "Type a comment and GitHub Copilot writes a ready-to-run unit test for a new function. Expect about 10-15 minutes from setup to a passing test.",
+      "keresesek": [
+        "github copilot unit tests c",
+        "create unit tests with copilot",
+        "github copilot unit tests visual studio",
+        "generate unit tests with github copilot",
+        "create unit test with github copilot",
+        "github copilot unit test prompt",
+        "github copilot unit test cases"
+      ],
+      "cel": "generate unit tests with github copilot",
       "v": 2,
-      "eles": false,
-      "kapu_hibak": [
-        "OSSZEHASONLITAS: összehasonlító vagy felsőfokú szó (best, vs, compared, alternative, top N) — tilos"
-      ],
-      "optimised_at": "2026-12-05T05:54:32.453Z"
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-30T04:50:56.779Z"
     },
     "rules_version": 2,
     "upgraded_from": "ARTICLE_GUIDE_how-github-copilot-can-write-unit-tests-for-your-code.json",
