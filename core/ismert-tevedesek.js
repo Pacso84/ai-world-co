@@ -1399,6 +1399,17 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'suno-ingyenes-nem-jogdijmentes',
+    leiras: 'Suno: „jogdíjmentes zene podcasthoz, YouTube-hoz” feltétel nélkül — az ingyenes csomaggal készült dal csak magáncélú, nem kereskedelmi; a későbbi előfizetés a régi dalra nem hat vissza (help.suno.com 9601601, 2425729; 12-30).',
+    javitas: 'Suno songs made on the free plan are for personal, non-commercial use only and can\'t be monetized; subscribing later doesn\'t change that. Commercial use needs a paid plan at the time of creation. Never promise "royalty-free" Suno music without this.',
+    szovegben: /\bSuno/u,
+    nyelvek: {
+      en: { mind: [/royalty-free/iu, /music|loop|song|track/iu], nem: [/\bplan\b|non-commercial|not royalty|isn(?:'|’)t royalty|terms/iu] },
+      hu: { mind: [/jogdíjmentes/iu, /zen|loop|dal/iu], nem: [/csomag|előfizet|nem jogdíjmentes|feltétel/iu] },
+      es: { mind: [/libres? de (?:regalías|derechos)/iu, /música|loop|bucle|canci/iu], nem: [/\bplan|no es libre|no comercial|condiciones/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',

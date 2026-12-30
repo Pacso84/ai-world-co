@@ -935,6 +935,14 @@ await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a ré
   nincs('Midjourney plans include Fast time, and each job uses some of it.', 'en');
 });
 
+await t('🎵 12-30: Suno — a feltétel nélküli „jogdíjmentes” ígéret (a régi cikk valódi mondatai)', () => {
+  van('suno-ingyenes-nem-jogdijmentes', 'This guide uses Suno.ai as an example. By the end of this guide, you\'ll know how to use Artificial Intelligence (AI) to generate unique, royalty-free music loops that perfectly match the mood of your content.', 'en');
+  van('suno-ingyenes-nem-jogdijmentes', 'Suno.ai-fiók kell hozzá. AI-val percek alatt készíthetsz egyedi, jogdíjmentes háttérzenét podcastodhoz, YouTube-videódhoz vagy akár egy prezentációhoz.', 'hu');
+  van('suno-ingyenes-nem-jogdijmentes', 'Suno.ai: sabrás cómo usar la IA para generar loops de música únicos y libres de regalías.', 'es');
+  nincs('In Suno, music made on the free plan is for personal, non-commercial use only.', 'en');
+  nincs('Read the terms before you call a Suno track royalty-free music.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');
