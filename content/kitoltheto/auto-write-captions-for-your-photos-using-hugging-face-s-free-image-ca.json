@@ -1,0 +1,36 @@
+{
+  "slug": "auto-write-captions-for-your-photos-using-hugging-face-s-free-image-ca",
+  "keszult": "2026-12-30T04:58:50.245Z",
+  "promptok": {
+    "5bb275a54b00": [
+      {
+        "eredeti": "a group of people sitting at a table",
+        "hely": "your photo's basic caption"
+      },
+      {
+        "eredeti": "Grandma's birthday lunch in the garden",
+        "hely": "your photo's event"
+      },
+      {
+        "eredeti": "June 2026",
+        "hely": "your photo's date"
+      }
+    ]
+  },
+  "promptok_es": {
+    "0de1853e78be": [
+      {
+        "eredeti": "abuela",
+        "hely": "tu familiar"
+      },
+      {
+        "eredeti": "jardín",
+        "hely": "tu lugar"
+      },
+      {
+        "eredeti": "junio de 2026",
+        "hely": "tu mes y año"
+      }
+    ]
+  }
+}

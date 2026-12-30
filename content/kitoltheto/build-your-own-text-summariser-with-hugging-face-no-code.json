@@ -1,6 +1,6 @@
 {
   "slug": "build-your-own-text-summariser-with-hugging-face-no-code",
-  "keszult": "2026-11-21T15:53:41.038Z",
+  "keszult": "2026-12-30T04:58:50.245Z",
   "promptok": {
     "02dac3b6a7eb": [
       {
@@ -10,6 +10,20 @@
       {
         "eredeti": "eastern the US",
         "hely": "your region"
+      }
+    ],
+    "ca067eaf0881": [
+      {
+        "eredeti": "Platypus",
+        "hely": "your article topic"
+      },
+      {
+        "eredeti": "December 29",
+        "hely": "your reading date"
+      },
+      {
+        "eredeti": "hunts at night",
+        "hely": "a key point"
       }
     ]
   },

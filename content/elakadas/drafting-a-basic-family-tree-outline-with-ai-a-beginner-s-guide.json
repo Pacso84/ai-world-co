@@ -1,5 +1,53 @@
 {
   "slug": "drafting-a-basic-family-tree-outline-with-ai-a-beginner-s-guide",
-  "probalva": "2026-11-29T16:51:04.544Z",
-  "doboz": null
+  "probalva": "2026-12-30T04:58:16.961Z",
+  "doboz": {
+    "keszult": "2026-12-30T04:58:16.961Z",
+    "enHash": "26255c2aea9deea1e44956069a75b07ecec10c05",
+    "forrasok": {
+      "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them": "Send files to connected apps and save files from them"
+    },
+    "en": [
+      {
+        "symptom": "Claude says it can't send or save my family-tree file at all.",
+        "why": "Some chats, including many older ones, can't send or save files. File transfers don't work in incognito chats.",
+        "fix": "In Claude: update the Claude app to the latest version, then try again.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude won't send all my family documents and photos at once.",
+        "why": "Chats: You can send up to 10 files at a time, up to 500 MB in total. On the Free plan, files you attach can be up to 30 MB each.",
+        "fix": "In Claude: if several files are too large together, ask Claude to send them one at a time. Claude can send files but not folders, so list each file you want sent.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Claude azt mondja, hogy egyáltalán nem tudja elküldeni vagy menteni a családfámat tartalmazó fájlt.",
+        "why": "Egyes csevegések, köztük sok régebbi is, nem tudnak fájlokat küldeni vagy menteni. Az inkognitó-csevegésekben nem működik a fájlátvitel.",
+        "fix": "A Claude-ban: frissítsd a Claude alkalmazást a legújabb verzióra, majd próbáld újra.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude nem küldi el egyszerre az összes családi dokumentumomat és fényképemet.",
+        "why": "Csevegések: Egyszerre legfeljebb 10 fájlt küldhetsz, összesen legfeljebb 500 MB méretben. Az ingyenes csomagban a csatolt fájlok egyenként legfeljebb 30 MB méretűek lehetnek.",
+        "fix": "A Claude-ban: ha több fájl együtt túl nagy, kérd meg Claude-ot, hogy egyenként küldje el őket. Claude fájlokat, de mappákat nem tud küldeni, ezért sorold fel az összes elküldeni kívánt fájlt.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Claude dice que no puede enviar ni guardar mi archivo del árbol genealógico en absoluto.",
+        "why": "Algunos chats, incluidos muchos antiguos, no pueden enviar ni guardar archivos. Las transferencias de archivos no funcionan en los chats de incógnito.",
+        "fix": "En Claude: actualiza la aplicación de Claude a la versión más reciente y vuelve a intentarlo.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      },
+      {
+        "symptom": "Claude no envía todos mis documentos y fotos familiares de una sola vez.",
+        "why": "Chats: puedes enviar hasta 10 archivos a la vez, con un total de hasta 500 MB. En el plan Gratis, los archivos que adjuntes pueden pesar hasta 30 MB cada uno.",
+        "fix": "En Claude: si varios archivos son demasiado grandes juntos, pídele a Claude que los envíe uno a uno. Claude puede enviar archivos, pero no carpetas, así que enumera cada archivo que quieras enviar.",
+        "source": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
+      }
+    ]
+  }
 }

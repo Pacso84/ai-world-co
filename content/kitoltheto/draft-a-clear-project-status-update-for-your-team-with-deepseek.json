@@ -1,6 +1,6 @@
 {
   "slug": "draft-a-clear-project-status-update-for-your-team-with-deepseek",
-  "keszult": "2026-11-13T21:47:17.887Z",
+  "keszult": "2026-12-30T04:58:50.245Z",
   "promptok": {
     "3b73133791ba": [],
     "6ae644d9a564": [
@@ -17,7 +17,17 @@
         "hely": "your next task"
       }
     ],
-    "31bf1d2e18f0": []
+    "31bf1d2e18f0": [],
+    "72e9c2ddf201": [
+      {
+        "eredeti": "my manager",
+        "hely": "recipient role"
+      },
+      {
+        "eredeti": "120",
+        "hely": "word limit"
+      }
+    ]
   },
   "promptok_hu": {
     "775ce8297953": [],
@@ -35,7 +45,17 @@
         "hely": "a kiadásod indítása"
       }
     ],
-    "e3dc0e0ab70c": []
+    "e3dc0e0ab70c": [],
+    "a3461cd4686d": [
+      {
+        "eredeti": "főnökömnek",
+        "hely": "a címzett szerepe"
+      },
+      {
+        "eredeti": "120 szó",
+        "hely": "a kívánt szóhatár"
+      }
+    ]
   },
   "promptok_es": {
     "289456b3a716": [
@@ -58,6 +78,12 @@
         "hely": "el problema pendiente"
       }
     ],
-    "df4f9e81fd48": []
+    "df4f9e81fd48": [],
+    "ca7e51aab084": [
+      {
+        "eredeti": "mi responsable",
+        "hely": "tu superior directo"
+      }
+    ]
   }
 }

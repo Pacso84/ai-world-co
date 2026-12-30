@@ -1,6 +1,6 @@
 {
   "slug": "how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant",
-  "keszult": "2026-11-08T20:07:17.008Z",
+  "keszult": "2026-12-30T04:58:50.245Z",
   "promptok": {
     "30ef9e636ed6": [
       {
@@ -23,7 +23,32 @@
       }
     ],
     "39ac9cdc9fd9": [],
-    "0d064ab92d78": []
+    "0d064ab92d78": [],
+    "216341dc756b": [
+      {
+        "eredeti": "Lisbon, Portugal",
+        "hely": "your destination"
+      },
+      {
+        "eredeti": "Friday March 12 to Sunday March 14, 2027",
+        "hely": "your travel dates"
+      },
+      {
+        "eredeti": "Two adults",
+        "hely": "number of travelers"
+      }
+    ],
+    "4a69364df266": [
+      {
+        "eredeti": "two kids",
+        "hely": "number of kids"
+      },
+      {
+        "eredeti": "under 45 minutes",
+        "hely": "your max drive time"
+      }
+    ],
+    "b771d1ba70f4": []
   },
   "promptok_hu": {
     "29a223b868c2": [
@@ -52,7 +77,36 @@
         "eredeti": "szombat",
         "hely": "a választott nap"
       }
-    ]
+    ],
+    "64ba91d19490": [
+      {
+        "eredeti": "Lisszabonba",
+        "hely": "a célvárosod"
+      },
+      {
+        "eredeti": "Két felnőtt",
+        "hely": "az utazók száma"
+      },
+      {
+        "eredeti": "80 euró",
+        "hely": "a napi keretösszeged"
+      }
+    ],
+    "fac066c7bc2e": [
+      {
+        "eredeti": "Két gyerek",
+        "hely": "a gyerekek száma"
+      },
+      {
+        "eredeti": "7 és 10 évesek",
+        "hely": "a gyerekek életkora"
+      },
+      {
+        "eredeti": "45 perc",
+        "hely": "a leghosszabb autóút"
+      }
+    ],
+    "f1fcf69a5ebe": []
   },
   "promptok_es": {
     "4e1c69fd12a4": [
@@ -76,6 +130,31 @@
       }
     ],
     "c881b2c96c1f": [],
-    "a78d0df385e5": []
+    "a78d0df385e5": [],
+    "b44de78479c7": [
+      {
+        "eredeti": "Lisboa",
+        "hely": "tu ciudad"
+      },
+      {
+        "eredeti": "Dos adultos",
+        "hely": "tu número de viajeros"
+      },
+      {
+        "eredeti": "Alfama",
+        "hely": "tu barrio"
+      }
+    ],
+    "2ab8f614e06b": [
+      {
+        "eredeti": "dos niños",
+        "hely": "tu número de hijos"
+      },
+      {
+        "eredeti": "10",
+        "hely": "la edad del segundo hijo"
+      }
+    ],
+    "7446027f1aca": []
   }
 }

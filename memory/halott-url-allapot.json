@@ -33,7 +33,6 @@
     "ask-family-link-how-parents-can-manage-screen-time-by-chatting-with-an",
     "ask-gemini-in-google-chat-what-google-s-new-workspace-helper-does",
     "ask-perplexity-to-find-and-cite-sources-for-a-topic-you-re-researching",
-    "ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free",
     "auto-write-captions-for-your-photos-using-hugging-face-s-free-image-ca",
     "automate-meeting-note-taking-with-microsoft-copilot-in-teams",
     "aws-quick-harvey-and-a-local-mac-helper-work-ai-tools-explained",
@@ -180,6 +179,7 @@
     "google-s-new-phone-features-voice-built-docs-and-side-by-side-meet-til",
     "google-s-new-setting-lets-you-opt-out-of-ai-training-on-search-activit",
     "google-s-october-2026-ai-updates-what-s-new-and-what-it-means-for-you",
+    "google-s-year-end-ai-updates-the-gemini-agent-and-nano-banana-3-explai",
     "google-search-s-new-tools-for-your-2027-resolutions-explained",
     "google-sheets-automation-ideas-to-keep-your-spreadsheet-current",
     "google-vids-adds-186-regional-voices-what-accents-mean-for-your-videos",
@@ -232,6 +232,7 @@
     "how-to-ask-chatgpt-to-explain-any-ai-news-headline-in-plain-english",
     "how-to-ask-duck-ai-for-a-five-minute-presentation-outline-step-by-step",
     "how-to-ask-duck-ai-to-explain-hard-ideas-in-plain-english-step-by-step",
+    "how-to-ask-duck-ai-to-rewrite-a-message-in-a-different-tone",
     "how-to-ask-gemini-for-a-trending-portrait-style-look-from-your-own-pho",
     "how-to-ask-gemini-to-explain-your-bank-statement-in-plain-english",
     "how-to-ask-github-copilot-to-turn-your-notes-into-a-word-or-excel-file",
@@ -407,7 +408,6 @@
     "how-to-troubleshoot-your-home-wi-fi-step-by-step-with-an-ai-assistant",
     "how-to-try-an-ai-video-avatar-on-your-phone-in-five-minutes",
     "how-to-try-your-first-github-copilot-skill-plus-what-the-gpt-ada-previ",
-    "how-to-turn-a-bank-statement-export-into-a-monthly-spending-summary-wi",
     "how-to-turn-a-confusing-bill-into-a-short-list-of-questions-for-the-co",
     "how-to-turn-a-job-description-into-a-resume-checklist-with-ai",
     "how-to-turn-a-long-pdf-contract-into-a-plain-english-summary-in-5-minu",
@@ -425,7 +425,6 @@
     "how-to-turn-your-notes-into-a-polished-report-with-ai-in-minutes",
     "how-to-turn-your-saved-articles-and-notes-into-a-personal-podcast-with",
     "how-to-upload-a-pdf-to-chatgpt-and-ask-questions-about-its-contents",
-    "how-to-upload-a-selfie-to-chatgpt-and-ask-for-a-professional-headshot-",
     "how-to-upload-your-resume-to-perplexity-and-get-gap-feedback-for-a-spe",
     "how-to-use-ai-for-competitor-ad-analysis-and-on-brand-ad-creation",
     "how-to-use-ai-to-describe-photos-for-someone-who-is-blind-or-low-visio",
@@ -565,9 +564,7 @@
     "pika-enact-what-live-directing-for-ai-video-means",
     "pika-s-free-plan-and-credits-how-much-a-generation-really-uses",
     "plan-a-20-minute-home-workout-with-gemini-no-equipment-needed",
-    "plan-a-family-weekend-getaway-with-deepseek-a-step-by-step-guide",
     "plan-a-week-of-family-dinners-and-a-matching-grocery-list-with-qwen",
-    "planning-a-weekend-trip-with-kimi-one-question-at-a-time",
     "polish-your-resume-bullet-points-with-le-chat-in-10-minutes",
     "pomelli-s-new-video-tools-turn-your-photos-and-clips-into-promo-videos",
     "practical-ways-to-automate-routine-tasks-across-google-workspace",
@@ -629,7 +626,6 @@
     "turn-a-photo-of-your-fridge-into-two-simple-dinner-ideas-with-meta-ai",
     "turn-a-rough-brainstorm-into-a-clean-to-do-list-with-any-ai-assistant",
     "turn-any-article-into-a-listenable-audio-file-with-hugging-face",
-    "turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse",
     "turn-meeting-notes-into-an-action-item-table-you-can-paste-into-a-spre",
     "turn-messy-notes-into-a-polite-meeting-agenda-in-five-minutes",
     "turn-messy-phone-photos-into-a-family-album-with-google-photos-ai",
@@ -654,12 +650,10 @@
     "use-copilot-to-write-spreadsheet-formulas-without-the-tech-jargon",
     "use-gemini-in-gmail-to-draft-replies-that-still-sound-like-you",
     "use-gemini-on-your-phone-to-pull-editable-text-from-any-photo-or-scree",
-    "use-grok-to-explain-a-confusing-news-article-in-plain-english",
     "use-le-chat-to-turn-a-long-recipe-into-a-simple-shopping-list",
     "use-qwen-chat-to-create-a-simple-meal-plan-for-the-week-using-ingredie",
     "use-qwen-to-draft-a-polite-refund-request-when-a-product-arrives-damag",
     "use-qwen-to-translate-a-short-message-for-a-friend",
-    "use-qwen-to-write-a-clear-project-update-email-for-your-manager",
     "use-your-dropbox-files-as-context-in-gemini-a-practical-walkthrough",
     "using-gemini-for-holiday-gifts-trips-and-last-minute-recipe-swaps",
     "using-gemini-in-gmail-and-docs-to-save-time",
@@ -737,7 +731,6 @@
     "why-hitting-reply-all-when-you-were-bcc-d-is-so-awkward",
     "why-your-ai-assistant-sometimes-contradicts-itself-and-what-to-do-abou",
     "write-a-friendly-product-description-with-deepseek",
-    "write-a-quick-project-status-update-for-your-team-with-le-chat",
     "write-a-resume-from-scratch-even-with-no-work-experience",
     "write-marketing-emails-fast-with-cohere-s-text-generation",
     "writing-a-heartfelt-thank-you-speech-for-a-community-award-with-qwen-c",
@@ -1006,7 +999,8 @@
     "brainstorm-10-name-ideas-for-a-side-project-with-cohere": {
       "eltunt_at": "2026-12-23T04:46:09.998Z",
       "bejelentve": [
-        "2026-12-23T04:46:09.998Z"
+        "2026-12-23T04:46:09.998Z",
+        "2026-12-30T05:03:09.631Z"
       ]
     },
     "how-to-add-an-alibaba-cloud-ai-chatbot-to-your-wordpress-site": {
@@ -3161,6 +3155,60 @@
       "eltunt_at": "2026-12-29T06:01:10.685Z",
       "bejelentve": [
         "2026-12-29T06:01:10.685Z"
+      ]
+    },
+    "ask-plain-english-questions-about-a-long-pdf-using-hugging-face-s-free": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "how-to-turn-a-bank-statement-export-into-a-monthly-spending-summary-wi": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "how-to-upload-a-selfie-to-chatgpt-and-ask-for-a-professional-headshot-": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "plan-a-family-weekend-getaway-with-deepseek-a-step-by-step-guide": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "planning-a-weekend-trip-with-kimi-one-question-at-a-time": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "use-grok-to-explain-a-confusing-news-article-in-plain-english": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "use-qwen-to-write-a-clear-project-update-email-for-your-manager": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
+      ]
+    },
+    "write-a-quick-project-status-update-for-your-team-with-le-chat": {
+      "eltunt_at": "2026-12-30T05:03:09.631Z",
+      "bejelentve": [
+        "2026-12-30T05:03:09.631Z"
       ]
     }
   }
