@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-30T15:56:53.177Z"
+    "updated": "2026-12-30T21:51:35.823Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "rejection"
       ],
       "created": "2026-06-10T19:08:58.085Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 1117,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 1118,
       "salience": 1,
       "tier": "hot"
     },
@@ -26,8 +26,8 @@
         "lesson"
       ],
       "created": "2026-06-20T22:01:05.694Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 1586,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 1587,
       "salience": 1,
       "tier": "hot"
     },
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-30T15:56:53.177Z",
-      "accessCount": 448,
+      "lastAccessed": "2026-12-30T21:51:35.823Z",
+      "accessCount": 449,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-30T15:56:53.177Z",
-      "accessCount": 445,
+      "lastAccessed": "2026-12-30T21:51:35.823Z",
+      "accessCount": 446,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-30T15:56:53.177Z",
-      "accessCount": 438,
+      "lastAccessed": "2026-12-30T21:51:35.823Z",
+      "accessCount": 439,
       "salience": 1,
       "tier": "hot"
     },
@@ -2567,8 +2567,8 @@
         "article"
       ],
       "created": "2026-07-22T10:30:10.241Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 970,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 971,
       "salience": 1,
       "tier": "hot"
     },
@@ -4543,8 +4543,8 @@
         "article"
       ],
       "created": "2026-07-28T01:42:38.073Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 669,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 670,
       "salience": 1,
       "tier": "hot"
     },
@@ -6098,8 +6098,8 @@
         "article"
       ],
       "created": "2026-08-16T08:16:11.150Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 204,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 205,
       "salience": 1,
       "tier": "hot",
       "repeats": 19,
@@ -11704,8 +11704,8 @@
         "article"
       ],
       "created": "2026-11-06T04:09:34.122Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 182,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 183,
       "salience": 1,
       "tier": "hot"
     },
@@ -13262,8 +13262,8 @@
         "article"
       ],
       "created": "2026-12-29T05:42:38.863Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 12,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 13,
       "salience": 1,
       "tier": "hot"
     },
@@ -13367,8 +13367,8 @@
         "article"
       ],
       "created": "2026-12-29T16:14:48.202Z",
-      "lastAccessed": "2026-12-30T15:53:52.152Z",
-      "accessCount": 9,
+      "lastAccessed": "2026-12-30T21:50:28.865Z",
+      "accessCount": 10,
       "salience": 1,
       "tier": "hot"
     },
@@ -13604,6 +13604,17 @@
       ],
       "created": "2026-12-30T15:54:15.758Z",
       "lastAccessed": "2026-12-30T15:54:15.758Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798667385954123",
+      "scope": "shared",
+      "text": "Főnöki döntés tanulsága: Never include a frequency/ease claim that cannot be traced to a source quote or documented step; if the source does not support it, cut the sentence entirely rather than softening it.",
+      "tags": [],
+      "created": "2026-12-30T21:49:45.954Z",
+      "lastAccessed": "2026-12-30T21:49:45.954Z",
       "accessCount": 0,
       "salience": 1,
       "tier": "hot"

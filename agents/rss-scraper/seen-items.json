@@ -1304,12 +1304,10 @@
     "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
     "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
     "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
-    "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
+    "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+    "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/how-conde-nast-built-multimodal-video-discovery-with-amazon-bedrock/",
-    "https://aws.amazon.com/blogs/machine-learning/prompt-engineering-fundamentals-for-amazon-quick/",
-    "https://aws.amazon.com/blogs/machine-learning/prompt-engineering-by-quick-component-patterns-and-pitfalls/",
     "https://aws.amazon.com/blogs/machine-learning/query-claims-in-natural-language-with-amazon-bedrock-knowledge-bases/",
     "https://aws.amazon.com/blogs/machine-learning/build-a-multi-agent-music-production-pipeline-on-amazon-bedrock-agentcore-runtime-instances/",
     "https://aws.amazon.com/blogs/machine-learning/uplifting-conversion-across-the-acquisition-funnel-with-personalization-using-contextual-bandits-on-aws/",
@@ -1606,7 +1604,10 @@
     "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
     "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
     "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
-    "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
+    "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+    "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -3662,8 +3663,6 @@
     "https://pixlr.com/blog/2027-the-year-we-rethink-creativity/?utm_source=rss&utm_medium=rss&utm_campaign=2027-the-year-we-rethink-creativity"
   ],
   "picsart": [
-    "https://picsart.com/blog/analyze-competitors-and-create-ads-with-ai/",
-    "https://picsart.com/blog/ideogram-4-0-vs-recraft-v4/",
     "https://picsart.com/blog/seedance-2-5-commercial-access/",
     "https://picsart.com/blog/seedance-2-5-prompting-guide/",
     "https://picsart.com/blog/creator-economy-explained/",
@@ -3961,7 +3960,9 @@
     "https://picsart.com/blog/how-to-post-multiple-videos-on-instagram-story/",
     "https://picsart.com/blog/qwen-image-3-5-vs-qwen-image-3-pro/",
     "https://picsart.com/blog/how-to-blur-a-face-in-a-video/",
-    "https://picsart.com/blog/how-to-edit-instagram-videos/"
+    "https://picsart.com/blog/how-to-edit-instagram-videos/",
+    "https://picsart.com/blog/new-year-video-ideas/",
+    "https://picsart.com/blog/how-to-make-a-new-year-video-card/"
   ],
   "zapier-blog": [
     "https://zapier.com/blog/slack-quote-message-in-reply",
@@ -4922,7 +4923,8 @@
     "https://proton.me/blog/proton-translate",
     "https://proton.me/blog/fisa-section-702-extension",
     "https://proton.me/blog/california-new-york-online-age-check",
-    "https://proton.me/blog/south-korea-ai-site-blocker"
+    "https://proton.me/blog/south-korea-ai-site-blocker",
+    "https://proton.me/blog/grapheneos-privacy-phone"
   ],
   "elevenlabs": [
     "https://elevenlabs.io/blog/what-is-call-transcription",
