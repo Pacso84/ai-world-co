@@ -1399,6 +1399,24 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'ready-player-me-megszunt',
+    leiras: 'Ready Player Me: a nyilvános avatárkészítő 2026-01-31-én leállt (a Netflix felvásárlása után; techcrunch.com/2025/12/19/netflix-acquires-gaming-avatar-maker-ready-player-me) — nem ajánlható kipróbálásra (12-30).',
+    javitas: 'Ready Player Me shut down its public avatar creator on January 31, 2026. Don\'t send readers there; remove the step.',
+    nyelvek: {
+      '*': { mind: [/ready\s*player[\s.]*me/iu], nem: [/shut down|closed|discontinued|no longer|leállt|megszűnt|bezárt|cerró|cerrado|ya no/iu] }
+    }
+  },
+  {
+    id: 'kepkereses-nem-bizonyit-ai-arcot',
+    leiras: 'Fordított képkeresés: ha a fotó képügynökségnél vagy modell-adatbázisban is szerepel, az lopott/vásárolt fotót jelez, nem AI-arcot — a képen valódi ember lehet (support.google.com/gemini/answer/16722517: a képkereső az eredeti forrást mutatja; 12-30).',
+    javitas: 'A reverse image search shows where a picture came from. A match on a stock photo or model site points to a reused photo of a possibly real person, not to an AI-generated face. Say so instead of "almost certainly synthetic".',
+    nyelvek: {
+      en: { mind: [/stock (?:photo )?sites?|model databases?/iu, /(?:almost certainly|definitely|surely) (?:synthetic|fake|AI|artificial)/iu] },
+      hu: { mind: [/stock|képügynökség|modelladatbázis/iu, /(?:szinte )?biztosan (?:szintetikus|AI|mesterséges|kamu)/iu] },
+      es: { mind: [/bancos? de imágenes|bases? de datos de modelos/iu, /casi seguro|seguramente sintétic|sin duda (?:sintétic|falso)/iu] }
+    }
+  },
+  {
     id: 'suno-ingyenes-nem-jogdijmentes',
     leiras: 'Suno: „jogdíjmentes zene podcasthoz, YouTube-hoz” feltétel nélkül — az ingyenes csomaggal készült dal csak magáncélú, nem kereskedelmi; a későbbi előfizetés a régi dalra nem hat vissza (help.suno.com 9601601, 2425729; 12-30).',
     javitas: 'Suno songs made on the free plan are for personal, non-commercial use only and can\'t be monetized; subscribing later doesn\'t change that. Commercial use needs a paid plan at the time of creation. Never promise "royalty-free" Suno music without this.',

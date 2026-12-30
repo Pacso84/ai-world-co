@@ -38,6 +38,14 @@ export const MEGSZUNT_ESZKOZOK = [
     minta: /\bSora\b/,
     datum: '2026-04-26',
     forras: 'https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation'
+  },
+  {
+    // 2026-12-30: a „How to spot AI influencers” cikk 5. lépése még ide küldte az olvasót avatárt készíteni. A Netflix 2025-12-19-én
+    // bejelentett felvásárlása után a nyilvános szolgáltatás leállt; a readyplayer.me 12-30-án nem válaszol (saját oldala nincs mire hivatkozni).
+    nev: 'Ready Player Me',
+    minta: /\bready\s*player[\s.]*me\b/i,
+    datum: '2026-01-31',
+    forras: 'https://techcrunch.com/2025/12/19/netflix-acquires-gaming-avatar-maker-ready-player-me/'
   }
 ];
 

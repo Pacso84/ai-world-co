@@ -86,6 +86,12 @@ t('⏸️ a szünetelő eszköz NEM kerül az író-prompt „end of life” lis
   assert.doesNotMatch(src, /SZUNETELO_ESZKOZOK\.map\(e => `\$\{e\.nev\} \(end of life/);
 });
 
+t('🪦 Ready Player Me (leállt 2026-01-31): nem készül róla útmutató; a „player” szó magában nem akad fenn', () => {
+  assert.equal(megszuntTema({ tool: 'Ready Player Me', title: 'Make a 3D avatar from a selfie' })?.nev, 'Ready Player Me');
+  assert.ok(megszuntTema({ title: 'x', angle: 'Visit readyplayer.me and upload a photo' }));
+  assert.equal(megszuntTema({ title: 'Is your media player ready? Ask me anything with ChatGPT' }), null);
+});
+
 t('🪦 Sora (OpenAI, leállt 2026-04-26): nem készül róla útmutató; a magyar „sora” szó nem akad fenn', () => {
   assert.match(megszuntTema({ tool: 'ChatGPT', title: 'How to make your first video with Sora' })?.nev || '', /Sora/);
   assert.match(megszuntTema({ tool: 'Sora 2', title: 'Write a video prompt' })?.nev || '', /Sora/);

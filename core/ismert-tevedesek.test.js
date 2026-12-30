@@ -935,6 +935,17 @@ await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a ré
   nincs('Midjourney plans include Fast time, and each job uses some of it.', 'en');
 });
 
+await t('🧑‍🎤 12-30: AI-influenszer cikk — megszűnt avatárkészítő és téves képkeresési következtetés (a régi cikk valódi mondatai)', () => {
+  van('ready-player-me-megszunt', 'Visit a free avatar creator like Ready Player Me (readyplayer.me) in your browser.', 'en');
+  van('ready-player-me-megszunt', 'Látogass el egy ingyenes avatárkészítő oldalra, például a Ready Player Me (readyplayer.me) oldalra a böngésződben.', 'hu');
+  van('ready-player-me-megszunt', 'Entra en un creador de avatares gratuito como Ready Player Me (readyplayer.me) desde el navegador.', 'es');
+  nincs('Ready Player Me shut down its public avatar creator in January 2026.', 'en');
+  van('kepkereses-nem-bizonyit-ai-arcot', 'If the same photo shows up on stock sites, model databases or AI-face generators (the kind that show "this person does not exist"), the avatar is almost certainly synthetic.', 'en');
+  van('kepkereses-nem-bizonyit-ai-arcot', 'Ha ugyanaz a fotó stockoldalakon, modelladatbázisokban vagy AI-arckészítők oldalain bukkan fel (olyanokon, ahol ez a felirat áll: „ez a személy nem létezik"), az avatár szinte biztosan szintetikus.', 'hu');
+  van('kepkereses-nem-bizonyit-ai-arcot', 'Si la misma foto sale en bancos de imágenes, bases de datos de modelos o generadores de caras con IA (del tipo que dicen "esta persona no existe"), el avatar es casi seguro sintético.', 'es');
+  nincs('A stock photo site: the picture was probably taken from there, and the person in it may well be real.', 'en');
+});
+
 await t('🎵 12-30: Suno — a feltétel nélküli „jogdíjmentes” ígéret (a régi cikk valódi mondatai)', () => {
   van('suno-ingyenes-nem-jogdijmentes', 'This guide uses Suno.ai as an example. By the end of this guide, you\'ll know how to use Artificial Intelligence (AI) to generate unique, royalty-free music loops that perfectly match the mood of your content.', 'en');
   van('suno-ingyenes-nem-jogdijmentes', 'Suno.ai-fiók kell hozzá. AI-val percek alatt készíthetsz egyedi, jogdíjmentes háttérzenét podcastodhoz, YouTube-videódhoz vagy akár egy prezentációhoz.', 'hu');
