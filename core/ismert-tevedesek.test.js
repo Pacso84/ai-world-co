@@ -869,6 +869,17 @@ await t('🏢 12-30: Cohere (4 útmutató): a Playgroundban nincs „Generate”
   nincs('Cohere. Enterrel vagy a **Send** (Küldés) gombbal küldöd el.', 'hu');
 });
 
+await t('🦆 12-30: Duck.ai fogad fájlt, a Gemini Notebooknak nincs „Ready” jelvénye — a régi cikkek valódi mondatai', () => {
+  van('duck-ai-nem-nyit-fajlt', 'Duck.ai. It also can\'t open your files or see your screen unless a feature clearly says it can.', 'en');
+  van('duck-ai-nem-nyit-fajlt', 'Duck.ai. A fájljaidat sem tudja megnyitni, és a képernyődet sem látja, hacsak egy funkció kifejezetten nem jelzi, hogy erre képes.', 'hu');
+  van('duck-ai-nem-nyit-fajlt', 'Duck.ai. Tampoco puede abrir tus archivos ni ver tu pantalla, a menos que una función indique claramente que puede hacerlo.', 'es');
+  nincs('Duck.ai. You can attach a PDF or an image. It can\'t read tables in a PDF.', 'en');
+  van('gemini-notebook-ready-felirat', 'Gemini Notebook. You might see a "Processing" status initially, which will change to "Ready" when the AI has finished reading them.', 'en');
+  van('gemini-notebook-ready-felirat', 'Gemini Notebook. Kezdetben egy „Processing” (Feldolgozás alatt) állapotot láthatsz, amely „Ready” (Kész) állapotra változik, amikor az AI befejezte az olvasásukat.', 'hu');
+  van('gemini-notebook-ready-felirat', 'Gemini Notebook. Inicialmente podrías ver un estado de "Processing" (Procesando), que cambiará a "Ready" (Listo) cuando la IA haya terminado de leerlos.', 'es');
+  nincs('Gemini Notebook. You\'ll know it worked when the finished audio appears in the Studio panel.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');

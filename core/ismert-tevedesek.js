@@ -1277,6 +1277,28 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'duck-ai-nem-nyit-fajlt',
+    leiras: 'Duck.ai: „a fájljaidat nem tudja megnyitni” — a hivatalos súgó szerint PDF és kép is csatolható (duckduckgo.com/duckduckgo-help-pages/privacy-pro/duck-ai/does-duckai-support-file-uploads; 12-30).',
+    javitas: 'Duck.ai accepts PDF and image uploads through the icons in the chat bar (page limits apply). Never write that it cannot open files.',
+    szovegben: /Duck\.ai/u,
+    nyelvek: {
+      en: { mind: [/\b(?:can(?:'|’)t|cannot) open (?:your )?files\b/iu] },
+      hu: { mind: [/\bfájljaidat sem tudja megnyitni|\b(?:nem tudja megnyitni a fájl|nem tud fájlt megnyitni)/iu] },
+      es: { mind: [/\b(?:no|tampoco) puede abrir (?:tus )?archivos\b/iu] }
+    }
+  },
+  {
+    id: 'gemini-notebook-ready-felirat',
+    leiras: 'Gemini Notebook (NotebookLM): „Ready” jelvény / „Processing → Ready” állapot — a hivatalos súgó ilyen feliratot nem ismer (support.google.com/notebooklm; 12-30).',
+    javitas: 'Gemini Notebook help describes no "Ready" badge or "Processing" status. Say that the source appears in the Sources panel, or the finished audio appears in the Studio panel.',
+    szovegben: /Gemini Notebook|NotebookLM/u,
+    nyelvek: {
+      en: { mind: [/["“]Ready[,.]?["”]/u, /badge|status|change|Processing/iu] },
+      hu: { mind: [/["“„](?:Ready|Kész)["”]/u, /jelvény|jelzés|állapot|várd meg/iu] },
+      es: { mind: [/["“«]Ready["”»]/u, /insignia|estado|cambiar/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',
