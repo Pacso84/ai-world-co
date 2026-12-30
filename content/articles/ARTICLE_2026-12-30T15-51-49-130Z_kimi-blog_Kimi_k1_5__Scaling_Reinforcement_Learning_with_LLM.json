@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "written_at": "2026-12-30T15:52:31.875Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0050872,
+    "original_draft": "2026-12-30T15-51-49-130Z_kimi-blog_Kimi_k1_5__Scaling_Reinforcement_Learning_with_LLM.json",
+    "source_id": "kimi-blog",
+    "source_name": "Kimi / Moonshot AI (hivatalos, blog-listaoldal)",
+    "source_link": "https://www.kimi.com/en/blog/kimi-k1-5",
+    "source_links": [
+      "https://www.kimi.com/en/blog/kimi-k1-5",
+      "https://www.kimi.com/en/blog/kimi-vl",
+      "https://www.kimi.com/en/blog/kimi-researcher"
+    ],
+    "source_snippet_len": 655,
+    "source_text_via": [
+      "html",
+      "html",
+      "html"
+    ],
+    "source_text_len": 20014,
+    "source_text_key": "602ea83460d43b29",
+    "source_overlap_words": 13,
+    "merged_from": 3,
+    "merged_theme": "Kimi AI models (k1.5, VL, Researcher)",
+    "trend": null,
+    "termek_hir": true,
+    "status": "published",
+    "published_at": "2026-12-30T15:53:26.895Z",
+    "slug": "kimi-s-new-ai-models-what-a-128k-context-window-and-sharper-image-read",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 787
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": null,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Well-structured explainer with consistent company attribution, plain-language definitions of technical terms, and a practical What this means for you section. Specific facts (128K tokens, 3.2MP images, temperature settings, Humanity's Last Exam score) trace to the source. Reader value is high with actionable next steps.",
+      "_aiCost": 0.0032466,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "pairing_checked": true,
+    "pairing_checked_at": "2026-12-30T15:55:00.650Z",
+    "guide_worthy": false,
+    "pairing_reason": "Article describes research results (k1.5, Kimi-Researcher) and model announcements without naming a specific, usable product feature with a clear action path for everyday users",
+    "image_v": 2,
+    "image_at": "2026-12-30T15:55:31.266Z",
+    "seo": {
+      "keywords": [
+        "kimi ai new model",
+        "kimi vl 128k context window",
+        "kimi image reading 3.2 million pixels",
+        "kimi researcher web search",
+        "kimi k1.5 reinforcement learning",
+        "moonshot ai kimi model",
+        "kimi vision language model"
+      ],
+      "seo_title": "Kimi's New AI Model: 128K Context and Image Reading",
+      "meta_description": "Moonshot AI says Kimi-VL handles up to 128K tokens of input. Its 2506 version reads images up to 3.2 million pixels, according to the company.",
+      "keresesek": [
+        "kimi ai new model"
+      ],
+      "cel": "kimi ai new model",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-30T15:56:52.947Z"
+    },
+    "fact_verified_at": "2026-12-30T16:04:23.462Z"
+  },
+  "article_markdown": "---\ntitle: \"Kimi's New AI Models: What a 128K Context Window and Sharper Image Reading Mean for You\"\nsubtitle: \"Moonshot AI's Kimi models can take in very long inputs and read very large images. Here's what that means in everyday use.\"\ncategory: \"explainer\"\naudience: \"personal\"\nread_time_minutes: 4\ntags: [\"kimi\", \"multimodal-ai\", \"long-context\", \"ai-models\", \"getting-started\"]\n---\n\n# Kimi's New AI Models: What a 128K Context Window and Sharper Image Reading Mean for You\n\n> **In short:** Moonshot AI says its open-source Kimi-VL model can handle inputs up to 128K tokens and read ultra-high-resolution images. Its 2506 thinking version uses about 20% less \"thinking\" text to reach its answers. Two other Kimi projects, k1.5 and Kimi-Researcher, are research results about how AI learns and searches the web.\n\nKimi-VL can take in up to 128K tokens of material in one go, and its 2506 version reads images up to 3.2 million pixels.\n\n## Kimi-VL reads long inputs and very detailed images\n\nKimi-VL is a vision-language model, which means it can work with both text and pictures in the same conversation. The company describes it as an efficient, open-source model built on a design called Mixture-of-Experts (a setup where the model is split into specialized parts, and only some of them work on each task). Moonshot AI says only about 2.8 billion of its parameters (the adjustable numbers that store what the model has learned) are active in its language part at a time.\n\nTwo capabilities stand out for everyday users:\n\n- **A 128K context window.** A context window is how much material the model can look at in one go. The company says 128K lets Kimi-VL process \"long and diverse inputs.\" Tokens are the small chunks of text an AI reads, so think of this as a very large working desk.\n- **Ultra-high-resolution images.** Moonshot AI says its vision encoder, called MoonViT, is built to see fine detail. The 2506 version supports images up to 3.2 million total pixels, which the company gives as 1792 by 1792, and says that is four times the original release.\n\nDetail matters most for screenshots, dense charts, scanned pages and small print, where a low-resolution model often misses the words.\n\n## The 2506 version thinks in fewer words\n\nSome AI models write out a long chain of reasoning before they answer. The company calls this \"thinking,\" and it can make answers slower and longer. Moonshot AI says its Kimi-VL-A3B-Thinking-2506 version reaches better accuracy on multimodal reasoning tests while, on average, using about 20% less thinking length.\n\nThe company also says the 2506 version handles general image understanding and video, not only thinking tasks. Those are its claims, measured on its own test choices.\n\n## Kimi k1.5 and Kimi-Researcher show how the models learn\n\nThese two projects are less about what you type in and more about how the models get better.\n\n**Kimi k1.5** uses reinforcement learning, a training method where the AI is rewarded for good answers and learns from the whole attempt. The company reports that stretching the context length used in this training kept improving performance. Its announcement also describes the model as working with both text and vision data.\n\n**Kimi-Researcher** is described as an autonomous agent (an AI that can plan steps and use tools on its own) that focuses on searching the web and reasoning through the results. According to Moonshot AI, it takes an average of 23 reasoning steps and explores over 200 URLs per task. The company reports a 26.9% score on Humanity's Last Exam, a very hard test, and notes that search tools can change over time and affect results. That last detail is the catch: the same question may give different answers later.\n\n## What this means for you\n\n- **Long documents and detailed images become more practical.** If you work with contracts, school readings or long reports, a model with a 128K context window can hold far more of the material at once. Check the answers against the original, especially for dates and numbers.\n- **Research agents still need your judgment.** Kimi-Researcher's results depend on the web sources it finds, so click through and confirm anything you plan to rely on.\n- **Where to try Kimi-VL:** the company's Hugging Face page hosts a chat demo that combines thinking, image understanding and document work. Running the model yourself requires a developer setup, which the company describes in its documentation.\n\n- **If you already use it**: the company recommends a temperature (a setting that controls how varied the answers are) of 0.8 for the thinking models and 0.2 for the instruct models, which are built for direct answers.",
+  "original_title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs"
+}
