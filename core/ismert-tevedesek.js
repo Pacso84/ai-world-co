@@ -1175,6 +1175,47 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'microsoft-copilot-pro-csomag',
+    leiras: 'Microsoft Copilot: „személyes használatra a Copilot Pro csomag kell” — a külön Copilot Pro megszűnt; Microsoft 365 Personal/Family (MI-kreditekkel), Premium vagy céges csomag kell (support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel, 12-30). A GitHub Copilot Pro más termék, az él.',
+    javitas: 'Do not send readers to a "Copilot Pro" plan from Microsoft. Copilot in the Office apps needs Microsoft 365 Personal or Family (with AI credits), Microsoft 365 Premium, or an eligible work or school plan. (GitHub Copilot Pro is a different, existing plan.)',
+    szovegben: /Microsoft/u,
+    nyelvek: { '*': { mind: [/Copilot Pro(?![\p{L}+])/u, /Microsoft|personal use|személyes használatra|uso personal/iu],
+      nem: [/GitHub/u, /retired|discontinued|folded|megszűn|megszüntet|beolvaszt|retiró|integró|former|korábbi/iu] } }
+  },
+  {
+    id: 'copilot-word-nem-formaz',
+    leiras: 'Word: „a Copilot csak a szöveggel dolgozik, a formázással, stílusokkal nem” — a Copilot a Wordben formáz is (support.microsoft.com/en-us/word/copilot/edit-rewrite-content: „create, refine, format”; 12-30).',
+    javitas: 'Copilot in Word can also format and restructure a document (where editing is available). Do not claim it works only on text; you may add that Clear All Formatting on the Home tab does it without AI.',
+    szovegben: /Copilot/u,
+    nyelvek: {
+      en: { mind: [/Copilot (?:only )?works (?:only )?on (?:the )?text, not on/iu] },
+      hu: { mind: [/Copilot (?:csak )?(?:a )?szöveggel dolgozik, nem (?:a )?/iu] },
+      es: { mind: [/Copilot (?:solo )?trabaja (?:solo )?(?:sobre|con) el texto, no (?:sobre|con)/iu] }
+    }
+  },
+  {
+    id: 'copilot-powerpoint-kitalalt-vazlatgomb',
+    leiras: 'PowerPoint: kitalált „Add to presentation” gomb és „Generating outline…” üzenet a Copilot-panelen — a Copilot a kérés után közvetlenül diákat készít (support.microsoft.com/en-us/powerpoint/copilot/create-a-new-presentation-with-copilot-in-powerpoint; 12-30).',
+    javitas: 'Copilot in PowerPoint may ask clarifying questions, then creates the slides itself. Do not describe an "Add to presentation" button or a "Generating outline…" message.',
+    szovegben: /Copilot[\s\S]*PowerPoint|PowerPoint[\s\S]*Copilot/u,
+    nyelvek: {
+      en: { mind: [/Add to presentation(?:\*\*)? button|["“]Generating outline(?:…|\.\.\.)/iu] },
+      hu: { mind: [/Hozzáadás a (?:prezentációhoz|bemutatóhoz)(?:\*\*)? gomb|„Vázlat (?:generálása|létrehozása)(?:…|\.\.\.)/iu] },
+      es: { mind: [/botón (?:\*\*)?(?:Agregar|Añadir) a la presentación|["“«]Generando esquema(?:…|\.\.\.)/iu] }
+    }
+  },
+  {
+    id: 'copilot-office-ingyen-alapfunkcio',
+    leiras: 'Word/Excel/PowerPoint: „Copilot-licenc nélkül is mennek az alapfunkciók (vázlat, diacím)” — az Office-appok Copilotjához jogosult Microsoft 365-előfizetés kell (support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word; 12-30).',
+    javitas: 'Copilot inside Word, Excel and PowerPoint needs an eligible Microsoft 365 subscription. Without one, the reader can use the Copilot app or copilot.com, not "basic features" inside the Office app.',
+    szovegben: /Copilot/u,
+    nyelvek: {
+      en: { mind: [/(?:don['’]t have (?:it|one|a license)|without (?:it|one|a license))[^.]*basic (?:Copilot )?features/iu] },
+      hu: { mind: [/(?:ha nincs ilyened|licenc nélkül)[^.]*alapfunkció/iu] },
+      es: { mind: [/(?:si no la tienes|sin (?:ella|licencia))[^.]*funciones básicas/iu] }
+    }
+  },
+  {
     id: 'ollama-wsl-kell',
     leiras: 'Az Ollamához Windowson WSL kell — nem: natív Windows-program, Windows 10 22H2-től, rendszergazdai jog nélkül (docs.ollama.com/windows; 12-29 élő cikkben).',
     javitas: 'Ollama is a native Windows app (Windows 10 22H2 or newer). It does not need WSL or administrator rights.',

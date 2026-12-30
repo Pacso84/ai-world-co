@@ -305,4 +305,20 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   assert.ok(src.includes('if (masNyelven(body, kertNyelv)) return { reason: FAIL.WRONG_LANGUAGE'), 'mentés előtt bekötve');
 }
 
+// ── SZERKESZTŐI MEGJEGYZÉS A SZÖVEGBEN (2026-12-30): egy magyar útmutató alcíme és „Röviden” doboza is ilyen volt ──
+{
+  for (const v of ['Másolásgátló-barát tipp: a fenti alcím csak a szerkesztőségnek szól, a tényleges oldalon ne jelenjen meg.',
+    '> **Röviden:** Másolásgátló-barát alcím – ezt a cikkben ne használd, csak a fenti TITLE/SUBTITLE mezőkben.',
+    'Este subtítulo es solo para la redacción.']) assert.equal(looksLikePromptLeak(v), true, 'szivárgás: ' + v);
+  for (const v of ['**Nevezd meg, mi ne jelenjen meg.** „Ne legyen plusz ujj, ne legyen torz szöveg”', '**Nombra lo que no debe aparecer.**',
+    'Nyisd meg a fordítót, és válaszd ki a nyelvet.']) assert.equal(looksLikePromptLeak(v), false, 'jogos szöveg: ' + v);
+  const dir = new URL('../content/translations/', import.meta.url), { readdirSync } = await import('node:fs');
+  const rossz = [];
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+    const T = JSON.parse(readFileSync(new URL(encodeURIComponent(f), dir), 'utf-8'));
+    for (const l of ['hu', 'es']) if (typeof T[l] === 'string' && looksLikePromptLeak(T[l])) rossz.push(l + ' ' + f);
+  }
+  assert.deepEqual(rossz, [], 'élő fordításban a fordító saját megjegyzése látszik');
+}
+
 console.log('✅ translation-guard.test: minden átment');

@@ -801,6 +801,30 @@ await t('🕳️ 12-26 találgató útmutatók: megszűnt Cohere-funkciók, Grok
   nincs('Your custom instructions apply to new responses, including in existing conversations.', 'en');
 });
 
+await t('🟦 12-30: Microsoft Copilot — Copilot Pro csomag, „nem formáz”, kitalált PowerPoint-gomb, ingyenes alapfunkció (valódi élő mondatok)', () => {
+  van('microsoft-copilot-pro-csomag', 'A paid Microsoft 365 subscription that includes Copilot (Copilot Pro for personal use, or Copilot for Microsoft 365 for business).', 'en');
+  van('microsoft-copilot-pro-csomag', 'Olyan fizetős Microsoft 365-előfizetés, amely tartalmazza a Copilotot (személyes használatra a Copilot Pro, üzleti használatra pedig a Copilot for Microsoft 365).', 'hu');
+  van('microsoft-copilot-pro-csomag', 'Si quieres generar más, echa un vistazo al plan de pago **Microsoft Copilot Pro**.', 'es');
+  nincs('For personal use, Microsoft retired the separate Copilot Pro add-on and folded it into **Microsoft 365 Premium**.', 'en');
+  nincs('Személyes használatra a Microsoft megszüntette a külön Copilot Pro kiegészítőt.', 'hu');
+  nincs('Para uso personal, Microsoft retiró el complemento Copilot Pro y lo integró en **Microsoft 365 Premium**.', 'es');
+  nincs('GitHub is owned by Microsoft. GitHub Copilot Pro raises the monthly allowance.', 'en');
+  van('copilot-word-nem-formaz', "Copilot works on text, not on Word's visual styles.", 'en');
+  van('copilot-word-nem-formaz', 'A Copilot szöveggel dolgozik, nem a Word vizuális stílusaival.', 'hu');
+  van('copilot-word-nem-formaz', 'Copilot trabaja sobre el texto, no sobre los estilos visuales de Word.', 'es');
+  nincs('Copilot in Word can also format, if editing is available in your version.', 'en');
+  const pp = 'Open Copilot in PowerPoint. ';
+  van('copilot-powerpoint-kitalalt-vazlatgomb', pp + 'Click the **Add to presentation** button under the outline in the Copilot pane.', 'en');
+  van('copilot-powerpoint-kitalalt-vazlatgomb', pp + 'Copilot will process your request and show a message like “Generating outline…” in the pane.', 'en');
+  van('copilot-powerpoint-kitalalt-vazlatgomb', pp + 'Kattints a **Hozzáadás a prezentációhoz** gombra a vázlat alatt a Copilot panelen.', 'hu');
+  van('copilot-powerpoint-kitalalt-vazlatgomb', pp + 'Haz clic en el botón **Agregar a la presentación** debajo del esquema en el panel de Copilot.', 'es');
+  nincs(pp + 'Copilot may ask a few questions, then it creates the slides.', 'en');
+  van('copilot-office-ingyen-alapfunkcio', 'Some Copilot features need a license. If you don’t have it, you’ll still be able to use basic Copilot features like generating outlines and slide titles.', 'en');
+  van('copilot-office-ingyen-alapfunkcio', 'A Copilothoz licenc kell. Ha nincs ilyened, akkor is használhatod az alapfunkciókat, például a vázlat- és diacím-készítést.', 'hu');
+  van('copilot-office-ingyen-alapfunkcio', 'Copilot requiere licencia. Si no la tienes, podrás usar igualmente las funciones básicas, como generar esquemas.', 'es');
+  nincs("A free Microsoft account isn't enough for Copilot inside PowerPoint.", 'en');
+});
+
 await t('🧾 minden tévedésnek van legalább egy pozitív példája ebben a tesztben', () => {
   // a lejárt szabályt (ervenyes = false) a pozitív példája sem fogja → az nem hiány
   const hiany = TEVEDESEK.filter(x => ervenyes(x)).map(x => x.id).filter(id => !lefedett.has(id));

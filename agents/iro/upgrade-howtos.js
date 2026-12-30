@@ -70,7 +70,7 @@ import { ask } from '../../core/ai-router.js';
 import { HOWTO_RANGE } from '../../core/article-length.js';
 // ── KAPUK (2026-09-08) — lásd a „MI HIÁNYZOTT INNEN" szakaszt lentebb ──
 import { truthGate } from '../../core/truth-gate.js';
-import { felujitasKifogas } from '../../core/upgrade-gate.js';
+import { felujitasKifogas, kezzelEllenorzott } from '../../core/upgrade-gate.js';
 // ── FRISSÍTÉS, HA AZ ESZKÖZ VÁLTOZIK (2026-09-27) — core/guide-freshness.js ──
 import { frissitendok, nincsValtozas } from '../../core/guide-freshness.js';
 import { hirekBetolt, hirBlokk } from '../../core/guide-sources.js';
@@ -288,6 +288,7 @@ function candidates() {
     const md = j.article_markdown || '';
     if (!md || coversPromise(md)) continue;
     if ((j._meta?.howto_upgrade_attempts || 0) >= MAX_ATTEMPTS) continue;
+    if (kezzelEllenorzott(j._meta)) continue;   // 🔒 12-30: kézzel / forrásból ellenőrzött cikk marad, ahogy van
     // 🧯 FÉK (2026-11-12): útmutatót, amelynek eszközéhez nincs jóváhagyott súgó, nem írunk át emlékezetből.
     // (A HÍR más: azt a teljes forrásszövegből írjuk át, lásd main() — arra a fék nem vonatkozik.)
     if (utmutatoE(f, j)) {

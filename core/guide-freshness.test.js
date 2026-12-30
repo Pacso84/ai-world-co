@@ -51,6 +51,12 @@ t('az ELLENŐRIZVE / FRISSÍTVE jelölés után ugyanarra a hírre nem kérdez r
   assert.equal(utolsoValtozas({ published_at: nap(40), howto_upgraded_at: nap(5) }), Date.parse(nap(5)));
 });
 
+t('🔒 (12-30) a kézi, súgó szerinti ellenőrzés UTÁN a nála régebbi hír nem indít átírást, az újabb igen', () => {
+  assert.equal(frissitendok([{ ...G1, meta: { ...G1.meta, fact_checked_at: nap(1) } }], HIREK, MOST).length, 0);
+  assert.equal(frissitendok([{ ...G1, meta: { ...G1.meta, fact_checked_at: nap(5) } }], HIREK, MOST).length, 1);
+  assert.equal(frissitendok([{ ...G1, meta: { ...G1.meta, fact_checked_at: nap(1), fact_check_flag: 'téves' } }], HIREK, MOST).length, 1);
+});
+
 t(`🔑 naponta legfeljebb ${FRISS_NAPI} frissítés (a költség miatt)`, () => {
   const maiKesz = utm('K.json', 'x', 'ChatGPT', { published_at: nap(90), fresh_updated_at: new Date(MOST - 3600e3).toISOString() });
   assert.equal(maiFrissitesek([maiKesz], MOST), 1);

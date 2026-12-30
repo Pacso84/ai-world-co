@@ -20,11 +20,8 @@ const t = (nev, fn) => {
 };
 console.log('🧪 SEO-agent v2 logika\n');
 
-const MEET_SLUG = 'how-to-find-your-google-meet-recordings-transcripts-and-notes';
-const meetFajl = readdirSync(join(ROOT, 'content', 'articles')).find(f => {
-  try { return JSON.parse(readFileSync(join(ROOT, 'content', 'articles', f), 'utf-8'))._meta?.slug === MEET_SLUG; } catch { return false; }
-});
-const MD = JSON.parse(readFileSync(join(ROOT, 'content', 'articles', meetFajl), 'utf-8')).article_markdown;
+// RÖGZÍTETT másolat (12-30): az élő cikket a robot átírhatja — akkor a teszt az ÉLŐ szöveg miatt bukna, nem a kód miatt.
+const MD = readFileSync(join(ROOT, 'core', 'fixtures', 'meet-cikk-2026-12-29.md'), 'utf-8');
 
 t('seoBemenet: a valódi Meet-cikk részei', () => {
   const b = seoBemenet(MD);

@@ -108,4 +108,15 @@ export function felujitasKifogas({ regiMd, ujMd, fedez, fedezIndok = '', hir = f
   return null;
 }
 
-export default { felujitasKifogas };
+/**
+ * 🔒 KÉZZEL / FORRÁSBÓL ELLENŐRZÖTT cikk — a felújító NEM írja át (2026-12-30).
+ * MIÉRT: 12-29-én kézzel, a hivatalos közleményből javítottuk a Google Meet-cikket; másnap reggel a felújító
+ * „túl rövid” címen újraírta, és a kézi hu/es fordítást is törölte. A rövid, de igaz szöveg jobb, mint a hosszabbra írt.
+ * A megjelölt (`fact_check_flag`) cikk nem ellenőrzött: azt továbbra is javíthatja.
+ */
+export function kezzelEllenorzott(meta) {
+  const m = meta || {};
+  return Boolean(m.manual_fix_note || (m.fact_checked_at && !m.fact_check_flag));
+}
+
+export default { felujitasKifogas, kezzelEllenorzott };

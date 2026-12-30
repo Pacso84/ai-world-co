@@ -21,7 +21,7 @@ import assert from 'assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { felujitasKifogas } from './upgrade-gate.js';
+import { felujitasKifogas, kezzelEllenorzott } from './upgrade-gate.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -239,6 +239,17 @@ t('🔑 a `hold` NEM számít bukott próbálkozásnak', () => {
   assert.ok(holdNal < szamlaloNal, 'a `hold` ág a számláló UTÁN van — a visszatartás rovásnak számítana');
   const kozte = forras.slice(holdNal, szamlaloNal);
   assert.ok(/continue;/.test(kozte), 'a `hold` ág nem lép ki a számláló előtt');
+});
+
+t('🔒 A HIBA (12-30): a kézzel / forrásból ellenőrzött cikket a felújító nem írja át', () => {
+  // a Meet-cikk valódi jelölése a 12-29-i kézi javítás után
+  assert.equal(kezzelEllenorzott({ status: 'published', fact_checked_at: '2026-12-29T17:15:52.861Z' }), true);
+  assert.equal(kezzelEllenorzott({ manual_fix_note: '2026-12-30: átírva a súgó szerint' }), true);
+  assert.equal(kezzelEllenorzott({ fact_checked_at: '2026-12-29T17:15:52.861Z', fact_check_flag: 'téves' }), false, 'a megjelölt cikk javítható marad');
+  assert.equal(kezzelEllenorzott({ status: 'published' }), false);
+  assert.equal(kezzelEllenorzott(undefined), false);
+  const jeloltek = forras.slice(forras.indexOf('function candidates()'), forras.indexOf('async function main()'));
+  assert.ok(/if \(kezzelEllenorzott\(j\._meta\)\) continue;/.test(jeloltek), 'a felújító válogatása nem kérdezi meg a zárat');
 });
 
 console.log(`\n${bukott === 0 ? '✅' : '❌'} upgrade-gate.test: ${pass} rendben, ${bukott} bukott`);

@@ -221,7 +221,16 @@ const LEAK_PATTERNS = [
   /→\s*(?:Hungarian|Spanish|German|French|English)\s+native\s+headline/i,
   /^\s*(?:TITLE|SUBTITLE|BODY):\s*$/m,                      // a kimeneti formátum címkéi
   /\b(?:Let me (?:also|now|first|check|double)|I need to add|I should (?:also|check))\b/,
-  /\bEXACTLY this format\b/i
+  /\bEXACTLY this format\b/i,
+  // 2026-12-30, élő eset (PowerPoint-útmutató, magyar): az alcím „Másolásgátló-barát tipp: a fenti alcím csak a
+  // szerkesztőségnek szól, a tényleges oldalon ne jelenjen meg.” volt, a „Röviden” doboz „…csak a fenti
+  // TITLE/SUBTITLE mezőkben”. Csak a saját munkánkra utaló, teljes fordulatok — a „mi ne jelenjen meg” jogos szöveg.
+  /másolásgátló-barát/i,
+  /\bTITLE\s*\/\s*SUBTITLE\b/,
+  /(?:cím|szöveg|megjegyzés|mondat) csak a szerkesztőségnek szól/i,
+  /(?:az? (?:tényleges |kész )?oldalon|a cikkben) ne (?:jelenjen meg|használd)/i,
+  /(?:subtítulo|título|texto|nota) (?:es )?solo para la redacción/i,
+  /no debe aparecer en la página/i
 ];
 
 /**

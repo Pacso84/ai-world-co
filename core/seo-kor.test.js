@@ -12,7 +12,7 @@ const cikk = slug => { for (const f of readdirSync(D)) if (f.endsWith('.json')) 
 let pass = 0, bukott = 0;
 const t = async (nev, fn) => { try { await fn(); pass++; console.log('  ✅ ' + nev); } catch (e) { bukott++; console.log('  ❌ ' + nev + '\n     ' + String(e.message).slice(0, 300)); } };
 
-const MD = cikk('how-to-find-your-google-meet-recordings-transcripts-and-notes');
+const MD = readFileSync(join(ROOT, 'core', 'fixtures', 'meet-cikk-2026-12-29.md'), 'utf-8');   // rögzített másolat (12-30: az élő cikket a robot átírta)
 const b = seoBemenet(MD);
 const LEIRAS = 'Google Meet saves recordings, transcripts and notes in the meeting organizer\'s Google Drive. Check the Meet Recordings folder first, then the calendar event.';
 const google = { talalat: ['where to find google meet recordings', 'google meet recordings location', 'google meet recordings folder'].map((kifejezes, hely) => ({ kifejezes, hely, mag: 'google meet recordings' })) };

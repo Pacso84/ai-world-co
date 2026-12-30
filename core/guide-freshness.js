@@ -27,9 +27,9 @@ export const FRISS_MIN_KOZOS = 2;
 export const REGI_NAP = 90;        // ennyi napja nem változott útmutató „régi"
 export const REGI_HIR_NAP = 90;    // a régi útmutatónál ennyi napos hír is számít (= a hír-megőrzés)
 
-/** Mikor változott utoljára az útmutató szövege (megjelenés / felújítás / frissítés). */
+/** Mikor változott utoljára az útmutató szövege (megjelenés / felújítás / frissítés / 12-30 óta a kézi, súgó szerinti ellenőrzés is). */
 export function utolsoValtozas(meta = {}) {
-  return [meta.published_at, meta.howto_upgraded_at, meta.fresh_updated_at, meta.fresh_checked_at]
+  return [meta.published_at, meta.howto_upgraded_at, meta.fresh_updated_at, meta.fresh_checked_at, meta.fact_check_flag ? null : meta.fact_checked_at]
     .map(x => Date.parse(x || '')).filter(Number.isFinite).reduce((a, b) => Math.max(a, b), 0);
 }
 
