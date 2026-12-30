@@ -838,6 +838,20 @@ await t('🐙 12-30: GitHub Copilot (4 útmutató): felesleges bővítmény-tele
   nincs(g + 'Paid individual plans such as Copilot Pro include a larger monthly allowance of AI credits.', 'en');
 });
 
+await t('💬 12-30: Meta AI (5 útmutató): fordítás a közös csevegésben és „nem látja a régi üzeneteket” — a régi cikkek valódi mondatai', () => {
+  const m = 'Messenger, WhatsApp. ';
+  van('messenger-forditas-kozos-chatben', m + '**In short:** Open the Messenger chat, mention @Meta AI, and ask it to translate the message.', 'en');
+  van('messenger-forditas-kozos-chatben', m + "Pick the most recent chat with a message you can't quite read, and type `@Meta AI translate this to English` followed by the message.", 'en');
+  van('messenger-forditas-kozos-chatben', m + '**Röviden:** Nyisd meg a Messenger-csevegést, írd be @Meta AI, és kérd meg, hogy fordítsa le az üzenetet.', 'hu');
+  van('messenger-forditas-kozos-chatben', m + 'Elige el chat más reciente con un mensaje que no acabas de entender y escribe `@Meta AI traduce esto al español` seguido del mensaje.', 'es');
+  nincs(m + 'Why not simply type @Meta AI in the conversation with your friend? Because your question and the answer would appear there, visible to everyone.', 'en');
+  nincs(m + 'Tartsd lenyomva az üzenetet, koppints a Továbbiak, majd a Fordítás elemre. A @Meta AI válaszát a közös csevegésben mindenki látja.', 'hu');
+  van('meta-ai-csak-a-megosztottat-latja', m + 'One honest note up front: Meta AI **cannot read old messages you have not shared with it**.', 'en');
+  van('meta-ai-csak-a-megosztottat-latja', m + 'Egy őszinte megjegyzés: a Meta AI **nem tudja elolvasni a korábbi üzeneteket, amelyeket nem osztottál meg vele**.', 'hu');
+  van('meta-ai-csak-a-megosztottat-latja', m + 'Un aviso: Meta AI **no puede leer mensajes antiguos que no le hayas compartido**.', 'es');
+  nincs(m + 'In group chats, mentioning @Meta AI shares the messages from the past 30 days with Meta AI in countries where this feature is available.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');

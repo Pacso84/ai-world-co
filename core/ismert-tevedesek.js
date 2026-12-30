@@ -1237,6 +1237,26 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'messenger-forditas-kozos-chatben',
+    leiras: 'Messenger: „írd be a közös csevegésbe, hogy @Meta AI translate this” — a kérést és a választ mindenki látja, csoportban 30 nap üzenete is a Meta AI-hoz kerülhet; van beépített fordítás: hosszú nyomás → More → Translate (facebook.com/help/messenger-app/329901696451149 és /671966618200379; 12-30).',
+    javitas: 'To translate a Messenger message: tap and hold it, tap More, then Translate. Do not tell readers to type "@Meta AI translate this" in the shared chat — everyone there sees the request and the answer. For tone or idioms, use a separate chat with Meta AI.',
+    szovegben: /Messenger/u,
+    nyelvek: {
+      '*': { mind: [/@Meta AI[`*,]*\s[^.\n]{0,40}(?:\btranslate (?:this|the message)|fordítsa le az üzenetet|\btraduce esto|traduzca el mensaje)/iu], nem: [/\b(?:don['’]t|do not|instead of)\b|ne írd|\bno (?:escribas|preguntes)/iu] }
+    }
+  },
+  {
+    id: 'meta-ai-csak-a-megosztottat-latja',
+    leiras: 'Meta AI: „nem tudja elolvasni a régi üzeneteket, amelyeket nem osztottál meg vele” — a Messenger csoportjaiban a @Meta AI megemlítése az elmúlt 30 nap üzeneteit is megosztja vele, ahol ez él; a WhatsApp pedig maga foglalja össze az olvasatlan üzeneteket (facebook.com/help/messenger-app/671966618200379, faq.whatsapp.com/9004571389643912; 12-30).',
+    javitas: 'Do not claim Meta AI "cannot read old messages you have not shared". In Messenger group chats, mentioning @Meta AI can share the past 30 days of messages with it, and WhatsApp can summarize unread messages (tap the unread marker) where available.',
+    szovegben: /Messenger|WhatsApp/u,
+    nyelvek: {
+      en: { mind: [/Meta AI[^.\n]{0,20}(?:cannot|can['’]t) read (?:old|earlier|previous) messages/iu] },
+      hu: { mind: [/Meta AI[^.\n]{0,20}nem tudja (?:el)?olvasni a (?:korábbi|régi) üzenet/iu] },
+      es: { mind: [/Meta AI[^.\n]{0,20}no puede leer (?:los )?mensajes (?:antiguos|anteriores)/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',
