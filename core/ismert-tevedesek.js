@@ -1299,6 +1299,24 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'ideogram-4-0-character',
+    leiras: 'Ideogram: „a Character funkció az Ideogram 4.0 része” — a hivatalos súgó szerint a mentett karakter az Ideogram 3.0 Character alkalmazásban működik, a 4.0 mintaképet sem fogad (docs.ideogram.ai/organize-and-share/characters, …/create/reference-images; 12-30).',
+    javitas: 'Saved characters work in the Ideogram 3.0 Character app (Library → Characters). Ideogram 4.0 accepts no reference images; for reference images use Ideogram 4.6 or 4.5.',
+    szovegben: /Ideogram/u,
+    nyelvek: {
+      '*': { mind: [/\bCharacter\b/u, /Ideogram 4\.0/u], nem: [/Ideogram 3\.0 Character|doesn(?:'|’)t accept|does not accept|nem fogad|no admite|no acepta/iu] }
+    }
+  },
+  {
+    id: 'gemini-advanced-elofizetes',
+    leiras: 'Gemini: „Gemini Advanced-előfizetés” — ilyen nevű csomag már nincs, a hivatalos súgó Google AI Pro és Google AI Ultra csomagot ismer (support.google.com/gemini/answer/15719111; 12-30).',
+    javitas: 'The "Gemini Advanced" plan no longer exists under that name. Google\'s help pages name the plans Google AI Pro and Google AI Ultra.',
+    szovegben: /Gemini/u,
+    nyelvek: {
+      '*': { mind: [/\bGemini Advanced\b/u], nem: [/formerly|previously|korábbi nev|korábban|antes (?:llamad|Gemini)|anteriormente/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',

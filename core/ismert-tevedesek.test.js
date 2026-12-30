@@ -880,6 +880,18 @@ await t('🦆 12-30: Duck.ai fogad fájlt, a Gemini Notebooknak nincs „Ready�
   nincs('Gemini Notebook. You\'ll know it worked when the finished audio appears in the Studio panel.', 'en');
 });
 
+await t('🦔 12-30: Ideogram 4.0 nem tud Charactert, „Gemini Advanced” csomag nincs — a régi cikkek valódi mondatai', () => {
+  van('ideogram-4-0-character', 'Ideogram\'s Character feature, available in Ideogram 4.0, lets you design a mascot once and reuse that image as a reference.', 'en');
+  van('ideogram-4-0-character', '**Nem nézed meg a modellverziót.** A Character az Ideogram 4.0 része.', 'hu');
+  van('ideogram-4-0-character', 'Acceso a **Ideogram 4.0**, que es la versión del modelo que incluye la función Character, según el anuncio de Ideogram.', 'es');
+  nincs('Ideogram 4.0 doesn\'t accept reference images, so use the Character app.', 'en');
+  nincs('Select Use: the **Ideogram 3.0 Character** app opens with your mascot selected.', 'en');
+  van('gemini-advanced-elofizetes', 'Some advanced features might perform better or offer more depth with a Gemini Advanced subscription, but the core research principles apply to all versions.', 'en');
+  van('gemini-advanced-elofizetes', 'Egyes haladó funkciók Gemini Advanced-előfizetéssel jobban működhetnek, illetve részletesebb eredményt adhatnak.', 'hu');
+  van('gemini-advanced-elofizetes', 'Algunas funciones avanzadas pueden funcionar mejor con una suscripción a Gemini Advanced.', 'es');
+  nincs('Google AI Pro (formerly Gemini Advanced) has higher limits in Gemini.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');
