@@ -5314,6 +5314,11 @@
       "correct": "számla",
       "at": "2026-12-30",
       "mondattal": true
+    },
+    "háttéreltávolító": {
+      "correct": "háttér-eltávolító",
+      "at": "2026-12-30",
+      "mondattal": true
     }
   },
   "review": {
@@ -7153,6 +7158,6 @@
   "scan": {
     "at": "2026-12-30",
     "files": 746,
-    "candidates": 4
+    "candidates": 1
   }
 }
