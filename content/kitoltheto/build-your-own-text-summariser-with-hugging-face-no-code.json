@@ -1,6 +1,6 @@
 {
   "slug": "build-your-own-text-summariser-with-hugging-face-no-code",
-  "keszult": "2026-12-30T04:58:50.245Z",
+  "keszult": "2026-12-30T16:09:45.282Z",
   "promptok": {
     "02dac3b6a7eb": [
       {
@@ -37,6 +37,16 @@
         "eredeti": "Egyesült Államok keleti részén",
         "hely": "a régiód"
       }
+    ],
+    "b09dbd1ea946": [
+      {
+        "eredeti": "kacsacsőrű emlősről",
+        "hely": "a témád"
+      },
+      {
+        "eredeti": "december 29.",
+        "hely": "a dátumod"
+      }
     ]
   },
   "promptok_es": {
@@ -48,6 +58,16 @@
       {
         "eredeti": "Estados Unidos",
         "hely": "tu país"
+      }
+    ],
+    "d527cc766417": [
+      {
+        "eredeti": "ornitorrinco",
+        "hely": "tu tema"
+      },
+      {
+        "eredeti": "29 de diciembre",
+        "hely": "tu fecha"
       }
     ]
   }
