@@ -817,6 +817,27 @@ await t('🟦 12-30 (2. adag): kitalált Word-gomb, „az Excelbe nem ír”, á
   nincs('Az ÁTLAG mindent összead, és elosztja a darabszámmal. A MEDIÁN a középső értéket adja meg.', 'hu');
 });
 
+await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
+  const d = 'DeepSeek is an AI assistant. ';
+  van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');
+  van('deepseek-kitalalt-gomb', d + 'You\'ll see a small section appear, often collapsible, labeled something like "Thought Process" or "Steps Taken".', 'en');
+  van('deepseek-kitalalt-gomb', d + 'Keep the "Deep Think" toggle on for any task that involves planning, problem-solving, or making decisions.', 'en');
+  van('deepseek-kitalalt-gomb', d + 'A kapcsolón az is állhat, hogy „Reasoning Mode", „Plan & Execute", vagy egy kis beállítások ikon alá rejtve található a csevegőmező mellett.', 'hu');
+  van('deepseek-kitalalt-gomb', d + 'Megjelenik egy kis szakasz, gyakran összecsukható, valami ilyen felirattal: „Thought Process" vagy „Steps Taken".', 'hu');
+  van('deepseek-kitalalt-gomb', d + 'Mantén el interruptor de "Deep Think" activado en cualquier tarea que implique planificar, resolver problemas o tomar decisiones.', 'es');
+  nincs(d + 'Near the message box you\'ll find **DeepThink**. With it on, DeepSeek works through the problem before it answers.', 'en');
+  nincs(d + 'In the Gemini app, select the "Deep Think" toggle in the prompt bar.', 'en');
+  van('deepseek-nem-tarolja', 'DeepSeek is excellent at generating text, but it won\'t store your documents or actively edit files outside its interface.', 'en');
+  van('deepseek-nem-tarolja', 'A DeepSeek kiváló szöveget generál, de nem tárolja a dokumentumaidat, és nem szerkeszti őket a felületén kívül.', 'hu');
+  van('deepseek-nem-tarolja', 'DeepSeek es excelente generando texto, pero no almacena tus documentos ni edita archivos fuera de su interfaz.', 'es');
+  nincs('DeepSeek stores data in China and may use what you enter to improve its technology.', 'en');
+  nincs('A DeepSeek Kínában tárolja az adatokat, és azt kéri, hogy érzékeny adatot ne írj be.', 'hu');
+  van('helyi-modell-nem-mentesit', 'You can experiment with copywriting, organize messy data, or draft confidential reports without worrying about breaching client privacy policies or company data protection rules, as no information leaves your device.', 'en');
+  van('helyi-modell-nem-mentesit', 'Bizalmas jelentéseket készíthetsz anélkül, hogy aggódnod kellene az ügyfél adatvédelmi irányelvek vagy a vállalati adatvédelmi szabályok megsértése miatt, mivel semmilyen információ nem hagyja el az eszközödet.', 'hu');
+  van('helyi-modell-nem-mentesit', 'Puedes redactar informes confidenciales sin preocuparte por incumplir las políticas de privacidad del cliente o las normas de protección de datos de la empresa.', 'es');
+  nincs('Local use can help with confidentiality, but it doesn\'t settle every rule. Ask your IT department before you install anything.', 'en');
+});
+
 await t('🟦 12-30: Microsoft Copilot — Copilot Pro csomag, „nem formáz”, kitalált PowerPoint-gomb, ingyenes alapfunkció (valódi élő mondatok)', () => {
   van('microsoft-copilot-pro-csomag', 'A paid Microsoft 365 subscription that includes Copilot (Copilot Pro for personal use, or Copilot for Microsoft 365 for business).', 'en');
   van('microsoft-copilot-pro-csomag', 'Olyan fizetős Microsoft 365-előfizetés, amely tartalmazza a Copilotot (személyes használatra a Copilot Pro, üzleti használatra pedig a Copilot for Microsoft 365).', 'hu');

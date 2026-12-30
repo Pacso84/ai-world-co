@@ -1215,6 +1215,35 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'deepseek-kitalalt-gomb',
+    leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
+    javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',
+    szovegben: /DeepSeek/u,
+    nyelvek: {
+      '*': { mind: [/Reasoning Mode["”»]?, ["“„«]?Plan & Execute|["“„«]Thought Process["”»] (?:or|vagy|o) ["“„«]Steps Taken|["“„«]?Deep Think["”»]? (?:toggle|kapcsoló)|(?:toggle|interruptor)\b[^.]{0,60}Deep Think/iu], nem: [/Gemini|Google/u] }
+    }
+  },
+  {
+    id: 'deepseek-nem-tarolja',
+    leiras: 'DeepSeek: „nem tárolja a dokumentumaidat” — az adatvédelmi tájékoztató szerint a bevitt szöveget és a feltöltött fájlt is gyűjti, Kínában tárolja, és fejlesztésre is használhatja (cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html; 12-30).',
+    javitas: 'DeepSeek does store what you type and upload (in China, according to its privacy policy) and may use it for improvement unless you turn off "Improve the model for everyone". Never write that it does not store documents or chats.',
+    nyelvek: {
+      en: { mind: [/DeepSeek/u, /(?:won['’]t|doesn['’]t|does not|will not|never) (?:store|save|keep) (?:your|any|the) (?:documents?|files?|chats?|data|messages)/iu] },
+      hu: { mind: [/DeepSeek/u, /nem tárolja (?:a|az) (?:dokumentum|fájl|adat|beszélgetés|üzenet)/iu] },
+      es: { mind: [/DeepSeek/u, /no (?:almacena|guarda) (?:tus|sus|los) (?:documentos|archivos|datos|chats|mensajes)/iu] }
+    }
+  },
+  {
+    id: 'helyi-modell-nem-mentesit',
+    leiras: 'Helyben futó modell: „nem kell aggódnod az ügyfél- vagy céges adatvédelmi szabályok miatt” — a helyi futtatásnál az Ollama nem látja az üzenetet, de felhős modellt is kínál, és a céges szabály ettől még érvényes (docs.ollama.com/faq; 12-30).',
+    javitas: 'With a local model, prompts stay on the computer (Ollama also offers cloud models that do not). That does not settle client or company data rules: tell the reader to ask first.',
+    nyelvek: {
+      en: { mind: [/without (?:worrying about|the risk of) breaching (?:client|customer|company)/iu] },
+      hu: { mind: [/anélkül, hogy aggódnod kellene/iu, /adatvédelmi (?:szabály|irányelv)/iu] },
+      es: { mind: [/sin preocuparte por incumplir/iu, /privacidad|protección de datos/iu] }
+    }
+  },
+  {
     id: 'copilot-word-nem-formaz',
     leiras: 'Word: „a Copilot csak a szöveggel dolgozik, a formázással, stílusokkal nem” — a Copilot a Wordben formáz is (support.microsoft.com/en-us/word/copilot/edit-rewrite-content: „create, refine, format”; 12-30).',
     javitas: 'Copilot in Word can also format and restructure a document (where editing is available). Do not claim it works only on text; you may add that Clear All Formatting on the Home tab does it without AI.',
