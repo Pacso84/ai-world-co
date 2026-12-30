@@ -23,6 +23,8 @@ import { torzsSzeles as A, TORZS_BETU } from './egyseges-reel.js';
 import { PALETTA_DB } from './reel-forgatas.js';
 
 export const BIZTOS_ALJA = 1290;
+/** A Facebook automatikus felirata a kép ~60–70%-án ül (12-29, élő Reelen mérve), és a feltöltő nem tudja kikapcsolni. */
+export const FELIRAT_TETO = 1130;
 export const FIGURA_MAPPA = fileURLToPath(new URL('../shared/reel-figura/', import.meta.url));
 
 const X = 90, SZ = 820, FEJ_Y = 300;
@@ -127,6 +129,11 @@ export function chatElrendezes(iv, j) {
   const y1 = 396, h1 = o1.mag + 64, y2 = y1 + h1 + 44, h2 = o2.mag + 56, y3 = y2 + h2 + 44, h3 = 236;
   return { horog, ks, kw, o1, o2, y1, h1, y2, h2, y3, h3, alja: y3 + h3 };
 }
+/** Mennyivel csúszott fel a beszélgetés: a horog elhangzása után a kérés, a végén a zárókártya is a felirat fölé kerül. */
+export function chatGorgetes(iv, e, tt) {
+  const g1 = Math.max(0, e.y2 + e.h2 - FELIRAT_TETO), g2 = Math.max(g1, e.alja - FELIRAT_TETO);
+  return g1 * ki((tt - iv.szegmensek[0].veg) / 0.45) + (g2 - g1) * ki((tt - iv.szegmensek.at(-1).kezd + 0.25) / 0.45);
+}
 function chat(iv, j, t) {
   const p = pillanat(iv, t), c = CHAT[j.paletta % PALETTA_DB], e = chatElrendezes(iv, j), vege = iv.szegmensek.at(-1), tt = p.t;
   const kesz = Math.min(vege.kezd - 0.5, Math.max(iv.szegmensek[0].veg + 0.5, 2.6)), osszK = j.keres.length;
@@ -134,8 +141,8 @@ function chat(iv, j, t) {
   let h = `<g fill="${c.pont}">`; const el = (tt * 26) % 96;
   for (let y = -96; y < H; y += 96) for (let x = 0; x < W + 96; x += 96) h += `<circle cx="${n1(x + ((y / 96) % 2) * 48)}" cy="${n1(y + el)}" r="7"/>`;
   h = teli(c.hat) + h + '</g>';
-  // a beszélgetés felcsúszik, hogy az új buborék a leírás-sáv fölött legyen — mint egy igazi csevegésben
-  const gorg = Math.max(0, e.alja - BIZTOS_ALJA + 10) * ki((tt - vege.kezd + 0.25) / 0.45);
+  // a beszélgetés felcsúszik, hogy az új buborék a FB-felirat fölött legyen — mint egy igazi csevegésben
+  const gorg = chatGorgetes(iv, e, tt);
   let b = nagyit(X, e.y1 + e.h1, 1 + 0.012 * Math.sin(tt * 5), `<rect x="${X - 20}" y="${e.y1}" width="700" height="${n1(e.h1)}" rx="42" fill="#fff"/><path d="M${X - 20} ${n1(e.y1 + e.h1 - 70)}v104l60 -40z" fill="#fff"/>` + szoveg(e.horog, e.o1, X + 18, e.y1 + 30, '#14121f', { allapot: szoAllapot(iv.szegmensek[0], tt, true), jelSzin: tt < iv.szegmensek[0].veg ? c.jel : '' }));
   // a kérés betűnként gépelődik
   const bx = 200, bw = 710, teSz = c.teSz || c.sz; let ker = '';

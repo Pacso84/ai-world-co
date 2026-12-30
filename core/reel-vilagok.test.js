@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { VILAGOK, VILAG_BE, KERUL_DB, valasztVilag, kiosztVilag, kiosztott, memTar, fajlTar } from './reel-forgatas.js';
-import { RAJZOK, vilagSvg, vilagRajzolo, illeszt, cetliHely, nyugtaSorok, chatElrendezes, lepesek, FIGURA_SOR, FIGURA_MAPPA, BIZTOS_ALJA } from './reel-vilagok.js';
+import { RAJZOK, vilagSvg, vilagRajzolo, illeszt, cetliHely, nyugtaSorok, chatElrendezes, chatGorgetes, FELIRAT_TETO, lepesek, FIGURA_SOR, FIGURA_MAPPA, BIZTOS_ALJA } from './reel-vilagok.js';
 import { alkalmasVilagok, vilagJelenet, csalasJelenet } from './egyseges-reel.js';
 import { utmutatoRenderelo, videoLepesDb } from './reel-post.js';
 import { lepesRovid, idovonal, becsultSzavak } from './motion-reel.js';
@@ -90,7 +90,11 @@ test('MINDEN valódi útmutató és reklám minden alkalmas kinézettel kifér a
     const { szegmensek, jelenet } = vilagJelenet({ vilag, paletta: 0 }, a), iv = vonal(szegmensek), h = `${a.slug} [${vilag}]`;
     const jo = (s, w, m, max, o) => assert.ok(!illeszt(szavak(s), w, m, max, o).kilog, h + ': ' + s);
     assert.ok(lepesek(iv).length >= 1 || vilag === 'chat', h);
-    if (vilag === 'chat') { const e = chatElrendezes(iv, jelenet); assert.ok(!e.o1.kilog && !e.o2.kilog, h); assert.ok(e.y2 + e.h2 <= BIZTOS_ALJA, h); assert.ok(e.alja - BIZTOS_ALJA + 10 < e.h1 + 60, h + ': a görgetés a kérést is kivinné'); }
+    if (vilag === 'chat') { const e = chatElrendezes(iv, jelenet); assert.ok(!e.o1.kilog && !e.o2.kilog, h); // 12-30: a FB automatikus felirata ráült a kérés utolsó sorára (12-29, élő Reel) → a kész kérés és a zárókártya fölötte álljon
+      const [horog, vege] = [iv.szegmensek[0], iv.szegmensek.at(-1)], keresKesz = chatGorgetes(iv, e, horog.veg + 0.5), vegen = chatGorgetes(iv, e, vege.kezd + 0.3);
+      assert.equal(chatGorgetes(iv, e, horog.veg - 0.05), 0, h + ': a horog alatt áll a beszélgetés');
+      assert.ok(e.y2 + e.h2 - keresKesz <= FELIRAT_TETO + 1, h + ': a felirat a kérésre ül'); assert.ok(e.alja - vegen <= FELIRAT_TETO + 1, h + ': a felirat a zárókártyára ül');
+      assert.ok(e.y2 - vegen >= 350, h + ': a kérés eleje a fejléc alá csúszik'); }
     if (vilag === 'nyugta') { const n = nyugtaSorok(iv); assert.ok(!n.cim.kilog && n.sorok.every(s => !s.o.kilog), h); assert.ok(384 + n.osszeg + 150 <= BIZTOS_ALJA, h + ': ' + (384 + n.osszeg + 150)); }
     if (vilag === 'cetli') { jo(szegmensek[0].kep, 820, 205, 104, { min: 44 }); const hely = cetliHely(lepesek(iv).length); lepesek(iv).forEach((l, i) => jo(l.szoveg, 455, hely[i].h - 66, 72, { min: 26 })); hely.forEach((x, i) => i && assert.ok(x.y >= hely[i - 1].y + hely[i - 1].h - 2, 'a cetli eltakarja az előzőt')); }
     for (const s of szegmensek) {
