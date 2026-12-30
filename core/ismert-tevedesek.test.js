@@ -892,6 +892,22 @@ await t('🦔 12-30: Ideogram 4.0 nem tud Charactert, „Gemini Advanced” csom
   nincs('Google AI Pro (formerly Gemini Advanced) has higher limits in Gemini.', 'en');
 });
 
+await t('🎨 12-30: Picsart nem offline és nem csak fizetős, az Upscaylben nincs „Download Models” — a régi cikkek valódi mondatai', () => {
+  van('picsart-playground-offline', 'Picsart needs a connection for setup. After that, many of the AI tools run on your own computer, so they keep working offline and your images do not have to leave your machine.', 'en');
+  van('picsart-playground-offline', 'A Picsart telepítéséhez net kell. Utána az AI-eszközök nagy része a saját gépeden fut, tehát offline is működnek, és a képeid nem hagyják el a számítógépedet.', 'hu');
+  van('picsart-playground-offline', 'Picsart necesita conexión para instalarse. Después, muchas de las herramientas de IA se ejecutan en tu propio ordenador, así que siguen funcionando sin conexión.', 'es');
+  nincs('The desktop version also needs a connection, because the models don\'t run on your computer.', 'en');
+  nincs('Az asztali változathoz is kell net, mert a modellek nem a te gépeden futnak.', 'hu');
+  van('upscayl-download-models-gomb', 'Look for a "Download Models" button or an option to manage models in the Upscayl settings.', 'en');
+  van('upscayl-download-models-gomb', 'Az Upscayl ablakban általában találsz egy feltűnő "Open Image" (Kép megnyitása) gombot.', 'hu');
+  van('upscayl-download-models-gomb', 'En la ventana de Upscayl encontrarás un botón prominente etiquetado como "Abrir imagen".', 'es');
+  nincs('In Upscayl, click **Select Image**, or drag the photo into the window.', 'en');
+  van('picsart-kepkeszites-csak-fizetos', 'A Picsart account — sign-up is free, but AI image generation usually requires a paid plan.', 'en');
+  van('picsart-kepkeszites-csak-fizetos', 'Egy Picsart-fiók – a regisztráció ingyenes, de az AI-képgenerálás általában fizetős csomagot igényel.', 'hu');
+  van('picsart-kepkeszites-csak-fizetos', 'Una cuenta de Picsart: registrarte es gratis, pero generar imágenes con IA suele requerir un plan de pago.', 'es');
+  nincs('Picsart allows a limited number of AI images a day for free, and more with a paid plan.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');

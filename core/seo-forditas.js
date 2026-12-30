@@ -60,6 +60,15 @@ function huAlak(cim, nev) {
 }
 
 /**
+ * HONOSÍTOTT TERMÉKNEVEK (12-30): ahol maga a gyártó fordítja le a nevet, ott a helyi név a helyes — az olvasó is arra keres
+ * (support.google.com/photos/answer/6128850 hu/es változata: „Google Fotók”, „Google Fotos”).
+ */
+const HONOSITOTT = {
+  hu: { 'Google Photos': 'Google Fotók' },
+  es: { 'Google Photos': 'Google Fotos' }
+};
+
+/**
  * MÁRKANÉV-KAPU hu/es-re: az angol címben szereplő eszköznév a fordított címben is maradjon meg.
  * A hosszabb név fedi a benne lévő rövidebbet („GitHub Copilot” ⊃ „Copilot”), mint a markaKapu-ban.
  * @returns {string[]} a hiányzó nevek
@@ -68,7 +77,8 @@ export function markaHianyzik(cim, enCim, nyelv, nevek = eszkozNevek()) {
   const c = String(cim || '');
   const angolban = (nevek || []).filter(n => n && n.length >= 3 && szigoru(String(enCim || ''), n));
   const fo = angolban.filter(n => !angolban.some(m => m !== n && m.length > n.length && szigoru(m, n)));
-  return fo.filter(n => !(nyelv === 'hu' ? huAlak(c, n) : szigoru(c, n)));
+  const megvan = n => (nyelv === 'hu' ? huAlak(c, n) : szigoru(c, n));
+  return fo.filter(n => !megvan(n) && !(HONOSITOTT[nyelv]?.[n] && megvan(HONOSITOTT[nyelv][n])));
 }
 
 // Összehasonlítás tilos — a lap saját nyelvén is (spec 0.3).

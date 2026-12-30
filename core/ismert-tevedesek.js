@@ -1317,6 +1317,37 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'picsart-playground-offline',
+    leiras: 'Picsart AI Playground: „az AI-eszközök a saját gépeden futnak, offline is működnek” — a Playground online szolgáltatás kreditekkel, az eredmény a Picsart Drive-ba kerül (picsart.com/ai-playground; 12-30).',
+    javitas: 'Picsart AI Playground is an online service: creations cost credits and are stored in Picsart Drive. Never say that its AI tools run on the user\'s own computer or work offline.',
+    szovegben: /Picsart/u,
+    nyelvek: {
+      en: { mind: [/\bAI tools\b/iu, /run on your own computer|(?:working|work|works) offline/iu], nem: [/(?:don|doesn)(?:'|’)t (?:run|work)|(?:do|does) not (?:run|work)|never|believing/iu] },
+      hu: { mind: [/\bAI-|MI-/u, /saját gépeden fut|offline is működ/iu], nem: [/nem a (?:te|saját) géped|nem fut|azt hiszed/iu] },
+      es: { mind: [/herramientas de IA/iu, /se ejecutan en tu propio ordenador|funcionando sin conexión/iu], nem: [/\bno (?:se ejecutan|funcionan)|creer que/iu] }
+    }
+  },
+  {
+    id: 'upscayl-download-models-gomb',
+    leiras: 'Upscayl: „Download Models” / „Manage Models” gomb és „Open Image” gomb — a programban nincs ilyen: Step 1 „Select Image”, Step 2 „Select AI Model”, a modellek gyárilag benne vannak (Upscayl hivatalos nyelvi fájlja, github.com/upscayl/upscayl; 12-30).',
+    javitas: 'Upscayl has no "Download Models" or "Open Image" button. Use the real labels: Step 1 "Select Image", Step 2 "Select AI Model", Step 3 "Set Output Folder", Step 4 "Upscayl". Remacri, Ultramix and Ultrasharp are non-commercial models.',
+    szovegben: /Upscayl/u,
+    nyelvek: {
+      '*': { mind: [/Download Models|Manage Models|"Open Image"|"Abrir imagen"|"Descargar modelos"/iu], nem: [/there(?:'|’)s no|nincs ilyen|no existe/iu] }
+    }
+  },
+  {
+    id: 'picsart-kepkeszites-csak-fizetos',
+    leiras: 'Picsart: „az MI-képkészítés általában fizetős csomagot igényel” — a hivatalos oldal szerint naponta korlátozott számú kép ingyen készíthető (picsart.com/ai-image-generator; 12-30).',
+    javitas: 'Picsart allows a limited number of AI images per day for free; paid plans raise the limit. Don\'t say that AI image generation usually requires a paid plan.',
+    szovegben: /Picsart/u,
+    nyelvek: {
+      en: { mind: [/AI (?:image generation|tools)/iu, /usually (?:requires a paid plan|sit behind a paid plan)/iu] },
+      hu: { mind: [/\bAI-|MI-/u, /általában fizetős (?:csomagot igényel|előfizetés mögé)/iu] },
+      es: { mind: [/\bIA\b/u, /suele(?:n)? (?:requerir un plan de pago|estar detrás de un plan de pago)/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',

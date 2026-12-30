@@ -50,6 +50,13 @@ t('hu ragozott márkanév elfogadva: Geminiben, Claude-dal, Canvával, ChatGPT-v
   assert.deepEqual(markaHianyzik('Plakát a Canvával', 'Canva Poster', 'hu', ['Canva']), []);
   assert.deepEqual(markaHianyzik('Levél a ChatGPT-vel', 'ChatGPT Letter', 'hu', ['ChatGPT']), []);
 });
+t('12-30: a gyártó által lefordított terméknév is jó (Google Photos → Google Fotók / Google Fotos)', () => {
+  const en = 'Google Photos Magic Eraser: Remove Distractions', nevek = ['Google Photos'];
+  assert.deepEqual(markaHianyzik('Google Fotók Varázsradír: tüntesd el, ami zavar', en, 'hu', nevek), []);
+  assert.deepEqual(markaHianyzik('Borrador mágico de Google Fotos: quita lo que sobra', en, 'es', nevek), []);
+  assert.deepEqual(markaHianyzik('Varázsradír: tüntesd el, ami zavar', en, 'hu', nevek), ['Google Photos']);
+  assert.deepEqual(markaHianyzik('Google Fotos: tüntesd el, ami zavar', en, 'hu', nevek), ['Google Photos']);
+});
 t('hiányzó márkanév → MARKANEV (hu és es)', () => {
   assert.deepEqual(markaHianyzik('Emlékek törlése az MI-ben', 'Gemini Memory', 'hu', ['Gemini']), ['Gemini']);
   assert.deepEqual(markaHianyzik('Recuerdos en Geminis', 'Gemini Memory', 'es', ['Gemini']), ['Gemini']);
