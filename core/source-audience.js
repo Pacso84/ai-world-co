@@ -30,7 +30,7 @@ const LLM_JEL = /\b(introducing|announcing|launch\w*|releas\w*|models?|llms?|lar
 export const LLM_GYARTO_ARANY = 0.3;
 
 // Összehasonlító / listás címek (a user tiltja: 09-26).
-const LISTA = /\b(best|top \d+|\d+ best|vs\.?|versus|alternatives?|compar\w+|ranked|ranking)\b/i;
+const LISTA = /\b(best|top \d+|\d+ best|vs(?!\s+code\b)\.?|versus|alternatives?|compar\w+|ranked|ranking)\b/i;
 
 // KALIBRÁLVA 10-10 a 31 bekapcsolt RSS-forrásunkon + a HubSpot-mintán:
 //   HubSpot b2b 78% · lista 20%   |   a mieink: b2b ≤ 37% (SAP), dev ≤ 30% (together)

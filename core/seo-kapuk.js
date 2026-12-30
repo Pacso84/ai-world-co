@@ -29,7 +29,7 @@ export const CIM_MAX = 60;
 export const LEIRAS_MIN = 120;
 export const LEIRAS_MAX = 158;
 
-const OSSZEHASONLITAS = /\b(best|vs\.?|versus|better than|compared|comparison|alternatives?|top \d+)\b|#1\b/i;
+const OSSZEHASONLITAS = /\b(best|vs(?!\s+code\b)\.?|versus|better than|compared|comparison|alternatives?|top \d+)\b|#1\b/i;
 const SABLON = /\bour (step-by-step|easy|simple|complete|beginner'?s?|quick)\b|\bwith our guide\b|\bin this guide\b/i;
 // 12-27: a leírások 18%-a „Learn how/what…” volt — a keresőben az első szavak számítanak, ott a válasz legyen.
 const LEIRAS_NYITO = /^(learn|see how|discover|find out|this (article|guide)|a (step-by-step |practical |beginner'?s )?guide)\b/i;

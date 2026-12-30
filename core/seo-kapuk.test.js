@@ -48,6 +48,20 @@ t('AR: dollárár a leírásban', () => assert.ok(kapu({ leiras: JO_LEIRAS.slice
 t('AR: kreditszám', () => assert.ok(kapu({ leiras: JO_LEIRAS.slice(0, 120) + ' A clip uses 10 credits.' }).includes('AR')));
 t('OSSZEHASONLITAS: „Best” a címben', () => assert.ok(kapu({ cim: 'Best Way to Find Google Meet Recordings and Notes' }).includes('OSSZEHASONLITAS')));
 t('OSSZEHASONLITAS: „vs”', () => assert.ok(kapu({ cim: 'Google Meet Recordings vs Transcripts: Where to Find' }).includes('OSSZEHASONLITAS')));
+t('OSSZEHASONLITAS: a „VS Code” terméknév nem „versus” (12-30: a GitHub Copilot-útmutatók címét dobta vissza)', () => {
+  assert.ok(!kapu({ cim: 'How to Get Started with GitHub Copilot in VS Code' }).includes('OSSZEHASONLITAS'));
+  assert.ok(kapu({ cim: 'VS Code vs. Another Editor: Where to Find Things' }).includes('OSSZEHASONLITAS'));
+});
+t('a forrásszűrő és a hírgyűjtő listás-cikk mintája sem dobja ki a „VS Code” címet', () => {
+  for (const [f, nev] of [['../agents/rss-scraper/agent.js', 'LISTICLE_MARKERS'], ['./source-audience.js', 'LISTA']]) {
+    const m = readFileSync(new URL(f, import.meta.url), 'utf8').match(new RegExp('const ' + nev + ' = /(.+)/i;'));
+    assert.ok(m, nev + ' nincs meg');
+    const re = new RegExp(m[1], 'i');
+    assert.ok(!re.test('New Copilot features in VS Code this month'), nev);
+    assert.ok(re.test('Gemini vs ChatGPT for homework'), nev);
+    assert.ok(re.test('VS Code vs. another editor'), nev);
+  }
+});
 t('KATTINTASVADASZ: felkiáltójel', () => assert.ok(kapu({ cim: 'Find Your Google Meet Recordings and Notes Fast!' }).includes('KATTINTASVADASZ')));
 t('KATTINTASVADASZ: CSUPA NAGY szó, de az AI/PDF rövidítés nem', () => {
   assert.ok(kapu({ cim: 'Find Google Meet Recordings and Notes, FREE' }).includes('KATTINTASVADASZ'));

@@ -107,6 +107,12 @@ t('összehasonlítás-rés: ártalmatlan szavak NEM buknak (feladat-ige compara/
   for (const cim of ['Kontraszt állítása a Gemini képeinél egyszerűen', 'Topográfiai térkép készítése a Gemini segítségével'])
     assert.ok(!kodokHu(cim).includes('OSSZEHASONLITAS'), cim);
 });
+t('a „VS Code” terméknév nem összehasonlítás (12-30: a kapu a GitHub Copilot-útmutatók hu/es címét dobta vissza)', () => {
+  assert.ok(!kodokHu('GitHub Copilot a VS Code-ban: első lépések').includes('OSSZEHASONLITAS'));
+  assert.ok(!kodokHu('Primeros pasos con GitHub Copilot en VS Code', HU_JO.leiras, 'es').includes('OSSZEHASONLITAS'));
+  assert.ok(kodokHu('Gemini vs. ChatGPT: az emlékek törlése').includes('OSSZEHASONLITAS'));
+  assert.ok(kodokHu('Gemini vs ChatGPT para borrar recuerdos', HU_JO.leiras, 'es').includes('OSSZEHASONLITAS'));
+});
 t('SZIVARGAS: a prompt-szivárgás kapu-szinten bukik', () => {
   assert.ok(kodokHu(HU_JO.cim, HU_JO.leiras + ' Respond in EXACTLY this format.').includes('SZIVARGAS'));
   assert.ok(!kodokHu(HU_JO.cim).includes('SZIVARGAS'));

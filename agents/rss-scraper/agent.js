@@ -121,7 +121,7 @@ const CORP_MARKERS = /\b(marketplace|partners? earn|strategic (multi-year )?agre
 // companies' products"). Ha ilyen jut az Íróhoz, vagy megszegi a szabályt, vagy
 // kínlódva kerülgeti — jobb be sem engedni. A "N módszer/tipp" alakot NEM
 // fogja, csak a rangsorolót és az alternatíva-listát.
-const LISTICLE_MARKERS = /\b(\d+\s+best|best\s+\d+|top\s+\d+|\d+\s+top)\b|\bthe\s+(best|top)\b|\balternatives?\b|\bvs\.?\b|\bcomparison\b/i;
+const LISTICLE_MARKERS = /\b(\d+\s+best|best\s+\d+|top\s+\d+|\d+\s+top)\b|\bthe\s+(best|top)\b|\balternatives?\b|\bvs(?!\s+code\b)\.?\b|\bcomparison\b/i;
 
 export function isListicle(title) {
   return LISTICLE_MARKERS.test(String(title || ''));

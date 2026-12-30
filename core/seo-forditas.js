@@ -73,12 +73,12 @@ export function markaHianyzik(cim, enCim, nyelv, nevek = eszkozNevek()) {
 
 // Összehasonlítás tilos — a lap saját nyelvén is (spec 0.3).
 const OSSZEHASONLITAS = {
-  hu: /(?<![\p{L}\p{N}])(legjobb\p{L}*|jobb,? mint|vs\.?(?![\p{L}\p{N}])|versus(?![\p{L}\p{N}])|kontra(?![\p{L}\p{N}])|top \d+|összehasonlít\p{L}*|alternatív\p{L}*)|#\s?1(?!\d)/iu,
+  hu: /(?<![\p{L}\p{N}])(legjobb\p{L}*|jobb,? mint|vs(?!\s+code(?![\p{L}\p{N}]))\.?(?![\p{L}\p{N}])|versus(?![\p{L}\p{N}])|kontra(?![\p{L}\p{N}])|top \d+|összehasonlít\p{L}*|alternatív\p{L}*)|#\s?1(?!\d)/iu,
   // A „compara/comparar” ige szabad (feladat: „hasonlítsd össze a két változatot” — az angol kapu is csak a compared/comparison-t tiltja).
   // A „frente a” csak két NÉV között összehasonlítás („Gemini frente a ChatGPT”); „frente a tu currículum” = „a CV-ddel szemben”, nem az.
   // (A névfeltétel kis/nagybetű-érzékeny, ezért külön regex — a többi szó i-flaggel.)
   es: (() => {
-    const szavak = /(?<![\p{L}\p{N}])(mejor(es)?(?![\p{L}\p{N}])|vs\.?(?![\p{L}\p{N}])|versus(?![\p{L}\p{N}])|top \d+|comparad\p{L}*|comparaci(?:ón|ones)(?![\p{L}\p{N}])|alternativ\p{L}*)|#\s?1(?!\d)/iu;
+    const szavak = /(?<![\p{L}\p{N}])(mejor(es)?(?![\p{L}\p{N}])|vs(?!\s+code(?![\p{L}\p{N}]))\.?(?![\p{L}\p{N}])|versus(?![\p{L}\p{N}])|top \d+|comparad\p{L}*|comparaci(?:ón|ones)(?![\p{L}\p{N}])|alternativ\p{L}*)|#\s?1(?!\d)/iu;
     const nevekKozott = /\p{Lu}[\p{L}\p{N}.-]*\s+frente a\s+\p{Lu}/u;
     return { test: s => szavak.test(s) || nevekKozott.test(s) };
   })()

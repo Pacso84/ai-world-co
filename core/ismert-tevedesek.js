@@ -1215,6 +1215,28 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'vscode-copilot-bovitmeny-telepites',
+    leiras: 'VS Code: „1. lépés: keresd meg és telepítsd a GitHub Copilot bővítményt” és a „Copilot: Sign in” parancs — a hivatalos leírás bejelentkezéssel kezdődik (Sign In a címsorban, Accounts menü vagy Copilot-ikon az állapotsoron), külön telepítés nélkül (code.visualstudio.com/docs/setup/copilot; 12-30).',
+    javitas: 'In VS Code, GitHub Copilot is set up by signing in: Sign In in the title bar, the Accounts menu, or the Copilot icon in the Status Bar. Do not tell readers to search for and install a Copilot extension first, and do not quote a "Copilot: Sign in" command.',
+    szovegben: /(?:VS|Visual Studio) Code/u,
+    nyelvek: {
+      en: { mind: [], egyik: [/Install the (?:GitHub )?Copilot extension/iu, /GitHub Copilot extension[*_]* installed/iu, /Copilot: Sign in/u], nem: [/JetBrains|Eclipse|Xcode/u] },
+      hu: { mind: [], egyik: [/Copilot[- ]bővítmény(?:t)? telepítés|Telepítsd a (?:GitHub )?Copilot[- ]bővítmény|Copilot[- ]bővítmény[*_]* telepítve/iu, /Copilot: Sign in/u], nem: [/JetBrains|Eclipse|Xcode/u] },
+      es: { mind: [], egyik: [/Instala la extensión de (?:GitHub )?Copilot|extensión (?:de )?GitHub Copilot[*_]* instalada/iu, /Copilot: Sign in/u], nem: [/JetBrains|Eclipse|Xcode/u] }
+    }
+  },
+  {
+    id: 'github-copilot-korlatlan-pro',
+    leiras: 'GitHub Copilot: „a fizetős Pro csomaggal korlátlan a használat” — minden csomag havi MI-kreditkerettel jár, a fizetősök is (docs.github.com/en/copilot/get-started/plans; 12-30).',
+    javitas: 'No GitHub Copilot plan is unlimited: paid plans include a larger monthly allowance of AI credits (docs.github.com/en/copilot/get-started/plans). Write "higher limits", never "unlimited use".',
+    szovegben: /GitHub Copilot/u,
+    nyelvek: {
+      en: { mind: [/\bPro\b[^.]{0,40}\bplan\b[^.]{0,30}unlimited use|unlimited use[^.]{0,40}\bPro\b/iu] },
+      hu: { mind: [/\bPro csomag[^.]{0,40}korlátlan használat/iu] },
+      es: { mind: [/plan Pro[^.]{0,40}uso ilimitado/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',

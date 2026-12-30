@@ -4831,16 +4831,16 @@
   },
   "generate-basic-reusable-code-snippets-with-github-copilot": {
     "es": {
-      "cim": "Genera código reutilizable con GitHub Copilot",
-      "leiras": "Sigue los pasos en Visual Studio Code para que GitHub Copilot redacte fragmentos de código reutilizables, como un formateador de fechas.",
-      "ujj": "2fa4c800ef5f",
-      "at": "2026-12-04T00:27:37.441Z"
+      "cim": "Crea fragmentos de código con GitHub Copilot",
+      "leiras": "Describe una tarea pequeña, deja que GitHub Copilot escriba la función en VS Code, pruébala con resultados conocidos y crea tu propia biblioteca.",
+      "ujj": "8de90973e0c7",
+      "at": "2026-12-30T09:47:06.169Z"
     },
     "hu": {
-      "cim": "Újrahasználható kódrészletek készítése a GitHub Copilottal",
-      "leiras": "Kövesd a Visual Studio Code lépéseit, és készíts a GitHub Copilottal kisebb, újrahasználható kódrészleteket, amelyeket később elmenthetsz.",
-      "ujj": "2fa4c800ef5f",
-      "at": "2026-12-04T00:27:43.085Z"
+      "cim": "Újra használható kódrészletek a GitHub Copilottal",
+      "leiras": "Írj le egy apró feladatot, kérj rá függvényt a GitHub Copilottól a VS Code-ban, ellenőrizd ismert eredményekkel, és építs saját kódrészlettárat.",
+      "ujj": "8de90973e0c7",
+      "at": "2026-12-30T09:47:06.169Z"
     }
   },
   "writing-a-heartfelt-thank-you-speech-for-a-community-award-with-qwen-c": {
@@ -5643,16 +5643,16 @@
   },
   "turn-a-messy-spreadsheet-export-into-clean-data-with-copilot": {
     "es": {
-      "cim": "Limpia un CSV desordenado con GitHub Copilot",
-      "leiras": "Pega un CSV desordenado en el chat de GitHub Copilot y obtén fechas, nombres y columnas organizados. Necesitas una cuenta gratuita.",
-      "ujj": "95b9c5797d74",
-      "at": "2026-12-04T12:50:12.825Z"
+      "cim": "Limpia un archivo CSV caótico con GitHub Copilot",
+      "leiras": "Enseña a GitHub Copilot una muestra inventada, fija las reglas de limpieza, ejecuta el script de Python sobre una copia y comprueba las filas.",
+      "ujj": "c1cbe75c16ec",
+      "at": "2026-12-30T09:47:06.169Z"
     },
     "hu": {
-      "cim": "Rendezetlen CSV tisztítása a GitHub Copilottal",
-      "leiras": "Másold be a kusza CSV-t a GitHub Copilot chatjébe, és kapj rendezett dátumokat, neveket és oszlopokat. GitHub-fiókra szükséged lesz.",
-      "ujj": "95b9c5797d74",
-      "at": "2026-12-04T12:50:12.841Z"
+      "cim": "Kusza CSV-fájl rendbetétele GitHub Copilottal",
+      "leiras": "Mutass a GitHub Copilotnak egy kitalált mintát, rögzítsd a tisztítás szabályait, futtasd a Python-szkriptet egy másolaton, és ellenőrizd a sorokat.",
+      "ujj": "c1cbe75c16ec",
+      "at": "2026-12-30T09:47:06.169Z"
     }
   },
   "how-to-turn-messy-voice-memos-into-clean-searchable-notes": {
@@ -9133,16 +9133,16 @@
   },
   "getting-started-with-github-copilot-a-beginner-s-guide": {
     "hu": {
-      "cim": "Első lépések a GitHub Copilottal",
-      "leiras": "Telepítsd a GitHub Copilotot a Visual Studio Code-ban, és írass vele kódot. Egy apró „Hello, világ” fájlon próbálhatod ki először.",
-      "ujj": "278ff25e308f",
-      "at": "2026-12-07T05:57:13.691Z"
+      "cim": "GitHub Copilot a VS Code-ban: első lépések",
+      "leiras": "Jelentkezz be a GitHub Copilotba a VS Code-ban, kérd az első kódjavaslatot, ellenőrizd három apró próbával, és futtass egy kis Python-programot.",
+      "ujj": "dbe8c606c3f3",
+      "at": "2026-12-30T09:47:06.169Z"
     },
     "es": {
-      "cim": "Primeros pasos con GitHub Copilot",
-      "leiras": "Aprende a instalar GitHub Copilot en Visual Studio Code y deja que la IA escriba tus primeras líneas de código en un archivo sencillo.",
-      "ujj": "278ff25e308f",
-      "at": "2026-12-07T05:57:13.745Z"
+      "cim": "Primeros pasos con GitHub Copilot en VS Code",
+      "leiras": "Inicia sesión en GitHub Copilot desde VS Code, recibe tu primera sugerencia, compruébala con tres pruebas y ejecuta un pequeño programa en Python.",
+      "ujj": "dbe8c606c3f3",
+      "at": "2026-12-30T09:47:06.169Z"
     }
   },
   "how-to-use-claude-for-clear-careful-writing-and-editing-in-everyday-ta": {
@@ -10851,6 +10851,20 @@
       "leiras": "Google explica cómo el agente de Gemini marca correos urgentes, coordina tu agenda y hace recados. Gemini Live también admite más de 70 idiomas.",
       "ujj": "e536d06e087b",
       "at": "2026-12-30T04:55:56.494Z"
+    }
+  },
+  "safely-rename-a-batch-of-photos-with-a-github-copilot-script": {
+    "hu": {
+      "cim": "Fotók tömeges átnevezése GitHub Copilot-szkripttel",
+      "leiras": "Kérj a GitHub Copilottól egy kis Python-szkriptet, nézd meg előre az új fájlneveket, próbáld ki másolatokon, és nevezd át az egész fotómappát.",
+      "ujj": "2cac5d7ad988",
+      "at": "2026-12-30T09:47:06.169Z"
+    },
+    "es": {
+      "cim": "Renombrar fotos en lote con GitHub Copilot",
+      "leiras": "Pide a GitHub Copilot un pequeño script de Python, revisa antes cada nombre nuevo, pruébalo con copias y renombra una carpeta entera sin sustos.",
+      "ujj": "2cac5d7ad988",
+      "at": "2026-12-30T09:47:06.169Z"
     }
   }
 }

@@ -817,6 +817,27 @@ await t('🟦 12-30 (2. adag): kitalált Word-gomb, „az Excelbe nem ír”, á
   nincs('Az ÁTLAG mindent összead, és elosztja a darabszámmal. A MEDIÁN a középső értéket adja meg.', 'hu');
 });
 
+await t('🐙 12-30: GitHub Copilot (4 útmutató): felesleges bővítmény-telepítés és „korlátlan Pro” — a régi cikkek valódi mondatai', () => {
+  const v = 'Visual Studio Code is a free editor. ', g = 'GitHub Copilot. ';
+  van('vscode-copilot-bovitmeny-telepites', v + '## Step 1 — Install the GitHub Copilot extension', 'en');
+  van('vscode-copilot-bovitmeny-telepites', v + '## Step 1 — Install the Copilot extension', 'en');
+  van('vscode-copilot-bovitmeny-telepites', v + '- **The GitHub Copilot extension** installed in VS Code, with a Copilot account signed in.', 'en');
+  van('vscode-copilot-bovitmeny-telepites', v + 'Then type `Copilot: Sign in` and press Enter.', 'en');
+  van('vscode-copilot-bovitmeny-telepites', v + '## 1. lépés — A Copilot bővítmény telepítése', 'hu');
+  van('vscode-copilot-bovitmeny-telepites', v + '## 1. lépés — Telepítsd a GitHub Copilot bővítményt', 'hu');
+  van('vscode-copilot-bovitmeny-telepites', v + '- **A GitHub Copilot bővítmény** telepítve van a VS Code-ban, és be vagy jelentkezve a Copilot-fiókodba.', 'hu');
+  van('vscode-copilot-bovitmeny-telepites', v + '## Paso 1 — Instala la extensión de GitHub Copilot', 'es');
+  van('vscode-copilot-bovitmeny-telepites', v + '- **La extensión GitHub Copilot** instalada en VS Code, con una cuenta de Copilot iniciada.', 'es');
+  nincs(v + "When the editor offers the Python extension from Microsoft, install it. You'll need it in Step 5.", 'en');
+  nincs(v + 'In JetBrains, install the GitHub Copilot extension from the marketplace.', 'en');
+  nincs(v + 'Ha felajánlja a Microsoft Python-bővítményét, telepítsd, mert az 5. lépésben kelleni fog.', 'hu');
+  van('github-copilot-korlatlan-pro', g + "There's a Free tier with a limited monthly allowance of suggestions and a paid Pro plan for unlimited use.", 'en');
+  van('github-copilot-korlatlan-pro', g + 'Use the suggestions wisely on real tasks, or upgrade to a paid Pro plan if you need unlimited use.', 'en');
+  van('github-copilot-korlatlan-pro', g + 'Van egy ingyenes csomag (Free) havi korlátozott javaslatszámmal, és egy fizetős Pro csomag korlátlan használattal.', 'hu');
+  van('github-copilot-korlatlan-pro', g + 'Hay un plan Free con un número limitado de sugerencias al mes y un plan Pro de pago para uso ilimitado.', 'es');
+  nincs(g + 'Paid individual plans such as Copilot Pro include a larger monthly allowance of AI credits.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');
