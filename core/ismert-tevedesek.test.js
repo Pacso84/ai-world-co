@@ -923,6 +923,18 @@ await t('🍏 12-30: Apple Intelligence kitalált kapcsolói, Image Playground s
   nincs('Sleep apnea: wear the watch 1 to 2 inches above your wrist bone, toward the elbow.', 'en');
 });
 
+await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a régi cikkek valódi mondatai', () => {
+  van('perplexity-spaces-uj-neve-projects', 'By the end of this guide, you will know how to use Perplexity Spaces to group your searches, upload files, and keep your projects beautifully organized.', 'en');
+  van('perplexity-spaces-uj-neve-projects', 'In Perplexity, these folders are called **Spaces** (formerly known as Collections).', 'en');
+  van('perplexity-spaces-uj-neve-projects', 'A Perplexity-ben ezeket a mappákat **Spaces**-nek (korábban Collections) nevezik.', 'hu');
+  nincs('Perplexity renamed Spaces to Projects on July 30, 2026, and existing Spaces moved over on their own.', 'en');
+  nincs('A Perplexity 2026. július 30-án a Spaces nevét Projectsre változtatta.', 'hu');
+  van('midjourney-nincs-kattintasonkenti-kredit', 'Midjourney: every extra click spends a credit and starts a fresh image.', 'en');
+  van('midjourney-nincs-kattintasonkenti-kredit', 'Midjourney: minden további kattintás egy kreditet használ fel, és új képet indít.', 'hu');
+  van('midjourney-nincs-kattintasonkenti-kredit', 'Midjourney: cada clic extra gasta un crédito y empieza una imagen nueva.', 'es');
+  nincs('Midjourney plans include Fast time, and each job uses some of it.', 'en');
+});
+
 await t('🐋 12-30: DeepSeek (9 útmutató): kitalált gombok és „nem tárolja” — a régi cikkek valódi mondatai', () => {
   const d = 'DeepSeek is an AI assistant. ';
   van('deepseek-kitalalt-gomb', d + 'If it looks different: The toggle might be labeled "Reasoning Mode", "Plan & Execute", or might be hidden under a small settings icon next to the chat box.', 'en');
@@ -1115,8 +1127,10 @@ await t('📚 KORPUSZ: az élő cikkekben és fordításaikban (en/hu/es) nincs 
   for (const f of readdirSync(ADIR).filter(x => x.endsWith('.json')).sort()) {
     const a = JSON.parse(readFileSync(join(ADIR, f), 'utf-8'));
     cikk++;
-    // a _meta nem élő szöveg; minden más szöveges mező angol (article_markdown, original_title)
-    const darabok = Object.entries(a).filter(([k, v]) => k !== '_meta' && typeof v === 'string').map(([, v]) => ['en', v]);
+    // a _meta nem élő szöveg; minden más szöveges mező angol. Az original_title a SZÜLETÉSI cím: a régi link átirányítása
+    // épül rá, ezért nem írjuk át; olvasó csak akkor látja, ha a cikknek nincs saját címe (12-30: Perplexity Spaces → Projects)
+    const vanCime = /^---\r?\n[\s\S]*?^title:\s*\S/m.test(a.article_markdown || '');
+    const darabok = Object.entries(a).filter(([k, v]) => k !== '_meta' && !(k === 'original_title' && vanCime) && typeof v === 'string').map(([, v]) => ['en', v]);
     if (existsSync(join(TDIR, f))) {
       const tr = JSON.parse(readFileSync(join(TDIR, f), 'utf-8'));
       for (const ny of ['hu', 'es']) if (typeof tr[ny] === 'string') darabok.push([ny, tr[ny]]);

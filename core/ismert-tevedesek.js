@@ -1379,6 +1379,26 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'perplexity-spaces-uj-neve-projects',
+    leiras: 'Perplexity Spaces mint mai név — 2026-07-30 óta Projects, a régi Space-ek maguktól átkerültek (perplexity.ai/hub/blog/spaces-are-now-projects, help-center 10352961; 12-30).',
+    javitas: 'Perplexity renamed Spaces to Projects on July 30, 2026. Call the feature Projects (you may add "formerly Spaces" once). Existing Spaces were migrated automatically.',
+    szovegben: /Perplexity/u,
+    nyelvek: {
+      '*': { mind: [/Perplexity[^.]{0,80}\bSpaces?\b|\bNew Space\b/u], nem: [/Projects|Proyectos/u] }
+    }
+  },
+  {
+    id: 'midjourney-nincs-kattintasonkenti-kredit',
+    leiras: 'Midjourney: „minden kattintás egy kreditet használ el” — a Midjourney nem kreditet, hanem Fast (GPU-) időt számol (docs.midjourney.com, Comparing Midjourney Plans; 12-30).',
+    javitas: 'Midjourney does not charge a credit per click. Plans include Fast (GPU) time; each job uses some of it. Don\'t write about credits for Midjourney.',
+    szovegben: /Midjourney/u,
+    nyelvek: {
+      en: { mind: [/\bclick\b[^.]{0,30}\b(?:spends|costs|uses) a credit/iu] },
+      hu: { mind: [/kattintás egy kreditet/iu] },
+      es: { mind: [/clic[^.]{0,20} (?:gasta|consume|cuesta) un crédito/iu] }
+    }
+  },
+  {
     id: 'deepseek-kitalalt-gomb',
     leiras: 'DeepSeek: a kapcsoló neve DeepThink (egybe), a keresésé Search (www.deepseek.com/en; 12-30). „Reasoning Mode”, „Plan & Execute”, „Thought Process”, „Steps Taken” feliratú gomb a hivatalos lapokon nincs — a régi kezdő útmutató találta ki.',
     javitas: 'The DeepSeek buttons are called DeepThink (one word) and Search. Do not offer invented labels such as "Reasoning Mode", "Plan & Execute", "Thought Process" or "Steps Taken".',

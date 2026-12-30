@@ -6778,7 +6778,7 @@
     },
     {
       "id": "m1787359109047290",
-      "scope": "iro",
+      "scope": "archiv-iro",
       "text": "The article describes a specific \"Computer\" agent feature in Perplexity with specific UI elements ('Connect account' button, 'Disconnect' button, 'Spaces'/'Agents' labeling, left-side panel). While Perplexity has had various agent features, the specific 'Computer' product with these particular email-triage capabilities and UI elements as described needs verification — the term 'Computer' as a named Perplexity agent feature for email triage is not clearly verified. This is a fabrication concern.",
       "tags": [
         "rejection",
@@ -6789,7 +6789,8 @@
       "lastAccessed": "2026-08-22T00:38:29.047Z",
       "accessCount": 0,
       "salience": 0.05,
-      "tier": "cold"
+      "tier": "cold",
+      "archivalva": "2026-12-30"
     },
     {
       "id": "m17873591090504",
