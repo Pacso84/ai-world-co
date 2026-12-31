@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-dictate-a-message-with-your-voice-instead-of-typing-i",
+    "company": "",
+    "tool": "",
+    "icon": "🎙️",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2026-12-31T09:05:42.185Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0047604,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2026-12-31T09:05:27.603Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1425
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "This guide meets all quality standards: it explains every term (clipboard, voice typing), gives a concrete worked example (cracked blender), addresses common mistakes proactively, and ends with a practical reminder that AI cannot verify facts or send messages for you. Clarity for beginners is strong throughout, with clear instructions that account for varying phone setups and warn readers not to assume the tool knows things they did not say.",
+      "_aiCost": 0.0038874,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Kitalált vagy nem igazolható mondatok: 2",
+    "can_retry": true,
+    "rework_attempts": 2,
+    "reworked_from": "REJECTED_GUIDE_how-to-dictate-a-message-with-your-voice-instead-of-typing-i.json",
+    "requeued_unchanged": false,
+    "valodi_proba": {
+      "at": "2026-12-31T09:05:51.725Z",
+      "model": "openai/gpt-5.6-luna",
+      "prompt": "0. Turn this rough speech into a short, polite email to Harbor Lane Appliances about Brightwave T-40 Toaster. Fix the punctuation and capitals, keep every fact the same, and do not add any details I did not say. Here is what I said: hi um so I bought the Brightwave toaster from you guys last tuesday and the the lever doesnt stay down, it just pops back up after like two slices. I already tried unplugging it for a few minutes and it still does it. I have the receipt with me. could you send a replacement or a refund, whatever is easier. thanks, Anna Keller",
+      "answer": "Subject: Brightwave T-40 Toaster Issue\n\nDear Harbor Lane Appliances,\n\nI bought the Brightwave T-40 Toaster from you last Tuesday, and the lever doesn’t stay down. It pops back up after about two slices. I already tried unplugging it for a few minutes, but it still does it.\n\nI have the receipt with me. Could you send a replacement or issue a refund, whichever is easier?\n\nThank you,  \nAnna Keller"
+    },
+    "published_at": "2026-12-31T09:05:59.535Z",
+    "slug": "how-to-dictate-a-message-with-your-voice-instead-of-typing-it",
+    "image_v": 2,
+    "image_at": "2026-12-31T09:06:20.610Z",
+    "seo": {
+      "keywords": [
+        "dictate text with voice",
+        "how to use voice typing on phone",
+        "voice typing on phone",
+        "voice to text ai",
+        "voice message to text ai",
+        "dictate a message with voice"
+      ],
+      "seo_title": "How to Dictate Text With Voice, Then Tidy It With AI",
+      "meta_description": "Speak into your phone's keyboard microphone, then paste the rough words into an AI chat to tidy them. The AI only sees words you paste, so say what you mean.",
+      "keresesek": [
+        "dictate text with voice",
+        "how to use voice typing on phone",
+        "voice message to text ai",
+        "voice to text ai",
+        "voice typing on phone"
+      ],
+      "cel": "dictate text with voice",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2026-12-31T09:06:36.411Z"
+    },
+    "fact_verified_at": "2026-12-31T09:13:30.744Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Dictate a Message With Your Voice Instead of Typing It\"\nsubtitle: \"Use your phone's built-in voice typing, then ask an AI assistant to tidy the words into a clean email or text.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"voice-typing\", \"dictation\", \"writing\"]\n---\n\n# How to Dictate a Message With Your Voice Instead of Typing It\n\n> **In short:** You can speak a message into your phone's keyboard, then paste the words into an AI chat and ask it to turn them into a tidy email or text. The most important limit: the AI only sees the words you paste, so it cannot know what you meant to say unless you say it.\n\nThis guide shows you how to dictate a message with your voice, then use an AI assistant to clean up the rough result. By the end, you will have a polished message ready to send. You will need a phone, a message you want to write, and an AI assistant you can open in a web browser or app. You do not need any technical skill.\n\n## Before you start\n\n- **A phone with a keyboard that has voice typing.** Look for a microphone icon on the keyboard to confirm yours has it.\n- **An AI assistant account.** Any assistant you already use will work. If you do not have one, its website explains how to sign up and what each plan includes. Some features may need a paid plan, and the assistant's pricing page will show you the current details.\n- **About 20 minutes** for the whole guide, including your first try.\n\nOur example throughout this guide: suppose a blender arrived cracked, and you want to write a short, polite message to the store asking for a replacement. Use your own situation if you prefer.\n\n## Step 1 — Open a place to type\n\nOpen the app where your message will go, such as your text messages, your email app, or a notes app. Tap the empty box where you would normally type. A blinking cursor should appear, and the keyboard should open.\n\nWhy start here: voice typing puts words wherever the cursor is. If no text box is active, your words have nowhere to land.\n\n## Step 2 — Turn on voice typing\n\nLook at your keyboard for a **microphone icon**. Tap it once. Its position depends on your phone and keyboard app. If you cannot find a microphone, look for a small sound-wave or dictation icon instead. Your phone's keyboard settings or its built-in help section can also show you where it is.\n\nOnce you tap it, watch the screen for a sign that the phone is listening, such as a changed icon or a small indicator. If nothing changes, tap the icon again. If you still cannot find it, the help section for your phone model will show the exact steps for your device.\n\n## Step 3 — Speak your message in short chunks\n\nSpeak in full sentences, as if you were talking to a friend. Pause for a moment at the end of each sentence. A single long run-on sentence makes it harder to check what the phone heard, because you cannot tell where one thought ends.\n\nTry this with the blender example:\n\n💬 Example: say \"Hi there. I received my blender yesterday, but the glass jar arrived cracked. Could you send a replacement or a refund, whichever is easier?\"\n\nDo not worry about punctuation yet. Speak naturally and leave the commas and periods to the AI in the next steps. When you finish, tap the microphone icon again, or the keyboard's done key, to stop listening. Then read the words on the screen once. Check that the main facts came through: the product, the problem, and what you want.\n\n## Step 4 — Copy your rough text\n\nSelect all the text in the box. Press and hold on the text until a selection menu appears, then look for an option that selects everything. Next, choose the copy option in the same menu. The copied text is held on your phone's clipboard, a temporary spot that stores whatever you last copied.\n\nWhy copy it: the AI assistant cannot see your phone's screen. It only sees what you paste into its chat box. Copying is the bridge between the two.\n\n## Step 5 — Ask an AI assistant to clean it up\n\nOpen your AI assistant and start a new chat. Tap the message box, paste your rough text, and add one clear instruction. The assistant works only from what you give it, so the instruction matters. Compare these two:\n\n- Vague: \"Fix this.\"\n- Precise: \"Fix the capital letters and punctuation, keep every fact the same, and make it sound polite and short.\"\n\nThe precise version tells the assistant what to protect (the facts) and what tone you want (polite). It is a request, not a guarantee, so you will check the result in Step 6.\n\n💬 Example: \"Turn this rough speech into a short, polite email to [store name] about [product name]. Fix the punctuation and capitals, keep every fact the same, and do not add any details I did not say. Here is what I said: [paste your rough text here]\"\n\n**A real answer to this prompt.** Our system sent it to the GPT-5.6 Luna model on December 31, 2026, filled in like this: *0. Turn this rough speech into a short, polite email to Harbor Lane Appliances about Brightwave T-40 Toaster. Fix the punctuation and capitals, keep every fact the same, and do not add any details I did not say. Here is what I said: hi um so I bought the Brightwave toaster from you guys last tuesday and the the lever doesnt stay down, it just pops back up after like two slices. I already tried unplugging it for a few minutes and it still does it. I have the receipt with me. could you send a replacement or a refund, whatever is easier. thanks, Anna Keller*\n\nThe answer:\n\n> Subject: Brightwave T-40 Toaster Issue\n>\n> Dear Harbor Lane Appliances,\n>\n> I bought the Brightwave T-40 Toaster from you last Tuesday, and the lever doesn’t stay down. It pops back up after about two slices. I already tried unplugging it for a few minutes, but it still does it.\n>\n> I have the receipt with me. Could you send a replacement or issue a refund, whichever is easier?\n>\n> Thank you,\n>\n> Anna Keller\n\n**What to notice:** The email keeps Anna's facts intact, including the receipt, the unplugging attempt, and the replacement-or-refund request, and fixes the capitalization and punctuation. One small change: the spoken \"like two slices\" becomes \"about two slices,\" which slightly alters her wording. Your own answer will be worded differently.\n\n\nIf you would rather not fill in any blanks, try this one: \"Clean up this dictated text into a polite message. Keep my meaning exactly, fix the punctuation, and do not add facts.\" Then paste your text underneath it.\n\nSend the message, and wait until the whole reply has appeared. Read it slowly against your original meaning before you copy anything.\n\n## Step 6 — Check the result, then copy it back\n\nRead the cleaned version and ask yourself three questions. Is every fact still correct? Did the assistant add anything you never said? Does it sound like you? If something is wrong, reply in the same chat with a specific correction, such as \"Keep the word cracked and remove the line about my mother.\" Then copy the final text and paste it into your original message box, where you can add your name and send it.\n\nCheck the greeting and the sign-off too. The assistant only knows the words you gave it, so you are the best judge of how you usually talk to this store or this friend.\n\n💬 Example: \"Good. Keep the greeting, but change 'Could you send a replacement or a refund' to 'I would like a replacement, please.'\"\n\nYou'll know it worked when the final text matches what you meant to say, and every fact from your speech is still there.\n\n## Common mistakes\n\n- **Dictating one long sentence without pausing.** When you cannot tell where one thought ends, the text is harder to check. Fix it by speaking in short sentences and glancing at the words on the screen after each one.\n- **Pasting the cleaned text without reading it.** The assistant may change a detail you wanted to keep, such as a model number or a date. Fix it by comparing the final text with your rough version line by line before you send it.\n- **Asking for \"a better message\" without giving the facts.** The assistant cannot know the store's name, your order details, or the result you want unless you say so. Fix it by including those facts in your prompt: the name, the problem, and the outcome you want.\n\n## What this means for you\n\nDictation is useful for longer messages you would otherwise type slowly, or when your hands are busy. For a one-word reply, typing is often just as quick, so use whichever feels easier for the message in front of you. If a message involves money, health, or a legal matter, read the final version carefully. The AI can help draft and tidy the words, but it cannot send the message for you, and it cannot confirm that the facts it received are true.\n\n## Try it now\n\nOpen a notes app, tap the microphone on your keyboard, and say one sentence about something you need, such as \"I would like to reschedule my appointment to Tuesday.\" Look at the words that appear. Then copy them and paste them into an AI chat with the instruction \"Fix the punctuation and keep every fact the same.\" You will have tried the whole process in about two minutes.",
+  "original_title": "How to Dictate a Message With Your Voice Instead of Typing It"
+}
