@@ -351,6 +351,7 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   assert.deepEqual(elveszettGombok(en, 'Koppints az **Add dish** (fogás hozzáadása) gombra, **Menu settings**, **Publish**'), []);
   // 5. adag: egyetlen többszavas gombnév sem veszhet el (a valódi hibás mondatok)
   assert.deepEqual(elveszettGombok('open the + menu and select "Share screen." ChatGPT can', 'nyisd meg a + menüt, és válaszd a „Képernyő megosztása” lehetőséget'), ['Share screen']);
+  assert.deepEqual(elveszettGombok('if neither an opt-in option nor a "Manage service" option appears', 'sem a „Szolgáltatás kezelése” opció nem jelenik meg'), ['Manage service']);
   assert.deepEqual(elveszettGombok('choose **Sign up with Claude**, then', 'elige **Registrarte con Claude**; después'), ['Sign up with Claude']);
   assert.deepEqual(elveszettGombok('open the **Gemini app** and tap **Send**', 'nyisd meg a **Gemini alkalmazást**, majd **Küldés**'), []);
   const { forditottArany, mindenkinekTulzas, angolBirtokos } = await import('./translation-guard.js');

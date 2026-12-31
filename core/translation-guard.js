@@ -212,8 +212,9 @@ export function cimbolEltuntNev(enCim, enTorzs, cim) {
 // nem biztos, hogy van, az olvasó hiába keresi. Szabály: az eredeti név félkövéren marad, mögötte zárójelben a jelentése.
 const GOMB = /\b(?:tap|click|choose|select|open|tick|press)\s+(?:the\s+|on\s+)?\*\*([A-Z][^*\n]{1,40})\*\*/gi;
 const GOMB_IDEZET = /\b(?:tap|click|choose|select|press)\s+(?:the\s+|on\s+)?["“]([A-Z][^"”\n]{1,40}?)[.,]?["”]/g;
+const GOMB_NEVEVEL = /["“]([A-Z][^"”\n]{1,40}?)[.,]?["”] (?:option|button|menu|setting|toggle|switch|tab)\b/g;   // a "Manage service" option
 /** Többszavas, saját nevű gombok (12-31, 5. adag): „Share screen”, „Sign up with Claude” — ezekből egy sem veszhet el; a „Send”, „Google app” leírás. */
-export const tobbszavasGombok = eredeti => [...new Set([GOMB, GOMB_IDEZET].flatMap(r => [...String(eredeti || '').matchAll(r)].map(m => m[1].replace(/[.,:]$/, ''))))].filter(n => /^[\p{L}'’&]+(?: [\p{L}'’&]+)+$/u.test(n) && !/\b(?:app|icon|button|menu|tab)$/i.test(n));
+export const tobbszavasGombok = eredeti => [...new Set([GOMB, GOMB_IDEZET, GOMB_NEVEVEL].flatMap(r => [...String(eredeti || '').matchAll(r)].map(m => m[1].replace(/[.,:]$/, ''))))].filter(n => /^[\p{L}'’&]+(?: [\p{L}'’&]+)+$/u.test(n) && !/\b(?:app|icon|button|menu|tab)$/i.test(n));
 /** Az angol lépésekben megnevezett, a fordításból hiányzó gombok: bármelyik többszavas, vagy ha legalább 3 gomb van, és a fele elveszett. */
 export function elveszettGombok(eredeti, forditas) {
   const nevek = [...new Set([...String(eredeti || '').matchAll(GOMB)].map(m => m[1].replace(/[.,:]$/, '')))];

@@ -7,6 +7,8 @@ assert.equal(j('elrejthetsz jogosítványtáblát, képernyőt'), 'elrejthetsz r
 assert.equal(j('## Jogosítványtábla, képernyő'), '## Rendszámtábla, képernyő');
 assert.equal(j('kerülhetnek, az tárgyak pedig'), 'kerülhetnek, a tárgyak pedig');
 assert.equal(j('emlékeztetőket, mint a „itt tarts szünetet”'), 'emlékeztetőket, mint az „itt tarts szünetet”');
+assert.equal(j('A ElevenLabs Voice Design v4 bemutatása, a AI kihagyott, a **Android**'), 'Az ElevenLabs Voice Design v4 bemutatása, az AI kihagyott, az **Android**');
+assert.equal(j('Az ElevenLabs, a Google és a AIR'), 'Az ElevenLabs, a Google és a AIR');
 assert.equal(j('reklám- és film\u00ADsablonokról'), 'reklám- és filmsablonokról');
 assert.equal(j('A referencia-képeidet és Referencia-kép, referencia képekből'), 'A referenciaképeidet és Referenciakép, referenciaképekből');
 assert.equal(j('benne a brief-fel, a végleges'), 'benne a brieffel, a végleges');

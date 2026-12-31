@@ -37,7 +37,15 @@ export const SZOPAROK = Object.freeze([
   { en: /\bon camera\b/i, nev: 'on camera', l: 'hu', rossz: /\p{L}+ni a kamerában/iu, jo: 'a kamera előtt', pelda: 'szeretnének minden nyelven megszólalni a kamerában' },
   { en: /\bshort[- ]dramas?\b/i, nev: 'short drama', l: 'es', rossz: /series cortas/i, jo: 'dramas cortos', pelda: 'Equipos de medios y de series cortas' },
   { en: /\bmid-century\b/i, nev: 'mid-century (design style)', l: 'hu', rossz: /századközepi/i, jo: 'az 1950-es évek letisztult stílusa (mid-century)', pelda: 'stílus és a századközepi minimalizmus' },
-  { en: /\bApp\b/, nev: '… App (in a title)', l: 'hu', csakCim: true, rossz: /új Google Finance iOS/, jo: 'a Google Finance új alkalmazása', pelda: 'Mit kínál az új Google Finance iOS-en, és kinek lehet hasznos?' }
+  { en: /\bApp\b/, nev: '… App (in a title)', l: 'hu', csakCim: true, rossz: /új Google Finance iOS/, jo: 'a Google Finance új alkalmazása', pelda: 'Mit kínál az új Google Finance iOS-en, és kinek lehet hasznos?' },
+  { en: /\bopted-in\b/i, nev: 'opted-in accounts', l: 'hu', rossz: /bejelentkezett fiók/i, jo: 'a szolgáltatást bekapcsoló fiókok', pelda: 'A bejelentkezett fiókok számára továbbra is' },
+  { en: /\bGemini for business\b/i, nev: 'Gemini for business (product name, keep it)', l: 'es', rossz: /Gemini para empresas/i, jo: 'Gemini for business', pelda: 'Gemini para empresas llega a los planes Business' },
+  { en: /\b(?:Premium|Standard) seats?\b/i, nev: 'a Premium / Standard seat', l: 'hu', rossz: /(?:Premium|Standard) hely/, jo: 'Premium / Standard felhasználói hely', pelda: 'A ChatGPT Business Premium helyével mindenhol' },
+  { en: /\bfor each type\b/i, nev: 'up to 30 seconds for each type', l: 'es', rossz: /segundos cada uno/i, jo: '30 segundos en total de cada tipo', pelda: 'clips de vídeo y audio de hasta 30 segundos cada uno' },
+  { en: /\bfor each type\b/i, nev: 'up to 30 seconds for each type', l: 'hu', rossz: /egyenként összesen/i, jo: 'típusonként összesen', pelda: 'valamint egyenként összesen legfeljebb 30 másodpercnyi' },
+  { en: /\bplaces? each action\b/i, nev: 'place each action (in a video)', l: 'hu', rossz: /az egyes művelet/i, jo: 'az egyes mozzanatok', pelda: 'megadhatod, mikor történjen az egyes művelet' },
+  { en: /\belectricians and mechanics\b/i, nev: 'electricians and mechanics', l: 'hu', rossz: /villanyszerelők és a szerelők/i, jo: 'villanyszerelők és autószerelők', pelda: 'például a villanyszerelők és a szerelők munkája' },
+  { en: /\blocal work and personal interests\b/i, nev: "people's local work and personal interests", l: 'es', rossz: /intereses personales de cada lugar/i, jo: 'el trabajo local y los intereses personales de la gente', pelda: 'con el trabajo y los intereses personales de cada lugar' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

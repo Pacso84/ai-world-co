@@ -4,6 +4,8 @@
 const CSEREK = [
   [/jogosítványtábl/g, 'rendszámtábl'],
   [/Jogosítványtábl/g, 'Rendszámtábl'],
+  // „A ElevenLabs”, „a AI” (6. adag, 5 élő lap): magánhangzóval kezdődő nevek előtt „az”
+  [/(?<!\p{L})([Aa]) (?=(?:\*\*)?(?:ElevenLabs|ElevenCreative|OpenAI|Anthropic|Apple|Amazon|Adobe|Alexa|Android|Outlook|Excel|Instagram|Opus|AI)(?!\p{L}))/gu, '$1z '],
   [/[\u00AD\u200B\uFEFF]/g, ''],   // láthatatlan elválasztójel a szó közepén: a keresés nem találja meg a szót
   [/([Rr])eferencia[- ]kép/g, '$1eferenciakép'],
   [/([Bb])rief-fel/g, '$1rieffel'],

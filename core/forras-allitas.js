@@ -71,7 +71,7 @@ export function hianyosMinta(md) {
   return [...new Set(vart)].filter(v => !minta.some(s => s.includes(v)));
 }
 
-const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )/i;
+const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )|\b(?:clearer|better|fuller|sharper) (?:\w+ )?than most\b|\bfindings in mind\b[^.]*\bsince they come from\b/i;
 export const tulzas = (md, forras) => mondatok(md).filter(m => { const x = m.match(TULZAS); return x && !String(forras || '').toLowerCase().includes(x[0].toLowerCase()); });
 
 const KOZOS = new RegExp(String.raw`\b(${CEG.slice(3, -1)}|Dropbox) and (${CEG.slice(3, -1)}|Dropbox) (?:both )?(?:say|said|claim|promise|describe|have (?:said|made (?:\w+ )?claims?))\b`);
@@ -114,6 +114,17 @@ export const lazitott = (md, forras) => mondatok(md).filter(m => {
 export const hallasbolHang = (md, forras) => (/\baudio perception\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:improved|better) (?:audio|sound)\b(?! perception)/i.test(m)) : []);
 /** „its main example”, ha a forrás nem nevez meg fő példát. */
 export const foPelda = (md, forras) => (forras && !/\b(?:main|primary) example\b/i.test(forras) ? mondatok(md).filter(m => /\b(?:as|is) (?:its|the|their) (?:main|primary) example\b/i.test(m)) : []);
+// 6. adag (12-31). „built on its Eleven v4 model”, a forrás szerint a hang az Eleven v4-HEZ készül („built for”).
+export const raEpult = (md, forras) => mondatok(md).filter(m => {
+  const x = m.match(/\bbuilt on (?:its |the |their )?(?:own )?([A-Z][\w-]*(?: v?\d[\w.]*)?)/), f = String(forras || '');
+  return x && f.includes('built for ' + x[1]) && !new RegExp('(?:built|based|runs) on (?:its |the |our )?' + x[1].replace(/[.]/g, '\\.')).test(f);
+});
+/** „only if your organization enables it”, miközben a forrás szerint az új ügyfeleknél alapból BE van kapcsolva. */
+export const alapbolBe = (md, forras) => (/\b(?:turns?|is|are) on by default\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bonly if (?:your|the|an) (?:organi[sz]ation|admin(?:istrator)?|company)\b[^.]*\b(?:enables?|turns?|switch(?:es)?)\b/i.test(m)) : []);
+/** „nem tanít az adatokon”, de elmarad a forrás kivétele (a ChatGPT-ben megnyíló beszélgetésre a szokásos beállítás él). */
+export const tanitasKivetel = (md, forras) => (/\bsubject to the same training settings\b/i.test(String(forras || '')) && !/\b(?:training|data) settings?\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\b(?:doesn['’]t|does not|never|won['’]t) train\b/i.test(m)) : []);
+/** Helymegjelölés a képernyőn („at the top of your Google apps”), ha a forrásban semmilyen ilyen hely nincs. */
+export const kitalaltHely = (md, forras) => (forras && !/\b(?:top|bottom|sidebar|corner)\b/i.test(forras) ? mondatok(md).filter(m => /\b(?:at the (?:top|bottom) of (?:your|the) (?:\w+ )?(?:apps?|screen|page|window)|(?:top|bottom)[- ](?:right|left) corner|(?:left|right) sidebar)\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -135,6 +146,10 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', tulzas(md, forras), 'A sweeping claim that the source does not make:');
   j('SCOPE_WIDER', lazitott(md, forras), 'The source sets a strict condition, the article softens it with "roughly". Keep it as the source says:');
   j('SCOPE_WIDER', hallasbolHang(md, forras), 'The source says the model HEARS better (audio perception), not that it sounds better:');
+  j('SCOPE_WIDER', raEpult(md, forras), 'The source says it is built FOR that model, not ON it:');
+  j('SCOPE_WIDER', alapbolBe(md, forras), 'The source says it is ON by default for some customers. Say who has it on and who must opt in:');
+  j('SCOPE_WIDER', tanitasKivetel(md, forras), 'The source names an exception to the no-training promise. Add it:');
+  j('SCOPE_WIDER', kitalaltHely(md, forras), 'The source never says where this sits on the screen. Name the menu it does give:');
   j('SCOPE_WIDER', foPelda(md, forras), 'The source does not call this its main example. Write "one of its examples":');
   return out;
 }

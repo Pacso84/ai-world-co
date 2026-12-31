@@ -78,6 +78,22 @@ assert.equal(foPelda("Google's announcement uses brainstorming as its main examp
 assert.equal(kettosCimke('- **If you already use it**: Try it.\n- **If you already use it** (as a second note): You may not see it.').length, 2);
 assert.deepEqual(kettosCimke('- **Mistake:** a\n- **Mistake:** b\n- **If you already use it**: c'), []);
 
+// 6. ADAG (12-31) — a valódi hibás mondatok
+const { raEpult, alapbolBe, tanitasKivetel, kitalaltHely } = await import('./forras-allitas.js');
+assert.equal(raEpult('Voice Design v4 is built on its Eleven v4 model and produces more natural results.', 'turns that description into a voice built for Eleven v4 .').length, 1);
+assert.equal(raEpult('It creates voices built for Eleven v4.', 'a voice built for Eleven v4').length, 0);
+assert.equal(raEpult('It is built on Gemini 4.', 'It is built on Gemini 4 and built for Gemini 4 users.').length, 0);
+const gfb = 'New customers: Access turns ON by default. Existing customers: Access stays OFF by default. Open the Gemini agent from the Google apps menu.';
+assert.equal(alapbolBe('Expect Gemini to appear only if your organization enables it.', gfb).length, 1);
+assert.equal(alapbolBe('For new customers it is on from the start.', gfb).length, 0);
+assert.equal(kitalaltHely('you may soon see a new option at the top of your Google apps.', gfb).length, 1);
+assert.equal(kitalaltHely('tap the icon in the top right corner', 'click the icon in the top right corner').length, 0);
+const sk = 'We do not train on any data from the Skydive app. If the app opens a chat in ChatGPT, that conversation is still subject to the same training settings as regular ChatGPT.';
+assert.equal(tanitasKivetel("OpenAI says it doesn't train on that data.", sk).length, 1);
+assert.equal(tanitasKivetel("OpenAI says it doesn't train on that data. A chat it opens in ChatGPT follows your ChatGPT training settings.", sk).length, 0);
+assert.equal(tulzas('It gives a clearer picture than most headlines do.', 'x').length, 1);
+assert.equal(tulzas("Keep the report's findings in mind as you go, since they come from Google's own analysis.", 'x').length, 1);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
