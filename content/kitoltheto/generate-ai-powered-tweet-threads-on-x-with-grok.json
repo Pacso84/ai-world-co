@@ -1,6 +1,6 @@
 {
   "slug": "generate-ai-powered-tweet-threads-on-x-with-grok",
-  "keszult": "2026-11-07T14:36:49.694Z",
+  "keszult": "2026-12-31T21:50:17.311Z",
   "promptok": {
     "a765973ed479": [
       {
@@ -84,6 +84,22 @@
       {
         "eredeti": "2 perc",
         "hely": "az időtartam"
+      }
+    ],
+    "ed836e37dec1": [
+      {
+        "eredeti": "hogyan spórol időt az MI az elfoglalt embereknek",
+        "hely": "a témád"
+      }
+    ],
+    "964e95625929": [
+      {
+        "eredeti": "5 tweetből",
+        "hely": "a tweetek száma"
+      },
+      {
+        "eredeti": "hogyan spórol időt az MI az elfoglalt embereknek",
+        "hely": "a témád"
       }
     ]
   },
