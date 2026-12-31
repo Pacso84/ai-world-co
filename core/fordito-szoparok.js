@@ -18,7 +18,15 @@ export const SZOPAROK = Object.freeze([
   { en: /\bimage prompts?\b/i, nev: 'image prompt', l: 'hu', rossz: /képes utasítás/i, jo: 'a képekhez írt utasítás', pelda: 'hosszabbak a képes utasításoknál' },
   { en: /\brequested clips?\b/i, nev: 'requested clip', l: 'hu', rossz: /igényelt klip/i, jo: 'a kért klip', pelda: 'az igényelt klipek átlagos hossza' },
   { en: /\bending in\b/i, nev: 'a file ending in .md', l: 'hu', rossz: /fájlra végződ/i, jo: '.md végű fájl', pelda: 'található `.md` fájlra végződjön' },
-  { en: /\breview the result before you trust\b/i, nev: 'review the result before you trust it', l: 'hu', rossz: /bízd rá csak azután/i, jo: 'ellenőrizd az eredményt, mielőtt megbíznál benne', pelda: 'és bízd rá csak azután, hogy ellenőrizted' }
+  { en: /\breview the result before you trust\b/i, nev: 'review the result before you trust it', l: 'hu', rossz: /bízd rá csak azután/i, jo: 'ellenőrizd az eredményt, mielőtt megbíznál benne', pelda: 'és bízd rá csak azután, hogy ellenőrizted' },
+  { en: /\bcoworker agents?\b/i, nev: 'coworker agents', l: 'hu', rossz: /munkatársaid számára (?:készült|szánt) ügynök/i, jo: 'munkatársként dolgozó ügynökök', pelda: 'Ezek kifejezetten a munkatársaid számára készült ügynökök' },
+  { en: /\bcoworker agents?\b/i, nev: 'coworker agents', l: 'es', rossz: /agentes (?:específicos )?para compañeros/i, jo: 'agentes que actúan como un compañero de trabajo más', pelda: 'Son agentes específicos para compañeros de trabajo' },
+  { en: /\bexpressive avatars?\b/i, nev: 'expressive avatars', l: 'hu', rossz: /digitális másolat/i, jo: 'kifejező avatárok', pelda: 'a kifejezőbb digitális másolatok természetesebb módot' },
+  { en: /\btiming of (?:a|the) voiceover\b/i, nev: 'timing of a voiceover', l: 'es', rossz: /duración de (?:una|la) voz/i, jo: 'el momento en que entra la voz en off', pelda: 'ajustar la duración de una voz en off' },
+  { en: /\bjoin(?:ing|s|ed)? (?:OpenAI|Google|Anthropic|Microsoft)\b/, nev: 'joining (a company) for a launch', l: 'hu', rossz: /csatlakozik az? (?:OpenAI|Google|Anthropic|Microsoft)-?ho?[zö]/i, jo: 'részt vesz … bevezetésében', pelda: 'csatlakozik az OpenAI-hoz a ChatGPT for Marketing bevezetésekor' },
+  { en: /\bjoin(?:ing|s|ed)? (?:OpenAI|Google|Anthropic|Microsoft)\b/, nev: 'joining (a company) for a launch', l: 'es', rossz: /(?:uniendo|une) a (?:OpenAI|Google|Anthropic|Microsoft)/, jo: 'participa en el lanzamiento de …', pelda: 'Dropbox dice que se está uniendo a OpenAI' },
+  { en: /\bfollow-up emails?\b/i, nev: 'follow-up email', l: 'hu', rossz: /utókövető e-mail/i, jo: 'a megbeszélés utáni e-mail', pelda: 'vázlatos jegyzetek átalakítása egy utókövető e-mailé' },
+  { en: /\bphotos in the moment\b/i, nev: 'photos in the moment', l: 'hu', rossz: /pillanatnyi fotó/i, jo: 'az adott pillanatban készült fotók', pelda: 'funkcióval pillanatnyi fotókat oszthatsz meg' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

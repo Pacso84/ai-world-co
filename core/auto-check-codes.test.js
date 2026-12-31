@@ -51,7 +51,7 @@ t('🚧 a TIZENHÉT blokkoló kód utasít el — más semmi', () => {
   for (const kod of ['HOWTO_TOO_LONG', 'OPENING_REPETITIVE', 'HOWTO_TOO_THIN', 'CLICHE']) {
     assert.ok(!isBlocking(kod + ': valami'), kod + ' NEM blokkolhat');
   }
-  assert.equal(BLOCKING_CODES.length, 23, 'a lista nem nőhet észrevétlenül');
+  assert.equal(BLOCKING_CODES.length, 25, 'a lista nem nőhet észrevétlenül');
 });
 
 t('🛡️ csalás-kódok: a terv szerinti angol lecke és magyar név', () => {

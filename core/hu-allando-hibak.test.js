@@ -7,6 +7,9 @@ assert.equal(j('elrejthetsz jogosítványtáblát, képernyőt'), 'elrejthetsz r
 assert.equal(j('## Jogosítványtábla, képernyő'), '## Rendszámtábla, képernyő');
 assert.equal(j('kerülhetnek, az tárgyak pedig'), 'kerülhetnek, a tárgyak pedig');
 assert.equal(j('emlékeztetőket, mint a „itt tarts szünetet”'), 'emlékeztetőket, mint az „itt tarts szünetet”');
+assert.equal(j('reklám- és film\u00ADsablonokról'), 'reklám- és filmsablonokról');
+assert.equal(j('A referencia-képeidet és Referencia-kép, referencia képekből'), 'A referenciaképeidet és Referenciakép, referenciaképekből');
+assert.equal(j('benne a brief-fel, a végleges'), 'benne a brieffel, a végleges');
 for (const jo of ['az történt, hogy', 'az a tárgy', 'mutasd meg a jogosítványodat', 'a „tedd ezt” kérés', 'a „use” szó', 'a „Allow” gomb'])
   assert.equal(j(jo), jo, 'jogos szöveg: ' + jo);
 assert.match(readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8').replace(/^\s*\/\/.*$/gm, ''), /huAllandoJavit\(/, 'nincs bekötve a fordítóba');

@@ -66,6 +66,7 @@ export async function ellentmondasJavito({ md, forras = '', ask, be = ELLENTMOND
     const r = await ask(`OFFICIAL SOURCE:\n${f}\n\nARTICLE:\n${md}`, { agentName: 'guide', systemPrompt: ELLENTMONDAS_PROMPT, maxTokens: 3000, jsonMode: true, tiszta: true });
     ki.koltseg = r?.costUsd || 0;
     const lista = jsonBol(r?.text)?.wrong;
+    if (!Array.isArray(lista)) return { ...ki, hiba: true };   // 12-31: nem történt vizsgálat → visszatartás
     const javitatlan = [];
     for (const x of Array.isArray(lista) ? lista : []) {
       const s = String(x?.s || '').trim(), fix = String(x?.fix || '').trim();
@@ -78,7 +79,7 @@ export async function ellentmondasJavito({ md, forras = '', ask, be = ELLENTMOND
     }
     if (javitatlan.length >= MAX_JAVITATLAN) ki.vissza.push(...javitatlan.map(j => 'Contradicts the official source: ' + j));
     return ki;
-  } catch { return ki; }
+  } catch { return { ...ki, hiba: true }; }
 }
 
 export default { ellentmondasJavito, hangosGondolkodas, javitasHiba, ELLENTMONDAS_BE, ELLENTMONDAS_PROMPT };

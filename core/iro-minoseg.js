@@ -284,11 +284,14 @@ export function logoUtalas(md, mondat) {
 export async function kitalalasVago({ md, forras = '', ask, be = KITALALAS_VAGO_BE }) {
   const semmi = { md, torolt: [], vissza: [], koltseg: 0 };
   if (!be) return semmi;
+  // 12-31: `hiba` = a vizsgálat NEM történt meg (nincs vagy olvashatatlan válasz) → az ellenőrző visszatartja a cikket.
+  // Eddig ez ugyanúgy nézett ki, mint a „nincs kitalált mondat”, és a cikk átnézés nélkül ment tovább.
   try {
     const r = await ask(`${forras ? `OFFICIAL SOURCE:\n${String(forras).slice(0, ELLENOR_FORRAS_MAX)}\n\n` : 'There is NO official source for this article.\n\n'}ARTICLE:\n${md}`, { agentName: 'guide', systemPrompt: VAGO_PROMPT, maxTokens: 2500, jsonMode: true, tiszta: true });
     let koltseg = r?.costUsd || 0;
     const lista = jsonBol(r?.text)?.invented;
-    if (!Array.isArray(lista) || !lista.length) return { ...semmi, koltseg };
+    if (!Array.isArray(lista)) return { ...semmi, koltseg, hiba: true };
+    if (!lista.length) return { ...semmi, koltseg };
     let mondatok = [...new Set(lista.map(x => String(x?.s || '').trim()).filter(s => s && String(md).includes(s)))];
     if (!mondatok.length) return { ...semmi, koltseg };
     const eredeti = md, igazolt = [], szukitett = [];
@@ -317,5 +320,5 @@ export async function kitalalasVago({ md, forras = '', ask, be = KITALALAS_VAGO_
     // sok mondat, nem törölhető helyen áll (cím, Röviden-doboz, 💬), vagy üres szakasz maradna → átdolgozás
     if (mondatok.length > VAGAS_MAX || v.maradt.length || logo.length || uresSzakasz(v.md)) return { md: eredeti, torolt: [], vissza: leiras.slice(0, 8), koltseg };
     return { md: v.md, torolt: v.torolt, vissza: [], koltseg, igazolt, szukitett };
-  } catch { return semmi; }   // a `semmi` az EREDETI szöveget adja vissza
+  } catch { return { ...semmi, hiba: true }; }   // a `semmi` az EREDETI szöveget adja vissza
 }

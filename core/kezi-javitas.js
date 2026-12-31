@@ -3,7 +3,10 @@
 //
 // node core/kezi-javitas.js <lista.mjs>          próba, semmit nem ír
 // node core/kezi-javitas.js <lista.mjs> --ir     kiírja
-// A lista: export default [{ slug, note, hibak: ['KÓD'], en: [[régi, új]…], hu: […], es: […], resz?: true }]
+// A lista: export default [{ slug, note, hibak: ['KÓD'], en: [[régi, új]…], hu: […], es: […], seo, resz?: true }]
+//   seo (12-31, kötelező, ha a cikk javul): 'rendben' = elolvastam a keresőcímet és -leírást, egyezik a javított cikkel; vagy
+//   csakSeo: true = csak a keresőszöveg javul (a cikk és a „Frissítve” dátum nem).
+//   { cim?, leiras? } = az új szöveg, amely a SEO-kapukon is átmegy. A hu/es keresőszöveget a fordító magától újraírja.
 //   resz: true = csak fordítás javul, a cikk nincs teljesen összevetve (a _meta nem változik, „Ellenőrizve” nem jár).
 // Minden régi szövegnek PONTOSAN egyszer kell szerepelnie; bármi hiba → egyetlen fájl sem változik.
 // ===================================================================
@@ -11,6 +14,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { hianyzoSzabaly } from './hiba-szabalyok.js';
+import { seoKapuk } from './seo-kapuk.js';
 
 const TARTALOM = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
 
@@ -34,14 +38,21 @@ export function tervez(lista, { tartalom = TARTALOM, most = new Date() } = {}) {
     const f = idx[c.slug];
     if (!f) { hibak.push(`${c.slug}: nincs ilyen cikk`); continue; }
     if (c.resz && c.en) hibak.push(`${c.slug}: részleges javítás nem írhat az angolba`);
-    if (!c.resz && !c.note) hibak.push(`${c.slug}: hiányzik a note`);
-    for (const m of ['articles', 'translations']) {
+    if (!c.resz && !c.csakSeo && !c.note) hibak.push(`${c.slug}: hiányzik a note`);
+    if (!c.resz && !(c.seo === 'rendben' || c.seo?.cim || c.seo?.leiras)) hibak.push(`${c.slug}: hiányzik a seo — olvasd el a keresőcímet és -leírást: seo: 'rendben' vagy { cim, leiras }`);
+    if (c.csakSeo && (c.en || c.hu || c.es)) hibak.push(`${c.slug}: a csakSeo tétel cikkszöveget nem írhat`);
+    for (const m of c.csakSeo ? ['articles'] : ['articles', 'translations']) {
       const ut = join(tartalom, m, f);
       if ((m === 'articles' && c.resz) || (m === 'translations' && !existsSync(ut))) continue;
       const nyers = readFileSync(ut, 'utf-8'), j = JSON.parse(nyers), hol = c.slug.slice(0, 40);
       if (m === 'articles') {
         j.article_markdown = csere(j.article_markdown, c.en, hol + ' en', hibak);
-        Object.assign(j._meta, { manual_fix_note: `${most.toISOString().slice(0, 10)}: ${c.note}`, fact_checked_at: most.toISOString(), javitott_hibak: c.hibak });
+        const s = j._meta.seo;
+        if (!c.resz && s?.v === 2 && !s.megtartva && s.eles !== false) {
+          if (typeof c.seo === 'object') { if (c.seo.cim) s.seo_title = c.seo.cim; if (c.seo.leiras) s.meta_description = c.seo.leiras; s.optimised_at = most.toISOString(); }
+          hibak.push(...seoKapuk({ cim: s.seo_title, leiras: s.meta_description, cikkMd: j.article_markdown }).map(h => `${hol} seo: ${h}`));
+        }
+        if (!c.csakSeo) Object.assign(j._meta, { manual_fix_note: `${most.toISOString().slice(0, 10)}: ${c.note}`, fact_checked_at: most.toISOString(), javitott_hibak: c.hibak });
       } else for (const l of ['hu', 'es']) if (c[l]) j[l] = csere(j[l], c[l], `${hol} ${l}`, hibak);
       let ki = JSON.stringify(j, null, 2) + (nyers.endsWith('\n') ? '\n' : '');
       if (nyers.includes('\r\n')) ki = ki.replace(/\r?\n/g, '\r\n');

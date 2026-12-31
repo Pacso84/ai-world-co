@@ -16,6 +16,7 @@
 import { vanAr } from './ar-tilalom.js';
 import { eszkozNevek } from './forras-tema.js';
 import { cimTag } from './title-tag.js';
+import { seoTenyHibak } from './seo-teny.js';   // 12-31: a keresőleírás tényei a cikkhez mérve
 
 /** A KAPCSOLÓ. 1. rész: KI (a user a 10 minta jóváhagyása után kapcsolja be — 2. rész). */
 // 2. rész ÉLES 2026-11-26 (user a 10 minta után: „rádbízom! … minél több olvasót vonzzon”). Vissza: false.
@@ -90,6 +91,7 @@ export function seoKapuk({ cim, leiras, cikkMd, regiCim, regiLeiras } = {}) {
   if (HIVATALOS.test(c)) hibak.push('HIVATALOS: a cím úgy hangzik, mintha a cég hivatalos oldala lennénk — független kiadó vagyunk');
   if (LEIRAS_NYITO.test(l)) hibak.push('LEIRAS_NYITO: sablonos kezdés („Learn how”, „See how”, „Discover”) — a leírás a válasszal vagy a kézzelfogható eredménnyel kezdődjön');
   hibak.push(...igeretKapuk(c, cikkMd));
+  hibak.push(...seoTenyHibak(c, l, cikkMd));
   if (regiCim && c === String(regiCim).trim() && regiLeiras && l === String(regiLeiras).trim()) hibak.push('VALTOZATLAN: ugyanaz, mint a mostani cím és leírás');
   hibak.push(...markaKapu(c, regiCim));
   return hibak;
@@ -119,6 +121,7 @@ export function keresoFej(meta, { lang, cikkMd, be = SEO_ELES_BE } = {}) {
   if (!be || lang !== 'en' || !s || s.v !== 2 || s.eles === false || s.megtartva) return null;
   if (!s.seo_title || !s.meta_description) return null;
   if (igeretKapuk(s.seo_title, cikkMd).length) return null;
+  if (seoTenyHibak(s.seo_title, s.meta_description, cikkMd).length) return null;   // 12-31: javított cikk + régi leírás
   return { cim: s.seo_title, leiras: s.meta_description };
 }
 

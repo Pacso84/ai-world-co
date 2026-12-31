@@ -52,6 +52,7 @@ import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
 import { findBritish } from '../../core/us-spelling.js';
 import { skillsBlock } from '../../core/skills.js';
 import { ellentmondasJavito } from '../../core/ellentmondas.js';   // ⚖️ 12-28
+import { kapuHibak } from '../../core/javitas-kapu.js';   // 🚪 12-31: gépi javítás után újra minden szabály
 import { valodiProba, kitalalasVago } from '../../core/iro-minoseg.js';   // ✍️ 12-28
 
 // ===================================================================
@@ -948,6 +949,22 @@ async function main() {
       continue;
     }
 
+    // 🚪 ZÁRÓKAPU (2026-12-31, user: „hibásan így ne menjenek ki a cikkek”): a lenti gépi javítók átírják a szöveget,
+    // ezért utánuk MINDEN kódos szabály újra lefut (core/javitas-kapu.js) — ingyenes.
+    const erkezett = markdown;
+    const zaroHibak = md => {
+      const sugoJel = szovegek.length ? sugoUtmutatoJelzes(md, szovegek.join('\n\n')) : null;
+      return [...new Set([...blockingIssues(runAutoCheck(md, writerData._meta?.type, writerData._meta || {}).issues),
+        ...kapuHibak(md, writerData, cikkForrasSzovege(writerData._meta) || ''), ...blockingIssues(sugoJel ? [sugoJel] : [])])];
+    };
+    // Ha a kitalálás-vizsgálat nem tudott lefutni (nincs / olvashatatlan válasz): egyszer újra, utána a vázlat a következő futásra vár.
+    const ketszer = async fn => { const a = await fn(); if (!a.hiba) return a; const b = await fn(); return { ...b, koltseg: (a.koltseg || 0) + (b.koltseg || 0) }; };
+    const visszatart = mi => {
+      console.log(`   ⏸️  VISSZATARTVA: a(z) ${mi} nem tudott lefutni — átnézés nélkül nem megy ki, a következő futás újrapróbálja\n`);
+      stats.truth_held = (stats.truth_held || 0) + 1;
+      stats.by_article.push({ writer: writerFilename, decision: 'SKIPPED', reason: mi + ' nem futott le' });
+    };
+
     // ✍️ KITALÁLÁS-VÁGÓ (2026-12-28, core/iro-minoseg.js): a nem igazolható mondatokat a KÓD törli; ha túl sok, a cikk visszamegy.
     // A csalás-hírnek (kitalált példaüzenet a sablon része) és a heti cikknek saját kapuja van.
     if (!csalasE && !hetiForras(writerData)) {
@@ -958,8 +975,9 @@ async function main() {
         markdown = vizsgaltMd = writerData.article_markdown = ny.md;
         console.log(`   ♻️ nyitás átírva: „${ny.regi.slice(0, 80)}…” → „${ny.uj.slice(0, 120)}…”`);
       } else if (ny.ok) console.log(`   ♻️ nyitás: maradt az eredeti (${ny.ok})`);
-      const vago = await kitalalasVago({ md: markdown, forras: writerData._meta?.type === 'guide' ? szovegek.join('\n\n') : (cikkForrasSzovege(writerData._meta) || cikkKivonat(writerData._meta) || ''), ask });
+      const vago = await ketszer(async () => await kitalalasVago({ md: markdown, forras: writerData._meta?.type === 'guide' ? szovegek.join('\n\n') : (cikkForrasSzovege(writerData._meta) || cikkKivonat(writerData._meta) || ''), ask }));
       stats.total_cost_usd += vago.koltseg;
+      if (vago.hiba) { visszatart('kitalálás-vágó'); continue; }
       if (vago.vissza.length) {
         const rejectedName = moveToRejected(writerFilename, writerData, autoCheckResult, { decision: 'FAIL', overall_score: 5, issues: vago.vissza, verdict: 'Kitalált vagy nem igazolható mondatok: ' + vago.vissza.length });
         console.log(`   ✂️ VISSZA AZ ÍRÓNAK — ${vago.vissza.length} nem igazolható mondat: ${vago.vissza[0].slice(0, 140)} → ${rejectedName}\n`);
@@ -976,8 +994,9 @@ async function main() {
       } else console.log('   ✂️ kitalálás-vágó: nincs kivágandó mondat');
       // ⚖️ ELLENTMONDÁS-JAVÍTÓ (12-28, core/ellentmondas.js): amit a cikk MÁSKÉPP mond, mint a forrása. Útmutatónál csak az író
       // hangos gondolkodását keresi (a súgóhoz mérést a hitelesség-bíró végzi).
-      const em = await ellentmondasJavito({ md: markdown, forras: writerData._meta?.type === 'guide' ? '' : (cikkForrasSzovege(writerData._meta) || ''), ask });
+      const em = await ketszer(async () => await ellentmondasJavito({ md: markdown, forras: writerData._meta?.type === 'guide' ? '' : (cikkForrasSzovege(writerData._meta) || ''), ask }));
       stats.total_cost_usd += em.koltseg;
+      if (em.hiba) { visszatart('ellentmondás-javító'); continue; }
       em.maradt.forEach(x => console.log(`   ⚖️ nem javítva (${x.ok}): ${x.s.slice(0, 140)}`));
       if (em.vissza.length) {
         const rejectedName = moveToRejected(writerFilename, writerData, autoCheckResult, { decision: 'FAIL', overall_score: 5, issues: em.vissza, verdict: 'Ellentmond a forrásának: ' + em.vissza.length });
@@ -990,6 +1009,16 @@ async function main() {
         markdown = vizsgaltMd = writerData.article_markdown = em.md;
         em.javitott.forEach(x => console.log(`   ⚖️ a forráshoz igazítva: ${x.volt.slice(0, 200)} → ${x.lett.slice(0, 200)}`));
       } else console.log('   ⚖️ ellentmondás-javító: a cikk egyezik a forrásával');
+      if (markdown !== erkezett) {
+        const zaro = zaroHibak(markdown);
+        console.log(`   🚪 zárókapu a gépi javítás után: ${zaro.length ? '❌ ' + zaro[0].slice(0, 160) : '✅ minden szabály rendben'}`);
+        if (zaro.length) {
+          const rejectedName = moveToRejected(writerFilename, writerData, { ...autoCheckResult, passed: false, issues: zaro }, { decision: 'FAIL', overall_score: 5, issues: zaro, verdict: 'A gépi javítás után szabályt sért: ' + zaro.join('; '), skipped_ai: true });
+          stats.failed++;
+          stats.by_article.push({ writer: writerFilename, rejected: rejectedName, decision: 'FAIL', reason: 'zarokapu' });
+          continue;
+        }
+      }
     }
 
     // 4b. AI review (Gemini Pro ingyenes 50/nap)
@@ -1164,6 +1193,8 @@ async function main() {
       if (writerData._meta?.type === 'guide') {
         const proba = await valodiProba({ md: writerData.article_markdown, meta: writerData._meta, ask });
         stats.total_cost_usd += proba.koltseg;
+        const probaHiba = proba.betett ? zaroHibak(proba.md) : [];   // 🚪 12-31: a betett válasz sem sérthet szabályt
+        if (probaHiba.length) { proba.betett = false; proba.ok = 'szabályt sértene — ' + probaHiba[0].slice(0, 120); }
         if (proba.betett) { writerData.article_markdown = proba.md; writerData._meta.valodi_proba = proba.meta; stats.valodi_proba = (stats.valodi_proba || 0) + 1; }
         console.log(proba.betett ? `   🧪 valódi próba betéve (${proba.meta.model})` : `   🧪 valódi próba nélkül: ${proba.ok}`);
       }

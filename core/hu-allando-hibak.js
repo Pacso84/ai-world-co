@@ -4,6 +4,9 @@
 const CSEREK = [
   [/jogosítványtábl/g, 'rendszámtábl'],
   [/Jogosítványtábl/g, 'Rendszámtábl'],
+  [/[\u00AD\u200B\uFEFF]/g, ''],   // láthatatlan elválasztójel a szó közepén: a keresés nem találja meg a szót
+  [/([Rr])eferencia[- ]kép/g, '$1eferenciakép'],
+  [/([Bb])rief-fel/g, '$1rieffel'],
   [/(?<!\p{L})([Aa])z (tárgyak|képek|videók|fájlok|szövegek|lépések)(?!\p{L})/gu, '$1 $2'],
   // „mint a „itt…””: idézőjel után magánhangzó → „az”. Az u/ü kimarad: az angol „use” elé „a” kell.
   [/(?<!\p{L})([Aa]) „(?=[aáeéiíoóöő]\p{Ll})/gu, '$1z „']

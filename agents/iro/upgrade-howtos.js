@@ -79,6 +79,7 @@ import { linkEllenorzendok, halottLinkTorles, megerositettHalottak } from '../..
 // ── HÍRBŐL CSAK FORRÁSSAL (2026-11-10) — core/upgrade-gate.js „0)” pont ──
 import { hirForrasa } from '../../core/tenyellenorzo-forras.js';
 import { forrasHirJelzesek } from '../../core/forras-tema.js';
+import { ujKapuHibak } from '../../core/javitas-kapu.js';   // 🚪 12-31: az új szöveg nem sérthet szabályt
 // ── FÉK (2026-11-12, TÉNYKÖZPONT 0b) — core/fek.js: súgó nélküli eszköz útmutatóját nem írjuk át emlékezetből ──
 import { fekezett, fekOsszegzo } from '../../core/fek.js';
 
@@ -218,6 +219,7 @@ async function frissites(brandContext) {
     if (/^---(?!\r?\n)/.test(text)) text = text.replace(/^---(?!\r?\n)/, '---\n');
     const kifogas = felujitasKifogas({ regiMd: u.md, ujMd: text, fedez: coversPromise(text), fedezIndok: `${text.split(/\s+/).length} szó / ${stepCount(text)} lépés` });
     let why = kifogas ? kifogas.indok : null;
+    if (!why) why = (ujKapuHibak(u.md, text, u.data)[0] || '').slice(0, 160) || null;
     if (!why) {
       const gate = await truthGate({ ...u.data, article_markdown: text }, { ask });
       cost += gate.cost || 0;
@@ -361,6 +363,7 @@ async function main() {
       forrasJelzesek: hir && forras ? forrasHirJelzesek({ ...c.data, article_markdown: text }, forras) : []
     });
     let why = kifogas ? kifogas.indok : null;
+    if (!why) why = (ujKapuHibak(c.md, text, c.data, forras || '')[0] || '').slice(0, 160) || null;
 
     // ── 2. FIZETŐS KAPU — csak ha az ingyenesek átengedték ──
     // A sorrend nem ízlés kérdése: egy szerkezetileg rossz szövegre kifizetni

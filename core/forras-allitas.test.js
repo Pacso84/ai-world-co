@@ -1,7 +1,7 @@
 // Állítás ↔ forrás őr (2026-12-31): a tesztmondatok az élő cikkekben talált VALÓDI hibák.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { cegHallgat, keresbolEmber, idegenCsomag, szukKinalat, hianyosMinta, tulzas, allitasJelzesek, mintaJelzes } from './forras-allitas.js';
+import { masAllitasa, keresoMindenkinek, cegHallgat, keresbolEmber, idegenCsomag, szukKinalat, hianyosMinta, tulzas, allitasJelzesek, mintaJelzes } from './forras-allitas.js';
 import { forrasHirJelzesek } from './forras-tema.js';
 import { BLOCKING_CODES, lessonFor, leckeNevHu } from './auto-check-codes.js';
 
@@ -42,12 +42,30 @@ assert.equal(mintaJelzes('💬 Example prompt: "Create `SKILL.md` with these ins
 assert.equal(tulzas('A clear brief matters more than ever. It tells you where AI video work is heading. You know that the words matter less than how they sound. It works for any repeated text task.', '').length, 4);
 assert.equal(tulzas('A clear brief matters more than ever.', 'The CEO said it matters more than ever.').length, 0);
 
+assert.equal(tulzas('Helium is showing up in more places than most new AI models do at launch. Folder structure matters more than you might think.', '').length, 2);
+
+// CLAIM_BY_OTHER
+const drop = ['https://blog.dropbox.com/topics/company/dropbox-chatgpt-for-marketing'];
+const ketCeg = "Dropbox and OpenAI have made claims about speed and consistency, and those are the company's own statements, not guarantees for your team.";
+assert.equal(masAllitasa(ketCeg, drop, '').length, 1);
+assert.equal(masAllitasa(ketCeg, [...drop, 'https://openai.com/index/x'], '').length, 0);
+assert.equal(masAllitasa('Google and Meta say 2026 was busy.', ['https://blog.google/x', 'https://about.fb.com/news/x'], '').length, 0);
+const nemFgtl = "These are Google's own claims, not independent measurements.";
+assert.equal(masAllitasa(nemFgtl, ['https://blog.google/x'], 'Helium leads its class on the updated Artificial Analysis Intelligence Index v5.1').length, 1);
+assert.equal(masAllitasa(nemFgtl, ['https://blog.google/x'], 'in our internal tests').length, 0);
+
+// ACCESS_TOO_WIDE
+const fk = 'It is rolling out today in the Gemini app , and for Google AI Pro and Ultra subscribers in AI Mode in Google Search .';
+assert.equal(keresoMindenkinek('Helium may appear in Google Search and the Gemini app with no action from you.', fk).length, 1);
+assert.equal(keresoMindenkinek('In Google Search it is for Google AI Pro and Ultra subscribers, in AI Mode.', fk).length, 0);
+assert.equal(keresoMindenkinek('Helium may appear in Google Search.', 'Now in Google Search for everyone.').length, 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
 assert.ok(j.some(x => x.startsWith('THIRD_PARTY_PLAN')) && j.some(x => x.startsWith('EXAMPLE_INCOMPLETE')));
 assert.ok(forrasHirJelzesek({ ...cikk, _meta: { ...cikk._meta, type: 'guide' } }, '').every(x => x.startsWith('EXAMPLE_INCOMPLETE')), 'útmutatón csak a mintakérés őre fut');
-for (const k of ['SILENCE_OVERCLAIM', 'SHARE_OF_REQUESTS', 'THIRD_PARTY_PLAN', 'COUNT_TOO_NARROW', 'EXAMPLE_INCOMPLETE', 'SCOPE_WIDER']) assert.ok(BLOCKING_CODES.includes(k) && lessonFor(k + ': x') && leckeNevHu(k), k);
+for (const k of ['SILENCE_OVERCLAIM', 'SHARE_OF_REQUESTS', 'THIRD_PARTY_PLAN', 'COUNT_TOO_NARROW', 'EXAMPLE_INCOMPLETE', 'SCOPE_WIDER', 'CLAIM_BY_OTHER', 'ACCESS_TOO_WIDE']) assert.ok(BLOCKING_CODES.includes(k) && lessonFor(k + ': x') && leckeNevHu(k), k);
 const iro = readFileSync(new URL('../agents/iro/agent.js', import.meta.url), 'utf-8');
 for (const s of ['NUMBERS KEEP THEIR SUBJECT', 'DO NOT SPEAK FOR WHAT YOU DID NOT READ', 'EXAMPLE PROMPTS MUST WORK']) assert.ok(iro.includes(s), s);
 

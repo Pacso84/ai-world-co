@@ -8,6 +8,9 @@
 //   THIRD_PARTY_PLAN   a Zapier blogja alapján állítottuk, hogy a Claude bővítményeihez fizetős csomag kell (nem kell).
 //   COUNT_TOO_NARROW   „Picsart now offers two AI video models” — a forrás szerint 150+ van, ez a két ÚJ.
 //   EXAMPLE_INCOMPLETE a mintakérésből hiányoztak a címkék, amelyeket a következő lépés eredményként várt.
+//   CLAIM_BY_OTHER     „Dropbox and OpenAI have made claims about speed” — csak a Dropbox mondta; vagy „nem független mérés”,
+//                      miközben a forrás külső mérőt (Artificial Analysis) idéz.
+//   ACCESS_TOO_WIDE    „you may see it in Google Search” — a forrás szerint ott csak az AI Pro- és Ultra-előfizetők kapják.
 //   SCOPE_WIDER        „matters more than ever”, „tells you where AI video work is heading” — a forrásban nincs ilyen.
 // ===================================================================
 import { kiadoNevek } from './forras-hamis-hiany.js';
@@ -67,8 +70,30 @@ export function hianyosMinta(md) {
   return [...new Set(vart)].filter(v => !minta.some(s => s.includes(v)));
 }
 
-const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b/i;
+const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )/i;
 export const tulzas = (md, forras) => mondatok(md).filter(m => { const x = m.match(TULZAS); return x && !String(forras || '').toLowerCase().includes(x[0].toLowerCase()); });
+
+const KOZOS = new RegExp(String.raw`\b(${CEG.slice(3, -1)}|Dropbox) and (${CEG.slice(3, -1)}|Dropbox) (?:both )?(?:say|said|claim|promise|describe|have (?:said|made (?:\w+ )?claims?))\b`);
+/** Két cégnek tulajdonít állítást, pedig a források közt az egyik nem szerepel kiadóként; vagy letagadja a külső mérést. */
+export function masAllitasa(md, linkek, forras) {
+  const kiadok = (linkek || []).map(kiadoNevek), van = kiadok.flat();
+  const tudjuk = kiadok.length && kiadok.every(k => k.length);
+  const kulso = /\bArtificial Analysis\b|\bindependent(?:ly)? (?:benchmark|tested|evaluated|testing)/i.test(String(forras || ''));
+  return mondatok(md).filter(m => {
+    const x = m.match(KOZOS);
+    if (x && tudjuk && [x[1], x[2]].some(c => !van.includes(c.toLowerCase()) && !(TERMEK_CEG_ALIAS[c.toLowerCase()] || []).some(a => van.includes(a)))) return true;
+    return kulso && /\b(?:own claims|own (?:results|numbers|figures)),? (?:and )?not (?:an )?independent\b/i.test(m);
+  });
+}
+const TERMEK_CEG_ALIAS = Object.freeze({ meta: ['fb', 'facebook', 'whatsapp', 'instagram'], microsoft: ['github', 'windows', 'azure'], amazon: ['aws', 'aboutamazon'], google: ['googleblog', 'deepmind', 'withgoogle', 'youtube'], openai: ['chatgpt'], anthropic: ['claude'], bytedance: ['seed'] });
+
+const KERESO_CSOMAG = /\b(?:AI (?:Pro|Ultra|Plus)[^.]{0,40}subscribers? in AI Mode|AI Mode in (?:Google )?Search if you[^.]{0,20} (?:AI Pro|AI Ultra|subscriber))/;
+/** A Keresőben csak előfizetőknek jár, a cikk mégis csomag nélkül ajánlja. */
+export function keresoMindenkinek(md, forras) {
+  const f = String(forras || '').replace(/\s+/g, ' ');
+  if (!KERESO_CSOMAG.test(f) || /\bAI (?:Pro|Ultra)\b/.test(torzs(md))) return [];
+  return mondatok(md).filter(m => /\bGoogle Search\b/.test(m)).slice(0, 1);
+}
 
 /** Az Ellenőrző jelzései egy hírre. */
 export function allitasJelzesek(md, linkek, forras) {
@@ -77,6 +102,8 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SHARE_OF_REQUESTS', keresbolEmber(md, forras), 'The source gives a share of REQUESTS, the article turns it into a share of people:');
   j('THIRD_PARTY_PLAN', idegenCsomag(md, linkek), 'Plan rules of another company\'s product, taken from a third-party blog. Drop them and send readers to the maker\'s help pages:');
   j('COUNT_TOO_NARROW', szukKinalat(md, forras), 'This reads as if these were the only ones; the source mentions many more. Write "has added two more":');
+  j('CLAIM_BY_OTHER', masAllitasa(md, linkek, forras), 'Credits a claim to a company that did not make it in the source, or denies an outside measurement the source names. Name only who said it:');
+  j('ACCESS_TOO_WIDE', keresoMindenkinek(md, forras), 'The source gives this in Google Search only to Google AI Pro and Ultra subscribers (AI Mode). Say so:');
   j('SCOPE_WIDER', tulzas(md, forras), 'A sweeping claim that the source does not make:');
   return out;
 }

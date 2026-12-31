@@ -99,6 +99,7 @@ STEP 4 - keywords: 5-8 realistic searches.
 
 ALWAYS:
 - Use only facts stated in the article; promise nothing it does not deliver. An example in the article is not a typical result. A company's own claim or test result is credited ("Google says...").
+- Never write "the source": name the company. No "coming soon" and no future tense with a date: the result stays online for months. Every number must be in the article.
 - no prices, no plan prices, no credit counts, no dollar amounts.
 - no comparisons and no superlatives: never "best", "vs", "versus", "better than", "compared", "alternative", "top 5", "#1".
 - No exclamation marks, no ALL CAPS words, no "secret", no "our guide", no brand suffix. American English spelling.

@@ -74,6 +74,8 @@ export const BLOCKING_CODES = Object.freeze([
   'COUNT_TOO_NARROW',
   'EXAMPLE_INCOMPLETE',
   'SCOPE_WIDER',
+  'CLAIM_BY_OTHER',    // 12-31, 4. adag: két cégnek tulajdonított állítás, letagadott külső mérés
+  'ACCESS_TOO_WIDE',   // 12-31, 4. adag: a Keresőben csak előfizetőknek jár
   // MANY_UNKNOWNS (2026-12-29, user: „kellenek szabályok is, hogy ne forduljanak elő még egyszer!”): 3+ mondat csak azt írja,
   // mi nem ismert (Skydive: 9). Mérve: 379 élő hírből 0 jelzés a javítás után (core/hiany-halmozas.js).
   'MANY_UNKNOWNS',
@@ -231,6 +233,10 @@ const LESSON_TEXT = Object.freeze({
     'The article sounded as if the new items were the only ones ("now offers two models"). When the source mentions many more, write "has added two more".',
   EXAMPLE_INCOMPLETE:
     'An example prompt left out rules or labels that a later step expects in the answer. A reader who copies the prompt must get the promised result, so put every rule and label into it.',
+  CLAIM_BY_OTHER:
+    'Credit a claim only to the company that made it in the source, and name an outside tester when the source names one.',
+  ACCESS_TOO_WIDE:
+    'When the source gives a feature to subscribers only in one place (for example AI Mode in Google Search), say so next to that place.',
   SCOPE_WIDER:
     'The article made a sweeping claim the source does not make ("matters more than ever", "shows where the industry is heading", "works for any task"). Say only what the source supports and name whose data it is.',
   MANY_UNKNOWNS:
@@ -321,6 +327,8 @@ const HU_NEV = Object.freeze({
   THIRD_PARTY_PLAN: 'csomag-állítás külső blog alapján',
   COUNT_TOO_NARROW: 'úgy hangzik, mintha csak ennyi lenne',
   EXAMPLE_INCOMPLETE: 'hiányos mintakérés',
+  CLAIM_BY_OTHER: 'más cégnek tulajdonított állítás',
+  ACCESS_TOO_WIDE: 'csak előfizetőknek jár, a cikk nem írja',
   SCOPE_WIDER: 'a forrásnál többet állít',
   MANY_UNKNOWNS: 'túl sok „nem közölték” mondat',
   PLAN_NOT_NAMED: 'a cikk nem írja le, melyik csomag kell hozzá',

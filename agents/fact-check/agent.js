@@ -57,6 +57,7 @@ import { hirForrasa } from '../../core/tenyellenorzo-forras.js';
 import { ujraNezendo, idoszeruUtasitas } from '../../core/idoszeru-hir.js';
 import { ujTevedesek } from '../../core/ismert-tevedesek.js';
 import { ujArak } from '../../core/ar-tilalom.js';
+import { ujKapuHibak } from '../../core/javitas-kapu.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -505,6 +506,12 @@ async function main() {
     if (!why && decision.fixed_markdown) {
       const ujAr = ujArak(guide.data.article_markdown, decision.fixed_markdown);
       if (ujAr.length) why = `a javítás termékárat hozna be (árat nem közlünk): „${ujAr[0].slice(0, 90)}”`;
+    }
+
+    // 5) ZÁRÓKAPU (2026-12-31): a javítás egyetlen elutasító szabályt sem sérthet meg (core/javitas-kapu.js)
+    if (!why && decision.fixed_markdown) {
+      const ujHiba = ujKapuHibak(guide.data.article_markdown, decision.fixed_markdown, guide.data, hir ? forras : '');
+      if (ujHiba.length) why = `a javítás szabályt sértene: ${ujHiba[0].slice(0, 120)}`;
     }
 
     // ── NÉV-ZÁR (2026-09-06) ─────────────────────────────────────────

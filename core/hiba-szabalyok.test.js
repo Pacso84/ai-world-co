@@ -20,9 +20,10 @@ try {
   writeFileSync(join(d, 'articles', 'A.json'), JSON.stringify({ article_markdown: 'egy kettő kettő', _meta: { slug: 'a' } }));
   writeFileSync(join(d, 'translations', 'A.json'), JSON.stringify({ hu: 'három', es: 'x' }));
   const o = { tartalom: d };
-  assert.equal(tervez([{ slug: 'a', note: 'n', hibak: ['WORD_PAIR'], en: [['kettő', 'x']] }], o).hibak.length, 1, 'kétszer szereplő szöveg');
-  assert.equal(tervez([{ slug: 'a', note: 'n', en: [['egy', 'x']] }], o).hibak.length, 1, 'nincs szabály');
-  const j = tervez([{ slug: 'a', note: 'n', hibak: ['WORD_PAIR'], en: [['egy', '1']], hu: [['három', '3']] }], o);
+  assert.equal(tervez([{ slug: 'a', note: 'n', seo: 'rendben', hibak: ['WORD_PAIR'], en: [['kettő', 'x']] }], o).hibak.length, 1, 'kétszer szereplő szöveg');
+  assert.equal(tervez([{ slug: 'a', note: 'n', seo: 'rendben', en: [['egy', 'x']] }], o).hibak.length, 1, 'nincs szabály');
+  assert.match(tervez([{ slug: 'a', note: 'n', hibak: ['WORD_PAIR'], en: [['egy', '1']] }], o).hibak.join(), /hiányzik a seo/, 'a keresőleírás átnézése kötelező');
+  const j = tervez([{ slug: 'a', note: 'n', seo: 'rendben', hibak: ['WORD_PAIR'], en: [['egy', '1']], hu: [['három', '3']] }], o);
   assert.deepEqual([j.hibak.length, j.irando.length], [0, 2]);
   const m = JSON.parse(j.irando[0][1]);
   assert.ok(m.article_markdown === '1 kettő kettő' && m._meta.manual_fix_note && m._meta.fact_checked_at && m._meta.javitott_hibak[0] === 'WORD_PAIR');
