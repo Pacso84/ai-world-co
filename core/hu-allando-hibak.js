@@ -17,7 +17,7 @@ const CSEREK = [
   [/(?<!\p{L})([Aa])z (tárgyak|képek|videók|fájlok|szövegek|lépések)(?!\p{L})/gu, '$1 $2'],
   // „A útmutató”, „a **Eszközök**”, „a „ugyanazon” (18. adag, 25 élő lap): magánhangzó előtt „az”. Kimarad, amit [j] / [v]
   // hanggal ejtünk (Use, Usage, OneDrive), az „A és B” felsorolás és az „az A opció” betűjel.
-  [/(?<!\p{L}|-|(?<!\p{L})[Aa]z (?:\*\*)?)([Aa]) (?=(?:\*\*|„|\*\*„|„\*\*)?(?!(?:és|is|a|az|ez|ők?)(?!\p{L})|one|once|us[ae]|uni|util|(?-i:[uU]\p{Lu}))[aáeéiíoóöőuúüű]\p{L})/giu, '$1z '],
+  [/(?<!\p{L}|-|(?<!\p{L})[Aa]z (?:\*\*)?)([Aa]) (?=(?:\*\*|„|\*\*„|„\*\*)?(?!(?:[Éé]s|[Ii]s|[Aa]z?|[Ee]z|[Őő]k?)(?!\p{L})|[Oo]n(?:e|ce)|[Uu]s[ae]|[Uu]ni|[Uu]til|[Uu]\p{Lu})[aáeéiíoóöőuúüűAÁEÉIÍOÓÖŐUÚÜŰ]\p{L})/gu, '$1z '],
   // „Válaszd az „Megnyitás új lapon””, „Az „Magyarázd el”” (19. adag, 5 élő lap): mássalhangzó előtt „a”. A „legyen az „X”” mutató
   // névmás; az X/Y és a betűzött rövidítés (MI, SQL) kimarad.
   [/(?<!\p{L}|legyen )([Aa])z ((?:\*\*)?„(?:\*\*)?|\*\*)(?=[BCDFGHJKLMNPQRSTVWZ][aáeéiíoóöőuúüűhlr]\p{Ll})/gu, '$1 $2'],
