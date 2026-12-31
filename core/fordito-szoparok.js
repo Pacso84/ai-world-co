@@ -74,7 +74,12 @@ export const SZOPAROK = Object.freeze([
   { en: /\b(?:model|Image) in Picsart\b/, nev: "a new model in Picsart (another company's model)", l: 'hu', rossz: /A Picsart (?:új [^.\n]{0,30}modell|Flux)/, jo: 'a Picsartban elérhető új modell', pelda: 'A Picsart új képgeneráló modellje percekről' },
   { en: /\b(?:model|Image) in Picsart\b/, nev: "a new model in Picsart (another company's model)", l: 'es', rossz: /(?:nuevo modelo [^.\n]{0,25}|Flux [\d.]+ Image )de Picsart/, jo: 'nuevo modelo … en Picsart', pelda: 'Un nuevo modelo de imágenes de Picsart busca reducir' },
   { en: /\bTake notes for me\b/i, nev: '"Take notes for me" (Google Meet)', l: 'hu', rossz: /Jegyzetelj helyettem/i, jo: '„Jegyzetelj nekem” (a Google magyar súgója szerint)', pelda: 'a rögzítés és a „Jegyzetelj helyettem” funkció is aktív' },
-  { en: /\bin bold type\b/i, nev: 'in bold type', l: 'es', rossz: /en letras grandes/i, jo: 'en negrita', pelda: 'un evento local con la fecha en letras grandes' }
+  { en: /\bin bold type\b/i, nev: 'in bold type', l: 'es', rossz: /en letras grandes/i, jo: 'en negrita', pelda: 'un evento local con la fecha en letras grandes' },
+  { en: /\bChatGPT[\s\S]*\bdots?\b/, nev: 'dot / dots (ChatGPT feature name, keep it)', l: 'hu', rossz: /(?<!\p{L})(?:egy|a|A|„) ?pont(?:ok|jai|okat|nak)?(?=[ ”,:?] ?(?:figyel|észreve|olyan|mostant|egy proakt|mire|,|\?))/u, jo: 'dot (dotok, a dotokat)', pelda: 'otthon egy pont észreveheti, ha' },
+  { en: /\bwearable/i, nev: 'wearable devices', l: 'es', rossz: /dispositivos portátiles/i, jo: 'dispositivos ponibles (wearables)', pelda: 'en altavoces y dispositivos portátiles' },
+  { en: /\bZaps\b/, nev: 'Zaps', l: 'hu', rossz: /Zaps automatizálás/i, jo: 'Zapok', pelda: 'az AI által létrehozott Zaps automatizálások' },
+  { en: /\bcompany that makes\b/i, nev: 'a company that makes coding editors such as X', l: 'hu', rossz: /készítő vállalat, mint/i, jo: 'kódszerkesztőket készít, ilyen például az X', pelda: 'olyan kódszerkesztőket készítő vállalat, mint például az IntelliJ IDEA' },
+  { en: /\bPicsart['’]?s? Adds Two New\b/i, nev: 'the two models Picsart added', l: 'hu', rossz: /A Picsart két új modellje/, jo: 'a Picsartban elérhető két új modell', pelda: 'A Picsart két új modellje eltérő módon működik' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

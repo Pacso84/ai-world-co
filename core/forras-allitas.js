@@ -52,6 +52,7 @@ export function idegenCsomag(md, linkek) {
     const t = m.match(/\b(Claude|ChatGPT|Gemini|Copilot|Perplexity|Grok)\b/);
     if (!t || !CSOMAG.test(m)) return false;
     const gazda = TERMEK_CEG[t[1].toLowerCase()];
+    if (van.some(v => String(md).toLowerCase().includes(v + ' ' + t[1].toLowerCase()))) return false;   // „Zapier Copilot”: a kiadó saját terméke
     return !gazda.some(g => van.includes(g)) && !/\b(?:Anthropic|OpenAI|Google|GitHub|Microsoft|xAI|Perplexity)['’]s (?:own |official )?(?:help|support|documentation|pricing)/.test(m);
   });
 }
@@ -208,6 +209,30 @@ export const majdEgyszer = (md, forras) => (/\bavailable (?:via|now|today)\b/i.t
 export const kitaltHasonlat = (md, forras) => (!forras || /\benough\b/i.test(forras) ? [] : mondatok(md).filter(m => /\b(?:According to [A-Z][\w-]+, |[A-Z][\w-]+ says )that(?: is|['’]s) enough (?:room|space)\b/.test(m)));
 /** A forrás csak a GENERATÍV MI tanítását zárja ki, a cikk minden MI-tanítást. */
 export const generativKimarad = (md, forras) => (/\bnot used to train generative AI models\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\btrain (?:its |their |Google['’]s )?AI models\b|\bout of AI training\b/i.test(m)) : []);
+/** 13. adag: „now in public beta”, a forrás szerint viszont minden fióknak elérhető */
+export const betaNincs = (md, forras) => (!forras || /\bbeta\b|\bpreview\b/i.test(forras) ? [] : mondatok(md).filter(m => /\b(?:in|new) public beta\b/i.test(m)));
+/** 13. adag: „free accounts get a Pro trial through December 31, 2026”: a cikk hónapokig fent van, az ajánlat lejár */
+export const lejaroAjanlat = md => mondatok(md).filter(m => /\b(?:trial|free|discount)\b[^.]*\b(?:through|until) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d+/i.test(m));
+/** 13. adag: „According to Qwen’s announcement”, pedig a forrás a Picsart bejegyzése */
+export const idegenBejelentes = (md, linkek) => { const k = (linkek || []).map(kiadoNevek), van = k.flat(); return !k.length || !k.every(x => x.length) ? [] : [...torzs(md).matchAll(/\b[Aa]ccording to ([A-Z][\w-]+)['’]s (?:own )?(?:announcement|post|blog)\b/g)].filter(x => { const c = x[1].toLowerCase().replace(/[^a-z0-9]/g, ''); return !van.some(v => v.includes(c) || c.includes(v)) && !(TERMEK_CEG_ALIAS[c] || []).some(a => van.includes(a)); }).map(x => x[0]); };
+/** 13. adag: a Meet beszédfordítása csak a jogosult előfizetőké, a cikk ezt nem írja */
+export const meetElofizetes = (md, forras) => (/\bGoogle Meet\b[^.]{0,60}\beligible Google AI subscribers\b/i.test(String(forras || '')) && /\bGoogle Meet\b/.test(md) && !/\beligible\b|\bsubscri|\bAI (?:Pro|Ultra|Plus)\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\bGoogle Meet\b/.test(m)).slice(0, 1) : []);
+/** 13. adag: a gondolkodási szintet a forrás szerint a fejlesztők állíthatják, a cikk az olvasónak ajánlja */
+export const fejlesztoiSzint = (md, forras) => (/\bdevelopers can (?:also )?(?:now )?adjust their thinking levels?\b/i.test(String(forras || '')) && !/\bdevelopers?\b[^.\n]*\bthinking level|\bthinking level[^.\n]*\bdevelopers?\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\bthinking (?:level|setting)/i.test(m)).slice(0, 1) : []);
+/** 13. adag: „Each example follows the same pattern … asks you to make the final call”: nem minden példában kérdez vissza */
+export const egyformaPeldak = md => mondatok(md).filter(m => /\b(?:each|every) example follows the same pattern\b/i.test(m));
+/** 13. adag: a rendszer magától is javít a futó automatizáláson, a cikk mégis csak azt írja: „you stay in control” */
+export const onjavitasKimarad = (md, forras) => { const x = String(forras || '').match(/\b(?:find the problem and fix it|fixes it|fix any issues) on its own\b/i); return x && !/\bfix/i.test(torzs(md)) ? [x[0]] : []; };
+/** 13. adag: „every plan includes access”, a forrás szerint viszont a több lépéses változathoz fizetős csomag kell */
+export const fizetosKimarad = (md, forras) => { const x = String(forras || '').match(/\byou['’]ll need a paid plan\b[^.]*/i); return x && !/\b(?:paid|free) plan\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 13. adag: „current plugin version. If it is older than 2025.3”: a 2025.3 a JetBrains szerkesztő verziója, nem a bővítményé */
+export const pluginVerzio = md => [...torzs(md).matchAll(/\bplugin version\. If it is older than 20\d\d\.\d/gi)].map(x => x[0]);
+/** 13. adag: „AI review works better as a team”: a forrásban „often outperform” */
+export const gyakranbolMindig = (md, forras) => (/\boften outperform/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bworks better as\b/i.test(m)) : []);
+/** 13. adag: „Try Next with a written scene that has two speakers”: a többszereplős jelenet a másik modell tudása */
+export const rosszSzereplos = (md, forras) => (!forras ? [] : mondatok(md).filter(m => { const x = m.match(/\bTry ([A-Z][\w.]+)\b[^.]*\btwo speakers\b/); return x && !String(forras).split(/(?<=[.!?])\s+/).some(s => s.includes(x[1]) && /\b(?:multi-speaker|several speakers|each speaker|two speakers)\b/i.test(s)); }));
+/** 13. adag: a cikk végén ott maradt egy „---” vonal */
+export const zaroVonal = md => (/\n---\s*$/.test(String(md || '')) ? ['---'] : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -261,6 +286,18 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', majdEgyszer(md, forras), 'The source says it is already available, so "someday" is wrong:');
   j('CLAIM_BY_OTHER', kitaltHasonlat(md, forras), 'This comparison is ours, not the company\'s. Drop the attribution:');
   j('SCOPE_WIDER', generativKimarad(md, forras), 'The source rules out training GENERATIVE AI models only. Keep that word:');
+  j('SCOPE_WIDER', betaNincs(md, forras), "The source never calls this a beta. Say what it says about availability:");
+  j('SCOPE_WIDER', lejaroAjanlat(md), "An offer with an end date goes stale. Drop it and send readers to the official pricing page:");
+  j('CLAIM_BY_OTHER', idegenBejelentes(md, linkek), "The source was published by another company. Name the real publisher:");
+  j('ACCESS_TOO_WIDE', meetElofizetes(md, forras), "In Google Meet this is only for eligible Google AI subscribers and Workspace customers. Say so:");
+  j('ACCESS_TOO_WIDE', fejlesztoiSzint(md, forras), "Only developers can set the thinking level in the source. Say so:");
+  j('SCOPE_WIDER', egyformaPeldak(md), "Not every example in the source works this way. Say what the source says about approvals:");
+  j('SCOPE_WIDER', onjavitasKimarad(md, forras), "The source says it fixes a broken automation on its own (and asks before risky changes). Tell the reader:");
+  j('ACCESS_TOO_WIDE', fizetosKimarad(md, forras), "The source says you need a paid plan for the full feature. Say so (no price):");
+  j('SCOPE_WIDER', pluginVerzio(md), "That version number belongs to the JetBrains IDE, not the plugin:");
+  j('SCOPE_WIDER', gyakranbolMindig(md, forras), "The source says \"often\". Keep it:");
+  j('SCOPE_WIDER', rosszSzereplos(md, forras), "The source does not give this ability to that model. Name the right one:");
+  j('SCOPE_WIDER', zaroVonal(md), "Delete the leftover \"---\" at the end:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

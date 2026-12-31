@@ -354,6 +354,9 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     Never call something a beta unless the source does, and leave out offers with an end date. Keep "often". Check that a tip fits the exact model,
+     product or version the source names. If a setting is for developers, say so. If a tool can change things on its own, say when it asks first.
+     The announcement belongs to the site that published it, even when it is about another company's model.
    - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
      makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
    - AVAILABILITY: search the whole source for when it is available, for whom, on which plans and

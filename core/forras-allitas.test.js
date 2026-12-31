@@ -209,6 +209,35 @@ assert.equal(db('generativKimarad', "Google says your child's data stays out of 
 assert.equal(db('generativKimarad', 'The data is not used to train generative AI models.', gen), 0);
 assert.equal(db('tulzas', 'Two-factor authentication still protects you if someone learns the password.', ''), 1);
 
+// 13. ADAG — a valódi hibás mondatok
+assert.equal(db('betaNincs', "Zapier says its agent-built Zaps are now in public beta.", "Agent-built Zaps are available today to all free and paid Zapier accounts."), 1);
+assert.equal(db('betaNincs', "It is in public beta.", "The feature is in beta."), 0);
+assert.equal(db('lejaroAjanlat', "Zapier says free accounts get a Pro trial through December 31, 2026.", ""), 1);
+assert.equal(db('lejaroAjanlat', "Free accounts can use it.", ""), 0);
+assert.equal(db('idegenBejelentes', "According to Qwen's announcement, the two versions differ.", ["https://picsart.com/blog/qwen-audio-3-1-picsart-integration/"]), 1);
+assert.equal(db('idegenBejelentes', "According to Picsart's announcement, the two versions differ.", ["https://picsart.com/blog/qwen-audio-3-1-picsart-integration/"]), 0);
+assert.equal(db('meetElofizetes', "Gemini 4 Live Translate is rolling out in Google Meet.", "In Google Meet, eligible Google AI subscribers get lower latency."), 1);
+assert.equal(db('meetElofizetes', "In Google Meet it is for eligible subscribers.", "In Google Meet, eligible Google AI subscribers get lower latency."), 0);
+assert.equal(db('fejlesztoiSzint', "Google also added an adjustable \"thinking level.\"", "Plus, developers can also now adjust their thinking levels to match the situation."), 1);
+assert.equal(db('fejlesztoiSzint', "Developers can also adjust the thinking level.", "Plus, developers can also now adjust their thinking levels."), 0);
+assert.equal(db('egyformaPeldak', "Each example follows the same pattern.", ""), 1);
+assert.equal(db('egyformaPeldak', "A dot checks with you before important actions.", ""), 0);
+assert.equal(db('onjavitasKimarad', "You stay in control.", "When a Zap breaks, Zapier can find the problem and fix it on its own."), 1);
+assert.equal(db('onjavitasKimarad', "Zapier can fix a broken Zap by itself.", "When a Zap breaks, Zapier can find the problem and fix it on its own."), 0);
+assert.equal(db('fizetosKimarad', "Every plan includes unlimited Zaps.", "To get the most out of Zapier's AI, you'll need a paid plan, so you can add multiple steps."), 1);
+assert.equal(db('fizetosKimarad', "Several steps need a paid plan.", "you'll need a paid plan"), 0);
+assert.equal(db('pluginVerzio', "Look at your current plugin version. If it is older than 2025.3, update.", ""), 1);
+assert.equal(db('pluginVerzio', "Check your JetBrains version. If it is older than 2025.3, update.", ""), 0);
+assert.equal(db('gyakranbolMindig', "AI review works better as a team.", "Several reviewers often outperform a single reviewer."), 1);
+assert.equal(db('gyakranbolMindig', "AI review works better as a team.", "It always wins."), 0);
+assert.equal(db('rosszSzereplos', "Try Next with a written scene that has two speakers.", "Seed Audio 1.5 generates multi-speaker speech. Next performs one line."), 1);
+assert.equal(db('rosszSzereplos', "Try Seed with a scene that has two speakers.", "Seed Audio 1.5 generates multi-speaker speech."), 0);
+assert.equal(db('zaroVonal', "Then decide whether it belongs in a Zap.\n\n---\n", ""), 1);
+assert.equal(db('zaroVonal', "Then decide whether it belongs in a Zap.\n", ""), 0);
+
+assert.equal(idegenCsomag('Zapier Copilot builds it. Plugins for Copilot require a paid plan.', ['https://zapier.com/blog/zapier-ai-guide']).length, 0);
+assert.equal(idegenCsomag('Plugins for Copilot require a paid plan.', ['https://zapier.com/blog/x']).length, 1);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
