@@ -37,6 +37,7 @@ import { RETIRED_LANGS } from '../core/retired-langs.js';
 import { robotsTartalom, indexelhetoNyelvek, noindexNyelv } from '../core/noindex-langs.js';
 import { MEGSZUNT_LAP, UJ_CIM_LAP, UJ_CIM_HELY } from '../core/torolt-cimek.js';
 import { cikkLastmod, gyujtoLastmod, napja, sitemapSor, valodiModositas, frissitveNap } from '../core/sitemap-lastmod.js';
+import { ellenorizveNap, ellenorizveSor } from '../core/ellenorizve.js';
 // Teme-hub oldalak (2026-09-10) — a besorolas a KOZOS modulbol jon, ugyanabbol,
 // amit a fizetos csomag hasznal. Egy szabaly, egy hely.
 import { TEMAK, temaOf , temaSzoveg, temaLeiras } from '../core/topics.js';
@@ -1301,6 +1302,8 @@ function loadArticles(forras = null) {
         // 2026-10-19: közös képlet (core/sitemap-lastmod.js) — a sitemap, a JSON-LD, a látható
         // „Frissítve” sor és az IndexNow ugyanazt a dátumot mondja.
         modifiedAt: valodiModositas(data._meta),
+        // „✓ Ellenőrizve · Szerkesztő” sor (2026-12-31, user) — csak kézzel, forrással összevetett cikknél (core/ellenorizve.js)
+        ellenorizve: ellenorizveNap(data._meta),   // csak a NAP — a sor a sablonban készül, a lap nyelvén
         // 🔧 „Ha elakadsz” doboz (2026-10-26): a content/elakadas/<slug>.json-ból; fájl nélkül null → nincs doboz.
         elakadas: elakadasBetolt(PROJECT_ROOT, slug),
         sourceName: data._meta?.source_name || '',
@@ -2358,6 +2361,7 @@ function buildArticlePage(a, { teljes = false } = {}) {
         ${frissitveHtml(a)}
         ${a.csalasArchiv ? `<span class="sc-archiv-datum">🗓️ ${/^https:\/\//.test(a.sourceLink) ? `<a href="${escapeHtml(a.sourceLink)}" target="_blank" rel="noopener">` : ''}${escapeHtml(tr('scWarnFrom').replace('{f}', a.csalasArchiv.forrasNev))} · ${formatDate(a.csalasArchiv.forrasDatum)}${/^https:\/\//.test(a.sourceLink) ? '</a>' : ''}</span>` : ''}
       </div>
+      ${ellenorizveSor(a.ellenorizve, LANG, formatDate)}
       ${aiLabelHtml('aiLabelNews')}
       ${kedvencForrasHtml(SITE.url, LANG)}
     </div>
@@ -2855,6 +2859,7 @@ function buildGuidePage(a) {
       <h1 class="article__title">${escapeHtml(a.title)}</h1>
       <p class="article__subtitle">${escapeHtml(a.subtitle)}</p>
       <div class="article__meta"><span>${a.readTime} ${tr('minRead')}</span><span class="dot">·</span><span>${formatDate(a.publishedAt)}</span>${frissitveHtml(a)}</div>
+      ${ellenorizveSor(a.ellenorizve, LANG, formatDate)}
       ${aiLabelHtml('aiLabelGuide')}
       ${partnerJelzes(PARTNER, a, LANG)}
       ${kedvencForrasHtml(SITE.url, LANG)}

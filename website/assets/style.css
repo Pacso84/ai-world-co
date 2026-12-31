@@ -324,6 +324,10 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
    „világosan és megkülönböztethetően, legkésőbb az első találkozáskor" kell
    megjelennie. Addig csak a lap alján (77–84%) volt. Szándékosan NEM halvány:
    saját háttérrel, olvasható méretben. Őrzi: core/ai-disclosure.test.js. */
+/* „✓ Ellenőrizve · Szerkesztő” sor (core/ellenorizve.js) */
+.ellenorizve { margin: 10px 0 0; font-size: .9rem; line-height: 1.45; font-weight: 600; color: var(--ink); text-align: center; }
+.ellenorizve > span { color: var(--accent-dark); font-weight: 800; }
+
 .ai-label {
   display: table; margin: 14px auto 0; max-width: 62ch;
   padding: 7px 14px; border-radius: 999px; background: var(--paper-2);

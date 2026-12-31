@@ -322,6 +322,8 @@ if (kozvetlenFuttatas(process.argv[1])) {
     if (h1) eredmeny.problems.unshift(h1);
     const alt = altEllenorzes(minden);
     if (alt) eredmeny.problems.unshift(alt);
+    const ell = (await import('./ellenorizve.js')).ellenorizveNyelvHiba(minden);   // ✓ 12-31: az „Ellenőrizve” sor a lap nyelvén
+    if (ell) eredmeny.problems.unshift(ell);
     const szerk = szerkesztoElrendezesEllenorzes(minden);   // 🪟 12-21: a /video-cutter szerkesztőablaka (csak a SZERKESZTO_BE ágon van mit nézni)
     if (szerk) eredmeny.problems.unshift(szerk);
     // 🧹 12-08: szöveg-őr — nyers **, árva kettőspont, szóközepi útiterv-vágás, összeragadt címkék
