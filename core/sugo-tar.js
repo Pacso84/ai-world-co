@@ -33,9 +33,9 @@ export const SUGO_FRISS_NAP = 7;
 /**
  * A kinyerő verziója (a .json `kinyero` mezője). 2 = csak a cikk törzse (12-15, core/sugo-torzs.js). Ha a kinyerés vagy a
  * hosszkorlát változik, EMELD: a régi verzióval tárolt szöveg nem számít frissnek (tartaléknak megmarad), és az emiatt
- * eltérő lenyomat nem jelez kiadói változást (`valtozott`).
+ * eltérő lenyomat nem jelez kiadói változást (`valtozott`). 3 = a levágott vég korlát-mondatai is (12-31, core/forras-veg.js).
  */
-export const KINYERO = 2;
+export const KINYERO = 3;
 /**
  * Ennél rövidebb élő lap NEM súgócikk (JS-héj, süti- vagy ellenőrző lap, hibalap 200-as kóddal): nem írjuk a tárba,
  * mert felülírná a jó tárolt szöveget, hamis `valtozott`-at jelezne, és 7 napig „frissnek” számítana.

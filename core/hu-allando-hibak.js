@@ -6,6 +6,11 @@ const CSEREK = [
   [/Jogosítványtábl/g, 'Rendszámtábl'],
   // „A ElevenLabs”, „a AI” (6. adag, 5 élő lap): magánhangzóval kezdődő nevek előtt „az”
   [/(?<!\p{L})([Aa]) (?=(?:\*\*)?(?:ElevenLabs|ElevenCreative|OpenAI|Anthropic|Apple|Amazon|Adobe|Alexa|Android|Outlook|Excel|Instagram|Opus|AI)(?!\p{L}))/gu, '$1z '],
+  // „Adj az uploaded fájlnak” (7. adag): lefordítatlanul maradt angol igenév magyar névelő és magyar szó között
+  [/(?<!\p{L})([Aa])z uploaded (?=\p{Ll})/gu, '$1 feltöltött '],
+  [/(?<!\p{L})([Aa]|[Ee]gy) (?:downloaded) (?=\p{Ll})/gu, '$1 letöltött '],
+  [/(?<!\p{L})([Aa]|[Ee]gy) (?:generated) (?=\p{Ll})/gu, '$1 generált '],
+  [/(?<!\p{L})([Aa]|[Ee]gy) (?:selected) (?=\p{Ll})/gu, '$1 kiválasztott '],
   [/[\u00AD\u200B\uFEFF]/g, ''],   // láthatatlan elválasztójel a szó közepén: a keresés nem találja meg a szót
   [/([Rr])eferencia[- ]kép/g, '$1eferenciakép'],
   [/([Bb])rief-fel/g, '$1rieffel'],

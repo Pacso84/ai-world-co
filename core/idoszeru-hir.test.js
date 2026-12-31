@@ -15,6 +15,19 @@ t('🔴 a két valódi eset újra sorra kerül', () => {
   assert.equal(ujraNezendo(SAMSUNG, MOST), 'lejart');
   assert.equal(lejartDatumok(SAMSUNG.article_markdown, SAMSUNG._meta.published_at, Date.parse('2026-12-01')).length, 0, 'a dátum előtt még igaz');
 });
+t('🔴 12-31: a CÍMBEN álló „is coming to” 4 nap után újranézendő (Kling 4.5: a forrás szerint már elérhető volt)', () => {
+  const K = m => hir(`---\ntitle: "${m}"\n---\n\n# ${m}\n\nPicsart has not given a launch date yet.`, '2026-12-22T00:00:00Z');
+  assert.equal(ujraNezendo(K('Kling 4.5 Preview Is Coming to Picsart: What Its 45-Second Videos Mean for You'), MOST), 'mulo');
+  assert.equal(ujraNezendo(K('Kling 4.5 Preview in Picsart'), MOST), null, 'csak a törzsben: marad a 21 nap');
+  assert.equal(muloMondatok('Picsart has not given a launch date yet. It works once the model opens.').length, 2);
+});
+t('🔴 12-31: a rövidített hónapnév is dátum (Meet: „iOS from Nov 2, 2026”)', () => {
+  const p = '2026-10-24T00:00:00Z';
+  assert.equal(lejartDatumok('Tile pairing is coming to phones too, with Android first and iOS from Nov 2, 2026.', p, MOST).length, 1);
+  assert.equal(lejartDatumok('On iOS, the gradual rollout starts on November 2, 2026.', p, MOST).length, 1);
+  assert.equal(lejartDatumok('On iOS, the gradual rollout started on November 2, 2026.', p, MOST).length, 0);
+  assert.equal(lejartDatumok('It may start. In 2026 the mayor of 12 towns agreed.', p, MOST).length, 0);
+});
 t('🟢 friss hír, múlt idejű dátum, állandó tény, útmutató → csend', () => {
   assert.equal(ujraNezendo(hir('A Windows version is coming soon.', '2026-12-20T00:00:00Z'), MOST), null);
   assert.equal(ujraNezendo(hir('OpenAI announced it on December 14, 2026.', '2026-11-16T00:00:00Z'), MOST), null);

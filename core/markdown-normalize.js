@@ -13,6 +13,7 @@
 //   3. Hiányzó H1: ha van frontmatter title, de a törzsben nincs "# Cím",
 //      beszúrjuk a title-ből. Determinisztikus, ingyen — elutasítás helyett.
 //   4. Forrás-nyom („in the text we have”, link nélküli „a separate guide covers that”) → core/forras-nyom.js (12-28).
+//   5. A cikk végén bent maradt „---” elválasztó → le (12-31, négy élő cikk végén üres vonal állt).
 import { forrasNyomTisztit } from './forras-nyom.js';
 
 export function normalizeArticleMarkdown(md) {
@@ -36,6 +37,9 @@ export function normalizeArticleMarkdown(md) {
       if (title) out = `---\n${fm[1]}\n---\n\n# ${title}\n\n${body.replace(/^\s+/, '')}`;
     }
   }
+
+  // 5. Záró elválasztó (a frontmatter záró vonala nem az: utána szöveg áll)
+  out = out.replace(/(\S[^\n]*)\n\s*\n(?:-{3,}|\*{3,})\s*$/, '$1\n');
 
   return forrasNyomTisztit(out).text;
 }

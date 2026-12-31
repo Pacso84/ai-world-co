@@ -15,6 +15,7 @@
 // Hálózat és lemez nélkül számol → tesztelhető (az agents/ alól nem lehet importálni).
 // ===================================================================
 
+import { vagasVeggel } from './forras-veg.js';
 import { arAllitasok } from './ar-tilalom.js';
 import { ujraNezendo } from './idoszeru-hir.js';
 
@@ -156,12 +157,12 @@ export function ellenorzesiSor(cikkek, now = Date.now(), { latogatas } = {}) {
 
 /** A forrásoldal olvasható szövege (szkript, stílus, menü nélkül), legfeljebb `max` karakter. */
 export function forrasSzoveg(html, max = 15000) {
-  return String(html || '')
+  return vagasVeggel(String(html || '')
     .replace(/<(script|style|noscript|svg|nav|footer|header)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"')
     .replace(/&[a-z#0-9]+;/gi, ' ')
-    .replace(/\s+/g, ' ').trim().slice(0, max);
+    .replace(/\s+/g, ' ').trim(), max);   // 12-31: a levágott oldalvég korlátai is megmaradnak (core/forras-veg.js)
 }
 
 /**

@@ -94,6 +94,23 @@ assert.equal(tanitasKivetel("OpenAI says it doesn't train on that data. A chat i
 assert.equal(tulzas('It gives a clearer picture than most headlines do.', 'x').length, 1);
 assert.equal(tulzas("Keep the report's findings in mind as you go, since they come from Google's own analysis.", 'x').length, 1);
 
+// 7. ADAG (12-31) — a valódi hibás mondatok
+const { kimaradtTerseg, elmaradtJovahagyas, marElerheto } = await import('./forras-allitas.js');
+const glive = 'Before sending an email, Gemini is designed to first ask for your permission. Posted in: 1 Excludes the U.K. and EEA at this time.';
+const gcikk = 'The upgrade is rolling out for free on Android and iOS. Gemini can find a restaurant while sending an email.';
+assert.equal(kimaradtTerseg(gcikk, glive).length, 1);
+assert.equal(kimaradtTerseg(gcikk + ' It is not available in the U.K. or the European Economic Area yet.', glive).length, 0);
+assert.equal(kimaradtTerseg('Siri AI is available now.', 'Siri AI is currently unavailable in the EU in iOS, iPadOS, watchOS, and tvOS.').length, 1);
+assert.equal(kimaradtTerseg('Siri AI is available now.', 'It is available in the EU on macOS.').length, 0);
+assert.equal(elmaradtJovahagyas(gcikk, glive).length, 1);
+assert.equal(elmaradtJovahagyas(gcikk + ' It asks for your permission before it sends an email.', glive).length, 0);
+const kl = "Kling 4.5 Preview, an early look at Kling AI's upcoming video model, is now available in Picsart AI Playground.";
+assert.equal(marElerheto('Kling 4.5 Preview Is Coming to Picsart. Picsart has not given a launch date yet.', kl).length, 2);
+assert.equal(marElerheto('Kling 4.5 Preview is available in Picsart.', kl).length, 0);
+assert.equal(marElerheto('AI Authorship Tracking Is Coming to Classrooms', 'Grammarly Authorship Is Now Available in Blackboard').length, 0, 'általános irány');
+assert.equal(tulzas("Begin with Dress Your Elf. It's the quickest of the three, and it gives you a finished picture.", 'x').length, 1);
+assert.equal(tulzas('Family videos, school recitals, and holiday clips are the most common candidates. That habit alone will improve your next recording.', 'x').length, 2);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

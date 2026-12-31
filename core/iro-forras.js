@@ -22,6 +22,7 @@
 
 import { forrasLetoltes, tisztaUrl, htmlSzoveg } from './forras-letoltes.js';
 import { MIN_FORRAS } from './friss-tenyellenorzes.js';
+import { vagasVeggel } from './forras-veg.js';
 import { forrasKulcs, hirfolyamSzovegOlvas, vazlatKivonat } from './forras-cache.js';
 
 /**
@@ -118,7 +119,7 @@ export async function cikkForrasai(lista, { ido = { maradekMs: LETOLTES_KERET_MS
   const keret = forrasElosztas(reszek.map(r => r.text.length));
   // ✂️ 12-29: `vagva` = a hivatalos szövegnek van olyan vége, amit az író NEM lát → a promptban jelezzük, különben azt hiszi,
   // hogy ami nincs előtte, azt „nem közölték”.
-  reszek.forEach((r, i) => { r.vagva = r.via !== 'kivonat' && (r.text.length > keret[i] || r.text.length >= LETOLTES_MAX - 1); r.text = r.text.slice(0, keret[i]).trimEnd(); });
+  reszek.forEach((r, i) => { r.vagva = r.via !== 'kivonat' && (r.text.length > keret[i] || r.text.length >= LETOLTES_MAX - 1); r.text = vagasVeggel(r.text, keret[i]).trimEnd(); });
   return { reszek, osszes: forrasOsszefuz(reszek.map(r => r.text)) };
 }
 

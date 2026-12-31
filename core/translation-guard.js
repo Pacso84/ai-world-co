@@ -215,12 +215,17 @@ const GOMB_IDEZET = /\b(?:tap|click|choose|select|press)\s+(?:the\s+|on\s+)?["�
 const GOMB_NEVEVEL = /["“]([A-Z][^"”\n]{1,40}?)[.,]?["”] (?:option|button|menu|setting|toggle|switch|tab)\b/g;   // a "Manage service" option
 /** Többszavas, saját nevű gombok (12-31, 5. adag): „Share screen”, „Sign up with Claude” — ezekből egy sem veszhet el; a „Send”, „Google app” leírás. */
 export const tobbszavasGombok = eredeti => [...new Set([GOMB, GOMB_IDEZET, GOMB_NEVEVEL].flatMap(r => [...String(eredeti || '').matchAll(r)].map(m => m[1].replace(/[.,:]$/, ''))))].filter(n => /^[\p{L}'’&]+(?: [\p{L}'’&]+)+$/u.test(n) && !/\b(?:app|icon|button|menu|tab)$/i.test(n));
+/** FELSOROLT FUNKCIÓNEVEK (12-31, 7. adag): „**Dress Your Elf**”, „**Toy Workshop**”, „**Story Creator**” → csak „Öltöztesd fel a manódat”…,
+ *  az olvasó az angol oldalon nem ismeri fel. Olyan felsorolás kezdő nevei, ahol MINDEN pont Nagy Kezdőbetűs név. */
+const FUNKCIO_NEV = /^[A-Z][\w'’&-]*(?: [A-Z\d][\w'’&.-]*)+$/;
+export const funkcioNevek = eredeti => String(eredeti || '').split(/\n\s*\n/).flatMap(b => { const c = [...b.matchAll(/^\s*[-*] \*\*([^*\n]+?)[:.]?\*\*/gm)].map(m => m[1]); return c.length >= 3 && c.every(x => FUNKCIO_NEV.test(x)) ? c : []; });
 /** Az angol lépésekben megnevezett, a fordításból hiányzó gombok: bármelyik többszavas, vagy ha legalább 3 gomb van, és a fele elveszett. */
 export function elveszettGombok(eredeti, forditas) {
   const nevek = [...new Set([...String(eredeti || '').matchAll(GOMB)].map(m => m[1].replace(/[.,:]$/, '')))];
   const hiany = nevek.filter(n => !String(forditas || '').includes(n));
   const tobb = tobbszavasGombok(eredeti).filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));
-  return [...new Set([...tobb, ...(nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [])])];
+  const funkcio = funkcioNevek(eredeti).filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));   // egy-egy lehet leírás, három már a lista
+  return [...new Set([...tobb, ...(funkcio.length >= 3 ? funkcio : []), ...(nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [])])];
 }
 
 // SZÓHASZNÁLATI TÉVEDÉSEK (2026-12-31, forrás-összevetés 2. adag), mindhárom élő lapon állt:

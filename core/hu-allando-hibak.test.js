@@ -12,6 +12,7 @@ assert.equal(j('Az ElevenLabs, a Google és a AIR'), 'Az ElevenLabs, a Google é
 assert.equal(j('reklám- és film\u00ADsablonokról'), 'reklám- és filmsablonokról');
 assert.equal(j('A referencia-képeidet és Referencia-kép, referencia képekből'), 'A referenciaképeidet és Referenciakép, referenciaképekből');
 assert.equal(j('benne a brief-fel, a végleges'), 'benne a brieffel, a végleges');
+assert.equal(j('Példa: Adj az uploaded fájlnak egy egyértelmű nevet'), 'Példa: Adj a feltöltött fájlnak egy egyértelmű nevet');
 for (const jo of ['az történt, hogy', 'az a tárgy', 'mutasd meg a jogosítványodat', 'a „tedd ezt” kérés', 'a „use” szó', 'a „Allow” gomb'])
   assert.equal(j(jo), jo, 'jogos szöveg: ' + jo);
 assert.match(readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8').replace(/^\s*\/\/.*$/gm, ''), /huAllandoJavit\(/, 'nincs bekötve a fordítóba');

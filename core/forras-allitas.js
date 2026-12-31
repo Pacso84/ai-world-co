@@ -71,7 +71,7 @@ export function hianyosMinta(md) {
   return [...new Set(vart)].filter(v => !minta.some(s => s.includes(v)));
 }
 
-const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )|\b(?:clearer|better|fuller|sharper) (?:\w+ )?than most\b|\bfindings in mind\b[^.]*\bsince they come from\b/i;
+const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )|\b(?:clearer|better|fuller|sharper) (?:\w+ )?than most\b|\bfindings in mind\b[^.]*\bsince they come from\b|\b(?:quickest|fastest|easiest|simplest) of the (?:two|three|four|five|six)\b|\bare the most common candidates\b|\bthat (?:habit|step|change) alone will\b/i;
 export const tulzas = (md, forras) => mondatok(md).filter(m => { const x = m.match(TULZAS); return x && !String(forras || '').toLowerCase().includes(x[0].toLowerCase()); });
 
 const KOZOS = new RegExp(String.raw`\b(${CEG.slice(3, -1)}|Dropbox) and (${CEG.slice(3, -1)}|Dropbox) (?:both )?(?:say|said|claim|promise|describe|have (?:said|made (?:\w+ )?claims?))\b`);
@@ -125,6 +125,18 @@ export const alapbolBe = (md, forras) => (/\b(?:turns?|is|are) on by default\b/i
 export const tanitasKivetel = (md, forras) => (/\bsubject to the same training settings\b/i.test(String(forras || '')) && !/\b(?:training|data) settings?\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\b(?:doesn['’]t|does not|never|won['’]t) train\b/i.test(m)) : []);
 /** Helymegjelölés a képernyőn („at the top of your Google apps”), ha a forrásban semmilyen ilyen hely nincs. */
 export const kitalaltHely = (md, forras) => (forras && !/\b(?:top|bottom|sidebar|corner)\b/i.test(forras) ? mondatok(md).filter(m => /\b(?:at the (?:top|bottom) of (?:your|the) (?:\w+ )?(?:apps?|screen|page|window)|(?:top|bottom)[- ](?:right|left) corner|(?:left|right) sidebar)\b/i.test(m)) : []);
+// 7. adag (12-31). A forrás kizár egy térséget (EU, EGT, Egyesült Királyság), a cikk nem szól róla: az ottani olvasó hiába keresi.
+const TERSEG = String.raw`(?:\bU\.K\.|\bUK\b|\bEU\b|\bEEA\b|\bEuropean (?:Union|Economic Area)\b|\bEurope\b)`;
+const KIZAR = new RegExp(String.raw`\b(?:excludes?|excluding|(?:not|isn['’]t|aren['’]t)(?: \w+)? available|unavailable|except)\b[^.]{0,60}${TERSEG}`, 'i');
+export const kimaradtTerseg = (md, forras) => { const x = String(forras || '').match(KIZAR); return x && !/\b(?:EU|EEA|UK|European?)\b|\bU\.K\./.test(torzs(md)) ? [x[0]] : []; };
+/** A forrás szerint jóváhagyást kér, mielőtt elküld / átír valamit; a cikk úgy írja, mintha magától intézné. */
+export const elmaradtJovahagyas = (md, forras) => { const x = String(forras || '').match(/\b(?:first )?ask(?:s)? (?:for )?your (?:permission|approval|confirmation)\b/i); return x && !/\b(?:permission|approv|confirm)|\basks? (?:you|first|before)\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** A cikk szerint „jön” valahová, a forrás eleje szerint ott már elérhető. („AI Authorship Tracking Is Coming to Classrooms”: általános irány, nem hiba.) */
+export const marElerheto = (md, forras) => {
+  const eleje = String(forras || '').slice(0, 600);
+  if (!/\b(?:is|are) (?:now|already) (?:available|live) (?:in|on|to)\b/i.test(eleje)) return [];
+  return mondatok(md).filter(m => { const x = m.match(/\bcoming (?:soon )?to (?:its |the )?([A-Z]\w+)/i); return (x && eleje.includes(x[1])) || /\b(?:has not|hasn['’]t) given a launch date\b/i.test(m); });
+};
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -146,6 +158,9 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', tulzas(md, forras), 'A sweeping claim that the source does not make:');
   j('SCOPE_WIDER', lazitott(md, forras), 'The source sets a strict condition, the article softens it with "roughly". Keep it as the source says:');
   j('SCOPE_WIDER', hallasbolHang(md, forras), 'The source says the model HEARS better (audio perception), not that it sounds better:');
+  j('ACCESS_TOO_WIDE', kimaradtTerseg(md, forras), 'The source rules out a region (often in a footnote) and the article never says so. Add one sentence naming where it is not available:');
+  j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
+  j('SCOPE_WIDER', marElerheto(md, forras), 'The source says it is already available, the article says it is still coming:');
   j('SCOPE_WIDER', raEpult(md, forras), 'The source says it is built FOR that model, not ON it:');
   j('SCOPE_WIDER', alapbolBe(md, forras), 'The source says it is ON by default for some customers. Say who has it on and who must opt in:');
   j('SCOPE_WIDER', tanitasKivetel(md, forras), 'The source names an exception to the no-training promise. Add it:');

@@ -35,6 +35,10 @@ t('jogos mondat, link, prompt és kód érintetlen', () => {
   ]) assert.deepEqual(forrasNyomTisztit(s), { text: s, fixed: [] });
 });
 t('az író kimenetén lefut (a fordítás előtt)', () => {
+  // 12-31: záró vonal — a Dubbing v2.5-hír végén
+  const zv = normalizeArticleMarkdown('---\ntitle: "X"\n---\n\n# X\n\nCheck what is available to you.\n\n---');
+  assert.equal(zv, '---\ntitle: "X"\n---\n\n# X\n\nCheck what is available to you.\n');
+  assert.ok(normalizeArticleMarkdown('---\ntitle: "X"\n---\n\n# X\n\nA\n\n---\n\nB').includes('\n---\n\nB'), 'a cikk közbeni vonal marad');
   const md = normalizeArticleMarkdown(`---\ntitle: "X"\n---\n\n# X\n\n${SZEMCSE}\n`);
   assert.ok(!/separate guide/.test(md)); assert.match(md, /needs its own pass\./);
 });
