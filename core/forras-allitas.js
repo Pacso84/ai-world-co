@@ -299,6 +299,18 @@ export const vizjelKimarad = (md, forras) => { const x = String(forras || '').ma
 export const elozetesKimarad = (md, forras) => { const x = String(forras || '').match(/\bGuardrails[\w ]{0,30} \(preview\)/); return x && /\bsafety\b|\bguardrails?\b/i.test(torzs(md)) && !/\bpreview\b/i.test(torzs(md)) ? [x[0]] : []; };
 /** 18. adag: „The steps follow fixed rules, so they run the same way every time”, a Zapier szerint van MI-t használó lépés is */
 export const mindenLepesRogzitett = (md, forras) => (/\bAI (?:only )?for (?:the )?steps that need judgment\b/i.test(String(forras || '')) && !/\bAI\b[^.]*\b(?:judgment|decision|decide)/i.test(torzs(md)) ? mondatok(md).filter(m => /\bsteps follow fixed rules\b/i.test(m)) : []);
+/** 19. adag: „OpenAI's newest coding models”: néhány hét múlva nem igaz (11 élő cikk, a GPT-6.2 és a Flux 3 után már jött újabb) */
+export const legujabbModell = md => [...String(md || '').matchAll(/^(?:title:|subtitle:|# )[^\n]*\b(?:newest|latest)\b[^\n.]{0,40}\bmodels?\b|\b(?:is|its|called|[A-Z][\w ]*['’]s) (?:the )?newest (?:[\w-]+ ){0,3}\**(?:image |video |voice )?(?:models?|family)\b/gm)].map(x => x[0]);
+/** 19. adag: „OpenAI says both models show stronger coding judgment”, pedig ezt a GitHub írta a saját oldalán */
+export const masCegMondja = (md, linkek) => ((linkek || []).length && linkek.every(l => /github\.blog/.test(String(l))) ? mondatok(md).filter(m => /\b(?:OpenAI|Anthropic|Google|xAI|Moonshot AI) (?:says|reports|claims)\b/.test(m)) : []);
+/** 19. adag: „that step is no longer required”, a forrás szerint az utasításos mód csak egy másik lehetőség, a betanított modell megmaradt */
+export const masikUtMarad = (md, forras) => (/\b(?:offer|as) (?:\w+ )?an alternative (?:method|way)\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bno longer (?:required|needed|necessary)\b/i.test(m) && !/\bif you\b|\boption/i.test(m)) : []);
+/** 19. adag: „ki használhatja” cikk, amelyből kimaradt, hogy a Feladat mód csak hat országban indul */
+export const orszagKimarad = (md, forras) => { const x = String(forras || '').match(/\b(?:rolling out|available)\b[^.]{0,90}\bacross the U\.S\.(?:, [A-Z][^.]*)?/); return x && !/\bU\.S\.|\bUnited States\b|\bAmerican customers\b/.test(torzs(md)) ? [x[0]] : []; };
+/** 19. adag: a forrás tetején álló frissítés („now powered by GPT-6.3 Astra”) kimaradt */
+export const azotaMasModell = (md, forras) => { const x = String(forras || '').match(/\bis now powered by ([A-Z]+[‑-]\d+(?:\.\d+)?)/); return x && !torzs(md).includes(x[1].replace('‑', '-')) ? [x[0]] : []; };
+/** 19. adag: „Availability … varies by plan, region, and workspace settings”, a cikk nem említi */
+export const elerhetosegValtozik = (md, forras) => { const x = String(forras || '').match(/\bAvailability of [^.]{3,80} varies by [^.]+/); return x && !/\b(?:var(?:y|ies)|depends?|differs?)\b[^.]*\b(?:plan|region|country)/i.test(torzs(md)) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -397,6 +409,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', vizjelKimarad(md, forras), "The source says the result carries a watermark. Tell the reader:");
   j('SCOPE_WIDER', elozetesKimarad(md, forras), "The source marks this feature as a preview. Say so:");
   j('SCOPE_WIDER', mindenLepesRogzitett(md, forras), "Some steps use AI for judgment. Do not call every step fixed:");
+  j('SCOPE_WIDER', legujabbModell(md), "Do not call a model the newest or latest: it stops being true within weeks. Name the model and what it does:");
+  j('CLAIM_BY_OTHER', masCegMondja(md, linkek), "Only GitHub said this. Write \"GitHub says\":");
+  j('SCOPE_WIDER', masikUtMarad(md, forras), "The source calls this an alternative method. The older way still exists, so say it is another option:");
+  j('ACCESS_TOO_WIDE', orszagKimarad(md, forras), "The source limits this to certain countries. Tell the reader which ones:");
+  j('ACCESS_TOO_WIDE', azotaMasModell(md, forras), "The source carries a later update note. Mention it:");
+  j('ACCESS_TOO_WIDE', elerhetosegValtozik(md, forras), "The source says availability varies by plan or region. Say so:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

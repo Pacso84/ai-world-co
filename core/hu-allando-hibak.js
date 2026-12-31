@@ -18,6 +18,9 @@ const CSEREK = [
   // „A útmutató”, „a **Eszközök**”, „a „ugyanazon” (18. adag, 25 élő lap): magánhangzó előtt „az”. Kimarad, amit [j] / [v]
   // hanggal ejtünk (Use, Usage, OneDrive), az „A és B” felsorolás és az „az A opció” betűjel.
   [/(?<!\p{L}|-|(?<!\p{L})[Aa]z (?:\*\*)?)([Aa]) (?=(?:\*\*|„|\*\*„|„\*\*)?(?!(?:és|is|a|az|ez|ők?)(?!\p{L})|one|once|us[ae]|uni|util|(?-i:[uU]\p{Lu}))[aáeéiíoóöőuúüű]\p{L})/giu, '$1z '],
+  // „Válaszd az „Megnyitás új lapon””, „Az „Magyarázd el”” (19. adag, 5 élő lap): mássalhangzó előtt „a”. A „legyen az „X”” mutató
+  // névmás; az X/Y és a betűzött rövidítés (MI, SQL) kimarad.
+  [/(?<!\p{L}|legyen )([Aa])z ((?:\*\*)?„(?:\*\*)?|\*\*)(?=[BCDFGHJKLMNPQRSTVWZ][aáeéiíoóöőuúüűhlr]\p{Ll})/gu, '$1 $2'],
   // „mint a „itt…””: idézőjel után magánhangzó → „az”. Az u/ü kimarad: az angol „use” elé „a” kell.
   [/(?<!\p{L})([Aa]) „(?=[aáeéiíoóöő]\p{Ll})/gu, '$1z „']
 ];

@@ -316,6 +316,21 @@ assert.equal(db('elozetesKimarad', "**Safety controls (preview):** Admins can se
 assert.equal(db('mindenLepesRogzitett', "The steps follow fixed rules, so they run the same way every time.", "Zaps use AI only for steps that need judgment."), 1);
 assert.equal(db('mindenLepesRogzitett', "Most steps follow fixed rules. AI is used only where judgment is needed: AI makes a decision there.", "Zaps use AI only for steps that need judgment."), 0);
 
+// 19. ADAG — a valódi hibás mondatok
+assert.equal(db('legujabbModell', "subtitle: \"OpenAI's newest coding models are now available in GitHub Copilot.\"", ""), 1);
+assert.equal(db('legujabbModell', "Flux 3 Image is the newest **image model** from Black Forest Labs.", ""), 1);
+assert.equal(db('legujabbModell', "subtitle: \"Two OpenAI coding models are now available in GitHub Copilot.\"", ""), 0);
+assert.equal(db('masCegMondja', "OpenAI says both models show stronger coding judgment.", ["https://github.blog/changelog/x"]), 1);
+assert.equal(db('masCegMondja', "GitHub says both models show stronger coding judgment.", ["https://github.blog/changelog/x"]), 0);
+assert.equal(db('masikUtMarad', "Google says that step is no longer required.", "Gemini models offer admins an alternative method for data classification."), 1);
+assert.equal(db('masikUtMarad', "Google now offers a second option next to trained models.", "Gemini models offer admins an alternative method for data classification."), 0);
+assert.equal(db('orszagKimarad', "To try it, switch the toggle from Chat to Task.", "This update is rolling out free of charge for hundreds of millions of people across the U.S., Japan, Korea, Canada, Australia, and India."), 1);
+assert.equal(db('orszagKimarad', "It is rolling out in the U.S., Japan, Korea, Canada, Australia, and India.", "This update is rolling out free of charge for hundreds of millions of people across the U.S., Japan, Korea, Canada, Australia, and India."), 0);
+assert.equal(db('azotaMasModell', "Astra for Law is a configuration of GPT-6.2 Astra.", "Astra for Law is now powered by GPT-6.3 Astra, our most powerful model yet."), 1);
+assert.equal(db('azotaMasModell', "OpenAI has since moved Astra for Law to GPT-6.3 Astra.", "Astra for Law is now powered by GPT-6.3 Astra, our most powerful model yet."), 0);
+assert.equal(db('elerhetosegValtozik', "You choose the plugins that match your process.", "Availability of partner plugins and features varies by plan, region, and workspace settings."), 1);
+assert.equal(db('elerhetosegValtozik', "What you get varies by plan, region, and workspace settings.", "Availability of partner plugins and features varies by plan, region, and workspace settings."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
