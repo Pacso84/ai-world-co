@@ -139,7 +139,10 @@ export const SZOPAROK = Object.freeze([
   { en: /\bunified memory\b/i, nev: 'unified memory', l: 'hu', rossz: /megosztott memóri/i, jo: 'egyesített memória', pelda: 'legfeljebb 128 GB megosztott memóriát' },
   { en: /\bGemini-powered|powered by Gemini\b/i, nev: 'Gemini-powered', l: 'hu', rossz: /Gemini hajtotta|által hajtott/i, jo: 'Geminivel működő', pelda: 'a Gemini hajtotta összegzések' },
   { en: /\bnotebooks?\b/i, nev: 'notebook', l: 'hu', rossz: /AI-jegyzet(?!füzet)|kiosztott jegyzet(?!füzet)/i, jo: 'jegyzetfüzet', pelda: 'a kiosztott jegyzeteket' },
-  { en: /\bpost-quantum\b/i, nev: 'post-quantum', l: 'es', rossz: /post-cuántic/i, jo: 'poscuántico', pelda: 'el cifrado post-cuántico' }
+  { en: /\bpost-quantum\b/i, nev: 'post-quantum', l: 'es', rossz: /post-cuántic/i, jo: 'poscuántico', pelda: 'el cifrado post-cuántico' },
+  { en: /\bhands-free\b/i, nev: 'hands-free co-writer', l: 'hu', rossz: /kihangosított (?:társ|segít|asszisz)/i, jo: 'szabad kézzel használható', pelda: 'kihangosított társszerzőként' },
+  { en: /\bskills\b/i, nev: 'skills', l: 'hu', rossz: /funkciók(?:at)? \(skills\)/i, jo: 'készségek (skills)', pelda: 'a funkciókat (skills) pedig' },
+  { en: /\bsearch (?:your notebooks|them)\b/i, nev: 'search your notebooks', l: 'hu', rossz: /keresheted (?:a jegyzetfüzeteidet|őket)/i, jo: 'kereshetsz bennük', pelda: 'keresheted a jegyzetfüzeteidet' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

@@ -471,6 +471,20 @@ export const szovegModellLepes = (md, forras) => { const x = String(forras || ''
 export const elerhetoAnyag = md => mondatok(md).filter(m => /\b(?:material|text|source|excerpt)s? (?:that is |that are )?(?:available|provided|given) (?:here|to us)\b/i.test(m));
 /** 29. adag: a Gemini Notebook külső megosztása alapból ki van kapcsolva; a cikk nem írta */
 export const alapbolKi = (md, forras) => { const x = String(forras || '').match(/\bexternal sharing is OFF by default\b/); return x && !/\boff by default\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 30. adag: „is what the quest is about, not the name of a bigger program with Polar Peaks inside it”: egy korábbi javítás magyarázkodása maradt a cikkben */
+export const javitasNyoma = md => mondatok(md).filter(m => /\bnot the name of (?:a|an|the)\b[^.]*\b(?:program|project|product|series|feature)\b/i.test(m));
+/** 30. adag: „The module follows next month”: hetekkel később már félrevezető; konkrét hónap kell */
+export const csuszoDatum = md => mondatok(md).filter(m => /\b(?:follows?|arrives?|launch(?:es|ing)|comes?|coming|expected|available|rolls? out|rolling out)\s+(?:\w+ ){0,2}(?:next|later this|this) (?:month|week)\b/i.test(m));
+/** 30. adag: a forrás: öt meghívó, mindegyikhez egy 6 másodperces videó; a cikk magát a meghívót írta videónak */
+export const kepEsVideo = (md, forras) => (/\beach with an? (?:matching )?\d+-second\b[^.]*\bvideo\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\beach one is an? (?:\w+ )?\d+-second\b/i.test(m)) : []);
+/** 30. adag: „so each tool offers only the actions that group should be able to take”: közös szerveren minden eszköz ugyanazt látja; a külön beállításhoz külön szerver kell */
+export const kozosSzerver = md => (/\bshared (?:MCP )?server\b|\bsame server\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\beach tool (?:offers|shows|sees|runs) only\b/i.test(m)) : []);
+/** 30. adag: „announcement is mainly a set of promises” egy aznap elérhető modellről */
+export const igeretnekNevez = (md, forras) => (/\bavailable (?:today|now)\b|\brolls out today\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:mainly|mostly|largely|just) (?:a set of )?promises\b/i.test(m)) : []);
+/** 30. adag: a Docs Live egyelőre csak angolul működik (Docs-súgó); a cikk nem írta */
+export const docsLiveAngol = md => { const x = torzs(md); return (x.match(/\bDocs Live\b/g) || []).length >= 3 && !/\bEnglish\b/.test(x) ? ['Docs Live']: []; };
+/** 30. adag: a Workspace-bejegyzés csak fizetős csomagokat sorol fel, a cikk egyiket sem említette (Chat-összefoglaló, Docs Live) */
+export const csomagKimarad = (md, forras) => { const f = String(forras || ''); const x = f.match(/\bAvailability Business: Business Standard\b/); if (!x || /\bAvailable to all Google Workspace customers\b/i.test(f)) return []; return /\bBusiness (?:Standard|Plus|Starter)\b|\bGoogle AI (?:Plus|Pro|Ultra)\b|\bpaid\b|\bWorkspace (?:business|enterprise)\b/i.test(torzs(md)) ? [] : [x[0]]; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -655,6 +669,13 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', szovegModellLepes(md, forras), "The source has a step that the article skips. Add it:");
   j('SCOPE_WIDER', elerhetoAnyag(md), "The reader does not see your source material. Delete this:");
   j('SCOPE_WIDER', alapbolKi(md, forras), "The source says this is off by default. Say so:");
+  j('SCOPE_WIDER', javitasNyoma(md), "This sentence argues with an earlier draft. The reader never saw it, so delete it:");
+  j('SCOPE_WIDER', csuszoDatum(md), "Relative dates go stale. Write the month and the year:");
+  j('SCOPE_WIDER', kepEsVideo(md, forras), "The source says each result comes with a video, so there is an image and a video. Say both:");
+  j('SCOPE_WIDER', kozosSzerver(md), "On a shared server, every tool sees the same setup. A tool with its own needs stays on its own server. Correct:");
+  j('SCOPE_WIDER', igeretnekNevez(md, forras), "The product is already available, so do not call the announcement promises:");
+  j('SCOPE_WIDER', docsLiveAngol(md), "Google's Docs help page says creating documents with voice works in English only for now. Say so:");
+  j('SCOPE_WIDER', csomagKimarad(md, forras), "The source limits this to certain paid plans. Name them:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

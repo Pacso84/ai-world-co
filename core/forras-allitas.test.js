@@ -517,6 +517,22 @@ assert.equal(db('elerhetoAnyag', "The same script can also become homework quest
 assert.equal(db('alapbolKi', "Admins can now turn on external sharing for Gemini Notebooks.", "Gemini Notebook external sharing is OFF by default and can be controlled at the domain level."), 1);
 assert.equal(db('alapbolKi', "External sharing is off by default, so an admin has to turn it on.", "Gemini Notebook external sharing is OFF by default and can be controlled at the domain level."), 0);
 
+// 30. ADAG — a valódi hibás mondatok
+assert.equal(db('javitasNyoma', "\"Mapping the human brain\" is what the quest is about, not the name of a bigger program with Polar Peaks inside it.", ""), 1);
+assert.equal(db('javitasNyoma', "The quest is about mapping the human brain.", ""), 0);
+assert.equal(db('csuszoDatum', "The module for this third quest follows next month.", ""), 1);
+assert.equal(db('csuszoDatum', "The module for this third quest was announced for November 2026.", ""), 0);
+assert.equal(db('kepEsVideo', "Each one is a short 6-second animated video, so your guests get something eye-catching.", "It returns five invitations, each with a 6-second animated video."), 1);
+assert.equal(db('kepEsVideo', "Each one is a still image with a matching 6-second video.", "It returns five invitations, each with a 6-second animated video."), 0);
+assert.equal(db('kozosSzerver', "Connect tools to the same server. Remove anything a team no longer needs, so each tool offers only the actions that group should be able to take.", ""), 1);
+assert.equal(db('kozosSzerver', "Connect tools to the same server. If one tool needs its own actions, leave it on its own server.", ""), 0);
+assert.equal(db('igeretnekNevez', "The announcement is mainly a set of promises: a large open-weight model and better coding.", "The model is available today on the web."), 1);
+assert.equal(db('igeretnekNevez', "The model is available now, and its weights are public.", "The model is available today on the web."), 0);
+assert.equal(db('docsLiveAngol', "Docs Live drafts a document while you talk. Docs Live is on phones. Open Docs Live today.", ""), 1);
+assert.equal(db('docsLiveAngol', "Docs Live drafts a document while you talk, in English only for now. Docs Live is on phones. Open Docs Live today.", ""), 0);
+assert.equal(db('csomagKimarad', "Google Chat posts a recap after a meeting.", "Availability Business: Business Standard and Business Plus Enterprise: Enterprise Standard"), 1);
+assert.equal(db('csomagKimarad', "Google Chat posts a recap after a meeting on Business Standard and higher plans.", "Availability Business: Business Standard and Business Plus Enterprise: Enterprise Standard"), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
