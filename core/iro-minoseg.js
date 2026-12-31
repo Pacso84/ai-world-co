@@ -193,6 +193,7 @@ List a sentence if it contains:
 - a claimed test, result or typical AI answer ("a likely result is…", "you will get a better reply");
 - with a SOURCE: a fact, number, name, feature, limit, date or motive that the source does not contain, or a "the announcement does not say…" that is untrue;
 - without a SOURCE: a specific claim about how a named product behaves, what a plan includes, or a statistic.
+- with a SOURCE: a sentence whose scope is wider than the source ("every", "each", "any", "all" where the source names only some; a preview or limit attached to the wrong product), or that describes how a program looks or where it runs when the source does not.
 
 Do NOT list: instructions to the reader ("keep a human in the loop"), hedged directions ("look for a button like…", "usually an arrow icon", "your reply appears below your message"), a rough total time for the reader's own work, "a free plan is often enough", plain logic the reader can check, definitions of common terms, general knowledge about AI chat assistants (they only see what you type, they can make mistakes, answers vary), opinions about the reader's own choice, headings, prompts the reader copies, attributed company claims that are in the source.
 Reply with ONE JSON object only: {"invented":[{"s":"exact sentence","why":"max 8 words"}]} — an empty list if there is none.`;

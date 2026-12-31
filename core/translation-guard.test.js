@@ -340,4 +340,26 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   assert.deepEqual(rossz, [], 'élő fordításban angol választ kérő példa');
 }
 
+{ // TERMÉKNÉV A CÍMBEN + GOMBNEVEK (12-31): a valódi hibás címek, és az összes élő fordítás
+  const { cimbolEltuntNev, elveszettGombok } = await import('./translation-guard.js');
+  const cim = "Shopping Through Instinct: How Amazon's Alexa for Shopping Now Works in Your Messages", torzs = 'U.S. users of Instinct, a personal AI assistant, can get ideas.';
+  assert.equal(cimbolEltuntNev(cim, torzs, 'Vásárlás ösztönösen: így működik most az Amazon Alexa for Shopping'), 'Instinct');
+  assert.equal(cimbolEltuntNev(cim, torzs, 'Comprar por instinto: cómo funciona ahora Alexa for Shopping'), 'Instinct');
+  assert.equal(cimbolEltuntNev(cim, torzs, 'Vásárlás az Instincten keresztül'), '');
+  const en = 'Tap **Add dish**. Open **Menu settings**. Click **Publish**.';
+  assert.equal(elveszettGombok(en, 'Koppints a **Fogás hozzáadása** gombra. Nyisd meg a **Menübeállítások** részt. **Közzététel**').length, 3);
+  assert.deepEqual(elveszettGombok(en, 'Koppints az **Add dish** (fogás hozzáadása) gombra, **Menu settings**, **Publish**'), []);
+  const ag = readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8');
+  for (const k of ['NAME_IN_TITLE', 'UI_LABEL']) assert.ok(FAIL[k] && shouldRetryTranslation(FAIL[k]) && ag.includes('FAIL.' + k), k + ' nincs bekötve');
+  assert.ok(ag.includes('BUTTON AND MENU NAMES'), 'a fordító nem kapja meg a gombnév-szabályt');
+  const { readdirSync, existsSync } = await import('node:fs'), rossz = [];
+  const T = new URL('../content/translations/', import.meta.url), A = new URL('../content/articles/', import.meta.url);
+  const c = s => (String(s).match(/^title:\s*(.*)$/m) || [])[1] || '';
+  for (const f of readdirSync(T).filter(f => f.endsWith('.json') && existsSync(new URL(encodeURIComponent(f), A)))) {
+    const t = JSON.parse(readFileSync(new URL(encodeURIComponent(f), T), 'utf-8')), e = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8')).article_markdown;
+    for (const l of ['hu', 'es']) { const n = t[l] && cimbolEltuntNev(c(e), e, c(t[l])); if (n) rossz.push(l + ' ' + n + ' ' + f); }
+  }
+  assert.deepEqual(rossz, [], 'élő fordítás címéből eltűnt terméknév');
+}
+
 console.log('✅ translation-guard.test: minden átment');

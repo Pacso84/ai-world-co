@@ -149,6 +149,8 @@ export const FAIL = {
   PROMPT_LEAK: 'a válasz a promptot vagy a modell gondolkodását tartalmazza',
   OWN_GUIDE: 'a fordítás „a mi útmutatónkat” említi, az angol eredeti nem',
   ENGLISH_ASK: 'a lefordított példakérés angol választ kér az olvasó nyelve helyett',
+  NAME_IN_TITLE: 'a címből eltűnt (köznévként lefordítva) a termék neve',
+  UI_LABEL: 'a gomb- és menünevek eredeti (angol) alakja eltűnt a fordításból',
   FOREIGN_SCRIPT: 'kínai/japán/koreai írásjel szivárgott a fordításba',
   // 🛡️ 2026-11-24 (csalás-figyelő 7. rész): a csalás-hír példaüzenete széttört, megváltozott benne egy
   // kitalált domain/telefonszám, vagy angolul maradt (core/csalas-sablon.js forditasEgyezik)
@@ -185,6 +187,29 @@ const SAJAT_UTMUTATO = /(?<!\p{L})(?:útmutatónk|cikkünk|leírásunk|oktatóan
 export function hozzatoldottSajat(eredeti, forditas) {
   if (/\b(?:our|ours|we|us|AI World)\b/i.test(String(eredeti || ''))) return '';
   return (String(forditas || '').match(SAJAT_UTMUTATO) || [''])[0];
+}
+
+// TERMÉKNÉV A CÍMBEN (2026-12-31, forrás-összevetés): „Shopping Through Instinct” → „Vásárlás ösztönösen”, „Comprar por instinto” —
+// az Instinct egy asszisztens neve. Csak arra a névre ítél, amelyről az ANGOL cikk maga mondja ki, hogy termék („Instinct, a personal
+// AI assistant”); a név ragozható (Alexa → Alexát), ezért az utolsó betű eltérhet.
+// Többszavas névre (Guided Learning, Google Search) nem ítél: annak egyik szava lehet jogosan lefordítva.
+const TERMEK_MEGHATAROZAS = /(?<![\p{L}]|\p{Lu}[\p{L}\p{N}]* )([A-Z][A-Za-z0-9]{3,})(?:\*\*)?(?:,| is) an? (?:[\p{L}\p{N}'’-]+ ){0,4}(?:assistant|app|tool|service|model|platform|chatbot|company|program|website)(?![\p{L}])/gu;
+export function cimbolEltuntNev(enCim, enTorzs, cim) {
+  for (const [, nev] of String(enTorzs || '').matchAll(TERMEK_MEGHATAROZAS)) {
+    if (!new RegExp('\\b' + nev + '\\b').test(String(enCim || ''))) continue;
+    if (!String(cim || '').toLowerCase().includes(nev.slice(0, -1).toLowerCase())) return nev;
+  }
+  return '';
+}
+
+// GOMB- ÉS MENÜNEVEK (2026-12-31): a Picsart „Add dish” gombja csak „Fogás hozzáadása” néven állt a magyar lapon — ilyen feliratú gomb
+// nem biztos, hogy van, az olvasó hiába keresi. Szabály: az eredeti név félkövéren marad, mögötte zárójelben a jelentése.
+const GOMB = /\b(?:tap|click|choose|select|open|tick|press)\s+(?:the\s+|on\s+)?\*\*([A-Z][^*\n]{1,40})\*\*/gi;
+/** Az angol lépésekben megnevezett, a fordításból hiányzó gombok; csak ha legalább 3 van, és a fele elveszett. */
+export function elveszettGombok(eredeti, forditas) {
+  const nevek = [...new Set([...String(eredeti || '').matchAll(GOMB)].map(m => m[1].replace(/[.,:]$/, '')))];
+  const hiany = nevek.filter(n => !String(forditas || '').includes(n));
+  return nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [];
 }
 
 // ANGOLT KÉRŐ PÉLDAKÉRÉS (2026-12-31, átnézés): „Rewrite … in plain English” magyarul „Írd át … közérthető angol

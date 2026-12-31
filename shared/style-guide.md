@@ -68,6 +68,14 @@ menü-útvonalat, alsó fül-sort, ikon SZÍNÉT és ALAKJÁT se állíts tényk
 > ❌ "You'll know it worked when Claude greets you with "Hello! How can I help you today?""
 > ✅ "You'll know it worked when you see an empty chat with a message box at the bottom."
 
+### 📏 HATÓKÖR: ne állíts többet, mint a forrás
+
+- Az „every / each / any / all / only” csak akkor állhat ott, ha a forrás is ezt mondja. Ha a forrás szerint két eszköz válasza hivatkozásos, akkor nem „minden válasz” az.
+- Az előzetes verzió, a korai hozzáférés és az országkorlát ahhoz kerüljön, amire a forrás mondja (a katalógusra, nem az egész termékre).
+- Azt, hogy egy program hogyan néz ki vagy hol fut, csak a forrásból írd.
+
+> ❌ "Each answer comes with citations." · ✅ "Answers drawn from your document collections come with citations."
+
 Gépi jelzés: `SCREEN_TEXT_QUOTED`, `UI_NOT_IN_SOURCE`, `GUIDE_UI_NOT_IN_HELP`, `GUIDE_UI_NO_HELP`.
 
 ---

@@ -27,7 +27,7 @@ import {
   titleLooksUntranslated, bodyLooksUntranslated, masNyelven,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_WAIT_MS, looksLikePromptLeak,
   idegenIrasBeszivargas, hozzatoldottSajat
-  , angolValasztKer
+  , angolValasztKer, cimbolEltuntNev, elveszettGombok
 } from '../../core/translation-guard.js';
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
 import { applyFixes } from '../../core/hu-proofread.js';
@@ -132,6 +132,12 @@ number and the "|" exactly, and translate only the text after "|". NEVER change,
 address, e-mail address or phone number (e.g. "parcel-track.example.com", "+1 (555) 555-0199") — copy them letter
 for letter. Translate the message text itself and the 3 numbered explanations under it.
 
+BUTTON AND MENU NAMES: keep the on-screen name exactly as in the English text, in bold, and put its meaning in parentheses after it
+the first time: "Tap **Add dish**" → Hungarian "Koppints az **Add dish** (fogás hozzáadása) gombra", Spanish "Toca **Add dish** (añadir
+plato)". The reader has to find that name on the screen; a translated name alone may not exist there.
+
+A PRODUCT NAME THAT IS ALSO AN ORDINARY WORD stays a name, in titles too: the assistant "Instinct" is never "ösztön" or "instinto".
+
 TITLES AND SUBTITLES: never translate word-for-word. Rewrite them as a NATIVE headline a local journalist would write — natural word order, correct grammar, instantly understandable. Watch out for English "your X" in generic statements: in many languages the natural form is the plain definite noun, not a possessive (e.g. Hungarian: "Your Cloud Services" → "a felhőszolgáltatások", NOT "felhőszolgáltatásaid(at)"). If a literal translation sounds odd or ambiguous, rephrase the meaning instead.
 
 READER ADDRESS — MANDATORY, SITE-WIDE CONVENTION (2026-07-14, never mix within one article):
@@ -210,6 +216,9 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   if (hozzatoldottSajat(parts.body, body)) return { reason: FAIL.OWN_GUIDE, cost: r.costUsd || 0 };
   // ANGOLT KÉRŐ PÉLDAKÉRÉS (2026-12-31): „in plain English” → az olvasó nyelvén
   if (angolValasztKer(parts.body, body)) return { reason: FAIL.ENGLISH_ASK, cost: r.costUsd || 0 };
+  // TERMÉKNÉV A CÍMBEN + GOMBNEVEK (2026-12-31, forrás-összevetés)
+  if (cimbolEltuntNev(enTitle, parts.body, title)) return { reason: FAIL.NAME_IN_TITLE, cost: r.costUsd || 0 };
+  if (elveszettGombok(parts.body, body).length) return { reason: FAIL.UI_LABEL, cost: r.costUsd || 0 };
   // NEM-FORDÍTÁS VÉDELEM (2026-07-25): a modell néha visszaadja az ANGOLT (nem
   // fordít) → angol csúszna a fordítás-slotba (10 ilyen es/fr cikk volt). Az angol
   // funkciószó-sűrűség jól elválik: JÓ fordítás ≤0.016, ANGOLUL-MARADT ~0.16.

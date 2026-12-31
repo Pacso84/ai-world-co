@@ -521,6 +521,17 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'claude-code-csak-terminal',
+    leiras: 'Claude Code: „terminálon keresztül használható” kizárólagosan — a terminál mellett szerkesztőprogramban, asztali alkalmazásban és böngészőben is elérhető (code.claude.com/docs/en/overview, 12-31).',
+    javitas: 'Claude Code is available in the terminal, IDE, desktop app and browser. Do not say it is used through a terminal as if that were the only way, and do not describe its screen unless the source does.',
+    szovegben: /Claude Code/u,
+    nyelvek: {
+      en: { mind: [/(?:it['’]s|is|only) used (?:only )?(?:through|in|from) (?:a|the) [*_]*terminal/iu], nem: [/desktop app|browser|IDE/u] },
+      hu: { mind: [/terminál[*_]*(?:on|ban)? (?:keresztül )?(?:használható|használod|fut)/iu], nem: [/böngész|asztali/iu] },
+      es: { mind: [/se (?:utiliza|usa) (?:solo )?(?:mediante|desde|en|a través de) (?:un|una|el|la) [*_]*terminal/iu], nem: [/navegador|escritorio/iu] }
+    }
+  },
+  {
     id: 'claude-regi-cim',
     leiras: '„claude.anthropic.com” — nem ez a Claude címe, hanem a claude.ai (support.claude.com; 12-26).',
     javitas: 'The Claude web app is at claude.ai — never write claude.anthropic.com.',

@@ -768,6 +768,9 @@ await t('🕳️ 12-26 találgató útmutatók: megszűnt Cohere-funkciók, Grok
   van('grok-fun-mode', 'Láthatsz egy kapcsolót is (például "Szórakoztató mód").', 'hu');
   van('grok-fun-mode', 'Gyakran „Standard” vagy „Fun” felirattal van ellátva.', 'hu');
   van('grok-fun-mode', "Prueba el 'Modo Divertido' de Grok.", 'es');
+  van('claude-code-csak-terminal', "Claude Code is a version of Claude. It's used through a *terminal*, which is a plain text window where you type commands.", 'en');
+  van('claude-code-csak-terminal', 'A Claude Code a Claude egyik változata. Egy *terminálon* keresztül használható – ez egy egyszerű szöveges ablak.', 'hu');
+  van('claude-code-csak-terminal', 'Claude Code es una versión de Claude. Se utiliza mediante un *terminal*, una ventana de texto sencilla.', 'es');
   van('claude-regi-cim', 'Open your browser, go to claude.anthropic.com, and click the Log in button.', 'en');
   van('chatgpt-egyeni-utasitas-csak-uj', 'Custom instructions only apply to *new* conversations.', 'en');
   van('chatgpt-egyeni-utasitas-csak-uj', 'Az egyéni utasítások csak az *új* beszélgetésekre érvényesek.', 'hu');
