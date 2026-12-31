@@ -1,6 +1,3 @@
-﻿# Iro Agent — Cikkiro
+# Író-agent — hírek
 
-Feladata:
-- Nyers hirekbol egyedi, ausztral hangnemu angol cikket ir
-- content/drafts/ mappaba teszi le
-- Atadja az Ellenorzonek
+A hivatalos bejelentésekből amerikai angol hírt ír a `content/drafts/` mappába. Szabályok: `shared/`.

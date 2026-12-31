@@ -1,9 +1,7 @@
 # AI World HQ — Jogi szabályok
 
-> A PROMPTBA a rövid, angol `legal-rules-ai.md` kerül — a kettőt EGYÜTT kell frissíteni (2026-09-26: szétcsúsztak, lásd `core/no-comparison-rules.test.js`).
-
-> ⚠️ **A PROMPTOKBA a tömör változat megy**: `shared/legal-rules-ai.md` (2026-08-03
-> óta, token-spórolás). Ha itt szabály változik, OTT IS át kell vezetni!
+> ⚠️ **A PROMPTOKBA a tömör, angol változat megy**: `shared/legal-rules-ai.md`. Ha itt szabály változik, OTT IS át kell vezetni
+> (őr: `core/no-comparison-rules.test.js`, `core/szabaly-utkozes.test.js`).
 
 > **Ez az Ellenőrző-Agent legfontosabb ellenőrzési pontja.**
 > Minden cikk megjelenés előtt ezen átmegy.
@@ -15,12 +13,6 @@
 ---
 
 ## 1. Jogi keret (amit ismernünk kell)
-
-> **Frissítve 2026-08-03** (a közönség-váltás után). Korábban ausztrál
-> törvényekre hivatkoztunk (Privacy Act 1988, Australian Consumer Law,
-> Spam Act 2003…) — az olvasóink 2026-07-31 óta **túlnyomórészt amerikaiak**,
-> az üzemeltető pedig **EU-ban (Magyarország)**. Az ausztrál keret ezért már
-> nem vonatkozik ránk.
 
 **KÉT jogrendszer érint minket egyszerre:**
 
@@ -34,10 +26,7 @@
 | 🇪🇺 az ÜZEMELTETŐ | **GDPR** | A visszajelzés/chat adatai, IP-cím kezelése |
 | 🇪🇺 | EU fogyasztóvédelem | Megtévesztő kereskedelmi gyakorlat |
 
-### A mi főkockázatunk változatlanul 3 dolog
-
-A jogi keret más lett, a VESZÉLY ugyanaz — ezért a gyakorlati szabályok
-(2-6. szakasz) érvényben maradnak:
+### A mi három fő kockázatunk
 
 1. **Megtévesztő tartalom** (FTC / EU fogyasztóvédelem) — az AI hibás
    állítást ír, az olvasó kárt szenved. Ez a leggyakoribb és legvalósabb
@@ -55,23 +44,22 @@ A jogi keret más lett, a VESZÉLY ugyanaz — ezért a gyakorlati szabályok
 | Állítás típus | Példa | Mit kell ellenőrizni |
 |---|---|---|
 | **Számok** | "The new model has a 1M-token context window" | Csak ha a cég hivatalos bejelentésében szerepel |
-| **Idézetek** | "Sam Altman said..." | Eredeti idézet, eredeti link |
+| **Idézetek** | "Sam Altman said..." | Szó szerint így áll a hivatalos közlésben |
 | **Tények** | "Anthropic raised new funding" | A cég hivatalos közlése (első kézből) |
-| **Funkciók** | "Claude can now read PDFs" | Hivatalos dokumentáció link |
-| **Árak** | "$20/month for ChatGPT Plus" | Hivatalos árlista |
+| **Funkciók** | "Claude can now read PDFs" | A hivatalos bejelentés vagy súgó írja |
+| **Árak** | — | SEHOL nem közöljük (lásd 3. szakasz) |
 
 ### TILOS állítások forrás nélkül
 
 - ❌ "Studies show that..." (melyik study?)
 - ❌ "Experts say..." (melyik szakértő?)
 - ❌ "It is well known that..." (kinek?)
-- ❌ "Recent reports indicate..." (link nélkül NEM)
+- ❌ "Recent reports indicate..." (melyik jelentés?)
 
 ### Bizonytalanság jelölése
 Ha az AI nem 100%-ban biztos egy tényben:
-- ✅ "According to early reports..." (jelzi hogy lehet pontatlan)
 - ✅ "OpenAI has not yet confirmed..." (őszinte)
-- ❌ "Based on leaked information..." — kiszivárgott infót NEM közlünk (a legal-rules-ai.md is tiltja; 2026-09-26-ig itt tévesen engedélyezve állt)
+- ❌ "According to early reports...", "Based on leaked information..." — hírportálra, szóbeszédre, kiszivárgott infóra NEM hivatkozunk
 
 ---
 
@@ -85,10 +73,7 @@ Ha az AI nem 100%-ban biztos egy tényben:
 - ✅ **A cég önmagáról szóló állítását** — de CSAK forrásmegjelöléssel, ugyanabban
   a mondatban: *"MiniMax says its new model is the world's first…"* (2026-09-26)
 
-> ⚠️ 2026-09-26: itt korábban az állt, hogy „saját tapasztalatot" leírni
-> szabad („when I tested this..."). Ez TÉVES volt: a cikkeinket MI írja, nincs
-> mögöttük ember, aki kipróbálta — a style-guide 1c szakasza tiltja a kitalált
-> személyes élményt.
+Saját tapasztalatot („when I tested this...") NEM írunk: a cikkeinket MI írja, nincs mögöttük ember, aki kipróbálta.
 
 ### Mit **NEM SZABAD** (kockázatos):
 
@@ -105,13 +90,13 @@ Ha az AI nem 100%-ban biztos egy tényben:
   (az ellenőrző elutasít, a tény-ellenőrző nem írhat be árat). Az olvasó saját
   példaszámai (költségvetés, fizetés) maradhatnak.
 - ❌ **"X cég pénzügyileg bukik"** — befektetési tanácsadás határa
-- ❌ **Belső infók** idézése ("a leaked email shows...") — kivéve nagy hírek megerősített forrással
+- ❌ **Belső infók** idézése ("a leaked email shows...")
 - ❌ **Magánéleti dolgok** CEO-król, alkalmazottakról
 
 ### Példa: **JÓ vs ROSSZ** megfogalmazás
 
 > ❌ ROSSZ: *"Claude is better than ChatGPT for coding."*
-> ✅ JÓ: *"Claude has specific features designed for code, like extended context windows. Here's what they can do for you."*
+> ✅ JÓ: *"Claude has specific features designed for code, according to Anthropic. Here's what they can do for you."*
 
 > ❌ ROSSZ: *"OpenAI's recent issues show they're losing direction."*
 > ✅ JÓ: *"OpenAI announced [specific change] on [date]. Here's what it means for users."*
@@ -125,7 +110,7 @@ Ha az AI nem 100%-ban biztos egy tényben:
 A `company-info.md` szerint **mi NEM írunk híres emberekről** általában. De ha mégis kell (pl. egy cég CEO-ja bejelent valamit):
 
 #### ✅ SZABAD:
-- Hivatalos nyilatkozatait idézni (linkkel!)
+- Hivatalos nyilatkozatait idézni (ahogy a forrásban áll)
 - Hivatalos szerepét említeni ("Sam Altman, CEO of OpenAI...")
 - Hivatalos cselekedeteit leírni ("Altman announced that...")
 
@@ -135,12 +120,7 @@ A `company-info.md` szerint **mi NEM írunk híres emberekről** általában. De
 - Negatív karakterfestés ("the controversial CEO...")
 - Pletyka tovább terjesztése ("rumors suggest...")
 
-### Olvasói kommentek / X posztok
-
-Ha olvasói reakciókat idézünk:
-- ✅ **Nyilvános** poszt kell (X/Twitter, hivatalos blog)
-- ✅ **Eredeti link** mellette
-- ❌ **Privát üzenet, magánbeszélgetés** TILOS
+Olvasói kommentet, X-posztot, magánüzenetet NEM idézünk.
 
 ---
 
@@ -156,45 +136,28 @@ Ha olvasói reakciókat idézünk:
 **B) Saját szavakkal átfogalmazás (legjobb!):**
 > Eredeti: *"OpenAI's revenue grew 50% year-over-year, reaching $5 billion in Q3 2026."*
 >
-> Mi: *"OpenAI's business is growing fast — they brought in around $5 billion in the third quarter of 2026, up 50% from the year before."* [link a forrásra]
+> Mi: *"OpenAI says its business is growing fast: around $5 billion in the third quarter of 2026, up 50% from the year before."*
 
 **C) Adatok / statisztikák:**
 > Tényadatok **NEM szerzői joggal védettek**, csak az kifejezés mód.
-> Tehát: "OpenAI revenue was $5B" — ezt szabadon írhatjuk, **DE link a forrásra**.
+> Tehát: "OpenAI revenue was $5B" — ezt szabadon írhatjuk, **a céghez kötve** („OpenAI says…"). Külső linket a cikkbe nem írunk.
 
 #### Képek és vizuálok
 
 - ❌ Más cég képét **engedély nélkül NEM** használjuk
-- ✅ **Saját generált képek** (Gemini Imagen, Flux) — OK
+- ✅ **Saját generált képek** — OK
 - ✅ **Hivatalos press kit** képek (cég megengedi) — OK linkkel
 - ✅ **CC0 / Public Domain** képek — OK (az Unsplash NEM CC0: saját licence van)
-- ⚠️ **Screenshot-ok cikkből / app-ból** — limitált használat, fair use territory
+- ❌ **Képernyőkép más cikkéből / alkalmazásából** — nem használjuk
 
 ---
 
-## 6. Affiliate és szponzor — Transzparencia KÖTELEZŐ!
+## 6. Affiliate és szponzor — NINCS
 
-> ⛔ 2026-11-15: affiliate link NINCS — a 10-09-i Amazon-partnerlink-próbát a user leállította („ha van fönn affiliate linkünk, azokat vegyük le!”); főkapcsoló: `core/affiliate.js` PARTNER_LINK_BE = false. A cikkíró SOHA nem ír affiliate linket. Szponzorált cikk és hírlevél NINCS; hirdetés: egy jelölt AdSense-egység (2026-10-01).
-
-### Affiliate linkek
-
-Az **FTC** (amerikai fogyasztóvédelmi hatóság) szigorú — az Endorsement Guides szerint a fizetett ajánlást EGYÉRTELMŰEN jelölni kell:
-- ✅ **Cikk elején** kötelező jelölés: *"This article contains affiliate links."*
-- ✅ Minden affiliate link mellett: *"(affiliate)"* vagy ikon
-- ❌ **TILOS** rejteni a kapcsolatot
-- ❌ **TILOS** "objektívnek" tűnni miközben jutalék jár
-
-### Szponzorált tartalom
-
-- ✅ **Cikk teteje, félkövéren**: *"Sponsored — This article is brought to you by [Company]."*
-- ✅ **URL-ben is**: pl. `/sponsored/` mappa
-- ❌ **TILOS** "regular cikknek" álcázni
-- ❌ **TILOS** szponzor cégről hamis pozitív állítás
-
-### Példa rossz vs jó
-
-> ❌ ROSSZ: *"Looking for the best AI tool? We recommend X."* (rejtett affiliate)
-> ✅ JÓ: *"**Sponsored** by X. Here's how their AI tool works."* (transzparens)
+- Affiliate link, szponzorált cikk, támogatás-gomb és bolt NINCS (user-döntés; főkapcsoló: `core/affiliate.js` PARTNER_LINK_BE = false).
+- A cikkíró SOHA nem ír partnerlinket vagy termékajánlást, és nem ígér ilyet.
+- Ha a user egyszer bevezeti: az FTC Endorsement Guides és az EU szabályai szerint a fizetett ajánlást a cikk elején,
+  egyértelműen jelölni kell — a jelölés szövegét AKKOR írjuk meg.
 
 ---
 
@@ -202,9 +165,9 @@ Az **FTC** (amerikai fogyasztóvédelmi hatóság) szigorú — az Endorsement G
 
 ### 2026-ban ez világszerte fejlődő terület (US és EU egyaránt). Mi proaktívak vagyunk:
 
-- ✅ **Minden cikknél**: az OLDAL automatikusan jelöli, hogy MI írta (EU AI Act) — a cikk szövegébe az író NE írjon lábjegyzetet. (A régi „Written and edited by AI World Co.'s autonomous AI agents. Reviewed for accuracy by our editorial system." sablon emberi szerkesztést sugallt, ami nincs — 2026-09-26-án 80 cikkből törölve.)
+- ✅ **Minden cikknél**: az OLDAL automatikusan jelöli, hogy MI írta (EU AI Act) — a cikk szövegébe az író NE írjon lábjegyzetet, és ne sugalljon emberi szerkesztést.
 - ✅ **About oldalon**: részletes leírás hogyan dolgoznak az agentek
-- ✅ **Forrás transzparencia**: minden hír forrása linkelve
+- ✅ **Forrás**: csak hivatalos, első kézből való; a szöveg a céget nevezi meg, a hivatkozást az oldal kezeli, nem az író
 
 ### Miért fontos?
 - Az AI-tartalom jelölése egyre szigorúbb elvárás (US állami törvények, platform-szabályok)
@@ -215,26 +178,22 @@ Az **FTC** (amerikai fogyasztóvédelmi hatóság) szigorú — az Endorsement G
 
 ## 8. Felhasználói adatok — GDPR (az üzemeltető EU-ban van)
 
-> **Frissítve 2026-08-03.** A régi szöveg ausztrál Privacy Act-re és Google
-> Analyticsre hivatkozott, és azt írta, hogy "nincs semmilyen adatgyűjtés" —
-> ez azóta nem pontos. Az alábbi a MOSTANI állapot.
-
 ### Amink VAN, és mit kezel
 
 | Mi | Adat | Hogyan |
 |---|---|---|
 | **Cloudflare Web Analytics** | oldalletöltés, ország, hivatkozó | süti NÉLKÜL, nem személyazonosít |
 | **👍/👎 visszajelzés** | szavazat + cikk-azonosító | névtelen |
+| **Heti hírlevél** (Kit, 2026-10-30-tól) | e-mail-cím | önkéntes feliratkozás, minden levélben leiratkozás |
 | **Ügyfélszolgálat** (chat / űrlap / support@) | amit a látogató ír + **hashelt** IP | az IP csak a napi limit miatt, hasítva |
 
 ### Amink NINCS (és ez tudatos)
 
 - Nincs regisztráció, nincs felhasználói fiók
 - Nincs komment szekció
-- **Nincs hírlevél** — 2026-07-27-én teljesen kivezettük
 - Nincs Google Analytics
 - **Hirdetés (2026-10-01-től, kapcsolóval — `config.json` website.ads, `core/ads.js`)**: Google AdSense,
-  EGY jelölt egység a cikkek alján. Bekapcsolva a Google SÜTIT használ → az EGT/UK/CH
+  oldalanként legfeljebb EGY jelölt egység a tartalom között. Bekapcsolva a Google SÜTIT használ → az EGT/UK/CH
   látogatóknak a Google saját, tanúsított süti-ablaka kell (AdSense → Privacy & messaging),
   és a `/privacy` oldal hirdetés-szakasza. Kikapcsolva: nincs süti, nincs süti-ablak.
 
@@ -243,7 +202,7 @@ Az **FTC** (amerikai fogyasztóvédelmi hatóság) szigorú — az Endorsement G
 - A chatben a látogató **véletlenül is írhat személyes adatot** — ezt nem
   hasznosítjuk, nem adjuk tovább
 - **Adattörlési kérés**: a support@ címen kérhető, teljesíteni kell
-- Ha valaha LESZ regisztráció vagy hírlevél: adatvédelmi tájékoztató,
+- A hírlevélnél (és ha valaha LESZ regisztráció): adatvédelmi tájékoztató,
   kifejezett hozzájárulás és leiratkozási lehetőség KÖTELEZŐ (GDPR + a
   US-oldalon a CAN-SPAM)
 
@@ -274,11 +233,11 @@ Az AI **magabiztosan kitalál** dolgokat — pl. nem létező idézetet, hamis s
 
 | Téma | Miért veszélyes | Mit csinálunk |
 |---|---|---|
-| **Új cég bejelentés** | Lehet hamis hír / spekuláció | 2+ forrás kötelező |
+| **Új cég bejelentés** | Lehet hamis hír / spekuláció | Csak a cég SAJÁT, hivatalos közlése alapján |
 | **Tőzsdei mozgás** | Pénzügyi tanácsnak tűnhet | Csak tény, nincs "buy/sell" javaslat |
 | **Biztonság/hack** | Hamis riasztás kár | Hivatalos megerősítés kell |
 | **Konkurens kritizálás** | Defamation | Ne csináljuk |
-| **AI baleset / hiba** | Spekuláció veszélyes | Csak megerősített tények |
+| **AI baleset / hiba** | Spekuláció veszélyes | Csak amit az érintett cég hivatalosan közöl |
 
 ---
 
@@ -288,7 +247,7 @@ Minden cikkre az Ellenőrző-Agent **kötelezően** lefuttatja:
 
 ### ✅ Tartalmi ellenőrzések:
 - [ ] Minden konkrét szám/idézet forrással alátámasztva?
-- [ ] Minden link működik és releváns oldalra mutat?
+- [ ] Minden (saját oldalra mutató) link működik?
 - [ ] Nincs spekulatív / "úgy hallom" állítás?
 - [ ] Nincs összehasonlítás vagy rangsor cégek/termékek között (se negatív, se pozitív)?
 - [ ] A cég önmagáról szóló állítása „X szerint" formában áll?
@@ -297,15 +256,13 @@ Minden cikkre az Ellenőrző-Agent **kötelezően** lefuttatja:
 - [ ] Amerikai angol használva? (color/organize/center — NEM colour/organise/centre)
 
 ### ✅ Jelölések:
-- [ ] Affiliate link → jelölve cikk tetején + linkek mellett?
-- [ ] Sponsored → félkövér jelölés cikk tetején?
-- [ ] AI által írt → jelölés a cikk alján?
-- [ ] Kép forrás → alt text + forrás megadva?
+- [ ] Nincs ár, affiliate link, termékajánlás, külső link vagy „Source:” sor?
+- [ ] Nincs a szövegben MI-lábjegyzet (az oldal teszi ki)?
 
 ### ✅ Brand:
 - [ ] Tanító + barátságos + magyarázó hangnem?
 - [ ] Minden szakszó magyarázva?
-- [ ] "Mit jelent ez számodra?" szekció megvan?
+- [ ] „What this means for you” szakasz megvan, és csak ebből a hírből következik?
 - [ ] Nem ítélkező / nem lejárató?
 
 ### ❌ Ha bármelyik FAILED → vissza Íróhoz módosításra!

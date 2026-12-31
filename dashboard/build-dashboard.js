@@ -30,10 +30,8 @@ const AGENT_META = {
   'source-scout': { icon: '🔭', name: 'Forrás-kutató', role: 'Új hivatalos forrásokat keres' },
   'designer':     { icon: '🎨', name: 'Tervező', role: 'Cikk-borítóképeket készít' },
   'web-designer': { icon: '🖥️', name: 'Honlap-szerkesztő', role: 'A weboldal elrendezése (layout) + design-szabályok' },
-  'analyst':      { icon: '📊', name: 'Elemző', role: 'Tanul az eredményekből, javaslatokat tesz' },
   'seo':          { icon: '🔍', name: 'SEO', role: 'Keresőoptimalizálja a cikkeket' },
   'social':       { icon: '📣', name: 'Közösségi', role: 'Közösségi posztok (terv)' },
-  'api-expert':   { icon: '🧠', name: 'API-szakértő', role: 'A legjobb elérhető modellt rendeli minden agenthez' },
   'publisher':    { icon: '🚀', name: 'Publikáló', role: 'Főszerkesztői ellenőrzés + build és közzététel' }
 };
 const TODAY = new Date().toISOString().slice(0, 10);

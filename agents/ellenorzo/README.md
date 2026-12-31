@@ -1,8 +1,3 @@
-﻿# Ellenorzo Agent — Minoseg + jog
+# Ellenőrző-agent — minőség és jog
 
-Feladata:
-- Tenyek ellenorzese
-- Jogi check (FTC megtévesztő-tartalom szabályok + EU fogyasztóvédelem — shared/legal-rules.md)
-- Hangnem ellenorzese
-- Ha OK: content/articles/-ba teszi
-- Ha NEM: content/rejected/-be
+Gépi kapuk (`core/auto-check-codes.js`), AI-bíró és hitelesség-kapu. Ami átmegy: `content/articles/`, ami nem: `content/rejected/`.

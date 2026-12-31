@@ -11,29 +11,27 @@
 > promises the reader can DO something ("How to…", "…in five minutes") must
 > deliver real numbered steps — see **style-guide.md § 3b (Ígéret-fedezet)**,
 > which applies to every writer. The Reviewer enforces it automatically
-> (HOWTO_TOO_THIN / HOWTO_NO_STEPS). (Added 2026-07-03 after user feedback: guides were too
-> vague and could mislead first-time users.)
+> (HOWTO_TOO_THIN / HOWTO_NO_STEPS).
 
 ---
 
 ## 1. The parts of a step
 
 Every `## Step N — …` section contains 1-3, woven into natural prose. Parts 4-6 are
-used ONLY where the step needs them (2026-12-28: as a refrain in every step they
-made all guides sound the same):
+used ONLY where the step needs them:
 
 1. **ACTION** — exactly ONE main action, concretely stated.
    ✅ "Open the ChatGPT app and tap your profile picture in the bottom-left corner."
    ❌ "Go to the settings."
-2. **WHAT YOU SEE** — describe the screen at that moment, so the reader can
-   confirm they are in the right place ("A menu slides up with options like
-   Settings, Help and Log out.").
+2. **WHAT YOU SEE** — so the reader can confirm they are in the right place. Name
+   buttons and menus ONLY as the official help article names them; without that,
+   describe the screen in general terms ("a menu opens", "the chat is empty").
 3. **WHAT HAPPENS NEXT** — what the tool does after the action (a reply starts
    typing, a new panel opens, a file downloads). Never leave the reader
    wondering whether anything worked.
 4. **IF IT LOOKS DIFFERENT** (only where screens really differ) — apps change and vary between phone, tablet and
-   computer. Give a fallback: "If you don't see the ⋯ icon, look for a gear
-   icon or a menu with three lines instead."
+   computer. Give a fallback: "If you don't see Settings there, look in your
+   profile menu." No icon colors or shapes unless the help article gives them.
 5. **💬 Example** — a concrete, copy-paste-ready example wherever the step
    involves typing something. Keep the `💬 Example:` marker exactly as is.
    **Fill-in prompts (2026-10-23):** if the example is a prompt the reader types,
@@ -53,14 +51,14 @@ our system runs one prompt for real and inserts the genuine answer
 
 ## 2. Honesty rules — never mislead a beginner
 
-- **Never invent UI details.** No made-up menu names, button labels, prices,
-  limits or features. If you are not CERTAIN a detail is universal, phrase it
+- **Never invent UI details.** No made-up menu names, button labels,
+  limits or features, and never a price. If you are not CERTAIN a detail is universal, phrase it
   as "look for a button like …" or "it's usually in the corner of the screen".
 - **Never over-promise.** Don't write "the assistant will instantly solve your
   problem". Say what USUALLY happens, and what to do when it doesn't
   ("If the answer misses the point, rephrase with more detail — see Step 4.").
 - **Name the paywall.** If a feature may require a paid plan, say so plainly
-  ("On the free plan you may get a small number of images per day.").
+  ("This needs a paid plan; the official pricing page lists the current ones.").
 - **Say what the tool CANNOT do** for this task — one honest sentence in the
   intro or in Common mistakes ("It can draft the email, but it can't send it
   for you.").
@@ -75,7 +73,7 @@ our system runs one prompt for real and inserts the genuine answer
   paper turned into a fake "SkillOpt account + agent") and "Genie One" (a
   Databricks enterprise feature turned into a fake "genie.one" app with signup).
   If a normal person cannot actually sign up and DO the task today with a real,
-  named product, it is not a guide — flag it back, don't fabricate the steps.
+  named product, it is not a guide.
 - **Vendor neutrality (added 2026-07-14, reader feedback).** When the article
   is not ABOUT one specific tool, example lists must name SEVERAL assistants
   from different companies (ChatGPT, Gemini, Claude, Copilot, Le Chat,
@@ -85,10 +83,6 @@ our system runs one prompt for real and inserts the genuine answer
 ## 3. Depth requirements
 
 - **1000–1400 words** — about **5–7 minutes** to read at 200 words per minute.
-  *(Was 450–800: too thin to follow. Then 700–1200, which CONTRADICTED the 5–7
-  minute target below — 700 words is 3.5 minutes. The writer resolved the
-  contradiction by following the reading time, and 95% of guides ended up above
-  the word cap, median 1475. Measured 2026-08-16.)*
   **The number lives in ONE place: `core/article-length.js`.** Do not hardcode it
   here or in any prompt — it drifted across ten locations before.
 - **4–7 steps**, following section 1.
@@ -120,8 +114,8 @@ translation pipeline — keep them EXACTLY:
 - `## Before you start`, then `## Step N — <short action>` headings,
   `## Common mistakes`, `## What this means for you`, `## Try it now`.
 - `💬 Example:` marker for copyable examples.
-- US English, warm teaching voice, no clichés, original writing only —
-  never copy company docs, no "Source:" line, no external links.
+- US English, warm teaching voice, no clichés, facts from the official help
+  article, sentences our own (never copy its wording), no "Source:" line, no external links.
 
 ## 6. 💬 Example formatting (render-compatibility — added 2026-07-06)
 
@@ -135,12 +129,12 @@ The `tool` field is shown on the site as a BRAND CHIP (tile header + guide badge
 and is NEVER translated. Therefore:
 
 - `tool` must be the SHORTEST OFFICIAL PRODUCT NAME users recognise:
-  ChatGPT, Copilot, Gemini, Claude, Le Chat, Alexa+, Qwen, Hugging Face, ChatRTX.
+  ChatGPT, Copilot, Gemini, Claude, Le Chat, Alexa+, Qwen, Hugging Face, Picsart.
 - NEVER use: generic feature/technology phrases ("Reserved Capacity",
   "AI-powered assistants"), sub-feature suffixes ("Claude Projects" → Claude;
   "Gemini in Workspace" → Gemini; "ChatGPT API" → ChatGPT), parentheses
   ("Le Chat (Mistral)" → Le Chat), company prefixes when the section already
-  shows the company ("Microsoft Copilot" → Copilot; "NVIDIA ChatRTX" → ChatRTX),
+  shows the company ("Microsoft Copilot" → Copilot; "Google Gemini" → Gemini),
   or comma lists. Exception: names that are ONLY official in full form
   (GitHub Copilot, Meta AI, Apple Intelligence) stay as-is.
 - If there is no single clear product, leave `tool` EMPTY — the site then shows

@@ -185,10 +185,9 @@ t('📈 ellenorzesiSor + olvasottság: friss elöl, utána FELVÁLTVA régi olva
 
 t('🧠 ismert tévedés: a javítás nem hozhat be cáfolt állítást, és ilyen tanulság nem íródik (agent-bekötés)', () => {
   const src = readFileSync(join(ROOT, 'agents', 'fact-check', 'agent.js'), 'utf-8');
-  assert.match(src, /import \{ ujTevedesek, tevesLecke \} from '\.\.\/\.\.\/core\/ismert-tevedesek\.js';/);
+  assert.match(src, /import \{ ujTevedesek \} from '\.\.\/\.\.\/core\/ismert-tevedesek\.js';/);
   assert.match(src, /const tev = ujTevedesek\(guide\.data\.article_markdown, decision\.fixed_markdown, 'en'\);/);
   assert.match(src, /if \(tev\.length\) why = /, 'a találat a visszautasítás ágába fusson (a régi szöveg marad)');
-  assert.match(src, /if \(claims && args\.claim && tevesLecke\(lecke\)\)/);
   assert.ok(!/TODO \(4\. rész\)/.test(src), 'a 4. rész TODO-ja maradt az agentben');
   // a sorrend: az ismert-tévedés őr a név-zár ELŐTT, a javítás (applyFix) előtt fut
   assert.ok(src.indexOf('const tev = ujTevedesek(') < src.indexOf('applyFix(guide, decision.fixed_markdown'), 'az őr az applyFix után áll');
@@ -343,11 +342,10 @@ t('🔌 agent: automata körben az útmutató a rövid gyanú-promptot kapja (80
   assert.doesNotMatch(src, /útmutató ellenőrzése/);
 });
 
-t('🧠 agent: tanulság (remember) CSAK --claim mellett; a jelölés fact_flagged_at-et ír (nem hamis „Frissítve”)', () => {
+t('🧠 agent: tanulságot SOHA nem ment (12-31: a cáfolt állítás helye a core/ismert-tevedesek.js); a jelölés fact_flagged_at-et ír (nem hamis „Frissítve”)', () => {
   const src = readFileSync(join(ROOT, 'agents', 'fact-check', 'agent.js'), 'utf-8').replace(/\r\n/g, '\n');
   const hivasok = src.split('\n').filter(l => /\bremember\(/.test(l) && !/^\s*(\/\/|import)/.test(l));
-  assert.ok(hivasok.length >= 1);
-  for (const l of hivasok) assert.match(l, /if \([^)]*args\.claim[^)]*\) remember\(/, 'feltétel nélküli tanulság: ' + l.trim().slice(0, 80));
+  assert.deepEqual(hivasok, [], 'a tény-ellenőrző újra szabad szövegű leckét ír');
   const flag = src.slice(src.indexOf('function flagForHuman'), src.indexOf('async function main'));
   assert.match(flag, /fact_flagged_at: new Date\(\)\.toISOString\(\)/);
   assert.doesNotMatch(flag.replace(/^\s*\/\/.*$/gm, ''), /fact_checked_at/);

@@ -27,6 +27,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { remember } from '../../core/memory-manager.js';
+import { ALLANDO, biraloLeckek, tartosLecke } from '../../core/lecke-rend.js';
 import { truthGate, logGate } from '../../core/truth-gate.js';
 import { message, resolveNeed } from '../../core/ops.js';
 import { lengthIssue, HOWTO_MIN, HOWTO_MAX, GATE_MAX } from '../../core/article-length.js';
@@ -449,8 +450,8 @@ YOU MUST CHECK:
 7. NO CLICHÉS: Is the writing fresh? No "game changer", "in today's fast-paced world", etc.
 8. RESPECT: Does it avoid putting anyone down? Is it kind and non-judgmental?
 9. BEGINNER CLARITY — ONLY for step-by-step guides (category "guide"); for news articles skip this and set clarity_score to null. Mentally walk through the steps AS A COMPLETE BEGINNER on a phone. A guide fails this check if ANY of these appear:
-   - a vague action ("find the settings", "open the chat") without saying where it is, what the screen looks like, or what happens after;
-   - no fallback when the reader's screen may differ ("if you don't see X, look for …");
+   - a vague action ("find the settings", "open the chat") without saying where to do it or what happens after (a general description such as "in the settings menu" is fine: the writer must NOT name buttons, icons or menus the official source does not name, so never ask for that);
+   - no fallback where screens really differ by device or version (never demand one in every step);
    - an uncertain UI detail (menu name, button label, price, limit) stated as hard fact;
    - a promise the tool may not keep, or a paid feature not flagged as possibly paid;
    - a prerequisite that first appears mid-guide instead of in "Before you start";
@@ -767,8 +768,8 @@ function recordLesson(aiReviewResult, autoCheckResult, title, type, opts = {}) {
 
   // Átmenő cikknél nincs AI-ítélet, amiből tanulni kéne — az átment.
   if (!publikalt) {
-    if (aiReviewResult?.issues?.length) reasons.push(...aiReviewResult.issues.slice(0, 3));
-    if (aiReviewResult?.verdict && reasons.length === 0) reasons.push(aiReviewResult.verdict);
+    // 2026-12-31: a bíró szabad szövege NEM lecke (egyetlen cikk hibajegye) — csak az általános megfelelője (core/lecke-rend.js).
+    reasons.push(...biraloLeckek([...(aiReviewResult?.issues || []), aiReviewResult?.verdict], type === 'guide' ? 'guide' : 'iro'));
   }
 
   const scope = type === 'guide' ? 'guide' : 'iro';
@@ -783,7 +784,7 @@ function recordLesson(aiReviewResult, autoCheckResult, title, type, opts = {}) {
     ? ['advisory', 'lesson', type === 'guide' ? 'guide' : 'article']
     : ['rejection', 'lesson', type === 'guide' ? 'guide' : 'article'];
   for (const reason of [...new Set(reasons)].slice(0, 4)) {
-    if (!reason || MACHINE_NOISE.test(reason)) continue;
+    if (!reason || MACHINE_NOISE.test(reason) || !tartosLecke({ scope, text: reason })) continue;
     remember(scope, reason, { tags });
   }
 }
@@ -1148,13 +1149,11 @@ async function main() {
           // újraélesztése óta a négy hely 56%-át vitték (az utolsó négy napon
           // 3-at a 4-ből) — kiszorítva a tartós leckéket.
           // A kulccsal a lecke EGY helyet foglal, a példa pedig mindig friss.
-          remember('shared', `Hitelesség-kapu blokk: ${(gate.blockers[0] || '').slice(0, 150)} — kitalált felületet/linket/számot SOHA ne írj le tényként`,
-            { kulcs: 'hitelesseg-kapu' });
+          // 2026-12-31: a konkrét állítás a naplóban marad, a közös lecke állandó mondat (core/lecke-rend.js).
+          remember('shared', ALLANDO.HITELESSEG_KAPU);
           const authorScope = writerData._meta?.type === 'guide' ? 'guide' : 'iro';
           const isLink = (gate.blockers[0] || '').startsWith('Halott');
-          remember(authorScope, isLink
-            ? 'Halott vagy kitalált linket írtál cikkbe — linket csak hivatalos, ellenőrzött helyről (tool-links.json) szabad használni.'
-            : 'A hitelesség-bíró kitalált állítást fogott (felület/gomb/modellnév/ár) — csak a forrásban igazolt, valóban létező dolgot írj le tényként.',
+          remember(authorScope, isLink ? ALLANDO.HALOTT_LINK : ALLANDO.KITALALT_ALLITAS,
             { tags: ['truth-gate'] });
         } catch { /* lecke-hiba nem állít meg */ }
         continue;

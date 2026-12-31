@@ -6,8 +6,6 @@
 
 Automata, több nyelvű AI-hírportál (aiworldhq.com), amit agentek üzemeltetnek ember nélkül. GitHub Actions (`.github/workflows/auto.yml`, cron `0 */8` = 00/08/16 UTC (a 12-01-i :23-as próba sosem indult → 12-03 vissza); a GitHub késleltet és naponta ~egyet eldob → valójában ~napi 2 futás, a Cloudflare-őrkutya 14 óra csend után pótol) épít és deployol Cloudflare Pagesre. Nincs adatbázis: **minden tartalom JSON-fájl** a `content/` alatt, a pipeline állapota a fájlok `_meta` mezőjében él.
 
-⚠️ A `README.md` ELAVULT (ausztrál célközönséget ír) — ne abból tájékozódj.
-
 ## Parancsok
 
 ```bash
@@ -33,18 +31,18 @@ rss-scraper ──► iro / guide ──► ellenorzo ──► content/articles
 - **`agents/`** — agentek saját mappában, `agent.js` belépési ponttal. Ezek költenek pénzt és publikálnak.
 - **`core/`** — tiszta modulok + `*.test.js` párjuk: kapuk, őrszemek, router, memória. **Ide tedd a tesztelhető logikát**, ne az agentbe.
 - **`shared/`** — a promptokba fűzött közös tudás. ⚠️ A promptokba a TÖMÖR `legal-rules-ai.md` megy, nem a `legal-rules.md` — jogi változásnál **mindkettőt** frissítsd.
-- **`content/`** — `articles/` (megjelent) · `drafts/` · `rejected/` · `withdrawn/` (levett, a build nem látja) · `translations/` · `csalas-archiv/` (kézzel írt 2026-os csalás-figyelmeztetések, beépített hu/es-sel; CSAK a /scams-on — `core/csalas-archiv.js`) · `slug-history.json` (301-ek).
+- **`content/`** — `articles/` (megjelent) · `drafts/` · `rejected/` · `withdrawn/` (levett, a build nem látja) · `translations/` · `csalas-archiv/` (kézzel írt 2026-os csalás-figyelmeztetések, beépített hu/es-sel; CSAK a /scams-on — `core/csalas-archiv.js`) · `slug-history.json` (átnevezett cikkek régi címei — a „megváltozott a cím” lap gombja innen tudja az új címet, NE töröld).
 
 ### Minőségi kapuk
 
-Az `agents/ellenorzo/agent.js` `runAutoCheck()`-je ingyenes, gépi jelzéseket ad. Hogy egy jelzés **elutasít-e**, azt a `core/auto-check-codes.js` dönti el (egyetlen forrás): **blokkoló** → elutasítás + újraírás · **tanácsadó** → csak lecke a következő cikkhez. Új kódhoz **állandó** lecke-szöveg kell a `LESSON_TEXT`-be (a `core/memory-manager.js` pontos szövegegyezésre deduplikál — változó szám a szövegben minden alkalommal új emléket hozna létre).
+Az `agents/ellenorzo/agent.js` `runAutoCheck()`-je ingyenes, gépi jelzéseket ad. Hogy egy jelzés **elutasít-e**, azt a `core/auto-check-codes.js` dönti el (egyetlen forrás): **blokkoló** → elutasítás + újraírás · **tanácsadó** → csak lecke a következő cikkhez. Új kódhoz **állandó** lecke-szöveg kell a `LESSON_TEXT`-be (a `core/memory-manager.js` pontos szövegegyezésre deduplikál — változó szám a szövegben minden alkalommal új emléket hozna létre). **Lecke csak előre megírt, tartós mondat lehet** (`core/lecke-rend.js`): az MI szabad szövegét soha ne mentsd leckének. A szabályfájlok, promptok, készségek és leckék ellentmondásait a `core/szabaly-utkozes.test.js` őrzi — új vagy kivezetett szabálynál oda is vegyél fel mintát.
 
 ## Amit tudnod kell, mielőtt hozzányúlsz
 
 1. **Soha ne importálj `agents/` alól semmit.** A legtöbb agent a fájl végén feltétel nélkül hívja a `main()`-t: a puszta `import` pénzt költ, publikál, posztol. Diagnózishoz `fs`-sel olvasd, vagy importálj `core/`-ból.
 2. **A GitHub-repó PUBLIKUS.** A belső napló, a stratégia és a memória a repón KÍVÜL él (`C:\AI work\memoria\`).
 3. **Az angol átírása NEM indít újrafordítást.** A fordítás-gyorsítótár **fájl+nyelv** kulcsú: szövegjavításnál a `content/translations/<ugyanaz-a-fájlnév>.json` `{hu, es}` mezőit **kézzel is javítsd**.
-4. **A build MINDEN `ARTICLE_*.json`-t beolvas**, a `_meta.status`-tól függetlenül. Levenni csak fájlmozgatással lehet (`content/withdrawn/`) + 301 a `content/slug-history.json`-ba. A `_redirects` plafonja 2100 sor (`core/legacy-urls.js` őrzi).
+4. **A build MINDEN `ARTICLE_*.json`-t beolvas**, a `_meta.status`-tól függetlenül. Levenni csak fájlmozgatással lehet (`content/withdrawn/`), a címét pedig vedd fel a `core/torolt-cimek-adat.js`-be. **Cikkre nincs 301** (user, 2026-12-31): a régi cím 410-et és barátságos lapot ad (`functions/_middleware.js`), élő párnál gombbal. A `_redirects`-ben csak oldal-szintű sorok vannak.
 5. **A `_meta.slug` a kanonikus URL.** Cím-átírás sosem költöztet. **Soha ne képezz URL-t a címből.**
 6. **Költségkeret:** napi $1, havi $25 KEMÉNY plafon (user-döntés); betelte = teljes szünet. A modell-kiosztást (`config.json` + `core/ai-router.js`) user-döntés nélkül ne írd át.
 7. **A `core/traffic-log.js`-t KIZÁRÓLAG a CI írja.** Helyben csak `--report`.

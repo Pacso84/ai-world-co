@@ -1,6 +1,3 @@
-﻿# RSS Scraper Agent — Hirgyujtó
+# RSS-scraper — hírgyűjtő
 
-Feladata:
-- RSS feed-eket figyel (sources/rss-feeds.json alapjan)
-- Uj cikkeket lement nyers formaban
-- Atadja az Iro agentnek
+A `sources/rss-feeds.json` hivatalos forrásait figyeli, és a témákat átadja az írónak.

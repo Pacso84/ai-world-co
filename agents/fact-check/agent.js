@@ -46,7 +46,6 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync, mkdir
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
-import { remember } from '../../core/memory-manager.js';
 import { message } from '../../core/ops.js';
 import { nameLockObjection, jegyezNevZar } from '../../core/name-guard.js';
 import {
@@ -56,7 +55,7 @@ import {
 } from '../../core/friss-tenyellenorzes.js';
 import { hirForrasa } from '../../core/tenyellenorzo-forras.js';
 import { ujraNezendo, idoszeruUtasitas } from '../../core/idoszeru-hir.js';
-import { ujTevedesek, tevesLecke } from '../../core/ismert-tevedesek.js';
+import { ujTevedesek } from '../../core/ismert-tevedesek.js';
 import { ujArak } from '../../core/ar-tilalom.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -463,8 +462,6 @@ async function main() {
       if (!args.dry) {
         flagForHuman(guide, decision.reason);
         message('fact-check', 'human', 'need', `Ez az útmutató talán tárgytalanná vált: "${title}" — ${indok}. NEM vettem le (az törölné az URL-t is) — dönts róla.`, { ref: guide.file });
-        // 2026-11-01: tanulság CSAK bejelentett változásnál (--claim) — az emberi forrás, nem a modell emlékezete.
-        if (args.claim) remember('guide', `Do not claim this exists (may be removed): ${decision.reason}`.slice(0, 200), { tags: ['fact-check', 'removed'] });
       }
       tetel('gyanu', `levételre javasolva (megjelölve): ${indok}`, { jelolve: true, allitas: claims });
       continue;
@@ -525,8 +522,6 @@ async function main() {
         if (!args.dry) {
           // A kifogás naplóba → onnan a minőség-őrön át a napi jelentésbe.
           jegyezNevZar({ ...nevKifogas, file: guide.file, reason: String(decision.reason || '').slice(0, 160) });
-          // 2026-11-01: tanulság csak kézi, bejelentett változásnál (--claim); automata körben semmilyen.
-          if (args.claim) remember('shared', `A tény-ellenőrző NEM nevezhet át terméket: a "${nevKifogas.regi}" nevet akarta "${nevKifogas.uj}"-ra írni, forrás nélkül — visszautasítva.`.slice(0, 200), { tags: ['fact-check', 'name-lock'] });
         }
       }
     }
@@ -536,14 +531,8 @@ async function main() {
       if (!args.dry) {
         applyFix(guide, decision.fixed_markdown, decision.reason, claims);
         message('fact-check', 'team', 'fix', `Valótlanná vált részt javítottam egy publikált cikkben: "${title}" — ${indok || claims}`, { ref: guide.file });
-        // 2026-11-01: tanulság CSAK kézi, bejelentett változásnál (--claim). Automata körben semmilyen: a hír-javítás
-        // tanulsága eddig a 'guide' scope-ba ment („Avoid stating…”), amit az ÚTMUTATÓ-író kapott — rossz címzett,
-        // rossz irány (a forrás egy hír pontosítása volt, nem általános tiltás).
-        // 2026-11-01 (4. rész): ha az ismert-tévedés szűrő jelez (a lecke cáfolt állítást hordoz, vagy élő terméket
-        // tiltana — „Avoid stating: Le Chat…”), NINCS tanulság. A memory-manager remember() is szűr; itt látszik is.
-        const lecke = `Avoid stating (may be removed/false): ${claims}`.slice(0, 200);
-        if (claims && args.claim && tevesLecke(lecke)) console.log(`   ↳ tanulság kihagyva: ismert (cáfolt) tévedést hordozna — „${lecke.slice(0, 90)}”`);
-        else if (claims && args.claim) remember('guide', lecke, { tags: ['fact-check', 'lesson'] });
+        // 2026-12-31: innen SEMMILYEN lecke nem íródik: egy cáfolt állítás helye a core/ismert-tevedesek.js (forrással, teszttel),
+        // mert azt a kapuk ellenőrzik is; a szabad szövegű „Avoid stating…” sor valódi termékeket is letiltott.
       }
       tetel('javitva', indok || claims || 'javítva', claims && indok ? { modell_hu: claims } : {});
     } else if (decision.fixed_markdown) {

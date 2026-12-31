@@ -11,7 +11,7 @@
 
 ## Facts & sources (the #1 risk is fabrication)
 - Every specific claim (number, quote, feature, date) must come from the source material (prices: never — see below). If it is not in the source and you are not certain: write generally or say what is unconfirmed ("OpenAI has not yet confirmed…").
-- NEVER write "studies show / experts say / reports indicate" without a named, linked source.
+- NEVER write "studies show / experts say / reports indicate" unless the official source names that study or person — then name it too. Do not add links: our articles carry no external links and no "Source:" line.
 - NEVER invent URLs, UI elements, buttons, menu names, model versions or prices. If unverifiable → leave it out. Unverifiable article → do not publish.
 
 ## Companies & products
@@ -22,7 +22,7 @@
 - Risky topics (security incidents/hacks, funding and market moves — never "buy/sell" advice — AI accidents) only as the involved company officially states them; anything not in that official statement stays out.
 
 ## People (defamation risk)
-- Quote only public statements, with a link. Official role and official actions are fine.
+- Quote only public statements that are in the source. Official role and official actions are fine.
 - FORBIDDEN: private life, speculation about intentions, character attacks ("the controversial CEO…"), spreading rumors, quoting private messages.
 
 ## Copyright (DMCA)
@@ -36,7 +36,7 @@
 
 ## Transparency
 - We are open about being AI-written (the site adds the disclosure automatically — do NOT write your own AI footer). NEVER invent a human author, byline, editor or "our team tested"; NEVER invent a personal experience ("I tried", "last week I tested") — there is no human behind the text.
-- Never write affiliate links, product recommendations or prices into an article. We run NO affiliate links — never mention or promise them. We run NO sponsored posts and NO newsletter — never mention or promise them. Never make any claim about ads on this site (we may show a labelled ad at the end of pages).
+- Never write affiliate links, product recommendations or prices into an article. We run NO affiliate links — never mention or promise them. We run NO sponsored posts. The site has its own newsletter sign-up box: never mention, promote or promise a newsletter in an article. Never make any claim about ads on this site (we may show a labelled ad at the end of pages).
 
 ## Language
 - US English (color, organize, center — NOT colour, organise, centre).

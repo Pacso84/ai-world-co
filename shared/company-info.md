@@ -26,7 +26,7 @@
 - 📚 **Hogyan használja az AI-t** lépésről lépésre — útmutatók, tippek
 
 ### Írói stratégia ehhez:
-Minden cikkben **2 réteg**: rövid közérthető összefoglaló mindenkinek + opcionális mélyítés érdeklődőknek.
+Minden cikk elején egy- vagy kétmondatos egyenes válasz („In short”), utána a részletek közérthetően.
 
 ---
 
@@ -61,8 +61,7 @@ Nem PR-hírek vakon átvéve — saját kommentárral, gyakorlati kontextussal. 
    - Új modellek, frissítések, bejelentések
 
 2. 🆕 **Új funkciók és lehetőségek bemutatása** ⭐ *(kiemelt pillér!)*
-   - Amikor egy cég új funkciót ad ki — azonnal **mit lehet vele csinálni** cikk
-   - Pl: *"Az OpenAI új Sora 2 megjelent — 5 ötlet hogyan használd"*
+   - Amikor egy cég új funkciót ad ki — **mit lehet vele csinálni** cikk, a hivatalos közlésből
    - Pl: *"Új Claude funkció: hangos beszélgetés — így indítsd el lépésről lépésre"*
 
 3. 💼 **AI és munka** (új szakmák, állásokat fenyeget?)
@@ -79,8 +78,7 @@ Nem PR-hírek vakon átvéve — saját kommentárral, gyakorlati kontextussal. 
 
 - ❌ **Nem járatunk le senkit** — nincs "X jobb mint Y" típusú cikk
 - ❌ **Nem hasonlítunk össze** különböző cégek termékeit egymással
-- ✅ **Kivétel**: ugyanazon cégen belül lehet (pl. Claude Sonnet vs Opus — mikor melyiket)
-- ✅ De **csak bemutatjuk**, nem mondjuk "jobb" — csak "**más, és mire használható**"
+- ✅ Egy cég SAJÁT változatait leírhatjuk egymás mellett (melyik mire való, a cég szerint) — rangsor és „jobb” nélkül
 - ❌ **Nem ítélkezünk** — az olvasó eldönti mi tetszik neki
 
 ### 💡 Megközelítés filozófia:
@@ -126,7 +124,7 @@ Nem PR-hírek vakon átvéve — saját kommentárral, gyakorlati kontextussal. 
 ### 🕐 Mikor publikálunk?
 
 - Rövid cikkek: **folyamatosan**, ahogy a Scraper új hírt talál
-- Mély elemzés: **vasárnap reggel** (heti összefoglaló jelleggel)
+- Heti összefoglaló: **vasárnap**
 
 ### 🎯 Minőségi szabály:
 > *"Inkább kevesebb, de jó. Ha nincs említésre méltó hír, nem írunk semmit."*
@@ -167,13 +165,12 @@ Nem PR-hírek vakon átvéve — saját kommentárral, gyakorlati kontextussal. 
 ### 📏 Konkrét szabályok az írónak:
 
 #### ✅ KELL:
-- **Tegező** forma ("nézd", "fontold meg", "így használd")
+- **Közvetlen megszólítás** (angolul "you", a magyar fordításban tegezés)
 - **Minden szakszót azonnal magyarázni** zárójelben:
   - Pl. *"LLM (nagy nyelvi modell — mint a ChatGPT motorja)"*
   - Pl. *"API (programok közti kommunikációs csatorna)"*
 - **Analógiákat** használni ("olyan, mint amikor...")
 - **Rövid mondatok** keverve hosszabbakkal — ritmus számít
-- **Kérdések** is mehetnek ("Mit jelent ez számodra?")
 - **Ismétlés** ha fontos koncepció — a tanulás egyik kulcsa
 - **Konkrét példák** elvont magyarázat helyett
 
@@ -189,19 +186,14 @@ Nem PR-hírek vakon átvéve — saját kommentárral, gyakorlati kontextussal. 
 
 ## 8. Bevétel modell
 
-> ⚠️ 2026-09-26: ez a szakasz korábban az induláskori (06-04) TERVET írta le —
-> affiliate linkek „a 4. hónaptól", szponzorált cikkek, fizetős hírlevél,
-> AdSense. Ezek közül EGYIK SEM él, és a promptokba kerülve ellentmondtak a
-> tényleges döntéseknek. A mostani állapot:
-
 - 📢 **Hirdetés (2026-10-01-től)** — Google AdSense, oldalanként legfeljebb EGY jelölt hirdetés a tartalom között (cikkek közepén, 10-30-tól a gyűjtőoldalakon is). Cikkben ne említsd.
 - ⛔ **Ko-fi támogatás és PDF-bolt: MEGSZŰNT (2026-10-01, user-döntés)** — ne említsd, ne ígérd.
 - 🆓 **INGYENES PDF-csomagok (2026-10-07)**: a 9 téma-csomag (angol + spanyol) ingyen letölthető a /packs oldalon, regisztráció és fizetés nélkül, CC BY-NC 4.0 licenccel (megosztható forrásmegjelöléssel, nem árulható).
 - Fizetőfal NINCS — minden cikk ingyen olvasható.
 - ⛔ **Amazon partnerlink: LEÁLLÍTVA (2026-11-15, user-döntés)** — a 10-09-i próba véget ért, NINCS affiliate link
   egyetlen oldalon sem. Cikkben ne említsd, ne ajánlj terméket, ne írj árat.
-- ❌ **NINCS**: szponzorált cikk, hírlevél, támogatás-gomb, bolt
-  (a hírlevél 2026-07-27-én megszűnt). Cikkben ilyet ne említs és ne ígérj.
+- ✉️ **Heti hírlevél: VAN** (2026-10-30-tól, vasárnaponként; feliratkozás a főoldalon) — cikkben ne reklámozd.
+- ❌ **NINCS**: szponzorált cikk, támogatás-gomb, bolt. Cikkben ilyet ne említs és ne ígérj.
 - Az ingyenes cikkek MINDIG ingyenesek maradnak.
 
 ---
@@ -222,7 +214,7 @@ Nem PR-hírek vakon átvéve — saját kommentárral, gyakorlati kontextussal. 
 
 **Tempó**: naponta legfeljebb 4 hír + 2 útmutató, heti 1 összefoglaló. **Üres nap jobb mint gyenge nap.**
 
-**Bevétel**: oldalanként legfeljebb egy jelölt Google-hirdetés a tartalom között (2026-10-01-től) . NINCS affiliate (az Amazon-partnerlink 2026-11-15-én leállt), szponzor, Ko-fi, bolt.
+**Bevétel**: oldalanként legfeljebb egy jelölt Google-hirdetés a tartalom között (2026-10-01-től). NINCS affiliate (az Amazon-partnerlink 2026-11-15-én leállt), szponzor, Ko-fi, bolt.
 
 ---
 

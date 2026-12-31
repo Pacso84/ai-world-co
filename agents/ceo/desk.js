@@ -8,7 +8,7 @@
 // Minta: agents/ceo/escalate-guides.js (a guide-okra ez már működik).
 //
 // Bemenet:  eszkalált visszaadások + kimerült/lejárt bukott HÍREK +
-//           2x bukott heti feladatok (digest/compare).
+//           2x bukott heti feladat (digest).
 // Kimenet (fontossági sorrendben):
 //   a) kiadás kis javítással (fix-only)  b) újraírás más szögből (régi
 //   hírnél "mit jelent ez neked" magyarázó)  c) elvetés — CSAK duplikátum/
@@ -24,6 +24,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { remember } from '../../core/memory-manager.js';
+import { ALLANDO } from '../../core/lecke-rend.js';
 import { message } from '../../core/ops.js';
 import { escalateStale, listEscalated, closeCase } from '../../core/handback.js';
 import { publishedSourceKeys, isAlreadyWritten } from '../../core/source-lock.js';
@@ -161,7 +162,7 @@ Article start: ${String(d.article_markdown || '').slice(0, 1200)}
 
 Our rule: SAVE, DON'T DROP — readers should read this story on OUR site, not elsewhere.
 Never ask the writer to state what the announcement does not say (12-29: such a hint produced nine "the announcement does not describe…" sentences in one how-to). Missing detail = leave it out; too little detail for steps = "rewrite-explainer".
-Reply ONLY JSON: {"action":"fix-only"|"rewrite-explainer"|"drop","hint":"<one concrete instruction to the writer>","lesson":"<one generalisable lesson for the company>"}
+Reply ONLY JSON: {"action":"fix-only"|"rewrite-explainer"|"drop","hint":"<one concrete instruction to the writer>"}
 "drop" is allowed ONLY if the story is factually dead (retracted/wrong) or truly unsalvageable.`;
   // maxTokens 300 → 2000 (2026-07-21): a MiniMax-váltás után a főnök-asztal is
   // gondolkodó modellre került; 300 tokenen a modell mindent elgondolkodott és
@@ -172,7 +173,7 @@ Reply ONLY JSON: {"action":"fix-only"|"rewrite-explainer"|"drop","hint":"<one co
     return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
   } catch {
     // Ha az ítélet nem értelmezhető: a biztonságos alap a MENTÉS (újraírás)
-    return { action: 'rewrite-explainer', hint: 'Rewrite as a clear explainer: what happened and what it means for everyday readers.', lesson: '' };
+    return { action: 'rewrite-explainer', hint: 'Rewrite as a clear explainer: what happened and what it means for everyday readers.' };
   }
 }
 
@@ -185,7 +186,7 @@ async function decideNews(x) {
     m.can_retry = false; m.ceo_decision = 'duplicate';
     writeFileSync(join(REJECTED_DIR, f), JSON.stringify(d, null, 2), 'utf-8');
     closeCase(f.replace(/^REJECTED_/, 'ARTICLE_'));
-    remember('shared', 'Főnöki döntés: duplikált témát nem írunk újra — előbb ellenőrizzük, van-e már cikkünk róla.');
+    remember('shared', ALLANDO.DUPLA_TEMA);
     deskLog(`Duplikátum lezárva: "${(d.original_title || f).slice(0, 60)}"`);
     return;
   }
@@ -219,7 +220,6 @@ async function decideNews(x) {
         delete out._meta.ceo_decision;
         writeFileSync(join(DRAFTS_DIR, writerName), JSON.stringify(out, null, 2), 'utf-8');
         unlinkSync(join(REJECTED_DIR, f));
-        remember('shared', 'Rövidhír-mentőöv: ha a teljes cikk minden kört elbukik, a hír magva őszinte rövidhírként még kijuthat — lépések és felület-részletek nélkül.');
         deskLog(`Rövidhírként mentve (utolsó esély): "${(d.original_title || f).slice(0, 60)}" → Ellenőrzőre`);
         return;
       }
@@ -228,9 +228,6 @@ async function decideNews(x) {
     }
     m.can_retry = false; m.ceo_decision = 'unsalvageable';
     writeFileSync(join(REJECTED_DIR, f), JSON.stringify(d, null, 2), 'utf-8');
-    remember('shared', `Főnöki döntés: "${(d.original_title || '').slice(0, 50)}" ${MAX_CEO_ROUNDS} főnöki kör után sem ment át — az ilyen témához korábban kell jobb forrást választani.`);
-    // Az ÍRÓ saját rekeszébe is, STABIL szöveggel (ismétlődésnél erősödik — 2026-07-16)
-    remember(d._meta?.type === 'guide' ? 'guide' : 'iro', 'Egy cikk az összes újraírási és főnöki kört elbukta — ha a forrás sovány vagy zavaros, már az ELSŐ vázlatnál jelezd vissza, ne told tovább.', { tags: ['desk'] });
     deskLog(`Menthetetlen (${m.brief_attempt ? 'rövidhír-próba után' : MAX_CEO_ROUNDS + ' főnöki kör után'}), lezárva: "${(d.original_title || f).slice(0, 60)}"`);
     return;
   }
@@ -242,7 +239,6 @@ async function decideNews(x) {
   if (v.action === 'drop') {
     m.can_retry = false; m.ceo_decision = 'dropped';
     writeFileSync(join(REJECTED_DIR, f), JSON.stringify(d, null, 2), 'utf-8');
-    remember('shared', v.lesson || `Főnöki döntés: "${(d.original_title || '').slice(0, 50)}" okafogyott — elvetve.`);
     deskLog(`Elvetve (okafogyott): "${(d.original_title || f).slice(0, 60)}"`);
     return;
   }
@@ -255,15 +251,14 @@ async function decideNews(x) {
     ? `CEO instruction (fix ONLY the flaws listed, keep everything else): ${v.hint}`
     : `CEO instruction (REWRITE as an explainer — "what happened and what it means for you"; the news is a few days old, so context beats speed): ${v.hint} HONESTY RULE: name the REAL products/places/organizations from the source; NEVER invent generic UI steps ("most platforms", fictional menu names). If you add a "try it yourself" section, use typed example prompts only (2026-07-14 reader complaint lesson).`;
   writeFileSync(join(REJECTED_DIR, f), JSON.stringify(d, null, 2), 'utf-8');
-  if (v.lesson) remember('shared', `Főnöki döntés tanulsága: ${v.lesson}`);
   message('ceo', 'iro', 'problem', `Főnöki újraindítás: "${(d.original_title || '').slice(0, 60)}" — ${v.action}`, { ref: f.replace(/^REJECTED_/, '') });
   deskLog(`Újraindítva (${v.action}, ${m.ceo_rounds}. főnöki kör): "${(d.original_title || f).slice(0, 60)}"`);
 }
 
-// 2x bukott heti feladatok (digest/compare) — láthatóság + tanulság
+// 2x bukott heti feladat (digest) — láthatóság + tanulság
 // (maguktól újrapróbálnak jövő héten; a lényeg: ne haljon el némán)
 function checkWeekly() {
-  for (const name of ['digest', 'compare']) {
+  for (const name of ['digest']) {
     try {
       const st = JSON.parse(readFileSync(join(ROOT, 'memory', `${name}-state.json`), 'utf-8'));
       if ((st.consecutive_failures || 0) >= 2) {

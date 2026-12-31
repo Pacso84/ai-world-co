@@ -28,6 +28,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { remember } from '../../core/memory-manager.js';
+import { biraloLeckek } from '../../core/lecke-rend.js';
 import { message } from '../../core/ops.js';
 import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
 import { truthGate } from '../../core/truth-gate.js';
@@ -208,9 +209,8 @@ function holdGuide(rejectedFilename, data, reason) {
 // AUTOMATIKUS TANULÁS: a főnök döntéséből is leckét vonunk le (scope:'guide')
 function recordLesson(data, decision) {
   const tags = ['ceo', 'escalation', decision.decision === 'hold' ? 'hold' : 'override'];
-  if (decision.lesson) remember('guide', String(decision.lesson).slice(0, 200), { tags });
-  if (decision.decision === 'hold' && decision.reason)
-    remember('guide', `Avoid (CEO hold): ${String(decision.reason).slice(0, 160)}`, { tags });
+  // 2026-12-31: a főnök szabad szövege nem örök szabály, csak az általános megfelelője (core/lecke-rend.js).
+  for (const l of biraloLeckek([decision.lesson, decision.decision === 'hold' ? decision.reason : ''], 'guide')) remember('guide', l, { tags });
 }
 
 async function main() {

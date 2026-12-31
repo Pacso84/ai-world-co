@@ -40,6 +40,7 @@ import { readFileSync, writeFileSync, readdirSync, unlinkSync, statSync, existsS
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { decay, purgeStoreEmbeddings } from './memory-manager.js';
+import { leckeTakaritas } from './lecke-rend.js';
 import { utmutatoE } from './guide-kind.js';
 import { lejartCeluakNelkul } from './redirect-chain.js';
 import { pruneBeallitas, torlendok, linkekKi, toroltListaFrissit, maiToroltDb, toroltHalottak } from './guide-prune.js';
@@ -468,6 +469,17 @@ function memoriaHalvanyitas() {
   }
 }
 
+// 📏 LECKE-REND (2026-12-31): az író-leckék közt csak tartós szabály maradhat (core/lecke-rend.js).
+function leckeRend() {
+  try {
+    const st = JSON.parse(readFileSync(STORE, 'utf-8'));
+    const { items, torolt } = leckeTakaritas(st.items);
+    if (!torolt) return;
+    report.push(`📏 leckék: ${torolt} egyszeri vagy elavult bejegyzés ki a tárból (${items.length} maradt)`);
+    if (!DRY) writeFileSync(STORE, JSON.stringify({ ...st, items }, null, 2), 'utf-8');
+  } catch (e) { report.push(`⚠️ a lecke-rend elbukott: ${String(e?.message || e).slice(0, 80)}`); }
+}
+
 async function main() {
   console.log('🧹 HÁZMESTER' + (DRY ? ' — PRÓBA (nem törlök)' : ''));
   console.log('─'.repeat(60));
@@ -488,6 +500,7 @@ async function main() {
   pruneImages(slugs);
   pruneTranslations(files);
   memoriaHalvanyitas();
+  leckeRend();
   const { logCount } = watchGrowth();
 
   if (!report.length) console.log('   ✅ Nincs takarítanivaló.');

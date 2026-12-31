@@ -144,7 +144,7 @@ const LESSON_TEXT = Object.freeze({
     + 'Cut background, repetition and warm-up — never the steps. The reader is on a phone.',
   HOWTO_TOO_THIN:
     `The title promised steps but the article was too thin (target ${HOWTO_RANGE} words). `
-    + 'Give each step its own section with what to tap, what to expect, and what to do if the screen differs.',
+    + 'Give each step its own section: what to do, where, and what happens next — only as far as the official text supports it.',
   HOWTO_NO_STEPS:
     'The title promised steps but the article was one merged block. '
     + 'Use 4-7 numbered sections ("## Step 1 — …"), each doing exactly one thing.',
@@ -152,7 +152,7 @@ const LESSON_TEXT = Object.freeze({
     // 2026-12-08: a „with a question” tanács a „Have you ever…” sablon felé tolt (mérve: a cikkek fele
     // „If you / Have you / Think about” nyitással indult) → kérdés KI a javaslatból.
     'Recent articles keep opening the same way. Start differently — with a concrete fact '
-    + 'or number, what changed and for whom, or a short third-person scene. Do not open by '
+    + 'or number, or what changed and for whom. Never invent a scene or a person. Do not open by '
     + 'addressing the reader ("If you…", "Have you ever…", "Think about…").',
   // ---------------------------------------------------------------
   // 2026-08-17 — a FORRÁS NÉLKÜLI ÚTMUTATÓ három leckéje.
@@ -162,8 +162,8 @@ const LESSON_TEXT = Object.freeze({
   // ---------------------------------------------------------------
   UI_CLAIMS_UNSOURCED:
     'The guide stated specific on-screen labels as hard fact, but it was written with no source, '
-    + 'so nothing could check them. Open the official page and read the interface, or write it the honest way: '
-    + '"if you do not see X, look for …". Never name a button you have not seen.',
+    + 'so nothing could check them. Name a button or menu only when the official text given to you names it; '
+    + 'otherwise describe the action in plain words.',
   SCREEN_TEXT_QUOTED:
     'The guide put the app\'s own words in quotation marks — a greeting, the placeholder in the message box, '
     + 'a welcome-screen title or a predicted reply — without a source. Readers then look for a sentence that is '
@@ -192,7 +192,7 @@ const LESSON_TEXT = Object.freeze({
   GUIDE_UI_NOT_IN_HELP:
     'The guide was based on an official help article, but it named buttons, menus or screens that the help article '
     + 'never mentions. In a help-based guide, take every step, button and menu name from the help article only. '
-    + 'If the help article does not say where something is, describe it in general terms and link to the help article.',
+    + 'If the help article does not say where something is, describe it in general terms. Do not add links.',
   GUIDE_UI_NO_HELP:
     'The guide named specific buttons, menus or screens, but there is no official help article for this tool '
     + '(or it is a general guide that is not tied to one app), so those labels could not be checked and may be wrong. '
@@ -221,13 +221,14 @@ const LESSON_TEXT = Object.freeze({
   UI_NOT_IN_SOURCE:
     'The news article named buttons, menus or screens that its official source never mentions — the steps were written '
     + 'from memory. In a news article, describe only what the source shows. If the source gives no click-by-click steps, '
-    + 'do not invent them: say where the feature lives in general terms and send the reader to the official help page.',
+    + 'do not invent them: say in general terms where the feature lives and that the official help page has the exact steps. '
+    + 'Do not add links.',
   ACCESS_NOT_SELF_SERVE:
     'The guide needed company, IT or enterprise access that our reader does not have. We write for everyday people: '
     + 'if a tool has to be switched on by an employer, say so in the opening lines — or pick a tool the reader can '
     + 'sign up for alone.',
   TOO_SHORT:
-    'The article was too short to be useful. Add a concrete example or a worked-through case, not filler.',
+    'The article was too short to be useful. Use more of the facts the source gives; never invent an example to fill space.',
   TOO_LONG:
     'The article was long enough to need splitting. Keep one article to one job.',
   CLICHE:
@@ -239,8 +240,8 @@ const LESSON_TEXT = Object.freeze({
   GUIDE_TOO_SHORT:
     `The guide was far below the length target (${HOWTO_RANGE} words) and could not teach a beginner.`,
   MISSING_SECTION:
-    'A required section was missing ("What this means for you" / wrap-up). '
-    + 'The reader must always leave with a next step.',
+    'The required "## What this means for you" section was missing. Add it with one to three points that follow '
+    + 'only from this story. No wrap-up or closing summary after it.',
   // ---------------------------------------------------------------
   // 2026-11-10 — NÉGY KÓD LECKE NÉLKÜL MARADT (user: „mindig írja, hogy makacs hiba!”).
   // A LEDE_TOO_LONG / NO_LEDE 07-29 óta él, de ide soha nem került szövege →
@@ -325,6 +326,9 @@ export function leckeNevHu(text) {
 }
 
 /** Minden kód, amihez van lecke-szöveg (a tár-költöztetéshez és a teszthez). */
+/** A lecke-szövegek (core/lecke-rend.js: csak ezek a tartós leckék). */
+export const LECKE_SZOVEGEK = Object.freeze(Object.values(LESSON_TEXT));
+
 export const LECKES_KODOK = Object.freeze(Object.keys(LESSON_TEXT));
 
 export default {

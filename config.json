@@ -33,7 +33,10 @@
       "company": "Amazon",
       "until": "2026-10-23",
       "per_day": 1,
-      "keywords": ["Alexa", "Echo"]
+      "keywords": [
+        "Alexa",
+        "Echo"
+      ]
     },
     "guide_prune": {
       "_comment": "2026-10-14 — user: „ha 60 napig nem volt olvasó, akkor minek tartjuk!” · „teljes törlés”. A legalább 60 napos, 60 napja 0 olvasós (en+hu+es együtt) útmutató TELJESEN törlődik (core/guide-prune.js → core/housekeeping.js). Hibavédelem: hiányos/elavult forgalmi napló, 0 cikk-látogatás vagy >60% jelölt → nincs törlés; naponta max_per_run (a CI napi 3 futása együtt). enabled:false = azonnal ki.",
@@ -45,14 +48,46 @@
       "_comment": "2026-10-14 — user ötlete: AI trendkutató. Naponta 1× ingyen gyűjt (Google keresési javaslatok ezekre az alapkérdésekre, Google napi felkapott AI-tételek, saját legolvasottak, content/trend-bing.json) → memory/trendek.json → a hírek sorrendje + napi 1 trend-útmutató az általános hely helyére (a napi 1 középszintű MARAD, user 10-14). enabled:false = azonnal ki (core/trend-kutato.js aktivTrendek). Mérés ~11-11: node core/trend-kutato.js --meres.",
       "enabled": true,
       "seeds": [
-        "ai photo trend", "ai photo prompt", "gemini trending prompt", "chatgpt trend", "ai trend",
-        "viral ai", "ai scam", "ai voice clone scam", "deepfake", "how to use chatgpt",
-        "how to use gemini", "how to use claude", "how to use copilot", "how to use meta ai", "how to use notebooklm",
-        "how to use alexa+", "how to use perplexity", "how to use grok", "chatgpt new feature", "gemini new feature",
-        "can ai help", "how to make ai", "ai image generator", "ai video generator", "ai for students",
-        "ai for seniors", "ai for small business", "ai to write", "chatgpt prompt for", "gemini prompt for",
-        "how to use midjourney", "how to use elevenlabs", "how to use suno", "hugging face spaces", "stable diffusion",
-        "gemini image", "google meet gemini", "copilot outlook", "gemini quiz", "google vids"
+        "ai photo trend",
+        "ai photo prompt",
+        "gemini trending prompt",
+        "chatgpt trend",
+        "ai trend",
+        "viral ai",
+        "ai scam",
+        "ai voice clone scam",
+        "deepfake",
+        "how to use chatgpt",
+        "how to use gemini",
+        "how to use claude",
+        "how to use copilot",
+        "how to use meta ai",
+        "how to use notebooklm",
+        "how to use alexa+",
+        "how to use perplexity",
+        "how to use grok",
+        "chatgpt new feature",
+        "gemini new feature",
+        "can ai help",
+        "how to make ai",
+        "ai image generator",
+        "ai video generator",
+        "ai for students",
+        "ai for seniors",
+        "ai for small business",
+        "ai to write",
+        "chatgpt prompt for",
+        "gemini prompt for",
+        "how to use midjourney",
+        "how to use elevenlabs",
+        "how to use suno",
+        "hugging face spaces",
+        "stable diffusion",
+        "gemini image",
+        "google meet gemini",
+        "copilot outlook",
+        "gemini quiz",
+        "google vids"
       ]
     },
     "_comment": "2026-09-29 — user: középszintű tartalom, visszaállíthatóan. false = régi viselkedés a következő futástól. intermediate_guides: napi 1 középszintű útmutató a 2-ből; news_if_you_use: a hírek 'What this means for you' részében 4. pont ('If you already use it'). Olvassa: core/content-switches.js.",
@@ -60,10 +95,9 @@
     "news_if_you_use": true
   },
   "_meta": {
-    "description": "AI World Co. központi konfiguráció - KÖLTSÉGHATÉKONY beállítás",
-    "version": "2.0",
-    "last_updated": "2026-07-15",
-    "philosophy": "MINŐSÉG-ELŐSZÖR (user-döntés 2026-07-15): tartalmi munkához mindig ERŐS modell — a gyenge modell hibája többe kerül (kézi javítás, olvasó-vesztés), mint az erős felára. Mechanikus rövid feladatokra az erős-ingyenesek (gpt-oss-120b, Qwen3-80B) mehetnek. Gyenge modell (mistral-small, gemini-2.0) tartalmat nem érinthet."
+    "description": "AI World HQ központi konfiguráció. Modell-kiosztás és költségkeret: csak user-döntéssel módosul.",
+    "version": "2.1",
+    "last_updated": "2026-12-31"
   },
   "company": {
     "name": "AI World Co.",
@@ -122,10 +156,6 @@
         "may_handback_to": []
       },
       "digest": {
-        "reports_to": "ceo",
-        "may_handback_to": []
-      },
-      "compare": {
         "reports_to": "ceo",
         "may_handback_to": []
       },
@@ -303,20 +333,6 @@
       "comment": "MODELL-TIERING 2026-07-24 (user: minden fizetős). KÖLTSÉG-OPTIMUM = MiniMax M2.5 — a legolcsóbb működő fizetős tier gépies munkára (parse/terv/formátum). MEGJEGYZÉS: az M2.5/M2.7 NEM engedi kikapcsolni a gondolkodást (HTTP 400), így reasoning marad ON. Fallback M2.7, vég-tartalék az ingyenes VÉSZHÁLÓ.",
       "routing": "paid-only"
     },
-    "analyst": {
-      "primary_model": {
-        "provider": "openrouter",
-        "model": "minimax/minimax-m2.5"
-      },
-      "fallback_model": {
-        "provider": "openrouter",
-        "model": "minimax/minimax-m2.7"
-      },
-      "enabled": false,
-      "comment": "KOD TOROLVE 2026-08-30 (agents/ ala mar nem letezik). A bejegyzes SIRKO: a kivezetes tenyet es indokat orzi, semmit nem kapcsol ki — a mezot ugyanis SENKI nem olvassa. MODELL-TIERING 2026-07-24 (user: minden fizetős). KÖLTSÉG-OPTIMUM = MiniMax M2.5 — a legolcsóbb működő fizetős tier gépies munkára (parse/terv/formátum). MEGJEGYZÉS: az M2.5/M2.7 NEM engedi kikapcsolni a gondolkodást (HTTP 400), így reasoning marad ON. Fallback M2.7, vég-tartalék az ingyenes VÉSZHÁLÓ.",
-      "routing": "paid-only",
-      "retired_2026_07_30": "KIVEZETVE: szerepét a core/source-report-card.js vette át (2026-07-22) — ugyanazt a sources/source-stats.json fájlt írja, csak jobban (3 jegy + auto-kikapcsolás). A kód a történetben marad."
-    },
     "seo": {
       "primary_model": {
         "provider": "openrouter",
@@ -398,21 +414,6 @@
       "routing": "paid-only",
       "reasoning": "off"
     },
-    "api-expert": {
-      "deterministic": true,
-      "enabled": false,
-      "comment": "KOD TOROLVE 2026-08-30 (agents/ ala mar nem letezik). A bejegyzes SIRKO: a kivezetes tenyet es indokat orzi, semmit nem kapcsol ki — a mezot ugyanis SENKI nem olvassa. MODELL-TIERING 2026-07-24 (user: minden fizetős). KÖLTSÉG-OPTIMUM = MiniMax M2.5 — a legolcsóbb működő fizetős tier gépies munkára (parse/terv/formátum). MEGJEGYZÉS: az M2.5/M2.7 NEM engedi kikapcsolni a gondolkodást (HTTP 400), így reasoning marad ON. Fallback M2.7, vég-tartalék az ingyenes VÉSZHÁLÓ.",
-      "primary_model": {
-        "provider": "openrouter",
-        "model": "minimax/minimax-m2.5"
-      },
-      "fallback_model": {
-        "provider": "openrouter",
-        "model": "minimax/minimax-m2.7"
-      },
-      "routing": "paid-only",
-      "retired_2026_07_30": "KIVEZETVE: modellt választott volna az agenteknek, de a user 2026-07-24-én KÉZZEL döntött a MiniMax-tiering felállásról. Emberi döntést gép nem írhat felül. A kód a történetben marad."
-    },
     "social": {
       "primary_model": {
         "provider": "openrouter",
@@ -459,19 +460,6 @@
       "routing": "paid-only"
     },
     "digest": {
-      "primary_model": {
-        "provider": "openrouter",
-        "model": "minimax/minimax-m2.5"
-      },
-      "fallback_model": {
-        "provider": "openrouter",
-        "model": "minimax/minimax-m2.7"
-      },
-      "enabled": true,
-      "comment": "MODELL-TIERING 2026-07-24 (user: minden fizetős). KÖLTSÉG-OPTIMUM = MiniMax M2.5 — a legolcsóbb működő fizetős tier gépies munkára (parse/terv/formátum). MEGJEGYZÉS: az M2.5/M2.7 NEM engedi kikapcsolni a gondolkodást (HTTP 400), így reasoning marad ON. Fallback M2.7, vég-tartalék az ingyenes VÉSZHÁLÓ.",
-      "routing": "paid-only"
-    },
-    "compare": {
       "primary_model": {
         "provider": "openrouter",
         "model": "minimax/minimax-m2.5"
@@ -594,45 +582,6 @@
       "method": "none",
       "_comment": "none = csak helyi build (meg nincs eles tarhely). Kesobb: cloudflare | github-pages | ftp",
       "target_dir": "website/public"
-    },
-    "hosting": {
-      "platform": "cloudflare-pages",
-      "url": "https://pages.cloudflare.com",
-      "cost": "0 (ingyenes, korlátlan)"
-    },
-    "database": {
-      "platform": "supabase",
-      "url": "https://supabase.com",
-      "cost": "0 (500MB Postgres + auth + storage ingyen)"
-    },
-    "images": {
-      "platform": "cloudinary",
-      "url": "https://cloudinary.com",
-      "cost": "0 (25GB tárhely + 25GB sávszél/hó)"
-    },
-    "analytics": {
-      "platforms": [
-        "google-analytics-4",
-        "cloudflare-web-analytics"
-      ],
-      "cost": "0 (mindkettő ingyenes)"
-    },
-    "monitoring": {
-      "platform": "uptimerobot",
-      "cost": "0 (50 monitor ingyen)"
-    },
-    "automation": {
-      "platform": "github-actions",
-      "cost": "0 (2000 perc/hó ingyen)",
-      "fallback": "Saját PC + Windows Task Scheduler"
-    },
-    "domain": {
-      "tld": ".com",
-      "cost": "~$10-15/év",
-      "registrar_options": [
-        "namecheap",
-        "cloudflare-registrar (legolcsóbb)"
-      ]
     }
   },
   "customer_service": {
@@ -678,20 +627,5 @@
       "2026-08": 25
     },
     "_by_month_comment": "IDŐZÍTETT VÁLTÁS (2026-07-30): a hard cap a FUTÓ hónap költésével számol, ezért a tervezett júl.50→aug.40 csökkentést nem lehetett előre beírni — július 1,91-nél tartott, azonnal leállt volna a cég. Ez a mező hónapra bontva adja meg a keretet: a legkésőbbi MÁR ÉLETBE LÉPETT bejegyzés érvényes, és onnantól MINDEN későbbi hónapra az marad, amíg nincs újabb — tehát a 2026-08-as $25 szeptemberben és utána is ez. (A komment korábban 40-et írt, miközben a beírt érték 25 — javítva 2026-09-05.) ⚠️ EZT A BLOKKOT NE ÜRÍTSD KI abban a hitben, hogy 'elavult hónap': akkor a csupasz `monthly_budget_usd_hard_cap` lép életbe. Az szándékosan szintén 25, hogy a törlés ne duplázza meg némán a keretet."
-  },
-  "fallback_strategy": {
-    "rule_1": "Ha primary provider rate limit -> automatikusan fallback model",
-    "rule_2": "Ha mindkettő failel -> Telegram értesítés felhasználónak",
-    "rule_3": "Naponta egyszer költség report generálódik logs/-ba"
-  },
-  "cost_estimation_monthly_usd": {
-    "claude_haiku_ceo": "5-10 (orkesztrálás)",
-    "claude_sonnet_iro": "20-35 (cikkírás)",
-    "gemini_free_tier": "0 (scraper + ellenőrző + képek)",
-    "groq_free": "0 (Telegram, gyors válaszok)",
-    "hosting_supabase_cloudinary": "0",
-    "domain_yearly_divided": "~1",
-    "TOTAL_ESTIMATED": "$25-45/hó",
-    "WITHIN_BUDGET": "✅ (cél: $30, hard cap: $40 — user-döntés 2026-07-11)"
   }
 }

@@ -177,43 +177,12 @@ t('hibás bemenetre nem borul', () => {
 
 const ELLENORZO = join(__dirname, '..', 'agents', 'ellenorzo', 'agent.js');
 
-/**
- * A hitelesség-kapu KÖZÖS (`shared`) `remember(...)` hívása, teljes egészében.
- * Zárójel-egyensúllyal vágjuk ki, hogy a sortörés/formázás ne törje el.
- * @returns {string|null}
- */
-function kapuKozosHivas() {
+// 2026-12-31: a kapu közös leckéje ÁLLANDÓ mondat (core/lecke-rend.js), nem a cikk állítását hordozó sor → magától egy
+// emlék, és nem visz egyetlen cikkről szóló állítást minden agent promptjába.
+t('🛡️ a hitelesség-kapu KÖZÖS leckéje ÁLLANDÓ mondat', () => {
   const src = readFileSync(ELLENORZO, 'utf-8');
-  const jel = src.indexOf('Hitelesség-kapu blokk:');
-  if (jel < 0) return null;
-  const kezd = src.lastIndexOf('remember(', jel);
-  if (kezd < 0) return null;
-  let mely = 0;
-  for (let j = src.indexOf('(', kezd); j < src.length; j++) {
-    if (src[j] === '(') mely++;
-    else if (src[j] === ')' && --mely === 0) return src.slice(kezd, j + 1);
-  }
-  return null;
-}
-
-t('🛡️ a hitelesség-kapu KÖZÖS leckéje STABIL KULCCSAL megy', () => {
-  const hivas = kapuKozosHivas();
-  assert.ok(hivas, 'nem találom az ellenorzo „Hitelesség-kapu blokk" remember-hívását');
-  assert.ok(hivas.includes("'shared'"), 'a kapu-lecke nem a shared scope-ba megy: ' + hivas.slice(0, 60));
-  assert.match(
-    hivas, /kulcs:\s*'[a-z0-9-]+'/,
-    'a kapu-lecke KULCS NÉLKÜL megy → cikkenként új emléket gyárt, és kiszorítja '
-    + 'a közös lecke-blokk mind a négy helyét'
-  );
-  // ...de NEM `rutin`-ként. A `rutin` a gép által MAGÁTÓL javított esetre való
-  // (quality-guard --fix): ott a kemény szabály már létezik, a cikk nem sérült.
-  // A hitelesség-kapu ezzel szemben BLOKKOL: a cikk tényleg rosszul született,
-  // fizetős újraírási kört vitt el — ez a ♻️ sor pontos jelentése („a lecke
-  // ELLENÉRE megint megtörtént"). Mérve: a SZERZŐI lecke ugyanezekre a napokra
-  // amúgy is `lastRepeat`-et állít (iro repeats=60, utolsó 2026-09-05), tehát a
-  // `rutin` egyetlen zajos napot sem szüntetne meg — csak a számot csonkítaná.
-  assert.ok(!/rutin:\s*true/.test(hivas),
-    'a kapu-lecke „rutin"-ként megy → a valódi, ismétlődő hiba jelzése elnémul');
+  assert.match(src, /remember\('shared', ALLANDO\.HITELESSEG_KAPU\);/);
+  assert.ok(!/remember\('shared', `/.test(src), 'újra változó szövegű közös lecke megy');
 });
 
 t('a kapu-lecke a kulccsal EGY emlékbe fut össze, friss példával', () => {

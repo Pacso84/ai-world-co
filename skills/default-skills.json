@@ -51,8 +51,8 @@
     },
     {
       "scope": "iro",
-      "title": "Everyday hook first",
-      "recipe": "After the \"In short\" box, open with 1-2 sentences linking the topic to a normal daily moment the reader recognizes (commuting, cooking, emails, study) — and vary how articles open."
+      "title": "Lead with the most useful fact",
+      "recipe": "After the \"In short\" box, open with 1-2 sentences that give the most useful or surprising fact in the source and who it matters to. No invented scene or person, no question or \"If you…\" opening — and vary how articles open."
     },
     {
       "scope": "iro",
@@ -62,7 +62,7 @@
     {
       "scope": "iro",
       "title": "Mandatory impact section",
-      "recipe": "Always include a '## What this means for you' section with concrete, practical advice tailored to the audience you chose (personal, business, or both)."
+      "recipe": "Always include a '## What this means for you' section: 1-3 points that follow only from this story — what changes, for whom, what to do or check. No stock reader types, and no wrap-up after it."
     },
     {
       "scope": "iro",
@@ -82,7 +82,7 @@
     {
       "scope": "ellenorzo",
       "title": "Check the mandatory structure",
-      "recipe": "Verify: a hook, plain-language explanations of terms, the '## What this means for you' section, and a useful wrap-up with a next step."
+      "recipe": "Verify: the \"In short\" box, a factual opening, plain-language explanations of terms and the '## What this means for you' section. Never ask for a wrap-up, a closing summary or advice for several reader types."
     },
     {
       "scope": "ellenorzo",
@@ -128,21 +128,6 @@
       "scope": "designer",
       "title": "Brand style & format",
       "recipe": "Vibrant, friendly, glossy 3D render; wide 16:9 landscape; warm and approachable. Never cold, corporate, or generic stock-photo looking."
-    },
-    {
-      "scope": "analyst",
-      "title": "Learn from rejections",
-      "recipe": "Turn recurring rejection reasons into concise, reusable skills and memory lessons so the Writer stops repeating the same mistakes."
-    },
-    {
-      "scope": "analyst",
-      "title": "Suggest, never act",
-      "recipe": "Propose self-improvements as suggestions for human approval. Never change agent behavior autonomously."
-    },
-    {
-      "scope": "analyst",
-      "title": "Watch source quality",
-      "recipe": "Track which sources yield published vs rejected articles and surface the best and worst performers for the human to review."
     },
     {
       "scope": "seo",
@@ -197,12 +182,12 @@
     {
       "scope": "guide",
       "title": "One action per step",
-      "recipe": "Each numbered step is a single concrete action with a short why and a copyable example. Aim for 4-7 steps — never a wall of text."
+      "recipe": "Each numbered step is a single concrete action with a short why, and a copyable example where the reader types something. Aim for 4-7 steps — never a wall of text."
     },
     {
       "scope": "guide",
-      "title": "Original, never copy the docs",
-      "recipe": "Teach the concept in our own words. Name the real tool, but never copy or paraphrase a company's help pages or marketing."
+      "title": "Facts from the help page, sentences our own",
+      "recipe": "Take steps, buttons and limits only from the official help text you were given, and teach them in our own words. Name the real tool, never copy the company's sentences or marketing."
     },
     {
       "scope": "guide",
@@ -213,16 +198,6 @@
       "scope": "guide",
       "title": "End with a real first move",
       "recipe": "Always finish with a 'Try it now' the reader can do in two minutes. Momentum beats theory."
-    },
-    {
-      "scope": "api-expert",
-      "title": "Verify, don't trust the docs",
-      "recipe": "Always preflight-probe a model before assigning it. A model named in documentation may return 404 or have zero free quota."
-    },
-    {
-      "scope": "api-expert",
-      "title": "Right model per task",
-      "recipe": "Match model strengths to the task: reasoning models for hard judgment, fast structured models for JSON/short outputs, reliable ones for creative short text."
     },
     {
       "scope": "shared",
