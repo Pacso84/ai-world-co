@@ -1360,9 +1360,9 @@
     },
     "hu": {
       "cim": "MiniMax H3: videó- és képgeneráló modellek",
-      "leiras": "Ismerd meg a MiniMax H3 modellcsaládját, amely szövegből videót és képet készít. A MiniMax szerint a H3 videómodell 2K felbontást is kezel.",
+      "leiras": "Ismerd meg a MiniMax H3 modellcsaládját, amely szövegből videót és képet készít. A MiniMax szerint a H3 videómodell akár 2K felbontást is kezel.",
       "ujj": "96849a4d4527",
-      "at": "2026-12-30T04:55:44.601Z"
+      "at": "2026-12-31T19:59:46.846Z"
     }
   },
   "topaz-generative-upscale-explained-what-each-of-its-10-models-does": {
@@ -4178,15 +4178,15 @@
   "ask-family-link-how-parents-can-manage-screen-time-by-chatting-with-an": {
     "es": {
       "cim": "Gestiona el tiempo de pantalla con Ask Family Link",
-      "leiras": "Ask Family Link permite gestionar por escrito el tiempo de pantalla de tus hijos. Google afirma que esos datos no se usan para entrenar sus modelos de IA.",
-      "ujj": "d578c57b1074",
-      "at": "2026-12-28T11:42:09.313Z"
+      "leiras": "Ask Family Link permite gestionar por escrito el tiempo de pantalla de tus hijos. Google afirma que esos datos no entrenan modelos de IA generativa.",
+      "ujj": "f6dd977d90a3",
+      "at": "2026-12-31T19:59:46.916Z"
     },
     "hu": {
       "cim": "Gyerekek képernyőidejének kezelése az Ask Family Linkkel",
-      "leiras": "Az Ask Family Linkben beírt kérésekkel kezelheted a gyereked képernyőidejét. A Google szerint az adatokat nem használják AI-modellek tanítására.",
-      "ujj": "d578c57b1074",
-      "at": "2026-12-28T11:42:11.606Z"
+      "leiras": "Az Ask Family Linkben beírt kérésekkel kezelheted a gyereked képernyőidejét. Az adatokból a Google szerint nem tanul generatív AI-modell.",
+      "ujj": "f6dd977d90a3",
+      "at": "2026-12-31T19:59:46.893Z"
     }
   },
   "how-to-ask-duck-ai-for-a-five-minute-presentation-outline-step-by-step": {
@@ -5018,15 +5018,15 @@
   "flux-3-1-image-in-picsart-what-it-does-and-who-can-use-it": {
     "es": {
       "cim": "Flux 3.1 Image en Picsart edita texto en imágenes",
-      "leiras": "Flux 3.1 Image de Picsart cambia el texto de carteles o etiquetas y conserva su estilo tipográfico. Picsart afirma que renderiza hasta 16 MP.",
-      "ujj": "d4b89ed11f4f",
-      "at": "2026-12-28T18:36:26.397Z"
+      "leiras": "Flux 3.1 Image, disponible en Picsart, cambia el texto de carteles o etiquetas y conserva el estilo de las letras. Genera imágenes de hasta 16 MP.",
+      "ujj": "1d84b9ec635f",
+      "at": "2026-12-31T19:59:46.925Z"
     },
     "hu": {
       "cim": "Flux 3.1 Image: szövegszerkesztés képeken a Picsartban",
-      "leiras": "A Picsart Flux 3.1 Image modellje átírhatja a táblák és címkék szövegét, miközben megőrzi a betűstílust. A Picsart szerint nagy képeket is kezel.",
-      "ujj": "d4b89ed11f4f",
-      "at": "2026-12-28T18:36:23.488Z"
+      "leiras": "A Picsartban elérhető Flux 3.1 Image átírhatja a táblák és címkék szövegét, miközben megőrzi a betűstílust. A Picsart szerint nagy képeket is készít.",
+      "ujj": "1d84b9ec635f",
+      "at": "2026-12-31T19:59:46.924Z"
     }
   },
   "how-to-tailor-one-r-sum-to-several-job-posts-without-starting-over": {
@@ -5066,9 +5066,9 @@
     },
     "hu": {
       "cim": "Mi a Meta Muse Charm, a zsebben elférő AI-eszköz",
-      "leiras": "A Muse Charm egy kis Meta-eszköz, amellyel gombnyomással adhatsz feladatokat a Muse AI-ügynöködnek. A Meta szerint 24 órán át bírja az akkumulátora.",
+      "leiras": "A Muse Charm egy kis Meta-eszköz, amellyel gombnyomással adhatsz feladatokat a Muse AI-ügynöködnek. A Meta szerint akár 24 órán át bírja.",
       "ujj": "56d3dc24bbb2",
-      "at": "2026-12-29T05:53:17.592Z"
+      "at": "2026-12-31T19:59:46.924Z"
     }
   },
   "how-to-number-figures-and-tables-automatically-with-captions-in-google": {
@@ -7176,9 +7176,9 @@
     },
     "hu": {
       "cim": "Google Meet-jegyzetek bekapcsolása és címzettek",
-      "leiras": "A Google Meetben kattints a „Jegyzetelj helyettem” lehetőségre, majd a Beállításoknál válaszd ki a címzetteket.",
+      "leiras": "A Google Meetben kattints a „Jegyzetelj nekem” lehetőségre, majd a Beállításoknál válaszd ki, kik kapják meg a jegyzeteket.",
       "ujj": "db20298aa0f3",
-      "at": "2026-12-30T16:06:11.828Z"
+      "at": "2026-12-31T19:59:46.970Z"
     }
   },
   "zapier-and-ai-assistants-what-connecting-them-does-for-everyday-tasks": {

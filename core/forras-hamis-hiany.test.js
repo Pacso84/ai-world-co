@@ -64,6 +64,11 @@ t('⬇️ GitHub Copilot app: „nem nevez meg letöltési oldalt” a forrás e
   assert.deepEqual(hamisHiany('The announcement does not name a download page or app store listing for the GitHub Copilot app.', f).map(x => x.tema), ['letöltés']);
   assert.equal(hamisHiany('The announcement does not name a download page.', 'We are testing an app.').length, 0);
 });
+t('🔑 MiniMax M4: „nem ad hozzáférési részleteket” a forrás ellenében → jelez', () => {
+  const m = 'The announcement gives no release date or access details beyond what is listed on its own page.';
+  assert.deepEqual(hamisHiany(m, 'Available via: API: https://platform.minimax.io').map(x => x.tema), ['elérhetőség']);
+  assert.equal(hamisHiany(m, 'We are training a new model.').length, 0);
+});
 t('🔌 BEKÖTVE: a hír jelzései közt van, elutasít; útmutatóra nem fut; az író is megkapta a szabályt', () => {
   const j = { article_markdown: YT, original_title: 'x', _meta: { source_links: PICSART } };
   assert.ok(forrasHirJelzesek(j, '').some(x => x.startsWith('WRONG_ANNOUNCER')));

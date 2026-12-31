@@ -86,12 +86,13 @@ const TAGAD = String.raw`(?:does ?n[o'’]t|do ?n[o'’]t|did ?n[o'’]t|has ?n[
 const ALANY = String.raw`(?:[Aa]nnouncement|[Pp]ost|[Bb]log|[Cc]ompany|[Aa]rticle|[Pp]age|[Dd]etails?|[Ss]ource|It|[A-Z][\w.]*[a-z]\w*)`;
 const HIANY = [
   new RegExp(String.raw`\b${ALANY}\b[^.!?]{0,70}\b${TAGAD}\b\s+(?:yet\s+|every\s+|fully\s+)?(?:say|give|name|list|spell|include|specif\w*|mention|announced?|share|publish\w*|cover|published yet|confirmed)\b`),
-  /\bno (?:word|details?) (?:yet )?(?:on|about)\b/i, /\bnot (?:yet )?(?:been )?(?:announced|published|confirmed)\b/i, /\bNothing is confirmed\b/i
+  /\bno (?:word|details?) (?:yet )?(?:on|about)\b/i, /\bnot (?:yet )?(?:been )?(?:announced|published|confirmed)\b/i, /\bNothing is confirmed\b/i,
+  /\b(?:gives?|offers?|includes?|shares?|has) no (?:release date|access|availability)\b/i   // MiniMax M4 (12-31): „gives no release date or access details”, a forrásban: „Available via: API…”
 ];
 // téma: amit a cikk ismeretlennek mond (cikk) ↔ amiből látszik, hogy a forrás megírta (forras)
 const TEMAK = [
   { nev: 'elérhetőség', cikk: /\b(?:when\b|release (?:date|schedule)|availab\w+|roll(?:s|ing)? ?out|launch date)/i,
-    forras: /\b(?:available (?:now|today|to all|for all)|(?:is|are) (?:now|also) (?:generally )?available|now (?:generally )?available|available today|starts? rolling out|rolls out (?:today|to)|starting today|open beta|since launch(?:ing)?|(?:built and|has|have) launched)\b/i },
+    forras: /\b(?:available (?:now|today|to all|for all|via)|(?:is|are) (?:now|also) (?:generally )?available|now (?:generally )?available|available today|starts? rolling out|rolls out (?:today|to)|starting today|open beta|since launch(?:ing)?|(?:built and|has|have) launched)\b/i },
   { nev: 'csomag', cikk: /\b(?:which (?:plan|account|tier|subscription)s?|plans? or accounts?|which exact subscription|who can use|who gets)/i,
     forras: /\b(?:on|for|to|across) (?:all|every)\b[^.]{0,30}\b(?:plans?|users|tiers)\b|\b(?:Free|Plus|Pro|Business|Enterprise)\b[^.]{0,50}\b(?:plans?|tiers?|subscribers)\b/ },
   { nev: 'ár', cikk: /\b(?:pricing|prices?|costs?)\b/i, forras: /[$€£]\s?\d|\b\d+(?:\.\d+)?\s?\$|\bpriced at\b/i },

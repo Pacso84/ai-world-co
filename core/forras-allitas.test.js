@@ -180,6 +180,35 @@ assert.equal(db('csakApiban', '- **Panning**: where the voice sits, API only.', 
 assert.equal(db('tulzas', 'Hearing the difference is the fastest way to learn.', ''), 1);
 assert.equal(masAllitasa('OpenAI and Salesforce say their expanded partnership helps.', ['https://openai.com/index/x'], '').length, 1);
 
+// 12. ADAG (12-31) — a valódi hibás mondatok
+assert.equal(db('korabbiJelveny', 'Before a meeting that will be recorded, look for the Capturing badge so everyone knows what is being captured.', ''), 1);
+assert.equal(db('korabbiJelveny', 'During a recorded meeting, look for the Capturing badge.', ''), 0);
+assert.equal(db('kiRogziti', 'The updates make it clearer who is recording.', 'It is clearer when a meeting is being captured.'), 1);
+assert.equal(db('kiRogziti', 'The updates make it clearer when a meeting is being captured.', ''), 0);
+const jelveny = 'Available to all Google Workspace customers, Workspace Individual subscribers, and users with personal Google accounts';
+assert.equal(db('mindenkinekKimarad', 'Availability depends on your plan. Google lists Google AI Pro and Ultra.', jelveny), 1);
+assert.equal(db('mindenkinekKimarad', 'The badge also reaches personal Google accounts.', jelveny), 0);
+const osszef = 'Video recaps are ON by default whenever an eligible user turns on both recording and Take notes for me. Users can turn off the video recap option for an individual meeting.';
+assert.equal(db('kikapcsolhatoKimarad', 'Speech translation is off by default. Google Meet creates a recap.', osszef), 1);
+assert.equal(db('kikapcsolhatoKimarad', 'You can turn the recap off for a single meeting.', osszef), 0);
+assert.equal(db('kitaltOsszesito', 'Ask for a weekly pattern review, then ask which setting might help.', 'Establish daily limits and downtime schedules.'), 1);
+assert.equal(db('kitaltOsszesito', 'Ask for a weekly summary.', 'It can sum up the week.'), 0);
+assert.equal(db('ujTamadas', 'The attack was new, but what stopped it was not.', 'Cairn was recently observed in other offensive campaigns.'), 1);
+assert.equal(db('ujTamadas', 'The attack was new.', 'This is the first known case.'), 0);
+assert.equal(db('kitaltTerheles', 'Your actual wait will depend on your settings and the current load.', 'Quality mode takes a little longer.'), 1);
+assert.equal(db('kitaltTerheles', 'It depends on the current load.', 'Speed varies with load.'), 0);
+assert.equal(db('beallitasNelkul', 'You can test it without setting anything up.', 'It is available now on the web.'), 1);
+assert.equal(db('beallitasNelkul', 'You can test it without setting anything up.', 'No setup needed.'), 0);
+assert.equal(db('majdEgyszer', 'A large context window may someday help you.', 'Available via: API, M Plan, MiniMax Code.'), 1);
+assert.equal(db('majdEgyszer', 'It may someday help you.', 'We are researching this.'), 0);
+assert.equal(db('kitaltHasonlat', 'According to MiniMax, that is enough room for a very long document.', 'A 1-million-token context window.'), 1);
+assert.equal(db('kitaltHasonlat', 'That leaves room for a very long document.', 'A 1-million-token context window.'), 0);
+const gen = 'your child’s screen time data and parental controls settings are not used to train generative AI models.';
+assert.equal(db('generativKimarad', "Google says a child's screen-time data is not used to train its AI models.", gen), 1);
+assert.equal(db('generativKimarad', "Google says your child's data stays out of AI training.", gen), 1);
+assert.equal(db('generativKimarad', 'The data is not used to train generative AI models.', gen), 0);
+assert.equal(db('tulzas', 'Two-factor authentication still protects you if someone learns the password.', ''), 1);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

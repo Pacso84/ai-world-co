@@ -68,7 +68,13 @@ export const SZOPAROK = Object.freeze([
   { en: /\bpricing data\b/i, nev: 'pricing data', l: 'hu', rossz: /(?<!\p{L})áradat/iu, jo: 'árinformációk', pelda: 'a termék- és áradatok alapján' },
   { en: /\bworkflow\b/i, nev: 'run the workflow, then print the posters', l: 'hu', rossz: /nyomtasd ki a munkafolyamat/i, jo: 'futtasd le a munkafolyamatot, és nyomtasd ki a posztereket', pelda: 'futtasd le és nyomtasd ki a munkafolyamatot' },
   { en: /\*\*Panning\*\*/, nev: 'Filter, Noise, Space, Distance, Panning (on-screen names)', l: 'es', rossz: /\*\*(?:Filtro|Ruido|Espacio|Distancia|Panorámica)\*\*/, jo: '**Filter** (filtro)', pelda: '- **Panorámica**: la posición de la voz' },
-  { en: /\bwelcome dinner\b/i, nev: 'welcome dinner', l: 'hu', rossz: /daloktól a fogadás alatt/i, jo: 'az üdvözlő vacsora', pelda: 'a halk akusztikus daloktól a fogadás alatt' }
+  { en: /\bwelcome dinner\b/i, nev: 'welcome dinner', l: 'hu', rossz: /daloktól a fogadás alatt/i, jo: 'az üdvözlő vacsora', pelda: 'a halk akusztikus daloktól a fogadás alatt' },
+  { en: /\bAsk Family Link\b/, nev: 'Ask Family Link (product name, keep it)', l: 'es', rossz: /Pregunta a Family Link/i, jo: 'Ask Family Link', pelda: 'Pregunta a Family Link: cómo pueden gestionar' },
+  { en: /\bAsk Family Link\b/, nev: 'Ask Family Link (product name, keep it)', l: 'hu', rossz: /Kérdezd a Family Link/i, jo: 'Ask Family Link', pelda: 'Kérdezd a Family Linket: így kezelheted' },
+  { en: /\b(?:model|Image) in Picsart\b/, nev: "a new model in Picsart (another company's model)", l: 'hu', rossz: /A Picsart (?:új [^.\n]{0,30}modell|Flux)/, jo: 'a Picsartban elérhető új modell', pelda: 'A Picsart új képgeneráló modellje percekről' },
+  { en: /\b(?:model|Image) in Picsart\b/, nev: "a new model in Picsart (another company's model)", l: 'es', rossz: /(?:nuevo modelo [^.\n]{0,25}|Flux [\d.]+ Image )de Picsart/, jo: 'nuevo modelo … en Picsart', pelda: 'Un nuevo modelo de imágenes de Picsart busca reducir' },
+  { en: /\bTake notes for me\b/i, nev: '"Take notes for me" (Google Meet)', l: 'hu', rossz: /Jegyzetelj helyettem/i, jo: '„Jegyzetelj nekem” (a Google magyar súgója szerint)', pelda: 'a rögzítés és a „Jegyzetelj helyettem” funkció is aktív' },
+  { en: /\bin bold type\b/i, nev: 'in bold type', l: 'es', rossz: /en letras grandes/i, jo: 'en negrita', pelda: 'un evento local con la fecha en letras grandes' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

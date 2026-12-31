@@ -14,7 +14,7 @@ import {
   HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX,
   ujjlenyomat, markaHianyzik, duplikaltCim, seoForditasKapuk, ervenyesBejegyzes, szotarBetolt, SZOTAR_UT, keresoForditott,
   MAX_PAR, CSOMAG, PARHUZAM, KOR_MS, TARTALEK_MS, CSOMAG_MIN_MS, keretSzunet, jeloltek, csomagPrompt, csomagValasz, seoForditasKor,
-  ORSZEM_UT, orszemBetolt, orszemIr, seoForditasRiportSor, frissNyelvek, orszemKikapcsolva, orszemKimaradt, orszemHiba, elsoCikkek, mintaSorok
+  legfeljebbKimarad, ORSZEM_UT, orszemBetolt, orszemIr, seoForditasRiportSor, frissNyelvek, orszemKikapcsolva, orszemKimaradt, orszemHiba, elsoCikkek, mintaSorok
 } from './seo-forditas.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,6 +32,13 @@ const ta = (nev, fn) => ig.push((async () => {
 console.log('🧪 SEO hu/es keresőcím (seo-forditas)\n');
 
 t('kapcsoló BE (user-jóváhagyás 2026-11-30)', () => assert.equal(SEO_HUES_BE, true));
+t('⏱️ „up to 24 hours” → „24 órán át bírja” (Muse Charm, 12-31): a felső határ nem maradhat le', () => {
+  const en = 'Meta says its battery lasts up to 24 hours.';
+  assert.deepEqual(legfeljebbKimarad(en, 'A Meta szerint 24 órán át bírja az akkumulátora.', 'hu'), ['24']);
+  assert.deepEqual(legfeljebbKimarad(en, 'A Meta szerint akár 24 órán át bírja.', 'hu'), []);
+  assert.deepEqual(legfeljebbKimarad(en, 'La batería dura 24 horas.', 'es'), ['24']);
+  assert.deepEqual(legfeljebbKimarad(en, 'La batería dura hasta 24 horas.', 'es'), []);
+});
 t('határok: 25–60 / 110–160', () => assert.deepEqual([HUES_CIM_MIN, HUES_CIM_MAX, HUES_LEIRAS_MIN, HUES_LEIRAS_MAX], [25, 60, 110, 160]));
 t('SZOTAR_UT a content/seo-forditas.json', () => assert.equal(SZOTAR_UT, join(ROOT, 'content', 'seo-forditas.json')));
 t('ujjlenyomat: 12 hex, determinisztikus, a pár bármely részére érzékeny', () => {

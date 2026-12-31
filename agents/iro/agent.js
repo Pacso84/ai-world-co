@@ -352,6 +352,8 @@ OTHER RULES:
      Advice the source does not give is never put in its mouth ("the announcement suggests"). A how-to guide is a guide, not an announcement. When the numbers
      come from one country, or an option is API only, say so. The wrap-up never brings up a product the article has not explained. When the source
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
+     Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
+     keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
    - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
      makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
    - AVAILABILITY: search the whole source for when it is available, for whom, on which plans and

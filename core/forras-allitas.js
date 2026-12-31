@@ -71,7 +71,7 @@ export function hianyosMinta(md) {
   return [...new Set(vart)].filter(v => !minta.some(s => s.includes(v)));
 }
 
-const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )|\b(?:clearer|better|fuller|sharper) (?:\w+ )?than most\b|\bfindings in mind\b[^.]*\bsince they come from\b|\b(?:quickest|fastest|easiest|simplest) of the (?:two|three|four|five|six)\b|\bare the most common candidates\b|\bthat (?:habit|step|change) alone will\b|\bis the (?:fastest|quickest) way to (?:learn|see)\b/i;
+const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )|\b(?:clearer|better|fuller|sharper) (?:\w+ )?than most\b|\bfindings in mind\b[^.]*\bsince they come from\b|\b(?:quickest|fastest|easiest|simplest) of the (?:two|three|four|five|six)\b|\bare the most common candidates\b|\bthat (?:habit|step|change) alone will\b|\bis the (?:fastest|quickest) way to (?:learn|see)\b|\bstill protects you if\b/i;
 export const tulzas = (md, forras) => mondatok(md).filter(m => { const x = m.match(TULZAS); return x && !String(forras || '').toLowerCase().includes(x[0].toLowerCase()); });
 
 const KOZOS = new RegExp(String.raw`\b(${CEG.slice(3, -1)}|Dropbox) and (${CEG.slice(3, -1)}|Dropbox) (?:both )?(?:say|said|claim|promise|describe|have (?:said|made (?:\w+ )?claims?))\b`);
@@ -186,6 +186,28 @@ export const zaroUjdonsag = md => { const [elotte, zaro] = torzs(md).split(/^## 
 export const csakAmerikaiAdat = (md, forras) => { const x = String(forras || '').match(/\b(?:aggregate|de-identified)[^.]{0,60}U\.S\.(?: English)? (?:activity|data|users)/i); return x && !/\bU\.S\. (?:English|users|data|activity|only)|\b(?:in|across|from) the (?:U\.S\.|United States)/i.test(torzs(md)) ? [x[0]] : []; };
 /** A forrás felsorolásában „(API)” áll egy beállítás mellett, a cikk mégis a felületen kínálja mindenkinek. */
 export const csakApiban = (md, forras) => [...String(forras || '').matchAll(/\b([A-Z][a-z]+): [^.:]{5,90} \(API\)\./g)].map(x => x[1]).filter(n => { const s = torzs(md).split('\n').find(l => l.includes('**' + n + '**')); return s && !/\bAPI\b/.test(s); });
+// 12. adag (12-31). „Before a meeting that will be recorded, look for the Capturing badge”: a jelvény csak akkor látszik, amikor már rögzítenek.
+export const korabbiJelveny = md => mondatok(md).filter(m => /\bbefore a (?:meeting|call)\b[^.]*\blook for the\b[^.]*\bbadge\b/i.test(m));
+/** „clearer who is recording”: a forrás azt mondja, hogy MIT rögzítenek, nem azt, hogy ki. */
+export const kiRogziti = (md, forras) => (/\bwho(?: is|['’]s) recording\b/i.test(String(forras || '')) ? [] : mondatok(md).filter(m => /\bwho is recording\b/i.test(m)));
+/** A forrás egy újdonságot MINDEN Google-fióknak ad (magánfióknak is), a cikk csak a csomagokat sorolja. */
+export const mindenkinekKimarad = (md, forras) => { const x = String(forras || '').match(/\bAvailable to all Google Workspace customers\b[^.]{0,80}\bpersonal Google accounts\b/i); return x && !/\bpersonal (?:Google )?accounts?\b|\b(?:for|to) (?:everyone|every account|all (?:users|Google))\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** Alapból bekapcsolt, de megbeszélésenként kikapcsolható: a cikk nem írja meg, hogy ki lehet kapcsolni. */
+export const kikapcsolhatoKimarad = (md, forras) => { const x = String(forras || '').match(/\bON by default whenever\b[\s\S]{0,300}?\bUsers can turn off\b[^.]{0,60}/); return x && !/\bturn(?:ed|ing)? (?:[\w-]+ ){0,4}off\b/i.test(torzs(md)) ? [x[0].slice(-80)] : []; };
+/** „Ask for a weekly pattern review”: ilyen időszakos összesítőt a forrás nem említ. */
+export const kitaltOsszesito = (md, forras) => (!forras ? [] : mondatok(md).filter(m => { const x = m.match(/\bask (?:it )?for (?:a|your) (daily|weekly|monthly)\b/i); return x && !new RegExp({ daily: 'dai?ly?', weekly: 'week', monthly: 'month' }[x[1].toLowerCase()], 'i').test(forras); }));
+/** „The attack was new”: a forrás nem mondja, hogy ilyen még nem volt. */
+export const ujTamadas = (md, forras) => (/\bfirst (?:of its kind|time|known)\b|\bnew (?:kind|type|form) of attack\b|\bnever (?:been )?seen\b/i.test(String(forras || '')) ? [] : mondatok(md).filter(m => /\b(?:attack|scam) (?:was|is) new\b/i.test(m)));
+/** „depends on … the current load”: a várakozás okát mi találtuk ki. */
+export const kitaltTerheles = (md, forras) => (!forras || /\bload\b/i.test(forras) ? [] : mondatok(md).filter(m => /\b(?:current|server) load\b/i.test(m)));
+/** „without setting anything up”: a forrás ezt nem ígéri. */
+export const beallitasNelkul = (md, forras) => (!forras || /\bset(?:ting)?[ -]?up\b/i.test(forras) ? [] : mondatok(md).filter(m => /\bwithout setting anything up\b/i.test(m)));
+/** „may someday help you”, pedig a forrás szerint már most elérhető. */
+export const majdEgyszer = (md, forras) => (/\bavailable (?:via|now|today)\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:may|might|could) someday\b/i.test(m)) : []);
+/** „According to MiniMax, that is enough room for…”: a hasonlat a miénk, nem a cégé. */
+export const kitaltHasonlat = (md, forras) => (!forras || /\benough\b/i.test(forras) ? [] : mondatok(md).filter(m => /\b(?:According to [A-Z][\w-]+, |[A-Z][\w-]+ says )that(?: is|['’]s) enough (?:room|space)\b/.test(m)));
+/** A forrás csak a GENERATÍV MI tanítását zárja ki, a cikk minden MI-tanítást. */
+export const generativKimarad = (md, forras) => (/\bnot used to train generative AI models\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\btrain (?:its |their |Google['’]s )?AI models\b|\bout of AI training\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -228,6 +250,17 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', zaroUjdonsag(md), 'The wrap-up names a product the article never explained. Explain it earlier or drop it:');
   j('SCOPE_WIDER', csakAmerikaiAdat(md, forras), 'The source data covers U.S. users only. Say so next to the numbers:');
   j('ACCESS_TOO_WIDE', csakApiban(md, forras), 'The source marks this option as API only. Say so:');
+  j('SCOPE_WIDER', korabbiJelveny(md), 'The badge appears only while something is being captured, not before the meeting. Say "during":');
+  j('SCOPE_WIDER', kiRogziti(md, forras), 'The source shows WHAT is being captured, not who does it:');
+  j('ACCESS_TOO_WIDE', mindenkinekKimarad(md, forras), 'The source gives this part to every account, personal ones too, while the article names only plans. Say so:');
+  j('SCOPE_WIDER', kikapcsolhatoKimarad(md, forras), 'It is ON by default and users can turn it off. Tell the reader:');
+  j('SCOPE_WIDER', kitaltOsszesito(md, forras), 'The source mentions no such periodic report. Drop it:');
+  j('SCOPE_WIDER', ujTamadas(md, forras), 'The source does not say this kind of attack is new:');
+  j('SCOPE_WIDER', kitaltTerheles(md, forras), 'The source gives no such reason for the wait. Drop it:');
+  j('SCOPE_WIDER', beallitasNelkul(md, forras), 'The source does not promise this. Just say where it is available:');
+  j('SCOPE_WIDER', majdEgyszer(md, forras), 'The source says it is already available, so "someday" is wrong:');
+  j('CLAIM_BY_OTHER', kitaltHasonlat(md, forras), 'This comparison is ours, not the company\'s. Drop the attribution:');
+  j('SCOPE_WIDER', generativKimarad(md, forras), 'The source rules out training GENERATIVE AI models only. Keep that word:');
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

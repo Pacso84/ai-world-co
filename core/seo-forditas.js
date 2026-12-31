@@ -102,6 +102,12 @@ const KREDIT = /\d+\s*(credits?|kredit\w*|créditos?)/i;
 // A pénznem-szó után szóhatár kell, és csak valódi ragok jöhetnek („10 európai”, „5 europeos” NEM ár).
 const AR_HELYI = /(?<![\p{L}\p{N}])\d[\d.,\s]*\s*(?:(?:dollár|dollar|euró|euro|forint|dólar)(?:t|ért|ba|ra|nak|os|ok|ral|s|es)?|USD|Ft|dólares|\$|€)(?![\p{L}\p{N}])|[$€]\s*\d/iu;
 
+/** „up to 24 hours” → „24 órán át bírja”: a felső határból ígéret lett. A szám megvan, az „akár / hasta” kimaradt. */
+export function legfeljebbKimarad(en, forditas, nyelv) {
+  const szo = nyelv === 'hu' ? /akár|legfeljebb|maxim|legtöbb/i : /hasta|máxim/i;
+  return [...String(en || '').matchAll(/\bup to (\d+)/gi)].map(m => m[1]).filter(n => new RegExp('(?<!\\d)' + n + '(?!\\d)').test(String(forditas || '')) && !szo.test(String(forditas || '')));
+}
+
 /**
  * A lefordított keresőcím + -leírás kapui.
  * @returns {string[]} „KÓD: magyarázat” sorok; üres = mehet
@@ -118,6 +124,8 @@ export function seoForditasKapuk({ cim, leiras, enCim, enLeiras, nyelv, nevek } 
   if (TILTOTT_KARAKTER.test(String(cim ?? '')) || TILTOTT_KARAKTER.test(String(leiras ?? ''))) hibak.push('KARAKTER: sortörés, tabulátor, <, >, `, *, #, | vagy HTML-entitás van a szövegben — csak sima szöveg lehet');
   const szo = rosszSzopar(`${enCim} ${enLeiras}`, mindketto, nyelv);   // 12-31: „referenciális fájlok” a keresőleírásban is kint volt
   if (szo) hibak.push('FELREFORDITAS: ' + szo);
+  const hatar = legfeljebbKimarad(enLeiras, l, nyelv);   // 12-31, Muse Charm: „up to 24 hours” → „24 órán át bírja”
+  if (hatar.length) hibak.push(`LEGFELJEBB: az angolban „up to ${hatar[0]}” áll — ${nyelv === 'hu' ? 'írd elé: akár / legfeljebb' : 'írd elé: hasta'}`);
   if (mindketto.includes('!')) hibak.push('KATTINTASVADASZ: felkiáltójel — nem használunk');
   const hiany = markaHianyzik(c, enCim, nyelv, nevek);
   if (hiany.length) hibak.push(`MARKANEV: az angol címben szereplő név kimaradt (${hiany.join(', ')}) — az olvasók erre keresnek, maradjon a címben`);
