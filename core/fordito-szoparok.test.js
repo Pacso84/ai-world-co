@@ -1,0 +1,31 @@
+// Ismert félrefordítások (2026-12-31): minden sor a saját valódi hibás mondatával próbálja magát.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { SZOPAROK, rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from './fordito-szoparok.js';
+import { FAIL, shouldRetryTranslation } from './translation-guard.js';
+
+for (const p of SZOPAROK) {
+  assert.ok(p.rossz.test(p.pelda), p.nev + ': a valódi hibás mondatra nem szól');
+  assert.ok(!p.rossz.test(p.jo), p.nev + ': a helyes alak is tiltott lenne');
+}
+assert.ok(rosszSzopar('For everyday creators, a photo helps.', 'Para quienes crean contenido a diario, una foto ayuda', 'es'));
+assert.equal(rosszSzopar('For daily creators, a photo helps.', 'Para quienes crean contenido a diario, una foto ayuda', 'es'), '', 'ha az angol tényleg naponta mond, jogos');
+assert.ok(rosszSzopar('title: What Accents Mean for Your Videos\ndialects', 'title: ezt jelentik a tájszólások a videóidban', 'hu'));
+assert.equal(rosszSzopar('title: What Dialects and Accents Mean', 'title: tájszólások', 'hu'), '');
+assert.ok(szoparokPrompt('es', 'everyday creators').includes('de a pie') && szoparokPrompt('es', 'x') === '');
+assert.equal(kettosNevuto('Novemberre már körülbelül minden hetedik videókérésen keresztülük érkezett.'), 'videókérésen keresztülük');
+assert.equal(kettosNevuto('Egy kapcsolaton keresztül érkezett, vagy rajtuk keresztül.'), '');
+assert.deepEqual(eltuntSugocim('check Google\'s Help Center article "Get started with Google Vids."', '„Kezdő lépések a Google Vids használatához” című cikkét'), ['Get started with Google Vids']);
+assert.deepEqual(eltuntSugocim('the article "Get started with Google Vids."', 'a „Get started with Google Vids” című cikk'), []);
+
+const ag = readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8');
+for (const k of ['WORD_PAIR', 'DOUBLE_POSTPOSITION', 'HELP_TITLE']) assert.ok(FAIL[k] && shouldRetryTranslation(FAIL[k]) && ag.includes('FAIL.' + k), k + ' nincs bekötve');
+assert.ok(ag.includes('szoparokPrompt(nyelv, markdown)') && ag.includes('TITLE OF A HELP ARTICLE'), 'a fordító nem kapja meg a szabályt');
+
+const T = new URL('../content/translations/', import.meta.url), A = new URL('../content/articles/', import.meta.url), rossz = [];
+for (const f of readdirSync(T).filter(f => f.endsWith('.json') && existsSync(new URL(encodeURIComponent(f), A)))) {
+  const t = JSON.parse(readFileSync(new URL(encodeURIComponent(f), T), 'utf-8')), e = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8')).article_markdown;
+  for (const l of ['hu', 'es']) if (t[l]) { const x = rosszSzopar(e, t[l], l) || (l === 'hu' && kettosNevuto(t[l])) || eltuntSugocim(e, t[l]).join('; '); if (x) rossz.push(`${l} ${f}: ${x}`); }
+}
+assert.deepEqual(rossz, [], 'élő fordításban ismert félrefordítás');
+console.log('✅ fordito-szoparok.test: minden átment');

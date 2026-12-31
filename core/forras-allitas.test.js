@@ -1,0 +1,62 @@
+// Állítás ↔ forrás őr (2026-12-31): a tesztmondatok az élő cikkekben talált VALÓDI hibák.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { cegHallgat, keresbolEmber, idegenCsomag, szukKinalat, hianyosMinta, tulzas, allitasJelzesek, mintaJelzes } from './forras-allitas.js';
+import { forrasHirJelzesek } from './forras-tema.js';
+import { BLOCKING_CODES, lessonFor, leckeNevHu } from './auto-check-codes.js';
+
+// SILENCE_OVERCLAIM
+assert.equal(cegHallgat('GitHub does not say which GitHub plan the app requires, so check your account access before you begin.').length, 1);
+assert.equal(cegHallgat("Picsart does not publicly list which specific plan includes this feature. GitHub doesn't say which plan you need.").length, 2);
+assert.equal(cegHallgat("GitHub's announcement does not list which plans get it. Amazon's help doesn't say which account you need. The post does not name a plan.").length, 0);
+
+// SHARE_OF_REQUESTS
+const keres = 'Text-to-video covered fewer than one in four video requests. 77% of November video requests started with an image or video, such as a face. 29% went further and combined two or more images or videos in a single request, and 9% started from another video.';
+assert.equal(keresbolEmber('Some creators went further: 29% combined two or more images or videos in one request.', keres).length, 1);
+assert.equal(keresbolEmber('Some requests went further: 29% of them combined two or more images or videos.', keres).length, 0);
+assert.equal(keresbolEmber('Among creators, 41% reused an image.', 'The study counted requests. Among creators who made at least two AI videos, 41% used the same image.').length, 0);
+assert.equal(keresbolEmber('Some creators went further: 29% combined images.', '').length, 0, 'forrás nélkül nem ítél');
+
+// THIRD_PARTY_PLAN
+const zap = ['https://zapier.com/blog/claude-connectors'];
+assert.equal(idegenCsomag('Plugins for Claude require a paid plan.', zap).length, 1);
+assert.equal(idegenCsomag("Zapier's guides note that Claude connectors are available on all plans, including free ones.", zap).length, 1);
+assert.equal(idegenCsomag("Anthropic's help pages say that both connectors and plugins are available on all Claude plans.", zap).length, 0);
+assert.equal(idegenCsomag('Plugins for Claude require a paid plan.', ['https://support.claude.com/x']).length, 0);
+assert.equal(idegenCsomag('You do not need to pay for a paid plan to try Gemini.', zap).length, 0);
+
+// COUNT_TOO_NARROW
+const f150 = 'you can use Muse Video 2 next to 150+ other models in AI Playground';
+assert.equal(szukKinalat("Picsart now offers two AI video models: Meta's Muse Video 2 and Seedance 2.6 Flash.", f150).length, 1);
+assert.equal(szukKinalat('Picsart has added two more AI video models. It now offers two new AI video models.', f150).length, 0);
+assert.equal(szukKinalat('Brave Search now offers three addresses. X now offers two models.', 'no numbers').length, 0);
+
+// EXAMPLE_INCOMPLETE
+const lepes = '\n\nThe skill should answer "Check manually."';
+const rossz = '💬 Example prompt: "Create `SKILL.md` with these instructions. Use only the paths I give you."' + lepes;
+assert.deepEqual(hianyosMinta(rossz), ['Check manually']);
+assert.ok(mintaJelzes(rossz).startsWith('EXAMPLE_INCOMPLETE'));
+assert.equal(mintaJelzes('💬 Example prompt: "Create `SKILL.md` with these instructions. Label everything else as Check manually."' + lepes), '');
+
+// SCOPE_WIDER
+assert.equal(tulzas('A clear brief matters more than ever. It tells you where AI video work is heading. You know that the words matter less than how they sound. It works for any repeated text task.', '').length, 4);
+assert.equal(tulzas('A clear brief matters more than ever.', 'The CEO said it matters more than ever.').length, 0);
+
+// BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
+const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
+const j = forrasHirJelzesek(cikk, 'Zapier text');
+assert.ok(j.some(x => x.startsWith('THIRD_PARTY_PLAN')) && j.some(x => x.startsWith('EXAMPLE_INCOMPLETE')));
+assert.ok(forrasHirJelzesek({ ...cikk, _meta: { ...cikk._meta, type: 'guide' } }, '').every(x => x.startsWith('EXAMPLE_INCOMPLETE')), 'útmutatón csak a mintakérés őre fut');
+for (const k of ['SILENCE_OVERCLAIM', 'SHARE_OF_REQUESTS', 'THIRD_PARTY_PLAN', 'COUNT_TOO_NARROW', 'EXAMPLE_INCOMPLETE', 'SCOPE_WIDER']) assert.ok(BLOCKING_CODES.includes(k) && lessonFor(k + ': x') && leckeNevHu(k), k);
+const iro = readFileSync(new URL('../agents/iro/agent.js', import.meta.url), 'utf-8');
+for (const s of ['NUMBERS KEEP THEIR SUBJECT', 'DO NOT SPEAK FOR WHAT YOU DID NOT READ', 'EXAMPLE PROMPTS MUST WORK']) assert.ok(iro.includes(s), s);
+
+// Élő tartalom: csak figyelmeztet (új tartalom ne állítsa meg a CI-t)
+const dir = new URL('../content/articles/', import.meta.url), talalt = [];
+for (const f of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+  const a = JSON.parse(readFileSync(new URL(encodeURIComponent(f), dir), 'utf-8')), m = a._meta || {};
+  const x = [...allitasJelzesek(a.article_markdown, m.source_links?.length ? m.source_links : [m.source_link], ''), mintaJelzes(a.article_markdown)].filter(Boolean);
+  if (x.length) talalt.push(m.slug + ': ' + x[0].slice(0, 140));
+}
+console.log(talalt.length ? '⚠️ élő cikkben:\n' + talalt.join('\n') : '  ✓ élő cikkek: 0 jelzés');
+console.log('✅ forras-allitas.test: minden átment');

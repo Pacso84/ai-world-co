@@ -73,6 +73,8 @@ menü-útvonalat, alsó fül-sort, ikon SZÍNÉT és ALAKJÁT se állíts tényk
 - Az „every / each / any / all / only” csak akkor állhat ott, ha a forrás is ezt mondja. Ha a forrás szerint két eszköz válasza hivatkozásos, akkor nem „minden válasz” az.
 - Az előzetes verzió, a korai hozzáférés és az országkorlát ahhoz kerüljön, amire a forrás mondja (a katalógusra, nem az egész termékre).
 - Azt, hogy egy program hogyan néz ki vagy hol fut, csak a forrásból írd.
+- A százalék alanya maradjon: a kérések 29%-a nem az alkotók 29%-a.
+- A mintakérésben legyen benne minden szabály és címke, amit egy későbbi lépés vár.
 
 > ❌ "Each answer comes with citations." · ✅ "Answers drawn from your document collections come with citations."
 

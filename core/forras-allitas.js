@@ -1,0 +1,86 @@
+// ===================================================================
+// ÁLLÍTÁS ↔ FORRÁS ŐR (2026-12-31, user: „ami hiba van, mindenre legyen szabály, vagy ez legyen automatikus”)
+//
+// A hivatalos forrással való összevetés 3. adagjában talált, élő cikkekben álló hibatípusok. Mindegyik elutasít
+// (core/auto-check-codes.js), a teszt a VALÓDI hibás mondatokkal fut; nyilvántartás: core/hiba-szabalyok.js.
+//   SILENCE_OVERCLAIM  „GitHub does not say which plan the app requires” — csak a bejegyzést olvastuk, a súgó megírja.
+//   SHARE_OF_REQUESTS  „Some creators went further: 29% combined…” — a 29% a KÉRÉSEK aránya, nem az embereké.
+//   THIRD_PARTY_PLAN   a Zapier blogja alapján állítottuk, hogy a Claude bővítményeihez fizetős csomag kell (nem kell).
+//   COUNT_TOO_NARROW   „Picsart now offers two AI video models” — a forrás szerint 150+ van, ez a két ÚJ.
+//   EXAMPLE_INCOMPLETE a mintakérésből hiányoztak a címkék, amelyeket a következő lépés eredményként várt.
+//   SCOPE_WIDER        „matters more than ever”, „tells you where AI video work is heading” — a forrásban nincs ilyen.
+// ===================================================================
+import { kiadoNevek } from './forras-hamis-hiany.js';
+
+const torzs = md => String(md || '').replace(/^---[\s\S]*?\n---/, '');
+const mondatok = md => torzs(md).split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+const CEG = '(?:GitHub|Google|OpenAI|Anthropic|Microsoft|Meta|Apple|Amazon|Picsart|Zapier|Adobe|ElevenLabs|Perplexity|Mistral|MiniMax|Moonshot|xAI|Nvidia|NVIDIA|Samsung|Canva)';
+
+// A cég egésze „nem mondja” ≠ a bejegyzés nem mondja: az előbbihez az összes súgólapját ismerni kellene.
+const HALLGAT = new RegExp(String.raw`(?<!['’]s )\b${CEG} (?:does not|doesn['’]t|did not|didn['’]t|has not said|hasn['’]t said)(?: (?:say|list|state|specify|mention|explain|spell out))?\b[^.]*\b(?:plans?|accounts?|subscriptions?|tiers?|countr(?:y|ies)|regions?|languages?)\b`);
+export const cegHallgat = md => mondatok(md).filter(m => HALLGAT.test(m));
+
+const EMBER = /\b(?:creators?|people|users|marketers|businesses|teachers|students|developers)\b/i;
+const KERES = /\b(?:requests?|prompts?|briefs?|generations?|clips?|videos? (?:requests?|prompts?))\b/i;
+/** Százalék, amelyet a cikk emberekre mond, a forrás viszont csak kérésekre. */
+export function keresbolEmber(md, forras) {
+  const f = String(forras || '').replace(/\s+/g, ' '), out = [];
+  if (!f) return out;
+  const fm = f.split(/(?<=[.!?])\s+/);
+  for (const m of mondatok(md)) for (const x of m.matchAll(/(\d+(?:\.\d+)?)\s?%/g)) {
+    const elott = m.slice(0, x.index);
+    if (!EMBER.test(elott) || KERES.test(elott)) continue;
+    // a „29% went further…” mondat alanya az előző mondatban van → azzal együtt nézzük
+    const hely = fm.map((s, i) => (new RegExp(String.raw`(?<![\d.])${x[1].replace('.', '\\.')}\s?%`).test(s) ? (fm[i - 1] || '') + ' ' + s : '')).filter(Boolean);
+    if (hely.length && hely.every(s => KERES.test(s) && !/\b(?:of|among) [^.%]{0,30}\b(?:creators|people|users|marketers|developers|teachers|students)\b|\bcreators who\b|%[^.]{0,25}\b(?:creators|people|users|marketers|developers|teachers|students)\b/i.test(s))) { out.push(m); break; }
+  }
+  return out;
+}
+
+const TERMEK_CEG = Object.freeze({ claude: ['claude', 'anthropic'], chatgpt: ['openai', 'chatgpt'], gemini: ['google'], copilot: ['github', 'microsoft'], perplexity: ['perplexity'], grok: ['xai', 'grok'] });
+const CSOMAG = /(?<!not )\b(?:requires?|needs?|only|available|included?|allows?|limited)\b[^.]*\b(?:paid|free|all|every|Pro|Plus|Team|Enterprise) (?:[a-z]+ )?plans?\b/;
+/** Más cég termékének csomagjáról mond tényt, úgy, hogy a termék gazdája nincs a források közt, és a mondat sem rá hivatkozik. */
+export function idegenCsomag(md, linkek) {
+  const kiadok = (linkek || []).map(kiadoNevek);
+  if (!kiadok.length || kiadok.some(k => !k.length)) return [];
+  const van = kiadok.flat();
+  return mondatok(md).filter(m => {
+    const t = m.match(/\b(Claude|ChatGPT|Gemini|Copilot|Perplexity|Grok)\b/);
+    if (!t || !CSOMAG.test(m)) return false;
+    const gazda = TERMEK_CEG[t[1].toLowerCase()];
+    return !gazda.some(g => van.includes(g)) && !/\b(?:Anthropic|OpenAI|Google|GitHub|Microsoft|xAI|Perplexity)['’]s (?:own |official )?(?:help|support|documentation|pricing)/.test(m);
+  });
+}
+
+const SZAM = { two: 2, three: 3, four: 4, five: 5, six: 6 };
+/** „X now offers two AI video models”, miközben a forrás sokkal több modellt említ. */
+export function szukKinalat(md, forras) {
+  const nagy = Math.max(0, ...[...String(forras || '').matchAll(/\b(\d{2,4})\+?\s(?:other |more )?(?:[\w-]+ ){0,2}(?:models?|voices|apps|templates|connectors)\b/g)].map(m => +m[1]));
+  return mondatok(md).filter(m => { const x = m.match(/\bnow (?:offers?|has) (two|three|four|five|six) (?!new\b|more\b|additional\b|other\b)(?:[\w-]+ ){0,3}(?:models|voices|apps|templates|connectors)\b/); return x && nagy > SZAM[x[1]] * 3; });
+}
+
+/** Az eredményként várt, idézőjeles címkék, amelyek az utasításfájlt létrehozó 💬 mintakérésben nem szerepelnek. */
+export function hianyosMinta(md) {
+  const t = torzs(md), minta = [...t.matchAll(/^.*💬.*$/gm)].map(m => m[0]).filter(s => /\bwith (?:these|the following) (?:instructions|rules)\b/i.test(s));
+  if (!minta.length) return [];
+  const vart = [...t.replace(/^.*💬.*$/gm, '').matchAll(/\b(?:should|must|will) (?:answer|reply|return|say|print) ["“]([^"”\n]{2,40}?)[.,]?["”]/g)].map(m => m[1]);
+  return [...new Set(vart)].filter(v => !minta.some(s => s.includes(v)));
+}
+
+const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b/i;
+export const tulzas = (md, forras) => mondatok(md).filter(m => { const x = m.match(TULZAS); return x && !String(forras || '').toLowerCase().includes(x[0].toLowerCase()); });
+
+/** Az Ellenőrző jelzései egy hírre. */
+export function allitasJelzesek(md, linkek, forras) {
+  const out = [], j = (kod, l, sz) => { if (l.length) out.push(`${kod}: ${sz} ${l.slice(0, 3).map(s => `"${s.slice(0, 160)}"`).join(' | ')}`); };
+  j('SILENCE_OVERCLAIM', cegHallgat(md), 'Only the announcement was read, so the article cannot say the whole company is silent. Drop the sentence or say "check the official help pages":');
+  j('SHARE_OF_REQUESTS', keresbolEmber(md, forras), 'The source gives a share of REQUESTS, the article turns it into a share of people:');
+  j('THIRD_PARTY_PLAN', idegenCsomag(md, linkek), 'Plan rules of another company\'s product, taken from a third-party blog. Drop them and send readers to the maker\'s help pages:');
+  j('COUNT_TOO_NARROW', szukKinalat(md, forras), 'This reads as if these were the only ones; the source mentions many more. Write "has added two more":');
+  j('SCOPE_WIDER', tulzas(md, forras), 'A sweeping claim that the source does not make:');
+  return out;
+}
+export function mintaJelzes(md) {
+  const h = hianyosMinta(md);
+  return h.length ? `EXAMPLE_INCOMPLETE: The example prompt that writes the instructions never mentions ${h.map(x => `"${x}"`).join(', ')}, yet a later step expects it as the answer. Put every rule and label into the example prompt.` : '';
+}

@@ -29,6 +29,7 @@ import {
   idegenIrasBeszivargas, hozzatoldottSajat
   , angolValasztKer, cimbolEltuntNev, elveszettGombok, forditottArany, mindenkinekTulzas, angolBirtokos
 } from '../../core/translation-guard.js';
+import { rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from '../../core/fordito-szoparok.js';   // 12-31: ismert félrefordítások
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
 import { applyFixes } from '../../core/hu-proofread.js';
 import { huAllandoJavit } from '../../core/hu-allando-hibak.js';   // 🇭🇺 12-31: jogosítványtábla → rendszámtábla
@@ -141,6 +142,9 @@ plato)". The reader has to find that name on the screen; a translated name alone
 "hivatalosan is elérhető", Spanish "ya está disponible de forma general" (never "mindenki számára elérhető" / "para todos").
 Never leave an English 's on a company name.
 
+TITLE OF A HELP ARTICLE named in the text: keep the original English title in quotation marks (your own translation of it may follow in
+parentheses), because the reader has to find that article.
+
 A PRODUCT NAME THAT IS ALSO AN ORDINARY WORD stays a name, in titles too: the assistant "Instinct" is never "ösztön" or "instinto".
 
 TITLES AND SUBTITLES: never translate word-for-word. Rewrite them as a NATIVE headline a local journalist would write — natural word order, correct grammar, instantly understandable. Watch out for English "your X" in generic statements: in many languages the natural form is the plain definite noun, not a possessive (e.g. Hungarian: "Your Cloud Services" → "a felhőszolgáltatások", NOT "felhőszolgáltatásaid(at)"). If a literal translation sounds odd or ambiguous, rephrase the meaning instead.
@@ -187,7 +191,9 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   const enTitle = fmValue(parts.fm, 'title');
   const enSub = fmValue(parts.fm, 'subtitle');
 
-  const prompt = `Translate the following into ${langName}. Use the exact output format (TITLE / SUBTITLE / BODY).\n\nTITLE: ${enTitle}\nSUBTITLE: ${enSub}\nBODY:\n${parts.body}`;
+  const nyelv = Object.keys(LANGS).find(k => LANGS[k] === langName) || '';
+  const szavak = szoparokPrompt(nyelv, markdown);
+  const prompt = `Translate the following into ${langName}. Use the exact output format (TITLE / SUBTITLE / BODY).${szavak ? `\n\nUse these translations:\n${szavak}` : ''}\n\nTITLE: ${enTitle}\nSUBTITLE: ${enSub}\nBODY:\n${parts.body}`;
   // 16000: a gemini-2.5-flash "gondolkodási" tokenjei IS ebbe a keretbe számítanak —
   // 6000-nél a hosszú (1200 szavas) útmutatóknál a látható fordítás csonkult (2026-07-03).
   const r = await ask(prompt, { agentName: AGENT_NAME, systemPrompt: SYSTEM, maxTokens });
@@ -229,6 +235,9 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   if (forditottArany(kesz)) return { reason: FAIL.WRONG_FOLD, cost: r.costUsd || 0 };
   if (mindenkinekTulzas(`${enSub}\n${parts.body}`, kesz)) return { reason: FAIL.FOR_EVERYONE, cost: r.costUsd || 0 };
   if (angolBirtokos(kesz)) return { reason: FAIL.ENGLISH_POSSESSIVE, cost: r.costUsd || 0 };
+  if (rosszSzopar(markdown, `title: ${title}\n${kesz}`, nyelv)) return { reason: FAIL.WORD_PAIR, cost: r.costUsd || 0 };
+  if (nyelv === 'hu' && kettosNevuto(kesz)) return { reason: FAIL.DOUBLE_POSTPOSITION, cost: r.costUsd || 0 };
+  if (eltuntSugocim(parts.body, body).length) return { reason: FAIL.HELP_TITLE, cost: r.costUsd || 0 };
   // NEM-FORDÍTÁS VÉDELEM (2026-07-25): a modell néha visszaadja az ANGOLT (nem
   // fordít) → angol csúszna a fordítás-slotba (10 ilyen es/fr cikk volt). Az angol
   // funkciószó-sűrűség jól elválik: JÓ fordítás ≤0.016, ANGOLUL-MARADT ~0.16.

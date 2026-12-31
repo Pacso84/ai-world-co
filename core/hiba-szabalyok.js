@@ -1,0 +1,35 @@
+// ===================================================================
+// HIBA → SZABÁLY NYILVÁNTARTÁS (2026-12-31, user: „ami hiba van, mindenre legyen szabály. Ezt jegyezzük fel valahol,
+// vagy ez legyen automatikus.”)
+//
+// Cikket kézzel CSAK a core/kezi-javitas.js javít, és az minden tételnél kér legalább egy kódot innen. Itt csak olyan kód
+// állhat, amelynek él az őre (`or`: fájl + a benne keresett név) és a tesztje (`teszt`: fájl + a benne keresett név):
+// a core/hiba-szabalyok.test.js minden futásnál megnézi. ÚJ HIBATÍPUS: előbb őr + teszt, utána egy sor ide, végül a javítás.
+// ===================================================================
+const F = 'core/forras-allitas.js', FT = 'core/forras-allitas.test.js', T = 'core/translation-guard.js', TT = 'core/translation-guard.test.js', P = 'core/fordito-szoparok.js', PT = 'core/fordito-szoparok.test.js', H = 'core/forras-hamis-hiany.js', HT = 'core/forras-hamis-hiany.test.js';
+export const HIBA_SZABALYOK = Object.freeze({
+  SILENCE_OVERCLAIM: { mi: 'a cikk szerint „a cég nem írja”, pedig csak a bejegyzést olvastuk', or: [F, 'cegHallgat'], teszt: [FT, 'SILENCE_OVERCLAIM'] },
+  SHARE_OF_REQUESTS: { mi: 'a kérések arányából az emberek aránya lett', or: [F, 'keresbolEmber'], teszt: [FT, 'SHARE_OF_REQUESTS'] },
+  THIRD_PARTY_PLAN: { mi: 'más cég termékének csomagjáról külső blog alapján állít', or: [F, 'idegenCsomag'], teszt: [FT, 'THIRD_PARTY_PLAN'] },
+  COUNT_TOO_NARROW: { mi: 'úgy hangzik, mintha csak ennyi lenne, pedig ezek az újak', or: [F, 'szukKinalat'], teszt: [FT, 'COUNT_TOO_NARROW'] },
+  EXAMPLE_INCOMPLETE: { mi: 'a mintakérésből hiányzik, amit a későbbi lépés vár', or: [F, 'hianyosMinta'], teszt: [FT, 'EXAMPLE_INCOMPLETE'] },
+  SCOPE_WIDER: { mi: 'többet állít, mint a forrás', or: [F, 'tulzas'], teszt: [FT, 'SCOPE_WIDER'] },
+  WORD_PAIR: { mi: 'ismert félrefordítás', or: [P, 'SZOPAROK'], teszt: [PT, 'rosszSzopar'] },
+  DOUBLE_POSTPOSITION: { mi: 'kétszer álló magyar névutó („kérésen keresztülük”)', or: [P, 'kettosNevuto'], teszt: [PT, 'kettosNevuto'] },
+  HELP_TITLE: { mi: 'a súgócikk eredeti címe eltűnt a fordításból', or: [P, 'eltuntSugocim'], teszt: [PT, 'eltuntSugocim'] },
+  NAME_IN_TITLE: { mi: 'a terméknév köznévként lefordítva', or: [T, 'cimbolEltuntNev'], teszt: [TT, 'cimbolEltuntNev'] },
+  UI_LABEL: { mi: 'eltűnt a gomb eredeti neve', or: [T, 'elveszettGombok'], teszt: [TT, 'elveszettGombok'] },
+  WRONG_FOLD: { mi: '„háromszorosára csökkent”', or: [T, 'forditottArany'], teszt: [TT, 'forditottArany'] },
+  FOR_EVERYONE: { mi: '„generally available” → „mindenki számára”', or: [T, 'mindenkinekTulzas'], teszt: [TT, 'mindenkinekTulzas'] },
+  ENGLISH_POSSESSIVE: { mi: 'angol birtokos rag a fordításban', or: [T, 'angolBirtokos'], teszt: [TT, 'angolBirtokos'] },
+  KNOWN_FALSE_CLAIM: { mi: 'ismert, cáfolt állítás', or: ['core/ismert-tevedesek.js', 'claude-code-csak-terminal'], teszt: ['core/ismert-tevedesek.test.js', 'Claude Code'] },
+  FALSE_UNKNOWN: { mi: 'hamis „nem közölték”', or: [H, 'hamisHiany'], teszt: [HT, 'hamisHiany'] },
+  WRONG_ANNOUNCER: { mi: 'rossz cég a bejelentő helyén', or: [H, 'rosszBejelento'], teszt: [HT, 'rosszBejelento'] }
+});
+
+/** Mi a baj egy javítási tétel hibakódjaival? Üres lista = rendben. */
+export function hianyzoSzabaly(tetel) {
+  const k = Array.isArray(tetel?.hibak) ? tetel.hibak : [];
+  if (!k.length) return [`${tetel?.slug}: nincs megadva, melyik szabály véd a hiba ellen (hibak: ['KÓD'])`];
+  return k.filter(x => !Object.hasOwn(HIBA_SZABALYOK, x)).map(x => `${tetel.slug}: a(z) ${x} hibatípushoz még nincs szabály — előbb őr + teszt, utána javítás`);
+}

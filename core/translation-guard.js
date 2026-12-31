@@ -154,6 +154,9 @@ export const FAIL = {
   WRONG_FOLD: 'fordított arány: „háromszorosára csökkent” (növekedést mond), helyesen harmadára',
   FOR_EVERYONE: 'a „generally available” kifejezésből „mindenki számára elérhető” lett, pedig csomaghoz vagy szervezethez kötött',
   ENGLISH_POSSESSIVE: 'angol birtokos rag (’s) maradt egy cégnéven a fordításban',
+  WORD_PAIR: 'ismert félrefordítás (core/fordito-szoparok.js)',
+  DOUBLE_POSTPOSITION: 'kétszer álló magyar névutó („kérésen keresztülük”)',
+  HELP_TITLE: 'a megnevezett súgócikk eredeti címe eltűnt a fordításból',
   FOREIGN_SCRIPT: 'kínai/japán/koreai írásjel szivárgott a fordításba',
   // 🛡️ 2026-11-24 (csalás-figyelő 7. rész): a csalás-hír példaüzenete széttört, megváltozott benne egy
   // kitalált domain/telefonszám, vagy angolul maradt (core/csalas-sablon.js forditasEgyezik)

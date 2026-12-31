@@ -66,6 +66,14 @@ export const BLOCKING_CODES = Object.freeze([
   // (core/forras-hamis-hiany.js). 18 régi cikkből 14-et kellett újraírni. Mérve: 377 élő hírből 2 jelzés.
   'WRONG_ANNOUNCER',
   'FALSE_UNKNOWN',
+  // 2026-12-31 (user: „ami hiba van, mindenre legyen szabály”): a forrás-összevetés 3. adagjának hibatípusai
+  // (core/forras-allitas.js). Mérve: 714 élő cikkből csak a valódi hibások jeleztek.
+  'SILENCE_OVERCLAIM',
+  'SHARE_OF_REQUESTS',
+  'THIRD_PARTY_PLAN',
+  'COUNT_TOO_NARROW',
+  'EXAMPLE_INCOMPLETE',
+  'SCOPE_WIDER',
   // MANY_UNKNOWNS (2026-12-29, user: „kellenek szabályok is, hogy ne forduljanak elő még egyszer!”): 3+ mondat csak azt írja,
   // mi nem ismert (Skydive: 9). Mérve: 379 élő hírből 0 jelzés a javítás után (core/hiany-halmozas.js).
   'MANY_UNKNOWNS',
@@ -212,6 +220,19 @@ const LESSON_TEXT = Object.freeze({
     'The article said something was not announced (release date, availability, plans, license), but the source stated it. '
     + 'Search the whole source before writing "the announcement does not say". If the source answers it, write the answer. '
     + 'Prices are the exception: leave the topic out without saying the price is unknown.',
+  SILENCE_OVERCLAIM:
+    'The article said a whole company "does not say" which plan or account is needed, but only the announcement was read. '
+    + 'The help pages often answer it. Leave the sentence out or send readers to the official help pages.',
+  SHARE_OF_REQUESTS:
+    'A percentage of requests or prompts was turned into a percentage of people. Keep the same subject as the source: "29% of requests", not "29% of creators".',
+  THIRD_PARTY_PLAN:
+    'Plan rules of another company\'s product were taken from a third-party blog. Leave them out and send readers to the help pages of the company that makes the product.',
+  COUNT_TOO_NARROW:
+    'The article sounded as if the new items were the only ones ("now offers two models"). When the source mentions many more, write "has added two more".',
+  EXAMPLE_INCOMPLETE:
+    'An example prompt left out rules or labels that a later step expects in the answer. A reader who copies the prompt must get the promised result, so put every rule and label into it.',
+  SCOPE_WIDER:
+    'The article made a sweeping claim the source does not make ("matters more than ever", "shows where the industry is heading", "works for any task"). Say only what the source supports and name whose data it is.',
   MANY_UNKNOWNS:
     'The article spent three or more sentences on what the announcement does not say. Readers learn nothing from that. '
     + 'Write what the source does say and leave the rest out; with too little material, write a short news piece instead of a how-to.',
@@ -295,6 +316,12 @@ const HU_NEV = Object.freeze({
   SOURCE_TOPIC_MISMATCH: 'a cikk másról szól, mint a forrása',
   WRONG_ANNOUNCER: 'rossz cég a bejelentő helyén',
   FALSE_UNKNOWN: 'hamis „nem közölték” állítás',
+  SILENCE_OVERCLAIM: '„a cég nem írja” állítás, pedig csak a bejegyzést olvastuk',
+  SHARE_OF_REQUESTS: 'a kérések arányából az emberek aránya lett',
+  THIRD_PARTY_PLAN: 'csomag-állítás külső blog alapján',
+  COUNT_TOO_NARROW: 'úgy hangzik, mintha csak ennyi lenne',
+  EXAMPLE_INCOMPLETE: 'hiányos mintakérés',
+  SCOPE_WIDER: 'a forrásnál többet állít',
   MANY_UNKNOWNS: 'túl sok „nem közölték” mondat',
   PLAN_NOT_NAMED: 'a cikk nem írja le, melyik csomag kell hozzá',
   UI_NOT_IN_SOURCE: 'a forrásban nem szereplő gomb- és menünevek',

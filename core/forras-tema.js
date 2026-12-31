@@ -26,6 +26,7 @@
 // SOHA ne állítson meg semmit — JOGTISZTA FORRÁSOK alapelv.
 // ===================================================================
 
+import { allitasJelzesek, mintaJelzes } from './forras-allitas.js';
 import { readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -199,12 +200,15 @@ export function forrasHirJelzesek(writerData, forrasSzoveg) {
   const tema = forrasTemaJelzes(writerData, forrasSzoveg);
   if (tema) out.push(tema);
   const m = writerData?._meta || {};
+  const minta = mintaJelzes(writerData?.article_markdown);   // 12-31: hiányos mintakérés — útmutatónál is
+  if (minta) out.push(minta);
   if (utmutatoE('', writerData || {}) || m.source_id === 'aiworld-editorial') return out;
   const hiany = hianyJelzes(writerData?.article_markdown);   // 12-29: 3+ „nem közölték” mondat (core/hiany-halmozas.js)
   if (hiany) out.push(hiany);
   const csomag = csomagHianyJelzes(writerData?.article_markdown, forrasSzoveg);   // 12-29: a forrás csomaghoz köti, a cikk nem szól róla
   if (csomag) out.push(csomag);
   out.push(...hamisHianyJelzesek(writerData?.article_markdown, (m.source_links || []).length ? m.source_links : [m.source_link], forrasSzoveg));
+  out.push(...allitasJelzesek(writerData?.article_markdown, (m.source_links || []).length ? m.source_links : [m.source_link], forrasSzoveg));   // 12-31
   if (Array.isArray(m.source_text_via) && !m.source_text_via.every(v => TELJES_VIA.has(v))) return out;
   const f = forrasbanNemLevoFeliratok(writerData?.article_markdown, forrasSzoveg);
   if (f.hianyzo.length >= MIN_HIANYZO_FELIRAT) {

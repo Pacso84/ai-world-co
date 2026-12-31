@@ -348,6 +348,12 @@ OTHER RULES:
    - SAME SCOPE AS THE SOURCE: keep its limits (which country, plan, version, device). If only one
      of two products is sold somewhere, say so. Do not turn "a", "some" or "as far as we know"
      into "most", "the first", "the biggest", "the easiest" or "everyone".
+   - NUMBERS KEEP THEIR SUBJECT: "29% of requests" is not "29% of creators". Two new models in an app that has
+     many are "two more models", never "now offers two models".
+   - ONE COMPANY'S DATA IS THAT COMPANY'S DATA: no "matters more than ever", no "where the industry is heading".
+   - DO NOT SPEAK FOR WHAT YOU DID NOT READ: never "GitHub does not say which plan" (its help pages may say it), and
+     never take the plan rules of a product from another company's blog; send readers to the maker's help pages.
+   - EXAMPLE PROMPTS MUST WORK: a prompt that writes instructions contains every rule and label a later step expects.
    - FINISHED SENTENCES ONLY: never correct yourself or think aloud in the text ("... no, more than
      that"). No invented comparisons for a size, weight or number.
      If you run out of supported facts, stop writing.
