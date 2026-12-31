@@ -1,0 +1,19 @@
+// 🇭🇺 A 2026-12-31-i átnézés valódi hibái. Ingyenes.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { huAllandoJavit } from './hu-allando-hibak.js';
+const j = s => huAllandoJavit(s).text;
+assert.equal(j('elrejthetsz jogosítványtáblát, képernyőt'), 'elrejthetsz rendszámtáblát, képernyőt');
+assert.equal(j('## Jogosítványtábla, képernyő'), '## Rendszámtábla, képernyő');
+assert.equal(j('kerülhetnek, az tárgyak pedig'), 'kerülhetnek, a tárgyak pedig');
+assert.equal(j('emlékeztetőket, mint a „itt tarts szünetet”'), 'emlékeztetőket, mint az „itt tarts szünetet”');
+for (const jo of ['az történt, hogy', 'az a tárgy', 'mutasd meg a jogosítványodat', 'a „tedd ezt” kérés', 'a „use” szó', 'a „Allow” gomb'])
+  assert.equal(j(jo), jo, 'jogos szöveg: ' + jo);
+assert.match(readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8').replace(/^\s*\/\/.*$/gm, ''), /huAllandoJavit\(/, 'nincs bekötve a fordítóba');
+const dir = new URL('../content/translations/', import.meta.url), rossz = [];
+for (const f of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+  const { hu } = JSON.parse(readFileSync(new URL(encodeURIComponent(f), dir), 'utf-8'));
+  if (typeof hu === 'string' && huAllandoJavit(hu).db) rossz.push(f);
+}
+assert.deepEqual(rossz, [], 'élő magyar szövegben állandó hiba');
+console.log('✅ hu-allando-hibak.test: mind rendben');

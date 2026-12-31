@@ -31,6 +31,7 @@ import {
 } from '../../core/translation-guard.js';
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
 import { applyFixes } from '../../core/hu-proofread.js';
+import { huAllandoJavit } from '../../core/hu-allando-hibak.js';   // 🇭🇺 12-31: jogosítványtábla → rendszámtábla
 import { loadStore as loadHuStore } from '../../core/hu-review.js';
 import { orderForTranslation, pruneFails } from '../../core/translation-queue.js';
 import { fileHandback, sourceDefect } from '../../core/handback.js';
@@ -545,6 +546,7 @@ async function main() {
         // MIÉRT JAVÍTUNK ÉS NEM BUKTATUNK: a bukás újrapróbát jelent, és ha az
         // is elbukik, ANGOL szöveg marad kint a magyar oldalon. Az rosszabb.
         if (code === 'hu') {
+          szoveg = huAllandoJavit(szoveg).text;
           try {
             const r = applyFixes(szoveg, loadHuStore());
             if (r.fixed.length) {
