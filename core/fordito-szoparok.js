@@ -114,7 +114,11 @@ export const SZOPAROK = Object.freeze([
   { en: /\bAccessibility Assistant\b/, nev: 'Accessibility Assistant', l: 'hu', rossz: /Kisegítő lehetőségek asszisztens/, jo: 'Akadálymentességi segéd', pelda: 'a Kisegítő lehetőségek asszisztense' },
   { en: /\bCheck Accessibility\b/, nev: 'Check Accessibility', l: 'hu', rossz: /Kisegítő lehetőségek ellenőrzés/, jo: 'Akadálymentesség ellenőrzése', pelda: 'válaszd a Kisegítő lehetőségek ellenőrzése lehetőséget' },
   { en: /\brelight/i, nev: 'relight', l: 'hu', rossz: /átvilágít/, jo: 'a fények átállítása', pelda: 'A Picsart átvilágító sablonjai' },
-  { en: /\bAI Mode\b/, nev: 'AI Mode', l: 'hu', rossz: /AI Mode/, jo: 'AI-mód (a Kereső AI-módja)', pelda: 'a Keresés AI Mode funkciójában' }
+  { en: /\bAI Mode\b/, nev: 'AI Mode', l: 'hu', rossz: /AI Mode/, jo: 'AI-mód (a Kereső AI-módja)', pelda: 'a Keresés AI Mode funkciójában' },
+  { en: /\bword errors?\b/i, nev: 'word error', l: 'hu', rossz: /szöveghib/, jo: 'szóhiba', pelda: '27%-kal kevesebb szöveghibát vét' },
+  { en: /\bopen[- ]sourc(?:e|ing)\b[^.\n]{0,60}\bdataset/i, nev: 'open source (dataset)', l: 'hu', rossz: /nyílt forráskódúvá/, jo: 'nyilvánosan elérhetővé teszi az adatkészletet', pelda: 'hamarosan nyílt forráskódúvá teszi' },
+  { en: /\bHelp me write\b/i, nev: 'Help me write (Gmail)', l: 'es', rossz: /Help me write/, jo: 'Ayúdame a escribir', pelda: '- **Help me write** redacta un correo' },
+  { en: /^(?![\s\S]*\bSkills in Gemini in Chrome)[\s\S]*?(?:\b(?:Gemini|Workspace)\b[^.\n]{0,60}\bskills?\b|\bskills?\b[^.\n]{0,60}\b(?:Gemini|Workspace)\b)/i, nev: 'skill (Gemini, Workspace)', l: 'es', rossz: /(?<!["\/-]|Share )\b[Ss]kills?\b(?!\.md)|"[Ss]kills?"(?=\s)/, jo: 'en la ayuda en español: habilidad, habilidades', pelda: 'Qué son las Skills en Google Workspace' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

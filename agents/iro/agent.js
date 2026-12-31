@@ -354,6 +354,9 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     If the source page starts with "Update on <date>", use the newest state: the update beats the original text below it.
+     A new name or an ad campaign is not a launch. If the product already existed, say it has a new name.
+     When one post covers all users and another only some editions, keep the two limits apart and name both.
      When two posts share one article, do not mix them: a new model in Search does not mean the same model runs in Chrome unless the source says so.
      Say what else the reader needs: a compatible phone, an account, an internet connection. If the product is sold in two countries, name both.
      Before you call something a partner, check whether it is the company's own product. If you name the partners, name them all.

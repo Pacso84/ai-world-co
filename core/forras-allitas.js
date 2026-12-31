@@ -357,6 +357,26 @@ export const cimkeCsakJavaslat = (md, forras) => (/\bautomatically appl(?:y|ied)
 export const gyorsabbKozel = md => { const x = String(md || '').match(/^(?:title|subtitle):.*\babout (\d+) (seconds|minutes|hours)\b.*$/m); return x && new RegExp('\\bunder ' + x[1] + ' ' + x[2]).test(torzs(md)) ? [x[0]] : []; };
 /** 22. adag: „According to ByteDance, it keeps images steady…”, pedig ezt a Picsart írta le a saját szavaival */
 export const byteDancePicsart = (md, linkek) => ((linkek || []).length && linkek.every(l => /picsart\.com/.test(String(l))) ? mondatok(md).filter(m => /\bAccording to ByteDance\b|\bByteDance says (?:it built|Seed\w+ \d(?:\.\d)? is designed)\b/.test(m)) : []);
+/** 23. adag: „The announcement does not list which consumer apps have adopted Scribe”, pedig a forrás megnevezi: „also powers ElevenAI, our app” */
+export const appFelsorolas = (md, forras) => (/\bpowers [A-Z]\w+ ?, our app\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:does not|doesn['’]t) (?:list|say|name) which [^.]*\bapps?\b/i.test(m)) : []);
+/** 23. adag: „AWS has launched AWS Quick”: a forrás névváltásról és márkakampányról szól („we're now AWS Quick”), nem új termékről */
+export const nevvaltasIndulas = (md, forras) => { const n = (String(forras || '').match(/\bwe['’]re now ([A-Z]\w+(?: [A-Z]\w+)*)/) || [])[1]; return n ? (String(md || '').match(new RegExp('\\b(?:has launched|launches|introduces|its new tool,) ' + n + '\\b[^.\\n]*', 'g')) || []) : []; };
+/** 23. adag: „IT admins cannot read chat transcripts”: a forrásban csak annyi áll, hogy a beszélgetések privátak */
+export const adminNemOlvas = (md, forras) => (!forras || /\badmin[^.]{0,80}\b(?:read|see|view|access)|\b(?:read|see|view|access)[^.]{0,80}\badmin/i.test(forras) ? [] : mondatok(md).filter(m => /\badmin\w* (?:cannot|can['’]t|can not) (?:read|see|view)\b/i.test(m)));
+/** 23. adag: a forrás tetején frissítés: november 19. óta az USA-n kívüli cégek is; a cikk még csak az USA-t írja */
+export const kesobbiBovites = (md, forras) => { const x = String(forras || '').match(/\bUpdate on [^:]{5,30}: [^.]*(?:\.S\.)?[^.]*\boutside the U\.S\. are now eligible\b/); return x && !/\boutside the (?:U\.S\.|United States)/i.test(torzs(md)) ? [x[0]] : []; };
+/** 23. adag: a Chat-ütemező csak Business Standard/Plus, Enterprise Standard/Plus… kiadásban van; a cikk minden Workspace-felhasználót sejtet */
+export const elofizetesFajta = (md, forras) => (/\bAvailability Business: Business Standard and Plus\b/.test(String(forras || '')) && !/\b(?:Business|Enterprise) (?:Standard|Plus)\b|\beditions?\b|\bpaid\b|\beligible\b/i.test(torzs(md)) ? ['Business Standard and Plus'] : []);
+/** 23. adag: „Gemini Intelligence is spreading …, and its Gmail and Chat tools”: a Gmail- és Chat-funkció nem a telefonos Gemini Intelligence része */
+export const intelligenceGmail = md => String(md || '').match(/^(?:title: |# ).*\bGemini Intelligence Adds to\b.*\b(?:Gmail|Google Chat)\b.*$|\bGemini Intelligence\b[^.\n]*\bits (?:Gmail|Chat)\b[^.\n]*/gm) || [];
+/** 23. adag: „it puts you in charge of the facts ChatGPT shows about you”: a forrás szerint a cég csak információt ad meg */
+export const iranyitasIgeret = md => mondatok(md).filter(m => /\bputs you in (?:charge|control) of (?:the facts|what) \w+ (?:shows|says)\b/i.test(m));
+/** 23. adag: „Check with your admin, since they control the Gmail features”: a forrás szerint a felhasználó is kikapcsolhatja */
+export const csakAdminDont = (md, forras) => (/\bcan be disabled by the user\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\badmin\b[^.]*\bsince they control\b/i.test(m)) : []);
+/** 23. adag: készséget létrehozni csak a weben lehet, a cikk nem írja */
+export const csakWebenKeszul = (md, forras) => { const x = String(forras || '').match(/\bCreating, [^.]{3,80} are available on the web\b/); return x && !/\b(?:on the web|browser)\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 23. adag: egy bekezdésben kétszer: „now part of the real-time model for the first time … also brings diarization to realtime transcription for the first time” */
+export const ketszerElsoKent = md => torzs(md).split('\n').filter(b => (b.match(/\bfor the first time\b/gi) || []).length > 1);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -484,6 +504,16 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', cimkeCsakJavaslat(md, forras), "The source says the label is applied automatically, not suggested:");
   j('SCOPE_WIDER', gyorsabbKozel(md), "The subtitle and the text give the number differently. Use the source wording in both:");
   j('CLAIM_BY_OTHER', byteDancePicsart(md, linkek), "This is Picsart's description. Write \"Picsart says\":");
+  j('SCOPE_WIDER', appFelsorolas(md, forras), "The source names an app that uses it. Name it instead of saying it is not listed:");
+  j('SCOPE_WIDER', nevvaltasIndulas(md, forras), "The source describes a new name, not a launch. Say the product now has this name:");
+  j('SCOPE_WIDER', adminNemOlvas(md, forras), "The source does not say this about admins. Remove it:");
+  j('SCOPE_WIDER', kesobbiBovites(md, forras), "The source was updated: businesses outside the U.S. are now eligible. Say so:");
+  j('ACCESS_TOO_WIDE', elofizetesFajta(md, forras), "The source limits this to certain Workspace editions. Name them:");
+  j('SCOPE_WIDER', intelligenceGmail(md), "Gemini Intelligence is for devices. The Gmail and Chat tools are separate Gemini features:");
+  j('SCOPE_WIDER', iranyitasIgeret(md), "The source only says businesses can provide information. Do not promise control:");
+  j('SCOPE_WIDER', csakAdminDont(md, forras), "The source says users can turn this off themselves. Say so:");
+  j('SCOPE_WIDER', csakWebenKeszul(md, forras), "The source says creating is available on the web. Tell the reader:");
+  j('SCOPE_WIDER', ketszerElsoKent(md), "The paragraph says the same news twice. Keep one:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

@@ -384,6 +384,28 @@ assert.equal(db('gyorsabbKozel', "subtitle: \"It can make 4K pictures in under 1
 assert.equal(db('byteDancePicsart', "According to ByteDance, it keeps images steady across many edits.", ["https://picsart.com/blog/x/"]), 1);
 assert.equal(db('byteDancePicsart', "ByteDance says that in its own blind tests, the model beat the previous version.", ["https://picsart.com/blog/x/"]), 0);
 
+// 23. ADAG — a valódi hibás mondatok
+assert.equal(db('appFelsorolas', "The announcement does not list which consumer apps have adopted Scribe.", "Scribe v3 also powers ElevenAI , our app for meeting notes and dictation."), 1);
+assert.equal(db('appFelsorolas', "It also powers ElevenAI, the company app for meeting notes.", "Scribe v3 also powers ElevenAI , our app for meeting notes and dictation."), 0);
+assert.equal(db('nevvaltasIndulas', "Amazon Web Services (AWS) has launched AWS Quick, an AI workspace.", "That commitment is also why we’re now AWS Quick, a name that signals security."), 1);
+assert.equal(db('nevvaltasIndulas', "AWS Quick is the new name of an AI workspace built only for work.", "That commitment is also why we’re now AWS Quick, a name that signals security."), 0);
+assert.equal(db('adminNemOlvas', "AWS also says your conversations are private, IT admins cannot read chat transcripts.", "Your data is yours, and your conversations are private."), 1);
+assert.equal(db('adminNemOlvas', "AWS also says your conversations are private.", "Your data is yours, and your conversations are private."), 0);
+assert.equal(db('kesobbiBovites', "Business Agents are currently available to eligible businesses in the United States.", "Update on November 19, 2026: Ecommerce and online service businesses based outside the U.S. are now eligible to claim their business."), 1);
+assert.equal(db('kesobbiBovites', "Since November 19, businesses outside the U.S. can publish one too.", "Update on November 19, 2026: Ecommerce and online service businesses based outside the U.S. are now eligible to claim their business."), 0);
+assert.equal(db('elofizetesFajta', "In Google Chat, Gemini can now spot when someone suggests meeting.", "Availability Business: Business Standard and Plus Enterprise: Enterprise Standard and Plus"), 1);
+assert.equal(db('elofizetesFajta', "It is limited to Business Standard and Plus.", "Availability Business: Business Standard and Plus Enterprise: Enterprise Standard and Plus"), 0);
+assert.equal(db('intelligenceGmail', "Gemini Intelligence is spreading to more phones, and its Gmail and Chat tools are reaching more users.", ""), 1);
+assert.equal(db('intelligenceGmail', "Gemini Intelligence is spreading to more phones. Separately, Gemini tools in Gmail are reaching more users.", ""), 0);
+assert.equal(db('iranyitasIgeret', "It puts you in charge of the facts ChatGPT shows about you.", ""), 1);
+assert.equal(db('iranyitasIgeret', "It lets you give ChatGPT accurate details about your company.", ""), 0);
+assert.equal(db('csakAdminDont', "Check with your admin, since they control the Gmail features.", "These features will be ON by default and can be disabled by the user."), 1);
+assert.equal(db('csakAdminDont', "You can turn them off yourself, and your admin can too.", "These features will be ON by default and can be disabled by the user."), 0);
+assert.equal(db('csakWebenKeszul', "You can create, test, and share skills in Workspace Studio.", "Creating, editing, testing, and sharing skills are available on the web."), 1);
+assert.equal(db('csakWebenKeszul', "You can only create skills on the web.", "Creating, editing, testing, and sharing skills are available on the web."), 0);
+assert.equal(db('ketszerElsoKent', "Diarization is now part of the real-time model for the first time. Live also brings diarization to realtime transcription for the first time.", ""), 1);
+assert.equal(db('ketszerElsoKent', "Diarization is now part of the real-time model for the first time.", ""), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
