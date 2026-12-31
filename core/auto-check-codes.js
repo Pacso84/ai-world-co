@@ -76,6 +76,7 @@ export const BLOCKING_CODES = Object.freeze([
   'SCOPE_WIDER',
   'CLAIM_BY_OTHER',    // 12-31, 4. adag: két cégnek tulajdonított állítás, letagadott külső mérés
   'ACCESS_TOO_WIDE',   // 12-31, 4. adag: a Keresőben csak előfizetőknek jár
+  'DUPLICATE_LABEL',   // 12-31, 5. adag: kétszer álló „If you already use it” pont
   // MANY_UNKNOWNS (2026-12-29, user: „kellenek szabályok is, hogy ne forduljanak elő még egyszer!”): 3+ mondat csak azt írja,
   // mi nem ismert (Skydive: 9). Mérve: 379 élő hírből 0 jelzés a javítás után (core/hiany-halmozas.js).
   'MANY_UNKNOWNS',
@@ -236,7 +237,10 @@ const LESSON_TEXT = Object.freeze({
   CLAIM_BY_OTHER:
     'Credit a claim only to the company that made it in the source, and name an outside tester when the source names one.',
   ACCESS_TOO_WIDE:
-    'When the source gives a feature to subscribers only in one place (for example AI Mode in Google Search), say so next to that place.',
+    'When the source gives a feature to subscribers only in one place (for example AI Mode in Google Search), say so next to that place. '
+    + 'Name the plans the source names: "paid plans" is wrong when a paid plan such as Go is left out, and "Education" is wrong when only Education Plus gets it.',
+  DUPLICATE_LABEL:
+    'The article used the same reader label twice ("If you already use it") or left an editing note such as "(as a second note)" in the text. Use each label once and merge what belongs together.',
   SCOPE_WIDER:
     'The article made a sweeping claim the source does not make ("matters more than ever", "shows where the industry is heading", "works for any task"). Say only what the source supports and name whose data it is.',
   MANY_UNKNOWNS:
@@ -330,6 +334,7 @@ const HU_NEV = Object.freeze({
   CLAIM_BY_OTHER: 'más cégnek tulajdonított állítás',
   ACCESS_TOO_WIDE: 'csak előfizetőknek jár, a cikk nem írja',
   SCOPE_WIDER: 'a forrásnál többet állít',
+  DUPLICATE_LABEL: 'kétszer szereplő pont',
   MANY_UNKNOWNS: 'túl sok „nem közölték” mondat',
   PLAN_NOT_NAMED: 'a cikk nem írja le, melyik csomag kell hozzá',
   UI_NOT_IN_SOURCE: 'a forrásban nem szereplő gomb- és menünevek',

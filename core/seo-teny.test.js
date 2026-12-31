@@ -12,6 +12,8 @@ assert.deepEqual(kod('Google added Ask Gemini in Chat on August 26, 2026.'), [])
 assert.deepEqual(kod('Kimi says API access is coming soon.'), ['SEO_HAMAROSAN']);
 assert.deepEqual(kod('It uses over 40% fewer output tokens.', 'It uses 30% fewer output tokens.'), ['SEO_SZAM']);
 assert.deepEqual(kod('Five apps, 10 steps and 1,000 photos.', 'five apps, ten steps, 1000 photos'), []);
+assert.deepEqual(kod('Paid ChatGPT plans on iOS and Android can add live camera video.', 'Free and Go are not on the list.'), ['SEO_CSOMAG']);
+assert.deepEqual(kod('ChatGPT Plus and Pro can add live camera video.', 'Free and Go are not on the list.'), []);
 // bekötve: az író kapujában és a buildnél is
 assert.ok(seoKapuk({ cim: 'What Kimi K3.2 Flash Can Do', leiras: 'Kimi says API access is coming soon.', cikkMd: 'x' }).some(h => h.startsWith('SEO_HAMAROSAN')));
 const md = 'Picsart banner upload size 2560';

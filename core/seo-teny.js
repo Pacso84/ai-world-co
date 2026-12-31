@@ -6,6 +6,7 @@
 //   SEO_FORRAS     „The source cites 2560 × 1440…” — az olvasó nem tudja, mi az a forrás; a cég nevét kell írni
 //   SEO_LEJART     „Google is adding … on August 26, 2026” — a nap elmúlt, a mondat mégis jövőt ígér
 //   SEO_HAMAROSAN  „API access is coming soon” — a leírás hónapokig kint van
+//   SEO_CSOMAG     „Paid ChatGPT plans can …” — a cikk szerint a Go (szintén fizetős) kimarad
 //   SEO_SZAM       a leírás száma nincs (már) a cikkben
 // Két helyen fut: az SEO-író kapujában (core/seo-kapuk.js seoKapuk) és a buildnél (keresoFej) — ott a hibás pár
 // helyett a cikk saját címe és leírása megy ki.
@@ -20,6 +21,7 @@ export function seoTenyHibak(cim, leiras, cikkMd, most = new Date()) {
   const nap = [...l.matchAll(new RegExp(`\\b(?:${HONAP}) \\d{1,2}, 20\\d\\d`, 'g'))].map(m => new Date(m[0]));
   if (nap.some(d => d < most) && /\b(?:will|(?:is|are) (?:adding|coming|launching|rolling out)|plans? to)\b/.test(l)) hibak.push('SEO_LEJART: a dátum elmúlt, a mondat mégis jövőben beszél');
   if (/\bcoming soon\b|\bwill soon\b/i.test(l)) hibak.push('SEO_HAMAROSAN: a leírás hónapokig kint van, a „soon” elavul');
+  if (/\bpaid (?:ChatGPT )?plans?\b/i.test(l) && /\bFree and Go\b/.test(String(cikkMd || ''))) hibak.push('SEO_CSOMAG: a Go is fizetős, mégsem kapja meg — a csomagokat nevezd meg');
   const c = String(cikkMd || '').toLowerCase().replace(/[*_`]/g, '');
   const hiany = (l.match(/\d+(?:[.,]\d+)*/g) || []).filter(x => !c.includes(x) && !c.includes(x.replace(/,/g, '')) && !(SZAMSZO[+x] && new RegExp(`\\b${SZAMSZO[+x]}\\b`).test(c)));
   if (cikkMd && hiany.length) hibak.push(`SEO_SZAM: ez a szám nincs a cikkben: ${[...new Set(hiany)].join(', ')}`);

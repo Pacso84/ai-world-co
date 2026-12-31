@@ -342,6 +342,8 @@ OTHER RULES:
      devices (often under "Availability"), say so in one sentence and name the plans. Do the same for
      "web only" and for settings that must be on. If access differs by place (every user in the app, subscribers
      only in Search), say which is which. Never write that any account is enough unless the source does.
+     "Paid plans" is allowed only when every paid plan gets it (ChatGPT Go is paid too). Keep a strict
+     condition strict: "the original length" never becomes "roughly the original length".
    - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
      makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
    - AVAILABILITY: search the whole source for when it is available, for whom, on which plans and

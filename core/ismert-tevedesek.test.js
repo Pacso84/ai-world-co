@@ -630,6 +630,7 @@ await t('💼 12-29 Claude 1. adag: projekt az ingyenesben is, memória, telefon
   van('claude-code-magatol-dolgozik', "Claude Code usually asks for your permission before it edits or moves files, and it may show you each action and wait for a yes.", 'en');
   van('claude-code-magatol-dolgozik', "A Claude Code általában engedélyt kér, mielőtt fájlokat módosítana vagy helyezne át.", 'hu');
   van('claude-code-magatol-dolgozik', "Claude Code normalmente te pedirá permiso antes de editar o mover archivos.", 'es');
+  van('figyelolista-csak-nem-sajat', '**custom watchlists** (lists of stocks you want to follow without owning them).', 'en');
   van('claude-code-csak-egy-mappa', "It needs a Claude account with access to Claude Code, and it can only see the folder you open it in.", 'en');
   van('claude-code-csak-egy-mappa', "Ehhez olyan Claude-fiókra van szükséged, amelyben elérhető a Claude Code, és az eszköz csak azt a mappát látja, amelyben megnyitod.", 'hu');
   van('claude-artifact-nem-mentodik', "The Artifacts view shows your work. If you close the browser tab or start a new chat, your creation won't be saved automatically.", 'en');

@@ -60,6 +60,16 @@ const mindharom = (mind, nem = []) => ({ en: { mind: [...mind, MEGSZUNT.en], nem
  */
 export const TEVEDESEK = [
   {
+    id: 'figyelolista-csak-nem-sajat',
+    leiras: 'Figyelőlista (watchlist): „csak olyan részvény, amely nincs meg” — bármilyen részvény rátehető, a saját is; amit az olvasó választ (support.google.com/finance, 12-31).',
+    javitas: 'A watchlist holds any stocks you want to follow, whether or not you own them.',
+    nyelvek: {
+      en: { mind: [/watchlists?/iu, /want to follow without owning them/iu] },
+      hu: { mind: [/figyelőlist/iu, /amelyekkel (?:még )?nem rendelkezel/iu] },
+      es: { mind: [/listas? de seguimiento/iu, /sin tenerlas en propiedad/iu] }
+    }
+  },
+  {
     id: 'alexa-plus-fizetos',
     leiras: 'Az Alexa+ „fizetős előfizetés / szolgáltatás”, a Prime említése nélkül — az USA-ban a Prime része, Prime nélkül havi 19,99 dollár (aboutamazon.com; 10-29, 10-31).',
     nyelvek: {

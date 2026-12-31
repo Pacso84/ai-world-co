@@ -26,7 +26,18 @@ export const SZOPAROK = Object.freeze([
   { en: /\bjoin(?:ing|s|ed)? (?:OpenAI|Google|Anthropic|Microsoft)\b/, nev: 'joining (a company) for a launch', l: 'hu', rossz: /csatlakozik az? (?:OpenAI|Google|Anthropic|Microsoft)-?ho?[zö]/i, jo: 'részt vesz … bevezetésében', pelda: 'csatlakozik az OpenAI-hoz a ChatGPT for Marketing bevezetésekor' },
   { en: /\bjoin(?:ing|s|ed)? (?:OpenAI|Google|Anthropic|Microsoft)\b/, nev: 'joining (a company) for a launch', l: 'es', rossz: /(?:uniendo|une) a (?:OpenAI|Google|Anthropic|Microsoft)/, jo: 'participa en el lanzamiento de …', pelda: 'Dropbox dice que se está uniendo a OpenAI' },
   { en: /\bfollow-up emails?\b/i, nev: 'follow-up email', l: 'hu', rossz: /utókövető e-mail/i, jo: 'a megbeszélés utáni e-mail', pelda: 'vázlatos jegyzetek átalakítása egy utókövető e-mailé' },
-  { en: /\bphotos in the moment\b/i, nev: 'photos in the moment', l: 'hu', rossz: /pillanatnyi fotó/i, jo: 'az adott pillanatban készült fotók', pelda: 'funkcióval pillanatnyi fotókat oszthatsz meg' }
+  { en: /\bphotos in the moment\b/i, nev: 'photos in the moment', l: 'hu', rossz: /pillanatnyi fotó/i, jo: 'az adott pillanatban készült fotók', pelda: 'funkcióval pillanatnyi fotókat oszthatsz meg' },
+  { en: /\bearlier this year\b/i, nev: 'earlier this year', l: 'hu', rossz: /az év elején/i, jo: 'idén korábban', pelda: 'miután az év elején Androidon is megjelent' },
+  { en: /\bearlier this year\b/i, nev: 'earlier this year', l: 'es', rossz: /a principios de (?:este )?año/i, jo: 'hace unos meses', pelda: 'después de debutar en Android a principios de este año' },
+  { en: /\bpitch\b/i, nev: 'pitch (a type of video or talk)', l: 'hu', rossz: /bemutatkozó (?:anyag|videó|előadás)/i, jo: 'termék- vagy ötletbemutató (pitch)', pelda: 'összefoglaló, bemutatkozó anyag vagy lépésről lépésre' },
+  { en: /\bturn-taking\b/i, nev: 'turn-taking', l: 'es', rossz: /respetar los turnos/i, jo: 'los turnos al hablar', pelda: 'Por qué es importante respetar los turnos' },
+  { en: /\b(?:will not|won['’]t|not) drain/i, nev: 'a dishwasher that will not drain', l: 'hu', rossz: /nem ürítő/i, jo: 'amely nem engedi le a vizet', pelda: 'Mutass neki egy nem ürítő mosogatógépet' },
+  { en: /\bstay in control\b/i, nev: 'you stay in control', l: 'hu', rossz: /maradsz irányításban/i, jo: 'te irányítasz', pelda: 'Te maradsz irányításban.' },
+  { en: /\bcreator platforms?\b/i, nev: 'creator platforms', l: 'hu', rossz: /alkotói oldal/i, jo: 'alkotói platformok', pelda: 'Videós és alkotói oldalaknak, amelyek' },
+  { en: /\bon camera\b/i, nev: 'on camera', l: 'hu', rossz: /\p{L}+ni a kamerában/iu, jo: 'a kamera előtt', pelda: 'szeretnének minden nyelven megszólalni a kamerában' },
+  { en: /\bshort[- ]dramas?\b/i, nev: 'short drama', l: 'es', rossz: /series cortas/i, jo: 'dramas cortos', pelda: 'Equipos de medios y de series cortas' },
+  { en: /\bmid-century\b/i, nev: 'mid-century (design style)', l: 'hu', rossz: /századközepi/i, jo: 'az 1950-es évek letisztult stílusa (mid-century)', pelda: 'stílus és a századközepi minimalizmus' },
+  { en: /\bApp\b/, nev: '… App (in a title)', l: 'hu', csakCim: true, rossz: /új Google Finance iOS/, jo: 'a Google Finance új alkalmazása', pelda: 'Mit kínál az új Google Finance iOS-en, és kinek lehet hasznos?' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

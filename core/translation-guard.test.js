@@ -349,6 +349,10 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   const en = 'Tap **Add dish**. Open **Menu settings**. Click **Publish**.';
   assert.equal(elveszettGombok(en, 'Koppints a **Fogás hozzáadása** gombra. Nyisd meg a **Menübeállítások** részt. **Közzététel**').length, 3);
   assert.deepEqual(elveszettGombok(en, 'Koppints az **Add dish** (fogás hozzáadása) gombra, **Menu settings**, **Publish**'), []);
+  // 5. adag: egyetlen többszavas gombnév sem veszhet el (a valódi hibás mondatok)
+  assert.deepEqual(elveszettGombok('open the + menu and select "Share screen." ChatGPT can', 'nyisd meg a + menüt, és válaszd a „Képernyő megosztása” lehetőséget'), ['Share screen']);
+  assert.deepEqual(elveszettGombok('choose **Sign up with Claude**, then', 'elige **Registrarte con Claude**; después'), ['Sign up with Claude']);
+  assert.deepEqual(elveszettGombok('open the **Gemini app** and tap **Send**', 'nyisd meg a **Gemini alkalmazást**, majd **Küldés**'), []);
   const { forditottArany, mindenkinekTulzas, angolBirtokos } = await import('./translation-guard.js');
   assert.ok(forditottArany('védelmi intézkedésekkel való kombinálása közel háromszorosára csökkentette a sikeres támadásokat'));
   assert.ok(forditottArany('négyszeresére csökkentik a tokenenkénti KV-gyorsítótárigényt') && forditottArany('redujo casi 3 veces los ataques exitosos') && forditottArany('reducen cuatro veces la necesidad'));

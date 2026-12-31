@@ -60,12 +60,30 @@ assert.equal(keresoMindenkinek('Helium may appear in Google Search and the Gemin
 assert.equal(keresoMindenkinek('In Google Search it is for Google AI Pro and Ultra subscribers, in AI Mode.', fk).length, 0);
 assert.equal(keresoMindenkinek('Helium may appear in Google Search.', 'Now in Google Search for everyone.').length, 0);
 
+// 5. ADAG (12-31) — a valódi hibás mondatok
+const { fizetosMind, oktatasMind, lazitott, hallasbolHang, foPelda, kettosCimke } = await import('./forras-allitas.js');
+const gpt = 'GPT-Live-1.2 Quip is the default voice model for Free and Go users in ChatGPT. It brings better intelligence alongside improved audio perception.';
+assert.equal(fizetosMind('Live video is available on iOS and Android for paid ChatGPT plans.', gpt).length, 1);
+assert.equal(fizetosMind('Live video is available for the paid Plus and Pro plans.', gpt).length, 0);
+assert.equal(fizetosMind('It is for paid plans.', 'For Plus users.').length, 0);
+assert.equal(hallasbolHang('with better intelligence and improved audio than the previous version', gpt).length, 1);
+assert.equal(hallasbolHang('it has improved audio perception, so it hears you better', gpt).length, 0);
+const av = 'Availability Business: Business Starter, Standard, and Plus Enterprise: Enterprise Starter, Standard, and Plus Education: Education Plus Consumer: Google AI Plus, Pro';
+assert.equal(oktatasMind('Google lists availability across Business, Enterprise, Education, and consumer plans.', av).length, 1);
+assert.equal(oktatasMind('It is in Business, Enterprise and Education Plus.', av).length, 0);
+assert.equal(oktatasMind('It is in Business and Education plans.', 'Availability Education: Education Fundamentals, Standard, and Education Plus').length, 0);
+assert.equal(lazitott("As long as each speaker's new lines keep roughly the original length, it works.", "as long as each speaker's lines keep their original length").length, 1);
+assert.equal(lazitott('keep roughly the original length', 'lines close to the original length').length, 0);
+assert.equal(foPelda("Google's announcement uses brainstorming as its main example.", 'You can brainstorm out loud.').length, 1);
+assert.equal(kettosCimke('- **If you already use it**: Try it.\n- **If you already use it** (as a second note): You may not see it.').length, 2);
+assert.deepEqual(kettosCimke('- **Mistake:** a\n- **Mistake:** b\n- **If you already use it**: c'), []);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
 assert.ok(j.some(x => x.startsWith('THIRD_PARTY_PLAN')) && j.some(x => x.startsWith('EXAMPLE_INCOMPLETE')));
 assert.ok(forrasHirJelzesek({ ...cikk, _meta: { ...cikk._meta, type: 'guide' } }, '').every(x => x.startsWith('EXAMPLE_INCOMPLETE')), 'útmutatón csak a mintakérés őre fut');
-for (const k of ['SILENCE_OVERCLAIM', 'SHARE_OF_REQUESTS', 'THIRD_PARTY_PLAN', 'COUNT_TOO_NARROW', 'EXAMPLE_INCOMPLETE', 'SCOPE_WIDER', 'CLAIM_BY_OTHER', 'ACCESS_TOO_WIDE']) assert.ok(BLOCKING_CODES.includes(k) && lessonFor(k + ': x') && leckeNevHu(k), k);
+for (const k of ['SILENCE_OVERCLAIM', 'SHARE_OF_REQUESTS', 'THIRD_PARTY_PLAN', 'COUNT_TOO_NARROW', 'EXAMPLE_INCOMPLETE', 'SCOPE_WIDER', 'CLAIM_BY_OTHER', 'ACCESS_TOO_WIDE', 'DUPLICATE_LABEL']) assert.ok(BLOCKING_CODES.includes(k) && lessonFor(k + ': x') && leckeNevHu(k), k);
 const iro = readFileSync(new URL('../agents/iro/agent.js', import.meta.url), 'utf-8');
 for (const s of ['NUMBERS KEEP THEIR SUBJECT', 'DO NOT SPEAK FOR WHAT YOU DID NOT READ', 'EXAMPLE PROMPTS MUST WORK']) assert.ok(iro.includes(s), s);
 

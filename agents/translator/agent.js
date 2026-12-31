@@ -27,7 +27,7 @@ import {
   titleLooksUntranslated, bodyLooksUntranslated, masNyelven,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_WAIT_MS, looksLikePromptLeak,
   idegenIrasBeszivargas, hozzatoldottSajat
-  , angolValasztKer, cimbolEltuntNev, elveszettGombok, forditottArany, mindenkinekTulzas, angolBirtokos
+  , angolValasztKer, cimbolEltuntNev, elveszettGombok, tobbszavasGombok, forditottArany, mindenkinekTulzas, angolBirtokos
 } from '../../core/translation-guard.js';
 import { rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from '../../core/fordito-szoparok.js';   // 12-31: ismert félrefordítások
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
@@ -192,7 +192,8 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   const enSub = fmValue(parts.fm, 'subtitle');
 
   const nyelv = Object.keys(LANGS).find(k => LANGS[k] === langName) || '';
-  const szavak = szoparokPrompt(nyelv, markdown);
+  const gombok = tobbszavasGombok(parts.body);   // 12-31, 5. adag: név szerint is megkapja, mi nem fordítható le
+  const szavak = [szoparokPrompt(nyelv, markdown), gombok.length ? `- Button names that must stay in English, letter by letter (meaning in parentheses after them): ${gombok.map(g => `"${g}"`).join(', ')}` : ''].filter(Boolean).join('\n');
   const prompt = `Translate the following into ${langName}. Use the exact output format (TITLE / SUBTITLE / BODY).${szavak ? `\n\nUse these translations:\n${szavak}` : ''}\n\nTITLE: ${enTitle}\nSUBTITLE: ${enSub}\nBODY:\n${parts.body}`;
   // 16000: a gemini-2.5-flash "gondolkodási" tokenjei IS ebbe a keretbe számítanak —
   // 6000-nél a hosszú (1200 szavas) útmutatóknál a látható fordítás csonkult (2026-07-03).

@@ -26,7 +26,7 @@
 // SOHA ne állítson meg semmit — JOGTISZTA FORRÁSOK alapelv.
 // ===================================================================
 
-import { allitasJelzesek, mintaJelzes } from './forras-allitas.js';
+import { allitasJelzesek, mintaJelzes, kettosCimke } from './forras-allitas.js';
 import { readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -202,6 +202,8 @@ export function forrasHirJelzesek(writerData, forrasSzoveg) {
   const m = writerData?._meta || {};
   const minta = mintaJelzes(writerData?.article_markdown);   // 12-31: hiányos mintakérés — útmutatónál is
   if (minta) out.push(minta);
+  const cimke = kettosCimke(writerData?.article_markdown);   // 12-31, 5. adag — útmutatónál is
+  if (cimke.length) out.push(`DUPLICATE_LABEL: The same reader label appears twice or carries a leftover note: ${cimke.join(' | ')}. Merge the two points or give the second one its own label.`);
   if (utmutatoE('', writerData || {}) || m.source_id === 'aiworld-editorial') return out;
   const hiany = hianyJelzes(writerData?.article_markdown);   // 12-29: 3+ „nem közölték” mondat (core/hiany-halmozas.js)
   if (hiany) out.push(hiany);

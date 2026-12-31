@@ -211,11 +211,15 @@ export function cimbolEltuntNev(enCim, enTorzs, cim) {
 // GOMB- ÉS MENÜNEVEK (2026-12-31): a Picsart „Add dish” gombja csak „Fogás hozzáadása” néven állt a magyar lapon — ilyen feliratú gomb
 // nem biztos, hogy van, az olvasó hiába keresi. Szabály: az eredeti név félkövéren marad, mögötte zárójelben a jelentése.
 const GOMB = /\b(?:tap|click|choose|select|open|tick|press)\s+(?:the\s+|on\s+)?\*\*([A-Z][^*\n]{1,40})\*\*/gi;
-/** Az angol lépésekben megnevezett, a fordításból hiányzó gombok; csak ha legalább 3 van, és a fele elveszett. */
+const GOMB_IDEZET = /\b(?:tap|click|choose|select|press)\s+(?:the\s+|on\s+)?["“]([A-Z][^"”\n]{1,40}?)[.,]?["”]/g;
+/** Többszavas, saját nevű gombok (12-31, 5. adag): „Share screen”, „Sign up with Claude” — ezekből egy sem veszhet el; a „Send”, „Google app” leírás. */
+export const tobbszavasGombok = eredeti => [...new Set([GOMB, GOMB_IDEZET].flatMap(r => [...String(eredeti || '').matchAll(r)].map(m => m[1].replace(/[.,:]$/, ''))))].filter(n => /^[\p{L}'’&]+(?: [\p{L}'’&]+)+$/u.test(n) && !/\b(?:app|icon|button|menu|tab)$/i.test(n));
+/** Az angol lépésekben megnevezett, a fordításból hiányzó gombok: bármelyik többszavas, vagy ha legalább 3 gomb van, és a fele elveszett. */
 export function elveszettGombok(eredeti, forditas) {
   const nevek = [...new Set([...String(eredeti || '').matchAll(GOMB)].map(m => m[1].replace(/[.,:]$/, '')))];
   const hiany = nevek.filter(n => !String(forditas || '').includes(n));
-  return nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [];
+  const tobb = tobbszavasGombok(eredeti).filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));
+  return [...new Set([...tobb, ...(nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [])])];
 }
 
 // SZÓHASZNÁLATI TÉVEDÉSEK (2026-12-31, forrás-összevetés 2. adag), mindhárom élő lapon állt:

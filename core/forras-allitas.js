@@ -11,6 +11,7 @@
 //   CLAIM_BY_OTHER     „Dropbox and OpenAI have made claims about speed” — csak a Dropbox mondta; vagy „nem független mérés”,
 //                      miközben a forrás külső mérőt (Artificial Analysis) idéz.
 //   ACCESS_TOO_WIDE    „you may see it in Google Search” — a forrás szerint ott csak az AI Pro- és Ultra-előfizetők kapják.
+//   DUPLICATE_LABEL    két „If you already use it” pont, a másodikban „(as a second note)” — bent felejtett szerkesztői jegyzet.
 //   SCOPE_WIDER        „matters more than ever”, „tells you where AI video work is heading” — a forrásban nincs ilyen.
 // ===================================================================
 import { kiadoNevek } from './forras-hamis-hiany.js';
@@ -95,6 +96,31 @@ export function keresoMindenkinek(md, forras) {
   return mondatok(md).filter(m => /\bGoogle Search\b/.test(m)).slice(0, 1);
 }
 
+// 5. adag (12-31). „available for paid ChatGPT plans”: a Go is fizetős csomag, a forrás mégis az ingyenessel együtt zárja ki.
+const FIZETOS = /\bpaid (?:ChatGPT )?(?:plans?|subscribers?|users)\b/i;
+export const fizetosMind = (md, forras) => (/\bFree and Go\b|\bGo and Free\b/.test(String(forras || '')) ? mondatok(md).filter(m => FIZETOS.test(m) && !/\bPlus\b/.test(m)) : []);
+/** „Education” csomagnév nélkül, miközben a forrás Availability része csak az Education Plust sorolja. */
+export function oktatasMind(md, forras) {
+  const r = (String(forras || '').match(/\bAvailability\b[^]{0,500}/) || [''])[0];
+  if (!/\bEducation Plus\b/.test(r) || /\bEducation (?:Fundamentals|Standard)\b|Fundamentals|Education: [^:]*Standard/.test(r)) return [];
+  return mondatok(md).filter(m => /\bBusiness\b[^.]*\bEducation\b(?! Plus)/.test(m) && !/\bEducation Plus\b/.test(m));
+}
+/** Szigorú feltétel fellazítva: „roughly the original length”, a forrásban „keep their original length”. */
+export const lazitott = (md, forras) => mondatok(md).filter(m => {
+  const x = m.match(/\b(?:roughly|about|nearly|approximately|more or less) (?:the|their) (original|same|exact) (\w+)/i), f = String(forras || '');
+  return x && new RegExp(String.raw`\b${x[1]} ${x[2]}\b`, 'i').test(f) && !new RegExp(String.raw`\b(?:roughly|about|nearly|approximately|close to|similar to|more or less)\b[^.]{0,20}\b${x[1]} ${x[2]}\b`, 'i').test(f);
+});
+/** „improved audio”, pedig a forrás a HALLÁSÁT (audio perception) mondja jobbnak, nem a hangját. */
+export const hallasbolHang = (md, forras) => (/\baudio perception\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:improved|better) (?:audio|sound)\b(?! perception)/i.test(m)) : []);
+/** „its main example”, ha a forrás nem nevez meg fő példát. */
+export const foPelda = (md, forras) => (forras && !/\b(?:main|primary) example\b/i.test(forras) ? mondatok(md).filter(m => /\b(?:as|is) (?:its|the|their) (?:main|primary) example\b/i.test(m)) : []);
+/** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
+export function kettosCimke(md) {
+  const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
+  const nev = c.map(x => x[1].toLowerCase().trim()).filter(x => /^(?:if you|for your|in everyday|in daily)/.test(x));
+  return [...new Set([...nev.filter((x, i) => nev.indexOf(x) !== i), ...c.filter(x => x[2]).map(x => x[1] + ' ' + x[2])])];
+}
+
 /** Az Ellenőrző jelzései egy hírre. */
 export function allitasJelzesek(md, linkek, forras) {
   const out = [], j = (kod, l, sz) => { if (l.length) out.push(`${kod}: ${sz} ${l.slice(0, 3).map(s => `"${s.slice(0, 160)}"`).join(' | ')}`); };
@@ -104,7 +130,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('COUNT_TOO_NARROW', szukKinalat(md, forras), 'This reads as if these were the only ones; the source mentions many more. Write "has added two more":');
   j('CLAIM_BY_OTHER', masAllitasa(md, linkek, forras), 'Credits a claim to a company that did not make it in the source, or denies an outside measurement the source names. Name only who said it:');
   j('ACCESS_TOO_WIDE', keresoMindenkinek(md, forras), 'The source gives this in Google Search only to Google AI Pro and Ultra subscribers (AI Mode). Say so:');
+  j('ACCESS_TOO_WIDE', fizetosMind(md, forras), 'The source groups Go (a paid plan) with Free, so "paid plans" is too wide. Name the plans that get it:');
+  j('ACCESS_TOO_WIDE', oktatasMind(md, forras), 'The source lists only Education Plus, not every Education edition. Name it:');
   j('SCOPE_WIDER', tulzas(md, forras), 'A sweeping claim that the source does not make:');
+  j('SCOPE_WIDER', lazitott(md, forras), 'The source sets a strict condition, the article softens it with "roughly". Keep it as the source says:');
+  j('SCOPE_WIDER', hallasbolHang(md, forras), 'The source says the model HEARS better (audio perception), not that it sounds better:');
+  j('SCOPE_WIDER', foPelda(md, forras), 'The source does not call this its main example. Write "one of its examples":');
   return out;
 }
 export function mintaJelzes(md) {
