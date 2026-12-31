@@ -56,7 +56,8 @@ t('🔑 a VALÓDI címállományon: mind belefér, egyik sem végződik lógó s
       if (r.length > CIM_TAG_MAX || LOGO.test(r) || r.length < 20) rossz.push(`(${r.length}) ${r}`);
     }
   }
-  assert.ok(db > 2000, 'gyanúsan kevés cím: ' + db);
+  const cikkDb = readdirSync(AD).filter(x => x.startsWith('ARTICLE_')).length;   // 12-31: a cikkszámhoz mérve (törlés után a fix 2000 tévesen bukott)
+  assert.ok(cikkDb > 100 && db >= cikkDb * 2.9, 'gyanúsan kevés cím: ' + db + ' / ' + cikkDb + ' cikk');
   assert.equal(rossz.length, 0, rossz.length + ' rossz rövidítés, pl. ' + rossz.slice(0, 3).join(' · '));
 });
 

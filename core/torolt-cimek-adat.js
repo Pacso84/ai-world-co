@@ -1519,5 +1519,401 @@ export const TOROLT = {
  "kimi-s-new-ai-models-what-a-128k-context-window-and-sharper-image-read": {
   "cim": "Kimi-VL and Kimi-Researcher Explained: What These 2025 AI Models Can Do",
   "hova": "guides"
+ },
+ "how-to-guide-ai-to-respect-your-privacy-and-forget-details": {
+  "cim": "How to Make ChatGPT Forget Personal Details",
+  "hova": "archive"
+ },
+ "turn-your-phone-snapshots-into-polished-photos-with-ai-no-skills-neede": {
+  "cim": "Why AI Photo Edits Go Wrong After the Third Change, and What Helps",
+  "hova": "archive"
+ },
+ "create-engaging-videos-with-ai-even-featuring-a-digital-you": {
+  "cim": "Google Vids: Create and Edit Video by Describing It, Even With a Digital You",
+  "hova": "archive"
+ },
+ "running-ai-image-generators-on-your-own-computer-a-beginner-s-guide": {
+  "cim": "Running AI Image Generators on Your Own Computer with Comfy Desktop",
+  "hova": "archive"
+ },
+ "how-to-make-your-own-90s-ai-yearbook-photo-step-by-step-guide": {
+  "cim": "How to Make a 90s AI Yearbook Photo on Your Own PC",
+  "hova": "archive"
+ },
+ "how-to-make-ai-images-with-stable-diffusion-no-installation-needed": {
+  "cim": "What Is Stable Diffusion? The Free Image AI, Explained Simply",
+  "hova": "archive"
+ },
+ "batch-ai-image-generation-how-to-create-dozens-of-images-in-one-go": {
+  "cim": "How to Process Dozens of Images at Once in Deep Art Effects Pro",
+  "hova": "archive"
+ },
+ "how-to-use-claude-for-multi-step-daily-tasks": {
+  "cim": "How to Use Claude for Everyday Tasks With Several Steps",
+  "hova": "archive"
+ },
+ "how-to-try-an-ai-video-avatar-on-your-phone-in-five-minutes": {
+  "cim": "How to Make a Photo Talk with HeyGen: Your First AI Avatar Video",
+  "hova": "archive"
+ },
+ "how-to-use-gemini-in-google-docs-to-tame-your-comment-threads": {
+  "cim": "How to Use Gemini in Google Docs to Tame Your Comment Threads",
+  "hova": "archive"
+ },
+ "ai-voice-agents-are-now-answering-shoppers-around-the-clock": {
+  "cim": "AI Voice Agents in Stores: What 30,000 Shoppers in Japan Tried",
+  "hova": "archive"
+ },
+ "why-hitting-reply-all-when-you-were-bcc-d-is-so-awkward": {
+  "cim": "Reply All When You Were BCC'd: Gmail Now Warns You First",
+  "hova": "archive"
+ },
+ "picsart-ai-playground-s-text-to-speech-feature-explained": {
+  "cim": "Picsart AI Playground's Text-to-Speech Feature, Explained",
+  "hova": "archive"
+ },
+ "how-to-create-football-fan-images-with-ai-a-practical-prompt-guide": {
+  "cim": "How to Create Football Fan Images With AI: A Practical Prompt Guide",
+  "hova": "archive"
+ },
+ "how-to-make-money-with-ai-content-a-practical-first-guide": {
+  "cim": "How to Make Money with AI Content: A Practical First Guide",
+  "hova": "archive"
+ },
+ "seed-audio-1-0-voice-effects-and-ambience-from-one-prompt": {
+  "cim": "Seed Audio 1.0: Voice, Effects, and Ambience From One Prompt",
+  "hova": "archive"
+ },
+ "grok-text-to-speech-explained-how-ai-voices-with-inline-tags-work": {
+  "cim": "Grok Text to Speech Explained: How AI Voices With Inline Tags Work",
+  "hova": "archive"
+ },
+ "what-your-phone-s-ai-assistant-knows-about-you-a-plain-english-privacy": {
+  "cim": "What Your Phone's AI Assistant Knows About You — A Plain-English Privacy Guide",
+  "hova": "archive"
+ },
+ "how-to-write-art-style-prompts-that-actually-work-with-copy-paste-exam": {
+  "cim": "How to Write Art Style Prompts That Actually Work (With Copy-Paste Examples)",
+  "hova": "archive"
+ },
+ "how-to-pick-the-right-ai-image-or-video-tool": {
+  "cim": "What AI Image and Video Tools Are — and Which Kind Fits Your Project",
+  "hova": "archive"
+ },
+ "how-to-write-your-first-prompt-in-the-github-copilot-app": {
+  "cim": "How to Write Your First Prompt in the GitHub Copilot App",
+  "hova": "archive"
+ },
+ "google-meet-s-ai-notetaker-now-works-for-in-person-meetings-here-s-wha": {
+  "cim": "Google Meet's AI Notetaker Now Works for In-Person Meetings — Here's What Changes",
+  "hova": "archive"
+ },
+ "ai-authorship-tracking-is-coming-to-classrooms-what-students-and-teach": {
+  "cim": "AI Authorship Tracking Is Coming to Classrooms — What Students and Teachers Should Know",
+  "hova": "archive"
+ },
+ "picsart-brings-its-ai-playground-to-your-desktop-what-it-does": {
+  "cim": "Picsart Brings Its AI Playground to Your Desktop: What It Does",
+  "hova": "archive"
+ },
+ "what-microsoft-365-copilot-can-do-in-powerpoint-and-how-to-find-it": {
+  "cim": "What Microsoft 365 Copilot Can Do in PowerPoint (and How to Find It)",
+  "hova": "archive"
+ },
+ "ai-color-grading-from-a-reference-picture-what-it-actually-does": {
+  "cim": "AI Color Grading From a Reference Picture: What It Actually Does",
+  "hova": "archive"
+ },
+ "how-ai-video-tools-build-action-scenes-from-a-few-still-photos": {
+  "cim": "How AI Video Tools Build Action Scenes From a Few Still Photos",
+  "hova": "archive"
+ },
+ "what-chatgpt-is-actually-doing-when-you-type-a-message": {
+  "cim": "What ChatGPT Is Actually Doing When You Type a Message",
+  "hova": "archive"
+ },
+ "ai-motion-control-for-character-animation-what-it-is-and-how-it-works": {
+  "cim": "AI Motion Control for Character Animation: What It Is and How It Works",
+  "hova": "archive"
+ },
+ "ai-literacy-for-students-what-it-means-and-how-to-build-it-at-home-and": {
+  "cim": "AI Literacy for Students: What It Means and How to Build It at Home and School",
+  "hova": "archive"
+ },
+ "how-to-build-your-first-app-with-ai-no-coding-required": {
+  "cim": "How to Build Your First App With AI (No Coding Required)",
+  "hova": "archive"
+ },
+ "ask-gemini-in-google-chat-what-google-s-new-workspace-helper-does": {
+  "cim": "Ask Gemini in Google Chat: What Google's New Workspace Helper Does",
+  "hova": "archive"
+ },
+ "how-to-use-ai-to-redesign-your-own-room-from-one-photo": {
+  "cim": "How to Use AI to Redesign Your Own Room (From One Photo)",
+  "hova": "archive"
+ },
+ "ai-travel-videos-from-a-single-selfie-what-they-are": {
+  "cim": "AI Travel Videos from a Single Selfie: What They Are",
+  "hova": "archive"
+ },
+ "perplexity-s-ai-agents-for-email-what-they-can-do": {
+  "cim": "Perplexity's AI Agents for Email: What They Can Do",
+  "hova": "archive"
+ },
+ "how-to-write-ai-video-editing-prompts-that-actually-work": {
+  "cim": "How to Write AI Video Editing Prompts That Actually Work",
+  "hova": "archive"
+ },
+ "grok-imagine-2-explained-what-it-does-and-when-it-makes-sense-to-use": {
+  "cim": "Grok Imagine 2 Explained: What It Does and When It Makes Sense to Use",
+  "hova": "archive"
+ },
+ "how-ai-video-object-replacement-works-and-what-you-can-do-today": {
+  "cim": "How AI Video Object Replacement Works — And What You Can Do Today",
+  "hova": "archive"
+ },
+ "how-to-write-ai-prompts-that-look-like-real-polaroid-photos": {
+  "cim": "How to Write AI Prompts That Look Like Real Polaroid Photos",
+  "hova": "archive"
+ },
+ "how-ai-turns-audio-into-video-try-it-with-picsart": {
+  "cim": "How AI Turns Audio Into Video: Try It With PicsArt",
+  "hova": "archive"
+ },
+ "what-is-openai-codex-and-can-you-use-it-without-coding": {
+  "cim": "What Is OpenAI Codex, and Can You Use It Without Coding?",
+  "hova": "archive"
+ },
+ "how-to-use-chatgpt-to-build-a-daily-learning-habit-that-actually-stick": {
+  "cim": "How to Use ChatGPT to Build a Daily Learning Habit That Actually Sticks",
+  "hova": "archive"
+ },
+ "connecting-claude-to-your-other-apps-a-plain-english-guide-to-zapier-c": {
+  "cim": "Connecting Claude to Your Other Apps: A Plain-English Guide to Zapier + Claude",
+  "hova": "archive"
+ },
+ "how-to-start-cloud-gaming-with-geforce-now-no-gaming-pc-required": {
+  "cim": "How to Start Cloud Gaming with GeForce NOW (No Gaming PC Required)",
+  "hova": "archive"
+ },
+ "what-is-an-ai-digital-human-a-plain-english-guide": {
+  "cim": "What Is an AI Digital Human? A Plain-English Guide",
+  "hova": "archive"
+ },
+ "grok-explained-what-xai-s-chatbot-does-and-how-to-try-it": {
+  "cim": "Grok Explained: What xAI's Chatbot Does and How to Try It",
+  "hova": "archive"
+ },
+ "style-references-in-ai-image-tools-a-plain-english-explainer": {
+  "cim": "Style References in AI Image Tools: A Plain-English Explainer",
+  "hova": "archive"
+ },
+ "what-google-ai-mode-does-and-how-to-try-it-today": {
+  "cim": "What Google AI Mode Does and How to Try It Today",
+  "hova": "archive"
+ },
+ "how-to-use-chatgpt-without-losing-your-critical-thinking-skills": {
+  "cim": "How to Use ChatGPT Without Losing Your Critical Thinking Skills",
+  "hova": "archive"
+ },
+ "how-to-start-using-ai-that-actually-does-things-for-you": {
+  "cim": "How to Start Using AI That Actually Does Things for You",
+  "hova": "archive"
+ },
+ "google-drive-s-new-ai-file-labeling-what-it-is-and-who-it-affects": {
+  "cim": "Google Drive's New AI File Labeling: What It Is and Who It Affects",
+  "hova": "archive"
+ },
+ "free-ai-became-the-new-normal-here-s-what-that-means-for-you": {
+  "cim": "Free AI Became the New Normal — Here's What That Means for You",
+  "hova": "archive"
+ },
+ "how-to-train-chatgpt-to-write-like-you-5-practical-steps": {
+  "cim": "How to Train ChatGPT to Write Like You (5 Practical Steps)",
+  "hova": "archive"
+ },
+ "ai-video-dubbing-explained-how-your-voice-can-stay-in-any-language": {
+  "cim": "AI Video Dubbing, Explained: How Your Voice Can Stay in Any Language",
+  "hova": "archive"
+ },
+ "ai-video-upscaling-explained-why-mode-choice-beats-resolution": {
+  "cim": "AI Video Upscaling Explained: Why Mode Choice Beats Resolution",
+  "hova": "archive"
+ },
+ "how-ai-video-templates-turn-a-photo-a-character-or-a-script-into-a-cli": {
+  "cim": "How AI Video Templates Turn a Photo, a Character, or a Script into a Clip",
+  "hova": "archive"
+ },
+ "how-to-use-an-ai-assistant-at-work-to-save-time-and-catch-mistakes": {
+  "cim": "How to Use an AI Assistant at Work to Save Time and Catch Mistakes",
+  "hova": "archive"
+ },
+ "how-to-set-up-custom-instructions-for-gemini-in-workspace": {
+  "cim": "How to Set Up Custom Instructions for Gemini in Workspace",
+  "hova": "archive"
+ },
+ "turn-your-documents-into-short-videos-with-google-vids-what-it-does-an": {
+  "cim": "Turn Your Documents Into Short Videos with Google Vids: What It Does and When It's Worth Trying",
+  "hova": "archive"
+ },
+ "how-to-control-microsoft-s-text-predictions-in-word-and-outlook": {
+  "cim": "How to Control Microsoft's Text Predictions in Word and Outlook",
+  "hova": "archive"
+ },
+ "small-language-models-explained-the-lighter-ai-on-your-phone": {
+  "cim": "Small Language Models Explained: The Lighter AI on Your Phone",
+  "hova": "archive"
+ },
+ "how-to-make-a-reel-with-ai-turn-your-photos-into-a-polished-short-vide": {
+  "cim": "How to Make a Reel with AI: Turn Your Photos into a Polished Short Video",
+  "hova": "archive"
+ },
+ "what-ai-pdf-editors-actually-do-and-when-they-re-worth-using": {
+  "cim": "What AI PDF Editors Actually Do (And When They're Worth Using)",
+  "hova": "archive"
+ },
+ "how-to-get-a-consistent-style-across-multiple-ai-images": {
+  "cim": "How to Get Consistent Style Across Multiple AI Images (Using Recraft V4)",
+  "hova": "archive"
+ },
+ "why-ai-keeps-getting-faster-and-why-you-rarely-notice": {
+  "cim": "Why AI Keeps Getting Faster (And Why You Rarely Notice)",
+  "hova": "archive"
+ },
+ "grok-imagine-explained-what-xai-s-image-tool-does-and-when-high-fideli": {
+  "cim": "Grok Imagine, Explained: What xAI's Image Tool Does and When High-Fidelity Matters",
+  "hova": "archive"
+ },
+ "how-ai-helps-you-reimagine-old-family-photos-and-what-to-try-first": {
+  "cim": "How AI Helps You Reimagine Old Family Photos (and What to Try First)",
+  "hova": "archive"
+ },
+ "how-to-create-the-save-yourself-ai-photo-trend-in-about-10-minutes": {
+  "cim": "How to Create the 'Save Yourself' AI Photo Trend in About 10 Minutes",
+  "hova": "archive"
+ },
+ "ai-music-generators-that-write-complete-songs-from-a-single-prompt": {
+  "cim": "AI Music Generators That Write Complete Songs From a Single Prompt",
+  "hova": "archive"
+ },
+ "how-to-use-python-in-excel-even-if-you-ve-never-written-code": {
+  "cim": "How to Use Python in Excel (Even If You've Never Written Code)",
+  "hova": "archive"
+ },
+ "what-gemini-can-do-for-you-today-and-where-you-can-actually-use-it": {
+  "cim": "What Gemini Can Do for You Today (And Where You Can Actually Use It)",
+  "hova": "archive"
+ },
+ "picsart-flow-s-veo-templates-explained-in-plain-language": {
+  "cim": "Picsart Flow's Veo Templates, Explained in Plain Language",
+  "hova": "archive"
+ },
+ "how-to-edit-part-of-an-image-with-ai-without-changing-the-rest": {
+  "cim": "How to Edit Part of an Image with AI Without Changing the Rest",
+  "hova": "archive"
+ },
+ "how-to-use-ai-to-get-more-tiktok-views-even-with-a-small-account": {
+  "cim": "How to Use AI to Get More TikTok Views (Even With a Small Account)",
+  "hova": "archive"
+ },
+ "picsart-s-ai-object-replacement-a-plain-language-guide": {
+  "cim": "Picsart's AI Object Replacement: A Plain-Language Guide",
+  "hova": "archive"
+ },
+ "gmail-s-ai-search-and-gemini-s-app-connections-what-they-mean-for-your": {
+  "cim": "Gmail's AI Search and Gemini's App Connections: What They Mean for Your Inbox",
+  "hova": "archive"
+ },
+ "how-to-find-your-meeting-room-details-before-a-google-meet-call": {
+  "cim": "How to find your meeting room details before a Google Meet call",
+  "hova": "archive"
+ },
+ "how-to-design-a-product-package-mockup-with-ai-tools": {
+  "cim": "How to Design a Product Package Mockup with AI Tools",
+  "hova": "archive"
+ },
+ "vibe-coded-your-first-app-6-security-checks-to-do-before-you-share-it": {
+  "cim": "Vibe-Coded Your First App? 6 Security Checks to Do Before You Share It",
+  "hova": "archive"
+ },
+ "use-your-dropbox-files-as-context-in-gemini-a-practical-walkthrough": {
+  "cim": "Use Your Dropbox Files as Context in Gemini: A Practical Walkthrough",
+  "hova": "archive"
+ },
+ "how-to-use-gemini-notebook-to-organize-your-ai-work-in-one-place": {
+  "cim": "How to Use Notebooks in Gemini to Organize Your AI Work in One Place",
+  "hova": "archive"
+ },
+ "notebooklm-s-audio-features-what-it-can-do-and-who-it-s-for": {
+  "cim": "Gemini Notebook's Audio Features: What It Can Do and Who It's For",
+  "hova": "archive"
+ },
+ "speaker-aware-ai-translation-is-coming-what-it-does-and-who-it-helps": {
+  "cim": "Speaker-Aware AI Translation Is Here — What It Does and Who It Helps",
+  "hova": "archive"
+ },
+ "how-ai-companies-are-making-chatbots-safer-for-young-users-and-what-pa": {
+  "cim": "How AI Companies Are Making Chatbots Safer for Young Users (And What Parents Can Do Now)",
+  "hova": "archive"
+ },
+ "what-private-ai-compute-with-server-side-memory-means-for-everyday-use": {
+  "cim": "What Private AI Compute with Server-Side Memory Means for Everyday Users",
+  "hova": "archive"
+ },
+ "meta-s-ai-glasses-and-vr-glasses-explained-for-everyday-people": {
+  "cim": "Meta's AI Glasses and VR Glasses, Explained for Everyday People",
+  "hova": "archive"
+ },
+ "how-to-make-ai-automation-actually-work-at-your-job": {
+  "cim": "How to Make AI Automation Actually Work at Your Job",
+  "hova": "archive"
+ },
+ "why-ai-starts-your-work-but-you-still-finish-it-and-what-to-do-about-i": {
+  "cim": "Why AI Starts Your Work but You Still Finish It (and What to Do About It)",
+  "hova": "archive"
+ },
+ "midjourney-s-new-live-style-preview-what-it-is-and-how-to-use-it-well": {
+  "cim": "Midjourney's New Live Style Preview: What It Is and How to Use It Well",
+  "hova": "archive"
+ },
+ "picsart-is-now-built-into-grok-bot-what-it-means-for-everyday-creators": {
+  "cim": "Picsart Is Now Built Into Grok Bot: What It Means for Everyday Creators",
+  "hova": "archive"
+ },
+ "what-seedance-2-5-s-explosion-workflow-teaches-about-ai-video": {
+  "cim": "How to Direct an AI Explosion Scene With Seedance 2.5",
+  "hova": "archive"
+ },
+ "how-to-use-ideogram-character-for-consistent-ai-mascot-visuals": {
+  "cim": "How to Use Ideogram Character for Consistent AI Mascot Visuals",
+  "hova": "archive"
+ },
+ "recraft-v4-1-for-ai-logo-design-what-the-workflow-looks-like": {
+  "cim": "Recraft V4.1 for AI Logo Design: What the Workflow Looks Like",
+  "hova": "archive"
+ },
+ "ai-agents-explained-what-they-are-and-how-they-actually-work": {
+  "cim": "AI Agents Explained: What They Are and How They Actually Work",
+  "hova": "archive"
+ },
+ "google-vids-gets-custom-captions-and-more-natural-ai-voices": {
+  "cim": "Google Vids Gets Custom Captions and More Natural AI Voices",
+  "hova": "archive"
+ },
+ "what-d-id-s-ai-video-agents-and-voice-cloning-actually-do": {
+  "cim": "What D-ID's AI Video Agents and Voice Cloning Actually Do",
+  "hova": "archive"
+ },
+ "picsart-s-ai-video-clipper-what-it-does-and-how-to-try-it": {
+  "cim": "Picsart's AI Video Clipper: What It Does and How to Use It",
+  "hova": "archive"
+ },
+ "how-to-make-ai-images-with-stable-diffusion": {
+  "cim": "",
+  "hova": "archive"
+ },
+ "youtube-s-new-ai-turns-long-videos-into-up-to-12-captioned-shorts": {
+  "cim": "",
+  "hova": "archive"
  }
 };
