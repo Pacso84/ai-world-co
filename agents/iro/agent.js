@@ -30,6 +30,7 @@ import { dirname, join } from 'path';
 import { ask } from '../../core/ai-router.js';
 import { aktivTrendek, trendElore, trendTalalat } from '../../core/trend-kutato.js';
 import { elsobbsegiSorrend, valogat, tervRendez, forrasOlvasottsag, termekSzint } from '../../core/hir-elsobbseg.js';   // 📰 11-09: az olvasók döntenek
+import { regiForrasSzoveg } from '../../core/hir-frissesseg.js';   // 🕰️ 12-31
 import { hirHaszon, haszonBlokk, elegForras } from '../../core/iro-minoseg.js';   // ✍️ 12-28
 import { normalizeArticleMarkdown } from '../../core/markdown-normalize.js';
 import { recallSemantic } from '../../core/memory-manager.js';
@@ -41,7 +42,7 @@ import { publishedSourceKeys, isAlreadyWritten } from '../../core/source-lock.js
 import { planWriteOrder } from '../../core/draft-clusters.js';
 import { clusterDrafts } from '../../core/cluster-runner.js';
 import { tartalomKapcsolok } from '../../core/content-switches.js';
-import { cikkForrasai, cikkForrasMeta, cikkKivonatSzoveg, leghosszabbKozosSzosor, LETOLTES_KERET_MS, ATFEDES_FIGYELMEZTET, ELLENOR_FORRAS_MAX } from '../../core/iro-forras.js';   // 🔎 2026-11-01 forrásszöveg
+import { cikkForrasai, forrasOsszefuz, cikkForrasMeta, cikkKivonatSzoveg, leghosszabbKozosSzosor, LETOLTES_KERET_MS, ATFEDES_FIGYELMEZTET, ELLENOR_FORRAS_MAX } from '../../core/iro-forras.js';   // 🔎 2026-11-01 forrásszöveg
 import { forrasCacheIr, cikkForrasSzovege, cikkKivonat, cikkKivonatIr, vazlatKivonat } from '../../core/forras-cache.js';   // 🔎 a szöveg git-en KÍVÜL
 import { tisztaUrl } from '../../core/forras-letoltes.js';
 import { csalasSzetvalaszt } from '../../core/csalas-figyelo.js';   // 🛡️ 2026-11-24 csalás-figyelő 6. rész
@@ -1151,6 +1152,27 @@ async function main() {
       if (r.hiba) stats.source_fail.push({ draft: lista[i].__filename, link: tisztaUrl(lista[i].link) || lista[i].link || '', hiba: r.hiba });
       console.log(`   📄 Forrás${lista.length > 1 ? ` [${i + 1}]` : ''}: ${FORRAS_CIMKE[r.via] || r.via}, ${r.text.length} kar.${r.letoltve ? ' (most letöltve)' : ''}${r.hiba ? ` — ⚠️ ${r.hiba}, rövid forrással ír` : ''}`);
     });
+
+    // 🕰️ RÉGI FORRÁSSZÖVEG (2026-12-31, core/hir-frissesseg.js): a dátum nélküli listaoldalról jött, de a saját szövege
+    // szerint egy évnél régebbi bejegyzés nem hír. Összevont cikkből csak a régi rész esik ki.
+    const regi = lista.map((d, i) => regiForrasSzoveg(forras.reszek[i]?.text));
+    if (regi.some(Boolean)) {
+      lista.forEach((d, i) => {
+        if (!regi[i]) return;
+        console.log(`   🕰️ RÉGI FORRÁS — nem hír: "${String(d.title || '').slice(0, 60)}"`);
+        try { unlinkSync(join(DRAFTS_DIR, d.__filename)); } catch { /* már nincs ott */ }
+      });
+      stats.skipped_old_source = (stats.skipped_old_source || 0) + regi.filter(Boolean).length;
+      const marad = lista.filter((d, i) => !regi[i]);
+      forras.reszek = forras.reszek.filter((r, i) => !regi[i]);
+      forras.osszes = forrasOsszefuz(forras.reszek.map(r => r.text));
+      lista.splice(0, lista.length, ...marad);
+      egyseg.theme = null;                    // a téma a kiesett hírről is szólt
+      if (!lista.length) {
+        stats.by_article.push({ draft: egyseg.ids[0], success: false, reason: 'old-source' });
+        continue;
+      }
+    }
 
     // 🧯 NINCS ELÉG FORRÁS (2026-12-28) → nem írunk; a vázlat marad, a következő futás újra letölti (7 nap után kiesik).
     if (!elegForras(forras.osszes)) {

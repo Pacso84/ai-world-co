@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { tulRegiTetel, tetelDatum, ALAP_MAX_NAP } from './hir-frissesseg.js';
+import { tulRegiTetel, tetelDatum, ALAP_MAX_NAP, regiForrasSzoveg, szovegLegfrissebb } from './hir-frissesseg.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let hiba = 0;
@@ -43,6 +43,25 @@ t('🔌 az rss-scraper a látott-ellenőrzés UTÁN, a kulcsszó-szűrő ELŐTT 
   assert.ok(hivas > 0, 'nincs bekötve');
   assert.ok(src.indexOf('seenLinks.has(item.link)') < hivas && hivas < src.indexOf('!keywordPrefilter(item)'), 'rossz helyen');
   assert.match(src.slice(hivas, hivas + 200), /seen\[feedConfig\.id\]\.push\(item\.link\)/, 'nem jelöli látottnak → minden nap újra előjönne');
+});
+
+t('🎯 12-31: a dátum nélküli listaoldalról jött 2025-ös Kimi-bejegyzések a saját szövegük szerint régiek', () => {
+  const most = Date.parse('2026-12-30T15:52:00Z');
+  for (const s of ['journal={arXiv preprint arXiv:2501.12599}, year={2025}',
+    'News 2025.06.21: Release of Kimi-VL-A3B-Thinking-2506: Tech Blog & Cookbook 2025.04.15: vLLM has supported Kimi-VL deployment.',
+    'View Project Page June 20, 2025 • 10 min read Meet Kimi-Researcher'])
+    assert.equal(regiForrasSzoveg(s, { most }), true, s);
+  assert.equal(new Date(szovegLegfrissebb('2025.04.15 és 2025.06.21')).toISOString().slice(0, 10), '2025-06-21');
+});
+t('✅ friss dátum mellett a régi dátum nem számít; dátum nélkül nem dobunk el', () => {
+  const most = Date.parse('2026-12-30T15:52:00Z');
+  for (const s of ['Dec 28, 2026 | Resolutions … launched on June 20, 2025', '3 Sept 2026', 'To blur a face in a video, upload the clip.', 'version 2025.1 build 12.13.14', ''])
+    assert.equal(regiForrasSzoveg(s, { most }), false, s);
+});
+t('🔌 az író a haszon-kérdés és az írás ELŐTT nézi', () => {
+  const src = readFileSync(join(ROOT, 'agents', 'iro', 'agent.js'), 'utf-8').replace(/^\s*\/\/.*$/gm, '');
+  const i = src.indexOf('regiForrasSzoveg(forras.reszek[i]?.text)');
+  assert.ok(i > 0 && i < src.indexOf('await hirHaszon({') && src.includes('lista.splice(0, lista.length, ...marad)'));
 });
 
 if (hiba) { console.log(`\n❌ hir-frissesseg.test: ${hiba} hiba`); process.exit(1); }

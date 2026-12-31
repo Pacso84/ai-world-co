@@ -128,9 +128,18 @@ export function probaBlokk({ modell, kitoltott, kivonat, megjegyzes, most = new 
   ].join('\n');
 }
 
+/** 🧪 2026-12-31: két példa („0. … 1. …”) egyetlen kérésként ment ki, és a cikkben is így jelent meg. */
+export function osszefolyt(lista, valasztott, kitoltott) {
+  const sima = s => String(s).toLowerCase().replace(/\s+/g, ' ');
+  return lista.some(x => x !== valasztott && x.prompt !== valasztott.prompt
+    && sima(x.prompt.split('[')[0]).trim().length >= 25
+    && !sima(valasztott.prompt).includes(sima(x.prompt.split('[')[0]).trim().slice(0, 60))
+    && sima(kitoltott).includes(sima(x.prompt.split('[')[0]).trim().slice(0, 60)));
+}
+
 const TERV_PROMPT = `You prepare a real test run of ONE example prompt from a how-to guide.
 Pick the example whose answer best shows the reader what they will get. It must work in a plain text chat: no uploaded file, photo, web search, app, account, device or earlier chat message needed, and the answer must be TEXT that can be useful within about 120 words.
-Then fill every [bracket] with realistic, clearly fictional details. If the prompt asks the reader to paste text, write a natural fictional sample of 40-80 words in its place. No real people or companies, no prices, no medical, legal or financial topic. Do not change any other word of the prompt.
+Then fill every [bracket] with realistic, clearly fictional details. If the prompt asks the reader to paste text, write a natural fictional sample of 40-80 words in its place. No real people or companies, no prices, no medical, legal or financial topic. Do not change any other word of the prompt. "filled" holds ONLY the one chosen prompt, without its list number.
 Reply with ONE JSON object only: {"index": <number from the list, or -1 if none fits>, "filled": "the complete filled-in prompt"}`;
 
 const NEZES_PROMPT = `You get a prompt and the exact answer an AI model gave. In ONE or TWO plain sentences (max 45 words) tell a beginner what to notice in THIS answer: a concrete strength, and any real weakness you can see (something invented, missed, too long, too vague, not what was asked). Point to specific words in the answer. If there is no weakness, do not make one up. Say only what can be checked by reading the prompt and the answer; no claims about how the model works or what it usually does. No praise words, no advice about other tools.
@@ -151,9 +160,10 @@ export async function valodiProba({ md, meta = {}, ask, be = VALODI_PROBA_BE, mo
   const hiv = async (p, o) => { const r = await ask(p, o); koltseg += r?.costUsd || 0; return r; };
   try {
     const terv = jsonBol((await hiv(lista.map((x, i) => `${i}. ${x.prompt}`).join('\n\n'), { agentName: 'guide', systemPrompt: TERV_PROMPT, maxTokens: 1200, jsonMode: true }))?.text);
-    const v = lista[terv?.index], kitoltott = String(terv?.filled || '').trim();
+    const v = lista[terv?.index], kitoltott = String(terv?.filled || '').replace(/^\s*(?:\[?\d+[.)\]]\s*)/, '').trim();
     if (!v || kitoltott.length < 30) return nem('egyik példa sem futtatható sima csevegésben');
     if (/\[[^\]\n]{2,60}\]/.test(kitoltott) || szavak(kitoltott).length > 170 || vanAr(kitoltott)) return nem('a kitöltött kérés nem megfelelő');
+    if (osszefolyt(lista, v, kitoltott)) return nem('a kitöltött kérésbe egy másik példa is belekerült');
     const r = await hiv(kitoltott, { agentName: agent, maxTokens: 1500, tiszta: true });
     const modell = modellNev(r?.model);
     if (!r?.text || !modell) return nem('nem jött válasz ismert modelltől');

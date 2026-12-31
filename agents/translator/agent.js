@@ -27,6 +27,7 @@ import {
   titleLooksUntranslated, bodyLooksUntranslated, masNyelven,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_WAIT_MS, looksLikePromptLeak,
   idegenIrasBeszivargas, hozzatoldottSajat
+  , angolValasztKer
 } from '../../core/translation-guard.js';
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
 import { applyFixes } from '../../core/hu-proofread.js';
@@ -112,6 +113,9 @@ function saveCache(file, data) {
 }
 
 const SYSTEM = `You are a professional translator for a friendly AI-news + how-to website for everyday people. Translate faithfully and naturally (warm, clear — not robotic). Do NOT translate brand/product names (ChatGPT, Gemini, Claude, Copilot, etc.) or REAL program code (commands, code with actual syntax, API endpoints, JSON keys, file names). HOWEVER: example prompts and messages that a user would TYPE TO AN AI ASSISTANT are human text — ALWAYS translate them, even when they appear inside quotes, after a 💬 marker, or inside backticks/code fences. In the BODY keep all Markdown intact (## headings, lists, **bold**, emojis, line breaks) and translate only the human text.
+
+"PLAIN ENGLISH" IN A PROMPT means "easy to understand", in the READER'S language. Never make the reader ask for an English
+answer: Hungarian "közérthető magyar nyelven", Spanish "en un español sencillo".
 
 THE "IN SHORT" BOX (2026-07-29): every article now opens with a blockquote right
 after the # title, like "> **In short:** …". TRANSLATE BOTH THE LABEL AND THE
@@ -203,6 +207,8 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   }
   // HOZZÁTOLDOTT SAJÁT ÚTMUTATÓ (2026-12-28): „a guide” ≠ „útmutatónk”
   if (hozzatoldottSajat(parts.body, body)) return { reason: FAIL.OWN_GUIDE, cost: r.costUsd || 0 };
+  // ANGOLT KÉRŐ PÉLDAKÉRÉS (2026-12-31): „in plain English” → az olvasó nyelvén
+  if (angolValasztKer(parts.body, body)) return { reason: FAIL.ENGLISH_ASK, cost: r.costUsd || 0 };
   // NEM-FORDÍTÁS VÉDELEM (2026-07-25): a modell néha visszaadja az ANGOLT (nem
   // fordít) → angol csúszna a fordítás-slotba (10 ilyen es/fr cikk volt). Az angol
   // funkciószó-sűrűség jól elválik: JÓ fordítás ≤0.016, ANGOLUL-MARADT ~0.16.

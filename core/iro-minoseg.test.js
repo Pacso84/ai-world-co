@@ -125,6 +125,15 @@ await t('🔑 rossz válasz, ismeretlen modell, hiba → a cikk változatlan', a
   for (const ask of esetek) { const r = await valodiProba({ md: MD, ask, most: MOST }); assert.equal(r.betett, false); assert.equal(r.md, MD); }
   assert.equal(modellNev('valami/ismeretlen'), '');
 });
+await t('🎯 12-31: két példa nem mehet ki egyetlen kérésként, és a lista-sorszám sem marad benne', async () => {
+  const KET = MD + '\n💬 Example: "From the original text, list only the things the reader must do, in order, with the deadline for each."\n';
+  const tervvel = filled => async (p, o) => /prepare a real test run/.test(o.systemPrompt || '') ? { text: JSON.stringify({ index: 0, filled }), costUsd: 0 } : lanc(VALASZ)(p, o);
+  const elso = 'Write a short, polite complaint email to Lumora Home Goods about a ceramic lamp.';
+  const rossz = await valodiProba({ md: KET, ask: tervvel('0. ' + elso + ' 1. From the original text, list only the things the reader must do, in order, with the deadline for each.'), most: MOST });
+  assert.equal(rossz.betett, false); assert.match(rossz.ok, /másik példa/); assert.equal(rossz.md, KET);
+  const jo = await valodiProba({ md: KET, ask: tervvel('0. ' + elso), most: MOST });
+  assert.ok(jo.betett, jo.ok); assert.ok(jo.md.includes('filled in like this: *Write a short'), 'a sorszám bent maradt');
+});
 await t('más cég eszközénél nem mutatunk idegen modelltől jövő választ', () => {
   assert.equal(probaAgent({ company: 'Google', tool: 'Gemini' }), null);
   assert.equal(probaAgent({ company: 'xAI', tool: 'Grok' }), null);

@@ -321,4 +321,23 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   assert.deepEqual(rossz, [], 'élő fordításban a fordító saját megjegyzése látszik');
 }
 
+// 🎯 2026-12-31: „in plain English” → a magyar/spanyol olvasó a bemásolt kérésre ANGOL választ kapott volna
+{
+  const { angolValasztKer } = await import('./translation-guard.js');
+  const en = '💬 Example: "Rewrite the text below in plain English at a middle-school reading level."';
+  assert.ok(angolValasztKer(en, '💬 Példa: „Írd át az alábbi szöveget közérthető angol nyelvre, egy átlagos középiskolás olvasási szintjén.”'));
+  assert.ok(angolValasztKer(en, '💬 Ejemplo: «Reescribe el texto que aparece a continuación en un inglés sencillo»'));
+  assert.equal(angolValasztKer(en, '💬 Példa: „Írd át az alábbi szöveget közérthető magyar nyelvre.”'), '');
+  assert.equal(angolValasztKer('Works only in English.', '💬 Példa: írj egyszerű angol mondatot'), '', 'nyelvtanulós kérés jogos');
+  assert.ok(FAIL.ENGLISH_ASK && shouldRetryTranslation(FAIL.ENGLISH_ASK));
+  assert.ok(readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8').includes('FAIL.ENGLISH_ASK'), 'nincs bekötve');
+  const { readdirSync, existsSync } = await import('node:fs'), rossz = [];
+  const T = new URL('../content/translations/', import.meta.url), A = new URL('../content/articles/', import.meta.url);
+  for (const f of readdirSync(T).filter(f => f.endsWith('.json') && existsSync(new URL(encodeURIComponent(f), A)))) {
+    const t = JSON.parse(readFileSync(new URL(encodeURIComponent(f), T), 'utf-8')), e = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8')).article_markdown;
+    for (const l of ['hu', 'es']) if (angolValasztKer(e, t[l])) rossz.push(l + ' ' + f + ' → ' + angolValasztKer(e, t[l]));
+  }
+  assert.deepEqual(rossz, [], 'élő fordításban angol választ kérő példa');
+}
+
 console.log('✅ translation-guard.test: minden átment');

@@ -148,6 +148,7 @@ export const FAIL = {
   WRONG_LANGUAGE: 'a törzs nem a kért nyelven készült',
   PROMPT_LEAK: 'a válasz a promptot vagy a modell gondolkodását tartalmazza',
   OWN_GUIDE: 'a fordítás „a mi útmutatónkat” említi, az angol eredeti nem',
+  ENGLISH_ASK: 'a lefordított példakérés angol választ kér az olvasó nyelve helyett',
   FOREIGN_SCRIPT: 'kínai/japán/koreai írásjel szivárgott a fordításba',
   // 🛡️ 2026-11-24 (csalás-figyelő 7. rész): a csalás-hír példaüzenete széttört, megváltozott benne egy
   // kitalált domain/telefonszám, vagy angolul maradt (core/csalas-sablon.js forditasEgyezik)
@@ -184,6 +185,18 @@ const SAJAT_UTMUTATO = /(?<!\p{L})(?:útmutatónk|cikkünk|leírásunk|oktatóan
 export function hozzatoldottSajat(eredeti, forditas) {
   if (/\b(?:our|ours|we|us|AI World)\b/i.test(String(eredeti || ''))) return '';
   return (String(forditas || '').match(SAJAT_UTMUTATO) || [''])[0];
+}
+
+// ANGOLT KÉRŐ PÉLDAKÉRÉS (2026-12-31, átnézés): „Rewrite … in plain English” magyarul „Írd át … közérthető angol
+// nyelvre” lett — a magyar olvasó a bemásolt kérésre ANGOL választ kapna. A „plain English” itt azt jelenti: közérthetően.
+const SIMA_ANGOL = /\b(?:plain|simple|clear|everyday) English\b/i;
+const ANGOL_KERES = /(?:közérthető|egyszerű|érthető|világos|hétköznapi) angol|inglés (?:sencillo|claro|simple|corriente|llano)/iu;
+export function angolValasztKer(eredeti, forditas) {
+  if (!SIMA_ANGOL.test(String(eredeti || ''))) return '';
+  for (const sor of String(forditas || '').split('\n')) {
+    if (/💬|A rendszerünk|Nuestro sistema/.test(sor) && ANGOL_KERES.test(sor)) return sor.match(ANGOL_KERES)[0];
+  }
+  return '';
 }
 
 // ===================================================================
