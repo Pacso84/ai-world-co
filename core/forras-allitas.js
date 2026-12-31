@@ -377,6 +377,26 @@ export const csakAdminDont = (md, forras) => (/\bcan be disabled by the user\b/i
 export const csakWebenKeszul = (md, forras) => { const x = String(forras || '').match(/\bCreating, [^.]{3,80} are available on the web\b/); return x && !/\b(?:on the web|browser)\b/i.test(torzs(md)) ? [x[0]] : []; };
 /** 23. adag: egy bekezdésben kétszer: „now part of the real-time model for the first time … also brings diarization to realtime transcription for the first time” */
 export const ketszerElsoKent = md => torzs(md).split('\n').filter(b => (b.match(/\bfor the first time\b/gi) || []).length > 1);
+/** 24. adag: „an administrator must switch it on first”: ez csak a Business és az Enterprise csomagra igaz, a Pro+ és a Max előfizető maga választhatja */
+export const adminMindenkinek = (md, forras) => (/\bBusiness plan administrators must enable\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\ban administrator must (?:switch|turn) it on first\b/i.test(m) && !/\b(?:Business|Enterprise|company) /.test(m)) : []);
+/** 24. adag: „Anthropic says Fable 5.2 is its most capable … model”: a forrás az AWS és a GitHub bejegyzése */
+export const anthropicBeszelo = (md, linkek) => ((linkek || []).length && !linkek.some(l => /anthropic\.com|claude\.(?:com|ai)/.test(String(l))) ? mondatok(md).filter(m => /\bAnthropic (?:says|states)\b/.test(m)) : []);
+/** 24. adag: a GitHub szerint év végéig, az AWS szerint legalább 2027. június 30-ig él a kivétel; a cikk csak az elsőt írta */
+export const ketHatarido = (md, forras) => { const x = String(forras || '').match(/\bthrough at least ((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4})/); return x && /\bthrough the end of the calendar year\b/.test(forras) && !torzs(md).includes(x[1]) ? [x[0]] : []; };
+/** 24. adag: a Dropbox AI-ja egyelőre csak Standard és Advanced csapatcsomagban, az USA-ban, az Egyesült Királyságban és Ausztráliában, angolul él; a cikk nem írta */
+export const elsoKorOrszagok = (md, forras) => { const x = String(forras || '').match(/\binitial rollout focuses on [^.]*/); if (!x) return []; const o = (x[0].match(/\b(?:Australia|Canada|Japan|India|Germany|France)\b/g) || []); return o.length && !o.every(n => torzs(md).includes(n)) ? [x[0]] : []; };
+/** 24. adag: „with your approval at each step”: a forrás szerint a tervet egyszer kell jóváhagyni, utána az AI végigcsinálja */
+export const lepesenkentJovahagy = (md, forras) => (!forras || /\bapprov\w* (?:at |of )?(?:each|every) (?:step|action)\b/i.test(forras) ? [] : mondatok(md).filter(m => /\byour approval at (?:each|every) step\b/i.test(m)));
+/** 24. adag: „Dropbox shared two customer stories”: a forrásban három ügyfél szólal meg */
+export const ugyfelSzam = (md, forras) => { const x = torzs(md).match(/\bshared (one|two|three) customer stor(?:y|ies)\b/i); if (!x || !forras) return []; const n = new Set((String(forras).match(/[”"] said [A-Z]\w+ [A-Z]\w+/g) || []).map(s => s.slice(2))).size; return n > { one: 1, two: 2, three: 3 }[x[1].toLowerCase()] ? [x[0] + ' / ' + n] : []; };
+/** 24. adag: „You'll be surprised how much clearer your next AI request becomes”: biztosra ígért eredmény */
+export const meglepetesIgeret = md => mondatok(md).filter(m => /\bYou(?:['’]ll| will) be (?:surprised|amazed)\b/i.test(m));
+/** 24. adag: alcím: „the four building blocks”, alatta „The three main pieces” */
+export const elemSzamElter = md => { const a = String(md || '').match(/^(?:title|subtitle):.*\b(two|three|four|five|six) (?:building blocks|pieces|parts)\b.*$/im), b = String(md || '').match(/^## .*\b(two|three|four|five|six) (?:main |key )?(?:building blocks|pieces|parts)\b.*$/im); return a && b && a[1].toLowerCase() !== b[1].toLowerCase() ? [a[0]] : []; };
+/** 24. adag: „Each route can leave you with a copy…”: a forrás ezt csak a kézi exportról írja */
+export const mindenUtHiba = (md, forras) => (/\bManual exports result in\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:Each|Every) (?:route|option) can leave\b/i.test(m)) : []);
+/** 24. adag: a Smart Approvals alapból be van kapcsolva, a cikk ezt nem írta */
+export const alapbolBeKimarad = (md, forras) => { const x = String(forras || '').match(/\bBecause [A-Z][\w ]{2,40} is on by default\b/); return x && !/\bby default\b|\balready on\b/i.test(torzs(md)) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -514,6 +534,16 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', csakAdminDont(md, forras), "The source says users can turn this off themselves. Say so:");
   j('SCOPE_WIDER', csakWebenKeszul(md, forras), "The source says creating is available on the web. Tell the reader:");
   j('SCOPE_WIDER', ketszerElsoKent(md), "The paragraph says the same news twice. Keep one:");
+  j('SCOPE_WIDER', adminMindenkinek(md, forras), "The source asks this only of business plan admins. Say which plans need it:");
+  j('CLAIM_BY_OTHER', anthropicBeszelo(md, linkek), "The sources are other companies' posts. Name the company that wrote it:");
+  j('SCOPE_WIDER', ketHatarido(md, forras), "One source gives another date for the same exemption. Give both, with the company name:");
+  j('ACCESS_TOO_WIDE', elsoKorOrszagok(md, forras), "The source limits the first rollout. Name the plans, countries and language:");
+  j('SCOPE_WIDER', lepesenkentJovahagy(md, forras), "The source says you approve the plan once, not each step:");
+  j('SCOPE_WIDER', ugyfelSzam(md, forras), "The source quotes more customers. Fix the number or write \"several\":");
+  j('SCOPE_WIDER', meglepetesIgeret(md), "Do not promise the reader a result. Say what they can check:");
+  j('SCOPE_WIDER', elemSzamElter(md), "The subtitle and the heading count the parts differently. Use one number:");
+  j('SCOPE_WIDER', mindenUtHiba(md, forras), "The source says this only about manual exports. Keep it to that one:");
+  j('SCOPE_WIDER', alapbolBeKimarad(md, forras), "The source says it is on by default. Tell the reader, because it changes what they should check:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

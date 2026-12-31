@@ -406,6 +406,31 @@ assert.equal(db('csakWebenKeszul', "You can only create skills on the web.", "Cr
 assert.equal(db('ketszerElsoKent', "Diarization is now part of the real-time model for the first time. Live also brings diarization to realtime transcription for the first time.", ""), 1);
 assert.equal(db('ketszerElsoKent', "Diarization is now part of the real-time model for the first time.", ""), 0);
 
+// 24. ADAG — a valódi hibás mondatok
+assert.equal(db('adminMindenkinek', "It requires data retention by default, and an administrator must switch it on first.", "Copilot Enterprise and Copilot Business plan administrators must enable the policy."), 1);
+assert.equal(db('adminMindenkinek', "On Copilot Business and Enterprise plans, an administrator must switch it on first.", "Copilot Enterprise and Copilot Business plan administrators must enable the policy."), 0);
+assert.equal(db('anthropicBeszelo', "On Amazon Web Services (AWS), Anthropic says Fable 5.2 is its most capable model.", ["https://aws.amazon.com/blogs/x/"]), 1);
+assert.equal(db('anthropicBeszelo', "AWS calls Fable 5.2 the most capable model from Anthropic.", ["https://aws.amazon.com/blogs/x/"]), 0);
+assert.equal(db('anthropicBeszelo', "Anthropic says the data is not used for training.", ["https://www.anthropic.com/news/x"]), 0);
+assert.equal(db('ketHatarido', "Eligible customers can use it through the end of the calendar year.", "under an exemption through the end of the calendar year. This is available for internal use through at least June 30, 2027."), 1);
+assert.equal(db('ketHatarido', "GitHub says through the end of 2026, AWS says through at least June 30, 2027.", "under an exemption through the end of the calendar year. This is available for internal use through at least June 30, 2027."), 0);
+assert.equal(db('elsoKorOrszagok', "Dropbox is adding AI that goes beyond searching your files.", "The initial rollout focuses on businesses on Standard and Advanced plans in the US, UK, and Australia, starting in English."), 1);
+assert.equal(db('elsoKorOrszagok', "It starts with Standard and Advanced plans in the US, the UK, and Australia.", "The initial rollout focuses on businesses on Standard and Advanced plans in the US, UK, and Australia, starting in English."), 0);
+assert.equal(db('lepesenkentJovahagy', "It can carry out a plan on your files, with your approval at each step.", "Dropbox shows users a plan to approve before making changes."), 1);
+assert.equal(db('lepesenkentJovahagy', "It can carry out a plan on your files after you approve it.", "Dropbox shows users a plan to approve before making changes."), 0);
+assert.equal(db('ugyfelSzam', "Dropbox shared two customer stories.", "“Fast,” said Randall Barney, CEO. “Smart,” said Brent Stickels, co-founder. “In a minute,” said Aleksandra Lason, COO."), 1);
+assert.equal(db('ugyfelSzam', "Dropbox shared several customer stories.", "“Fast,” said Randall Barney, CEO. “Smart,” said Brent Stickels, co-founder. “In a minute,” said Aleksandra Lason, COO."), 0);
+assert.equal(db('meglepetesIgeret', "You'll be surprised how much clearer your next AI request becomes.", ""), 1);
+assert.equal(db('meglepetesIgeret', "See whether your next request becomes clearer.", ""), 0);
+assert.equal(db('elemSzamElter', "subtitle: \"Amazon explains the four building blocks behind its AI agents.\"\n\n## The three main pieces\n\nText.", ""), 1);
+assert.equal(db('elemSzamElter', "subtitle: \"The three building blocks behind AI agents.\"\n\n## The three main pieces\n\nText.", ""), 0);
+assert.equal(db('mindenUtHiba', "Each route can leave you with a copy of the data that quietly goes out of date.", "Manual exports result in disconnected copies of data, creating data silos."), 1);
+assert.equal(db('mindenUtHiba', "Manual exports leave you with separate copies of the data.", "Manual exports result in disconnected copies of data, creating data silos."), 0);
+
+// 24. ADAG — a valódi hibás mondatok
+assert.equal(db('alapbolBeKimarad', "You can turn Smart Approvals off for yourself.", "Because Smart Approvals is on by default, begin by confirming that actions are configured."), 1);
+assert.equal(db('alapbolBeKimarad', "Smart Approvals is on by default, and you can turn it off for yourself.", "Because Smart Approvals is on by default, begin by confirming that actions are configured."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

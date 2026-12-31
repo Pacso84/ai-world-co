@@ -118,7 +118,13 @@ export const SZOPAROK = Object.freeze([
   { en: /\bword errors?\b/i, nev: 'word error', l: 'hu', rossz: /szöveghib/, jo: 'szóhiba', pelda: '27%-kal kevesebb szöveghibát vét' },
   { en: /\bopen[- ]sourc(?:e|ing)\b[^.\n]{0,60}\bdataset/i, nev: 'open source (dataset)', l: 'hu', rossz: /nyílt forráskódúvá/, jo: 'nyilvánosan elérhetővé teszi az adatkészletet', pelda: 'hamarosan nyílt forráskódúvá teszi' },
   { en: /\bHelp me write\b/i, nev: 'Help me write (Gmail)', l: 'es', rossz: /Help me write/, jo: 'Ayúdame a escribir', pelda: '- **Help me write** redacta un correo' },
-  { en: /^(?![\s\S]*\bSkills in Gemini in Chrome)[\s\S]*?(?:\b(?:Gemini|Workspace)\b[^.\n]{0,60}\bskills?\b|\bskills?\b[^.\n]{0,60}\b(?:Gemini|Workspace)\b)/i, nev: 'skill (Gemini, Workspace)', l: 'es', rossz: /(?<!["\/-]|Share )\b[Ss]kills?\b(?!\.md)|"[Ss]kills?"(?=\s)/, jo: 'en la ayuda en español: habilidad, habilidades', pelda: 'Qué son las Skills en Google Workspace' }
+  { en: /^(?![\s\S]*\bSkills in Gemini in Chrome)[\s\S]*?(?:\b(?:Gemini|Workspace)\b[^.\n]{0,60}\bskills?\b|\bskills?\b[^.\n]{0,60}\b(?:Gemini|Workspace)\b)/i, nev: 'skill (Gemini, Workspace)', l: 'es', rossz: /(?<!["\/-]|Share )\b[Ss]kills?\b(?!\.md)|"[Ss]kills?"(?=\s)/, jo: 'en la ayuda en español: habilidad, habilidades', pelda: 'Qué son las Skills en Google Workspace' },
+  { en: /\bTake notes for me\b/i, nev: 'Take notes for me (Meet)', l: 'hu', rossz: /Készíts nekem jegyzetek/, jo: 'Jegyzetelj nekem', pelda: 'mint a „Készíts nekem jegyzeteket”' },
+  { en: /\bextended rollout\b/i, nev: 'extended rollout', l: 'hu', rossz: /kiterjesztett bevezetés/, jo: 'elhúzódó bevezetés (tovább tart a szokásosnál)', pelda: 'a kiterjesztett bevezetés november 2-án kezdődött' },
+  { en: /\bextended rollout\b/i, nev: 'extended rollout', l: 'es', rossz: /(?:despliegue|lanzamiento|implementación) ampliad[oa]/, jo: 'despliegue prolongado', pelda: 'el despliegue ampliado comenzó' },
+  { en: /\bcomplexity setting\b/i, nev: 'complexity setting', l: 'hu', rossz: /[Rr]észletességi beállítás/, jo: 'összetettségi beállítás', pelda: 'a részletességi beállítást' },
+  { en: /\bpublic preview\b/i, nev: 'public preview', l: 'hu', rossz: /bárki korai hozzáférést/, jo: 'nyilvános előzetes: korai, még változó változat', pelda: 'vagyis bárki korai hozzáférést kaphat' },
+  { en: /\bbeing recorded, transcribed\b/i, nev: 'being recorded', l: 'es', rossz: /Gemini esté grabando/, jo: 'cuando la reunión se esté grabando', pelda: 'solo cuando Gemini esté grabando' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

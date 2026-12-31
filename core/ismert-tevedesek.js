@@ -1545,6 +1545,12 @@ export const TEVEDESEK = [
     javitas: 'Connect Zapier from inside the AI assistant (ChatGPT: Plugins > Zapier > Connect; Claude: ask it to connect to Zapier MCP, then Connect), then click Allow. Zapier creates the server itself; the reader does not click "+New MCP Server" or "+Add tool".',
     szovegben: /Zapier/u,
     nyelvek: { '*': { mind: [/\+ ?(?:New MCP Server|Add tool)(?![\p{L}])/iu] } }
+  },
+  {
+    id: 'amazon-quick-nev',
+    leiras: 'Az „Amazon Quick” név: a termék neve 2026 novembere óta AWS Quick (aws.amazon.com/blogs/machine-learning/professional-work-deserves-professional-tools-meet-aws-quick: „we’re now AWS Quick”; a régi bejegyzéseket is átírták).',
+    javitas: 'Write "AWS Quick". The old name may appear only once, as "formerly Amazon Quick".',
+    nyelvek: { '*': { mind: [/(?<!(?:formerly|previously|korábban|korábbi nevén|antes|anteriormente) (?:called |known as |llamado )?)Amazon Quick(?![\p{L}])/iu] } }
   }
 ];
 

@@ -1007,6 +1007,13 @@ await t('🟦 12-30: Microsoft Copilot — Copilot Pro csomag, „nem formáz”
   nincs("A free Microsoft account isn't enough for Copilot inside PowerPoint.", 'en');
 });
 
+await t('Amazon Quick: a mostani név AWS Quick, a régi csak „formerly” után állhat (12-31)', () => {
+  van('amazon-quick-nev', 'Amazon says its Amazon Quick agents have moved from answering questions to taking actions.', 'en');
+  van('amazon-quick-nev', 'Az Amazon Quick új AI-jóváhagyási funkciói', 'hu');
+  van('amazon-quick-nev', 'Amazon Quick puede aprobar acciones rutinarias.', 'es');
+  nincs('AWS Quick (formerly Amazon Quick) is an AI workspace for teams.', 'en');
+});
+
 await t('🧾 minden tévedésnek van legalább egy pozitív példája ebben a tesztben', () => {
   // a lejárt szabályt (ervenyes = false) a pozitív példája sem fogja → az nem hiány
   const hiany = TEVEDESEK.filter(x => ervenyes(x)).map(x => x.id).filter(id => !lefedett.has(id));
