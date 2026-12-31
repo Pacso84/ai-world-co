@@ -15,8 +15,7 @@
 // fő domain, 301-gyel odaküldi — az útvonal és a query megtartásával. A fő
 // domainen egyetlen fejléc-összehasonlítás az ára, aztán továbbenged.
 //
-// A _redirects (1440+ szabály) TOVÁBBRA IS ÉL: a statikus átirányítások a
-// middleware ELŐTT értékelődnek ki, ez csak a nem-illeszkedő kéréseket kapja.
+// A _redirects-ben 2026-12-31 óta csak lap-szintű szabály van (kivezetett nyelv, /start, /wizard…), cikk nincs.
 // ===================================================================
 
 // ===================================================================
@@ -26,7 +25,7 @@
 // a háttérben (waitUntil) jelez a Worker számlálójának. A letöltést SOHA nem
 // lassítja és nem akaszthatja meg: a válasz előbb megy ki, a jel hibája néma.
 import { letoltesFajl } from '../core/pdf-download.js';
-import { toroltCel } from '../core/torolt-cimek.js';   // 🧹 2026-12-28: végleg törölt cikk régi címe → gyűjtőoldal / megmaradó pár
+import { regiCimLap, UJ_CIM_HELY } from '../core/torolt-cimek.js';   // 🧹 régi (törölt / átnevezett) cikkcím → 410-es lap
 
 const CANONICAL_HOST = 'aiworldhq.com';
 const DL_JEL = 'https://api.aiworldhq.com/dl-hit';
@@ -39,6 +38,15 @@ export function forrasJel({ src, method, status, ua, tipus }) {
   return FORRASOK.includes(src) && method === 'GET' && status === 200 && /text\/html/.test(tipus || '') && !ROBOT_UA.test(ua || '') ? src : null;
 }
 
+/** A régi cikkcím válasza: a kész lap 410-zel. Ha a lap nem jön meg, 404. */
+async function regiCimValasz({ lap, uj }, origin, next) {
+  const r = await next(new Request(origin + lap));
+  const h = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' });
+  if (r.status !== 200) return new Response(r.body, { status: 404, headers: h });
+  const html = await r.text();
+  return new Response(uj ? html.replaceAll(`"${UJ_CIM_HELY}"`, `"${uj}"`) : html, { status: 410, headers: h });
+}
+
 export async function onRequest({ request, next, waitUntil }) {
   const url = new URL(request.url);
   if (url.hostname !== CANONICAL_HOST) {
@@ -46,9 +54,18 @@ export async function onRequest({ request, next, waitUntil }) {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
-  const cel = toroltCel(url.pathname);
-  if (cel) return Response.redirect(url.origin + cel, 301);
+  // 🔎 2026-12-31 (user: „az összes átirányítást tüntessük el”): régi cikkcím → 410 + barátságos lap, átirányítás soha.
+  const torolt = regiCimLap(url.pathname);
+  if (torolt) return regiCimValasz(torolt, url.origin, next);
   const res = await next();
+  // Átnevezett cikk: a listát csak akkor olvassuk be, ha egy cikkcímre 404 jönne.
+  if (res.status === 404 && /\/article\//.test(url.pathname)) {
+    try {
+      const l = await next(new Request(url.origin + '/assets/regi-cimek.json'));
+      const regi = l.status === 200 ? regiCimLap(url.pathname, {}, await l.json()) : null;
+      if (regi) return await regiCimValasz(regi, url.origin, next);
+    } catch { /* a rendes 404 megy ki */ }
+  }
   try {
     const f = letoltesFajl({
       path: url.pathname, method: request.method, status: res.status,

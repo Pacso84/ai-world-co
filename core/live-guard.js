@@ -23,6 +23,7 @@
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { TOROLT } from './torolt-cimek-adat.js';
 import { RETIRED_LANGS } from './retired-langs.js';
 import { osszesModellCim } from './modell-cimek.js';
 
@@ -65,6 +66,11 @@ async function main() {
   // ── 2. A 404 LEGYEN VALÓDI 404 (a soft-404 indexelési méreg) ──────
   const nf = await probe(`${SITE}/article/nincs-ilyen-oldal-elo-orszem-${Date.now()}`);
   if (nf.status !== 404) add('SOFT_404', `nem létező oldal HTTP ${nf.status}-at ad 404 helyett`);
+
+  // 2026-12-31: a törölt cikk címe 410-et ad, átirányítás nélkül.
+  const torolt = Object.keys(TOROLT)[0];
+  const gone = await probe(`${SITE}/hu/article/${torolt}${bust()}`);
+  if (gone.status && gone.status !== 410) add('GONE_NOT_410', `törölt cikk HTTP ${gone.status}-at ad 410 helyett`);
 
   // ── 3. KIVEZETETT NYELVEK: a /de/ és /fr/ tényleg átirányít-e ─────
   for (const l of RETIRED_LANGS) {

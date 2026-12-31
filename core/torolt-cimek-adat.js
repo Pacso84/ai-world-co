@@ -1194,19 +1194,19 @@ export const TOROLT = {
  },
  "turn-a-voice-memo-into-a-polished-meeting-summary-with-hugging-face-s-": {
   "cim": "Turn a voice memo into a polished meeting summary with Hugging Face’s free speech-to-text",
-  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+  "hova": "article/how-to-turn-a-meeting-into-clear-notes-and-action-items-with-ai"
  },
  "turn-a-quick-voice-memo-into-a-structured-meeting-summary-with-copilot": {
   "cim": "Turn a quick voice memo into a structured meeting summary with Copilot",
-  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+  "hova": "article/how-to-turn-a-meeting-into-clear-notes-and-action-items-with-ai"
  },
  "turn-any-messy-meeting-notes-into-a-clear-summary-with-claude": {
   "cim": "Turn any messy meeting notes into a clear summary with Claude",
-  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+  "hova": "article/how-to-turn-a-meeting-into-clear-notes-and-action-items-with-ai"
  },
  "turn-a-meeting-transcript-into-a-to-do-list-with-owners-and-deadlines-": {
   "cim": "Turn a meeting transcript into a to-do list with owners and deadlines using Cohere",
-  "hova": "article/turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse"
+  "hova": "article/how-to-turn-a-meeting-into-clear-notes-and-action-items-with-ai"
  },
  "turn-a-rambling-voice-memo-transcript-into-a-clear-to-do-list-with-le-": {
   "cim": "Turn a Rambling Voice-Memo Transcript into a Clear To-Do List with Le Chat",
@@ -1359,5 +1359,165 @@ export const TOROLT = {
  "what-openai-s-california-agreement-means-for-state-and-local-public-servants": {
   "cim": "",
   "hova": "archive"
+ },
+ "how-google-s-ai-mode-in-search-helps-you-plan-a-better-weekend": {
+  "cim": "How Google's AI Mode in Search Helps You Plan Time Offline",
+  "hova": "archive"
+ },
+ "create-images-right-inside-google-docs-with-gemini-a-practical-guide": {
+  "cim": "Create Images Right Inside Google Docs with Gemini: A Practical Guide",
+  "hova": "archive"
+ },
+ "microsoft-365-copilot-now-lets-you-pick-your-ai-what-to-know": {
+  "cim": "Microsoft 365 Copilot Now Lets You Pick Your AI: What to Know",
+  "hova": "archive"
+ },
+ "microsoft-365-copilot-s-workflow-tools-explained-in-plain-english": {
+  "cim": "Microsoft 365 Copilot's Workflow Tools Explained in Plain English",
+  "hova": "archive"
+ },
+ "5-starter-prompts-for-gemini-in-google-classroom-and-how-students-can-": {
+  "cim": "5 Starter Prompts for Gemini in Google Classroom (And How Students Can Use Them)",
+  "hova": "archive"
+ },
+ "writing-rubrics-faster-with-ai-what-google-classroom-gives-teachers-to": {
+  "cim": "Writing Rubrics Faster with AI: What Google Classroom Gives Teachers Today",
+  "hova": "archive"
+ },
+ "elevenlabs-tts-models-explained-which-one-fits-your-project": {
+  "cim": "ElevenLabs TTS Models Explained: Which One Fits Your Project",
+  "hova": "archive"
+ },
+ "how-ai-can-help-you-actually-see-your-spreadsheet-data": {
+  "cim": "How AI Can Help You Actually See Your Spreadsheet Data",
+  "hova": "archive"
+ },
+ "how-to-use-ai-for-competitor-ad-analysis-and-on-brand-ad-creation": {
+  "cim": "How to Use AI for Competitor Ad Analysis and On-Brand Ad Creation",
+  "hova": "archive"
+ },
+ "how-ai-text-watermarks-will-work-and-why-it-matters": {
+  "cim": "How AI Text Watermarks Will Work — And Why It Matters",
+  "hova": "archive"
+ },
+ "your-ai-assistant-can-now-read-your-dropbox-here-s-what-that-actually-": {
+  "cim": "Your AI Assistant Can Now Read Your Dropbox — Here's What That Actually Means",
+  "hova": "archive"
+ },
+ "the-4-things-ai-does-well-in-workflows-and-when-to-skip-it": {
+  "cim": "The 4 Things AI Does Well in Workflows (And When to Skip It)",
+  "hova": "archive"
+ },
+ "chatgpt-can-now-search-your-dropbox-and-calendar-what-that-means-for-y": {
+  "cim": "ChatGPT Can Now Search Your Dropbox and Calendar — What That Means for Your Work",
+  "hova": "archive"
+ },
+ "animating-a-logo-with-ai-what-it-is-how-it-works-and-what-to-watch-for": {
+  "cim": "Animating a Logo with AI: What It Is, How It Works, and What to Watch For",
+  "hova": "archive"
+ },
+ "what-zero-data-retention-actually-means-when-ai-companies-say-it": {
+  "cim": "What 'Zero Data Retention' Actually Means When AI Companies Say It",
+  "hova": "archive"
+ },
+ "what-google-s-vids-app-does-and-who-it-s-really-for": {
+  "cim": "What Google's Vids App Does (and Who It's Really For)",
+  "hova": "archive"
+ },
+ "ai-avatar-videos-for-internal-comms-5-use-cases-and-a-30-day-pilot": {
+  "cim": "AI Avatar Videos for Internal Comms: 5 Use Cases and a 30-Day Pilot",
+  "hova": "archive"
+ },
+ "what-matched-image-sets-mean-in-ai-art-and-how-to-actually-use-them": {
+  "cim": "What 'Matched Image Sets' Mean in AI Art — And How to Actually Use Them",
+  "hova": "archive"
+ },
+ "what-local-first-ai-means-for-your-privacy-and-your-wallet": {
+  "cim": "What 'Local-First AI' Means for Your Privacy and Your Wallet",
+  "hova": "archive"
+ },
+ "how-to-use-chatgpt-or-claude-to-handle-government-paperwork": {
+  "cim": "How to Use ChatGPT or Claude to Handle Government Paperwork",
+  "hova": "archive"
+ },
+ "practical-ways-to-automate-routine-tasks-across-google-workspace": {
+  "cim": "Practical Ways to Automate Routine Tasks Across Google Workspace",
+  "hova": "archive"
+ },
+ "how-to-use-gmail-labels-and-let-ai-handle-some-of-the-sorting": {
+  "cim": "How to Use Gmail Labels (and Let AI Handle Some of the Sorting)",
+  "hova": "archive"
+ },
+ "gemini-in-google-meet-what-it-actually-does-and-what-it-doesn-t": {
+  "cim": "Gemini in Google Meet: What It Actually Does (and What It Doesn't)",
+  "hova": "archive"
+ },
+ "ai-bedtime-stories-from-one-photo-what-parents-should-know": {
+  "cim": "AI Bedtime Stories from One Photo: What Parents Should Know",
+  "hova": "archive"
+ },
+ "how-to-draft-a-business-proposal-in-chatgpt-using-your-dropbox-files": {
+  "cim": "How to Draft a Business Proposal in ChatGPT Using Your Dropbox Files",
+  "hova": "archive"
+ },
+ "how-to-use-an-ai-email-assistant-that-learns-your-voice": {
+  "cim": "How to Use an AI Email Assistant That Learns Your Voice",
+  "hova": "archive"
+ },
+ "local-ai-on-your-pc-what-it-is-and-why-people-are-talking-about-it": {
+  "cim": "Local AI on Your PC: What It Is and Why People Are Talking About It",
+  "hova": "archive"
+ },
+ "three-ai-creative-tools-in-picsart-what-each-one-does": {
+  "cim": "Three AI Creative Tools in PicsArt: What Each One Does",
+  "hova": "archive"
+ },
+ "how-to-use-openai-academy-a-practical-guide-for-beginners": {
+  "cim": "How to Use OpenAI Academy: A Practical Guide for Beginners",
+  "hova": "archive"
+ },
+ "what-ai-pdf-analysis-does-and-5-practical-ways-to-use-it": {
+  "cim": "What AI PDF Analysis Does (And 5 Practical Ways to Use It)",
+  "hova": "archive"
+ },
+ "google-workspace-ai-just-got-more-useful-here-s-what-s-new": {
+  "cim": "Google Workspace AI Just Got More Useful — Here's What's New",
+  "hova": "archive"
+ },
+ "excel-is-finally-letting-you-put-multiple-values-in-one-cell": {
+  "cim": "Excel Is Finally Letting You Put Multiple Values in One Cell",
+  "hova": "archive"
+ },
+ "deepseek-s-v4-1-flash-what-the-new-compact-ai-model-is-for": {
+  "cim": "DeepSeek's V4.1-Flash: What the New Compact AI Model Is For",
+  "hova": "archive"
+ },
+ "what-gemini-in-google-meet-actually-does-for-you-right-now": {
+  "cim": "",
+  "hova": "archive"
+ },
+ "how-to-add-an-alibaba-cloud-ai-chatbot-to-your-wordpress-site": {
+  "cim": "How to Add an Alibaba Cloud AI Chatbot to Your WordPress Site",
+  "hova": "guides"
+ },
+ "summarise-long-research-pdfs-with-cohere-s-clever-ai": {
+  "cim": "Summarize Long Research PDFs with Cohere’s Clever AI",
+  "hova": "guides"
+ },
+ "summarise-long-research-pdfs-with-cohere-s-clever-api": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "xai-s-new-grok-docs-what-regular-users-should-know": {
+  "cim": "xAI's New Grok Docs: What Regular Users Should Know",
+  "hova": "guides"
+ },
+ "reading-perplexity-s-advanced-ai-model-list-a-plain-english-explainer": {
+  "cim": "Reading Perplexity's Advanced AI Model List: A Plain-English Explainer",
+  "hova": "guides"
+ },
+ "kimi-s-new-ai-models-what-a-128k-context-window-and-sharper-image-read": {
+  "cim": "Kimi-VL and Kimi-Researcher Explained: What These 2025 AI Models Can Do",
+  "hova": "guides"
  }
 };

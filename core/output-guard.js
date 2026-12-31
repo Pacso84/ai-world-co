@@ -347,7 +347,7 @@ if (kozvetlenFuttatas(process.argv[1])) {
       const js = p => { try { return JSON.parse(readFileSync(join(ROOT, p), 'utf-8')); } catch { return {}; } };
       const elok = minden.map(x => x.f.match(/^article\/([^/]+)\.html$/)?.[1]).filter(Boolean)
         .filter(s => { const h = minden.find(x => x.f === `article/${s}.html`).h; return !/http-equiv=["']?refresh/i.test(h); });
-      const rossz = elerhetetlenCikkek(elok, [TOROLT, js('content/slug-history.json'), js('content/levett-cimek.json')]);
+      const rossz = elerhetetlenCikkek(elok, [TOROLT, js('content/slug-history.json')]);
       if (rossz.length) eredmeny.problems.unshift({ code: 'CIKK_ELERHETETLEN', uzenet: `🚪 ${rossz.length} kint lévő cikk nem nyitható meg, mert a címe átirányít: ${rossz.slice(0, 3).join(', ')}`, pelda: rossz.slice(0, 10), db: rossz.length });
     } catch (e) { eredmeny.problems.unshift({ code: 'ELERHETO_OR_HIBA', uzenet: `🚪 az elérhetőség-őr nem futott le: ${String(e.message).slice(0, 120)}` }); }
     // 🕳️ 12-29: címből írt hír, vagy 3+ „nem közölték” mondat a kint lévő hírekben
