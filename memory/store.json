@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-31T04:50:09.867Z"
+    "updated": "2026-12-31T05:01:25.323Z"
   },
   "items": [
     {
@@ -14,7 +14,7 @@
       "created": "2026-06-10T19:08:58.085Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 1118,
-      "salience": 1,
+      "salience": 0.9880294180555556,
       "tier": "hot"
     },
     {
@@ -28,7 +28,7 @@
       "created": "2026-06-20T22:01:05.694Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 1587,
-      "salience": 1,
+      "salience": 0.9880294180555556,
       "tier": "hot"
     },
     {
@@ -101,7 +101,7 @@
       "created": "2026-06-22T19:24:53.845Z",
       "lastAccessed": "2026-12-31T04:50:09.866Z",
       "accessCount": 451,
-      "salience": 1,
+      "salience": 0.9996872888888889,
       "tier": "hot"
     },
     {
@@ -114,7 +114,7 @@
       "created": "2026-06-22T19:33:18.784Z",
       "lastAccessed": "2026-12-31T04:50:09.866Z",
       "accessCount": 448,
-      "salience": 1,
+      "salience": 0.9996872888888889,
       "tier": "hot"
     },
     {
@@ -144,7 +144,7 @@
       "created": "2026-06-28T19:44:51.115Z",
       "lastAccessed": "2026-12-31T04:50:09.866Z",
       "accessCount": 441,
-      "salience": 1,
+      "salience": 0.9996872888888889,
       "tier": "hot"
     },
     {
@@ -1355,7 +1355,7 @@
       "created": "2026-07-17T09:48:45.563Z",
       "lastAccessed": "2026-12-30T04:43:22.207Z",
       "accessCount": 112,
-      "salience": 0.19958583425925927,
+      "salience": 0.15908439212962963,
       "tier": "cold",
       "repeats": 110,
       "lastRepeat": "2026-12-30T04:43:22.207Z"
@@ -2061,7 +2061,7 @@
       "created": "2026-07-20T10:47:06.283Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 376,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot"
     },
     {
@@ -2569,7 +2569,7 @@
       "created": "2026-07-22T10:30:10.241Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 971,
-      "salience": 1,
+      "salience": 0.9880294180555556,
       "tier": "hot"
     },
     {
@@ -3505,7 +3505,7 @@
       "created": "2026-07-24T02:05:34.262Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 386,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot",
       "repeats": 21,
       "lastRepeat": "2026-12-23T15:30:42.145Z"
@@ -3952,7 +3952,7 @@
       "created": "2026-07-25T01:52:03.838Z",
       "lastAccessed": "2026-12-29T16:14:05.665Z",
       "accessCount": 661,
-      "salience": 0.9787726203703704,
+      "salience": 0.9174579643518519,
       "tier": "hot"
     },
     {
@@ -4545,7 +4545,7 @@
       "created": "2026-07-28T01:42:38.073Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 670,
-      "salience": 1,
+      "salience": 0.9880294180555556,
       "tier": "hot"
     },
     {
@@ -6100,7 +6100,7 @@
       "created": "2026-08-16T08:16:11.150Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 205,
-      "salience": 1,
+      "salience": 0.9880294180555556,
       "tier": "hot",
       "repeats": 19,
       "lastRepeat": "2026-11-17T05:42:52.178Z"
@@ -6222,7 +6222,7 @@
       "created": "2026-08-17T00:45:58.307Z",
       "lastAccessed": "2026-12-27T04:00:42.543Z",
       "accessCount": 321,
-      "salience": 0.10392247037037029,
+      "salience": 0.05,
       "tier": "cold",
       "repeats": 70,
       "lastRepeat": "2026-12-27T04:00:42.543Z"
@@ -6323,7 +6323,7 @@
       "created": "2026-08-18T00:56:35.435Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 409,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot",
       "repeats": 58,
       "lastRepeat": "2026-12-25T04:22:36.747Z"
@@ -6719,7 +6719,7 @@
       "created": "2026-08-21T00:53:02.248Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 384,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot",
       "repeats": 26,
       "lastRepeat": "2026-12-30T04:45:33.174Z"
@@ -7896,7 +7896,7 @@
       "created": "2026-08-31T15:56:16.964Z",
       "lastAccessed": "2026-12-28T04:39:19.657Z",
       "accessCount": 15,
-      "salience": 0.07734546898148152,
+      "salience": 0.05,
       "tier": "cold"
     },
     {
@@ -8623,7 +8623,7 @@
       "created": "2026-09-07T13:51:25.494Z",
       "lastAccessed": "2026-12-30T04:43:22.203Z",
       "accessCount": 70,
-      "salience": 0.19958583240740743,
+      "salience": 0.15908438842592595,
       "tier": "cold",
       "repeats": 70,
       "lastRepeat": "2026-12-30T04:43:22.203Z"
@@ -11706,7 +11706,7 @@
       "created": "2026-11-06T04:09:34.122Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 183,
-      "salience": 1,
+      "salience": 0.9880294180555556,
       "tier": "hot"
     },
     {
@@ -12122,7 +12122,7 @@
       "created": "2026-11-20T04:54:59.482Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 106,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot",
       "repeats": 1,
       "lastRepeat": "2026-12-26T04:20:23.046Z"
@@ -12379,7 +12379,7 @@
       "created": "2026-12-01T12:58:00.813Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 77,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot"
     },
     {
@@ -12409,7 +12409,7 @@
       "created": "2026-12-01T12:58:03.002Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 77,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot"
     },
     {
@@ -12424,7 +12424,7 @@
       "created": "2026-12-02T18:36:51.307Z",
       "lastAccessed": "2026-12-31T04:48:50.893Z",
       "accessCount": 70,
-      "salience": 1,
+      "salience": 0.9996507273148149,
       "tier": "hot"
     },
     {
@@ -12964,7 +12964,7 @@
       "created": "2026-12-15T19:12:17.000Z",
       "lastAccessed": "2026-12-29T05:41:54.748Z",
       "accessCount": 72,
-      "salience": 0.9608275384259259,
+      "salience": 0.8819522726851852,
       "tier": "hot"
     },
     {
@@ -13189,7 +13189,7 @@
       "created": "2026-12-24T04:39:35.069Z",
       "lastAccessed": "2026-12-24T04:39:35.069Z",
       "accessCount": 0,
-      "salience": 0.15871141898148147,
+      "salience": 0.05,
       "tier": "cold"
     },
     {
@@ -13204,7 +13204,7 @@
       "created": "2026-12-26T04:18:28.929Z",
       "lastAccessed": "2026-12-26T04:18:28.929Z",
       "accessCount": 0,
-      "salience": 0.5956957546296298,
+      "salience": 0.39450297962962977,
       "tier": "warm"
     },
     {
@@ -13219,7 +13219,7 @@
       "created": "2026-12-26T04:18:28.933Z",
       "lastAccessed": "2026-12-26T04:18:28.933Z",
       "accessCount": 0,
-      "salience": 0.5956957638888888,
+      "salience": 0.3945029907407406,
       "tier": "warm"
     },
     {
@@ -13234,7 +13234,7 @@
       "created": "2026-12-26T04:18:28.937Z",
       "lastAccessed": "2026-12-26T04:18:28.937Z",
       "accessCount": 0,
-      "salience": 0.5956957731481481,
+      "salience": 0.39450300185185183,
       "tier": "warm"
     },
     {
@@ -13249,7 +13249,7 @@
       "created": "2026-12-29T05:42:38.855Z",
       "lastAccessed": "2026-12-29T05:42:38.855Z",
       "accessCount": 0,
-      "salience": 0.9608683782407407,
+      "salience": 0.8820135319444444,
       "tier": "hot"
     },
     {
@@ -13264,7 +13264,7 @@
       "created": "2026-12-29T05:42:38.863Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 13,
-      "salience": 1,
+      "salience": 0.9880294175925926,
       "tier": "hot"
     },
     {
@@ -13279,7 +13279,7 @@
       "created": "2026-12-29T05:43:15.195Z",
       "lastAccessed": "2026-12-29T05:43:15.195Z",
       "accessCount": 0,
-      "salience": 0.9609020263888889,
+      "salience": 0.8820640041666666,
       "tier": "hot"
     },
     {
@@ -13294,7 +13294,7 @@
       "created": "2026-12-29T05:43:15.203Z",
       "lastAccessed": "2026-12-29T05:43:15.203Z",
       "accessCount": 0,
-      "salience": 0.9609020337962962,
+      "salience": 0.8820640152777777,
       "tier": "hot"
     },
     {
@@ -13309,7 +13309,7 @@
       "created": "2026-12-29T05:43:15.208Z",
       "lastAccessed": "2026-12-29T05:43:15.208Z",
       "accessCount": 0,
-      "salience": 0.9609020384259259,
+      "salience": 0.8820640222222222,
       "tier": "hot"
     },
     {
@@ -13324,7 +13324,7 @@
       "created": "2026-12-29T05:44:12.696Z",
       "lastAccessed": "2026-12-29T05:44:12.696Z",
       "accessCount": 0,
-      "salience": 0.9609552680555556,
+      "salience": 0.8821438666666668,
       "tier": "hot"
     },
     {
@@ -13339,7 +13339,7 @@
       "created": "2026-12-29T05:44:12.702Z",
       "lastAccessed": "2026-12-29T05:44:12.702Z",
       "accessCount": 0,
-      "salience": 0.9609552736111111,
+      "salience": 0.882143875,
       "tier": "hot"
     },
     {
@@ -13354,7 +13354,7 @@
       "created": "2026-12-29T05:44:12.705Z",
       "lastAccessed": "2026-12-29T05:44:12.705Z",
       "accessCount": 0,
-      "salience": 0.9609552763888889,
+      "salience": 0.8821438791666667,
       "tier": "hot"
     },
     {
@@ -13369,7 +13369,7 @@
       "created": "2026-12-29T16:14:48.202Z",
       "lastAccessed": "2026-12-30T21:50:28.865Z",
       "accessCount": 10,
-      "salience": 1,
+      "salience": 0.9880294175925926,
       "tier": "hot"
     },
     {
@@ -13384,7 +13384,7 @@
       "created": "2026-12-29T16:14:48.208Z",
       "lastAccessed": "2026-12-29T16:14:48.208Z",
       "accessCount": 0,
-      "salience": 0.9787923162037037,
+      "salience": 0.9174973555555556,
       "tier": "hot"
     },
     {
@@ -13399,7 +13399,7 @@
       "created": "2026-12-29T16:15:16.709Z",
       "lastAccessed": "2026-12-29T16:15:16.709Z",
       "accessCount": 0,
-      "salience": 0.9788055111111111,
+      "salience": 0.9175237453703704,
       "tier": "hot"
     },
     {
@@ -13414,7 +13414,7 @@
       "created": "2026-12-29T16:15:16.713Z",
       "lastAccessed": "2026-12-29T16:15:16.713Z",
       "accessCount": 0,
-      "salience": 0.9788055129629629,
+      "salience": 0.9175237490740741,
       "tier": "hot"
     },
     {
@@ -13429,7 +13429,7 @@
       "created": "2026-12-29T16:15:16.717Z",
       "lastAccessed": "2026-12-29T16:15:16.717Z",
       "accessCount": 0,
-      "salience": 0.9788055148148148,
+      "salience": 0.9175237527777778,
       "tier": "hot"
     },
     {
@@ -13444,7 +13444,7 @@
       "created": "2026-12-29T16:16:44.174Z",
       "lastAccessed": "2026-12-29T16:16:44.174Z",
       "accessCount": 0,
-      "salience": 0.9788460041666667,
+      "salience": 0.9176047314814815,
       "tier": "hot"
     },
     {
@@ -13459,7 +13459,7 @@
       "created": "2026-12-29T16:16:44.181Z",
       "lastAccessed": "2026-12-29T16:16:44.181Z",
       "accessCount": 0,
-      "salience": 0.9788460074074075,
+      "salience": 0.917604737962963,
       "tier": "hot"
     },
     {
@@ -13474,7 +13474,7 @@
       "created": "2026-12-29T16:16:44.186Z",
       "lastAccessed": "2026-12-29T16:16:44.186Z",
       "accessCount": 0,
-      "salience": 0.9788460097222222,
+      "salience": 0.9176047425925926,
       "tier": "hot"
     },
     {
@@ -13489,7 +13489,7 @@
       "created": "2026-12-29T16:17:52.799Z",
       "lastAccessed": "2026-12-29T16:17:52.799Z",
       "accessCount": 0,
-      "salience": 0.978877775,
+      "salience": 0.9176682731481481,
       "tier": "hot"
     },
     {
@@ -13504,7 +13504,7 @@
       "created": "2026-12-29T16:17:52.805Z",
       "lastAccessed": "2026-12-29T16:17:52.805Z",
       "accessCount": 0,
-      "salience": 0.9788777777777777,
+      "salience": 0.9176682787037037,
       "tier": "hot"
     },
     {
@@ -13515,7 +13515,7 @@
       "created": "2026-12-30T04:41:29.070Z",
       "lastAccessed": "2026-12-30T04:41:29.070Z",
       "accessCount": 0,
-      "salience": 0.9995334560185185,
+      "salience": 0.9589796351851851,
       "tier": "hot"
     },
     {
@@ -13530,7 +13530,7 @@
       "created": "2026-12-30T04:42:32.170Z",
       "lastAccessed": "2026-12-30T04:42:32.170Z",
       "accessCount": 0,
-      "salience": 0.9995626689814815,
+      "salience": 0.9590380611111111,
       "tier": "hot"
     },
     {
@@ -13545,7 +13545,7 @@
       "created": "2026-12-30T04:43:22.196Z",
       "lastAccessed": "2026-12-30T04:43:22.196Z",
       "accessCount": 0,
-      "salience": 0.9995858291666667,
+      "salience": 0.9590843814814816,
       "tier": "hot"
     },
     {
@@ -13560,7 +13560,7 @@
       "created": "2026-12-30T04:45:33.182Z",
       "lastAccessed": "2026-12-30T04:45:33.182Z",
       "accessCount": 0,
-      "salience": 0.9996464708333334,
+      "salience": 0.9592056648148148,
       "tier": "hot"
     },
     {
@@ -13575,7 +13575,7 @@
       "created": "2026-12-30T04:45:33.186Z",
       "lastAccessed": "2026-12-30T04:45:33.186Z",
       "accessCount": 0,
-      "salience": 0.9996464726851851,
+      "salience": 0.9592056685185185,
       "tier": "hot"
     },
     {
@@ -13590,7 +13590,7 @@
       "created": "2026-12-30T04:45:33.190Z",
       "lastAccessed": "2026-12-30T04:45:33.190Z",
       "accessCount": 0,
-      "salience": 0.999646474537037,
+      "salience": 0.9592056722222222,
       "tier": "hot"
     },
     {
@@ -13605,7 +13605,7 @@
       "created": "2026-12-30T15:54:15.758Z",
       "lastAccessed": "2026-12-30T15:54:15.758Z",
       "accessCount": 0,
-      "salience": 1,
+      "salience": 0.9781344606481481,
       "tier": "hot"
     },
     {
@@ -13616,7 +13616,7 @@
       "created": "2026-12-30T21:49:45.954Z",
       "lastAccessed": "2026-12-30T21:49:45.954Z",
       "accessCount": 0,
-      "salience": 1,
+      "salience": 0.9880095513888889,
       "tier": "hot"
     },
     {
@@ -13631,7 +13631,7 @@
       "created": "2026-12-31T04:49:37.829Z",
       "lastAccessed": "2026-12-31T04:49:37.829Z",
       "accessCount": 0,
-      "salience": 1,
+      "salience": 0.9996724564814815,
       "tier": "hot"
     },
     {
@@ -13646,7 +13646,7 @@
       "created": "2026-12-31T04:49:37.835Z",
       "lastAccessed": "2026-12-31T04:49:37.835Z",
       "accessCount": 0,
-      "salience": 1,
+      "salience": 0.9996724592592593,
       "tier": "hot"
     },
     {
@@ -13661,9 +13661,9 @@
       "created": "2026-12-31T04:49:37.841Z",
       "lastAccessed": "2026-12-31T04:49:37.841Z",
       "accessCount": 0,
-      "salience": 1,
+      "salience": 0.9996724620370371,
       "tier": "hot"
     }
   ],
-  "lastDecay": "2026-12-30"
+  "lastDecay": "2026-12-31"
 }
