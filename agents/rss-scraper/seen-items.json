@@ -1308,7 +1308,6 @@
     "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
   ],
   "aws-ml": [
-    "https://aws.amazon.com/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows/",
     "https://aws.amazon.com/blogs/machine-learning/simplify-dashboard-drill-down-with-the-amazon-quick-sight-hierarchy-filter/",
     "https://aws.amazon.com/blogs/machine-learning/how-uniopen-customized-amazon-nova-to-their-retail-moderation-policies-for-production-deployment/",
     "https://aws.amazon.com/blogs/machine-learning/serve-live-governed-data-in-ai-built-apps-with-amazon-quick/",
@@ -1607,7 +1606,8 @@
     "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
     "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
     "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
-    "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/"
+    "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/"
   ],
   "mistral-ai": [
     "https://mistral.ai/news/ai-now-summit-2026/",
@@ -2645,7 +2645,17 @@
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/mcp-gateway-governed-tools-snowflake-ai",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-trends",
     "https://www.snowflake.com/content/snowflake-site/global/en/blog/cortex-ai-functions-2026-recap",
-    "https://www.snowflake.com/content/snowflake-site/global/en/blog/cortex-ai-functions-prompt-caching"
+    "https://www.snowflake.com/content/snowflake-site/global/en/blog/cortex-ai-functions-prompt-caching",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/mcp-gateway-governed-tools-snowflake-ai",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/multimodal-data-open-lakehouse",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/postgres-cdc-snowflake-data-mirroring",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/iceberg-tables-snowflake-storage",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/etl-vs-elt-vs-zero-etl-sap",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/ai-trends",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/ai-data-security-prevention-recovery-controls",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/ericsson-snowflake-telecom-data",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/snowflake-core42-sovereign-ai-uae",
+    "https://www.snowflake.com/content/snowflake-site/global/ja/blog/ai-in-travel-data-foundation"
   ],
   "together": [
     "https://www.together.ai/blog/announcing-our-series-c",
@@ -3396,7 +3406,8 @@
     "https://news.google.com/rss/articles/CBMibEFVX3lxTE85SmdOYl9ldFgyZTdoVDJObXJpVFVfY2hyNVg4VV9QdTZ3X2NtNmxYeURXenlwYUh2bTNXRk45YnJCZkpvZFkyOXhrYWVKbkFBNk1pdW5zQUVIeWRRZFFpQ2xrSmw4RnB2bndzdg?oc=5",
     "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVmxpd1NMbmpkZHFPd2IxUTUzR0F1d3RpcXZ5X0ZKcDJpS2lUUm5CLW1SamstbFpJMktOeGsxLUdVbFN5QTZ6YkdMdU9GOXBBbEYzSmRmc1JFaWJkQUtObk5ObXd5bFFqaHR0WjRlQ2JhT3QxcWVUU1pyUkNOMmRMeg?oc=5",
     "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1xazMxWmhucnpoaEhSRlYzd0ZmZy1xdWNXV2RFd1VSYXU5LUNVM3Y2QVk0cFpTTzNxVjNKSGJramxGRWs2UHY3QURyZVl6Vy1oY0NQdGQ2Ukc?oc=5",
-    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9OcTJfc2R2ZnRNamcwVzhIYVVaRlJDdEhudW0zZnltTW1lSlhEUFJWN2JIaktLeTZzLWRjWm1uWENvOTBPWVFhOWZuVjlNZw?oc=5"
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9OcTJfc2R2ZnRNamcwVzhIYVVaRlJDdEhudW0zZnltTW1lSlhEUFJWN2JIaktLeTZzLWRjWm1uWENvOTBPWVFhOWZuVjlNZw?oc=5",
+    "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWVJOVC0xYmVzX1NoUWRucXMxWVNtc2NfR0ZzX2pGbzh3QWVxUTNUZ1pRZC1NT1pZNFphTlVCTHFqekVhNUlUblBfT2tBS2l0dE0zRmxZeGktOFZsazgtSVF4UnVJN2kySE1RQTNxTWVuMUduTFJjajg3LXVtZHEzaw?oc=5"
   ],
   "deepseek-news": [
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbUkzc1FDYmZIVjVRdW5wakpEOEgwSHFHZ05zNDhZLWwydGFjcEVtTVdEZW50RWw4MF9sVlYtMDhOb3RNdDdLM1VDOGgxTEZOWnRXZXhvTGVVQ25Rbk1uRg?oc=5",
