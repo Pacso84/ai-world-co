@@ -112,7 +112,9 @@ export const SZOPAROK = Object.freeze([
   { en: /\bMemory [Ss]ummary\b/, nev: 'Memory Summary (Gemini)', l: 'es', rossz: /[Rr]esumen de (?:la )?memoria/, jo: 'Resumen de datos memorizados', pelda: 'el Resumen de memoria' },
   { en: /\bConnected [Aa]pps\b/, nev: 'Connected Apps (Gemini)', l: 'hu', rossz: /Csatlakoztatott alkalmazások|(?<!\p{L})Kapcsolt alkalmazások/u, jo: 'Összekapcsolt alkalmazások', pelda: 'a Kapcsolt alkalmazások résznél' },
   { en: /\bAccessibility Assistant\b/, nev: 'Accessibility Assistant', l: 'hu', rossz: /Kisegítő lehetőségek asszisztens/, jo: 'Akadálymentességi segéd', pelda: 'a Kisegítő lehetőségek asszisztense' },
-  { en: /\bCheck Accessibility\b/, nev: 'Check Accessibility', l: 'hu', rossz: /Kisegítő lehetőségek ellenőrzés/, jo: 'Akadálymentesség ellenőrzése', pelda: 'válaszd a Kisegítő lehetőségek ellenőrzése lehetőséget' }
+  { en: /\bCheck Accessibility\b/, nev: 'Check Accessibility', l: 'hu', rossz: /Kisegítő lehetőségek ellenőrzés/, jo: 'Akadálymentesség ellenőrzése', pelda: 'válaszd a Kisegítő lehetőségek ellenőrzése lehetőséget' },
+  { en: /\brelight/i, nev: 'relight', l: 'hu', rossz: /átvilágít/, jo: 'a fények átállítása', pelda: 'A Picsart átvilágító sablonjai' },
+  { en: /\bAI Mode\b/, nev: 'AI Mode', l: 'hu', rossz: /AI Mode/, jo: 'AI-mód (a Kereső AI-módja)', pelda: 'a Keresés AI Mode funkciójában' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

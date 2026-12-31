@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     When two posts share one article, do not mix them: a new model in Search does not mean the same model runs in Chrome unless the source says so.
+     Say what else the reader needs: a compatible phone, an account, an internet connection. If the product is sold in two countries, name both.
      Before you call something a partner, check whether it is the company's own product. If you name the partners, name them all.
      Name the company at the first mention; "the company" alone tells the reader nothing. A guide written by Zapier or another firm speaks for that firm, not for Google or OpenAI.
      Describe an example from the source as it is there: a man pouring water is not a product shot. An example of a mistake must really be a mistake.

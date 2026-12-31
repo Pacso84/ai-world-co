@@ -366,6 +366,24 @@ assert.equal(db('megosztottHozzaferes', "You can share it. It then runs with the
 assert.equal(db('jogosJelzes', "Write \"This bold line is a section title, but it was flagged as a visually styled heading\" to explain the situation.", ""), 1);
 assert.equal(db('jogosJelzes', "Write \"This bold line is a warning, not a heading, but it was flagged as a visually styled heading.\"", ""), 0);
 
+// 22. ADAG — a valódi hibás mondatok
+assert.equal(db('masikOrszagKimarad', "The glasses have been on sale in the U.S. since December 10.", "Set for release in the U.S. and South Korea on Dec. 10 with pre-orders beginning today."), 1);
+assert.equal(db('masikOrszagKimarad', "The glasses are on sale in the U.S. The Gentle Monster frames are also sold in South Korea.", "Set for release in the U.S. and South Korea on Dec. 10 with pre-orders beginning today."), 0);
+assert.equal(db('tarsEszkozKimarad', "You can get directions without pulling out your phone.", "Compatibility Galaxy S, Galaxy Z Fold series running One UI 9.0 or higher, and iPhone 13 and later."), 1);
+assert.equal(db('tarsEszkozKimarad', "You also need a compatible phone.", "Compatibility Galaxy S, Galaxy Z Fold series running One UI 9.0 or higher, and iPhone 13 and later."), 0);
+assert.equal(db('igertKenyelem', "You won't have to download a file, open a separate app and upload it back.", "You will soon have a direct pathway from Google Drive and Gmail into Adobe Acrobat."), 1);
+assert.equal(db('igertKenyelem', "It could mean fewer trips between apps.", "You will soon have a direct pathway from Google Drive and Gmail into Adobe Acrobat."), 0);
+assert.equal(db('modellChromeban', "title: \"Gemini 4 Hydrogen: What Changes in Search\"\nsubtitle: \"It is already reaching Search and Chrome for many people.\"", "Starting today, Hydrogen is rolling out in Google Search. Use Gemini in Chrome to get the answers you need."), 1);
+assert.equal(db('modellChromeban', "title: \"Gemini 4 Hydrogen: What Changes in Search\"\nsubtitle: \"It is already in Search and the Gemini app.\"", "Starting today, Hydrogen is rolling out in Google Search. Use Gemini in Chrome to get the answers you need."), 0);
+assert.equal(db('autoModellIngyenes', "It is available in the Gemini app.", "In the Gemini app, free users will get access to Gemini 4 Hydrogen via auto model selection when it is the appropriate model for the prompt."), 1);
+assert.equal(db('autoModellIngyenes', "With a free account, Gemini picks the model for you.", "In the Gemini app, free users will get access to Gemini 4 Hydrogen via auto model selection when it is the appropriate model for the prompt."), 0);
+assert.equal(db('cimkeCsakJavaslat', "AI classification (where the system suggests a label based on the content).", "When a single label is automatically applied, users see Accept and Edit buttons."), 1);
+assert.equal(db('cimkeCsakJavaslat', "AI classification (where the system adds a label based on the content).", "When a single label is automatically applied, users see Accept and Edit buttons."), 0);
+assert.equal(db('gyorsabbKozel', "subtitle: \"It can make 4K pictures in about 10 seconds.\"\n\nIt makes a picture in under 10 seconds.", ""), 1);
+assert.equal(db('gyorsabbKozel', "subtitle: \"It can make 4K pictures in under 10 seconds.\"\n\nIt makes a picture in under 10 seconds.", ""), 0);
+assert.equal(db('byteDancePicsart', "According to ByteDance, it keeps images steady across many edits.", ["https://picsart.com/blog/x/"]), 1);
+assert.equal(db('byteDancePicsart', "ByteDance says that in its own blind tests, the model beat the previous version.", ["https://picsart.com/blog/x/"]), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

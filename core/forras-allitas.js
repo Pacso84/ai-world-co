@@ -341,6 +341,22 @@ export const modszerKimarad = (md, forras) => (/\bdirectly into your main prompt
 export const megosztottHozzaferes = (md, forras) => (/\bruns with the access of the person using it\b/i.test(String(forras || '')) && /\bshare\b/i.test(torzs(md)) && !/\baccess of (?:the|whoever|each)|\b(?:their|that person's) own access\b/i.test(torzs(md)) ? ['shared agent: access of the person using it'] : []);
 /** 21. adag: „This bold line is a section title, but it was flagged as a visually styled heading”: ez éppen a helyes jelzés, nem téves */
 export const jogosJelzes = md => mondatok(md).filter(m => /\bis a (?:section )?title,? but (?:it )?was flagged as a visually styled heading\b/i.test(m));
+/** 22. adag: „in the U.S. and South Korea”: a cikk csak az USA-t írja */
+export const masikOrszagKimarad = (md, forras) => { const x = String(forras || '').match(/\bin the U\.S\. and (South Korea|Canada|Japan|India|the U\.K\.|Mexico)\b/); if (!x) return []; const o = x[1].replace('the ', ''), n = o === 'South Korea' ? /\bKorea\b/ : o === 'U.K.' ? /\bU\.?K\b|\bBritain\b/ : new RegExp('\\b' + o + '\\b'); return n.test(torzs(md)) ? [] : [x[0]]; };
+/** 22. adag: a szemüveg csak megfelelő telefonnal működik (Compatibility … running), a cikk nem írja */
+export const tarsEszkozKimarad = (md, forras) => (/\bCompatibility:? [^.]{0,200}\brunning\b/.test(String(forras || '')) && !/\bcompatible\b/i.test(torzs(md)) ? ['compatible phone needed'] : []);
+/** 22. adag: „You won't have to download a file, open a separate app and upload it back”: a Google bejelentése ezt nem írja */
+export const igertKenyelem = (md, forras) => (!forras || /\b(?:download|upload)/i.test(forras) ? [] : mondatok(md).filter(m => /\bYou won['’]t (?:have|need) to (?:download|upload)\b/i.test(m)));
+/** 22. adag: „it is already reaching Search and Chrome”: a forrás a Hydrogent nem köti a Chrome-hoz, a chrome-os tipp külön bejegyzés */
+export const modellChromeban = (md, forras) => { const n = (String(md || '').match(/^title: "Gemini \d(?:\.\d)? (\w+)/m) || [])[1]; if (!n || !forras || forras.split(/(?<=[.!?])\s/).some(m => /\bin Chrome\b/.test(m) && m.includes(n))) return []; return (String(md).match(/^(?:title|subtitle):.*\bChrome\b.*$/gm) || []); };
+/** 22. adag: az ingyenes felhasználó nem választhatja a modellt, a Gemini dönti el, mikor használja; a cikk csak annyit ír: elérhető */
+export const autoModellIngyenes = (md, forras) => { const x = String(forras || '').match(/\bfree users will get access to [^.]* via auto model selection[^.]*/i); return x && !/\bfree\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 22. adag: „AI classification (where the system suggests a label)”: a forrás szerint a rendszer fel is teszi a címkét */
+export const cimkeCsakJavaslat = (md, forras) => (/\bautomatically appl(?:y|ied) (?:classification )?labels?\b|\blabels? (?:is|are) automatically applied\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bsuggests? a label\b/i.test(m)) : []);
+/** 22. adag: alcím: „in about 10 seconds”, a szövegben és a forrásban „under 10 seconds” */
+export const gyorsabbKozel = md => { const x = String(md || '').match(/^(?:title|subtitle):.*\babout (\d+) (seconds|minutes|hours)\b.*$/m); return x && new RegExp('\\bunder ' + x[1] + ' ' + x[2]).test(torzs(md)) ? [x[0]] : []; };
+/** 22. adag: „According to ByteDance, it keeps images steady…”, pedig ezt a Picsart írta le a saját szavaival */
+export const byteDancePicsart = (md, linkek) => ((linkek || []).length && linkek.every(l => /picsart\.com/.test(String(l))) ? mondatok(md).filter(m => /\bAccording to ByteDance\b|\bByteDance says (?:it built|Seed\w+ \d(?:\.\d)? is designed)\b/.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -460,6 +476,14 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', modszerKimarad(md, forras), "The source says exclusions can go straight into the main prompt. Tell the reader how:");
   j('SCOPE_WIDER', megosztottHozzaferes(md, forras), "The source warns that a shared agent runs with the access of the person using it. Tell the reader:");
   j('SCOPE_WIDER', jogosJelzes(md), "This flag would be correct, so it is not an example of a wrong one. Use a line that is not a heading:");
+  j('SCOPE_WIDER', masikOrszagKimarad(md, forras), "The source names a second country. Add it:");
+  j('ACCESS_TOO_WIDE', tarsEszkozKimarad(md, forras), "The source lists compatible phones. Tell the reader a compatible phone is needed:");
+  j('SCOPE_WIDER', igertKenyelem(md, forras), "The source does not promise this. Write \"may\" or leave it out:");
+  j('SCOPE_WIDER', modellChromeban(md, forras), "The source does not say the new model runs in Chrome. Keep the two apart:");
+  j('ACCESS_TOO_WIDE', autoModellIngyenes(md, forras), "The source says free users only get the model through automatic selection. Tell the reader:");
+  j('SCOPE_WIDER', cimkeCsakJavaslat(md, forras), "The source says the label is applied automatically, not suggested:");
+  j('SCOPE_WIDER', gyorsabbKozel(md), "The subtitle and the text give the number differently. Use the source wording in both:");
+  j('CLAIM_BY_OTHER', byteDancePicsart(md, linkek), "This is Picsart's description. Write \"Picsart says\":");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
