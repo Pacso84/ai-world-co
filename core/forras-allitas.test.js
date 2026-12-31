@@ -331,6 +331,20 @@ assert.equal(db('azotaMasModell', "OpenAI has since moved Astra for Law to GPT-6
 assert.equal(db('elerhetosegValtozik', "You choose the plugins that match your process.", "Availability of partner plugins and features varies by plan, region, and workspace settings."), 1);
 assert.equal(db('elerhetosegValtozik', "What you get varies by plan, region, and workspace settings.", "Availability of partner plugins and features varies by plan, region, and workspace settings."), 0);
 
+// 20. ADAG — a valódi hibás mondatok
+assert.equal(db('szervezetAlap', "You can now share any skill from the Skills page.", "Skill sharing in the Gemini app is on by default for your organization but can be disabled in the Admin console."), 1);
+assert.equal(db('szervezetAlap', "Sharing is on by default for organizations; an admin can turn it off.", "Skill sharing in the Gemini app is on by default for your organization but can be disabled in the Admin console."), 0);
+assert.equal(db('mcpNemSzabvany', "This installs **Zapier MCP** (a standard that lets AI tools reach your apps).", ""), 1);
+assert.equal(db('mcpNemSzabvany', "This installs **Zapier MCP** (the connection that lets your agent build in your Zapier account).", ""), 0);
+assert.equal(db('gyartoLeirja', "MiniMax describes this as its first model for still images.", ["https://picsart.com/blog/x/"]), 1);
+assert.equal(db('gyartoLeirja', "Picsart says this is the first model MiniMax has made for still images.", ["https://picsart.com/blog/x/"]), 0);
+assert.equal(db('ingyenesbenNincs', "Instant Voice Cloning works from a short sample.", "ElevenLabs offers a free plan for testing Text to Speech, but it does not include voice cloning or a commercial license."), 1);
+assert.equal(db('ingyenesbenNincs', "The free plan does not include voice cloning.", "ElevenLabs offers a free plan for testing Text to Speech, but it does not include voice cloning or a commercial license."), 0);
+assert.equal(db('kiserletSorsa', "Google is testing it with real people before deciding whether to keep it.", "Today, we are introducing Tabletop, a new Google Labs experiment."), 1);
+assert.equal(db('kiserletSorsa', "Google calls it an experiment, so features can change.", "Today, we are introducing Tabletop, a new Google Labs experiment."), 0);
+assert.equal(db('kitaltKozonseg', "Choose the one your audience will find easiest to follow.", "We are rolling out 66 new regional voices in the Gemini app."), 1);
+assert.equal(db('kitaltKozonseg', "Pick a voice you can listen to for a while.", "We are rolling out 66 new regional voices in the Gemini app."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

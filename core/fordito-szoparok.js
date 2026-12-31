@@ -102,7 +102,10 @@ export const SZOPAROK = Object.freeze([
   { en: /\binline captions?\b/i, nev: 'Inline caption (Google Docs)', l: 'es', rossz: /\*\*(?:Pie de figura integrado|Tabla de pies de figura)\*\*/, jo: 'el menú se llama Leyenda insertada, Tabla de leyendas', pelda: 'a **Pie de figura integrado**' },
   { en: /\bmulti-box\b/i, nev: 'multi-box shipping', l: 'hu', rossz: /több mezőből álló szállítási/, jo: 'több csomagos szállítási árajánlat', pelda: 'egy több mezőből álló szállítási árajánlatba' },
   { en: /\bmulti-box\b/i, nev: 'multi-box shipping', l: 'es', rossz: /envío con varios campos/, jo: 'presupuesto de envío de varios bultos', pelda: 'un presupuesto de envío con varios campos' },
-  { en: /\bWho It(?:'|’)s For\b/, nev: 'who it is for', l: 'hu', rossz: /(?:és|,) neked szól/, jo: 'kinek szól', pelda: 'így működik, és neked szól' }
+  { en: /\bWho It(?:'|’)s For\b/, nev: 'who it is for', l: 'hu', rossz: /(?:és|,) neked szól/, jo: 'kinek szól', pelda: 'így működik, és neked szól' },
+  { en: /\bGemini skills?\b/i, nev: 'Gemini skill', l: 'hu', rossz: /Gemini-képesség/, jo: 'a magyar felületen: készség', pelda: 'megoszthatsz egy Gemini-képességet' },
+  { en: /\bGemini skills?\b/i, nev: 'Gemini skill', l: 'es', rossz: /Skills? de Gemini/, jo: 'en la ayuda en español: habilidad', pelda: 'compartir una Skill de Gemini' },
+  { en: /\bListen icon\b/, nev: 'Listen (Gemini)', l: 'hu', rossz: /Beszélgetés meghallgatása ikon/, jo: 'a gomb magyar neve: Meghallgatás', pelda: 'A **Beszélgetés meghallgatása ikon** használatakor' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

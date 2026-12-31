@@ -16,7 +16,8 @@ assert.equal(j('Példa: Adj az uploaded fájlnak egy egyértelmű nevet'), 'Pél
 assert.equal(j('A útmutató végére a **Eszközök** szekció, a „ugyanazon” szó és a üres lap'), 'Az útmutató végére az **Eszközök** szekció, az „ugyanazon” szó és az üres lap');
 assert.equal(j('a „Allow” gomb és a UI, a USB'), 'az „Allow” gomb és a UI, a USB');
 assert.equal(j('Válaszd az „Megnyitás új lapon” lehetőséget, itt az **Fájlok hozzáadása** kell'), 'Válaszd a „Megnyitás új lapon” lehetőséget, itt a **Fájlok hozzáadása** kell');
-for (const jo of ['legyen az „Cheers” vagy más', 'az „MI-asszisztens” szó', 'az **Xbox** gomb', 'a kérések 48%-a erre vonatkozott', 'a OneDrive és a **Use** gomb', 'az A opció, az A és B', 'az történt, hogy', 'az a tárgy', 'mutasd meg a jogosítványodat', 'a „tedd ezt” kérés', 'a „use” szó'])
+assert.equal(j('egy videóban szereplőetlen rossz dátum'), 'egy videóban szereplő egyetlen rossz dátum');
+for (const jo of ['időtlen, erőtlen, egyetlen', 'legyen az „Cheers” vagy más', 'az „MI-asszisztens” szó', 'az **Xbox** gomb', 'a kérések 48%-a erre vonatkozott', 'a OneDrive és a **Use** gomb', 'az A opció, az A és B', 'az történt, hogy', 'az a tárgy', 'mutasd meg a jogosítványodat', 'a „tedd ezt” kérés', 'a „use” szó'])
   assert.equal(j(jo), jo, 'jogos szöveg: ' + jo);
 assert.match(readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8').replace(/^\s*\/\/.*$/gm, ''), /huAllandoJavit\(/, 'nincs bekötve a fordítóba');
 const dir = new URL('../content/translations/', import.meta.url), rossz = [];

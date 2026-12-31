@@ -21,6 +21,8 @@ const CSEREK = [
   // „Válaszd az „Megnyitás új lapon””, „Az „Magyarázd el”” (19. adag, 5 élő lap): mássalhangzó előtt „a”. A „legyen az „X”” mutató
   // névmás; az X/Y és a betűzött rövidítés (MI, SQL) kimarad.
   [/(?<!\p{L}|legyen )([Aa])z ((?:\*\*)?„(?:\*\*)?|\*\*)(?=[BCDFGHJKLMNPQRSTVWZ][aáeéiíoóöőuúüűhlr]\p{Ll})/gu, '$1 $2'],
+  // „videóban szereplőetlen rossz dátum” (20. adag): összeragadt „szereplő egyetlen”
+  [/(?<=\p{L}{3}[őó])etlen(?!\p{L})/gu, ' egyetlen'],
   // „mint a „itt…””: idézőjel után magánhangzó → „az”. Az u/ü kimarad: az angol „use” elé „a” kell.
   [/(?<!\p{L})([Aa]) „(?=[aáeéiíoóöő]\p{Ll})/gu, '$1z „']
 ];

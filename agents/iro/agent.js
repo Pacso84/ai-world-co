@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     Check the help page even when the announcement is clear: it often adds a limit the announcement leaves out, such as a feature that cannot be shared yet or a plan that does not include it.
+     If an admin switch is on by default, say so. Do not guess what a company will do with an experiment later.
      Credit a claim only to the company whose page says it: on a GitHub page it is GitHub that speaks, not the model's maker.
      If the source names countries, plans, or an admin switch, the article must name them too. If a new way is only an alternative, do not write that the old way is gone.
      A cloned voice speaks only the language it was recorded in. If the source mentions a watermark or a preview label, the article must mention it too.

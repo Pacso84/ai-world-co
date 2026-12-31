@@ -311,6 +311,18 @@ export const orszagKimarad = (md, forras) => { const x = String(forras || '').ma
 export const azotaMasModell = (md, forras) => { const x = String(forras || '').match(/\bis now powered by ([A-Z]+[‑-]\d+(?:\.\d+)?)/); return x && !torzs(md).includes(x[1].replace('‑', '-')) ? [x[0]] : []; };
 /** 19. adag: „Availability … varies by plan, region, and workspace settings”, a cikk nem említi */
 export const elerhetosegValtozik = (md, forras) => { const x = String(forras || '').match(/\bAvailability of [^.]{3,80} varies by [^.]+/); return x && !/\b(?:var(?:y|ies)|depends?|differs?)\b[^.]*\b(?:plan|region|country)/i.test(torzs(md)) ? [x[0]] : []; };
+/** 20. adag: „on by default for your organization but can be disabled in the Admin console”, a cikk nem említi */
+export const szervezetAlap = (md, forras) => { const x = String(forras || '').match(/\bon by default for your organization,? (?:but|and) can be (?:disabled|turned off)[^.]*/i); return x && !/\bby default\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 20. adag: „Zapier MCP (a standard that lets AI tools reach your apps)”: a szabvány az MCP, a Zapier MCP a Zapier saját kapcsolata */
+export const mcpNemSzabvany = md => mondatok(md).filter(m => /\b[A-Z][\w-]+ MCP\*{0,2} \((?:a|an|the) (?:open )?standard\b/.test(m));
+/** 20. adag: „MiniMax describes this as its first model for still images”, pedig ezt a Picsart írta */
+export const gyartoLeirja = (md, linkek) => ((linkek || []).length && linkek.every(l => /picsart\.com/.test(String(l))) ? mondatok(md).filter(m => /\b(?:MiniMax|ByteDance|Black Forest Labs|OpenAI|Google|Runway|PixVerse|Ideogram|Kuaishou|Alibaba) describes (?:this|it) as its first\b/.test(m)) : []);
+/** 20. adag: a forrás: az ingyenes csomagban nincs hangklónozás, a cikk nem szól róla */
+export const ingyenesbenNincs = (md, forras) => { const x = String(forras || '').match(/\bfree plan\b[^.]{0,90}\bdoes not include [^.]+/i); return x && !/\bfree plan\b|\bpaid plan\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 20. adag: „testing with real people before deciding whether to keep it”: a Google ilyet nem írt */
+export const kiserletSorsa = (md, forras) => (!forras || /\bdecid(?:e|ing) (?:whether|if)\b/i.test(forras) ? [] : mondatok(md).filter(m => /\bbefore (?:it )?decid(?:es|ing) (?:whether|if) to (?:keep|launch|release|continue)\b/i.test(m)));
+/** 20. adag: „Choose the one your audience will find easiest to follow”: a Gemini hangja a felhasználónak szól, nem közönségnek */
+export const kitaltKozonseg = (md, forras) => (/\bregional voices\b/i.test(String(forras || '')) && !/\baudience\b/i.test(forras) ? mondatok(md).filter(m => /\byour audience\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -415,6 +427,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('ACCESS_TOO_WIDE', orszagKimarad(md, forras), "The source limits this to certain countries. Tell the reader which ones:");
   j('ACCESS_TOO_WIDE', azotaMasModell(md, forras), "The source carries a later update note. Mention it:");
   j('ACCESS_TOO_WIDE', elerhetosegValtozik(md, forras), "The source says availability varies by plan or region. Say so:");
+  j('ACCESS_TOO_WIDE', szervezetAlap(md, forras), "The source says this is on by default for organizations and an admin can turn it off. Tell the reader:");
+  j('SCOPE_WIDER', mcpNemSzabvany(md), "MCP is the standard; this product is one company's connection built on it. Say so:");
+  j('CLAIM_BY_OTHER', gyartoLeirja(md, linkek), "Only Picsart said this. Write \"Picsart says\":");
+  j('ACCESS_TOO_WIDE', ingyenesbenNincs(md, forras), "The source says the free plan does not include this. Tell the reader:");
+  j('SCOPE_WIDER', kiserletSorsa(md, forras), "The source does not say what will happen to the experiment. Leave it out:");
+  j('SCOPE_WIDER', kitaltKozonseg(md, forras), "The source describes a voice that talks to the user, not to an audience. Suggest a use the source supports:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
