@@ -1312,15 +1312,15 @@
   "gemini-in-google-slides-can-now-edit-a-whole-presentation-at-once": {
     "es": {
       "cim": "Gemini en Google Slides edita toda la presentación",
-      "leiras": "Aprende a pedir a Gemini que cambie el estilo o reescriba una presentación completa desde el panel lateral de Google Slides y revisa los cambios.",
+      "leiras": "Pide a Gemini que cambie el estilo o reescriba una presentación completa desde el panel lateral de Google Slides y revisa después los cambios.",
       "ujj": "0615b3be1ef3",
-      "at": "2026-12-01T13:08:08.613Z"
+      "at": "2026-12-31T21:45:07.573Z"
     },
     "hu": {
       "cim": "Gemini: teljes bemutató szerkesztése a Diákban",
       "leiras": "A Google szerint a Diák oldalsávjában egyetlen Gemini-kéréssel átszabhatod vagy átírhatod az egész bemutatót. Megmutatjuk, hogyan kérd és ellenőrizd.",
       "ujj": "0615b3be1ef3",
-      "at": "2026-12-01T13:08:10.421Z"
+      "at": "2026-12-31T21:45:07.569Z"
     }
   },
   "how-to-build-a-quiz-in-google-forms-with-gemini-what-it-can-and-can-t-": {
@@ -5136,15 +5136,15 @@
   "what-gemini-can-do-for-your-resume-and-how-to-approach-your-rough-note": {
     "es": {
       "cim": "Gemini convierte notas en puntos del currículum",
-      "leiras": "Google afirma que Gemini transforma notas de trabajo desordenadas en puntos compatibles con ATS. Consulta los pasos, un ejemplo y qué debes revisar.",
-      "ujj": "1721e38c8ff8",
-      "at": "2026-12-05T05:56:56.764Z"
+      "leiras": "Google muestra cómo Gemini convierte notas de trabajo desordenadas en puntos para el currículum: cuatro pasos, un ejemplo y qué debes revisar.",
+      "ujj": "2afa81e52e53",
+      "at": "2026-12-31T21:45:07.523Z"
     },
     "hu": {
       "cim": "Kusza jegyzetekből önéletrajzi pontok a Geminiben",
-      "leiras": "A Google szerint a Gemini nyers munkajegyzetekből ATS-barát önéletrajzi pontokat készít. Megmutatjuk a lépéseket, a mintapromptot és az ellenőrzést.",
-      "ujj": "1721e38c8ff8",
-      "at": "2026-12-05T05:57:00.087Z"
+      "leiras": "A Google megmutatja, hogyan készít a Gemini nyers munkajegyzetekből önéletrajzi pontokat: négy lépés, mintakérés, és amit érdemes ellenőrizned.",
+      "ujj": "2afa81e52e53",
+      "at": "2026-12-31T21:45:07.463Z"
     }
   },
   "gemini-s-new-student-hub-and-immersive-explorations-what-google-announ": {
@@ -8123,6 +8123,20 @@
       "leiras": "Habla al micrófono del teclado del móvil y pega el texto en un chat de IA para ordenarlo. La IA solo verá las palabras que pegues.",
       "ujj": "024c0e2e77ac",
       "at": "2026-12-31T09:15:34.549Z"
+    }
+  },
+  "what-github-copilot-automations-and-copilot-fusion-are-and-who-they-re": {
+    "hu": {
+      "cim": "Mit tud a GitHub Copilot Automations és a Fusion?",
+      "leiras": "A megosztott Copilot Automations segítségével egy csapat közösen építhet munkafolyamatokat, a Copilot Fusion pedig feladatonként választ modellt.",
+      "ujj": "85d37427abcb",
+      "at": "2026-12-31T21:45:07.558Z"
+    },
+    "es": {
+      "cim": "Qué hacen GitHub Copilot Automations y Fusion",
+      "leiras": "Las Copilot Automations compartidas permiten a un equipo crear flujos de trabajo en común, y Copilot Fusion elige los modelos de IA para cada tarea.",
+      "ujj": "85d37427abcb",
+      "at": "2026-12-31T21:45:07.565Z"
     }
   }
 }

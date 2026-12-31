@@ -489,6 +489,20 @@ assert.equal(db('megfigyelesKit', "The monitoring watches OpenAI's own agents.",
 assert.equal(db('ertekLista', "Three of them, according to the announcement, are sound judgment, human agency, and faithfulness to human intent.", "around five underlying values: faithfulness to human intent , harm minimization , honesty and transparency"), 1);
 assert.equal(db('ertekLista', "The five values are faithfulness to human intent, harm minimization, honesty and transparency, human agency, and care.", "around five underlying values: faithfulness to human intent , harm minimization , honesty and transparency"), 0);
 
+// 28. ADAG — a valódi hibás mondatok
+assert.equal(db('mintakeresIgeret', "Google also says the result is designed to be ATS-friendly.", "“Act as a professional resume writer. Keep the tone executive, clear, and ATS-friendly.\""), 1);
+assert.equal(db('mintakeresIgeret', "Google's sample prompt asks for an ATS-friendly tone.", "“Act as a professional resume writer. Keep the tone executive, clear, and ATS-friendly.\""), 0);
+assert.equal(db('kreditKimarad', "The extension lets you work through code scanning alerts.", "Explain and Fix consume AI credits in the same way as any other prompt."), 1);
+assert.equal(db('kreditKimarad', "Explain and Fix use the AI credits in your plan.", "Explain and Fix consume AI credits in the same way as any other prompt."), 0);
+assert.equal(db('nincsMegerositve', "## What isn't confirmed yet\n\nShared Automations are rolling out.", ""), 1);
+assert.equal(db('nincsMegerositve', "## Availability and billing\n\nShared Automations are rolling out.", ""), 0);
+assert.equal(db('tobbiKorai', "The security extension is the clearest update, and the others are still in early stages.", "GitHub Copilot Memory is now generally available on paid Copilot plans."), 1);
+assert.equal(db('tobbiKorai', "Memory is fully available on paid plans, and the others are previews.", "GitHub Copilot Memory is now generally available on paid Copilot plans."), 0);
+assert.equal(db('helyiNemOffline', "A local model runs on your own device.", "Local inference doesn't make your session offline."), 1);
+assert.equal(db('helyiNemOffline', "A local model runs on your own device, but this does not make Copilot work offline.", "Local inference doesn't make your session offline."), 0);
+assert.equal(db('atmenetiKeret', "Every change can be undone.", "Workspace customers will get promotional access to higher limits. Per-user usage limits will apply after that date."), 1);
+assert.equal(db('atmenetiKeret', "Google planned per-user limits for the time after December 1, 2026.", "Workspace customers will get promotional access to higher limits. Per-user usage limits will apply after that date."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

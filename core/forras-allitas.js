@@ -447,6 +447,18 @@ export const kesobbVezetikBe = (md, forras) => { const x = String(forras || '').
 export const megfigyelesKit = (md, forras) => (/\binternal monitoring system\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bmonitoring protects? (?:the )?people who chat\b/i.test(m)) : []);
 /** 27. adag: a Model Spec öt értéke közé a „sound judgment” került, amely nincs köztük */
 export const ertekLista = (md, forras) => (/\bfive underlying values: faithfulness to human intent\b/i.test(String(forras || '').replace(/\s+/g, ' ')) ? mondatok(md).filter(m => /\b(?:of them|values)\b.*\bsound judgment\b/i.test(m)) : []);
+/** 28. adag: „Google also says the result is designed to be ATS-friendly”: ez csak a Google mintakérésében szerepel, nem ígéret */
+export const mintakeresIgeret = (md, forras) => (/“[^”]*\bATS-friendly/.test(String(forras || '')) || /"[^"]*\bATS-friendly/.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:Google (?:also )?says\b|according to Google\b).*\bATS-friendly\b/i.test(m)) : []);
+/** 28. adag: a Copilot biztonsági bővítménye és a közös automatizálás AI-krediteket fogyaszt; a cikkek nem írták */
+export const kreditKimarad = (md, forras) => { const x = String(forras || '').match(/\b(?:consumes? AI credits|AI credits are billed)\b/i); return x && !/\bcredits?\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 28. adag: „What isn't confirmed yet” cím alatt a bejelentésben leírt csomagok és felületek álltak */
+export const nincsMegerositve = md => (String(md || '').match(/^#{2,3} What isn['’]t confirmed yet.*$/gim) || []);
+/** 28. adag: „the others are still in early stages”: a Copilot Memory a forrás szerint már mindenki számára elérhető a fizetős csomagokban */
+export const tobbiKorai = (md, forras) => (/\bnow generally available\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bthe others are still in early stages\b/i.test(m)) : []);
+/** 28. adag: a helyi modell használata mellett is a felhőben dől el, melyik modell dolgozik; a cikk nem írta */
+export const helyiNemOffline = (md, forras) => (/\bLocal inference doesn[’']t make your session offline\b/i.test(String(forras || '')) && /\blocal model\b/i.test(torzs(md)) && !/\boffline\b/i.test(torzs(md)) ? ['Local inference doesn’t make your session offline'] : []);
+/** 28. adag: a Diák-szerkesztés magasabb kerete csak átmeneti, utána felhasználónkénti korlát jön; a cikk nem írta */
+export const atmenetiKeret = (md, forras) => { const x = String(forras || '').match(/\bpromotional access\b[^.]{0,80}|\bPer-user usage limits will apply after that date\b/i); return x && !/\blimit(?:s|ed)?\b/i.test(torzs(md)) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -619,6 +631,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('ACCESS_TOO_WIDE', kesobbVezetikBe(md, forras), "The source says this will be implemented in the coming months. Say that it does not work yet:");
   j('SCOPE_WIDER', megfigyelesKit(md, forras), "The monitoring in the source watches the company's own AI agents, not the people who chat:");
   j('SCOPE_WIDER', ertekLista(md, forras), "This item is not in the list that the source gives. Use the exact list:");
+  j('SCOPE_WIDER', mintakeresIgeret(md, forras), "These words come from the sample prompt, not from a promise by the company. Say so:");
+  j('ACCESS_TOO_WIDE', kreditKimarad(md, forras), "The source says this uses credits. Tell the reader (without a price):");
+  j('SCOPE_WIDER', nincsMegerositve(md), "The source does confirm these points. Rename the section after what it contains:");
+  j('SCOPE_WIDER', tobbiKorai(md, forras), "The source says one of these is generally available. Correct the status:");
+  j('SCOPE_WIDER', helyiNemOffline(md, forras), "The source warns that a local model does not make the session offline. Add it:");
+  j('ACCESS_TOO_WIDE', atmenetiKeret(md, forras), "The source says the higher limits are temporary. Say that usage limits apply afterward:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
