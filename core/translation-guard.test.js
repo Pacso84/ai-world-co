@@ -349,17 +349,28 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   const en = 'Tap **Add dish**. Open **Menu settings**. Click **Publish**.';
   assert.equal(elveszettGombok(en, 'Koppints a **Fogás hozzáadása** gombra. Nyisd meg a **Menübeállítások** részt. **Közzététel**').length, 3);
   assert.deepEqual(elveszettGombok(en, 'Koppints az **Add dish** (fogás hozzáadása) gombra, **Menu settings**, **Publish**'), []);
+  const { forditottArany, mindenkinekTulzas, angolBirtokos } = await import('./translation-guard.js');
+  assert.ok(forditottArany('védelmi intézkedésekkel való kombinálása közel háromszorosára csökkentette a sikeres támadásokat'));
+  assert.ok(forditottArany('négyszeresére csökkentik a tokenenkénti KV-gyorsítótárigényt') && forditottArany('redujo casi 3 veces los ataques exitosos') && forditottArany('reducen cuatro veces la necesidad'));
+  assert.equal(forditottArany('A hangerőt a felére csökkentheted, illetve a kétszeresére növelheted. Harmadára csökkentette. Se redujo a un tercio.'), '');
+  const ga = 'Claude Opus 5.6 is now generally available in GitHub Copilot.';
+  assert.ok(mindenkinekTulzas(ga, 'modelljei már mindenki számára elérhetők a GitHub Copilotban') && mindenkinekTulzas(ga, 'ya están disponibles para todos en GitHub Copilot'));
+  assert.equal(mindenkinekTulzas(ga, 'ya está disponible para todos los clientes aptos; hivatalosan is elérhető'), '');
+  assert.equal(mindenkinekTulzas('It is generally available for everyone.', 'mindenki számára elérhető'), '');
+  assert.ok(angolBirtokos("> **En resumen:** Anthropic's Claude Opus 5.6 y Claude Sonnet 5.6 ya están"));
+  assert.equal(angolBirtokos("la pestaña **What's New**, el Boston Children's Hospital, «Google's plan»"), '');
   const ag = readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8');
-  for (const k of ['NAME_IN_TITLE', 'UI_LABEL']) assert.ok(FAIL[k] && shouldRetryTranslation(FAIL[k]) && ag.includes('FAIL.' + k), k + ' nincs bekötve');
+  for (const k of ['NAME_IN_TITLE', 'UI_LABEL', 'WRONG_FOLD', 'FOR_EVERYONE', 'ENGLISH_POSSESSIVE']) assert.ok(FAIL[k] && shouldRetryTranslation(FAIL[k]) && ag.includes('FAIL.' + k), k + ' nincs bekötve');
   assert.ok(ag.includes('BUTTON AND MENU NAMES'), 'a fordító nem kapja meg a gombnév-szabályt');
   const { readdirSync, existsSync } = await import('node:fs'), rossz = [];
   const T = new URL('../content/translations/', import.meta.url), A = new URL('../content/articles/', import.meta.url);
   const c = s => (String(s).match(/^title:\s*(.*)$/m) || [])[1] || '';
   for (const f of readdirSync(T).filter(f => f.endsWith('.json') && existsSync(new URL(encodeURIComponent(f), A)))) {
     const t = JSON.parse(readFileSync(new URL(encodeURIComponent(f), T), 'utf-8')), e = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8')).article_markdown;
-    for (const l of ['hu', 'es']) { const n = t[l] && cimbolEltuntNev(c(e), e, c(t[l])); if (n) rossz.push(l + ' ' + n + ' ' + f); }
+    for (const l of ['hu', 'es']) { const n = t[l] && cimbolEltuntNev(c(e), e, c(t[l])); if (n) rossz.push(l + ' ' + n + ' ' + f);
+      const x = t[l] && (forditottArany(t[l]) || mindenkinekTulzas(e, t[l]) || angolBirtokos(t[l])); if (x) rossz.push(l + ' ' + x + ' ' + f); }
   }
-  assert.deepEqual(rossz, [], 'élő fordítás címéből eltűnt terméknév');
+  assert.deepEqual(rossz, [], 'élő fordításban eltűnt terméknév vagy szóhasználati tévedés');
 }
 
 console.log('✅ translation-guard.test: minden átment');

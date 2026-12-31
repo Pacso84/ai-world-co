@@ -97,5 +97,10 @@ t('VALÓDI cikkek: a megjelenített törzsben sehol nincs H1 (en/hu/es)', () => 
   assert.deepEqual(rossz, []);
 });
 
+t('a szöveg végén árván álló --- nem rajzol vonalat, a középső megmarad (12-31)', () => {
+  assert.ok(!/<hr/.test(torzsH1(marked.parse('Szöveg.\n\n---\n'), 'C')));
+  assert.ok(/<hr/.test(torzsH1(marked.parse('Egy.\n\n---\n\nKettő.'), 'C')));
+});
+
 if (hiba) { console.log(`\n❌ torzs-h1.test: ${hiba} hiba`); process.exit(1); }
 console.log('\n✅ torzs-h1.test: mind rendben');

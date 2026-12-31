@@ -27,7 +27,7 @@ import {
   titleLooksUntranslated, bodyLooksUntranslated, masNyelven,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_WAIT_MS, looksLikePromptLeak,
   idegenIrasBeszivargas, hozzatoldottSajat
-  , angolValasztKer, cimbolEltuntNev, elveszettGombok
+  , angolValasztKer, cimbolEltuntNev, elveszettGombok, forditottArany, mindenkinekTulzas, angolBirtokos
 } from '../../core/translation-guard.js';
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
 import { applyFixes } from '../../core/hu-proofread.js';
@@ -136,6 +136,11 @@ BUTTON AND MENU NAMES: keep the on-screen name exactly as in the English text, i
 the first time: "Tap **Add dish**" → Hungarian "Koppints az **Add dish** (fogás hozzáadása) gombra", Spanish "Toca **Add dish** (añadir
 plato)". The reader has to find that name on the screen; a translated name alone may not exist there.
 
+"CUT BY 3 TIMES" / "3X FEWER" means down to a third: Hungarian "harmadára csökkent" (NEVER "háromszorosára csökkent"), Spanish
+"se redujo a un tercio" (never "redujo 3 veces"). "GENERALLY AVAILABLE" means officially released, not free for all: Hungarian
+"hivatalosan is elérhető", Spanish "ya está disponible de forma general" (never "mindenki számára elérhető" / "para todos").
+Never leave an English 's on a company name.
+
 A PRODUCT NAME THAT IS ALSO AN ORDINARY WORD stays a name, in titles too: the assistant "Instinct" is never "ösztön" or "instinto".
 
 TITLES AND SUBTITLES: never translate word-for-word. Rewrite them as a NATIVE headline a local journalist would write — natural word order, correct grammar, instantly understandable. Watch out for English "your X" in generic statements: in many languages the natural form is the plain definite noun, not a possessive (e.g. Hungarian: "Your Cloud Services" → "a felhőszolgáltatások", NOT "felhőszolgáltatásaid(at)"). If a literal translation sounds odd or ambiguous, rephrase the meaning instead.
@@ -219,6 +224,11 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   // TERMÉKNÉV A CÍMBEN + GOMBNEVEK (2026-12-31, forrás-összevetés)
   if (cimbolEltuntNev(enTitle, parts.body, title)) return { reason: FAIL.NAME_IN_TITLE, cost: r.costUsd || 0 };
   if (elveszettGombok(parts.body, body).length) return { reason: FAIL.UI_LABEL, cost: r.costUsd || 0 };
+  // SZÓHASZNÁLATI TÉVEDÉSEK (2026-12-31)
+  const kesz = `${sub}\n${body}`;
+  if (forditottArany(kesz)) return { reason: FAIL.WRONG_FOLD, cost: r.costUsd || 0 };
+  if (mindenkinekTulzas(`${enSub}\n${parts.body}`, kesz)) return { reason: FAIL.FOR_EVERYONE, cost: r.costUsd || 0 };
+  if (angolBirtokos(kesz)) return { reason: FAIL.ENGLISH_POSSESSIVE, cost: r.costUsd || 0 };
   // NEM-FORDÍTÁS VÉDELEM (2026-07-25): a modell néha visszaadja az ANGOLT (nem
   // fordít) → angol csúszna a fordítás-slotba (10 ilyen es/fr cikk volt). Az angol
   // funkciószó-sűrűség jól elválik: JÓ fordítás ≤0.016, ANGOLUL-MARADT ~0.16.

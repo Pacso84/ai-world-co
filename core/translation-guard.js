@@ -151,6 +151,9 @@ export const FAIL = {
   ENGLISH_ASK: 'a lefordított példakérés angol választ kér az olvasó nyelve helyett',
   NAME_IN_TITLE: 'a címből eltűnt (köznévként lefordítva) a termék neve',
   UI_LABEL: 'a gomb- és menünevek eredeti (angol) alakja eltűnt a fordításból',
+  WRONG_FOLD: 'fordított arány: „háromszorosára csökkent” (növekedést mond), helyesen harmadára',
+  FOR_EVERYONE: 'a „generally available” kifejezésből „mindenki számára elérhető” lett, pedig csomaghoz vagy szervezethez kötött',
+  ENGLISH_POSSESSIVE: 'angol birtokos rag (’s) maradt egy cégnéven a fordításban',
   FOREIGN_SCRIPT: 'kínai/japán/koreai írásjel szivárgott a fordításba',
   // 🛡️ 2026-11-24 (csalás-figyelő 7. rész): a csalás-hír példaüzenete széttört, megváltozott benne egy
   // kitalált domain/telefonszám, vagy angolul maradt (core/csalas-sablon.js forditasEgyezik)
@@ -211,6 +214,22 @@ export function elveszettGombok(eredeti, forditas) {
   const hiany = nevek.filter(n => !String(forditas || '').includes(n));
   return nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [];
 }
+
+// SZÓHASZNÁLATI TÉVEDÉSEK (2026-12-31, forrás-összevetés 2. adag), mindhárom élő lapon állt:
+//   „cut … by nearly 3 times” → „közel háromszorosára csökkentette”, „redujo casi 3 veces” (helyesen: harmadára, a un tercio);
+//   „generally available” (csomaghoz kötött) → „mindenki számára elérhető”, „disponible para todos”;
+//   „Anthropic's Claude Opus” → spanyolul is „Anthropic's Claude Opus”.
+const SZORZO = '(?:két|három|négy|öt|hat|hét|nyolc|kilenc|tíz|\\d+[- ]?)(?:szeresére|szorosára|szörösére)';
+const FORDITOTT_ARANY = new RegExp(`${SZORZO}\\s+(?:csökken|mérsékel)|(?:csökken|mérsékel)\\p{L}*\\s+(?:\\p{L}+\\s+){0,2}${SZORZO}|(?:redu[jc]|dismin)\\p{L}*\\s+(?:casi\\s+|unas\\s+)?(?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\\d+)\\s+veces`, 'iu');
+export const forditottArany = forditas => (String(forditas || '').match(FORDITOTT_ARANY) || [''])[0];
+const MINDENKINEK = /(?:mindenki|bárki) számára (?:már |is )?elérhető|disponibles? para (?:todos(?! (?:los|sus|nuestros))|todo el mundo|cualquiera)/iu;
+export function mindenkinekTulzas(eredeti, forditas) {
+  if (!/generally available|general availability/i.test(String(eredeti || '')) || /(?:for|to) (?:everyone|everybody|all|anyone)\b/i.test(String(eredeti))) return '';
+  return (String(forditas || '').match(MINDENKINEK) || [''])[0];
+}
+const ANGOL_BIRTOKOS = /(?<![\p{L}])(?:Anthropic|OpenAI|Google|DeepMind|Microsoft|GitHub|Meta|Apple|Amazon|Picsart|Nvidia|NVIDIA|Adobe|Mistral|Perplexity|ElevenLabs|Zapier|Claude|ChatGPT|Gemini|Copilot|Alexa|Kimi|Grok)['’]s(?![\p{L}])/u;
+/** Idézetben és félkövér gombnévben (eredeti cím, „What's New”) jogos. */
+export const angolBirtokos = forditas => (String(forditas || '').replace(/["„“«][^"”»\n]*["”»]|\*\*[^*\n]*\*\*|`[^`\n]*`/g, ' ').match(ANGOL_BIRTOKOS) || [''])[0];
 
 // ANGOLT KÉRŐ PÉLDAKÉRÉS (2026-12-31, átnézés): „Rewrite … in plain English” magyarul „Írd át … közérthető angol
 // nyelvre” lett — a magyar olvasó a bemásolt kérésre ANGOL választ kapna. A „plain English” itt azt jelenti: közérthetően.

@@ -21,6 +21,8 @@ export function nincsH1(html) {
 
 export function torzsH1(html, cim) {
   let out = String(html || '').replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/, '');
+  // a végén árván maradt „---” (6 élő cikk, 12-31) üres vonalat rajzolt a szöveg alá
+  out = out.replace(/(?:\s*<hr\s*\/?>)+\s*$/i, '\n');
   const c = norm(cim);
   // az első H2 ELŐTT álló H1 a cím helyén van (pl. a „Röviden” idézet után) → kimarad, akkor is,
   // ha a fordításban csak hasonlít a címre (11-05: 6 hu/es lap ilyen volt)
