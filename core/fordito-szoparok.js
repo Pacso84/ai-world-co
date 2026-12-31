@@ -54,7 +54,14 @@ export const SZOPAROK = Object.freeze([
   { en: /\bfor each type\b/i, nev: 'up to 30 seconds for each type', l: 'hu', rossz: /egyenként összesen/i, jo: 'típusonként összesen', pelda: 'valamint egyenként összesen legfeljebb 30 másodpercnyi' },
   { en: /\bplaces? each action\b/i, nev: 'place each action (in a video)', l: 'hu', rossz: /az egyes művelet/i, jo: 'az egyes mozzanatok', pelda: 'megadhatod, mikor történjen az egyes művelet' },
   { en: /\belectricians and mechanics\b/i, nev: 'electricians and mechanics', l: 'hu', rossz: /villanyszerelők és a szerelők/i, jo: 'villanyszerelők és autószerelők', pelda: 'például a villanyszerelők és a szerelők munkája' },
-  { en: /\blocal work and personal interests\b/i, nev: "people's local work and personal interests", l: 'es', rossz: /intereses personales de cada lugar/i, jo: 'el trabajo local y los intereses personales de la gente', pelda: 'con el trabajo y los intereses personales de cada lugar' }
+  { en: /\blocal work and personal interests\b/i, nev: "people's local work and personal interests", l: 'es', rossz: /intereses personales de cada lugar/i, jo: 'el trabajo local y los intereses personales de la gente', pelda: 'con el trabajo y los intereses personales de cada lugar' },
+  { en: /\b(?:shop, )?job,? or product photos\b/i, nev: 'job photos (photos of your work)', l: 'hu', rossz: /állás-|állásfotó/i, jo: 'a munkádról készült fotók', pelda: 'üzleti, állás- vagy termékfotókból' },
+  { en: /\bcatches the eye\b/i, nev: 'catches the eye', l: 'hu', rossz: /megakad(?:nak)? a szemet/i, jo: 'amelyen megakad a szem', pelda: 'ismétlődő videoklipet készíthetsz, amely megakad a szemet' },
+  { en: /\byour default\b/i, nev: 'making one your default', l: 'hu', rossz: /beállítása alapértelmezetté tétele/i, jo: 'Hogyan teheted alapértelmezetté?', pelda: '## Egyik beállítása alapértelmezetté tétele' },
+  { en: /\bSheets canvas\b/i, nev: 'canvases (in Sheets)', l: 'hu', rossz: /vászn/i, jo: 'canvasok', pelda: 'A vásznak létrehozására és szerkesztésére' },
+  { en: /\bmini-?\s?apps?\b/i, nev: 'mini-apps', l: 'es', rossz: /miniprograma/i, jo: 'miniaplicaciones', pelda: 'puede crear miniprogramas interactivos' },
+  { en: /\bsit together\b/i, nev: "who should or shouldn't sit together", l: 'es', rossz: /deber[ií]a sentarse junto(?!s)/i, jo: 'quiénes deberían o no deberían sentarse juntos', pelda: 'quién debería o no debería sentarse junto' },
+  { en: /\bwelcome dinner\b/i, nev: 'welcome dinner', l: 'hu', rossz: /daloktól a fogadás alatt/i, jo: 'az üdvözlő vacsora', pelda: 'a halk akusztikus daloktól a fogadás alatt' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

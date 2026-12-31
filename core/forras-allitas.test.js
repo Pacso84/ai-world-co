@@ -141,6 +141,28 @@ assert.equal(kitalaltBeallitas("Turn automatic use on or off in that skill's set
 assert.equal(kitalaltBeallitas('You can turn automatic use on or off for each skill.', 'x').length, 0);
 assert.equal(arMegjegyzes('See the pricing page. This article does not list prices.').length, 1);
 
+// 10. ADAG (12-31) — a valódi hibás mondatok
+const X = await import('./forras-allitas.js');
+const db = (n, md, f) => X[n](md, f).length;
+const eskuvo = 'We’d love the reception to last until 2 a.m., but a late wrap time isn’t a deal breaker.';
+assert.equal(db('kivansagbolFeltetel', "Google's example is a reception that could run late, as long as a late finish is not a dealbreaker.", eskuvo), 1);
+assert.equal(db('kivansagbolFeltetel', 'Google\'s example is a couple who would love a late finish but could live without it.', eskuvo), 0);
+assert.equal(db('kitalaltKereses', "The app turns speech into searchable notes.", 'They can ask ElevenAI about a meeting.'), 1);
+assert.equal(db('kitalaltKereses', 'You get searchable transcripts.', 'receive searchable transcripts afterward'), 0);
+assert.equal(db('adottBeallitas', 'If so, keep the connection read-only, so those tools can look up decisions.', 'approves to read them through a read-only connection'), 1);
+assert.equal(db('adottBeallitas', 'The connection is read-only, so those tools can look up decisions.', 'through a read-only connection'), 0);
+assert.equal(db('igertEredmeny', 'Try the no-AI address for a week and notice how much faster you reach the pages you want.'), 1);
+assert.equal(db('igertEredmeny', 'Write one sentence and see how much better the suggestions get.'), 1);
+assert.equal(db('igertEredmeny', 'Try it for a week and see whether you reach the pages faster.'), 0);
+assert.equal(db('felugyeletNelkul', 'The safe site gives you filtered results without constant supervision.', 'useful for families'), 1);
+assert.equal(db('barmelyNyelv', 'Describe one view, in whatever language you think in.', 'expanding to 28 additional languages'), 1);
+const meet = 'ON by default for eligible Google Workspace editions. Meetings generate Standard -length notes. Consumer: Google AI Pro and Ultra ( “Take notes for me” only ) Other Editions: Frontline Plus';
+assert.equal(db('alapbolBeKimaradt', 'The new languages appear in the menu once an admin has enabled the feature.', meet), 1);
+assert.equal(db('alapbolBeKimaradt', 'It is on by default. The languages appear once an admin has enabled it.', meet), 0);
+assert.equal(db('maganfiokKimarad', 'Google lists Business Standard and Plus.', meet), 1);
+assert.equal(db('maganfiokKimarad', 'With a personal account you need Google AI Pro or Ultra.', meet), 0);
+assert.equal(db('rovidebbJegyzet', '**Shorter notes in the new languages.**', meet), 1);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

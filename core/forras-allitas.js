@@ -158,6 +158,24 @@ export const kitaltOlvasok = (md, forras) => (/\bsurpris/i.test(String(forras ||
 export const kitalaltBeallitas = (md, forras) => (!forras || /\bsettings?\b/i.test(forras) ? [] : mondatok(md).filter(m => /\bturn\b[^.]*\b(?:on|off)\b[^.]*\bin (?:that|the|each|its) (?:[\w'’]+ )?settings\b/i.test(m)));
 /** A cikk önmagáról beszél: „This article does not list prices.” Az olvasónak semmit nem ad. */
 export const arMegjegyzes = md => mondatok(md).filter(m => /\bthis (?:article|guide) (?:does not|doesn['’]t) list prices\b/i.test(m));
+// 10. adag (12-31). „could run late, as long as a late finish is not a dealbreaker”: a forrásban a késői zárás KÍVÁNSÁG, nálunk feltétel lett.
+export const kivansagbolFeltetel = (md, forras) => (/\b(?:but|though)\b[^.]*\b(?:isn['’]t|is not|not) a deal ?-?breaker\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:as long as|provided|if)\b[^.]*\bdeal ?-?breaker\b/i.test(m)) : []);
+/** „searchable notes”, pedig a forrás nem mond keresést (kérdezni lehet a megbeszélésről, az más). */
+export const kitalaltKereses = (md, forras) => (!forras || /search|\bfind\b|look up/i.test(forras) ? [] : mondatok(md).filter(m => /\bsearchable\b/i.test(m)));
+/** „keep the connection read-only”: a kapcsolat a forrás szerint eleve csak olvas, nincs mit beállítani. */
+export const adottBeallitas = (md, forras) => (/\bthrough a read-only connection\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:keep|set|make) (?:the|your|that) connection (?:to )?read-only\b/i.test(m)) : []);
+/** Előre beígért eredmény: „notice how much faster you reach the pages”, „see how much better the suggestions get”. */
+export const igertEredmeny = md => mondatok(md).filter(m => /\b(?:notice|see|feel) how much (?:faster|quicker|better|easier|sharper|smoother)\b/i.test(m));
+/** „without constant supervision”: egy szűrő nem váltja ki a felügyeletet, és a forrás sem mondja. */
+export const felugyeletNelkul = (md, forras) => (/\bsupervis/i.test(String(forras || '')) ? [] : mondatok(md).filter(m => /\bwithout (?:any |constant |your )?supervision\b/i.test(m)));
+/** „in whatever language you think in”, miközben a forrás véges nyelvlistát ad. */
+export const barmelyNyelv = (md, forras) => (/\b\d+ (?:\w+ )?languages\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:whatever|any) language you\b/i.test(m)) : []);
+/** A forrás szerint alapból BE van kapcsolva, a cikk úgy írja, mintha a rendszergazdának kellene bekapcsolnia. */
+export const alapbolBeKimaradt = (md, forras) => (/\bON by default for (?:eligible|most)\b/i.test(String(forras || '')) && !/\bby default\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\bonce (?:an|your) admin(?:istrator)? has (?:enabled|turned)\b/i.test(m)) : []);
+/** A Workspace-bejegyzés „Consumer:” sora megnevezi, melyik magánfiókos csomag kapja; a cikk hallgat róla. */
+export const maganfiokKimarad = (md, forras) => { const x = String(forras || '').match(/\bConsumer: Google (AI (?:Pro|Plus|Ultra)[\w ]*?)(?= Other| Education| Frontline| Resources| Nonprofit| Note|\s*\(|$)/); return x && !/\bAI (?:Pro|Plus|Ultra)\b/.test(torzs(md)) ? [x[0]] : []; };
+/** „Shorter notes”, pedig a forrás „Standard-length”-et mond: a normál hossz nem rövidebb, csak a hosszabb változat nincs meg. */
+export const rovidebbJegyzet = (md, forras) => (/\bStandard ?-length\b/i.test(String(forras || '')) && !/\bshorter\b/i.test(forras) ? mondatok(md).filter(m => /\bshorter notes\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -186,6 +204,15 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', kitaltOlvasok(md, forras), 'An invented remark about what people feel. Delete it:');
   j('SCOPE_WIDER', kitalaltBeallitas(md, forras), 'The source never says where this switch is. Leave the place out:');
   j('SCOPE_WIDER', arMegjegyzes(md), 'The article talks about itself. Delete the sentence:');
+  j('SCOPE_WIDER', kivansagbolFeltetel(md, forras), 'In the source this is a wish ("nice to have"), the article turns it into a condition:');
+  j('SCOPE_WIDER', kitalaltKereses(md, forras), 'The source never mentions searching. Drop "searchable" or say what the source says:');
+  j('SCOPE_WIDER', adottBeallitas(md, forras), 'The connection is read-only by design, there is no such setting. State it as a fact:');
+  j('SCOPE_WIDER', igertEredmeny(md), 'Promises a result nobody measured. Write "see whether it helps":');
+  j('SCOPE_WIDER', felugyeletNelkul(md, forras), 'The source does not say supervision is no longer needed:');
+  j('ACCESS_TOO_WIDE', barmelyNyelv(md, forras), 'The source gives a fixed list of languages, not any language:');
+  j('ACCESS_TOO_WIDE', alapbolBeKimaradt(md, forras), 'The source says it is ON by default for eligible editions. Say so:');
+  j('ACCESS_TOO_WIDE', maganfiokKimarad(md, forras), 'The source names which personal (consumer) plans get it. Name them:');
+  j('SCOPE_WIDER', rovidebbJegyzet(md, forras), 'The source says Standard-length, not shorter:');
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

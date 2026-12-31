@@ -346,7 +346,9 @@ OTHER RULES:
      condition strict: "the original length" never becomes "roughly the original length".
      If the source rules out a region ("not available in the EU", "excludes the U.K. and EEA"; often a footnote),
      say so in the summary at the top. Do the same when only testers get it ("Insiders", "preview") or a license is needed.
-     Never write about the article itself ("This article does not list prices") or invent how readers feel ("surprises most people"). When the source
+     Never write about the article itself ("This article does not list prices") or invent how readers feel ("surprises most people").
+     Never promise a result nobody measured ("notice how much faster", "without supervision", "searchable" when the source has no search).
+     A wish in the source ("we would love X") stays a wish, never a condition. Say when something is ON by default, and name the personal (consumer) plans. When the source
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
    - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
      makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
