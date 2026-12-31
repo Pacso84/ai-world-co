@@ -233,6 +233,24 @@ export const gyakranbolMindig = (md, forras) => (/\boften outperform/i.test(Stri
 export const rosszSzereplos = (md, forras) => (!forras ? [] : mondatok(md).filter(m => { const x = m.match(/\bTry ([A-Z][\w.]+)\b[^.]*\btwo speakers\b/); return x && !String(forras).split(/(?<=[.!?])\s+/).some(s => s.includes(x[1]) && /\b(?:multi-speaker|several speakers|each speaker|two speakers)\b/i.test(s)); }));
 /** 13. adag: a cikk végén ott maradt egy „---” vonal */
 export const zaroVonal = md => (/\n---\s*$/.test(String(md || '')) ? ['---'] : []);
+/** 14. adag: „10 Topaz models”, a hivatalos oldal szerint viszont már csak 5 van (hármat leváltottak) */
+export const modellSzam = (md, forras) => { const SZ = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }, n = s => SZ[s.toLowerCase()] || +s, re = /\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten) (?:[A-Z][\w.-]+ )?models\b/gi; const f = new Set([...String(forras || '').matchAll(/\b(?:choose|pick) from (\d{1,2}|two|three|four|five|six|seven|eight|nine|ten) (?:[A-Z][\w.-]+ )?models\b/gi)].map(x => n(x[1]))); return f.size !== 1 ? [] : [...torzs(md).matchAll(/\b(?:choose|pick) from (\d{1,2}|two|three|four|five|six|seven|eight|nine|ten) (?:[A-Z][\w.-]+ )?models\b/gi)].filter(x => n(x[1]) > [...f][0]).map(x => x[0]); };
+/** 14. adag: „people stopped typing short keywords”: a forrás szerint a kulcsszavak MELLETT kérdeztek mondatban is */
+export const abbahagytak = (md, forras) => (/\balongside\b/i.test(String(forras || '')) && !/\bstopped\b/i.test(forras) ? mondatok(md).filter(m => /\b(?:people|users|shoppers|customers) (?:have )?stopped \w+ing\b/i.test(m)) : []);
+/** 14. adag: „a 4K image in under 10 seconds”, a forrásban: „At its fastest” */
+export const leggyorsabban = (md, forras) => { const x = [...String(forras || '').matchAll(/\bat its fastest\b[^.]*?\b(?:in )?under (\w+ (?:seconds?|minutes?))/gi)].map(y => y[1].toLowerCase()); return !x.length || /\bat (?:its|their) fastest\b|\bas (?:little|fast) as\b/i.test(torzs(md)) ? [] : mondatok(md).filter(m => x.some(t => m.toLowerCase().includes('under ' + t))); };
+/** 14. adag: „Keep your brand colors and logo consistent …, as Pixlr advises”: a forrásban nincs szó logóról */
+export const logoTanacs = (md, forras) => (!forras || /\blogos?\b/i.test(forras) ? [] : mondatok(md).filter(m => /\blogos?\b/i.test(m) && /\bas [A-Z][\w.-]+ (?:advises|recommends|suggests)\b/.test(m)));
+/** 14. adag: „the brands that stood out made product details easy to find”, a forrás viszont tanácsot ad: „Brands that stand out will make …” */
+export const jovobolMult = (md, forras) => (/\bthat stand out will\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bthat stood out\b/i.test(m)) : []);
+/** 14. adag: „so features that depend on it keep working”: a rövid bejelentésben erről nincs szó */
+export const mukodikMarad = (md, forras) => (!forras || /\b(?:keep|continue)s?\b[^.]{0,20}\bwork/i.test(forras) ? [] : mondatok(md).filter(m => /\bfeatures (?:that|which) depend on [^.]*\b(?:keep|continue)\b/i.test(m)));
+/** 14. adag: „If your camera or connection is weaker, Meet will not be able to send Full HD”: a forrás csak azt mondja, hol van alapból bekapcsolva */
+export const nemTudjaMajd = (md, forras) => (/\benabled by default on computers with\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bwill not be able to\b|\bwon['’]t be able to\b/i.test(m)) : []);
+/** 14. adag: „Generative upscaling … is a type of AI model called a diffusion model”: a forrás ezt csak a Recover 3-ról írja */
+export const diffuzioMind = (md, forras) => ((String(forras || '').match(/\bdiffusion\b/gi) || []).length === 1 ? mondatok(md).filter(m => /\bIt['’]s a type of AI model called a \*?diffusion\b/i.test(m)) : []);
+/** 14. adag: „available through its own platform and a few partners”, a forrásban: „and other platforms” */
+export const parPartner = (md, forras) => (/\band other platforms\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\ba few partners\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -298,6 +316,15 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', gyakranbolMindig(md, forras), "The source says \"often\". Keep it:");
   j('SCOPE_WIDER', rosszSzereplos(md, forras), "The source does not give this ability to that model. Name the right one:");
   j('SCOPE_WIDER', zaroVonal(md), "Delete the leftover \"---\" at the end:");
+  j('SCOPE_WIDER', modellSzam(md, forras), "The source gives a different number of models. Use its number and drop the retired ones:");
+  j('SCOPE_WIDER', abbahagytak(md, forras), "The source says this came alongside the old habit, not instead of it:");
+  j('SCOPE_WIDER', leggyorsabban(md, forras), "The source says this is the best case (\"at its fastest\"). Keep it:");
+  j('CLAIM_BY_OTHER', logoTanacs(md, forras), "The source gives no advice about the logo. Keep only what it says:");
+  j('SCOPE_WIDER', jovobolMult(md, forras), "The source says what brands should do next, not what they did. Keep it as advice:");
+  j('SCOPE_WIDER', mukodikMarad(md, forras), "The source does not promise that other features keep working. Drop it:");
+  j('SCOPE_WIDER', nemTudjaMajd(md, forras), "The source only says where this is on by default. Do not turn that into a limit:");
+  j('SCOPE_WIDER', diffuzioMind(md, forras), "The source says this about one model only. Name that model:");
+  j('SCOPE_WIDER', parPartner(md, forras), "The source says \"other platforms\", not \"a few partners\":");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

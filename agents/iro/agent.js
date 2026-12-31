@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     If the source updates a number (how many models, how many steps), use the current one and leave out retired versions. Keep "at its fastest" and "alongside".
+     Advice for the future is not a fact about the past. Credit a company only with advice it really gives, and do not stretch one model's trait to all of them.
      Never call something a beta unless the source does, and leave out offers with an end date. Keep "often". Check that a tip fits the exact model,
      product or version the source names. If a setting is for developers, say so. If a tool can change things on its own, say when it asks first.
      The announcement belongs to the site that published it, even when it is about another company's model.

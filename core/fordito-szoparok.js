@@ -79,7 +79,10 @@ export const SZOPAROK = Object.freeze([
   { en: /\bwearable/i, nev: 'wearable devices', l: 'es', rossz: /dispositivos portátiles/i, jo: 'dispositivos ponibles (wearables)', pelda: 'en altavoces y dispositivos portátiles' },
   { en: /\bZaps\b/, nev: 'Zaps', l: 'hu', rossz: /Zaps automatizálás/i, jo: 'Zapok', pelda: 'az AI által létrehozott Zaps automatizálások' },
   { en: /\bcompany that makes\b/i, nev: 'a company that makes coding editors such as X', l: 'hu', rossz: /készítő vállalat, mint/i, jo: 'kódszerkesztőket készít, ilyen például az X', pelda: 'olyan kódszerkesztőket készítő vállalat, mint például az IntelliJ IDEA' },
-  { en: /\bPicsart['’]?s? Adds Two New\b/i, nev: 'the two models Picsart added', l: 'hu', rossz: /A Picsart két új modellje/, jo: 'a Picsartban elérhető két új modell', pelda: 'A Picsart két új modellje eltérő módon működik' }
+  { en: /\bPicsart['’]?s? Adds Two New\b/i, nev: 'the two models Picsart added', l: 'hu', rossz: /A Picsart két új modellje/, jo: 'a Picsartban elérhető két új modell', pelda: 'A Picsart két új modellje eltérő módon működik' },
+  { en: /[\s\S]/, nev: 'a / az névelő idézőjel előtt', l: 'hu', rossz: /(?<!\p{L})[Aa]z „[bcdfghjkmpqtvwz][\p{Ll}]/u, jo: 'mássalhangzó előtt „a”: a „nyitva van…”', pelda: 'az „mit tud?” típusú kereséseké' },
+  { en: /\bgift prompts\b/i, nev: 'gift prompts', l: 'hu', rossz: /küldött ajándékötletek/i, jo: 'ajándékötletet kérő üzenetek', pelda: 'A Geminiben küldött ajándékötletek több mint fele' },
+  { en: /\blabeled sections\b/i, nev: 'labeled sections', l: 'hu', rossz: /feliratozott rész/i, jo: 'címmel ellátott részek', pelda: 'feliratozott részekre osztják' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

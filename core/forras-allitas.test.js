@@ -238,6 +238,27 @@ assert.equal(db('zaroVonal', "Then decide whether it belongs in a Zap.\n", ""), 
 assert.equal(idegenCsomag('Zapier Copilot builds it. Plugins for Copilot require a paid plan.', ['https://zapier.com/blog/zapier-ai-guide']).length, 0);
 assert.equal(idegenCsomag('Plugins for Copilot require a paid plan.', ['https://zapier.com/blog/x']).length, 1);
 
+// 14. ADAG — a valódi hibás mondatok
+assert.equal(db('modellSzam', "You upload one image and pick from 10 Topaz models.", "You upload one image and choose from 5 Topaz models."), 1);
+assert.equal(db('modellSzam', "You pick from 5 Topaz models.", "You choose from 10 Topaz models."), 0); // a tárolt forrás régebbi, mint a frissített cikk
+assert.equal(db('modellSzam', "You pick from five Topaz models.", "You choose from 5 Topaz models."), 0);
+assert.equal(db('abbahagytak', "Google also noticed that people stopped typing short keywords.", "This year, alongside using keywords, people asked questions the way they talk."), 1);
+assert.equal(db('abbahagytak', "People also asked full questions.", "This year, alongside using keywords, people asked questions."), 0);
+assert.equal(db('leggyorsabban', "It is capable of producing a 4K image in under 10 seconds.", "At its fastest, H3-Image can generate a 4K image in under 10 seconds."), 1);
+assert.equal(db('leggyorsabban', "At its fastest, it makes a 4K image in under 10 seconds.", "At its fastest, H3-Image can generate a 4K image in under 10 seconds."), 0);
+assert.equal(db('logoTanacs', "Keep your brand colors and logo consistent, as Pixlr advises.", "Ensure your core brand palette remains recognizable."), 1);
+assert.equal(db('logoTanacs', "Keep your brand colors recognizable, as Pixlr advises.", "Ensure your core brand palette remains recognizable."), 0);
+assert.equal(db('jovobolMult', "Google says the brands that stood out made product details easy to find.", "Brands that stand out will make their product details easy to find."), 1);
+assert.equal(db('jovobolMult', "Google says brands that stand out will make details easy to find.", "Brands that stand out will make their product details easy to find."), 0);
+assert.equal(db('mukodikMarad', "Your history is saved, so features that depend on it keep working.", "You can keep your Search Services History on and opt out of training."), 1);
+assert.equal(db('mukodikMarad', "Your history is still saved.", "You can keep your Search Services History on."), 0);
+assert.equal(db('nemTudjaMajd', "If your camera is weaker, Meet will not be able to send Full HD.", "It is now enabled by default on computers with a 1080p camera."), 1);
+assert.equal(db('nemTudjaMajd', "On weaker computers, do not expect it to be on by default.", "It is now enabled by default on computers with a 1080p camera."), 0);
+assert.equal(db('diffuzioMind', "It's a type of AI model called a *diffusion model*.", "Recover 3 is a generative diffusion model that Topaz built."), 1);
+assert.equal(db('diffuzioMind', "Recover 3 is a diffusion model.", "Recover 3 is a generative diffusion model that Topaz built."), 0);
+assert.equal(db('parPartner', "They are available through its own platform and a few partners.", "Available through the MiniMax Open Platform, MiniMax Code, and other platforms."), 1);
+assert.equal(db('parPartner', "They are available on other platforms too.", "Available through MiniMax Code, and other platforms."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
