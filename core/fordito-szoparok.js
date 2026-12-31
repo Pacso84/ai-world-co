@@ -131,7 +131,10 @@ export const SZOPAROK = Object.freeze([
   { en: /\bearly safety testing\b/i, nev: 'after early safety testing', l: 'hu', rossz: /feladatok kezdeti biztonsági tesztelése/, jo: 'a kezdeti biztonsági tesztek után (a feladatokra a modell való, nem a teszt)', pelda: 'feladatok kezdeti biztonsági tesztelése után' },
   { en: /\bearly safety testing\b/i, nev: 'after early safety testing', l: 'es', rossz: /pruebas iniciales de seguridad para tareas/, jo: 'tras las primeras pruebas de seguridad; el modelo está pensado para tareas…', pelda: 'pruebas iniciales de seguridad para tareas complejas' },
   { en: /\bworld simulator\b/i, nev: 'world simulator', l: 'hu', rossz: /világ-szimulátor/, jo: 'világszimulátor', pelda: 'a Genie 4 világ-szimulátort' },
-  { en: /\bguiding questions|Guided Learning\b/, nev: 'Guided Learning (gombnév)', l: 'es', rossz: /\baprendizaje guiado\b/, jo: 'Aprendizaje guiado (a Google spanyol súgójának neve, nagybetűvel)', pelda: 'el aprendizaje guiado, un modo de estudio' }
+  { en: /\bguiding questions|Guided Learning\b/, nev: 'Guided Learning (gombnév)', l: 'es', rossz: /\baprendizaje guiado\b/, jo: 'Aprendizaje guiado (a Google spanyol súgójának neve, nagybetűvel)', pelda: 'el aprendizaje guiado, un modo de estudio' },
+  { en: /\blisten(?:s|ing)?\b/i, nev: 'listening (eszköz)', l: 'hu', rossz: /hallgatóz/i, jo: 'figyel, hallgat (a másik szó titokban való kihallgatást jelent)', pelda: 'egy hallgatózó eszköz használatát' },
+  { en: /\bhands-free\b/i, nev: 'hands-free', l: 'hu', rossz: /kihangosítva/i, jo: 'kéz nélkül, hanggal', pelda: 'kihangosítva készítsen összefoglalókat' },
+  { en: /\bmisalign(?:ed|ment)\b/i, nev: 'misaligned', l: 'hu', rossz: /összehangolatlan/i, jo: 'a készítői szándékától eltérően viselkedő', pelda: 'az összehangolatlan modellekhez' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

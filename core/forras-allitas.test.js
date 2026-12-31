@@ -471,6 +471,24 @@ assert.equal(db('olvasoHallott', "Xcode is Apple's app-building tool.", ""), 0);
 assert.equal(db('pontossagiSzam', "Remember that the battery and accuracy figures are Google's own claims.", "up to seven days of battery life. Check responses for accuracy; results may vary."), 1);
 assert.equal(db('pontossagiSzam', "The battery figure is Google's own.", "up to seven days of battery life. Check responses for accuracy; results may vary."), 0);
 
+// 27. ADAG — a valódi hibás mondatok
+assert.equal(db('egyModellTitkos', "Brave says its Leo assistant now encrypts your prompts on your device.", "is available today in all channels. Select GLM 5.3 Flash in Brave Leo to start."), 1);
+assert.equal(db('egyModellTitkos', "When you choose the GLM 5.3 Flash model in Leo, Brave encrypts your prompts on your device.", "is available today in all channels. Select GLM 5.3 Flash in Brave Leo to start."), 0);
+assert.equal(db('szerverTitkosit', "- The chat is encrypted on your device before it's uploaded.", "We then encrypt the shared chat with a server-generated key that we discard."), 1);
+assert.equal(db('szerverTitkosit', "- DuckDuckGo encrypts the shared copy on its server, then throws away the key.", "We then encrypt the shared chat with a server-generated key that we discard."), 0);
+assert.equal(db('csomagFunkciok', "Both turn conversations into summaries and to-dos, and they can connect to Alexa+.", "With a Bee Pro subscription, users receive integrations with Amazon.com and Alexa+; suggested to-dos."), 1);
+assert.equal(db('csomagFunkciok', "To-dos and the Alexa+ link need a Bee Pro subscription.", "With a Bee Pro subscription, users receive integrations with Amazon.com and Alexa+; suggested to-dos."), 0);
+assert.equal(db('engedelytKi', "Bee Eclipse asks call participants for permission each time a recording starts.", "users are prompted to gain permission from call participants each time a recording is started"), 1);
+assert.equal(db('engedelytKi', "Each time a recording starts, Bee reminds you to get permission from the people on the call.", "users are prompted to gain permission from call participants each time a recording is started"), 0);
+assert.equal(db('nemTarolHangot', "Amazon's two new Bee devices record and summarize your conversations.", "As with all Bee devices, audio is never stored, cannot be accessed or shared."), 1);
+assert.equal(db('nemTarolHangot', "Amazon's two new Bee devices listen to and summarize your conversations.", "As with all Bee devices, audio is never stored, cannot be accessed or shared."), 0);
+assert.equal(db('kesobbVezetikBe', "OpenAI says it will honor a shared robots.txt signal.", "We aim to implement the signal in the coming months, and will share another update."), 1);
+assert.equal(db('kesobbVezetikBe', "OpenAI plans to support the signal in the coming months.", "We aim to implement the signal in the coming months, and will share another update."), 0);
+assert.equal(db('megfigyelesKit', "Safeguards and monitoring protect people who chat with the AI.", "Below, we describe how our internal monitoring system works."), 1);
+assert.equal(db('megfigyelesKit', "The monitoring watches OpenAI's own agents.", "Below, we describe how our internal monitoring system works."), 0);
+assert.equal(db('ertekLista', "Three of them, according to the announcement, are sound judgment, human agency, and faithfulness to human intent.", "around five underlying values: faithfulness to human intent , harm minimization , honesty and transparency"), 1);
+assert.equal(db('ertekLista', "The five values are faithfulness to human intent, harm minimization, honesty and transparency, human agency, and care.", "around five underlying values: faithfulness to human intent , harm minimization , honesty and transparency"), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

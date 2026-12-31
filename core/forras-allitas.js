@@ -431,6 +431,22 @@ export const marHasznalja = (md, forras) => (/\bour ability to create safe train
 export const olvasoHallott = md => mondatok(md).filter(m => /\bIf you(?:['’]ve| have) ever wondered\b.*\byou(?:['’]ve| have) heard of\b/i.test(m));
 /** 26. adag: „the battery and accuracy figures are Google's own claims”: pontossági adat nincs a cikkben és a forrásban sem */
 export const pontossagiSzam = (md, forras) => (!forras || /\baccura(?:cy|te)\b[^.]*\d|\d[^.]*\baccura(?:cy|te)\b/i.test(forras) ? [] : mondatok(md).filter(m => /\baccuracy figures?\b/i.test(m)));
+/** 27. adag: „Leo now encrypts your prompts”: a Brave szerint ez csak akkor igaz, ha a GLM 5.3 Flash modellt választod; a cikk minden Leo-csevegésre írta */
+export const egyModellTitkos = (md, forras) => { const x = String(forras || '').match(/\bSelect ([A-Z][\w.]*(?: [\w.]+){0,3}) in Brave Leo\b/); return x && /\bencrypt/i.test(torzs(md)) && !torzs(md).includes(x[1]) ? [x[0]] : []; };
+/** 27. adag: „The chat is encrypted on your device before it's uploaded”: a DuckDuckGo szerint a szerveren titkosítja, előtte biztonsági ellenőrzés is lehet */
+export const szerverTitkosit = (md, forras) => (/\bencrypt the shared chat with a server-generated key\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bchat is encrypted on your device\b/i.test(m)) : []);
+/** 27. adag: a Bee Alexa+-kapcsolatához és teendőihez Bee Pro-előfizetés kell; a cikk alapszolgáltatásként írta */
+export const csomagFunkciok = (md, forras) => { const x = String(forras || '').match(/\bWith an? ((?:[A-Z][\w+]* ){1,3})subscription, (?:users|customers|members|you) (?:receive|get)\b/); return x && !torzs(md).includes(x[1].trim()) ? [x[0]] : []; };
+/** 27. adag: „Bee Eclipse asks call participants for permission”: a forrás szerint a tulajdonost figyelmezteti, hogy ő kérjen engedélyt */
+export const engedelytKi = (md, forras) => (/\busers are prompted to gain permission from\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\basks? (?:call )?participants for permission\b/i.test(m)) : []);
+/** 27. adag: alcím: „devices record and summarize your conversations” — az Amazon szerint hangot soha nem tárol */
+export const nemTarolHangot = (md, forras) => (/\baudio is (?:n?ever|not) stored\b/i.test(String(forras || '')) ? String(md || '').split(/\n+|(?<=[.!?])\s+/).filter(m => /\bdevices? record and summarize\b/i.test(m)) : []);
+/** 27. adag: az OpenAI a közös robots.txt-jelzést csak „in the coming months” vezeti be; a cikk szerint már most jelezni lehet vele */
+export const kesobbVezetikBe = (md, forras) => { const x = String(forras || '').match(/\bWe (?:aim|plan|expect) to (?:implement|launch|release|roll out)\b[^.]{0,80}\bin the coming (?:months|weeks)\b/i); return x && !/\bcoming (?:months|weeks)\b|\bnot (?:live|available|working|in use) yet\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 27. adag: „monitoring protect people who chat with the AI”: az OpenAI megfigyelése a saját ügynökeit nézi tanításkor és belső használatkor */
+export const megfigyelesKit = (md, forras) => (/\binternal monitoring system\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bmonitoring protects? (?:the )?people who chat\b/i.test(m)) : []);
+/** 27. adag: a Model Spec öt értéke közé a „sound judgment” került, amely nincs köztük */
+export const ertekLista = (md, forras) => (/\bfive underlying values: faithfulness to human intent\b/i.test(String(forras || '').replace(/\s+/g, ' ')) ? mondatok(md).filter(m => /\b(?:of them|values)\b.*\bsound judgment\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -595,6 +611,14 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', marHasznalja(md, forras), "The source describes a step toward this, not something already in use:");
   j('SCOPE_WIDER', olvasoHallott(md), "Do not claim that the reader has heard of something. Explain it:");
   j('SCOPE_WIDER', pontossagiSzam(md, forras), "There is no accuracy figure in the source. Remove the mention:");
+  j('ACCESS_TOO_WIDE', egyModellTitkos(md, forras), "This works only with one model that the user has to select. Name the model in the \"In short\" part:");
+  j('SCOPE_WIDER', szerverTitkosit(md, forras), "The source says the server encrypts the copy, and that checks may run before that. Correct the place:");
+  j('ACCESS_TOO_WIDE', csomagFunkciok(md, forras), "The source lists features that come only with a subscription. Name the plan and what it adds:");
+  j('SCOPE_WIDER', engedelytKi(md, forras), "The device reminds its owner to get permission. It does not ask the other people itself:");
+  j('SCOPE_WIDER', nemTarolHangot(md, forras), "The source says audio is never stored. Write \"listen to\" instead of \"record\":");
+  j('ACCESS_TOO_WIDE', kesobbVezetikBe(md, forras), "The source says this will be implemented in the coming months. Say that it does not work yet:");
+  j('SCOPE_WIDER', megfigyelesKit(md, forras), "The monitoring in the source watches the company's own AI agents, not the people who chat:");
+  j('SCOPE_WIDER', ertekLista(md, forras), "This item is not in the list that the source gives. Use the exact list:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     If a feature works only with one model, plan or setting, name it in the "In short" part.
+     For privacy claims, copy who encrypts, where and when exactly from the source. If something is announced for later, say it does not work yet.
      If the source says the rollout is paused, delayed or limited to some countries for now, say it in the "In short" part.
      If a feature needs a separate subscription, name it. A goal or a step toward something is not a thing the company already does.
      Write your own example prompt after 💬; never copy one from the source word for word.
