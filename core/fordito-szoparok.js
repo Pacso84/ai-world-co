@@ -126,7 +126,12 @@ export const SZOPAROK = Object.freeze([
   { en: /\bpublic preview\b/i, nev: 'public preview', l: 'hu', rossz: /bárki korai hozzáférést/, jo: 'nyilvános előzetes: korai, még változó változat', pelda: 'vagyis bárki korai hozzáférést kaphat' },
   { en: /\bbeing recorded, transcribed\b/i, nev: 'being recorded', l: 'es', rossz: /Gemini esté grabando/, jo: 'cuando la reunión se esté grabando', pelda: 'solo cuando Gemini esté grabando' },
   { en: /\bsystem prompt\b/i, nev: 'system prompt', l: 'hu', rossz: /rendszermutató/, jo: 'rendszerutasítás', pelda: 'rövidítette a rendszermutatót' },
-  { en: /\bAlexa for Shopping\b/, nev: 'Alexa for Shopping', l: 'es', rossz: /Alexa para compras/, jo: 'Alexa for Shopping (terméknév, nem fordítjuk)', pelda: 'Alexa para compras ya funciona por mensaje' }
+  { en: /\bAlexa for Shopping\b/, nev: 'Alexa for Shopping', l: 'es', rossz: /Alexa para compras/, jo: 'Alexa for Shopping (terméknév, nem fordítjuk)', pelda: 'Alexa para compras ya funciona por mensaje' },
+  { en: /\bavatars?\b/i, nev: 'avatar', l: 'hu', rossz: /digitális másolat/i, jo: 'avatár', pelda: 'digitális másolatokkal készített bemutatóvideók' },
+  { en: /\bearly safety testing\b/i, nev: 'after early safety testing', l: 'hu', rossz: /feladatok kezdeti biztonsági tesztelése/, jo: 'a kezdeti biztonsági tesztek után (a feladatokra a modell való, nem a teszt)', pelda: 'feladatok kezdeti biztonsági tesztelése után' },
+  { en: /\bearly safety testing\b/i, nev: 'after early safety testing', l: 'es', rossz: /pruebas iniciales de seguridad para tareas/, jo: 'tras las primeras pruebas de seguridad; el modelo está pensado para tareas…', pelda: 'pruebas iniciales de seguridad para tareas complejas' },
+  { en: /\bworld simulator\b/i, nev: 'world simulator', l: 'hu', rossz: /világ-szimulátor/, jo: 'világszimulátor', pelda: 'a Genie 4 világ-szimulátort' },
+  { en: /\bguiding questions|Guided Learning\b/, nev: 'Guided Learning (gombnév)', l: 'es', rossz: /\baprendizaje guiado\b/, jo: 'Aprendizaje guiado (a Google spanyol súgójának neve, nagybetűvel)', pelda: 'el aprendizaje guiado, un modo de estudio' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

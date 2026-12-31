@@ -417,6 +417,20 @@ export const hamarosanKitalalt = (md, forras) => (!forras || /\bsoon\b|\bcoming\
 export const emberiEllenor = (md, forras) => (/\bPlan Reviewer\b[^.]*\bhuman-in-the-loop\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\ba planner, a (?:plan )?reviewer, a\b/i.test(m)) : []);
 /** 25. adag: a 💬 példakérés szó szerint a Perplexity súgójának mondata volt (a fájlnevet tartalmazó, lépéshez kötött parancs maradhat) */
 export const peldaMasolt = (md, forras) => { const n = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}#]+/gu, ' ').trim(), f = n(forras); return f ? torzs(md).split('\n').filter(x => x.includes('💬')).map(x => (x.match(/[“"]([^”"]{40,})[”"]/) || [])[1]).filter(x => x && !/\w\/\w/.test(x) && n(x).split(' ').length >= 12 && f.includes(n(x))) : []; };
+/** 26. adag: a Google leállította a saját fotós Vids-avatar bevezetését; a cikk dátumokkal, elérhetőként írta */
+export const szunetelBevezetes = (md, forras) => { const x = String(forras || '').match(/\brollout (?:for this feature |of this feature )?(?:is|has been) (?:currently )?paused\b/i); return x && !/\bpaused\b|\bon hold\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 26. adag: a Samsung szerint a funkció még nem érhető el mindenhol („expansion to more countries”); a cikk nem írta */
+export const tobbOrszagKesobb = (md, forras) => { const x = String(forras || '').match(/\bpaving the way for expansion to more countries\b|\bcontinue to expand the feature[’']s availability\b/i); return x && !/\b(?:countr(?:y|ies)|regions?|markets?|everywhere)\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 26. adag: „Decide whether viewers should be told…”: a forrás szerint 2026. augusztus 2. óta az EU-ban deepfake-nél ez kötelező */
+export const jelolesiKotelezettseg = (md, forras) => (/\bArticle 50 of the EU AI Act\b/.test(String(forras || '')) && !/\bAI Act\b/.test(torzs(md)) ? mondatok(md).filter(m => /\bDecide whether\b.*\bAI-generated\b/i.test(m)) : []);
+/** 26. adag: a Google Health Coachhoz külön Google Health Premium-előfizetés kell; a cikk nem írta */
+export const kulonElofizetes = (md, forras) => { const f = String(forras || ''), x = f.match(/\brequires? (?:an? )?((?:[A-Z][\w+]* ){1,4})subscription \(sold separately\)/i); if (!x) return []; const nev = x[1].trim(), t = torzs(md); return /\bHealth Coach\b/.test(t) && !t.includes(nev) ? [x[0]] : []; };
+/** 26. adag: „Google says it uses these simulations to train robots”: a forrás csak azt írja, hogy a Genie 4 előrelépés a biztonságos gyakorlókörnyezetek felé */
+export const marHasznalja = (md, forras) => (/\bour ability to create safe training environments\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\buses these simulations to train\b/i.test(m)) : []);
+/** 26. adag: „If you've ever wondered how a phone app gets built, you've heard of Xcode”: nem igaz mindenkire */
+export const olvasoHallott = md => mondatok(md).filter(m => /\bIf you(?:['’]ve| have) ever wondered\b.*\byou(?:['’]ve| have) heard of\b/i.test(m));
+/** 26. adag: „the battery and accuracy figures are Google's own claims”: pontossági adat nincs a cikkben és a forrásban sem */
+export const pontossagiSzam = (md, forras) => (!forras || /\baccura(?:cy|te)\b[^.]*\d|\d[^.]*\baccura(?:cy|te)\b/i.test(forras) ? [] : mondatok(md).filter(m => /\baccuracy figures?\b/i.test(m)));
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -574,6 +588,13 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', hamarosanKitalalt(md, forras), "The source gives no timing. Do not write \"coming soon\":");
   j('SCOPE_WIDER', emberiEllenor(md, forras), "In the source this step is a person approving the plan, not an AI agent. Say so:");
   j('SCOPE_WIDER', peldaMasolt(md, forras), "This example prompt is copied word for word from the source. Write your own example:");
+  j('ACCESS_TOO_WIDE', szunetelBevezetes(md, forras), "The source says the rollout is paused. Say so in the \"In short\" part:");
+  j('ACCESS_TOO_WIDE', tobbOrszagKesobb(md, forras), "The source says more countries will follow later. Tell the reader it is not available everywhere:");
+  j('SCOPE_WIDER', jelolesiKotelezettseg(md, forras), "The source says EU law requires disclosure for deepfakes. Do not present it as a free choice:");
+  j('ACCESS_TOO_WIDE', kulonElofizetes(md, forras), "The source says this needs a separate subscription. Name it:");
+  j('SCOPE_WIDER', marHasznalja(md, forras), "The source describes a step toward this, not something already in use:");
+  j('SCOPE_WIDER', olvasoHallott(md), "Do not claim that the reader has heard of something. Explain it:");
+  j('SCOPE_WIDER', pontossagiSzam(md, forras), "There is no accuracy figure in the source. Remove the mention:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

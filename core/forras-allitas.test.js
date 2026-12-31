@@ -455,6 +455,22 @@ assert.equal(db('emberiEllenor', "Deep Insight uses a coordinator, a planner, an
 assert.equal(db('peldaMasolt', "💬 Example: \"Summarize new messages in #project-updates every weekday at 9 a.m. Eastern and send the summary to this chat.\"", "For example: “Summarize new messages in #project-updates every weekday at 9 a.m. Eastern and send the summary to this chat.” Assign a role"), 1);
 assert.equal(db('peldaMasolt', "💬 Example: \"Every weekday at 9 a.m., read the new messages in #project-updates and post a short summary here.\"", "For example: “Summarize new messages in #project-updates every weekday at 9 a.m. Eastern and send the summary to this chat.” Assign a role"), 0);
 
+// 26. ADAG — a valódi hibás mondatok
+assert.equal(db('szunetelBevezetes', "The rollout is staged, with dates set for late October and November 2026.", "Update: November 3, 2026: Rollout for this feature is paused. We will post an update when it resumes."), 1);
+assert.equal(db('szunetelBevezetes', "Google has paused the rollout and gives no new date.", "Update: November 3, 2026: Rollout for this feature is paused. We will post an update when it resumes."), 0);
+assert.equal(db('tobbOrszagKesobb', "The updated feature is now available on Galaxy Watch and Galaxy Ring.", "the upgraded feature earns approval, paving the way for expansion to more countries"), 1);
+assert.equal(db('tobbOrszagKesobb', "Samsung says more countries will follow, so check whether it works where you live.", "the upgraded feature earns approval, paving the way for expansion to more countries"), 0);
+assert.equal(db('jelolesiKotelezettseg', "Decide whether viewers should be told that an avatar is AI-generated.", "Since August 2, 2026, Article 50 of the EU AI Act has required deployers to disclose."), 1);
+assert.equal(db('jelolesiKotelezettseg', "In the EU, the AI Act requires a notice for deepfakes. Decide whether to label other AI-generated videos too.", "Since August 2, 2026, Article 50 of the EU AI Act has required deployers to disclose."), 0);
+assert.equal(db('kulonElofizetes', "It also connects to a Gemini-powered coaching feature called Google Health Coach.", "3 Requires Google Health Premium subscription (sold separately), Google Health app, and internet connection."), 1);
+assert.equal(db('kulonElofizetes', "Google Health Coach needs a separate Google Health Premium subscription.", "3 Requires Google Health Premium subscription (sold separately), Google Health app, and internet connection."), 0);
+assert.equal(db('marHasznalja', "Google also says it uses these simulations to train robots and AI agents.", "Genie 4 advances on our ability to create safe training environments for robots and AI agents."), 1);
+assert.equal(db('marHasznalja', "Google sees it as a step toward safer training environments for robots.", "Genie 4 advances on our ability to create safe training environments for robots and AI agents."), 0);
+assert.equal(db('olvasoHallott', "If you've ever wondered how a phone app gets built, you've heard of Xcode.", ""), 1);
+assert.equal(db('olvasoHallott', "Xcode is Apple's app-building tool.", ""), 0);
+assert.equal(db('pontossagiSzam', "Remember that the battery and accuracy figures are Google's own claims.", "up to seven days of battery life. Check responses for accuracy; results may vary."), 1);
+assert.equal(db('pontossagiSzam', "The battery figure is Google's own.", "up to seven days of battery life. Check responses for accuracy; results may vary."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
