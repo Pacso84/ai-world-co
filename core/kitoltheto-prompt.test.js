@@ -61,7 +61,7 @@ assert.deepEqual(promptJelolt('*"Google launches Gemini 2.5 Flash-Lite"* → Fas
 {
   const build = olvas('website/build.js'), app = olvas('website/assets/app.js');
   assert.match(build, /import \{[^}]*kitolthetoHtml[^}]*\} from '\.\.\/core\/kitoltheto-prompt\.js'/, 'a build nem importálja');
-  assert.equal((build.match(/kitolthetoHtml\(/g) || []).length, 2, 'mindkét prompt-ágban kell');
+  assert.equal((build.match(/kitolthetoHtml\(/g) || []).length, 3, 'mindkét prompt-ágban + a hírek dobozában (12-31: hirPromptDoboz) kell');
   assert.match(build, /promptJelolt\(eredeti\)/,'az egysoros ág a közös prompt-felismerőt használja');
   // a 💬 utáni kódblokk MINDIG másolható (a Prompt-tár 1. szabálya), akkor is, ha nem idézőjellel kezdődik
   assert.match(build, /\+ masolGomb\(true\) \+/);

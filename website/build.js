@@ -70,6 +70,7 @@ import { promptTar, promptTarHtml } from '../core/prompt-library.js';
 import { eszkozSavHtml, biztonsagosHtml, promptEpitoHtml, ESZKOZ_UTAK } from '../core/ingyenes-eszkozok.js';   // 🧰 2026-10-21
 import { vagoLibMasol, vagoVerzio, vagoVerzioMasol } from '../core/videovago-lib.js';   // 🎬 2026-12-04: videóvágó
 import { KREATOR_MUHELY_BE, VAGO_UTAK, vagoHtml, muhelyHtml, muhelyBeagyazva, videoUtmutatoE } from '../core/videovago-oldal.js';   // 🎬 2026-12-06: videóvágó + Kreátor-műhely (a kapcsoló KI)
+import { hirPromptKiemel, hirPromptVissza } from '../core/hir-prompt.js';   // 📋 2026-12-31: Másolás gomb a hírek 💬 kéréseinél
 import { idezetDobozba, SORTORES } from '../core/idezet-doboz.js';   // 💬 2026-12-26: „>” jel a példa-dobozban
 import { levettSzabalyok } from '../core/levett-cimek.js';   // 🪦 2026-12-26: utód nélkül levett cikk → gyűjtőoldal
 import { fotoResz, FOTO_VEZERLO } from '../core/foto-oldal.js';   // 📷 2026-12-25: fotó mód a szerkesztőben (FOTO_MOD_BE; KI = a mai lap)
@@ -2315,6 +2316,9 @@ function buildArticlePage(a, { teljes = false } = {}) {
   if (teljesCsalas) a = { ...a, kereso: null };
   // HIRDETÉS A CIKK KÖZEPÉN (2026-10-16): két bekezdés közé, a ~40%-hoz; ha nincs alkalmas
   // hely, a régi helyére, a cikk aljára — de EGY oldalon mindig legfeljebb EGY (core/ads.js).
+  // 📋 a másolható kérések a linkelés és a hirdetés-hely idejére kikerülnek a szövegből (core/hir-prompt.js)
+  const kp = a.csalas ? { html: a.bodyHtml, dobozok: [] } : hirPromptKiemel(a.bodyHtml, hirPromptDoboz);
+  a = { ...a, bodyHtml: kp.html };   // másolaton: a lenti hívás alakja a régi (forrás-őr: guide-autolink.test.js)
   const hirTorzs = hirdetesHirbe(withMidRead(guideAutolink(glossAutolink(a.bodyHtml, { linked: new Set(), count: 0 }), a), a), hirdetesBlokk(HIRDETES, LANG));
 
   const body = `<article class="article">
@@ -2338,7 +2342,7 @@ function buildArticlePage(a, { teljes = false } = {}) {
     </div>
     ${videoBlock(a)}
     <div class="article__body">
-      ${hirTorzs.html}
+      ${hirPromptVissza(hirTorzs.html, kp.dobozok)}
     </div>
     ${a.csalasArchiv ? csalasForrasHtml({ source_link: a.sourceLink, source_id: a.sourceId, source_name: a.sourceName }, a.csalasArchiv, LANG, formatDate) : ''}
     ${teljesGomb}
@@ -2527,6 +2531,12 @@ function masolGomb(isPrompt) {
   // „BEVÁLT?” (2026-10-23): rejtve, a Másolás után jelenik meg (app.js) — csak az kérdezzük, aki használta
   return isPrompt ? `<button class="g-copy" type="button" data-copied="${escapeHtml(tr('copiedBtn'))}">${escapeHtml(tr('copyBtn'))}</button>`
     + `<span class="g-vote" hidden data-thanks="${escapeHtml(tr('voteThanks'))}">${escapeHtml(tr('voteQ'))} <button class="g-vote__btn" type="button" data-v="up" aria-label="👍">👍</button><button class="g-vote__btn" type="button" data-v="down" aria-label="👎">👎</button></span>` : '';
+}
+
+/** Hírben lévő másolható kérés doboza — ugyanaz a kinézet és gomb, mint az útmutatóké; a címke a cikk saját címkéje. */
+function hirPromptDoboz({ cimke, szoveg }) {
+  const box = kitolthetoHtml(escapeHtml(szoveg).replace(/\n/g, '<br>'));
+  return `<div class="g-prompt"><span class="g-prompt__lbl">💬 ${escapeHtml(cimke || tr('tryTyping'))}</span>${kitoltesTipp(box)}<span class="g-prompt__box">${box}<span class="g-prompt__send">➤</span></span>${masolGomb(true)}</div>`;
 }
 
 // Kitölthető promptnál egy rövid útmutató-sor a címke alatt (ha nincs mező, semmi)

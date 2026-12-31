@@ -131,7 +131,7 @@ t('a honlap TÉNYLEG használja (lépéskártya + feliratok 3 nyelven + Másolá
   assert.match(b, /const reszek = lepesReszek\(s\.body, LANG\);/);
   assert.equal((b.match(/stepOf: '/g) || []).length, 3, 'a „Step n of m" felirat nem mind a 3 nyelven van meg');
   // 10-23: a kódblokk-ág MINDIG másolható (masolGomb(true)) — lásd core/kitoltheto-prompt.js
-  assert.equal((b.match(/masolGomb\((?:isPrompt|true)\)/g) || []).length, 3, 'a Másolás gomb nem mindkét példa-ágon van');
+  assert.equal((b.match(/masolGomb\((?:isPrompt|true)\)/g) || []).length, 4, 'a Másolás gomb nem mindkét példa-ágon + a hírek dobozában van (12-31: hirPromptDoboz)');
   const app = readFileSync(join(ROOT, 'website', 'assets', 'app.js'), 'utf-8');
   assert.match(app, /closest\('\.g-copy'\)/);
 });
