@@ -231,7 +231,7 @@ function pruneOldNews() {
   let days = null;
   try { days = JSON.parse(readFileSync(join(ROOT, 'memory', 'traffic-log.json'), 'utf-8')).days; } catch { /* a kapu kezeli */ }
   const r = hirTorlendok({ hirek, days, now: Date.now(), keepDays: NEWS_KEEP_DAYS, minAblak: NEWS_MIN_ABLAK });
-  if (!r.ok) { report.push(`⚠️ lejárt hír-törlés kihagyva (${r.regiek} db ${NEWS_KEEP_DAYS} napnál régebbi vár): ${r.ok_ok}`); return; }
+  if (!r.ok) { report.push(`⚠️ lejárt hír-törlés ma kihagyva (${r.regiek} hír ${NEWS_KEEP_DAYS} napnál régebbi, de csak az esne ki, amit senki nem olvasott): ${r.ok_ok}`); return; }
   const doomed = r.torlendo.map(({ f, slug }) => ({ f, slug }));
   if (!doomed.length) {
     if (r.olvasott.length) report.push(`📖 ${r.olvasott.length} régi hír megtartva — az utolsó ${r.ablak} napban is olvasták`);
