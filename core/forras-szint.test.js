@@ -1,4 +1,5 @@
 // TESZT — eszköz → forrásszint leképezés (core/forras-szint.js). Ingyenes, hálózat nélküli.
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { SZINT, forrasSzint, ESZKOZ_SZINT, sugoKulcsok } from './forras-szint.js';
@@ -233,7 +234,7 @@ t('🔑 VALÓDI ADAT: egyetlen élő útmutató sem ad ismeretlen szintet; a „
     ossz++;
     if (r.szint === 'nincs') { nincs++; nincsCegek[tool + '/' + company] = (nincsCegek[tool + '/' + company] || 0) + 1; }
   }
-  assert.ok(ossz > 300, 'túl kevés útmutatót olvasott: ' + ossz);
+  assert.ok(ossz >= varhatoUtmutato(), 'túl kevés útmutatót olvasott: ' + ossz);
   assert.ok(nincs >= 15 && nincs <= 60, '🔴 a „nincs” szintű útmutatók száma ' + nincs + ' (várt 15–60): ' + JSON.stringify(nincsCegek));
 });
 

@@ -1,5 +1,6 @@
 // core/torzs-h1.js — a cikk-törzsben nincs H1 (Bing: „Az oldalon több <h1> van”, 2026-11-05).
 // Ingyenes, hálózat nélküli; a VALÓDI cikkeken (en/hu/es) is lefut.
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
@@ -93,7 +94,7 @@ t('VALÓDI cikkek: a megjelenített törzsben sehol nincs H1 (en/hu/es)', () => 
       if (/<h1/i.test(torzsH1(marked.parse(body), cim))) rossz.push(ny + ':' + (a._meta?.slug || f));
     }
   }
-  assert.ok(db > 500, 'kevés cikket olvasott be: ' + db);
+  assert.ok(db >= varhatoUtmutato(), 'kevés cikket olvasott be: ' + db);
   assert.deepEqual(rossz, []);
 });
 

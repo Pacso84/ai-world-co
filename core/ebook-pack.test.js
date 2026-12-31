@@ -10,6 +10,7 @@
 // Ezért fut a záró szakasz a VALÓDI `content/articles/` tartalmán.
 // ===================================================================
 
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'assert/strict';
 import { existsSync, readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -629,7 +630,7 @@ t('🔑 ÉLES: minden kiválasztott útmutató átmegy a minőségi mércén', (
 // magyar helyesírás-őrszemmel (773 cikkből 12-t nézett, és 0 hibát jelentett).
 // Kimérve 2026-09-18-án: 399 alkalmas útmutató. A küszöb jóval alatta van,
 // hogy a Házmester normál törlései ne buktassák — de a kiürülést elkapja.
-const MIN_BEMENET = 300;
+const MIN_BEMENET = varhatoUtmutato();
 
 t('⚠️ a mérce TÉNYLEG lát elég bemenetet (különben a zöld semmit nem ér)', () => {
   const cikkek = eloCikkek();

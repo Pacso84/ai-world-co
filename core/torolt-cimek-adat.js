@@ -1118,11 +1118,11 @@ export const TOROLT = {
  },
  "use-qwen-chat-to-draft-a-thank-you-note-after-a-job-interview": {
   "cim": "Write a thank-you note after your interview with Qwen Chat",
-  "hova": "article/how-to-write-a-warm-thank-you-note-after-a-job-interview-tonight"
+  "hova": "guides"
  },
  "how-to-draft-a-polite-follow-up-email-after-a-job-interview": {
   "cim": "How to Draft a Polite Follow-up Email After a Job Interview",
-  "hova": "article/how-to-write-a-warm-thank-you-note-after-a-job-interview-tonight"
+  "hova": "guides"
  },
  "write-a-polite-refund-request-email-in-2-minutes-with-chatgpt": {
   "cim": "Write a polite refund request email in 2 minutes with ChatGPT",
@@ -1214,7 +1214,7 @@ export const TOROLT = {
  },
  "turn-a-quick-brainstorm-into-a-clear-meeting-agenda-with-deepseek": {
   "cim": "Turn a Quick Brainstorm into a Clear Meeting Agenda with DeepSeek",
-  "hova": "article/turn-messy-notes-into-a-polite-meeting-agenda-in-five-minutes"
+  "hova": "guides"
  },
  "turn-long-pdfs-or-word-files-into-a-quick-summary-with-mistral-ai": {
   "cim": "Turn long PDFs or Word files into a quick summary with Mistral AI",
@@ -1250,7 +1250,7 @@ export const TOROLT = {
  },
  "use-ai-to-rewrite-your-resume-and-catch-a-recruiter-s-attention": {
   "cim": "Use AI to Rewrite Your Resume and Catch a Recruiter's Attention",
-  "hova": "article/write-a-resume-from-scratch-even-with-no-work-experience"
+  "hova": "guides"
  },
  "how-to-get-honest-feedback-on-your-resume-using-any-ai-assistant": {
   "cim": "How to Get Honest Feedback on Your Resume Using Any AI Assistant",
@@ -1302,7 +1302,7 @@ export const TOROLT = {
  },
  "create-a-clear-readme-in-10-minutes-with-github-copilot": {
   "cim": "Turn a blank page into a polished README in 10 minutes",
-  "hova": "article/creating-a-polished-readme-with-github-copilot"
+  "hova": "guides"
  },
  "ask-copilot-to-compare-two-product-specs-and-list-the-differences": {
   "cim": "Compare two product specs with Copilot",
@@ -1322,7 +1322,7 @@ export const TOROLT = {
  },
  "design-a-personalized-weekly-workout-plan-with-meta-ai": {
   "cim": "Design a personalized weekly workout plan with Meta AI",
-  "hova": "article/plan-a-20-minute-home-workout-with-gemini-no-equipment-needed"
+  "hova": "guides"
  },
  "build-a-quick-project-timeline-outline-using-grok-on-x": {
   "cim": "Build a quick project timeline outline using Grok on X",
@@ -1915,5 +1915,397 @@ export const TOROLT = {
  "youtube-s-new-ai-turns-long-videos-into-up-to-12-captioned-shorts": {
   "cim": "",
   "hova": "archive"
+ },
+ "how-to-turn-a-selfie-into-a-polaroid-style-portrait-with-a-gemini-prom": {
+  "cim": "How to Turn a Selfie Into a Polaroid-Style Portrait With a Gemini Prompt",
+  "hova": "guides"
+ },
+ "how-to-use-free-ai-for-your-small-business": {
+  "cim": "How to Use Free AI for Your Small Business",
+  "hova": "guides"
+ },
+ "build-a-simple-event-sign-up-form-with-github-copilot": {
+  "cim": "Build a Simple Event Sign-Up Form with GitHub Copilot",
+  "hova": "guides"
+ },
+ "drafting-professional-presentations-from-scratch-using-microsoft-copil": {
+  "cim": "Drafting Professional Presentations from Scratch Using Microsoft Copilot in PowerPoint",
+  "hova": "guides"
+ },
+ "explain-a-tricky-school-topic-with-grok-in-five-minutes": {
+  "cim": "Explain a Tricky School Topic to Your Child with Grok",
+  "hova": "guides"
+ },
+ "launch-your-own-free-ai-web-app-with-hugging-face-spaces": {
+  "cim": "Launch Your Own AI Web App with Hugging Face Spaces",
+  "hova": "guides"
+ },
+ "turn-messy-notes-into-a-polite-meeting-agenda-in-five-minutes": {
+  "cim": "Turn Messy Notes into a Polite Meeting Agenda in Five Minutes",
+  "hova": "guides"
+ },
+ "how-to-make-your-first-ai-video-by-starting-with-a-simple-storyboard": {
+  "cim": "How to Make Your First AI Video by Starting with a Simple Storyboard",
+  "hova": "guides"
+ },
+ "how-to-use-claude-code-to-sort-a-messy-downloads-folder-on-your-comput": {
+  "cim": "How to Use Claude Code to Sort a Messy Downloads Folder on Your Computer",
+  "hova": "guides"
+ },
+ "move-midjourney-images-into-a-canva-design-without-losing-quality": {
+  "cim": "Move Midjourney Images into a Canva Design Without Losing Quality",
+  "hova": "guides"
+ },
+ "tell-if-a-job-application-was-written-by-ai-using-hugging-face-s-free-": {
+  "cim": "Check If a Cover Letter Was Written by AI with a Free Hugging Face Detector",
+  "hova": "guides"
+ },
+ "turn-a-messy-spreadsheet-export-into-clean-data-with-copilot": {
+  "cim": "Turn a Messy Spreadsheet Export into Clean Data with Copilot",
+  "hova": "guides"
+ },
+ "the-main-ai-assistants-explained-simply-and-what-each-is-best-at": {
+  "cim": "The main AI assistants explained simply (and what each is best at)",
+  "hova": "guides"
+ },
+ "brainstorming-fresh-ideas-for-any-personal-project-with-claude": {
+  "cim": "Brainstorming Fresh Ideas for Any Personal Project with Claude",
+  "hova": "guides"
+ },
+ "build-a-personal-study-buddy-chatbot-in-15-minutes-using-hugging-face-": {
+  "cim": "Build a personal study-buddy flashcard page in 15 minutes with Hugging Face Spaces",
+  "hova": "guides"
+ },
+ "build-your-own-text-summariser-with-hugging-face-no-code": {
+  "cim": "Summarize Any Text for Free with a Hugging Face Demo (No Code)",
+  "hova": "guides"
+ },
+ "create-ai-generated-grocery-shopping-lists-from-pantry-photos-using-me": {
+  "cim": "Create a Grocery List from Pantry Photos with Meta AI",
+  "hova": "guides"
+ },
+ "create-royalty-free-ai-music-loops-for-podcasts-and-videos": {
+  "cim": "Create Background Music Loops for Podcasts and Videos with Suno",
+  "hova": "guides"
+ },
+ "creating-a-polished-readme-with-github-copilot": {
+  "cim": "Creating a polished README with GitHub Copilot",
+  "hova": "guides"
+ },
+ "draft-a-simple-cover-letter-for-a-job-application-with-deepseek": {
+  "cim": "Draft a Simple Cover Letter for a Job Application with DeepSeek",
+  "hova": "guides"
+ },
+ "draft-quick-text-messages-with-apple-intelligence-s-predictive-writing": {
+  "cim": "Reply to Texts Faster with Smart Reply in Apple Intelligence",
+  "hova": "guides"
+ },
+ "using-gemini-in-gmail-and-docs-to-save-time": {
+  "cim": "Using Gemini in Gmail and Docs to save time",
+  "hova": "guides"
+ },
+ "getting-started-with-github-copilot-a-beginner-s-guide": {
+  "cim": "Getting Started with GitHub Copilot in VS Code",
+  "hova": "guides"
+ },
+ "how-github-copilot-can-write-unit-tests-for-your-code": {
+  "cim": "How GitHub Copilot Can Write Unit Tests for Your Code",
+  "hova": "guides"
+ },
+ "how-to-ask-alexa-to-translate-a-short-phrase-on-your-echo": {
+  "cim": "How to ask Alexa+ to translate a short phrase on your Echo",
+  "hova": "guides"
+ },
+ "how-to-ask-chatgpt-to-explain-any-ai-news-headline-in-plain-english": {
+  "cim": "How to Ask ChatGPT to Explain Any AI News Headline or Article in Plain English",
+  "hova": "guides"
+ },
+ "how-to-build-a-simple-weekly-schedule-in-google-sheets-with-gemini": {
+  "cim": "How to Build a Simple Weekly Schedule in Google Sheets with Gemini",
+  "hova": "guides"
+ },
+ "how-to-compare-two-rental-listings-side-by-side-with-weighted-pros-and": {
+  "cim": "How to compare two rental listings side by side with weighted pros and cons",
+  "hova": "guides"
+ },
+ "how-to-draft-a-short-kind-message-to-a-teacher-or-landlord-about-a-pro": {
+  "cim": "How to Draft a Short, Kind Message to a Teacher or Landlord About a Problem",
+  "hova": "guides"
+ },
+ "how-to-make-a-clear-pros-and-cons-list-when-you-re-stuck-on-a-big-deci": {
+  "cim": "How to Make a Clear Pros-and-Cons List When You're Stuck on a Big Decision",
+  "hova": "guides"
+ },
+ "how-to-organize-a-chaotic-shared-family-calendar-in-one-afternoon": {
+  "cim": "How to organize a chaotic shared family calendar in one afternoon",
+  "hova": "guides"
+ },
+ "how-to-read-through-insurance-policies-and-bank-contracts-with-claude": {
+  "cim": "How to Read Through Insurance Policies and Bank Contracts with Claude",
+  "hova": "guides"
+ },
+ "how-to-start-your-first-claude-task-on-a-folder-of-files-step-by-step": {
+  "cim": "How to Start Your First Claude Task on a Folder of Files, Step by Step",
+  "hova": "guides"
+ },
+ "how-to-teach-claude-a-repeat-task-by-writing-down-the-steps-once": {
+  "cim": "How to Teach Claude a Repeat Task by Writing Down the Steps Once",
+  "hova": "guides"
+ },
+ "how-to-turn-your-saved-articles-and-notes-into-a-personal-podcast-with": {
+  "cim": "How to Turn Your Saved Articles into a Personal Podcast with Gemini Notebook",
+  "hova": "guides"
+ },
+ "how-to-use-claude-as-a-writing-partner-draft-first-then-ask-it-to-crit": {
+  "cim": "How to Use Claude as a Writing Partner: Draft First, Then Ask It to Critique",
+  "hova": "guides"
+ },
+ "how-to-study-three-sources-for-one-exam-in-notebooklm": {
+  "cim": "How to Study Three Sources for One Exam in Gemini Notebook",
+  "hova": "guides"
+ },
+ "how-to-use-perplexity-s-focus-modes-for-cleaner-answers": {
+  "cim": "How to Choose Perplexity's Sources for Cleaner Answers",
+  "hova": "guides"
+ },
+ "how-to-write-a-tailored-cover-letter-for-one-job-posting-using-chatgpt": {
+  "cim": "Write a Tailored Cover Letter for One Job Posting Using ChatGPT",
+  "hova": "guides"
+ },
+ "land-your-dream-job-use-ai-for-resumes-and-interviews": {
+  "cim": "Land Your Dream Job: Use AI for Resumes and Interviews",
+  "hova": "guides"
+ },
+ "prepare-talking-points-for-your-next-performance-review-with-grok": {
+  "cim": "Prepare Talking Points for Your Performance Review with Grok",
+  "hova": "guides"
+ },
+ "safely-rename-a-batch-of-photos-with-a-github-copilot-script": {
+  "cim": "Safely Rename a Batch of Photos with a GitHub Copilot Script",
+  "hova": "guides"
+ },
+ "simplify-a-dense-paragraph-into-plain-english-with-cohere-today": {
+  "cim": "Simplify a Dense Paragraph into Plain English with Cohere",
+  "hova": "guides"
+ },
+ "summarize-long-web-articles-in-safari-with-apple-intelligence": {
+  "cim": "Summarize Long Articles in Safari with Apple Intelligence",
+  "hova": "guides"
+ },
+ "translate-a-french-or-spanish-email-into-english-in-seconds-with-huggi": {
+  "cim": "Translate a French or Spanish Email into English in Seconds with Hugging Face",
+  "hova": "guides"
+ },
+ "turn-a-messy-review-into-a-polished-testimonial-with-gemini": {
+  "cim": "Turn a messy review into a polished testimonial with Gemini",
+  "hova": "guides"
+ },
+ "use-claude-to-rewrite-an-angry-email-so-it-says-what-you-actually-mean": {
+  "cim": "Use Claude to Rewrite an Angry Email So It Says What You Actually Mean",
+  "hova": "guides"
+ },
+ "write-marketing-emails-fast-with-cohere-s-text-generation": {
+  "cim": "Write Marketing Emails Faster with Cohere",
+  "hova": "guides"
+ },
+ "summarise-any-long-document-or-article-with-ai": {
+  "cim": "Summarize Any Long Document or Article with AI",
+  "hova": "guides"
+ },
+ "master-apple-intelligence-writing-tools-with-ease": {
+  "cim": "Apple Intelligence Writing Tools: Proofread, Rewrite, Summarize",
+  "hova": "guides"
+ },
+ "brainstorm-startup-names-with-one-grok-prompt-on-x": {
+  "cim": "Brainstorm Startup Names with Grok",
+  "hova": "guides"
+ },
+ "build-a-reusable-prompt-library-in-claude-you-can-remix-for-weekly-tas": {
+  "cim": "Build a reusable prompt library in Claude you can remix for weekly tasks",
+  "hova": "guides"
+ },
+ "getting-started-with-microsoft-copilot-in-everyday-apps": {
+  "cim": "Getting started with Microsoft Copilot in everyday apps",
+  "hova": "guides"
+ },
+ "how-to-quickly-fact-check-any-ai-answer-in-under-one-minute": {
+  "cim": "How to quickly fact‑check any AI answer in under one minute",
+  "hova": "guides"
+ },
+ "draft-ai-powered-email-replies-using-hugging-face": {
+  "cim": "Draft AI-powered Email Replies Using Hugging Face",
+  "hova": "guides"
+ },
+ "unlock-real-time-insights-with-grok-on-x": {
+  "cim": "Use Grok on X to Understand What People Are Talking About",
+  "hova": "guides"
+ },
+ "build-a-personal-ai-assistant-prompt-you-save-once-and-reuse-weekly": {
+  "cim": "Build a Personal AI Assistant Prompt You Save Once and Reuse Weekly",
+  "hova": "guides"
+ },
+ "how-to-compare-two-job-offers-side-by-side-using-ai-safely": {
+  "cim": "How to Compare Two Job Offers Side by Side Using AI Safely",
+  "hova": "guides"
+ },
+ "how-to-draft-a-simple-monthly-budget-when-your-income-is-irregular": {
+  "cim": "How to draft a simple monthly budget when your income is irregular",
+  "hova": "guides"
+ },
+ "how-to-patiently-walk-an-older-parent-through-a-new-phone-app": {
+  "cim": "How to Patiently Walk an Older Parent Through a New Phone App",
+  "hova": "guides"
+ },
+ "plan-a-20-minute-home-workout-with-gemini-no-equipment-needed": {
+  "cim": "Plan a 20-Minute Home Workout With Gemini (No Equipment Needed)",
+  "hova": "guides"
+ },
+ "how-to-run-your-first-open-source-llm-from-deepseek-on-a-home-pc": {
+  "cim": "How to Run Your First Open-Source LLM from DeepSeek on a Home PC",
+  "hova": "guides"
+ },
+ "how-to-search-years-of-gmail-with-plain-english-questions-using-gemini": {
+  "cim": "How to Search Years of Gmail with Plain-English Questions Using Gemini",
+  "hova": "guides"
+ },
+ "turn-your-class-notes-into-practice-questions-with-any-ai-assistant": {
+  "cim": "Turn Your Class Notes Into Practice Questions With Any AI Assistant",
+  "hova": "guides"
+ },
+ "how-to-generate-ai-images-in-picsart-a-beginner-s-step-by-step-guide": {
+  "cim": "How to Generate AI Images in Picsart Step by Step",
+  "hova": "guides"
+ },
+ "how-to-write-a-warm-thank-you-note-after-a-job-interview-tonight": {
+  "cim": "How to Write a Warm Thank-You Note After a Job Interview Tonight",
+  "hova": "guides"
+ },
+ "unlock-document-insights-with-google-notebooklm": {
+  "cim": "Unlock Document Insights with Gemini Notebook",
+  "hova": "guides"
+ },
+ "turn-messy-phone-photos-into-a-family-album-with-google-photos-ai": {
+  "cim": "Turn messy phone photos into a family album with Google Photos AI",
+  "hova": "guides"
+ },
+ "track-your-household-budget-with-ai-simple-steps-for-beginners": {
+  "cim": "Track your household budget with AI: simple steps for beginners",
+  "hova": "guides"
+ },
+ "transcribe-spoken-meetings-or-interviews-into-text-with-ai-for-notes": {
+  "cim": "Transcribe spoken meetings or interviews into text with AI for notes",
+  "hova": "guides"
+ },
+ "turn-a-photo-of-your-fridge-into-two-simple-dinner-ideas-with-meta-ai": {
+  "cim": "Turn a Photo of Your Fridge into Two Simple Dinner Ideas with Meta AI",
+  "hova": "guides"
+ },
+ "get-plain-english-explanations-of-any-contract-with-claude": {
+  "cim": "Get Plain-English Explanations of Any Contract With Claude",
+  "hova": "guides"
+ },
+ "use-copilot-to-write-spreadsheet-formulas-without-the-tech-jargon": {
+  "cim": "Use Copilot to Write Spreadsheet Formulas Without the Tech Jargon",
+  "hova": "guides"
+ },
+ "using-perplexity-ai-for-quick-study-summaries-and-exam-prep": {
+  "cim": "Using Perplexity AI for Quick Study Summaries and Exam Prep",
+  "hova": "guides"
+ },
+ "fact-check-online-claims-with-perplexity-s-sources": {
+  "cim": "Fact-Check Online Claims with Perplexity's Sources",
+  "hova": "guides"
+ },
+ "write-a-resume-from-scratch-even-with-no-work-experience": {
+  "cim": "Write a Resume From Scratch (Even With No Work Experience)",
+  "hova": "guides"
+ },
+ "how-to-use-ai-for-a-small-business-on-a-zero-dollar-budget": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "how-to-summarise-a-long-document-or-article-with-ai": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "snap-pantry-photos-and-let-meta-ai-build-your-grocery-list": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "create-royalty-free-ai-music-loops-for-podcasts-and-videos-beginner-tu": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "draft-professional-presentations-from-scratch-using-copilot-in-powerpo": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "unlock-real-time-answers-a-beginner-s-guide-to-grok-on-x": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "host-a-simple-ai-web-app-on-hugging-face-spaces-without-coding": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "getting-started-with-google-notebooklm-for-your-own-documents": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "summarise-any-text-with-chatgpt-for-everyday-use": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "how-to-summarize-a-long-article-or-report-in-5-minutes": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "how-to-use-perplexity-ai-for-free-to-get-answers-you-can-check": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "summarise-apple-calendar-events-with-apple-intelligence": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "draft-marketing-copy-instantly-with-nvidia-chatrtx": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "how-to-summarize-a-30-page-work-report-into-5-key-points-with-chatrtx": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "automate-daily-tasks-with-ai-agents-no-coding-required": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "set-up-a-local-ai-assistant-with-nvidia-chatrtx-on-your-pc": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "how-to-build-a-personal-prompt-library-you-can-reuse-in-any-ai-chat": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "design-a-personalised-weekly-workout-plan-with-meta-ai": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "how-to-turn-your-messy-study-notes-into-practice-quiz-questions": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "summarise-long-articles-and-reports-using-deepseek-chat": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "summarise-long-articles-into-key-bullet-points-with-grok-on-x": {
+  "cim": "",
+  "hova": "guides"
+ },
+ "use-grok-to-explain-a-confusing-news-article-in-plain-english": {
+  "cim": "",
+  "hova": "guides"
  }
 };

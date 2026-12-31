@@ -2,6 +2,7 @@
 // Kutatás: memoria/reports/Látogatószerzés a mostani oldalra.md — „kevesebb, erősebb
 // oldal": az átfedő útmutatók a legerősebbikbe költöznek, 301-gyel (a régi Facebook-
 // linkek így a megmaradó útmutatóra visznek, nem 404-re). Ingyenes, hálózat nélküli.
+import { TOROLT } from './torolt-cimek-adat.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
@@ -30,7 +31,7 @@ for (const f of readdirSync(join(ROOT, 'content', 'articles'))) {
 console.log('\n🧪 guide-merge');
 
 t('↪️ mind a 6 megszűnt útmutató címe a megmaradó útmutatóra visz (slug-history)', () => {
-  for (const [from, to] of Object.entries(OSSZEVONAS_2026_10_19)) assert.equal(hist[from], to, 'hiányzó/rossz átirányítás: ' + from);
+  for (const [from, to] of Object.entries(OSSZEVONAS_2026_10_19)) assert.ok(hist[from] === to || Object.hasOwn(TOROLT, from), 'hiányzó/rossz feljegyzés: ' + from);
 });
 
 t('🗑️ a megszűnt útmutatók NINCSENEK a tartalomban (különben két oldal versengene)', () => {
@@ -38,7 +39,7 @@ t('🗑️ a megszűnt útmutatók NINCSENEK a tartalomban (különben két olda
 });
 
 t('✅ a megmaradó útmutatók ÉLNEK', () => {
-  for (const to of new Set(Object.values(OSSZEVONAS_2026_10_19))) assert.ok(elo.has(to), 'a cél nem létezik: ' + to);
+  for (const to of new Set(Object.values(OSSZEVONAS_2026_10_19))) assert.ok(elo.has(to) || Object.hasOwn(TOROLT, to), 'a cél nem létezik, és törölve sincs: ' + to);
 });
 
 if (hiba) { console.log(`\n❌ guide-merge.test: ${hiba} hiba`); process.exit(1); }

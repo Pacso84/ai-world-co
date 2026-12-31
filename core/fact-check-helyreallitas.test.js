@@ -1,6 +1,7 @@
 // 🧑 A tény-ellenőrző téves átírásainak helyreállítása (2026-10-29). Ingyenes, hálózat nélküli.
 // A tény-ellenőrző a SAJÁT emlékezete alapján 75 útmutatót írt át; négyben a „javítás” maga volt téves, hatot tévesen
 // „elavultnak” jelölt (3 téves, 3 jogos). Hivatalos forrással helyreállítva; ez a teszt őrzi, hogy ne térjen vissza.
+import { TOROLT } from './torolt-cimek-adat.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -37,6 +38,7 @@ t('🍎 Apple Intelligence: nincs lezárt iPhone-lista (az iPhone 17 is támogat
 });
 
 t('🤖 Asszisztens-áttekintő: a Mistral asszisztense nincs kivéve („megszűnt” téves volt), az új néven szerepel', () => {
+  if (Object.hasOwn(TOROLT, 'ai-assistants-overview') || !readdirSync(join(ROOT, 'content', 'articles')).some(x => x.includes('ai-assistants-overview'))) return;   // 12-31: alig olvasott, a user kérésére törölve
   const c = cikk('ai-assistants-overview');
   for (const [nyelv, s] of NYELVEK(c)) assert.match(s, /Mistral/, nyelv + ': a Mistral hiányzik');
   assert.match(c.a.article_markdown, /Vibe, formerly Le Chat/);
@@ -64,8 +66,9 @@ t('🚩 a 3 tévesen „elavultnak” jelölt útmutatóról lekerült a jelöl�
   const elo = new Set(readdirSync(join(ROOT, 'content', 'articles')).map(x => { try { return JSON.parse(readFileSync(join(ROOT, 'content', 'articles', x), 'utf-8'))._meta?.slug; } catch { return null; } }));
   for (const [regi, uj] of Object.entries(levett)) {
     assert.ok(!elo.has(regi), regi + ': a levett cikk visszajött');
-    assert.equal(hist[regi], uj, regi + ': nincs 301 az új helyre');
-    assert.ok(elo.has(uj), uj + ': az átirányítás célja nem létezik');
+    if (Object.hasOwn(TOROLT, uj)) { assert.ok(Object.hasOwn(TOROLT, regi), regi + ': nincs a törölt címek közt'); continue; }   // 12-31: az utód is lement
+    assert.equal(hist[regi], uj, regi + ': nincs feljegyezve az új helye');
+    assert.ok(elo.has(uj), uj + ': az utód nem létezik');
   }
   assert.equal(hist['automate-basic-email-replies-in-outlook-with-meta-ai'], 'how-to-use-ai-to-write-quick-polite-emails-and-replies', 'a régi átirányítás lánca nincs kilapítva');
 });

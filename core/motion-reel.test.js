@@ -1,6 +1,7 @@
 // TESZT — a motion design Reel (core/motion-reel.js), 2026-11-15
 // Ingyenes, hálózat és ffmpeg nélküli: a szkriptet, az idővonalat, a tördelést és a képkocka-réteget nézi.
 // A szövegek VALÓDI útmutatókból jönnek (content/articles) — a 10-17-i lecke: kitalált bemenet mellé néz.
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -76,7 +77,7 @@ t('🔴 MINDEN valódi útmutató nyitása nagybetűvel kezdődik (kivéve a vé
     const k = szegmensek[0].kep;
     if (k !== nagybetusHorog(k) || /^'|\\"/.test(k)) baj.push(f + ': ' + k);
   }
-  assert.ok(n >= 300, 'csak ' + n + ' útmutatót látott');
+  assert.ok(n >= varhatoUtmutato(), 'csak ' + n + ' útmutatót látott');
   assert.deepEqual(baj.slice(0, 5), [], baj.length + ' hibás nyitás');
 });
 

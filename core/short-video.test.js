@@ -11,6 +11,7 @@
 // Ez a fájl CSAK a tiszta logikát nézi: hálózat, ffmpeg és fájlírás nélkül.
 // ===================================================================
 
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -562,8 +563,8 @@ t('🪝 a VALÓDI útmutatók egyetlen horga sem általános fordulat', () => {
   // eltűnik vagy a besorolás elromlik, a fésű üresen fut és ZÖLD lesz.
   // Kimérve 443 útmutató — a küszöb jóval alatta van, hogy cikkek jogos
   // törlése (90 napos hír-megőrzés) ne buktassa el.
-  assert.ok(utmutato >= 300, 'csak ' + utmutato + ' útmutatót látott — romlott a minta');
-  assert.ok(videokepes >= 300, 'csak ' + videokepes + ' videóképes — romlott a minta');
+  assert.ok(utmutato >= varhatoUtmutato(), 'csak ' + utmutato + ' útmutatót látott — romlott a minta');
+  assert.ok(videokepes >= varhatoUtmutato(), 'csak ' + videokepes + ' videóképes — romlott a minta');
   assert.deepEqual(rossz, [], 'általános horog-szöveg élő cikken:\n     ' + rossz.join('\n     '));
 });
 
@@ -613,8 +614,8 @@ t('🔠 a VALÓDI útmutatók horga nagybetűvel kezdődik (vagy védett név)',
     nyers.push({ szoveg: splitHeading(horogCimbol(cim)).nagy, cim });
   }
   // ⚠️ A MINTA NE ÜRÜLHESSEN KI: „0 kifogás" a semmiből is kijön.
-  assert.ok(utmutato >= 300, 'csak ' + utmutato + ' útmutatót látott — romlott a minta');
-  assert.ok(videokepes >= 300, 'csak ' + videokepes + ' videóképes — romlott a minta');
+  assert.ok(utmutato >= varhatoUtmutato(), 'csak ' + utmutato + ' útmutatót látott — romlott a minta');
+  assert.ok(videokepes >= varhatoUtmutato(), 'csak ' + videokepes + ' videóképes — romlott a minta');
 
   const most = elsoBetuFesu(javitott);
   assert.deepEqual(most.hiba, [], most.hiba.length + ' élő horog kezdődik kisbetűvel:\n     '
@@ -1078,8 +1079,8 @@ const VALODI = (() => {
 
 /** A minta ne ürüljön ki: „0 bukás" a semmiből is kijön (443 mérve 2026-09-18). */
 function mintaEll() {
-  assert.ok(VALODI.utmutato >= 300, 'csak ' + VALODI.utmutato + ' útmutatót látott — romlott a minta');
-  assert.ok(VALODI.videokepes >= 300, 'csak ' + VALODI.videokepes + ' videóképes — romlott a minta');
+  assert.ok(VALODI.utmutato >= varhatoUtmutato(), 'csak ' + VALODI.utmutato + ' útmutatót látott — romlott a minta');
+  assert.ok(VALODI.videokepes >= varhatoUtmutato(), 'csak ' + VALODI.videokepes + ' videóképes — romlott a minta');
   assert.ok(VALODI.kartyak.length >= 2000, 'csak ' + VALODI.kartyak.length + ' kártya — romlott a minta');
 }
 
@@ -1188,7 +1189,7 @@ t('📐 VÍZSZINTES: egyetlen élő ALCÍM sem fut ki a vászonról', () => {
         + HATAR + ') — ' + fajl);
     }
   }
-  assert.ok(osszes >= 1500, 'csak ' + osszes + ' alcímet látott — romlott a minta');
+  assert.ok(osszes >= varhatoUtmutato(3), 'csak ' + osszes + ' alcímet látott — romlott a minta');
   assert.deepEqual(kifut, [], kifut.length + ' élő alcím szélét levágná a vászon:\n     '
     + kifut.slice(0, 12).join('\n     '));
   console.log('       ' + osszes + ' alcím · megjelenik ' + latszik + ' (ebből kicsinyítve '

@@ -1,5 +1,6 @@
 // core/prompt-library.js — a Prompt-tár (2026-10-16, user: „jó lenne ilyen extrával rendelkezni,
 // mint a nagyobb oldalak” → „ezt inkább a trendeknél kéne megnézni”). Ingyenes, hálózat nélküli.
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
@@ -243,7 +244,7 @@ t('🎨 stílus: a kártya, a másolás-gomb és a kereső megvan a style.css-be
       n++;
       for (const x of ismeretlenPromptForma(d.article_markdown)) rossz.push(`${f}: ${x.sor.slice(0, 60)}`);
     }
-    assert.ok(n > 300, 'kevés útmutatót látott: ' + n);
+    assert.ok(n >= varhatoUtmutato(), 'kevés útmutatót látott: ' + n);
     assert.deepEqual(rossz, [], 'új, felismerhetetlen prompt-alak → vedd fel a promptJeloltek-be (core/prompt-library.js)');
   });
   t('🧩 12-30: a címke SORÁBAN, kódjelek között álló kérés is prompt (161 útmutató esett ki némán) — a hu/es párjával együtt', () => {

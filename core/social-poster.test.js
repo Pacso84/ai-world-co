@@ -26,6 +26,7 @@
 //    ÖSSZES lépést kirakni, elveszne az ok, amiért valaki átjön.
 // ===================================================================
 
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -63,7 +64,7 @@ const UTMUTATOK = (() => {
 })();
 
 t('a minta nem ürült ki (a „0 hiba" a semmiből is kijön)', () => {
-  assert.ok(UTMUTATOK.length >= 300, 'csak ' + UTMUTATOK.length + ' útmutatót lát — romlott a minta');
+  assert.ok(UTMUTATOK.length >= varhatoUtmutato(), 'csak ' + UTMUTATOK.length + ' útmutatót lát — romlott a minta');
 });
 
 // ===================================================================
@@ -113,7 +114,7 @@ t('🔑 EGYETLEN lépés-sor sem végződik lógó kötőszóval vagy írásjell
       if (LOGO_VEG.test(s) || /[,;:]$/.test(s)) rossz.push(l + '  →  ' + s);
     }
   }
-  assert.ok(sorok >= 1500, 'csak ' + sorok + ' sort mért — romlott a minta');
+  assert.ok(sorok >= UTMUTATOK.length * 3, 'csak ' + sorok + ' sort mért — romlott a minta');
   assert.deepEqual(rossz.slice(0, 5), [], rossz.length + ' sor végződik félbehagyva');
 });
 

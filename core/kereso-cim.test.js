@@ -2,6 +2,7 @@
 // TESZT — heti Bing-mért kereső-cím csiszolás (core/kereso-cim.js, SEO 4. rész). Ingyenes, hálózat nélkül.
 // A számok a 2026-12-02-i valódi Bing GetPageStats-ból (4 hét: 10-31 … 11-27).
 // ===================================================================
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'assert/strict';
 import { readdirSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
@@ -261,7 +262,7 @@ t('valódi cikkek: eloFejKezdete / eloKor minden élő cikken lefut', () => {
     assert.ok(Number.isFinite(eloFejKezdete(m)));
     eloKor(m.kereso); n++;
   }
-  assert.ok(n > 500, `csak ${n} cikk`);
+  assert.ok(n >= varhatoUtmutato(), `csak ${n} cikk`);
 });
 
 console.log(`\n${bukott ? '❌' : '✅'} ${pass} rendben, ${bukott} bukott`);

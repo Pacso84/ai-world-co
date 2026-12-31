@@ -9,6 +9,7 @@
 // („a kettő közül a második a jobb kezdés"). Ez a teszt őrzi, hogy a szabály
 // a promptban maradjon, és a kint lévő cikkekben se legyen ilyen mondat.
 // ===================================================================
+import { varhatoUtmutato } from './elo-cikkszam.js';
 import assert from 'assert/strict';
 import { readFileSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -63,7 +64,7 @@ t('🔑 a kint lévő cikkekben NINCS „X jobb, mint Y" cégek/termékek közö
     const m = md.match(rx);
     if (m) rossz.push(f.slice(8, 50) + ' :: ' + m[0].slice(0, 100));
   }
-  assert.ok(db > 500, 'gyanúsan kevés cikk: ' + db);
+  assert.ok(db >= varhatoUtmutato(), 'gyanúsan kevés cikk: ' + db);
   assert.equal(rossz.length, 0, rossz.length + ' összehasonlító mondat, pl. ' + rossz.slice(0, 2).join(' · '));
 });
 
