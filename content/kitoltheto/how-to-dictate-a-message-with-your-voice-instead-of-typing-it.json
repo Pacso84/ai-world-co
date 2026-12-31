@@ -1,0 +1,32 @@
+{
+  "slug": "how-to-dictate-a-message-with-your-voice-instead-of-typing-it",
+  "keszult": "2026-12-31T09:17:19.721Z",
+  "promptok": {
+    "199d6a50c421": [
+      {
+        "eredeti": "Could you send a replacement or a refund",
+        "hely": "your own request"
+      },
+      {
+        "eredeti": "I would like a replacement, please.",
+        "hely": "your revised request"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "fb2cfee39103": [
+      {
+        "eredeti": "csereterméket",
+        "hely": "a cserélni kívánt terméked"
+      }
+    ]
+  },
+  "promptok_es": {
+    "4521f63aa659": [
+      {
+        "eredeti": "dinero",
+        "hely": "lo que reclamas"
+      }
+    ]
+  }
+}
