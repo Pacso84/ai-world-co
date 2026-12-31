@@ -1,5 +1,6 @@
 // 🏷 Fotó mód — a tárgyfelismerő találataiból névvel ellátott részlista (2026-12-30). Ingyenes, hálózat nélküli.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as TM from './foto-targy.js';
 import { targyak, targyLista, sorszamoz, TARGY_NEVEK } from './foto-targy.js';
 import { temaBemenet, maszkMeret } from './foto-mag.js';
@@ -105,6 +106,14 @@ t('🐛 12-30 a torta eltüntetése után a gyertyák a levegőben maradtak: ha 
   const N = 40, r = (fn) => ({ w: N, h: N, d: Float32Array.from({ length: N * N }, (_, i) => (fn(i % N, i / N | 0) ? 4 : -4)) }), torta = (x, y) => x >= 8 && x < 32 && y >= 16 && y < 32, gyertya = (x, y) => y >= 6 && y < 16 && x >= 10 && x < 30 && x % 4 < 2;
   const tema = r((x, y) => torta(x, y) || gyertya(x, y)), k = targyLista([{ kulcs: 61, p: .5, m: r(torta) }], tema); assert.equal(k.temaKulcs, 61); assert.equal(k.temaMaszk, null); assert.equal(k.lista.length, 0);
   assert.equal(targyLista([{ kulcs: 1, p: .9, m: r((x) => x < 14) }, { kulcs: 18, p: .9, m: r((x) => x >= 14 && x < 20) }], r((x) => x < 20)).temaKulcs, 0, 'kutya és gazdája: két külön tárgy, a téma nem az egyiküké');
+});
+t('🐛 12-31 a keresés KÖZBEN eltüntetett fő téma: az utána megtalált ember és kutya nem rajzolódik vissza a kitöltésre', () => {
+  const uj = [rr('ember'), rr('kutya')], tema = rr('minden', { eltunt: true, vele: 'minden' }), jo = TM.orokol(uj, [tema], maszkja);
+  assert.deepEqual(rajzolt([tema, ...uj]), ['ember', 'kutya'], 'öröklés nélkül ez volt a hiba'); assert.deepEqual(rajzolt([tema, ...jo]), []);
+  assert.deepEqual(TM.visszajon([tema, ...jo], 'minden'), ['minden', 'ember', 'kutya'], 'a „Vissza” mindet visszahozza');
+  assert.deepEqual(TM.orokol(uj, [rr('minden', { dx: .2, dy: .1 })], maszkja).map(x => [x.dx, x.dy, x.eltunt]), [[.2, .1, false], [.2, .1, false]], 'az elhúzott témával együtt mozdulnak');
+  assert.deepEqual(TM.orokol(uj, [rr('minden')], maszkja), uj, 'a visszavont állapotban minden látszik'); assert.equal(TM.orokol([rr('kutya')], [rr('ember', { eltunt: true })], maszkja)[0].eltunt, false, 'ami nincs benne, ahhoz nem nyúl');
+  const mod = readFileSync(new URL('../website/assets/free/vago/foto-mod.js', import.meta.url), 'utf8'); assert.equal((mod.match(/orokol\((?:ujak|reszei), b\.reszek, /g) || []).length, 2, 'a tárgykeresés és a szétszedés is örökít, történeti állapotonként');
 });
 if (hiba) { console.log(`\n❌ ${hiba} hiba`); process.exit(1); }
 console.log('\n✅ tárgyfelismerés rendben');

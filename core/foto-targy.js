@@ -84,6 +84,14 @@ export function csalad(reszek, r, maszk) {
   const benne = x => x.dx === r.dx && x.dy === r.dy && x.eltunt === r.eltunt && bennevan(maszk(x.m), maszk(r.m));
   return reszek.filter(x => x.id === r.id || benne(x)).map(x => x.id);
 }
+/** A most megtalált részek átveszik annak a sorsát, amiben benne vannak: ha azt a látogató a keresés közben már eltüntette vagy elhúzta, velük is az történik. */
+export function orokol(ujak, reszek, maszk) {
+  const valtozott = reszek.filter(p => p.eltunt || p.dx || p.dy);
+  return ujak.map(x => {
+    const p = valtozott.find(q => bennevan(maszk(x.m), maszk(q.m)));
+    return p ? Object.assign({}, x, { eltunt: p.eltunt, dx: p.dx, dy: p.dy }, p.eltunt ? { vele: p.vele || p.id } : null) : x;
+  });
+}
 /** A szülő új darabjai a lista jó helyére; a szülő régi darabjai kikerülnek, kivéve amihez a látogató hozzányúlt. */
 export function beilleszt(reszek, szulo, ujak, megtart) {
   const l = reszek.filter(x => x.szulo !== szulo || megtart(x)), i = l.findIndex(x => x.id === szulo) + 1;

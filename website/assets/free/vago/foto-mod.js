@@ -6,7 +6,7 @@
 // Az előnézet ≤ 1024 képpontos, a letöltött fájl a teljes méretű (≤ 2048) képből készül, ugyanazzal az összerakóval.
 import { unio, kivon, ecset, lyukTomes, foltTisztit, megtartott, alfa, maszkMeret, valaszt, elvesz, koppintas, ugyanaz, bennevan, mozgasHatar, kepFajl, gyengeEszkoz } from './foto-mag.js';
 import { alapKeres, egyesit, lefedi } from './foto-kitolt.js';
-import { targyLista, sorszamoz, csalad, beilleszt, retegek, visszajon } from './foto-targy.js';
+import { targyLista, sorszamoz, csalad, beilleszt, orokol, retegek, visszajon } from './foto-targy.js';
 import { osszerak, szinez, eltol, tagit, vanFeny, attetszo, FENY_ALAP } from './foto-rajz.js';
 import { tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore } from './szerkeszto-mag.js';
 import { ablakNezetLetrehoz, KERESO } from './ablak-nezet.js';
@@ -191,7 +191,7 @@ async function targyKeres(magatol) {
   if (!k.temaKulcs && !lista.some((x) => x.kulcs)) { felulet(); if (!magatol || !gyenge) await szetszed(magatol); return; }
   const ujak = sorszamoz(lista, k.temaKulcs).map((x, i) => ujResz(x.m, x.kulcs ? 0 : i + 1, { kulcs: x.kulcs, sz: x.sz, tart: false }));
   const tm = k.temaMaszk && !kezelt(t) ? { m: ujMaszk(k.temaMaszk) } : null;
-  lepes(magatol, (b) => { const bt = t && b.reszek.find((r) => r.id === t.id); return { reszek: (bt ? [Object.assign({}, bt, { kulcs: k.temaKulcs }, tm)] : []).concat(ujak, b.reszek.filter((r) => r !== bt && kezelt(r))) }; });
+  lepes(magatol, (b) => { const bt = t && b.reszek.find((r) => r.id === t.id); return { reszek: (bt ? [Object.assign({}, bt, { kulcs: k.temaKulcs }, tm)] : []).concat(orokol(ujak, b.reszek, (m) => maszkok.get(m)), b.reszek.filter((r) => r !== bt && kezelt(r))) }; });
   uzen(T.allapot.reszekKesz);
 }
 /** Egy rész darabjai a listán alatta; ha nincs mit darabolni, a kép különálló tárgyai. */
@@ -203,7 +203,7 @@ async function szetszed(magatol) {
   const uj = v.reszek.filter((r) => !g || g.tema || r.darab).map((r) => ({ m: foltTisztit(r.m), darab: r.darab })).filter((r) => !van(r.m));
   if (!uj.length) { uzen(T.allapot.nincsResz); return; }
   const n = regi.reduce((a, r) => Math.max(a, r.n), 0), reszei = uj.map((r, i) => ujResz(r.m, n + i + 1, { darab: r.darab, szulo: g ? g.id : '', tart: false, dx: gm && r.darab ? gm.dx : 0, dy: gm && r.darab ? gm.dy : 0 }));
-  lepes(magatol, (b) => ({ reszek: g ? beilleszt(b.reszek, g.id, reszei, kezelt) : b.reszek.concat(reszei) }));
+  lepes(magatol, (b) => { const l = orokol(reszei, b.reszek, (m) => maszkok.get(m)); return { reszek: g ? beilleszt(b.reszek, g.id, l, kezelt) : b.reszek.concat(l) }; });
   uzen(T.allapot.reszekKesz);
 }
 const keres = () => (st.targyVolt ? szetszed() : targyKeres());
