@@ -11,6 +11,8 @@
 const SZABALYOK = [
   // puszta továbbküldés link nélkül („… covers that.") — a „shows how to…" marad, arra a folytatás épülhet
   [/(^|[.!?] +)(?:A separate|Another|A different) (?:guide|tutorial|article|post)\b[^.!?\n\[\]]* covers (?:that|this|it)\.(?= |$)/gm, '$1'],
+  // 12-31: „a product name, a people's name” (Gemini Transcribe)
+  [/\ba people(['’]s name)\b/g, 'a person$1'],
   [/ in the (?:text|excerpt|source text) (?:that )?we have\b/g, ''],
   [/\bThe source (does not|doesn['’]t) (say|mention|specify|state|list|name|explain|give)\b/g, 'The company $1 $2'],
   [/, and I (?:can['’]t|cannot) see your screen, so /g, ', so '],

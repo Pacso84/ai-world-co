@@ -41,6 +41,22 @@ Respond with {"groups": [...]}. Each group: {"theme": "<short specific shared to
 - Items that do not clearly belong with another item MUST be left out entirely.
 - If nothing belongs together, respond with {"groups": []}.`;
 
+// KAPU A MODELL UTÁN (12-31, 8. adag): az OpenAI víz- és áramméréséhez a modell „AI environmental impact research” címkével
+// odahúzta a Microsoft „AI safety can't wait” írását — a cikkben egy szó sincs róla, a másik hír pedig elveszett. Két KÜLÖNBÖZŐ
+// forrás híre csak akkor tartozik össze, ha az egyik CÍMÉNEK legalább egy jellemző szava a másik címében vagy kivonatában is ott van.
+const KOZHELY = new Set('about after agent agents already also announces announcing app apps artificial assistant available best better business businesses company create does every first from have help helps here into introducing intelligence itself just know launch launches look make makes meet model models more most need needs news next now official only over people release releases says small some start that their them these they thing things this time today tool tools update updates using version want were what when where which while will with work works year your users team teams data could should must before being'.split(' '));
+const jellemzo = s => new Set((String(s || '').toLowerCase().match(/[a-z0-9][a-z0-9.]{3,}/g) || []).map(w => w.replace(/\.$/, '').replace(/s$/, '')).filter(w => !KOZHELY.has(w) && !KOZHELY.has(w + 's')));
+export function osszeTartozik(a, b) {
+  if (a.source && a.source === b.source) return true;
+  const egyik = (x, y) => { const m = jellemzo(y.title + ' ' + y.snippet); return [...jellemzo(x.title)].some(w => m.has(w)); };
+  return egyik(a, b) || egyik(b, a);
+}
+/** A csoportból kiesik, ami egyetlen társához sem tartozik; kettő alatt nincs csoport. */
+export function idegenekKi(groups, tetelek) {
+  const t = new Map(tetelek.map(x => [x.id, x]));
+  return groups.map(g => ({ ...g, ids: g.ids.filter(i => g.ids.some(k => k !== i && osszeTartozik(t.get(i), t.get(k)))) })).filter(g => g.ids.length >= 2);
+}
+
 /**
  * Melyik függőben lévő hírek szólnak ugyanarról?
  *
@@ -99,7 +115,7 @@ export async function clusterDrafts({ ids, readDraft, ask, enabled = true }) {
   // annyi lenne, mint eltitkolni a költést — a napi keret-őr pont ezen múlik.
   const costUsd = Number(valasz.costUsd) || 0;
   try {
-    const groups = parseClusterReply(extractJsonArray(valasz.text), tetelek.map(t => t.id));
+    const groups = idegenekKi(parseClusterReply(extractJsonArray(valasz.text), tetelek.map(t => t.id)), tetelek);
     return { groups, costUsd };
   } catch {
     return { groups: [], costUsd };               // NEM okoskodunk: mai viselkedés

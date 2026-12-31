@@ -24,6 +24,8 @@ t('a négy élő mondat javul', () => {
   assert.match(forrasNyomTisztit(ADA).text, /^The company does not say which GitHub plan/);
   assert.match(forrasNyomTisztit(KEPERNYO).text, /workspace, so look near/);
 });
+t('12-31: a people\'s name', () => assert.equal(forrasNyomTisztit("such as a product name, a people's name, or jargon. Two people's names stay.").text, "such as a product name, a person's name, or jargon. Two people's names stay."));
+// "a people's name"
 t('jogos mondat, link, prompt és kód érintetlen', () => {
   for (const s of [
     'The announcement does not say when it reaches Europe.',

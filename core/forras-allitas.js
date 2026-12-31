@@ -133,10 +133,18 @@ export const kimaradtTerseg = (md, forras) => { const x = String(forras || '').m
 export const elmaradtJovahagyas = (md, forras) => { const x = String(forras || '').match(/\b(?:first )?ask(?:s)? (?:for )?your (?:permission|approval|confirmation)\b/i); return x && !/\b(?:permission|approv|confirm)|\basks? (?:you|first|before)\b/i.test(torzs(md)) ? [x[0]] : []; };
 /** A cikk szerint „jön” valahová, a forrás eleje szerint ott már elérhető. („AI Authorship Tracking Is Coming to Classrooms”: általános irány, nem hiba.) */
 export const marElerheto = (md, forras) => {
-  const eleje = String(forras || '').slice(0, 600);
+  const eleje = String(forras || '').slice(0, 600), f = String(forras || '');
+  const terjed = mondatok(md).filter(m => [...m.matchAll(/\brolling out (?:in|on|to) ((?:the )?[A-Z]\w+ app)\b/g)].some(x => f.includes('vailable today in ' + x[1])));
+  if (terjed.length) return terjed;
   if (!/\b(?:is|are) (?:now|already) (?:available|live) (?:in|on|to)\b/i.test(eleje)) return [];
   return mondatok(md).filter(m => { const x = m.match(/\bcoming (?:soon )?to (?:its |the )?([A-Z]\w+)/i); return (x && eleje.includes(x[1])) || /\b(?:has not|hasn['’]t) given a launch date\b/i.test(m); });
 };
+// 8. adag (12-31). A forrás szerint még csak a tesztelők (Insiders) kapják, a cikk úgy írja, mintha mindenkinél ott lenne.
+export const csakTesztelok = (md, forras) => { const x = String(forras || '').match(/\brolling out to (?:\w+ ){0,3}Insiders\b/i); return x && !/\bInsiders?\b/.test(torzs(md)) ? [x[0]] : []; };
+/** Egyetlen akciós hét (Cyber Week) adata a cikkben az egész ünnepi időszaké lett. */
+export const tagabbIdoszak = (md, forras) => (/\b(?:during|over|in) (?:this |the )?(?:past |last )?Cyber Week\b/i.test(String(forras || '')) && !/\bCyber Week\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\bholiday (?:shopping|season|sales)\b/i.test(m)) : []);
+/** A forrás kimondja, mi NINCS benne a számaiban, a cikk viszont csak a számokat adja tovább. */
+export const kimaradtKorlat = (md, forras) => { const x = String(forras || '').match(/\bheadline numbers don['’]t include\b[^.(]*|\bWhat we still don['’]t know\b/i); return x && !/(?:\bnot|n['’]t|\bleaves? out|\bexcludes?|\bwithout) (?:\w+ ){0,3}(?:include|cover|count|train)/i.test(torzs(md)) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -159,6 +167,9 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', lazitott(md, forras), 'The source sets a strict condition, the article softens it with "roughly". Keep it as the source says:');
   j('SCOPE_WIDER', hallasbolHang(md, forras), 'The source says the model HEARS better (audio perception), not that it sounds better:');
   j('ACCESS_TOO_WIDE', kimaradtTerseg(md, forras), 'The source rules out a region (often in a footnote) and the article never says so. Add one sentence naming where it is not available:');
+  j('ACCESS_TOO_WIDE', csakTesztelok(md, forras), 'The source says only Insiders (preview testers) get it for now. Say so in the summary and where it says who can use it:');
+  j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
+  j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
   j('SCOPE_WIDER', marElerheto(md, forras), 'The source says it is already available, the article says it is still coming:');
   j('SCOPE_WIDER', raEpult(md, forras), 'The source says it is built FOR that model, not ON it:');

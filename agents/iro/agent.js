@@ -345,7 +345,8 @@ OTHER RULES:
      "Paid plans" is allowed only when every paid plan gets it (ChatGPT Go is paid too). Keep a strict
      condition strict: "the original length" never becomes "roughly the original length".
      If the source rules out a region ("not available in the EU", "excludes the U.K. and EEA"; often a footnote),
-     say so in the summary at the top. If it asks for permission before it sends, buys or edits something, say that too.
+     say so in the summary at the top. Do the same when only testers get it ("Insiders", "preview"). When the source
+     says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
    - WHO ANNOUNCED IT: the company that published the source, nobody else. A Picsart tool that
      makes YouTube Shorts is Picsart's tool, not YouTube's. Name that company in the first paragraph.
    - AVAILABILITY: search the whole source for when it is available, for whom, on which plans and

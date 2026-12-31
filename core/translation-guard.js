@@ -219,12 +219,17 @@ export const tobbszavasGombok = eredeti => [...new Set([GOMB, GOMB_IDEZET, GOMB_
  *  az olvasó az angol oldalon nem ismeri fel. Olyan felsorolás kezdő nevei, ahol MINDEN pont Nagy Kezdőbetűs név. */
 const FUNKCIO_NEV = /^[A-Z][\w'’&-]*(?: [A-Z\d][\w'’&.-]*)+$/;
 export const funkcioNevek = eredeti => String(eredeti || '').split(/\n\s*\n/).flatMap(b => { const c = [...b.matchAll(/^\s*[-*] \*\*([^*\n]+?)[:.]?\*\*/gm)].map(m => m[1]); return c.length >= 3 && c.every(x => FUNKCIO_NEV.test(x)) ? c : []; });
+/** Megszámolt bővítmények és módok nevei (8. adag): „Google lists three plugins at launch:”, „Microsoft separates two modes:” → a lista kezdő nevei. */
+const SZAMOLT_LISTA = /\b(?:two|three|four|five|six) (?:\w+ )?(?:plugins|modes)\b[^\n]*:\s*\n\s*\n((?:\s*[-*] [^\n]+\n?)+)/gi;
+export const modNevek = eredeti => [...String(eredeti || '').matchAll(SZAMOLT_LISTA)].flatMap(b => [...b[1].matchAll(/^\s*[-*] \*\*([^*\n]+?)[:.]?\*\*/gm)].map(m => m[1]));
 /** Az angol lépésekben megnevezett, a fordításból hiányzó gombok: bármelyik többszavas, vagy ha legalább 3 gomb van, és a fele elveszett. */
 export function elveszettGombok(eredeti, forditas) {
   const nevek = [...new Set([...String(eredeti || '').matchAll(GOMB)].map(m => m[1].replace(/[.,:]$/, '')))];
   const hiany = nevek.filter(n => !String(forditas || '').includes(n));
   const tobb = tobbszavasGombok(eredeti).filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));
   const funkcio = funkcioNevek(eredeti).filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));   // egy-egy lehet leírás, három már a lista
+  const mod = modNevek(eredeti), modHiany = mod.filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));
+  if (mod.length >= 2 && modHiany.length * 2 > mod.length) tobb.push(...modHiany);
   return [...new Set([...tobb, ...(funkcio.length >= 3 ? funkcio : []), ...(nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [])])];
 }
 

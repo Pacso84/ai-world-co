@@ -126,4 +126,19 @@ await at('a kitalált azonosítót eldobja (a korlátok a draft-clusters-ből j�
   assert.deepEqual(r.groups, [], 'egy érvényes id nem csoport');
 });
 
+await at('🔴 12-31: más cég más témájú híre kiesik (víz- és áramhasználat + „AI safety can’t wait”) — osszeTartozik', async () => {
+  const D = {
+    'v.json': { title: 'How much water and electricity does AI use?', content_snippet: 'OpenAI measured ChatGPT and Codex queries.', _meta: { source_name: 'OpenAI' } },
+    'm.json': { title: "AI safety can't wait — We need bold action now to protect the public", content_snippet: 'AI must remain under human control.', _meta: { source_name: 'Microsoft' } },
+    'p.json': { title: 'AI app ideas for small businesses', content_snippet: 'Build apps with Picsart.', _meta: { source_name: 'Picsart' } },
+    'f.json': { title: 'ChatGPT for financial services: updates', content_snippet: 'New tools for banks.', _meta: { source_name: 'OpenAI Blog' } },
+    'd.json': { title: 'Put Dropbox project context to work in Meta Muse', content_snippet: '', _meta: { source_name: 'Dropbox' } },
+    'z.json': { title: 'Zapier connector in Muse', content_snippet: '', _meta: { source_name: 'Zapier' } } };
+  const fut = ids => clusterDrafts({ ids, readDraft: f => D[f], ask: valasz(JSON.stringify({ groups: [{ theme: 'AI environmental impact research', ids }] })) });
+  assert.deepEqual((await fut(['v.json', 'm.json'])).groups, []);
+  assert.deepEqual((await fut(['p.json', 'f.json'])).groups, []);
+  assert.equal((await fut(['d.json', 'z.json'])).groups.length, 1, 'ugyanaz a termék két forrásból: marad');
+  assert.deepEqual((await fut(['d.json', 'z.json', 'm.json'])).groups[0].ids, ['d.json', 'z.json'], 'csak az idegen esik ki');
+});
+
 console.log('\n✅ cluster-runner.test: mind a ' + pass + ' eset rendben');

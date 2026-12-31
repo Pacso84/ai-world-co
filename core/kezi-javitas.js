@@ -7,6 +7,7 @@
 //   seo (12-31, kötelező, ha a cikk javul): 'rendben' = elolvastam a keresőcímet és -leírást, egyezik a javított cikkel; vagy
 //   csakSeo: true = csak a keresőszöveg javul (a cikk és a „Frissítve” dátum nem).
 //   { cim?, leiras? } = az új szöveg, amely a SEO-kapukon is átmegy. A hu/es keresőszöveget a fordító magától újraírja.
+//   forrasKi: ['url'] = oda nem illő forrás ki a source_links-ből (az összevonó tévedése).
 //   resz: true = csak fordítás javul, a cikk nincs teljesen összevetve (a _meta nem változik, „Ellenőrizve” nem jár).
 // Minden régi szövegnek PONTOSAN egyszer kell szerepelnie; bármi hiba → egyetlen fájl sem változik.
 // ===================================================================
@@ -51,6 +52,11 @@ export function tervez(lista, { tartalom = TARTALOM, most = new Date() } = {}) {
         if (!c.resz && s?.v === 2 && !s.megtartva && s.eles !== false) {
           if (typeof c.seo === 'object') { if (c.seo.cim) s.seo_title = c.seo.cim; if (c.seo.leiras) s.meta_description = c.seo.leiras; s.optimised_at = most.toISOString(); }
           hibak.push(...seoKapuk({ cim: s.seo_title, leiras: s.meta_description, cikkMd: j.article_markdown }).map(h => `${hol} seo: ${h}`));
+        }
+        for (const u of c.forrasKi || []) {
+          const l = j._meta.source_links || [];
+          if (!l.includes(u) || l.length < 2 || j._meta.source_link === u) hibak.push(`${hol}: nem vehető ki forrás: ${u}`);
+          else j._meta.source_links = l.filter(x => x !== u);
         }
         if (!c.csakSeo) Object.assign(j._meta, { manual_fix_note: `${most.toISOString().slice(0, 10)}: ${c.note}`, fact_checked_at: most.toISOString(), javitott_hibak: c.hibak });
       } else for (const l of ['hu', 'es']) if (c[l]) j[l] = csere(j[l], c[l], `${hol} ${l}`, hibak);

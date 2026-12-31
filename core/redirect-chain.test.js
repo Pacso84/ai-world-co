@@ -201,18 +201,9 @@ t('🔑 a júl. 19-i összefoglaló halott linkjére van átirányítás', () =>
 // A `website/build.js` importálása kimenetet gyártana és ÜRÍTENÉ a public/-ot,
 // ezért forrásszinten ellenőrzünk. Az „importálva, de sosem hívva" alak
 // forrásszinten pontosan úgy néz ki, mint egy működő bekötés — a HÍVÁST nézzük.
-t('🔌 a build TÉNYLEG a lapított listából írja a _redirects-et', () => {
+t('🔌 2026-12-31 (user): a build átnevezett cikkről nem ír se átirányítást, se címlistát', () => {
   const forras = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
-  assert.ok(/from '\.\.\/core\/redirect-chain\.js'/.test(forras),
-    'a build.js nem importálja a redirect-chain.js-t');
-  assert.ok(/laposit\s*\(/.test(forras),
-    'a laposit() csak importálva van, nem HÍVVA — a lánc kimenne élesbe');
-  // ⚠️ A mutációs próba szökevénye volt (2026-09-08): a hívás megmaradhat úgy
-  // is, hogy az EREDMÉNYT eldobjuk, és a ciklus mégis a nyers történetből megy.
-  // A kiszámolt, de fel nem használt érték forrásszinten pontosan úgy néz ki,
-  // mint egy működő bekötés. Ezért a CIKLUS FORRÁSÁT is nézzük.
-  assert.ok(/for \(const \[from, to\] of lapos\)/.test(forras),
-    'a _redirects ciklusa nem a LAPÍTOTT listán megy — a lánc kimenne élesbe');
+  assert.ok(!/slug-history\.json'|RENAMED_SLUGS|regi-cimek\.json/.test(forras), 'a build megint a régi címekből dolgozik');
 });
 
 t('🔴 10-13: lejárt (törölt) végcélú átirányítás kimarad, az élő marad; a Házmester ezt használja', () => {

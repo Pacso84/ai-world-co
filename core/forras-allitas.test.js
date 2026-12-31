@@ -111,6 +111,22 @@ assert.equal(marElerheto('AI Authorship Tracking Is Coming to Classrooms', 'Gram
 assert.equal(tulzas("Begin with Dress Your Elf. It's the quickest of the three, and it gives you a finished picture.", 'x').length, 1);
 assert.equal(tulzas('Family videos, school recitals, and holiday clips are the most common candidates. That habit alone will improve your next recording.', 'x').length, 2);
 
+// 8. ADAG (12-31) — a valódi hibás mondatok
+const { csakTesztelok, tagabbIdoszak, kimaradtKorlat } = await import('./forras-allitas.js');
+const on = 'Visual refresh is rolling out to Insiders on OneNote on Windows. The updated Copilot experience is rolling out to Insiders with a license.';
+assert.equal(csakTesztelok('Microsoft says OneNote now has a cleaner design. The rollout is staged.', on).length, 1);
+assert.equal(csakTesztelok('Microsoft is testing it with Microsoft 365 Insiders first.', on).length, 0);
+const cw = 'During this past Cyber Week, one in five shoppers started their journey in an AI tool.';
+assert.equal(tagabbIdoszak('One in five shoppers started their most recent holiday shopping journey in an AI tool.', cw).length, 1);
+assert.equal(tagabbIdoszak('During Cyber Week, one in five shoppers started in an AI tool. It was a busy holiday season.', cw).length, 0);
+assert.equal(tagabbIdoszak('A holiday shopping plan.', 'Presented at Singapore International Cyber Week.').length, 0);
+const viz = "What we still don’t know. The headline numbers don’t include training (for one recent model), API traffic.";
+assert.equal(kimaradtKorlat('The median is 0.33 watt-hours. The average is 2.9.', viz).length, 1);
+assert.equal(kimaradtKorlat("The median is 0.33 watt-hours. The figures don't include training.", viz).length, 0);
+const tr = 'For Consumers: Available today in the Gemini app and on YouTube.';
+assert.equal(marElerheto('Google says these updates are rolling out in the Gemini app and on YouTube.', tr).length, 1);
+assert.equal(marElerheto('They are available in the Gemini app and rolling out on Chrome.', tr).length, 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

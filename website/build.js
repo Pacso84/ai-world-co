@@ -24,7 +24,6 @@ import { toolRegex } from '../core/tool-regex.js';
 import { toolLabel } from '../core/tool-label.js';
 import { absolutizeFeedLinks } from '../core/feed-links.js';
 import { buildMetaDescription } from '../core/meta-description.js';
-import { legacyRedirect } from '../core/legacy-urls.js';
 import { rankRelated } from '../core/related.js';
 import { kindOf, KIND_ORDER, KINDS } from '../core/tool-kinds.js';
 import { utmutatoLapja, lapKulcs, MORE_UT } from '../core/eszkoz-lap.js';   // 🎨 2026-12-01: /tools | /more-tools
@@ -35,13 +34,11 @@ import { RETIRED_LANGS } from '../core/retired-langs.js';
 // kapnak), ezek viszont ÉLŐ, elérhető lapok — csak a keresők indexéből
 // maradnak ki. A modul fejléce indokolja, hogy miért. (2026-09-08)
 import { robotsTartalom, indexelhetoNyelvek, noindexNyelv } from '../core/noindex-langs.js';
-import { MEGSZUNT_LAP, UJ_CIM_LAP, UJ_CIM_HELY } from '../core/torolt-cimek.js';
 import { cikkLastmod, gyujtoLastmod, napja, sitemapSor, valodiModositas, frissitveNap } from '../core/sitemap-lastmod.js';
 import { ellenorizveNap, ellenorizveSor } from '../core/ellenorizve.js';
 // Teme-hub oldalak (2026-09-10) — a besorolas a KOZOS modulbol jon, ugyanabbol,
 // amit a fizetos csomag hasznal. Egy szabaly, egy hely.
 import { TEMAK, temaOf , temaSzoveg, temaLeiras } from '../core/topics.js';
-import { laposit } from '../core/redirect-chain.js';
 import { utmutatoE } from '../core/guide-kind.js';
 // A FIZETŐS CSOMAGOK (2026-09-20): a MÉRT számok a packs.json-ból (lásd
 // core/packs-data.js — a dist/ a CI-ban nem létezik), a szöveg innen.
@@ -914,9 +911,6 @@ let LP = '';            // útvonal-prefix: '' (en) vagy '/hu' stb.
 let T = UI.en;          // aktuális UI-szótár
 function tr(k) { return (T && T[k] != null) ? T[k] : (UI.en[k] != null ? UI.en[k] : ''); }
 
-// Átnevezett cikkek: EREDETI slug → MOSTANI slug (301-hez a _redirects-be)
-const RENAMED_SLUGS = new Map();
-
 function langPrefix(l) { return l === 'en' ? '' : `/${l}`; }
 
 // ===================================================================
@@ -1204,22 +1198,8 @@ function loadArticles(forras = null) {
       // outlook-with-meta-ai: a cikk ÉL, csak új címe lett). 232 útmutatóból
       // 197-nek tért el a mostani címéből képzett URL az eredetitől.
       // Mostantól a _meta.slug az igazság: ha egyszer megjelent, marad.
-      // (A régi címekről a _redirects állít be 301-et — lásd lentebb.)
+      // (Régi címről 2026-12-31 óta nincs átirányítás.)
       const slug = data._meta?.slug || slugify(meta.title || data.original_title || file);
-      // Az EREDETI (fájlnévbe fagyott) azonosító: erről CSAK AKKOR kell 301,
-      // ha valaha nyilvános cím LEHETETT — vagyis pontosan a cím slugja.
-      // ⚠️ 2026-08-15: eddig MINDEN eltérésre gyártottunk 301-et, és ezzel a
-      // _redirects 1755 sorra hízott (a 2100-as Cloudflare-plafon 83%-a), napi
-      // +22 sorral. A sorok ~85%-a téma-azonosítóra mutatott (`ai-cover-letter`)
-      // vagy csonkolt fájlnévre (`...using-alibaba-`) — olyan címekre, amiket
-      // a régi, CÍMBŐL képző séma elő sem tudott állítani. Részletes indoklás
-      // és a Search Console-os megerősítés: core/legacy-urls.js.
-      // ⚠️ Az EREDETI cím kell (`original_title`), NEM a `meta.title`: azt a
-      // minőségi körök átírják, és a mostani címmel mérve 0 találat jön ki —
-      // vagyis kidobnánk 18 VALÓDI 301-et. Lásd core/legacy-urls.js.
-      const bornSlug = file.replace(/^ARTICLE_(GUIDE_)?/, '').replace(/\.json$/, '');
-      const legacy = forras ? null : legacyRedirect({ bornSlug, slug, originalTitle: data.original_title });   // archívnak nincs /article/ lapja
-      if (legacy) RENAMED_SLUGS.set(legacy.from, legacy.to);
 
       // Van valódi kép a slug-hoz? (Designer agent generálta)
       const imgFile = ['jpg', 'png', 'jpeg', 'webp'].map(ext => `${slug}.${ext}`)
@@ -1576,27 +1556,6 @@ const SERP_TITLE_MAX = 60;
 // 2026-11-25: a logika a core/seo-kapuk.js-ben (a kimenet-őr is azt használja — egy igazság)
 const withBrand = title => markasCim(title, SITE.name, SERP_TITLE_MAX);
 
-// 🪦 A MEGSZŰNT CIKK LAPJA (2026-12-31). Csak a functions/_middleware.js szolgálja ki, 410-es kóddal; menüben, sitemapban nincs.
-const UI_GONE = {
-  en: { t: 'This article is no longer available', p: 'It was an older piece, and we have taken it down. Our newer stories and step-by-step guides are right here.', hir: 'See the latest news', ut: 'Everyday guides', esz: 'AI tool guides',
-    ut2: 'This article has a new address', up: 'The link you followed is an old one. You can read the current version here.', ug: 'Open the article' },
-  hu: { t: 'Ez a cikk már nem érhető el', p: 'Régebbi írás volt, ezért levettük az oldalról. A frissebb híreket és a lépésről lépésre haladó útmutatókat itt találod.', hir: 'A legfrissebb hírek', ut: 'Útmutatók', esz: 'Eszközök',
-    ut2: 'Ennek a cikknek új címe van', up: 'Egy régi linkre kattintottál. A mostani változatot itt tudod elolvasni.', ug: 'Megnyitom a cikket' },
-  es: { t: 'Este artículo ya no está disponible', p: 'Era un contenido antiguo y lo hemos retirado. Aquí tienes nuestras noticias más recientes y las guías paso a paso.', hir: 'Ver las últimas noticias', ut: 'Guías', esz: 'Herramientas',
-    ut2: 'Este artículo tiene una nueva dirección', up: 'Has seguido un enlace antiguo. Aquí puedes leer la versión actual.', ug: 'Abrir el artículo' }
-};
-/** @param {boolean} vanUj  true: a cikk él, más címen — a gomb helyőrzőjét (UJ_CIM_HELY) a middleware cseréli a valódi címre */
-function buildGonePage(vanUj = false) {
-  const g = UI_GONE[LANG] || UI_GONE.en, cim = vanUj ? g.ut2 : g.t, szov = vanUj ? g.up : g.p;
-  return pageShell({ title: `${cim} — ${SITE.name}`, description: szov, noIntro: true, pagePath: `${vanUj ? UJ_CIM_LAP : MEGSZUNT_LAP}.html`,
-    bodyContent: `<section class="guides-hero" style="text-align:center">
-    <h1 class="guides-hero__title">${cim}</h1>
-    <p class="guides-hero__tag" style="margin-left:auto;margin-right:auto">${szov}</p>
-    <p style="margin-top:22px"><a class="support__btn" style="display:inline-block;text-decoration:none" href="${vanUj ? UJ_CIM_HELY : LP + '/'}">${vanUj ? g.ug : g.hir}</a></p>
-    <p style="margin-top:14px"><a style="color:inherit" href="${LP}/guides">${g.ut}</a> · <a style="color:inherit" href="${LP}/tools">${g.esz}</a></p>
-  </section>` });
-}
-
 function pageShell({ title, description, bodyContent, isArticle = false, noIntro = false, ogImage = '', keywords = '', jsonld = null, pagePath = '', articleMeta = null, kereso = null }) {
   // 🔎 A KERESŐBEN LÁTSZÓ cím + leírás (2026-11-25): ha a cikknek élő SEO-keresőcíme van, CSAK a <title> és a
   // <meta name="description"> kapja; az og:* / twitter:* (Facebook-előnézet) és a JSON-LD változatlan marad.
@@ -1623,7 +1582,7 @@ function pageShell({ title, description, bodyContent, isArticle = false, noIntro
   // 🔑 Az elv: hreflang és nyelvváltó csak olyan lapnak jár, ami MINDEN nyelven
   // létezik. A hibaoldalon a nyelvváltás célja nem „ugyanez másik nyelven",
   // hanem „az a nyelv kezdőlapja" — a lap TÖRZSE már így is linkel.
-  const hibaLap = /^\/?(404|gone|moved)(\.html)?$/.test(String(pagePath || ''));
+  const hibaLap = /^\/?404(\.html)?$/.test(String(pagePath || ''));
   const cpNyelv = hibaLap ? '/' : cp;
   // ⚠️ CSAK AZ INDEXELHETŐ NYELVEK. Egy noindexelt lapra mutató hreflang
   // ellentmondás: azt állítaná, hogy „ez ugyanez a tartalom amott", miközben
@@ -4132,8 +4091,6 @@ function main() {
     if (KVIZ_BE) writeFileSync(join(outBase, 'wizard.html'), buildWizardPage(), 'utf-8');   // 🧭 12-08: KI → 301 /tools       // Melyik AI való neked?
     writeFileSync(join(outBase, 'about.html'), buildAboutPage(loc), 'utf-8');      // Rólunk (fent a Kezdd itt, 2026-10-17)
     writeFileSync(join(outBase, 'privacy.html'), buildPrivacyPage(), 'utf-8');     // Adatvédelem (2026-10-01, AdSense-feltétel)
-    writeFileSync(join(outBase, `${UJ_CIM_LAP}.html`), buildGonePage(true), 'utf-8');
-    writeFileSync(join(outBase, `${MEGSZUNT_LAP}.html`), buildGonePage(), 'utf-8');   // 🪦 12-31: utód nélkül törölt cikk 410-es lapja (functions/_middleware.js)
     writeFileSync(join(outBase, 'archive.html'), buildArchivePage(loc), 'utf-8');  // Minden hír (archívum)
     writeFileSync(join(outBase, 'feed.xml'), feedXml(loc, lang), 'utf-8');   // nyelvenkénti RSS
     // Kereső-index (villámkereső a navbarban): cím + alcím + márka + slug
@@ -4401,20 +4358,8 @@ Original content by ${SITE.name} — written and quality-checked by an autonomou
   // mindkét formát indexelte (a GSC-példák közt .html-es és anélküli is van).
   //
   // 🔎 2026-12-31 (user: „ha a célcikk él, ne legyen átirányítás, legyen normális címe”): cikk régi címéről NEM MEGY 301.
-  // A régi cím 410-et ad, a lapon gomb mutatja a cikk rendes címét (functions/_middleware.js). A párok ide íródnak ki:
-  // /assets/regi-cimek.json { régi: mostani } — csak akkor olvassa be a middleware, ha egy cikkcímre 404 jönne.
-  // A slug-history ezért marad: enélkül nem tudnánk, melyik régi cím melyik cikké volt.
-  const regiCimek = {};
-  try {
-    const hist = JSON.parse(readFileSync(join(PROJECT_ROOT, 'content', 'slug-history.json'), 'utf-8'));
-    // ⚠️ KILAPÍTVA (2026-09-08): kétszer átnevezett cikknél a VÉGSŐ cím kell, nem a közbülső.
-    const lapos = laposit(hist);
-    for (const [from, to] of lapos) regiCimek[from] = to;
-  } catch { /* nincs slug-history — csak a fájlnév-alapú tippek mennek ki */ }
-  for (const [from, to] of RENAMED_SLUGS) if (!Object.hasOwn(regiCimek, from)) regiCimek[from] = to;
-  mkdirSync(join(OUT_DIR, 'assets'), { recursive: true });
-  writeFileSync(join(OUT_DIR, 'assets', 'regi-cimek.json'), JSON.stringify(regiCimek), 'utf-8');
-  console.log(`✅ ${Object.keys(regiCimek).length} régi cikkcím listázva (átirányítás nélkül)`);
+  // A régi cím a rendes „nem található” lapot adja (a végleg törölt cikké 410-es kóddal: functions/_middleware.js).
+  // A slug-history marad: a kimenet-őr ebből látja, ha egy élő cikk foglalt régi címre kerülne.
   // KIVEZETETT NYELVEK (2026-07-31): a /de/… és /fr/… címek az ANGOL cikkre
   // mennek. Joker-szabállyal, tehát 1158 oldal helyett KÉT sor — ez fontos,
   // mert a Cloudflare-korlát 2100, és a slug-történet már 2000-et elvisz.
