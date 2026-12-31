@@ -124,7 +124,9 @@ export const SZOPAROK = Object.freeze([
   { en: /\bextended rollout\b/i, nev: 'extended rollout', l: 'es', rossz: /(?:despliegue|lanzamiento|implementación) ampliad[oa]/, jo: 'despliegue prolongado', pelda: 'el despliegue ampliado comenzó' },
   { en: /\bcomplexity setting\b/i, nev: 'complexity setting', l: 'hu', rossz: /[Rr]észletességi beállítás/, jo: 'összetettségi beállítás', pelda: 'a részletességi beállítást' },
   { en: /\bpublic preview\b/i, nev: 'public preview', l: 'hu', rossz: /bárki korai hozzáférést/, jo: 'nyilvános előzetes: korai, még változó változat', pelda: 'vagyis bárki korai hozzáférést kaphat' },
-  { en: /\bbeing recorded, transcribed\b/i, nev: 'being recorded', l: 'es', rossz: /Gemini esté grabando/, jo: 'cuando la reunión se esté grabando', pelda: 'solo cuando Gemini esté grabando' }
+  { en: /\bbeing recorded, transcribed\b/i, nev: 'being recorded', l: 'es', rossz: /Gemini esté grabando/, jo: 'cuando la reunión se esté grabando', pelda: 'solo cuando Gemini esté grabando' },
+  { en: /\bsystem prompt\b/i, nev: 'system prompt', l: 'hu', rossz: /rendszermutató/, jo: 'rendszerutasítás', pelda: 'rövidítette a rendszermutatót' },
+  { en: /\bAlexa for Shopping\b/, nev: 'Alexa for Shopping', l: 'es', rossz: /Alexa para compras/, jo: 'Alexa for Shopping (terméknév, nem fordítjuk)', pelda: 'Alexa para compras ya funciona por mensaje' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

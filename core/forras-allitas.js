@@ -397,6 +397,26 @@ export const elemSzamElter = md => { const a = String(md || '').match(/^(?:title
 export const mindenUtHiba = (md, forras) => (/\bManual exports result in\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:Each|Every) (?:route|option) can leave\b/i.test(m)) : []);
 /** 24. adag: a Smart Approvals alapból be van kapcsolva, a cikk ezt nem írta */
 export const alapbolBeKimarad = (md, forras) => { const x = String(forras || '').match(/\bBecause [A-Z][\w ]{2,40} is on by default\b/); return x && !/\bby default\b|\balready on\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 25. adag: a Zapier bejegyzésének fordulópontja az AI-bíráló (Auto mód) és a YOLO mód kivezetése; a cikk egyiket sem írta */
+export const aiBiraloKimarad = (md, forras) => (/\bAI reviewer\b[\s\S]{0,400}\byour rules\b/.test(String(forras || '')) && !/\b(?:AI reviewer|(?:second|another|separate) (?:AI|model))\b/i.test(torzs(md)) ? ['AI reviewer'] : []);
+/** 25. adag: „tools that already exist in ChatGPT: markup, SVG export, complexity”: a forrás ezt csak a kép megjelöléséről írja */
+export const marLetezikMind = (md, forras) => { const f = String(forras || ''); if ((f.match(/\balready (?:available|exists?) in\b/g) || []).length !== 1) return []; return (torzs(md).match(/^[^\n]*\balready exist in [^\n]*:\s*\n+(?:[-*] [^\n]*\n?){2,}/gm) || []).map(x => x.split('\n')[0]); };
+/** 25. adag: „Picsart describes 720p as a middle step”: a forrás szerint a 720p az alapbeállítás */
+export const alapertekKozeplepes = (md, forras) => mondatok(md).filter(m => { const x = m.match(/\b(\d{3,4}p|4K)\b as a middle step\b/); return x && new RegExp(x[1] + ' is the default|' + x[1] + ' as the default').test(String(forras || '')); });
+/** 25. adag: „help pages will show … what each one costs in credits”: a forrás szerint az ár a futtatás előtt ott megjelenik */
+export const arElore = (md, forras) => (/\bcost appears before\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\bhelp pages\b.*\bcosts? in credits\b/i.test(m)) : []);
+/** 25. adag: „You will learn more from two quick drafts than from one polished attempt”: ígéret, a forrásban nincs */
+export const tobbetTanulsz = md => mondatok(md).filter(m => /\bYou(?:['’]ll| will) learn more from\b/i.test(m));
+/** 25. adag: „The option started by invitation with U.S. customers”: a forrásban nincs ilyen */
+export const meghivasosIndulas = (md, forras) => (!forras || /\binvit|\bwaitlist/i.test(forras) ? [] : mondatok(md).filter(m => /\b(?:started|launched|began) by invitation\b|\binvitation[- ]only\b/i.test(m)));
+/** 25. adag: „review what it saved in your account settings”: a forrás nem írja, hogy ott megnézhető */
+export const mentettBeallitas = (md, forras) => (!forras || /\b(?:account )?settings\b/i.test(forras) ? [] : mondatok(md).filter(m => /\b(?:saved|remembers?|stored)\b.*\bin your account settings\b/i.test(m)));
+/** 25. adag: „a third post … is coming soon”: a forrás csak a sorozat harmadik részének címét adja meg, időt nem */
+export const hamarosanKitalalt = (md, forras) => (!forras || /\bsoon\b|\bcoming\b|\bupcoming\b|\blater (?:this|in|on)\b|\broadmap\b|\bplanned\b|\bworking on\b/i.test(forras) ? [] : mondatok(md).filter(m => /\bcoming soon\b/i.test(m)));
+/** 25. adag: a „reviewer” a Deep Insightban nem AI, hanem az a lépés, ahol ember hagyja jóvá a tervet */
+export const emberiEllenor = (md, forras) => (/\bPlan Reviewer\b[^.]*\bhuman-in-the-loop\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\ba planner, a (?:plan )?reviewer, a\b/i.test(m)) : []);
+/** 25. adag: a 💬 példakérés szó szerint a Perplexity súgójának mondata volt (a fájlnevet tartalmazó, lépéshez kötött parancs maradhat) */
+export const peldaMasolt = (md, forras) => { const n = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}#]+/gu, ' ').trim(), f = n(forras); return f ? torzs(md).split('\n').filter(x => x.includes('💬')).map(x => (x.match(/[“"]([^”"]{40,})[”"]/) || [])[1]).filter(x => x && !/\w\/\w/.test(x) && n(x).split(' ').length >= 12 && f.includes(n(x))) : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -544,6 +564,16 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', elemSzamElter(md), "The subtitle and the heading count the parts differently. Use one number:");
   j('SCOPE_WIDER', mindenUtHiba(md, forras), "The source says this only about manual exports. Keep it to that one:");
   j('SCOPE_WIDER', alapbolBeKimarad(md, forras), "The source says it is on by default. Tell the reader, because it changes what they should check:");
+  j('SCOPE_WIDER', aiBiraloKimarad(md, forras), "The source's main change is the AI reviewer for uncovered actions. Say how it works:");
+  j('SCOPE_WIDER', marLetezikMind(md, forras), "The source says \"already available\" about one item only. Do not apply it to the whole list:");
+  j('SCOPE_WIDER', alapertekKozeplepes(md, forras), "The source calls this the default setting. Say so:");
+  j('SCOPE_WIDER', arElore(md, forras), "The source says the credit cost appears before anything runs. Say that instead:");
+  j('SCOPE_WIDER', tobbetTanulsz(md), "Do not promise what the reader will learn. Suggest what to check:");
+  j('SCOPE_WIDER', meghivasosIndulas(md, forras), "The source does not mention an invitation. Remove it:");
+  j('SCOPE_WIDER', mentettBeallitas(md, forras), "The source does not name a place to review saved data. Remove it:");
+  j('SCOPE_WIDER', hamarosanKitalalt(md, forras), "The source gives no timing. Do not write \"coming soon\":");
+  j('SCOPE_WIDER', emberiEllenor(md, forras), "In the source this step is a person approving the plan, not an AI agent. Say so:");
+  j('SCOPE_WIDER', peldaMasolt(md, forras), "This example prompt is copied word for word from the source. Write your own example:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

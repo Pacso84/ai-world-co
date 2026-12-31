@@ -431,6 +431,30 @@ assert.equal(db('mindenUtHiba', "Manual exports leave you with separate copies o
 assert.equal(db('alapbolBeKimarad', "You can turn Smart Approvals off for yourself.", "Because Smart Approvals is on by default, begin by confirming that actions are configured."), 1);
 assert.equal(db('alapbolBeKimarad', "Smart Approvals is on by default, and you can turn it off for yourself.", "Because Smart Approvals is on by default, begin by confirming that actions are configured."), 0);
 
+// 25. ADAG — a valódi hibás mondatok
+assert.equal(db('aiBiraloKimarad', "Zapier is testing a middle path in Sidekick.", "The AI reviewer only steps in when your rules don’t cover a situation."), 1);
+assert.equal(db('aiBiraloKimarad', "An AI reviewer steps in when your rules do not cover an action.", "The AI reviewer only steps in when your rules don’t cover a situation."), 0);
+assert.equal(db('marLetezikMind', "The API also gains tools that already exist in ChatGPT:\n\n- **Image markup**: draw on a picture.\n- **SVG export**: a file format.\n", "Image markup, already available in ChatGPT, comes to the API. SVG exports make designs ready to use."), 1);
+assert.equal(db('marLetezikMind', "The API also gains three tools:\n\n- **Image markup**, already in ChatGPT: draw on a picture.\n- **SVG export**: a file format.\n", "Image markup, already available in ChatGPT, comes to the API. SVG exports make designs ready to use."), 0);
+assert.equal(db('alapertekKozeplepes', "Picsart describes 720p as a middle step that works well for sending a cut to a friend.", "720p is the default and works well for sharing a cut with a client."), 1);
+assert.equal(db('alapertekKozeplepes', "720p is the default, and Picsart suggests it for sharing a cut.", "720p is the default and works well for sharing a cut with a client."), 0);
+assert.equal(db('arElore', "Picsart's current help pages will show you which models are available and what each one costs in credits.", "Generations use Picsart credits, and the cost appears before anything runs."), 1);
+assert.equal(db('arElore', "The credit cost appears before anything runs.", "Generations use Picsart credits, and the cost appears before anything runs."), 0);
+assert.equal(db('tobbetTanulsz', "You will learn more from two quick drafts than from one polished attempt.", ""), 1);
+assert.equal(db('tobbetTanulsz', "Compare the two drafts before you render one.", ""), 0);
+assert.equal(db('meghivasosIndulas', "The option started by invitation with U.S. customers.", "Customers can sign up for texting on the landing page."), 1);
+assert.equal(db('meghivasosIndulas', "The option started by invitation with U.S. customers.", "Access is by invitation in the U.S. for now."), 0);
+assert.equal(db('mentettBeallitas', "Then review what it saved in your account settings so you know what it remembers.", "Tell Alexa for Shopping how you like to shop and it remembers."), 1);
+assert.equal(db('mentettBeallitas', "Then review what it saved in your account settings.", "Open Settings to see saved preferences."), 0);
+assert.equal(db('hamarosanKitalalt', "AWS says a third post on running these agents in a private network is coming soon.", "Part 3: Harness engineering in practice: moving Deep Insight from dev to production."), 1);
+assert.equal(db('hamarosanKitalalt', "Google says mobile support is coming soon.", "Mobile support will arrive in the coming weeks."), 0);
+assert.equal(db('emberiEllenor', "Deep Insight uses a coordinator, a planner, a reviewer, a supervisor, and tool agents.", "Plan Reviewer does not appear in the table because it’s a human-in-the-loop step."), 1);
+assert.equal(db('emberiEllenor', "Deep Insight uses a coordinator, a planner, and a supervisor, and a person approves the plan.", "Plan Reviewer does not appear in the table because it’s a human-in-the-loop step."), 0);
+
+// 25. ADAG — a valódi hibás mondatok
+assert.equal(db('peldaMasolt', "💬 Example: \"Summarize new messages in #project-updates every weekday at 9 a.m. Eastern and send the summary to this chat.\"", "For example: “Summarize new messages in #project-updates every weekday at 9 a.m. Eastern and send the summary to this chat.” Assign a role"), 1);
+assert.equal(db('peldaMasolt', "💬 Example: \"Every weekday at 9 a.m., read the new messages in #project-updates and post a short summary here.\"", "For example: “Summarize new messages in #project-updates every weekday at 9 a.m. Eastern and send the summary to this chat.” Assign a role"), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

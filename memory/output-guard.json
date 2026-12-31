@@ -1,10 +1,12 @@
 {
-  "at": "2026-12-31T16:04:47.787Z",
-  "hir": 349,
-  "utmutato": 365,
-  "problems": [],
+  "at": "2026-12-31T21:32:33.020Z",
+  "hir": 0,
+  "utmutato": 0,
   "megjavult": [],
-  "seoKeresocim": 2069,
-  "lapokOsszesen": 2243,
-  "szovegOrLap": 2163
+  "problems": [
+    {
+      "code": "NINCS_KIMENET",
+      "uzenet": "nincs kiépített website/public/article mappa"
+    }
+  ]
 }
