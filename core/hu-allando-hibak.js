@@ -23,6 +23,8 @@ const CSEREK = [
   [/(?<!\p{L}|legyen )([Aa])z ((?:\*\*)?„(?:\*\*)?|\*\*)(?=[BCDFGHJKLMNPQRSTVWZ][aáeéiíoóöőuúüűhlr]\p{Ll})/gu, '$1 $2'],
   // „videóban szereplőetlen rossz dátum” (20. adag): összeragadt „szereplő egyetlen”
   [/(?<=\p{L}{3}[őó])etlen(?!\p{L})/gu, ' egyetlen'],
+  // „egy rövid videó lépésről lépésre végigvezetheted őket” (21. adag): az alany a videó, nem az olvasó
+  [/((?:videó|útmutató|asszisztens) (?:lépésről lépésre )?)végigvezetheted (őket|az ügyfeleket)/giu, '$1végigvezetheti $2'],
   // „mint a „itt…””: idézőjel után magánhangzó → „az”. Az u/ü kimarad: az angol „use” elé „a” kell.
   [/(?<!\p{L})([Aa]) „(?=[aáeéiíoóöő]\p{Ll})/gu, '$1z „']
 ];

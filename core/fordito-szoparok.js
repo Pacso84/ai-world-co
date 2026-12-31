@@ -105,7 +105,14 @@ export const SZOPAROK = Object.freeze([
   { en: /\bWho It(?:'|’)s For\b/, nev: 'who it is for', l: 'hu', rossz: /(?:és|,) neked szól/, jo: 'kinek szól', pelda: 'így működik, és neked szól' },
   { en: /\bGemini skills?\b/i, nev: 'Gemini skill', l: 'hu', rossz: /Gemini-képesség/, jo: 'a magyar felületen: készség', pelda: 'megoszthatsz egy Gemini-képességet' },
   { en: /\bGemini skills?\b/i, nev: 'Gemini skill', l: 'es', rossz: /Skills? de Gemini/, jo: 'en la ayuda en español: habilidad', pelda: 'compartir una Skill de Gemini' },
-  { en: /\bListen icon\b/, nev: 'Listen (Gemini)', l: 'hu', rossz: /Beszélgetés meghallgatása ikon/, jo: 'a gomb magyar neve: Meghallgatás', pelda: 'A **Beszélgetés meghallgatása ikon** használatakor' }
+  { en: /\bListen icon\b/, nev: 'Listen (Gemini)', l: 'hu', rossz: /Beszélgetés meghallgatása ikon/, jo: 'a gomb magyar neve: Meghallgatás', pelda: 'A **Beszélgetés meghallgatása ikon** használatakor' },
+  { en: /\bPersonal Intelligence\b/, nev: 'Personal Intelligence', l: 'hu', rossz: /[Ss]zemélyes intelligencia/, jo: 'Személyre szabott intelligencia', pelda: 'a Személyes intelligencia beállításaiban' },
+  { en: /\bPersonal Intelligence\b/, nev: 'Personal Intelligence', l: 'es', rossz: /[Ii]nteligencia personal(?!iz)/, jo: 'Inteligencia personalizada', pelda: 'los ajustes de Inteligencia personal' },
+  { en: /\bMemory [Ss]ummary\b/, nev: 'Memory Summary (Gemini)', l: 'hu', rossz: /Emlékek összefoglaló/, jo: 'Memória-összefoglaló', pelda: 'az Emlékek összefoglalója' },
+  { en: /\bMemory [Ss]ummary\b/, nev: 'Memory Summary (Gemini)', l: 'es', rossz: /[Rr]esumen de (?:la )?memoria/, jo: 'Resumen de datos memorizados', pelda: 'el Resumen de memoria' },
+  { en: /\bConnected [Aa]pps\b/, nev: 'Connected Apps (Gemini)', l: 'hu', rossz: /Csatlakoztatott alkalmazások|(?<!\p{L})Kapcsolt alkalmazások/u, jo: 'Összekapcsolt alkalmazások', pelda: 'a Kapcsolt alkalmazások résznél' },
+  { en: /\bAccessibility Assistant\b/, nev: 'Accessibility Assistant', l: 'hu', rossz: /Kisegítő lehetőségek asszisztens/, jo: 'Akadálymentességi segéd', pelda: 'a Kisegítő lehetőségek asszisztense' },
+  { en: /\bCheck Accessibility\b/, nev: 'Check Accessibility', l: 'hu', rossz: /Kisegítő lehetőségek ellenőrzés/, jo: 'Akadálymentesség ellenőrzése', pelda: 'válaszd a Kisegítő lehetőségek ellenőrzése lehetőséget' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

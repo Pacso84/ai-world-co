@@ -1062,13 +1062,13 @@
       "cim": "Comprueba los encabezados de Word con Accesibilidad",
       "leiras": "Usa el Asistente de accesibilidad de Word para Windows para encontrar encabezados ausentes, simulados con negrita o texto grande y divididos en varias líneas.",
       "ujj": "a83246a2f7a0",
-      "at": "2026-12-01T13:07:50.203Z"
+      "at": "2026-12-31T21:05:35.022Z"
     },
     "hu": {
-      "cim": "Word-címsorok ellenőrzése a Kisegítő asszisztenssel",
-      "leiras": "A Word Kisegítő lehetőségek asszisztensével megtalálhatod a hiányzó, félkövérrel vagy nagy betűvel helyettesített, illetve megtört címsorokat.",
+      "cim": "Word-címsorok ellenőrzése az Akadálymentességi segéddel",
+      "leiras": "A Word Akadálymentességi segédje megmutatja a hiányzó, csak félkövérrel vagy nagy betűvel jelölt, illetve több sorba tört címsorokat. Lépésről lépésre.",
       "ujj": "a83246a2f7a0",
-      "at": "2026-12-01T13:07:53.300Z"
+      "at": "2026-12-31T21:05:35.021Z"
     }
   },
   "how-to-save-your-preferences-so-every-new-ai-chat-starts-closer-to-wha": {
@@ -1782,29 +1782,29 @@
   "how-aws-quick-agents-and-skills-work-and-what-they-mean-for-your-team": {
     "hu": {
       "cim": "AWS Quick ügynökök és készségek működése",
-      "leiras": "Ismerd meg, hogyan használják az AWS Quick ügynökei a mentett készségeket és a csatlakoztatott adatokat, és mely csapatfeladatokat adhatod át.",
-      "ujj": "204583d9638e",
-      "at": "2026-12-02T03:27:35.512Z"
+      "leiras": "Az AWS Quick ügynökei mentett készségeket követnek, és a csatlakoztatott adataidból válaszolnak. Így áll össze a rendszer, és ezt add át neki.",
+      "ujj": "591738037031",
+      "at": "2026-12-31T21:05:35.016Z"
     },
     "es": {
-      "cim": "Cómo funcionan los Quick Agents y Skills de AWS",
-      "leiras": "Descubre cómo los Quick Agents de AWS usan skills guardadas y datos conectados para responder, y qué tareas repetitivas puede asumir tu equipo.",
-      "ujj": "204583d9638e",
-      "at": "2026-12-02T03:27:39.473Z"
+      "cim": "Cómo funcionan los agentes y skills de AWS Quick",
+      "leiras": "Los agentes de AWS Quick siguen skills guardadas y responden con tus datos conectados. Así encajan las piezas y así se comparten con tu equipo.",
+      "ujj": "591738037031",
+      "at": "2026-12-31T21:05:35.019Z"
     }
   },
   "what-a-negative-prompt-is-and-when-to-use-one-in-ai-image-tools": {
     "hu": {
       "cim": "Mi az a negatív prompt az AI-képekben?",
-      "leiras": "Tudd meg, mi a negatív prompt, és hogyan távolíthatsz el vele logókat, plusz ujjakat vagy véletlenül megjelenő embereket újrakezdés nélkül.",
-      "ujj": "f8ab2d9a0474",
-      "at": "2026-12-02T03:27:35.512Z"
+      "leiras": "A negatív prompttal megmondod az AI-nak, mi maradjon ki a képből: logók, plusz ujjak vagy véletlenül odakerült emberek. Példákkal és egyszerű szabályokkal.",
+      "ujj": "1192b1531916",
+      "at": "2026-12-31T21:05:35.024Z"
     },
     "es": {
       "cim": "Qué es un prompt negativo en imágenes con IA",
-      "leiras": "Descubre cómo usar un prompt negativo para quitar logotipos, dedos de más o personas accidentales de tus imágenes con IA sin empezar de cero.",
-      "ujj": "f8ab2d9a0474",
-      "at": "2026-12-02T03:27:39.473Z"
+      "leiras": "Un prompt negativo indica a la IA qué dejar fuera de la imagen: logotipos, dedos de más o personas accidentales. Con ejemplos y reglas sencillas.",
+      "ujj": "1192b1531916",
+      "at": "2026-12-31T21:05:35.024Z"
     }
   },
   "planning-a-weekend-trip-with-kimi-one-question-at-a-time": {
@@ -2328,15 +2328,15 @@
   "when-businesses-should-use-ai-video-five-practical-use-cases": {
     "hu": {
       "cim": "AI-videók üzleti felhasználása: öt példa",
-      "leiras": "Ismerd meg, milyen üzleti tartalmakhoz illik az AI-műsorvezetős videó a betanítástól az ügyfélszolgálatig, és hogyan mérd fel a csapatod számára.",
-      "ujj": "877239c37a04",
-      "at": "2026-12-02T03:28:06.370Z"
+      "leiras": "Az AI-műsorvezetős videó az ismétlődő, gyakran frissülő tartalmakhoz illik. Öt üzleti felhasználás a betanítástól az ügyfélszolgálatig, mérési tippekkel.",
+      "ujj": "37bb19bf16d1",
+      "at": "2026-12-31T21:05:34.975Z"
     },
     "es": {
       "cim": "Vídeos con IA para empresas: cinco casos prácticos",
-      "leiras": "Descubre qué contenidos encajan con vídeos de presentadores de IA, desde formación hasta atención al cliente, y si son adecuados para tu equipo.",
-      "ujj": "877239c37a04",
-      "at": "2026-12-02T03:28:08.561Z"
+      "leiras": "El vídeo con presentador de IA encaja con contenidos que repites o actualizas a menudo. Cinco usos para empresas, de la formación a la atención al cliente.",
+      "ujj": "37bb19bf16d1",
+      "at": "2026-12-31T21:05:35.001Z"
     }
   },
   "ai-assistants-now-connect-to-your-wallet-what-it-means-for-you": {
@@ -2344,7 +2344,13 @@
       "cim": "ChatGPT Wallet és Gemini a Google Walletben",
       "leiras": "A ChatGPT Wallet az általad jóváhagyott vásárlásokat intézheti, a Gemini pedig a Google Wallet költéseiből válaszolhat költségvetési kérdésekre.",
       "ujj": "b8a09dd92b75",
-      "at": "2026-12-02T03:28:06.370Z"
+      "at": "2026-12-31T21:05:35.024Z"
+    },
+    "es": {
+      "cim": "ChatGPT Wallet y Gemini con Google Wallet",
+      "leiras": "ChatGPT Wallet deja que una IA pague las compras que apruebas, y Gemini lee tus gastos de Google Wallet para responder dudas sobre tu presupuesto.",
+      "ujj": "b8a09dd92b75",
+      "at": "2026-12-31T21:05:35.026Z"
     }
   },
   "what-gemini-intelligence-adds-to-new-phones-gmail-and-google-chat": {

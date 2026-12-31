@@ -323,6 +323,24 @@ export const ingyenesbenNincs = (md, forras) => { const x = String(forras || '')
 export const kiserletSorsa = (md, forras) => (!forras || /\bdecid(?:e|ing) (?:whether|if)\b/i.test(forras) ? [] : mondatok(md).filter(m => /\bbefore (?:it )?decid(?:es|ing) (?:whether|if) to (?:keep|launch|release|continue)\b/i.test(m)));
 /** 20. adag: „Choose the one your audience will find easiest to follow”: a Gemini hangja a felhasználónak szól, nem közönségnek */
 export const kitaltKozonseg = (md, forras) => (/\bregional voices\b/i.test(String(forras || '')) && !/\baudience\b/i.test(forras) ? mondatok(md).filter(m => /\byour audience\b/i.test(m)) : []);
+/** 21. adag: „According to the company's announcement…”, de a cikk sehol nem írja le, melyik cégről van szó (D-ID) */
+export const cegNincsMegnevezve = (md, linkek) => { const m = torzs(md).match(/\b(?:according to )?the company\b[^.\n]*/i); if (!m || !(linkek || []).length) return []; const b = torzs(md).toLowerCase(); const nevek = u => { let h = ''; try { h = new URL(u).hostname; } catch { return ['']; } const n = h.match(/google|amazon|github|microsoft/); return n ? [n[0]] : h.split('.').filter(z => z.length > 2 && !/^(?:www|blog|blogs|com|net|org|the|help|support|news|docs)$/.test(z)); }; return linkek.every(u => !nevek(u).some(y => b.includes(y))) ? [m[0]] : []; };
+/** 21. adag: „Google describes three tiers”, pedig a forrás a Zapier útmutatója */
+export const zapierIrta = (md, linkek) => ((linkek || []).length && linkek.every(l => /zapier\.com/.test(String(l))) ? mondatok(md).filter(m => /\b(?:Google|OpenAI|Anthropic|Microsoft)(?: also)? (?:says|describes)\b/.test(m)) : []);
+/** 21. adag: „through a partner called dots”: a dots az OpenAI saját ügynöke, nem partnercég */
+export const sajatTermekPartner = (md, forras) => (!forras ? [] : [...torzs(md).matchAll(/\bpartner(?: company)? (?:called|named) \*{0,2}([\w-]+)/gi)].filter(m => !new RegExp('\\bpartners?\\b[^.]{0,60}\\b' + m[1], 'i').test(forras)).map(m => m[0]));
+/** 21. adag: a forrás négy partnert sorol, a cikk hármat (a Chase kimaradt) */
+export const partnerKimarad = (md, forras) => { const x = String(forras || '').match(/\bin partnership with ((?:[A-Z][\w.]*(?: [A-Z][\w.]*)*, ){2,}(?:and )?[A-Z][\w.]*(?: [A-Z]\w*)*)/); if (!x) return []; const n = x[1].split(/, (?:and )?/), v = n.filter(y => md.includes(y)); return v.length >= 2 && v.length < n.length ? n.filter(y => !md.includes(y)) : []; };
+/** 21. adag: „subscribers aged 18 and older in the US”: a cikk nem írja a korhatárt */
+export const korhatarKimarad = (md, forras) => { const x = String(forras || '').match(/\b(?:users|subscribers|members|people|customers) (?:who are )?aged? (\d\d) (?:and|or) (?:older|over)\b/i); return x && !new RegExp('\\b' + x[1] + '\\b').test(torzs(md)) ? [x[0]] : []; };
+/** 21. adag: „PIXLR gives two examples”, a forrásban három számozott példa van */
+export const peldaSzam = (md, forras) => { const m = torzs(md).match(/\b(?:gives|offers|shows|lists|shares) (two|three|four) (?:short |quick )?examples\b/i), r = String(forras || '').split(/\bEXAMPLES:/)[1]; if (!m || !r) return []; const n = Math.max(0, ...[...r.matchAll(/(?:^|\s)([1-9])\. [A-Z]/g)].map(q => +q[1])); return n > { two: 2, three: 3, four: 4 }[m[1].toLowerCase()] ? [m[0]] : []; };
+/** 21. adag: a forrás: a kizárásokat a fő promptba is beírhatod („without”, „do not include”); a cikk csak külön mezőről ír */
+export const modszerKimarad = (md, forras) => (/\bdirectly into your main prompt\b/i.test(String(forras || '')) && !/\b(?:in|into|to) (?:the|your) main prompt\b[^.\n]*(?:without|do not include)|(?:without|do not include)[^.\n]*\b(?:in|into|to) (?:the|your) main prompt\b/i.test(torzs(md)) ? ['exclusions in the main prompt'] : []);
+/** 21. adag: a megosztott ügynök annak a hozzáférésével fut, aki használja; a cikk csak a megosztást említi */
+export const megosztottHozzaferes = (md, forras) => (/\bruns with the access of the person using it\b/i.test(String(forras || '')) && /\bshare\b/i.test(torzs(md)) && !/\baccess of (?:the|whoever|each)|\b(?:their|that person's) own access\b/i.test(torzs(md)) ? ['shared agent: access of the person using it'] : []);
+/** 21. adag: „This bold line is a section title, but it was flagged as a visually styled heading”: ez éppen a helyes jelzés, nem téves */
+export const jogosJelzes = md => mondatok(md).filter(m => /\bis a (?:section )?title,? but (?:it )?was flagged as a visually styled heading\b/i.test(m));
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -433,6 +451,15 @@ export function allitasJelzesek(md, linkek, forras) {
   j('ACCESS_TOO_WIDE', ingyenesbenNincs(md, forras), "The source says the free plan does not include this. Tell the reader:");
   j('SCOPE_WIDER', kiserletSorsa(md, forras), "The source does not say what will happen to the experiment. Leave it out:");
   j('SCOPE_WIDER', kitaltKozonseg(md, forras), "The source describes a voice that talks to the user, not to an audience. Suggest a use the source supports:");
+  j('CLAIM_BY_OTHER', cegNincsMegnevezve(md, linkek), "The article never says which company this is. Name it at the first mention:");
+  j('CLAIM_BY_OTHER', zapierIrta(md, linkek), "The only source is Zapier's guide. Write \"Zapier's guide says\", or cite the maker's own page by name:");
+  j('SCOPE_WIDER', sajatTermekPartner(md, forras), "The source does not call this a partner. Check whether it is the company's own product:");
+  j('SCOPE_WIDER', partnerKimarad(md, forras), "The source lists more partners than the article. Add the missing one, or name none:");
+  j('ACCESS_TOO_WIDE', korhatarKimarad(md, forras), "The source sets an age limit. Tell the reader:");
+  j('SCOPE_WIDER', peldaSzam(md, forras), "The source has a different number of examples. Count them again:");
+  j('SCOPE_WIDER', modszerKimarad(md, forras), "The source says exclusions can go straight into the main prompt. Tell the reader how:");
+  j('SCOPE_WIDER', megosztottHozzaferes(md, forras), "The source warns that a shared agent runs with the access of the person using it. Tell the reader:");
+  j('SCOPE_WIDER', jogosJelzes(md), "This flag would be correct, so it is not an example of a wrong one. Use a line that is not a heading:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

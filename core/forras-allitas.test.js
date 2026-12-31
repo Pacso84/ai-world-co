@@ -345,6 +345,27 @@ assert.equal(db('kiserletSorsa', "Google calls it an experiment, so features can
 assert.equal(db('kitaltKozonseg', "Choose the one your audience will find easiest to follow.", "We are rolling out 66 new regional voices in the Gemini app."), 1);
 assert.equal(db('kitaltKozonseg', "Pick a voice you can listen to for a while.", "We are rolling out 66 new regional voices in the Gemini app."), 0);
 
+// 21. ADAG — a valódi hibás mondatok
+assert.equal(db('cegNincsMegnevezve', "According to the company's announcement, AI video makes most sense for content you must repeat.", ["https://www.d-id.com/blog/when-should-businesses-use-ai-video/"]), 1);
+assert.equal(db('cegNincsMegnevezve', "D-ID sells AI video tools. The company suggests one simple filter.", ["https://www.d-id.com/blog/when-should-businesses-use-ai-video/"]), 0);
+assert.equal(db('cegNincsMegnevezve', "Google Meet has a new screen. The company says it is rolling out.", ["http://workspaceupdates.googleblog.com/2026/10/x.html"]), 0);
+assert.equal(db('zapierIrta', "Google describes two main routes:", ["https://zapier.com/blog/gemini-api"]), 1);
+assert.equal(db('zapierIrta', "Google's own pricing page lists three tiers.", ["https://zapier.com/blog/gemini-api"]), 0);
+assert.equal(db('sajatTermekPartner', "It starts with ChatGPT Pro subscribers in the US, accessed through a partner called dots.", "ChatGPT Wallet will initially be available through dots for ChatGPT Pro subscribers in the US."), 1);
+assert.equal(db('sajatTermekPartner', "Bank links go through a partner called Plaid.", "You can link accounts through our partner Plaid."), 0);
+assert.equal(db('partnerKimarad', "OpenAI says it built the feature with American Express, Mastercard, and Visa.", "Built in partnership with American Express, Chase, Mastercard, and Visa, ChatGPT Wallet will initially be available."), 1);
+assert.equal(db('partnerKimarad', "OpenAI built it with American Express, Chase, Mastercard, and Visa.", "Built in partnership with American Express, Chase, Mastercard, and Visa, ChatGPT Wallet will initially be available."), 0);
+assert.equal(db('korhatarKimarad', "It starts with ChatGPT Pro subscribers in the US.", "It will initially be available to ChatGPT Pro subscribers aged 18 and older in the US."), 1);
+assert.equal(db('korhatarKimarad', "It starts with ChatGPT Pro subscribers in the US who are 18 or older.", "It will initially be available to ChatGPT Pro subscribers aged 18 and older in the US."), 0);
+assert.equal(db('peldaSzam', "PIXLR gives two examples that show the idea well.", "EXAMPLES: 1. Prevent copyright infringement To prevent… 2. Distraction-free composition To ensure… 3. Product focused To maintain…"), 1);
+assert.equal(db('peldaSzam', "PIXLR gives three examples.", "EXAMPLES: 1. Prevent copyright infringement To prevent… 2. Distraction-free composition To ensure… 3. Product focused To maintain…"), 0);
+assert.equal(db('modszerKimarad', "The negative field already means avoid these.", "You can use the list below by working these words directly into your main prompt."), 1);
+assert.equal(db('modszerKimarad', "No separate field? Write the exclusions into your main prompt with words like \"without\" or \"do not include.\"", "You can use the list below by working these words directly into your main prompt."), 0);
+assert.equal(db('megosztottHozzaferes', "Once it is published, you can share it with other users.", "That becomes problematic when you share the agent, because it runs with the access of the person using it."), 1);
+assert.equal(db('megosztottHozzaferes', "You can share it. It then runs with the access of the person using it.", "That becomes problematic when you share the agent, because it runs with the access of the person using it."), 0);
+assert.equal(db('jogosJelzes', "Write \"This bold line is a section title, but it was flagged as a visually styled heading\" to explain the situation.", ""), 1);
+assert.equal(db('jogosJelzes', "Write \"This bold line is a warning, not a heading, but it was flagged as a visually styled heading.\"", ""), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
