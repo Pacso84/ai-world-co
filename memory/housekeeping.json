@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-31T09:31:18.736Z",
+  "at": "2026-12-31T16:03:05.317Z",
   "dry": false,
   "keep_days": 14,
-  "articles": 747,
-  "logs": 366,
+  "articles": 714,
+  "logs": 370,
   "actions": [
-    "⚠️ lejárt hír-törlés ma kihagyva (145 hír 90 napnál régebbi, de csak az esne ki, amit senki nem olvasott): a forgalmi napló 2026-12-30 napja gyanúsan kevés sort tartalmaz (77, a környező napokon szokásos ~422) — hibás Cloudflare-válasz lehet",
+    "⚠️ lejárt hír-törlés ma kihagyva (112 hír 90 napnál régebbi, de csak az esne ki, amit senki nem olvasott): a forgalmi napló 2026-12-30 napja gyanúsan kevés sort tartalmaz (77, a környező napokon szokásos ~422) — hibás Cloudflare-válasz lehet",
     "⚠️ nézetlen útmutató-törlés kihagyva: a forgalmi napló 2026-12-30 napja gyanúsan kevés sort tartalmaz (77, a környező napokon szokásos ~422) — hibás Cloudflare-válasz lehet",
-    "🖼️  árva borítókép törölve: 1 db · 54 KB — pl. kimi-s-new-ai-models-what-a-128k-context-win"
+    "🖼️  árva borítókép törölve: 33 db · 1296 KB — pl. 5-starter-prompts-for-gemini-in-google-class"
   ]
 }
