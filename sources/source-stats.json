@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Forrás-bizonyítvány: frissesség + termés + megbízhatóság forrásonként. Gyártja: core/source-report-card.js",
-    "updated": "2026-12-31T09:22:27.880Z",
+    "updated": "2026-12-31T09:36:37.001Z",
     "thresholds": {
       "DEAD_FEED_DAYS": 365,
       "MIN_SAMPLE": 8,
@@ -704,13 +704,13 @@
     "kimi-blog": {
       "name": "Kimi / Moonshot AI (hivatalos, blog-listaoldal)",
       "feedAgeDays": null,
-      "published30d": 2,
-      "published30dAfterAgeGuard": 2,
+      "published30d": 1,
+      "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
       "truthUnfixed": 0,
-      "totalAttempts": 2,
+      "totalAttempts": 1,
       "alreadyDisabled": false,
-      "lastArticle": "2026-12-30",
+      "lastArticle": "2026-12-22",
       "verdict": "ok",
       "reason": ""
     },
@@ -855,7 +855,7 @@
     },
     "microsoft-365": {
       "name": "Microsoft 365 Insider (hivatalos)",
-      "feedAgeDays": 0,
+      "feedAgeDays": 2,
       "published30d": 1,
       "published30dAfterAgeGuard": 1,
       "truthBlocks": 0,
