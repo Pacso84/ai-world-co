@@ -259,6 +259,34 @@ assert.equal(db('diffuzioMind', "Recover 3 is a diffusion model.", "Recover 3 is
 assert.equal(db('parPartner', "They are available through its own platform and a few partners.", "Available through the MiniMax Open Platform, MiniMax Code, and other platforms."), 1);
 assert.equal(db('parPartner', "They are available on other platforms too.", "Available through MiniMax Code, and other platforms."), 0);
 
+// 15. ADAG — a valódi hibás mondatok
+assert.equal(db('hataridosCim', "title: \"How to Move Your Workflows to Zapier Before November 30\"\n", ""), 1);
+assert.equal(db('hataridosCim', "title: \"How to Rebuild an Agent Builder Workflow in Zapier\"\n", ""), 0);
+assert.equal(db('kozosBejelentes', "According to the announcement from ByteDance and Picsart, it is available.", ["https://picsart.com/blog/direct-ai-voiceovers-with-seed-tts-3-0/"]), 1);
+assert.equal(db('kozosBejelentes', "According to the announcement from Picsart, it is available.", ["https://picsart.com/blog/direct-ai-voiceovers-with-seed-tts-3-0/"]), 0);
+assert.equal(db('telefonLaptop', "Zoom in so the text is readable on a phone.", "Keep interface labels large enough to read on a laptop."), 1);
+assert.equal(db('telefonLaptop', "Zoom in so the text is readable on a laptop.", "Keep interface labels large enough to read on a laptop."), 0);
+assert.equal(db('mintaAdatKimarad', "Record the real task.", "Record in an approved demo environment with sample data, never a live customer account."), 1);
+assert.equal(db('mintaAdatKimarad', "Record with sample data.", "Record with sample data, never a live customer account."), 0);
+assert.equal(db('kitaltIdo', "This guide shows you how to make one in about the time it takes to write a text.", "Pick a style, upload one photo, and run the workflow."), 1);
+assert.equal(db('kitaltIdo', "A family invitation takes minutes.", "It takes a few minutes."), 0);
+assert.equal(db('mindenStilusra', "Once you upload it, the workflow removes the background and redraws the subject.", "The workflow uses your image only as a color reference."), 1);
+assert.equal(db('mindenStilusra', "In most styles, the workflow removes the background and redraws it.", "The workflow uses your image only as a color reference."), 0);
+assert.equal(db('eszkozNincs', "Add Zapier to an AI assistant like Claude, ChatGPT or Cursor.", "Install Zapier in Claude, ChatGPT, or another AI agent."), 1);
+assert.equal(db('eszkozNincs', "Add Zapier to an AI assistant like Claude or ChatGPT.", "Install Zapier in Claude, ChatGPT, or another AI agent."), 0);
+
+// 16. ADAG — a valódi hibás mondatok
+assert.equal(db('nemFogyasztoi', "It has not said when or how everyday users can try it.", "Currently, Enact is a research preview, unavailable for consumer use."), 1);
+assert.equal(db('nemFogyasztoi', "It is not available to consumers yet.", "Currently, Enact is a research preview, unavailable for consumer use."), 0);
+assert.equal(db('atirtIdezet', "Pika says that a prompt box can only get you so close, because words like \"a little to the left\" leave a lot open.", "Where a prompt can only suggest “a bit to the left,” a cursor drags subjects."), 1);
+assert.equal(db('atirtIdezet', "Pika says that a prompt box can only get you so close, because words like \"a bit to the left\" leave a lot open.", "Where a prompt can only suggest “a bit to the left,” a cursor drags subjects."), 0);
+assert.equal(db('ingyenesValaszt', "**Anyone** can choose Hydrogen from the model drop-down.", "In the Gemini app, free users will get access to Gemini 4 Hydrogen via auto model selection."), 1);
+assert.equal(db('ingyenesValaszt', "Free users get it when the app selects it for them.", "In the Gemini app, free users will get access to Gemini 4 Hydrogen via auto model selection."), 0);
+assert.equal(db('megnevezettNincs', "The post names Claude, ChatGPT, and Cursor.", "In Claude, ChatGPT, or another AI agent, add Zapier."), 1);
+assert.equal(db('megnevezettNincs', "The post names Claude and ChatGPT.", "In Claude, ChatGPT, or another AI agent, add Zapier."), 0);
+assert.equal(db('hosszuKepMeret', "Single images reach 8K. A long image is one tall picture.", "Long images render at 1K or 2K."), 1);
+assert.equal(db('hosszuKepMeret', "Single images reach 8K. Long images come in 1K or 2K.", "Long images render at 1K or 2K."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

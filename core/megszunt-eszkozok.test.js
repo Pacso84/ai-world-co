@@ -98,4 +98,9 @@ t('🪦 Sora (OpenAI, leállt 2026-04-26): nem készül róla útmutató; a magy
   assert.equal(megszuntTema({ tool: 'Gemini', title: 'A táblázat sora kimarad' }), null);
 });
 
+t('🪦 OpenAI Agent Builder (leállás 2026-11-30): nem készül róla útmutató; más cég Agent Buildere nem akad fenn', () => {
+  assert.equal(megszuntTema({ title: 'How to export your OpenAI Agent Builder workflows' })?.nev, 'OpenAI Agent Builder');
+  assert.equal(megszuntTema({ title: 'Build an agent with Copilot agent builder' }), null);
+});
+
 console.log(`\n✅ ${pass} eset rendben`);

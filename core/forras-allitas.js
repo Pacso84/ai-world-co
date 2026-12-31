@@ -251,6 +251,30 @@ export const nemTudjaMajd = (md, forras) => (/\benabled by default on computers 
 export const diffuzioMind = (md, forras) => ((String(forras || '').match(/\bdiffusion\b/gi) || []).length === 1 ? mondatok(md).filter(m => /\bIt['’]s a type of AI model called a \*?diffusion\b/i.test(m)) : []);
 /** 14. adag: „available through its own platform and a few partners”, a forrásban: „and other platforms” */
 export const parPartner = (md, forras) => (/\band other platforms\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\ba few partners\b/i.test(m)) : []);
+/** 15. adag: „… to Zapier Before November 30”: a cím és a cikk a határidő másnapján elavult */
+export const hataridosCim = md => [...String(md || '').matchAll(/^(?:title:|# )[^\n]*\b(?:before|until|by) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}\b[^\n]*/gim)].slice(0, 1).map(x => x[0]);
+/** 15. adag: „the announcement from ByteDance and Picsart”, pedig csak a Picsart írta */
+export const kozosBejelentes = (md, linkek) => { const k = (linkek || []).map(kiadoNevek), van = k.flat(); return !k.length || !k.every(x => x.length) ? [] : [...torzs(md).matchAll(/\b(?:announcement|post|guide) (?:from|by) ([A-Z][\w-]+) and ([A-Z][\w-]+)/g)].filter(x => [x[1], x[2]].filter(n => { const c = n.toLowerCase(); return van.some(v => v.includes(c) || c.includes(v)); }).length === 1).map(x => x[0]); };
+/** 15. adag: „readable on a phone”, a forrásban: „large enough to read on a laptop” */
+export const telefonLaptop = (md, forras) => (/\bread on a laptop\b/i.test(String(forras || '')) && !/\bread(?:able)? on a phone\b/i.test(forras) ? mondatok(md).filter(m => /\bread(?:able)? on a phone\b/i.test(m)) : []);
+/** 15. adag: a forrás figyelmeztet: „never a live customer account”, a képernyőfelvételről szóló cikk ezt kihagyta */
+export const mintaAdatKimarad = (md, forras) => { const x = String(forras || '').match(/\bnever a live customer account\b/i); return x && !/\bsample data\b|\bdemo (?:account|environment)\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 15. adag: „in about the time it takes to write a text”, „takes minutes”: a forrás nem ír időt */
+export const kitaltIdo = (md, forras) => (!forras || /\bminutes?\b/i.test(forras) ? [] : mondatok(md).filter(m => /\bin about the time it takes to\b|\btakes (?:only |just )?(?:a few )?minutes\b/i.test(m)));
+/** 15. adag: „the workflow removes the background and redraws the subject”: az egyik sablon csak a színeket használja a fotóból */
+export const mindenStilusra = (md, forras) => (/\bonly as a color reference\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bthe workflow removes the background\b/i.test(m) && !/\bmost\b|\bexcept\b|\bstyles?\b[^.]*\bthe workflow removes/i.test(m)) : []);
+/** 15. adag: „an AI assistant like Claude, ChatGPT or Cursor”: a Cursor egyik forrásban sincs */
+export const eszkozNincs = (md, forras) => (!forras ? [] : mondatok(md).flatMap(m => [...m.matchAll(/\bAI (?:assistant|agent|tool) (?:like|such as) ([A-Z][\w.]+)(?:, ([A-Z][\w.]+))?,? or ([A-Z][\w.]+)/g)]).filter(x => { const e = x.slice(1).filter(Boolean), nincs = e.filter(n => !forras.includes(n.replace(/\.$/, ''))); return nincs.length > 0 && nincs.length < e.length; }).map(x => x[0]));
+/** 16. adag: a forrás kimondja: „unavailable for consumer use”, a cikk csak annyit ír, hogy a cég „nem közölte, mikor” */
+export const nemFogyasztoi = (md, forras) => { const x = String(forras || '').match(/\b(?:unavailable|not available) for consumer use\b/i); return x && !/\b(?:unavailable|not (?:yet )?(?:available|open)) (?:for|to) (?:consumers?|everyday users|the public)\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 16. adag: words like "a little to the left", a forrásban: „a bit to the left” */
+export const atirtIdezet = (md, forras) => { const n = s => String(s || '').toLowerCase().replace(/[“”„"’'.,!?]/g, '').replace(/\s+/g, ' ').trim(); const f = n(forras); return !f ? [] : [...torzs(md).matchAll(/\bsays that\b[^\n"“]{0,120}\bwords like ["“]([^"”\n]{6,60})["”]/g)].filter(x => !f.includes(n(x[1]))).map(x => x[1]); };
+/** 16. adag: „Anyone can choose Hydrogen from the model drop-down”, a lábjegyzet szerint viszont az ingyenes felhasználó automatikus választással kapja */
+export const ingyenesValaszt = (md, forras) => (/\bfree users will get access\b[^.]*\bauto model selection\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:anyone|everyone)\W+can (?:choose|pick|select)\b/i.test(m)) : []);
+/** 16. adag: „The post names Claude, ChatGPT, and Cursor”: a bejegyzésben nincs szó a Cursorról */
+export const megnevezettNincs = (md, forras) => (!forras ? [] : [...torzs(md).matchAll(/\b(?:post|guide|announcement|article) (?:names|mentions|lists) ([A-Z][\w.]+(?:, (?:and )?[A-Z][\w.]+)*(?:,? and [A-Z][\w.]+)?)/g)].filter(x => x[1].split(/, and |, | and /).some(n => !String(forras).includes(n.replace(/\.$/, '')))).map(x => x[0]));
+/** 16. adag: a cikk a 8K-t emeli ki, de nem írja, hogy a hosszú kép csak 1K vagy 2K lehet */
+export const hosszuKepMeret = (md, forras) => { const x = String(forras || '').match(/\bLong images render at ([^.]+)/i); return x && /\b8K\b/.test(md) && /\blong image/i.test(md) && !/\b1K\b/.test(md) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -325,6 +349,18 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', nemTudjaMajd(md, forras), "The source only says where this is on by default. Do not turn that into a limit:");
   j('SCOPE_WIDER', diffuzioMind(md, forras), "The source says this about one model only. Name that model:");
   j('SCOPE_WIDER', parPartner(md, forras), "The source says \"other platforms\", not \"a few partners\":");
+  j('SCOPE_WIDER', hataridosCim(md), "A title with a deadline is out of date the next day. Write the title so it stays true:");
+  j('CLAIM_BY_OTHER', kozosBejelentes(md, linkek), "Only one company published the source. Name just that one:");
+  j('SCOPE_WIDER', telefonLaptop(md, forras), "The source says a laptop, not a phone:");
+  j('SCOPE_WIDER', mintaAdatKimarad(md, forras), "The source warns to record with sample data, never a live customer account. Tell the reader:");
+  j('SCOPE_WIDER', kitaltIdo(md, forras), "The source gives no time for this. Drop the claim:");
+  j('SCOPE_WIDER', mindenStilusra(md, forras), "One of the templates uses the photo only for its colors. Say which ones redraw the subject:");
+  j('SCOPE_WIDER', eszkozNincs(md, forras), "The source does not name this tool. Use only the ones it names:");
+  j('ACCESS_TOO_WIDE', nemFogyasztoi(md, forras), "The source says it is unavailable for consumer use. Say so plainly:");
+  j('SCOPE_WIDER', atirtIdezet(md, forras), "This is in quotation marks but the source words it differently. Quote it exactly or drop the marks:");
+  j('ACCESS_TOO_WIDE', ingyenesValaszt(md, forras), "A footnote says free users only get this model through automatic selection. Do not say anyone can choose it:");
+  j('SCOPE_WIDER', megnevezettNincs(md, forras), "The source does not name this. List only what it really names:");
+  j('SCOPE_WIDER', hosszuKepMeret(md, forras), "The source gives a lower limit for long images. Tell the reader:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

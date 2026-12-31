@@ -10187,7 +10187,8 @@
       "audience": "business",
       "level": "intermediate",
       "angle": "Focus on the export-to-code step and using Zapier's AI builder to reconstruct workflows from the Agents SDK code and test results",
-      "status": "todo",
+      "status": "removed",
+      "removed_reason": "OpenAI Agent Builder shut down 2026-11-30",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-11-24T19-14-23-106Z_zapier-blog_OpenAI_Agent_Builder_is_shutting_down__How_to_expo.json",

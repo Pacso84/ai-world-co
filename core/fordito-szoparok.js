@@ -82,7 +82,11 @@ export const SZOPAROK = Object.freeze([
   { en: /\bPicsart['’]?s? Adds Two New\b/i, nev: 'the two models Picsart added', l: 'hu', rossz: /A Picsart két új modellje/, jo: 'a Picsartban elérhető két új modell', pelda: 'A Picsart két új modellje eltérő módon működik' },
   { en: /[\s\S]/, nev: 'a / az névelő idézőjel előtt', l: 'hu', rossz: /(?<!\p{L})[Aa]z „[bcdfghjkmpqtvwz][\p{Ll}]/u, jo: 'mássalhangzó előtt „a”: a „nyitva van…”', pelda: 'az „mit tud?” típusú kereséseké' },
   { en: /\bgift prompts\b/i, nev: 'gift prompts', l: 'hu', rossz: /küldött ajándékötletek/i, jo: 'ajándékötletet kérő üzenetek', pelda: 'A Geminiben küldött ajándékötletek több mint fele' },
-  { en: /\blabeled sections\b/i, nev: 'labeled sections', l: 'hu', rossz: /feliratozott rész/i, jo: 'címmel ellátott részek', pelda: 'feliratozott részekre osztják' }
+  { en: /\blabeled sections\b/i, nev: 'labeled sections', l: 'hu', rossz: /feliratozott rész/i, jo: 'címmel ellátott részek', pelda: 'feliratozott részekre osztják' },
+  { en: /\ba headline\b[\s\S]*\bthe address\b/i, nev: 'a headline … the address', l: 'hu', rossz: /(?<!\p{L})címre, a házigazda[^.\n]*, címre/u, jo: 'főcímre, … helyszínre', pelda: 'A rendezvény adataira: címre, a házigazda nevére, dátumra és időpontra, címre, valamint' },
+  { en: /[\s\S]/, nev: 'a / az névelő szám előtt', l: 'hu', rossz: /(?<!\p{L})[Aa] (?:5\d*|1(?:\d{3})?)(?!\d)(?![,.–-]\d)/u, jo: 'magánhangzóval kezdődő szám előtt „az”: az 5., az 1080p, az 1990-es', pelda: 'mindenki számára elérhető a 1080p-s videóküldés' },
+  { en: /\bBuilders Are Making\b/i, nev: 'what builders are making with it', l: 'hu', rossz: /Hydrogen építői/, jo: 'mit készítenek vele az alkotók', pelda: 'Mit készítenek a Gemini 4 Hydrogen építői' },
+  { en: /"agentic"/, nev: 'agentic', l: 'es', rossz: /«agentic»/, jo: '«agénticos»', pelda: 'flujos de trabajo «agentic»' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

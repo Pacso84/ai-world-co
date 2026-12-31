@@ -46,6 +46,13 @@ export const MEGSZUNT_ESZKOZOK = [
     minta: /\bready\s*player[\s.]*me\b/i,
     datum: '2026-01-31',
     forras: 'https://techcrunch.com/2025/12/19/netflix-acquires-gaming-avatar-maker-ready-player-me/'
+  },
+  {
+    // 2026-12-31: a „Move … to Zapier Before November 30” cikk decemberben is azt írta, nyisd meg ma az Agent Buildert.
+    nev: 'OpenAI Agent Builder',
+    minta: /\bOpenAI(?:['’]s)?\s+Agent\s?Builder\b/i,
+    datum: '2026-11-30',
+    forras: 'https://platform.openai.com/docs/deprecations'
   }
 ];
 
