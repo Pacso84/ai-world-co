@@ -97,7 +97,12 @@ export const SZOPAROK = Object.freeze([
   { en: /\bchore you repeat\b/i, nev: 'chore (ismétlődő teendő)', l: 'hu', rossz: /házimunk/, jo: 'ismétlődő teendő', pelda: 'Gondolj egy olyan házimunkára' },
   { en: /\bCustomize\b[^.\n]{0,6}Connectors/, nev: 'Customize > Connectors', l: 'hu', rossz: /Testreszabható összekötő/, jo: 'a gomb eredeti neve: Customize > Connectors', pelda: 'a Testreszabható összekötők részén' },
   { en: /\breport on\b/i, nev: 'report on (kimutatás)', l: 'hu', rossz: /jelentheted a/, jo: 'kimutatást kérhetsz róla', pelda: 'jelentheted a Meta-hirdetési kampányokat' },
-  { en: /\btired ads\b/i, nev: 'tired ads', l: 'hu', rossz: /[Bb]elefáradás/, jo: 'megunt hirdetések', pelda: 'Belefáradás jeleinek figyelése' }
+  { en: /\btired ads\b/i, nev: 'tired ads', l: 'hu', rossz: /[Bb]elefáradás/, jo: 'megunt hirdetések', pelda: 'Belefáradás jeleinek figyelése' },
+  { en: /\binline captions?\b/i, nev: 'Inline caption (Google Docs)', l: 'hu', rossz: /[Bb]eágyazott képaláírás|[Ii]nline felirat|\*\*(?:Képaláírásjegyzék|Feliratjegyzék)\*\*/, jo: 'a magyar menü neve: Szövegközi felirat, Feliratok táblázata', pelda: 'a **Beágyazott képaláírás** lehetőséget' },
+  { en: /\binline captions?\b/i, nev: 'Inline caption (Google Docs)', l: 'es', rossz: /\*\*(?:Pie de figura integrado|Tabla de pies de figura)\*\*/, jo: 'el menú se llama Leyenda insertada, Tabla de leyendas', pelda: 'a **Pie de figura integrado**' },
+  { en: /\bmulti-box\b/i, nev: 'multi-box shipping', l: 'hu', rossz: /több mezőből álló szállítási/, jo: 'több csomagos szállítási árajánlat', pelda: 'egy több mezőből álló szállítási árajánlatba' },
+  { en: /\bmulti-box\b/i, nev: 'multi-box shipping', l: 'es', rossz: /envío con varios campos/, jo: 'presupuesto de envío de varios bultos', pelda: 'un presupuesto de envío con varios campos' },
+  { en: /\bWho It(?:'|’)s For\b/, nev: 'who it is for', l: 'hu', rossz: /(?:és|,) neked szól/, jo: 'kinek szól', pelda: 'így működik, és neked szól' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

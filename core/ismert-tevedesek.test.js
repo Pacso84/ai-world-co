@@ -520,6 +520,9 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   van('forms-kviz-nem-olvas-fajlt', 'Google Forms: a Gemini nem tud kérdéseket kinyerni egy Google Docból, PDF-ből vagy diából, amit csatolsz.', 'hu');
   van('forms-kviz-nem-olvas-fajlt', 'En Google Forms, Gemini no puede sacar preguntas de un Google Doc, PDF o Presentaciones que adjuntes.', 'es');
   nincs('In Google Forms, your prompt can reference Docs, Slides or PDFs, and Gemini uses them.', 'en');
+  van('docs-kereszthivatkozas-frissites', 'Google Docs: Google says these elements update as you edit, but a quick scan is still worth it.', 'en');
+  van('docs-kereszthivatkozas-frissites', 'Google Dokumentumok: A Google szerint ezek az elemek szerkesztés közben automatikusan frissülnek.', 'hu');
+  van('docs-kereszthivatkozas-frissites', 'Google Docs: Google dice que estos elementos se actualizan mientras editas.', 'es');
   van('zapier-mcp-kezi-szerver', 'Zapier: on the dashboard, click **+New MCP Server** and choose your AI tool.', 'en');
   van('ollama-wsl-kell', 'On Windows, Ollama needs a recent version of WSL (Windows Subsystem for Linux).', 'en');
   van('ollama-wsl-kell', 'Az Ollama telepítője Windowson kérheti a **WSL** telepítésének vagy frissítésének engedélyezését is.', 'hu');

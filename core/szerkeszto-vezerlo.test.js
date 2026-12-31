@@ -31,8 +31,11 @@ const fv = nev => {   // egy felső szintű függvény törzse (a sor eleji zár
 };
 let hiba = 0, sor = Promise.resolve();   // sorban futnak: az ál-DOM a globalThis-en ül
 const CSAK = process.env.CSAK;   // fejlesztéshez: CSAK=<névrészlet> node core/szerkeszto-vezerlo.test.js (a teljes fájl ~35 mp)
+const [RESZ, RESZDB] = (process.env.RESZ || '0/1').split('/').map(Number);   // RESZ=0/4 … 3/4: négy külön folyamatban is futtatható; nélküle minden próba fut
+let sorszam = 0;
 const t = (nev, fn) => {
   if (CSAK && !nev.includes(CSAK)) return;
+  if (sorszam++ % RESZDB !== RESZ) return;
   sor = sor.then(async () => {
     try { await fn(); console.log('  ✅ ' + nev); }
     catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + (e.stack || e.message).replace(/data:text[^\s)]*?(:\d+:\d+)/g, '(modul)$1').split('\n').slice(0, 8).join('\n     ')); }

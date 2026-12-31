@@ -1529,6 +1529,17 @@ export const TEVEDESEK = [
       nem: [MEGSZUNT.en, MEGSZUNT.hu, MEGSZUNT.es, alak(['ended', 'ending', 'discontinuation', 'discontinues', 'shutting down', 'shutdown', 'leállt', 'leáll', 'leállítja', 'megszüntetése', 'finalizó', 'dejará de', 'cierre', 'descontinuó'], false)] } }
   },
   {
+    id: 'docs-kereszthivatkozas-frissites',
+    leiras: 'Google Dokumentumok: „a kereszthivatkozás és a feliratok táblázata szerkesztés közben magától frissül” — a súgó szerint kézzel kell frissíteni (Refresh all, Update table of captions; support.google.com/docs/answer/18882431; 12-31 élő cikkben).',
+    javitas: 'In Google Docs the caption numbers update by themselves, but cross-references need Insert > Page elements > Cross reference > Refresh all, and the table needs Update table of captions.',
+    szovegben: /Google (?:Docs|Dokumentumok|Documentos)/u,
+    nyelvek: {
+      en: { mind: [/(?:these elements|cross-references) (?:automatically )?update (?:as you edit|by themselves|automatically)/iu] },
+      hu: { mind: [/(?:ezek az elemek|a kereszthivatkozások) szerkesztés közben automatikusan frissül/iu] },
+      es: { mind: [/(?:estos elementos|las referencias cruzadas) se actualizan (?:mientras editas|solas|automáticamente)/iu] }
+    }
+  },
+  {
     id: 'zapier-mcp-kezi-szerver',
     leiras: 'A Zapier összekötése „+New MCP Server” és „+Add tool” gombokkal — ma az asszisztensben kell hozzáadni a Zapiert (Plugins / Connect, majd Allow), a szervert a Zapier magától létrehozza (docs.zapier.com/mcp/get-started/quickstart; 12-31 élő cikkben).',
     javitas: 'Connect Zapier from inside the AI assistant (ChatGPT: Plugins > Zapier > Connect; Claude: ask it to connect to Zapier MCP, then Connect), then click Allow. Zapier creates the server itself; the reader does not click "+New MCP Server" or "+Add tool".',

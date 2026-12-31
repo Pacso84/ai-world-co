@@ -287,6 +287,18 @@ export const engedelytKer = (md, forras) => { const x = String(forras || '').mat
 export const menuOsszevonva = (md, forras) => [...String(forras || '').replace(/&gt;/g, '>').matchAll(/\b([A-Z][a-z]+) > ([A-Z][a-z]+)\b/g)].map(x => x[1] + ' ' + x[2]).filter((x, i, a) => a.indexOf(x) === i && new RegExp('\\b' + x + '\\b').test(torzs(md)));
 /** 17. adag: „a partner store linked from the app”: a forrás csak az üzlet nevét írja */
 export const kitaltPartnerbolt = (md, forras) => { const x = torzs(md).match(/\ba partner (?:store|shop|company|site)\b/i); return forras && x && !/\bpartner/i.test(String(forras)) ? [x[0]] : []; };
+/** 18. adag: a forrás: „Users with personal Google accounts; Google AI Pro and Ultra”, a cikk szerint személyes fiókkal csak Pro és Ultra */
+export const szemelyesFiokSzukitve = (md, forras) => { const x = String(forras || '').match(/\bUsers with personal Google accounts; Google AI [\w ,]+/); return x ? mondatok(md).filter(m => /\bpersonal (?:Google )?accounts?\b(?!,? and (?:to )?(?:Google AI|subscribers|people))[^.]*\bAI (?:Plus|Pro|Ultra)\b/i.test(m)) : []; };
+/** 18. adag: „a custom voice that reads any text you give it, in seven languages”, pedig egy klónozott hang csak a saját nyelvén szól */
+export const hangNyelve = (md, forras) => (/\bcloned voice speaks (?:only )?the language it was recorded in\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bvoice\b[^.]*\btext\b[^.]*\bin (?:\w+) languages\b/i.test(m)) : []);
+/** 18. adag: „the more clean, consistent audio, the better”, a forrás szerint a minőség számít, nem a hossz */
+export const tobbNemJobb = (md, forras) => (/\bquality matters more than (?:length|quantity)\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bthe more\b[^.]*\bthe better\b/i.test(m)) : []);
+/** 18. adag: a klónozott hanggal készült beszéd vízjelet kap, a cikk nem említi */
+export const vizjelKimarad = (md, forras) => { const x = String(forras || '').match(/\b(?:generated speech carries|every (?:image|video|clip) (?:carries|includes)|all (?:images|videos|clips|outputs) (?:carry|include)) an? (?:\w+ )?watermark\b/i); return x && !/\bwatermark|\bSynthID\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 18. adag: „Guardrails for prompts (preview)”, a cikk kész funkcióként írja */
+export const elozetesKimarad = (md, forras) => { const x = String(forras || '').match(/\bGuardrails[\w ]{0,30} \(preview\)/); return x && /\bsafety\b|\bguardrails?\b/i.test(torzs(md)) && !/\bpreview\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 18. adag: „The steps follow fixed rules, so they run the same way every time”, a Zapier szerint van MI-t használó lépés is */
+export const mindenLepesRogzitett = (md, forras) => (/\bAI (?:only )?for (?:the )?steps that need judgment\b/i.test(String(forras || '')) && !/\bAI\b[^.]*\b(?:judgment|decision|decide)/i.test(torzs(md)) ? mondatok(md).filter(m => /\bsteps follow fixed rules\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -379,6 +391,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', engedelytKer(md, forras), "The source warns that the tool can change real accounts and asks for permission first. Tell the reader:");
   j('SCOPE_WIDER', menuOsszevonva(md, forras), "These are two menu items, one after the other. Write the path with >:");
   j('SCOPE_WIDER', kitaltPartnerbolt(md, forras), "The source does not call it a partner. Use only its name:");
+  j('ACCESS_TOO_WIDE', szemelyesFiokSzukitve(md, forras), "The source lists personal Google accounts and the paid AI plans separately. Personal accounts get it too:");
+  j('SCOPE_WIDER', hangNyelve(md, forras), "One cloned voice speaks only the language it was recorded in. Say it that way:");
+  j('SCOPE_WIDER', tobbNemJobb(md, forras), "The source says quality matters more than length. Do not say more is better:");
+  j('SCOPE_WIDER', vizjelKimarad(md, forras), "The source says the result carries a watermark. Tell the reader:");
+  j('SCOPE_WIDER', elozetesKimarad(md, forras), "The source marks this feature as a preview. Say so:");
+  j('SCOPE_WIDER', mindenLepesRogzitett(md, forras), "Some steps use AI for judgment. Do not call every step fixed:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

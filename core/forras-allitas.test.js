@@ -302,6 +302,20 @@ assert.equal(db('menuOsszevonva', "install it from **Customize > Connectors**", 
 assert.equal(db('kitaltPartnerbolt', "through the Print Store, a partner store linked from the app.", "Create gifts through the Fujifilm for Google Photos Print Store."), 1);
 assert.equal(db('kitaltPartnerbolt', "through the Print Store.", "Create gifts through the Fujifilm for Google Photos Print Store."), 0);
 
+// 18. ADAG — a valódi hibás mondatok
+assert.equal(db('szemelyesFiokSzukitve', "For personal Google accounts, it's available to users of Google AI Pro and Ultra.", "Consumer: Users with personal Google accounts; Google AI Pro and Ultra Other Editions: Essentials"), 1);
+assert.equal(db('szemelyesFiokSzukitve', "It is open to people with personal Google accounts and to Google AI Pro and Ultra subscribers.", "Consumer: Users with personal Google accounts; Google AI Pro and Ultra Other Editions: Essentials"), 0);
+assert.equal(db('hangNyelve', "It can produce a custom voice that reads any text you give it, in seven languages.", "Each cloned voice speaks the language it was recorded in."), 1);
+assert.equal(db('hangNyelve', "It supports seven languages. Each voice speaks the language it was recorded in.", "Each cloned voice speaks the language it was recorded in."), 0);
+assert.equal(db('tobbNemJobb', "The more clean, consistent audio the speaker provides, the better the result Amazon can build from it.", "Quality matters more than length: more audio might not change how the voice sounds."), 1);
+assert.equal(db('tobbNemJobb', "Clean audio matters more than length.", "Quality matters more than length: more audio might not change how the voice sounds."), 0);
+assert.equal(db('vizjelKimarad', "Amazon says the voices are encrypted.", "Generated speech carries a watermark."), 1);
+assert.equal(db('vizjelKimarad', "Speech made with the voice carries a watermark.", "Generated speech carries a watermark."), 0);
+assert.equal(db('elozetesKimarad', "**Safety controls:** Admins can set content safety controls.", "Guardrails for prompts (preview). Administrators can set policies."), 1);
+assert.equal(db('elozetesKimarad', "**Safety controls (preview):** Admins can set content safety controls.", "Guardrails for prompts (preview). Administrators can set policies."), 0);
+assert.equal(db('mindenLepesRogzitett', "The steps follow fixed rules, so they run the same way every time.", "Zaps use AI only for steps that need judgment."), 1);
+assert.equal(db('mindenLepesRogzitett', "Most steps follow fixed rules. AI is used only where judgment is needed: AI makes a decision there.", "Zaps use AI only for steps that need judgment."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
