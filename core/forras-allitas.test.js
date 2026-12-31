@@ -503,6 +503,20 @@ assert.equal(db('helyiNemOffline', "A local model runs on your own device, but t
 assert.equal(db('atmenetiKeret', "Every change can be undone.", "Workspace customers will get promotional access to higher limits. Per-user usage limits will apply after that date."), 1);
 assert.equal(db('atmenetiKeret', "Google planned per-user limits for the time after December 1, 2026.", "Workspace customers will get promotional access to higher limits. Per-user usage limits will apply after that date."), 0);
 
+// 29. ADAG — a valódi hibás mondatok
+assert.equal(db('dobozOsszefoly', "> **In short:** Google says one prompt can restyle a deck.\nThink about the last time you had to fix the same thing.", ""), 1);
+assert.equal(db('dobozOsszefoly', "> **In short:** Google says one prompt can restyle a deck.\n\nThink about the last time you had to fix the same thing.", ""), 0);
+assert.equal(db('kulcsHelye', "Meet had already used it for client-side encrypted calls (a privacy mode where the meeting keys stay on the participants' devices).", ""), 1);
+assert.equal(db('kulcsHelye', "Meet had already used it for client-side encrypted calls, where the organization controls the encryption keys.", ""), 0);
+assert.equal(db('nagykovetek', "Google asked 15 college students about their favorite Gemini features.", "So we asked 15 Google Student Ambassadors to share their favorite Gemini features."), 1);
+assert.equal(db('nagykovetek', "Google asked 15 college students, all of them Google Student Ambassadors.", "So we asked 15 Google Student Ambassadors to share their favorite Gemini features."), 0);
+assert.equal(db('szovegModellLepes', "Place a text node in the workflow and paste the prompt in. Connect a video node.", "At the bottom of the text node, select a large language model. Press Run."), 1);
+assert.equal(db('szovegModellLepes', "Add a text node, choose a language model, and press Run.", "At the bottom of the text node, select a large language model. Press Run."), 0);
+assert.equal(db('elerhetoAnyag', "The same approach applies to educators, though the details are not covered in the material available here.", ""), 1);
+assert.equal(db('elerhetoAnyag', "The same script can also become homework questions.", ""), 0);
+assert.equal(db('alapbolKi', "Admins can now turn on external sharing for Gemini Notebooks.", "Gemini Notebook external sharing is OFF by default and can be controlled at the domain level."), 1);
+assert.equal(db('alapbolKi', "External sharing is off by default, so an admin has to turn it on.", "Gemini Notebook external sharing is OFF by default and can be controlled at the domain level."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

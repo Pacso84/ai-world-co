@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     Leave an empty line after the "In short" box. If the people quoted work with the company (ambassadors, partners, customers), say so.
+     If a setting is off by default, say it. Never mention the material you were given.
      A wish inside a sample prompt is not a promise by the company. If a feature uses credits or has temporary limits, say so without prices.
      Leave out sentences about what the announcement does not list. Tell the reader what it does say.
      If a feature works only with one model, plan or setting, name it in the "In short" part.

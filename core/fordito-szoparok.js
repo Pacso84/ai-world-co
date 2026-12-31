@@ -134,7 +134,12 @@ export const SZOPAROK = Object.freeze([
   { en: /\bguiding questions|Guided Learning\b/, nev: 'Guided Learning (gombnév)', l: 'es', rossz: /\baprendizaje guiado\b/, jo: 'Aprendizaje guiado (a Google spanyol súgójának neve, nagybetűvel)', pelda: 'el aprendizaje guiado, un modo de estudio' },
   { en: /\blisten(?:s|ing)?\b/i, nev: 'listening (eszköz)', l: 'hu', rossz: /hallgatóz/i, jo: 'figyel, hallgat (a másik szó titokban való kihallgatást jelent)', pelda: 'egy hallgatózó eszköz használatát' },
   { en: /\bhands-free\b/i, nev: 'hands-free', l: 'hu', rossz: /kihangosítva/i, jo: 'kéz nélkül, hanggal', pelda: 'kihangosítva készítsen összefoglalókat' },
-  { en: /\bmisalign(?:ed|ment)\b/i, nev: 'misaligned', l: 'hu', rossz: /összehangolatlan/i, jo: 'a készítői szándékától eltérően viselkedő', pelda: 'az összehangolatlan modellekhez' }
+  { en: /\bmisalign(?:ed|ment)\b/i, nev: 'misaligned', l: 'hu', rossz: /összehangolatlan/i, jo: 'a készítői szándékától eltérően viselkedő', pelda: 'az összehangolatlan modellekhez' },
+  { en: /\bpoint-in-time\b/i, nev: 'point-in-time', l: 'es', rossz: /punto a punto/i, jo: 'edición por instante (solo se ve lo que aparece en ese momento)', pelda: 'la edición punto a punto' },
+  { en: /\bunified memory\b/i, nev: 'unified memory', l: 'hu', rossz: /megosztott memóri/i, jo: 'egyesített memória', pelda: 'legfeljebb 128 GB megosztott memóriát' },
+  { en: /\bGemini-powered|powered by Gemini\b/i, nev: 'Gemini-powered', l: 'hu', rossz: /Gemini hajtotta|által hajtott/i, jo: 'Geminivel működő', pelda: 'a Gemini hajtotta összegzések' },
+  { en: /\bnotebooks?\b/i, nev: 'notebook', l: 'hu', rossz: /AI-jegyzet(?!füzet)|kiosztott jegyzet(?!füzet)/i, jo: 'jegyzetfüzet', pelda: 'a kiosztott jegyzeteket' },
+  { en: /\bpost-quantum\b/i, nev: 'post-quantum', l: 'es', rossz: /post-cuántic/i, jo: 'poscuántico', pelda: 'el cifrado post-cuántico' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

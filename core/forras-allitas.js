@@ -459,6 +459,18 @@ export const tobbiKorai = (md, forras) => (/\bnow generally available\b/i.test(S
 export const helyiNemOffline = (md, forras) => (/\bLocal inference doesn[’']t make your session offline\b/i.test(String(forras || '')) && /\blocal model\b/i.test(torzs(md)) && !/\boffline\b/i.test(torzs(md)) ? ['Local inference doesn’t make your session offline'] : []);
 /** 28. adag: a Diák-szerkesztés magasabb kerete csak átmeneti, utána felhasználónkénti korlát jön; a cikk nem írta */
 export const atmenetiKeret = (md, forras) => { const x = String(forras || '').match(/\bpromotional access\b[^.]{0,80}|\bPer-user usage limits will apply after that date\b/i); return x && !/\blimit(?:s|ed)?\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 29. adag: az „In short” doboz után nincs üres sor, ezért a cikk első bekezdése is a dobozba csúszott (4 élő cikk) */
+export const dobozOsszefoly = md => { const x = String(md || '').replace(/\r\n/g, '\n').match(/^> .*\n(?!>|[ \t]*\n|$)(.{1,60})/m); return x ? [x[1]] : []; };
+/** 29. adag: „the meeting keys stay on the participants' devices”: a Meet-súgó szerint a szervezet külső kulcskezelő szolgáltatása tartja őket */
+export const kulcsHelye = md => mondatok(md).filter(m => /\bclient-side encrypt/i.test(m) && /\bkeys stay on the participants['’] devices\b/i.test(m));
+/** 29. adag: a megkérdezett 15 egyetemista a Google diáknagykövete; a cikk egyszerűen egyetemistákat írt */
+export const nagykovetek = (md, forras) => (/\bGoogle Student Ambassadors\b/.test(String(forras || '')) && !/\bambassadors?\b/i.test(torzs(md)) ? ['Google Student Ambassadors'] : []);
+/** 29. adag: a Picsart-magyarázóvideónál kimaradt, hogy a szöveges csomópontnál nyelvi modellt kell választani és le kell futtatni */
+export const szovegModellLepes = (md, forras) => { const x = String(forras || '').match(/\bselect a large language model\b/i); return x && /\btext node\b/i.test(torzs(md)) && !/\blanguage model\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 29. adag: „the details of that use are not covered in the material available here”: az író munkapéldányára utal */
+export const elerhetoAnyag = md => mondatok(md).filter(m => /\b(?:material|text|source|excerpt)s? (?:that is |that are )?(?:available|provided|given) (?:here|to us)\b/i.test(m));
+/** 29. adag: a Gemini Notebook külső megosztása alapból ki van kapcsolva; a cikk nem írta */
+export const alapbolKi = (md, forras) => { const x = String(forras || '').match(/\bexternal sharing is OFF by default\b/); return x && !/\boff by default\b/i.test(torzs(md)) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -637,6 +649,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', tobbiKorai(md, forras), "The source says one of these is generally available. Correct the status:");
   j('SCOPE_WIDER', helyiNemOffline(md, forras), "The source warns that a local model does not make the session offline. Add it:");
   j('ACCESS_TOO_WIDE', atmenetiKeret(md, forras), "The source says the higher limits are temporary. Say that usage limits apply afterward:");
+  j('SCOPE_WIDER', dobozOsszefoly(md), "Put an empty line after the \"In short\" box:");
+  j('SCOPE_WIDER', kulcsHelye(md), "With client-side encryption in Google Meet, the organization connects its own key service. Correct where the keys are kept:");
+  j('SCOPE_WIDER', nagykovetek(md, forras), "The people quoted are ambassadors of the company. Tell the reader:");
+  j('SCOPE_WIDER', szovegModellLepes(md, forras), "The source has a step that the article skips. Add it:");
+  j('SCOPE_WIDER', elerhetoAnyag(md), "The reader does not see your source material. Delete this:");
+  j('SCOPE_WIDER', alapbolKi(md, forras), "The source says this is off by default. Say so:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
