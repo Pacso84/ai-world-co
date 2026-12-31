@@ -163,6 +163,23 @@ assert.equal(db('maganfiokKimarad', 'Google lists Business Standard and Plus.', 
 assert.equal(db('maganfiokKimarad', 'With a personal account you need Google AI Pro or Ultra.', meet), 0);
 assert.equal(db('rovidebbJegyzet', '**Shorter notes in the new languages.**', meet), 1);
 
+// 11. ADAG (12-31) — a valódi hibás mondatok
+assert.equal(db('kitalaltTanacs', 'The announcement suggests starting with clear rules about what an agent may change.', 'Admins can review plugin access.'), 1);
+assert.equal(db('kitalaltTanacs', 'The post recommends starting with one module.', 'We recommend one module first.'), 0);
+assert.equal(db('kitalaltTanacs', 'The company suggests five simple app types: a menu, a booking page.', 'Five apps: a menu, a booking page.'), 0);
+assert.equal(db('utmutatoBejelentes', "The announcement's sample uses a jungle theme.", ['https://picsart.com/blog/how-to-make-a-classroom-poster/']), 1);
+assert.equal(db('utmutatoBejelentes', 'The announcement says so.', ['https://openai.com/index/salesforce']), 0);
+assert.equal(db('zaroUjdonsag', 'The Salesforce plugin is in beta.\n\n## Wrap-up\n\nThe Salesforce plugin is in beta, the Tableau plugin is available now.'), 1);
+assert.equal(db('zaroUjdonsag', 'A separate Tableau plugin exists.\n\n## Wrap-up\n\nThe Tableau plugin is available now.'), 0);
+const unnep = 'Trends reflect aggregate, de-identified U.S. English activity in the Gemini app.';
+assert.equal(db('csakAmerikaiAdat', 'Google says most ask about road trips and U.S. city weekends.', unnep), 1);
+assert.equal(db('csakAmerikaiAdat', 'The data covers U.S. English activity only.', unnep), 0);
+const pan = 'Panning: where the voice sits from left to right in the stereo field (API). You can layer them.';
+assert.equal(db('csakApiban', '- **Panning**: where the voice sits from left to right.', pan), 1);
+assert.equal(db('csakApiban', '- **Panning**: where the voice sits, API only.', pan), 0);
+assert.equal(db('tulzas', 'Hearing the difference is the fastest way to learn.', ''), 1);
+assert.equal(masAllitasa('OpenAI and Salesforce say their expanded partnership helps.', ['https://openai.com/index/x'], '').length, 1);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

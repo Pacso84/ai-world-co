@@ -18,6 +18,8 @@ assert.equal(kettosNevuto('Egy kapcsolaton keresztül érkezett, vagy rajtuk ker
 assert.deepEqual(eltuntSugocim('check Google\'s Help Center article "Get started with Google Vids."', '„Kezdő lépések a Google Vids használatához” című cikkét'), ['Get started with Google Vids']);
 assert.deepEqual(eltuntSugocim('the article "Get started with Google Vids."', 'a „Get started with Google Vids” című cikk'), []);
 
+assert.ok(rosszSzopar('title: "How to Write a Speech"\nsubtitle: "Turn memories into a speech"', 'title: "Vondd be az emlékeidet"\nsubtitle: "Vondd be az emlékeidet"', 'hu').startsWith('a cím az alcím'));
+
 const ag = readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8');
 for (const k of ['WORD_PAIR', 'DOUBLE_POSTPOSITION', 'HELP_TITLE']) assert.ok(FAIL[k] && shouldRetryTranslation(FAIL[k]) && ag.includes('FAIL.' + k), k + ' nincs bekötve');
 assert.ok(ag.includes('szoparokPrompt(nyelv, markdown)') && ag.includes('TITLE OF A HELP ARTICLE'), 'a fordító nem kapja meg a szabályt');

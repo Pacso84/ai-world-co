@@ -18,7 +18,7 @@ import { kiadoNevek } from './forras-hamis-hiany.js';
 
 const torzs = md => String(md || '').replace(/^---[\s\S]*?\n---/, '');
 const mondatok = md => torzs(md).split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
-const CEG = '(?:GitHub|Google|OpenAI|Anthropic|Microsoft|Meta|Apple|Amazon|Picsart|Zapier|Adobe|ElevenLabs|Perplexity|Mistral|MiniMax|Moonshot|xAI|Nvidia|NVIDIA|Samsung|Canva)';
+const CEG = '(?:GitHub|Google|OpenAI|Anthropic|Microsoft|Meta|Apple|Amazon|Picsart|Zapier|Adobe|ElevenLabs|Perplexity|Mistral|MiniMax|Moonshot|xAI|Nvidia|NVIDIA|Samsung|Canva|Salesforce)';
 
 // A cég egésze „nem mondja” ≠ a bejegyzés nem mondja: az előbbihez az összes súgólapját ismerni kellene.
 const HALLGAT = new RegExp(String.raw`(?<!['’]s )\b${CEG} (?:does not|doesn['’]t|did not|didn['’]t|has not said|hasn['’]t said)(?: (?:say|list|state|specify|mention|explain|spell out))?\b[^.]*\b(?:plans?|accounts?|subscriptions?|tiers?|countr(?:y|ies)|regions?|languages?)\b`);
@@ -71,7 +71,7 @@ export function hianyosMinta(md) {
   return [...new Set(vart)].filter(v => !minta.some(s => s.includes(v)));
 }
 
-const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )|\b(?:clearer|better|fuller|sharper) (?:\w+ )?than most\b|\bfindings in mind\b[^.]*\bsince they come from\b|\b(?:quickest|fastest|easiest|simplest) of the (?:two|three|four|five|six)\b|\bare the most common candidates\b|\bthat (?:habit|step|change) alone will\b/i;
+const TULZAS = /\bmatters? more than ever\b|\b(?:tells?|shows?) you where [^.]{3,50} (?:is|are) (?:heading|going)\b|\bwords matter less than\b|\bfor any (?:repeated|repetitive) [\w ]{0,20}tasks?\b|\bmore than you might (?:think|expect)\b|\bmore (?:\w+ ){1,4}than most (?:new |other |AI )|\b(?:clearer|better|fuller|sharper) (?:\w+ )?than most\b|\bfindings in mind\b[^.]*\bsince they come from\b|\b(?:quickest|fastest|easiest|simplest) of the (?:two|three|four|five|six)\b|\bare the most common candidates\b|\bthat (?:habit|step|change) alone will\b|\bis the (?:fastest|quickest) way to (?:learn|see)\b/i;
 export const tulzas = (md, forras) => mondatok(md).filter(m => { const x = m.match(TULZAS); return x && !String(forras || '').toLowerCase().includes(x[0].toLowerCase()); });
 
 const KOZOS = new RegExp(String.raw`\b(${CEG.slice(3, -1)}|Dropbox) and (${CEG.slice(3, -1)}|Dropbox) (?:both )?(?:say|said|claim|promise|describe|have (?:said|made (?:\w+ )?claims?))\b`);
@@ -176,6 +176,16 @@ export const alapbolBeKimaradt = (md, forras) => (/\bON by default for (?:eligib
 export const maganfiokKimarad = (md, forras) => { const x = String(forras || '').match(/\bConsumer: Google (AI (?:Pro|Plus|Ultra)[\w ]*?)(?= Other| Education| Frontline| Resources| Nonprofit| Note|\s*\(|$)/); return x && !/\bAI (?:Pro|Plus|Ultra)\b/.test(torzs(md)) ? [x[0]] : []; };
 /** „Shorter notes”, pedig a forrás „Standard-length”-et mond: a normál hossz nem rövidebb, csak a hosszabb változat nincs meg. */
 export const rovidebbJegyzet = (md, forras) => (/\bStandard ?-length\b/i.test(String(forras || '')) && !/\bshorter\b/i.test(forras) ? mondatok(md).filter(m => /\bshorter notes\b/i.test(m)) : []);
+// 11. adag (12-31). „The announcement suggests starting with clear rules”: a bejelentésben ilyen tanács nincs, mi találtuk ki a nevében.
+export const kitalaltTanacs = (md, forras) => (!forras || /\b(?:suggest|recommend|advis|should|tips?|best practice|start with)/i.test(forras) ? [] : mondatok(md).filter(m => /\b(?:announcement|post|article|source) (?:also )?(?:suggests|recommends|advises)\b/i.test(m)));
+/** A forrás útmutató (/how-to-…), a cikk mégis „the announcement”-ként hivatkozik rá: nincs mit bejelenteni. */
+export const utmutatoBejelentes = (md, linkek) => ((linkek || []).length && linkek.every(l => /\/how-to-/.test(String(l))) ? mondatok(md).filter(m => /\bthe announcement\b|['’]s announcement\b/i.test(m)) : []);
+/** A záró részben bukkan fel először egy termék („the Tableau plugin is available now”): az olvasó nem tudja, mi az. */
+export const zaroUjdonsag = md => { const [elotte, zaro] = torzs(md).split(/^## (?:Wrap-up|The bottom line|Bottom line).*$/m); return zaro ? [...zaro.matchAll(/\b[Tt]he ([A-Z][\w-]+(?: [A-Z][\w-]+)?) (?:plugin|app|extension)\b/g)].filter(x => !elotte.includes(x[1])).map(x => x[0]) : []; };
+/** Az adat csak amerikai használatból jön, a cikk úgy írja, mintha mindenkire állna. */
+export const csakAmerikaiAdat = (md, forras) => { const x = String(forras || '').match(/\b(?:aggregate|de-identified)[^.]{0,60}U\.S\.(?: English)? (?:activity|data|users)/i); return x && !/\bU\.S\. (?:English|users|data|activity|only)|\b(?:in|across|from) the (?:U\.S\.|United States)/i.test(torzs(md)) ? [x[0]] : []; };
+/** A forrás felsorolásában „(API)” áll egy beállítás mellett, a cikk mégis a felületen kínálja mindenkinek. */
+export const csakApiban = (md, forras) => [...String(forras || '').matchAll(/\b([A-Z][a-z]+): [^.:]{5,90} \(API\)\./g)].map(x => x[1]).filter(n => { const s = torzs(md).split('\n').find(l => l.includes('**' + n + '**')); return s && !/\bAPI\b/.test(s); });
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -213,6 +223,11 @@ export function allitasJelzesek(md, linkek, forras) {
   j('ACCESS_TOO_WIDE', alapbolBeKimaradt(md, forras), 'The source says it is ON by default for eligible editions. Say so:');
   j('ACCESS_TOO_WIDE', maganfiokKimarad(md, forras), 'The source names which personal (consumer) plans get it. Name them:');
   j('SCOPE_WIDER', rovidebbJegyzet(md, forras), 'The source says Standard-length, not shorter:');
+  j('CLAIM_BY_OTHER', kitalaltTanacs(md, forras), 'The source gives no such advice. Drop it or say it in your own name:');
+  j('CLAIM_BY_OTHER', utmutatoBejelentes(md, linkek), 'The source is a how-to guide, not an announcement. Call it a guide:');
+  j('SCOPE_WIDER', zaroUjdonsag(md), 'The wrap-up names a product the article never explained. Explain it earlier or drop it:');
+  j('SCOPE_WIDER', csakAmerikaiAdat(md, forras), 'The source data covers U.S. users only. Say so next to the numbers:');
+  j('ACCESS_TOO_WIDE', csakApiban(md, forras), 'The source marks this option as API only. Say so:');
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

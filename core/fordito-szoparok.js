@@ -61,12 +61,21 @@ export const SZOPAROK = Object.freeze([
   { en: /\bSheets canvas\b/i, nev: 'canvases (in Sheets)', l: 'hu', rossz: /vászn/i, jo: 'canvasok', pelda: 'A vásznak létrehozására és szerkesztésére' },
   { en: /\bmini-?\s?apps?\b/i, nev: 'mini-apps', l: 'es', rossz: /miniprograma/i, jo: 'miniaplicaciones', pelda: 'puede crear miniprogramas interactivos' },
   { en: /\bsit together\b/i, nev: "who should or shouldn't sit together", l: 'es', rossz: /deber[ií]a sentarse junto(?!s)/i, jo: 'quiénes deberían o no deberían sentarse juntos', pelda: 'quién debería o no debería sentarse junto' },
+  { en: /\bthree[- ]to[- ]two\b/i, nev: 'roughly three to two', l: 'hu', rossz: /háromszor/i, jo: 'nagyjából másfélszer annyi (3:2)', pelda: 'az emberek nagyjából háromszor annyit kérdeznek' },
+  { en: /\bSecret Santa\b/i, nev: 'Secret Santa', l: 'hu', rossz: /Mikulás-ajándékoz/i, jo: 'húzásos ajándékozás (titkos Mikulás)', pelda: 'mint a Mikulás-ajándékozás' },
+  { en: /["“*]Capturing\b/, nev: '"Capturing" badge', l: 'hu', rossz: /„Rögzítés folyamatban”/i, jo: '„Capturing” (rögzítés) jelzés', pelda: 'egyértelműbb „Rögzítés folyamatban” jelzést' },
+  { en: /["“*]Capturing\b/, nev: '"Capturing" badge', l: 'es', rossz: /«Capturando»/i, jo: '«Capturing» (capturando)', pelda: 'una etiqueta «Capturando» más clara' },
+  { en: /\bpricing data\b/i, nev: 'pricing data', l: 'hu', rossz: /(?<!\p{L})áradat/iu, jo: 'árinformációk', pelda: 'a termék- és áradatok alapján' },
+  { en: /\bworkflow\b/i, nev: 'run the workflow, then print the posters', l: 'hu', rossz: /nyomtasd ki a munkafolyamat/i, jo: 'futtasd le a munkafolyamatot, és nyomtasd ki a posztereket', pelda: 'futtasd le és nyomtasd ki a munkafolyamatot' },
+  { en: /\*\*Panning\*\*/, nev: 'Filter, Noise, Space, Distance, Panning (on-screen names)', l: 'es', rossz: /\*\*(?:Filtro|Ruido|Espacio|Distancia|Panorámica)\*\*/, jo: '**Filter** (filtro)', pelda: '- **Panorámica**: la posición de la voz' },
   { en: /\bwelcome dinner\b/i, nev: 'welcome dinner', l: 'hu', rossz: /daloktól a fogadás alatt/i, jo: 'az üdvözlő vacsora', pelda: 'a halk akusztikus daloktól a fogadás alatt' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';
 /** A fordításban álló tiltott alak, vagy ''. Az en / fordítás a teljes markdown (címmel együtt). */
 export function rosszSzopar(en, forditas, nyelv) {
+  const alcim = x => (String(x || '').match(/^subtitle:\s*(.*)$/m) || [])[1] || '';   // 12-31: „Vondd be az emlékeidet…”: a fordított cím az alcím másolata volt
+  if (cim(forditas) && cim(forditas) === alcim(forditas) && cim(en) !== alcim(en)) return `a cím az alcím másolata → ${cim(en).slice(0, 80)} fordítása`;
   for (const p of SZOPAROK) {
     if (p.l !== nyelv) continue;
     const e = p.csakCim ? cim(en) : String(en || ''), f = p.csakCim ? cim(forditas) : String(forditas || '');
