@@ -255,14 +255,14 @@
     "es": {
       "cim": "Automatiza aplicaciones con Zapier y tu IA",
       "leiras": "Conecta Zapier con ChatGPT, Claude o Cursor para crear rutinas que sigan funcionando en segundo plano después de cerrar el chat.",
-      "ujj": "c8a2ea6bac3e",
-      "at": "2026-12-01T11:24:51.606Z"
+      "ujj": "0da9fd1d566b",
+      "at": "2026-12-31T20:31:11.238Z"
     },
     "hu": {
       "cim": "Alkalmazások automatizálása a Zapierrel és AI-val",
-      "leiras": "Ismerd meg, hogyan kapcsolhatod össze a Zapiert a ChatGPT-vel, a Claude-dal vagy a Cursorral, hogy a beállított folyamatok a chat után is fussanak.",
-      "ujj": "c8a2ea6bac3e",
-      "at": "2026-12-01T11:24:53.632Z"
+      "leiras": "Kösd össze a Zapiert a ChatGPT-vel, a Claude-dal vagy a Cursorral, írd le a heti feladatot, és a folyamat a beszélgetés bezárása után is fut.",
+      "ujj": "0da9fd1d566b",
+      "at": "2026-12-31T20:31:11.234Z"
     }
   },
   "google-s-gemini-4-carbon-is-now-available-what-it-does-and-who-can-try": {
@@ -920,29 +920,29 @@
   "together-ai-reports-prompt-exposure-in-june-and-july-2026-what-users-s": {
     "hu": {
       "cim": "Together AI promptkiszivárgás: amit tudnod kell",
-      "leiras": "A Together AI szerint egy kiszivárgott kulccsal külső fél letölthetett mentett promptokat. Megismerheted a javításokat és a javasolt védelmet.",
+      "leiras": "A Together AI szerint egy kiszivárgott kulccsal egy külső fél mentett promptokat töltött le. Mit javítottak, és hogyan védheted az adataidat?",
       "ujj": "5d802ed94e46",
-      "at": "2026-12-01T13:07:42.101Z"
+      "at": "2026-12-31T20:31:11.247Z"
     },
     "es": {
       "cim": "Exposición de prompts en Together AI",
       "leiras": "Together AI afirma que una clave filtrada permitió descargar prompts almacenados. Conoce las medidas adoptadas y cuándo usar retención cero.",
       "ujj": "5d802ed94e46",
-      "at": "2026-12-01T13:07:46.593Z"
+      "at": "2026-12-31T20:31:11.248Z"
     }
   },
   "what-the-meta-ads-connector-in-aws-quick-does-for-marketers": {
     "hu": {
       "cim": "Meta Ads AI Connector az AWS Quickben",
-      "leiras": "Az AWS szerint a Meta-hirdetések AI-összekötője közérthető kérések alapján ad betekintést és kampánytervezeteket készít, miközben várakozhatsz a módosításokkal.",
-      "ujj": "d97da644c734",
-      "at": "2026-12-30T04:55:44.612Z"
+      "leiras": "A Meta-hirdetések AI-összekötője az AWS Quickben hétköznapi kérésekre elemez és kampányt tervez. Engedélyt kér, mielőtt módosítana a fiókodban.",
+      "ujj": "37dd113d4170",
+      "at": "2026-12-31T20:31:11.240Z"
     },
     "es": {
       "cim": "Qué hace el conector de Meta Ads en AWS Quick",
-      "leiras": "Descubre cómo pedir a AWS Quick información y borradores de campañas de Meta Ads con lenguaje sencillo, sin aplicar cambios automáticamente.",
-      "ujj": "d97da644c734",
-      "at": "2026-12-30T04:55:42.394Z"
+      "leiras": "El conector de Meta Ads en AWS Quick analiza resultados y prepara campañas con lenguaje sencillo. Pide permiso antes de cambiar tu cuenta.",
+      "ujj": "37dd113d4170",
+      "at": "2026-12-31T20:31:11.245Z"
     }
   },
   "how-to-turn-a-confusing-bill-into-a-short-list-of-questions-for-the-co": {
@@ -1242,15 +1242,15 @@
   "nvidia-rtx-spark-compact-desktops-what-they-are-and-who-they-re-for": {
     "es": {
       "cim": "Miniordenadores NVIDIA RTX Spark: qué son",
-      "leiras": "Descubre qué son los mini PC RTX Spark de NVIDIA, cómo ejecutan modelos de IA localmente y para quién están pensados, con ASUS, Dell y MSI.",
-      "ujj": "4b64ec853b23",
-      "at": "2026-12-01T13:08:00.673Z"
+      "leiras": "Los mini PC RTX Spark de ASUS, Dell y MSI ejecutan modelos de IA en tu escritorio. Qué son, por qué importa Windows on Arm y para quién son.",
+      "ujj": "e223fb49a601",
+      "at": "2026-12-31T20:31:11.207Z"
     },
     "hu": {
-      "cim": "Mik az NVIDIA RTX Spark kompakt asztali gépei?",
-      "leiras": "Ismerd meg az ASUS, Dell és MSI NVIDIA RTX Spark mini PC-it, a helyi AI-modellfuttatást, és hogy kiknek készültek ezek a gépek.",
-      "ujj": "4b64ec853b23",
-      "at": "2026-12-01T13:08:03.042Z"
+      "cim": "Mik az NVIDIA RTX Spark mini asztali gépek?",
+      "leiras": "Az ASUS, a Dell és az MSI RTX Spark mini PC-i a saját asztalodon futtatnak AI-modelleket. Mire jók, miért fontos az ARM-os Windows, és kinek valók?",
+      "ujj": "e223fb49a601",
+      "at": "2026-12-31T20:31:11.170Z"
     }
   },
   "google-workspace-adds-timed-pauses-and-faster-file-labels": {

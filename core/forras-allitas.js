@@ -275,6 +275,18 @@ export const ingyenesValaszt = (md, forras) => (/\bfree users will get access\b[
 export const megnevezettNincs = (md, forras) => (!forras ? [] : [...torzs(md).matchAll(/\b(?:post|guide|announcement|article) (?:names|mentions|lists) ([A-Z][\w.]+(?:, (?:and )?[A-Z][\w.]+)*(?:,? and [A-Z][\w.]+)?)/g)].filter(x => x[1].split(/, and |, | and /).some(n => !String(forras).includes(n.replace(/\.$/, '')))).map(x => x[0]));
 /** 16. adag: a cikk a 8K-t emeli ki, de nem írja, hogy a hosszú kép csak 1K vagy 2K lehet */
 export const hosszuKepMeret = (md, forras) => { const x = String(forras || '').match(/\bLong images render at ([^.]+)/i); return x && /\b8K\b/.test(md) && /\blong image/i.test(md) && !/\b1K\b/.test(md) ? [x[0]] : []; };
+/** 17. adag: „a access key”, „a option”: magánhangzó előtt „an” kell */
+export const anNevelo = md => [...torzs(md).matchAll(/\ba (?:(?!(?:one|once|oui|uni\w*|us\w*|eu\w*|ewe)\b)(?:[aio]|e(?!u))[a-z]{2,}(?:-[a-z]+)?)/g)].map(x => x[0]);
+/** 17. adag: „check whether your software is on NVIDIA's supported list”: a bejegyzésben nincs ilyen lista */
+export const tamogatottLista = (md, forras) => { const x = torzs(md).match(/\b(?:on [\w’']+(?:'s|’s) supported list|[\w’']+(?:'s|’s) list of supported)\b/); return forras && x && !/\b(?:supported (?:list|apps|software|applications)|list of supported|compatibility list)\b/i.test(String(forras)) ? [x[0]] : []; };
+/** 17. adag: az RTX Spark Windows on Arm gép, a cikk viszont csak annyit ír: „native Windows versions” */
+export const armKimarad = (md, forras) => { const n = (String(forras || '').match(/\bWindows on Arm\b/g) || []).length; return n > 1 && /\bWindows\b/.test(torzs(md)) && !/\bArm\b/.test(torzs(md)) ? ['Windows on Arm'] : []; };
+/** 17. adag: a Meta-összekötő élő hirdetési fiókban módosíthat, de előtte engedélyt kér; a cikkből ez kimaradt */
+export const engedelytKer = (md, forras) => { const x = String(forras || '').match(/\bcan make changes in your [\w ]*accounts?\b/i); return x && /\basks for your permission\b/i.test(String(forras)) && !/\basks?\b[^.]{0,40}\b(?:permission|approval|before)\b/i.test(torzs(md)) ? [x[0]] : []; };
+/** 17. adag: „Customize Connectors area”, a forrásban: Customize > Connectors, vagyis két egymás utáni menüpont */
+export const menuOsszevonva = (md, forras) => [...String(forras || '').replace(/&gt;/g, '>').matchAll(/\b([A-Z][a-z]+) > ([A-Z][a-z]+)\b/g)].map(x => x[1] + ' ' + x[2]).filter((x, i, a) => a.indexOf(x) === i && new RegExp('\\b' + x + '\\b').test(torzs(md)));
+/** 17. adag: „a partner store linked from the app”: a forrás csak az üzlet nevét írja */
+export const kitaltPartnerbolt = (md, forras) => { const x = torzs(md).match(/\ba partner (?:store|shop|company|site)\b/i); return forras && x && !/\bpartner/i.test(String(forras)) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -361,6 +373,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('ACCESS_TOO_WIDE', ingyenesValaszt(md, forras), "A footnote says free users only get this model through automatic selection. Do not say anyone can choose it:");
   j('SCOPE_WIDER', megnevezettNincs(md, forras), "The source does not name this. List only what it really names:");
   j('SCOPE_WIDER', hosszuKepMeret(md, forras), "The source gives a lower limit for long images. Tell the reader:");
+  j('SCOPE_WIDER', anNevelo(md, forras), "Use \"an\" before a vowel sound:");
+  j('SCOPE_WIDER', tamogatottLista(md, forras), "The source has no such list. Tell the reader to check with the maker of the software instead:");
+  j('SCOPE_WIDER', armKimarad(md, forras), "The source says Windows on Arm. The reader must know, because not every Windows program runs natively on it:");
+  j('SCOPE_WIDER', engedelytKer(md, forras), "The source warns that the tool can change real accounts and asks for permission first. Tell the reader:");
+  j('SCOPE_WIDER', menuOsszevonva(md, forras), "These are two menu items, one after the other. Write the path with >:");
+  j('SCOPE_WIDER', kitaltPartnerbolt(md, forras), "The source does not call it a partner. Use only its name:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

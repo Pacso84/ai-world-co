@@ -86,7 +86,18 @@ export const SZOPAROK = Object.freeze([
   { en: /\ba headline\b[\s\S]*\bthe address\b/i, nev: 'a headline … the address', l: 'hu', rossz: /(?<!\p{L})címre, a házigazda[^.\n]*, címre/u, jo: 'főcímre, … helyszínre', pelda: 'A rendezvény adataira: címre, a házigazda nevére, dátumra és időpontra, címre, valamint' },
   { en: /[\s\S]/, nev: 'a / az névelő szám előtt', l: 'hu', rossz: /(?<!\p{L})[Aa] (?:5\d*|1(?:\d{3})?)(?!\d)(?![,.–-]\d)/u, jo: 'magánhangzóval kezdődő szám előtt „az”: az 5., az 1080p, az 1990-es', pelda: 'mindenki számára elérhető a 1080p-s videóküldés' },
   { en: /\bBuilders Are Making\b/i, nev: 'what builders are making with it', l: 'hu', rossz: /Hydrogen építői/, jo: 'mit készítenek vele az alkotók', pelda: 'Mit készítenek a Gemini 4 Hydrogen építői' },
-  { en: /"agentic"/, nev: 'agentic', l: 'es', rossz: /«agentic»/, jo: '«agénticos»', pelda: 'flujos de trabajo «agentic»' }
+  { en: /"agentic"/, nev: 'agentic', l: 'es', rossz: /«agentic»/, jo: '«agénticos»', pelda: 'flujos de trabajo «agentic»' },
+  { en: /\bquadrillion\b/i, nev: 'quadrillion = 10^15', l: 'hu', rossz: /milliárd-milliárd|kvadrillió|(?<!\p{L})trillió/iu, jo: 'ezerbillió (10^15)', pelda: 'egymilliárd-milliárd számítást jelent' },
+  { en: /\bquadrillion\b/i, nev: 'quadrillion = 10^15', l: 'es', rossz: /cuatrill/i, jo: 'mil billones (10^15)', pelda: 'un cuatrillón de cálculos' },
+  { en: /\btrillion\b/i, nev: 'trillion = 10^12', l: 'hu', rossz: /(?<!\p{L})trillió/iu, jo: 'billió (10^12)', pelda: '2,74 trillió paraméter' },
+  { en: /\btrillion\b/i, nev: 'trillion = 10^12', l: 'es', rossz: /\btrill(?:ón|ones)\b/i, jo: 'billón / billones (10^12)', pelda: '2,74 trillones de parámetros' },
+  { en: /\bFive of the\b/, nev: 'five of the …', l: 'hu', rossz: /[Aa]z öt [^.\n]{0,60} közül öt/, jo: '„közülük öt”: az összes szám nem öt', pelda: 'Az öt ellenőrzött hitelesítő adat közül öt tesztkulcs volt' },
+  { en: /\bdownload(?:ed)? some stored\b/i, nev: 'megtörtént letöltés', l: 'hu', rossz: /letölthetett|kerülhettek illetéktelen/, jo: 'megtörtént tény: letöltött, illetéktelenekhez kerültek', pelda: 'egy külső fél letölthetett néhány promptot' },
+  { en: /laptop is closed/i, nev: 'laptop is closed', l: 'es', rossz: /portátil está apagado/, jo: 'portátil está cerrado', pelda: 'incluso cuando tu portátil está apagado' },
+  { en: /\bchore you repeat\b/i, nev: 'chore (ismétlődő teendő)', l: 'hu', rossz: /házimunk/, jo: 'ismétlődő teendő', pelda: 'Gondolj egy olyan házimunkára' },
+  { en: /\bCustomize\b[^.\n]{0,6}Connectors/, nev: 'Customize > Connectors', l: 'hu', rossz: /Testreszabható összekötő/, jo: 'a gomb eredeti neve: Customize > Connectors', pelda: 'a Testreszabható összekötők részén' },
+  { en: /\breport on\b/i, nev: 'report on (kimutatás)', l: 'hu', rossz: /jelentheted a/, jo: 'kimutatást kérhetsz róla', pelda: 'jelentheted a Meta-hirdetési kampányokat' },
+  { en: /\btired ads\b/i, nev: 'tired ads', l: 'hu', rossz: /[Bb]elefáradás/, jo: 'megunt hirdetések', pelda: 'Belefáradás jeleinek figyelése' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

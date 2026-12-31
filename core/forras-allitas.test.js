@@ -287,6 +287,21 @@ assert.equal(db('megnevezettNincs', "The post names Claude and ChatGPT.", "In Cl
 assert.equal(db('hosszuKepMeret', "Single images reach 8K. A long image is one tall picture.", "Long images render at 1K or 2K."), 1);
 assert.equal(db('hosszuKepMeret', "Single images reach 8K. Long images come in 1K or 2K.", "Long images render at 1K or 2K."), 0);
 
+// 17. ADAG — a valódi hibás mondatok
+assert.equal(db('anNevelo', "after a access key was accidentally posted", "x"), 1);
+assert.equal(db('anNevelo', "through a option labeled", "x"), 1);
+assert.equal(db('anNevelo', "a one-time code, a user, a European firm, an option", "x"), 0);
+assert.equal(db('tamogatottLista', "check whether the software you use is on NVIDIA's supported list.", "Native Windows on Arm applications from Adobe."), 1);
+assert.equal(db('tamogatottLista', "check whether the software you use is on NVIDIA's supported list.", "See the list of supported apps."), 0);
+assert.equal(db('armKimarad', "NVIDIA mentions native Windows versions of several Adobe apps.", "Native Windows on Arm applications from Adobe. Adobe Illustrator offers native Windows on Arm versions."), 1);
+assert.equal(db('armKimarad', "NVIDIA mentions native Windows on Arm versions.", "Native Windows on Arm applications from Adobe. Adobe Illustrator offers native Windows on Arm versions."), 0);
+assert.equal(db('engedelytKer', "Quick can create campaigns and edit budgets.", "The connector can make changes in your ad accounts. Before Quick creates a campaign, it asks for your permission to take the action."), 1);
+assert.equal(db('engedelytKer', "Quick asks for your permission before it changes a budget.", "The connector can make changes in your ad accounts. Before Quick creates a campaign, it asks for your permission to take the action."), 0);
+assert.equal(db('menuOsszevonva', "install it from the Customize Connectors area in AWS Quick", "install the Meta ads connector from Customize &gt; Connectors in AWS Quick"), 1);
+assert.equal(db('menuOsszevonva', "install it from **Customize > Connectors**", "install the Meta ads connector from Customize &gt; Connectors in AWS Quick"), 0);
+assert.equal(db('kitaltPartnerbolt', "through the Print Store, a partner store linked from the app.", "Create gifts through the Fujifilm for Google Photos Print Store."), 1);
+assert.equal(db('kitaltPartnerbolt', "through the Print Store.", "Create gifts through the Fujifilm for Google Photos Print Store."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

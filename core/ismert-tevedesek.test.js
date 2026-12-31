@@ -520,6 +520,7 @@ await t('🔎 12-28 szeptemberi hírek: idézőjeles =PY-kód, Ray-Ban Meta Audi
   van('forms-kviz-nem-olvas-fajlt', 'Google Forms: a Gemini nem tud kérdéseket kinyerni egy Google Docból, PDF-ből vagy diából, amit csatolsz.', 'hu');
   van('forms-kviz-nem-olvas-fajlt', 'En Google Forms, Gemini no puede sacar preguntas de un Google Doc, PDF o Presentaciones que adjuntes.', 'es');
   nincs('In Google Forms, your prompt can reference Docs, Slides or PDFs, and Gemini uses them.', 'en');
+  van('zapier-mcp-kezi-szerver', 'Zapier: on the dashboard, click **+New MCP Server** and choose your AI tool.', 'en');
   van('ollama-wsl-kell', 'On Windows, Ollama needs a recent version of WSL (Windows Subsystem for Linux).', 'en');
   van('ollama-wsl-kell', 'Az Ollama telepítője Windowson kérheti a **WSL** telepítésének vagy frissítésének engedélyezését is.', 'hu');
   van('ollama-wsl-kell', 'En Windows, Ollama necesita una versión moderna de WSL.', 'es');
@@ -1162,6 +1163,11 @@ await t('📚 KORPUSZ: az élő cikkekben és fordításaikban (en/hu/es) nincs 
   }
   assert.ok(cikk > 100, 'gyanúsan kevés cikk: ' + cikk);
   assert.equal(talalat.length, 0, `${talalat.length} ismert tévedés az élő szövegben:\n` + talalat.join('\n'));
+});
+
+t('Zapier: a régi „+New MCP Server” menü tévedés, a mostani út nem (12-31)', () => {
+  assert.ok(tevedesekASzovegben('Zapier calls it the MCP dashboard. On the dashboard, click **+New MCP Server**.', 'en').some(x => x.id === 'zapier-mcp-kezi-szerver'));
+  assert.equal(tevedesekASzovegben('In ChatGPT, open **Plugins**, select the Zapier plugin and click **Connect**.', 'en').length, 0);
 });
 
 console.log(`\n${bukott ? '❌' : '✅'} ismert-tevedesek.test: ${pass} sikeres, ${bukott} bukott`);

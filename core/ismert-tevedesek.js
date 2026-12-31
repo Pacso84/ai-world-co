@@ -1527,6 +1527,13 @@ export const TEVEDESEK = [
     javitas: 'OpenAI discontinued Sora (web and app ended April 26, 2026) — never list it among AI video tools the reader can use.',
     nyelvek: { '*': { mind: [/(?<![\p{L}])Sora(?![\p{L}])/u, alak(['Runway', 'Pika', 'Veo', 'Kling', 'Luma', 'OpenAI', 'ChatGPT', 'open', 'use', 'try', 'nyisd meg', 'használd', 'próbáld ki', 'abre', 'usa', 'prueba'], true)],
       nem: [MEGSZUNT.en, MEGSZUNT.hu, MEGSZUNT.es, alak(['ended', 'ending', 'discontinuation', 'discontinues', 'shutting down', 'shutdown', 'leállt', 'leáll', 'leállítja', 'megszüntetése', 'finalizó', 'dejará de', 'cierre', 'descontinuó'], false)] } }
+  },
+  {
+    id: 'zapier-mcp-kezi-szerver',
+    leiras: 'A Zapier összekötése „+New MCP Server” és „+Add tool” gombokkal — ma az asszisztensben kell hozzáadni a Zapiert (Plugins / Connect, majd Allow), a szervert a Zapier magától létrehozza (docs.zapier.com/mcp/get-started/quickstart; 12-31 élő cikkben).',
+    javitas: 'Connect Zapier from inside the AI assistant (ChatGPT: Plugins > Zapier > Connect; Claude: ask it to connect to Zapier MCP, then Connect), then click Allow. Zapier creates the server itself; the reader does not click "+New MCP Server" or "+Add tool".',
+    szovegben: /Zapier/u,
+    nyelvek: { '*': { mind: [/\+ ?(?:New MCP Server|Add tool)(?![\p{L}])/iu] } }
   }
 ];
 
