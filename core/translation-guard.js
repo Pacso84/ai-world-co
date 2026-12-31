@@ -222,6 +222,11 @@ export const funkcioNevek = eredeti => String(eredeti || '').split(/\n\s*\n/).fl
 /** Megszámolt bővítmények és módok nevei (8. adag): „Google lists three plugins at launch:”, „Microsoft separates two modes:” → a lista kezdő nevei. */
 const SZAMOLT_LISTA = /\b(?:two|three|four|five|six) (?:\w+ )?(?:plugins|modes)\b[^\n]*:\s*\n\s*\n((?:\s*[-*] [^\n]+\n?)+)/gi;
 export const modNevek = eredeti => [...String(eredeti || '').matchAll(SZAMOLT_LISTA)].flatMap(b => [...b[1].matchAll(/^\s*[-*] \*\*([^*\n]+?)[:.]?\*\*/gm)].map(m => m[1]));
+/** Félkövér nélküli menüút (9. adag): „Select Extensions and skills, then Manage skills” → mindkét név kell. */
+const MENU_UT = /\b(?:select|choose|tap|click|open) ([A-Z][\w ]{2,30}?), then ([A-Z][\w ]{2,30}?)(?=[.,\n])/gi;
+export const menuUtak = eredeti => [...String(eredeti || '').matchAll(MENU_UT)].flatMap(m => [m[1], m[2]]).filter(n => /^[A-Z]\S* \S/.test(n));   // az egyszavas (More, Settings) a helyi nyelvű felületen le van fordítva
+/** Szabványok neve: az olvasó ezzel a névvel találja meg a jelzést a képen vagy az eszközben. */
+const SZABVANYNEVEK = ['Content Credentials'];
 /** Az angol lépésekben megnevezett, a fordításból hiányzó gombok: bármelyik többszavas, vagy ha legalább 3 gomb van, és a fele elveszett. */
 export function elveszettGombok(eredeti, forditas) {
   const nevek = [...new Set([...String(eredeti || '').matchAll(GOMB)].map(m => m[1].replace(/[.,:]$/, '')))];
@@ -230,6 +235,7 @@ export function elveszettGombok(eredeti, forditas) {
   const funkcio = funkcioNevek(eredeti).filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));   // egy-egy lehet leírás, három már a lista
   const mod = modNevek(eredeti), modHiany = mod.filter(n => !String(forditas || '').toLowerCase().includes(n.toLowerCase()));
   if (mod.length >= 2 && modHiany.length * 2 > mod.length) tobb.push(...modHiany);
+  for (const n of [...menuUtak(eredeti), ...SZABVANYNEVEK.filter(x => String(eredeti || '').includes(x))]) if (!String(forditas || '').toLowerCase().includes(n.toLowerCase())) tobb.push(n);
   return [...new Set([...tobb, ...(funkcio.length >= 3 ? funkcio : []), ...(nevek.length >= 3 && hiany.length * 2 >= nevek.length ? hiany : [])])];
 }
 

@@ -145,6 +145,19 @@ export const csakTesztelok = (md, forras) => { const x = String(forras || '').ma
 export const tagabbIdoszak = (md, forras) => (/\b(?:during|over|in) (?:this |the )?(?:past |last )?Cyber Week\b/i.test(String(forras || '')) && !/\bCyber Week\b/i.test(torzs(md)) ? mondatok(md).filter(m => /\bholiday (?:shopping|season|sales)\b/i.test(m)) : []);
 /** A forrás kimondja, mi NINCS benne a számaiban, a cikk viszont csak a számokat adja tovább. */
 export const kimaradtKorlat = (md, forras) => { const x = String(forras || '').match(/\bheadline numbers don['’]t include\b[^.(]*|\bWhat we still don['’]t know\b/i); return x && !/(?:\bnot|n['’]t|\bleaves? out|\bexcludes?|\bwithout) (?:\w+ ){0,3}(?:include|cover|count|train)/i.test(torzs(md)) ? [x[0]] : []; };
+// 9. adag (12-31). „Users who have a Microsoft 365 Copilot license can ask Copilot…”: a cikk elején ott a helye, különben a többség hiába próbálja.
+export const licencKell = (md, forras) => { const x = String(forras || '').match(/\bUsers (?:who have|with) an? ([A-Z][\w ]+?) license can\b/); return x && !/\blicen[sc]e/i.test((String(md || '').match(/^>.*$/m) || [''])[0]) ? [x[0]] : []; };
+/** „Black Forest Labs points to its FLUX 3 Max model”, pedig ezt a Picsart írja: a forrásban nincs mondat, ahol a cég és a termék együtt áll. */
+export const masAjanlja = (md, forras) => !forras ? [] : mondatok(md).filter(m => [...m.matchAll(/\b([A-Z][\w-]+(?: [A-Z][\w-]+)+) (?:also )?(?:points to|recommends|suggests) (?:its |the )?([A-Z][\w.-]*(?: [A-Z0-9][\w.-]*)+)/g)].some(([, ceg, mit]) => {
+  const f = String(forras).toLowerCase().split(/(?<=[.!?])\s+/), c = ceg.toLowerCase(), t = mit.toLowerCase();
+  return f.some(s => s.includes(c)) && f.some(s => s.includes(t)) && !f.some(s => s.includes(c) && s.includes(t));
+}));
+/** „This is the feature that surprises most people”: kitalált megfigyelés az olvasókról. */
+export const kitaltOlvasok = (md, forras) => (/\bsurpris/i.test(String(forras || '')) ? [] : mondatok(md).filter(m => /\b(?:surprises?|confuses?|trips up) (?:most|many|a lot of) (?:people|users)\b/i.test(m)));
+/** „in that skill's settings”, pedig a forrás nem mondja meg, hol van a kapcsoló. */
+export const kitalaltBeallitas = (md, forras) => (!forras || /\bsettings?\b/i.test(forras) ? [] : mondatok(md).filter(m => /\bturn\b[^.]*\b(?:on|off)\b[^.]*\bin (?:that|the|each|its) (?:[\w'’]+ )?settings\b/i.test(m)));
+/** A cikk önmagáról beszél: „This article does not list prices.” Az olvasónak semmit nem ad. */
+export const arMegjegyzes = md => mondatok(md).filter(m => /\bthis (?:article|guide) (?:does not|doesn['’]t) list prices\b/i.test(m));
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -168,6 +181,11 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', hallasbolHang(md, forras), 'The source says the model HEARS better (audio perception), not that it sounds better:');
   j('ACCESS_TOO_WIDE', kimaradtTerseg(md, forras), 'The source rules out a region (often in a footnote) and the article never says so. Add one sentence naming where it is not available:');
   j('ACCESS_TOO_WIDE', csakTesztelok(md, forras), 'The source says only Insiders (preview testers) get it for now. Say so in the summary and where it says who can use it:');
+  j('ACCESS_TOO_WIDE', licencKell(md, forras), 'The source says this needs a license. Name it in the summary at the top:');
+  j('CLAIM_BY_OTHER', masAjanlja(md, forras), 'The source does not say this company recommends it. Name who really says so:');
+  j('SCOPE_WIDER', kitaltOlvasok(md, forras), 'An invented remark about what people feel. Delete it:');
+  j('SCOPE_WIDER', kitalaltBeallitas(md, forras), 'The source never says where this switch is. Leave the place out:');
+  j('SCOPE_WIDER', arMegjegyzes(md), 'The article talks about itself. Delete the sentence:');
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

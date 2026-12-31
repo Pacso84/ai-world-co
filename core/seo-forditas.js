@@ -23,6 +23,7 @@ import { dirname, join } from 'path';
 import { eszkozNevek } from './forras-tema.js';
 import { keresoFej, SEO_HUES_BE } from './seo-kapuk.js';
 import { vanAr } from './ar-tilalom.js';
+import { rosszSzopar } from './fordito-szoparok.js';
 import { titleLooksUntranslated, looksLikePromptLeak } from './translation-guard.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -115,6 +116,8 @@ export function seoForditasKapuk({ cim, leiras, enCim, enLeiras, nyelv, nevek } 
   if (vanAr(`title: ${c}\ndescription: ${l}`) || KREDIT.test(mindketto) || AR_HELYI.test(mindketto)) hibak.push('AR: árat vagy kreditszámot tartalmaz — árat nem közlünk');
   if ((OSSZEHASONLITAS[nyelv] || OSSZEHASONLITAS.es).test(mindketto)) hibak.push('OSSZEHASONLITAS: összehasonlító vagy felsőfokú szó — tilos');
   if (TILTOTT_KARAKTER.test(String(cim ?? '')) || TILTOTT_KARAKTER.test(String(leiras ?? ''))) hibak.push('KARAKTER: sortörés, tabulátor, <, >, `, *, #, | vagy HTML-entitás van a szövegben — csak sima szöveg lehet');
+  const szo = rosszSzopar(`${enCim} ${enLeiras}`, mindketto, nyelv);   // 12-31: „referenciális fájlok” a keresőleírásban is kint volt
+  if (szo) hibak.push('FELREFORDITAS: ' + szo);
   if (mindketto.includes('!')) hibak.push('KATTINTASVADASZ: felkiáltójel — nem használunk');
   const hiany = markaHianyzik(c, enCim, nyelv, nevek);
   if (hiany.length) hibak.push(`MARKANEV: az angol címben szereplő név kimaradt (${hiany.join(', ')}) — az olvasók erre keresnek, maradjon a címben`);

@@ -27,5 +27,8 @@ for (const f of readdirSync(T).filter(f => f.endsWith('.json') && existsSync(new
   const t = JSON.parse(readFileSync(new URL(encodeURIComponent(f), T), 'utf-8')), e = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8')).article_markdown;
   for (const l of ['hu', 'es']) if (t[l]) { const x = rosszSzopar(e, t[l], l) || (l === 'hu' && kettosNevuto(t[l])) || eltuntSugocim(e, t[l]).join('; '); if (x) rossz.push(`${l} ${f}: ${x}`); }
 }
+// a keresőcímek és -leírások is (12-31)
+const seo = JSON.parse(readFileSync(new URL('../content/seo-forditas.json', import.meta.url), 'utf-8'));
+for (const f of readdirSync(A).filter(f => f.endsWith('.json'))) { const m = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8'))._meta, b = seo[m?.slug]; if (b && m.seo) for (const l of ['hu', 'es']) if (b[l]) { const x = rosszSzopar(`${m.seo.seo_title} ${m.seo.meta_description}`, `${b[l].cim} ${b[l].leiras}`, l); if (x) rossz.push(`kereső ${l} ${m.slug}: ${x}`); } }
 assert.deepEqual(rossz, [], 'élő fordításban ismert félrefordítás');
 console.log('✅ fordito-szoparok.test: minden átment');

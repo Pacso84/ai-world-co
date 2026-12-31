@@ -127,6 +127,20 @@ const tr = 'For Consumers: Available today in the Gemini app and on YouTube.';
 assert.equal(marElerheto('Google says these updates are rolling out in the Gemini app and on YouTube.', tr).length, 1);
 assert.equal(marElerheto('They are available in the Gemini app and rolling out on Chrome.', tr).length, 0);
 
+// 9. ADAG (12-31) — a valódi hibás mondatok
+const { licencKell, masAjanlja, kitaltOlvasok, kitalaltBeallitas, arMegjegyzes } = await import('./forras-allitas.js');
+const lf = 'Users who have a Microsoft 365 Copilot license can ask Copilot to create new files.';
+assert.equal(licencKell('> **In short:** Copilot can create Word files.\n\nUsers with a license can ask it.', lf).length, 1);
+assert.equal(licencKell('> **In short:** Copilot can create Word files if you have a Microsoft 365 Copilot license.', lf).length, 0);
+const bf = 'Shots that need an exact closing image still belong to Flux 3 Max. Black Forest Labs recommends 3 to 4 photos.';
+assert.equal(masAjanlja('Black Forest Labs points to its FLUX 3 Max model, which supports both.', bf).length, 1);
+assert.equal(masAjanlja('Picsart points to the FLUX 3 Max model.', bf).length, 0);
+assert.equal(masAjanlja('Black Forest Labs points to its FLUX 3 Max model.', 'Black Forest Labs suggests Flux 3 Max for that.').length, 0);
+assert.equal(kitaltOlvasok('This is the feature that surprises most people.', 'You can turn it on.').length, 1);
+assert.equal(kitalaltBeallitas("Turn automatic use on or off in that skill's settings.", 'You can turn automatic use on or off for each skill.').length, 1);
+assert.equal(kitalaltBeallitas('You can turn automatic use on or off for each skill.', 'x').length, 0);
+assert.equal(arMegjegyzes('See the pricing page. This article does not list prices.').length, 1);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
