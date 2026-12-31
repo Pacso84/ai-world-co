@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-30T22:17:07.795Z"
+    "updated": "2026-12-31T04:50:09.867Z"
   },
   "items": [
     {
@@ -99,8 +99,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-30T22:17:07.794Z",
-      "accessCount": 450,
+      "lastAccessed": "2026-12-31T04:50:09.866Z",
+      "accessCount": 451,
       "salience": 1,
       "tier": "hot"
     },
@@ -112,8 +112,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-30T22:17:07.794Z",
-      "accessCount": 447,
+      "lastAccessed": "2026-12-31T04:50:09.866Z",
+      "accessCount": 448,
       "salience": 1,
       "tier": "hot"
     },
@@ -142,8 +142,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-30T22:17:07.794Z",
-      "accessCount": 440,
+      "lastAccessed": "2026-12-31T04:50:09.866Z",
+      "accessCount": 441,
       "salience": 1,
       "tier": "hot"
     },
@@ -2059,8 +2059,8 @@
         "guide"
       ],
       "created": "2026-07-20T10:47:06.283Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 374,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 376,
       "salience": 1,
       "tier": "hot"
     },
@@ -3503,8 +3503,8 @@
         "guide"
       ],
       "created": "2026-07-24T02:05:34.262Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 384,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 386,
       "salience": 1,
       "tier": "hot",
       "repeats": 21,
@@ -6321,8 +6321,8 @@
         "guide"
       ],
       "created": "2026-08-18T00:56:35.435Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 407,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 409,
       "salience": 1,
       "tier": "hot",
       "repeats": 58,
@@ -6717,8 +6717,8 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 382,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 384,
       "salience": 1,
       "tier": "hot",
       "repeats": 26,
@@ -12120,8 +12120,8 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 104,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 106,
       "salience": 1,
       "tier": "hot",
       "repeats": 1,
@@ -12377,8 +12377,8 @@
         "guide"
       ],
       "created": "2026-12-01T12:58:00.813Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 75,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 77,
       "salience": 1,
       "tier": "hot"
     },
@@ -12407,8 +12407,8 @@
         "hold"
       ],
       "created": "2026-12-01T12:58:03.002Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 75,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 77,
       "salience": 1,
       "tier": "hot"
     },
@@ -12422,8 +12422,8 @@
         "hold"
       ],
       "created": "2026-12-02T18:36:51.307Z",
-      "lastAccessed": "2026-12-30T15:54:17.613Z",
-      "accessCount": 68,
+      "lastAccessed": "2026-12-31T04:48:50.893Z",
+      "accessCount": 70,
       "salience": 1,
       "tier": "hot"
     },
@@ -13615,6 +13615,51 @@
       "tags": [],
       "created": "2026-12-30T21:49:45.954Z",
       "lastAccessed": "2026-12-30T21:49:45.954Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798692577829427",
+      "scope": "guide",
+      "text": "Invented or unsupported, remove it: \"Once it is listening, you will see your spoken words appear in the text box as you talk.\" (Specific product behavior stated without any source)",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-31T04:49:37.829Z",
+      "lastAccessed": "2026-12-31T04:49:37.829Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798692577835818",
+      "scope": "guide",
+      "text": "Invented or unsupported, remove it: \"Common spoken punctuation includes \"comma,\" \"period,\" \"question mark,\" and \"new line\" for a new line.\" (Keyboard feature claim without any source)",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-31T04:49:37.835Z",
+      "lastAccessed": "2026-12-31T04:49:37.835Z",
+      "accessCount": 0,
+      "salience": 1,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798692577841534",
+      "scope": "guide",
+      "text": "Invented or unsupported, remove it: \"Most phone keyboards cannot guess punctuation perfectly, so you tell them what you want by saying the marks out loud.\" (Generalized claim about most keyboards, unsourced)",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2026-12-31T04:49:37.841Z",
+      "lastAccessed": "2026-12-31T04:49:37.841Z",
       "accessCount": 0,
       "salience": 1,
       "tier": "hot"

@@ -72,7 +72,8 @@
       ],
       "v": 2,
       "eles": true,
-      "optimised_at": "2026-12-05T16:50:45.000Z"
+      "optimised_at": "2026-12-05T16:50:45.000Z",
+      "iro": 3
     },
     "fact_verified_at": "2026-12-05T16:57:18.389Z",
     "fact_check_suspect": "A(z) 4. lépés egy „igény szerinti fájl backup” funkcióról ír, amely ideiglenes másolatokat készít a fájlokról, mielőtt a Gemini megváltoztatná őket - nem tudom megerősíteni, hogy ez a biztonsági funkció létezik a tényleges Mac alkalmazásban, mivel a számítógép-használat egy nagyon új képesség, és ni",
