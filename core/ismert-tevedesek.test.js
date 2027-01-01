@@ -932,6 +932,17 @@ await t('🍏 12-30: Apple Intelligence kitalált kapcsolói, Image Playground s
 });
 
 await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a régi cikkek valódi mondatai', () => {
+  // 2027-01-01: valódi mondatok a friss útmutatókból (új csevegés, videó-forgatókönyv)
+  van('uj-csevegesben-nincs-emlek', 'A fresh chat means the result depends only on what you send now.', 'en');
+  van('uj-csevegesben-nincs-emlek', 'Tapping it gives you a clean chat with no memory of past sessions.', 'en');
+  van('uj-csevegesben-nincs-emlek', 'The AI sees only what is in this conversation, so the facts have to be here.', 'en');
+  van('uj-csevegesben-nincs-emlek', 'Új csevegésben az eredmény csak attól függ, amit most elküldesz.', 'hu');
+  van('uj-csevegesben-nincs-emlek', 'En un chat nuevo, el resultado depende solo de lo que envíes ahora.', 'es');
+  nincs('In a new chat, the earlier conversation is out of view, but an assistant with memory turned on may still use details from past chats.', 'en');
+  van('video-eszkoz-nem-olvas-forgatokonyvet', 'The main limit: the video tool cannot read your whole script at once, so each shot must describe everything itself.', 'en');
+  van('video-eszkoz-nem-olvas-forgatokonyvet', 'A legfontosabb korlát: a videókészítő nem tudja egyszerre elolvasni a teljes forgatókönyvet, ezért minden jelenetnek önmagában kell leírnia mindent.', 'hu');
+  van('video-eszkoz-nem-olvas-forgatokonyvet', 'La principal limitación es que la herramienta de vídeo no puede leer todo el guion de una vez.', 'es');
+  nincs('Some tools accept a whole script and split it into scenes for you.', 'en');
   // 2027-01-01: valódi mondatok nyolc útmutatóból
   van('mi-nem-tud-uzenetet-kuldeni', 'The AI cannot send email for you, and it cannot see who is copied or what is attached unless you tell it.', 'en');
   van('mi-nem-tud-uzenetet-kuldeni', 'Az AI nem tud helyetted e-mailt küldeni, és azt sem látja, kit másoltál be.', 'hu');

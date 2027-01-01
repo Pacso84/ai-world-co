@@ -1409,6 +1409,26 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'uj-csevegesben-nincs-emlek',
+    leiras: '„Az új csevegésben az eredmény csak attól függ, amit most küldesz” / „nincs emléke a korábbi beszélgetésekről” — a ChatGPT és a Gemini memóriája korábbi csevegésekből is meríthet (help.openai.com Memory FAQ; support.google.com/gemini/answer/16598469; 2027-01-01).',
+    javitas: 'A new chat keeps the earlier conversation out of view, but an assistant with memory turned on may still use details from past chats. Never say a new chat has no memory or that the result depends only on what you send now.',
+    nyelvek: {
+      en: { mind: [/\b(?:fresh|new|clean) chat\b[^.]{0,60}\b(?:depends only on what you (?:send|type)|no memory of (?:past|earlier|previous))|\bAI sees only what is in this conversation\b/iu] },
+      hu: { mind: [/(?:csevegés|beszélgetés)\p{L}*[^.]{0,60}(?:csak attól függ, amit most|semmilyen korábbi munkamenethez nincs köze)|AI csak azt látja, ami ebben a beszélgetésben/iu] },
+      es: { mind: [/chat (?:nuevo|limpio)[^.]{0,40}(?:depende solo de lo que envíes|sin recuerdos de sesiones)|IA solo ve lo que aparece en esta conversación/iu] }
+    }
+  },
+  {
+    id: 'video-eszkoz-nem-olvas-forgatokonyvet',
+    leiras: '„A videókészítő nem tudja egyszerre elolvasni a teljes forgatókönyvet” — van, amelyik tudja (adobe.com/products/firefly/features/storyboard; invideo.io; 2027-01-01).',
+    javitas: 'Many video generators make one short clip per description, but some accept a whole script and split it into scenes. Do not say a video tool cannot read a whole script.',
+    nyelvek: {
+      en: { mind: [/\bvideo tool can(?:not|['’]t) read (?:your|the|a) whole script\b/iu] },
+      hu: { mind: [/videókészítő nem tudja egyszerre elolvasni a teljes forgatókönyvet/iu] },
+      es: { mind: [/herramienta de vídeo no puede leer todo el guion/iu] }
+    }
+  },
+  {
     id: 'mi-nem-tud-uzenetet-kuldeni',
     leiras: '„Az MI-asszisztens nem tud üzenetet / e-mailt küldeni helyetted” általánosan — több asszisztens már tud, ha összekötötted (Gemini–Gmail, Copilot–Outlook, Alexa+). Igaz csak adott eszközre (Duck.ai) — 2027-01-01.',
     javitas: 'Some assistants can send messages once connected to your account. Do not say an AI assistant cannot send it for you; write "you send it yourself" instead.',
