@@ -1328,13 +1328,13 @@
       "cim": "Cómo crear un cuestionario en Google Forms con Gemini",
       "leiras": "Help me create de Google Forms crea un cuestionario a partir de tu descripción y marca las respuestas correctas. Usa documentos, presentaciones o PDF de Drive.",
       "ujj": "aa9ecc154b29",
-      "at": "2027-01-01T05:13:12.818Z"
+      "at": "2027-01-01T12:18:46.012Z"
     },
     "hu": {
       "cim": "Így készíts kvízt a Google Formsban a Geminivel",
-      "leiras": "A Google Forms Segítség a létrehozáshoz funkciója leírásból kvízt készít, és beállítja a helyes válaszokat. Hivatkozz Drive-fájlokra is.",
+      "leiras": "A Google Forms Help me create funkciója a leírásod alapján kvízt készít, és beállítja a helyes válaszokat. Drive-fájlokra is hivatkozhatsz.",
       "ujj": "aa9ecc154b29",
-      "at": "2027-01-01T05:13:14.015Z"
+      "at": "2027-01-01T12:18:46.007Z"
     }
   },
   "ai-s-think-harder-button-what-reasoning-mode-does-and-when-you-need-it": {
@@ -8185,6 +8185,20 @@
       "leiras": "El DGX Spark de 64 GB de NVIDIA ejecuta modelos de IA sin la nube. Quién lo fabrica, qué modelos caben en él y para quién es de verdad.",
       "ujj": "5c22b42feb84",
       "at": "2027-01-01T12:13:42.391Z"
+    }
+  },
+  "how-to-run-stable-diffusion-on-your-computer-without-the-tech-headache": {
+    "hu": {
+      "cim": "Stable Diffusion telepítése Windowsra a Forge-dzsal",
+      "leiras": "Töltsd le a Forge egykattintásos csomagját, futtasd az update.bat és a run.bat fájlt, és add hozzá az SDXL-modellt. Mit tudjon hozzá a géped?",
+      "ujj": "9ed7db382c3e",
+      "at": "2027-01-01T12:18:45.949Z"
+    },
+    "es": {
+      "cim": "Instalar Stable Diffusion en Windows con Forge",
+      "leiras": "Descarga el paquete de un clic de Forge, ejecuta update.bat y run.bat y añade el modelo oficial SDXL. Qué necesita tu PC, paso a paso.",
+      "ujj": "9ed7db382c3e",
+      "at": "2027-01-01T12:18:45.986Z"
     }
   }
 }

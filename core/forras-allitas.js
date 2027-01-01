@@ -597,6 +597,10 @@ export const kockaszam = (md, forras) => (!String(forras || '').trim() ? [] : mo
 export const kerdesMinta = (md, forras) => (/\bask Gemini to [“"]show me[”"] or [“"]help me visualize[”"]/i.test(String(forras || '')) && !/help me visualize/i.test(String(md)) ? ['help me visualize'] : []);
 /** 37. adag: „Within a week, you’ll wonder how you managed without it”; „the single best habit you can build” */
 export const csodaIgeret = md => mondatok(md).filter(m => /\byou['’]ll wonder how you (?:ever )?managed without\b|\bthe single best (?:habit|thing|trick|way)\b/i.test(m));
+/** 38. adag: a Meet-cikk fél évvel a bevezetés után is türelmet kért: „July 22, 2026 … If you don’t see the folder yet, check again later” */
+export const regiBevezetes = (md, forras, ma = Date.now()) => torzs(md).split('\n').filter(s => { if (!/\b(?:roll(?:ing |s |ed )?out|rollout)\b/i.test(s) || !/\b(?:yet|check again|check back|try again later)\b/i.test(s)) return false; const d = [...s.matchAll(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/g)].map(x => Date.parse(x[0])); return d.length > 0 && Math.max(...d) < ma - 90 * 864e5; });
+/** 38. adag: a Forge ajánlott csomagja PyTorch 2.3.1-es, az 50-es sorozatú NVIDIA-kártyákhoz viszont a WebUI wikije szerint 2.7 kell; a cikk nem figyelmeztetett rá */
+export const ujKartya = md => (/\bPytorch 2\.[0-6](?:\.\d+)?\b/i.test(md) && !/\b50[- ]Series\b/i.test(md) ? ['50 Series'] : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -844,6 +848,8 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', kockaszam(md, forras), "The source does not give this number. Delete it:");
   j('SCOPE_WIDER', kerdesMinta(md, forras), "The source gives the exact words to use in the prompt. Tell the reader:");
   j('SCOPE_WIDER', csodaIgeret(md), "This is an empty promise. Delete it:");
+  j('SCOPE_WIDER', regiBevezetes(md, forras), "The rollout in this line ended months ago. Say that it has finished, and drop the \"check again later\" advice:");
+  j('SCOPE_WIDER', ujKartya(md), "NVIDIA 50 Series cards need PyTorch 2.7, and this package has an older one. Warn the reader:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

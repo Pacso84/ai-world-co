@@ -672,6 +672,12 @@ assert.equal(db('kerdesMinta', "Start with \"show me\" or \"help me visualize.\"
 assert.equal(db('csodaIgeret', "Within a week, you'll wonder how you managed without it.", ""), 1);
 assert.equal(db('csodaIgeret', "Use it for tasks you already do.", ""), 0);
 
+// 38. ADAG — a valódi hibás mondatok
+assert.equal(db('regiBevezetes', "- **Patience with the rollout.** The start date is July 22, 2026 for Rapid Release domains. If you don't see the folder yet, check again later.", ""), 1);
+assert.equal(db('regiBevezetes', "- **The rollout is over.** It ran in late July 2026.", ""), 0);
+assert.equal(db('ujKartya', "Choose CUDA 12.1 + Pytorch 2.3.1.", ""), 1);
+assert.equal(db('ujKartya', "Choose CUDA 12.1 + Pytorch 2.3.1. NVIDIA 50 Series cards need PyTorch 2.7.", ""), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

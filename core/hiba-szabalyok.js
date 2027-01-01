@@ -261,6 +261,8 @@ export const HIBA_SZABALYOK = Object.freeze({
   FACT_WRONG: { mi: "kitalált technikai érték", or: [F, 'kockaszam'], teszt: [FT, 'kockaszam'] },
   SOURCE_HAS_ANSWER: { mi: "nem írja meg a Google által megadott kérő szavakat", or: [F, 'kerdesMinta'], teszt: [FT, 'kerdesMinta'] },
   FACT_WRONG: { mi: "túlzó ígéret", or: [F, 'csodaIgeret'], teszt: [FT, 'csodaIgeret'] },
+  OUTDATED_UI: { mi: "rég lezárult bevezetésre hivatkozik, és várakozást kér", or: [F, 'regiBevezetes'], teszt: [FT, 'regiBevezetes'] },
+  LIMITS_MISSING: { mi: "nem írja meg, hogy a legújabb NVIDIA-kártyákhoz más csomag kell", or: [F, 'ujKartya'], teszt: [FT, 'ujKartya'] },
   DUPLICATE_LABEL: { mi: 'kétszer szereplő pont, bent felejtett jegyzet', or: [F, 'kettosCimke'], teszt: [FT, 'kettosCimke'] },
   PLAN_NOT_NAMED: { mi: 'nem írja meg, kinek (melyik csomagnak) jár', or: ['core/csomag-hiany.js', 'csomagHianyJelzes'], teszt: ['core/csomag-hiany.test.js', 'csomagHianyJelzes'] },
   SEO_FACT: { mi: 'a keresőleírás elavult vagy a cikkben nem szereplő tényt mond', or: ['core/seo-teny.js', 'seoTenyHibak'], teszt: ['core/seo-teny.test.js', 'SEO_LEJART'] },
