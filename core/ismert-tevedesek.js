@@ -1551,6 +1551,17 @@ export const TEVEDESEK = [
     leiras: 'Az „Amazon Quick” név: a termék neve 2026 novembere óta AWS Quick (aws.amazon.com/blogs/machine-learning/professional-work-deserves-professional-tools-meet-aws-quick: „we’re now AWS Quick”; a régi bejegyzéseket is átírták).',
     javitas: 'Write "AWS Quick". The old name may appear only once, as "formerly Amazon Quick".',
     nyelvek: { '*': { mind: [/(?<!(?:formerly|previously|korábban|korábbi nevén|antes|anteriormente) (?:called |known as |llamado )?)Amazon Quick(?![\p{L}])/iu] } }
+  },
+  {
+    id: 'lumo-fiok-kotelezo',
+    leiras: 'A Proton Lumo csak Proton-fiókkal használható — a súgó szerint fiók nélkül, vendégként is ingyenes; fiók csak a beszélgetések megőrzéséhez kell (lumo.proton.me; proton.me/support/lumo-getting-started; 2027-01-01, öt élő útmutatóban).',
+    javitas: 'Lumo works for free without an account (guest access at lumo.proton.me or in the app). A Proton Account is only needed to keep your chats: guest chats are erased when the session ends.',
+    szovegben: /(?<![\p{L}])Lum[oó]/u,
+    nyelvek: {
+      en: { mind: [/(?<![\p{L}])you need one (?:first|to (?:sign in|use Lumo))|^(?:start|begin) by (?:logging|signing) in to your Proton Account/iu] },
+      hu: { mind: [/^szükséged van rá a bejelentkezéshez és a Lum|(?:először|előbb) szükséged lesz egyre|^(?:kezdd azzal, hogy bejelentkezel|először jelentkezz be) a Proton-fiók/iu] },
+      es: { mind: [/^necesitas una para iniciar sesión y acceder a tus chats|así que (?:primero|antes) necesitas una|^empieza (?:iniciando|por iniciar) sesión en tu cuenta de Proton/iu] }
+    }
   }
 ];
 

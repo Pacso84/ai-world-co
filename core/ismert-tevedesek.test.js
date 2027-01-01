@@ -43,7 +43,7 @@ await t('📋 a lista ép: egyedi azonosító, magyar leírás forrással, csak 
   for (const x of TEVEDESEK) {
     assert.match(x.id, /^[a-z0-9-]+$/);
     assert.ok(x.leiras && /[áéíóöőúüű]/.test(x.leiras), x.id + ': nincs magyar leírás');
-    assert.match(x.leiras, /\.(com|ai|co|gov)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
+    assert.match(x.leiras, /\.(com|ai|co|gov|me)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
     for (const k of Object.keys(x.nyelvek)) assert.ok(k === '*' || NYELVEK.includes(k), x.id + ': ismeretlen nyelv ' + k);
   }
 });
@@ -1012,6 +1012,17 @@ await t('Amazon Quick: a mostani név AWS Quick, a régi csak „formerly” ut�
   van('amazon-quick-nev', 'Az Amazon Quick új AI-jóváhagyási funkciói', 'hu');
   van('amazon-quick-nev', 'Amazon Quick puede aprobar acciones rutinarias.', 'es');
   nincs('AWS Quick (formerly Amazon Quick) is an AI workspace for teams.', 'en');
+});
+
+await t('🦙 Proton Lumo: fiók nélkül is használható (2027-01-01, öt élő útmutató)', () => {
+  van('lumo-fiok-kotelezo', 'Open Lumo in your browser.\nA Proton Account. You need one to sign in and reach your chats with Lumo.', 'en');
+  van('lumo-fiok-kotelezo', 'Start by logging in to your Proton Account, then open Lumo from wherever Proton makes it available to you.', 'en');
+  van('lumo-fiok-kotelezo', 'Szükséged van rá a bejelentkezéshez és a Lumóval folytatott beszélgetéseid eléréséhez.', 'hu');
+  van('lumo-fiok-kotelezo', 'Kezdd azzal, hogy bejelentkezel a Proton-fiókodba, majd nyisd meg a Lumót.', 'hu');
+  van('lumo-fiok-kotelezo', 'Empieza iniciando sesión en tu cuenta de Proton y, después, abre Lumo.', 'es');
+  nincs('Proton says you can use Lumo for free without an account. If you want to come back to a chat later, sign in with a Proton Account first.', 'en');
+  nincs('A Lumo fiók nélkül is ingyen használható. Ha később vissza szeretnél térni egy beszélgetéshez, előbb jelentkezz be egy Proton-fiókkal.', 'hu');
+  nincs('Puedes usar Lumo gratis sin cuenta. Si quieres volver a un chat, inicia sesión antes con una cuenta de Proton.', 'es');
 });
 
 await t('🧾 minden tévedésnek van legalább egy pozitív példája ebben a tesztben', () => {
