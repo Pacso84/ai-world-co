@@ -103,6 +103,13 @@ t('🪧 rövid fejezetcím: az angol eredetivel SZÓ SZERINT egyező cím talál
   assert.match(src, /angolDarabok\(data\[ny\], ny, en\)/, 'a fordító átadja az angol eredetit');
 });
 
+t('🗣️ az Alexa-parancs magyarul is angol marad (2027-01-01), spanyolul és más eszköznél nem', () => {
+  const s = k => `---\ntitle: "Lista"\ntool: "${k}"\n---\n\n💬 Példa: mondd: „Alexa, what did I ask you to remember today about the launch?” (Alexa, mit kértem ma?)\n`;
+  assert.deepEqual(angolDarabok(s('Alexa+'), 'hu'), []);
+  assert.equal(angolDarabok(s('ChatGPT'), 'hu').length, 1);
+  assert.equal(angolDarabok(s('Alexa+'), 'es').length, 1);
+});
+
 t('🔌 a fordító minden futásban lefuttatja (korláttal, kihagyás-listával)', () => {
   const src = readFileSync(join(ROOT, 'agents', 'translator', 'agent.js'), 'utf-8');
   assert.match(src, /from '\.\.\/\.\.\/core\/forditas-javito\.js'/);

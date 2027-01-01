@@ -108,6 +108,15 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'supergrok-egyetlen-csomag', mi: "a SuperGrokot írja a fizetős csomagnak, pedig a mostani árlap más csomagneveket sorol",
     uz: "The current plan list has other names. Say \"paid plans\" without naming one:",
     fn: (md, s) => (/Grok/.test(md) ? mind(md, /\bA paid plan, SuperGrok\b/i) : []) },
+  { id: 'alexa-kek-fenyre-var', mi: "azt írja, hogy a kék fényre kell várni, mielőtt megszólítod az Echót; a kék fény azt jelenti, hogy Alexa már figyel",
+    uz: "The blue ring means Alexa is already listening, after the wake word. It is not a sign of standby:",
+    fn: md => (/\bEcho\b/.test(md) ? mind(md, /\bwait for the ring to turn blue before you speak\b|\bsoft \W{0,2}blue\W{0,2}; that means Alexa is ready\b/i) : []) },
+  { id: 'alexa-egyeni-muvelet-utolso', mi: "kötelezőnek írja, hogy az egyéni művelet a rutin végén álljon; az Amazon mostani súgója várakozó műveletet javasol",
+    uz: "The current help page allows actions after a custom action and suggests a wait action when they overlap:",
+    fn: md => mind(md, /\bcustom action\b[^.]*\b(?:has to|must) be the \W{0,2}last\b/i) },
+  { id: 'talalt-kepernyonev', mi: "a képernyő nevét találgatja („labeled something like”), tehát a lépés nincs megnézve",
+    uz: "Name the button exactly as the help page does, or describe what it does. Do not guess labels:",
+    fn: md => (/^tool:\s*"[A-Za-z]/m.test(md) ? mind(md, /\blabeled something like\b|\bone that sounds like \*\*/i) : []) },   // eszköz nélküli, általános útmutatóban a gomb neve tényleg eltérhet
   // — ÚJ SZABÁLY IDE —
 ];
 

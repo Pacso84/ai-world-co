@@ -1,7 +1,7 @@
 // Ismert félrefordítások (2026-12-31): minden sor a saját valódi hibás mondatával próbálja magát.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { SZOPAROK, angolPelda, rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from './fordito-szoparok.js';
+import { ketszerUgyanaz, SZOPAROK, angolPelda, rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from './fordito-szoparok.js';
 import { FAIL, shouldRetryTranslation } from './translation-guard.js';
 
 for (const p of SZOPAROK) {
@@ -15,6 +15,11 @@ assert.equal(rosszSzopar('title: What Dialects and Accents Mean', 'title: tájsz
 assert.ok(szoparokPrompt('es', 'everyday creators').includes('de a pie') && szoparokPrompt('es', 'x') === '');
 assert.ok(angolPelda('💬 Ejemplo: «Summarize the decisions in this meeting from the transcript in a short list.» (Úsalo solo con Copilot).'), 'a valódi hiba: 42. adag, Teams-összefoglaló');
 assert.equal(angolPelda('💬 Ejemplo: «Resume las decisiones de esta reunión en una lista breve.»\n💬 Ejemplo: si preguntó "Where are you from?", responde'), '');
+assert.ok(ketszerUgyanaz('di *"Alexa, recuerda que el lanzamiento del segundo trimestre se traslada al 12 de junio."* (Alexa, recuerda que el lanzamiento del segundo trimestre pasa al 12 de junio.)'), 'a valódi hiba: 48. adag');
+assert.equal(ketszerUgyanaz('mondd: „Alexa, add eggs to my shopping list.” (Alexa, tedd fel a tojást a bevásárlólistámra.)'), '');
+assert.equal(rosszSzopar('x', '💬 Példa: mondd: „Alexa, every weekday at 7 a.m., tell me the weather and read my calendar for the day in the kitchen.”', 'hu'), '');
+assert.ok(rosszSzopar('x', '💬 Ejemplo: di: "Alexa, every weekday at 7 a.m., tell me the weather and read my calendar for the day in the kitchen."', 'es'));
+assert.equal(rosszSzopar('say "Alexa, add eggs"', 'mondd: „Alexa, add [tétel] to my shopping list.” (Alexa, tedd fel…)', 'hu'), '');
 assert.equal(kettosNevuto('Novemberre már körülbelül minden hetedik videókérésen keresztülük érkezett.'), 'videókérésen keresztülük');
 assert.equal(kettosNevuto('Egy kapcsolaton keresztül érkezett, vagy rajtuk keresztül.'), '');
 assert.deepEqual(eltuntSugocim('check Google\'s Help Center article "Get started with Google Vids."', '„Kezdő lépések a Google Vids használatához” című cikkét'), ['Get started with Google Vids']);

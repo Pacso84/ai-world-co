@@ -47,6 +47,9 @@ p('meta-ai-szinkodolt-naptar', ["Meta AI will reply with a color-coded weekly ca
 p('kitalalt-szemelyes-tortenet', ["💬 Example: \"Make the tone more casual and add a personal story in tweet 3.\""], ["Use your own story or leave it out."]);
 p('x-szal-egy-beillesztes', ["Open a new tweet composer on X, paste the thread, and schedule or post it."], ["Paste the first tweet, then click the plus button to add the next one."]);
 p('supergrok-egyetlen-csomag', ["Grok is free to try. A paid plan, SuperGrok, adds higher limits."], ["Grok has a free plan with limited use. Paid plans include more."]);
+p('alexa-kek-fenyre-var', ["Use an Echo. Press the microphone button on top once and wait for the ring to turn blue before you speak."], ["Use an Echo. When you say \"Alexa,\" the light ring turns blue: Alexa is listening."]);
+p('alexa-egyeni-muvelet-utolso', ["One rule from Amazon's help: a custom action has to be the **last** action in a routine."], ["If two actions overlap, add a wait action after the custom action."]);
+p('talalt-kepernyonev', ["tool: \"Alexa+\"\nFind the section labeled something like \"When this happens\"."], ["Select **Add an event** and follow the steps in the app."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

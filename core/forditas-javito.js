@@ -32,6 +32,7 @@ export function angolDarab(s, nyelv, min = 3) {
   return e >= min && e > h * 2;
 }
 
+let alexaCikk = false;
 function keresKiveteleken(md, re, tipus, min, nyelv, ki, foglalt) {
   for (const m of md.matchAll(re)) {
     const szoveg = m.groups?.t ?? m[1];
@@ -40,6 +41,7 @@ function keresKiveteleken(md, re, tipus, min, nyelv, ki, foglalt) {
     if (!szoveg || szoveg.trim().length < 12) continue;
     if (foglalt.some(([a, b]) => start < b && end > a)) continue;      // már egy nagyobb darab része
     if (!angolDarab(szoveg, nyelv, min)) continue;
+    if (nyelv === 'hu' && alexaCikk && (tipus === 'prompt' || tipus === 'idézet')) { foglalt.push([start, end]); continue; }   // 2027-01-01: az Alexa nem tud magyarul
     foglalt.push([start, end]);
     ki.push({ tipus, szoveg, start, end });
   }
@@ -52,6 +54,9 @@ function keresKiveteleken(md, re, tipus, min, nyelv, ki, foglalt) {
 export function angolDarabok(md, nyelv, mdEn = '') {
   if (typeof md !== 'string' || !md || !HELYI[nyelv]) return [];
   const ki = [], foglalt = [];
+  // Az Alexa-útmutatóban a parancs SZÁNDÉKOSAN angol (utána zárójelben a jelentése). 11-10-én és 12-30-án ez a javító hét
+  // magyar útmutatóban magyarra fordította őket: „Alexa, mi van a bevásárlólistámon?” — erre az eszköz nem felel.
+  alexaCikk = /^tool:\s*["']?Alexa/m.test(md) || /\bAlexa nem (?:beszél|tud) magyarul/.test(md);
   // A kód-blokkok, a frontmatter címei és a fejezetcímek elöl: ezek a legnagyobb egységek.
   keresKiveteleken(md, /^title:\s*["']?(?<t>.+?)["']?\s*$/gm, 'cím', 2, nyelv, ki, foglalt);
   keresKiveteleken(md, /^subtitle:\s*["']?(?<t>.+?)["']?\s*$/gm, 'alcím', 3, nyelv, ki, foglalt);
