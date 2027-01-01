@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, rename
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { utmutatoE } from './guide-kind.js';
+import { frissPoszt } from './friss-poszt.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const olv = p => JSON.parse(readFileSync(p, 'utf-8'));
@@ -50,6 +51,8 @@ export function levetel({ root = ROOT, slug, utod = null, utodFajl = null }) {
   if (utod === slug) throw new Error('a cikk nem lehet a saját utódja: ' + slug);
   const j = olv(join(AD, fajl));
   const cim = ((String(j.article_markdown || '').match(/^title:\s*["']?(.+?)["']?\s*$/m) || [])[1]) || slug;
+
+  if (frissPoszt(j._meta)) console.warn(`⚠️ FRISS POSZT MUTAT RÁ: ${slug} — a Facebook-poszt linkjét át kell írni, különben 410-re visz`);
 
   // 1. a címlista ELŐBB íródik ki: félbeszakadt futásból se maradjon gazdátlan cím
   const tp = join(root, 'core', 'torolt-cimek-adat.js');

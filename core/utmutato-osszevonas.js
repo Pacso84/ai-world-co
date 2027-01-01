@@ -25,6 +25,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { utmutatoE } from './guide-kind.js';
 import { CSALAS_UTMUTATOK } from './csalas-oldal.js';
+import { frissPoszt } from './friss-poszt.js';
 import { levetel } from './levetel.js';   // 01-01: átirányítás 12-31 óta nincs → a levétel egy helyen
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -83,7 +84,7 @@ export function osszevonasiTerv(utmutatok) {
     if (csoport.length < 2) continue;
     const to = megtartott(csoport);
     for (const from of csoport) {
-      if (from === to || CSALAS_UTMUTATOK.includes(from.slug) || kizarva(from, to) || !hasonlo(from, to)) continue;   // csak KÖZVETLEN egyezés a megmaradóval
+      if (from === to || from.friss || CSALAS_UTMUTATOK.includes(from.slug) || kizarva(from, to) || !hasonlo(from, to)) continue;   // csak KÖZVETLEN egyezés a megmaradóval
       const pt = pontok(from, to);
       terv.push({ from, to, pont: pt.c + pt.b });
     }
@@ -131,7 +132,7 @@ function betolt({ hir = false } = {}) {
       const j = JSON.parse(readFileSync(join(ROOT, 'content', 'articles', f), 'utf-8')); const m = j._meta || {}; const md = j.article_markdown || '';
       if (!m.slug || (hir && utmutatoE(f, j))) continue;
       const cim = ((md.match(/^title:\s*["']?(.+?)["']?\s*$/m) || [])[1]) || m.slug;
-      ki.push({ f, slug: m.slug, cim, tool: m.tool || '', olv: olv.get(m.slug) || 0, olv60: olv60.get(m.slug) || 0, pub: m.published_at || '',
+      ki.push({ f, slug: m.slug, cim, friss: frissPoszt(m), tool: m.tool || '', olv: olv.get(m.slug) || 0, olv60: olv60.get(m.slug) || 0, pub: m.published_at || '',
         torzs: md.replace(/^---[\s\S]*?---/, '').slice(0, hir ? undefined : 1500) });
     } catch { /* sérült fájl */ }
   }

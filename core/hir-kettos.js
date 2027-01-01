@@ -25,6 +25,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeSourceUrl, normalizeSourceTitle, isOwnDomain, MIN_TITLE_KEY_LEN } from './source-lock.js';
 import { utmutatoE } from './guide-kind.js';
+import { frissPoszt } from './friss-poszt.js';
 import { levetel } from './levetel.js';   // 01-01: átirányítás 12-31 óta nincs → a levétel egy helyen
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,8 +51,9 @@ export function kettosTerv(hirek) {
   for (const csoport of cs.values()) {
     if (csoport.length < 2) continue;
     if (csoport.some((x) => x.csalas)) { kezi.push(csoport); continue; }
-    const [to, ...tobbi] = [...csoport].sort((a, b) => (b.olv || 0) - (a.olv || 0) || String(a.pub || '').localeCompare(String(b.pub || '')));
-    for (const from of tobbi) { if (ugyanaz(from, to)) parok.push({ from, to }); else kezi.push([to, from]); }
+    const [to, ...tobbi] = [...csoport].sort((a, b) => !!b.friss - !!a.friss || (b.olv || 0) - (a.olv || 0) || String(a.pub || '').localeCompare(String(b.pub || '')));
+    for (const from of tobbi) { if (from.friss && ugyanaz(from, to)) continue;   // friss poszt mutat rá: 14 nap múlva kerül sorra
+      if (ugyanaz(from, to)) parok.push({ from, to }); else kezi.push([to, from]); }
   }
   if (parok.length > MAX_FUTAS) return { terv: [], kezi: [...kezi, ...parok.map((p) => [p.to, p.from])] };
   return { terv: parok, kezi };
@@ -85,7 +87,7 @@ export async function fut({ root = ROOT, dry = false, kuld } = {}) {
     const m = j._meta || {};
     if (utmutatoE(f, j)) { if (m.guide_topic_id) temak.add(m.guide_topic_id); continue; }
     const cim = (String(j.article_markdown || '').match(/^title:\s*["']?(.+?)["']?\s*$/m) || [])[1] || m.slug;
-    hirek.push({ f, slug: m.slug, cim, eredeti: j.original_title, linkek: [m.source_link, ...(m.source_links || [])], pub: m.published_at, olv: olv.get(m.slug) || 0, csalas: !!m.csalas || m.type === 'csalas', tema: m.related_guide_topic });
+    hirek.push({ f, slug: m.slug, cim, eredeti: j.original_title, linkek: [m.source_link, ...(m.source_links || [])], pub: m.published_at, olv: olv.get(m.slug) || 0, csalas: !!m.csalas || m.type === 'csalas', tema: m.related_guide_topic, friss: frissPoszt(m) });
   }
   const { terv, kezi } = kettosTerv(hirek);
   console.log(`🔁 kettős hírek: ${hirek.length} hír átnézve · ${terv.length} összevonás · ${kezi.length} kézi${dry ? ' (PRÓBA — semmit nem írok)' : ''}`);
