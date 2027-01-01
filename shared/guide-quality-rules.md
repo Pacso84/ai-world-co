@@ -113,6 +113,8 @@ translation pipeline — keep them EXACTLY:
 - YAML frontmatter with `category: "guide"`.
 - `## Before you start`, then `## Step N — <short action>` headings,
   `## Common mistakes`, `## What this means for you`, `## Try it now`.
+- If the text says how many steps the guide has ("a five-step routine"), the
+  number must equal the number of `## Step N` headings.
 - `💬 Example:` marker for copyable examples.
 - US English, warm teaching voice, no clichés, facts from the official help
   article, sentences our own (never copy its wording), no "Source:" line, no external links.

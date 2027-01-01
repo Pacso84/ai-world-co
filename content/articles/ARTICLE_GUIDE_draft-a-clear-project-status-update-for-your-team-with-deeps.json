@@ -55,12 +55,12 @@
     },
     "social": true,
     "social_at": "2026-08-05T01:47:25.670Z",
-    "fact_checked_at": "2027-01-01T22:07:51.022Z",
+    "fact_checked_at": "2027-01-01T22:12:05.440Z",
     "fact_check_reason": "DeepSeek's web interface has changed over time — the specific URL and UI elements described may no longer be accurate. The guide should use more generic language about accessing the service.",
     "fact_check_removed": "The specific URL 'chat.deepseek.com' as the guaranteed access point; The exact 'New Chat' button name and location in the UI",
     "fact_check_count": 1,
     "fact_verified_at": "2026-12-28T04:37:46.583Z",
-    "manual_fix_note": "2027-01-01: a Ctrl+A az egész oldalt jelöli ki, nem az üzenetet; magyar helyesírás; a Mistral asszisztensének neve Vibe",
+    "manual_fix_note": "2027-01-01: hivatalos súgóoldalak a cikk termékállításaihoz",
     "javitott_hibak": [
       "KNOWN_FALSE_CLAIM"
     ],
@@ -68,6 +68,18 @@
       {
         "url": "https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe",
         "title": "Le Chat is now Vibe — Mistral Help Center"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+        "title": "Does ChatGPT tell the truth? — OpenAI Help Center"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/8590148-memory-faq",
+        "title": "Memory FAQ — OpenAI Help Center"
+      },
+      {
+        "url": "https://support.google.com/gemini/answer/13594961",
+        "title": "Gemini Apps Privacy Hub — Google Help"
       }
     ],
     "ellenorizve_at": "2027-01-01"

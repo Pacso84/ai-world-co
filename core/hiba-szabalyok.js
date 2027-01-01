@@ -24,6 +24,7 @@ export const HIBA_SZABALYOK = Object.freeze({
   DEFAULT_ON: { mi: '„csak ha bekapcsolják”, pedig van, akinél alapból be van kapcsolva', or: [F, 'alapbolBe'], teszt: [FT, 'alapbolBe'] },
   TRAINING_EXCEPTION: { mi: 'az adatkezelési ígéret kivétele kimaradt', or: [F, 'tanitasKivetel'], teszt: [FT, 'tanitasKivetel'] },
   SCREEN_PLACE: { mi: 'a forrásban nem szereplő hely a képernyőn', or: [F, 'kitalaltHely'], teszt: [FT, 'kitalaltHely'] },
+  STEP_COUNT_WRONG: { mi: 'más lépésszámot ígér az útmutató, mint ahány van', or: ['core/lepesszam-igeret.js', 'lepesszamElteres'], teszt: ['core/lepesszam-igeret.test.js', 'lepesszamElteres'] },
   CONTRADICTION: { mi: 'a cikk önmagának vagy a forrásnak ellentmond', or: ['core/ellentmondas.js', 'ellentmondasJavito'], teszt: ['core/ellentmondas.test.js', 'ellentmondasJavito'] },
   REGION_MISSING: { mi: 'kimaradt, hogy egy térségben (EU, EGT, UK) nem érhető el', or: [F, 'kimaradtTerseg'], teszt: [FT, 'kimaradtTerseg'] },
   PERMISSION_MISSING: { mi: 'kimaradt, hogy küldés vagy módosítás előtt engedélyt kér', or: [F, 'elmaradtJovahagyas'], teszt: [FT, 'elmaradtJovahagyas'] },

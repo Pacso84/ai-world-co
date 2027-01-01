@@ -1419,6 +1419,18 @@ export const TEVEDESEK = [
     nyelvek: { en: { mind: [LE_CHAT_SOR] }, hu: { mind: [LE_CHAT_SOR] }, es: { mind: [LE_CHAT_SOR] } }
   },
   {
+    id: 'masnapra-elfelejti',
+    leiras: '„Mire másnap visszatérsz, az asszisztens általában elfelejti a döntéseidet” — ugyanabban a csevegésben az előzmény megmarad; csak az új csevegés nem viszi át biztosan, és memóriával ott is emlékezhet (help.openai.com Memory FAQ; support.claude.com; 2027-01-01).',
+    javitas: 'A saved chat keeps its earlier messages. Say that a NEW chat may not know the decisions made in an old one.',
+    nyelvek: { en: { mind: [/next day, the assistant has usually forgotten/iu] }, hu: { mind: [/másnap visszatérsz, az asszisztens általában elfelejti/iu] }, es: { mind: [/día siguiente, el asistente normalmente ya ha olvidado/iu] } }
+  },
+  {
+    id: 'jegyzetapp-csak-a-keszuleken',
+    leiras: '„A jegyzetalkalmazásod csak a készülékeden van” — a legtöbb jegyzetapp felhőbe is szinkronizál (support.apple.com: Notes és iCloud; 2027-01-01).',
+    javitas: 'Notes apps often sync to the cloud. For private copies tell the reader to use a local file.',
+    nyelvek: { en: { mind: [/notes app, which lives only on your device/iu] }, hu: { mind: [/jegyzetalkalmazás\p{L}*, amely csak a készüléked/iu] }, es: { mind: [/aplicación de notas, que solo está en tu dispositivo/iu] } }
+  },
+  {
     id: 'sum-ures-cella-hiba',
     leiras: '„#REF!/#VALUE!: általában egy cella üres volt” — a SUM az üres cellát kihagyja; a #REF! törölt vagy felülírt cella, a #VALUE! szöveg vagy rejtett szóköz (support.microsoft.com; 2027-01-01).',
     javitas: 'SUM ignores empty cells. #REF! means a referenced cell was deleted or pasted over; #VALUE! means text or a hidden space where a number should be.',

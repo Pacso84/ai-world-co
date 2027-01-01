@@ -938,6 +938,13 @@ await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a ré
   van('uj-csevegesben-nincs-emlek', 'Tap **New chat** or **New conversation** so the AI has no leftover memory from earlier topics.', 'en');
   van('uj-csevegesben-nincs-emlek', 'Koppints az **Új beszélgetés** gombra, hogy az MI-nek ne maradjon memóriája korábbi témákról.', 'hu');
   van('uj-csevegesben-nincs-emlek', 'Toca **Nuevo chat** o **Nueva conversación** para que la IA no arrastre memoria de temas anteriores.', 'es');
+  van('masnapra-elfelejti', 'By the time you return the next day, the assistant has usually forgotten the decisions you made.', 'en');
+  van('masnapra-elfelejti', 'Mire másnap visszatérsz, az asszisztens általában elfelejti a korábbi döntéseidet.', 'hu');
+  van('masnapra-elfelejti', 'Cuando vuelves al día siguiente, el asistente normalmente ya ha olvidado las decisiones que tomaste.', 'es');
+  nincs('If you start a new chat the next day, the assistant may not know the decisions you made in the old one.', 'en');
+  van('jegyzetapp-csak-a-keszuleken', 'Paste it into your notes app, which lives only on your device.', 'en');
+  van('jegyzetapp-csak-a-keszuleken', 'Illeszd be a jegyzetalkalmazásodba, amely csak a készülékeden található.', 'hu');
+  van('jegyzetapp-csak-a-keszuleken', 'Pégalo en tu aplicación de notas, que solo está en tu dispositivo.', 'es');
   van('sum-ures-cella-hiba', "If you see #REF! or #VALUE! instead of a number, double-check the formula and the range — usually one cell was empty or the letters don't line up with your data.", 'en');
   van('sum-ures-cella-hiba', 'Ha #REF! vagy #VALUE! jelenik meg szám helyett, ellenőrizd duplán a képletet és a tartományt — általában egy cella üres volt.', 'hu');
   van('sum-ures-cella-hiba', 'Si ves #REF! o #VALUE! en lugar de un número, revisa la fórmula y el rango: normalmente una celda estaba vacía.', 'es');

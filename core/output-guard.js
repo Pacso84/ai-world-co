@@ -324,6 +324,9 @@ if (kozvetlenFuttatas(process.argv[1])) {
     if (alt) eredmeny.problems.unshift(alt);
     const kot = (await import('./kotojel-egyben.js')).kotojelEllenorzes(minden);   // 🔗 2027-01-01: „AI-” / „t” sortörés a magyar főcímben
     if (kot) eredmeny.problems.unshift(kot);
+    const lsz = await import('./lepesszam-igeret.js');   // 🔢 2027-01-01: „négylépéses rutin” öt lépéssel
+    const lep = lsz.lepesszamEllenorzes(lsz.cikkekLemezrol(ROOT));
+    if (lep) eredmeny.problems.unshift(lep);
     const ell = (await import('./ellenorizve.js')).ellenorizveNyelvHiba(minden);   // ✓ 12-31: az „Ellenőrizve” sor a lap nyelvén
     if (ell) eredmeny.problems.unshift(ell);
     const szerk = szerkesztoElrendezesEllenorzes(minden);   // 🪟 12-21: a /video-cutter szerkesztőablaka (csak a SZERKESZTO_BE ágon van mit nézni)
