@@ -1409,6 +1409,17 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'perplexity-kereses-instant-kredit',
+    leiras: 'Perplexity: „a keresés nem fogyaszt kreditet” kivétel nélkül — az új felületen az Instant váltja a Search módot, heti kerettel, és fizetős Pro csomagnál a keret után magától kreditből megy tovább (perplexity.ai/help-center 2026121508; 2027-01-01).',
+    javitas: 'Perplexity searches are credit-free only in the earlier layout with a separate Search option. In the new layout Instant replaces Search: it has a weekly allowance, and on paid Pro it then continues on credits. Mention Instant next to the claim.',
+    szovegben: /Perplexity/u,
+    nyelvek: {
+      en: { mind: [/\bsearch(?:es)?\b[^.]{0,40}\b(?:do(?:es)?n['’]t|do(?:es)? not|never) (?:use|cost|spend|consume)\b[^.]{0,15}\bcredits?\b/iu], nem: [/\bInstant\b/u] },
+      hu: { mind: [/keres[^.]{0,40}\bnem (?:használ|fogyaszt)[^.]{0,10} kredit/iu], nem: [/\bInstant/u] },
+      es: { mind: [/búsquedas?[^.]{0,40}\bno (?:gastan?|consumen?|usan?)[^.]{0,10} créditos?/iu], nem: [/\bInstant\b/u] }
+    }
+  },
+  {
     id: 'midjourney-nincs-kattintasonkenti-kredit',
     leiras: 'Midjourney: „minden kattintás egy kreditet használ el” — a Midjourney nem kreditet, hanem Fast (GPU-) időt számol (docs.midjourney.com, Comparing Midjourney Plans; 12-30).',
     javitas: 'Midjourney does not charge a credit per click. Plans include Fast (GPU) time; each job uses some of it. Don\'t write about credits for Midjourney.',

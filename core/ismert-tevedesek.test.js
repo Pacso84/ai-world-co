@@ -932,6 +932,10 @@ await t('🍏 12-30: Apple Intelligence kitalált kapcsolói, Image Playground s
 });
 
 await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a régi cikkek valódi mondatai', () => {
+  // 2027-01-01: a kreditcikk valódi régi mondatai (az Instant bevezetése óta hiányosak)
+  van('perplexity-kereses-instant-kredit', 'Regular Perplexity searches do not use credits.', 'en');
+  van('perplexity-kereses-instant-kredit', 'A Perplexity hagyományos keresése nem használ kreditet.', 'hu');
+  van('perplexity-kereses-instant-kredit', 'Las búsquedas normales de Perplexity no gastan créditos.', 'es');
   van('perplexity-spaces-uj-neve-projects', 'By the end of this guide, you will know how to use Perplexity Spaces to group your searches, upload files, and keep your projects beautifully organized.', 'en');
   van('perplexity-spaces-uj-neve-projects', 'In Perplexity, these folders are called **Spaces** (formerly known as Collections).', 'en');
   van('perplexity-spaces-uj-neve-projects', 'A Perplexity-ben ezeket a mappákat **Spaces**-nek (korábban Collections) nevezik.', 'hu');
