@@ -29,6 +29,9 @@ export const PB_SLUG = 'prompt-builder';
 /** Két reklám között legalább ennyi nap: 2,5 → a napi 3 futás miatt felváltva 2 és 3 nap. */
 export const PB_SZUNET_NAP = 2.5;
 
+/** Kampány alatt a dátum dönt; ez csak a csúszás utáni torlódást fogja meg (az első videó 01-02-án 12-31 este után ~1,3 nappal jön). */
+export const KAMPANY_SZUNET_NAP = 1;
+
 /** Az eszköz oldala — ide visz a leírás linkje. */
 export const PB_UT = '/prompt-builder';
 
@@ -60,19 +63,23 @@ const nap = (iso) => (typeof iso === 'string' && iso.length >= 10) ? iso.slice(0
  * Menjen-e MOST Promptépítő-reklám? Tiszta függvény (a teszt nem fájlokon át kérdez).
  * • kapcsoló BE · • NEM a csomag-reklám napja (vasárnap), és ma nem ment csomag-reklám
  *   (egy napon EGY reklám-Reel) · • ma még nem ment · • eltelt a szünet.
- * @param {{now?:number, utolso?:string, packsUtolso?:string, be?:boolean}} o
+ * 📣 `kampany` = a soros kampány-videó legkorábbi napja (core/vago-reel.js kampanyNap): akkor a DÁTUM dönt; ha egy nap
+ *   kimaradt, a csúszó videó után is marad legalább 1 nap.
+ * @param {{now?:number, utolso?:string, packsUtolso?:string, be?:boolean, kampany?:string}} o
  */
-export function pbReelKell({ now = Date.now(), utolso = '', packsUtolso = '', be = PB_REEL_BE } = {}) {
+export function pbReelKell({ now = Date.now(), utolso = '', packsUtolso = '', be = PB_REEL_BE, kampany = '' } = {}) {
   if (!be) return { kell: false, ok: 'kikapcsolva (PB_REEL_BE)' };
   const d = new Date(now);
   const ma = d.toISOString().slice(0, 10);
   if (d.getUTCDay() === PROMO_NAP) return { kell: false, ok: 'ma a csomag-reklám napja van' };
   if (nap(packsUtolso) === ma) return { kell: false, ok: 'ma már ment csomag-reklám' };
   if (nap(utolso) === ma) return { kell: false, ok: 'ma már ment Promptépítő-reklám' };
+  if (kampany && ma < kampany) return { kell: false, ok: 'a szerkesztő-kampány következő videója ' + kampany + '-án megy' };
+  const szunet = kampany ? KAMPANY_SZUNET_NAP : PB_SZUNET_NAP;
   if (utolso) {
     const eltelt = (now - Date.parse(utolso)) / 86400000;
     // olvashatatlan időbélyeg (NaN) NEM némítja el örökre a csatornát
-    if (Number.isFinite(eltelt) && eltelt < PB_SZUNET_NAP) return { kell: false, ok: 'csak ' + eltelt.toFixed(1) + ' nap telt el az előző óta' };
+    if (Number.isFinite(eltelt) && eltelt < szunet) return { kell: false, ok: 'csak ' + eltelt.toFixed(1) + ' nap telt el az előző óta' };
   }
   return { kell: true, ok: '' };
 }

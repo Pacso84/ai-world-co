@@ -453,7 +453,8 @@ export async function renderMotionReel(szegmensek, { out, workDir, kepUt = '', s
   // 2) képkockák
   // 🎬 12-27: `jelenet` = az EGYSÉGES arculat (core/egyseges-reel.js) — minden éles videó ezt kapja; a sablonok csak visszakapcsoláshoz
   let kocka;
-  if (jelenet?.vilag) { kocka = await (await import('./reel-vilagok.js')).vilagRajzolo(sharp, iv, jelenet); sablon = 'vilag-' + jelenet.vilag; }   // 🎨 12-28: hat kinézet felváltva
+  if (jelenet?.demo) { kocka = await (await import('./reel-demo.js')).demoRajzolo(sharp, iv, jelenet); sablon = 'demo-' + jelenet.demo; }   // 👆 01-02: szerkesztő-bemutató
+  else if (jelenet?.vilag) { kocka = await (await import('./reel-vilagok.js')).vilagRajzolo(sharp, iv, jelenet); sablon = 'vilag-' + jelenet.vilag; }   // 🎨 12-28: hat kinézet felváltva
   else if (jelenet) { kocka = await (await import('./egyseges-reel.js')).egysegesRajzolo(sharp, iv, jelenet); sablon = 'egyseges'; }
   else {
     const hatter = await hatterKeszito(sharp, sablon, kepUt);
@@ -587,6 +588,17 @@ async function main() {
         rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
         console.log(`✅ pb-minta-${nP}-${cel}.mp4 — ${r.seconds.toFixed(1)} mp`);
       } catch (e) { hiba++; console.log('💥 pb-minta: ' + e.message.slice(0, 300)); }
+      continue;
+    }
+    // 👆 Szerkesztő-bemutató minta (2027-01-02): „demo-minta:kutya|video|siraly”
+    if (kulcs === 'demo-minta') {
+      try {
+        const { demoReel } = await import('./reel-demo.js');
+        if (dry) continue;
+        const r = await demoReel(sab, { out: join(kiDir, 'demo-' + sab + '.mp4'), workDir: join(kiDir, '.munka-' + n), nema, csakKockak });
+        rmSync(join(kiDir, '.munka-' + n), { recursive: true, force: true });
+        console.log('✅ demo-' + sab + ' — ' + r.seconds.toFixed(1) + ' mp · hang: ' + (r.felolvaso || '-'));
+      } catch (e) { hiba++; console.log('💥 demo-minta: ' + e.message.slice(0, 300)); }
       continue;
     }
     // ✂️ Videóvágó-reklám minta (2026-12-16): „vago-minta:0…2” = a három nyitás, ugyanazon az úton, mint élesben

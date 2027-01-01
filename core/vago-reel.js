@@ -15,6 +15,7 @@
 // ===================================================================
 import { tordel } from './short-video.js';
 import { AI_JELOLES } from './social-text.js';
+import { demoKepUtak, demoTablak } from './reel-demo.js';
 import { PB_CELOK, PB_SLUG, PB_UT, pbCel, pbKartyak, pbKepUtak, pbTemak, pbCaption } from './pb-reel.js';
 
 export const VAGO_REEL_BE = true;   // ✅ BE 2026-12-16 (user a három mintavideó után: „legyen!”) — KI: false
@@ -66,12 +67,33 @@ export function vagoCaption({ site = 'https://aiworldhq.com', i = 0 } = {}) {
   return `${vagoTorzs(i)}\n\n👉 ${String(site).replace(/\/$/, '')}${VAGO_REEL_UT}\n\n${AI_JELOLES}`;
 }
 
+// ── 📣 EGYHETES KAMPÁNY (user 2027-01-01: „menjen ki 3 naponta egy hétig! Lehet hogy kéne egy kis reklám!”) ──
+// A sáv 11–13. videója mind a szerkesztőé, mozgó bemutatóval (core/reel-demo.js), a megadott napokon; utána magától
+// visszaáll a Promptépítő ↔ szerkesztő váltás. Az időzítést a pbReelKell kérdezi (kampanyNap). KI: KAMPANY_BE = false.
+export const KAMPANY_BE = true;
+const MINTA = 'The sample pictures were made with AI, and the edits were done in the editor itself.';
+export const KAMPANY = { elso: 11, videok: [
+  { nap: '2027-01-02', demo: 'kutya', torzs: 'Messy background in your photo? Tap the subject, take the background out and put a new picture behind it. The free photo editor (beta) in our Creator Workshop runs in your browser, so your photo never leaves your device. ' + MINTA },
+  { nap: '2027-01-05', demo: 'video', torzs: 'Too many pauses in your video? The free video editor (beta) in our Creator Workshop finds them and cuts them out, then adds AI captions you can fix word by word. For videos up to 3 minutes. It runs in your browser, so your video never leaves your device.' },
+  { nap: '2027-01-08', demo: 'siraly', torzs: 'A bird in your perfect photo? Tap it, erase it, and the editor fills the gap. The free photo editor (beta) in our Creator Workshop runs in your browser, so your photo never leaves your device. ' + MINTA }
+] };
+const kampanyVideo = (s, be = KAMPANY_BE) => (be && KAMPANY.videok[s - KAMPANY.elso]) || null;
+/** A soron következő kampány-videó legkorábbi napja (ÉÉÉÉ-HH-NN), vagy '' ha ez a sorszám nem a kampányé. */
+export const kampanyNap = n => (VAGO_REEL_BE && kampanyVideo(Number(n))?.nap) || '';
+
 /**
  * MELYIK ESZKÖZ JÖN? Az egyetlen hely, ahol a sáv megoszlik — a gyártó, a Facebook- és a Buffer-küldő is ezt kérdezi.
  * A Promptépítő célja páros n-nél (n/2 + 2): így a 12-16-ig még nem látott „fix” jön elsőként (n=6), utána sorban a többi.
  */
-export function reklamReel(n = 0, { be = VAGO_REEL_BE } = {}) {
+export function reklamReel(n = 0, { be = VAGO_REEL_BE, kampany = KAMPANY_BE } = {}) {
   const s = Math.max(0, Math.floor(Number(n) || 0));
+  const k = be ? kampanyVideo(s, kampany) : null;
+  if (k) {
+    const cards = demoTablak(k.demo);
+    return { eszkoz: 'vago', nev: 'Szerkesztő-bemutató', slug: VAGO_SLUG, ut: VAGO_REEL_UT, cel: 'demo-' + k.demo, demo: k.demo, cards, torzs: k.torzs,
+      kepUtak: () => demoKepUtak(k.demo), temak: cards.map(() => /\b(photo\w*|video\w*)\b/i),
+      caption: `${k.torzs}\n\n👉 https://aiworldhq.com${VAGO_REEL_UT}\n\n${AI_JELOLES}` };
+  }
   if (be && s % 2 === 1) {
     const i = (s - 1) / 2;
     const { cards, cel } = vagoKartyak(i);

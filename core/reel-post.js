@@ -918,9 +918,9 @@ async function prepareReel(ROOT, join) {
   // (egy napon egy reklám-Reel) — ezért csak akkor nézzük, ha a fenti ág nem lépett működésbe.
   if (!(kellPromo.kell || maMarPromo)) {
     const pbMod = await import('./pb-reel.js');
-    const { reklamReel } = await import('./vago-reel.js');   // ✂️ 12-16: felváltva Promptépítő / Videóvágó
+    const { reklamReel, kampanyNap } = await import('./vago-reel.js');   // ✂️ 12-16: felváltva Promptépítő / Videóvágó
     const pbA = pbAllapot(ROOT, join, readFileSync);
-    const kellPb = pbMod.pbReelKell({ now: Date.now(), utolso: pbA.utolso, packsUtolso: promoA.utolso });
+    const kellPb = pbMod.pbReelKell({ now: Date.now(), utolso: pbA.utolso, packsUtolso: promoA.utolso, kampany: kampanyNap(pbA.n) });
     const maMarPb = pbMod.PB_REEL_BE && maiPromo(pbA.utolso);
     if (!kellPb.kell && !maMarPb) console.log('💤 Promptépítő-reklám: ' + kellPb.ok);
     if (kellPb.kell || maMarPb) {
@@ -938,7 +938,13 @@ async function prepareReel(ROOT, join) {
         mkdirSync(kiDirB, { recursive: true });
         const kepUtakB = rk.kepUtak({ ROOT, join, existsSync })   // az eszköz saját képernyői; tartalék: borítók
           || promoKepUtak({ ROOT, join, fs: { readdirSync, readFileSync, existsSync }, db: cards.length, temak: rk.temak });
-        const rb = await renderVideo(cards, { out: utvonalB, workDir: join(ROOT, '.video-munka'), kepUtak: kepUtakB });
+        // 👆 2027-01-02: a kampány videói mozgó bemutatók (core/reel-demo.js); ha az elakad, ugyanaz a mese álló táblákon megy ki
+        let rb = null;
+        if (rk.demo) {
+          try { rb = await (await import('./reel-demo.js')).demoReel(rk.demo, { out: utvonalB, workDir: join(ROOT, '.video-munka') }); }
+          catch (e) { console.log('   ⚠️ a mozgó bemutató nem készült el, álló táblák jönnek: ' + String(e?.message || e).slice(0, 200)); }
+        }
+        if (!rb) rb = await renderVideo(cards, { out: utvonalB, workDir: join(ROOT, '.video-munka'), kepUtak: kepUtakB });
         try { rmSync(join(ROOT, '.video-munka'), { recursive: true, force: true }); } catch { /* */ }
         console.log('   ✅ ' + rb.seconds.toFixed(1) + ' mp');
         if (!maMarPb) {

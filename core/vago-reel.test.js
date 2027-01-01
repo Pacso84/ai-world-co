@@ -14,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const olvas = p => readFileSync(join(ROOT, ...p.split('/')), 'utf-8').replace(/\r\n/g, '\n');
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
-const be = { be: true };
+const be = { be: true, kampany: false };   // a rendes váltás; a 01-02…01-08-i kampányt a core/reel-demo.test.js nézi
 
 console.log('\n🧪 vago-reel');
 
