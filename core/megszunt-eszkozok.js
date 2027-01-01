@@ -53,6 +53,14 @@ export const MEGSZUNT_ESZKOZOK = [
     minta: /\bOpenAI(?:['’]s)?\s+Agent\s?Builder\b/i,
     datum: '2026-11-30',
     forras: 'https://platform.openai.com/docs/deprecations'
+  },
+  {
+    // 43. adag: a Gem-útmutató 2027-01-01-jén is a New Gem gombot tanította, pedig a személyes fiókokból 12-17-én eltűnt.
+    // Kis-nagybetű számít: a „hidden gem” nem ez. Helyette: készségek (Gemini skills).
+    nev: 'Gemini Gems',
+    minta: /\b[Gg]emini [Gg]ems?\b|\bGems? (?:in|for|on) (?:Google )?Gemini\b|\b(?:[Aa]|[Yy]our|[Nn]ew|[Cc]ustom) Gems?\b/,
+    datum: '2026-12-17',
+    forras: 'https://support.google.com/gemini/answer/18560919'
   }
 ];
 

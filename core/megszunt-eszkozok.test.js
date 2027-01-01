@@ -44,6 +44,13 @@ t('🪦 Egyedi GPT-téma kiszűrve (2026-12-11-én kivezetik) — a GPT-5 / Chat
   assert.equal(megszuntTema({ tool: 'ChatGPT Projects', title: 'Keep a project folder in ChatGPT' }), null);
 });
 
+t('🪦 Gemini Gem-téma kiszűrve (2026-12-17) — a készségek és a „hidden gem” NEM', () => {
+  assert.equal(megszuntTema({ tool: 'Gemini', title: 'How to Set Up a Gemini Gem as a Reusable Helper for One Recurring Task' })?.nev, 'Gemini Gems');
+  assert.ok(megszuntTema({ tool: 'Gemini', title: 'Build a Gem for meal plans' }));
+  assert.equal(megszuntTema({ tool: 'Gemini', title: 'How to save a recurring task as a Gemini skill' }), null);
+  assert.equal(megszuntTema({ tool: 'Gemini', title: 'Find a hidden gem for your weekend trip' }), null);
+});
+
 t('📜 VALÓDI témalista: egyetlen ChatRTX-téma sem vár írásra', () => {
   const topics = JSON.parse(readFileSync(new URL('../guides/guide-topics.json', import.meta.url), 'utf-8')).topics;
   const varo = topics.filter(x => !['done', 'removed'].includes(x.status) && megszuntTema(x));

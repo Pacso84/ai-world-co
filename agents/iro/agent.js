@@ -354,6 +354,9 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     State a plan, age, account or country requirement only if the help page names it, and give the limit for each plan when it differs by plan.
+     When the help page names a screen or a product differently than an older article does, use the help page's current name and place.
+     If a feature was replaced, write the guide about its replacement and say in one sentence what happened to the old one.
      When a help page gives different paths for Windows, Mac or phone, name the system for each path. Never write "in some versions".
      When a setting is locked, preset or limited, say exactly which setting it is and what the reader can still change.
      Do not suggest a test that the help page advises against (for example a meeting shorter than its recommended minimum).

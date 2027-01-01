@@ -39,6 +39,18 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'mac-windows-egyes-valtozat', mi: "„egyes verziókban” áll ott, ahol a súgó pontosan megmondja, hogy Windows vagy Mac",
     uz: "The help page names the system (Windows or Mac) for each path. Name it too instead of \"in some versions\":",
     fn: (md, s) => (van(s, /turn it on in Mac\b/i) ? mind(md, /\bIn some versions\b[^.]*\bWhat.s New\b/i) : []) },
+  { id: 'perplexity-fajlmeret', mi: "egyetlen 40 MB-os fájlkorlátot ír, pedig a súgó csomagonként más méretet ad meg",
+    uz: "The help page gives a different file size limit per plan (25 MB on Free, 50 MB on Pro and Max). Give the limit for each plan:",
+    fn: (md, s) => (van(s, /\b50 ?MB\b/) && !van(s, /\b40 ?MB\b/) ? mind(md, /\b40 ?MB\b/) : []) },
+  { id: 'fizetos-csomag-kitalalt', mi: "a súgóra hivatkozva fizetős csomagot ír elő, pedig a súgó ilyet nem ír",
+    uz: "The help page does not require a paid plan for this feature. Remove the requirement and list only the conditions the page names:",
+    fn: (md, s) => (!s || van(s, /(?:need|require|must have|available (?:to|for|with|on))[^.]{0,80}(?:subscription|subscriber|Google AI (?:Plus|Pro|Ultra|plan))/i) ? [] : mind(md, /\bhelp (?:center|page|article) says\b[^.]*\bneeds? an? [^.]*\bsubscription\b/i)) },
+  { id: 'zapier-iranyitopult-epito', mi: "a Zapier AI-szerkesztőjét az irányítópult tetejére teszi, pedig a Zap-szerkesztő tetején van, és Copilot a neve",
+    uz: "The Zapier Copilot prompt box is at the top of the Zap editor in a new Classic Zap, not on the dashboard. Use the current name and place:",
+    fn: (md, s) => (van(s, /at the top of the Zap editor/i) ? mind(md, /\b(?:top of your dashboard|from your dashboard)\b[^.]*|\bAI-powered Zap builder\b/i) : []) },
+  { id: 'gem-letrehozas-megszunt', mi: "Gem létrehozását tanítja, pedig a személyes fiókokból 2026-12-17-én eltűntek a Gemek",
+    uz: "Google removed Gems from personal Gemini accounts on December 17, 2026; skills replaced them (Customize, Skills, Create). Describe skills instead:",
+    fn: md => mind(md, /\bclick \*{0,2}New Gem\b|\*{0,2}Settings\*{0,2},? then \*{0,2}Gems\b|\bopen your Gems\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 
