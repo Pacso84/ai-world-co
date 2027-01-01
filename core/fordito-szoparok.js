@@ -151,7 +151,10 @@ export const SZOPAROK = Object.freeze([
   { en: /\bStudy Mode\b/i, nev: 'Study Mode (ChatGPT)', l: 'es', rossz: /Modo Estudio/, jo: 'Modo de estudio (a ChatGPT spanyol neve)', pelda: 'el Modo Estudio de ChatGPT' },
   { en: /\bpitch\b/i, nev: 'pitch (ajánlat)', l: 'hu', rossz: /eladással vagy pályázással/i, jo: 'eladsz vagy ajánlatot mutatsz be', pelda: 'Ha eladással vagy pályázással foglalkozol' },
   { en: /\bAnyone who\b/i, nev: 'Anyone who', l: 'hu', rossz: /\bAki, aki\b/, jo: 'Aki', pelda: 'Aki, aki valaha nézett már' },
-  { en: /\bpage or part of one\b/i, nev: 'a page or part of one', l: 'es', rossz: /una página completa o solo una parte/i, jo: 'la parte visible de la página o una zona', pelda: 'Capturar una página completa o solo una parte' }
+  { en: /\bpage or part of one\b/i, nev: 'a page or part of one', l: 'es', rossz: /una página completa o solo una parte/i, jo: 'la parte visible de la página o una zona', pelda: 'Capturar una página completa o solo una parte' },
+  { en: /\btown halls?\b/i, nev: 'town hall (céges)', l: 'hu', rossz: /városi fórum/i, jo: 'céges nagygyűlés', pelda: 'Ha egy céges városi fórumot nézel' },
+  { en: /\boverflow menu\b/i, nev: 'overflow menu', l: 'hu', rossz: /túlcsordulás/i, jo: 'a hárompontos menü', pelda: 'a túlcsordulás menüben' },
+  { en: /\bbrain-?dump\b/i, nev: 'brain-dump', l: 'es', rossz: /Brainstorming/, jo: 'lluvia de ideas', pelda: 'un Brainstorming largo' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

@@ -525,6 +525,26 @@ export const hovaTerVissza = (md, forras) => (/\b(?:picks up|continues|resumes)(
 export const leiratMentes = (md, forras) => { const x = String(forras || '').match(/[^.]*\b(?:saves? every (?:session|conversation)|every question is saved|each session is (?:saved|stored))\b[^.]*/i); return x && !/\b(?:transcripts?|saves?|saved|stores?|stored|records?|recorded)\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
 /** 33. adag: a Picsart Capture & Create mentéséhez és az AI-hoz Picsart-fiók kell; a cikk nem írta */
 export const fiokKell = (md, forras) => { const x = String(forras || '').match(/\bYou need an? (?:connected )?[A-Z]\w+ account\b[^.]*/); return x && !/\baccount\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
+/** 34. adag: Meet: a feltétel az, hogy mindkettőre meghívtak; a cikk „two separate meeting links”-et és két meghívót követelt */
+export const ketLink = (md, forras) => (!String(forras || '').trim() || /\btwo (?:separate |distinct |different )?(?:links?|invitations?|invites?)\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\btwo (?:separate |distinct |different )?(?:meeting )?(?:links?|invitations?|invites?)\b/i.test(m.replace(/\*/g, ''))));
+/** 34. adag: Workspace skills: a forrás tetején „Update (November 9, 2026): … starting rolling out”; a cikk még elhalasztottnak írta */
+export const frissitesKimaradt = (md, forras) => (/\bUpdate \([A-Z][a-z]+ \d{1,2}, 20\d\d\)[^.]*\b(?:start\w* rolling out|now available|has launched|complete)/.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:delayed|postponed|on hold) (?:until|for)\b/i.test(m)) : []);
+/** 34. adag: a Picsart Captions csomópontja legfeljebb 5 perces, 50 MB-os MP4/MOV fájlt fogad; a cikk nem írta */
+export const fajlKorlat = (md, forras) => { const x = String(forras || '').match(/\bInput: [^.]*?\bup to (\d+) minutes? and (\d+) ?MB\b/i); return x && !(new RegExp('\\b' + x[2] + ' ?MB').test(torzs(md)) && new RegExp('\\b' + x[1] + '[ -]minutes?').test(torzs(md))) ? [x[0]] : []; };
+/** 34. adag: a Picsart Reshoot 4–30 másodperces klipet fogad; a cikk nem írta */
+export const klipTartomany = (md, forras) => { const x = String(forras || '').match(/\bClip length (\d+) to (\d+) seconds\b/i); return x && !new RegExp('\\b' + x[1] + '(?: to | and |[-–])' + x[2] + '[- ]seconds?').test(torzs(md)) ? [x[0]] : []; };
+/** 34. adag: „aren't something I can map out step by step”, „I'll be honest: the announcement doesn't say”: az író a hiányos olvasást magyarázza */
+export const enNemTudom = md => mondatok(md).filter(m => /\b(?:are|is)(?: not|n['’]t) something I can\b|\bI['’]ll be honest\b|\bI['’]m working from\b|\bmy source\b|\bI (?:can['’]t|cannot|couldn['’]t) (?:map|confirm|tell|find)\b/i.test(m.replace(/["“][^"”]*["”]/g, '')) && !/^\s*(?:💬|>|-?\s*\*?["“])/.test(m));
+/** 34. adag: „doesn't list the 30 styles by name”: a forrás megnevezi a Buzz, Magazine, Neon… stílust */
+export const stilusNevek = (md, forras) => (/\b(?:styles?|templates?|presets?|voices?),? (?:such as|like|including) [A-Z]\w+, [A-Z]/.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:does(?: not|n['’]t)|do(?: not|n['’]t)) (?:list|name)\b[^.]*\b(?:styles?|templates?|presets?|voices?)\b/i.test(m)) : []);
+/** 34. adag: „Gemini doesn't remember past conversations once you close them”: bejelentkezve, bekapcsolt History mellett a Google menti a beszélgetéseket */
+export const geminiElozmeny = md => (/\bGemini\b/.test(md) ? mondatok(md).filter(m => /\bGemini (?:doesn['’]t|does not|won['’]t) (?:remember|save|keep)\b[^.]*\b(?:conversations?|chats?)\b/i.test(m) || /\bAssuming Gemini remembers past chats\b/i.test(m)) : []);
+/** 34. adag: a Gemini alkalmazásait a Customize > Connectors alatt kell összekötni; a cikk „Settings… Apps, sometimes labeled Extensions”-t írt */
+export const geminiOsszekotok = md => (/\bGemini\b/.test(md) ? mondatok(md).filter(m => /\bApps\b[^.]*\bsometimes labell?ed\b[^.]*\bExtensions\b/i.test(m.replace(/\*/g, '')) || (/\bSettings → Apps\b/.test(m.replace(/\*/g, '')) && /\b(?:toggles?|Gmail|Drive)\b/i.test(m))) : []);
+/** 34. adag: „Samsung is investing seriously in on-device translation”: a forrás nem írja, hogy a fordítás a készüléken fut */
+export const eszkozonFordit = (md, forras) => (!String(forras || '').trim() || /\bon[- ]device\b|\b(?:on|runs? on) (?:the|your) (?:device|phone)\b|\blocally\b|\boffline\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\bon-device (?:translation|transcription|AI|processing)\b/i.test(m)));
+/** 34. adag: a Google súgójában „More ⋮ > Settings” két gomb (az ikon kiesik a szövegből); az útmutató egyetlen „More Settings” gombot írt */
+export const moreSettings = md => (/\b(?:Google|Gmail|Gemini|YouTube)\b/.test(md) ? mondatok(md).filter(m => /\*\*More Settings\*\*/.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -736,6 +756,16 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', hovaTerVissza(md, forras), "The source says it picks up where it left off. Do not say it moves to the next slide:");
   j('SCOPE_WIDER', leiratMentes(md, forras), "The tool saves what people say. Tell the reader:");
   j('SCOPE_WIDER', fiokKell(md, forras), "The source says an account is needed. Tell the reader:");
+  j('SCOPE_WIDER', ketLink(md, forras), "The source only says viewers must be invited to both. It does not ask for two links or two invitations:");
+  j('SCOPE_WIDER', frissitesKimaradt(md, forras), "The source has a newer update at the top. Use it:");
+  j('SCOPE_WIDER', fajlKorlat(md, forras), "The source limits the file you can use. Tell the reader:");
+  j('SCOPE_WIDER', klipTartomany(md, forras), "The source limits the length of the clip. Tell the reader:");
+  j('SCOPE_WIDER', enNemTudom(md), "Do not explain what you could not find out. Read the source and give the steps, or leave it out:");
+  j('SCOPE_WIDER', stilusNevek(md, forras), "The source does name some of them. Use those names:");
+  j('SCOPE_WIDER', geminiElozmeny(md), "Signed-in Gemini chats are saved while History is on. Correct this:");
+  j('SCOPE_WIDER', geminiOsszekotok(md), "In Gemini, apps are connected under Customize > Connectors. Fix the path:");
+  j('SCOPE_WIDER', eszkozonFordit(md, forras), "The source does not say this runs on the device. Remove it:");
+  j('SCOPE_WIDER', moreSettings(md), "In Google help this is two buttons: More, then Settings. Write both:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

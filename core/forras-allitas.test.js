@@ -581,6 +581,34 @@ assert.equal(db('leiratMentes', "D-ID saves a transcript of every session.", "Pr
 assert.equal(db('fiokKell', "Install it from the Chrome Web Store and send your first reference to the AI.", "You need a connected Picsart account for Drive saves and online generation."), 1);
 assert.equal(db('fiokKell', "You need a Picsart account to save and create.", "You need a connected Picsart account for Drive saves and online generation."), 0);
 
+// 34. ADAG — a valódi hibás mondatok
+assert.equal(db('ketLink', "If you see two separate meeting links from the same organizer, you are eligible.", "This feature is available for viewers who have been invited to both the live stream and the main meeting."), 1);
+assert.equal(db('ketLink', "You must be invited to both the live stream and the main meeting.", "This feature is available for viewers who have been invited to both the live stream and the main meeting."), 0);
+assert.equal(db('frissitesKimaradt', "Skills in Workspace itself are delayed until further notice.", "Update (November 9, 2026) : Skills in Workspace have starting rolling out."), 1);
+assert.equal(db('frissitesKimaradt', "Skills in Workspace began rolling out on November 9.", "Update (November 9, 2026) : Skills in Workspace have starting rolling out."), 0);
+assert.equal(db('fajlKorlat', "Bring in the vertical video you want to caption.", "Input: MP4 or MOV, up to 5 minutes and 50 MB."), 1);
+assert.equal(db('fajlKorlat', "It can be up to 5 minutes long and 50 MB.", "Input: MP4 or MOV, up to 5 minutes and 50 MB."), 0);
+assert.equal(db('klipTartomany', "Connect a clip, the original video you want to re-render.", "Setting Range Clip length 4 to 30 seconds Reference images 1 to 30"), 1);
+assert.equal(db('klipTartomany', "The clip must be 4 to 30 seconds long.", "Setting Range Clip length 4 to 30 seconds Reference images 1 to 30"), 0);
+assert.equal(db('enNemTudom', "The exact menus and button names inside Flow aren't something I can map out step by step.", ""), 1);
+assert.equal(db('enNemTudom', "I'll be honest: the announcement doesn't say which exact subscription tiers include this feature.", ""), 1);
+assert.equal(db('enNemTudom', "Connect a clip of 4 to 30 seconds.", ""), 0);
+assert.equal(db('stilusNevek', "The announcement doesn't list the 30 styles by name.", "Choose one of the 30 styles, such as Buzz, Magazine, Neon, Hustle, Closed Cap or Minima."), 1);
+assert.equal(db('stilusNevek', "Buzz and Neon are two of the 30 styles.", "Choose one of the 30 styles, such as Buzz, Magazine, Neon, Hustle, Closed Cap or Minima."), 0);
+assert.equal(db('geminiElozmeny', "Gemini doesn't remember past conversations once you close them.", ""), 1);
+assert.equal(db('geminiElozmeny', "Your chats stay in the sidebar while History is on.", ""), 0);
+assert.equal(db('geminiOsszekotok', "Then choose **Apps** — sometimes labeled **Extensions** or **Connected apps**.\n\nGemini is an assistant.", ""), 1);
+assert.equal(db('geminiOsszekotok', "In Gemini, click **Customize**, then **Connectors**.", ""), 0);
+assert.equal(db('eszkozonFordit', "This is a sign Samsung is investing seriously in on-device translation.", "Call Assist now includes Hungarian and Malay."), 1);
+assert.equal(db('eszkozonFordit', "Call Assist now includes Hungarian and Malay.", "Call Assist now includes Hungarian and Malay."), 0);
+
+assert.equal(db('enNemTudom', 'If any answer is "I can\'t find that in the document," ask it to point to the page.', ''), 0); // idézett MI-válasz nem az író mentegetőzése
+assert.equal(db('geminiOsszekotok', "Gemini is an assistant. Go to your phone's **Settings → Apps → Default apps**.", ''), 0); // az Android saját menüje jó
+
+// 34. ADAG — a valódi hibás mondatok
+assert.equal(db('moreSettings', "In Google Family Link, select **More Settings**.", ""), 1);
+assert.equal(db('moreSettings', "In Google Family Link, select **More**, then **Settings**.", ""), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');
