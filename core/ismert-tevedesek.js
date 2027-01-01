@@ -52,6 +52,8 @@ const MEGSZUNT = {
     'ha sido cerrado', 'ha sido cerrada', 'ya no existe', 'ya no está disponible', 'dejó de existir', 'dejó de estar disponible',
     'fue retirado', 'fue retirada', 'ha sido retirado', 'ha sido retirada', 'clausuró'])
 };
+const TARS_ASSZ = 'ChatGPT|Gemini|Claude|Copilot|DeepSeek|Qwen';
+const LE_CHAT_SOR = new RegExp(`(?:${TARS_ASSZ})[^.\\n]{0,90}(?<!\\p{L})Le Chat|(?<!\\p{L})Le Chat[^.\\n]{0,90}(?:${TARS_ASSZ})`, 'u');
 const mindharom = (mind, nem = []) => ({ en: { mind: [...mind, MEGSZUNT.en], nem }, hu: { mind: [...mind, MEGSZUNT.hu], nem }, es: { mind: [...mind, MEGSZUNT.es], nem } });
 
 /**
@@ -1409,13 +1411,45 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'le-chat-regi-nev',
+    leiras: '„Le Chat” mai névként — a Mistral asszisztensének új neve Vibe (help.mistral.ai/en/articles/682992-le-chat-is-now-vibe; 2027-01-01). Ha a cikk a Vibe nevet is írja, nem hiba.',
+    javitas: 'Mistral renamed Le Chat to Vibe. In a list of assistants write "Mistral Vibe", not "Le Chat".',
+    // csak FELSOROLÁSBAN (más asszisztens neve mellett): a „Le Chat” útmutatók saját használati mondatai nem hibák
+    szovegben: /^(?![\s\S]*Vibe)/u,
+    nyelvek: { en: { mind: [LE_CHAT_SOR] }, hu: { mind: [LE_CHAT_SOR] }, es: { mind: [LE_CHAT_SOR] } }
+  },
+  {
+    id: 'sum-ures-cella-hiba',
+    leiras: '„#REF!/#VALUE!: általában egy cella üres volt” — a SUM az üres cellát kihagyja; a #REF! törölt vagy felülírt cella, a #VALUE! szöveg vagy rejtett szóköz (support.microsoft.com; 2027-01-01).',
+    javitas: 'SUM ignores empty cells. #REF! means a referenced cell was deleted or pasted over; #VALUE! means text or a hidden space where a number should be.',
+    nyelvek: { en: { mind: [/#(?:REF|VALUE)![\s\S]{0,140}\bcell was empty/u] }, hu: { mind: [/#(?:REF|VALUE)![\s\S]{0,160}cella üres volt/u] }, es: { mind: [/#(?:REF|VALUE)![\s\S]{0,160}celda estaba vacía/u] } }
+  },
+  {
+    id: 'lap-masolasa-plusz-jellel',
+    leiras: '„Másold a lapot: keresd a kis + jelet alul” — a + új, üres lapot ad; másolni a lapfül menüjéből lehet: Duplicate, illetve Move or Copy (support.google.com/docs/answer/1218656; support.microsoft.com; 2027-01-01).',
+    javitas: 'The + button adds an empty sheet. To copy a sheet use the sheet tab menu: Duplicate in Google Sheets, Move or Copy > Create a copy in Excel.',
+    nyelvek: { en: { mind: [/duplicate the sheet[^.]{0,40}\(look for a small "\+"/iu] }, hu: { mind: [/(?:duplikál|másol)\p{L}* a lapot[^.]{0,40}\(keress egy kis "\+"/iu] }, es: { mind: [/duplicar la hoja[^.]{0,40}\(busca un pequeño "\+"/iu] } }
+  },
+  {
+    id: 'fa-rajzolojelek-neve',
+    leiras: 'A ├── └── jelek nem „kötőjelek és nagyobb-mint jelek”, hanem vonalrajzoló karakterek (unicode.org, Box Drawing; 2027-01-01).',
+    javitas: 'Call ├── and └── line-drawing (box-drawing) characters, not dashes or greater-than symbols.',
+    nyelvek: { en: { mind: [/greater-than symbols? \(├/iu] }, hu: { mind: [/nagyobb-mint jel\p{L}* \(├/iu] }, es: { mind: [/mayor-que \(├/iu] } }
+  },
+  {
+    id: 'szabadido-tulbecsles-szam',
+    leiras: '„A legtöbben 2–3-szorosan túlbecsülik a szabadidejüket” — kitalált statisztika, a cikkhez semmilyen forrás nem volt (aiworldhq.com saját útmutató átnézése; 2027-01-01).',
+    javitas: 'Do not give an invented number for how much people overestimate their free time; say it is easy to guess too high.',
+    nyelvek: { en: { mind: [/people overestimate (?:free time )?by \d/iu] }, hu: { mind: [/\d\s?× túlbecsül/iu] }, es: { mind: [/infla por \d o \d veces/iu] } }
+  },
+  {
     id: 'uj-csevegesben-nincs-emlek',
     leiras: '„Az új csevegésben az eredmény csak attól függ, amit most küldesz” / „nincs emléke a korábbi beszélgetésekről” — a ChatGPT és a Gemini memóriája korábbi csevegésekből is meríthet (help.openai.com Memory FAQ; support.google.com/gemini/answer/16598469; 2027-01-01).',
     javitas: 'A new chat keeps the earlier conversation out of view, but an assistant with memory turned on may still use details from past chats. Never say a new chat has no memory or that the result depends only on what you send now.',
     nyelvek: {
-      en: { mind: [/\b(?:fresh|new|clean) chat\b[^.]{0,60}\b(?:depends only on what you (?:send|type)|no memory of (?:past|earlier|previous))|\bAI sees only what is in this conversation\b/iu] },
-      hu: { mind: [/(?:csevegés|beszélgetés)\p{L}*[^.]{0,60}(?:csak attól függ, amit most|semmilyen korábbi munkamenethez nincs köze)|AI csak azt látja, ami ebben a beszélgetésben/iu] },
-      es: { mind: [/chat (?:nuevo|limpio)[^.]{0,40}(?:depende solo de lo que envíes|sin recuerdos de sesiones)|IA solo ve lo que aparece en esta conversación/iu] }
+      en: { mind: [/\b(?:fresh|new|clean) chat\b[^.]{0,60}\b(?:depends only on what you (?:send|type)|no (?:leftover )?memory (?:of|from) (?:past|earlier|previous))|\bAI sees only what is in this conversation\b/iu] },
+      hu: { mind: [/(?:csevegés|beszélgetés)\p{L}*[^.]{0,60}(?:csak attól függ, amit most|semmilyen korábbi munkamenethez nincs köze|ne maradjon memóriája)|AI csak azt látja, ami ebben a beszélgetésben/iu] },
+      es: { mind: [/nuevo chat[^.]{0,60}no arrastre memoria|chat (?:nuevo|limpio)[^.]{0,40}(?:depende solo de lo que envíes|sin recuerdos de sesiones)|IA solo ve lo que aparece en esta conversación/iu] }
     }
   },
   {

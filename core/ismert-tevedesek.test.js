@@ -43,7 +43,7 @@ await t('📋 a lista ép: egyedi azonosító, magyar leírás forrással, csak 
   for (const x of TEVEDESEK) {
     assert.match(x.id, /^[a-z0-9-]+$/);
     assert.ok(x.leiras && /[áéíóöőúüű]/.test(x.leiras), x.id + ': nincs magyar leírás');
-    assert.match(x.leiras, /\.(com|ai|co|gov|me)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
+    assert.match(x.leiras, /\.(com|ai|co|gov|me|org)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
     for (const k of Object.keys(x.nyelvek)) assert.ok(k === '*' || NYELVEK.includes(k), x.id + ': ismeretlen nyelv ' + k);
   }
 });
@@ -932,6 +932,25 @@ await t('🍏 12-30: Apple Intelligence kitalált kapcsolói, Image Playground s
 });
 
 await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a régi cikkek valódi mondatai', () => {
+  van('le-chat-regi-nev', 'ChatGPT, Gemini, Claude, Copilot and Le Chat all have a free version.', 'en');
+  van('le-chat-regi-nev', 'A lánc ugyanúgy működik ChatGPT-ben, Claude-ban, Gemini-ben, Copilotban vagy Le Chatben.', 'hu');
+  nincs('Mistral Vibe was called Le Chat until 2026.', 'en');
+  van('uj-csevegesben-nincs-emlek', 'Tap **New chat** or **New conversation** so the AI has no leftover memory from earlier topics.', 'en');
+  van('uj-csevegesben-nincs-emlek', 'Koppints az **Új beszélgetés** gombra, hogy az MI-nek ne maradjon memóriája korábbi témákról.', 'hu');
+  van('uj-csevegesben-nincs-emlek', 'Toca **Nuevo chat** o **Nueva conversación** para que la IA no arrastre memoria de temas anteriores.', 'es');
+  van('sum-ures-cella-hiba', "If you see #REF! or #VALUE! instead of a number, double-check the formula and the range — usually one cell was empty or the letters don't line up with your data.", 'en');
+  van('sum-ures-cella-hiba', 'Ha #REF! vagy #VALUE! jelenik meg szám helyett, ellenőrizd duplán a képletet és a tartományt — általában egy cella üres volt.', 'hu');
+  van('sum-ures-cella-hiba', 'Si ves #REF! o #VALUE! en lugar de un número, revisa la fórmula y el rango: normalmente una celda estaba vacía.', 'es');
+  nincs('#VALUE! means there is text or a hidden space where a number should be. Empty cells are not a problem for SUM.', 'en');
+  van('lap-masolasa-plusz-jellel', 'You can duplicate the sheet for a new month (look for a small "+" at the bottom of the screen).', 'en');
+  van('lap-masolasa-plusz-jellel', 'Duplikálhatod a lapot egy új hónaphoz (keress egy kis "+" jelet a képernyő alján).', 'hu');
+  van('lap-masolasa-plusz-jellel', 'Puedes duplicar la hoja para un nuevo mes (busca un pequeño "+" en la parte de abajo de la pantalla).', 'es');
+  van('fa-rajzolojelek-neve', 'Also use dashes and greater-than symbols (├── └──) instead of dots.', 'en');
+  van('fa-rajzolojelek-neve', 'Használj kötőjeleket és nagyobb-mint jeleket (├── └──) a pontok helyett.', 'hu');
+  van('fa-rajzolojelek-neve', 'Usa también guiones y símbolos mayor-que (├── └──) en vez de puntos.', 'es');
+  van('szabadido-tulbecsles-szam', 'Most people overestimate by 2–3× — write down the realistic number.', 'en');
+  van('szabadido-tulbecsles-szam', 'A legtöbben 2-3× túlbecsülik — írd le a reális számot.', 'hu');
+  van('szabadido-tulbecsles-szam', 'La mayoría de la gente lo infla por 2 o 3 veces: anota el número realista.', 'es');
   // 2027-01-01: valódi mondatok a friss útmutatókból (új csevegés, videó-forgatókönyv)
   van('uj-csevegesben-nincs-emlek', 'A fresh chat means the result depends only on what you send now.', 'en');
   van('uj-csevegesben-nincs-emlek', 'Tapping it gives you a clean chat with no memory of past sessions.', 'en');

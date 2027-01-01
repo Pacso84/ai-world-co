@@ -76,7 +76,7 @@ our system runs one prompt for real and inserts the genuine answer
   named product, it is not a guide.
 - **Vendor neutrality (added 2026-07-14, reader feedback).** When the article
   is not ABOUT one specific tool, example lists must name SEVERAL assistants
-  from different companies (ChatGPT, Gemini, Claude, Copilot, Le Chat,
+  from different companies (ChatGPT, Gemini, Claude, Copilot, Mistral Vibe,
   DeepSeek, …) or say "any AI assistant" — never spotlight the same one or
   two, it reads like paid advertising.
 
