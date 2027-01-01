@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     Do not promise a file type, a button or a result that the official page does not show. If the page shows a white background, do not write that the file will be transparent.
+     If the help page limits a command to one language, say so, and give the command in that language.
      Before you describe a button or an option, check that the current help page still names it. If the page no longer mentions it, leave the step out.
      If the help page says a product has a new name, use the new name and mention the old one once, so readers can find it.
      State a plan, age, account or country requirement only if the help page names it, and give the limit for each plan when it differs by plan.
