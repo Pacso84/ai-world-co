@@ -1,0 +1,48 @@
+{
+  "slug": "how-to-use-ai-to-explain-a-confusing-school-email-to-your-child",
+  "keszult": "2027-01-01T05:17:11.852Z",
+  "promptok": {
+    "227f1a27c9a7": [
+      {
+        "eredeti": "my child's teacher",
+        "hely": "your child's teacher"
+      },
+      {
+        "eredeti": "Friday",
+        "hely": "your reply deadline"
+      }
+    ]
+  },
+  "promptok_hu": {
+    "efd2b2f42246": [
+      {
+        "eredeti": "csomagolt ebéd",
+        "hely": "a kérdéses iskolai dolog"
+      },
+      {
+        "eredeti": "péntekig",
+        "hely": "a határidő napja"
+      },
+      {
+        "eredeti": "80 szavas",
+        "hely": "a szóhatár"
+      }
+    ]
+  },
+  "promptok_es": {
+    "8da4538dcbbd": [
+      {
+        "eredeti": "maestra",
+        "hely": "tu rol en la escuela"
+      },
+      {
+        "eredeti": "comida preparada",
+        "hely": "tu tema del correo"
+      },
+      {
+        "eredeti": "viernes",
+        "hely": "tu día límite"
+      }
+    ]
+  }
+}

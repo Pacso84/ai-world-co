@@ -80,6 +80,7 @@
     "ai-nek",
     "ai-playground",
     "ai-portré-verzió",
+    "ai-quests",
     "ai-ra",
     "ai-ról",
     "ai-t",
@@ -3260,6 +3261,7 @@
     "timert",
     "tippedd",
     "tisztánlanul",
+    "titkárságon",
     "tomoríteni",
     "tooltip",
     "topic-ot",
@@ -3421,6 +3423,7 @@
     "varják",
     "varázslósüveget",
     "vastagabb",
+    "vastagok",
     "vastagon",
     "vasárnaponta",
     "vcpu",
@@ -7166,11 +7169,16 @@
       "correct": "gmail",
       "at": "2026-12-30",
       "mondattal": true
+    },
+    "titkosításikulcs-szolgáltatását": {
+      "correct": "titkosítási kulcs szolgáltatását",
+      "at": "2027-01-01",
+      "mondattal": true
     }
   },
   "scan": {
-    "at": "2026-12-31",
-    "files": 541,
-    "candidates": 9
+    "at": "2027-01-01",
+    "files": 542,
+    "candidates": 4
   }
 }

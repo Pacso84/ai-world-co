@@ -1,5 +1,53 @@
 {
   "slug": "how-to-write-a-heartfelt-wedding-speech-using-any-ai-assistant",
-  "probalva": "2026-12-02T03:28:46.315Z",
-  "doboz": null
+  "probalva": "2027-01-01T05:16:50.938Z",
+  "doboz": {
+    "keszult": "2027-01-01T05:16:50.938Z",
+    "enHash": "d637d26199a811df6c85dd1b08034ea7d2687212",
+    "forrasok": {
+      "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt": "Bringing Chat and Work together in ChatGPT"
+    },
+    "en": [
+      {
+        "symptom": "ChatGPT won't send my message after I've used a lot of it while drafting.",
+        "why": "If you've reached your shared usage limit, selecting Instant may not re-enable Send. Text chats on Instant are unlimited, subject to abuse safeguards, and don't count toward your allowance.",
+        "fix": "In ChatGPT: if you still can't send a message, start a new chat on Instant, or wait for your limit to reset. You can keep chatting on Instant even after you reach your limit.",
+        "source": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+      },
+      {
+        "symptom": "How do I check how much of my ChatGPT allowance I have left?",
+        "why": "Your allowance is shared between ChatGPT and Codex, and it resets on a schedule. Using higher reasoning or advanced models generally uses more of it.",
+        "fix": "In ChatGPT: in Settings, open Usage to see how much of your allowance is left and when it resets. The percentage shown doesn't translate to a fixed number of messages or minutes of Voice.",
+        "source": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A ChatGPT nem küldi el az üzenetemet, miután sokat használtam szövegírás közben.",
+        "why": "Ha elérted a megosztott használati korlátodat, az Instant kiválasztása nem feltétlenül engedélyezi újra a Send gombot. Az Instant módban folytatott szöveges csevegések korlátlanok, a visszaélések elleni védelem függvényében, és nem számítanak bele a keretedbe.",
+        "fix": "A ChatGPT-ben: ha továbbra sem tudsz üzenetet küldeni, indíts új csevegést az Instant módban, vagy várd meg, amíg a korlátod visszaáll. Az Instant módban akkor is folytathatod a csevegést, miután elérted a korlátodat.",
+        "source": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+      },
+      {
+        "symptom": "Hogyan ellenőrizhetem, mennyi maradt a ChatGPT-keretemből?",
+        "why": "A kereted megoszlik a ChatGPT és a Codex között, és ütemezés szerint áll vissza. A magasabb szintű gondolkodás vagy a fejlettebb modellek használata általában többet használ fel belőle.",
+        "fix": "A ChatGPT-ben: a Settings menüben nyisd meg a Usage részt, hogy lásd, mennyi maradt a keretedből, és mikor áll vissza. A megjelenített százalék nem felel meg meghatározott számú üzenetnek vagy Voice-ban töltött percnek.",
+        "source": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "ChatGPT no envía mi mensaje después de haberlo usado mucho mientras redactaba.",
+        "why": "Si has alcanzado tu límite de uso compartido, seleccionar Instant puede no volver a activar Send. Los chats de texto en Instant son ilimitados, están sujetos a medidas de protección contra el abuso y no cuentan para tu asignación.",
+        "fix": "En ChatGPT: si aún no puedes enviar un mensaje, inicia un chat nuevo en Instant o espera a que se restablezca tu límite. Puedes seguir chateando en Instant incluso después de alcanzar tu límite.",
+        "source": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+      },
+      {
+        "symptom": "¿Cómo compruebo cuánto me queda de mi asignación de ChatGPT?",
+        "why": "Tu asignación se comparte entre ChatGPT y Codex, y se restablece según un horario. Usar modelos con un razonamiento más avanzado generalmente consume una mayor parte de ella.",
+        "fix": "En ChatGPT: en Settings, abre Usage para ver cuánto queda de tu asignación y cuándo se restablece. El porcentaje mostrado no se traduce en un número fijo de mensajes ni de minutos de Voice.",
+        "source": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
+      }
+    ]
+  }
 }

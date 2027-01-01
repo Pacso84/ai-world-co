@@ -1,12 +1,11 @@
 {
-  "at": "2026-12-31T21:50:14.320Z",
+  "at": "2027-01-01T05:16:50.745Z",
   "dry": false,
   "keep_days": 14,
-  "articles": 541,
-  "logs": 374,
+  "articles": 542,
+  "logs": 356,
   "actions": [
-    "⚠️ lejárt hír-törlés ma kihagyva (15 hír 90 napnál régebbi, de csak az esne ki, amit senki nem olvasott): a forgalmi napló 2026-12-30 napja gyanúsan kevés sort tartalmaz (77, a környező napokon szokásos ~422) — hibás Cloudflare-válasz lehet",
-    "⚠️ nézetlen útmutató-törlés kihagyva: a forgalmi napló 2026-12-30 napja gyanúsan kevés sort tartalmaz (77, a környező napokon szokásos ~422) — hibás Cloudflare-válasz lehet",
-    "🖼️  árva borítókép törölve: 173 db · 6613 KB — pl. ai-agents-explained-what-they-are-and-how-th"
+    "📄 régi napló törölve: 24 fájl · 40 KB (14 napnál régebbi)",
+    "📖 17 régi hír megtartva — az utolsó 90 napban is olvasták"
   ]
 }
