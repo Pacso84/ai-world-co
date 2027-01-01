@@ -18,7 +18,7 @@ import { illeszt, pillanat } from './reel-vilagok.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const DEMO_MAPPA = ROOT + 'shared/reel-demo/';
-const BESZELO = { ut: ROOT + 'website/assets/promo/vago/tiszta.jpg', vag: { left: 92, top: 352, width: 896, height: 446 } };
+const BESZELO = { ut: ROOT + 'website/assets/promo/vago/tiszta.jpg', vag: { left: 92, top: 352, width: 896, height: 476 } };
 const X = 90, SZ = 820, AB_Y = 560, AB_H = 730, R = 40;            // az ablak: 820 × 730 (a képek aránya 1024 × 912)
 const ZARO = { kep: 'Try it free', url: 'aiworldhq.com/creators', mond: 'Try it free in our Creator Workshop, at aiworldhq dot com.' };
 
@@ -119,9 +119,9 @@ function idosav(y, h, osszehuz, t) {
   return r + `<rect x="${n1(px)}" y="${y + 8}" width="6" height="${h - 16}" rx="3" fill="#ffffff"/>`;
 }
 function videoJelenet(d, p) {
-  const { i, lt, t } = p, teto = 436, oh = i === 0 ? 0 : i === 1 ? be((lt - 0.8) / 0.9) : 1, mp = Math.round(42 - 12 * oh);
+  const { i, lt, t } = p, teto = 414, oh = i === 0 ? 0 : i === 1 ? be((lt - 0.8) / 0.9) : 1, mp = Math.round(42 - 12 * oh);
   let r = idosav(AB_Y + teto, AB_H - teto, oh, t) + `<rect x="750" y="${AB_Y + 24}" width="136" height="60" rx="14" fill="#1c1a16" opacity=".85"/><text x="818" y="${AB_Y + 67}" text-anchor="middle" font-size="38" ${GF} fill="#fff">0:${mp}</text>`;
-  if (i >= 2) { const szo = ['Hello', 'and', i === 2 || (i === 3 && lt < 0.75) ? 'welcom' : 'welcome!'], m = 68, ur = 20, sz = szo.map(s => G(s, m)), ossz = sz.reduce((a, b) => a + b, 0) + 2 * ur; let x = 500 - ossz / 2; const y = AB_Y + 395;
+  if (i >= 2) { const szo = ['Hello', 'and', i === 2 || (i === 3 && lt < 0.75) ? 'welcom' : 'welcome!'], m = 68, ur = 20, sz = szo.map(s => G(s, m)), ossz = sz.reduce((a, b) => a + b, 0) + 2 * ur; let x = 500 - ossz / 2; const y = AB_Y + 382;
     szo.forEach((s, q) => { const b = i === 2 ? ki((lt - 0.25 - q * 0.3) / 0.2) : 1; if (b > 0) {
       if (q === 2 && i === 3 && lt < 1.3) r += `<rect x="${n1(x - 12)}" y="${y - 70}" width="${n1(sz[q] + 24)}" height="92" rx="14" fill="none" stroke="#ffd23f" stroke-width="7"/>`;
       r += `<text x="${n1(x)}" y="${n1(y + (1 - b) * 40)}" opacity="${b.toFixed(2)}" font-size="${m}" ${GF} fill="${q === 2 ? '#ffd23f' : '#ffffff'}" stroke="#111" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${esc(s)}</text>`; } x += sz[q] + ur; });
