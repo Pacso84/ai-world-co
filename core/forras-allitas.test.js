@@ -543,6 +543,21 @@ assert.equal(db('fotoHelyettKep', "Vectorize converts an existing JPEG, PNG or W
 assert.equal(db('klipHossz', "Gemini Omni is a model for making video.", "Case in point: every video is capped at 10 seconds, which limits storytelling."), 1);
 assert.equal(db('klipHossz', "Each Gemini Omni clip lasts 10 seconds at most.", "Case in point: every video is capped at 10 seconds, which limits storytelling."), 0);
 
+// 32. ADAG — a valódi hibás mondatok
+assert.equal(db('koltsegMegvan', "The announcement does not list pricing, which plans include these features, or which sales platforms are connected.", "Costs are shown as a credit quote before generation."), 1);
+assert.equal(db('koltsegMegvan', "You see the cost in credits before anything is made.", "Costs are shown as a credit quote before generation."), 0);
+assert.equal(db('fiokNelkul', "They don't need a Gemini account to use it.", "With one click, your app is added to a new, private site draft."), 1);
+assert.equal(db('fiokNelkul', "They don't need a Canva account to use it.", "Anyone can open the link without an account."), 0);
+assert.equal(db('fiokNelkul', "Who can open the site depends on the sharing setting.", "With one click, your app is added to a new, private site draft."), 0);
+assert.equal(db('telefonKorlat', "Gemini in Sheets on iOS reads your data and builds charts.", "Action requests, such as editing or formatting spreadsheets, are currently not supported on iPhone and iPad."), 1);
+assert.equal(db('telefonKorlat', "On the phone it can't edit your spreadsheet.", "Action requests, such as editing or formatting spreadsheets, are currently not supported on iPhone and iPad."), 0);
+assert.equal(db('sajatFotoKimarad', "Describe a horror scene and let the AI draw it.", "Users recreate iconic horror characters and moments — but with themselves as the subject."), 1);
+assert.equal(db('sajatFotoKimarad', "Upload a photo of yourself and describe the scene.", "Users recreate iconic horror characters and moments — but with themselves as the subject."), 0);
+assert.equal(db('negyszerElesebb', "That's roughly four times sharper than standard HD.", ""), 1);
+assert.equal(db('negyszerElesebb', "4K has four times as many pixels as Full HD.", ""), 0);
+assert.equal(db('modellMod', "Picsart's announcement describes two main modes inside Kling 4.0.", "Two models arrive together: Kling 4.0 and the reference-driven Kling 4.0 Omni."), 1);
+assert.equal(db('modellMod', "Picsart added two models: Kling 4.0 and Kling 4.0 Omni.", "Two models arrive together: Kling 4.0 and the reference-driven Kling 4.0 Omni."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

@@ -354,6 +354,7 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     Before you write that the source does not mention cost, look for how the cost is shown. Never claim that people need no account unless the source says so. Say what the phone version cannot do.
      State limits the source gives: minutes per meeting, seconds per clip, people per group. When the announcement has no button names, take them from the official help page.
      Write exact months instead of "next month". Say when a feature works only in English. When a setup is shared, never promise separate settings per group.
      Name the paid plans when the source limits a feature to them.

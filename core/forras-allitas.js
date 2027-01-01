@@ -493,6 +493,18 @@ export const gombokHelyett = md => mondatok(md).filter(m => /\b(?:announcement|b
 export const fotoHelyettKep = (md, forras) => (/\bany JPEG, PNG or WebP\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bJPEG, PNG,? or WebP photo\b/i.test(m)) : []);
 /** 31. adag: a Gemini Omni klipje legfeljebb 10 másodperc; a videómodellről szóló cikk nem írta */
 export const klipHossz = (md, forras) => { const x = String(forras || '').match(/\bevery video is capped at (\d+) seconds\b/i); return x && !new RegExp('\\b(?:' + x[1] + '|ten)[- ]seconds?\\b', 'i').test(torzs(md)) ? [x[0]] : []; };
+/** 32. adag: a cikk szerint a Picsart nem ír az árról, pedig a forrás: a kredit-költség a készítés előtt látszik */
+export const koltsegMegvan = (md, forras) => (/\bcosts? (?:is|are) shown\b|\bcredit quote\b|\bsee the cost before\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:does not|doesn['’]t|do not|don['’]t) (?:list|give|include|mention|provide|say)\b[^.]*\b(?:pricing|prices?|costs?)\b/i.test(m)) : []);
+/** 32. adag: „They don't need a Gemini account to use it”: a bejelentés nem írja, a megnyitás a megosztási beállítástól függ */
+export const fiokNelkul = (md, forras) => (/\b(?:without|no|don['’]t need|doesn['’]t (?:need|require)|not (?:need|require))\b[^.]{0,40}\b(?:account|sign(?:ing)?[- ]?(?:in|up)|log(?:ging)?[- ]?in)\b/i.test(String(forras || '')) || !String(forras || '').trim() ? [] : mondatok(md).filter(m => /\b(?:they|visitors|recipients|students|coworkers) (?:don['’]t|do not|won['’]t) need an? (?:\w+ )?account\b|\bno account needed\b/i.test(m)));
+/** 32. adag: a Gemini a Sheetsben iPhone-on nem szerkeszt, csak az aktív lapot elemzi; a cikk nem írta */
+export const telefonKorlat = (md, forras) => { const x = String(forras || '').match(/[^.]*\bcurrently not supported on (?:iPhone|Android|mobile)[^.]*/i); return x && !/\b(?:can['’]t|cannot|can not|doesn['’]t|not supported)\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
+/** 32. adag: a Pixlr útmutatója arról szól, hogy SAJÁT MAGADAT teszed a jelenetbe; a cikk általános képkészítésről írt */
+export const sajatFotoKimarad = (md, forras) => { const x = String(forras || '').match(/[^.]*\bwith themselves as the subject\b[^.]*/i); return x && !/\b(?:photo|picture|selfie) of (?:you|yourself)\b|\byour own (?:photo|picture|face|selfie)\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
+/** 32. adag: „4K … roughly four times sharper than standard HD”: négyszer annyi KÉPPONT, nem négyszeres élesség */
+export const negyszerElesebb = md => mondatok(md).filter(m => /\b(?:four|4) times (?:sharper|clearer|crisper)\b/i.test(m));
+/** 32. adag: a Kling 4.0 és a Kling 4.0 Omni két MODELL; a cikk „two main modes inside Kling 4.0”-t írt */
+export const modellMod = (md, forras) => (/\btwo models\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\btwo (?:main |different )?modes (?:inside|in|of)\b/i.test(m)) : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -688,6 +700,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', gombokHelyett(md), "The official help page has the steps. Write them from there instead of this sentence:");
   j('SCOPE_WIDER', fotoHelyettKep(md, forras), "The tool takes any image file, and it suits finished artwork. Do not call it a photo:");
   j('SCOPE_WIDER', klipHossz(md, forras), "The source says how long a clip can be. Tell the reader:");
+  j('SCOPE_WIDER', koltsegMegvan(md, forras), "The source does explain how the cost works. Say that (without amounts) instead of this sentence:");
+  j('SCOPE_WIDER', fiokNelkul(md, forras), "The source does not say people can use it without an account. Remove the claim or explain the sharing setting:");
+  j('SCOPE_WIDER', telefonKorlat(md, forras), "The help page says what the phone version cannot do. Tell the reader:");
+  j('SCOPE_WIDER', sajatFotoKimarad(md, forras), "The whole point of the source is that the reader uses a photo of themselves. Say it and explain how:");
+  j('SCOPE_WIDER', negyszerElesebb(md), "4K has four times as many pixels as Full HD. It is not \"four times sharper\":");
+  j('SCOPE_WIDER', modellMod(md, forras), "These are two separate models, not modes of one model:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

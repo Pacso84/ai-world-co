@@ -144,7 +144,10 @@ export const SZOPAROK = Object.freeze([
   { en: /\bskills\b/i, nev: 'skills', l: 'hu', rossz: /funkciók(?:at)? \(skills\)/i, jo: 'készségek (skills)', pelda: 'a funkciókat (skills) pedig' },
   { en: /\bsearch (?:your notebooks|them)\b/i, nev: 'search your notebooks', l: 'hu', rossz: /keresheted (?:a jegyzetfüzeteidet|őket)/i, jo: 'kereshetsz bennük', pelda: 'keresheted a jegyzetfüzeteidet' },
   { en: /\bGemini\b[\s\S]*\bCustomize\b/, nev: 'Customize (Gemini)', l: 'hu', rossz: /Testreszabás (?:menü|központ|rész|lehetőség)/i, jo: 'Személyre szabás (a Gemini magyar menüneve)', pelda: 'a Testreszabás központja' },
-  { en: /\bVideo Overviews?\b/, nev: 'Video Overview', l: 'hu', rossz: /videó-összefoglaló/i, jo: 'videós áttekintés (a Gemini Notebook magyar neve)', pelda: 'bemutatót vagy videó-összefoglalót' }
+  { en: /\bVideo Overviews?\b/, nev: 'Video Overview', l: 'hu', rossz: /videó-összefoglaló/i, jo: 'videós áttekintés (a Gemini Notebook magyar neve)', pelda: 'bemutatót vagy videó-összefoglalót' },
+  { en: /\bcharts?\b[\s\S]{0,40}\bpivot tables?\b/i, nev: 'charts (diagram)', l: 'hu', rossz: /kimutatás\S*,? (?:és )?pivottábl/i, jo: 'diagram (a kimutatás maga a pivottábla)', pelda: 'frissíthető kimutatásokat, pivottáblákat' },
+  { en: /\bGoogle Sites\b[\s\S]*\bPublish\b/, nev: 'Publish (Google Sites)', l: 'hu', rossz: /\*\*Publish\*\*/, jo: '**Közzététel** (a Google Sites magyar gombja)', pelda: 'kattints a **Publish** gombra' },
+  { en: /\bgrouped by skill\b/i, nev: 'grouped by skill', l: 'es', rossz: /por nivel de habilidad/i, jo: 'agrupados por técnica', pelda: 'agrupados por nivel de habilidad' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';
