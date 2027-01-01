@@ -43,6 +43,10 @@ p('genie-60-masodperc', ["You have 60 seconds to explore.","Duration: How long y
 p('gemini-kepernyo-gomb', ["Look for a button in the Gemini overlay that says \"Add this screen\" or something similar."], ["Open Gemini over the article and tap Ask about screen."]);
 p('gemini-nem-kuld-uzenetet', ["On Android it is easy. Remember that Gemini drafts the message, but it cannot send it for you."], ["On Android, Gemini can send messages through connected apps. Check the text first."]);
 p('redo-with-pro-megszunt', ["Click More, then Redo with Pro.","Click on an image in Gemini Apps to open the editor."], ["Click an image to open the editor.","Click on an image in Gemini Apps to open the editor."]);
+p('meta-ai-szinkodolt-naptar', ["Meta AI will reply with a color-coded weekly calendar."], ["Meta AI writes the plan as a table. You add it to your own calendar."]);
+p('kitalalt-szemelyes-tortenet', ["💬 Example: \"Make the tone more casual and add a personal story in tweet 3.\""], ["Use your own story or leave it out."]);
+p('x-szal-egy-beillesztes', ["Open a new tweet composer on X, paste the thread, and schedule or post it."], ["Paste the first tweet, then click the plus button to add the next one."]);
+p('supergrok-egyetlen-csomag', ["Grok is free to try. A paid plan, SuperGrok, adds higher limits."], ["Grok has a free plan with limited use. Paid plans include more."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

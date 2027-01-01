@@ -96,6 +96,18 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'redo-with-pro-megszunt', mi: "a megszűnt „Redo with Pro” gombot tanítja a Gemini képeinél",
     uz: "The help page no longer lists \"Redo with Pro\". Describe the image editor instead (Describe, Restyle, Select, Erase, Resize):",
     fn: (md, s) => (!s || van(s, /Redo with Pro/i) ? [] : mind(md, /\bRedo with Pro\b/i)) },
+  { id: 'meta-ai-szinkodolt-naptar', mi: "színkódolt naptárat, exportot vagy hangos emlékeztetőt ígér a Meta AI-tól, pedig a Meta ilyet nem ír",
+    uz: "Meta describes a written study plan only. Do not promise a color-coded calendar, an export button or voice reminders from Meta AI:",
+    fn: md => (/Meta AI/.test(md) ? mind(md, /\bcolor-coded\b[^.]*\b(?:calendar|schedule|blocks)\b|\bbuilt-in planner\b|\bvoice reminders\b/i) : []) },
+  { id: 'kitalalt-szemelyes-tortenet', mi: "azt tanácsolja, hogy az MI írjon „személyes történetet” a szövegbe, vagyis kitaláltat",
+    uz: "Never tell the reader to let the AI add a personal story. That makes up an experience. Ask the reader for their own story:",
+    fn: md => mind(md, /\b(?:add|include|write) a personal (?:story|anecdote|experience)\b/i) },
+  { id: 'x-szal-egy-beillesztes', mi: "egyszerre illesztteti be az egész szálat az X-re, pedig minden bejegyzést külön kell hozzáadni",
+    uz: "X does not split a pasted text into a thread. Tell the reader to add each post with the plus button:",
+    fn: md => mind(md, /\b(?:tweet|post) composer on X, paste the thread\b|\bpaste the (?:whole|full|entire) thread into X\b/i) },
+  { id: 'supergrok-egyetlen-csomag', mi: "a SuperGrokot írja a fizetős csomagnak, pedig a mostani árlap más csomagneveket sorol",
+    uz: "The current plan list has other names. Say \"paid plans\" without naming one:",
+    fn: (md, s) => (/Grok/.test(md) ? mind(md, /\bA paid plan, SuperGrok\b/i) : []) },
   // — ÚJ SZABÁLY IDE —
 ];
 
