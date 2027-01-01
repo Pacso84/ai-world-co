@@ -609,6 +609,22 @@ assert.equal(db('geminiOsszekotok', "Gemini is an assistant. Go to your phone's 
 assert.equal(db('moreSettings', "In Google Family Link, select **More Settings**.", ""), 1);
 assert.equal(db('moreSettings', "In Google Family Link, select **More**, then **Settings**.", ""), 0);
 
+// 35. ADAG — a valódi hibás mondatok
+assert.equal(db('utmutatoGazda', "Google also published a prompting guide alongside the release.", "Nano Banana 2.1 prompts work hardest when they play to the strengths of the model. Every prompt runs in Picsart."), 1);
+assert.equal(db('utmutatoGazda', "Picsart published a prompting guide.", "Every prompt runs in Picsart."), 0);
+assert.equal(db('cimPromptSzam', "# Nano Banana 2.1 in Picsart: What It Does and 14 Prompts to Try\n\nThe full list of 14 prompts lives in the guide.", ""), 1);
+assert.equal(db('cimPromptSzam', "# Nano Banana 2.1: 2 Prompts to Try\n\n💬 Example: \"A poster.\"\n\n💬 Example: \"A diagram.\"", ""), 0);
+assert.equal(db('gyengePont', "The new model brings higher resolution and more shapes.", "Small text is the weak spot Google calls out: it is often blurry at 1K."), 1);
+assert.equal(db('gyengePont', "Small text is often blurry at 1K.", "Small text is the weak spot Google calls out: it is often blurry at 1K."), 0);
+assert.equal(db('klipIdotartam', "The model makes short clips with sound built in.", "Clips last 5 to 15 seconds."), 1);
+assert.equal(db('klipIdotartam', "It makes a clip of 5 to 15 seconds.", "Clips last 5 to 15 seconds."), 0);
+assert.equal(db('fajlNev', "You feed HeyGen Video whatever you have and let the model figure out how to combine them.", "Each reference gets a name: Picture 1, Video 1, and so on."), 1);
+assert.equal(db('fajlNev', "Use the names in your prompt.", "Each reference gets a name: Picture 1, Video 1, and so on."), 0);
+assert.equal(db('ujraEpites', "The AI step carries over the same four capabilities.", "The migration is to recreate your agent as an AI by Zapier step."), 1);
+assert.equal(db('ujraEpites', "You have to recreate the agent as an AI step.", "The migration is to recreate your agent as an AI by Zapier step."), 0);
+assert.equal(db('jovahagyasHiany', "The AI is allowed to do those things on your behalf.", "Require approval before running, set per tool."), 1);
+assert.equal(db('jovahagyasHiany', "You can turn on approval for each tool.", "Require approval before running, set per tool."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

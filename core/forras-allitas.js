@@ -545,6 +545,20 @@ export const geminiOsszekotok = md => (/\bGemini\b/.test(md) ? mondatok(md).filt
 export const eszkozonFordit = (md, forras) => (!String(forras || '').trim() || /\bon[- ]device\b|\b(?:on|runs? on) (?:the|your) (?:device|phone)\b|\blocally\b|\boffline\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\bon-device (?:translation|transcription|AI|processing)\b/i.test(m)));
 /** 34. adag: a Google súgójában „More ⋮ > Settings” két gomb (az ikon kiesik a szövegből); az útmutató egyetlen „More Settings” gombot írt */
 export const moreSettings = md => (/\b(?:Google|Gmail|Gemini|YouTube)\b/.test(md) ? mondatok(md).filter(m => /\*\*More Settings\*\*/.test(m)) : []);
+/** 35. adag: „Google also published a prompting guide”: a 14 promptos útmutató a Picsarté */
+export const utmutatoGazda = (md, forras) => (!String(forras || '').trim() || /\bGoogle(?:['’]s)?[^.]{0,40}\bprompt(?:ing)? guide\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\bGoogle(?:['’]s| also)?[^.]{0,30}\bprompt(?:ing)? guide\b/i.test(m)));
+/** 35. adag: „14 Prompts to Try” a címben, a cikkben egyetlen prompt sem volt */
+export const cimPromptSzam = md => { const c = (String(md || '').match(/^# .*$/m) || [''])[0]; const x = c.match(/\b(\d+) (?:[\w-]+ ){0,2}prompts?\b/i); const db = (String(md).match(/^(?:>\s*)?(?:[-*]\s*)?💬/gm) || []).length; return x && db < +x[1] ? [c + ' (' + db + ')'] : []; };
+/** 35. adag: a forrás felsorolja a modell ismert gyengéit (apró betű, bal–jobb), a cikk egyet sem írt */
+export const gyengePont = (md, forras) => (/\b(?:known limitations?|weak spots?)\b/i.test(String(forras || '')) && !/\b(?:weak|limits?|limitations?|blurr?y|struggles?|not always|doesn['’]t always|gets? wrong|mix(?:es)? up|mistakes?)\b/i.test(torzs(md)) ? [String(forras).match(/[^.]*\b(?:known limitations?|weak spots?)\b[^.]*/i)[0].trim()] : []);
+/** 35. adag: a HeyGen Video 5–15 másodperces klipet ad; a cikk csak „short clip”-et írt */
+export const klipIdotartam = (md, forras) => { const x = String(forras || '').match(/\bClips last (\d+) to (\d+) seconds\b/i); return x && !new RegExp('\\b' + x[1] + '(?: to | and |[-–])' + x[2] + '[- ]seconds?').test(torzs(md)) ? [x[0]] : []; };
+/** 35. adag: „let the model figure out how to combine them”: a promptban névvel (Picture 1) kell hivatkozni a fájlokra */
+export const fajlNev = (md, forras) => (/\bPicture 1\b/.test(String(forras || '')) ? mondatok(md).filter(m => /\blet the (?:model|AI|tool) figure out\b/i.test(m)) : []);
+/** 35. adag: a régi Zapier-ügynököt AI-lépésként újra létre kell hozni; a cikk szerint „carries over” */
+export const ujraEpites = (md, forras) => { const x = String(forras || '').match(/[^.]*\bmigration is to recreate\b[^.]*/i); return x && !/\b(?:recreate|migrat\w+|rebuild|set (?:it|them) up again)\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
+/** 35. adag: a Zapier eszközönként jóváhagyást kérhet; a cikk csak azt írta, hogy az AI cselekszik helyetted */
+export const jovahagyasHiany = (md, forras) => (/\bRequire approval before running\b/i.test(String(forras || '')) && !/\bapprov\w+/i.test(torzs(md)) ? ['Require approval before running'] : []);
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -766,6 +780,13 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', geminiOsszekotok(md), "In Gemini, apps are connected under Customize > Connectors. Fix the path:");
   j('SCOPE_WIDER', eszkozonFordit(md, forras), "The source does not say this runs on the device. Remove it:");
   j('SCOPE_WIDER', moreSettings(md), "In Google help this is two buttons: More, then Settings. Write both:");
+  j('SCOPE_WIDER', utmutatoGazda(md, forras), "The source does not say Google published this guide. Name the company that did:");
+  j('SCOPE_WIDER', cimPromptSzam(md), "The title promises more prompts than the article has. Add them or change the number:");
+  j('SCOPE_WIDER', gyengePont(md, forras), "The source lists known weak spots. Tell the reader the most important ones:");
+  j('SCOPE_WIDER', klipIdotartam(md, forras), "The source says how long the clips are. Tell the reader:");
+  j('SCOPE_WIDER', fajlNev(md, forras), "The source says you name each file in the prompt (such as Picture 1). Say so:");
+  j('SCOPE_WIDER', ujraEpites(md, forras), "The source says the old version has to be recreated. Tell the reader:");
+  j('SCOPE_WIDER', jovahagyasHiany(md, forras), "The source has an approval setting. Tell the reader:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
