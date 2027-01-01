@@ -51,6 +51,18 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'gem-letrehozas-megszunt', mi: "Gem létrehozását tanítja, pedig a személyes fiókokból 2026-12-17-én eltűntek a Gemek",
     uz: "Google removed Gems from personal Gemini accounts on December 17, 2026; skills replaced them (Customize, Skills, Create). Describe skills instead:",
     fn: md => mind(md, /\bclick \*{0,2}New Gem\b|\*{0,2}Settings\*{0,2},? then \*{0,2}Gems\b|\bopen your Gems\b/i) },
+  { id: 'meet-1080p-mindenkinek', mi: "azt írja, hogy a Google szerint az 1080p-s küldés mindenkinek jár, pedig a súgó felsorolja, mely csomagokkal lehet",
+    uz: "The help page lists the editions that can send 1080p video. Say that sending 1080p depends on the plan, and that anyone with a compatible device can receive it:",
+    fn: (md, s) => (van(s, /Only these editions can send 1080p/i) ? mind(md, /\b1080p sending is now open to all users\b|\b1080p is (?:on|turned on) by default\b/i) : []) },
+  { id: 'gemini-kep-ujrageneralas-modellel', mi: "a kép „újragenerálása fejlettebb modellel” funkciót tanítja, amely a súgóban már nincs benne",
+    uz: "The help page no longer describes redoing an image with a more advanced model. Describe the image editor instead (Describe, Restyle, Select, Resize, Erase):",
+    fn: (md, s) => (van(s, /\bRestyle\b/) && !van(s, /\bRedo with\b/i) ? mind(md, /\b(?:regenerate|redo) an image using a more advanced model\b/i) : []) },
+  { id: 'copilot-notebooks-atnevezve', mi: "Copilot Notebooks néven tanítja a szolgáltatást, és nem említi, hogy az új neve Copilot Workspaces",
+    uz: "Microsoft renamed Copilot Notebooks to Copilot Workspaces. Use the new name and mention the old one once:",
+    fn: (md, s) => (van(s, /Copilot Notebooks is now Copilot Workspaces/i) && !/Copilot Workspaces/.test(md) ? mind(md, /\bCopilot Notebooks?\b/) : []) },
+  { id: 'gemini-modell-ellenorzes-sugo', mi: "a súgóra hivatkozva írja le, hol látszik a választ adó modell vagy az automata választás kapcsolója, pedig a súgóban ilyen nincs",
+    uz: "The help page does not describe where to see which model answered, nor a switch for auto model selection. Remove these steps:",
+    fn: (md, s) => (!s || van(s, /Show thinking steps|turn auto model selection (?:on|off)/i) ? [] : mind(md, /\bShow thinking steps\b|\bturn auto model selection on or off\b/i)) },
   // — ÚJ SZABÁLY IDE —
 ];
 
