@@ -1,12 +1,17 @@
 {
-  "at": "2026-12-31T04:48:20.248Z",
-  "probak": 1,
+  "at": "2027-01-01T05:03:01.595Z",
+  "probak": 2,
   "sikeres": 0,
   "sikertelen": [
     {
-      "cim": "How to Find Old Outlook Emails by Describing Them to Copilot in Plain Words",
-      "eszkoz": "Microsoft Copilot",
+      "cim": "How to Use Claude to Practice a Job Interview and Get Honest Feedback",
+      "eszkoz": "Claude",
       "ok": "nincs illő súgócikk"
+    },
+    {
+      "cim": "How to Use Copilot Agents for a Simple Multi-Step Task Without Losing Track",
+      "eszkoz": "Microsoft Copilot",
+      "ok": "a cikkből nem írható útmutató"
     }
   ]
 }

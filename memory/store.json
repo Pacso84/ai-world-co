@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2026-12-31T21:45:13.115Z"
+    "updated": "2027-01-01T05:04:37.348Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2026-12-31T21:45:13.115Z",
-      "accessCount": 455,
+      "lastAccessed": "2027-01-01T05:04:37.348Z",
+      "accessCount": 456,
       "salience": 1,
       "tier": "hot"
     },
@@ -25,8 +25,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2026-12-31T21:45:13.115Z",
-      "accessCount": 452,
+      "lastAccessed": "2027-01-01T05:04:37.348Z",
+      "accessCount": 453,
       "salience": 1,
       "tier": "hot"
     },
@@ -55,8 +55,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2026-12-31T21:45:13.115Z",
-      "accessCount": 445,
+      "lastAccessed": "2027-01-01T05:04:37.348Z",
+      "accessCount": 446,
       "salience": 1,
       "tier": "hot"
     },
@@ -234,10 +234,10 @@
         "guide"
       ],
       "created": "2026-08-16T00:49:01.480Z",
-      "lastAccessed": "2026-12-20T03:23:12.108Z",
-      "accessCount": 23,
-      "salience": 0.05,
-      "tier": "cold",
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 25,
+      "salience": 0.35,
+      "tier": "warm",
       "repeats": 23,
       "lastRepeat": "2026-12-20T03:23:12.108Z"
     },
@@ -268,10 +268,10 @@
         "guide"
       ],
       "created": "2026-08-17T00:45:58.307Z",
-      "lastAccessed": "2026-12-27T04:00:42.543Z",
-      "accessCount": 321,
-      "salience": 0.05,
-      "tier": "cold",
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 323,
+      "salience": 0.35,
+      "tier": "warm",
       "repeats": 70,
       "lastRepeat": "2026-12-27T04:00:42.543Z"
     },
@@ -285,10 +285,10 @@
         "guide"
       ],
       "created": "2026-08-04T01:30:37.157Z",
-      "lastAccessed": "2026-09-18T02:19:11.435Z",
-      "accessCount": 2,
-      "salience": 0.05,
-      "tier": "cold",
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 4,
+      "salience": 0.35,
+      "tier": "warm",
       "repeats": 2,
       "lastRepeat": "2026-09-18T02:19:11.435Z"
     },
@@ -319,10 +319,10 @@
         "guide"
       ],
       "created": "2026-07-03T20:07:15.490Z",
-      "lastAccessed": "2026-08-18T00:56:35.448Z",
-      "accessCount": 135,
-      "salience": 0.05,
-      "tier": "cold",
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 137,
+      "salience": 0.35,
+      "tier": "warm",
       "repeats": 2,
       "lastRepeat": "2026-08-12T01:18:04.060Z"
     },
@@ -353,8 +353,8 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2026-12-31T09:05:28.793Z",
-      "accessCount": 386,
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 388,
       "salience": 1,
       "tier": "hot",
       "repeats": 26,
@@ -416,10 +416,10 @@
         "guide"
       ],
       "created": "2026-09-03T02:26:59.942Z",
-      "lastAccessed": "2026-09-03T02:26:59.942Z",
-      "accessCount": 0,
-      "salience": 0.05,
-      "tier": "cold"
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 2,
+      "salience": 0.35,
+      "tier": "warm"
     },
     {
       "id": "m1788525370922412",
@@ -443,10 +443,10 @@
         "guide"
       ],
       "created": "2026-09-09T02:09:22.187Z",
-      "lastAccessed": "2026-12-19T03:40:50.010Z",
-      "accessCount": 212,
-      "salience": 0.05,
-      "tier": "cold",
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 214,
+      "salience": 0.35,
+      "tier": "warm",
       "repeats": 6,
       "lastRepeat": "2026-12-19T03:40:50.010Z"
     },
@@ -503,8 +503,8 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2026-12-31T09:05:28.793Z",
-      "accessCount": 108,
+      "lastAccessed": "2027-01-01T05:03:22.213Z",
+      "accessCount": 110,
       "salience": 1,
       "tier": "hot",
       "repeats": 1,
@@ -538,6 +538,21 @@
       "lastAccessed": "2026-12-30T04:42:32.170Z",
       "accessCount": 0,
       "salience": 0.9590380611111111,
+      "tier": "hot"
+    },
+    {
+      "id": "m1798779826910744",
+      "scope": "guide",
+      "text": "The reviewer found something invented: a product name, number, screen, result or scene that the source does not contain. Keep only what the source says; leave the rest out.",
+      "tags": [
+        "rejection",
+        "lesson",
+        "guide"
+      ],
+      "created": "2027-01-01T05:03:46.910Z",
+      "lastAccessed": "2027-01-01T05:03:46.910Z",
+      "accessCount": 0,
+      "salience": 1,
       "tier": "hot"
     }
   ],

@@ -10280,7 +10280,7 @@
         "datum": "2026-11-27"
       },
       "horgony": {
-        "at": "2026-12-18T03:46:58.388Z",
+        "at": "2027-01-01T05:02:52.842Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -11168,7 +11168,7 @@
       "proposed_at": "2026-12-10T12:41:31.713Z",
       "proposed_by": "guide-ideas",
       "horgony": {
-        "at": "2026-12-18T03:46:58.388Z",
+        "at": "2027-01-01T05:02:52.842Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -11209,10 +11209,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Paste the school message into an AI chat, ask for a short plain-English summary of what is required and by when, and draft a question to send back if anything is still unclear.",
-      "status": "todo",
+      "status": "done",
       "icon": "🏫",
       "proposed_at": "2026-12-10T12:41:37.328Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2027-01-01T05:03:21.919Z"
     },
     {
       "id": "how-to-check-if-an-image-video-or-audio-was-made-with-ai-usi",
@@ -11720,10 +11721,11 @@
       "audience": "personal",
       "level": "beginner",
       "angle": "Teach how to share your dates, travel style and must-dos so the AI builds a realistic schedule with travel time, rather than a crowded wish list.",
-      "status": "todo",
+      "status": "done",
       "icon": "🗺️",
       "proposed_at": "2026-12-25T04:21:49.762Z",
-      "proposed_by": "guide-ideas"
+      "proposed_by": "guide-ideas",
+      "written_at": "2027-01-01T05:03:42.053Z"
     },
     {
       "id": "how-to-practice-speaking-a-new-language-for-ten-minutes-a-da",

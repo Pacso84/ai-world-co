@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-plan-a-weekend-trip-itinerary-you-can-actually-follow",
+    "company": "",
+    "tool": "",
+    "icon": "🗺️",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": null,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2027-01-01T05:03:42.052Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0040477,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "rejected",
+    "rejected_at": "2027-01-01T05:03:46.901Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1192
+    },
+    "ai_review": {
+      "decision": "FAIL",
+      "overall_score": 5,
+      "issues": [
+        "Invented or unsupported, remove it: \"This is the step most people skip, and it decides whether a plan feels easy or exhausting.\" (Unsourced claim about how often people skip steps)",
+        "Invented or unsupported, remove it: \"The second version gives the assistant limits to plan inside, so it will not schedule a 6 a.m. hike for people who have said they want to sleep in.\" (Claims specific assistant behavior without a source)",
+        "Invented or unsupported, remove it: \"A weekend rarely holds more than a few major things.\" (Unsourced claim about typical trip capacity)",
+        "Invented or unsupported, remove it: \"You will have a first draft in under two minutes, and you can build the full plan from there.\" (Unsourced claim about how fast a draft appears)"
+      ],
+      "verdict": "Kitalált vagy nem igazolható mondatok: 4"
+    },
+    "reason": "Kitalált vagy nem igazolható mondatok: 4",
+    "can_retry": true
+  },
+  "article_markdown": "---\ntitle: \"How to Plan a Weekend Trip Itinerary You Can Actually Follow\"\nsubtitle: \"Share your dates, travel style and must-dos so an AI builds a realistic day-by-day plan with travel time, not a crowded wish list.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"\"\ntool: \"\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"travel\", \"planning\", \"prompts\"]\n---\n\n# How to Plan a Weekend Trip Itinerary You Can Actually Follow\n\n> **In short:** Give an AI assistant your exact dates, your travel pace and a short, ranked list of must-dos, then ask it to include travel time and empty gaps. Always check opening hours and bookings yourself, because the assistant cannot see live schedules or ticket availability.\n\nThis guide shows you how to turn a pile of travel ideas into a weekend schedule you can really walk through. You will tell the assistant what you have, what you want and how you like to move, then review the result. It is for anyone who plans their own trips, from a solo traveler to a family of five.\n\nOur sample trip in this guide is a two-adult, one-child weekend in a city about three hours from home, leaving Friday afternoon and returning Sunday night. Swap in your own details as you go.\n\n## Before you start\n- **Any AI chat assistant.** Several assistants have free versions that accept typed planning requests. Some extra features may need a paid plan; the official pricing page of each product lists what is included.\n- **A map app** on your phone or computer, to check travel times between stops.\n- **A notes app** or a sheet of paper, for your draft list.\n- **About 30 to 40 minutes** in total, including the checks in Step 5.\n\n## Step 1 — Write down the basics\nBefore you type anything, write four facts: the day and time you leave, the day and time you must be home, where you are staying, and who is going. Why? The assistant cannot know when your weekend starts or ends, so it will guess if you leave these out, and guesses are what make plans crowded.\n\n💬 Example: \"I'm planning a weekend trip from [your city] to [destination]. We leave Friday at [time] and must be home by [time] Sunday. We are [number] adults and [number] children, staying at [lodging name].\"\n\n## Step 2 — Describe how you like to travel\nThis is the step most people skip, and it decides whether a plan feels easy or exhausting. Write a sentence or two about your pace, your transport and your habits. Compare two versions:\n\n- Vague: \"We want a fun weekend.\"\n- Precise: \"Two relaxed days. No alarm before 8 a.m. We walk or take public transit, and we want one long meal out each day. Nap time for our child is about 1 to 3 p.m.\"\n\nThe second version gives the assistant limits to plan inside, so it will not schedule a 6 a.m. hike for people who have said they want to sleep in.\n\n💬 Example: \"Our pace is relaxed. We walk or take the bus, start no earlier than [time], and want one long lunch and a rest break each afternoon.\"\n\n## Step 3 — Rank your must-dos\nMake a list of everything you would like to do, then mark each item as **must-do** or **nice to have**. Add a rough time estimate next to each one, such as \"about two hours\" for a museum visit. Why rank? An AI assistant will try to fit everything on the list. If you tell it which items matter most, it can drop the others first instead of squeezing all of them into one afternoon.\n\n💬 Example: \"Must-do: [place 1], [place 2]. Nice to have: [place 3], [place 4]. Each of the must-dos takes about [number] hours.\"\n\n## Step 4 — Ask for a schedule with travel time and gaps\nNow put the pieces together in one request. Ask for a day-by-day plan, a travel-time estimate between stops, and some unplanned time in each afternoon. Why? A schedule without travel time looks fine on paper and falls apart on the road, because getting across a city can eat an hour. Unplanned time is the buffer for lunch that ran long or a nap that went well.\n\n💬 Example: \"Build a day-by-day plan for this weekend using only the places I listed. Estimate travel time between each stop, and leave at least [number] hours unplanned each afternoon. Put anything that doesn't fit in a separate 'if we have time' list.\"\n\nRead the answer carefully. If it adds places you never mentioned, tell it so in a follow-up message and ask it to remove them. It can only work from what you gave it, so a short list is easier to trust.\n\n## Step 5 — Check the plan against reality\nTake the draft and verify it with two simple checks. First, open your map app and look up each travel leg. If the assistant said 15 minutes and the map says 50, change the plan. Second, check the opening hours, booking rules and closing days on each venue's official website, because an assistant cannot see live schedules or ticket availability. Write the verified times into your notes.\n\nYou'll know the plan is realistic when each day's stops, plus the travel between them, still leave the unplanned gap you asked for. If they don't, cut the lowest-ranked item from the \"nice to have\" list rather than squeezing the day.\n\n## Common mistakes\n- **Listing twelve must-dos.** A weekend rarely holds more than a few major things. Fix it by ranking first (Step 3) and asking the assistant to move the rest to the \"if we have time\" list.\n- **Leaving out travel time and arrival time.** Check-in, parking and a slow first dinner all take time that a schedule does not show by default. Fix it by saying in your request that the first and last day include arrival and departure, and asking for travel time between every stop.\n- **Trusting hours, prices or bookings from the assistant.** It can sound sure while being out of date. Fix it by checking each venue's official site before you commit, and by confirming any booking directly with the venue.\n\n## What this means for you\n- This method is worth the effort when you have more ideas than time, or when you travel with people who have different energy levels. A ranked list makes those tradeoffs visible.\n- It is not a replacement for a local guide, a ticket system or a map. If a place is closed for a holiday, only the official source will tell you.\n- Treat the final plan as a draft you control. Print it, or keep it in your notes app, so you can change it on the road without starting over.\n\n## Try it now\nOpen any AI chat assistant and type one message: your departure day and time, your return time, and your two must-dos. Ask for a one-line travel-time estimate between them. You will have a first draft in under two minutes, and you can build the full plan from there.",
+  "original_title": "How to Plan a Weekend Trip Itinerary You Can Actually Follow"
+}
