@@ -12,6 +12,7 @@
 //   • két KÜLÖNBÖZŐ eszköz változata SOHA nem vonódik össze (user: „csak a
 //     valódi ismétléseket" — az /tools oldal épp ezekre épül);
 //   • megmarad az ÁLTALÁNOS („bármelyik MI-vel") változat, annak híján a legtöbbet olvasott;
+//   • a /scams oldal kézzel válogatott útmutatói (core/csalas-oldal.js) SOHA nem kerülnek le, ők a megmaradók;
 //   • a régi cikk a core/levetel.js-en át kerül le (törölt címek listája, content/withdrawn, belső linkek a megmaradóra);
 //   • hetente egyszer, legfeljebb MAX_HETI db; Telegram-jelentés utána.
 // A levett fájl a content/withdrawn mappában marad → visszahozható.
@@ -23,6 +24,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { utmutatoE } from './guide-kind.js';
+import { CSALAS_UTMUTATOK } from './csalas-oldal.js';
 import { levetel } from './levetel.js';   // 01-01: átirányítás 12-31 óta nincs → a levétel egy helyen
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,6 +63,8 @@ export function kizarva(a, b) {
 /** A csoport megmaradó tagja: általános változat (a legolvasottabb), annak híján a legolvasottabb. */
 export function megtartott(csoport) {
   const rend = (x, y) => (y.olv || 0) - (x.olv || 0) || String(x.pub || '').localeCompare(String(y.pub || ''));
+  const ved = csoport.filter(x => CSALAS_UTMUTATOK.includes(x.slug)).sort(rend);
+  if (ved.length) return ved[0];
   const alt = csoport.filter(x => !sz(x.tool)).sort(rend);
   return alt[0] || [...csoport].sort(rend)[0];
 }
@@ -79,7 +83,7 @@ export function osszevonasiTerv(utmutatok) {
     if (csoport.length < 2) continue;
     const to = megtartott(csoport);
     for (const from of csoport) {
-      if (from === to || kizarva(from, to) || !hasonlo(from, to)) continue;   // csak KÖZVETLEN egyezés a megmaradóval
+      if (from === to || CSALAS_UTMUTATOK.includes(from.slug) || kizarva(from, to) || !hasonlo(from, to)) continue;   // csak KÖZVETLEN egyezés a megmaradóval
       const pt = pontok(from, to);
       terv.push({ from, to, pont: pt.c + pt.b });
     }

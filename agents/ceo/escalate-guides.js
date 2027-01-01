@@ -286,7 +286,7 @@ async function main() {
       cost += dup?.koltseg || 0;
       if (dup?.sor) console.log('   ' + dup.sor);
       if (dup && !dup.kimehet) {
-        if (dup.tett === 'osszevonva') { unlinkSync(join(REJECTED_DIR, filename)); approved++; }
+        if (dup.kesz) { unlinkSync(join(REJECTED_DIR, filename)); approved++; }
         continue;
       }
       const out = publishGuide(filename, data, fixed, decision.reason || 'CEO jóváhagyás', {

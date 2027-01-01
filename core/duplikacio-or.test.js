@@ -8,6 +8,7 @@ import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
 import { duplikacioOr, gyanusak, kulonMarad, beilleszt, sor, riportSor, MAX_RESZ } from './duplikacio-or.js';
 import { levetel, toroltAdat } from './levetel.js';
+import { CSALAS_UTMUTATOK } from './csalas-oldal.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const A = JSON.parse(readFileSync(new URL('./duplikacio-or.adat.json', import.meta.url), 'utf-8'));
@@ -106,6 +107,20 @@ await t('🚪 ha az összevont szöveg szabályt sértene, nem kerül a régi ci
   assert.equal(e.tett, 'regiLe');
   assert.ok(!olv('content/articles/' + regiF).article_markdown.includes(ujResz()));
 }));
+await t('🛡️ a /scams válogatott útmutatója nem kerülhet le: bővül, vagy az új nem megy ki', () => M(async ({ r, olv, data, fajlnev, regiF }) => {
+  const V = CSALAS_UTMUTATOK[0], p = join(r, 'content/articles', regiF), regi = olv('content/articles/' + regiF);
+  regi._meta.slug = V; writeFileSync(p, JSON.stringify(regi));
+  const elotte = readFileSync(p, 'utf-8');
+  for (const [add, hibak] of [[[], () => []], [[{ heading: fejlec(), text: ujResz() }], () => ['TESZT: hiba']]]) {
+    const e = await duplikacioOr({ root: r, data, fajlnev, ask: valasz({ same: true, add }), hibak, most: '2027-01-02T05:00:00Z' });
+    assert.deepEqual([e.tett, e.kimehet, e.kesz], ['regiMarad', false, true], e.sor);
+    assert.equal(readFileSync(p, 'utf-8'), elotte, 'a védett útmutató változott');
+  }
+  assert.equal(olv('guides/guide-topics.json').topics[0].status, 'removed', 'a téma újra megíródhatna');
+  assert.match(riportSor(olv('memory/duplikacio-or.json'), '2027-01-02'), /nem ment ki/);
+  const e = await duplikacioOr({ root: r, data, fajlnev, ask: valasz({ same: true, add: [{ heading: fejlec(), text: ujResz() }] }) });
+  assert.deepEqual([e.tett, e.kesz], ['osszevonva', true]);
+}));
 await t('⏸️ nincs (olvasható) válasz → vár; „nem ugyanaz” → mindkettő marad; kint lévő cikk frissítése nem új cikk', () => M(async ({ r, data, fajlnev }) => {
   for (const ask of [async () => null, async () => ({ text: 'hm' }), async () => { throw new Error('x'); }]) {
     const e = await duplikacioOr({ root: r, data, fajlnev, ask }); assert.deepEqual([e.tett, e.kimehet], ['varj', false]);
@@ -127,6 +142,7 @@ await t('🔌 bekötve MINDKÉT közzétevő úton és a riportban; géppel csak
     const k = be(p), i = k.indexOf('await duplikacioOr({');
     assert.ok(i > k.indexOf('await truthGate('), p + ': a kapuk előtt futna');
     assert.ok(i < k.indexOf(ment), p + ': a mentés után futna');
+    assert.ok(/if \(dup\.kesz\) \{ unlinkSync\(/.test(k), p + ': a beolvadt vázlat ott maradna');
     assert.ok(k.indexOf('dup.utana(') > k.indexOf(ment), p + ': a régi nem kerülne le');
   }
   assert.match(be('core/daily-report.js'), /duplikacioSor\(/);

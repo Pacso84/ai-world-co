@@ -45,10 +45,15 @@ export async function onRequest({ request, next, waitUntil }) {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
-  const res = await next();
+  let res = await next();
   // 🔎 2026-12-31 (user): régi cikkcímről nincs átirányítás és nincs külön lap sem. A rendes „nem található” lap megy ki;
   // végleg törölt cikknél 410-es kóddal, mert abból tudja a kereső, hogy a cikk nem jön vissza.
-  if (res.status === 404 && toroltCim(url.pathname)) return new Response(res.body, { status: 410, headers: res.headers });
+  // 🧟 2027-01-01: a Pages a törölt lap másolatát még egy hétig kiadhatja a gyorsítótárából (élőben mérve: 4 tegnap levett
+  // cikk 200-zal jött, Age: 94051) → törölt címnél a tárhely válasza nem számít, a „nem található” lapot kérjük le helyette.
+  if (toroltCim(url.pathname)) {
+    if (res.status !== 404) res = await next(new URL('nincs-ilyen-cikk', url).pathname);
+    return new Response(res.body, { status: 410, headers: res.headers });
+  }
   try {
     const f = letoltesFajl({
       path: url.pathname, method: request.method, status: res.status,

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { CSALAS_UTMUTATOK } from './csalas-oldal.js';
 import { hasonlo, kizarva, megtartott, osszevonasiTerv, esedekes, MAX_HETI, HET_NAP } from './utmutato-osszevonas.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,6 +57,11 @@ t('📋 a terv: csak megengedett párok, a megtartott sosem tűnik el, heti plaf
   assert.ok(!terv.some(x => celok.has(x.from.slug)), 'lánc: egy megtartott maga is eltűnne');
   const sok = Array.from({ length: 8 }, (_, i) => [u(`a${i}`, `Summarize Any Long Document Report ${i}`, '', 5, OSSZEF + ' z' + i), u(`b${i}`, `How to Summarize a Long Report Document ${i}`, '', 1, OSSZEF + ' z' + i)]).flat();
   assert.ok(osszevonasiTerv(sok).length <= MAX_HETI, 'túllépte a heti plafont');
+});
+
+t('🛡️ a /scams válogatott útmutatója sosem tűnik el, ő a megmaradó', () => {
+  const [V, W] = CSALAS_UTMUTATOK, c = 'How to write a polite but firm complaint email that gets a reply';
+  assert.deepEqual(osszevonasiTerv([u('uj', c, '', 99, PANASZ), u(V, c, '', 0, PANASZ), u(W, c, '', 0, PANASZ)]).map(x => [x.from.slug, x.to.slug]), [['uj', V]]);
 });
 
 t('📅 hetente egyszer fut (az utolsó futás után ' + 6 + ' nappal)', () => {

@@ -50,6 +50,13 @@ await t('a Cloudflare-oldali kód: nincs átirányítás, nincs külön lap — 
     const r = await ker(H + ut, sajat);
     assert.deepEqual([r.status, r.headers.get('location'), await r.text()], [var_, null, 'sajat'], ut);
   }
+  // 🧟 01-01 élő eset: a tárhely gyorsítótára a törölt cikk régi másolatát adja (200; visszatérő böngészőnek 304)
+  for (const regi of [200, 304]) for (const [ut, le] of [[`/article/${HIR}`, '/article/nincs-ilyen-cikk'], [`/hu/article/${HIR}?src=x`, '/hu/article/nincs-ilyen-cikk']]) {
+    const r = await onRequest({ request: new Request(H + ut), waitUntil() {}, next: async k => k === undefined ? new Response(regi === 200 ? 'régi cikk' : null, { status: regi })
+      : (assert.equal(k, le), new Response('nem található', { status: 404, headers: { 'Cache-Control': 'no-store' } })) });
+    assert.deepEqual([r.status, await r.text(), r.headers.get('cache-control')], [410, 'nem található', 'no-store'], ut + ' ' + regi);
+  }
+  assert.ok(!elo.has('nincs-ilyen-cikk'));
   const b = readFileSync(new URL('website/build.js', G), 'utf-8');
   assert.ok(!/buildGonePage|UI_GONE|regi-cimek\.json/.test(b), 'visszakerült a figyelmeztető lap');
 });

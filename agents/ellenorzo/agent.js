@@ -1211,8 +1211,8 @@ async function main() {
         stats.total_cost_usd += dup.koltseg;
         if (dup.sor) console.log('   ' + dup.sor);
         if (!dup.kimehet) {
-          if (dup.tett === 'osszevonva') { unlinkSync(writerPath); stats.osszevonva = (stats.osszevonva || 0) + 1; }
-          stats.by_article.push({ writer: writerFilename, decision: dup.tett === 'osszevonva' ? 'MERGED' : 'SKIPPED', reason: dup.sor, cost_usd: dup.koltseg });
+          if (dup.kesz) { unlinkSync(writerPath); stats.osszevonva = (stats.osszevonva || 0) + 1; }
+          stats.by_article.push({ writer: writerFilename, decision: dup.kesz ? 'MERGED' : 'SKIPPED', reason: dup.sor, cost_usd: dup.koltseg });
           continue;
         }
       }

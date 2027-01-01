@@ -12,7 +12,8 @@
 //      szava sem kerülhet a cikkbe, a kód kizárólag az új (minden kapun átment) cikkben SZÓ SZERINT meglévő részt veszi át.
 //   3. Útmutató → az új részei bekerülnek a régibe, a régi cím él tovább. Ha nem vonható össze → a RÉGI kerül le, az új megy ki.
 //      Hír → a régi kerül le, a friss megy ki (egy régi dátumú hírbe rejtett újdonságot senki nem olvasna).
-//   Az új cikket SOHA nem dobja el nyomtalanul. Ha a modell nem válaszol: a vázlat a következő futásra vár.
+//      Kézzel válogatott csalás-útmutató (core/csalas-oldal.js) SOHA nem kerül le: ha nem bővíthető, az ÚJ nem jelenik meg.
+//   Az új cikket SOHA nem dobja el nyomtalanul (memory/duplikacio-or.json + napi riport). Ha a modell nem válaszol: a vázlat a következő futásra vár.
 //
 // KIMARAD: két KÜLÖNBÖZŐ eszköz útmutatója, a heti összefoglaló, az „első lépések”, a csalás-hír (saját lapja van), és a
 // content/osszevonas-maradhat.json párjai.
@@ -24,6 +25,7 @@ import { tokenek } from './utmutato-osszevonas.js';
 import { utmutatoE } from './guide-kind.js';
 import { levetel } from './levetel.js';
 import { ujKapuHibak } from './javitas-kapu.js';
+import { CSALAS_UTMUTATOK } from './csalas-oldal.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** Kapcsoló: false → a 01-01 előtti működés (a dupla cikk kimegy). */
@@ -119,10 +121,10 @@ export function beilleszt(regiMd, ujMd, add) {
 /**
  * Mi legyen az új cikkel?
  * tett: 'nincs' (mehet ki) · 'osszevonva' (a régi bővült, az új nem jelenik meg külön) · 'regiLe' (a régi lekerül, az új
- * mehet ki) · 'varj' (a modell nem válaszolt: következő futás).
+ * mehet ki) · 'regiMarad' (a régi védett és nem bővíthető: az új nem jelenik meg) · 'varj' (a modell nem válaszolt: következő futás).
  * @param hibak (md, regiMd) => string[]  — az összevont szöveg ÚJ szabálysértései
  */
-export async function dontes({ uj, regiek, maradhat = [], ask, hibak = () => [], be = DUPLIKACIO_OR_BE }) {
+export async function dontes({ uj, regiek, maradhat = [], ask, hibak = () => [], be = DUPLIKACIO_OR_BE, vedett = CSALAS_UTMUTATOK }) {
   let koltseg = 0;
   if (!be) return { tett: 'nincs', koltseg, ok: 'kikapcsolva' };
   const jeloltek = gyanusak(uj, regiek, maradhat).slice(0, 2), nezve = [];
@@ -139,10 +141,11 @@ export async function dontes({ uj, regiek, maradhat = [], ask, hibak = () => [],
     nezve.push({ slug: regi.slug, szoveg: +szoveg.toFixed(2), cim: +cim.toFixed(2), azonos: v.same, miert: String(v.why || '').slice(0, 160) });
     if (!v.same) continue;
     if (!uj.guide) return { tett: 'regiLe', koltseg, regi, nezve, ok: 'ugyanaz a hír' };
+    const tett = vedett.includes(regi.slug) ? 'regiMarad' : 'regiLe';
     const b = beilleszt(regi.j.article_markdown, uj.j.article_markdown, v.add);
-    if (!b.betett.length) return { tett: 'regiLe', koltseg, regi, nezve, ok: 'nincs átemelhető rész' };
+    if (!b.betett.length) return { tett, koltseg, regi, nezve, ok: 'nincs átemelhető rész' };
     const h = hibak(b.md, regi.j.article_markdown);
-    if (h.length) return { tett: 'regiLe', koltseg, regi, nezve, ok: 'az összevont szöveg szabályt sértene: ' + String(h[0]).slice(0, 120) };
+    if (h.length) return { tett, koltseg, regi, nezve, ok: 'az összevont szöveg szabályt sértene: ' + String(h[0]).slice(0, 120) };
     return { tett: 'osszevonva', koltseg, regi, nezve, md: b.md, betett: b.betett };
   }
   return { tett: 'nincs', koltseg, nezve };
@@ -159,11 +162,12 @@ function naploz(root, uj, d, most) {
 
 /**
  * A közzétevő hívja, minden kapu UTÁN, a mentés ELŐTT. A döntést végre is hajtja.
- * @returns {{kimehet:boolean, tett:string, koltseg:number, sor:string, utana:Function}}  `utana(ujSlug, ujFajl)` a mentés után hívandó.
+ * @returns {{kimehet:boolean, kesz:boolean, tett:string, koltseg:number, sor:string, utana:Function}}  `utana(ujSlug, ujFajl)` a mentés után hívandó.
+ *   kesz = az új vázlatnak nincs több dolga (beolvadt, vagy a védett régi fedi) → törölhető.
  */
 export async function duplikacioOr({ data, fajlnev, ask, hibak = () => [], root = ROOT, most = new Date().toISOString(), be = DUPLIKACIO_OR_BE }) {
   const AD = join(root, 'content', 'articles');
-  const semmi = { kimehet: true, tett: 'nincs', koltseg: 0, sor: '', utana() {} };
+  const semmi = { kimehet: true, kesz: false, tett: 'nincs', koltseg: 0, sor: '', utana() {} };
   if (!be || existsSync(join(AD, fajlnev))) return semmi;   // a már kint lévő cikk frissítése nem új cikk
   const uj = sor(fajlnev, data), regiek = [];
   for (const f of readdirSync(AD)) { if (!f.endsWith('.json')) continue; try { const s = sor(f, JSON.parse(readFileSync(join(AD, f), 'utf-8'))); if (s.slug) regiek.push(s); } catch { /* sérült fájl */ } }
@@ -173,6 +177,16 @@ export async function duplikacioOr({ data, fajlnev, ask, hibak = () => [], root 
   const alap = { ...semmi, tett: d.tett, koltseg: d.koltseg };
   if (d.tett === 'nincs') return { ...alap, sor: d.nezve?.length ? `🧬 duplikáció-őr: hasonló, de más cikk (${d.nezve.map(n => n.slug).join(', ')})` : '🧬 duplikáció-őr: nincs hasonló cikk' };
   if (d.tett === 'varj') return { ...alap, kimehet: false, sor: `🧬 duplikáció-őr: nem jött válasz — a vázlat a következő futásra vár (${d.regi.slug})` };
+  if (d.tett === 'osszevonva' || d.tett === 'regiMarad') {
+    // az új témája lezárva, hogy ne íródjon meg újra
+    const gp = join(root, 'guides', 'guide-topics.json'), id = data._meta?.guide_topic_id;
+    if (id && id !== d.regi.j._meta.guide_topic_id && existsSync(gp)) {
+      const g = JSON.parse(readFileSync(gp, 'utf-8')); let v = false;
+      for (const t of g.topics || []) if (t.id === id) { t.status = 'removed'; v = true; }
+      if (v) writeFileSync(gp, JSON.stringify(g, null, 2) + '\n', 'utf-8');
+    }
+  }
+  if (d.tett === 'regiMarad') return { ...alap, kimehet: false, kesz: true, sor: `🧬 duplikáció-őr: a régi útmutató védett és mindent tartalmaz, az új nem megy ki (${d.ok}) — ${d.regi.slug}` };
   if (d.tett === 'osszevonva') {
     const p = join(AD, d.regi.f), j = d.regi.j;
     j.article_markdown = d.md;
@@ -181,13 +195,7 @@ export async function duplikacioOr({ data, fajlnev, ask, hibak = () => [], root 
     writeFileSync(p, JSON.stringify(j, null, 2) + '\n', 'utf-8');
     const ford = join(root, 'content', 'translations', d.regi.f);
     if (existsSync(ford)) unlinkSync(ford);   // a fordító még ebben a futásban újrafordítja
-    const gp = join(root, 'guides', 'guide-topics.json'), id = data._meta?.guide_topic_id;
-    if (id && id !== j._meta.guide_topic_id && existsSync(gp)) {
-      const g = JSON.parse(readFileSync(gp, 'utf-8')); let v = false;
-      for (const t of g.topics || []) if (t.id === id) { t.status = 'removed'; v = true; }
-      if (v) writeFileSync(gp, JSON.stringify(g, null, 2) + '\n', 'utf-8');
-    }
-    return { ...alap, kimehet: false, sor: `🧬 duplikáció-őr: összevonva a régivel (${d.betett.length} új rész) → ${d.regi.slug}` };
+    return { ...alap, kimehet: false, kesz: true, sor: `🧬 duplikáció-őr: összevonva a régivel (${d.betett.length} új rész) → ${d.regi.slug}` };
   }
   return { ...alap, sor: `🧬 duplikáció-őr: a régi cikk lekerül, az új megy ki (${d.ok}) — ${d.regi.slug}`,
     utana: (ujSlug, ujFajl) => levetel({ root, slug: d.regi.slug, utod: ujSlug, utodFajl: ujFajl }) };
@@ -199,7 +207,8 @@ export function riportSor(n, nap) {
   if (!t.length) return '';
   const v = x => String(x || '').slice(0, 60);
   return `🧬 Duplikáció-őr: ${t.length} eset\n` + t.slice(0, 4).map(x => x.tett === 'osszevonva' ? `   • összevonva: „${v(x.uj)}” → „${v(x.regiCim)}”`
-    : x.tett === 'regiLe' ? `   • a régi lekerült: „${v(x.regiCim)}”, helyette: „${v(x.uj)}”` : `   • várakozik a következő futásra: „${v(x.uj)}”`).join('\n');
+    : x.tett === 'regiLe' ? `   • a régi lekerült: „${v(x.regiCim)}”, helyette: „${v(x.uj)}”`
+    : x.tett === 'regiMarad' ? `   • nem ment ki: „${v(x.uj)}”, mert a védett „${v(x.regiCim)}” már lefedi` : `   • várakozik a következő futásra: „${v(x.uj)}”`).join('\n');
 }
 
 export default { duplikacioOr, dontes, gyanusak, beilleszt, riportSor };
