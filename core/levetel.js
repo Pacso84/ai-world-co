@@ -70,8 +70,7 @@ export function levetel({ root = ROOT, slug, utod = null, utodFajl = null }) {
     const p = join(root, 'content', honnan, fajl), d = join(root, 'content', ide);
     if (existsSync(p)) { mkdirSync(d, { recursive: true }); renameSync(p, join(d, fajl)); }
   }
-  const doboz = join(root, 'content', 'elakadas', slug + '.json');
-  if (existsSync(doboz)) unlinkSync(doboz);
+  for (const d of ['elakadas', 'kitoltheto']) { const p = join(root, 'content', d, slug + '.json'); if (existsSync(p)) unlinkSync(p); }
 
   // 3. téma + keresőcím
   const gp = join(root, 'guides', 'guide-topics.json');

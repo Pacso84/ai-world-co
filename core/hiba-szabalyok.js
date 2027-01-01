@@ -282,6 +282,7 @@ export const HIBA_SZABALYOK = Object.freeze({
   ENGLISH_POSSESSIVE: { mi: 'angol birtokos rag a fordításban', or: [T, 'angolBirtokos'], teszt: [TT, 'angolBirtokos'] },
   KNOWN_FALSE_CLAIM: { mi: 'ismert, cáfolt állítás', or: ['core/ismert-tevedesek.js', 'claude-code-csak-terminal'], teszt: ['core/ismert-tevedesek.test.js', 'Claude Code'] },
   FALSE_UNKNOWN: { mi: 'hamis „nem közölték”', or: [H, 'hamisHiany'], teszt: [HT, 'hamisHiany'] },
+  DUPLICATE_ARTICLE: { mi: 'két cikk ugyanarról a feladatról vagy hírről', or: ['core/duplikacio-or.js', 'duplikacioOr'], teszt: ['core/duplikacio-or.test.js', 'duplikacioOr'] },
   WRONG_ANNOUNCER: { mi: 'rossz cég a bejelentő helyén', or: [H, 'rosszBejelento'], teszt: [HT, 'rosszBejelento'] }
 });
 

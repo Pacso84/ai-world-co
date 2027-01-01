@@ -1210,7 +1210,7 @@ export const TOROLT = {
  },
  "turn-a-rambling-voice-memo-transcript-into-a-clear-to-do-list-with-le-": {
   "cim": "Turn a Rambling Voice-Memo Transcript into a Clear To-Do List with Le Chat",
-  "hova": "article/how-to-turn-messy-voice-memos-into-clean-searchable-notes"
+  "hova": "article/how-to-turn-a-long-voice-memo-into-a-short-summary-in-minutes"
  },
  "turn-a-quick-brainstorm-into-a-clear-meeting-agenda-with-deepseek": {
   "cim": "Turn a Quick Brainstorm into a Clear Meeting Agenda with DeepSeek",
@@ -1334,11 +1334,11 @@ export const TOROLT = {
  },
  "set-up-different-alexa-routines-for-weekday-and-weekend-mornings": {
   "cim": "Set Up Different Alexa+ Routines for Weekday and Weekend Mornings",
-  "hova": "article/build-a-reusable-alexa-morning-routine-that-runs-the-same-way-every-we"
+  "hova": "article/build-a-custom-morning-briefing-with-news-weather-and-calendar-in-alex"
  },
  "set-up-an-alexa-routine-to-automate-your-everyday-tasks": {
   "cim": "Set Up an Alexa+ Routine to Automate Your Everyday Tasks",
-  "hova": "article/build-a-reusable-alexa-morning-routine-that-runs-the-same-way-every-we"
+  "hova": "article/build-a-custom-morning-briefing-with-news-weather-and-calendar-in-alex"
  },
  "use-alexa-to-guide-you-through-cooking-recipes-and-manage-multiple-kit": {
   "cim": "Use Alexa+ to guide you through cooking recipes and manage multiple kitchen timers",
@@ -2311,5 +2311,45 @@ export const TOROLT = {
  "how-to-plan-a-weekend-trip-itinerary-you-can-actually-follow": {
   "cim": "How to Plan a Weekend Trip Itinerary You Can Actually Follow",
   "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "how-to-write-a-calm-polite-message-to-a-neighbor-with-lumo": {
+  "cim": "How to Write a Calm, Polite Message to a Neighbor With Lumo",
+  "hova": "article/how-to-ask-proton-lumo-to-help-you-write-a-calmer-message"
+ },
+ "how-to-add-numbered-captions-and-cross-references-in-google-docs": {
+  "cim": "How to Add Numbered Captions and Cross-References in Google Docs",
+  "hova": "article/how-to-number-figures-and-tables-automatically-with-captions-in-google"
+ },
+ "what-the-grok-bot-in-microsoft-teams-is-and-what-to-check-before-you-t": {
+  "cim": "How to Add a Grok Bot to Microsoft Teams, and Who Has to Approve It",
+  "hova": "article/how-to-check-access-and-approvals-before-adding-the-grok-bot-to-micros"
+ },
+ "build-a-reusable-alexa-morning-routine-that-runs-the-same-way-every-we": {
+  "cim": "Build a Reusable Alexa+ Morning Routine That Runs the Same Way Every Weekday",
+  "hova": "article/build-a-custom-morning-briefing-with-news-weather-and-calendar-in-alex"
+ },
+ "how-to-use-ai-to-help-your-child-with-homework-at-the-right-level": {
+  "cim": "How to Use AI to Help Your Child with Homework at the Right Level",
+  "hova": "article/help-your-child-with-homework-using-ai-without-giving-the-answer"
+ },
+ "how-to-turn-messy-voice-memos-into-clean-searchable-notes": {
+  "cim": "How to Turn Messy Voice Memos Into Clean, Searchable Notes",
+  "hova": "article/how-to-turn-a-long-voice-memo-into-a-short-summary-in-minutes"
+ },
+ "how-to-plan-a-trip-with-ai-itinerary-budget-and-tips": {
+  "cim": "How to plan a trip with AI: itinerary, budget and tips",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
+ },
+ "how-to-fact-check-a-suspicious-text-or-link-before-forwarding-it": {
+  "cim": "How to Check a Suspicious Text or Link Before You Forward It",
+  "hova": "article/how-to-spot-a-phishing-email-or-scam-text-before-you-click"
+ },
+ "how-to-spot-ai-scams-deepfakes-and-fake-content": {
+  "cim": "How to Spot AI Scams, Deepfakes, and Fake Content",
+  "hova": "article/how-to-spot-a-deepfake-video-or-voice-clone-before-you-share-it"
+ },
+ "rtx-spark-laptops-are-here-local-ai-power-in-a-premium-windows-pc": {
+  "cim": "RTX Spark Laptops Are Here: Local AI Power in a Premium Windows PC",
+  "hova": "article/nvidia-rtx-spark-laptops-what-the-new-thin-light-windows-models-mean-f"
  }
 };

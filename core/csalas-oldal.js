@@ -19,8 +19,6 @@ export const CSALAS_UTMUTATOK = Object.freeze([
   'how-to-spot-a-phishing-email-or-scam-text-before-you-click',
   'how-to-spot-an-ai-scam-call-fake-email-or-deepfake-voice-today',
   'how-to-spot-a-deepfake-video-or-voice-clone-before-you-share-it',
-  'how-to-spot-ai-scams-deepfakes-and-fake-content',
-  'how-to-fact-check-a-suspicious-text-or-link-before-forwarding-it',
 ]);
 
 // Feliratok (a build a UI-táblába fésüli; a nem angol oldalon angol mondat nincs — core/sablon-nyelv.test.js).

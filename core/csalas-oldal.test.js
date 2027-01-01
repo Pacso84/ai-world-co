@@ -94,9 +94,9 @@ t('📄 fejléc-lap: van friss képes hír → a képe; nincs → a bejelentő l
   assert.ok(!/<h1[\s>]/.test(kepes + ures));
 });
 
-t('📚 CSALAS_UTMUTATOK: a 9. részben átnézett 5 útmutató (a „pasting it into an AI” nélkül)', () => {
-  assert.equal(CSALAS_UTMUTATOK.length, 5);
-  assert.equal(new Set(CSALAS_UTMUTATOK).size, 5);
+t('📚 CSALAS_UTMUTATOK: a 9. részben átnézett útmutatók (a „pasting it into an AI” nélkül)', () => {
+  assert.equal(CSALAS_UTMUTATOK.length, 3);
+  assert.equal(new Set(CSALAS_UTMUTATOK).size, 3);
   assert.ok(!CSALAS_UTMUTATOK.some(s => /past/.test(s)));
 });
 
