@@ -7,8 +7,9 @@
 // a logika ITT van, az agentben csak a hívás és a jegyzések visszaírása marad.
 //
 // SZABÁLYOK:
-//   • cégfüggetlen téma, már horgonyos téma és az olyan, amelyiknek nem kell horgony (adatlap.horgonyKell = false)
-//     horgony-próba nélkül bekerül;
+//   • a már horgonyos téma horgony-próba nélkül bekerül;
+//   • 🔒 01-01 (core/ellenorizheto.js): amihez nincs kereshető hivatalos súgó (cégfüggetlen, ismeretlen vagy megszűnt
+//     eszköz), az NEM íródik meg — utólag nem lehetne visszaellenőrizni;
 //   • a horgonyt kérő téma `keres(téma)`-t kap; siker → a kiegészített MÁSOLAT kerül az írási listába
 //     (az eredeti objektum érintetlen), kudarc → a téma ebben a futásban kimarad, és UJRAPROBA_NAP napig nem próbáljuk;
 //   • futásonként legfeljebb `maxProba` próba (költség-fék); utána a horgonyt kérő jelölt kimarad;
@@ -24,6 +25,7 @@ import { dirname, isAbsolute, join } from 'path';
 import { fileURLToPath } from 'url';
 import { adatlap } from './termek-adatlap.js';
 import { sugoForrasok } from './sugo-parositas.js';
+import { VISSZAELLENORZES_BE } from './ellenorizheto.js';
 import { HORGONY_BE, FUTAS_MAX_PROBA, UJRAPROBA_NAP, horgonyJegyzes } from './sugo-horgony.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,9 +55,13 @@ export async function horgonyozottValasztas(jeloltek, limit, { keres, most = Dat
   for (const t of lista) {
     if (iras.length >= keret) break;
     const ad = adatlap(t);
-    // nem kér horgonyt, vagy már horgonyos → próba nélkül mehet
-    if (!ad.horgonyKell || sugoForrasok(t).length > 0) { iras.push(t); continue; }
-    if (probak >= maxProba) continue;   // elfogyott a futás próba-kerete: a cégfüggetlen még bekerülhet, ez nem
+    if (sugoForrasok(t).length > 0) { iras.push(t); continue; }   // már horgonyos → próba nélkül mehet
+    if (!ad.horgonyKell) {
+      if (!VISSZAELLENORZES_BE) { iras.push(t); continue; }
+      naplo(`🔒 nem írjuk meg: „${rovid(t.title, 60)}” — nincs hozzá hivatalos súgó, amivel visszaellenőrizhető`);
+      continue;
+    }
+    if (probak >= maxProba) continue;   // elfogyott a futás próba-kerete: a már horgonyos még bekerülhet, ez nem
     probak++;
     let eredmeny;
     try {

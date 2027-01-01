@@ -49,6 +49,7 @@ import { csalasSzerkezetHiba, peldaBlokk, peldaBiztonsag, peldaBlokkNelkul, csal
 import { utmutatoJelzesek } from '../../core/utmutato-allitas.js';   // 📘 01-01: a kézi összevetés útmutató-hibái
 import { sugoUtmutatoJelzes, sugoForrasok } from '../../core/sugo-parositas.js';   // 📘 11-11: súgó-alapú útmutató a súgón mérve
 import { sugoSzoveg } from '../../core/sugo-tar.js';
+import { megjelenhet, NINCS_FORRAS_JELZES } from '../../core/ellenorizheto.js';   // 🔒 01-01: ami nem ellenőrizhető vissza, nem jelenik meg
 import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
 import { findBritish } from '../../core/us-spelling.js';
 import { skillsBlock } from '../../core/skills.js';
@@ -699,7 +700,7 @@ function looksIncomplete(text) {
   return /truncat|incomplete|cut[\s-]?off|cuts? off|unfinished|mid-sentence|finish the|complete the (final |last )?section|missing (the )?(section|step|part)|too short|needs? more (detail|info|information|data|context)|add more/i.test(text || '');
 }
 
-function moveToRejected(writerFilename, writerData, autoCheckResult, aiReviewResult) {
+function moveToRejected(writerFilename, writerData, autoCheckResult, aiReviewResult, { ujra = true } = {}) {
   if (!existsSync(REJECTED_DIR)) mkdirSync(REJECTED_DIR, { recursive: true });
 
   const rejectedFilename = writerFilename.replace(/^WRITER_/, 'REJECTED_');
@@ -713,7 +714,7 @@ function moveToRejected(writerFilename, writerData, autoCheckResult, aiReviewRes
       auto_check: autoCheckResult,
       ai_review: aiReviewResult,
       reason: aiReviewResult?.verdict || 'Auto-check failed',
-      can_retry: true  // Az Író-agent később újra megpróbálhatja
+      can_retry: ujra  // igaz: az Író-agent később újra megpróbálhatja; forrás nélküli útmutatónál hamis
     },
     article_markdown: writerData.article_markdown,
     original_title: writerData.original_title
@@ -863,6 +864,17 @@ async function main() {
       }
     } catch { /* őr-hiba nem állítja meg az ellenőrzést */ }
 
+    // 🔒 VISSZAELLENŐRZÉS-KAPU (2027-01-01, core/ellenorizheto.js): hivatalos súgócikk nélküli útmutató nem jelenik meg,
+    // és átdolgozásra sem megy (az átírás nem pótolja a forrást). Minden fizetős lépés ELŐTT dől el.
+    if (megjelenhet(writerData._meta, 1, writerFilename).kod === 'NINCS_FORRAS') {
+      const nev = moveToRejected(writerFilename, writerData, { passed: false, issues: [NINCS_FORRAS_JELZES] },
+        { decision: 'FAIL', verdict: NINCS_FORRAS_JELZES, skipped_ai: true }, { ujra: false });
+      console.log(`   🔒 NEM JELENIK MEG: nincs hozzá hivatalos súgócikk, ezért nem ellenőrizhető vissza → ${nev}\n`);
+      stats.failed++; stats.auto_check_failed++;
+      stats.by_article.push({ writer: writerFilename, decision: 'FAIL', reason: 'nem ellenőrizhető vissza', skipped_ai: true });
+      continue;
+    }
+
     // 4a. Auto check (ingyenes)
     const autoCheckResult = runAutoCheck(markdown, writerData._meta?.type, writerData._meta || {});
     // 🛡️ CSALÁS-HÍR (2026-11-24, csalás-figyelő 7. rész): a sablon és a példaüzenet kapui (mindkettő elutasít), és a
@@ -902,6 +914,14 @@ async function main() {
         if (j) { autoCheckResult.issues.push(j); autoCheckResult.passed = false; }
       }
     } catch { /* őr-hiba nem állítja meg az ellenőrzést */ }
+    // 🔒 van súgócikke, de a szövege most nem olvasható: mérés nélkül nem megy ki, a vázlat a következő futásra vár
+    const kiadhato = megjelenhet(writerData._meta, szovegek.length, writerFilename);
+    if (!kiadhato.kimehet) {
+      console.log(`   ⏸️  VISSZATARTVA: ${kiadhato.ok} — a következő futás újrapróbálja\n`);
+      stats.truth_held = (stats.truth_held || 0) + 1;
+      stats.by_article.push({ writer: writerFilename, decision: 'SKIPPED', reason: kiadhato.ok });
+      continue;
+    }
     // 📘 ÚTMUTATÓ ↔ SÚGÓ (2027-01-01): az élő útmutatókban talált hibák szabályai (core/utmutato-allitas.js)
     try {
       if (writerData._meta?.type === 'guide') {

@@ -32,6 +32,10 @@ import { biraloLeckek } from '../../core/lecke-rend.js';
 import { message } from '../../core/ops.js';
 import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
 import { truthGate } from '../../core/truth-gate.js';
+import { megjelenhet } from '../../core/ellenorizheto.js';   // 🔒 01-01: ami nem ellenőrizhető vissza, azt a főnök sem adhatja ki
+import { sugoForrasok, sugoUtmutatoJelzes } from '../../core/sugo-parositas.js';
+import { utmutatoJelzesek } from '../../core/utmutato-allitas.js';
+import { sugoSzoveg } from '../../core/sugo-tar.js';
 import { duplikacioOr } from '../../core/duplikacio-or.js';   // 🧬 01-01: egy témáról egy cikk
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -232,6 +236,22 @@ async function main() {
     const data = JSON.parse(readFileSync(join(REJECTED_DIR, filename), 'utf-8'));
     console.log(`👔 Döntés: ${filename.slice(0, 55)}...`);
 
+    // 🔒 VISSZAELLENŐRZÉS-KAPU (2027-01-01): hivatalos súgócikk nélkül nincs miből dönteni — MI-hívás előtt lezárva
+    const sugok = [];
+    for (const s of sugoForrasok(data._meta)) {
+      try { const sz = await sugoSzoveg(s.url, s.felfedezett ? { felfedezettEszkoz: s.eszkoz } : undefined); if (sz?.szoveg) sugok.push(sz.szoveg); }
+      catch { /* nem olvasható: lent várni fog */ }
+    }
+    const kiadhato = megjelenhet(data._meta, sugok.length, filename);
+    if (kiadhato.kod === 'VAR') { console.log(`   ⏸️  ${kiadhato.ok} → érintetlenül hagyom, jövő futáskor újra.\n`); continue; }
+    if (!kiadhato.kimehet) {
+      holdGuide(filename, data, 'Nem jelenik meg: ' + kiadhato.ok);
+      message('ceo', 'team', 'decision', `Nem jelenik meg: "${data.original_title || filename}" — ${kiadhato.ok}`, { ref: filename });
+      console.log(`   🔒 NEM JELENIK MEG: ${kiadhato.ok}\n`);
+      held++;
+      continue;
+    }
+
     const { response, decision } = await bossDecide(data, brandContext);
     cost += response?.costUsd || 0;
 
@@ -268,7 +288,15 @@ async function main() {
       // Eddig a jóváhagyott (és esetleg a CEO által átírt) útmutató egyenesen
       // a content/articles-be ment — halott link és kitalált állítás ellenőrzése
       // nélkül. Most ugyanaz a kapu dönt, mint a rendes úton (Ellenőrző).
-      const gate = await truthGate({ ...data, article_markdown: fixed }, { ask });
+      // 🔒 01-01: a súgóval ütköző gombnevet és állítást a főnök sem bírálhatja felül
+      const sugoHiba = [sugoUtmutatoJelzes(fixed, sugok.join('\n\n')), ...utmutatoJelzesek(fixed, sugok.join('\n\n'))].filter(Boolean);
+      if (sugoHiba.length) {
+        holdGuide(filename, data, 'CEO jóváhagyta, de a hivatalos súgóval ütközik: ' + String(sugoHiba[0]).slice(0, 160));
+        console.log(`   🔒 CEO-jóváhagyás, de a hivatalos súgóval ütközik → HOLD\n`);
+        held++;
+        continue;
+      }
+      const gate = await truthGate({ ...data, article_markdown: fixed }, { ask, sugoSzovegek: sugok });
       cost += gate.cost || 0;
       if (!gate.pass) {
         const why = gate.hold ? 'hitelesség-bíró nem elérhető' : 'hitelesség-kapu: ' + String(gate.blockers?.[0] || '').slice(0, 160);

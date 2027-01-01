@@ -89,6 +89,9 @@ export const BLOCKING_CODES = Object.freeze([
   // GUIDE_UI_NO_HELP (2026-11-12, TÉNYKÖZPONT 0c): olyan útmutató, aminek az eszközéhez nincs (vagy csak részleges)
   // hivatalos súgó, vagy cégfüggetlen, mégis 2+ magabiztos gomb-/menünevet állít (core/guide-claims.js).
   'GUIDE_UI_NO_HELP',
+  // GUIDE_NO_OFFICIAL_SOURCE (2027-01-01, user: „ne kerüljön ki, ha nem lehet visszaellenőrizni”): az útmutató mögött nincs
+  // jóváhagyott hivatalos súgócikk (core/ellenorizheto.js). Átdolgozásra sem megy.
+  'GUIDE_NO_OFFICIAL_SOURCE',
   // SCAM_TEMPLATE_MISSING / SCAM_EXAMPLE_UNSAFE (2026-11-24, csalás-figyelő 7. rész — core/csalas-sablon.js): CSAK
   // csalás-hírnél (_meta.csalas) fut. Hiányos sablonnal a kép nem rajzolható, nem biztonságos példával (valódi cég,
   // nem example.com link, nem 555-01xx szám) pedig egy valódi céget vagy számot mutatnánk csalónak.
@@ -209,6 +212,9 @@ const LESSON_TEXT = Object.freeze({
     + '(or it is a general guide that is not tied to one app), so those labels could not be checked and may be wrong. '
     + 'Without an official help article, describe the action in plain words and do not name on-screen labels. '
     + 'Tell the reader that the help center of the app itself has the exact steps.',
+  GUIDE_NO_OFFICIAL_SOURCE:
+    'The guide was not based on an official help article, so nobody could check whether its claims are true. '
+    + 'Write a guide only when an official help article is attached, and take the steps and limits from that article.',
   SCAM_TEMPLATE_MISSING:
     "A scam alert must have the five sections (What's happening, Warning signs, How to protect yourself, If it already happened, What this means for you) and one example block in the exact 🧪 format with three [[n|…]] marks and three numbered explanations.",
   SCAM_EXAMPLE_UNSAFE:
@@ -342,6 +348,7 @@ const HU_NEV = Object.freeze({
   SCAM_EXAMPLE_UNSAFE: 'nem biztonságos csalás-példa',
   FOREIGN_SCRIPT: 'kínai, japán vagy koreai írásjel az angol szövegben',
   GUIDE_UI_NOT_IN_HELP: 'a súgócikkben nem szereplő gomb- és menünevek',
+  GUIDE_NO_OFFICIAL_SOURCE: 'nincs hivatalos súgócikk, nem ellenőrizhető vissza',
   GUIDE_UI_NO_HELP: 'súgó nélkül leírt gomb- és menünevek',
   ACCESS_NOT_SELF_SERVE: 'céges hozzáférést igénylő eszköz',
   TOO_SHORT: 'túl rövid cikk',

@@ -50,6 +50,7 @@ import { fekezett as fekezettE, fekSzuro, fekAllapotIr, fekOsszegzo } from '../.
 import { cegLefedettseg } from '../../core/ceg-lefedettseg.js';   // 🏢 2026-11-05 őrszem
 import { sugoBlokk, sugoForrasok } from '../../core/sugo-parositas.js';   // 📘 2026-11-11 hír → útmutató CSAK a hivatalos súgóból
 import { sugoSzoveg } from '../../core/sugo-tar.js';
+import { VISSZAELLENORZES_BE, ellenorizheto, ellenorizhetoTema } from '../../core/ellenorizheto.js';   // 🔒 01-01: csak visszaellenőrizhető téma
 import { horgonyKeres, horgonyVar, FUTAS_MAX_PROBA, HORGONY_BE } from '../../core/sugo-horgony.js';   // ⚓ 2026-11-14 (TÉNYKÖZPONT 1d): útmutató csak a hivatalos súgó egy cikkéhez rögzített témáról
 import { horgonyozottValasztas, horgonyAllapotIr } from '../../core/horgony-valasztas.js';
 import { nyitasSzabalyBlokk, frissNyitasokMappabol } from '../../core/opening-variety.js';   // ♻️ 2026-12-08 egyforma cikk-kezdések: előre szóló szabály
@@ -289,6 +290,7 @@ function addCompanyCoverage(store, max = 99) {
     // 🧯 FÉK (2026-11-12): jóváhagyott súgó nélküli eszközhöz nem veszünk fel új lefedettségi témát
     // (a katalógus `tool` mezője megjelenített név — „Amazon Alexa+”, „Le Chat (Mistral)” —, ezért itt a CÉG főterméke dönt)
     if (fekezettE({ company: c.company, title }).fek) { console.log(`   🧯 kihagyva: ${title} — nincs jóváhagyott súgó`); continue; }
+    if (!ellenorizhetoTema({ company: c.company, title })) continue;   // 🔒 01-01: nincs kereshető hivatalos súgó
     const id = uniqueId(slugify(`getting-started-${c.tool}`), usedIds);
     store.topics.push({
       id, company: c.company, tool: c.tool, title,
@@ -379,6 +381,7 @@ Return ONLY the JSON array (${total} items), each with the correct "company" and
     const title = (it.title || '').toString().trim();
     if (!title || title.length < 12) continue;
     if (megszuntTema({ tool: it.tool, title, angle: it.angle })) continue;   // 🪦 megszűnt eszközről nem
+    if (!ellenorizhetoTema({ tool: it.tool, company: it.company, title })) { console.log(`   🔒 kihagyva: ${title.slice(0, 70)} — nincs hivatalos súgó, amivel visszaellenőrizhető`); continue; }
     if (fekezettE({ tool: it.tool, company: it.company, title }).fek) { console.log(`   🧯 kihagyva: ${title.slice(0, 70)} — nincs jóváhagyott súgó`); continue; }   // 🧯 FÉK (2026-11-12)
     if (seenTitles.has(normTitle(title))) continue;
     const near = await isNearDuplicateTitle(title, dedupRef, { feladat: true });
@@ -467,14 +470,14 @@ async function runBalanceMode(limit, brandContext) {
 
 const IDEAS_SYSTEM_PROMPT = `You are the editorial planner for AI World HQ, a site that teaches everyday people how to use AI in daily life (primary audience: the United States, but written for anyone).
 
-Propose NEW, EVERGREEN, everyday-friendly guide topics (beginner or intermediate, exactly as the LEVEL MIX in the request says) — practical "how to…" tutorials people genuinely search for. Mix GENERAL topics (not tied to one company) with COMPANY/TOOL-specific ones (ChatGPT, Gemini, Claude, Copilot, Midjourney, etc.). Favour useful, timeless skills over news.
+Propose NEW, EVERGREEN, everyday-friendly guide topics (beginner or intermediate, exactly as the LEVEL MIX in the request says) — practical "how to…" tutorials people genuinely search for. Every topic must be built on ONE named AI tool that has an official help center (ChatGPT, Gemini, Claude, Copilot, Perplexity, etc.) and on something that help center explains, because we check every guide against the official help article. Never propose a generic "any AI assistant" topic, and never leave "tool" or "company" empty. Favour useful, timeless skills over news.
 
 Return ONLY a JSON array, no prose, in this exact shape:
 [
   {
     "title": "Clear how-to title (60-90 chars), plain English",
-    "company": "OpenAI",          // company name, or "" if general
-    "tool": "ChatGPT",            // tool name, or "" if general
+    "company": "OpenAI",          // company name, always filled in
+    "tool": "ChatGPT",            // tool name, always filled in
     "audience": "personal" | "business" | "both",
     "level": "beginner" | "intermediate",
     "angle": "One sentence: the specific, practical focus / the single most useful takeaway.",
@@ -565,7 +568,7 @@ async function proposeNewTopics(count, store, brandContext, { generalOnly = fals
 DO NOT repeat or lightly reword any of these EXISTING topics:
 ${sample}
 
-Pick fresh, genuinely useful angles people want (e.g. everyday tasks, study, small business, parents, job hunting, accessibility, safety/privacy, mobile apps, voice, images, spreadsheets, email).${generalOnly || fokusz || trend ? '' : trendBlokk(sajatHirek())}${generalOnly || fokusz || trend ? '' : ' Aim for a healthy mix of general and company-specific.'}${fokusz || trend ? '' : coverageHint}${generalRule}${fokuszOtletPrompt(fokusz)}${trendPrompt(trend)}${szintKeveres()}
+Pick fresh, genuinely useful angles people want (e.g. everyday tasks, study, small business, parents, job hunting, accessibility, safety/privacy, mobile apps, voice, images, spreadsheets, email).${generalOnly || fokusz || trend ? '' : trendBlokk(sajatHirek())}${generalOnly || fokusz || trend ? '' : ' Everyday tasks are welcome, but each one must be done with ONE named tool.'}${fokusz || trend ? '' : coverageHint}${generalRule}${fokuszOtletPrompt(fokusz)}${trendPrompt(trend)}${szintKeveres()}
 
 BRAND CONTEXT:
 ${brandContext}
@@ -583,6 +586,8 @@ Return ONLY the JSON array (${count + 4} items).`;
     if (megszuntTema({ tool: it.tool, title, angle: it.angle })) continue;   // 🪦 megszűnt eszközről nem
     // 🧯 FÉK (2026-11-12): arra az eszközre nézzük, ami a témába VALÓBAN bekerül (fókusz-módban a fókusz-eszköz, nem az AI-é)
     if (fekezettE({ tool: fokusz ? fokusz.tool : it.tool, company: fokusz ? fokusz.company : it.company, title }).fek) { console.log(`   🧯 kihagyva: ${title.slice(0, 70)} — nincs jóváhagyott súgó`); continue; }
+    // 🔒 01-01: általános („bármelyik asszisztens”) vagy súgó nélküli témát nem veszünk fel — nem lehetne visszaellenőrizni
+    if (!ellenorizhetoTema({ tool: fokusz ? fokusz.tool : it.tool, company: fokusz ? fokusz.company : it.company, title })) { console.log(`   🔒 kihagyva: ${title.slice(0, 70)} — nincs hivatalos súgó, amivel visszaellenőrizhető`); continue; }
     if (existingTitles.has(normTitle(title))) continue;     // már van ilyen (szó szerint)
     if (fokusz && !fokuszCimOk(title, fokusz)) continue;    // fókusz-módban csak a fókusz-eszközről
     // JELENTÉSBEN közeli-e valamely meglévő guide-hoz? (dedupRef + a batch eddigi címei)
@@ -630,7 +635,8 @@ async function runIdeasMode(count, brandContext) {
   // kapta — ami gyakran 0 volt. Mérés: 181 eszköz-útmutató vs 29 hétköznapi,
   // az utolsó héten 55 vs 2. Mostantól a keret egy RÉSZE eleve cégmentes.
   const share = Math.min(0.8, Math.max(0, GENERAL_GUIDES_MIN_SHARE));
-  const generalSlots = Math.max(1, Math.round(count * share));
+  // 🔒 01-01 (user: „ne kerüljön ki, ha nem lehet visszaellenőrizni”): cégmentes témához nincs hivatalos súgó → nem kérünk ilyet
+  const generalSlots = VISSZAELLENORZES_BE ? 0 : Math.max(1, Math.round(count * share));
   const covBudget = Math.max(0, count - generalSlots);
 
   // 1) Cég-lefedettség — de CSAK a neki járó keretből (ingyen, LLM nélkül)
@@ -1009,6 +1015,7 @@ function listRejectedGuidesForRework() {
         const atdolgozhato = d._meta?.type === 'guide' && !d._meta?.ceo_decision
           && d._meta?.can_retry !== false && attempts < GUIDE_MAX_REWORK;
         if (!atdolgozhato) return false;
+        if (!ellenorizheto(d._meta)) { console.log(`🔒 átdolgozás kihagyva (nincs hivatalos súgócikk, nem ellenőrizhető vissza): ${f.slice(0, 60)}`); return false; }
         // 🔁 ISMÉTLÉS (2027-01-01): amiről már van élő útmutató, azt nem dolgozzuk át (a fájl a helyén marad).
         const mar = visszakuldottIsmetles(d, eloCimek, temak);
         if (mar) { console.log(`🔁 átdolgozás kihagyva: ugyanez a feladat már megvan („${mar.slice(0, 60)}”): ${f.slice(0, 60)}`); return false; }
@@ -1195,6 +1202,7 @@ function listUpgradeCandidates() {
         const d = JSON.parse(readFileSync(join(ARTICLES_DIR, f), 'utf-8'));
         if (d._meta?.type !== 'guide') return false;
         if ((d._meta?.rules_version || 1) >= 2) return false;           // már friss
+        if (!ellenorizheto(d._meta)) return false;                      // 🔒 01-01: súgócikk nélkül az átírás emlékezetből menne
         // 🧯 FÉK (2026-11-12): jóváhagyott súgó nélküli eszköz útmutatóját nem írjuk át emlékezetből (az eredeti élőben marad)
         const fk = fekezettE({ tool: d._meta?.tool, company: d._meta?.company, sugo_alapu: d._meta?.sugo_alapu, official_sources: d._meta?.official_sources });   // a súgóra épülő útmutató nem fékeződik
         if (fk.fek) { console.log(`🧯 átírás kihagyva (${fk.eszkoz || d._meta?.tool || d._meta?.company}: nincs jóváhagyott súgó): ${f.slice(0, 60)}`); return false; }
@@ -1319,6 +1327,7 @@ async function main() {
   // ÖTLETELŐ MÓD: ÚJ témákat fűzünk a backloghoz (nem írunk cikket)
   // CSAK cégmentes témák (2026-07-22): a "Hétköznapi AI készségek" szekció
   // felzárkóztatására — a sort egyetlen paranccsal fel lehet tölteni.
+  if (args.general > 0 && VISSZAELLENORZES_BE) { console.log('🔒 Cégmentes téma nem készül: nincs hivatalos súgó, amivel visszaellenőrizhető (core/ellenorizheto.js).'); return; }
   if (args.general > 0) {
     console.log('🏠 HÉTKÖZNAPI (cégmentes) TÉMA-ÖTLETELÉS');
     console.log('─'.repeat(60));
@@ -1378,7 +1387,7 @@ async function main() {
     }
   } catch (e) { console.log('⚠️ Trend-téma felvétel kimaradt: ' + String(e?.message || e).slice(0, 80)); }
   // ⚓ SÚGÓ-HORGONY KAPU (2026-11-14, TÉNYKÖZPONT 1d): a jelöltek közül CSAK az kerül írásra, amelyik a cég hivatalos súgójának
-  // egy cikkéhez rögzíthető (vagy nem kér horgonyt: cégfüggetlen). Jelölt-tartalékot kérünk (limit + a futás próba-kerete), hogy egy
+  // egy cikkéhez rögzíthető (01-01 óta a cégfüggetlen sem kivétel: core/ellenorizheto.js). Jelölt-tartalékot kérünk (limit + a futás próba-kerete), hogy egy
   // elutasított jelölt helyét a következő töltse ki. A kézi --id / --title kérés is átmegy a kapun.
   // A súgócikk szövege és az AI szabad szövegű indoka NEM kerül sem a témafájlba, sem a naplóba, sem az állapotfájlba (nyilvános repó).
   const jeloltek = pickTopics(store, { ...args, limit: args.limit + FUTAS_MAX_PROBA });

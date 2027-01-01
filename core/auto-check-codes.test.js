@@ -32,6 +32,7 @@ t('a "KÓD: szöveg" alakból kiszedi a kódot', () => {
 });
 
 t('🚧 a TIZENHÉT blokkoló kód utasít el — más semmi', () => {
+  // 2027-01-01: +GUIDE_NO_OFFICIAL_SOURCE (user: „ne kerüljön ki, ha nem lehet visszaellenőrizni” — core/ellenorizheto.js)
   // 2026-12-29: +PLAN_NOT_NAMED (a forrás csomaghoz köti, a cikk hallgat róla — core/csomag-hiany.js)
   // 2026-12-29: +MANY_UNKNOWNS (3+ „nem közölték” mondat — core/hiany-halmozas.js)
   // 2026-12-28: +WRONG_ANNOUNCER, +FALSE_UNKNOWN (user: „ezeknek a hibáknak is kell szabály!” — core/forras-hamis-hiany.js)
@@ -43,7 +44,7 @@ t('🚧 a TIZENHÉT blokkoló kód utasít el — más semmi', () => {
   // 2026-11-10: +SOURCE_TOPIC_MISMATCH (user: „többször ne forduljanak elő” — a hír a forrásban nem szereplő eszközről szól, core/forras-tema.js)
   // 2026-11-01: +PRICE_IN_ARTICLE (user: „árakat nem közlünk!” — user-tilalom, ~1%-on tüzel, core/ar-tilalom.js)
   // 2026-11-04: +KNOWN_FALSE_CLAIM (user: „ne forduljanak elő még egyszer” — hivatalos forrással cáfolt állítás, core/ismert-tevedesek.js)
-  for (const kod of ['NO_FRONTMATTER', 'NO_H1', 'MISSING_SECTION', 'GUIDE_TOO_SHORT', 'PRICE_IN_ARTICLE', 'KNOWN_FALSE_CLAIM', 'SOURCE_TOPIC_MISMATCH', 'UI_NOT_IN_SOURCE', 'GUIDE_UI_NOT_IN_HELP', 'GUIDE_UI_NO_HELP', 'SCAM_TEMPLATE_MISSING', 'SCAM_EXAMPLE_UNSAFE', 'FOREIGN_SCRIPT', 'WRONG_ANNOUNCER', 'FALSE_UNKNOWN', 'MANY_UNKNOWNS', 'PLAN_NOT_NAMED', 'SILENCE_OVERCLAIM', 'SHARE_OF_REQUESTS', 'THIRD_PARTY_PLAN', 'COUNT_TOO_NARROW', 'EXAMPLE_INCOMPLETE', 'SCOPE_WIDER', 'DUPLICATE_LABEL']) {
+  for (const kod of ['NO_FRONTMATTER', 'NO_H1', 'MISSING_SECTION', 'GUIDE_TOO_SHORT', 'PRICE_IN_ARTICLE', 'KNOWN_FALSE_CLAIM', 'SOURCE_TOPIC_MISMATCH', 'UI_NOT_IN_SOURCE', 'GUIDE_UI_NOT_IN_HELP', 'GUIDE_UI_NO_HELP', 'GUIDE_NO_OFFICIAL_SOURCE', 'SCAM_TEMPLATE_MISSING', 'SCAM_EXAMPLE_UNSAFE', 'FOREIGN_SCRIPT', 'WRONG_ANNOUNCER', 'FALSE_UNKNOWN', 'MANY_UNKNOWNS', 'PLAN_NOT_NAMED', 'SILENCE_OVERCLAIM', 'SHARE_OF_REQUESTS', 'THIRD_PARTY_PLAN', 'COUNT_TOO_NARROW', 'EXAMPLE_INCOMPLETE', 'SCOPE_WIDER', 'DUPLICATE_LABEL']) {
     assert.ok(isBlocking(kod + ': valami'), kod + ' blokkol');
   }
   // A 2026-08-16-i ÚJ jelzések SZÁNDÉKOSAN tanácsadók: a user döntése szerint
@@ -51,7 +52,7 @@ t('🚧 a TIZENHÉT blokkoló kód utasít el — más semmi', () => {
   for (const kod of ['HOWTO_TOO_LONG', 'OPENING_REPETITIVE', 'HOWTO_TOO_THIN', 'CLICHE']) {
     assert.ok(!isBlocking(kod + ': valami'), kod + ' NEM blokkolhat');
   }
-  assert.equal(BLOCKING_CODES.length, 26, 'a lista nem nőhet észrevétlenül');
+  assert.equal(BLOCKING_CODES.length, 27, 'a lista nem nőhet észrevétlenül');
 });
 
 t('🛡️ csalás-kódok: a terv szerinti angol lecke és magyar név', () => {

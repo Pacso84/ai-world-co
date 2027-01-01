@@ -15,7 +15,7 @@ console.log('🧪 súgó-horgony kiválasztás\n');
 
 const tmp = mkdtempSync(join(tmpdir(), 'horgony-teszt-'));
 const MOST = Date.parse('2026-11-14T10:00:00Z');
-// Perplexity / Claude: teljes szint, van súgó-kulcs → horgonyt kér. Az üres eszköz cégfüggetlen → nem kér.
+// Perplexity / Claude: teljes szint, van súgó-kulcs → horgonyt kér. Az üres eszköz cégfüggetlen → 01-01 óta nem íródik meg.
 const kudarcT = { id: 'k1', title: 'How to use Perplexity Spaces', tool: 'Perplexity', company: 'Perplexity', status: 'todo' };
 const fuggetlenT = { id: 'f1', title: 'How to write a good prompt', tool: '', company: '', status: 'todo' };
 const sikerT = { id: 's1', title: 'How to use Claude Projects', tool: 'Claude', company: 'Anthropic', status: 'todo' };
@@ -37,16 +37,16 @@ function hamisKeres(valaszok) {
 const KUDARC = { ok: false, reason: 'nincs illő súgócikk', jegyzesOk: 'nincs illő súgócikk', cost: 0.01 };
 const SIKER = { ok: true, frissites: sikerFriss, reason: 'rendben', cost: 0.02 };
 
-ta('limit 2: kudarc kimarad, cégfüggetlen bekerül, siker másolatként bekerül, a további már nem', async () => {
+ta('limit 1: kudarc kimarad, cégfüggetlen kimarad, siker másolatként bekerül, a további már nem', async () => {
   const jeloltek = [kudarcT, fuggetlenT, sikerT, tovabbiT];
   const eredeti = JSON.parse(JSON.stringify(jeloltek));
   const keres = hamisKeres({ k1: KUDARC, s1: SIKER });
-  const r = await horgonyozottValasztas(jeloltek, 2, { keres, most: MOST });
-  assert.deepEqual(r.iras.map(x => x.id), ['f1', 's1']);
-  assert.equal(r.iras[1].sugo_alapu, true);
-  assert.deepEqual(r.iras[1].official_sources, sikerFriss.official_sources);
-  assert.equal(r.iras[1].title, 'How to use Projects in Claude');
-  assert.notEqual(r.iras[1], sikerT, 'másolat, nem az eredeti objektum');
+  const r = await horgonyozottValasztas(jeloltek, 1, { keres, most: MOST });
+  assert.deepEqual(r.iras.map(x => x.id), ['s1']);
+  assert.equal(r.iras[0].sugo_alapu, true);
+  assert.deepEqual(r.iras[0].official_sources, sikerFriss.official_sources);
+  assert.equal(r.iras[0].title, 'How to use Projects in Claude');
+  assert.notEqual(r.iras[0], sikerT, 'másolat, nem az eredeti objektum');
   assert.equal(r.probak, 2);
   assert.deepEqual(keres.hivasok, ['k1', 's1']);
   assert.equal(r.jegyzesek.length, 2);
@@ -64,10 +64,10 @@ ta('a jegyzés az `at`-ot a megadott `most`-ból veszi', async () => {
   assert.equal(r.jegyzesek[0].horgony.at, new Date(MOST).toISOString());
 });
 
-ta('maxProba 1: a második horgonyt kérő kimarad, a cégfüggetlen még bekerül', async () => {
+ta('maxProba 1: a második horgonyt kérő kimarad, a már horgonyos még bekerül', async () => {
   const keres = hamisKeres({ k1: KUDARC, s1: SIKER });
-  const r = await horgonyozottValasztas([kudarcT, sikerT, fuggetlenT], 3, { keres, most: MOST, maxProba: 1 });
-  assert.deepEqual(r.iras.map(x => x.id), ['f1']);
+  const r = await horgonyozottValasztas([kudarcT, sikerT, { ...tovabbiT, ...sikerFriss }], 3, { keres, most: MOST, maxProba: 1 });
+  assert.deepEqual(r.iras.map(x => x.id), ['x1']);
   assert.equal(r.probak, 1);
   assert.deepEqual(keres.hivasok, ['k1']);
   assert.equal(r.jegyzesek.length, 1);
