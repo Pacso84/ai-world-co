@@ -21,7 +21,7 @@ const mondatok = md => torzs(md).split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).f
 const CEG = '(?:GitHub|Google|OpenAI|Anthropic|Microsoft|Meta|Apple|Amazon|Picsart|Zapier|Adobe|ElevenLabs|Perplexity|Mistral|MiniMax|Moonshot|xAI|Nvidia|NVIDIA|Samsung|Canva|Salesforce)';
 
 // A cég egésze „nem mondja” ≠ a bejegyzés nem mondja: az előbbihez az összes súgólapját ismerni kellene.
-const HALLGAT = new RegExp(String.raw`(?<!['’]s )\b${CEG} (?:does not|doesn['’]t|did not|didn['’]t|has not said|hasn['’]t said)(?: (?:say|list|state|specify|mention|explain|spell out))?\b[^.]*\b(?:plans?|accounts?|subscriptions?|tiers?|countr(?:y|ies)|regions?|languages?)\b`);
+const HALLGAT = new RegExp(String.raw`(?<!['’]s )\b${CEG} (?:(?:does not|doesn['’]t|did not|didn['’]t) (?:\w+ly )?(?:say|list|state|specify|mention|explain|spell out|name|give|confirm|publish|disclose|share (?:which|what|whether|how|when|any|details?))|has not said|hasn['’]t said)\b[^.]*\b(?:plans?|accounts?|subscriptions?|tiers?|countr(?:y|ies)|regions?|languages?)\b`);
 export const cegHallgat = md => mondatok(md).filter(m => HALLGAT.test(m));
 
 const EMBER = /\b(?:creators?|people|users|marketers|businesses|teachers|students|developers)\b/i;
@@ -559,6 +559,44 @@ export const fajlNev = (md, forras) => (/\bPicture 1\b/.test(String(forras || ''
 export const ujraEpites = (md, forras) => { const x = String(forras || '').match(/[^.]*\bmigration is to recreate\b[^.]*/i); return x && !/\b(?:recreate|migrat\w+|rebuild|set (?:it|them) up again)\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
 /** 35. adag: a Zapier eszközönként jóváhagyást kérhet; a cikk csak azt írta, hogy az AI cselekszik helyetted */
 export const jovahagyasHiany = (md, forras) => (/\bRequire approval before running\b/i.test(String(forras || '')) && !/\bapprov\w+/i.test(torzs(md)) ? ['Require approval before running'] : []);
+/** 36. adag: „Most image models accept one or two visual guides”: a forrás semmi ilyet nem mond a többi modellről */
+export const tobbsegAllitas = (md, forras) => (!String(forras || '').trim() || /\bmost (?:image|video|AI|language|other) models\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\bmost (?:image|video|other) models (?:accept|take|only|stop|can(?:not|['’]t)|give|support)\b/i.test(m)));
+/** 36. adag: a Flux 3 Image promptjában ref_image_0, ref_image_1… néven kell hivatkozni a képekre; a cikk nem írta */
+export const refSorszam = (md, forras) => (/\bref_image_0\b/.test(String(forras || '')) && !/\bref_image_\d/.test(String(md)) ? ['ref_image_0'] : []);
+/** 36. adag: a DGX Spark 64GB október 23-tól kapható; a cikk még decemberben is azt írta, hogy „will soon be available” */
+export const megjelenesNapja = (md, forras) => (/\b(?:available|starting)\b[^.]{0,60}\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\. \d{1,2}\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bwill (?:soon be|be) available\b[^.]{0,40}(?:soon|with|["“”]?this month)|\bwill soon be available\b/i.test(m)) : []);
+/** 36. adag: „one of the first pieces of hardware sold specifically for that purpose”: a forrásban nincs */
+export const elsokKozott = (md, forras) => (!String(forras || '').trim() || /\b(?:one of|among) the first\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\bone of the first (?:pieces of hardware|machines|devices|computers|tools|apps)\b/i.test(m)));
+/** 36. adag: a Gemini Enterprise külön fizetős termék; a cikk a Workspace újdonságaként adta el az összekötőit */
+export const kulonTermek = (md, forras) => (/\bGemini Enterprise is a paid product\b/i.test(String(forras || '')) && /\bconnectors?\b/i.test(torzs(md)) && !/\b(?:separate|paid)\b/i.test(torzs(md)) ? ['Gemini Enterprise is a paid product'] : []);
+/** 36. adag: „so your saved instructions don’t quietly vanish”: a Google készséggé alakítja a megmaradt Gemeket */
+export const csendbenEltunik = (md, forras) => (!String(forras || '').trim() ? [] : mondatok(md).filter(m => /\bquietly (?:vanish|disappear)/i.test(m)));
+/** 36. adag: az OpenAI GPT-6-útmutatója fejlesztőknek (API, Codex) szól; a cikk „everyday users”-nek szóló útmutatónak írta le */
+export const fejlesztoknek = (md, forras) => ((String(forras || '').match(/\bIn the API\b/g) || []).length >= 3 && /\bguide\b/i.test(String(forras)) ? mondatok(md).filter(m => /\bguide\b[^.]{0,40}\b(?:shows?|for|helps?|reminds) (?:everyday|ordinary|regular) (?:users|people)\b/i.test(m)) : []);
+/** 36. adag: „this often looks like a slider or a dropdown labeled thinking, effort, or depth”: a forrásban nincs ilyen vezérlő */
+export const kitalaltVezerlo = (md, forras) => (!String(forras || '').trim() || /\b(?:slider|drop-?down)\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\b(?:often|usually|probably|typically) (?:looks? like|appears? as|shows? up as) an? (?:slider|drop-?down|button|toggle|switch)\b/i.test(m)));
+/** 36. adag: a modellválasztó cikk egyetlen modellt sem nevezett meg, pedig a forrás mindháromhoz leírja, mire való */
+export const modellNevek = (md, forras) => { const n = [...new Set((String(forras || '').match(/\bGPT[-‑]6(?:\.\d)? (?:Astra|Sol|Luna)\b/g) || []).map(x => x.split(' ').pop()))]; return n.length >= 3 && /^# .*\b(?:pick|choose)\b.*\bmodel\b/im.test(String(md)) && n.some(x => !torzs(md).includes(x)) ? [n.join(', ')] : []; };
+/** 36. adag: a készségek a Workspace-ben csak 18 év felett használhatók; a diákoknak szóló cikk nem írta */
+export const korhatar18 = (md, forras) => { const x = String(forras || '').match(/[^.]*\bonly to users over age 18\b[^.]*/i); return x && /\bstudents?\b/i.test(torzs(md)) && !/\b18\b/.test(torzs(md)) ? [x[0].trim()] : []; };
+/** 36. adag: a „lesson planning skill” a Google példája arra, mit készíthetsz; a cikk beépített készségként írta le */
+export const beepitettPelda = (md, forras) => (/\byou can create\b[^.]*\bskill\b/i.test(String(forras || '')) && !/\bbuilt-in (?:skill|option)/i.test(String(forras)) ? mondatok(md).filter(m => /\bbuilt-in (?:skills?|ones?|options?)\b/i.test(m)) : []);
+/** 36. adag: „skills are rolling out over the coming weeks”: a forrás megadja, hogy november közepéig tart */
+export const hetekenBelul = (md, forras) => (/\bexpected completion by (?:mid-)?[A-Z][a-z]+/.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:over|in|during) the (?:coming|next few) weeks\b/i.test(m)) : []);
+/** 37. adag: „the template called something like “Cartoon yourself””, „usually labeled “Animate””: a cikk találgatta a gombneveket, pedig a forrás megadja a sablon nevét */
+export const valamiOlyan = (md, forras) => (!String(forras || '').trim() ? [] : mondatok(md).filter(m => /\b(?:called|labeled|named) something like\b|\b(?:usually|often|typically) (?:labeled|called|named) \W*["“]/i.test(m)));
+/** 37. adag: a forrás megnevezi a sablont, amelyet le kell másolni; a cikk más nevet talált ki */
+export const sablonNev = (md, forras) => { const x = String(forras || '').match(/\bStart with ((?:[A-Z][\w’'-]+|to|of|and|a)(?: (?:[A-Z][\w’'-]+|to|of|and|a)){2,8}) and clone it\b/); return x && !String(md).includes(x[1]) ? [x[1]] : []; };
+/** 37. adag: a Gemini Omni 3–10 másodperces klipet ad; a cikk nem írta */
+export const klipHatar = (md, forras) => { const x = String(forras || '').match(/\bclips run (\d+) to (\d+) seconds\b/i); return x && !new RegExp('\\b' + x[1] + '(?: to | and |[-–])' + x[2] + '[- ]seconds?').test(torzs(md)) ? [x[0]] : []; };
+/** 37. adag: a videós cikk Veót, Runwayt és Klinget ajánlott, a nyári fotós a Microsoft Designert, miközben a forrásuk egészen más eszközről szólt */
+export const idegenEszkozok = (md, forras) => { const f = String(forras || ''); if (!f.trim()) return []; const n = ['Runway', 'Pika', 'Kling', 'Luma Dream Machine', 'Midjourney', 'DALL-E', 'Stable Diffusion', 'CapCut', 'DaVinci Resolve', 'Microsoft Designer', 'Adobe Firefly'].filter(x => torzs(md).includes(x) && !f.toLowerCase().includes(x.toLowerCase())); return n.length >= 2 ? [n.join(', ')] : []; };
+/** 37. adag: „short cross-dissolves (4–8 frames)”: a forrásban nincs ilyen érték */
+export const kockaszam = (md, forras) => (!String(forras || '').trim() ? [] : mondatok(md).filter(m => { const x = m.match(/\b\d+(?:[–-]\d+)? frames\b/i); return x && !String(forras).includes(x[0]); }));
+/** 37. adag: a Google megadja, milyen szavakkal kérj szimulációt („show me”, „help me visualize”); a cikk saját varázsszavakat talált ki */
+export const kerdesMinta = (md, forras) => (/\bask Gemini to [“"]show me[”"] or [“"]help me visualize[”"]/i.test(String(forras || '')) && !/help me visualize/i.test(String(md)) ? ['help me visualize'] : []);
+/** 37. adag: „Within a week, you’ll wonder how you managed without it”; „the single best habit you can build” */
+export const csodaIgeret = md => mondatok(md).filter(m => /\byou['’]ll wonder how you (?:ever )?managed without\b|\bthe single best (?:habit|thing|trick|way)\b/i.test(m));
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -787,6 +825,25 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', fajlNev(md, forras), "The source says you name each file in the prompt (such as Picture 1). Say so:");
   j('SCOPE_WIDER', ujraEpites(md, forras), "The source says the old version has to be recreated. Tell the reader:");
   j('SCOPE_WIDER', jovahagyasHiany(md, forras), "The source has an approval setting. Tell the reader:");
+  j('SCOPE_WIDER', tobbsegAllitas(md, forras), "The source says nothing about what most other models do. Delete this:");
+  j('SCOPE_WIDER', refSorszam(md, forras), "The source gives the names you use in the prompt for your reference files. Tell the reader:");
+  j('SCOPE_WIDER', megjelenesNapja(md, forras), "The source gives the exact release day. Write the date instead of \"soon\" or \"this month\":");
+  j('SCOPE_WIDER', elsokKozott(md, forras), "The source does not call it one of the first. Delete this:");
+  j('SCOPE_WIDER', kulonTermek(md, forras), "The source says Gemini Enterprise is a separate paid product, not the normal Gemini in Workspace. Say so clearly:");
+  j('SCOPE_WIDER', csendbenEltunik(md, forras), "The source does not say anything disappears. Delete this or say what really happens:");
+  j('SCOPE_WIDER', fejlesztoknek(md, forras), "The source is written for people who build with the API or Codex. Say so instead of calling it a guide for everyday users:");
+  j('SCOPE_WIDER', kitalaltVezerlo(md, forras), "The source does not describe this control. Do not guess what it looks like:");
+  j('SCOPE_WIDER', modellNevek(md, forras), "The source names each model and what it is for. Name them:");
+  j('SCOPE_WIDER', korhatar18(md, forras), "The source has an age limit. Tell the reader:");
+  j('SCOPE_WIDER', beepitettPelda(md, forras), "In the source this is an example of a skill you create yourself, not a built-in one. Correct it:");
+  j('SCOPE_WIDER', hetekenBelul(md, forras), "The source says when the rollout ends. Give that date instead:");
+  j('SCOPE_WIDER', valamiOlyan(md, forras), "Do not guess names of buttons or templates. Use the exact name from the source or leave it out:");
+  j('SCOPE_WIDER', sablonNev(md, forras), "The source gives the exact template to open. Use its name:");
+  j('SCOPE_WIDER', klipHatar(md, forras), "The source says how long a clip can be. Tell the reader:");
+  j('SCOPE_WIDER', idegenEszkozok(md, forras), "The source does not mention these tools, so nothing you say about them is checked. Write about the tool in the source:");
+  j('SCOPE_WIDER', kockaszam(md, forras), "The source does not give this number. Delete it:");
+  j('SCOPE_WIDER', kerdesMinta(md, forras), "The source gives the exact words to use in the prompt. Tell the reader:");
+  j('SCOPE_WIDER', csodaIgeret(md), "This is an empty promise. Delete it:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

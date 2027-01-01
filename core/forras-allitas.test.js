@@ -625,6 +625,53 @@ assert.equal(db('ujraEpites', "You have to recreate the agent as an AI step.", "
 assert.equal(db('jovahagyasHiany', "The AI is allowed to do those things on your behalf.", "Require approval before running, set per tool."), 1);
 assert.equal(db('jovahagyasHiany', "You can turn on approval for each tool.", "Require approval before running, set per tool."), 0);
 
+// 36. ADAG — a valódi hibás mondatok
+assert.equal(db('tobbsegAllitas', "Most image models accept one or two visual guides.", "It accepts up to 10 reference images."), 1);
+assert.equal(db('tobbsegAllitas', "Flux 3 Image accepts up to 10 reference images.", "It accepts up to 10 reference images."), 0);
+assert.equal(db('refSorszam', "It lets you feed in up to 10 images.", "Each one gets a token in the order it was added, starting at ref_image_0."), 1);
+assert.equal(db('refSorszam', "The first picture is called ref_image_0.", "Each one gets a token, starting at ref_image_0."), 0);
+assert.equal(db('megjelenesNapja', "NVIDIA says its desktop AI computer will soon be available with 64GB of memory.", "DGX Spark 64GB is available from Acer and ASUS on Friday, Oct. 23."), 1);
+assert.equal(db('megjelenesNapja', "It has been on sale since October 23, 2026.", "DGX Spark 64GB is available from Acer and ASUS on Friday, Oct. 23."), 0);
+assert.equal(db('elsokKozott', "This is one of the first pieces of hardware sold specifically for that purpose.", "DGX Spark ships ready for agent development."), 1);
+assert.equal(db('elsokKozott', "It is a small desktop computer.", "DGX Spark ships ready for agent development."), 0);
+assert.equal(db('kulonTermek', "Connectors in Gemini Enterprise are designed to plug into business tools.", "Gemini Enterprise is a paid product (separate from Google AI Pro)."), 1);
+assert.equal(db('kulonTermek', "Gemini Enterprise is a separate, paid product. Its connectors reach business tools.", "Gemini Enterprise is a paid product (separate from Google AI Pro)."), 0);
+assert.equal(db('csendbenEltunik', "Keep an eye out so your saved instructions don't quietly vanish in the switch.", "Skills will eventually replace Gems."), 1);
+assert.equal(db('csendbenEltunik', "Remaining Gems are turned into draft skills.", "Skills will eventually replace Gems."), 0);
+assert.equal(db('fejlesztoknek', "OpenAI's new model guide shows everyday users how to pick a GPT-6 model.", "In this guide: In the API, choose effort. In the API, use Fast mode. In the API, use steering."), 1);
+assert.equal(db('fejlesztoknek', "OpenAI wrote the guide for developers.", "In this guide: In the API, choose effort. In the API, use Fast mode. In the API, use steering."), 0);
+assert.equal(db('kitalaltVezerlo', "In the apps most people use, this often looks like a slider or a dropdown labeled \"thinking.\"", "Choose how much effort the model spends on the task."), 1);
+assert.equal(db('kitalaltVezerlo', "You choose low, medium, or high.", "Choose how much effort the model spends on the task."), 0);
+assert.equal(db('modellNevek', "# How to Pick the Right AI Model\n\nPick the smallest, fastest model your account offers.", "GPT-6 Astra for the hardest work. GPT-6.1 Sol for coding. GPT-6 Luna for everyday work."), 1);
+assert.equal(db('modellNevek', "# How to Pick the Right AI Model\n\nAstra is for hard work, Sol for coding, Luna for everyday tasks.", "GPT-6 Astra for the hardest work. GPT-6.1 Sol for coding. GPT-6 Luna for everyday work."), 0);
+assert.equal(db('korhatar18', "Students can save their own skills.", "Note that skills in Workspace are available only to users over age 18."), 1);
+assert.equal(db('korhatar18', "Students under 18 cannot use skills.", "Note that skills in Workspace are available only to users over age 18."), 0);
+assert.equal(db('beepitettPelda', "Pick one built-in skill that fits your task, for example Lesson planning.", "For example, you can create a lesson planning skill to save time."), 1);
+assert.equal(db('beepitettPelda', "Create a lesson planning skill.", "For example, you can create a lesson planning skill to save time."), 0);
+assert.equal(db('hetekenBelul', "According to Google, skills are rolling out over the coming weeks.", "Gradual rollout starting on October 13, with expected completion by mid-November, 2026."), 1);
+assert.equal(db('hetekenBelul', "The rollout ran until mid-November 2026.", "Gradual rollout starting on October 13, with expected completion by mid-November, 2026."), 0);
+
+// 37. ADAG — a valódi hibás mondatok
+assert.equal(db('valamiOlyan', "Search for the template called something like **\"Cartoon yourself\"**.", "Start with the template and clone it."), 1);
+assert.equal(db('valamiOlyan', "Open the template called \"Child Photo to Cartoon Adventure Video.\"", "Start with the template and clone it."), 0);
+// 36. adag: „nem engedi” valódi szabály, nem hallgatás; a „nem írja” viszont az
+assert.equal(db('cegHallgat', "Google doesn't allow sharing quizzes and flashcards from work or school accounts.", ''), 0);
+assert.equal(db('cegHallgat', "Google doesn't say which plans include it.", ''), 1);
+// általános útmutató (nincs egyetlen forrás-eszköz): a hozzávetőleges gombnév rendben van
+assert.equal(db('valamiOlyan', 'Look for a button labeled something like "New chat".', ''), 0);
+assert.equal(db('sablonNev', "Search for a cartoon template.", "Start with Child Photo to Cartoon Adventure Video and clone it into your workspace."), 1);
+assert.equal(db('sablonNev', "Open Child Photo to Cartoon Adventure Video.", "Start with Child Photo to Cartoon Adventure Video and clone it into your workspace."), 0);
+assert.equal(db('klipHatar', "It makes a short clip with sound.", "First, clips run 3 to 10 seconds."), 1);
+assert.equal(db('klipHatar', "A clip can be 3 to 10 seconds long.", "First, clips run 3 to 10 seconds."), 0);
+assert.equal(db('idegenEszkozok', "Use Runway, Pika, or Kling, then cut the clips in CapCut.", "Picsart Flow is built for this shape of work."), 1);
+assert.equal(db('idegenEszkozok', "Use Picsart Flow.", "Picsart Flow is built for this shape of work."), 0);
+assert.equal(db('kockaszam', "Use short cross-dissolves (4–8 frames) between clips.", "Route every shot node into a single video node."), 1);
+assert.equal(db('kockaszam', "Put the clips in order.", "Route every shot node into a single video node."), 0);
+assert.equal(db('kerdesMinta', "Add the word \"interactive\" or \"simulate\" to your prompt.", "Users can ask Gemini to “show me” or “help me visualize” a complex concept."), 1);
+assert.equal(db('kerdesMinta', "Start with \"show me\" or \"help me visualize.\"", "Users can ask Gemini to “show me” or “help me visualize” a complex concept."), 0);
+assert.equal(db('csodaIgeret', "Within a week, you'll wonder how you managed without it.", ""), 1);
+assert.equal(db('csodaIgeret', "Use it for tasks you already do.", ""), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

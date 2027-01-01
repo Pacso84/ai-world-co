@@ -154,7 +154,9 @@ export const SZOPAROK = Object.freeze([
   { en: /\bpage or part of one\b/i, nev: 'a page or part of one', l: 'es', rossz: /una página completa o solo una parte/i, jo: 'la parte visible de la página o una zona', pelda: 'Capturar una página completa o solo una parte' },
   { en: /\btown halls?\b/i, nev: 'town hall (céges)', l: 'hu', rossz: /városi fórum/i, jo: 'céges nagygyűlés', pelda: 'Ha egy céges városi fórumot nézel' },
   { en: /\boverflow menu\b/i, nev: 'overflow menu', l: 'hu', rossz: /túlcsordulás/i, jo: 'a hárompontos menü', pelda: 'a túlcsordulás menüben' },
-  { en: /\bbrain-?dump\b/i, nev: 'brain-dump', l: 'es', rossz: /Brainstorming/, jo: 'lluvia de ideas', pelda: 'un Brainstorming largo' }
+  { en: /\bbrain-?dump\b/i, nev: 'brain-dump', l: 'es', rossz: /Brainstorming/, jo: 'lluvia de ideas', pelda: 'un Brainstorming largo' },
+  { en: /\bstudy notebooks?\b/i, nev: 'study notebook', l: 'hu', rossz: /tanulónapló/i, jo: 'tanulási jegyzetfüzet', pelda: 'egy tanulónaplót nyitsz' },
+  { en: /\bflashcards?\b/i, nev: 'flashcards', l: 'hu', rossz: /kártyás tanuló/i, jo: 'tanulókártyák', pelda: 'a kártyás tanuló megnyílik' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';
