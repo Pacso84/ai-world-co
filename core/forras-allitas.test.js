@@ -558,6 +558,29 @@ assert.equal(db('negyszerElesebb', "4K has four times as many pixels as Full HD.
 assert.equal(db('modellMod', "Picsart's announcement describes two main modes inside Kling 4.0.", "Two models arrive together: Kling 4.0 and the reference-driven Kling 4.0 Omni."), 1);
 assert.equal(db('modellMod', "Picsart added two models: Kling 4.0 and Kling 4.0 Omni.", "Two models arrive together: Kling 4.0 and the reference-driven Kling 4.0 Omni."), 0);
 
+// 33. ADAG — a valódi hibás mondatok
+assert.equal(db('lepesekTagadva', "The exact menu names and step-by-step paths inside the app are not publicly documented.", "How to make a YouTube banner in 6 steps. Step 1. Open a blank canvas."), 1);
+assert.equal(db('lepesekTagadva', "Each tutorial gives the steps.", "How to make a YouTube banner in 6 steps. Step 1. Open a blank canvas."), 0);
+assert.equal(db('csomagKesobb', "AI Inbox is available on Business Starter, Standard, and Plus.", "Note: AI Inbox will rollout later to Starter and Education editions in the coming months."), 1);
+assert.equal(db('csomagKesobb', "Starter and Education plans get it later.", "Note: AI Inbox will rollout later to Starter and Education editions in the coming months."), 0);
+assert.equal(db('hangHossz', "Try it with a 30-second voice note and a headshot.", "Length: set by the audio, from 5 to 14.8 seconds"), 1);
+assert.equal(db('hangHossz', "The recording must be 5 to 14.8 seconds long.", "Length: set by the audio, from 5 to 14.8 seconds"), 0);
+assert.equal(db('cimTulzas', "# AI Video Tools Just Got Faster, Quieter, and More Useful", "Every clip comes with an audio track already in it."), 1);
+assert.equal(db('cimTulzas', "# Four New AI Video Tools", "Every clip comes with an audio track already in it."), 0);
+assert.equal(db('aiKonnyebb', "Short, silent clips are easier for AI tools to learn from than full videos with audio.", "Recordings are silent WebM clips."), 1);
+assert.equal(db('aiKonnyebb', "The clips are silent.", "Recordings are silent WebM clips."), 0);
+assert.equal(db('liveNaptar', "With Gmail Live, try a question like \"What's my next meeting today?\"", ""), 1);
+assert.equal(db('liveNaptar', "With Gmail Live, ask \"When is my package arriving?\"", ""), 0);
+assert.equal(db('elsoNemzedek', "This is the first generation of Windows laptops where running a serious AI model locally is realistic.", "RTX Spark laptops are now available."), 1);
+assert.equal(db('elsoNemzedek', "RTX Spark laptops are on sale.", "RTX Spark laptops are now available."), 0);
+assert.equal(db('hovaTerVissza', "When the question is answered, the agent goes back to the next slide.", "Then the Agent picks up right where it left off."), 1);
+assert.equal(db('hovaTerVissza', "When the question is answered, the agent goes back to the next slide.", "The Agent continues where it left off."), 1);
+assert.equal(db('hovaTerVissza', "It continues where it stopped.", "The Agent continues where it left off."), 0);
+assert.equal(db('leiratMentes', "Viewers can ask a question at any time.", "Presentation Mode saves every session with its full transcript."), 1);
+assert.equal(db('leiratMentes', "D-ID saves a transcript of every session.", "Presentation Mode saves every session with its full transcript."), 0);
+assert.equal(db('fiokKell', "Install it from the Chrome Web Store and send your first reference to the AI.", "You need a connected Picsart account for Drive saves and online generation."), 1);
+assert.equal(db('fiokKell', "You need a Picsart account to save and create.", "You need a connected Picsart account for Drive saves and online generation."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

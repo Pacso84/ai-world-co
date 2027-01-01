@@ -147,7 +147,11 @@ export const SZOPAROK = Object.freeze([
   { en: /\bVideo Overviews?\b/, nev: 'Video Overview', l: 'hu', rossz: /videó-összefoglaló/i, jo: 'videós áttekintés (a Gemini Notebook magyar neve)', pelda: 'bemutatót vagy videó-összefoglalót' },
   { en: /\bcharts?\b[\s\S]{0,40}\bpivot tables?\b/i, nev: 'charts (diagram)', l: 'hu', rossz: /kimutatás\S*,? (?:és )?pivottábl/i, jo: 'diagram (a kimutatás maga a pivottábla)', pelda: 'frissíthető kimutatásokat, pivottáblákat' },
   { en: /\bGoogle Sites\b[\s\S]*\bPublish\b/, nev: 'Publish (Google Sites)', l: 'hu', rossz: /\*\*Publish\*\*/, jo: '**Közzététel** (a Google Sites magyar gombja)', pelda: 'kattints a **Publish** gombra' },
-  { en: /\bgrouped by skill\b/i, nev: 'grouped by skill', l: 'es', rossz: /por nivel de habilidad/i, jo: 'agrupados por técnica', pelda: 'agrupados por nivel de habilidad' }
+  { en: /\bgrouped by skill\b/i, nev: 'grouped by skill', l: 'es', rossz: /por nivel de habilidad/i, jo: 'agrupados por técnica', pelda: 'agrupados por nivel de habilidad' },
+  { en: /\bStudy Mode\b/i, nev: 'Study Mode (ChatGPT)', l: 'es', rossz: /Modo Estudio/, jo: 'Modo de estudio (a ChatGPT spanyol neve)', pelda: 'el Modo Estudio de ChatGPT' },
+  { en: /\bpitch\b/i, nev: 'pitch (ajánlat)', l: 'hu', rossz: /eladással vagy pályázással/i, jo: 'eladsz vagy ajánlatot mutatsz be', pelda: 'Ha eladással vagy pályázással foglalkozol' },
+  { en: /\bAnyone who\b/i, nev: 'Anyone who', l: 'hu', rossz: /\bAki, aki\b/, jo: 'Aki', pelda: 'Aki, aki valaha nézett már' },
+  { en: /\bpage or part of one\b/i, nev: 'a page or part of one', l: 'es', rossz: /una página completa o solo una parte/i, jo: 'la parte visible de la página o una zona', pelda: 'Capturar una página completa o solo una parte' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

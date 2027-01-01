@@ -505,6 +505,26 @@ export const sajatFotoKimarad = (md, forras) => { const x = String(forras || '')
 export const negyszerElesebb = md => mondatok(md).filter(m => /\b(?:four|4) times (?:sharper|clearer|crisper)\b/i.test(m));
 /** 32. adag: a Kling 4.0 és a Kling 4.0 Omni két MODELL; a cikk „two main modes inside Kling 4.0”-t írt */
 export const modellMod = (md, forras) => (/\btwo models\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\btwo (?:main |different )?modes (?:inside|in|of)\b/i.test(m)) : []);
+/** 33. adag: „the exact menu names and step-by-step paths inside the app are not publicly documented”: a forrás számozott lépéseket ad */
+export const lepesekTagadva = (md, forras) => (/\bstep (?:1|one)\b|\b(?:in|with) \d+ steps\b|\b(?:four|five|six|seven|three) (?:production )?steps\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\b(?:menu names?|steps?|step-by-step paths?)\b[^.]*\b(?:are|is)(?: not|n['’]t) (?:publicly )?(?:documented|available|described|detailed)\b/i.test(m)) : []);
+/** 33. adag: az AI Inbox a Starter és az Education csomagba később érkezik; a cikk már elérhetőnek írta */
+export const csomagKesobb = (md, forras) => { const x = String(forras || '').match(/[^.]*\bwill roll ?out later to\b[^.]*/i); return x && !/\b(?:later|coming months|not yet|next year)\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
+/** 33. adag: a MiniMax Lip Sync 5–14,8 másodperces hangot fogad; a cikk 30 másodperces hangjegyzetet javasolt */
+export const hangHossz = (md, forras) => { const x = String(forras || '').match(/\b(?:set by the audio|voice track|audio),? (?:of|from) (\d+(?:\.\d+)?) to (\d+(?:\.\d+)?) seconds\b/i); return x && !torzs(md).includes(x[2]) && !new RegExp('\\b' + Math.round(+x[2]) + '[- ]seconds?\\b').test(torzs(md)) ? [x[0]] : []; };
+/** 33. adag: „AI Video Tools Just Got Faster, Quieter…”: a forrásban szó sincs halkabbról, sőt az eszközök hangot adnak */
+export const cimTulzas = (md, forras) => { const c = (String(md || '').match(/^title:.*$/m) || [''])[0] + ' ' + (String(md || '').match(/^# .*$/m) || [''])[0]; const f = String(forras || ''); return f.trim() ? [...new Set((c.match(/\b(?:quieter|safer|healthier|greener)\b/gi) || []).map(x => x.toLowerCase()))].filter(x => !new RegExp('\\b' + x.slice(0, 4), 'i').test(f)) : []; };
+/** 33. adag: „Short, silent clips are easier for AI tools to learn from”: a forrás nem írja */
+export const aiKonnyebb = (md, forras) => (/\beasier for (?:the )?(?:AI|model)/i.test(String(forras || '')) ? [] : mondatok(md).filter(m => /\beasier for (?:the )?(?:AI|models?)(?: tools?| models?)? to (?:learn|understand|process|read)\b/i.test(m)));
+/** 33. adag: a Gmail Live az e-mailekből válaszol; a cikk „What's my next meeting today?” kérdést ajánlott (az a naptár) */
+export const liveNaptar = md => (/\bGmail Live\b/.test(md) ? mondatok(md).filter(m => /\bnext meeting\b/i.test(m)) : []);
+/** 33. adag: „this is the first generation of Windows laptops where…”: a forrás nem mondja elsőnek */
+export const elsoNemzedek = (md, forras) => (!String(forras || '').trim() || /\bfirst(?:-ever)?\b/i.test(String(forras)) ? [] : mondatok(md).filter(m => /\b(?:this|it) is the first (?:generation|time|laptop|tool|app|phone|model)\b/i.test(m)));
+/** 33. adag: a D-ID ügynöke ott folytatja, ahol abbahagyta; a cikk „goes back to the next slide”-ot írt */
+export const hovaTerVissza = (md, forras) => (/\b(?:picks up|continues|resumes)(?: right)? where (?:it|you|they) left off\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bgoes (?:back )?(?:on )?to the next slide\b/i.test(m)) : []);
+/** 33. adag: a D-ID minden beszélgetést leirattal elment; a cikk nem szólt róla */
+export const leiratMentes = (md, forras) => { const x = String(forras || '').match(/[^.]*\b(?:saves? every (?:session|conversation)|every question is saved|each session is (?:saved|stored))\b[^.]*/i); return x && !/\b(?:transcripts?|saves?|saved|stores?|stored|records?|recorded)\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
+/** 33. adag: a Picsart Capture & Create mentéséhez és az AI-hoz Picsart-fiók kell; a cikk nem írta */
+export const fiokKell = (md, forras) => { const x = String(forras || '').match(/\bYou need an? (?:connected )?[A-Z]\w+ account\b[^.]*/); return x && !/\baccount\b/i.test(torzs(md)) ? [x[0].trim()] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -706,6 +726,16 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', sajatFotoKimarad(md, forras), "The whole point of the source is that the reader uses a photo of themselves. Say it and explain how:");
   j('SCOPE_WIDER', negyszerElesebb(md), "4K has four times as many pixels as Full HD. It is not \"four times sharper\":");
   j('SCOPE_WIDER', modellMod(md, forras), "These are two separate models, not modes of one model:");
+  j('SCOPE_WIDER', lepesekTagadva(md, forras), "The source has numbered steps. Give them instead of saying they are not documented:");
+  j('SCOPE_WIDER', csomagKesobb(md, forras), "Some plans get this later. Say which ones:");
+  j('SCOPE_WIDER', hangHossz(md, forras), "The source limits the length of the audio. Tell the reader:");
+  j('SCOPE_WIDER', cimTulzas(md, forras), "The title makes a claim the source does not make:");
+  j('SCOPE_WIDER', aiKonnyebb(md, forras), "The source does not give this reason. Remove it:");
+  j('SCOPE_WIDER', liveNaptar(md), "Gmail Live answers from your emails, not from your calendar. Use a question an email can answer:");
+  j('SCOPE_WIDER', elsoNemzedek(md, forras), "The source does not call this the first. Remove the claim:");
+  j('SCOPE_WIDER', hovaTerVissza(md, forras), "The source says it picks up where it left off. Do not say it moves to the next slide:");
+  j('SCOPE_WIDER', leiratMentes(md, forras), "The tool saves what people say. Tell the reader:");
+  j('SCOPE_WIDER', fiokKell(md, forras), "The source says an account is needed. Tell the reader:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
