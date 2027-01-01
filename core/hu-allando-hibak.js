@@ -34,6 +34,12 @@ const CSEREK = [
   [/(?<!\p{L})([Aa])z legördülő/gu, '$1 legördülő'],
   // „rövid, udvarias e-mailé a …” (57. adag): -vá/-vé rag „e-mail” után „e-maillé”; birtokjelként („az e-mailé”) marad
   [/(?<=(?:udvarias|rendezett|rövid|kész|hivatalos|barátságos) )([Ee])-mailé(?!\p{L})/gu, '$1-maillé'],
+  // 64. adag: „Küld el.” felszólításként (a „valaki küld el valamit” marad); „78 000 dollár-t”; „mesterséges intelligens asszisztens”
+  [/(?<=(?:^|[.!?”"*:] |, (?:és |majd )?|(?<!\p{L})és ))([Kk])üld el(?=[.!,])/gmu, '$1üldd el'],
+  [/(?<=\d )dollár-(t|ban|ból|nál)(?!\p{L})/gu, 'dollár$1'],
+  [/(?<=\d )dollár-r[őó]l(?!\p{L})/gu, 'dollárról'],
+  [/(?<=\d )dollár-r[ea](?!\p{L})/gu, 'dollárra'],
+  [/(?<!\p{L})[Mm]esterséges intelligens asszisztens/gu, 'MI-asszisztens'],
   // „mint a „itt…””: idézőjel után magánhangzó → „az”. Az u/ü kimarad: az angol „use” elé „a” kell.
   [/(?<!\p{L})([Aa]) „(?=[aáeéiíoóöő]\p{Ll})/gu, '$1z „']
 ];
