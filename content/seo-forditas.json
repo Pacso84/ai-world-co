@@ -5192,15 +5192,15 @@
   "gemini-omni-what-google-s-newest-ai-video-model-is-and-why-it-matters-": {
     "es": {
       "cim": "Gemini Omni: el nuevo modelo de vídeo de Google",
-      "leiras": "Conoce Gemini Omni y la afirmación de Google sobre sus vídeos generados por IA. Aprende a revisar un clip antes de darlo por real.",
-      "ujj": "15da804a28cb",
-      "at": "2026-12-05T05:57:01.100Z"
+      "leiras": "Gemini Omni es el modelo de IA de Google para crear vídeos cortos con sonido. Qué puede hacer, dónde probarlo y cómo comprobar si un clip es real.",
+      "ujj": "0847201da922",
+      "at": "2027-01-01T11:38:06.622Z"
     },
     "hu": {
       "cim": "Gemini Omni: a Google új videós MI-modellje",
-      "leiras": "Ismerd meg, mit tud a Gemini Omni, és hogyan ellenőrizd a videókat, mielőtt elhiszed, hogy valódi felvételt látsz.",
-      "ujj": "15da804a28cb",
-      "at": "2026-12-05T05:57:02.705Z"
+      "leiras": "A Gemini Omni a Google AI-modellje rövid, hangos videókhoz. Mit tud, hol próbálhatod ki, és hogyan ellenőrizz egy videót, mielőtt elhiszed?",
+      "ujj": "0847201da922",
+      "at": "2027-01-01T11:38:06.622Z"
     }
   },
   "what-dropbox-files-in-microsoft-copilot-could-mean-for-your-work": {
@@ -5292,13 +5292,13 @@
       "cim": "Google Meet traduce el habla en 63 idiomas",
       "leiras": "La traducción de voz de Google Meet, impulsada por Gemini, detecta el idioma hablado y permite que cada persona elija qué idioma quiere oír.",
       "ujj": "228233d1bbdd",
-      "at": "2026-12-05T16:58:35.212Z"
+      "at": "2027-01-01T11:38:06.612Z"
     },
     "hu": {
       "cim": "A Google Meet beszédfordítása 63 nyelvet támogat",
-      "leiras": "A Gemini által működtetett Google Meet-beszédfordítás felismeri az elhangzó nyelvet. Minden résztvevő kiválaszthatja, milyen nyelven hallja.",
+      "leiras": "A Google Meet beszédfordítása felismeri az elhangzó nyelvet, és mindenki kiválaszthatja, milyen nyelven hallja. A magyart is ismeri.",
       "ujj": "228233d1bbdd",
-      "at": "2026-12-05T16:58:40.854Z"
+      "at": "2027-01-01T11:38:06.609Z"
     }
   },
   "amazon-polly-s-generative-voices-get-more-expressive-and-hindi-and-fin": {
@@ -5332,15 +5332,15 @@
   "what-gemini-s-new-customize-hub-does-and-who-it-s-for": {
     "es": {
       "cim": "Qué hace el centro Personalizar de Gemini",
-      "leiras": "El menú Personalizar de Gemini reúne tus habilidades guardadas y aplicaciones conectadas para que puedas ver y controlar cómo funciona para ti.",
-      "ujj": "df1b7b84d79a",
-      "at": "2026-12-05T16:58:35.216Z"
+      "leiras": "El menú Personalizar de Gemini reúne tus habilidades guardadas y las aplicaciones conectadas. Qué hace cada pestaña y dónde está disponible.",
+      "ujj": "0884686e1234",
+      "at": "2027-01-01T11:38:06.591Z"
     },
     "hu": {
-      "cim": "Mit tud a Gemini új Testreszabás központja?",
-      "leiras": "A Gemini Google-féle Testreszabás menüje egy helyre gyűjti a mentett készségeket és a kapcsolt alkalmazásokat, és megmutatja, kiknek szól.",
-      "ujj": "df1b7b84d79a",
-      "at": "2026-12-05T16:58:40.858Z"
+      "cim": "Mit tud a Gemini Személyre szabás menüje?",
+      "leiras": "A Gemini Személyre szabás menüje egy helyre gyűjti a mentett készségeket és az összekapcsolt alkalmazásokat. Mit tudnak a lapjai, és hol érhető el?",
+      "ujj": "0884686e1234",
+      "at": "2027-01-01T11:38:06.564Z"
     }
   },
   "how-to-ask-alexa-for-weather-based-outfit-suggestions": {
@@ -8151,6 +8151,20 @@
       "leiras": "Pega el mensaje en un chat de IA para saber qué se necesita y para cuándo. Borra nombres y números de identificación, y revisa las fechas.",
       "ujj": "fc8a6c2b7750",
       "at": "2027-01-01T05:13:22.976Z"
+    }
+  },
+  "ideogram-vector-and-vectorize-what-the-new-svg-tools-do-and-who-they-r": {
+    "hu": {
+      "cim": "Ideogram Vector: SVG-grafika szövegből vagy képből",
+      "leiras": "Az Ideogram Vector szövegből készít SVG-fájlt, a Vectorize pedig meglévő JPEG-, PNG- vagy WebP-képet alakít át a Picsart AI Playgroundban.",
+      "ujj": "eab476493249",
+      "at": "2027-01-01T11:38:06.618Z"
+    },
+    "es": {
+      "cim": "Ideogram Vector: crea SVG desde texto o imagen",
+      "leiras": "Ideogram Vector crea archivos SVG a partir de un texto, y Vectorize convierte una imagen JPEG, PNG o WebP. Ambos están en el AI Playground de Picsart.",
+      "ujj": "eab476493249",
+      "at": "2027-01-01T11:38:06.620Z"
     }
   }
 }

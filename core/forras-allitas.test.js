@@ -533,6 +533,16 @@ assert.equal(db('docsLiveAngol', "Docs Live drafts a document while you talk, in
 assert.equal(db('csomagKimarad', "Google Chat posts a recap after a meeting.", "Availability Business: Business Standard and Business Plus Enterprise: Enterprise Standard"), 1);
 assert.equal(db('csomagKimarad', "Google Chat posts a recap after a meeting on Business Standard and higher plans.", "Availability Business: Business Standard and Business Plus Enterprise: Enterprise Standard"), 0);
 
+// 31. ADAG — a valódi hibás mondatok
+assert.equal(db('idokorlatKimarad', "Meet now translates speech in 63 languages.", "Speech translation is available for up to 90 minutes per meeting for eligible plans."), 1);
+assert.equal(db('idokorlatKimarad', "Meet translates speech for up to 90 minutes per meeting.", "Speech translation is available for up to 90 minutes per meeting for eligible plans."), 0);
+assert.equal(db('gombokHelyett', "Google's announcement doesn't describe exact screens or button placement beyond these names.", ""), 1);
+assert.equal(db('gombokHelyett', "In the Studio panel, select Slide Deck and turn on the outline review.", ""), 0);
+assert.equal(db('fotoHelyettKep', "Vectorize converts an existing JPEG, PNG or WebP photo into one.", "It traces any JPEG, PNG or WebP into a clean SVG."), 1);
+assert.equal(db('fotoHelyettKep', "Vectorize converts an existing JPEG, PNG or WebP image into one.", "It traces any JPEG, PNG or WebP into a clean SVG."), 0);
+assert.equal(db('klipHossz', "Gemini Omni is a model for making video.", "Case in point: every video is capped at 10 seconds, which limits storytelling."), 1);
+assert.equal(db('klipHossz', "Each Gemini Omni clip lasts 10 seconds at most.", "Case in point: every video is capped at 10 seconds, which limits storytelling."), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

@@ -14,6 +14,10 @@ assert.deepEqual(kod('It uses over 40% fewer output tokens.', 'It uses 30% fewer
 assert.deepEqual(kod('Five apps, 10 steps and 1,000 photos.', 'five apps, ten steps, 1000 photos'), []);
 assert.deepEqual(kod('Paid ChatGPT plans on iOS and Android can add live camera video.', 'Free and Go are not on the list.'), ['SEO_CSOMAG']);
 assert.deepEqual(kod('ChatGPT Plus and Pro can add live camera video.', 'Free and Go are not on the list.'), []);
+// 2027-01-01: a Gemini Omni-cikk a Zapier útmutatójából készült, a keresőleírás mégis a Google szájába adta
+assert.deepEqual(kod('Google says its Gemini Omni model makes AI video harder to tell apart.', "Gemini Omni is Google's AI model for making video. A guide from Zapier says AI video looks convincing."), ['SEO_KI_MONDTA']);
+assert.deepEqual(kod('Zapier says AI video looks convincing.', 'A guide from Zapier says AI video looks convincing.'), []);
+assert.deepEqual(kod('Google says Meet covers 63 languages.', 'According to Google, Meet covers 63 languages.'), []);
 // bekötve: az író kapujában és a buildnél is
 assert.ok(seoKapuk({ cim: 'What Kimi K3.2 Flash Can Do', leiras: 'Kimi says API access is coming soon.', cikkMd: 'x' }).some(h => h.startsWith('SEO_HAMAROSAN')));
 const md = 'Picsart banner upload size 2560';

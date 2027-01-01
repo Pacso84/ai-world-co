@@ -485,6 +485,14 @@ export const igeretnekNevez = (md, forras) => (/\bavailable (?:today|now)\b|\bro
 export const docsLiveAngol = md => { const x = torzs(md); return (x.match(/\bDocs Live\b/g) || []).length >= 3 && !/\bEnglish\b/.test(x) ? ['Docs Live']: []; };
 /** 30. adag: a Workspace-bejegyzés csak fizetős csomagokat sorol fel, a cikk egyiket sem említette (Chat-összefoglaló, Docs Live) */
 export const csomagKimarad = (md, forras) => { const f = String(forras || ''); const x = f.match(/\bAvailability Business: Business Standard\b/); if (!x || /\bAvailable to all Google Workspace customers\b/i.test(f)) return []; return /\bBusiness (?:Standard|Plus|Starter)\b|\bGoogle AI (?:Plus|Pro|Ultra)\b|\bpaid\b|\bWorkspace (?:business|enterprise)\b/i.test(torzs(md)) ? [] : [x[0]]; };
+/** 31. adag: a Meet beszédfordítása megbeszélésenként 90 percig (Ultra: 8 óráig) megy; a cikk nem írta */
+export const idokorlatKimarad = (md, forras) => { const x = String(forras || '').match(/\bup to (\d+) (?:minutes|hours) per (?:meeting|call|day|session)\b/i); return x && !new RegExp('\\b' + x[1] + '(?:[- ]minutes?| hours?)\\b', 'i').test(torzs(md)) ? [x[0]] : []; };
+/** 31. adag: „Google's announcement doesn't describe exact screens or button placement”: a hivatalos súgó leírja, onnan kell megírni */
+export const gombokHelyett = md => mondatok(md).filter(m => /\b(?:announcement|blog|post|release notes)\b[^.]*\b(?:doesn['’]t|does not) (?:describe|show|list|specify) (?:the |any )?(?:exact |specific )?(?:screens?|buttons?|menus?|steps|labels)\b/i.test(m));
+/** 31. adag: a Vectorize kész logóból, rajzból, képből dolgozik; a cikk „JPEG, PNG or WebP photo”-t írt */
+export const fotoHelyettKep = (md, forras) => (/\bany JPEG, PNG or WebP\b/i.test(String(forras || '')) ? mondatok(md).filter(m => /\bJPEG, PNG,? or WebP photo\b/i.test(m)) : []);
+/** 31. adag: a Gemini Omni klipje legfeljebb 10 másodperc; a videómodellről szóló cikk nem írta */
+export const klipHossz = (md, forras) => { const x = String(forras || '').match(/\bevery video is capped at (\d+) seconds\b/i); return x && !new RegExp('\\b(?:' + x[1] + '|ten)[- ]seconds?\\b', 'i').test(torzs(md)) ? [x[0]] : []; };
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -676,6 +684,10 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', igeretnekNevez(md, forras), "The product is already available, so do not call the announcement promises:");
   j('SCOPE_WIDER', docsLiveAngol(md), "Google's Docs help page says creating documents with voice works in English only for now. Say so:");
   j('SCOPE_WIDER', csomagKimarad(md, forras), "The source limits this to certain paid plans. Name them:");
+  j('SCOPE_WIDER', idokorlatKimarad(md, forras), "The source gives a time limit per meeting. Tell the reader:");
+  j('SCOPE_WIDER', gombokHelyett(md), "The official help page has the steps. Write them from there instead of this sentence:");
+  j('SCOPE_WIDER', fotoHelyettKep(md, forras), "The tool takes any image file, and it suits finished artwork. Do not call it a photo:");
+  j('SCOPE_WIDER', klipHossz(md, forras), "The source says how long a clip can be. Tell the reader:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');

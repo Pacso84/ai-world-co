@@ -142,7 +142,9 @@ export const SZOPAROK = Object.freeze([
   { en: /\bpost-quantum\b/i, nev: 'post-quantum', l: 'es', rossz: /post-cuántic/i, jo: 'poscuántico', pelda: 'el cifrado post-cuántico' },
   { en: /\bhands-free\b/i, nev: 'hands-free co-writer', l: 'hu', rossz: /kihangosított (?:társ|segít|asszisz)/i, jo: 'szabad kézzel használható', pelda: 'kihangosított társszerzőként' },
   { en: /\bskills\b/i, nev: 'skills', l: 'hu', rossz: /funkciók(?:at)? \(skills\)/i, jo: 'készségek (skills)', pelda: 'a funkciókat (skills) pedig' },
-  { en: /\bsearch (?:your notebooks|them)\b/i, nev: 'search your notebooks', l: 'hu', rossz: /keresheted (?:a jegyzetfüzeteidet|őket)/i, jo: 'kereshetsz bennük', pelda: 'keresheted a jegyzetfüzeteidet' }
+  { en: /\bsearch (?:your notebooks|them)\b/i, nev: 'search your notebooks', l: 'hu', rossz: /keresheted (?:a jegyzetfüzeteidet|őket)/i, jo: 'kereshetsz bennük', pelda: 'keresheted a jegyzetfüzeteidet' },
+  { en: /\bGemini\b[\s\S]*\bCustomize\b/, nev: 'Customize (Gemini)', l: 'hu', rossz: /Testreszabás (?:menü|központ|rész|lehetőség)/i, jo: 'Személyre szabás (a Gemini magyar menüneve)', pelda: 'a Testreszabás központja' },
+  { en: /\bVideo Overviews?\b/, nev: 'Video Overview', l: 'hu', rossz: /videó-összefoglaló/i, jo: 'videós áttekintés (a Gemini Notebook magyar neve)', pelda: 'bemutatót vagy videó-összefoglalót' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';
