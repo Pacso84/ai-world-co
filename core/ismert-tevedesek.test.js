@@ -964,6 +964,10 @@ await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a ré
   van('csevego-teljesen-privat', 'Puedes cometer errores y refinar tus respuestas en un espacio completamente privado y seguro antes de hablar con una persona real.', 'es');
   nincs('Just remember that the chat is not fully private.', 'en');
   nincs('Azt azért tartsd észben, hogy a csevegés nem teljesen privát.', 'hu');
+  van('midjourney-regi-nagyito', 'Use **Upscale (Subtle)** or **Upscale (Creative)** when you really need a bigger file.', 'en');
+  van('midjourney-regi-nagyito', 'Ha tényleg nagyobb fájl kell, használd az **Upscale (Subtle)** vagy az **Upscale (Creative)** gombot.', 'hu');
+  van('midjourney-regi-nagyito', 'Usa **Upscale (Subtle)** o **Upscale (Creative)** cuando de verdad necesites un archivo más grande.', 'es');
+  nincs('Use **Upscale (4K)**. It replaced the older Subtle and Creative upscalers; **Vary (Subtle)** still exists.', 'en');
   van('masnapra-elfelejti', 'By the time you return the next day, the assistant has usually forgotten the decisions you made.', 'en');
   van('masnapra-elfelejti', 'Mire másnap visszatérsz, az asszisztens általában elfelejti a korábbi döntéseidet.', 'hu');
   van('masnapra-elfelejti', 'Cuando vuelves al día siguiente, el asistente normalmente ya ha olvidado las decisiones que tomaste.', 'es');

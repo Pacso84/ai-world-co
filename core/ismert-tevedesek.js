@@ -1449,6 +1449,12 @@ export const TEVEDESEK = [
     nyelvek: { en: { mind: [/(?:refine your answers in a completely private, safe space|AI (?:chat|chatbot|assistant) is (?:a )?(?:completely|fully|totally) private)/iu] }, hu: { mind: [/(?:válaszaidat egy teljesen privát, biztonságos térben|(?:AI|MI)-(?:csevegés|csevegő|asszisztens) teljesen privát)/iu] }, es: { mind: [/respuestas en un espacio completamente privado y seguro/iu] } }
   },
   {
+    id: 'midjourney-regi-nagyito',
+    leiras: '„Upscale (Subtle)” és „Upscale (Creative)” mint mostani Midjourney-gomb — ezeket az Upscale (4K) váltotta fel, a V9 2026-12-09 óta az alap (docs.midjourney.com: Version, Upscalers; 2027-01-01).',
+    javitas: 'Midjourney replaced the Subtle and Creative upscalers with Upscale (4K). Name only the 4K upscaler.',
+    nyelvek: { en: { mind: [/Upscale \((?:Subtle|Creative)\)/u] }, hu: { mind: [/Upscale \((?:Subtle|Creative)\)/u] }, es: { mind: [/Upscale \((?:Subtle|Creative)\)/u] } }
+  },
+  {
     id: 'masnapra-elfelejti',
     leiras: '„Mire másnap visszatérsz, az asszisztens általában elfelejti a döntéseidet” — ugyanabban a csevegésben az előzmény megmarad; csak az új csevegés nem viszi át biztosan, és memóriával ott is emlékezhet (help.openai.com Memory FAQ; support.claude.com; 2027-01-01).',
     javitas: 'A saved chat keeps its earlier messages. Say that a NEW chat may not know the decisions made in an old one.',
