@@ -1,4 +1,5 @@
 // Állítás ↔ forrás őr (2026-12-31): a tesztmondatok az élő cikkekben talált VALÓDI hibák.
+import * as A57 from './forras-allitas.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { masAllitasa, keresoMindenkinek, cegHallgat, keresbolEmber, idegenCsomag, szukKinalat, hianyosMinta, tulzas, allitasJelzesek, mintaJelzes } from './forras-allitas.js';
@@ -614,6 +615,18 @@ assert.equal(db('utmutatoGazda', "Google also published a prompting guide alongs
 assert.equal(db('utmutatoGazda', "Picsart published a prompting guide.", "Every prompt runs in Picsart."), 0);
 assert.equal(db('cimPromptSzam', "# Nano Banana 2.1 in Picsart: What It Does and 14 Prompts to Try\n\nThe full list of 14 prompts lives in the guide.", ""), 1);
 assert.equal(db('cimPromptSzam', "# Nano Banana 2.1: 2 Prompts to Try\n\n💬 Example: \"A poster.\"\n\n💬 Example: \"A diagram.\"", ""), 0);
+// 57. ADAG (2027-01-01) — a valódi hibás mondatok, és az élő cikkek is
+assert.equal(db('probaSorszam', "**A real answer to this prompt.** Our system sent it to the GPT-5.6 Luna model on December 31, 2026, filled in like this: *0. Turn this rough speech into a short email*", ""), 1);
+assert.equal(db('probaSorszam', "**Valódi válasz erre a kérésre.** A rendszerünk 2026. december 31-én elküldte ezt a kérést a GPT-5.6 Luna modellnek, így kitöltve: *0. Alakítsd át ezt*", ""), 1);
+assert.equal(db('probaSorszam', "**A real answer to this prompt.** Our system sent it on December 31, 2026, filled in like this: *Summarize this in 5 sentences.*", ""), 0);
+assert.equal(db('idegenSor', "The glass jar arrived cracked. \"Keep the word cracked and remove the line about my mother.\"", ""), 1);
+assert.equal(db('idegenSor', "Ask for a replacement or a refund. \"Keep the word cracked and remove the line about the refund.\"", ""), 0);
+assert.equal(db('cimCimzett', "# How to Use AI to Explain a Confusing School Email to Your Child\n\n💬 Example: \"Here is a message from my child's school. Explain it in plain English as a short list.\"", ""), 1);
+assert.equal(db('cimCimzett', "# How to Use AI to Explain the News to Your Child\n\n💬 Example: \"Explain this story to a curious child.\"", ""), 0);
+for (const mappa of ['articles', 'translations']) for (const f of readdirSync(new URL('../content/' + mappa + '/', import.meta.url)).filter(f => f.endsWith('.json'))) {
+  const c = JSON.parse(readFileSync(new URL('../content/' + mappa + '/' + f, import.meta.url), 'utf-8'));
+  for (const md of mappa === 'articles' ? [c.article_markdown] : [c.hu, c.es]) assert.deepEqual([...A57.probaSorszam(md), ...A57.idegenSor(md), ...A57.cimCimzett(md)], [], 'élő cikk: ' + f);
+}
 assert.equal(db('gyengePont', "The new model brings higher resolution and more shapes.", "Small text is the weak spot Google calls out: it is often blurry at 1K."), 1);
 assert.equal(db('gyengePont', "Small text is often blurry at 1K.", "Small text is the weak spot Google calls out: it is often blurry at 1K."), 0);
 assert.equal(db('klipIdotartam', "The model makes short clips with sound built in.", "Clips last 5 to 15 seconds."), 1);

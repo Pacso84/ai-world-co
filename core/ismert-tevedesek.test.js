@@ -932,6 +932,10 @@ await t('🍏 12-30: Apple Intelligence kitalált kapcsolói, Image Playground s
 });
 
 await t('🔎 12-30: Perplexity Spaces → Projects, Midjourney-kredit — a régi cikkek valódi mondatai', () => {
+  // 2027-01-01: valódi mondatok nyolc útmutatóból
+  van('mi-nem-tud-uzenetet-kuldeni', 'The AI cannot send email for you, and it cannot see who is copied or what is attached unless you tell it.', 'en');
+  van('mi-nem-tud-uzenetet-kuldeni', 'Az AI nem tud helyetted e-mailt küldeni, és azt sem látja, kit másoltál be.', 'hu');
+  van('mi-nem-tud-uzenetet-kuldeni', 'El asistente puede redactar el correo, pero no puede enviarlo por ti ni garantizar una respuesta.', 'es');
   // 2027-01-01: a kreditcikk valódi régi mondatai (az Instant bevezetése óta hiányosak)
   van('perplexity-kereses-instant-kredit', 'Regular Perplexity searches do not use credits.', 'en');
   van('perplexity-kereses-instant-kredit', 'A Perplexity hagyományos keresése nem használ kreditet.', 'hu');

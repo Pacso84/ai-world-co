@@ -832,6 +832,8 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', moreSettings(md), "In Google help this is two buttons: More, then Settings. Write both:");
   j('SCOPE_WIDER', utmutatoGazda(md, forras), "The source does not say Google published this guide. Name the company that did:");
   j('SCOPE_WIDER', cimPromptSzam(md), "The title promises more prompts than the article has. Add them or change the number:");
+  j('SCOPE_WIDER', idegenSor(md), "The example mentions something that is nowhere else in the article. Use a detail from the running example:");
+  j('SCOPE_WIDER', cimCimzett(md), "The title says the explanation is for someone else, but the example prompts explain it to the reader. Change the title:");
   j('SCOPE_WIDER', gyengePont(md, forras), "The source lists known weak spots. Tell the reader the most important ones:");
   j('SCOPE_WIDER', klipIdotartam(md, forras), "The source says how long the clips are. Tell the reader:");
   j('SCOPE_WIDER', fajlNev(md, forras), "The source says you name each file in the prompt (such as Picture 1). Say so:");
@@ -873,6 +875,12 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', foPelda(md, forras), 'The source does not call this its main example. Write "one of its examples":');
   return out;
 }
+/** 57. adag: „filled in like this: *0. Turn this…”: a valódi próba elején ott maradt a lista sorszáma (bármely nyelven) */
+export const probaSorszam = md => String(md || '').match(/^\*\*[^\n]{0,260}: \*\s*\d{1,2}\s*[.)]\s[^\n]{0,60}/gm) || [];
+/** 57. adag: törött turmixgépes levélhez „remove the line about my mother”: a minta olyasmit töröltet, ami a cikkben sehol nincs */
+export const idegenSor = md => [...String(md || '').matchAll(/\bremove the (?:line|sentence|part) about (?:my |the |a |an |your )?([a-z]{4,})/gi)].filter(x => (String(md).match(new RegExp('\\b' + x[1] + '\\b', 'gi')) || []).length < 2).map(x => x[0]);
+/** 57. adag: „Explain a Confusing School Email to Your Child”: a cím a gyereknek magyaráztat, a mintakérések a szülőnek */
+export const cimCimzett = md => { const x = String(md || '').match(/^# .*\bexplain\b.* to your (child|kid|son|daughter|parents?|grandparents?|partner)\b.*$/im); if (!x) return []; const m = (String(md).match(/^.*💬.*$/gm) || []).join('\n'); return new RegExp('\\bexplain[^.]{0,80}\\b(?:to|for) (?:a|an|my) (?:[\\w-]+ )?(?:' + x[1] + '|\\d+)', 'i').test(m) ? [] : [x[0]]; };
 export function mintaJelzes(md) {
   const h = hianyosMinta(md);
   return h.length ? `EXAMPLE_INCOMPLETE: The example prompt that writes the instructions never mentions ${h.map(x => `"${x}"`).join(', ')}, yet a later step expects it as the answer. Put every rule and label into the example prompt.` : '';

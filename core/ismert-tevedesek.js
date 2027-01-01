@@ -1409,6 +1409,17 @@ export const TEVEDESEK = [
     }
   },
   {
+    id: 'mi-nem-tud-uzenetet-kuldeni',
+    leiras: '„Az MI-asszisztens nem tud üzenetet / e-mailt küldeni helyetted” általánosan — több asszisztens már tud, ha összekötötted (Gemini–Gmail, Copilot–Outlook, Alexa+). Igaz csak adott eszközre (Duck.ai) — 2027-01-01.',
+    javitas: 'Some assistants can send messages once connected to your account. Do not say an AI assistant cannot send it for you; write "you send it yourself" instead.',
+    szovegben: /^(?![\s\S]*Duck\.ai)/u,
+    nyelvek: {
+      en: { mind: [/\b(?:AI|assistant|it)\b[^.]{0,90}\b(?:cannot|can['’]t) (?:[^.,]{0,30} or )?send (?:it|(?:the |an |your )?(?:final )?(?:e-?mails?|messages?|updates?|repl(?:y|ies)|texts?))\b[^.]{0,30}\bfor you\b/iu] },
+      hu: { mind: [/(?:AI|MI|asszisztens|intelligencia)(?!\p{L}{3})[^.]{0,120}(?:nem tud(?:ja)? helyetted (?:elküldeni|[^.]{0,20}küldeni)|nem tudja elküldeni helyetted|helyetted nem tudja elküldeni|nem küldheti el helyetted|nem tudja [^.]{0,60}(?:sem|vagy|és) elküldeni helyetted)/u] },
+      es: { mind: [/(?:IA|asistente)(?!\p{L})[^.]{0,120}\bno puede (?:[^.,]{0,30} ni )?(?:enviar|mandar)(?:lo|la)?(?!\p{L})[^.]{0,40}\bpor ti\b/u] }
+    }
+  },
+  {
     id: 'perplexity-kereses-instant-kredit',
     leiras: 'Perplexity: „a keresés nem fogyaszt kreditet” kivétel nélkül — az új felületen az Instant váltja a Search módot, heti kerettel, és fizetős Pro csomagnál a keret után magától kreditből megy tovább (perplexity.ai/help-center 2026121508; 2027-01-01).',
     javitas: 'Perplexity searches are credit-free only in the earlier layout with a separate Search option. In the new layout Instant replaces Search: it has a weekly allowance, and on paid Pro it then continues on credits. Mention Instant next to the claim.',
