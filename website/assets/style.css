@@ -306,6 +306,7 @@ body {
 }
 /* 12-30: hosszú magyar címszó („megbeszélésjegyzetből”) telefonon kilógott, 17 cikknél az egész lap oldalra csúszott → elválasztás, végső esetben törés (őr: core/hosszu-cim.test.js) */
 h1, h2, h3, h4 { overflow-wrap: break-word; }
+.ne-tor { white-space: nowrap; }   /* 🔗 „AI-t”, „e-mail” egy sorban (core/kotojel-egyben.js) */
 @media (max-width: 640px) {
   .article__title:lang(hu) { -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 14 5 4; }
 }

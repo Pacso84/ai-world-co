@@ -170,7 +170,7 @@ t('🔌 build.js: oldal 3 nyelven, sitemap, lábléc-link, link a trend-útmutat
   const b = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');
   assert.match(b, /import \{ trendRadar, trendRadarHtml \} from '\.\.\/core\/trend-radar\.js'/);
   assert.match(b, /import \{ aktivTrendek \} from '\.\.\/core\/trend-kutato\.js'/);
-  assert.match(b, /writeFileSync\(join\(outBase, 'trending\.html'\), buildTrendingPage\(articles, loc\)/);
+  assert.match(b, /(?:writeFileSync|irLap)\(join\(outBase, 'trending\.html'\), buildTrendingPage\(articles, loc\)/);
   assert.match(b, /sitemapUrls\.push\(\{ loc: `\$\{SITE\.url\}\$\{lp\}\/trending`/);
   assert.match(b, /<a href="\$\{LP\}\/trending">🔥 \$\{tr\('trBanner'\)\}<\/a>/, 'nincs lábléc-link');
   assert.match(b, /\$\{a\.trend \? `<p class="tr-more"><a href="\.\.\/trending">/, 'nincs link a trend-útmutatók végén');

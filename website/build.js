@@ -62,6 +62,7 @@ import { lepesKepKulcs, elsoMondat, elsoMondatKulcs, ismetlesTores } from '../co
 import { olvasoiKedvencek } from '../core/olvasoi-kedvenc.js';   // 🔥 2026-10-23
 import { vazlatHtml } from '../core/guide-sketch.js';
 import { torzsH1, nincsH1 } from '../core/torzs-h1.js';   // 🔠 2026-11-05 egy H1 / oldal (Bing)
+import { kotojelEgyben } from '../core/kotojel-egyben.js';   // 🔗 2027-01-01: „AI-t” nem törhet ketté (magyar lap)
 import { kovetkezoUtmutato } from '../core/next-guide.js';
 import { dobozBe, hirlevelDoboz, hirlevelSav } from '../core/hirlevel-doboz.js';   // 📬 2026-10-30: csak bekapcsolt küldés mellett
 import { hirdetesBeallitas, fejKod, hirdetesBlokk, adsTxt, hirdetesHirbe, hirdetesLepesek, hirdetesKozbe, hirdetesRacsba } from '../core/ads.js';
@@ -4064,7 +4065,9 @@ function main() {
       } catch { /* a build ettől soha ne bukjon el */ }
     }
 
-    writeFileSync(join(outBase, 'index.html'), buildIndex(news), 'utf-8');
+    const irLap = (ut, html) => writeFileSync(ut, lang === 'hu' ? kotojelEgyben(html) : html, 'utf-8');   // 🔗 core/kotojel-egyben.js
+
+    irLap(join(outBase, 'index.html'), buildIndex(news), 'utf-8');
     // TEMA-HUBOK (2026-09-10): minden utmutato PONTOSAN egy temara, az elso
     // illeszkedo nyer. A 3-nal kevesebbet tartalmazo tema NEM kap oldalt —
     // egy harom elemu gyujto-oldal nem segit, csak zajt csinal.
@@ -4073,25 +4076,25 @@ function main() {
     for (const t of TEMAK) {
       const lista = temaCsoportok.get(t.id);
       if (lista.length < 3) continue;
-      writeFileSync(join(outBase, temaHubUt(t.id) + '.html'), buildTopicPage(t, lista), 'utf-8');
+      irLap(join(outBase, temaHubUt(t.id) + '.html'), buildTopicPage(t, lista), 'utf-8');
       if (!noindexNyelv(lang)) sitemapUrls.push({ loc: `${SITE.url}${langPrefix(lang)}/${temaHubUt(t.id)}`, date: gyujtoLastmod(lista) });
     }
-    writeFileSync(join(outBase, 'guides.html'), buildGuidesPage(generalGuides, guideCounts, temaCsoportok, KEDVENCEK.map(sl => guides.find(g => g.slug === sl)).filter(Boolean)), 'utf-8');
-    writeFileSync(join(outBase, 'tools.html'), buildToolsPage(companyGuides, guideCounts), 'utf-8');
-    writeFileSync(join(outBase, MORE_UT + '.html'), buildToolsPage(moreGuides, guideCounts, 'more'), 'utf-8');   // 🎨 2026-12-01
-    writeFileSync(join(outBase, 'glossary.html'), buildGlossaryPage(), 'utf-8');   // AI-kisszótár
+    irLap(join(outBase, 'guides.html'), buildGuidesPage(generalGuides, guideCounts, temaCsoportok, KEDVENCEK.map(sl => guides.find(g => g.slug === sl)).filter(Boolean)), 'utf-8');
+    irLap(join(outBase, 'tools.html'), buildToolsPage(companyGuides, guideCounts), 'utf-8');
+    irLap(join(outBase, MORE_UT + '.html'), buildToolsPage(moreGuides, guideCounts, 'more'), 'utf-8');   // 🎨 2026-12-01
+    irLap(join(outBase, 'glossary.html'), buildGlossaryPage(), 'utf-8');   // AI-kisszótár
     writeFileSync(join(outBase, 'prompts.html'), buildPromptsPage(articles, loc), 'utf-8');   // Prompt-tár (2026-10-16)
-    writeFileSync(join(outBase, 'trending.html'), buildTrendingPage(articles, loc), 'utf-8'); // Trend-radar (2026-10-18)
-    if (CSALAS_FIGYELO_BE) writeFileSync(join(outBase, 'scams.html'), buildScamsPage([...loc, ...locArchiv]), 'utf-8');   // 🛡️ /scams (2026-11-27, kapcsoló mögött)
+    irLap(join(outBase, 'trending.html'), buildTrendingPage(articles, loc), 'utf-8'); // Trend-radar (2026-10-18)
+    if (CSALAS_FIGYELO_BE) irLap(join(outBase, 'scams.html'), buildScamsPage([...loc, ...locArchiv]), 'utf-8');   // 🛡️ /scams (2026-11-27, kapcsoló mögött)
     writeFileSync(join(outBase, ESZKOZ_UTAK.sp + '.html'), buildSafePastePage(), 'utf-8');   // 🧰 Ingyenes eszközök (2026-10-21; a gyűjtő a Prompt-tár)
     writeFileSync(join(outBase, ESZKOZ_UTAK.pb + '.html'), buildPromptBuilderPage(), 'utf-8');
     if (KREATOR_MUHELY_BE && !SZERKESZTO_BE) writeFileSync(join(outBase, VAGO_UTAK.vago + '.html'), buildVideoCutterPage(), 'utf-8');   // 🎬 2026-12-06 (kapcsoló mögött)
     if (KREATOR_MUHELY_BE) writeFileSync(join(outBase, VAGO_UTAK.muhely + '.html'), buildCreatorsPage(), 'utf-8');
     if (MI_CIMKE_BE) writeFileSync(join(outBase, MI_CIMKE_UT + '.html'), buildAiLabelPage(), 'utf-8');   // 🏷️ 2026-12-08 (kapcsoló mögött)
     if (KVIZ_BE) writeFileSync(join(outBase, 'wizard.html'), buildWizardPage(), 'utf-8');   // 🧭 12-08: KI → 301 /tools       // Melyik AI való neked?
-    writeFileSync(join(outBase, 'about.html'), buildAboutPage(loc), 'utf-8');      // Rólunk (fent a Kezdd itt, 2026-10-17)
+    irLap(join(outBase, 'about.html'), buildAboutPage(loc), 'utf-8');      // Rólunk (fent a Kezdd itt, 2026-10-17)
     writeFileSync(join(outBase, 'privacy.html'), buildPrivacyPage(), 'utf-8');     // Adatvédelem (2026-10-01, AdSense-feltétel)
-    writeFileSync(join(outBase, 'archive.html'), buildArchivePage(loc), 'utf-8');  // Minden hír (archívum)
+    irLap(join(outBase, 'archive.html'), buildArchivePage(loc), 'utf-8');  // Minden hír (archívum)
     writeFileSync(join(outBase, 'feed.xml'), feedXml(loc, lang), 'utf-8');   // nyelvenkénti RSS
     // Kereső-index (villámkereső a navbarban): cím + alcím + márka + slug
     //
@@ -4143,12 +4146,12 @@ function main() {
       JSON.stringify({ v: 1, lang, site: kbSite, guides: kbGuides, news: kbNews, terms: kbTerms }), 'utf-8');
     for (const a of loc) {
       const html = a.isGuide ? buildGuidePage(a) : buildArticlePage(a);
-      writeFileSync(join(outArticle, `${a.slug}.html`), html, 'utf-8');
+      irLap(join(outArticle, `${a.slug}.html`), html, 'utf-8');
     }
     // 🛡️ 12. rész (11-28): a csalás-hírek TELJES oldala /scams/<slug> — CSAK bekapcsolt kapcsolóval (a rövid a fenti /article/)
     const csalasCikkek = CSALAS_FIGYELO_BE ? [...loc.filter(a => a.csalas && !a.isGuide), ...locArchiv] : [];
     if (csalasCikkek.length) mkdirSync(join(outBase, 'scams'), { recursive: true });
-    for (const a of csalasCikkek) writeFileSync(join(outBase, csalasTeljesUt(a.slug) + '.html'), buildArticlePage(a, { teljes: true }), 'utf-8');
+    for (const a of csalasCikkek) irLap(join(outBase, csalasTeljesUt(a.slug) + '.html'), buildArticlePage(a, { teljes: true }), 'utf-8');
     if (SUPPORT.enabled) writeFileSync(join(outBase, 'support.html'), buildSupportPage(), 'utf-8');
     // Az eladó oldal CSAK akkor készül el, ha van mérési adat ÉS bolt-cím
     // (lásd a PACKS betöltését) — üres boltba mutató gomb ne keletkezzen.
