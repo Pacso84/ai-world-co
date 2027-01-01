@@ -84,6 +84,18 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'm365-family-csak-elofizeto', mi: "a Family csomagot feltételnek írja, de nem szól arról, hogy a Copilot csak az előfizetőé",
     uz: "With Microsoft 365 Family, Copilot works only for the subscription owner, not for other family members. Say so:",
     fn: (md, s) => (van(s, /only available to the subscription holder/i) && !/\b(?:owner|holder|who pays|who bought)\b/i.test(md) ? mind(md, /\bPersonal, Family\b/i) : []) },
+  { id: 'genie-60-masodperc', mi: "a Project Genie-nél régi, 60 másodperces korlátot ír, pedig a Google szerint a hossz a modelltől függ",
+    uz: "The 60-second limit is out of date. The help page says the length depends on the model and the experience:",
+    fn: (md, s) => (van(s, /How long you can explore depends on the model/i) ? mind(md, /\b60[- ]seconds?\b/i) : []) },
+  { id: 'gemini-kepernyo-gomb', mi: "nem létező „Add this screen” gombot ír, pedig a súgóban „Ask about screen” a neve",
+    uz: "The button is called \"Ask about screen\". Use the exact name from the help page:",
+    fn: (md, s) => (/Gemini/.test(md) ? mind(md, /\bAdd this screen\b/i) : []) },
+  { id: 'gemini-nem-kuld-uzenetet', mi: "azt írja, hogy a Gemini nem tud üzenetet küldeni, pedig Androidon az összekapcsolt alkalmazásokkal tud",
+    uz: "On Android, Gemini can send messages through connected apps (Messages, WhatsApp). Say that the reader should check the text first:",
+    fn: (md, s) => (/Android/.test(md) ? mind(md, /\bGemini\b[^.]*\b(?:cannot|can't) send (?:it|them|messages?)\b/i) : []) },
+  { id: 'redo-with-pro-megszunt', mi: "a megszűnt „Redo with Pro” gombot tanítja a Gemini képeinél",
+    uz: "The help page no longer lists \"Redo with Pro\". Describe the image editor instead (Describe, Restyle, Select, Erase, Resize):",
+    fn: (md, s) => (!s || van(s, /Redo with Pro/i) ? [] : mind(md, /\bRedo with Pro\b/i)) },
   // — ÚJ SZABÁLY IDE —
 ];
 

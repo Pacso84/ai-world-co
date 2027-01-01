@@ -39,6 +39,10 @@ p('gemini-osszekapcsolas-utvonal', ["In the Gemini app, tap your **profile pictu
 p('android-asszisztens-google-app', ["Go to **Settings → Apps → Default apps → Digital assistant app** and pick **Gemini**.","make sure the Google app is set as your device's default assist app."], ["Under **Digital assistant app**, choose **Google**.","make sure the Google app is set as your device's default assist app."]);
 p('csevegescim-mai-datum', ["Tap the chat title at the very top of the screen — it usually shows today's date by default."], ["After your first message, the chat appears in the sidebar."]);
 p('m365-family-csak-elofizeto', ["You need a Microsoft 365 Personal, Family, Premium or Pro subscription.","included with your subscription, but only available to the subscription holder."], ["You need a Microsoft 365 Personal, Family, Premium or Pro subscription. With Family, only the subscription owner gets Copilot.","included with your subscription, but only available to the subscription holder."]);
+p('genie-60-masodperc', ["You have 60 seconds to explore.","Duration: How long you can explore depends on the model and experience."], ["How long you can explore depends on the model.","Duration: How long you can explore depends on the model and experience."]);
+p('gemini-kepernyo-gomb', ["Look for a button in the Gemini overlay that says \"Add this screen\" or something similar."], ["Open Gemini over the article and tap Ask about screen."]);
+p('gemini-nem-kuld-uzenetet', ["On Android it is easy. Remember that Gemini drafts the message, but it cannot send it for you."], ["On Android, Gemini can send messages through connected apps. Check the text first."]);
+p('redo-with-pro-megszunt', ["Click More, then Redo with Pro.","Click on an image in Gemini Apps to open the editor."], ["Click an image to open the editor.","Click on an image in Gemini Apps to open the editor."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
