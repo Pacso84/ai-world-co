@@ -1419,6 +1419,36 @@ export const TEVEDESEK = [
     nyelvek: { en: { mind: [LE_CHAT_SOR] }, hu: { mind: [LE_CHAT_SOR] }, es: { mind: [LE_CHAT_SOR] } }
   },
   {
+    id: 'ai-nem-hallja-a-hangod',
+    leiras: '„Az AI nem hallja a hangodat, gépelned kell” / „nem tud hangosan vezetni” — a ChatGPT, a Gemini (Gemini Live) és a Claude is használható hangmódban (help.openai.com Voice Mode FAQ; support.google.com/gemini; support.claude.com; 2027-01-01).',
+    javitas: 'ChatGPT, Gemini (Gemini Live) and Claude all have a voice mode. Say the reader can type or speak, with limits that depend on the plan.',
+    nyelvek: { en: { mind: [/(?:\bAI (?:cannot|can['’]t) ["“']?hear["”']? your voice|as it (?:cannot|can['’]t) guide you audibly)/iu] }, hu: { mind: [/(?:(?:AI|MI) nem [„"”]?hallja["”]? a hangod|mert nem tud hangosan vezetni)/iu] }, es: { mind: [/(?:IA no puede ["“«]?oír["”»]? tu voz|no puede guiarte en audio)/iu] } }
+  },
+  {
+    id: 'uj-csevego-torli-a-regit',
+    leiras: '„Az új csevegés gomb törli a korábbi beszélgetéseket” — a korábbi csevegések megmaradnak a listában, amíg te nem törlöd őket (help.openai.com: Deleting and archiving chats in ChatGPT; 2027-01-01).',
+    javitas: 'Starting a new chat does not delete earlier ones; they stay in the chat history until the reader deletes them.',
+    nyelvek: { en: { mind: [/new chat["”“*]*(?: \([^)]*\))? (?:will )?(?:clears?|erases?|deletes?) any previous conversation/iu] }, hu: { mind: [/kattintva minden korábbi (?:beszélgetés|csevegés) törlődik/iu] }, es: { mind: [/se borra(?:rá)? cualquier conversación anterior/iu] } }
+  },
+  {
+    id: 'kepet-kezzel-begepelni',
+    leiras: '„Ha a hirdetés kép, kézzel kell begépelned” — a ChatGPT, a Gemini és a Claude képet is fogad, és elolvassa a rajta lévő szöveget (help.openai.com Image Inputs FAQ; support.google.com/gemini; support.claude.com; 2027-01-01).',
+    javitas: 'AI assistants accept images and can read the text in them. Tell the reader to upload the image and check the result.',
+    nyelvek: { en: { mind: [/is an image, you['’]ll need to manually type out/iu] }, hu: { mind: [/képen van, [^.]{0,60}kézzel kell begépeln/iu] }, es: { mind: [/es una imagen, tendrás que teclear a mano/iu] } }
+  },
+  {
+    id: 'toborzo-het-masodperc',
+    leiras: '„A toborzók hét másodpercet töltenek egy önéletrajzzal” — egyetlen állásportál saját, kis mintás méréséből terjedt el (theladders.com), forrás nélkül általános tényként nem írható le (2027-01-01).',
+    javitas: 'Do not give a number of seconds recruiters spend on a resume. Say they often skim it.',
+    nyelvek: { en: { mind: [/recruiters (?:only )?spend (?:about|around|just|only|roughly)? ?(?:six|seven|eight|\d+(?:\.\d+)?)(?:[–-]\d+)? seconds/iu] }, hu: { mind: [/toborzók [^.]{0,30}(?:hat|hét|nyolc|\d+) másodperc/iu] }, es: { mind: [/reclutadores (?:dedican|tardan|pasan) [^.]{0,20}(?:seis|siete|ocho|\d+) segundos/iu] } }
+  },
+  {
+    id: 'csevego-teljesen-privat',
+    leiras: '„Az AI-csevegés teljesen privát tér” — a Gemini-beszélgetések egy részét emberi ellenőrök is olvashatják, és a szolgáltatók megőrzik az adatokat (support.google.com/gemini Privacy Hub; 2027-01-01).',
+    javitas: 'An AI chat is not completely private. Say so, and tell the reader to leave out personal details.',
+    nyelvek: { en: { mind: [/(?:refine your answers in a completely private, safe space|AI (?:chat|chatbot|assistant) is (?:a )?(?:completely|fully|totally) private)/iu] }, hu: { mind: [/(?:válaszaidat egy teljesen privát, biztonságos térben|(?:AI|MI)-(?:csevegés|csevegő|asszisztens) teljesen privát)/iu] }, es: { mind: [/respuestas en un espacio completamente privado y seguro/iu] } }
+  },
+  {
     id: 'masnapra-elfelejti',
     leiras: '„Mire másnap visszatérsz, az asszisztens általában elfelejti a döntéseidet” — ugyanabban a csevegésben az előzmény megmarad; csak az új csevegés nem viszi át biztosan, és memóriával ott is emlékezhet (help.openai.com Memory FAQ; support.claude.com; 2027-01-01).',
     javitas: 'A saved chat keeps its earlier messages. Say that a NEW chat may not know the decisions made in an old one.',
