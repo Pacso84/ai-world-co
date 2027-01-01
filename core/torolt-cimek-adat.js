@@ -2307,5 +2307,9 @@ export const TOROLT = {
  "use-grok-to-explain-a-confusing-news-article-in-plain-english": {
   "cim": "",
   "hova": "guides"
+ },
+ "how-to-plan-a-weekend-trip-itinerary-you-can-actually-follow": {
+  "cim": "How to Plan a Weekend Trip Itinerary You Can Actually Follow",
+  "hova": "article/how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant"
  }
 };
