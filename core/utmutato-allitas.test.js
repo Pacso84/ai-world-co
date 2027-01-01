@@ -50,6 +50,14 @@ p('supergrok-egyetlen-csomag', ["Grok is free to try. A paid plan, SuperGrok, ad
 p('alexa-kek-fenyre-var', ["Use an Echo. Press the microphone button on top once and wait for the ring to turn blue before you speak."], ["Use an Echo. When you say \"Alexa,\" the light ring turns blue: Alexa is listening."]);
 p('alexa-egyeni-muvelet-utolso', ["One rule from Amazon's help: a custom action has to be the **last** action in a routine."], ["If two actions overlap, add a wait action after the custom action."]);
 p('talalt-kepernyonev', ["tool: \"Alexa+\"\nFind the section labeled something like \"When this happens\"."], ["Select **Add an event** and follow the steps in the app."]);
+p('hangfajl-minden-asszisztens', ["ChatGPT, Gemini, Claude and Copilot all accept audio file uploads on their free and paid plans."], ["ChatGPT accepts audio files only on eligible paid plans."]);
+p('kitalalt-szazalek', ["AI drafts are usually 80% right and 20% wrong in tone."], ["AI drafts often miss the right tone."]);
+p('fizetos-csak-hosszabb', ["A free account is enough; a paid plan just gives you longer inputs and faster replies."], ["A free account is enough for this task."]);
+p('asszisztens-nem-bongeszik', ["ChatGPT and Claude have knowledge cutoff dates — they do not browse the live web the same way."], ["Some assistants link to a current website, others do not."]);
+p('egy-uzenet-torlese', ["Most assistants let you tap and hold the message, revealing options such as “Delete” or “Remove”."], ["Delete the whole chat, because single prompts cannot be deleted."]);
+p('youtube-link-minden-asszisztens', ["Any modern AI assistant can read the page a YouTube link points to and pull out the important parts."], ["Copy the transcript and paste it into any AI assistant."]);
+p('hang-stopperben', ["Open the Clock app and switch to a stopwatch, which often has a record option."], ["Install a recorder app from the official store."]);
+p('gemini-gems-projekt', ["Claude has Projects, ChatGPT has projects, Gemini has Gems."], ["Claude and ChatGPT have projects."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

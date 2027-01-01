@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     GENERAL GUIDES: never write that "any", "every" or "most" assistants can do something (take audio, open a YouTube link, delete one message) unless a help page for each named one says so. Name what each help page says, or give a way that works everywhere, such as pasting text.
+     No invented percentages ("80% right", "most people cut 20-30%") and no half-sentence summary of what paid plans give.
      Never guess how a screen looks ("labeled something like", "usually blue or green", "three small lines"). If the help page does not name a button, say what the reader should choose, in your own words.
      In guides about writing posts, letters or stories with AI, tell the reader to give their own facts and to check every sentence. Never suggest that the AI should make up an experience, a number or a quote.
      Write a button name only if the official page shows it. Never write "or something similar" in place of the real name.
