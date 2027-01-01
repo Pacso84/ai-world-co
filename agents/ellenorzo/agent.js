@@ -32,7 +32,7 @@ import { truthGate, logGate } from '../../core/truth-gate.js';
 import { message, resolveNeed } from '../../core/ops.js';
 import { lengthIssue, HOWTO_MIN, HOWTO_MAX, GATE_MAX } from '../../core/article-length.js';
 import { repetitionIssue, firstParagraph, frissNyitasokMappabol, nyitasJavito, WINDOW as OPENING_WINDOW } from '../../core/opening-variety.js';
-import { blockingIssues, advisoryIssues, lessonFor, autoCheckCimke } from '../../core/auto-check-codes.js';
+import { blockingIssues, advisoryIssues, lessonFor, autoCheckCimke, issueCode } from '../../core/auto-check-codes.js';
 import { ismeretlenPromptForma } from '../../core/prompt-library.js';
 import { guideClaimIssues, sugoNelkuliFeluletJelzes, SUGO_NELKULI_FELULET_BE } from '../../core/guide-claims.js';
 import { forrasSzint } from '../../core/forras-szint.js';   // 🧯 11-12 (0c): melyik eszköznek van hivatalos súgója
@@ -54,6 +54,7 @@ import { findBritish } from '../../core/us-spelling.js';
 import { skillsBlock } from '../../core/skills.js';
 import { ellentmondasJavito } from '../../core/ellentmondas.js';   // ⚖️ 12-28
 import { kapuHibak } from '../../core/javitas-kapu.js';   // 🚪 12-31: gépi javítás után újra minden szabály
+import { duplikacioOr } from '../../core/duplikacio-or.js';   // 🧬 01-01: egy témáról egy cikk
 import { valodiProba, kitalalasVago } from '../../core/iro-minoseg.js';   // ✍️ 12-28
 
 // ===================================================================
@@ -1196,6 +1197,25 @@ async function main() {
         continue;
       }
       if (gate.warnings.length) console.log(`   ⚠️  kapu-figyelmeztetés (nem blokkol): ${gate.warnings[0].slice(0, 90)}`);
+      // 🧬 DUPLIKÁCIÓ-ŐR (2027-01-01, user: „csak akkor, ha összevonja az újat a régivel, vagy törli a régit!”): a teljes szöveg
+      // dönt. Összevonásnál az új szó szerinti részei a régi cikkbe kerülnek, és ez a vázlat nem jelenik meg külön.
+      let dup = null;
+      try {
+        const kodok = m => blockingIssues(runAutoCheck(m, writerData._meta?.type, writerData._meta || {}).issues);
+        dup = await duplikacioOr({
+          data: writerData, fajlnev: writerFilename.replace(/^WRITER_/, 'ARTICLE_'), ask,
+          hibak: (m, regi) => { const volt = new Set(kodok(regi).map(issueCode)); return kodok(m).filter(h => !volt.has(issueCode(h))); }
+        });
+      } catch (e) { console.log('   ⚠️ duplikáció-őr hiba: ' + e.message); }
+      if (dup) {
+        stats.total_cost_usd += dup.koltseg;
+        if (dup.sor) console.log('   ' + dup.sor);
+        if (!dup.kimehet) {
+          if (dup.tett === 'osszevonva') { unlinkSync(writerPath); stats.osszevonva = (stats.osszevonva || 0) + 1; }
+          stats.by_article.push({ writer: writerFilename, decision: dup.tett === 'osszevonva' ? 'MERGED' : 'SKIPPED', reason: dup.sor, cost_usd: dup.koltseg });
+          continue;
+        }
+      }
       // ✍️ VALÓDI PRÓBA (2026-12-28, core/iro-minoseg.js): az útmutató egyik példakérését lefuttatjuk, a kapott választ KÓD teszi be.
       // Itt, a kapuk UTÁN: így egy átdolgozás már nem írhatja át a valódi választ. Hiba esetén a cikk próba nélkül megy ki.
       if (writerData._meta?.type === 'guide') {
@@ -1208,6 +1228,10 @@ async function main() {
       }
       const articleName = moveToArticles(writerFilename, writerData, autoCheckResult, aiReviewResult);
       console.log(`   ✅ PUBLIKÁLVA: ${articleName}`);
+      if (dup?.tett === 'regiLe') {
+        try { dup.utana(JSON.parse(readFileSync(join(ARTICLES_DIR, articleName), 'utf-8'))._meta.slug, articleName); }
+        catch (e) { console.log('   ⚠️ a régi cikk levétele nem sikerült: ' + e.message); }
+      }
 
       // ===================================================================
       // TANULÁS ÁTMENŐ CIKKNÉL IS (2026-08-16, user-döntés)

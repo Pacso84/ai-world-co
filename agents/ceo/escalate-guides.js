@@ -32,6 +32,7 @@ import { biraloLeckek } from '../../core/lecke-rend.js';
 import { message } from '../../core/ops.js';
 import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
 import { truthGate } from '../../core/truth-gate.js';
+import { duplikacioOr } from '../../core/duplikacio-or.js';   // 🧬 01-01: egy témáról egy cikk
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -278,9 +279,23 @@ async function main() {
         held++;
         continue;
       }
+      // 🧬 01-01: a felülbírált útmutató sem lehet második példány (ugyanaz az őr, mint az Ellenőrzőben)
+      let dup = null;
+      try { dup = await duplikacioOr({ data: { ...data, article_markdown: fixed }, fajlnev: filename.replace(/^REJECTED_/, 'ARTICLE_'), ask }); }
+      catch (e) { console.log('   ⚠️ duplikáció-őr hiba: ' + e.message); }
+      cost += dup?.koltseg || 0;
+      if (dup?.sor) console.log('   ' + dup.sor);
+      if (dup && !dup.kimehet) {
+        if (dup.tett === 'osszevonva') { unlinkSync(join(REJECTED_DIR, filename)); approved++; }
+        continue;
+      }
       const out = publishGuide(filename, data, fixed, decision.reason || 'CEO jóváhagyás', {
         ceo_fixed: usedFix, writer_provider: response?.provider, writer_model: response?.model
       });
+      if (dup?.tett === 'regiLe') {
+        try { dup.utana(JSON.parse(readFileSync(join(ARTICLES_DIR, out), 'utf-8'))._meta.slug, out); }
+        catch (e) { console.log('   ⚠️ a régi cikk levétele nem sikerült: ' + e.message); }
+      }
       message('ceo', 'team', 'decision', `Jóváhagytam (felülbíráltam az Ellenőrzőt)${usedFix ? ' + rendet raktam benne' : ''}: "${title}" — ${decision.reason || ''}`, { ref: out });
       console.log(`   ✅ JÓVÁHAGYVA${usedFix ? ' + főnök javította' : ' (felülbírálás)'} → ${out}`);
       console.log(`      indok: ${String(decision.reason || '').slice(0, 80)}\n`);

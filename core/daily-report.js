@@ -46,6 +46,7 @@ import { tesztSor } from './test-guard.js';
 import { pdfLetoltesSor } from './pdf-download.js';
 import { bevaltSor, EXPORT_HIBA } from './bevalt-jelzes.js';   // 👍 „Bevált?” 10-23
 import { partnerKattintasSor } from './affiliate.js';
+import { riportSor as duplikacioSor } from './duplikacio-or.js';   // 🧬 2027-01-01
 import { riportSor as kettosHirSor } from './hir-kettos.js';   // 🔁 2026-12-15
 import { cegLefedettsegSor } from './ceg-lefedettseg.js';   // 🏢 2026-11-05
 import { bingTerkepek, terkepAllapot, bingTerkepSor, ujrakuldesKell, ujrakuld, ELVART_TERKEPEK } from './bing-terkep.js';   // 🔍 2026-11-14
@@ -1084,6 +1085,12 @@ async function main() {
     if (kor) lines.push(kor);
     if ((og.megjavult || []).length) lines.push(`🧩 Kimenet-őr: megjavult, a FOLYAMATBAN listából törölhető: ${og.megjavult.join(', ')}`);
   } catch { /* még nem futott — nem baj */ }
+
+  // 🧬 DUPLIKÁCIÓ-ŐR (2027-01-01): mit vontunk össze, melyik régi cikk került le. Csendes, ha nem volt eset.
+  try {
+    const sor = duplikacioSor(JSON.parse(readFileSync(join(ROOT, 'memory', 'duplikacio-or.json'), 'utf-8')), RIPORT_NAP);
+    if (sor) lines.push(sor);
+  } catch { /* még nem volt új cikk az őr bevezetése óta */ }
 
   // 🔁 KETTŐS HÍREK (2026-12-15): csak akkor szól, ha kézi átnézés kell; az önműködő összevonásról külön üzenet megy.
   try {

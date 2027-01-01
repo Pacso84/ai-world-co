@@ -14,17 +14,18 @@
 // forráslista. A forráslista önmagában kevés: a második Kaggle-cikkhez az író 4 idegen hírt is csatolt (éles adaton derült
 // ki). Csak a fő forrás közös → lehet önálló összevont cikk: nem töröl, jelzi. A heti összefoglaló forrása a saját oldalunk
 // → kimarad. Megfogalmazás-hasonlóságból szándékosan nem törlünk.
-// Marad az olvasottabb, azonosnál a korábbi; a másik címe 301-gyel rá visz, a rá mutató hivatkozások átkötve, az IndexNow
-// bejelenti (content/osszevonas-naplo.json), Telegram-üzenet megy. A törölt fájl a git-történetből visszahozható.
+// Marad az olvasottabb, azonosnál a korábbi; a másik a core/levetel.js-en át lekerül (törölt címek listája), a rá mutató hivatkozások átkötve, az
+// IndexNow bejelenti (content/osszevonas-naplo.json), Telegram-üzenet megy. A levett fájl a content/withdrawn mappából visszahozható.
 // Csalás-hírhez (saját /scams lap) és MAX_FUTAS-nál több párhoz nem nyúl, csak jelzi — az utóbbi már hibás adatra utal.
 //
 // Futtatás: KIZÁRÓLAG a CI (auto.yml, a build ELŐTT): node core/hir-kettos.js --auto · helyben csak --dry. $0, nincs AI.
 // ===================================================================
-import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeSourceUrl, normalizeSourceTitle, isOwnDomain, MIN_TITLE_KEY_LEN } from './source-lock.js';
 import { utmutatoE } from './guide-kind.js';
+import { levetel } from './levetel.js';   // 01-01: átirányítás 12-31 óta nincs → a levétel egy helyen
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** Egy futásban legfeljebb ennyi összevonás; több pár = valószínűleg hibás adat → kézi átnézés. */
@@ -93,30 +94,19 @@ export async function fut({ root = ROOT, dry = false, kuld } = {}) {
 
   const at = new Date().toISOString();
   if (terv.length) {
-    const histP = join(root, 'content', 'slug-history.json'), naploP = join(root, 'content', 'osszevonas-naplo.json');
-    const hist = json(histP), naplo = existsSync(naploP) ? json(naploP) : { tortenet: [] };
-    // Előbb az átirányítás íródik ki, csak utána törlünk: félbeszakadt futásból se maradjon 404.
+    const naploP = join(root, 'content', 'osszevonas-naplo.json');
+    const naplo = existsSync(naploP) ? json(naploP) : { tortenet: [] };
     for (const { from, to } of terv) {
-      hist[from.slug] = to.slug;
       naplo.tortenet.push({ at, from: from.slug, to: to.slug, from_cim: from.cim, to_cim: to.cim });
     }
     naplo.tortenet = naplo.tortenet.slice(-200);   // a naplo.utolso a HETI útmutató-összevonásé — nem nyúlunk hozzá
-    ir(histP, hist); ir(naploP, naplo);
+    ir(naploP, naplo);
     for (const { from, to } of terv) {
-      for (const d of ['articles', 'translations']) { const p = join(root, 'content', d, from.f); if (existsSync(p)) unlinkSync(p); }
+      levetel({ root, slug: from.slug, utod: to.slug, utodFajl: to.f });
       // a hír útmutató-kapcsolata: ha a megmaradóé nem létező útmutatóra mutat, de a töröltté igen, azt visszük át
       if (from.tema && temak.has(from.tema) && !temak.has(to.tema)) {
         const p = join(cikkDir, to.f), j = json(p); j._meta.related_guide_topic = to.tema = from.tema; ir(p, j);
       }
-    }
-    // minden hivatkozás (forrás-hír fájlneve, szövegbeli belső link) a megmaradóra
-    const helyek = [join(root, 'guides', 'guide-topics.json')];
-    for (const d of ['articles', 'translations']) { const dir = join(root, 'content', d); if (existsSync(dir)) helyek.push(...readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => join(dir, f))); }
-    for (const p of helyek) {
-      if (!existsSync(p)) continue;
-      const regi = readFileSync(p, 'utf-8'); let uj = regi;
-      for (const { from, to } of terv) uj = uj.replaceAll(from.f, to.f).replace(new RegExp(`/article/${from.slug}(?![\\w-])`, 'g'), `/article/${to.slug}`);
-      if (uj !== regi) writeFileSync(p, uj, 'utf-8');
     }
   }
   writeFileSync(join(root, 'memory', 'hir-kettos-guard.json'), JSON.stringify({
@@ -126,7 +116,7 @@ export async function fut({ root = ROOT, dry = false, kuld } = {}) {
   }, null, 2) + '\n', 'utf-8');
   if (terv.length) {
     const kuldo = kuld || (await import('./telegram.js')).sendMessage;
-    await kuldo(`🔁 Kettős hír: ${terv.length} ismétlés összevonva (ugyanaz a forrás) — a régi cím a megmaradóra visz.\n`
+    await kuldo(`🔁 Kettős hír: ${terv.length} ismétlés levéve (ugyanaz a forrás), az olvasottabb maradt.\n`
       + terv.map((x) => `• ${x.from.cim} → ${x.to.cim}`).join('\n')
       + '\nHa valamelyik nem tetszik, szólj Claude-nak: visszahozható.');
   }

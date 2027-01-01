@@ -614,11 +614,11 @@ jobs:
 
       # 🔗 ÚTMUTATÓ-ÖSSZEVONÁS — AUTOMATA (2026-10-19, user: „de ne csak a híreket vonja
       # össze hanem az útmutatókat is!" → „Magától, utána szóljon"). Hetente egyszer (a
-      # script maga dönti el, esedékes-e), legfeljebb 5 valódi ismétlés → 301 a megmaradóra
-      # (content/slug-history.json), a különböző eszközök változatai MARADNAK. A BUILD ELŐTT
+      # script maga dönti el, esedékes-e), legfeljebb 5 valódi ismétlés → az egyik lekerül
+      # (core/levetel.js, átirányítás nélkül), a különböző eszközök változatai MARADNAK. A BUILD ELŐTT
       # fut, hogy a törölt útmutató ne épüljön meg; a záró visszacommit menti. $0, nincs AI.
       # 🔁 (Előtte, MINDEN futásban) KETTŐS HÍREK ŐRE (2026-12-15, user: „hogy ne ismétlődjön meg ez a hiba!”): ha két kint
-      # lévő hír forrása pontosan ugyanaz, az egyik marad, a másik 301-gyel rá visz. A build ELŐTT, hogy ne épüljön meg. $0.
+      # lévő hír forrása pontosan ugyanaz, az egyik marad, a másik lekerül. A build ELŐTT, hogy ne épüljön meg. $0.
       - name: Kettős hírek őre (azonos forrás → egy cikk)
         if: always()
         env:

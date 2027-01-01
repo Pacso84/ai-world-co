@@ -73,7 +73,8 @@ t('🔌 az auto.yml a BUILD ELŐTT futtatja (a törölt oldal ne épüljön meg)
   const lepes = yml.slice(yml.lastIndexOf('- name:', i), i);
   assert.ok(lepes.includes('TELEGRAM_BOT_TOKEN'), 'nem tud szólni');
   const src = readFileSync(join(ROOT, 'core', 'utmutato-osszevonas.js'), 'utf-8');
-  assert.match(src, /slug-history\.json/, 'átirányítás nélkül törölne (404)');
+  assert.match(src, /levetel\(\{/, 'a közös levétel nélkül a régi cím gazdátlan maradna (404, újra megíródhat)');
+  assert.ok(!/unlinkSync|slug-history/.test(src), 'saját törlés vagy megszűnt átirányítás');
   assert.match(src, /process\.argv\[1\] && process\.argv\[1\]\.endsWith\('utmutato-osszevonas\.js'\)/);
 });
 

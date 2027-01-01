@@ -71,7 +71,7 @@ await t('🛑 csalás-hírhez és gyanúsan sok párhoz nem nyúl magától — 
 // ── a teljes lépés egy ideiglenes mappában, valódi fájlokkal ──
 function mappa() {
   const r = mkdtempSync(join(tmpdir(), 'hir-kettos-'));
-  for (const d of ['content/articles', 'content/translations', 'guides', 'memory']) mkdirSync(join(r, d), { recursive: true });
+  for (const d of ['content/articles', 'content/translations', 'guides', 'memory', 'core']) mkdirSync(join(r, d), { recursive: true });
   const ir = (p, o) => writeFileSync(join(r, p), typeof o === 'string' ? o : JSON.stringify(o, null, 2) + '\n');
   const MARAD = 'ARTICLE_2026-12-07T20-11-26-178Z_brave.json', MEGY = 'ARTICLE_2026-12-07T20-35-15-733Z_brave.json', GUIDE = 'ARTICLE_GUIDE_brave-modes.json';
   const cikk = (slug, pub, tema) => ({ _meta: { slug, source_link: BRAVE, source_links: [BRAVE], published_at: pub, ...(tema ? { related_guide_topic: tema } : {}) }, article_markdown: `---\ntitle: "${slug}"\n---\nx` });
@@ -82,19 +82,22 @@ function mappa() {
   ir('content/translations/' + MEGY, { hu: 'x' });
   ir('guides/guide-topics.json', { topics: [{ id: 'brave-modes', source_news: { file: MEGY } }] });
   ir('content/slug-history.json', { regi: 'megy' });
+  ir('core/torolt-cimek-adat.js', 'export const TOROLT = {};\n');
   ir('content/osszevonas-naplo.json', { tortenet: [], utolso: '2026-12-14T02:20:28.819Z' });
   ir('memory/traffic-log.json', { days: { '2026-12-08': [{ path: '/article/marad', visits: 13 }, { path: '/hu/article/megy', visits: 10 }] } });
   const olv = (p) => JSON.parse(readFileSync(join(r, p), 'utf-8'));
   return { r, olv, MARAD, MEGY, GUIDE };
 }
 
-await t('🧹 a teljes lépés: törlés + 301 + minden hivatkozás átkötve + IndexNow-napló + Telegram + őrszem-fájl', async () => {
+await t('🧹 a teljes lépés: levétel + törölt címek listája + minden hivatkozás átkötve + IndexNow-napló + Telegram + őrszem-fájl', async () => {
   const { r, olv, MARAD, MEGY, GUIDE } = mappa(); const uzenetek = [];
   try {
     await fut({ root: r, kuld: async (s) => { uzenetek.push(s); } });
     assert.ok(existsSync(join(r, 'content/articles', MARAD)) && !existsSync(join(r, 'content/articles', MEGY)), 'nem a megfelelő cikk maradt');
     assert.ok(!existsSync(join(r, 'content/translations', MEGY)), 'árva fordítás maradt');
-    assert.equal(olv('content/slug-history.json').megy, 'marad', 'nincs átirányítás → 404');
+    assert.match(readFileSync(join(r, 'core/torolt-cimek-adat.js'), 'utf-8'), /"megy"[\s\S]*article\/marad/, 'a régi cím nincs a törölt címek között');
+    assert.deepEqual(olv('content/slug-history.json'), { regi: 'marad' });
+    assert.ok(existsSync(join(r, 'content/withdrawn', MEGY)), 'nem hozható vissza');
     const n = olv('content/osszevonas-naplo.json');
     assert.equal(n.tortenet[0].from + '→' + n.tortenet[0].to, 'megy→marad');
     assert.equal(n.utolso, '2026-12-14T02:20:28.819Z', 'a heti ÚTMUTATÓ-összevonás ütemezését elállította');

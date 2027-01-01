@@ -12,21 +12,21 @@
 //   • két KÜLÖNBÖZŐ eszköz változata SOHA nem vonódik össze (user: „csak a
 //     valódi ismétléseket" — az /tools oldal épp ezekre épül);
 //   • megmarad az ÁLTALÁNOS („bármelyik MI-vel") változat, annak híján a legtöbbet olvasott;
-//   • a régi cím 301-gyel a megmaradóra visz (content/slug-history.json → _redirects);
+//   • a régi cikk a core/levetel.js-en át kerül le (törölt címek listája, content/withdrawn, belső linkek a megmaradóra);
 //   • hetente egyszer, legfeljebb MAX_HETI db; Telegram-jelentés utána.
-// A törölt fájl a git-történetben megmarad → visszahozható.
+// A levett fájl a content/withdrawn mappában marad → visszahozható.
 //
 // Futtatás: KIZÁRÓLAG a CI (auto.yml, a build ELŐTT): node core/utmutato-osszevonas.js --auto
 // Helyben csak: --dry (megmutatja a tervet, semmit nem ír). Importja biztonságos.
 // ===================================================================
-import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { utmutatoE } from './guide-kind.js';
+import { levetel } from './levetel.js';   // 01-01: átirányítás 12-31 óta nincs → a levétel egy helyen
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NAPLO = join(ROOT, 'content', 'osszevonas-naplo.json');
-const HIST = join(ROOT, 'content', 'slug-history.json');
 
 /** Hetente legfeljebb ennyi összevonás. */
 export const MAX_HETI = 5;
@@ -95,7 +95,7 @@ export function esedekes(utolso, ma = new Date().toISOString()) {
 
 /**
  * A friss összevonások bejelentendő címei (core/indexnow.js hívja): a RÉGI cím — a kereső
- * újra megnézi, 301-et talál, és a megmaradóra teszi át — és a megmaradó, minden nyelven.
+ * újra megnézi, 410-et talál, és kiveszi — és a megmaradó, minden nyelven.
  */
 export function osszevontUrlek(naplo, site, nyelvek, now = Date.now(), oraHatar = 48) {
   const hatar = now - oraHatar * 3600e3;
@@ -172,26 +172,20 @@ async function fut({ dry }) {
   for (const x of terv) console.log(`   ${x.from.cim} (${x.from.olv} olv, ${x.from.tool || 'általános'})  →  ${x.to.cim} (${x.to.olv} olv)`);
   if (dry) return;
 
-  const hist = JSON.parse(readFileSync(HIST, 'utf-8'));
   const most = new Date().toISOString();
   for (const x of terv) {
-    if (!hist[x.from.slug]) hist[x.from.slug] = x.to.slug;
-    for (const dir of ['articles', 'translations']) {
-      const ut = join(ROOT, 'content', dir, x.from.f);
-      if (existsSync(ut)) unlinkSync(ut);
-    }
+    levetel({ root: ROOT, slug: x.from.slug, utod: x.to.slug, utodFajl: x.to.f });
     naplo.tortenet.push({ at: most, from: x.from.slug, to: x.to.slug, from_cim: x.from.cim, to_cim: x.to.cim });
   }
-  writeFileSync(HIST, JSON.stringify(hist, null, 2) + '\n', 'utf-8');
   naplo.utolso = most;
   naplo.tortenet = naplo.tortenet.slice(-200);
   writeFileSync(NAPLO, JSON.stringify(naplo, null, 2) + '\n', 'utf-8');
 
   if (terv.length) {
     const { sendMessage } = await import('./telegram.js');
-    await sendMessage(`🔗 Útmutató-összevonás (heti): ${terv.length} ismétlés összevonva — a régi cím a megmaradóra visz.\n`
+    await sendMessage(`🔗 Útmutató-összevonás (heti): ${terv.length} ismétlés levéve, témánként egy útmutató maradt.\n`
       + terv.map(x => `• ${x.from.cim} → ${x.to.cim}`).join('\n')
-      + '\nHa valamelyik nem tetszik, szólj Claude-nak: a git-történetből visszahozható.');
+      + '\nHa valamelyik nem tetszik, szólj Claude-nak: visszahozható.');
   }
 }
 
