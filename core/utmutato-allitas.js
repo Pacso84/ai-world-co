@@ -24,6 +24,21 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'inkognito-ugyanolyan', mi: "az inkognitócsevegést a szokásossal azonosnak írja, pedig nem használja a memóriát és nem készít fájlt",
     uz: "The help page lists differences (no existing memory, no files or code in the new experience). Name them instead of saying it behaves like any other chat:",
     fn: (md, s) => (van(s, /incognito chat won.t use/i) ? mind(md, /\bbehaves like any other chat\b/i) : []) },
+  { id: 'torles-vegleges-sugo', mi: "a súgó szájába adja, hogy a törlés végleges, pedig a súgó erről nem ír",
+    uz: "The help page does not say that deletion is permanent. Advise the reader to download the file first, in your own words:",
+    fn: (md, s) => (!s || van(s, /permanent|can.t be undone|cannot be undone/i) ? [] : mind(md, /\bhelp (?:center|page|article)\b[^.]*\bdescribes deletion as permanent\b/i)) },
+  { id: 'zarolt-beallitas-melyik', mi: "azt írja, hogy amit az olvasó átállít, az marad zárolva; valójában az előre beállított értékek vannak zárolva",
+    uz: "The preset values are locked (the reader cannot change them), every other setting can still be changed. Say which settings are locked:",
+    fn: md => mind(md, /\bSettings you change on (?:these|the) (?:three |two )?sites stay locked\b/i) },
+  { id: 'hosszu-beszelgetes-atadas', mi: "egyetlen hosszú beszélgetést ajánl, pedig a súgó szerint a korábbi üzenetek is átkerülnek a másik szolgáltatáshoz",
+    uz: "The help page says earlier messages are handed over too. Advise a new chat for each new file instead of one long conversation:",
+    fn: (md, s) => (van(s, /up to \d+ user turns/i) ? mind(md, /\bkeep one long conversation\b/i) : []) },
+  { id: 'rovid-probamegbeszeles', mi: "rövid megbeszéléssel próbáltatja ki azt, amit a súgó legalább 15 percre ajánl",
+    uz: "The help page recommends meetings of at least 15 minutes, so a short test call may give no notes. Tell the reader to plan at least 15 minutes:",
+    fn: (md, s) => (van(s, /recommended for meetings of 15 minutes/i) ? mind(md, /\bjoin one short meeting\b/i) : []) },
+  { id: 'mac-windows-egyes-valtozat', mi: "„egyes verziókban” áll ott, ahol a súgó pontosan megmondja, hogy Windows vagy Mac",
+    uz: "The help page names the system (Windows or Mac) for each path. Name it too instead of \"in some versions\":",
+    fn: (md, s) => (van(s, /turn it on in Mac\b/i) ? mind(md, /\bIn some versions\b[^.]*\bWhat.s New\b/i) : []) },
   // — ÚJ SZABÁLY IDE —
 ];
 

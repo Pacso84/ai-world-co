@@ -27,6 +27,11 @@ const CSEREK = [
   [/((?:videó|útmutató|asszisztens) (?:lépésről lépésre )?)végigvezetheted (őket|az ügyfeleket)/giu, '$1végigvezetheti $2'],
   // „amelyet felis mersz” (41. adag): kettévágott szó, a helyesírás-ellenőrző két létező szónak látja
   [/(?<!\p{L})([Ff])elis mer(?=\p{L})/gu, '$1elismer'],
+  // 42. adag: egybeírandó összetételek és a rossz névelő
+  [/(?<!\p{L})([Pp])róba keresés/gu, '$1róbakeresés'],
+  [/(?<!\p{L})([Hh])áttér-információ/gu, '$1áttérinformáció'],
+  [/(?<!\p{L})([Ee])nergia-megtakarítás/gu, '$1nergiamegtakarítás'],
+  [/(?<!\p{L})([Aa])z legördülő/gu, '$1 legördülő'],
   // „mint a „itt…””: idézőjel után magánhangzó → „az”. Az u/ü kimarad: az angol „use” elé „a” kell.
   [/(?<!\p{L})([Aa]) „(?=[aáeéiíoóöő]\p{Ll})/gu, '$1z „']
 ];

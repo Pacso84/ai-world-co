@@ -354,6 +354,9 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     When a help page gives different paths for Windows, Mac or phone, name the system for each path. Never write "in some versions".
+     When a setting is locked, preset or limited, say exactly which setting it is and what the reader can still change.
+     Do not suggest a test that the help page advises against (for example a meeting shorter than its recommended minimum).
      Credit a statement to a help center only if that page really says it. General cautions ("check the numbers") are your own advice, so write them as advice.
      If the help page names limits (file size, page count, what the tool leaves out), put the one or two that change what the reader does into the guide.
      Before you write that the reader needs an account, check the official help page for guest or signed-out use. If the tool works without an account, say so, and say what an account adds.

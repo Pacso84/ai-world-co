@@ -160,14 +160,22 @@ export const SZOPAROK = Object.freeze([
   { en: /\bFire Button\b/, nev: 'Fire Button', l: 'es', rossz: /botón de borrar todo/i, jo: 'Fire Button', pelda: 'con el botón de borrar todo' },
   { en: /\bFire Button\b/, nev: 'Fire Button', l: 'hu', rossz: /tűz[- ]?gomb/i, jo: 'Fire Button', pelda: 'a Tűz gombbal' },
   { en: /\bIncognito chat\W{0,3} label\b/i, nev: 'Incognito chat (felirat)', l: 'hu', rossz: /„Inkognitócsevegés” felirat/i, jo: '„Incognito chat” felirat', pelda: 'az „Inkognitócsevegés” felirat' },
-  { en: /\bTime spent\b/, nev: 'Time spent', l: 'hu', rossz: /Munkával töltött idő/i, jo: 'Time spent', pelda: 'a „Munkával töltött idő” diagram' }
+  { en: /\bTime spent\b/, nev: 'Time spent', l: 'hu', rossz: /Munkával töltött idő/i, jo: 'Time spent', pelda: 'a „Munkával töltött idő” diagram' },
+  { en: /\bexplicit (?:results?|content|images?)\b|\bexplicit, adult\b/i, nev: 'explicit content', l: 'hu', rossz: /szókimondó/i, jo: 'szexuális vagy erőszakos tartalom', pelda: 'a felnőtteknek szóló, szókimondó vagy' },
+  { en: /\bView recap\b/, nev: 'View recap (Teams)', l: 'hu', rossz: /View recap|Load more meetings/, jo: 'Összefoglaló megtekintése', pelda: 'Keresd a View recap nevű linket' },
+  { en: /\bView recap\b/, nev: 'View recap (Teams)', l: 'es', rossz: /View recap|Load more meetings/, jo: 'Ver resumen', pelda: 'un enlace llamado View recap' },
+  { en: /\bPrioritize\b[\s\S]{0,400}\bOutlook\b/, nev: 'Prioritize (Outlook)', l: 'hu', rossz: /Fontossági sorrend/i, jo: 'Rangsorolás', pelda: 'válaszd a Fontossági sorrend lehetőséget' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';
 /** A fordításban álló tiltott alak, vagy ''. Az en / fordítás a teljes markdown (címmel együtt). */
+/** 42. adag: a spanyol lapon angolul maradt a bemásolható példamondat. Csak a teljes egészében angol idézet számít. */
+export const angolPelda = s => { for (const m of String(s || '').matchAll(/^💬 (?:Ejemplo|Példa): [^«„"“\n]{0,40}[«„"“]([^»”"\n]+)[»”"]/gmu)) if ((m[1].match(/\b(?:the|this|and|with|from|for|of|my|your|in)\b/gi) || []).length >= 4 && !/(?<!\p{L})(?:de|la|el|que|con|az|egy|és|hogy|meg)(?!\p{L})|[áéíóöőúüűñ]/iu.test(m[1])) return m[1]; return ''; };
 export function rosszSzopar(en, forditas, nyelv) {
   const alcim = x => (String(x || '').match(/^subtitle:\s*(.*)$/m) || [])[1] || '';   // 12-31: „Vondd be az emlékeidet…”: a fordított cím az alcím másolata volt
   if (cim(forditas) && cim(forditas) === alcim(forditas) && cim(en) !== alcim(en)) return `a cím az alcím másolata → ${cim(en).slice(0, 80)} fordítása`;
+  const ap = angolPelda(forditas);
+  if (ap) return `angolul maradt példamondat: ${ap.slice(0, 80)}`;
   for (const p of SZOPAROK) {
     if (p.l !== nyelv) continue;
     const e = p.csakCim ? cim(en) : String(en || ''), f = p.csakCim ? cim(forditas) : String(forditas || '');

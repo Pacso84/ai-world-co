@@ -1,7 +1,7 @@
 // Ismert félrefordítások (2026-12-31): minden sor a saját valódi hibás mondatával próbálja magát.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { SZOPAROK, rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from './fordito-szoparok.js';
+import { SZOPAROK, angolPelda, rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from './fordito-szoparok.js';
 import { FAIL, shouldRetryTranslation } from './translation-guard.js';
 
 for (const p of SZOPAROK) {
@@ -13,6 +13,8 @@ assert.equal(rosszSzopar('For daily creators, a photo helps.', 'Para quienes cre
 assert.ok(rosszSzopar('title: What Accents Mean for Your Videos\ndialects', 'title: ezt jelentik a tájszólások a videóidban', 'hu'));
 assert.equal(rosszSzopar('title: What Dialects and Accents Mean', 'title: tájszólások', 'hu'), '');
 assert.ok(szoparokPrompt('es', 'everyday creators').includes('de a pie') && szoparokPrompt('es', 'x') === '');
+assert.ok(angolPelda('💬 Ejemplo: «Summarize the decisions in this meeting from the transcript in a short list.» (Úsalo solo con Copilot).'), 'a valódi hiba: 42. adag, Teams-összefoglaló');
+assert.equal(angolPelda('💬 Ejemplo: «Resume las decisiones de esta reunión en una lista breve.»\n💬 Ejemplo: si preguntó "Where are you from?", responde'), '');
 assert.equal(kettosNevuto('Novemberre már körülbelül minden hetedik videókérésen keresztülük érkezett.'), 'videókérésen keresztülük');
 assert.equal(kettosNevuto('Egy kapcsolaton keresztül érkezett, vagy rajtuk keresztül.'), '');
 assert.deepEqual(eltuntSugocim('check Google\'s Help Center article "Get started with Google Vids."', '„Kezdő lépések a Google Vids használatához” című cikkét'), ['Get started with Google Vids']);
