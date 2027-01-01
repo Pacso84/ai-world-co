@@ -25,6 +25,8 @@ const CSEREK = [
   [/(?<=\p{L}{3}[őó])etlen(?!\p{L})/gu, ' egyetlen'],
   // „egy rövid videó lépésről lépésre végigvezetheted őket” (21. adag): az alany a videó, nem az olvasó
   [/((?:videó|útmutató|asszisztens) (?:lépésről lépésre )?)végigvezetheted (őket|az ügyfeleket)/giu, '$1végigvezetheti $2'],
+  // „amelyet felis mersz” (41. adag): kettévágott szó, a helyesírás-ellenőrző két létező szónak látja
+  [/(?<!\p{L})([Ff])elis mer(?=\p{L})/gu, '$1elismer'],
   // „mint a „itt…””: idézőjel után magánhangzó → „az”. Az u/ü kimarad: az angol „use” elé „a” kell.
   [/(?<!\p{L})([Aa]) „(?=[aáeéiíoóöő]\p{Ll})/gu, '$1z „']
 ];

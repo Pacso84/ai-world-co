@@ -354,6 +354,8 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     Credit a statement to a help center only if that page really says it. General cautions ("check the numbers") are your own advice, so write them as advice.
+     If the help page names limits (file size, page count, what the tool leaves out), put the one or two that change what the reader does into the guide.
      Before you write that the reader needs an account, check the official help page for guest or signed-out use. If the tool works without an account, say so, and say what an account adds.
      Describe privacy exactly as the help page does, including its exceptions (short-term caching, sampled messages, flagged uploads). Do not add a promise the page does not make.
      When a survey number gets worse, say it got worse. Never add a record ("one of the largest to date") or a prediction that the source does not contain.

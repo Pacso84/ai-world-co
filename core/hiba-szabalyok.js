@@ -6,7 +6,7 @@
 // állhat, amelynek él az őre (`or`: fájl + a benne keresett név) és a tesztje (`teszt`: fájl + a benne keresett név):
 // a core/hiba-szabalyok.test.js minden futásnál megnézi. ÚJ HIBATÍPUS: előbb őr + teszt, utána egy sor ide, végül a javítás.
 // ===================================================================
-const F = 'core/forras-allitas.js', FT = 'core/forras-allitas.test.js', T = 'core/translation-guard.js', TT = 'core/translation-guard.test.js', P = 'core/fordito-szoparok.js', PT = 'core/fordito-szoparok.test.js', H = 'core/forras-hamis-hiany.js', HT = 'core/forras-hamis-hiany.test.js';
+const F = 'core/forras-allitas.js', FT = 'core/forras-allitas.test.js', T = 'core/translation-guard.js', TT = 'core/translation-guard.test.js', P = 'core/fordito-szoparok.js', PT = 'core/fordito-szoparok.test.js', U = 'core/utmutato-allitas.js', UT = 'core/utmutato-allitas.test.js', H = 'core/forras-hamis-hiany.js', HT = 'core/forras-hamis-hiany.test.js';
 export const HIBA_SZABALYOK = Object.freeze({
   SILENCE_OVERCLAIM: { mi: 'a cikk szerint „a cég nem írja”, pedig csak a bejegyzést olvastuk', or: [F, 'cegHallgat'], teszt: [FT, 'SILENCE_OVERCLAIM'] },
   SHARE_OF_REQUESTS: { mi: 'a kérések arányából az emberek aránya lett', or: [F, 'keresbolEmber'], teszt: [FT, 'SHARE_OF_REQUESTS'] },
@@ -267,6 +267,7 @@ export const HIBA_SZABALYOK = Object.freeze({
   FACT_WRONG: { mi: "kitalált rekord vagy jóslat", or: [F, 'legnagyobbak'], teszt: [FT, 'legnagyobbak'] },
   LIMITS_MISSING: { mi: "nem írja meg, hogy egyelőre csak a tesztelők kapják meg", or: [F, 'tesztelokKapjak'], teszt: [FT, 'tesztelokKapjak'] },
   FACT_WRONG: { mi: "hatásvadász túlzás", or: [F, 'sciFi'], teszt: [FT, 'sciFi'] },
+  GUIDE_FACT_WRONG: { mi: 'az útmutató mást állít, mint a hivatalos súgó', or: [U, 'UTMUTATO_SZABALYOK'], teszt: [UT, 'UTMUTATO_SZABALYOK'] },
   DUPLICATE_LABEL: { mi: 'kétszer szereplő pont, bent felejtett jegyzet', or: [F, 'kettosCimke'], teszt: [FT, 'kettosCimke'] },
   PLAN_NOT_NAMED: { mi: 'nem írja meg, kinek (melyik csomagnak) jár', or: ['core/csomag-hiany.js', 'csomagHianyJelzes'], teszt: ['core/csomag-hiany.test.js', 'csomagHianyJelzes'] },
   SEO_FACT: { mi: 'a keresőleírás elavult vagy a cikkben nem szereplő tényt mond', or: ['core/seo-teny.js', 'seoTenyHibak'], teszt: ['core/seo-teny.test.js', 'SEO_LEJART'] },

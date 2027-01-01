@@ -46,6 +46,7 @@ import { idegenIrasJelzes } from '../../core/idegen-iras.js';   // 🈲 2026-12-
 import { forrasHirJelzesek } from '../../core/forras-tema.js';   // 11-10: a hír a forrásáról szóljon (eszköz + gombnevek)
 import { csalasHir } from '../../core/csalas-figyelo.js';   // 🛡️ 11-24 csalás-figyelő 7. rész
 import { csalasSzerkezetHiba, peldaBlokk, peldaBiztonsag, peldaBlokkNelkul, csalasBiroKiegeszites } from '../../core/csalas-sablon.js';
+import { utmutatoJelzesek } from '../../core/utmutato-allitas.js';   // 📘 01-01: a kézi összevetés útmutató-hibái
 import { sugoUtmutatoJelzes, sugoForrasok } from '../../core/sugo-parositas.js';   // 📘 11-11: súgó-alapú útmutató a súgón mérve
 import { sugoSzoveg } from '../../core/sugo-tar.js';
 import { publikalasMeta, foglaltSlugok } from '../../core/publish-meta.js';
@@ -898,6 +899,13 @@ async function main() {
         const j = sugoUtmutatoJelzes(markdown, szovegek.join('\n\n'));
         console.log(`   📘 súgó-mérés: ${szovegek.length ? (j ? '❌ ' + j.slice(0, 120) : '✅ a gombnevek a súgóban vannak') + eredet : '⏭️ a súgó nem tölthető le — nem ítél'}`);
         if (j) { autoCheckResult.issues.push(j); autoCheckResult.passed = false; }
+      }
+    } catch { /* őr-hiba nem állítja meg az ellenőrzést */ }
+    // 📘 ÚTMUTATÓ ↔ SÚGÓ (2027-01-01): az élő útmutatókban talált hibák szabályai (core/utmutato-allitas.js)
+    try {
+      if (writerData._meta?.type === 'guide') {
+        const j = utmutatoJelzesek(markdown, szovegek.join('\n\n'));
+        if (j.length) { autoCheckResult.issues.push(...j); autoCheckResult.passed = false; }
       }
     } catch { /* őr-hiba nem állítja meg az ellenőrzést */ }
     // 🧯 SÚGÓ NÉLKÜL NINCS GOMBNÉV (2026-11-12, TÉNYKÖZPONT 0c): ha az útmutató eszközéhez nincs (vagy csak részleges)

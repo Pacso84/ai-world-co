@@ -158,7 +158,9 @@ export const SZOPAROK = Object.freeze([
   { en: /\bstudy notebooks?\b/i, nev: 'study notebook', l: 'hu', rossz: /tanulónapló/i, jo: 'tanulási jegyzetfüzet', pelda: 'egy tanulónaplót nyitsz' },
   { en: /\bflashcards?\b/i, nev: 'flashcards', l: 'hu', rossz: /kártyás tanuló/i, jo: 'tanulókártyák', pelda: 'a kártyás tanuló megnyílik' },
   { en: /\bFire Button\b/, nev: 'Fire Button', l: 'es', rossz: /botón de borrar todo/i, jo: 'Fire Button', pelda: 'con el botón de borrar todo' },
-  { en: /\bFire Button\b/, nev: 'Fire Button', l: 'hu', rossz: /tűz[- ]?gomb/i, jo: 'Fire Button', pelda: 'a Tűz gombbal' }
+  { en: /\bFire Button\b/, nev: 'Fire Button', l: 'hu', rossz: /tűz[- ]?gomb/i, jo: 'Fire Button', pelda: 'a Tűz gombbal' },
+  { en: /\bIncognito chat\W{0,3} label\b/i, nev: 'Incognito chat (felirat)', l: 'hu', rossz: /„Inkognitócsevegés” felirat/i, jo: '„Incognito chat” felirat', pelda: 'az „Inkognitócsevegés” felirat' },
+  { en: /\bTime spent\b/, nev: 'Time spent', l: 'hu', rossz: /Munkával töltött idő/i, jo: 'Time spent', pelda: 'a „Munkával töltött idő” diagram' }
 ]);
 
 const cim = s => (String(s || '').match(/^title:\s*(.*)$/m) || [])[1] || '';

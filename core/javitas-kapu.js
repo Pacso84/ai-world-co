@@ -9,6 +9,8 @@
 // Ingyenes (nincs MI-hívás). Bekötve: agents/ellenorzo, agents/fact-check, agents/iro/upgrade-howtos.js.
 // ===================================================================
 import { forrasHirJelzesek } from './forras-tema.js';
+import { utmutatoJelzesek } from './utmutato-allitas.js';
+import { utmutatoE } from './guide-kind.js';
 import { arJelzes } from './ar-tilalom.js';
 import { tevedesJelzes } from './ismert-tevedesek.js';
 import { idegenIrasJelzes } from './idegen-iras.js';
@@ -19,7 +21,8 @@ export function kapuHibak(markdown, data = {}, forras = '') {
   const md = String(markdown || '');
   return blockingIssues([
     arJelzes(md), tevedesJelzes(md, 'en'), idegenIrasJelzes(md),
-    ...forrasHirJelzesek({ ...data, article_markdown: md }, forras || '')
+    ...forrasHirJelzesek({ ...data, article_markdown: md }, forras || ''),
+    ...(utmutatoE('', { ...data, article_markdown: md }) ? utmutatoJelzesek(md, forras || '') : [])
   ].filter(Boolean));
 }
 
