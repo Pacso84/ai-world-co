@@ -1,6 +1,6 @@
 {
   "slug": "how-to-turn-a-long-voice-memo-into-a-short-summary-in-minutes",
-  "keszult": "2026-11-08T20:07:17.008Z",
+  "keszult": "2027-01-01T16:35:44.437Z",
   "promptok": {
     "d9e4237cf735": [
       {
@@ -16,6 +16,18 @@
       {
         "eredeti": "my team",
         "hely": "your recipient group"
+      }
+    ],
+    "00848e1eb773": [
+      {
+        "eredeti": "five",
+        "hely": "number of points"
+      }
+    ],
+    "61effa4a5324": [
+      {
+        "eredeti": "my team",
+        "hely": "your recipients"
       }
     ]
   },
@@ -35,6 +47,18 @@
         "eredeti": "csapatomnak",
         "hely": "a munkacsapatodnak"
       }
+    ],
+    "eb82c9fda07a": [
+      {
+        "eredeti": "öt pontban",
+        "hely": "a kért pontok száma"
+      }
+    ],
+    "6216dedfcc21": [
+      {
+        "eredeti": "csapatomnak",
+        "hely": "a címzett csapatod"
+      }
     ]
   },
   "promptok_es": {
@@ -52,6 +76,18 @@
       {
         "eredeti": "mi equipo",
         "hely": "tu grupo de trabajo"
+      }
+    ],
+    "6044d18c528d": [
+      {
+        "eredeti": "cinco",
+        "hely": "el número de puntos"
+      }
+    ],
+    "d77f1a35b886": [
+      {
+        "eredeti": "mi equipo",
+        "hely": "tu equipo"
       }
     ]
   }

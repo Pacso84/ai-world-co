@@ -58,15 +58,15 @@
   "gpt-6-2-astra-and-sol-come-to-github-copilot-what-they-do": {
     "es": {
       "cim": "GPT-6.2 Astra y Sol llegan a GitHub Copilot",
-      "leiras": "GitHub Copilot ofrece GPT-6.2 Astra y Sol de OpenAI para programar con agentes y revisar código. Descubre para qué sirve cada modelo.",
-      "ujj": "04f37c51073b",
-      "at": "2026-12-01T11:24:42.068Z"
+      "leiras": "GPT-6.2 Astra sirve para programar con agentes y usar la terminal; Sol, para revisar código a fondo. Están disponibles para varios planes de Copilot.",
+      "ujj": "5053e7f37cce",
+      "at": "2027-01-01T16:31:17.005Z"
     },
     "hu": {
       "cim": "GPT-6.2 Astra és Sol a GitHub Copilotban",
-      "leiras": "Megismerheted, mire készült az OpenAI GPT-6.2 Astra és Sol a GitHub Copilotban, és kik használhatják őket kódoláshoz, illetve kódáttekintéshez.",
-      "ujj": "04f37c51073b",
-      "at": "2026-12-01T11:24:43.152Z"
+      "leiras": "A GPT-6.2 Astra önálló kódolási és terminálos feladatokra, a Sol pedig alapos kódellenőrzésre készült. A jogosult Copilot-felhasználók kiválaszthatják őket.",
+      "ujj": "5053e7f37cce",
+      "at": "2027-01-01T16:31:17.882Z"
     }
   },
   "plan-a-week-of-family-dinners-and-a-matching-grocery-list-with-qwen": {
@@ -253,16 +253,16 @@
   },
   "how-to-automate-everyday-apps-with-zapier-and-your-ai-assistant": {
     "es": {
-      "cim": "Automatiza aplicaciones con Zapier y tu IA",
-      "leiras": "Conecta Zapier con ChatGPT, Claude o Cursor para crear rutinas que sigan funcionando en segundo plano después de cerrar el chat.",
-      "ujj": "0da9fd1d566b",
-      "at": "2026-12-31T20:31:11.238Z"
+      "cim": "Conecta Zapier MCP con ChatGPT",
+      "leiras": "Zapier indica que ChatGPT puede conectarse mediante MCP para mantener una tarea activa tras cerrar el chat. Abre Plugins y selecciona Zapier.",
+      "ujj": "535962d81f77",
+      "at": "2027-01-01T16:31:17.003Z"
     },
     "hu": {
-      "cim": "Alkalmazások automatizálása a Zapierrel és AI-val",
-      "leiras": "Kösd össze a Zapiert a ChatGPT-vel, a Claude-dal vagy a Cursorral, írd le a heti feladatot, és a folyamat a beszélgetés bezárása után is fut.",
-      "ujj": "0da9fd1d566b",
-      "at": "2026-12-31T20:31:11.234Z"
+      "cim": "Zapier összekapcsolása a ChatGPT-vel",
+      "leiras": "A Zapierrel a ChatGPT a beszélgetés bezárása után is futtatja a leírt feladatot. Nyisd meg az oldalsáv Plugins menüjét, majd válaszd a Zapiert.",
+      "ujj": "535962d81f77",
+      "at": "2027-01-01T16:31:17.879Z"
     }
   },
   "google-s-gemini-4-carbon-is-now-available-what-it-does-and-who-can-try": {
@@ -429,16 +429,16 @@
   },
   "what-skills-in-google-workspace-are-and-who-they-help": {
     "hu": {
-      "cim": "Google Workspace-készségek: mik ezek és kinek segítenek",
-      "leiras": "A Google Workspace-készségek újra használható utasítások, amelyek megtanítják a Gemininek a csapat szabályait és sablonjait. Hol működnek, és ki kapja meg?",
-      "ujj": "98fa6c3dca46",
-      "at": "2026-12-31T21:16:59.648Z"
+      "cim": "Google Workspace-készségek: kinek segítenek?",
+      "leiras": "A Google Workspace-készségek újra felhasználható utasítások, amelyek megtanítják a Geminit a csapatod szabályaira és sablonjaira. Sheets és Meet még nincs.",
+      "ujj": "76c4f046397c",
+      "at": "2027-01-01T16:31:22.557Z"
     },
     "es": {
       "cim": "Qué son las habilidades de Google Workspace",
-      "leiras": "Las habilidades de Google Workspace son instrucciones reutilizables que enseñan a Gemini las reglas y plantillas de tu equipo. Dónde funcionan y para quién.",
-      "ujj": "98fa6c3dca46",
-      "at": "2026-12-31T21:16:59.650Z"
+      "leiras": "Google dice que estas instrucciones reutilizables enseñan a Gemini las reglas y plantillas de tu equipo. Sheets y Meet todavía no están incluidos.",
+      "ujj": "76c4f046397c",
+      "at": "2027-01-01T16:31:17.007Z"
     }
   },
   "getting-started-with-duck-ai-a-beginner-s-guide-to-private-ai-chat": {
@@ -528,15 +528,15 @@
   "what-aws-quick-is-and-who-it-s-for-an-ai-workspace-built-for-work": {
     "es": {
       "cim": "Qué es AWS Quick, el espacio de trabajo con IA",
-      "leiras": "AWS Quick es un espacio de trabajo con IA para equipos, con agentes que analizan tus datos y aplicaciones, además de seguridad y auditoría.",
-      "ujj": "e11d13d65e58",
-      "at": "2026-12-01T11:25:10.305Z"
+      "leiras": "AWS Quick es un espacio de trabajo con IA de Amazon Web Services para equipos. Sus agentes investigan aplicaciones y datos, y cada aprobación queda registrada.",
+      "ujj": "cdb66f1fb231",
+      "at": "2027-01-01T16:31:17.006Z"
     },
     "hu": {
-      "cim": "Mi az AWS Quick, és kinek szól?",
-      "leiras": "Az AWS Quick munkára készült AI-munkatér, amely a csapatod adatait és alkalmazásait elemző ügynököket, valamint biztonsági és ellenőrzési eszközöket kínál.",
-      "ujj": "e11d13d65e58",
-      "at": "2026-12-01T11:25:12.003Z"
+      "cim": "Mi az AWS Quick? AI-munkatér csapatoknak",
+      "leiras": "Az AWS Quick az Amazon Web Services AI-munkatere csapatoknak. Ügynökei az appjaidban és adataidban kutatnak, minden jóváhagyást naplóz.",
+      "ujj": "cdb66f1fb231",
+      "at": "2027-01-01T16:31:21.031Z"
     }
   },
   "how-to-ask-alexa-on-your-echo-to-convert-cups-to-grams-while-you-bake": {
@@ -556,29 +556,29 @@
   "claude-fable-5-2-now-in-github-copilot-and-aws-what-it-means-for-you": {
     "es": {
       "cim": "Claude Fable 5.2 llega a GitHub Copilot y AWS",
-      "leiras": "Claude Fable 5.2 ya está en GitHub Copilot y Amazon Bedrock. Antes de activarlo, revisa las reglas predeterminadas de conservación de datos.",
-      "ujj": "7a75fa0999ec",
-      "at": "2026-12-01T11:25:10.306Z"
+      "leiras": "Claude Fable 5.2 guarda por defecto las instrucciones y respuestas en GitHub Copilot para revisiones de seguridad. Los administradores deben activarlo.",
+      "ujj": "8af49cb8c653",
+      "at": "2027-01-01T16:31:08.619Z"
     },
     "hu": {
-      "cim": "Claude Fable 5.2 a GitHub Copilotban és az AWS-ben",
-      "leiras": "Az Anthropic Claude Fable 5.2 modellje bekerült a GitHub Copilotba és az Amazon Bedrockba. Bekapcsolás előtt ellenőrizd az adatmegőrzés szabályait.",
-      "ujj": "7a75fa0999ec",
-      "at": "2026-12-01T11:25:12.003Z"
+      "cim": "Claude Fable 5.2 a GitHub Copilotban és AWS-ben",
+      "leiras": "A GitHub Copilot alapértelmezés szerint megőrzi a Claude Fable 5.2 kérését és válaszát biztonsági ellenőrzéshez. Céges fióknál ezt előbb engedélyezni kell.",
+      "ujj": "8af49cb8c653",
+      "at": "2027-01-01T16:31:14.166Z"
     }
   },
   "how-to-clone-your-own-voice-with-elevenlabs-safely-and-with-consent": {
     "es": {
-      "cim": "Clona tu voz con ElevenLabs de forma segura",
-      "leiras": "Crea una copia digital de tu voz con Instant Voice Clone de ElevenLabs: graba una muestra limpia, sigue los pasos y prueba el resultado con cuidado.",
-      "ujj": "51deee9a91c2",
-      "at": "2026-12-01T11:25:10.306Z"
+      "cim": "Cómo clonar tu voz con ElevenLabs",
+      "leiras": "Abre Voices en ElevenLabs, pulsa el icono más y elige Instant Voice Clone. Sube entre uno y dos minutos de voz clara y propia.",
+      "ujj": "141dae28b90b",
+      "at": "2027-01-01T16:31:20.835Z"
     },
     "hu": {
-      "cim": "Klónozd biztonságosan a saját hangodat az ElevenLabsszel",
-      "leiras": "Készíts digitális másolatot a hangodról az ElevenLabs Instant Voice Clone funkciójával: rögzíts tiszta mintát, kövesd a lépéseket, majd teszteld biztonságosan.",
-      "ujj": "51deee9a91c2",
-      "at": "2026-12-01T11:25:12.004Z"
+      "cim": "Saját hangod klónozása az ElevenLabsben",
+      "leiras": "Nyisd meg az ElevenLabs Voices menüjét, kattints a pluszjelre, majd válaszd az Instant Voice Clone lehetőséget. Tölts fel tiszta hangmintát.",
+      "ujj": "141dae28b90b",
+      "at": "2027-01-01T16:31:20.032Z"
     }
   },
   "how-to-use-the-sleep-apnea-feature-on-galaxy-ring-and-galaxy-watch": {
@@ -1003,16 +1003,16 @@
   },
   "amazon-polly-voice-cloning-what-it-is-and-who-can-use-it": {
     "hu": {
-      "cim": "Amazon Polly hangklónozás: ki használhatja",
-      "leiras": "Az Amazon Polly korlátozott hozzáférésű hangklónozása néhány percnyi felvételből egyedi hangot készít, a felvétel nyelvén. Ki használhatja, és hogyan?",
-      "ujj": "c9be45420b7e",
-      "at": "2026-12-31T20:36:48.728Z"
+      "cim": "Egyedi hang készítése az Amazon Pollyval",
+      "leiras": "Az Amazon szerint néhány percnyi, egy beleegyező beszélőtől származó felvételből egyedi Amazon Polly-hang készíthető, a rögzített nyelven.",
+      "ujj": "76103f7192fc",
+      "at": "2027-01-01T16:31:17.880Z"
     },
     "es": {
-      "cim": "Clonación de voz con Amazon Polly",
-      "leiras": "Amazon Polly ofrece clonación de voz con acceso limitado: con unos minutos de grabación crea una voz personalizada en ese mismo idioma.",
-      "ujj": "c9be45420b7e",
-      "at": "2026-12-31T20:36:48.839Z"
+      "cim": "Clona una voz personalizada con Amazon Polly",
+      "leiras": "Amazon afirma que unos minutos de grabaciones de una persona con su consentimiento pueden crear una voz personalizada en Amazon Polly, en su idioma grabado.",
+      "ujj": "76103f7192fc",
+      "at": "2027-01-01T16:31:17.004Z"
     }
   },
   "gpt-6-2-astra-and-sol-what-openai-s-new-models-mean-for-everyday-work": {
@@ -1409,16 +1409,16 @@
   },
   "gemini-4-hydrogen-what-changes-in-search-chrome-and-everyday-coding": {
     "hu": {
-      "cim": "Gemini 4 Hydrogen a Keresőben és a Geminiben",
-      "leiras": "A Gemini 4 Hydrogen gyors, hétköznapi feladatokra készült. Mi változik a Keresőben és a Gemini alkalmazásban, ki kapja meg, és mit ad a fejlesztőknek?",
-      "ujj": "7637f9c2b0e1",
-      "at": "2026-12-31T21:10:14.777Z"
+      "cim": "Mi a Gemini 4 Hydrogen, a Google új modellje",
+      "leiras": "A Gemini 4 Hydrogen a Google gyorsabb modellje hétköznapi feladatokra. A Keresőben világszerte elérhető, és a Gemini alkalmazásban is választható.",
+      "ujj": "9e79c25a5518",
+      "at": "2027-01-01T16:31:12.831Z"
     },
     "es": {
-      "cim": "Gemini 4 Hydrogen en la Búsqueda y en Gemini",
-      "leiras": "Gemini 4 Hydrogen está pensado para tareas rápidas del día a día. Qué cambia en la Búsqueda y la aplicación Gemini, quién lo recibe y qué aporta al programar.",
-      "ujj": "7637f9c2b0e1",
-      "at": "2026-12-31T21:10:14.808Z"
+      "cim": "Qué es Gemini 4 Hydrogen de Google",
+      "leiras": "Gemini 4 Hydrogen es el modelo rápido de Google para tareas cotidianas. Está llegando a la Búsqueda y puedes elegirlo en la aplicación Gemini.",
+      "ujj": "9e79c25a5518",
+      "at": "2027-01-01T16:31:08.618Z"
     }
   },
   "turn-meeting-notes-into-a-summary-decisions-and-to-do-list-with-deepse": {
@@ -1633,16 +1633,16 @@
   },
   "how-to-ask-ai-to-plan-a-rainy-day-weekend-activity-list-for-your-kids": {
     "es": {
-      "cim": "Pide a la IA planes para un finde lluvioso",
-      "leiras": "Indica las edades de tus hijos, tu presupuesto y tus horas libres para obtener una lista breve; comprueba el tiempo y los horarios locales.",
-      "ujj": "2ec04552c6c2",
-      "at": "2026-12-02T03:27:32.742Z"
+      "cim": "Pide a la IA una lista para un día lluvioso",
+      "leiras": "Dile a cualquier asistente de IA las edades de tus hijos, tu presupuesto y tus horas libres para crear una lista breve. Revisa cada idea antes de salir.",
+      "ujj": "4038a138bad0",
+      "at": "2027-01-01T16:31:17.002Z"
     },
     "hu": {
-      "cim": "Esős hétvégi programlista az AI segítségével",
-      "leiras": "Add meg a gyerekek életkorát, a keretet és a szabad órákat az AI-asszisztensnek, majd ellenőrizd az ötleteket az időjárás és a nyitvatartás alapján.",
-      "ujj": "2ec04552c6c2",
-      "at": "2026-12-02T03:27:35.462Z"
+      "cim": "Esős napra szóló gyereklista kérése AI-tól",
+      "leiras": "Írd meg az AI-asszisztensnek a gyerekek életkorát, a keretet és a szabad órákat. Indulás előtt ellenőrizd az ötleteket, mert nem látja a helyi időjárást.",
+      "ujj": "4038a138bad0",
+      "at": "2027-01-01T16:31:16.576Z"
     }
   },
   "how-to-write-a-short-r-sum-summary-when-you-have-little-work-experienc": {
@@ -1843,16 +1843,16 @@
   },
   "what-elevenlabs-scribe-v3-does-for-transcripts-and-who-it-helps": {
     "hu": {
-      "cim": "ElevenLabs Scribe v3: mit tud az átiratokhoz?",
-      "leiras": "Az ElevenLabs Scribe v3 felvételekből, a Scribe v3 Live élőben készít átiratot. Mi javult a beszélők azonosításában, hol érhető el, és kinek hasznos?",
-      "ujj": "9518dda6c76f",
-      "at": "2026-12-31T21:16:59.657Z"
+      "cim": "Mit tud az ElevenLabs Scribe v3 az átiratoknál",
+      "leiras": "Az ElevenLabs a felvételekhez kiadta a Scribe v3-at, az élő hanghoz pedig a Scribe v3 Live-ot. A cég szerint az új változat kevesebb szóhibát ejt.",
+      "ujj": "4ca82665721e",
+      "at": "2027-01-01T16:31:12.833Z"
     },
     "es": {
-      "cim": "Qué hace ElevenLabs Scribe v3 con tus transcripciones",
-      "leiras": "ElevenLabs Scribe v3 transcribe grabaciones y Scribe v3 Live lo hace en directo. Qué mejora al identificar hablantes, dónde funciona y a quién ayuda.",
-      "ujj": "9518dda6c76f",
-      "at": "2026-12-31T21:16:59.658Z"
+      "cim": "Qué hace ElevenLabs Scribe v3 al transcribir",
+      "leiras": "ElevenLabs Scribe v3 transcribe grabaciones y Scribe v3 Live convierte el audio en texto en tiempo real, incluso en conversaciones con varias voces.",
+      "ujj": "4ca82665721e",
+      "at": "2027-01-01T16:31:08.619Z"
     }
   },
   "getting-started-with-lumo-a-beginner-s-guide": {
@@ -2095,16 +2095,16 @@
   },
   "google-labs-tabletop-lets-groups-plan-together-in-one-shared-space": {
     "hu": {
-      "cim": "Google Labs Tabletop: közös utazástervezés",
-      "leiras": "A Google Labs Tabletop megosztott munkateret kínál. Adj hozzá linkeket és ötleteket, majd készíts útitervet, szavazást vagy versenyágat.",
-      "ujj": "c0ffc8487e12",
-      "at": "2026-12-02T03:27:53.806Z"
+      "cim": "Google Tabletop: közös utak és szavazások",
+      "leiras": "A Google Labs Tabletopban közösen gyűjtitek a linkeket, majd a @tabletop segítségével útitervet vagy szavazást készíthetsz belőlük.",
+      "ujj": "968eec630ec8",
+      "at": "2027-01-01T16:31:19.305Z"
     },
     "es": {
-      "cim": "Tabletop de Google Labs para planificar viajes",
-      "leiras": "Usa Tabletop de Google Labs como espacio compartido: añade enlaces e ideas y crea itinerarios, encuestas para cenar y cuadros con @tabletop.",
-      "ujj": "c0ffc8487e12",
-      "at": "2026-12-02T03:27:56.506Z"
+      "cim": "Tabletop de Google Labs organiza planes en grupo",
+      "leiras": "En Tabletop, un grupo añade enlaces y pregunta a @tabletop por planes de viaje o encuestas. Es una lista de espera en Estados Unidos para mayores de 18.",
+      "ujj": "968eec630ec8",
+      "at": "2027-01-01T16:31:17.006Z"
     }
   },
   "how-to-turn-elevenlabs-scribe-v3-transcripts-into-notes-and-tasks": {
@@ -2907,16 +2907,16 @@
   },
   "google-is-adding-new-gemini-tools-for-small-business-owners": {
     "hu": {
-      "cim": "A Google új Gemini-eszközöket ad a kisvállalkozóknak",
-      "leiras": "A Gemini frissítése alkalmazáskapcsolatokat, márkaelemeket és pénzügyi betekintést hoz a kisvállalkozóknak, valamint egy üzleti kezdőoldalt.",
-      "ujj": "902543be6e7d",
-      "at": "2026-12-02T18:49:57.871Z"
+      "cim": "Új üzleti eszközöket kapott a Gemini",
+      "leiras": "A Google szerint a Gemini már a Shopify, a Xero és a Canva szolgáltatásaihoz is kapcsolódik, márkaképeket készít és nyugtákat alakít át.",
+      "ujj": "ba78aef88656",
+      "at": "2027-01-01T16:31:20.033Z"
     },
     "es": {
-      "cim": "Google añade herramientas de Gemini para negocios",
-      "leiras": "La actualización de Gemini de Google añade conexiones con aplicaciones, recursos visuales de marca e información financiera para pequeños negocios.",
-      "ujj": "902543be6e7d",
-      "at": "2026-12-02T18:49:59.538Z"
+      "cim": "Gemini incorpora herramientas para negocios",
+      "leiras": "Google afirma que Gemini se conecta con Shopify, Xero y Canva, crea imágenes de marca y convierte recibos en gráficos financieros.",
+      "ujj": "ba78aef88656",
+      "at": "2027-01-01T16:31:20.835Z"
     }
   },
   "what-s-new-in-the-github-copilot-app-security-checks-images-and-local-": {
@@ -2949,16 +2949,16 @@
   },
   "how-ai-is-helping-teachers-create-lessons-and-teach-step-by-step": {
     "es": {
-      "cim": "IA en el aula: Google Vids y ChatGPT",
-      "leiras": "Google Vids crea videos narrados desde prompts, diapositivas y documentos, mientras el Modo de estudio de ChatGPT guía con preguntas y pistas.",
-      "ujj": "2f2f7deecca3",
-      "at": "2027-01-01T11:51:43.888Z"
+      "cim": "Cómo activar el Modo de estudio de ChatGPT",
+      "leiras": "Escribe @study al principio de tu mensaje en ChatGPT y selecciona Study. En la web, pulsa + para activar el modo y practicar con preguntas.",
+      "ujj": "107db3f2d0c2",
+      "at": "2027-01-01T16:31:21.970Z"
     },
     "hu": {
-      "cim": "Google Vids és ChatGPT Study Mode az órán",
-      "leiras": "A Google Vids promptokból, diákból és dokumentumokból narrált videót készít, a ChatGPT Study Mode pedig kérdésekkel és tippekkel segít tanulni.",
-      "ujj": "2f2f7deecca3",
-      "at": "2027-01-01T11:51:43.886Z"
+      "cim": "A ChatGPT Study Mode bekapcsolása",
+      "leiras": "Írd az üzeneted elejére, hogy @study, majd válaszd a Study lehetőséget. A weben előbb a pluszjelre kattints, és onnan indítsd el.",
+      "ujj": "107db3f2d0c2",
+      "at": "2027-01-01T16:31:20.037Z"
     }
   },
   "build-a-custom-morning-briefing-with-news-weather-and-calendar-in-alex": {
@@ -3229,16 +3229,16 @@
   },
   "making-a-moving-house-checklist-quickly-with-any-ai-assistant": {
     "es": {
-      "cim": "Crea una checklist para mudarte con IA",
-      "leiras": "Describe tu mudanza a un asistente de IA y crea una checklist semana a semana en menos de 15 minutos. Sigue seis pasos sencillos.",
-      "ujj": "cdf624ce8c8a",
-      "at": "2026-12-03T09:29:38.987Z"
+      "cim": "Crea una lista para mudarte con un asistente de IA",
+      "leiras": "Describe tu mudanza a un asistente como ChatGPT o Gemini y obtén una lista organizada por semanas para preparar cada tarea con calma.",
+      "ujj": "307753ccad86",
+      "at": "2027-01-01T16:31:12.889Z"
     },
     "hu": {
-      "cim": "Költözési ellenőrzőlista bármely MI-asszisztenssel",
-      "leiras": "Készíts hétről hétre haladó költözési ellenőrzőlistát az MI-asszisztensnek leírt terveid alapján, majd kövesd a hat egyszerű lépést.",
-      "ujj": "cdf624ce8c8a",
-      "at": "2026-12-03T09:29:44.685Z"
+      "cim": "Költözési ellenőrzőlista AI-asszisztenssel",
+      "leiras": "Írd le a költözésed részleteit a ChatGPT-nek, a Gemininek vagy más AI-asszisztensnek, és készíts hétről hétre haladó ellenőrzőlistát.",
+      "ujj": "307753ccad86",
+      "at": "2027-01-01T16:31:10.439Z"
     }
   },
   "getting-started-with-hugging-face-explore-ai-models-and-demos": {
@@ -3286,29 +3286,29 @@
   "how-to-ask-gemini-for-a-trending-portrait-style-look-from-your-own-pho": {
     "es": {
       "cim": "Crea un retrato con tu foto en Gemini",
-      "leiras": "Sube una foto tuya a Gemini y escribe un prompt sobre luz, ambiente, ropa y fondo. Revisa el resultado y ajústalo hasta lograr el estilo deseado.",
-      "ujj": "b473269d6a0e",
-      "at": "2026-12-03T09:29:39.336Z"
+      "leiras": "Adjunta una foto tuya en Gemini y describe la luz, el ambiente, la ropa y el fondo, indicando que conserve tu piel, edad y peinado.",
+      "ujj": "b92eed897eb4",
+      "at": "2027-01-01T16:31:08.617Z"
     },
     "hu": {
-      "cim": "Saját fotódból divatos portré a Geminiben",
-      "leiras": "Tölts fel egy saját fotót a Geminibe, írd le a megvilágítást, hangulatot, öltözéket és hátteret, majd ellenőrizd és finomítsd az eredményt.",
-      "ujj": "b473269d6a0e",
-      "at": "2026-12-03T09:29:40.593Z"
+      "cim": "Készíts portréstílusú fotót a Geminivel",
+      "leiras": "Csatolj egy saját fotót a Geminiben, írd le a fényt, hangulatot, ruhát és hátteret, és kérd, hogy a bőröd, korod és frizurád maradjon változatlan.",
+      "ujj": "b92eed897eb4",
+      "at": "2027-01-01T16:31:11.632Z"
     }
   },
   "how-to-use-duck-ai-chats-with-your-own-files-for-research-tasks": {
     "es": {
-      "cim": "Usa Duck.ai con tus propios PDF para investigar",
-      "leiras": "Sube un PDF a Duck.ai sin pasar el límite de páginas, pide página y cita en cada respuesta, y compara todo con el documento original antes de usarlo.",
-      "ujj": "89e80593a198",
-      "at": "2026-12-30T10:35:41.453Z"
+      "cim": "Haz preguntas sobre un PDF en Duck.ai",
+      "leiras": "Sube un PDF a Duck.ai, haz una pregunta cada vez y pide la página y una cita en cada respuesta para comprobar la información.",
+      "ujj": "f72fd09efe4d",
+      "at": "2027-01-01T16:31:08.593Z"
     },
     "hu": {
-      "cim": "Kutatás a Duck.ai-jal a saját PDF-jeidből",
-      "leiras": "Tölts fel PDF-et a Duck.ai-ba az oldalkorláton belül, kérj minden válaszhoz oldalszámot és idézetet, és vess össze mindent az eredeti irattal.",
-      "ujj": "89e80593a198",
-      "at": "2026-12-30T10:35:41.453Z"
+      "cim": "Kérdések feltevése PDF-ről a Duck.ai-ban",
+      "leiras": "Tölts fel PDF-et a Duck.ai-ba, kérdezz egyenként, és kérj oldalszámot és idézetet minden válaszhoz. Az ingyenes változat akár 15 oldalig kezeli a PDF-eket.",
+      "ujj": "f72fd09efe4d",
+      "at": "2027-01-01T16:31:11.628Z"
     }
   },
   "kling-4-0-in-picsart-what-the-new-30-second-ai-video-tool-can-do": {
@@ -3341,52 +3341,58 @@
   },
   "auto-write-captions-for-your-photos-using-hugging-face-s-free-image-ca": {
     "hu": {
-      "cim": "Automatikus fotófeliratok a Hugging Face-dzsel",
-      "leiras": "Tölts fel egy fotót, és kapj egysoros feliratot a Hugging Face ingyenes bemutatójával. Kódolás nélkül másolhatod poszthoz vagy alt szövegként.",
-      "ujj": "89ddb8fcae2c",
-      "at": "2026-12-03T09:29:41.674Z"
+      "cim": "Automatikus képleírás Hugging Face-demóval",
+      "leiras": "Tölts fel egy fotót az ingyenes Hugging Face-demóba, szerkeszd az egysoros angol leírást, majd illeszd a fájlnév mellé egy táblázatba.",
+      "ujj": "378c2af49c52",
+      "at": "2027-01-01T16:31:10.434Z"
+    },
+    "es": {
+      "cim": "Describe tus fotos con una demo de Hugging Face",
+      "leiras": "Sube una foto a una demo gratuita de Hugging Face y obtén una descripción de una línea en inglés para editarla y guardarla junto al archivo.",
+      "ujj": "378c2af49c52",
+      "at": "2027-01-01T16:31:12.887Z"
     }
   },
   "how-to-turn-your-notes-into-a-polished-report-with-ai-in-minutes": {
     "es": {
       "cim": "Convierte notas desordenadas en un informe con IA",
-      "leiras": "Aprende a convertir notas improvisadas en un informe claro y profesional con ChatGPT, Gemini o Claude, aunque nunca hayas usado IA.",
-      "ujj": "74fae8cb009c",
-      "at": "2026-12-03T09:29:44.552Z"
+      "leiras": "Pega tus notas en ChatGPT, Gemini o Claude para crear un primer borrador ordenado que después puedas revisar, basado en una reunión de Project X.",
+      "ujj": "898356323e46",
+      "at": "2027-01-01T16:31:17.000Z"
     },
     "hu": {
-      "cim": "Rendezetlen jegyzetekből jelentés MI-vel",
-      "leiras": "Tudd meg, hogyan alakíthatod nyers jegyzeteidet világos, professzionális jelentéssé ChatGPT, Gemini vagy Claude segítségével, kezdőként is.",
-      "ujj": "74fae8cb009c",
-      "at": "2026-12-03T09:29:44.689Z"
+      "cim": "Rendezetlen jegyzetekből jelentés AI-val",
+      "leiras": "Másold a nyers jegyzeteket a ChatGPT-be, a Geminibe vagy a Claude-ba, és kérj rendezett első változatot, amit utána átnézel.",
+      "ujj": "898356323e46",
+      "at": "2027-01-01T16:31:16.572Z"
     }
   },
   "getting-started-with-chatgpt-your-first-15-minutes": {
     "es": {
-      "cim": "ChatGPT para principiantes: primera pregunta",
-      "leiras": "¿Empiezas con ChatGPT? Haz tu primera pregunta, mejora la respuesta, comprueba un dato en la web y ajusta el idioma y la privacidad.",
-      "ujj": "7430f6ddac45",
-      "at": "2026-12-29T20:10:14.520Z"
+      "cim": "Cómo usar ChatGPT paso a paso si eres principiante",
+      "leiras": "Entra en chatgpt.com, escribe una pregunta y mejora la respuesta con otro mensaje. En muchos países puedes probarlo sin crear una cuenta.",
+      "ujj": "89340f9422bb",
+      "at": "2027-01-01T16:31:17.001Z"
     },
     "hu": {
-      "cim": "ChatGPT kezdőknek: az első kérdésed",
-      "leiras": "Most ismerkedsz a ChatGPT-vel? Tedd fel az első kérdésedet, javíts a válaszon, ellenőrizz egy tényt, és állítsd be a nyelvet 15 perc alatt.",
-      "ujj": "7430f6ddac45",
-      "at": "2026-12-29T20:10:14.520Z"
+      "cim": "A ChatGPT használata kezdőknek, lépésről lépésre",
+      "leiras": "Nyisd meg a chatgpt.com oldalt, írj be egy kérdést, majd pontosíts egy újabb üzenettel. Sok országban fiók nélkül is kipróbálhatod.",
+      "ujj": "89340f9422bb",
+      "at": "2027-01-01T16:31:16.574Z"
     }
   },
   "how-to-prepare-questions-for-a-parent-teacher-conference-with-ai": {
     "es": {
-      "cim": "Prepara preguntas para una reunión escolar con IA",
-      "leiras": "Convierte los comentarios del boletín y tus preocupaciones en preguntas breves y educadas para el profesor. Elimina antes los datos privados.",
-      "ujj": "5f02b65dcda2",
-      "at": "2026-12-03T09:29:44.564Z"
+      "cim": "Prepara preguntas para la reunión escolar con IA",
+      "leiras": "Pega los comentarios del boletín y tus dudas en un chat de IA para crear preguntas concretas y educadas. Quita nombres y números antes.",
+      "ujj": "7e570bf15049",
+      "at": "2027-01-01T16:31:08.616Z"
     },
     "hu": {
-      "cim": "Kérdések a szülői értekezletre AI segítségével",
-      "leiras": "Alakítsd a gyereked bizonyítványának megjegyzéseit és az aggályaidat rövid, udvarias kérdéslistává, miután törölted a személyes adatokat.",
-      "ujj": "5f02b65dcda2",
-      "at": "2026-12-03T09:29:47.222Z"
+      "cim": "Készülj kérdésekkel a szülői értekezletre",
+      "leiras": "Másold az AI-chatbe a bizonyítvány megjegyzéseit és az aggályaidat, hogy udvarias, konkrét kérdéseket kapj. Előbb töröld a neveket és azonosítókat.",
+      "ujj": "7e570bf15049",
+      "at": "2027-01-01T16:31:11.630Z"
     }
   },
   "d-id-s-presentation-mode-turns-slides-into-interactive-ai-talks": {
@@ -3490,15 +3496,15 @@
   "how-to-tailor-your-resume-to-a-specific-job-posting-in-15-minutes": {
     "es": {
       "cim": "Adapta tu currículum a una oferta con IA",
-      "leiras": "Pega una oferta de empleo y tu currículum en un asistente de IA para encontrar palabras clave y reescribir los puntos que necesiten ajustes.",
-      "ujj": "9d59a41e5b65",
-      "at": "2026-12-03T09:29:51.330Z"
+      "leiras": "Pega la oferta y tu currículum en un asistente de IA para encontrar palabras clave coincidentes y reescribir los puntos principales en unos minutos.",
+      "ujj": "91aa9d6662d2",
+      "at": "2027-01-01T16:31:12.888Z"
     },
     "hu": {
       "cim": "Önéletrajz igazítása egy álláshirdetéshez AI-val",
-      "leiras": "Másold be az álláshirdetést és az önéletrajzodat bármely AI-asszisztensbe, hogy megtaláld a keresett kulcsszavakat és átírd a szükséges pontokat.",
-      "ujj": "9d59a41e5b65",
-      "at": "2026-12-03T09:29:56.045Z"
+      "leiras": "Másold be az álláshirdetést és az önéletrajzodat egy AI-asszisztensbe, majd kérj illeszkedő kulcsszavakat és átírt felsorolásokat.",
+      "ujj": "91aa9d6662d2",
+      "at": "2027-01-01T16:31:10.435Z"
     }
   },
   "create-a-custom-genmoji-of-a-friend-or-pet-for-your-next-message": {
@@ -3545,30 +3551,30 @@
   },
   "remove-distractions-from-photos-with-google-photos-magic-eraser": {
     "es": {
-      "cim": "Borrador mágico de Google Fotos: quita lo que sobra",
-      "leiras": "Abre Borrador mágico en Google Fotos, rodea o pinta lo que te molesta, ajusta la selección, toca Borrar y guarda la foto editada como copia.",
-      "ujj": "7a8db18fd5fa",
-      "at": "2026-12-30T10:59:31.841Z"
+      "cim": "Quita objetos de tus fotos con Google Photos",
+      "leiras": "Abre la foto en Google Photos, toca Editar, rodea el objeto y elige Borrar. Guarda una copia para conservar la imagen original sin cambios.",
+      "ujj": "1338c534a30f",
+      "at": "2027-01-01T16:31:12.890Z"
     },
     "hu": {
-      "cim": "Google Fotók Varázsradír: tüntesd el, ami zavar",
-      "leiras": "Nyisd meg a Varázsradírt a Google Fotókban, karikázd be vagy satírozd be, ami zavar, finomítsd a kijelölést, és a kész fotót mentsd másolatként.",
-      "ujj": "7a8db18fd5fa",
-      "at": "2026-12-30T10:59:31.841Z"
+      "cim": "A Google Fotók Varázsradír használata",
+      "leiras": "Nyisd meg a képet a Google Fotókban, válaszd a szerkesztést, jelöld körbe a tárgyat, majd töröld. Másolatként mentsd, így az eredeti megmarad.",
+      "ujj": "1338c534a30f",
+      "at": "2027-01-01T16:31:10.445Z"
     }
   },
   "summarise-a-long-chat-thread-into-3-bullet-points-with-copilot": {
     "es": {
-      "cim": "Resume un hilo de chat largo con Copilot",
-      "leiras": "Convierte un chat de grupo o un hilo de correo largo en tres puntos con Copilot: decisiones, tareas y dudas, comprobados con los mensajes.",
-      "ujj": "934982115261",
-      "at": "2026-12-30T09:10:26.755Z"
+      "cim": "Resume un chat con Copilot en 3 puntos",
+      "leiras": "Pega los mensajes en Copilot y pide decisiones, tareas y dudas pendientes. Después, comprueba nombres y fechas en el chat original.",
+      "ujj": "b7f21124d304",
+      "at": "2027-01-01T16:31:16.998Z"
     },
     "hu": {
-      "cim": "Hosszú csevegés összefoglalása a Copilottal",
-      "leiras": "Három pontban kérd el a Copilottól egy hosszú csoportos csevegés vagy levelezés lényegét: döntések, teendők, nyitott kérdések, majd ellenőrizd őket.",
-      "ujj": "934982115261",
-      "at": "2026-12-30T09:10:26.755Z"
+      "cim": "Csevegés összefoglalása 3 pontban Copilottal",
+      "leiras": "Másold be az üzeneteket a Copilotba, és kérj külön pontot a döntésekről, teendőkről és nyitott kérdésekről. Ellenőrizd a neveket és dátumokat.",
+      "ujj": "b7f21124d304",
+      "at": "2027-01-01T16:31:16.571Z"
     }
   },
   "getting-started-with-cohere-a-beginner-s-guide": {
@@ -3741,16 +3747,16 @@
   },
   "set-up-a-shared-alexa-household-whiteboard-for-the-whole-family": {
     "es": {
-      "cim": "Crea un tablón familiar con una lista de Alexa+",
-      "leiras": "Crea una lista, deja que todos añadan notas por voz a tu Echo y consulta el tablón en la app de Alexa. La configuración es rápida y sencilla.",
-      "ujj": "96dbe65a915c",
-      "at": "2026-12-04T00:27:18.437Z"
+      "cim": "Crea un tablón familiar con Alexa+",
+      "leiras": "Crea una lista llamada Family Board en la aplicación de Alexa para que todos añadan notas por voz a tu Echo y consulten el tablón en casa.",
+      "ujj": "0e5333b720ee",
+      "at": "2027-01-01T16:31:08.621Z"
     },
     "hu": {
-      "cim": "Alexa+ lista családi üzenőtáblának",
-      "leiras": "Hozz létre egy elnevezett listát, amelyhez otthon bárki hanggal adhat üzenetet az Echón, majd olvasd el az Alexa appban.",
-      "ujj": "96dbe65a915c",
-      "at": "2026-12-04T00:27:24.148Z"
+      "cim": "Családi üzenőtábla beállítása Alexa+-szal",
+      "leiras": "Hozz létre Family Board nevű egyéni listát az Alexa alkalmazásban, hogy otthon bárki hanggal jegyzetet adhasson hozzá az Echón. A beállítás körülbelül öt perc.",
+      "ujj": "0e5333b720ee",
+      "at": "2027-01-01T16:31:14.171Z"
     }
   },
   "gemini-in-google-sheets-is-now-on-ios-here-s-what-it-does": {
@@ -3882,15 +3888,15 @@
   "how-to-find-lost-files-in-onedrive-and-tidy-your-downloads-folder-with": {
     "es": {
       "cim": "Encuentra archivos perdidos en OneDrive con Copilot",
-      "leiras": "Describe un archivo perdido con palabras sencillas y deja que Copilot lo busque en OneDrive; después revisa Descargas y confirma cada cambio.",
-      "ujj": "fddf11b05625",
-      "at": "2026-12-04T00:27:29.251Z"
+      "leiras": "Describe el archivo que buscas y Copilot en OneDrive puede localizarlo por tema, persona que lo compartió o fecha de edición. Necesitas Microsoft 365.",
+      "ujj": "915fefe411e9",
+      "at": "2027-01-01T16:31:12.885Z"
     },
     "hu": {
       "cim": "Elveszett fájlok keresése a OneDrive-ban Copilottal",
-      "leiras": "Írd le egyszerűen, milyen fájlt keresel, és a Copilot megkeresi a OneDrive-fájljaid között. Ezután átnézheted vele a régi Letöltéseket.",
-      "ujj": "fddf11b05625",
-      "at": "2026-12-04T00:27:36.205Z"
+      "leiras": "Írd le a hiányzó fájlt közérthetően, a Copilot pedig témára, megosztóra vagy módosítási dátumra kereshet a OneDrive-ban, Microsoft 365-csomaggal.",
+      "ujj": "915fefe411e9",
+      "at": "2027-01-01T16:31:10.428Z"
     }
   },
   "use-chatgpt-to-practice-a-foreign-language-without-feeling-awkward": {
@@ -3994,15 +4000,15 @@
   "generate-basic-reusable-code-snippets-with-github-copilot": {
     "es": {
       "cim": "Crea fragmentos de código con GitHub Copilot",
-      "leiras": "Describe una tarea pequeña, deja que GitHub Copilot escriba la función en VS Code, pruébala con resultados conocidos y crea tu propia biblioteca.",
-      "ujj": "8de90973e0c7",
-      "at": "2026-12-30T09:47:06.169Z"
+      "leiras": "Describe una tarea pequeña en un comentario para que GitHub Copilot proponga una función. Pruébala con resultados conocidos y guárdala en Visual Studio Code.",
+      "ujj": "f9844ceeed6d",
+      "at": "2027-01-01T16:31:12.890Z"
     },
     "hu": {
-      "cim": "Újra használható kódrészletek a GitHub Copilottal",
-      "leiras": "Írj le egy apró feladatot, kérj rá függvényt a GitHub Copilottól a VS Code-ban, ellenőrizd ismert eredményekkel, és építs saját kódrészlettárat.",
-      "ujj": "8de90973e0c7",
-      "at": "2026-12-30T09:47:06.169Z"
+      "cim": "Újra felhasználható kódrészletek GitHub Copilottal",
+      "leiras": "Írd le megjegyzésben a kis feladatot, a GitHub Copilot elkészíti a függvényt, te pedig teszteld ismert eredményekkel, majd mentsd el a Visual Studio Code-ban.",
+      "ujj": "f9844ceeed6d",
+      "at": "2027-01-01T16:31:10.441Z"
     }
   },
   "writing-a-heartfelt-thank-you-speech-for-a-community-award-with-qwen-c": {
@@ -4049,16 +4055,16 @@
   },
   "control-your-tv-and-streaming-apps-with-alexa-voice-commands": {
     "es": {
-      "cim": "Controla la tele y el streaming con Alexa",
-      "leiras": "Vincula tu tele o Fire TV en la app de Alexa, elige el Echo que la controla y enciéndela, abre apps, pausa o cambia el volumen con la voz.",
-      "ujj": "dea28bfc3258",
-      "at": "2026-12-29T19:22:42.107Z"
+      "cim": "Controla tu TV con Alexa por voz",
+      "leiras": "Vincula tu TV en la aplicación de Alexa, elige el Echo que la controla y pídele que la encienda o pause el contenido.",
+      "ujj": "04f79f5f2f5c",
+      "at": "2027-01-01T16:31:08.615Z"
     },
     "hu": {
-      "cim": "Tévé és streaming irányítása az Alexával",
-      "leiras": "Kösd össze a tévédet az Alexa alkalmazással, válaszd ki az Echót, és hanggal kapcsold be, nyiss meg alkalmazást, állíts meg vagy halkíts.",
-      "ujj": "dea28bfc3258",
-      "at": "2026-12-29T19:22:42.107Z"
+      "cim": "Irányítsd a tévét Alexa hangparancsaival",
+      "leiras": "Kösd össze a tévét az Alexa alkalmazással, válaszd ki az azt irányító Echót, majd kérd meg bekapcsolásra vagy szüneteltetésre. A lehetőségek eltérnek.",
+      "ujj": "04f79f5f2f5c",
+      "at": "2027-01-01T16:31:11.629Z"
     }
   },
   "build-a-simple-weekly-study-plan-with-meta-ai-in-10-minutes": {
@@ -4399,16 +4405,16 @@
   },
   "decode-any-confusing-phone-internet-or-medical-bill-in-10-minutes": {
     "es": {
-      "cim": "Revisa facturas con IA y detecta cargos raros",
-      "leiras": "Copia los conceptos de una factura en un asistente de IA para detectar cargos inusuales y decidir qué importes conviene reclamar.",
-      "ujj": "00fe234855c5",
-      "at": "2026-12-04T12:50:04.242Z"
+      "cim": "Revisa una factura confusa con un asistente de IA",
+      "leiras": "Pega los conceptos de tu factura de teléfono, internet o médico para detectar cargos inusuales. Oculta antes tu nombre y número de cuenta.",
+      "ujj": "06e863665372",
+      "at": "2027-01-01T16:31:12.885Z"
     },
     "hu": {
-      "cim": "Telefonos, internetes vagy orvosi számla ellenőrzése AI-val",
-      "leiras": "Másold a számla tételeit egy AI-asszisztensbe, keresd meg a szokatlan díjakat, majd döntsd el, mely költségekre kérdezel rá.",
-      "ujj": "00fe234855c5",
-      "at": "2026-12-04T12:50:07.697Z"
+      "cim": "Zavaros számla ellenőrzése AI-asszisztenssel",
+      "leiras": "Másold be telefon-, internet- vagy orvosi számlád tételeit egy AI-asszisztensbe, hogy jelezze a szokatlan díjakat. Előtte takard ki az adataidat.",
+      "ujj": "06e863665372",
+      "at": "2027-01-01T16:31:10.426Z"
     }
   },
   "brainstorm-thoughtful-gift-ideas-for-one-specific-person-with-deepseek": {
@@ -4469,16 +4475,16 @@
   },
   "how-to-turn-messy-voice-memos-into-clean-searchable-notes": {
     "es": {
-      "cim": "Convierte notas de voz en notas limpias con IA",
-      "leiras": "Graba una nota de voz, obtén la transcripción y pégala en cualquier asistente de IA para crear notas limpias, buscables y fáciles de guardar.",
-      "ujj": "5aecd960d5ab",
-      "at": "2026-12-04T12:50:12.825Z"
+      "cim": "Convierte una nota de voz en apuntes con IA",
+      "leiras": "Graba una nota de voz, copia la transcripción y pégala en ChatGPT, Gemini o Claude para ordenarla. Guarda el resultado en tus notas buscables.",
+      "ujj": "8d61e6b144b3",
+      "at": "2027-01-01T16:31:12.888Z"
     },
     "hu": {
-      "cim": "Hangos jegyzetből rendezett AI-jegyzet",
-      "leiras": "Rögzíts hangjegyzetet, kérd le a szövegét, majd illeszd be bármelyik AI-asszisztensbe, hogy rendezett, később kereshető jegyzetet kapj.",
-      "ujj": "5aecd960d5ab",
-      "at": "2026-12-04T12:50:14.655Z"
+      "cim": "Hangjegyzetből rendezett jegyzet AI-val",
+      "leiras": "Vedd fel a hangjegyzetet, másold ki az átiratát, majd kérj rendbetételt a ChatGPT-től, a Geminitől vagy Claude-tól, és mentsd kereshető jegyzetbe.",
+      "ujj": "8d61e6b144b3",
+      "at": "2027-01-01T16:31:10.436Z"
     }
   },
   "how-to-compare-phone-plans-and-pick-the-right-one-without-the-jargon": {
@@ -4553,16 +4559,16 @@
   },
   "how-to-use-claude-artifacts-to-create-and-preview-your-work": {
     "es": {
-      "cim": "Artefactos de Claude: crea y edita trabajos",
-      "leiras": "Pide a Claude un documento o una herramienta interactiva, edítalo junto al chat, encuéntralo en tu biblioteca y expórtalo a Word o PDF.",
-      "ujj": "976671456008",
-      "at": "2026-12-29T19:40:18.999Z"
+      "cim": "Cómo usar Artifacts de Claude paso a paso",
+      "leiras": "Pide a Claude un documento o una herramienta pequeña y se abrirá junto al chat para editarla. Las cuentas gratuitas permiten crear documentos y diseños.",
+      "ujj": "ced5ff635993",
+      "at": "2027-01-01T16:31:21.971Z"
     },
     "hu": {
-      "cim": "Claude Artifacts: dokumentum és apró eszköz",
-      "leiras": "Kérj a Claude-tól dokumentumot vagy apró interaktív eszközt, szerkeszd a beszélgetés mellett, találd meg később, és mentsd Word- vagy PDF-fájlba.",
-      "ujj": "976671456008",
-      "at": "2026-12-29T19:40:18.999Z"
+      "cim": "Claude Artifacts használata lépésről lépésre",
+      "leiras": "Kérj a Claude-tól dokumentumot vagy apró eszközt, és a beszélgetés mellett megnyíló felületen rögtön szerkesztheted. Ingyenes fiókkal is készíthetsz.",
+      "ujj": "ced5ff635993",
+      "at": "2027-01-01T16:31:20.040Z"
     }
   },
   "how-to-use-amazon-s-conversational-alexa-at-home": {
@@ -4637,16 +4643,16 @@
   },
   "google-s-new-ai-quests-lesson-on-neuroscience-what-it-covers-and-who-i": {
     "es": {
-      "cim": "Polar Peaks: la lección de IA sobre neurociencia",
-      "leiras": "Polar Peaks, la tercera lección de AI Quests de Google, usa la neurociencia para enseñar cómo funciona la IA a estudiantes de 11 a 14 años.",
-      "ujj": "75e140447825",
-      "at": "2026-12-31T21:59:36.297Z"
+      "cim": "AI Quests enseña IA con neurociencia",
+      "leiras": "La misión Polar Peaks de Google, para jóvenes de 11 a 14 años, enseña conceptos básicos de IA mientras exploran y cartografían neuronas.",
+      "ujj": "7e44c79a90db",
+      "at": "2027-01-01T16:31:20.836Z"
     },
     "hu": {
-      "cim": "Google AI Quests: miről szól a Polar Peaks",
-      "leiras": "A Polar Peaks a harmadik AI Quests-lecke: az idegtudományon keresztül tanítja meg a 11–14 éves diákoknak, hogyan működik az MI és hogyan használják felelősen.",
-      "ujj": "75e140447825",
-      "at": "2026-12-31T21:59:36.297Z"
+      "cim": "AI Quests: idegtudományos lecke diákoknak",
+      "leiras": "A Google Polar Peaks küldetése 11–14 éveseknek tanítja az MI alapjait az agy működésén keresztül. A diákok neuronokat térképeznek fel.",
+      "ujj": "7e44c79a90db",
+      "at": "2027-01-01T16:31:20.034Z"
     }
   },
   "google-chat-meeting-recaps-what-they-include-and-when-they-appear": {
@@ -4721,16 +4727,16 @@
   },
   "google-adds-two-ai-features-to-paid-gmail-here-s-what-they-do": {
     "es": {
-      "cim": "Dos nuevas funciones de IA llegan a Gmail",
-      "leiras": "AI Inbox reúne tareas y resume hilos, y Gmail Live responde por voz sobre tu correo. Qué planes de pago los incluyen y desde cuándo.",
-      "ujj": "fef90f566613",
-      "at": "2027-01-01T11:51:43.864Z"
+      "cim": "Nuevas funciones de IA en Gmail de pago",
+      "leiras": "AI Inbox y Gmail Live llegan a usuarios de pago de Workspace en EE. UU. Cada respuesta de Gmail Live muestra los correos de origen.",
+      "ujj": "02f373866b1b",
+      "at": "2027-01-01T16:31:21.971Z"
     },
     "hu": {
-      "cim": "Gmail: AI Inbox és Gmail Live az USA-ban",
-      "leiras": "Az AI Inbox kigyűjti a teendőket a leveleidből, a Gmail Live pedig hangosan válaszol. Mely csomagokhoz járnak, és miért nem érhetők el még magyarul?",
-      "ujj": "fef90f566613",
-      "at": "2027-01-01T11:51:43.836Z"
+      "cim": "Új MI-funkciók érkeznek a fizetős Gmailbe",
+      "leiras": "A Google az AI Inbox és a Gmail Live funkciókat hozza el az amerikai, fizetős Workspace-felhasználóknak. A válaszok forrásleveleit kártya mutatja.",
+      "ujj": "02f373866b1b",
+      "at": "2027-01-01T16:31:20.038Z"
     }
   },
   "samsung-s-galaxy-ai-now-translates-hungarian-and-malay-and-more-langua": {
@@ -4987,16 +4993,16 @@
   },
   "how-to-plan-a-trip-with-ai-itinerary-budget-and-tips": {
     "es": {
-      "cim": "Planifica tu viaje con IA: ruta y presupuesto",
-      "leiras": "Usa un chat de IA gratuito para convertir una idea de viaje en un itinerario diario, un presupuesto en dólares y consejos locales prácticos.",
-      "ujj": "ae3de89d0f30",
-      "at": "2026-12-05T05:56:51.603Z"
+      "cim": "Cómo planificar un viaje con IA",
+      "leiras": "Usa ChatGPT o Google Gemini para crear un itinerario diario, calcular un presupuesto en dólares y recibir consejos locales con un chat gratuito.",
+      "ujj": "cc1f28956c17",
+      "at": "2027-01-01T16:31:21.972Z"
     },
     "hu": {
-      "cim": "Utazástervezés AI-val: program és költségvetés",
-      "leiras": "Alakítsd át a homályos utazási ötletedet napi programtervvé, amerikai dolláros költségvetéssé és másolható helyi tippekké egy ingyenes AI-chattel.",
-      "ujj": "ae3de89d0f30",
-      "at": "2026-12-05T05:56:52.247Z"
+      "cim": "Utazástervezés MI-val egy ingyenes csevegőben",
+      "leiras": "A ChatGPT vagy a Google Gemini segítségével 10–15 perc alatt napi bontású útitervet, dollárban megadott keretet és helyi tippeket kérhetsz.",
+      "ujj": "cc1f28956c17",
+      "at": "2027-01-01T16:31:20.041Z"
     }
   },
   "what-everyday-tasks-ai-is-actually-great-at-and-what-to-avoid": {
@@ -5127,16 +5133,16 @@
   },
   "how-to-build-a-calming-bedtime-routine-for-young-kids-in-minutes": {
     "es": {
-      "cim": "Crea con IA una rutina nocturna infantil",
-      "leiras": "Usa un chat con IA para crear una rutina nocturna para niños de 3 a 7 años, ajustarla paso a paso y preparar una tarjeta imprimible para la nevera.",
-      "ujj": "3243351f77f5",
-      "at": "2026-12-05T05:56:56.764Z"
+      "cim": "Crea una rutina relajante para dormir con IA",
+      "leiras": "Usa un chat de IA para diseñar una rutina nocturna para niños de 3 a 7 años, perfeccionarla paso a paso y preparar una tarjeta imprimible.",
+      "ujj": "f1e5e4bfd262",
+      "at": "2027-01-01T16:31:08.620Z"
     },
     "hu": {
-      "cim": "Nyugodt esti rutin kisgyerekeknek AI-chattel",
-      "leiras": "Készíts AI-chatasszisztenssel időzített esti rutint egy kisgyereknek, finomítsd több üzenetben, majd nyomtasd ki hűtőre tehető kártyaként.",
-      "ujj": "3243351f77f5",
-      "at": "2026-12-05T05:57:00.086Z"
+      "cim": "Nyugodt esti rutin összeállítása AI-val",
+      "leiras": "Kérj bármely AI-chatasszisztenstől időzített esti rutint 3–7 éves gyereknek, finomítsd több üzenetben, majd nyomtasd ki egyoldalas hűtőkártyaként.",
+      "ujj": "f1e5e4bfd262",
+      "at": "2027-01-01T16:31:14.168Z"
     }
   },
   "what-gemini-can-do-for-your-resume-and-how-to-approach-your-rough-note": {
@@ -5295,16 +5301,16 @@
   },
   "google-meet-can-now-translate-speech-in-63-languages-what-it-means-for": {
     "es": {
-      "cim": "Google Meet traduce el habla en 63 idiomas",
-      "leiras": "La traducción de voz de Google Meet, impulsada por Gemini, detecta el idioma hablado y permite que cada persona elija qué idioma quiere oír.",
-      "ujj": "228233d1bbdd",
-      "at": "2027-01-01T11:38:06.612Z"
+      "cim": "Cómo activar la traducción de voz en Google Meet",
+      "leiras": "En una llamada de Google Meet desde el ordenador, abre el botón de subtítulos y traducción y pulsa Translate speech para traducir la voz.",
+      "ujj": "afd37388f54a",
+      "at": "2027-01-01T16:31:21.969Z"
     },
     "hu": {
-      "cim": "A Google Meet beszédfordítása 63 nyelvet támogat",
-      "leiras": "A Google Meet beszédfordítása felismeri az elhangzó nyelvet, és mindenki kiválaszthatja, milyen nyelven hallja. A magyart is ismeri.",
-      "ujj": "228233d1bbdd",
-      "at": "2027-01-01T11:38:06.609Z"
+      "cim": "Beszédfordítás bekapcsolása a Google Meetben",
+      "leiras": "Számítógépen egy Meet-hívásban vidd az egeret a feliratok és fordítás gombjára, majd kattints a Translate speech lehetőségre.",
+      "ujj": "afd37388f54a",
+      "at": "2027-01-01T16:31:20.036Z"
     }
   },
   "amazon-polly-s-generative-voices-get-more-expressive-and-hindi-and-fin": {
@@ -5407,16 +5413,16 @@
   },
   "what-zapier-s-shared-mcp-server-means-when-your-team-uses-several-ai-t": {
     "es": {
-      "cim": "El servidor MCP compartido de Zapier para IA",
-      "leiras": "El servidor MCP compartido de Zapier permite que Claude, ChatGPT y Cursor usen las mismas aplicaciones y acciones. Estos son los pasos para configurarlo.",
-      "ujj": "fdecaf1bcb2c",
-      "at": "2026-12-31T21:59:36.290Z"
+      "cim": "Servidor MCP de Zapier para Claude, ChatGPT y Cursor",
+      "leiras": "Descubre cómo un servidor MCP de Zapier reúne Claude, ChatGPT y Cursor para compartir aplicaciones y acciones cuando usas el modo de agentes.",
+      "ujj": "162c97de0215",
+      "at": "2027-01-01T16:31:21.968Z"
     },
     "hu": {
-      "cim": "A Zapier megosztott MCP-szervere több AI-eszközhöz",
-      "leiras": "A Zapier megosztott MCP-szerverével a Claude, a ChatGPT és a Cursor ugyanazokat az alkalmazásokat és műveleteket használja. Itt vannak a beállítás lépései.",
-      "ujj": "fdecaf1bcb2c",
-      "at": "2026-12-31T21:59:36.285Z"
+      "cim": "A Zapier közös MCP-szervere Claude-hoz és ChatGPT-hez",
+      "leiras": "A Zapier szerint egy MCP-szerver együtt szolgálhatja ki a Claude-ot, a ChatGPT-t és a Cursort, megosztva az alkalmazásokat és műveleteket.",
+      "ujj": "162c97de0215",
+      "at": "2027-01-01T16:31:20.035Z"
     }
   },
   "what-gemini-notebook-s-new-creative-controls-mean-for-slide-decks-and-": {
@@ -5961,30 +5967,30 @@
   },
   "how-to-create-ai-logos-with-recraft-v4-1-vector": {
     "es": {
-      "cim": "Crea un logotipo con IA en Recraft V4.1 Vector",
-      "leiras": "Crea un logotipo en Recraft con Logo Maker o en el lienzo con V4.1 Vector, afina una dirección, pruébalo en pequeño y descárgalo como archivo SVG.",
-      "ujj": "d228827b0ffe",
-      "at": "2026-12-30T10:46:44.556Z"
+      "cim": "Crea logotipos con IA en Recraft V4.1 Vector",
+      "leiras": "Usa Logo Maker o el lienzo de Recraft V4.1 Vector para crear un logotipo, descargarlo como SVG y comprobar que se vea bien en tamaños pequeños.",
+      "ujj": "fe2aa767f203",
+      "at": "2027-01-01T16:31:08.623Z"
     },
     "hu": {
-      "cim": "MI-embléma készítése a Recraft V4.1 Vectorral",
-      "leiras": "Készíts emblémát a Recraftban a Logo Makerrel vagy a vásznon a V4.1 Vectorral, finomíts egy irányt, próbáld ki kicsiben, és töltsd le SVG-ként.",
-      "ujj": "d228827b0ffe",
-      "at": "2026-12-30T10:46:44.556Z"
+      "cim": "Készíts MI-emblémát a Recraft V4.1 Vectorral",
+      "leiras": "A Recraft Logo Makerrel vagy a vásznon készíts emblémát, majd töltsd le SVG-ként, hogy minden méretben éles maradjon. Próbáld ki kis méretben is.",
+      "ujj": "fe2aa767f203",
+      "at": "2027-01-01T16:31:14.172Z"
     }
   },
   "how-to-scale-a-family-recipe-up-or-down-for-any-number-of-guests": {
     "es": {
-      "cim": "Cómo adaptar una receta para tus invitados",
-      "leiras": "Aprende a multiplicar ingredientes y ajustar el molde, el tiempo de cocción, la sal o la levadura para cualquier número de invitados.",
-      "ujj": "abc1f09fa763",
-      "at": "2026-12-06T05:33:40.399Z"
+      "cim": "Adapta una receta para cualquier número de invitados",
+      "leiras": "Multiplica los ingredientes con un solo factor y ajusta el molde, el tiempo de cocción y la sal o la levadura química según la cantidad.",
+      "ujj": "b231962c1141",
+      "at": "2027-01-01T16:31:12.884Z"
     },
     "hu": {
-      "cim": "Családi receptek átszámítása több vendégre",
-      "leiras": "Tanuld meg felszorozni az alapanyagokat, majd igazítsd a tepsi méretét, a sütési időt, a sót és a sütőport a vendégek számához.",
-      "ujj": "abc1f09fa763",
-      "at": "2026-12-06T05:33:42.192Z"
+      "cim": "Recept átszámítása bármennyi vendégre",
+      "leiras": "Szorozd át az alapanyagokat egyetlen szorzóval, majd igazítsd a tepsi méretét, a sütési időt és a só vagy sütőpor mennyiségét.",
+      "ujj": "b231962c1141",
+      "at": "2027-01-01T16:31:10.425Z"
     }
   },
   "how-to-fact-check-a-viral-news-story-with-gemini-before-you-share-it": {
@@ -6193,16 +6199,16 @@
   },
   "how-to-create-custom-images-with-copilot-for-invites-and-social-posts": {
     "hu": {
-      "cim": "Képek készítése Copilottal meghívóhoz és poszthoz",
-      "leiras": "Írd le a Copilotnak, milyen képet szeretnél, javíttasd lépésenként, töltsd le, majd írd rá a nevet és a dátumot úgy, hogy ne legyen benne elírás.",
-      "ujj": "5dbf2d6dd047",
-      "at": "2026-12-30T09:10:26.755Z"
+      "cim": "Képek készítése Copilottal meghívókhoz és posztokhoz",
+      "leiras": "Írd le a képet a saját szavaiddal, egyszerre egy dolgot módosíts, majd töltsd le. A neveket és dátumokat Wordben vagy PowerPointban írd rá.",
+      "ujj": "4838519ef09e",
+      "at": "2027-01-01T16:31:10.432Z"
     },
     "es": {
       "cim": "Crea imágenes con Copilot para invitaciones y redes",
-      "leiras": "Describe la imagen que necesitas en Microsoft Copilot, corrígela paso a paso, descárgala y añade nombres y fechas sin errores de escritura.",
-      "ujj": "5dbf2d6dd047",
-      "at": "2026-12-30T09:10:26.755Z"
+      "leiras": "Describe la imagen con palabras sencillas, cambia una cosa cada vez y descárgala. Añade tú los nombres y las fechas en Word o PowerPoint.",
+      "ujj": "4838519ef09e",
+      "at": "2027-01-01T16:31:12.887Z"
     }
   },
   "use-le-chat-to-turn-a-long-recipe-into-a-simple-shopping-list": {
@@ -8233,6 +8239,20 @@
       "leiras": "Pega un fragmento confuso en Duck.ai, pide un ejemplo de la vida diaria y sigue preguntando. Basta con los modelos gratuitos para empezar.",
       "ujj": "e72779c792ff",
       "at": "2027-01-01T12:28:34.118Z"
+    }
+  },
+  "how-to-plan-a-weekend-trip-itinerary-you-can-actually-follow": {
+    "hu": {
+      "cim": "Így írj reális útitervet MI-asszisztenssel",
+      "leiras": "Add meg a pontos dátumokat, az utazási tempódat és a fontossági sorrendbe tett programokat, majd kérj menetidőt és szabadon maradó időt is.",
+      "ujj": "a5db463b4921",
+      "at": "2027-01-01T16:31:20.042Z"
+    },
+    "es": {
+      "cim": "Cómo crear un itinerario de viaje realista",
+      "leiras": "Comparte tus fechas, ritmo de viaje y prioridades con una IA. Pídele tiempos de traslado y huecos libres, y comprueba tú los horarios.",
+      "ujj": "a5db463b4921",
+      "at": "2027-01-01T16:31:21.973Z"
     }
   }
 }

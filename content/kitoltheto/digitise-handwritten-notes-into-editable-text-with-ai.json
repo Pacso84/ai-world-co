@@ -1,13 +1,45 @@
 {
   "slug": "digitise-handwritten-notes-into-editable-text-with-ai",
-  "keszult": "2026-12-29T05:56:35.304Z",
+  "keszult": "2027-01-01T16:35:44.437Z",
   "promptok": {
-    "e3481552699f": []
+    "e3481552699f": [],
+    "564636e62f28": [],
+    "03b5f1e8e833": [
+      {
+        "eredeti": "call Anna at 7",
+        "hely": "your note text"
+      }
+    ],
+    "7b083ef58ecb": []
   },
   "promptok_hu": {
-    "e78ea1e5f5fa": []
+    "e78ea1e5f5fa": [],
+    "45a46751aa2b": [],
+    "60a01c703bc9": [
+      {
+        "eredeti": "Annát",
+        "hely": "egy ismerősöd neve"
+      },
+      {
+        "eredeti": "7-kor",
+        "hely": "az időpont"
+      }
+    ],
+    "32814c8d0f25": []
   },
   "promptok_es": {
-    "231947d258e4": []
+    "231947d258e4": [],
+    "7b445aac9398": [],
+    "670319dfed93": [
+      {
+        "eredeti": "línea 4",
+        "hely": "el número de línea"
+      },
+      {
+        "eredeti": "Ana",
+        "hely": "un nombre"
+      }
+    ],
+    "bc5dccb95336": []
   }
 }

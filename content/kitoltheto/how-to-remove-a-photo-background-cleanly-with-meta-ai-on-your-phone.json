@@ -1,0 +1,62 @@
+{
+  "slug": "how-to-remove-a-photo-background-cleanly-with-meta-ai-on-your-phone",
+  "keszult": "2027-01-01T16:35:44.437Z",
+  "promptok": {
+    "f919accd5224": [
+      {
+        "eredeti": "behind the mug",
+        "hely": "behind your object"
+      }
+    ],
+    "86cd716b2508": [
+      {
+        "eredeti": "light gray",
+        "hely": "your current color"
+      },
+      {
+        "eredeti": "the mug",
+        "hely": "your object"
+      }
+    ],
+    "7dfc73f1f513": [
+      {
+        "eredeti": "a wooden table",
+        "hely": "your surface"
+      },
+      {
+        "eredeti": "a window",
+        "hely": "your location"
+      },
+      {
+        "eredeti": "soft morning light",
+        "hely": "your lighting"
+      }
+    ],
+    "bd3d2c122634": []
+  },
+  "promptok_hu": {
+    "eecda308a52d": [
+      {
+        "eredeti": "a bögre mögül",
+        "hely": "a tárgyad mögül"
+      }
+    ],
+    "0c3364405c1c": [
+      {
+        "eredeti": "világosszürke",
+        "hely": "a jelenlegi háttérszíned"
+      }
+    ],
+    "1fe4e5a4ea38": [
+      {
+        "eredeti": "faasztalra",
+        "hely": "a felületed"
+      },
+      {
+        "eredeti": "reggeli",
+        "hely": "a napszakod"
+      }
+    ],
+    "721f3465ca4d": []
+  }
+}

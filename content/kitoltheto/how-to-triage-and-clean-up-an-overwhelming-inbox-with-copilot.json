@@ -1,6 +1,6 @@
 {
   "slug": "how-to-triage-and-clean-up-an-overwhelming-inbox-with-copilot",
-  "keszult": "2026-11-06T04:16:13.029Z",
+  "keszult": "2027-01-01T16:35:44.437Z",
   "promptok": {
     "935078aac56c": [],
     "46b03da8285e": [],
@@ -18,6 +18,44 @@
       {
         "eredeti": "'Manager'",
         "hely": "folder name"
+      }
+    ],
+    "c9821bfab40b": [],
+    "1ecd64f20ea9": [
+      {
+        "eredeti": "the report",
+        "hely": "document name"
+      },
+      {
+        "eredeti": "5 p.m. today",
+        "hely": "deadline time"
+      }
+    ],
+    "d2029a7e1187": [
+      {
+        "eredeti": "newsletters",
+        "hely": "email type"
+      },
+      {
+        "eredeti": "this week",
+        "hely": "time span"
+      }
+    ],
+    "f018526fc571": [],
+    "24f1e51fb90c": [
+      {
+        "eredeti": "Alex",
+        "hely": "sender name"
+      },
+      {
+        "eredeti": "Read Later",
+        "hely": "folder name"
+      }
+    ],
+    "6069daeedea0": [
+      {
+        "eredeti": "today",
+        "hely": "time span"
       }
     ]
   },
@@ -39,7 +77,37 @@
         "eredeti": "'Főnök'",
         "hely": "a mappa neve"
       }
-    ]
+    ],
+    "66c4ae1b836c": [],
+    "9df7b3ed33d5": [],
+    "5101c782d47c": [
+      {
+        "eredeti": "5-ig",
+        "hely": "a határidőd"
+      },
+      {
+        "eredeti": "jelentést",
+        "hely": "a dokumentumod"
+      }
+    ],
+    "88c79d08534e": [
+      {
+        "eredeti": "héten",
+        "hely": "a választott időszakod"
+      }
+    ],
+    "253f2a93a9a8": [],
+    "5e6425583035": [
+      {
+        "eredeti": "Alextől",
+        "hely": "a kollégád neve"
+      },
+      {
+        "eredeti": "Elolvasandó később",
+        "hely": "a mappád neve"
+      }
+    ],
+    "7fde0a1444f3": []
   },
   "promptok_es": {
     "1d65421c7f38": [],
@@ -59,6 +127,27 @@
         "eredeti": "Jefe",
         "hely": "nombre de la carpeta"
       }
-    ]
+    ],
+    "6b067d4e53e8": [],
+    "13cb1600b4c2": [],
+    "a4b90b568da6": [
+      {
+        "eredeti": "el informe",
+        "hely": "el documento pendiente"
+      },
+      {
+        "eredeti": "17:00",
+        "hely": "tu hora límite"
+      }
+    ],
+    "38209e97884d": [],
+    "d9fb23db5b7a": [],
+    "8ca6e9bbbcc0": [
+      {
+        "eredeti": "Leer más tarde",
+        "hely": "nombre de tu carpeta"
+      }
+    ],
+    "fd194340068b": []
   }
 }
