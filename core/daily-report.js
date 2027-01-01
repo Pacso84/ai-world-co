@@ -503,7 +503,7 @@ async function main() {
       dedupMai = Array.isArray(dl[ma]) ? dl[ma].length : 0;
     } catch { /* nincs napló — marad 0 */ }
 
-    lines.push(repeatLine(orFutott({ writerNaplok, dedupMai }) ? napi : {}));
+    lines.push(repeatLine(orFutott({ writerNaplok, dedupMai }) ? napi : { nemVoltMit: r.news === 0 }));
   } catch { lines.push(repeatLine({})); }
   // ✍️ 12-28 (core/iro-minoseg.js): bejelentések, amikből szándékosan nem lett cikk
   try {

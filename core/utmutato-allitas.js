@@ -141,6 +141,9 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'gemini-gems-projekt', mi: "a Gemini „Gems” funkcióját ajánlja, pedig a személyes fiókokban készségek (skills) váltották",
     uz: "Google replaced Gems with skills in personal accounts. Write \"skills\" for Gemini:",
     fn: md => mind(md, /\bGemini has Gems\b|"Projects" or "Gems" feature/i) },
+  { id: 'asszisztens-nem-lat-elot', mi: "azt állítja, hogy az asszisztens nem lát élő vagy friss adatot; több asszisztens keres a weben, csak tévedhet",
+    uz: "Too absolute: several assistants can search the web. Say that opening hours, fees and tickets may be outdated in the answer, so check the official website:",
+    fn: md => mind(md, /\b(?:assistant|AI|it) can(?:not|'t) (?:see|check|access) (?:live|current|real-time)\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 

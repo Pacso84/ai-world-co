@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { angolDarab, angolDarabok, csere, valaszFeldolgoz, javitoPrompt, ujjlenyomat, MAX_FUTASONKENT } from './forditas-javito.js';
+import { angolDarab, angolDarabok, csere, gepJavithatja, valaszFeldolgoz, javitoPrompt, ujjlenyomat, MAX_FUTASONKENT } from './forditas-javito.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let hiba = 0;
@@ -58,6 +58,17 @@ t('🔁 csere: a darabok helyére a fordítás; a frontmatter ép, idézőjel ne
 t('🙅 a változatlanul visszaadott (szándékosan idegen nyelvű) darab nem cserélődik', () => {
   const d = angolDarabok(MD, 'hu');
   assert.equal(csere(MD, d, d.map(() => null)), MD);
+});
+
+t('🔒 2027-01-01: ellenőrzött cikkhez és a zárójelben megmagyarázott angol példához nem nyúl', () => {
+  assert.equal(gepJavithatja({ ellenorizve_at: '2027-01-01' }), false);
+  assert.equal(gepJavithatja({ manual_fix_note: 'x' }), false);
+  assert.equal(gepJavithatja({}), true);
+  const jo = '💬 Példa: „Create a rule to move emails from Alex to the Read Later folder.” (Hozz létre egy szabályt, amely Alex leveleit a Read Later mappába teszi.)';
+  assert.equal(angolDarabok(jo, 'hu').length, 0);
+  assert.equal(angolDarabok('💬 Ejemplo: "Create a rule to move emails from Alex to the Read Later folder." (Crea una regla que mueva los correos de Alex.)', 'es').length, 0);
+  assert.equal(angolDarabok(jo.replace(/ \(.*$/, ''), 'hu').length, 1, 'magyarázat nélkül továbbra is javítandó');
+  assert.match(readFileSync(join(ROOT, 'agents', 'translator', 'agent.js'), 'utf-8'), /if \(!gepJavithatja\(meta\)\) continue;/);
 });
 
 t('🧾 modellválasz: JSON-tömb, pontos darabszám; hibásra null', () => {

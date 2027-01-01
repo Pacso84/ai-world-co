@@ -26,7 +26,12 @@ export const MIN_ARANY = 0.43;
 
 const TOVABBI_ESZKOZ = new Set(['lumo', 'kimi', 'cursor', 'runway', 'elevenlabs', 'apple', 'siri', 'minimax', 'alibaba']);
 const ELSO_LEPESEK = /\b(?:getting|get) started\b/i;
-const feladatSzavai = cim => new Set([...tokenek(cim)].filter(w => !TOVABBI_ESZKOZ.has(w)));
+// ROKON SZÓ + TÖLTELÉK (2027-01-01): a „Weekend Trip Itinerary You Can Actually Follow” átment a „Weekend Getaway
+// Itinerary with Any AI Assistant” mellett, mert a trip ≠ getaway, az „actually follow” pedig hígította az arányt.
+// Mérve: a 291 élő útmutatóból 6 közeli párt jelöl (mind valódi), a 64 váró témából egyet.
+const ROKON = { getaway: 'trip', vacation: 'trip', journey: 'trip', travel: 'trip' };
+const TOLTELEK = new Set(['actually', 'follow', 'really', 'before', 'without', 'instead', 'they', 'their', 'them', 'when', 'what', 'every', 'just', 'let', 'plain', 'english']);
+const feladatSzavai = cim => new Set([...tokenek(cim)].map(w => ROKON[w] || w).filter(w => !TOVABBI_ESZKOZ.has(w) && !TOLTELEK.has(w)));
 
 /** A legközelebbi meglévő cím, amely UGYANARRÓL a feladatról szól ({title, score, by:'feladat'}), vagy null. */
 export function azonosFeladat(cim, meglevok, { be = FELADAT_OR_BE } = {}) {
@@ -42,6 +47,17 @@ export function azonosFeladat(cim, meglevok, { be = FELADAT_OR_BE } = {}) {
     if (k >= MIN_KOZOS && arany >= MIN_ARANY && (!legjobb || arany > legjobb.score)) legjobb = { title: m, score: arany, by: 'feladat' };
   }
   return legjobb;
+}
+
+/**
+ * VISSZAKÜLDÖTT ÚTMUTATÓ (2027-01-01): az átdolgozó sor eddig nem nézte az ismétlést, ezért egy 12-25-i téma az őr
+ * bevezetése után is kiment. Visszaadja a már élő cikk címét, vagy null-t. A tulajdonos által KÉRT téma mehet.
+ */
+export function visszakuldottIsmetles(d, cimek, topics = [], opts) {
+  const cim = ((d?.article_markdown || '').match(/^title:\s*["']?(.+?)["']?\s*$/m) || [])[1] || d?.original_title || '';
+  const id = d?._meta?.guide_topic_id;
+  if (id && (topics || []).some(t => t?.id === id && t.priority === 'requested')) return null;
+  return azonosFeladat(cim, cimek, opts)?.title || null;
 }
 
 /** Az élő útmutatók címei (hír nem). */

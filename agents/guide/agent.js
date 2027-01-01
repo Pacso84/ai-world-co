@@ -45,7 +45,7 @@ import { fokuszConfigbol, maiFokuszDb, fokuszElsoHely, fokuszHiany, fokuszOtletP
 import { aktivTrendek, trendFelvetelKell, trendProbaJegyez, kertTema, maiTrendTema, trendPrompt } from '../../core/trend-kutato.js';
 import { megszuntTema, MEGSZUNT_ESZKOZOK } from '../../core/megszunt-eszkozok.js';
 import { lezartTema } from '../../core/tema-elerheto.js';
-import { feladatSzuro, eloUtmutatoCimek } from '../../core/feladat-ismetles.js';
+import { feladatSzuro, eloUtmutatoCimek, visszakuldottIsmetles } from '../../core/feladat-ismetles.js';
 import { fekezett as fekezettE, fekSzuro, fekAllapotIr, fekOsszegzo } from '../../core/fek.js';   // 🧯 2026-11-12 FÉK: súgó nélküli eszközről nincs új/átírt útmutató
 import { cegLefedettseg } from '../../core/ceg-lefedettseg.js';   // 🏢 2026-11-05 őrszem
 import { sugoBlokk, sugoForrasok } from '../../core/sugo-parositas.js';   // 📘 2026-11-11 hír → útmutató CSAK a hivatalos súgóból
@@ -989,6 +989,9 @@ function isReviewerSideFailure(meta) {
 
 function listRejectedGuidesForRework() {
   if (!existsSync(REJECTED_DIR)) return [];
+  const eloCimek = eloUtmutatoCimek();
+  let temak = [];
+  try { temak = JSON.parse(readFileSync(join(ROOT, 'guides', 'guide-topics.json'), 'utf-8')).topics || []; } catch { /* témalista nélkül is szűrünk */ }
   return readdirSync(REJECTED_DIR)
     .filter(f => f.startsWith('REJECTED_') && f.endsWith('.json'))
     .filter(f => {
@@ -1006,6 +1009,9 @@ function listRejectedGuidesForRework() {
         const atdolgozhato = d._meta?.type === 'guide' && !d._meta?.ceo_decision
           && d._meta?.can_retry !== false && attempts < GUIDE_MAX_REWORK;
         if (!atdolgozhato) return false;
+        // 🔁 ISMÉTLÉS (2027-01-01): amiről már van élő útmutató, azt nem dolgozzuk át (a fájl a helyén marad).
+        const mar = visszakuldottIsmetles(d, eloCimek, temak);
+        if (mar) { console.log(`🔁 átdolgozás kihagyva: ugyanez a feladat már megvan („${mar.slice(0, 60)}”): ${f.slice(0, 60)}`); return false; }
         // 🧯 FÉK (2026-11-12): jóváhagyott súgó nélküli eszköz elutasított útmutatóját nem dolgozzuk át emlékezetből.
         // A fájl a rejected/ mappában marad (nem törlünk), és ha később jóváhagyunk egy súgót, újra sorra kerül.
         // (Az átdolgozási feltételek UTÁN: olyanról ne szóljon a napló, amit amúgy sem dolgoznánk át.)

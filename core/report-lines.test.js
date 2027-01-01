@@ -302,6 +302,12 @@ t('🔁 ha az őr EL SEM INDULT, az MÁS üzenet, mint a nulla', () => {
   assert.match(nincs, /nem futott|ismeretlen|⚠️/i);
 });
 
+t('💤 ünnepnap (2026-12-31: 0 hír, 0 témaötlet): nem hiba; hírrel, napló nélkül viszont az', () => {
+  assert.doesNotMatch(repeatLine({ nemVoltMit: true }), /⚠️|hiba/);
+  assert.match(repeatLine({ nemVoltMit: false }), /⚠️ NEM FUTOTT/);
+  assert.match(readFileSync(new URL('./daily-report.js', import.meta.url), 'utf-8'), /nemVoltMit: r\.news === 0/);
+});
+
 t('🔁 hibás bemenetre nem borul', () => {
   for (const x of [null, undefined, 'hopp', 42]) assert.doesNotThrow(() => repeatLine(x));
 });

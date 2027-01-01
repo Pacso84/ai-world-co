@@ -40,7 +40,7 @@ import { remember } from '../../core/memory-manager.js';
 import { peldaDomainJavit } from '../../core/example-domain.js';
 import { forditasEgyezik } from '../../core/csalas-sablon.js';   // 🛡️ 11-24 csalás-példablokk kapu
 import { SZOTAR, szotarBetolt, hianyzoForditasok, valaszFeldolgoz } from '../../core/trend-forditas.js';
-import { angolDarabok, csere, javitoPrompt, ujjlenyomat, valaszFeldolgoz as valaszJavito, MAX_FUTASONKENT as JAVITO_MAX } from '../../core/forditas-javito.js';
+import { angolDarabok, csere, gepJavithatja, javitoPrompt, ujjlenyomat, valaszFeldolgoz as valaszJavito, MAX_FUTASONKENT as JAVITO_MAX } from '../../core/forditas-javito.js';
 import { meteredBlocked } from '../../core/budget.js';   // 🔎 a kemény költségkeret ELŐZETES ellenőrzése (ugyanaz, mint az ai-router paid-only ága)
 import { SEO_HUES_BE } from '../../core/seo-kapuk.js';   // 🔎 SEO 3. rész: hu/es keresőcím kapcsoló (BE 2026-11-30, user-jóváhagyás)
 import {
@@ -300,8 +300,9 @@ async function forditasJavitas(hatarido = Infinity) {
     // a CI-lépés 30 perces: a fordító időkeretén belül maradunk, a maradék a következő futásé
     if (Date.now() > hatarido - 90e3) { console.log('   ⏱️ fordítás-javító: elfogyott az időkeret — a többi a következő futásban'); break; }
     const data = loadCache(f);
-    let en = '';
-    try { en = JSON.parse(readFileSync(join(ARTICLES_DIR, f), 'utf-8')).article_markdown || ''; } catch { /* sérült */ }
+    let en = '', meta = {};
+    try { const a = JSON.parse(readFileSync(join(ARTICLES_DIR, f), 'utf-8')); en = a.article_markdown || ''; meta = a._meta || {}; } catch { /* sérült */ }
+    if (!gepJavithatja(meta)) continue;   // 🔒 kézzel ellenőrzött cikk: a szándékosan angol példát ne írja át
     let valtozott = false;
     for (const ny of Object.keys(LANGS)) {
       if (javitott >= JAVITO_MAX) break;

@@ -58,6 +58,7 @@ p('egy-uzenet-torlese', ["Most assistants let you tap and hold the message, reve
 p('youtube-link-minden-asszisztens', ["Any modern AI assistant can read the page a YouTube link points to and pull out the important parts."], ["Copy the transcript and paste it into any AI assistant."]);
 p('hang-stopperben', ["Open the Clock app and switch to a stopwatch, which often has a record option."], ["Install a recorder app from the official store."]);
 p('gemini-gems-projekt', ["Claude has Projects, ChatGPT has projects, Gemini has Gems."], ["Claude and ChatGPT have projects."]);
+p('asszisztens-nem-lat-elot', ["The assistant cannot see live schedules or ticket availability.","Keep in mind that the AI cannot check current admission fees or store prices."], ["The assistant's answer may contain outdated opening hours."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

@@ -451,6 +451,8 @@ export function tenyellenorzoLine(naplok, now = Date.now(), oraAblak = 24) {
  */
 export function repeatLine(stats) {
   const s = (stats && typeof stats === 'object') ? stats : {};
+  // 💤 2027-01-01: ünnepnapon (0 új hír, 0 új témaötlet) az őrnek nem volt dolga; ez nem hiba. Ha volt hír és nincs napló, AZ hiba.
+  if (s.nemVoltMit === true) return '🔁 Ismétlés-őr: 💤 nem volt mit vizsgálni (nem jött új hír és új témaötlet)';
   const db = Number(s.skipped_repeat);
   const lista = Array.isArray(s.repeats) ? s.repeats : null;
 

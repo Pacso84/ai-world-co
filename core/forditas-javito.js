@@ -32,6 +32,19 @@ export function angolDarab(s, nyelv, min = 3) {
   return e >= min && e > h * 2;
 }
 
+/**
+ * 🔒 ELLENŐRZÖTT CIKK (2027-01-01): a kézzel ellenőrzött fordításhoz a gép nem nyúl. 12-30-án és 01-01-jén ez a javító
+ * 13 ellenőrzött útmutatóban magyarra/spanyolra írta a szándékosan angol példát (Apple Intelligence, Midjourney,
+ * angol felolvasó demó, belépő levél tárgya), miközben a lapon az állt: „a példák ezért angolok”.
+ */
+export const gepJavithatja = meta => !(meta?.ellenorizve_at || meta?.manual_fix_note);
+
+/** „Angol példa” (magyar/spanyol jelentés): a zárójel mutatja, hogy az angol szándékos → nem fordítandó. */
+function jelentesKoveti(md, end, nyelv) {
+  const z = md.slice(end, end + 400).match(/^["”»`*.]{0,4} \(([^)\n]{4,300})\)/)?.[1];
+  return !!z && !angolDarab(z, nyelv, 2);
+}
+
 let alexaCikk = false;
 function keresKiveteleken(md, re, tipus, min, nyelv, ki, foglalt) {
   for (const m of md.matchAll(re)) {
@@ -42,6 +55,7 @@ function keresKiveteleken(md, re, tipus, min, nyelv, ki, foglalt) {
     if (foglalt.some(([a, b]) => start < b && end > a)) continue;      // már egy nagyobb darab része
     if (!angolDarab(szoveg, nyelv, min)) continue;
     if (nyelv === 'hu' && alexaCikk && (tipus === 'prompt' || tipus === 'idézet')) { foglalt.push([start, end]); continue; }   // 2027-01-01: az Alexa nem tud magyarul
+    if ((tipus === 'prompt' || tipus === 'idézet') && !(alexaCikk && nyelv === 'es') && !/^Alexa,/.test(szoveg) && jelentesKoveti(md, end, nyelv)) { foglalt.push([start, end]); continue; }
     foglalt.push([start, end]);
     ki.push({ tipus, szoveg, start, end });
   }

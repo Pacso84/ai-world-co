@@ -1,12 +1,14 @@
 // Futtatás: node core/feladat-ismetles.test.js — offline, $0. A valódi, 12-28-án összevont címekkel.
 import { strict as assert } from 'assert';
 import { readFileSync } from 'fs';
-import { azonosFeladat, eloUtmutatoCimek, feladatSzuro } from './feladat-ismetles.js';
+import { azonosFeladat, eloUtmutatoCimek, feladatSzuro, visszakuldottIsmetles } from './feladat-ismetles.js';
 import { isNearDuplicateTitle } from './topic-dedup.js';
 
 const PAROK = [
   ['Practice Job Interview Questions with DeepSeek', 'Practice job interview questions with Qwen before the real interview'],
   ['Plan a Weekend Getaway Itinerary with Grok in 10 Minutes', 'How to Plan a Weekend Getaway Itinerary with Any AI Assistant'],
+  // 2027-01-01: a valódi eset, ami kiment
+  ['How to Plan a Weekend Trip Itinerary You Can Actually Follow', 'How to Plan a Weekend Getaway Itinerary with Any AI Assistant'],
   ['How to plan a full week of family dinners and one smart shopping list', 'Plan a Week of Family Dinners and a Matching Grocery List with Qwen'],
   ['How to upload a long PDF and get a plain-English summary from Claude', 'How to turn a long PDF contract into a plain-English summary in 5 minutes'],
 ];
@@ -16,6 +18,10 @@ for (const [uj, regi] of PAROK) {
   assert.equal(r.by, 'feladat');
 }
 // Bizonyíték, hogy a régi őr ezt átengedte: feladat nélkül nem ismétlés, feladattal igen.
+const vissza = { article_markdown: '---\ntitle: "' + PAROK[2][0] + '"\n---\n', _meta: { type: 'guide', guide_topic_id: 'x' } };
+assert.equal(visszakuldottIsmetles(vissza, [PAROK[2][1]]), PAROK[2][1], 'a visszaküldött ismétlést átengedi');
+assert.equal(visszakuldottIsmetles(vissza, [PAROK[2][1]], [{ id: 'x', priority: 'requested' }]), null, 'a kért téma mehet');
+assert.equal(visszakuldottIsmetles(vissza, ['Label your moving boxes with AI']), null);
 const [u, m] = PAROK[1];
 assert.equal((await isNearDuplicateTitle(u, [m], { embedFn: null })).duplicate, false);
 assert.equal((await isNearDuplicateTitle(u, [m], { embedFn: null, feladat: true })).duplicate, true);
@@ -39,4 +45,5 @@ const g = src('../agents/guide/agent.js'), p = src('../agents/pairing/agent.js')
 assert.equal((g.match(/isNearDuplicateTitle\([^)]*feladat: true/g) || []).length, 2);
 assert.equal((p.match(/isNearDuplicateTitle\(.*feladat: true/g) || []).length, 1);
 assert.match(g, /feladatSzuro\(store\.topics/);
+assert.match(g, /visszakuldottIsmetles\(d, eloCimek/);
 console.log(`✅ feladat-ismetles.test: rendben (élő útmutató: ${cimek.length}, azonos feladatú párral: ${db})`);

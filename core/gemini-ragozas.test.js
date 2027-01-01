@@ -26,5 +26,7 @@ const ESETEK = [
 ];
 for (const [be, ki] of ESETEK) assert.equal(applyFixes(be, store).text, ki, be);
 // a HELYES alakokhoz nem nyúl
+assert.equal(applyFixes('a Duck.ai-jal', { fix: { 'ai-jal': { correct: 'AI-val' } } }).text, 'a Duck.ai-jal');
+assert.equal(applyFixes('az ai-jal készült', { fix: { 'ai-jal': { correct: 'AI-val' } } }).text, 'az AI-val készült');
 for (const jo of ['a Geminit', 'a Geminitől', 'a Geminivel', 'a Gemini Live', 'Google Gemini', 'a Claude-dal', 'a Claude Code']) assert.equal(applyFixes(jo, store).text, jo);
 console.log('✅ gemini-ragozas.test: minden átment');

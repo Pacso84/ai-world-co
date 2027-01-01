@@ -412,7 +412,9 @@ export function applyFixes(text, store) {
     if (szandekos(eredetiKis, w, correct)) continue;
     let db = 0, kis = t.toLowerCase(), i = kis.indexOf(w);
     while (i >= 0) {
-      if (!betu(kis[i - 1]) && !betu(kis[i + w.length])) {
+      // 2027-01-01: „Duck.ai-jal” → „Duck.AI-val” lett. Pont után a szó egy név vagy webcím vége, azt nem írjuk át.
+      const nevVege = kis[i - 1] === '.' && betu(kis[i - 2]);
+      if (!nevVege && !betu(kis[i - 1]) && !betu(kis[i + w.length])) {
         // A nagy kezdőbetűt megtartjuk: mondat elején is jó maradjon.
         const csere = /^[A-ZÁÉÍÓÖŐÚÜŰ]/.test(t[i])
           ? correct.charAt(0).toUpperCase() + correct.slice(1)
