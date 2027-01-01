@@ -354,6 +354,7 @@ OTHER RULES:
      says what its numbers leave out, or that they cover one week or one country, keep that next to the numbers. If it asks for permission before it sends, buys or edits something, say that too.
      Something already available is never "someday". If the source says users can turn it off, say so. "Not used to train generative AI models"
      keeps the word "generative". With several sources, say which feature has which access rule: one may be for every account, the other for paid plans.
+     When a survey number gets worse, say it got worse. Never add a record ("one of the largest to date") or a prediction that the source does not contain.
      Write about the tool the source is about, not about other tools you know. Use the exact names of templates and buttons, never "something like". No miracle promises.
      Say who a guide was written for. When a guide helps you choose between models, name them. Give the release day, not "soon". Never guess what a button or setting looks like. Give every age limit.
      If the title promises a number of prompts, the article must contain that many. Name the company that wrote a guide. When the source lists weak spots or an approval setting, include them.

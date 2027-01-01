@@ -678,6 +678,16 @@ assert.equal(db('regiBevezetes', "- **The rollout is over.** It ran in late July
 assert.equal(db('ujKartya', "Choose CUDA 12.1 + Pytorch 2.3.1.", ""), 1);
 assert.equal(db('ujKartya', "Choose CUDA 12.1 + Pytorch 2.3.1. NVIDIA 50 Series cards need PyTorch 2.7.", ""), 0);
 
+// 39. ADAG — a valódi hibás mondatok
+assert.equal(db('forditottEredmeny', "People are spending less time cleaning up, and fewer workers feel that way means more people are actually getting real value from AI.", ""), 1);
+assert.equal(db('forditottEredmeny', "The share who say AI makes them more productive also fell, from 92% to 83%.", ""), 0);
+assert.equal(db('legnagyobbak', "It's one of the largest government rollouts of consumer AI tools to date, and other states will likely be watching to see how it goes.", "A new statewide agreement makes the tools available."), 1);
+assert.equal(db('legnagyobbak', "Each agency decides for itself where to start.", "A new statewide agreement makes the tools available."), 0);
+assert.equal(db('tesztelokKapjak', "Microsoft just refreshed the app with a cleaner design.", "The new look and the updated Copilot are rolling out to Microsoft 365 Insiders on Windows and iPad."), 1);
+assert.equal(db('tesztelokKapjak', "The refresh is going to Microsoft 365 Insiders first.", "The new look and the updated Copilot are rolling out to Microsoft 365 Insiders on Windows and iPad."), 0);
+assert.equal(db('sciFi', "This blends conversational AI with the kind of visual understanding we've only seen in science fiction.", ""), 1);
+assert.equal(db('sciFi', "OpenAI measured real requests from July 2026.", ""), 0);
+
 // BEKÖTVE: a hír jelzései közt van, elutasít, van leckéje és magyar neve; az író is megkapta a szabályt
 const cikk = { article_markdown: 'Plugins for Claude require a paid plan. Zapier says so.\n' + rossz, original_title: 'x', _meta: { source_links: zap } };
 const j = forrasHirJelzesek(cikk, 'Zapier text');

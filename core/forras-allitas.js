@@ -601,6 +601,14 @@ export const csodaIgeret = md => mondatok(md).filter(m => /\byou['’]ll wonder 
 export const regiBevezetes = (md, forras, ma = Date.now()) => torzs(md).split('\n').filter(s => { if (!/\b(?:roll(?:ing |s |ed )?out|rollout)\b/i.test(s) || !/\b(?:yet|check again|check back|try again later)\b/i.test(s)) return false; const d = [...s.matchAll(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/g)].map(x => Date.parse(x[0])); return d.length > 0 && Math.max(...d) < ma - 90 * 864e5; });
 /** 38. adag: a Forge ajánlott csomagja PyTorch 2.3.1-es, az 50-es sorozatú NVIDIA-kártyákhoz viszont a WebUI wikije szerint 2.7 kell; a cikk nem figyelmeztetett rá */
 export const ujKartya = md => (/\bPytorch 2\.[0-6](?:\.\d+)?\b/i.test(md) && !/\b50[- ]Series\b/i.test(md) ? ['50 Series'] : []);
+/** 39. adag: „fewer workers feel that way means more people are actually getting real value”: a Zapier szerint 92%-ról 83%-ra csökkent, hányan érzik magukat hatékonyabbnak */
+export const forditottEredmeny = md => mondatok(md).filter(m => /\bfewer (?:workers|people|users)\b[^.]*\bmeans? (?:that )?more (?:workers|people|users)\b/i.test(m));
+/** 39. adag: „It’s one of the largest government rollouts of consumer AI tools to date, and other states will likely be watching”: a bejelentésben nincs ilyen */
+export const legnagyobbak = (md, forras) => (!String(forras || '').trim() ? [] : mondatok(md).filter(m => (/\bone of the (?:largest|biggest)\b[^.]*\bto date\b/i.test(m) && !/\bone of the (?:largest|biggest)\b/i.test(String(forras))) || /\bother (?:states|countries|companies) will likely be watching\b/i.test(m)));
+/** 39. adag: a heti cikk szerint „Microsoft just refreshed the app”, pedig a frissítést csak az Insider-tesztelők kapták meg */
+export const tesztelokKapjak = (md, forras) => (/\b(?:rolling out|available)\b[^.]{0,120}\bMicrosoft 365 Insiders?\b/i.test(String(forras || '')) && !/\bInsiders?\b/.test(torzs(md)) ? ['Microsoft 365 Insiders'] : []);
+/** 39. adag: „the kind of visual understanding we’ve only seen in science fiction”; „We Now Know Exactly How Much…” */
+export const sciFi = md => mondatok(md).filter(m => /\b(?:only seen in|straight out of|like something from) (?:science fiction|sci-fi)\b|\bwe now know exactly how\b/i.test(m));
 /** Ugyanaz a „Ha már használod” felirat kétszer, vagy egy bent felejtett „(as a second note)”. */
 export function kettosCimke(md) {
   const c = [...torzs(md).matchAll(/^\s*[-*] \*\*([^*\n]+?):?\*\*:?\s*(\((?:as )?an? (?:second|extra|additional|third) (?:note|point|tip)\))?/gm)];
@@ -850,6 +858,10 @@ export function allitasJelzesek(md, linkek, forras) {
   j('SCOPE_WIDER', csodaIgeret(md), "This is an empty promise. Delete it:");
   j('SCOPE_WIDER', regiBevezetes(md, forras), "The rollout in this line ended months ago. Say that it has finished, and drop the \"check again later\" advice:");
   j('SCOPE_WIDER', ujKartya(md), "NVIDIA 50 Series cards need PyTorch 2.7, and this package has an older one. Warn the reader:");
+  j('SCOPE_WIDER', forditottEredmeny(md), "The survey number went down and the article turns it into good news. State the drop as it is:");
+  j('SCOPE_WIDER', legnagyobbak(md, forras), "The source does not say this record or prediction. Delete it:");
+  j('SCOPE_WIDER', tesztelokKapjak(md, forras), "The source says only Insiders (early testers) get this for now. Tell the reader:");
+  j('SCOPE_WIDER', sciFi(md), "This is hype, not a fact from the source. Delete it:");
   j('SCOPE_WIDER', tagabbIdoszak(md, forras), 'The source gives this for Cyber Week only, not for the whole holiday season:');
   j('SCOPE_WIDER', kimaradtKorlat(md, forras), 'The source says what its numbers leave out. Add one sentence on it:');
   j('SCOPE_WIDER', elmaradtJovahagyas(md, forras), 'The source says it asks for permission before such actions. Add that:');
