@@ -18,7 +18,7 @@ import { illeszt, pillanat } from './reel-vilagok.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const DEMO_MAPPA = ROOT + 'shared/reel-demo/';
-const BESZELO = { ut: ROOT + 'website/assets/promo/vago/tiszta.jpg', vag: { left: 92, top: 352, width: 896, height: 476 } };
+const BESZELO = { ut: ROOT + 'website/assets/promo/vago/tiszta.jpg', vag: { left: 92, top: 352, width: 896, height: 446 } };
 const X = 90, SZ = 820, AB_Y = 560, AB_H = 730, R = 40;            // az ablak: 820 × 730 (a képek aránya 1024 × 912)
 const ZARO = { kep: 'Try it free', url: 'aiworldhq.com/creators', mond: 'Try it free in our Creator Workshop, at aiworldhq dot com.' };
 
@@ -31,7 +31,7 @@ export const DEMOK = {
     { kep: 'Add a new one', mond: 'Then add a new one.' }, ZARO] },
   video: { szin: { hat: '#1b1033', sz: '#ffffff', jel: '#ffd23f', jelSz: '#1b1033' }, tabla: [
     { kep: 'Too many pauses?', mond: 'Too many pauses in your video?' },
-    { kep: 'Cut them in one go', mond: 'Our free editor finds them, and cuts them out.' },
+    { kep: 'Cut them out', mond: 'Our free editor finds them, and cuts them out.' },
     { kep: 'Add captions', mond: 'It writes the captions for you.' },
     { kep: 'Tap a word to fix it', mond: 'Tap any word to fix it.' }, ZARO] },
   siraly: { szin: { hat: '#0b6e6e', sz: '#ffffff', jel: '#ffd23f', jelSz: '#0b3b3b' }, cel: [0.505, 0.755], kozel: 1.55, tabla: [
