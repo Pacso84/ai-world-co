@@ -99,6 +99,30 @@ p('nem-menti-a-csevegest', ["The assistant won't save this for you automatically
 p('legjobban-reagalnak', ["Teachers respond best to questions that sound like teamwork."], ["Questions that sound like teamwork make for a calmer talk."]);
 p('rendezd-a-listat-lista-nelkul', ["Sort the list into must invite, could invite and skip this year."], ["Here is my list: [first names or initials]. Sort it into must invite, could invite and skip this year."]);
 p('legtobben-kihagyjak', ["This is the step most home cooks forget, and it's where most scaled-up failures come from."], ["A pan that is too full can overflow."]);
+p('ausztral-helyszin', ["I'm moving from a two-bedroom unit in Parramatta to a house.", "The AI cannot book removalists."], ["I'm moving from a two-bedroom apartment in Columbus, Ohio."]);
+p('legtobbet-sporolja', ["This is the step that saves the most money and keeps your fridge from filling up."], ["This step keeps you from buying things twice."]);
+p('ismeros-hang-gyorsabban', ["Kids settle faster when a familiar voice does the reading."], ["Skim it first, then read it aloud yourself."]);
+p('percek-husz-helyett', ["Save a prompt so your weekly task takes two minutes instead of twenty."], ["Save a prompt so you don't write the same request again every week."]);
+p('megosztott-link-nyilvanos', ["Some assistants also have a **Share** button (a link icon) that lets you send the story to yourself."], ["Some assistants also have a **Share** button (a link icon) that lets you send the story. Anyone who has the link can view it."]);
+
+// FORDÍTÁS: a magyar/spanyol olvasónak ne adjunk angolul begépelendő kérést (2027-01-02: az esti mese cikke hat helyen
+// „make it 3 minutes instead of 5”-féle mondatot diktált). Csak útmutató; a zárójeles fordítással ellátott angol parancs jó.
+{
+  const ANGOL_KERES = /(?<![\p{L}])(?:type|írd(?: be| hozzá| ezt)?|írj|kérd meg|kérdezd meg|beírhatod|mondatot|escribe|dile[^"“„«\n]{0,25}|añade[^"“„«\n]{0,25}|pide)\s*:?\s*\*{0,2}["“„«](?:make|rewrite|use|please|tell|write|keep|can|could|show|explain|only|add|give|summarize|list)\b[^"”»\n]{4,}["”»](?!\s*\()/giu;
+  const talal = s => [...String(s || '').matchAll(ANGOL_KERES)].map(m => m[0].slice(0, 90));
+  assert.equal(talal('Ha rövidebbre vágod, írd: "make it 3 minutes instead of 5".').length, 1);
+  assert.equal(talal('Si lo quieres en rima, type "rewrite it as a rhyming poem."').length, 1);
+  assert.equal(talal('Ha rövidebbet kérsz, írd ezt: „Rövidítsd a felére.”').length, 0);
+  const TD = new URL('../content/translations/', import.meta.url);
+  const rossz = readdirSync(TD).filter(f => f.startsWith('ARTICLE_GUIDE_') && f.endsWith('.json')).flatMap(f => {
+    const j = JSON.parse(readFileSync(new URL(encodeURIComponent(f), TD), 'utf-8'));
+    return ['hu', 'es'].flatMap(ny => talal(j[ny]).map(x => f + ' ' + ny + ': ' + x));
+  });
+  assert.deepEqual(rossz, [], 'angolul begépelendő kérés a magyar/spanyol útmutatóban');
+}
+p('harom-cimet-ellenoriz', ["Fix it by checking at least three titles against a library catalog.", "You'll know it worked when you have confirmed at least three titles."], ["Fix it by checking each title against a library catalog."]);
+p('regeny-statisztika', ["These are the three big chunks almost every novel uses.", "This is the part of the outline most beginners skip.", "Romance and thriller novels tend to be shorter."], ["This part is easy to skip."]);
+p('kezirat-beallitas-nelkul', ["**Sharing unpublished work without checking privacy.** Your draft is valuable."], ["Turn off **Improve the model for everyone** first.\n\n**Sharing unpublished work without checking privacy.** Check the setting."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
