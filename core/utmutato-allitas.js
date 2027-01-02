@@ -208,6 +208,15 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'sokaknak-bevalik', mi: "forrás nélkül állítja, hogy a legtöbb embernek vagy cégnek mi válik be, vagy mi a gyorsabb",
     uz: "No source measures this. Offer it as a simple pattern, without the claim about many people:",
     fn: md => mind(md, /\bmany people do best with\b|\bmost small businesses answer the same\b|\busually faster and more effective to give the AI\b/i) },
+  { id: 'mi-kezeld-bizalmasan', mi: "azt sugallja, hogy az MI-nek írt „kezeld bizalmasan” kérés megvédi a bemásolt adatot",
+    uz: "Asking an AI to keep text private does not protect it. Tell the reader to remove the details first:",
+    fn: md => mind(md, /\bplease keep (?:them|this|it|these) (?:private|confidential|secret)\b/i) },
+  { id: 'sablon-mentes-a-csevegesbe', mi: "a csevegésbe írt „mentsd el sablonként” kérést mutatja mentésnek, vagy az egyfeladatos szabályt az általános utasítások közé teteti",
+    uz: "A chat message is not a saved template. Keep the prompt in a note or a project:",
+    fn: md => mind(md, /["“]Save this as a template:|\bcustom instructions area\b[^\n]*\bpaste your [\w-]+ rules there\b/i) },
+  { id: 'eskuvoi-beszed-hossz', mi: "forrás nélkül mond ideális hosszt a legtöbb esküvői beszédre",
+    uz: "No source measures this. Tell the reader to ask the couple or the host how much time they have:",
+    fn: md => mind(md, /\bmost (?:wedding )?speeches land best between\b|\bminutes is plenty for most weddings\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 
