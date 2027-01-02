@@ -26,7 +26,7 @@ import { ask } from '../../core/ai-router.js';
 import {
   titleLooksUntranslated, bodyLooksUntranslated, masNyelven,
   FAIL, shouldRetryTranslation, retryTokenFrame, RETRY_WAIT_MS, looksLikePromptLeak,
-  idegenIrasBeszivargas, hozzatoldottSajat
+  idegenIrasBeszivargas, hozzatoldottSajat, kimaradtBekezdes
   , angolValasztKer, cimbolEltuntNev, elveszettGombok, tobbszavasGombok, funkcioNevek, modNevek, menuUtak, forditottArany, mindenkinekTulzas, angolBirtokos
 } from '../../core/translation-guard.js';
 import { rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from '../../core/fordito-szoparok.js';   // 12-31: ismert félrefordítások
@@ -225,6 +225,7 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
     return { reason: FAIL.FOREIGN_SCRIPT, cost: r.costUsd || 0 };
   }
   // HOZZÁTOLDOTT SAJÁT ÚTMUTATÓ (2026-12-28): „a guide” ≠ „útmutatónk”
+  if (kimaradtBekezdes(parts.body, body)) return { reason: FAIL.MISSING_PARAGRAPH, cost: r.costUsd || 0 };
   if (hozzatoldottSajat(parts.body, body)) return { reason: FAIL.OWN_GUIDE, cost: r.costUsd || 0 };
   // ANGOLT KÉRŐ PÉLDAKÉRÉS (2026-12-31): „in plain English” → az olvasó nyelvén
   if (angolValasztKer(parts.body, body)) return { reason: FAIL.ENGLISH_ASK, cost: r.costUsd || 0 };

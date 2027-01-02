@@ -62,6 +62,12 @@ p('asszisztens-nem-lat-elot', ["The assistant cannot see live schedules or ticke
 p('duckai-csak-helyben', ["DuckDuckGo says these chats are stored locally on your device, not on its servers, so they may not appear on a different device."], ["By default, these chats are stored locally on your device. The optional **Sync & Backup** keeps an encrypted copy on a DuckDuckGo server."]);
 p('csak-abbol-amit-beirsz', ["Check opening hours and transit times yourself before you go, because the chat only works from what you type."], ["Check opening hours yourself, because the AI's answers can be wrong or out of date. The AI only knows what you tell it about your child."]);
 p('ket-perc-teljes-ido', ["- **Total time:** about 15 to 20 minutes\nThat's it: in two minutes you'll have a real plan to work from."], ["- **Total time:** about 5 minutes\nIn five minutes you'll have a real plan to work from."]);
+p('kitalalt-levelsorrend', ["Long, angry emails get triaged to the bottom of the pile.", "Short, factual ones get answered first.", "The reader has 200 other emails."], ["A short, factual email is easier to act on than a long, angry one."]);
+p('regisztracio-nelkul-mi', ["Copy the line items into any AI assistant. No app, no signup, no jargon."], ["Copy the line items into any AI assistant. A free account is enough."]);
+p('harom-resz-igazolja', ["If those three match what the assistant told you, the rest of the summary is very likely accurate."], ["If those three match, that's a good sign, but check every other clause you rely on too."]);
+p('kartyavita-hatarido', ["A chargeback is a normal consumer right, not an aggressive move, but it should usually be a last step after you've tried to resolve things directly."], ["A chargeback is a normal consumer right. In the US, the bank must receive your written notice no later than 60 days after the first statement."]);
+p('valtozas-egy-szamlabol', ['Group these charges into fees, taxes, and anything that changed from my last bill: [paste your bill lines here].'], ["Group these charges. This month's lines: [paste them here]. Last month's lines: [paste them here]."]);
+p('frissites-uj-beszelgetes', ["If you can't find it, just refresh the page or close and reopen the app — most assistants start you on a blank conversation by default."], ["If you can't find it, go back to the assistant's start page."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

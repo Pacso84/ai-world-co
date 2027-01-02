@@ -154,6 +154,24 @@ export const UTMUTATO_SZABALYOK = [
     uz: "This contradicts the guide's own Total time line. Drop the number of minutes:",
     fn: md => { const o = +(String(md).match(/Total time:?\*{0,2}:?\s*(?:about |around |roughly )?(\d+)/i) || [])[1], SZ = { one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10 };
       return o ? mind(md, /\bin (?:about |under |just )?(?:one|two|three|four|five|ten|\d+) minutes?,? you(?:'ll| will) have\b/i).filter(m => { const n = m.match(/\bin (?:about |under |just )?(\w+) minutes?/i)[1].toLowerCase(); return (SZ[n] || +n) * 2 < o; }) : []; } },
+  { id: 'kitalalt-levelsorrend', mi: "forrás nélkül állítja, milyen sorrendben válaszolnak az ügyfélszolgálatok, vagy hány levelük van",
+    uz: "Nobody published how companies rank emails. Say that a short, factual email is easier to act on:",
+    fn: md => mind(md, /\bemails? get triaged to the bottom\b|\bones? gets? answered first\b|\breader has \d+ other emails\b/i) },
+  { id: 'regisztracio-nelkul-mi', mi: "„nincs app, nincs regisztráció”, miközben MI-asszisztens kell hozzá, amelyhez fiók tartozhat",
+    uz: "Some assistants need an account (for example to attach a file). Do not promise \"no signup\" in a guide that uses an AI assistant:",
+    fn: md => (/\bAI assistant\b/i.test(md) ? mind(md, /\bno app,? no sign-?up\b/i) : []) },
+  { id: 'harom-resz-igazolja', mi: "három rész egyezéséből arra következtet, hogy az egész összefoglaló pontos",
+    uz: "Checking a few sections proves only those sections. Tell the reader to check everything they rely on:",
+    fn: md => mind(md, /\brest of the summary is (?:very |most )?(?:likely |probably )?(?:accurate|correct)\b/i) },
+  { id: 'kartyavita-hatarido', mi: "kártyás visszaterhelést (chargeback) ajánl végső lépésnek, de nem írja meg a 60 napos határidőt",
+    uz: "In the US the bank must receive the written billing error notice within 60 days after it sent the first statement with the error (helpwithmybank.gov). Say so, otherwise waiting can cost the reader this right:",
+    fn: md => (/\b60 days\b/.test(md) ? [] : mind(md, /\bchargeback\b[^.]*\b(?:last step|last resort|consumer right)\b/i)) },
+  { id: 'valtozas-egy-szamlabol', mi: "egyetlen számlából kéri, hogy az asszisztens mondja meg, mi változott az előzőhöz képest",
+    uz: "The assistant cannot see the previous bill. Ask the reader to paste both months:",
+    fn: md => mind(md, /\bchanged from my last bill: \[paste your bill lines here\]/i) },
+  { id: 'frissites-uj-beszelgetes', mi: "azt írja, hogy az oldal frissítése üres beszélgetést nyit; egy megnyitott csevegés frissítés után is ugyanaz marad",
+    uz: "Refreshing an open chat shows the same chat again. Send the reader to the assistant's start page instead:",
+    fn: md => mind(md, /\brefresh the page\b[^.]*\bblank conversation\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 

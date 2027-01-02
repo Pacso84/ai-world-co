@@ -268,6 +268,7 @@ export const HIBA_SZABALYOK = Object.freeze({
   FACT_WRONG: { mi: "kitalált rekord vagy jóslat", or: [F, 'legnagyobbak'], teszt: [FT, 'legnagyobbak'] },
   LIMITS_MISSING: { mi: "nem írja meg, hogy egyelőre csak a tesztelők kapják meg", or: [F, 'tesztelokKapjak'], teszt: [FT, 'tesztelokKapjak'] },
   FACT_WRONG: { mi: "hatásvadász túlzás", or: [F, 'sciFi'], teszt: [FT, 'sciFi'] },
+  TRANSLATION_GAP: { mi: 'a fordításból kimaradt egy bekezdés', or: [T, 'kimaradtBekezdes'], teszt: [TT, 'kimaradtBekezdes'] },
   GUIDE_FACT_WRONG: { mi: 'az útmutató mást állít, mint a hivatalos súgó', or: [U, 'UTMUTATO_SZABALYOK'], teszt: [UT, 'UTMUTATO_SZABALYOK'] },
   DUPLICATE_LABEL: { mi: 'kétszer szereplő pont, bent felejtett jegyzet', or: [F, 'kettosCimke'], teszt: [FT, 'kettosCimke'] },
   PLAN_NOT_NAMED: { mi: 'nem írja meg, kinek (melyik csomagnak) jár', or: ['core/csomag-hiany.js', 'csomagHianyJelzes'], teszt: ['core/csomag-hiany.test.js', 'csomagHianyJelzes'] },

@@ -158,6 +158,7 @@ export const FAIL = {
   DOUBLE_POSTPOSITION: 'kétszer álló magyar névutó („kérésen keresztülük”)',
   HELP_TITLE: 'a megnevezett súgócikk eredeti címe eltűnt a fordításból',
   FOREIGN_SCRIPT: 'kínai/japán/koreai írásjel szivárgott a fordításba',
+  MISSING_PARAGRAPH: 'a fordításból kimaradt egy bekezdés vagy listaelem',
   // 🛡️ 2026-11-24 (csalás-figyelő 7. rész): a csalás-hír példaüzenete széttört, megváltozott benne egy
   // kitalált domain/telefonszám, vagy angolul maradt (core/csalas-sablon.js forditasEgyezik)
   SCAM_BLOCK: 'a csalás-példaüzenet széttört, megváltozott benne egy cím/szám, vagy angolul maradt'
@@ -323,6 +324,15 @@ export function looksLikePromptLeak(text) {
   const s = String(text || '');
   if (!s) return false;
   return LEAK_PATTERNS.some(re => re.test(s));
+}
+
+// KIMARADT BEKEZDÉS (2027-01-02): a spanyol számlareklamációs cikk 4. lépéséből hiányzott a „ha nem tudod, mit kérj” bekezdés — a hossz-kapu
+// (35%) ekkorát nem lát. Szakaszonként (## cím) számolja a nem üres sorokat; eltérő szakaszszámra nem ítél. 1066 élő fordításon: 1 valódi
+// hiba + 1 szándékosan átdolgozott magyar cikk.
+const szakaszSorok = md => String(md || '').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '').split(/\n(?=## )/).map(s => s.split('\n').filter(l => l.trim() && !/^#/.test(l)).length);
+export function kimaradtBekezdes(eredeti, forditas) {
+  const e = szakaszSorok(eredeti), f = szakaszSorok(forditas);
+  return e.length !== f.length ? 0 : e.reduce((a, n, i) => a + Math.max(0, n - f[i]), 0);
 }
 
 /** Érdemes-e AZONNAL, ugyanabban a futásban újrapróbálni? */

@@ -392,4 +392,23 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   assert.deepEqual(rossz, [], 'élő fordításban eltűnt terméknév vagy szóhasználati tévedés');
 }
 
+// KIMARADT BEKEZDÉS (2027-01-02): a valódi hibás szakasz (billing-complaint, 4. lépés, es)
+{
+  const { kimaradtBekezdes } = await import('./translation-guard.js');
+  const en = "Intro.\n\n## Step 4 — Ask for one specific resolution\nNow make one clear ask.\n\nIf you're not sure what to ask for, the safest default is a **refund of the specific amount in question**.\n\n💬 Example: refund.\n";
+  assert.equal(kimaradtBekezdes(en, 'Intro.\n\n## Paso 4: pide una solución específica\nAhora haz una sola petición clara.\n\n💬 Ejemplo: reembolso.\n'), 1);
+  assert.equal(kimaradtBekezdes(en, 'Intro.\n\n## Paso 4\nAhora haz una sola petición clara.\n\nSi no sabes qué pedir, pide el reembolso.\n\n💬 Ejemplo: reembolso.\n'), 0);
+  const ag = readFileSync(new URL('../agents/translator/agent.js', import.meta.url), 'utf-8');
+  assert.ok(FAIL.MISSING_PARAGRAPH && shouldRetryTranslation(FAIL.MISSING_PARAGRAPH) && ag.includes('FAIL.MISSING_PARAGRAPH'), 'nincs bekötve');
+  // szándékos: a magyar cikk a magyar felülethez van igazítva (ott nincs „Help me write”)
+  const SZANDEKOS = ['hu use-gemini-in-gmail-to-draft-replies-that-still-sound-like-you'];
+  const { readdirSync, existsSync } = await import('node:fs'), rossz = [];
+  const T = new URL('../content/translations/', import.meta.url), A = new URL('../content/articles/', import.meta.url);
+  for (const f of readdirSync(T).filter(f => f.endsWith('.json') && existsSync(new URL(encodeURIComponent(f), A)))) {
+    const t = JSON.parse(readFileSync(new URL(encodeURIComponent(f), T), 'utf-8')), a = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8'));
+    for (const l of ['hu', 'es']) { const k = l + ' ' + a._meta?.slug; if (t[l] && !SZANDEKOS.includes(k) && kimaradtBekezdes(a.article_markdown, t[l])) rossz.push(k); }
+  }
+  assert.deepEqual(rossz, [], 'élő fordításból kimaradt egy bekezdés');
+}
+
 console.log('✅ translation-guard.test: minden átment');
