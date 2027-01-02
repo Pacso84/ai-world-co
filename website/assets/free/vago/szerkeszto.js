@@ -23,6 +23,7 @@ import {
 import { darabLista, darabIgazit, lejatszasiLista, listaHossz, kockaRacs } from './szerkeszto-idovonal.js';
 import { renderel } from './kodolo.js';
 import { mentes } from './mentes.js';
+import { szamol } from './szamlalo.js';
 import { ebrenTart, ebrenEngedd } from './ebren.js';
 import { idosavLetrehoz } from './idosav.js';
 import { darabokLetrehoz } from './darabok.js';
@@ -294,7 +295,7 @@ async function fajlBetolt(file) {
   if (v.hiba) { figyelmeztet('fajl', v.hiba); return; }   // a nyitott videó és a szerkesztés megmarad
   reset(st.file ? ujBeall() : st.beall);    // amit a látogató fájl ELŐTT állított be, az megmarad
   Object.assign(st, { file, hosszS: v.hossz, figy: { hianyos: serult.ujFajl(v) } });
-  el.app.dataset.allapot = 'kesz';
+  el.app.dataset.allapot = 'kesz'; szamol('video:nyit');
   el.nev.textContent = file.name;
   el.nev.title = file.name;
   el.rav.hidden = ravZarva;
@@ -472,10 +473,10 @@ async function renderMenet(kor) {
 function alapNev() { return st.file.name.replace(/\.[^.]+$/, '') || 'video'; }
 function letoltesNev() { return alapNev() + '-cut.mp4'; }
 
-el.letolt.addEventListener('click', () => { lezar(); if (letoltheto()) mentes(render.kesz.blob, letoltesNev()); else ujraProba(); });
+el.letolt.addEventListener('click', () => { lezar(); if (letoltheto()) { mentes(render.kesz.blob, letoltesNev()); szamol('video:kesz'); } else ujraProba(); });
 el.megoszt.addEventListener('click', () => {
   lezar();
-  if (letoltheto()) navigator.share({ files: [render.kesz.fajl] }).catch(() => { /* a látogató megszakította vagy a böngésző nem engedte */ });
+  if (letoltheto()) navigator.share({ files: [render.kesz.fajl] }).then(() => szamol('video:kesz')).catch(() => { /* a látogató megszakította vagy a böngésző nem engedte */ });
 });
 
 // ── fájlválasztás, új fájl, behúzás ─────────────────────────────────────────────────

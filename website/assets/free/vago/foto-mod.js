@@ -11,6 +11,7 @@ import { osszerak, szinez, eltol, tagit, vanFeny, attetszo, FENY_ALAP } from './
 import { tortenetUj, tortenetLep, tortenetVissza, tortenetElore, tortenetAtir, vanVissza, vanElore } from './szerkeszto-mag.js';
 import { ablakNezetLetrehoz, KERESO } from './ablak-nezet.js';
 import { mentes } from './mentes.js';
+import { szamol } from './szamlalo.js';
 import { ebrenTart, ebrenEngedd } from './ebren.js';
 import { valasztoBillentyuk, valasztoJelol } from './valaszto.js';
 
@@ -526,6 +527,7 @@ export async function megnyit(file, visszahivasok) {
   panelMutat('reszek', true);
   alkalmaz();
   folytat();
+  szamol('foto:nyit');
   // user 12-30: „egy 5 éves is tudja kezelni”, telefonon is „legyen automatikus” → a fő téma, majd a kép összes tárgya magától megvan.
   // Csak a bekapcsolt adattakarékos mód állítja meg: ott semmi nem töltődik le kérés nélkül.
   const net = navigator.connection || {};
@@ -557,8 +559,8 @@ async function keszFajl() {
     return new File([blob], (st.file.name.replace(/\.[^.]+$/, '') || 'photo') + '-edit' + (png ? '.png' : '.jpg'), { type: tipus });
   } catch (e) { console.warn('[foto] mentés:', e); dolgozik(null); uzen(T.hiba.ment); return null; }
 }
-$('fmLetolt').addEventListener('click', async () => { const f = await keszFajl(); if (f) mentes(f, f.name); });
-$('fmMegoszt').addEventListener('click', async () => { const f = await keszFajl(); if (f) navigator.share({ files: [f] }).catch((e) => { if (mentesVart && e.name === 'NotAllowedError') uzen(T.allapot.megosztUjra); }); });   // hosszú várás után a böngésző új koppintást kér
+$('fmLetolt').addEventListener('click', async () => { const f = await keszFajl(); if (f) { mentes(f, f.name); szamol('foto:kesz'); } });
+$('fmMegoszt').addEventListener('click', async () => { const f = await keszFajl(); if (f) navigator.share({ files: [f] }).then(() => szamol('foto:kesz')).catch((e) => { if (mentesVart && e.name === 'NotAllowedError') uzen(T.allapot.megosztUjra); }); });   // hosszú várás után a böngésző új koppintást kér
 try { $('fmMegoszt').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) { /* nincs megosztás */ }
 $('fmInApp').hidden = !/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 

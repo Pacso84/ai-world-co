@@ -379,6 +379,7 @@ async function indit({ ua = 'Mozilla/5.0 Chrome/150', mobil = false, gpu = false
       }); }`),
     './olvaso.js': adat(`export const hossz = (i) => i.computeDuration(); export const hianyos = async (i) => !!i.f.hianyos; export const egyKocka = async (s, o, t) => { __v.mintak.push(t); if (__v.mintaVar) await __v.mintaVar; if (__v.rossz === 'minta') throw new Error('minta');
       const { width: w, height: h } = o, a = __v.arnyalat; return { width: w, height: h, getContext: () => ({ getImageData: () => ({ data: Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => (i % 4 === 3 ? 255 : a[(i >> 2) % a.length])) }) }) }; };`),   // a VALÓDI: szerkeszto-olvaso.test.js
+    './szamlalo.js': adat('export function szamol(j) { (__v.jelek = __v.jelek || []).push(j); }'),
     './mentes.js': adat('export function mentes(blob, nev) { __v.mentesek.push({ blob, nev }); }'),
     './felirat-rajz.js': adat('export function feliratRajzol() {}'),
     './lib/mediabunny.min.mjs': adat(`export const ALL_FORMATS = []; export class BlobSource { constructor(f) { this.f = f; } }
@@ -511,6 +512,7 @@ t('🎬 fájl → kész állapot azonnal, csendek az idősávon, haladás a gomb
   assert.equal(v.zarak, 0, 'kész: a képernyő-zár elengedve');
   v.$('szLetolt').click();
   assert.equal(v.mentesek[0].nev, 'sajat.video-cut.mp4');
+  assert.deepEqual([...new Set(v.jelek)], ['video:nyit', 'video:kesz'], 'a névtelen számláló a megnyitást és a letöltést jelzi');
   v.ablak.beforeunload({ preventDefault() { assert.fail('szerkesztés nélkül nem kérdez'); } });
 });
 

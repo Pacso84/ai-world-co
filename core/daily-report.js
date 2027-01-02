@@ -44,6 +44,7 @@ import { potlasSor } from './buffer-potlas.js';
 import { riportSor as fbRiportSor } from './fb-link-guard.js';
 import { tesztSor } from './test-guard.js';
 import { pdfLetoltesSor } from './pdf-download.js';
+import { szerkHasznalatSor } from './szerkeszto-hasznalat.js';   // 📊 01-02
 import { bevaltSor, EXPORT_HIBA } from './bevalt-jelzes.js';   // 👍 „Bevált?” 10-23
 import { partnerKattintasSor } from './affiliate.js';
 import { riportSor as duplikacioSor } from './duplikacio-or.js';   // 🧬 2027-01-01
@@ -1218,6 +1219,9 @@ async function main() {
         // 👍 „BEVÁLT?” (10-23): a promptok alatti jelzés; csend, ha 7 napja 0
         const bevalt = bevaltSor(exp.__fbp);
         if (bevalt) lines.push(bevalt);
+        // 🎬 SZERKESZTŐ-HASZNÁLAT (01-02): névtelen darabszám; csend, ha 7 napja 0
+        const szerkH = szerkHasznalatSor(exp.__szk);
+        if (szerkH) lines.push(szerkH);
         const affSor = partnerKattintasSor(exp.__aff);
         if (affSor) lines.push(affSor);
         const total = (cs.chat || 0) + (cs.mail || 0);
