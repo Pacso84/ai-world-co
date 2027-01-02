@@ -83,6 +83,11 @@ p('sokaknak-bevalik', ["Many people do best with \"thank them, say no, and stop.
 p('mi-kezeld-bizalmasan', ["💬 Example: \"Here are three emails I wrote. Please keep them private and use them only to learn my writing style.\""], ["💬 Example: \"Here are three emails I wrote, with names and numbers removed.\" Asking the AI to keep something private does not protect it."]);
 p('sablon-mentes-a-csevegesbe', ["💬 Example: \"Save this as a template: Fix only spelling, punctuation, and grammar.\"", "Some assistants also let you keep standing instructions in a project or custom instructions area, so check whether yours offers one, and paste your pass-one rules there if it does."], ["💬 Example of a note to keep: \"Pass one: Fix only spelling, punctuation, and grammar.\""]);
 p('eskuvoi-beszed-hossz', ["Most wedding speeches land best between 3 and 7 minutes, so ask for a structure that fits that window.", "Three minutes is plenty for most weddings."], ["Ask the couple or the host how much time you have, then ask for a structure that fits."]);
+p('szamlaszam-az-mi-nek', ["Keep all dates, names, addresses, account numbers, and amounts exactly as they appear — do not round or reformat them."], ["Keep all dates, names, and amounts exactly as they appear.", "Cover account numbers before you share the text."]);
+p('vezetes-kozben-diktalas', ["Never use hands-free typing while driving unless it is safe and legal where you live."], ["Don't follow these steps while driving, because they need you to tap and read the screen."]);
+p('kitalalt-dupla-koppintas', ["Some assistants ask you to tap it twice the first time."], ["Look for a button that says to submit."]);
+p('legtobben-kihagyjak', ["This is the step most people skip — and it's the one that saves you from missing a deadline.", "These are the items AI most often mistypes or \"smooths over.\""], ["This step helps you catch a deadline."]);
+p('mindent-kijelol-egy-reszhez', ["This method is called chunking. You might need to use keyboard shortcuts (Ctrl+A then Ctrl+C on Windows)."], ["This method is called chunking. Drag your mouse over the section, then press Ctrl+C.", "Copy the whole document with Ctrl+A then Ctrl+C."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

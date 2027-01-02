@@ -217,6 +217,21 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'eskuvoi-beszed-hossz', mi: "forrás nélkül mond ideális hosszt a legtöbb esküvői beszédre",
     uz: "No source measures this. Tell the reader to ask the couple or the host how much time they have:",
     fn: md => mind(md, /\bmost (?:wedding )?speeches land best between\b|\bminutes is plenty for most weddings\b/i) },
+  { id: 'szamlaszam-az-mi-nek', mi: "a mintautasítás a számlaszámot is beküldeti az MI-nek",
+    uz: "The sample prompt makes readers share account numbers. Tell them to cover those and copy them only from the original:",
+    fn: md => mind(md, /\b(?:keep|preserve|include) all (?:[a-z]+, )*(?:and )?(?:account|IBAN|ID) numbers\b/i) },
+  { id: 'vezetes-kozben-diktalas', mi: "vezetés közben is megengedi a koppintást és olvasást igénylő lépéseket",
+    uz: "These steps need tapping and reading. Tell the reader not to do them while driving:",
+    fn: md => mind(md, /\bwhile driving unless\b/i) },
+  { id: 'kitalalt-dupla-koppintas', mi: "forrás nélkül állítja, hogy egyes asszisztensek kétszeri koppintást kérnek a küldéshez",
+    uz: "No help page says this. Remove it:",
+    fn: md => mind(md, /\bassistants ask you to tap it twice\b/i) },
+  { id: 'legtobben-kihagyjak', mi: "forrás nélkül állítja, hogy egy lépést a legtöbben kihagynak, vagy hogy az MI mit ront el leggyakrabban",
+    uz: "No source measures this. Say why the step matters instead:",
+    fn: md => mind(md, /\bthis is the step most people skip\b|\bthe items AI most often mistypes\b/i) },
+  { id: 'mindent-kijelol-egy-reszhez', mi: "egy rész kimásolásához a mindent kijelölő billentyűparancsot adja (Ctrl+A)",
+    uz: "Ctrl+A selects the whole document. To copy one section, drag over it, then press Ctrl+C:",
+    fn: md => /\bchunk/i.test(md) ? mind(md, /\bCtrl ?\+ ?A then Ctrl ?\+ ?C\b/i) : [] },
   // — ÚJ SZABÁLY IDE —
 ];
 

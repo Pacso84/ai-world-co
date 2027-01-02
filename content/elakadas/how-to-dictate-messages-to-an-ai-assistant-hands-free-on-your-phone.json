@@ -6,8 +6,7 @@
     "enHash": "86c0e3d97b48158aa8d36beabdfa89c8ab5d00f5",
     "forrasok": {
       "https://support.google.com/gemini/answer/15574928": "Make calls & send messages on WhatsApp with the Gemini mobile app on Android",
-      "https://support.google.com/gemini/answer/15574940": "Send messages with the Gemini mobile app on Android",
-      "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone": "1-800-ChatGPT - Calling and Messaging ChatGPT with your phone"
+      "https://support.google.com/gemini/answer/15574940": "Send messages with the Gemini mobile app on Android"
     },
     "en": [
       {
@@ -27,12 +26,6 @@
         "why": "Gemini cannot read or summarize your WhatsApp message history or any messages directly in WhatsApp. Gemini can read or reply to messages in your notifications, including those from WhatsApp.",
         "fix": "In Gemini: Ask Gemini to read or reply to messages in your notifications, including those from WhatsApp. This works only through notifications, not by opening your WhatsApp message history.",
         "source": "https://support.google.com/gemini/answer/15574928"
-      },
-      {
-        "symptom": "The ChatGPT phone line stopped responding partway through the month.",
-        "why": "You can talk to 1-800-ChatGPT for a limited number of minutes each month. OpenAI gives a notice as you approach the limit and tells you when you have reached it.",
-        "fix": "In ChatGPT: You can talk to 1-800-ChatGPT for 30 minutes per month for free (US and CA only). You can continue chatting with ChatGPT by downloading the ChatGPT app at chatgpt.com/download or going to chatgpt.com.",
-        "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
       }
     ],
     "hu": [
@@ -53,12 +46,6 @@
         "why": "A Gemini nem tudja felolvasni vagy összefoglalni a WhatsApp-üzenetelőzményeidet, illetve közvetlenül a WhatsAppban lévő üzeneteket. A Gemini el tudja olvasni az értesítéseidben megjelenő üzeneteket, és válaszolni is tud rájuk, beleértve a WhatsApp-üzeneteket is.",
         "fix": "A Geminiben: Kérd meg a Geminit, hogy olvassa fel vagy válaszolja meg az értesítéseidben megjelenő üzeneteket, beleértve a WhatsApp-üzeneteket is. Ez csak az értesítéseken keresztül működik, a WhatsApp-üzenetelőzmények megnyitásával nem.",
         "source": "https://support.google.com/gemini/answer/15574928"
-      },
-      {
-        "symptom": "A ChatGPT telefonvonala a hónap közepén abbahagyta a válaszadást.",
-        "why": "Az 1-800-ChatGPT szolgáltatással havonta korlátozott számú percig beszélhetsz. Az OpenAI jelzi, ha közeledsz a korláthoz, és azt is, ha elérted.",
-        "fix": "A ChatGPT-ben: Az 1-800-ChatGPT szolgáltatással havonta 30 percig ingyenesen beszélhetsz (csak az Egyesült Államokban és Kanadában). A ChatGPT-vel folytathatod a csevegést a ChatGPT alkalmazás letöltésével a chatgpt.com/download oldalról, vagy a chatgpt.com megnyitásával.",
-        "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
       }
     ],
     "es": [
@@ -79,12 +66,6 @@
         "why": "Gemini no puede leer ni resumir tu historial de mensajes de WhatsApp ni ningún mensaje directamente en WhatsApp. Gemini puede leer o responder a los mensajes de tus notificaciones, incluidos los de WhatsApp.",
         "fix": "En Gemini: Pide a Gemini que lea o responda a los mensajes de tus notificaciones, incluidos los de WhatsApp. Esto solo funciona a través de las notificaciones, no al abrir tu historial de mensajes de WhatsApp.",
         "source": "https://support.google.com/gemini/answer/15574928"
-      },
-      {
-        "symptom": "La línea telefónica de ChatGPT dejó de responder a mitad de mes.",
-        "why": "Puedes hablar con 1-800-ChatGPT durante un número limitado de minutos cada mes. OpenAI te avisa cuando te acercas al límite y cuando lo alcanzas.",
-        "fix": "En ChatGPT: Puedes hablar con 1-800-ChatGPT durante 30 minutos al mes de forma gratuita (solo en EE. UU. y Canadá). Puedes seguir chateando con ChatGPT descargando la aplicación ChatGPT en chatgpt.com/download o accediendo a chatgpt.com.",
-        "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
       }
     ]
   }
