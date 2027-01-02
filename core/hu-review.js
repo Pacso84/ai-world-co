@@ -21,6 +21,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { loadHuChecker } from './hu-dictionaries.js';
 import { extractCandidates } from './hu-spellcheck.js';
+import { gepJavithatja } from './forditas-javito.js';
 import { judgeWords, applyVerdicts, applyFixes, needsReview, emptyStore, BATCH } from './hu-proofread.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,14 +58,26 @@ const magyarFajlok = () => existsSync(TRANS_DIR)
   ? readdirSync(TRANS_DIR).filter(f => f.endsWith('.json')) : [];
 const olvas = f => { try { return JSON.parse(readFileSync(join(TRANS_DIR, f), 'utf-8')); } catch { return null; } };
 
-/** A megítélt hibák javítása MINDEN magyar fordításban. $0, idempotens. */
+/** A fordítás cikkének _meta-ja (ugyanaz a fájlnév); hiányzó vagy sérült cikknél {}. */
+const cikkMeta = f => { try { return JSON.parse(readFileSync(join(ROOT, 'content', 'articles', f), 'utf-8'))._meta || {}; } catch { return {}; } };
+
+/**
+ * A javítandó szöveg, vagy null. 🔒 Ellenőrzött / kézzel javított cikkhez nem nyúl (2027-01-02): egy útmutató szándékosan hibás
+ * angol mintáját („unfortunatly”, „realy”) kétszer is kijavította, így a „két elütés van benne” mondat értelmét vesztette.
+ */
+export function huJavitas(hu, meta, store) {
+  if (!hu || !gepJavithatja(meta)) return null;
+  const r = applyFixes(hu, store);
+  return r.fixed.length ? r : null;
+}
+
+/** A megítélt hibák javítása minden magyar fordításban, az ellenőrzött cikkek kivételével. $0, idempotens. */
 function javit(store) {
   let erintett = 0, csere = 0;
   for (const f of magyarFajlok()) {
     const d = olvas(f);
-    if (!d?.hu) continue;
-    const r = applyFixes(d.hu, store);
-    if (!r.fixed.length) continue;
+    const r = huJavitas(d?.hu, cikkMeta(f), store);
+    if (!r) continue;
     d.hu = r.text;
     writeFileSync(join(TRANS_DIR, f), JSON.stringify(d, null, 2), 'utf-8');
     erintett++; csere += r.fixed.length;

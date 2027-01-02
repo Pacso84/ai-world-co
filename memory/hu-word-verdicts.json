@@ -143,6 +143,7 @@
     "alvóhangok",
     "alügynökként",
     "alügynököket",
+    "amellé",
     "amért",
     "amögött",
     "anamorphikus",
@@ -2655,6 +2656,7 @@
     "ramenest",
     "randomok",
     "readyplayer",
+    "realy",
     "rebranding-projektet",
     "recents",
     "receptadagok",
@@ -3359,6 +3361,7 @@
     "tárgysoron",
     "társaságod",
     "társaságodnak",
+    "távokra",
     "távolságok",
     "távolságokat",
     "távolságokkal",
@@ -3392,6 +3395,7 @@
     "ugyanazhoz",
     "ugyanezről",
     "ukat",
+    "unfortunatly",
     "univerális",
     "unokahúgod",
     "unokahúgokat",
@@ -3634,6 +3638,7 @@
     "wordcounter",
     "wordmark",
     "workslop",
+    "workslopnak",
     "wp-admin",
     "xai-fiók",
     "xai-fiókoddal",
@@ -5268,11 +5273,6 @@
       "at": "2026-11-26",
       "mondattal": true
     },
-    "workslopnak": {
-      "correct": "workshopnak",
-      "at": "2026-12-05",
-      "mondattal": true
-    },
     "töltenöd": {
       "correct": "töltened",
       "at": "2026-12-05",
@@ -5337,21 +5337,6 @@
       "correct": "Claude-ról",
       "at": "2026-12-29",
       "kezi": true
-    },
-    "amellé": {
-      "correct": "mellé",
-      "at": "2026-12-30",
-      "mondattal": true
-    },
-    "unfortunatly": {
-      "correct": "unfortunately",
-      "at": "2026-12-30",
-      "mondattal": true
-    },
-    "realy": {
-      "correct": "really",
-      "at": "2026-12-30",
-      "mondattal": true
     },
     "szamla": {
       "correct": "számla",
@@ -7200,11 +7185,6 @@
     "titkosításikulcs-szolgáltatását": {
       "correct": "titkosítási kulcs szolgáltatását",
       "at": "2027-01-01",
-      "mondattal": true
-    },
-    "távokra": {
-      "correct": "távolságra",
-      "at": "2027-01-02",
       "mondattal": true
     }
   },

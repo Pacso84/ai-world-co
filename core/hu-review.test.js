@@ -18,7 +18,7 @@ import assert from 'assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { loadStore, saveStore } from './hu-review.js';
+import { loadStore, saveStore, huJavitas } from './hu-review.js';
 import { applyVerdicts } from './hu-proofread.js';
 
 let pass = 0;
@@ -86,6 +86,21 @@ t('sérült fájlra üres tárat adunk, nem borulunk', () => {
   writeFileSync(utvonal, '{ ez nem json', 'utf-8');
   const v = loadStore(utvonal);
   assert.deepEqual(v, { ok: [], fix: {}, review: {} });
+});
+
+t('🔒 ellenőrzött cikk szándékosan hibás angol mintája érintetlen (Apple-útmutató, 2027-01-02)', () => {
+  const tar = { ok: [], fix: { unfortunatly: { correct: 'unfortunately' }, realy: { correct: 'really' } }, review: {} };
+  const hu = "💬 Példa: `Hello Mrs. Miller, unfortunatly we can't come. I'm realy sorry.`";
+  assert.equal(huJavitas(hu, { ellenorizve_at: '2027-01-01' }, tar), null);
+  assert.equal(huJavitas(hu, { manual_fix_note: '2026-12-30: súgóval összevetve' }, tar), null);
+  assert.match(huJavitas(hu, {}, tar).text, /unfortunately/, 'a nem ellenőrzött cikket továbbra is javítja');
+  assert.equal(huJavitas('', {}, tar), null);
+  const f = JSON.parse(readFileSync(new URL('../content/translations/ARTICLE_GUIDE_apple-intelligence-getting-started.json', import.meta.url), 'utf-8'));
+  assert.match(f.hu, /unfortunatly[^\n]*realy/, 'az élő példa visszaállítva');
+});
+t('📖 helyes szó nem áll a javítandók között', () => {
+  const v = loadStore();
+  for (const w of ['amellé', 'workslopnak', 'unfortunatly', 'realy', 'távokra']) assert.ok(!v.fix[w] && v.ok.includes(w), w);
 });
 
 rmSync(dir, { recursive: true, force: true });
