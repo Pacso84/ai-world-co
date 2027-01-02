@@ -9052,7 +9052,7 @@
       },
       "created_at": "2026-11-13T15:53:23.199Z",
       "horgony": {
-        "at": "2026-12-19T03:38:55.855Z",
+        "at": "2027-01-02T04:36:41.505Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10417,7 +10417,7 @@
         "datum": "2026-12-01"
       },
       "horgony": {
-        "at": "2026-12-19T03:38:55.855Z",
+        "at": "2027-01-02T04:36:41.505Z",
         "ok": false,
         "ok_ok": "nincs illő súgócikk"
       }
@@ -10464,9 +10464,9 @@
       },
       "created_at": "2026-12-02T18:37:01.754Z",
       "horgony": {
-        "at": "2026-12-19T03:38:55.855Z",
+        "at": "2027-01-02T04:36:41.505Z",
         "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
+        "ok_ok": "nincs illő súgócikk"
       }
     },
     {
@@ -11235,11 +11235,11 @@
       "id": "how-to-see-visual-answers-while-talking-to-google-search",
       "company": "Google",
       "tool": "Search",
-      "title": "How to see visual answers while talking to Google Search",
+      "title": "How to talk to Search Live with your camera on and see web links on screen",
       "audience": "both",
       "level": "beginner",
       "angle": "Focus on enabling Search Live with video, asking a question aloud, and viewing the visual responses that appear on screen",
-      "status": "todo",
+      "status": "done",
       "icon": "🆕",
       "source_news": {
         "file": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
@@ -11247,10 +11247,18 @@
       },
       "created_at": "2026-12-11T03:15:50.228Z",
       "horgony": {
-        "at": "2026-12-19T03:38:55.855Z",
-        "ok": false,
-        "ok_ok": "a cikkből nem írható útmutató"
-      }
+        "at": "2027-01-02T04:36:41.505Z",
+        "ok": true,
+        "url": "https://support.google.com/websearch/answer/16329036"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://support.google.com/websearch/answer/16329036",
+          "title": "Have a real-time conversation with Live in Search - Android phone & tablet"
+        }
+      ],
+      "written_at": "2027-01-02T04:37:34.689Z"
     },
     {
       "id": "how-to-make-your-first-song-in-suno-studio-from-a-simple-ide",
@@ -11302,7 +11310,7 @@
       },
       "created_at": "2026-12-12T01:10:12.856Z",
       "horgony": {
-        "at": "2026-12-19T03:38:55.855Z",
+        "at": "2027-01-02T04:36:41.505Z",
         "ok": false,
         "ok_ok": "a cikkből nem írható útmutató"
       }
@@ -11642,7 +11650,12 @@
       "icon": "📚",
       "priority": "balance",
       "proposed_at": "2026-12-23T04:35:12.096Z",
-      "proposed_by": "guide-balance"
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2027-01-02T04:36:41.505Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     },
     {
       "id": "how-to-launch-google-ads-campaigns-directly-from-picsart",
@@ -11912,17 +11925,101 @@
         "datum": "2026-12-28"
       },
       "written_at": "2026-12-28T04:25:51.835Z"
+    },
+    {
+      "id": "how-to-plan-a-one-day-trip-in-your-own-city-with-duck-ai",
+      "company": "DuckDuckGo",
+      "tool": "Duck.ai",
+      "title": "How to Plan a One-Day Trip in Your Own City With Duck.ai",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Describe your interests, how much time you have, and whether you want to walk or use transit, then ask Duck.ai for a simple morning-to-evening plan you can adjust.",
+      "status": "done",
+      "icon": "🗺️",
+      "priority": "balance",
+      "proposed_at": "2027-01-02T04:38:03.014Z",
+      "proposed_by": "guide-balance",
+      "horgony": {
+        "at": "2027-01-02T04:39:02.382Z",
+        "ok": true,
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai"
+      },
+      "sugo_alapu": true,
+      "official_sources": [
+        {
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+          "title": "Duck.ai - DuckDuckGo Help Pages"
+        }
+      ],
+      "written_at": "2027-01-02T04:39:44.132Z"
+    },
+    {
+      "id": "how-to-check-where-an-ai-claim-came-from-using-perplexity-s-",
+      "company": "Perplexity",
+      "tool": "Perplexity",
+      "title": "How to Check Where an AI Claim Came From Using Perplexity's Source Links",
+      "audience": "both",
+      "level": "beginner",
+      "angle": "Use the numbered source links in Perplexity's answers to open the original pages and confirm a claim before you repeat it.",
+      "status": "todo",
+      "icon": "🔎",
+      "proposed_at": "2027-01-02T04:38:36.955Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-talk-to-gemini-out-loud-instead-of-typing-on-your-pho",
+      "company": "Google",
+      "tool": "Gemini",
+      "title": "How to Talk to Gemini Out Loud Instead of Typing on Your Phone",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Use the voice option in the Gemini app to ask questions and get spoken replies, which is handy when your hands are busy.",
+      "status": "todo",
+      "icon": "🎙️",
+      "proposed_at": "2027-01-02T04:38:37.852Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-keep-ongoing-household-research-together-in-a-chatgpt",
+      "company": "OpenAI",
+      "tool": "ChatGPT",
+      "title": "How to Keep Ongoing Household Research Together in a ChatGPT Project",
+      "audience": "personal",
+      "level": "intermediate",
+      "angle": "Group related chats and uploaded files into one ChatGPT project so that a months-long home project stays in one place.",
+      "status": "todo",
+      "icon": "🏠",
+      "proposed_at": "2027-01-02T04:38:40.554Z",
+      "proposed_by": "guide-ideas"
+    },
+    {
+      "id": "how-to-use-gemini-to-spot-warning-signs-in-a-suspicious-text",
+      "company": "Google",
+      "tool": "Gemini",
+      "title": "How to Use Gemini to Spot Warning Signs in a Suspicious Text Message",
+      "audience": "personal",
+      "level": "beginner",
+      "angle": "Paste the text into Gemini, ask it to list the red flags (urgency, odd links, requests for codes or money), then confirm anything important through the official app or number you already use, never the link in the message.",
+      "status": "todo",
+      "icon": "📱",
+      "proposed_at": "2027-01-02T04:39:02.289Z",
+      "proposed_by": "trend-kutato",
+      "priority": "trend",
+      "trend": {
+        "kifejezes": "ai scams",
+        "forras": [
+          "google-javaslat"
+        ],
+        "datum": "2027-01-02"
+      },
+      "horgony": {
+        "at": "2027-01-02T04:39:02.382Z",
+        "ok": false,
+        "ok_ok": "nincs illő súgócikk"
+      }
     }
   ],
   "trend_proba": [
-    {
-      "kifejezes": "gemini prompt for linkedin profile picture",
-      "at": "2026-11-01T03:10:20.277Z"
-    },
-    {
-      "kifejezes": "chatgpt prompt for photo editing",
-      "at": "2026-11-02T03:23:31.371Z"
-    },
     {
       "kifejezes": "how to use gemini notebook",
       "at": "2026-11-03T04:39:08.725Z"
@@ -12046,6 +12143,10 @@
     {
       "kifejezes": "free ai video tools",
       "at": "2026-12-28T04:24:54.681Z"
+    },
+    {
+      "kifejezes": "ai scams",
+      "at": "2027-01-02T04:38:43.817Z"
     }
   ]
 }

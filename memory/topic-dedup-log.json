@@ -1,24 +1,4 @@
 {
-  "2026-11-30": [
-    {
-      "at": "2026-11-30T05:02:17.064Z",
-      "source": "guide-ideas",
-      "rejected": "How to Use Copilot to Sort a Cluttered Outlook Inbox Into Simple Groups",
-      "closest": "How to Triage and Clean Up an Overwhelming Inbox with Copilot",
-      "score": 0.869,
-      "by": "embedding",
-      "unresolved": 0
-    },
-    {
-      "at": "2026-11-30T05:02:27.306Z",
-      "source": "guide-ideas",
-      "rejected": "How to Ask Copilot to Summarize a Long Email Thread in Outlook",
-      "closest": "Turn a long email thread into a 3-bullet summary with Copilot in Outlook",
-      "score": 0.884,
-      "by": "embedding",
-      "unresolved": 0
-    }
-  ],
   "2026-12-02": [
     {
       "at": "2026-12-02T03:14:19.104Z",
@@ -1130,6 +1110,134 @@
       "rejected": "How to Keep the Same Character Looking Consistent Across Several AI Video Clips",
       "closest": "How to Make AI-Generated Images That Look Consistent Across a Set",
       "score": 0.852,
+      "by": "embedding",
+      "unresolved": 0
+    }
+  ],
+  "2027-01-02": [
+    {
+      "at": "2027-01-02T04:38:01.286Z",
+      "source": "guide-balance",
+      "rejected": "How to Plan a Week of Simple Dinners and a Grocery List With Duck.ai",
+      "closest": "Plan a week of family dinners and a matching grocery list with Qwen",
+      "score": 0.625,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:01.295Z",
+      "source": "guide-balance",
+      "rejected": "How to Turn Messy Meeting Notes Into a Short List of Action Items With Duck.ai",
+      "closest": "Turn messy meeting notes into clear action items with ChatRTX",
+      "score": 0.556,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:01.308Z",
+      "source": "guide-balance",
+      "rejected": "How to Summarize a Long Email Thread Before You Reply With Duck.ai",
+      "closest": "How to summarize a long email thread in Apple Mail",
+      "score": 0.571,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:03.815Z",
+      "source": "guide-balance",
+      "rejected": "How to Build a Household Chore Checklist Everyone Can Follow With Duck.ai",
+      "closest": "How to Make a Shared Household Chore Schedule With AI",
+      "score": 0.83,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2027-01-02T04:38:34.272Z",
+      "source": "guide-ideas",
+      "rejected": "How to Plan a Week of Dinners From the Food You Already Have With Gemini",
+      "closest": "How to Use Gemini to Plan a Week of Simple Dinners From Food You Already Have",
+      "score": 1,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:35.890Z",
+      "source": "guide-ideas",
+      "rejected": "How to Decode Confusing School Letters by Asking Claude Plain-English Questions",
+      "closest": "How to Understand a Confusing Letter or Notice in Plain English",
+      "score": 0.838,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2027-01-02T04:38:36.963Z",
+      "source": "guide-ideas",
+      "rejected": "How to Turn a Photo of Handwritten Notes Into Typed Text With ChatGPT",
+      "closest": "How to turn a messy photo of handwritten notes into clean text",
+      "score": 0.571,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:36.971Z",
+      "source": "guide-ideas",
+      "rejected": "How to Practice Job Interview Questions With Claude Before the Real Call",
+      "closest": "Practice job interview questions with Qwen before the real interview",
+      "score": 0.833,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:38.928Z",
+      "source": "guide-ideas",
+      "rejected": "How to Write a Birthday Message for a Coworker in Your Own Words With Copilot",
+      "closest": "How to write heartfelt birthday cards, wedding toasts and thank-you notes with C",
+      "score": 0.868,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2027-01-02T04:38:38.936Z",
+      "source": "guide-ideas",
+      "rejected": "How to Build a Packing Checklist for Any Trip in Minutes With ChatGPT",
+      "closest": "How to Ask Gemini to Build a Packing List for Any Trip, Step by Step",
+      "score": 0.6,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:39.860Z",
+      "source": "guide-ideas",
+      "rejected": "How to Set Up a Claude Project With Your Own Instructions and Files",
+      "closest": "How to Start Your First Claude Task on a Folder of Files, Step by Step",
+      "score": 0.856,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2027-01-02T04:38:40.561Z",
+      "source": "guide-ideas",
+      "rejected": "How to Organize a Long Research Project Into Spaces in Perplexity",
+      "closest": "How to Use Perplexity Projects (Formerly Spaces) to Organize Your Research",
+      "score": 0.667,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:42.294Z",
+      "source": "guide-ideas",
+      "rejected": "How to Turn Rough Notes Into a First Draft in Google Docs With Gemini",
+      "closest": "How to start a new Google Docs document with Gemini’s built-in help for beginner",
+      "score": 0.87,
+      "by": "embedding",
+      "unresolved": 0
+    },
+    {
+      "at": "2027-01-02T04:38:42.303Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use Claude to Compare Two Versions of a Document and List the Changes",
+      "closest": "How to Ask Claude to Compare Two Versions of a Document and Explain Changes",
+      "score": 0.714,
+      "by": "feladat"
+    },
+    {
+      "at": "2027-01-02T04:38:43.525Z",
+      "source": "guide-ideas",
+      "rejected": "How to Use Microsoft 365 Copilot in Outlook to Sort a Busy Inbox",
+      "closest": "How to Turn On Prioritize My Inbox with Copilot in Outlook, Step by Step",
+      "score": 0.888,
       "by": "embedding",
       "unresolved": 0
     }

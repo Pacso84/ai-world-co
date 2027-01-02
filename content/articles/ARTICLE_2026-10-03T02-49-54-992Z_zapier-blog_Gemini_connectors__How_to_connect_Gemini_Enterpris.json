@@ -42,24 +42,28 @@
     "image_at": "2026-10-03T03:11:13.011Z",
     "seo": {
       "keywords": [
-        "google gemini tools",
-        "gemini google ai tools",
-        "gemini connectors",
-        "gemini skills replace gems",
-        "google vids captions",
-        "gemini zapier connector"
+        "google gemini enterprise connectors",
+        "gemini enterprise app connectors",
+        "gemini enterprise connectors list",
+        "gemini enterprise 3p connectors",
+        "gemini enterprise salesforce connector",
+        "gemini enterprise jira sharepoint",
+        "gemini enterprise admin connectors"
       ],
-      "seo_title": "Gemini Enterprise Connectors, Skills and Vids Captions",
-      "meta_description": "Gemini Enterprise can reach CRMs and other work apps through connectors. Who can use them, what replaces Gems, and what changed in Google Vids captions.",
+      "seo_title": "Google Gemini Enterprise Connectors Explained",
+      "meta_description": "Gemini Enterprise connectors let staff read from Salesforce, Jira, or SharePoint, and sometimes act in them. The normal Gemini app lacks them.",
       "keresesek": [
-        "google gemini tools list",
-        "google gemini tools api",
-        "gemini google software",
-        "gemini google ai tools"
+        "gemini enterprise connectors list",
+        "gem ideas",
+        "google gemini enterprise connectors",
+        "gemini enterprise app connectors",
+        "gemini enterprise 3p connectors"
       ],
+      "cel": "google gemini enterprise connectors",
       "v": 2,
+      "iro": 3,
       "eles": true,
-      "optimised_at": "2027-01-01T12:08:21.110Z"
+      "optimised_at": "2027-01-02T04:43:51.810Z"
     },
     "social": true,
     "social_at": "2026-10-03T03:22:36.721Z",
@@ -69,7 +73,8 @@
       "SCOPE_WIDER",
       "FACT_WRONG"
     ],
-    "ellenorizve_at": "2027-01-01"
+    "ellenorizve_at": "2027-01-01",
+    "fact_verified_at": "2027-01-02T04:47:58.516Z"
   },
   "article_markdown": "---\ntitle: \"Gemini Enterprise Connectors, Skills, and New Google Vids Captions\"\nsubtitle: \"Which Gemini connects to your company apps, what replaces Gems, and what changed in Google Vids.\"\ncategory: \"ai-news\"\naudience: \"both\"\nread_time_minutes: 4\ntags: [\"google\", \"gemini\", \"workspace\", \"productivity\", \"google-vids\"]\n---\n\n# Gemini Enterprise Connectors, Skills, and New Google Vids Captions\n\n> **In short:** Connectors let Gemini Enterprise read from work apps such as Salesforce, Jira, or SharePoint, and sometimes act in them. Gemini Enterprise is a separate, paid company product, so you won't find these connectors in the normal Gemini app. Google Workspace also got skills, better AI voices, and freely styled captions in Google Vids.\n\nTwo things are easy to mix up here, because both are called Gemini. One is the app you use with your own Google account. The other is Gemini Enterprise, which a company buys and its IT team runs.\n\n## Which Gemini connects to what\n\n- **The normal Gemini app** has **Connected Apps**. They link your own accounts, such as Gmail or Spotify. You can use them with any Google account, though some of the linked services need their own subscription.\n- **Gemini Enterprise** has **connectors**. They link the company's systems, for example its customer database, its project tool, or its help desk. There are more than 100 of them.\n\n## How connectors work in a company\n\nAn administrator turns them on and signs in to each system. After that, employees ask questions in the Gemini Enterprise app. Gemini shows each person only what that person is already allowed to see.\n\nConnectors work in two ways:\n\n- **Reading:** Gemini looks something up, such as a customer's last message.\n- **Acting:** with some apps, Gemini can also create a task, send a message, or update a record.\n\nIf an app isn't on the list, the company can add its own connector. Zapier, which wrote the guide behind this section, also offers one that reaches thousands of other apps.\n\n## Skills take over from Gems\n\n**Skills** are saved instructions that Gemini can use again in any chat. They're replacing Gems, the earlier version of the same idea. They came to the Gemini app first and started arriving in Workspace apps in November 2026. Google says it will turn the Gems that are left into draft skills in 2027.\n\n## What's new in Google Vids\n\n- **Voices:** AI voiceovers and talking avatars now use a newer Gemini speech model, which Google says sounds more natural and expressive.\n- **Captions:** you can choose the font, the position on the screen, and the way captions move. Before, there was one fixed style.\n\n## What this means for you\n\n- **If you use Gemini with your own account:** look at Connected Apps. Connectors aren't meant for you.\n- **If you work at a company:** ask your IT team which Gemini you have before you plan anything around connectors.\n- **If you have Gems you like:** save their instructions as skills when you have time.\n- **If you make videos:** open an old Google Vids project and try the new caption settings on it.\n\n## Wrap-up\n\nBefore you follow any Gemini tip at work, check which product it's about. If the instructions mention connectors and an admin console, they're for Gemini Enterprise.\n",
   "original_title": "Gemini connectors: How to connect Gemini Enterprise to the rest of your tech stack"

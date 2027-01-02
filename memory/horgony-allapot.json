@@ -1,17 +1,12 @@
 {
-  "at": "2027-01-01T05:03:01.595Z",
+  "at": "2027-01-02T04:39:15.138Z",
   "probak": 2,
-  "sikeres": 0,
+  "sikeres": 1,
   "sikertelen": [
     {
-      "cim": "How to Use Claude to Practice a Job Interview and Get Honest Feedback",
-      "eszkoz": "Claude",
+      "cim": "How to Use Gemini to Spot Warning Signs in a Suspicious Text Message",
+      "eszkoz": "Gemini",
       "ok": "nincs illő súgócikk"
-    },
-    {
-      "cim": "How to Use Copilot Agents for a Simple Multi-Step Task Without Losing Track",
-      "eszkoz": "Microsoft Copilot",
-      "ok": "a cikkből nem írható útmutató"
     }
   ]
 }

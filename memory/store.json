@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "AI World rétegzett memória (hot/warm/cold, salience decay).",
-    "updated": "2027-01-01T16:22:56.805Z"
+    "updated": "2027-01-02T04:40:38.440Z"
   },
   "items": [
     {
@@ -12,8 +12,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:24:53.845Z",
-      "lastAccessed": "2027-01-01T16:22:56.805Z",
-      "accessCount": 457,
+      "lastAccessed": "2027-01-02T04:40:38.440Z",
+      "accessCount": 458,
       "salience": 1,
       "tier": "hot"
     },
@@ -25,8 +25,8 @@
         "design-rule"
       ],
       "created": "2026-06-22T19:33:18.784Z",
-      "lastAccessed": "2027-01-01T16:22:56.805Z",
-      "accessCount": 454,
+      "lastAccessed": "2027-01-02T04:40:38.440Z",
+      "accessCount": 455,
       "salience": 1,
       "tier": "hot"
     },
@@ -55,8 +55,8 @@
         "design-rule"
       ],
       "created": "2026-06-28T19:44:51.115Z",
-      "lastAccessed": "2027-01-01T16:22:56.805Z",
-      "accessCount": 447,
+      "lastAccessed": "2027-01-02T04:40:38.440Z",
+      "accessCount": 448,
       "salience": 1,
       "tier": "hot"
     },
@@ -268,10 +268,10 @@
         "guide"
       ],
       "created": "2026-08-17T00:45:58.307Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 324,
-      "salience": 0.49962568055555556,
-      "tier": "warm",
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 326,
+      "salience": 0.7996256805555556,
+      "tier": "hot",
       "repeats": 70,
       "lastRepeat": "2026-12-27T04:00:42.543Z"
     },
@@ -285,10 +285,10 @@
         "guide"
       ],
       "created": "2026-08-04T01:30:37.157Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 5,
-      "salience": 0.49962568055555556,
-      "tier": "warm",
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 7,
+      "salience": 0.7996256805555556,
+      "tier": "hot",
       "repeats": 2,
       "lastRepeat": "2026-09-18T02:19:11.435Z"
     },
@@ -319,10 +319,10 @@
         "guide"
       ],
       "created": "2026-07-03T20:07:15.490Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 138,
-      "salience": 0.49962568055555556,
-      "tier": "warm",
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 140,
+      "salience": 0.7996256805555556,
+      "tier": "hot",
       "repeats": 2,
       "lastRepeat": "2026-08-12T01:18:04.060Z"
     },
@@ -353,8 +353,8 @@
         "guide"
       ],
       "created": "2026-08-21T00:53:02.248Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 389,
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 391,
       "salience": 1,
       "tier": "hot",
       "repeats": 26,
@@ -416,10 +416,10 @@
         "guide"
       ],
       "created": "2026-09-03T02:26:59.942Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 3,
-      "salience": 0.49962568055555556,
-      "tier": "warm"
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 5,
+      "salience": 0.7996256805555556,
+      "tier": "hot"
     },
     {
       "id": "m1788525370922412",
@@ -443,10 +443,10 @@
         "guide"
       ],
       "created": "2026-09-09T02:09:22.187Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 215,
-      "salience": 0.49962568055555556,
-      "tier": "warm",
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 217,
+      "salience": 0.7996256805555556,
+      "tier": "hot",
       "repeats": 6,
       "lastRepeat": "2026-12-19T03:40:50.010Z"
     },
@@ -503,8 +503,8 @@
         "guide"
       ],
       "created": "2026-11-20T04:54:59.482Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 111,
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 113,
       "salience": 1,
       "tier": "hot",
       "repeats": 1,
@@ -550,10 +550,12 @@
         "guide"
       ],
       "created": "2027-01-01T05:03:46.910Z",
-      "lastAccessed": "2027-01-01T16:21:58.435Z",
-      "accessCount": 1,
+      "lastAccessed": "2027-01-02T04:39:15.650Z",
+      "accessCount": 4,
       "salience": 1,
-      "tier": "hot"
+      "tier": "hot",
+      "repeats": 1,
+      "lastRepeat": "2027-01-02T04:37:51.348Z"
     }
   ],
   "lastDecay": "2027-01-01"

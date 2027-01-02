@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-plan-a-one-day-trip-in-your-own-city-with-duck-ai",
+    "company": "DuckDuckGo",
+    "tool": "Duck.ai",
+    "icon": "🗺️",
+    "level": "beginner",
+    "source_news": null,
+    "official_sources": [
+      {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+        "title": "Duck.ai - DuckDuckGo Help Pages"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2027-01-02T04:39:44.130Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.005163,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "published_at": "2027-01-02T04:39:58.342Z",
+    "slug": "how-to-plan-a-one-day-trip-in-your-own-city-with-duck-ai-step-by-step",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1124
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, specific guide that gives beginners actionable steps with example prompts and practical warnings; reader leaves with a usable plan, not just a concept.",
+      "_aiCost": 0.0035208,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "image_v": 2,
+    "image_at": "2027-01-02T04:40:22.032Z",
+    "seo": {
+      "keywords": [
+        "how to plan a day trip",
+        "plan a day trip in my city",
+        "one day trip itinerary",
+        "day trip planner AI",
+        "how to plan a trip by yourself",
+        "Duck.ai trip planning",
+        "plan a day in the city with AI"
+      ],
+      "seo_title": "How to Plan a Day Trip in Your City With Duck.ai",
+      "meta_description": "Duck.ai can draft a one-day city plan, then you adjust it with follow-up messages. The sample day covers about six hours, food, parks and a bus ride.",
+      "keresesek": [
+        "how to plan a day trip",
+        "how to plan a trip by yourself",
+        "how to plan a travel trip"
+      ],
+      "cel": "how to plan a day trip",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2027-01-02T04:40:38.139Z"
+    },
+    "fact_verified_at": "2027-01-02T04:47:16.484Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Plan a One-Day Trip in Your Own City With Duck.ai, Step by Step\"\nsubtitle: \"Describe your interests, time and how you like to get around, then turn Duck.ai's first draft into a morning-to-evening plan you can change.\"\ncategory: \"guide\"\naudience: \"personal\"\ncompany: \"DuckDuckGo\"\ntool: \"Duck.ai\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"duck-ai\", \"travel\", \"planning\"]\n---\n\n# How to Plan a One-Day Trip in Your Own City With Duck.ai, Step by Step\n\n> **In short:** You can ask Duck.ai to draft a morning-to-evening plan for one day in your own city, then change it with follow-up messages until it fits. The free models are available without a paid plan. Check opening hours and transit times yourself before you go, because the chat only works from what you type.\n\nBy the end of this guide, you will have a rough schedule for one day in your own city, written by Duck.ai from the details you give it. It's for anyone with a free day and not enough time to research every stop. Our sample day is a Saturday with about six hours, a love of food and parks, and a plan to walk as much as possible and use the bus for the longer hops.\n\n## Before you start\n\n- **Your city and your interests.** Have two or three things you enjoy ready, such as food, museums, parks or shopping.\n- **Free or paid:** Duck.ai's free models are available to use. DuckDuckGo says subscribers on its Plus and Pro plans get additional, more advanced models. You don't need a subscription to follow this guide, but check the official Duck.ai help center for what each plan includes and what it costs.\n- **Total time:** about 15 to 20 minutes, plus a few minutes for any optional extras.\n\n## Step 1 — Open Duck.ai\n\nOpen Duck.ai directly in your browser. If you prefer, you can start from a DuckDuckGo search and use the Duck.ai option to ask a follow-up question. Look for a **Duck.ai button** on the results page if you're using search.\n\nGoing there directly gives you a clean chat, which is the best place for a longer planning conversation. Click or tap inside the message box to start typing.\n\n## Step 2 — Describe your day\n\nType a message that gives Duck.ai the details it needs. The more specific you are, the fewer changes you'll need later. Tell it the city, your interests, how many hours you have and how you want to get around.\n\nA better request names the missing details: where you are, what you enjoy, how long you have and whether you'll walk or take transit.\n\n💬 Example: \"Plan a one-day trip in [your city] for me. I like [two or three interests], I have about [number] hours, and I'll be mostly [walking or taking transit]. Give me a simple plan from morning to evening.\"\n\n## Step 3 — Ask for a timeline\n\nSend a second message asking the plan to be laid out as a timeline. Without this, you may get a list of ideas with no sense of order or travel time.\n\n💬 Example: \"Lay this out as a timeline, with one activity per block and a rough travel time between each stop.\"\n\nRead the draft carefully. Check that the stops are near each other, that the morning isn't overloaded, and that nothing falls into the middle of the night.\n\n## Step 4 — Change the plan with follow-up questions\n\nUse follow-up messages to adjust one part at a time. Name the part you want to change and say what you want instead. Keeping each request small makes it easier to see what changed.\n\n💬 Example: \"Replace the afternoon activity with something indoors, and keep it close to [your neighborhood].\"\n\nIf the whole plan is rewritten, send a shorter message that names only the one block you want changed.\n\n## Step 5 — Keep or remove the chat\n\nDuck.ai has a feature called **Recent Chats** that lets you return to past conversations. DuckDuckGo says these chats are stored locally on your device, not on its servers, so they may not appear on a different device. Look for Recent Chats in the Duck.ai interface to find your plan again.\n\nYou can pin up to five chats to the top of your Recent Chats list for quick access. Pinned chats are also protected from the **Fire Button** within Duck.ai. You can delete a single chat individually, or use the Fire Button to clear recent chats. Pin your trip plan before you clear anything, so it isn't lost by accident.\n\n## Common mistakes\n\n- **Trusting the times and details without checking.** A chat can suggest a museum or café, but it can't confirm today's opening hours or bus timings for you. Check those on the venue's website or your transit app before you leave home.\n- **Sending one vague message and stopping.** The first draft is a starting point. Fix it by naming the exact block you want to change, such as \"Swap the lunch stop for a place with outdoor seating.\"\n- **Losing the plan on a different device.** Recent Chats are stored on the device where the conversation happened. Copy the final timeline into your notes app or a message to yourself if you plan to use it on your phone later.\n\n## What this means for you\n\n- This works best as a first draft for a day you already have in mind. It can help you sort ideas into a sensible order, but it doesn't replace your own judgment about what you actually enjoy.\n- Ask it to cut and simplify, not only to add.\n- Some models and features may require a paid plan. If you want more advanced options, check the official Duck.ai help center for the current details.\n\n## Try it now\n\nOpen Duck.ai and send the message from Step 2 using your own city and two of your interests. Read the first draft and send one follow-up asking it to change the afternoon. That's it: in two minutes you'll have a real plan to work from.",
+  "original_title": "How to Plan a One-Day Trip in Your Own City With Duck.ai"
+}
