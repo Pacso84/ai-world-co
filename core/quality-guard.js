@@ -101,7 +101,8 @@ function strip(s) { return (s || '').trim().replace(/^["']+|["']+$/g, '').trim()
 //   2) név-térkép: a 2026-07-12-i nagytakarítás ismert döntései
 //   3) FULLFORM-csonkolás: "Hugging Face Spaces" → "Hugging Face" (jövőállóan)
 //   4) cégnév-előtag levágása — DE generikus maradék ("LLM", "AI") esetén nem
-const PAIR_ALIAS = { 'github|copilot': 'GitHub Copilot' };
+// 2027-01-02: az író a Google Search-útmutatóhoz csonka „Search” nevet adott (köznév, besorolatlan) → a teljes név
+const PAIR_ALIAS = { 'github|copilot': 'GitHub Copilot', 'google|search': 'Google Search' };
 const NAME_ALIAS = {
   'nvidia chatrtx': 'ChatRTX', 'microsoft copilot': 'Copilot',
   'qwen chat': 'Qwen', 'claude projects': 'Claude',

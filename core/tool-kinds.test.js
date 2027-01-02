@@ -23,6 +23,7 @@ import {
   KINDS, KIND_ORDER, DEFAULT_KIND, TOOL_KINDS,
   kindOf, isClassified, isAssistant, unclassified, scanGuideToolNames
 } from './tool-kinds.js';
+import { canonicalChip } from './quality-guard.js';
 
 let pass = 0;
 const t = (name, fn) => { fn(); pass++; console.log('  ✅ ' + name); };
@@ -120,6 +121,14 @@ t('🔒 MINDEN megjelent útmutató cége/eszköze BE VAN SOROLVA', () => {
   const hianyzoEszkoz = unclassified(tools);
   assert.deepEqual(hianyzoEszkoz, [],
     'BESOROLATLAN ESZKÖZ egy megjelent útmutatóban → vedd fel a core/tool-kinds.js-be: ' + hianyzoEszkoz.join(', '));
+});
+
+t('🔒 a csempére RÖVIDÍTETT név is be van sorolva (canonicalChip) — a Google „Search” (2027-01-02), Meet, Docs, Family Link esete', () => {
+  assert.equal(canonicalChip('Google Search', 'Google'), 'Google Search');
+  assert.equal(canonicalChip('Search', 'Google'), 'Google Search');
+  const l = JSON.parse(readFileSync(new URL('../website/tool-links.json', import.meta.url), 'utf-8'));
+  const rovid = Object.entries(l.ceg_eszkozok).flatMap(([ceg, m]) => Object.keys(m).map(n => canonicalChip(n, ceg)));
+  assert.deepEqual(unclassified(rovid), [], 'a csempén megjelenő rövid név nincs a core/tool-kinds.js-ben');
 });
 
 t('🔒 MINDEN ismert eszköznév (website/tool-links.json) be van sorolva — MÉG a megjelenés ELŐTT', () => {

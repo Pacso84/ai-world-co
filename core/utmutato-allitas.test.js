@@ -93,6 +93,12 @@ p('csirke-hofok-nelkul', ["Here's what I have:\nFreezer: 4 chicken thighs.\nPlan
 p('ai-nem-latja-az-idojarast', ["The AI does not know today's weather, opening hours or prices where you live.", "The AI can't see today's weather, opening hours or current prices."], ["Opening hours and prices in an AI answer can be out of date."]);
 p('gyerekprofil-altalanos-utasitasba', ["If you see something similar in the settings or sidebar, paste your profile there."], ["If yours has projects, make one for these explanations and paste your profile there."]);
 p('legtobben-kihagyjak', ["Then ask a second question that many people skip: which part was simplified too much?"], ["Then ask a second question: which part was simplified too much?"]);
+p('sutopor-csokkentett-szorzo', ["Fix: scale these by 75–90% of your factor, then taste.", "Use about 70% of the calculated amount, then taste at the end."], ["Fix: multiply it by the same factor as the flour."]);
+p('ausztral-helyszin', ["Whether you're heading to the Blue Ridge Mountains, the Grampians or the Kimberley, planning a trip takes time.", "Food needs to survive a car boot."], ["Whether you're heading to the Blue Ridge Mountains, the Ozarks or the Sierra Nevada, planning takes time."]);
+p('nem-menti-a-csevegest', ["The assistant won't save this for you automatically, so you need to do it manually."], ["The chat usually stays in your history, but you may have no signal at the campsite."]);
+p('legjobban-reagalnak', ["Teachers respond best to questions that sound like teamwork."], ["Questions that sound like teamwork make for a calmer talk."]);
+p('rendezd-a-listat-lista-nelkul', ["Sort the list into must invite, could invite and skip this year."], ["Here is my list: [first names or initials]. Sort it into must invite, could invite and skip this year."]);
+p('legtobben-kihagyjak', ["This is the step most home cooks forget, and it's where most scaled-up failures come from."], ["A pan that is too full can overflow."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
