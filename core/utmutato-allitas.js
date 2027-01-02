@@ -280,6 +280,21 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'kezirat-beallitas-nelkul', mi: "kiadatlan kézirat beillesztését kéri, de nem mondja meg, hol kapcsolható ki a tanításra való felhasználás",
     uz: "Say where the training setting is (ChatGPT: Settings > Data controls > Improve the model for everyone) before the reader pastes an unpublished draft:",
     fn: md => /Improve the model for everyone/.test(md) ? [] : mind(md, /\b(?:sharing|pasting) unpublished work\b/i) },
+  { id: 'hosszu-szoveg-mind-elolvassa', mi: "azt ígéri, hogy az AI a túl hosszú szöveget is biztosan végigolvassa",
+    uz: "AI tools have a length limit. Tell the reader to send long text in parts or as a file:",
+    fn: md => mind(md, /\bthe AI can still read it all\b|\bvery long, don't worry\b/i) },
+  { id: 'nehany-jo-valasz-utan-bizhatsz', mi: "azt tanácsolja, hogy néhány helyes válasz után a többit már ne ellenőrizze az olvasó",
+    uz: "A few correct answers don't prove the next one. Have the reader open the source for every answer they rely on:",
+    fn: md => mind(md, /\byou can trust the pattern\b/i) },
+  { id: 'nem-kuld-emlekeztetot', mi: "azt állítja, hogy az AI-asszisztens nem küldhet emlékeztetőt, pedig a ChatGPT-ben vannak ütemezett feladatok",
+    uz: "ChatGPT has scheduled tasks (help.openai.com article 10291617). Say a plain chat won't remind you, but some assistants have a feature for it:",
+    fn: md => mind(md, /\bAI (?:will not|won't) send reminders\b/i) },
+  { id: 'keep-kepszoveg', mi: "a Google Keep „Grab image text” lépését tanítja, amelyhez nincs hivatalos súgó",
+    uz: "Google Keep Help doesn't document this. Use the Google Drive steps (support.google.com/drive/answer/176692) instead:",
+    fn: md => mind(md, /\bGrab image text\b/i) },
+  { id: 'heti-orak-megtakaritas', mi: "azt állítja, hogy az AI heti több óra munkát spórol, mérés nélkül",
+    uz: "Nobody measured this. Leave the time claim out:",
+    fn: md => mind(md, /\bsave you hours of [a-z ]*work every (?:single )?week\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 

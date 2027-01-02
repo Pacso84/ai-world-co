@@ -123,6 +123,11 @@ p('megosztott-link-nyilvanos', ["Some assistants also have a **Share** button (a
 p('harom-cimet-ellenoriz', ["Fix it by checking at least three titles against a library catalog.", "You'll know it worked when you have confirmed at least three titles."], ["Fix it by checking each title against a library catalog."]);
 p('regeny-statisztika', ["These are the three big chunks almost every novel uses.", "This is the part of the outline most beginners skip.", "Romance and thriller novels tend to be shorter."], ["This part is easy to skip."]);
 p('kezirat-beallitas-nelkul', ["**Sharing unpublished work without checking privacy.** Your draft is valuable."], ["Turn off **Improve the model for everyone** first.\n\n**Sharing unpublished work without checking privacy.** Check the setting."]);
+p('hosszu-szoveg-mind-elolvassa', ["If the text looks too long for the box, don't worry; the AI can still read it all.", "If the text is very long, don't worry."], ["A very long transcript may not fit in one message."]);
+p('nehany-jo-valasz-utan-bizhatsz', ["Once you've confirmed a few answers, you can trust the pattern and spot-check the rest."], ["Open the page for every answer you plan to rely on."]);
+p('nem-kuld-emlekeztetot', ["The AI will not send reminders or sync with your apps unless you use a separate tool."], ["Don't count on a plain chat to remind you."]);
+p('keep-kepszoveg', ["Open the three-dot menu and choose **Grab image text**."], ["Right-click the file, choose **Open with**, then **Google Docs**."]);
+p('heti-orak-megtakaritas', ["AI can save you hours of administrative work every single week."], ["Start with the short practice note below."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
