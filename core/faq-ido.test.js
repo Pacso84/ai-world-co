@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { GYIK_ISMETLO_BE } from './faq-ido.js';
 import { utmutatoE } from './guide-kind.js';
-import { idoigeretek, idoigeretTorzs } from './utmutato-allitas.js';
+import { idoigeretek, idoigeretTorzs, UTMUTATO_SZABALYOK } from './utmutato-allitas.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let pass = 0, bukott = 0;
@@ -41,7 +41,7 @@ t('🔒 a VALÓDI útmutatókban nincs mérés nélküli időígéret (01-02: 32
     const d = JSON.parse(readFileSync(join(AD, f), 'utf-8'));
     if (!utmutatoE(f, d)) continue;
     db++;
-    for (const x of [...idoigeretek(d.article_markdown), ...idoigeretTorzs(d.article_markdown)]) rossz.push(`${d._meta?.slug}: ${x.slice(0, 120)}`);
+    for (const x of [...idoigeretek(d.article_markdown), ...idoigeretTorzs(d.article_markdown), ...UTMUTATO_SZABALYOK.find(x => x.id === 'idoigeret-cim').fn(d.article_markdown)]) rossz.push(`${d._meta?.slug}: ${x.slice(0, 120)}`);
   }
   assert.ok(db > 200, 'gyanúsan kevés útmutató: ' + db);
   assert.deepEqual(rossz, []);

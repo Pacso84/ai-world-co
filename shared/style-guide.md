@@ -159,7 +159,7 @@ Az útmutató szerkezete: `guide-quality-rules.md`. A heti összefoglalóé: a d
 ## 3b. ÍGÉRET-FEDEZET — amit a cím ígér, azt a szöveg adja meg
 
 **Ez a szabály MINDEN cikkre vonatkozik, bármelyik agent írja.** Akkor lép életbe, ha a cím vagy a felvezető azt ígéri,
-hogy az olvasó **meg tud csinálni** valamit: „How to…", „in five minutes", „Set up…", „step by step".
+hogy az olvasó **meg tud csinálni** valamit: „How to…", „Set up…", „step by step".
 
 ### Ilyenkor KÖTELEZŐ
 

@@ -450,7 +450,8 @@ OTHER RULES:
 
 4b. IF YOUR ARTICLE PROMISES INSTRUCTIONS, YOU MUST DELIVER THEM.
    This applies whenever the title or hook promises the reader will be able to
-   DO something ("How to…", "Try X in five minutes", "Set up…", "Your first…").
+   DO something ("How to…", "Set up…", "Your first…").
+   Never promise a time in the title or hook ("in 10 minutes"): nobody measured it.
    A reader who came for instructions and got a general overview feels misled —
    this is the single most common complaint about our articles.
    In that case ALL of the following are mandatory:
@@ -579,8 +580,7 @@ REMEMBER:
 - Teaching + friendly + explanatory tone; explain every technical term
 - "## What this means for you" heading is mandatory; its content follows only from this story (no stock reader types)
 - Markdown output with YAML frontmatter (as in the system prompt)
-- 250-700 words, no padding — BUT if you promise instructions (a "How to…" / "Try X in five
-  minutes" style piece), rule 4b applies instead: ${HOWTO_RANGE} words with 4-7 real,
+- 250-700 words, no padding — BUT if you promise instructions (a "How to…" / "Set up…" style piece), rule 4b applies instead: ${HOWTO_RANGE} words with 4-7 real,
   numbered steps. Promise only what you deliver.
 
 OFFICIAL SOURCE (your fact base):
@@ -886,8 +886,7 @@ RULES (still apply):
 - Stay on the SAME news as the original title: "${String(rejectedData.original_title || '').slice(0, 160)}". Never turn it into a general overview of the product ("What X actually does") — we already have those. If a claim is disputed, keep only what the official source says about this news and make the article shorter.
 - Mandatory "## What this means for you" heading; 1-3 points that follow only from this story, no stock reader types, no wrap-up that repeats the article.
 - Markdown output with YAML frontmatter (title, subtitle, category, audience, read_time_minutes, tags).
-- 250-700 words, no padding — UNLESS the article promises instructions ("How to…", "Try X in
-  five minutes", "Set up…"). Then it MUST deliver them: ${HOWTO_RANGE} words with 4-7
+- 250-700 words, no padding — UNLESS the article promises instructions ("How to…", "Try X", "Set up…"). Then it MUST deliver them: ${HOWTO_RANGE} words with 4-7
   separate numbered steps ("## Step 1 — …"), each up to 140 words, saying what to
   tap and WHERE, what the reader will SEE, a copy-ready 💬 example where it
   applies, and a "You'll know it worked when…" check only where the result is not obvious;

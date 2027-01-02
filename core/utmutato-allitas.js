@@ -407,6 +407,9 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'idoigeret-torzs', mi: "mérés nélkül időre ígér eredményt vagy beállítást a folyó szövegben",
     uz: "Nobody measured how long this takes. Drop the time and keep the rest of the sentence:",
     fn: md => idoigeretTorzs(md) },
+  { id: 'idoigeret-cim', mi: "a cím mérés nélkül időre ígéri az eredményt („in 10 Minutes”)",
+    uz: "Nobody measured the time in this title. Remove it from the title and the H1:",
+    fn: md => String(md || '').split('\n').filter(x => /^(?:title:|# )/.test(x) && /\b(?:in|within|under) (?:(?:about|under|just|only|less than) )?(?:\d+ |a few |one |two |three |five |ten |fifteen |twenty |thirty )?(?:minutes?|seconds)\b/i.test(x)) },
   // — ÚJ SZABÁLY IDE —
 ];
 

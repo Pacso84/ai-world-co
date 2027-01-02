@@ -161,6 +161,8 @@ p('idoigeret-elokeszulet', ["## Before you start\n- A phone.\n- About 15 minutes
 p('idoigeret-elokeszulet', ["## Before you start\n- A phone.\n- About three minutes the first time.\n\n## Step 1 — Go\nx"], ["## Before you start\n- A phone.\n\n## Step 1 — Go\nx"]);
 p('idoigeret-torzs', ["The entire process takes 30-60 minutes.", "Setup takes about five minutes.", "You'll have a first draft in under two minutes.", "This optional extra takes about 5 more minutes to set up.", "Plan on about 30 minutes.", "Spend about 30 minutes on your memories and an outline.", '---\nsubtitle: "You can build a budget in under 15 minutes."\n---\nText.'],
   ["According to the help center, creating the clip takes a few minutes.", "This may take a few minutes.", "You'll know it worked when you can read the whole plan in under two minutes.", "💬 Example: You can cook it in 30 minutes.", "Say \"Alexa, set a timer for five minutes.\""]);
+p('idoigeret-cim', ['---\ntitle: "How to Summarize a Long YouTube Video in 60 Seconds with Any AI"\n---\nx', "# How to Clean Up a Messy Old Word Document with Copilot in Ten Minutes", "# Build a stronger CV in minutes with AI"],
+  ["# Getting Started with ChatGPT: Your First 15 Minutes", "# How to Ask Duck.ai for a Five-Minute Presentation Outline, Step by Step", "# Turn your Zoom call into meeting minutes with Grok"]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

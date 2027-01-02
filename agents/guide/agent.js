@@ -847,7 +847,7 @@ NOT (a quicker way, a case where it fails), and what to do with the result. Do N
 stock labels "In everyday life", "For your business or work", "If you're just getting started".
 
 ## Try it now
-One concrete action the reader can take in the next 2 minutes.
+One small, concrete action the reader can take right away.
 
 Write ${HOWTO_RANGE} words. Output ONLY the markdown — no commentary.`;
 
