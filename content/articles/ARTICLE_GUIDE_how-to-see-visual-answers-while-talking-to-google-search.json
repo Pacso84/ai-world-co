@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "type": "guide",
+    "rules_version": 2,
+    "guide_topic_id": "how-to-see-visual-answers-while-talking-to-google-search",
+    "company": "Google",
+    "tool": "Search",
+    "icon": "🆕",
+    "level": "beginner",
+    "source_news": {
+      "file": "ARTICLE_2026-12-11T03-11-04-201Z_google-ai-blog_Search_Live_adds_new_visual_responses_for_your_voi.json",
+      "title": "Search Live adds new visual responses for your voice conversations."
+    },
+    "official_sources": [
+      {
+        "url": "https://support.google.com/websearch/answer/16329036",
+        "title": "Have a real-time conversation with Live in Search - Android phone & tablet"
+      }
+    ],
+    "sugo_alapu": true,
+    "trend": null,
+    "extra_slot": null,
+    "written_at": "2027-01-02T15:02:58.726Z",
+    "writer_provider": "openrouter",
+    "writer_model": "anthropic/claude-haiku-5.5",
+    "writer_cost_usd": 0.0047706,
+    "source_id": "guide",
+    "source_name": "AI World Guide",
+    "source_link": "",
+    "status": "published",
+    "rejected_at": "2027-01-02T04:37:51.332Z",
+    "auto_check": {
+      "passed": true,
+      "issues": [],
+      "wordCount": 1198
+    },
+    "ai_review": {
+      "overall_score": 9,
+      "clarity_score": 9,
+      "decision": "PASS",
+      "issues": [],
+      "verdict": "Clear, friendly guide with specific examples, reasonable time estimates, and actionable steps that will help everyday readers use Search Live with confidence. No clichés, US spelling verified, structure complete with What this means for you.",
+      "_aiCost": 0.0035052,
+      "_provider": "openrouter",
+      "_model": "minimax/minimax-m2.7",
+      "_attempts": 1
+    },
+    "reason": "Kitalált vagy nem igazolható mondatok: 5",
+    "can_retry": true,
+    "rework_attempts": 1,
+    "reworked_from": "REJECTED_GUIDE_how-to-see-visual-answers-while-talking-to-google-search.json",
+    "requeued_unchanged": false,
+    "published_at": "2027-01-02T15:03:18.449Z",
+    "slug": "how-to-talk-to-search-live-with-your-camera-on-and-see-web-links-on-sc",
+    "image_v": 2,
+    "image_at": "2027-01-02T15:03:42.516Z",
+    "seo": {
+      "keywords": [
+        "google search live",
+        "how to use google live",
+        "google search live app",
+        "how to do google live",
+        "google search live camera",
+        "how does google live work",
+        "google search live ai mode"
+      ],
+      "seo_title": "How to Use Search Live in the Google App",
+      "meta_description": "Open the Google app, tap Live below the Search bar, then tap Video to show Search your camera view. Helpful web links can appear while you listen.",
+      "keresesek": [
+        "google search live",
+        "google search live ai mode",
+        "how to use google live",
+        "google search live app",
+        "how does voice search work",
+        "what is live search",
+        "google search live camera",
+        "how do i turn on voice search on google",
+        "how to do google live",
+        "where does google live",
+        "how does google live work",
+        "google search live ai"
+      ],
+      "cel": "how to use google live",
+      "v": 2,
+      "iro": 3,
+      "eles": true,
+      "optimised_at": "2027-01-02T15:04:05.242Z"
+    },
+    "fact_verified_at": "2027-01-02T15:10:42.860Z"
+  },
+  "article_markdown": "---\ntitle: \"How to Talk to Search Live with Your Camera On and See Web Links on Screen\"\nsubtitle: \"Ask Google a question out loud, show it what you see, and follow the web links on your phone.\"\ncategory: \"guide\"\naudience: \"both\"\ncompany: \"Google\"\ntool: \"Search\"\nlevel: \"beginner\"\nread_time_minutes: 6\ntags: [\"getting-started\", \"google\", \"search-live\", \"camera\", \"voice\"]\n---\n\n# How to Talk to Search Live with Your Camera On and See Web Links on Screen\n\n> **In short:** In the Google app, tap **Live** below the Search bar, speak your question, and tap **Video** to let Search see through your camera. You'll hear spoken answers and can see helpful web links on your screen. It works only in the Google app on Android and iOS, and AI responses may include mistakes, so check anything important.\n\nSearch Live lets you have a back-and-forth voice conversation with Google Search, and you can point your camera at something so Search can see it too. This guide walks you through a first conversation: opening the feature, asking out loud, turning on your camera, following up, and finding the conversation later.\n\n## Before you start\n\n- **The Google app** on an Android phone or tablet, or an iPhone or iPad. Search Live works only inside this app. Update it from your app store if it's out of date.\n- **A microphone and permission for the Google app to use it.** Search Live is a spoken conversation, so it needs to hear you.\n- **Optional, but helpful:** history and personalization turned on in your Google settings. Without it, you can still use AI Mode, but you can't pick up where you left off with earlier searches.\n- **Time:** about 15 minutes, in a quiet spot.\n\nThis guide follows Google's Android help steps.\n\n## Step 1 — Open Search Live\n\nOpen the **Google app**. Below the Search bar at the top, tap **Live**. The first time you do this, follow the on-screen instructions.\n\nWhy start here? The microphone is how Search Live hears your questions. If you haven't allowed it yet, Search Live can't hear you, so it's worth setting up before you ask anything.\n\n## Step 2 — Ask your question out loud\n\nSpeak one clear question, then pause for a second. Name the object and the problem, since specific questions are easier to answer than general ones. Here is an example to try:\n\n💬 Example: \"Why is my [item] making a squeaking noise when I open it?\"\n\nSearch Live answers with spoken audio. If you want to interrupt while it's talking, tap **Wave**. You can use that to add details, ask a follow-up, or change the topic.\n\n## Step 3 — Turn on your camera\n\nTap **Video** to turn on your camera, then point it at the thing you're asking about. Ask your question about what the camera shows:\n\n💬 Example: \"What is this part of my [appliance name] called, and how do I tighten it?\"\n\nSearch Live can see what you show it only after you turn on the camera, which is why this tap matters. When you're done, tap **Video** again to stop sharing.\n\nYou can also start with the camera already on. Open **Google Lens**, then tap **Live** below the shutter button. Your camera turns on automatically, and you can ask your question from there.\n\n## Step 4 — Follow the web links and ask again\n\nListen to the spoken answer. Helpful web links can appear on your screen while you listen. If you'd rather read the answer, turn on **Live Captions** in Settings (from the menu at the top of your screen), and the responses will appear as text.\n\nAsk a follow-up to narrow things down. Name the tool you have and the limit you're working with, as in this example:\n\n💬 Example: \"Thanks. I only have a [tool name] and no screwdriver. Which part should I try first?\"\n\nUse **Mute** to turn off the microphone when you need quiet, and **Unmute** to speak again. Keep in mind that the camera can't keep sharing while the conversation runs in the background, which is covered in the optional step below.\n\n## Step 5 — End the conversation and find it later\n\nWhen you're finished, tap **Exit** to end the conversation.\n\nYour Search Live transcript can be viewed later. Go to **AI Mode history**, in the upper-right corner of AI Mode, to find it. From there you can open a past conversation, delete one thread, or tap **Delete all** to clear your AI Mode history.\n\n## Step 6 (optional) — Keep talking while you use other apps\n\nThis optional extra takes about 5 more minutes to set up.\n\nSearch Live can keep going in the background, so you can use other apps. Below the Search bar, tap **Live**, tap the menu at the top of your screen, then tap **Settings**, and turn on **Continue in background**. If this setting is off, your conversation ends immediately when you swipe up or lock your screen.\n\nTwo limits to know. First, you cannot share your camera while Search Live runs in the background, so turn your camera off before you switch apps. Second, to talk in the background or with your screen locked, you must turn on notifications for Search Live. On an Android phone, open your device's **Settings** app, tap **Notifications**, then **App notifications**, then **Google**. If **All Google Notifications** is off, turn it on. Then scroll to the **Other** section and turn on **Search Live**.\n\n## Common mistakes\n\n- **Expecting the camera to stay on in the background.** It doesn't. After you return to the app or unlock your phone, tap **Video** again to turn the camera back on.\n- **Asking vague questions.** A question like \"Is this good?\" gives Search very little to work with. Name the object, the problem, and what you have on hand, as in the examples above.\n- **Trusting every answer without checking.** AI responses may include mistakes. For anything important, open the web links and check an official source before you act.\n\n## What this means for you\n\nSearch Live is most useful when talking is faster than typing, and when a picture or a link helps. Fixing a household object while you hold a tool, or looking at something in a store, are everyday cases where the camera is the point.\n\nIt's less useful for a quick fact you can type in seconds, or in a place where speaking out loud would be awkward. Also remember the privacy part of Google's instructions: ask permission before you record or include other people in a conversation.\n\n## Try it now\n\nOpen the Google app, tap **Live** below the Search bar, and ask a question about one object in your room. Then tap **Video** and point your camera at it to see how the spoken answer and web links work together.",
+  "original_title": "How to talk to Search Live with your camera on and see web links on screen"
+}
