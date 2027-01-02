@@ -295,6 +295,21 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'heti-orak-megtakaritas', mi: "azt állítja, hogy az AI heti több óra munkát spórol, mérés nélkül",
     uz: "Nobody measured this. Leave the time claim out:",
     fn: md => mind(md, /\bsave you hours of [a-z ]*work every (?:single )?week\b/i) },
+  { id: 'nem-tud-fajlt-nyitni', mi: "azt állítja, hogy az AI-asszisztens nem tud fájlt megnyitni, pedig feltöltött fájlt tud olvasni",
+    uz: "Assistants can read a file you upload. Say it can't see the rest of the file from pasted text alone:",
+    fn: md => mind(md, /\bit cannot open your file\b/i) },
+  { id: 'husz-sorbol-osszesites', mi: "néhány bemásolt sorból kér teljes összesítést, és nem szól, hogy az csak azokra a sorokra igaz",
+    uz: "Say that totals from a pasted sample cover only those rows:",
+    fn: md => /\bcover only those\b/i.test(md) ? [] : mind(md, /\bcopy the header row and the first \d+ rows\b/i) },
+  { id: 'egy-osszeg-egyezik', mi: "egyetlen egyező végösszegből arra következtet, hogy az egész táblázat helyes",
+    uz: "One matching total doesn't prove the rest. Have the reader check a total in each table:",
+    fn: md => mind(md, /\bIf the two match, the table is likely right\b/i) },
+  { id: 'ket-harom-tetel-eleg', mi: "a megosztás előtt csak két-három tételt ellenőriztet",
+    uz: "Have the reader check every item they plan to share:",
+    fn: md => mind(md, /\bspot-check(?:ing)? two or three items every time\b|\bpick two or three action items and spot-check\b/i) },
+  { id: 'legtobben-felrevezet', mi: "forrás nélkül állítja, hogy ez a leggyakoribb hiba vagy félrevezetés",
+    uz: "No source ranks these. Describe what happens instead:",
+    fn: md => mind(md, /\bthe most common way these\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 

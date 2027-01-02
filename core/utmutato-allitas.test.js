@@ -128,6 +128,11 @@ p('nehany-jo-valasz-utan-bizhatsz', ["Once you've confirmed a few answers, you c
 p('nem-kuld-emlekeztetot', ["The AI will not send reminders or sync with your apps unless you use a separate tool."], ["Don't count on a plain chat to remind you."]);
 p('keep-kepszoveg', ["Open the three-dot menu and choose **Grab image text**."], ["Right-click the file, choose **Open with**, then **Google Docs**."]);
 p('heti-orak-megtakaritas', ["AI can save you hours of administrative work every single week."], ["Start with the short practice note below."]);
+p('nem-tud-fajlt-nyitni', ["**What the assistant cannot do:** it cannot open your file, check your data on its own."], ["From a pasted formula alone, it cannot see the rest of your file."]);
+p('husz-sorbol-osszesites', ["Open the CSV in a text editor, copy the header row and the first 20 rows, and paste them."], ["Copy the header row and the first 20 rows. Totals from 20 pasted rows cover only those 20 rows."]);
+p('egy-osszeg-egyezik', ["If the two match, the table is likely right."], ["If the two match, go on to the next table."]);
+p('ket-harom-tetel-eleg', ["Then pick two or three action items and spot-check them yourself.", "Fix it by spot-checking two or three items every time."], ["Then check every decision and action item you plan to share."]);
+p('legtobben-felrevezet', ["Assistants fill gaps with plausible names, which is the most common way these tables mislead people."], ["The table then looks finished when it isn't."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
