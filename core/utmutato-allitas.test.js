@@ -133,6 +133,12 @@ p('husz-sorbol-osszesites', ["Open the CSV in a text editor, copy the header row
 p('egy-osszeg-egyezik', ["If the two match, the table is likely right."], ["If the two match, go on to the next table."]);
 p('ket-harom-tetel-eleg', ["Then pick two or three action items and spot-check them yourself.", "Fix it by spot-checking two or three items every time."], ["Then check every decision and action item you plan to share."]);
 p('legtobben-felrevezet', ["Assistants fill gaps with plausible names, which is the most common way these tables mislead people."], ["The table then looks finished when it isn't."]);
+p('nehany-datum-eleg', ["Confirm that the first two or three dates match the days you expected.", "Open your real calendar and compare the first few dates before you add anything.", "Check the first two rows against your calendar."], ["Check the date and weekday in every row."]);
+p('kezi-teljesen-megbizhato', ["If you cannot find one, adding events by hand is completely reliable."], ["You can also add the events by hand."]);
+p('toredek-ido-igeret', ["Get a strong first draft in a fraction of the time.", "This technique can dramatically cut down the time you spend on administrative tasks.", "You will have a real plan in two minutes.", "After every meeting, the same trick replaces 15 minutes of re-typing notes."], ["Plan for a full read-through with your notes next to it."]);
+p('zavarosabb-jobb', ["The messier the input, the more useful this trick becomes."], ["You don't need to polish it, but fix anything only you would understand."]);
+p('idealis-szoszam', ["Aim for 50-2,000 words — that's the sweet spot."], ["If your notes are very long, work meeting by meeting."]);
+p('mindentudo-asszisztens', ["Think of them as incredibly knowledgeable digital assistants."], ["AI assistants can state wrong things confidently."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
