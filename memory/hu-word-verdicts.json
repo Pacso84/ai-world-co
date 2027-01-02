@@ -74,6 +74,7 @@
     "ai-csevegéseket",
     "ai-csevegést",
     "ai-fiókra",
+    "ai-gomb",
     "ai-image-generator",
     "ai-n",
     "ai-nak",
@@ -1677,6 +1678,7 @@
     "kontaktoknál",
     "kontúrok",
     "konverciónövekedési",
+    "korhatárok",
     "korok",
     "korokat",
     "korokhoz",
@@ -3184,6 +3186,7 @@
     "teendőlistaért",
     "teendőlistában",
     "teendőlistából",
+    "teendőlistád",
     "teendőlistádat",
     "teendőlistádba",
     "teendőlistádon",
@@ -7198,11 +7201,16 @@
       "correct": "titkosítási kulcs szolgáltatását",
       "at": "2027-01-01",
       "mondattal": true
+    },
+    "távokra": {
+      "correct": "távolságra",
+      "at": "2027-01-02",
+      "mondattal": true
     }
   },
   "scan": {
-    "at": "2027-01-01",
-    "files": 543,
-    "candidates": 24
+    "at": "2027-01-02",
+    "files": 533,
+    "candidates": 4
   }
 }

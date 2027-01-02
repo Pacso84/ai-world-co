@@ -1,6 +1,6 @@
 {
   "slug": "how-to-ask-proton-lumo-to-help-you-write-a-calmer-message",
-  "keszult": "2026-12-20T03:29:11.786Z",
+  "keszult": "2027-01-02T04:53:39.620Z",
   "promptok": {
     "15c893a953ba": [
       {
@@ -12,7 +12,13 @@
         "hely": "your item"
       }
     ],
-    "53d5461d01ed": []
+    "53d5461d01ed": [],
+    "2db848a7645a": [
+      {
+        "eredeti": "neighbor",
+        "hely": "who you're writing to"
+      }
+    ]
   },
   "promptok_hu": {
     "4d7cfef7a9ba": [
@@ -25,7 +31,17 @@
         "hely": "a visszaadandó tárgyak"
       }
     ],
-    "7da0072fcaab": []
+    "7da0072fcaab": [],
+    "7e04071a3c09": [
+      {
+        "eredeti": "szomszédomnak",
+        "hely": "a címzetted szerepe"
+      },
+      {
+        "eredeti": "80",
+        "hely": "a szószám határa"
+      }
+    ]
   },
   "promptok_es": {
     "f352c111b6c5": [
@@ -38,6 +54,16 @@
         "hely": "el objeto a devolver"
       }
     ],
-    "f1d7136a52ce": []
+    "f1d7136a52ce": [],
+    "3147c4e117f1": [
+      {
+        "eredeti": "un vecino",
+        "hely": "tu destinatario"
+      },
+      {
+        "eredeti": "80 palabras",
+        "hely": "el límite de palabras"
+      }
+    ]
   }
 }

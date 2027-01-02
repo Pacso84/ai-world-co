@@ -1,5 +1,53 @@
 {
   "slug": "getting-started-with-claude-for-clear-careful-help",
-  "probalva": "2026-12-02T18:50:49.405Z",
-  "doboz": null
+  "probalva": "2027-01-02T04:53:02.868Z",
+  "doboz": {
+    "keszult": "2027-01-02T04:53:02.868Z",
+    "enHash": "0c563f5f7e75c42be6cf0c7bd8d02bad196e70d2",
+    "forrasok": {
+      "https://support.claude.com/en/articles/8287232-verify-your-phone-number": "Verify your phone number"
+    },
+    "en": [
+      {
+        "symptom": "I see \"Error sending code. Double check your phone number.\"",
+        "why": "You cannot use landlines or other numbers that can't receive texts to verify your account.",
+        "fix": "If you still aren't receiving a code after reentering your phone number, or you see that error message, try a different phone number. Use a number that can receive text messages to verify your account.",
+        "source": "https://support.claude.com/en/articles/8287232-verify-your-phone-number"
+      },
+      {
+        "symptom": "I'm told my phone number was used too many times.",
+        "why": "We only allow a maximum of three Claude accounts to be verified with the same phone number.",
+        "fix": "If you know the email addresses of those accounts, log in to one of them and contact our Support team to ask for help unlinking your phone number. Alternatively, enter a different phone number that hasn't been used for verification yet.",
+        "source": "https://support.claude.com/en/articles/8287232-verify-your-phone-number"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Ezt látom: „Hiba a kód elküldésekor. Ellenőrizd még egyszer a telefonszámodat.”",
+        "why": "Vezetékes telefonszámokat vagy más, szöveges üzenetek fogadására nem alkalmas számokat nem használhatsz a fiókod igazolására.",
+        "fix": "Ha a telefonszámod újbóli megadása után sem kapsz kódot, vagy ezt a hibaüzenetet látod, próbálj meg egy másik telefonszámot. A fiókod igazolásához olyan számot használj, amely képes szöveges üzenetek fogadására.",
+        "source": "https://support.claude.com/en/articles/8287232-verify-your-phone-number"
+      },
+      {
+        "symptom": "Azt az üzenetet kapom, hogy a telefonszámomat túl sokszor használták.",
+        "why": "Ugyanazzal a telefonszámmal legfeljebb három Claude-fiók igazolását engedélyezzük.",
+        "fix": "Ha ismered ezeknek a fiókoknak az e-mail-címét, jelentkezz be az egyikbe, és vedd fel a kapcsolatot a Support csapatunkkal, hogy segítsenek leválasztani a telefonszámodat. Másik lehetőségként adj meg egy olyan telefonszámot, amelyet még nem használtak igazolásra.",
+        "source": "https://support.claude.com/en/articles/8287232-verify-your-phone-number"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Veo «Error sending code. Double check your phone number.»",
+        "why": "No puedes usar teléfonos fijos ni otros números que no puedan recibir mensajes de texto para verificar tu cuenta.",
+        "fix": "Si sigues sin recibir un código después de volver a introducir tu número de teléfono, o ves ese mensaje de error, prueba con otro número de teléfono. Usa un número que pueda recibir mensajes de texto para verificar tu cuenta.",
+        "source": "https://support.claude.com/en/articles/8287232-verify-your-phone-number"
+      },
+      {
+        "symptom": "Me dicen que mi número de teléfono se ha usado demasiadas veces.",
+        "why": "Solo permitimos verificar un máximo de tres cuentas de Claude con el mismo número de teléfono.",
+        "fix": "Si conoces las direcciones de correo electrónico de esas cuentas, inicia sesión en una de ellas y ponte en contacto con nuestro equipo de Support para pedir ayuda para desvincular tu número de teléfono. Como alternativa, introduce otro número de teléfono que todavía no se haya usado para la verificación.",
+        "source": "https://support.claude.com/en/articles/8287232-verify-your-phone-number"
+      }
+    ]
+  }
 }

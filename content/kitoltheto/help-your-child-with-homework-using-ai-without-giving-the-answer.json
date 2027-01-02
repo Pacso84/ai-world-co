@@ -1,6 +1,6 @@
 {
   "slug": "help-your-child-with-homework-using-ai-without-giving-the-answer",
-  "keszult": "2026-11-06T04:16:13.029Z",
+  "keszult": "2027-01-02T04:53:39.620Z",
   "promptok": {
     "653cd9c5a069": [
       {
@@ -38,6 +38,34 @@
         "eredeti": "11:00 AM",
         "hely": "your answer"
       }
+    ],
+    "6f70884da1ee": [
+      {
+        "eredeti": "60 km/h",
+        "hely": "first speed"
+      },
+      {
+        "eredeti": "80 km/h",
+        "hely": "second speed"
+      },
+      {
+        "eredeti": "280 km",
+        "hely": "distance apart"
+      }
+    ],
+    "6ffda82863bb": [
+      {
+        "eredeti": "My child is 9",
+        "hely": "your child's age"
+      },
+      {
+        "eredeti": "144 candies",
+        "hely": "number of items"
+      },
+      {
+        "eredeti": "12 kids",
+        "hely": "number of people"
+      }
     ]
   },
   "promptok_hu": {
@@ -66,6 +94,40 @@
       {
         "eredeti": "11:00",
         "hely": "a saját válaszod"
+      }
+    ],
+    "4d2c372f99be": [
+      {
+        "eredeti": "60 km/h",
+        "hely": "az első vonat sebessége"
+      },
+      {
+        "eredeti": "280 km-re",
+        "hely": "a két állomás távolsága"
+      }
+    ],
+    "40dd31266c8f": [
+      {
+        "eredeti": "9 éves",
+        "hely": "a gyereked kora"
+      },
+      {
+        "eredeti": "144 cukorkát",
+        "hely": "a szétosztandó dolgok száma"
+      },
+      {
+        "eredeti": "12 gyerek",
+        "hely": "a gyerekek száma"
+      }
+    ],
+    "43fe26475dfc": [
+      {
+        "eredeti": "három",
+        "hely": "a feladatok száma"
+      },
+      {
+        "eredeti": "találkozó vonatok",
+        "hely": "a gyakorolni kívánt téma"
       }
     ]
   },
@@ -101,6 +163,34 @@
       {
         "eredeti": "11:00",
         "hely": "tu propia respuesta"
+      }
+    ],
+    "120e3336df4a": [
+      {
+        "eredeti": "60 km/h",
+        "hely": "velocidad del primer vehículo"
+      },
+      {
+        "eredeti": "80 km/h",
+        "hely": "velocidad del segundo vehículo"
+      },
+      {
+        "eredeti": "280 km",
+        "hely": "distancia total del recorrido"
+      }
+    ],
+    "52e217626b0e": [
+      {
+        "eredeti": "9 años",
+        "hely": "edad de tu hijo"
+      },
+      {
+        "eredeti": "144 golosinas",
+        "hely": "cantidad de objetos a repartir"
+      },
+      {
+        "eredeti": "12 niños",
+        "hely": "número de personas"
       }
     ]
   }

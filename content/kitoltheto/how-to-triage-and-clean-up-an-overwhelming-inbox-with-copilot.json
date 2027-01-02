@@ -1,6 +1,6 @@
 {
   "slug": "how-to-triage-and-clean-up-an-overwhelming-inbox-with-copilot",
-  "keszult": "2027-01-01T16:35:44.437Z",
+  "keszult": "2027-01-02T04:53:39.620Z",
   "promptok": {
     "935078aac56c": [],
     "46b03da8285e": [],
@@ -107,7 +107,14 @@
         "hely": "a mappád neve"
       }
     ],
-    "7fde0a1444f3": []
+    "7fde0a1444f3": [],
+    "76e8ef1fe7ef": [
+      {
+        "eredeti": "this week",
+        "hely": "az időszakod"
+      }
+    ],
+    "a800afa6dcd1": []
   },
   "promptok_es": {
     "1d65421c7f38": [],
@@ -148,6 +155,17 @@
         "hely": "nombre de tu carpeta"
       }
     ],
-    "fd194340068b": []
+    "fd194340068b": [],
+    "ac895d87f53d": [
+      {
+        "eredeti": "boletines",
+        "hely": "tu tipo de correo"
+      },
+      {
+        "eredeti": "esta semana",
+        "hely": "tu periodo"
+      }
+    ],
+    "d016f2c1d131": []
   }
 }

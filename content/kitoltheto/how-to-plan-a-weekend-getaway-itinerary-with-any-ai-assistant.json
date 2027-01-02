@@ -1,6 +1,6 @@
 {
   "slug": "how-to-plan-a-weekend-getaway-itinerary-with-any-ai-assistant",
-  "keszult": "2026-12-30T04:58:50.245Z",
+  "keszult": "2027-01-02T04:53:39.620Z",
   "promptok": {
     "30ef9e636ed6": [
       {
@@ -48,7 +48,13 @@
         "hely": "your max drive time"
       }
     ],
-    "b771d1ba70f4": []
+    "b771d1ba70f4": [],
+    "457537cb5669": [
+      {
+        "eredeti": "five",
+        "hely": "number of tips"
+      }
+    ]
   },
   "promptok_hu": {
     "29a223b868c2": [
@@ -106,7 +112,27 @@
         "hely": "a leghosszabb autóút"
       }
     ],
-    "f1fcf69a5ebe": []
+    "f1fcf69a5ebe": [],
+    "bae414796224": [
+      {
+        "eredeti": "hétvégére",
+        "hely": "a te hétvégéd"
+      },
+      {
+        "eredeti": "2 reggelizőhelyet",
+        "hely": "a reggelizőhelyeid száma"
+      },
+      {
+        "eredeti": "1 kávézót",
+        "hely": "a napi kávézóid száma"
+      }
+    ],
+    "31522f818c15": [
+      {
+        "eredeti": "öt",
+        "hely": "a tippek száma"
+      }
+    ]
   },
   "promptok_es": {
     "4e1c69fd12a4": [
@@ -155,6 +181,12 @@
         "hely": "la edad del segundo hijo"
       }
     ],
-    "7446027f1aca": []
+    "7446027f1aca": [],
+    "f2907aeaa97b": [
+      {
+        "eredeti": "cinco",
+        "hely": "cantidad de consejos"
+      }
+    ]
   }
 }
