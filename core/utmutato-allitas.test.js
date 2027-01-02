@@ -139,6 +139,11 @@ p('toredek-ido-igeret', ["Get a strong first draft in a fraction of the time.", 
 p('zavarosabb-jobb', ["The messier the input, the more useful this trick becomes."], ["You don't need to polish it, but fix anything only you would understand."]);
 p('idealis-szoszam', ["Aim for 50-2,000 words — that's the sweet spot."], ["If your notes are very long, work meeting by meeting."]);
 p('mindentudo-asszisztens', ["Think of them as incredibly knowledgeable digital assistants."], ["AI assistants can state wrong things confidently."]);
+p('kepre-nem-ir-szoveget', ["AI image generators are brilliant with shapes and colors, but they often struggle to spell words inside images."], ["ChatGPT and Gemini can add words to an image, but they can still misspell them."]);
+p('ingyenes-kep-szabadon', ["As a general rule, images you make on free accounts are perfect for personal fun."], ["Read the tool's terms of use before you sell the image."]);
+p('fotos-szakszot-nem-erti', ["- **Using photo jargon the tool may not expect.** Words like these can produce odd results."], ["- **Using photo terms you're not sure about.** Image tools can follow words like these."]);
+p('legtobb-eszkoz-felhasznalo', ["Most AI image tools respond well to that.", "Most people who try AI video tools type a new description every time."], ["If you type a new description for every clip, the clips can look unrelated."]);
+p('harom-klip-eleg', ["You'll know it worked when at least three clips in your batch look like they share a style."], ["You'll know it worked when you have checked every clip."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

@@ -328,6 +328,21 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'mindentudo-asszisztens', mi: "mindentudó segítőként írja le az AI-t",
     uz: "Don't oversell the assistant. It can state wrong things confidently:",
     fn: md => mind(md, /\bincredibly knowledgeable digital assistants?\b/i) },
+  { id: 'kepre-nem-ir-szoveget', mi: "elavultan azt állítja, hogy a képkészítő AI-k nem tudnak szöveget írni a képre",
+    uz: "ChatGPT and Gemini can add text to images. Tell the reader to put the exact words in quotes and check the spelling:",
+    fn: md => mind(md, /\bstruggle to spell words inside images\b|\bavoid asking the AI to generate text within your images\b/i) },
+  { id: 'ingyenes-kep-szabadon', mi: "forrás nélkül általános szabálynak mondja, mire használható az ingyenes fiókkal készült kép",
+    uz: "Usage rules differ by tool. Send the reader to the tool's terms:",
+    fn: md => mind(md, /\bimages you make on free accounts are (?:perfect|fine|free) for\b/i) },
+  { id: 'fotos-szakszot-nem-erti', mi: "azt állítja, hogy a képkészítő AI nem érti a fotós szakszavakat",
+    uz: "Official prompt guides use photography terms. Say plain words also work:",
+    fn: md => mind(md, /\bphoto jargon the tool may not expect\b/i) },
+  { id: 'legtobb-eszkoz-felhasznalo', mi: "forrás nélkül állít valamit a legtöbb képes/videós AI-eszközről vagy felhasználóról",
+    uz: "No source backs this 'most'. Describe the case instead:",
+    fn: md => mind(md, /\bMost AI image tools respond well\b|\bMost people who try AI (?:video|image) tools\b/i) },
+  { id: 'harom-klip-eleg', mi: "egy sorozatból csak három klip ellenőrzését kéri",
+    uz: "Have the reader check every clip in the batch:",
+    fn: md => mind(md, /\bat least three clips in your batch\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 
