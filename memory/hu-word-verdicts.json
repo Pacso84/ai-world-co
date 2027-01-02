@@ -1502,6 +1502,7 @@
     "intercommá",
     "interju-tiszta",
     "interjúcoachnak",
+    "internete",
     "internetelőfizetésed",
     "internetsebességet",
     "interop",
@@ -7186,11 +7187,16 @@
       "correct": "titkosítási kulcs szolgáltatását",
       "at": "2027-01-01",
       "mondattal": true
+    },
+    "muszály": {
+      "correct": "muszáj",
+      "at": "2027-01-02",
+      "mondattal": true
     }
   },
   "scan": {
     "at": "2027-01-02",
-    "files": 533,
-    "candidates": 4
+    "files": 534,
+    "candidates": 2
   }
 }

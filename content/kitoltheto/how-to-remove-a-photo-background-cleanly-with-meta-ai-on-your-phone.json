@@ -1,6 +1,6 @@
 {
   "slug": "how-to-remove-a-photo-background-cleanly-with-meta-ai-on-your-phone",
-  "keszult": "2027-01-01T16:35:44.437Z",
+  "keszult": "2027-01-02T15:16:43.032Z",
   "promptok": {
     "f919accd5224": [
       {
@@ -58,5 +58,43 @@
       }
     ],
     "721f3465ca4d": []
+  },
+  "promptok_es": {
+    "6624dc9bcee3": [
+      {
+        "eredeti": "blanco",
+        "hely": "el color de fondo"
+      }
+    ],
+    "2013283ffa37": [
+      {
+        "eredeti": "gris claro",
+        "hely": "el color actual del fondo"
+      },
+      {
+        "eredeti": "la taza",
+        "hely": "tu objeto"
+      }
+    ],
+    "4766aa5e43a8": [
+      {
+        "eredeti": "madera",
+        "hely": "el material de tu mesa"
+      },
+      {
+        "eredeti": "la mañana",
+        "hely": "el momento del día"
+      }
+    ],
+    "20592379b0d1": [
+      {
+        "eredeti": "blanco",
+        "hely": "el color de fondo"
+      },
+      {
+        "eredeti": "objeto",
+        "hely": "tu objeto"
+      }
+    ]
   }
 }

@@ -1,12 +1,19 @@
 {
   "slug": "how-to-summarize-a-long-youtube-video-in-60-seconds-with-any-ai",
-  "keszult": "2026-11-06T21:16:55.110Z",
+  "keszult": "2027-01-02T15:16:43.032Z",
   "promptok": {
     "534117694553": [],
     "0d733cde3e25": [
       {
         "eredeti": "my manager",
         "hely": "your recipient"
+      }
+    ],
+    "ef9f23f598ef": [],
+    "96eb67b5c3a0": [
+      {
+        "eredeti": "small team",
+        "hely": "your team type"
       }
     ]
   },
@@ -22,6 +29,13 @@
         "eredeti": "a főnökömnek",
         "hely": "a címzetted"
       }
+    ],
+    "1d02ee4bd6a7": [],
+    "9272b03813db": [
+      {
+        "eredeti": "egy kis csapat",
+        "hely": "a csapatod"
+      }
     ]
   },
   "promptok_es": {
@@ -30,6 +44,13 @@
       {
         "eredeti": "mi jefe",
         "hely": "tu compañero de trabajo"
+      }
+    ],
+    "e3ebcf0f0f34": [],
+    "9a9a329827ec": [
+      {
+        "eredeti": "equipo pequeño",
+        "hely": "tu tipo de equipo"
       }
     ]
   }

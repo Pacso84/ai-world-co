@@ -1,5 +1,71 @@
 {
   "slug": "how-to-teach-an-ai-your-writing-voice-using-three-sample-emails",
-  "probalva": "2026-12-03T09:30:50.324Z",
-  "doboz": null
+  "probalva": "2027-01-02T15:16:09.639Z",
+  "doboz": {
+    "keszult": "2027-01-02T15:16:09.639Z",
+    "enHash": "2dca809f776d7d5eea2fcf07601a504eb2e240ee",
+    "forrasok": {
+      "https://support.google.com/gemini/answer/13275746": "Send feedback or report a problem with Gemini Apps - Computer"
+    },
+    "en": [
+      {
+        "symptom": "Gemini gave me a response that is inaccurate or feels unsafe. How do I report it?",
+        "why": "If you get a response that's inaccurate or that you feel is unsafe, you can give feedback on that response to let Google know. Your feedback helps make Gemini Apps more helpful, accurate, and safe.",
+        "fix": "In Gemini: you need to sign in to Gemini Apps before you can give feedback on a response. Below the response, click Good response or Bad response, optionally select a reason, and enter additional feedback. If you provide additional feedback, click Submit.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      },
+      {
+        "symptom": "I want to report a general problem with Gemini or share my experience. Where do I do that?",
+        "why": "If you have a general issue with Gemini Apps, or want to tell Google about your experience, you can report a problem. To report a problem or general feedback, you need to sign in to Gemini Apps.",
+        "fix": "In Gemini: sign in to Gemini Apps, then on your computer go to gemini.google.com. At the bottom of the page, click Settings, then Send feedback, enter your feedback, and optionally add a screenshot before you click Send.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      },
+      {
+        "symptom": "The feedback box won't let me add more text or attach content. Why?",
+        "why": "Users with a work account that has access to Pro, and users with a school account, will not be able to add additional feedback or attach content.",
+        "fix": "In Gemini: if you use a work account that has access to Pro, or a school account, you cannot add additional feedback or attach content to a response. Use a different account that is not a work or school account if you need to add those details.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "A Gemini pontatlan vagy nem biztonságosnak tűnő választ adott. Hogyan jelenthetem ezt?",
+        "why": "Ha pontatlan választ kapsz, vagy úgy érzed, hogy nem biztonságos, visszajelzést adhatsz az adott válaszról, hogy értesítsd a Google-t. A visszajelzésed segít abban, hogy a Gemini Apps hasznosabb, pontosabb és biztonságosabb legyen.",
+        "fix": "A Gemini-ben: be kell jelentkezned a Gemini Appsba, mielőtt visszajelzést adhatsz egy válaszról. A válasz alatt kattints a Good response vagy a Bad response lehetőségre, válassz ki tetszés szerint egy okot, majd írd be a további visszajelzésedet. Ha további visszajelzést adsz meg, kattints a Submit lehetőségre.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      },
+      {
+        "symptom": "Általános problémát szeretnék jelenteni a Geminivel kapcsolatban, vagy meg szeretném osztani a tapasztalataimat. Hol tehetem ezt meg?",
+        "why": "Ha általános problémád van a Gemini Apps-szal, vagy szeretnéd elmondani a Google-nak a tapasztalataidat, jelenthetsz egy problémát. Probléma vagy általános visszajelzés jelentéséhez be kell jelentkezned a Gemini Appsba.",
+        "fix": "A Gemini-ben: jelentkezz be a Gemini Appsba, majd a számítógépeden nyisd meg a gemini.google.com oldalt. Az oldal alján kattints a Settings, majd a Send feedback lehetőségre, írd be a visszajelzésedet, és a Send gombra kattintás előtt tetszés szerint csatolj egy képernyőképet.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      },
+      {
+        "symptom": "A visszajelzési mező nem enged több szöveget hozzáadni vagy tartalmat csatolni. Miért?",
+        "why": "Azok a felhasználók, akiknek Pro-hozzáféréssel rendelkező munkahelyi fiókjuk van, valamint az iskolai fiókot használó felhasználók nem tudnak további visszajelzést hozzáadni vagy tartalmat csatolni.",
+        "fix": "A Gemini-ben: ha Pro-hozzáféréssel rendelkező munkahelyi fiókot vagy iskolai fiókot használsz, nem adhatsz további visszajelzést egy válaszhoz, és nem csatolhatsz hozzá tartalmat. Ha ezeket a részleteket is hozzá kell adnod, használj másik, nem munkahelyi vagy iskolai fiókot.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Gemini me dio una respuesta inexacta o que parece insegura. ¿Cómo la denuncio?",
+        "why": "Si recibes una respuesta inexacta o que consideras insegura, puedes enviar comentarios sobre esa respuesta para informar a Google. Tus comentarios ayudan a que Gemini Apps sea más útil, preciso y seguro.",
+        "fix": "En Gemini: debes iniciar sesión en Gemini Apps antes de poder enviar comentarios sobre una respuesta. Debajo de la respuesta, haz clic en Good response o Bad response, selecciona opcionalmente un motivo e introduce comentarios adicionales. Si proporcionas comentarios adicionales, haz clic en Submit.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      },
+      {
+        "symptom": "Quiero denunciar un problema general con Gemini o compartir mi experiencia. ¿Dónde lo hago?",
+        "why": "Si tienes un problema general con Gemini Apps o quieres contarle a Google tu experiencia, puedes denunciar un problema. Para denunciar un problema o enviar comentarios generales, debes iniciar sesión en Gemini Apps.",
+        "fix": "En Gemini: inicia sesión en Gemini Apps y, en tu computadora, ve a gemini.google.com. En la parte inferior de la página, haz clic en Settings y luego en Send feedback; introduce tus comentarios y, opcionalmente, añade una captura de pantalla antes de hacer clic en Send.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      },
+      {
+        "symptom": "El cuadro de comentarios no me permite añadir más texto ni adjuntar contenido. ¿Por qué?",
+        "why": "Los usuarios con una cuenta de trabajo que tiene acceso a Pro y los usuarios con una cuenta escolar no podrán añadir comentarios adicionales ni adjuntar contenido.",
+        "fix": "En Gemini: si usas una cuenta de trabajo que tiene acceso a Pro o una cuenta escolar, no puedes añadir comentarios adicionales ni adjuntar contenido a una respuesta. Si necesitas añadir esos detalles, usa otra cuenta que no sea de trabajo ni escolar.",
+        "source": "https://support.google.com/gemini/answer/13275746"
+      }
+    ]
+  }
 }

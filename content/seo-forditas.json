@@ -310,29 +310,29 @@
   "choosing-an-ai-video-platform-what-to-check-before-your-team-commits": {
     "es": {
       "cim": "Cómo elegir una plataforma de vídeo con IA",
-      "leiras": "Comprueba la calidad, el almacenamiento y borrado de datos, el consentimiento para usar rostros reales y el coste total antes de registrarte.",
-      "ujj": "04c993ac424a",
-      "at": "2026-12-01T11:24:51.607Z"
+      "leiras": "Prueba un proyecto real, revisa cómo se guardan y borran los datos y consigue permiso para usar un rostro. D-ID aloja datos en servidores de Oregón.",
+      "ujj": "5bf0ba8e06ff",
+      "at": "2027-01-02T15:12:57.464Z"
     },
     "hu": {
-      "cim": "AI-videószolgáltatás választása: mit ellenőrizz",
-      "leiras": "Ellenőrzőlista AI-videószolgáltatás választásához: próbálj ki valódi projektet, nézd meg az adatkezelést, kérj hozzájárulást, és számold össze a költségeket.",
-      "ujj": "04c993ac424a",
-      "at": "2026-12-01T11:24:53.635Z"
+      "cim": "Így válassz megfelelő MI-videószolgáltatást",
+      "leiras": "Próbálj ki egy valódi projektet, ellenőrizd az adatok tárolását és törlését, és kérj engedélyt valódi arc használatához. A D-ID Oregonban tárol adatokat.",
+      "ujj": "5bf0ba8e06ff",
+      "at": "2027-01-02T15:12:58.377Z"
     }
   },
   "google-vids-now-keeps-your-media-in-an-assets-section-for-reuse-in-ai-": {
     "es": {
-      "cim": "Google Vids guarda tus recursos multimedia",
-      "leiras": "Google Vids reúne tus imágenes, vídeos y audios en una sección de recursos para reutilizarlos en otros clips de vídeo con IA del proyecto.",
-      "ujj": "8296ac2ea702",
-      "at": "2026-12-01T11:24:51.607Z"
+      "cim": "Cómo reutilizar archivos guardados en Google Vids",
+      "leiras": "Google Vids guarda tus archivos en la sección de recursos del proyecto para reutilizarlos. Puedes consultar sus límites para imágenes, vídeos y audio.",
+      "ujj": "fed35a51f7fa",
+      "at": "2027-01-02T15:12:44.923Z"
     },
     "hu": {
-      "cim": "Google Vids: használd fel újra a médiáidat",
-      "leiras": "A Google Vids az Eszközök szekcióban tárolja képeidet, videóidat és hangfájljaidat, hogy későbbi AI-videókban is felhasználhasd őket ugyanabban a projektben.",
-      "ujj": "8296ac2ea702",
-      "at": "2026-12-01T11:24:53.636Z"
+      "cim": "Mentett fájlok újrahasználata a Google Vidsben",
+      "leiras": "A Google Vids Eszközök szekciójában tárolhatod a fájljaidat, és ugyanazon a projekten belül újra felhasználhatod őket.",
+      "ujj": "fed35a51f7fa",
+      "at": "2027-01-02T15:12:49.894Z"
     }
   },
   "google-meet-can-now-show-your-company-s-recording-policy-before-calls-": {
@@ -471,16 +471,16 @@
   },
   "amazon-quick-s-new-ai-approvals-and-data-features-explained": {
     "hu": {
-      "cim": "AWS Quick: intelligens jóváhagyások és adatok",
-      "leiras": "Az AWS Quick magától jóváhagyhatja a rutinszerű AI-műveleteket, és egy kérdésre egyszerre táblázatokból és dokumentumokból is válaszolhat.",
-      "ujj": "84c7044ce9bc",
-      "at": "2026-12-31T21:22:22.815Z"
+      "cim": "AWS Quick: szünet a kockázatos jóváhagyásoknál",
+      "leiras": "Az Amazon szerint az AWS Quick önállóan jóváhagyja a rutinfeladatokat, a kockázatosakat, például a cégen kívüli megosztást, pedig neked küldi.",
+      "ujj": "6aaaf05af8c4",
+      "at": "2027-01-02T15:12:57.272Z"
     },
     "es": {
-      "cim": "AWS Quick: aprobaciones y datos",
-      "leiras": "Smart Approvals de AWS Quick puede aprobar acciones rutinarias por sí solo, y Quick responde una pregunta con hojas de cálculo y documentos a la vez.",
-      "ujj": "84c7044ce9bc",
-      "at": "2026-12-31T21:22:22.844Z"
+      "cim": "Cómo funcionan las aprobaciones inteligentes de AWS Quick",
+      "leiras": "Las aprobaciones inteligentes de AWS Quick autorizan acciones rutinarias y te consultan las arriesgadas, como compartir algo fuera de tu empresa.",
+      "ujj": "6aaaf05af8c4",
+      "at": "2027-01-02T15:12:57.462Z"
     }
   },
   "how-to-turn-a-messy-photo-of-handwritten-notes-into-clean-editable-tex": {
@@ -653,16 +653,16 @@
   },
   "what-zapier-s-secure-ai-automation-setup-means-for-your-work": {
     "hu": {
-      "cim": "Zapier AI-automatizálás: mit jelent neked?",
-      "leiras": "A Zapierrel összekötheted a Claude-ot vagy a ChatGPT-t a mindennapi alkalmazásaiddal, adatokat tárolhatsz a Tablesben, és automatizálhatod a rutinfeladatokat.",
-      "ujj": "c926b3a550ab",
-      "at": "2026-12-01T11:25:13.998Z"
+      "cim": "Kösd össze a Zapiert a ChatGPT-vel",
+      "leiras": "A Zapier útmutatója bemutatja, hogyan kötheted össze a ChatGPT-t a rutinfeladatok futtatásához, miközben az AI nem látja az alkalmazásjelszavaidat.",
+      "ujj": "34958f8f58a8",
+      "at": "2027-01-02T15:12:47.436Z"
     },
     "es": {
-      "cim": "Configura la automatización con IA de Zapier",
-      "leiras": "Conecta Claude o ChatGPT con tus aplicaciones, guarda datos en Tables y deja que Zapier ejecute tareas rutinarias de forma automática.",
-      "ujj": "c926b3a550ab",
-      "at": "2026-12-01T11:25:15.763Z"
+      "cim": "Conecta Zapier con ChatGPT para tareas",
+      "leiras": "Aprende a conectar ChatGPT con Zapier para mantener tus tareas rutinarias en marcha, sin que la inteligencia artificial vea las contraseñas de tus aplicaciones.",
+      "ujj": "34958f8f58a8",
+      "at": "2027-01-02T15:12:50.463Z"
     }
   },
   "chatgpt-for-sales-what-openai-s-new-sales-tool-offers-your-team": {
@@ -681,30 +681,30 @@
   },
   "how-to-make-purchases-with-chatgpt-wallet-step-by-step-beginner-guide": {
     "hu": {
-      "cim": "Így vásárolhatsz a ChatGPT Wallettel",
-      "leiras": "Adj hozzá kártyát a ChatGPT Wallethez, és hagyd jóvá a vásárlásokat Face ID-val vagy Touch ID-val. A kártyaszámod közben rejtve marad.",
-      "ujj": "6000a26a93aa",
-      "at": "2027-01-01T12:51:17.127Z"
+      "cim": "Vásárlás a ChatGPT Wallettel, lépésről lépésre",
+      "leiras": "A ChatGPT Walletben Face ID-val vagy Touch ID-val hagyhatod jóvá az általad kiválasztott vásárlásokat, miközben az üzletek nem látják a valódi kártyaszámod.",
+      "ujj": "dfdb50893221",
+      "at": "2027-01-02T15:12:47.438Z"
     },
     "es": {
       "cim": "Cómo comprar con ChatGPT Wallet",
-      "leiras": "Añade una tarjeta a ChatGPT Wallet y aprueba tus compras con Face ID o Touch ID. El número de tu tarjeta se mantiene privado.",
-      "ujj": "6000a26a93aa",
-      "at": "2027-01-01T12:51:17.161Z"
+      "leiras": "Configura una tarjeta y aprueba compras con Face ID o Touch ID. OpenAI indica que las tiendas no verán el número real de tu tarjeta.",
+      "ujj": "dfdb50893221",
+      "at": "2027-01-02T15:12:50.464Z"
     }
   },
   "what-google-s-gemini-api-is-and-how-its-access-options-differ": {
     "hu": {
-      "cim": "Mi a Google Gemini API, és hogyan férhetsz hozzá?",
-      "leiras": "Közérthető útmutató a Google Gemini API működéséhez, az AI Studio és a Google Cloud eléréséhez, valamint az ingyenes és fizetős csomagok adatkezeléséhez.",
-      "ujj": "390095f0f2c4",
-      "at": "2026-12-01T11:25:15.522Z"
+      "cim": "Mi a Google Gemini API, és hogyan érhető el?",
+      "leiras": "A Gemini API-val alkalmazások használhatják a Google Gemini modelljeit a Google AI Studio vagy a Google Cloud segítségével. A hozzáférések eltérnek.",
+      "ujj": "d964ca43dee1",
+      "at": "2027-01-02T15:12:47.441Z"
     },
     "es": {
       "cim": "Qué es la API de Gemini de Google",
-      "leiras": "Entiende qué hace la API de Gemini y cómo funcionan sus vías de acceso mediante AI Studio, Google Cloud y las opciones gratuitas y de pago.",
-      "ujj": "390095f0f2c4",
-      "at": "2026-12-01T11:25:15.763Z"
+      "leiras": "Conoce qué hace la API de Gemini, cómo acceden las aplicaciones a sus modelos mediante Google AI Studio o Google Cloud y qué implica cada opción.",
+      "ujj": "d964ca43dee1",
+      "at": "2027-01-02T15:12:50.465Z"
     }
   },
   "how-to-pick-a-gemini-model-and-check-which-one-answered-your-question": {
@@ -737,16 +737,16 @@
   },
   "chatgpt-for-teens-using-the-new-college-planner-and-flashcards-to-stud": {
     "hu": {
-      "cim": "ChatGPT diákoknak: tervező és tanulókártyák",
-      "leiras": "Készíts továbbtanulási tervet és tanulókártyákat a ChatGPT-vel a saját jegyzeteidből, ellenőrizd a határidőket, és gyakorold, ami nem ment.",
-      "ujj": "452a430f1325",
-      "at": "2026-12-29T20:10:14.520Z"
+      "cim": "ChatGPT College Planner: iskolák és határidők",
+      "leiras": "A ChatGPT College Planner egy helyen tartja nyilván az iskolákat, határidőket és feladatokat. Az Egyesült Államok 10–12. évfolyamos diákjai használhatják.",
+      "ujj": "30155cfb165f",
+      "at": "2027-01-02T15:12:57.273Z"
     },
     "es": {
-      "cim": "ChatGPT para adolescentes: plan y tarjetas",
-      "leiras": "Crea un plan universitario en ChatGPT, comprueba cada fecha límite, convierte tus apuntes en tarjetas de estudio y repasa las que falles.",
-      "ujj": "452a430f1325",
-      "at": "2026-12-29T20:10:14.520Z"
+      "cim": "Planificador universitario de ChatGPT para adolescentes",
+      "leiras": "El planificador universitario de ChatGPT reúne centros, fechas límite y tareas. Funciona con el plan gratuito para estudiantes de secundaria de Estados Unidos.",
+      "ujj": "30155cfb165f",
+      "at": "2027-01-02T15:12:57.462Z"
     }
   },
   "samsung-s-updated-sleep-apnea-feature-now-works-on-galaxy-ring-and-wat": {
@@ -765,16 +765,16 @@
   },
   "google-vids-avatars-from-your-own-photo-what-it-is-and-who-can-use-it": {
     "hu": {
-      "cim": "Google Vids-avatár saját fotóból",
-      "leiras": "A Google Vidsben feltöltött képből is készülhet majd avatár. A Google 2026 novemberében szüneteltette a bevezetést. Kik kapják meg, és mit tud?",
-      "ujj": "4e33f1ff38da",
-      "at": "2026-12-31T21:36:09.718Z"
+      "cim": "Szünetel a Google Vids fotóból készült avatárja",
+      "leiras": "A Google szünetelteti a saját fotóból készülő Google Vids-avatárok bevezetését, új dátum nélkül. A korábbi időpontokat november 3-án törölte.",
+      "ujj": "bfe862385802",
+      "at": "2027-01-02T15:13:00.984Z"
     },
     "es": {
-      "cim": "Avatar de Google Vids con tu foto",
-      "leiras": "Google Vids permitirá crear un avatar a partir de una imagen tuya. Google puso el lanzamiento en pausa en noviembre de 2026: quién podrá usarlo.",
-      "ujj": "4e33f1ff38da",
-      "at": "2026-12-31T21:36:09.721Z"
+      "cim": "Google pausa los avatares de Google Vids",
+      "leiras": "Google pausa sin nueva fecha los avatares de Google Vids creados con tu foto y retira las fechas anunciadas anteriormente.",
+      "ujj": "bfe862385802",
+      "at": "2027-01-02T15:13:00.212Z"
     }
   },
   "how-to-turn-any-online-recipe-into-a-smart-sorted-grocery-list": {
@@ -891,16 +891,16 @@
   },
   "together-ai-reports-prompt-exposure-in-june-and-july-2026-what-users-s": {
     "hu": {
-      "cim": "Together AI promptkiszivárgás: amit tudnod kell",
-      "leiras": "A Together AI szerint egy kiszivárgott kulccsal egy külső fél mentett promptokat töltött le. Mit javítottak, és hogyan védheted az adataidat?",
-      "ujj": "5d802ed94e46",
-      "at": "2026-12-31T20:31:11.247Z"
+      "cim": "A Together AI szerint promptmintákat töltöttek le",
+      "leiras": "A Together AI szerint egy külső fél 2026 júniusában és júliusában elmentett promptmintákat töltött le. Érzékeny promptokhoz nulla adatmegőrzést javasol.",
+      "ujj": "7e6a89dbe190",
+      "at": "2027-01-02T15:12:48.542Z"
     },
     "es": {
-      "cim": "Exposición de prompts en Together AI",
-      "leiras": "Together AI afirma que una clave filtrada permitió descargar prompts almacenados. Conoce las medidas adoptadas y cuándo usar retención cero.",
-      "ujj": "5d802ed94e46",
-      "at": "2026-12-31T20:31:11.248Z"
+      "cim": "Together AI informa de una descarga de prompts",
+      "leiras": "Together AI afirma que un tercero descargó algunos prompts almacenados. Recomienda no guardar datos para los prompts que contengan información sensible.",
+      "ujj": "7e6a89dbe190",
+      "at": "2027-01-02T15:12:44.923Z"
     }
   },
   "what-the-meta-ads-connector-in-aws-quick-does-for-marketers": {
@@ -933,44 +933,44 @@
   },
   "what-aws-quick-s-new-flows-and-web-app-updates-mean-for-your-team": {
     "hu": {
-      "cim": "Az AWS Quick új folyamatai és frissítései",
-      "leiras": "Az AWS Quickben chatben írhatod le a folyamatokat, napi összefoglalót kaphatsz a webalkalmazásban, és több ügynök dolgozhat egy kérésen.",
-      "ujj": "38f51dd7655c",
-      "at": "2026-12-01T13:07:42.102Z"
+      "cim": "Új folyamatok és webalkalmazások az AWS Quickban",
+      "leiras": "Az AWS Quick csevegésből is készít folyamatot. A webalkalmazás bezárt lap után is fut, a diagramon pedig ellenőrizheted az egyes lépéseket.",
+      "ujj": "1616867c688d",
+      "at": "2027-01-02T15:12:49.895Z"
     },
     "es": {
-      "cim": "Nuevos flujos y cambios en AWS Quick",
-      "leiras": "AWS Quick añade flujos creados desde el chat, un resumen diario en la aplicación web y varios agentes para una misma solicitud.",
-      "ujj": "38f51dd7655c",
-      "at": "2026-12-01T13:07:46.593Z"
+      "cim": "AWS Quick crea flujos a partir de una conversación",
+      "leiras": "AWS Quick puede crear un flujo desde una descripción escrita. El trabajo web continúa aunque cierres la pestaña y un diagrama muestra cada paso.",
+      "ujj": "1616867c688d",
+      "at": "2027-01-02T15:12:44.925Z"
     }
   },
   "how-to-remove-personal-details-from-a-document-before-using-an-ai-tool": {
     "hu": {
       "cim": "Személyes adatok eltávolítása dokumentumból AI előtt",
-      "leiras": "Cseréld a neveket, számlaszámokat és címeket helyőrzőkre, majd ellenőrizd az eredményt, mielőtt bármit beillesztesz egy chatbotba.",
-      "ujj": "782371825a59",
-      "at": "2026-12-01T13:07:42.102Z"
+      "leiras": "A fájl másolatában cseréld a neveket, számlaszámokat és címeket olyan helyőrzőkre, mint a „Személy 1”, majd ellenőrizd, nem maradt-e ki adat.",
+      "ujj": "fc3f117e9398",
+      "at": "2027-01-02T15:12:49.896Z"
     },
     "es": {
-      "cim": "Elimina datos personales antes de usar IA",
-      "leiras": "Cambia nombres, números de cuenta y direcciones por marcadores, y revisa el resultado tú mismo antes de pegarlo en un chatbot.",
-      "ujj": "782371825a59",
-      "at": "2026-12-01T13:07:46.593Z"
+      "cim": "Quita datos personales antes de usar IA",
+      "leiras": "Sustituye nombres, números de cuenta y direcciones por marcadores como «Persona Uno» en una copia y revisa si queda algún dato.",
+      "ujj": "fc3f117e9398",
+      "at": "2027-01-02T15:12:45.888Z"
     }
   },
   "zapier-lets-your-ai-assistant-build-work-automations-for-whatsapp-noti": {
     "hu": {
-      "cim": "Zapier AI-útmutatók WhatsApphoz és Notionhöz",
-      "leiras": "Öt Zapier-útmutató bemutatja, hogyan állíthatsz be AI-asszisztenssel rutinfeladatokat WhatsAppban, Notionben és más szolgáltatásokban.",
-      "ujj": "c66012587312",
-      "at": "2026-12-01T13:07:42.103Z"
+      "cim": "Zapier AI-automatizálás WhatsApphoz, Notionhöz",
+      "leiras": "A Zapier szerint Claude-dal vagy ChatGPT-vel olyan automatizálást készíthetsz, amely a beszélgetés bezárása után is fut, például Canva-terveket hoz létre.",
+      "ujj": "9bee9aa767aa",
+      "at": "2027-01-02T15:12:47.431Z"
     },
     "es": {
-      "cim": "Guías de Zapier para automatizar WhatsApp y Notion",
-      "leiras": "Cinco guías de Zapier explican cómo tu asistente de IA puede crear automatizaciones para WhatsApp, Notion y más, incluso al cerrar el chat.",
-      "ujj": "c66012587312",
-      "at": "2026-12-01T13:07:48.066Z"
+      "cim": "Automatizaciones de Zapier para WhatsApp y Notion",
+      "leiras": "Descubre cómo Claude o ChatGPT crean automatizaciones que siguen funcionando al cerrar el chat, incluso con diseños de Canva para cada fila nueva.",
+      "ujj": "9bee9aa767aa",
+      "at": "2027-01-02T15:12:50.460Z"
     }
   },
   "amazon-polly-voice-cloning-what-it-is-and-who-can-use-it": {
@@ -1018,29 +1018,29 @@
   "voice-cloning-for-creators-what-it-does-and-how-to-judge-it": {
     "hu": {
       "cim": "AI-hangklónozás tartalomkészítőknek",
-      "leiras": "Az AI-hangklónozás egy felvételből újra használható narrációt készít. Miben tér el az Instant és a Professional mód, és mit ellenőrizz választás előtt?",
-      "ujj": "f3c448dbffa9",
-      "at": "2026-12-31T20:57:48.748Z"
+      "leiras": "Az AI egyetlen hangmintából megtanulja a hangodat, majd új szövegeket mond fel vele. Az ElevenLabs tiszta, rövid felvételt kér az Instant módhoz.",
+      "ujj": "3daf8b91485d",
+      "at": "2027-01-02T15:12:47.439Z"
     },
     "es": {
       "cim": "Clonación de voz con IA para creadores",
-      "leiras": "La clonación de voz convierte una grabación en narración reutilizable. Compara la opción Instant con la Professional y qué comprobar antes de elegir.",
-      "ujj": "f3c448dbffa9",
-      "at": "2026-12-31T20:57:48.788Z"
+      "leiras": "La clonación de voz aprende de una muestra y narra nuevos guiones. Conoce cómo funciona y qué debes comprobar antes de elegir una herramienta.",
+      "ujj": "3daf8b91485d",
+      "at": "2027-01-02T15:12:50.464Z"
     }
   },
   "how-to-check-a-word-document-for-missing-headings-on-windows": {
     "es": {
-      "cim": "Comprueba los encabezados de Word con Accesibilidad",
-      "leiras": "Usa el Asistente de accesibilidad de Word para Windows para encontrar encabezados ausentes, simulados con negrita o texto grande y divididos en varias líneas.",
-      "ujj": "a83246a2f7a0",
-      "at": "2026-12-31T21:05:35.022Z"
+      "cim": "Comprueba los encabezados en Word para Windows",
+      "leiras": "Abre Revisar en Word, ejecuta Comprobar accesibilidad y entra en Estructura del documento para detectar encabezados ausentes o divididos.",
+      "ujj": "0aa25a3bda6e",
+      "at": "2027-01-02T15:12:53.549Z"
     },
     "hu": {
-      "cim": "Word-címsorok ellenőrzése az Akadálymentességi segéddel",
-      "leiras": "A Word Akadálymentességi segédje megmutatja a hiányzó, csak félkövérrel vagy nagy betűvel jelölt, illetve több sorba tört címsorokat. Lépésről lépésre.",
-      "ujj": "a83246a2f7a0",
-      "at": "2026-12-31T21:05:35.021Z"
+      "cim": "Hiányzó címsorok keresése a Wordben",
+      "leiras": "A Word Windows-verziójában nyisd meg a Véleményezés lapot, futtasd az akadálymentességi ellenőrzést, majd a dokumentum szerkezeténél keresd a hibákat.",
+      "ujj": "0aa25a3bda6e",
+      "at": "2027-01-02T15:12:53.485Z"
     }
   },
   "how-to-save-your-preferences-so-every-new-ai-chat-starts-closer-to-wha": {
@@ -1059,16 +1059,16 @@
   },
   "from-storage-to-action-what-dropbox-s-new-ai-can-do-with-your-files": {
     "es": {
-      "cim": "Qué puede hacer la nueva IA de Dropbox con tus archivos",
-      "leiras": "La nueva IA de Dropbox ordena carpetas y combina PDF cuando apruebas un plan. Empieza con equipos de Estados Unidos, Reino Unido y Australia, en inglés.",
-      "ujj": "e5dab054c1fc",
-      "at": "2026-12-31T21:22:22.876Z"
+      "cim": "Qué puede hacer la nueva IA de Dropbox",
+      "leiras": "La IA de Dropbox propone planes para tareas como cambiar nombres en bloque y no actúa hasta que los apruebas. Los cambios compatibles se pueden deshacer.",
+      "ujj": "f07cc9461cb7",
+      "at": "2027-01-02T15:12:57.460Z"
     },
     "hu": {
-      "cim": "Mire képes a Dropbox új AI-ja a fájljaiddal",
-      "leiras": "A Dropbox új AI-ja a jóváhagyásod után mappákat rendez és PDF-eket egyesít. Egyelőre csapatoknak, három országban és angolul érhető el.",
-      "ujj": "e5dab054c1fc",
-      "at": "2026-12-31T21:22:22.871Z"
+      "cim": "Mire képes a Dropbox új MI-je a fájljaiddal?",
+      "leiras": "A Dropbox MI-je tervet javasol a fájlok tömeges átnevezéséhez és más feladatokhoz, de csak a jóváhagyásod után módosít, és a változások visszavonhatók.",
+      "ujj": "f07cc9461cb7",
+      "at": "2027-01-02T15:12:56.066Z"
     }
   },
   "how-to-write-a-gemini-image-prompt-that-gets-close-to-what-you-picture": {
@@ -1101,16 +1101,16 @@
   },
   "perplexity-s-teammates-are-ai-agents-for-ongoing-work-what-it-means": {
     "es": {
-      "cim": "Perplexity Teammates: qué hacen y cómo empezar",
-      "leiras": "Los Teammates de Perplexity son agentes de IA que asumen trabajos continuos. Descubre qué planes los incluyen y cómo crear uno paso a paso.",
-      "ujj": "0247591f67a8",
-      "at": "2026-12-29T16:58:08.930Z"
+      "cim": "Qué hacen los Teammates de Perplexity",
+      "leiras": "Los Teammates de Perplexity son agentes de IA con trabajos continuos, como ordenar errores. Cada uno tiene su propio ordenador y navegador.",
+      "ujj": "ca354ea3ed63",
+      "at": "2027-01-02T15:12:57.462Z"
     },
     "hu": {
-      "cim": "Perplexity Teammates: mire jók, és hogyan kezdj hozzá?",
-      "leiras": "A Perplexity Teammates MI-ügynökei állandó feladatokat vesznek át. Nézd meg, melyik csomagban érhetők el, és hogyan hozhatsz létre egyet.",
-      "ujj": "0247591f67a8",
-      "at": "2026-12-29T16:58:08.930Z"
+      "cim": "Perplexity Teammates: mire jók az MI-ügynökök?",
+      "leiras": "A Perplexity Teammates állandó feladatot kapó MI-ügynökök, például hibajelentések rendezésére. A Perplexity szerint saját számítógépük és böngészőjük van.",
+      "ujj": "ca354ea3ed63",
+      "at": "2027-01-02T15:12:56.070Z"
     }
   },
   "alexa-for-shopping-can-now-take-your-requests-by-text-what-it-does": {
@@ -1213,30 +1213,30 @@
   },
   "nvidia-rtx-spark-compact-desktops-what-they-are-and-who-they-re-for": {
     "es": {
-      "cim": "Miniordenadores NVIDIA RTX Spark: qué son",
-      "leiras": "Los mini PC RTX Spark de ASUS, Dell y MSI ejecutan modelos de IA en tu escritorio. Qué son, por qué importa Windows on Arm y para quién son.",
-      "ujj": "e223fb49a601",
-      "at": "2026-12-31T20:31:11.207Z"
+      "cim": "Qué son los miniordenadores NVIDIA RTX Spark",
+      "leiras": "Los miniordenadores RTX Spark de ASUS, Dell y MSI ejecutan modelos de IA localmente y pueden mantener las tareas activas mientras no usas tu portátil.",
+      "ujj": "c5a40a5b0270",
+      "at": "2027-01-02T15:12:44.922Z"
     },
     "hu": {
-      "cim": "Mik az NVIDIA RTX Spark mini asztali gépek?",
-      "leiras": "Az ASUS, a Dell és az MSI RTX Spark mini PC-i a saját asztalodon futtatnak AI-modelleket. Mire jók, miért fontos az ARM-os Windows, és kinek valók?",
-      "ujj": "e223fb49a601",
-      "at": "2026-12-31T20:31:11.170Z"
+      "cim": "Mire valók az NVIDIA RTX Spark mini PC-k?",
+      "leiras": "Az ASUS, Dell és MSI NVIDIA RTX Spark mini PC-i helyben futtatják az AI-modelleket, és a feladatok akkor is folytatódnak, ha nincs nálad a laptopod.",
+      "ujj": "c5a40a5b0270",
+      "at": "2027-01-02T15:12:48.541Z"
     }
   },
   "google-workspace-adds-timed-pauses-and-faster-file-labels": {
     "es": {
-      "cim": "Google Workspace añade pausas y etiquetas rápidas",
-      "leiras": "Los flujos de Workspace Studio pueden pausarse durante días, y Aceptar confirma con un clic una etiqueta automática en Drive y Docs.",
-      "ujj": "2647f2ab426d",
-      "at": "2026-12-01T13:08:00.673Z"
+      "cim": "Google Workspace añade pausas programadas",
+      "leiras": "Los flujos de Google Workspace Studio pueden pausarse y reanudarse automáticamente. Consulta la pestaña Actividad para ver cada reanudación.",
+      "ujj": "ed88075a4c02",
+      "at": "2027-01-02T15:12:53.551Z"
     },
     "hu": {
-      "cim": "Google Workspace: időzített szünet és gyorsabb címkézés",
-      "leiras": "A Workspace Studio-folyamatok akár 14 napra szüneteltethetők, a Drive-ban és a Dokumentumokban pedig egy kattintással jóváhagyhatod a fájlcímkét.",
-      "ujj": "2647f2ab426d",
-      "at": "2026-12-01T13:08:04.592Z"
+      "cim": "Időzített szünetek a Google Workspace-ben",
+      "leiras": "A Google Workspace Studio folyamatai akár 14 napra is szüneteltethetők, majd automatikusan folytatódnak. Az Előzmények lap rögzíti az időpontokat.",
+      "ujj": "ed88075a4c02",
+      "at": "2027-01-02T15:12:56.141Z"
     }
   },
   "why-draft-first-ai-video-works-and-how-to-plan-your-next-clip": {
@@ -1255,16 +1255,16 @@
   },
   "what-guided-learning-in-google-classroom-is-and-how-it-helps-students-": {
     "hu": {
-      "cim": "Mi a Google Classroom irányított tanulása?",
-      "leiras": "A tanárok az irányított tanulást bármely Google Classroom-feladathoz hozzáadhatják. A diákok tippeket kapnak, a tanárok pedig összefoglalót látnak.",
-      "ujj": "cdbac40a6dcd",
-      "at": "2026-12-31T21:36:09.725Z"
+      "cim": "Irányított tanulás a Google Geminiben",
+      "leiras": "Az irányított tanulás a Gemini tanulási módja, amely válaszok helyett útmutatást ad. A tanárok a Classroom bármely feladatához hozzáadhatják.",
+      "ujj": "380719a03ed1",
+      "at": "2027-01-02T15:12:58.377Z"
     },
     "es": {
-      "cim": "Aprendizaje guiado en Google Classroom",
-      "leiras": "Los profesores pueden añadir Aprendizaje guiado a una tarea de Google Classroom: ofrece pistas en vez de respuestas y resume cada sesión.",
-      "ujj": "cdbac40a6dcd",
-      "at": "2026-12-31T21:36:09.727Z"
+      "cim": "Qué es el Aprendizaje guiado de Google Gemini",
+      "leiras": "El Aprendizaje guiado es un modo de estudio de Gemini que ofrece pistas en vez de respuestas directas. Los profesores pueden añadirlo a tareas de Classroom.",
+      "ujj": "380719a03ed1",
+      "at": "2027-01-02T15:12:57.464Z"
     }
   },
   "how-private-ai-chats-work-what-brave-and-duckduckgo-are-building": {
@@ -1409,30 +1409,30 @@
   },
   "getting-started-with-brave-leo-a-beginner-s-guide-to-summaries-and-que": {
     "hu": {
-      "cim": "Brave Leo: első lépések kezdőknek",
-      "leiras": "Nyisd meg a Leót a Brave böngészőben, foglaltass össze egy weboldalt, kérdezz egy PDF-ről, használj ideiglenes csevegést, és ellenőrizd a választ.",
-      "ujj": "5cda00da672c",
-      "at": "2026-12-30T10:59:31.841Z"
+      "cim": "Brave Leo használata: összefoglalók és kérdések",
+      "leiras": "A Brave címsorából vagy eszköztárából fiók nélkül megnyithatod a Leót. Összefoglalja az oldalakat, válaszol a kérdésekre, és PDF-eket is olvas.",
+      "ujj": "e58cfbb5be94",
+      "at": "2027-01-02T15:12:57.284Z"
     },
     "es": {
-      "cim": "Primeros pasos con Brave Leo: guía sencilla",
-      "leiras": "Abre Leo en el navegador Brave, resume una página web, haz preguntas sobre un PDF, usa chats temporales y aprende a comprobar las respuestas.",
-      "ujj": "5cda00da672c",
-      "at": "2026-12-30T10:59:31.841Z"
+      "cim": "Usa Brave Leo para resumir y preguntar",
+      "leiras": "Abre Brave Leo desde la barra o la barra de herramientas, sin cuenta. Resume páginas, responde preguntas y también puede leer archivos PDF.",
+      "ujj": "e58cfbb5be94",
+      "at": "2027-01-02T15:12:53.553Z"
     }
   },
   "openai-s-images-2-6-adds-short-animated-gifs-faster-images-and-steadie": {
     "hu": {
-      "cim": "OpenAI Images 2.6: animált GIF-ek promptból",
-      "leiras": "Az OpenAI Images 2.6 képeket készít gyorsabban, promptból ismétlődő GIF-et hoz létre, és szerkesztéskor stabilabban tartja meg a szereplőket.",
-      "ujj": "59885b7f6e16",
-      "at": "2026-12-01T13:08:14.080Z"
+      "cim": "Az OpenAI Images 2.6 animált GIF-et készít",
+      "leiras": "Az OpenAI szerint az Images 2.6 egyetlen leírásból ismétlődő GIF-et készít, és egy gyors vázlatot is animált szereplővé alakíthat.",
+      "ujj": "2d8672e358ba",
+      "at": "2027-01-02T15:12:57.274Z"
     },
     "es": {
       "cim": "Images 2.6 de OpenAI crea GIF animados",
-      "leiras": "La actualización Images 2.6 de OpenAI acelera la creación de imágenes, convierte una instrucción en un GIF en bucle y mantiene personajes coherentes.",
-      "ujj": "59885b7f6e16",
-      "at": "2026-12-01T13:08:15.944Z"
+      "leiras": "OpenAI afirma que Images 2.6 convierte una indicación en un GIF en bucle y que puede transformar un boceto sencillo en un personaje animado.",
+      "ujj": "2d8672e358ba",
+      "at": "2027-01-02T15:12:57.463Z"
     }
   },
   "how-to-draft-a-polite-email-asking-for-a-deadline-extension-with-ai": {
@@ -1703,16 +1703,16 @@
   },
   "gemini-on-mac-can-now-handle-repetitive-computer-chores-what-it-does-a": {
     "es": {
-      "cim": "Gemini en Mac puede hacer tareas informáticas",
-      "leiras": "Gemini puede hacer clic, escribir y completar formularios mientras sigues trabajando. La función se está implementando en inglés en Estados Unidos.",
-      "ujj": "7fc58d622da4",
-      "at": "2026-12-02T03:27:32.754Z"
+      "cim": "Gemini para Mac hace tareas informáticas",
+      "leiras": "Gemini puede hacer clic, escribir y completar formularios mientras trabajas. Observa cada paso y pausa la tarea cuando quieras desde la aplicación.",
+      "ujj": "d5f234924f63",
+      "at": "2027-01-02T15:12:50.461Z"
     },
     "hu": {
-      "cim": "A Gemini már számítógépes feladatokat is végez Macen",
-      "leiras": "A Gemini Macre készült alkalmazása kattint, gépel és űrlapokat tölt ki, miközben te dolgozol. A funkció fokozatosan, angolul és az USA-ban jelenik meg.",
-      "ujj": "7fc58d622da4",
-      "at": "2026-12-02T03:27:37.122Z"
+      "cim": "A Gemini már a gépeden is elvégzi a feladatokat",
+      "leiras": "A Gemini Mac-alkalmazása kattint, gépel és űrlapokat tölt ki helyetted, miközben te figyelheted minden lépését, és bármikor megállíthatod.",
+      "ujj": "d5f234924f63",
+      "at": "2027-01-02T15:12:47.432Z"
     }
   },
   "gemini-s-latest-updates-what-s-new-and-who-can-use-each-one": {
@@ -1745,30 +1745,30 @@
   },
   "how-aws-quick-agents-and-skills-work-and-what-they-mean-for-your-team": {
     "hu": {
-      "cim": "AWS Quick ügynökök és készségek működése",
-      "leiras": "Az AWS Quick ügynökei mentett készségeket követnek, és a csatlakoztatott adataidból válaszolnak. Így áll össze a rendszer, és ezt add át neki.",
-      "ujj": "591738037031",
-      "at": "2026-12-31T21:05:35.016Z"
+      "cim": "AWS Quick: így működnek az AI-készségek",
+      "leiras": "Az AWS szerint a készség elmentett útmutató, amely megmutatja az AWS Quick AI-ügynökének, hogyan végezzen el egy feladatot, például heti összefoglalót írjon.",
+      "ujj": "45352f031ba5",
+      "at": "2027-01-02T15:12:47.440Z"
     },
     "es": {
-      "cim": "Cómo funcionan los agentes y skills de AWS Quick",
-      "leiras": "Los agentes de AWS Quick siguen skills guardadas y responden con tus datos conectados. Así encajan las piezas y así se comparten con tu equipo.",
-      "ujj": "591738037031",
-      "at": "2026-12-31T21:05:35.019Z"
+      "cim": "Cómo funcionan las skills de AWS Quick",
+      "leiras": "Descubre cómo las skills guardadas indican a un agente de AWS Quick cómo realizar tareas concretas, como redactar el informe semanal de tu equipo.",
+      "ujj": "45352f031ba5",
+      "at": "2027-01-02T15:12:50.465Z"
     }
   },
   "what-a-negative-prompt-is-and-when-to-use-one-in-ai-image-tools": {
     "hu": {
-      "cim": "Mi az a negatív prompt az AI-képekben?",
-      "leiras": "A negatív prompttal megmondod az AI-nak, mi maradjon ki a képből: logók, plusz ujjak vagy véletlenül odakerült emberek. Példákkal és egyszerű szabályokkal.",
-      "ujj": "1192b1531916",
-      "at": "2026-12-31T21:05:35.024Z"
+      "cim": "Mi az a negatív prompt az AI-képeknél?",
+      "leiras": "A negatív prompt megmondja az AI-képgenerátornak, mit hagyjon ki, például logókat vagy plusz ujjakat. A PIXLR szerint ez csak tereli az eredményt.",
+      "ujj": "01b267fb052f",
+      "at": "2027-01-02T15:12:47.442Z"
     },
     "es": {
-      "cim": "Qué es un prompt negativo en imágenes con IA",
-      "leiras": "Un prompt negativo indica a la IA qué dejar fuera de la imagen: logotipos, dedos de más o personas accidentales. Con ejemplos y reglas sencillas.",
-      "ujj": "1192b1531916",
-      "at": "2026-12-31T21:05:35.024Z"
+      "cim": "Qué es un prompt negativo en imágenes",
+      "leiras": "Aprende a indicar qué debe omitir un generador de imágenes con IA, como logotipos o dedos de más, sin asumir que el resultado quedará garantizado.",
+      "ujj": "01b267fb052f",
+      "at": "2027-01-02T15:12:50.466Z"
     }
   },
   "planning-a-weekend-trip-with-kimi-one-question-at-a-time": {
@@ -1788,15 +1788,15 @@
   "samsung-s-intelligent-eyewear-launches-december-10-what-the-ai-glasses": {
     "hu": {
       "cim": "Samsung intelligens szemüveg: ezt tudja",
-      "leiras": "Már kapható az Egyesült Államokban a Samsung Gemini-alapú szemüvege. Nézd meg, mire használhatod, hol árulják, és milyen adatvédelmi megoldásai vannak.",
-      "ujj": "0b0ea4d286c6",
-      "at": "2026-12-29T16:58:08.930Z"
+      "leiras": "A Gemini által működtetett Samsung-szemüveg válaszol arra, amit látsz. A Samsung szerint például egy tábláról a megbeszélés jegyzeteit is elmentheted.",
+      "ujj": "cffb51e3c067",
+      "at": "2027-01-02T15:12:53.486Z"
     },
     "es": {
       "cim": "Gafas inteligentes de Samsung: qué pueden hacer",
-      "leiras": "Las gafas de Samsung con Gemini ya se venden en Estados Unidos. Descubre qué hacen, dónde comprarlas y qué medidas de privacidad incluyen.",
-      "ujj": "0b0ea4d286c6",
-      "at": "2026-12-29T16:58:08.930Z"
+      "leiras": "Las gafas de Samsung con Gemini responden sobre lo que ves e incluso pueden guardar notas de una reunión en Samsung Notes.",
+      "ujj": "cffb51e3c067",
+      "at": "2027-01-02T15:12:53.550Z"
     }
   },
   "what-elevenlabs-scribe-v3-does-for-transcripts-and-who-it-helps": {
@@ -1815,16 +1815,16 @@
   },
   "getting-started-with-lumo-a-beginner-s-guide": {
     "hu": {
-      "cim": "Lumo: első lépések a Proton MI-asszisztensével",
-      "leiras": "Nyisd meg a Lumót a böngésződben, kérdezz vendégként, döntsd el, kell-e hozzá Proton-fiók, és nézd meg, hogyan tárolja a beszélgetéseidet.",
-      "ujj": "8dd85166cdc8",
-      "at": "2026-12-30T10:46:44.556Z"
+      "cim": "Első lépések a Proton Lumo asszisztensével",
+      "leiras": "Nyisd meg a lumo.proton.me oldalt, és próbáld ki a Proton AI-asszisztensét vendégként, fiók nélkül. A mentett beszélgetéseket titkosítás védi.",
+      "ujj": "5abb6bf2d4f2",
+      "at": "2027-01-02T15:12:57.283Z"
     },
     "es": {
-      "cim": "Primeros pasos con Lumo, el asistente de IA de Proton",
-      "leiras": "Abre Lumo en el navegador, haz tu primera pregunta como invitado, decide si necesitas una cuenta de Proton y mira cómo se guardan tus chats.",
-      "ujj": "8dd85166cdc8",
-      "at": "2026-12-30T10:46:44.556Z"
+      "cim": "Primeros pasos con Lumo, el asistente de Proton",
+      "leiras": "Abre lumo.proton.me y prueba Lumo sin crear una cuenta. Proton afirma que cifra los chats guardados de una forma que no puede abrir.",
+      "ujj": "5abb6bf2d4f2",
+      "at": "2027-01-02T15:12:53.553Z"
     }
   },
   "how-to-set-reminders-with-alexa-on-your-echo-for-bills-birthdays-and-e": {
@@ -1857,30 +1857,30 @@
   },
   "what-snowflake-s-coco-brings-to-excel-and-google-sheets": {
     "es": {
-      "cim": "CoCo de Snowflake llega a Excel y Sheets",
-      "leiras": "Descubre cómo el asistente CoCo de Snowflake lleva datos empresariales en tiempo real a Excel y Google Sheets para crear gráficos y tablas dinámicas.",
-      "ujj": "5996af067966",
-      "at": "2026-12-02T03:27:43.494Z"
+      "cim": "Qué aporta CoCo de Snowflake a tus hojas",
+      "leiras": "CoCo, el asistente de IA de Snowflake, lleva datos en directo a Microsoft Excel y Google Sheets para crear gráficos y tablas dinámicas.",
+      "ujj": "e22aba75cc89",
+      "at": "2027-01-02T15:12:57.460Z"
     },
     "hu": {
-      "cim": "A Snowflake CoCo-ja már Excelben és Sheetsben",
-      "leiras": "A Snowflake CoCo AI-segítője élő vállalati adatokat visz az Excelbe és a Google Táblázatokba, hogy diagramokat és kimutatásokat készíthess.",
-      "ujj": "5996af067966",
-      "at": "2026-12-02T03:27:45.335Z"
+      "cim": "Mit tud a Snowflake CoCo az Excelben és a Táblázatokban?",
+      "leiras": "A Snowflake szerint a CoCo élő adatokat tölt a Microsoft Excelbe és a Google Táblázatokba, majd diagramokat és kimutatásokat készít belőlük.",
+      "ujj": "e22aba75cc89",
+      "at": "2027-01-02T15:12:56.067Z"
     }
   },
   "triggers-agents-and-skills-how-amazon-quick-breaks-down-ai-tasks": {
     "es": {
       "cim": "Cómo funcionan los agentes de AWS Quick",
-      "leiras": "Qué inicia una tarea en AWS Quick, quién hace el trabajo y cómo ayudan las herramientas, las habilidades y los flujos de trabajo, con un ejemplo sencillo.",
-      "ujj": "4720a93cc392",
-      "at": "2026-12-31T21:22:22.885Z"
+      "leiras": "Amazon explica cómo los agentes de AWS Quick empiezan con disparadores y usan herramientas, habilidades y flujos de trabajo para realizar tareas.",
+      "ujj": "7125fb8f0511",
+      "at": "2027-01-02T15:12:57.461Z"
     },
     "hu": {
-      "cim": "AWS Quick: eseményindítók és készségek",
-      "leiras": "Mi indít el egy feladatot az AWS Quickben, ki végzi el, és hogyan segítenek az eszközök, a készségek és a munkafolyamatok? Egyszerű példával.",
-      "ujj": "4720a93cc392",
-      "at": "2026-12-31T21:22:22.885Z"
+      "cim": "Így működnek az AWS Quick MI-ügynökei",
+      "leiras": "Az Amazon szerint az AWS Quick ügynökei eseményindítókkal kezdenek, majd eszközöket, készségeket és munkafolyamatokat használnak a feladatokhoz.",
+      "ujj": "7125fb8f0511",
+      "at": "2027-01-02T15:12:56.068Z"
     }
   },
   "bee-frontier-and-bee-eclipse-what-amazon-s-new-personal-ai-devices-do": {
@@ -1899,16 +1899,16 @@
   },
   "how-to-write-a-heartfelt-wedding-speech-using-any-ai-assistant": {
     "es": {
-      "cim": "Escribe un discurso de boda emotivo con IA",
-      "leiras": "Usa ChatGPT, Gemini, Claude u otro asistente de IA para ordenar recuerdos y preparar el discurso. Luego reescríbelo con tu propia voz.",
-      "ujj": "8919acbd64bd",
-      "at": "2027-01-01T05:13:21.588Z"
+      "cim": "Cómo escribir un discurso de boda emotivo con IA",
+      "leiras": "Usa ChatGPT, Gemini, Claude o cualquier asistente de IA para ordenar tus recuerdos y preparar un discurso que suene a ti.",
+      "ujj": "fbd6f4a02937",
+      "at": "2027-01-02T15:12:44.920Z"
     },
     "hu": {
-      "cim": "Szívből jövő esküvői beszéd AI-val",
-      "leiras": "Rendezd az emlékeidet ChatGPT-vel, Geminivel, Claude-dal vagy más AI-asszisztenssel, majd írd át a vázlatot a saját hangodon.",
-      "ujj": "8919acbd64bd",
-      "at": "2027-01-01T05:13:21.526Z"
+      "cim": "Szívből jövő esküvői beszéd írása AI-val",
+      "leiras": "Rendezd az emlékeidet és vázold fel az esküvői beszédet a ChatGPT, a Gemini, a Claude vagy más AI-asszisztens segítségével, majd gyakorold a saját hangodon.",
+      "ujj": "fbd6f4a02937",
+      "at": "2027-01-02T15:12:47.267Z"
     }
   },
   "use-qwen-chat-to-create-a-simple-meal-plan-for-the-week-using-ingredie": {
@@ -2249,72 +2249,72 @@
   },
   "how-to-brainstorm-a-book-idea-with-ai-and-shape-it-into-a-one-page-pla": {
     "hu": {
-      "cim": "Dolgozd ki a könyvötletedet AI segítségével",
-      "leiras": "Kérdésekkel vizsgáld meg a könyvötletedet egy AI-chatben, majd alakítsd a válaszaidat egyoldalas tervvé, mielőtt megírod az első fejezetet.",
-      "ujj": "95f17f76223f",
-      "at": "2026-12-02T03:28:06.369Z"
+      "cim": "Könyvötletből egyoldalas terv AI segítségével",
+      "leiras": "Kérd meg a ChatGPT-t, a Geminit vagy a Claude-ot, hogy egyesével kérdezzen a könyvötletedről, majd formáld a válaszokat egyoldalas tervvé.",
+      "ujj": "3ab6cb86a6cd",
+      "at": "2027-01-02T15:12:47.433Z"
     },
     "es": {
-      "cim": "Desarrolla una idea de libro con IA y un plan",
-      "leiras": "Usa un chat de IA para poner a prueba tu idea de libro y convierte tus respuestas en un plan de una página que puedas revisar antes de escribir.",
-      "ujj": "95f17f76223f",
-      "at": "2026-12-02T03:28:08.561Z"
+      "cim": "Convierte una idea de libro en un plan",
+      "leiras": "Pide a ChatGPT, Gemini o Claude que te haga preguntas sobre tu idea, una por una, y convierta tus respuestas en un plan de una página.",
+      "ujj": "3ab6cb86a6cd",
+      "at": "2027-01-02T15:12:50.462Z"
     }
   },
   "how-to-make-ai-generated-images-that-look-consistent-across-a-set": {
     "hu": {
-      "cim": "AI-képsorozat egységes stílussal és prompttal",
-      "leiras": "Írj rögzített stílerleírást, tartsd meg a referenciarészleteket, és használj újra egy prompt-sablont, hogy a sorozat képei összhangban legyenek.",
-      "ujj": "ea590bd2953d",
-      "at": "2026-12-02T03:28:06.369Z"
+      "cim": "Így maradnak egységesek az AI-képek",
+      "leiras": "Használd ugyanazt a stílerleírást és a rögzített karakterrészleteket minden kérésben, azonos sorrendben, hogy a képek egy sorozat részeinek tűnjenek.",
+      "ujj": "fc8c44615439",
+      "at": "2027-01-02T15:12:47.437Z"
     },
     "es": {
-      "cim": "Plantilla de instrucciones para imágenes coherentes",
-      "leiras": "Aprende a fijar el estilo y los detalles de referencia, y reutiliza una plantilla para que todas las imágenes de tu colección sean coherentes.",
-      "ujj": "ea590bd2953d",
-      "at": "2026-12-02T03:28:08.561Z"
+      "cim": "Imágenes con IA de estilo coherente",
+      "leiras": "Reutiliza la descripción del estilo y los detalles fijos de cada personaje en el mismo orden para que todas las imágenes parezcan parte del mismo conjunto.",
+      "ujj": "fc8c44615439",
+      "at": "2027-01-02T15:12:50.463Z"
     }
   },
   "when-businesses-should-use-ai-video-five-practical-use-cases": {
     "hu": {
-      "cim": "AI-videók üzleti felhasználása: öt példa",
-      "leiras": "Az AI-műsorvezetős videó az ismétlődő, gyakran frissülő tartalmakhoz illik. Öt üzleti felhasználás a betanítástól az ügyfélszolgálatig, mérési tippekkel.",
-      "ujj": "37bb19bf16d1",
-      "at": "2026-12-31T21:05:34.975Z"
+      "cim": "AI-videó a vállalkozásban: öt felhasználás",
+      "leiras": "A D-ID szerint a digitális műsorvezetős videó akkor hasznos, ha a tartalom gyakran ismétlődik vagy frissül. Öt felhasználási módot mutat be.",
+      "ujj": "a29f4dfc87a0",
+      "at": "2027-01-02T15:12:53.481Z"
     },
     "es": {
-      "cim": "Vídeos con IA para empresas: cinco casos prácticos",
-      "leiras": "El vídeo con presentador de IA encaja con contenidos que repites o actualizas a menudo. Cinco usos para empresas, de la formación a la atención al cliente.",
-      "ujj": "37bb19bf16d1",
-      "at": "2026-12-31T21:05:35.001Z"
+      "cim": "Vídeos con IA para empresas: cinco usos",
+      "leiras": "D-ID explica cuándo encajan los vídeos con presentadores de IA y muestra cinco usos, desde formar al personal hasta atender a clientes.",
+      "ujj": "a29f4dfc87a0",
+      "at": "2027-01-02T15:12:53.548Z"
     }
   },
   "ai-assistants-now-connect-to-your-wallet-what-it-means-for-you": {
     "hu": {
-      "cim": "ChatGPT Wallet és Gemini a Google Walletben",
-      "leiras": "A ChatGPT Wallet az általad jóváhagyott vásárlásokat intézheti, a Gemini pedig a Google Wallet költéseiből válaszolhat költségvetési kérdésekre.",
-      "ujj": "b8a09dd92b75",
-      "at": "2026-12-31T21:05:35.024Z"
+      "cim": "A ChatGPT Wallet a kártyaszámod nélkül fizet",
+      "leiras": "Az OpenAI szerint a ChatGPT Wallet engedélyezett vásárlásokért fizethet helyetted, a kártyaszámod helyett egy azonosítóval. Kezdetben szűk körben érhető el.",
+      "ujj": "3c0ba006bdb0",
+      "at": "2027-01-02T15:12:53.483Z"
     },
     "es": {
-      "cim": "ChatGPT Wallet y Gemini con Google Wallet",
-      "leiras": "ChatGPT Wallet deja que una IA pague las compras que apruebas, y Gemini lee tus gastos de Google Wallet para responder dudas sobre tu presupuesto.",
-      "ujj": "b8a09dd92b75",
-      "at": "2026-12-31T21:05:35.026Z"
+      "cim": "ChatGPT Wallet paga sin mostrar tu tarjeta",
+      "leiras": "ChatGPT Wallet permite que un agente de IA pague compras que apruebas usando un código en lugar del número de tu tarjeta.",
+      "ujj": "3c0ba006bdb0",
+      "at": "2027-01-02T15:12:53.548Z"
     }
   },
   "what-gemini-intelligence-adds-to-new-phones-gmail-and-google-chat": {
     "hu": {
-      "cim": "Új Gemini-funkciók: telefon, Gmail és Chat",
-      "leiras": "A Gemini Intelligence több Android-telefonra eljut, a Gmail összefoglalóit minden Workspace-felhasználó megkapja, a Google Chat pedig időpontot javasol.",
-      "ujj": "ea1f019d477f",
-      "at": "2026-12-31T21:16:59.655Z"
+      "cim": "Gemini-e-mail-összefoglalók a Gmailben",
+      "leiras": "A Google kiterjeszti a Gemini e-mail-összefoglalóit a Gmail minden 18 év feletti Workspace-felhasználójára. Személyes fiókkal is használhatod.",
+      "ujj": "fc8c78f4440e",
+      "at": "2027-01-02T15:12:57.281Z"
     },
     "es": {
-      "cim": "Novedades de Gemini en teléfonos, Gmail y Chat",
-      "leiras": "Gemini Intelligence llega a más teléfonos Android, los resúmenes de Gmail se abren a todos los usuarios de Workspace y Google Chat sugiere reuniones.",
-      "ujj": "ea1f019d477f",
-      "at": "2026-12-31T21:16:59.656Z"
+      "cim": "Gmail añade resúmenes de correo con Gemini",
+      "leiras": "Google amplía los resúmenes de correo de Gemini a las cuentas de Workspace. También puedes usarlos con una cuenta personal y las funciones inteligentes.",
+      "ujj": "fc8c78f4440e",
+      "at": "2027-01-02T15:12:53.552Z"
     }
   },
   "how-to-set-name-and-check-kitchen-timers-by-voice-on-your-alexa-echo": {
@@ -2585,16 +2585,16 @@
   },
   "seedream-5-5-and-ai-video-relighting-in-picsart-what-they-do-and-who-t": {
     "es": {
-      "cim": "Seedream 5.5 e iluminación de video en Picsart",
-      "leiras": "Conoce Seedream 5.5 de ByteDance en Picsart y las plantillas de iluminación con IA para cambiar la luz de un video después de grabarlo.",
-      "ujj": "eee0cb455695",
-      "at": "2026-12-02T18:49:50.910Z"
+      "cim": "Crea un fondo transparente en Picsart",
+      "leiras": "Configura el fondo como transparente en Picsart y Seedream 5.5 generará un archivo PNG sin fondo, según explica Picsart.",
+      "ujj": "3c2b93342d55",
+      "at": "2027-01-02T15:12:53.551Z"
     },
     "hu": {
-      "cim": "Seedream 5.5 és videófényelés a Picsartban",
-      "leiras": "Közérthetően a ByteDance Seedream 5.5 képgeneráló modelljéről és a Picsart sablonjairól, amelyek utólag módosítják videód fényviszonyait.",
-      "ujj": "eee0cb455695",
-      "at": "2026-12-02T18:49:52.299Z"
+      "cim": "Átlátszó háttér készítése a Picsartban",
+      "leiras": "A Picsartban állítsd a háttér módját átlátszóra, és a Seedream 5.5 háttér nélküli PNG-képet készít. Mutatjuk, hogyan használd ezt a lehetőséget.",
+      "ujj": "3c2b93342d55",
+      "at": "2027-01-02T15:12:56.142Z"
     }
   },
   "turn-any-article-into-a-listenable-audio-file-with-hugging-face": {
@@ -2809,16 +2809,16 @@
   },
   "how-to-draft-a-follow-up-email-with-ai-and-schedule-it-to-send-later": {
     "hu": {
-      "cim": "Emlékeztető e-mail MI-vel, a Gmailben időzítve",
-      "leiras": "Írass MI-asszisztenssel rövid emlékeztető e-mailt a jegyzeteidből, ellenőrizd az adatokat, időzítsd a Gmailben, és tudd meg, hogyan vonhatod vissza.",
-      "ujj": "5e506b487a40",
-      "at": "2026-12-30T10:59:31.841Z"
+      "cim": "Megbeszélés utáni e-mail időzítése a Gmailben",
+      "leiras": "A Gmailben kattints a Küldés melletti nyílra, majd válaszd az Üzenet ütemezése lehetőséget. Az e-mailt később a Tervezett mappában vonhatod vissza.",
+      "ujj": "521619b6c439",
+      "at": "2027-01-02T15:12:54.757Z"
     },
     "es": {
-      "cim": "Correo de seguimiento con IA, programado en Gmail",
-      "leiras": "Pide a una IA que convierta tus notas en un correo de seguimiento breve, comprueba los datos, prográmalo en Gmail y aprende a cambiarlo o cancelarlo.",
-      "ujj": "5e506b487a40",
-      "at": "2026-12-30T10:59:31.841Z"
+      "cim": "Programa un correo de seguimiento en Gmail",
+      "leiras": "Redacta tu seguimiento, comprueba los datos y elige cuándo enviarlo en Gmail. Después puedes cancelarlo desde la carpeta Programados.",
+      "ujj": "521619b6c439",
+      "at": "2027-01-02T15:12:53.550Z"
     }
   },
   "google-is-adding-new-gemini-tools-for-small-business-owners": {
@@ -3565,16 +3565,16 @@
   },
   "how-to-prepare-for-your-next-job-interview-using-free-ai-tools": {
     "es": {
-      "cim": "Prepárate para una entrevista con IA gratuita",
-      "leiras": "Usa ChatGPT, Claude o Gemini como entrevistador de práctica para encontrar preguntas, ensayar respuestas STAR y prepararte para la entrevista.",
-      "ujj": "5afaaedf618f",
-      "at": "2026-12-03T09:29:59.532Z"
+      "cim": "Prepárate para una entrevista con IA gratis",
+      "leiras": "Practica con ChatGPT, Claude o Gemini como entrevistador, extrae preguntas del puesto y mejora tus respuestas con el método STAR.",
+      "ujj": "28444b91cfd1",
+      "at": "2027-01-02T15:13:00.214Z"
     },
     "hu": {
-      "cim": "Állásinterjú gyakorlása ingyenes AI-eszközökkel",
-      "leiras": "Használd a ChatGPT-t, a Claude-ot vagy a Geminit próbainterjúztatóként: gyűjts kérdéseket, gyakorold a STAR-válaszokat, és készülj fel.",
-      "ujj": "5afaaedf618f",
-      "at": "2026-12-03T09:30:04.253Z"
+      "cim": "Készülj állásinterjúra ingyenes MI-eszközökkel",
+      "leiras": "A ChatGPT, a Claude és a Gemini próbainterjúztatóként kérdezhet, kérdéseket gyűjthet az álláshirdetésből, és segíthet STAR szerint javítani a válaszaidat.",
+      "ujj": "28444b91cfd1",
+      "at": "2027-01-02T15:13:00.988Z"
     }
   },
   "getting-started-with-perplexity-for-answers-that-show-their-sources": {
@@ -3776,15 +3776,15 @@
   "how-to-troubleshoot-your-home-wi-fi-step-by-step-with-an-ai-assistant": {
     "hu": {
       "cim": "Otthoni Wi-Fi hibakeresése AI-asszisztenssel",
-      "leiras": "Egy AI-asszisztens végigvezet a szerelők ellenőrzőlistáján. Ha a telefonod működik, de a laptopod nem, valószínűleg a laptopnál van a gond.",
-      "ujj": "6fa40b99b3e3",
-      "at": "2026-12-29T05:53:26.081Z"
+      "leiras": "Egy AI-asszisztens végigvezet a Wi-Fi ellenőrzőlistáján. Ha a telefonod működik, de a laptopod nem, valószínűleg a laptopnál van a hiba.",
+      "ujj": "b0012e234904",
+      "at": "2027-01-02T15:12:47.266Z"
     },
     "es": {
-      "cim": "Diagnostica el Wi‑Fi de casa con IA",
-      "leiras": "Sigue con un asistente de IA una lista de comprobación como la de un técnico. Si tu móvil funciona y el portátil no, revisa primero el portátil.",
-      "ujj": "6fa40b99b3e3",
-      "at": "2026-12-29T05:53:28.566Z"
+      "cim": "Cómo solucionar el Wi‑Fi de casa con IA",
+      "leiras": "Sigue una lista de comprobación con un asistente de IA. Si tu teléfono se conecta y el portátil no, probablemente el problema está en el portátil.",
+      "ujj": "b0012e234904",
+      "at": "2027-01-02T15:12:44.918Z"
     }
   },
   "draft-a-calm-professional-reply-to-a-frustrating-work-email-with-deeps": {
@@ -4042,15 +4042,15 @@
   "what-github-copilot-in-xcode-s-coding-assistant-is-and-who-it-s-for": {
     "es": {
       "cim": "GitHub Copilot llega al asistente de Xcode",
-      "leiras": "GitHub Copilot puede funcionar dentro del asistente de programación integrado de Xcode en su versión beta. Descubre qué implica y para quién sirve.",
-      "ujj": "c40afdc68ecf",
-      "at": "2026-12-04T00:27:41.269Z"
+      "leiras": "GitHub Copilot ya funciona dentro del asistente de programación integrado de Xcode, en vista previa pública. Descubre qué implica y a quién sirve.",
+      "ujj": "d48d681ab94f",
+      "at": "2027-01-02T15:12:57.464Z"
     },
     "hu": {
       "cim": "GitHub Copilot az Xcode kódolási asszisztensében",
-      "leiras": "A GitHub Copilot az Xcode beépített kódolási asszisztensében is működik az Xcode 27.3 bétájában. Megmutatjuk, mit jelent ez és kinek lehet hasznos.",
-      "ujj": "c40afdc68ecf",
-      "at": "2026-12-04T00:27:43.934Z"
+      "leiras": "A GitHub szerint a Copilot már az Xcode beépített kódolási asszisztensében is működik nyilvános előzetesként, az Xcode 27.3 béta használatával.",
+      "ujj": "d48d681ab94f",
+      "at": "2027-01-02T15:12:57.275Z"
     }
   },
   "making-worksheets-and-explainer-videos-with-ai-in-picsart-flow": {
@@ -4251,16 +4251,16 @@
   },
   "how-to-translate-a-letter-or-document-into-plain-english-with-any-ai": {
     "es": {
-      "cim": "Traduce una carta o documento con ChatGPT",
-      "leiras": "Pega una carta o escaneo en otro idioma en ChatGPT y pide un español claro que conserve el tono y las fechas importantes. Revisa las cifras antes de actuar.",
-      "ujj": "e68b042d6b86",
-      "at": "2027-01-01T05:13:21.592Z"
+      "cim": "Cómo traducir un documento al inglés con ChatGPT",
+      "leiras": "Pega una carta o escaneo en ChatGPT y pide un inglés claro que conserve el tono y las fechas. Después, comprueba todos los detalles.",
+      "ujj": "cabe69c2641a",
+      "at": "2027-01-02T15:12:44.921Z"
     },
     "hu": {
-      "cim": "Dokumentum fordítása érthető magyarra ChatGPT-vel",
-      "leiras": "Illessz be idegen nyelvű levelet vagy szkennelt dokumentumot a ChatGPT-be, és kérj világos magyar szöveget az eredeti hangnem megőrzésével.",
-      "ujj": "e68b042d6b86",
-      "at": "2027-01-01T05:13:21.534Z"
+      "cim": "Dokumentum fordítása angolra a ChatGPT-vel",
+      "leiras": "Illessz idegen nyelvű levelet vagy beszkennelt dokumentumot a ChatGPT-be, kérj világos angolt változatlan hangnemmel és dátumokkal, majd ellenőrizd.",
+      "ujj": "cabe69c2641a",
+      "at": "2027-01-02T15:12:47.269Z"
     }
   },
   "how-to-write-a-polite-but-firm-complaint-email-that-actually-gets-a-re": {
@@ -4378,15 +4378,15 @@
   "how-to-compare-phone-plans-and-pick-the-right-one-without-the-jargon": {
     "es": {
       "cim": "Cómo comparar planes de teléfono sin tecnicismos",
-      "leiras": "Compara los planes según tus datos mensuales, el coste total y la cobertura de tu zona. Consulta el uso de datos en Ajustes, Red e Internet.",
-      "ujj": "b95c1bec0849",
-      "at": "2026-12-29T16:28:52.172Z"
+      "leiras": "Compara los planes según tus datos mensuales, el coste total y la cobertura de tu zona. Lee la etiqueta Broadband Facts antes de elegir.",
+      "ujj": "fb60aefec204",
+      "at": "2027-01-02T15:12:44.921Z"
     },
     "hu": {
-      "cim": "Mobilcsomagok értékelése szakzsargon nélkül",
-      "leiras": "Nézd meg a havi adatforgalmadat, a teljes költséget és a lakóhelyeden elérhető lefedettséget. Az adatforgalmat a Beállításokban találod.",
-      "ujj": "b95c1bec0849",
-      "at": "2026-12-29T16:28:49.766Z"
+      "cim": "Mobiltelefon-előfizetések összevetése szakzsargon nélkül",
+      "leiras": "Hasonlítsd össze a csomagokat a havi adatforgalmad, a teljes költség és a lakóhelyeden elérhető lefedettség alapján, majd olvasd el a Broadband Facts címkét.",
+      "ujj": "fb60aefec204",
+      "at": "2027-01-02T15:12:47.270Z"
     }
   },
   "how-to-practise-a-salary-negotiation-out-loud-with-an-ai-coach": {
@@ -5245,16 +5245,16 @@
   },
   "how-to-use-ai-to-write-quick-polite-emails-and-replies": {
     "es": {
-      "cim": "Cómo usar la IA para escribir correos",
-      "leiras": "Aprende a redactar correos y respuestas amables con ChatGPT, Gemini o Claude, manteniendo tu tono y revisando los datos antes de enviar.",
-      "ujj": "5deedc765970",
-      "at": "2026-12-31T09:15:31.811Z"
+      "cim": "Cómo escribir correos con inteligencia artificial",
+      "leiras": "Redacta un correo o respuesta amable con ChatGPT, Gemini o Claude, y revisa los datos y el tono antes de enviarlo.",
+      "ujj": "5a4d526514c6",
+      "at": "2027-01-02T15:12:44.900Z"
     },
     "hu": {
-      "cim": "Udvarias e-mailek írása AI segítségével",
-      "leiras": "Készíts udvarias e-mailt vagy választ a ChatGPT, a Gemini vagy a Claude segítségével, majd őrizd meg a saját hangodat és ellenőrizd.",
-      "ujj": "5deedc765970",
-      "at": "2026-12-31T09:15:32.037Z"
+      "cim": "E-mailek írása AI segítségével",
+      "leiras": "Írj udvarias e-mailt vagy választ a ChatGPT, a Gemini vagy a Claude segítségével, majd ellenőrizd a tényeket és tedd hozzá a saját hangodat.",
+      "ujj": "5a4d526514c6",
+      "at": "2027-01-02T15:12:47.264Z"
     }
   },
   "how-to-use-gemini-s-computer-use-on-your-mac-for-repetitive-tasks": {
@@ -5869,16 +5869,16 @@
   },
   "how-to-fact-check-a-viral-news-story-with-gemini-before-you-share-it": {
     "es": {
-      "cim": "Verifica una noticia viral con Gemini",
-      "leiras": "Divide una noticia viral en afirmaciones con Gemini, abre tú las fuentes originales y comprueba las fotos antes de compartir nada.",
-      "ujj": "024c860d699d",
-      "at": "2026-12-29T18:37:06.789Z"
+      "cim": "Cómo verificar una historia viral con Gemini",
+      "leiras": "Pide a Gemini que separe una historia viral en afirmaciones y muestre sus fuentes; abre los enlaces y revisa también la marca SynthID.",
+      "ujj": "c3a001f072d2",
+      "at": "2027-01-02T15:13:00.213Z"
     },
     "hu": {
-      "cim": "Így ellenőrizd a felkapott híreket a Geminivel",
-      "leiras": "Bontsd állításokra a felkapott hírt a Geminivel, nyisd meg te az eredeti forrásokat, és nézd meg a képet is, mielőtt bármit továbbküldesz.",
-      "ujj": "024c860d699d",
-      "at": "2026-12-29T18:37:06.789Z"
+      "cim": "Így ellenőrizd a felkapott hírt a Geminivel",
+      "leiras": "Kérd meg a Geminit, hogy bontsa állításokra a terjedő hírt, és mutassa meg a forrásokat. A képeken SynthID-vízjelet is kereshetsz vele.",
+      "ujj": "c3a001f072d2",
+      "at": "2027-01-02T15:13:00.986Z"
     }
   },
   "how-to-edit-your-phone-photos-with-simple-text-instructions-in-meta-ai": {
@@ -6283,16 +6283,16 @@
   },
   "how-to-use-claude-for-clear-careful-writing-and-editing-in-everyday-ta": {
     "hu": {
-      "cim": "Írás és szövegjavítás a Claude-dal",
-      "leiras": "Írj levelet a Claude-dal, rövidítsd le, állítsd be a hangnemét, és javíttasd ki a saját szövegedet úgy, hogy minden javítást megindokol.",
-      "ujj": "d17b0f1dedcf",
-      "at": "2026-12-29T19:51:29.614Z"
+      "cim": "Így írj e-maileket a Claude-dal",
+      "leiras": "Add meg a Claude-nak a címzettet, a levél célját és a terjedelmi korlátot, majd finomítsd a szöveget, hosszát és hangnemét több körben.",
+      "ujj": "d77296f40802",
+      "at": "2027-01-02T15:13:00.987Z"
     },
     "es": {
-      "cim": "Escribe y corrige textos con Claude",
-      "leiras": "Redacta un correo con Claude, acórtalo, ajusta el tono y pide que corrija tus propios textos explicando el motivo de cada cambio que hace.",
-      "ujj": "d17b0f1dedcf",
-      "at": "2026-12-29T19:51:29.614Z"
+      "cim": "Cómo escribir correos con Claude",
+      "leiras": "Indica a Claude el destinatario, el objetivo y la extensión; después ajusta el contenido, el tono y la longitud poco a poco.",
+      "ujj": "d77296f40802",
+      "at": "2027-01-02T15:13:00.213Z"
     }
   },
   "how-to-study-and-learn-faster-with-ai-a-beginner-s-step-by-step-guide": {
@@ -6311,16 +6311,16 @@
   },
   "how-to-plan-meals-and-a-grocery-budget-with-ai": {
     "hu": {
-      "cim": "Heti menü és bevásárlási keret AI-val",
-      "leiras": "A konyhádban található élelmiszerekből készíts heti vacsoratervet, bevásárlólistát és hozzávetőleges költségvetést egyszerű AI-csevegővel.",
-      "ujj": "12e6a0546801",
-      "at": "2026-12-07T05:57:13.701Z"
+      "cim": "Így tervezz menüt és bevásárlási költséget MI-val",
+      "leiras": "Készíts heti vacsoratervet, bevásárlólistát és hozzávetőleges költségvetést abból, ami a hűtődben, fagyasztódban és kamrádban van.",
+      "ujj": "f73d459f81a9",
+      "at": "2027-01-02T15:13:00.988Z"
     },
     "es": {
-      "cim": "Planifica comidas y compras con IA",
-      "leiras": "Convierte los alimentos de tu cocina en un plan semanal de cenas, una lista de compras y un presupuesto aproximado con un chat de IA sencillo.",
-      "ujj": "12e6a0546801",
-      "at": "2026-12-07T05:57:14.743Z"
+      "cim": "Cómo planificar comidas y compras con IA",
+      "leiras": "Crea con un chat de IA un plan semanal de cenas, una lista de compras y un presupuesto aproximado a partir de lo que ya tienes.",
+      "ujj": "f73d459f81a9",
+      "at": "2027-01-02T15:13:00.214Z"
     }
   },
   "how-to-use-meta-ai-inside-whatsapp-step-by-step-for-beginners": {
@@ -8113,6 +8113,14 @@
       "leiras": "A Duck.ai egynapos városi programot készít, amit üzenetekkel alakíthatsz át. A minta étkezést, parkokat és buszozást is tartalmaz.",
       "ujj": "2b9cd94ad361",
       "at": "2027-01-02T04:49:05.368Z"
+    }
+  },
+  "how-to-talk-to-search-live-with-your-camera-on-and-see-web-links-on-sc": {
+    "es": {
+      "cim": "Cómo usar Search Live en la aplicación Google",
+      "leiras": "Abre la aplicación Google, toca Live y después Video para mostrar tu cámara a Search; mientras hablas pueden aparecer enlaces útiles.",
+      "ujj": "7b1f06716f54",
+      "at": "2027-01-02T15:13:00.215Z"
     }
   }
 }

@@ -1,10 +1,19 @@
 {
-  "at": "2027-01-02T04:56:09.888Z",
+  "at": "2027-01-02T15:19:06.619Z",
   "hir": 249,
-  "utmutato": 284,
-  "problems": [],
+  "utmutato": 285,
+  "problems": [
+    {
+      "code": "ROSSZ_NYELV",
+      "uzenet": "🧹 1 lap szövege nem a lap nyelvén van — pl. hu/article/how-to-talk-to-search-live-with-your-camera-on-and-see-web-links-on-sc: „hu oldal en szöveggel”",
+      "db": 1,
+      "pelda": [
+        "hu/article/how-to-talk-to-search-live-with-your-camera-on-and-see-web-links-on-sc.html"
+      ]
+    }
+  ],
   "megjavult": [],
-  "seoKeresocim": 1556,
-  "lapokOsszesen": 1694,
-  "szovegOrLap": 1620
+  "seoKeresocim": 1558,
+  "lapokOsszesen": 1697,
+  "szovegOrLap": 1623
 }

@@ -1,6 +1,6 @@
 {
   "slug": "how-to-write-a-polite-but-firm-complaint-email-that-actually-gets-a-re",
-  "keszult": "2026-11-15T15:14:49.904Z",
+  "keszult": "2027-01-02T15:16:43.032Z",
   "promptok": {
     "7d974a361cef": [
       {
@@ -47,6 +47,16 @@
         "eredeti": "március 25-ig",
         "hely": "a határidőd"
       }
+    ],
+    "85d463f6cf27": [
+      {
+        "eredeti": "cserekabátot",
+        "hely": "a termékedet"
+      },
+      {
+        "eredeti": "március 25-ig",
+        "hely": "a határidődet"
+      }
     ]
   },
   "promptok_es": {
@@ -65,6 +75,30 @@
       }
     ],
     "f0d18edcd0a2": [
+      {
+        "eredeti": "abrigo de reemplazo",
+        "hely": "tu producto"
+      },
+      {
+        "eredeti": "25 de marzo",
+        "hely": "tu fecha límite"
+      }
+    ],
+    "93b5b3afd31b": [
+      {
+        "eredeti": "abrigo azul de lana",
+        "hely": "tu producto"
+      },
+      {
+        "eredeti": "Example Outfitters",
+        "hely": "nombre de tu tienda"
+      },
+      {
+        "eredeti": "forro roto",
+        "hely": "el problema que tuviste"
+      }
+    ],
+    "b2c6be10b565": [
       {
         "eredeti": "abrigo de reemplazo",
         "hely": "tu producto"

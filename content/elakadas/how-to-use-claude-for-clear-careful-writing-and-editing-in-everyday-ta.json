@@ -1,5 +1,53 @@
 {
   "slug": "how-to-use-claude-for-clear-careful-writing-and-editing-in-everyday-ta",
-  "probalva": "2026-12-03T09:30:50.324Z",
-  "doboz": null
+  "probalva": "2027-01-02T15:16:09.639Z",
+  "doboz": {
+    "keszult": "2027-01-02T15:16:09.639Z",
+    "enHash": "21a53dd8a86eed665402773f675bdba279cb071f",
+    "forrasok": {
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude": "Create and edit files with Claude"
+    },
+    "en": [
+      {
+        "symptom": "Claude gives me text but no Word or PDF file I can download.",
+        "why": "Claude can create Word documents and PDF files that you can download and use immediately. Code execution and file creation must be turned on for this to work.",
+        "fix": "In Settings under Capabilities, toggle Code execution and file creation on (called Create and edit files in the updated Settings layout). Then describe the file you want in your message, for example a Word document.",
+        "source": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "symptom": "File creation is missing on my Team or Enterprise account.",
+        "why": "Code execution and file creation is enabled by default for Team plan organizations, and organization owners can disable it in organization settings. For Enterprise plans, owners can enable it in organization settings.",
+        "fix": "Owners of a Team or Enterprise organization can change this in Organization settings under Capabilities. On Enterprise plans, owners can enable it there if it is off.",
+        "source": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "hu": [
+      {
+        "symptom": "Claude szöveget ad, de nincs letölthető Word- vagy PDF-fájl.",
+        "why": "A Claude letölthető és azonnal használható Word-dokumentumokat és PDF-fájlokat tud létrehozni. Ehhez be kell kapcsolni a kódvégrehajtást és a fájllétrehozást.",
+        "fix": "A Settings menü Capabilities részében kapcsold be a Code execution and file creation lehetőséget (a frissített Settings-elrendezésben ennek neve Create and edit files). Ezután írd le az üzenetedben, milyen fájlt szeretnél, például egy Word-dokumentumot.",
+        "source": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "symptom": "A fájllétrehozás hiányzik a Team- vagy Enterprise-fiókomból.",
+        "why": "A kódvégrehajtás és a fájllétrehozás alapértelmezés szerint engedélyezve van a Team-csomagot használó szervezeteknél, és a szervezet tulajdonosai letilthatják a szervezeti beállításokban. Enterprise-csomagok esetén a tulajdonosok a szervezeti beállításokban engedélyezhetik.",
+        "fix": "Egy Team- vagy Enterprise-szervezet tulajdonosai ezt az Organization settings Capabilities részében módosíthatják. Enterprise-csomagok esetén a tulajdonosok ott engedélyezhetik, ha ki van kapcsolva.",
+        "source": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "es": [
+      {
+        "symptom": "Claude me da texto, pero no un archivo de Word o PDF que pueda descargar.",
+        "why": "Claude puede crear documentos de Word y archivos PDF que puedes descargar y usar de inmediato. La ejecución de código y la creación de archivos deben estar activadas para que esto funcione.",
+        "fix": "En Settings, dentro de Capabilities, activa Code execution and file creation (llamado Create and edit files en el diseño actualizado de Settings). Luego describe en tu mensaje el archivo que quieres, por ejemplo, un documento de Word.",
+        "source": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "symptom": "La creación de archivos no aparece en mi cuenta de Team o Enterprise.",
+        "why": "La ejecución de código y la creación de archivos están activadas de forma predeterminada para las organizaciones con el plan Team, y los propietarios de la organización pueden desactivarlas en la configuración de la organización. En los planes Enterprise, los propietarios pueden activarlas en la configuración de la organización.",
+        "fix": "Los propietarios de una organización Team o Enterprise pueden cambiar esta opción en Organization settings, dentro de Capabilities. En los planes Enterprise, los propietarios pueden activarla allí si está desactivada.",
+        "source": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ]
+  }
 }
