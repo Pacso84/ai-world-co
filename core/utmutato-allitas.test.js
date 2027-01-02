@@ -147,6 +147,15 @@ p('harom-klip-eleg', ["You'll know it worked when at least three clips in your b
 p('nem-latja-a-kepet', ["An AI chat assistant can't see the trend's photos unless you describe them, so your description is the whole job."], ["The assistant doesn't know which photos you've seen, so describe them in detail."]);
 p('negybol-egy-valasz', ["You have four short answers written down, and at least one of them is clear enough to act on."], ["If any of the four is missing or vague, don't upload your face."]);
 p('belepes-elott-ai-leiras', ["Get a quick summary of a scene before you walk into a room."], ["Hear what a travel or event photo shows."]);
+p('valasz-a-kerdes-folott', ["It will display its response directly in the chat window, just above your last message."], ["The answer appears below your message."]);
+p('csak-a-csevegoablakban', ["The AI lives *only* within its chat window in most cases."], ["Some assistants can connect to your email or calendar if you allow it."]);
+p('nem-tud-emailt-kuldeni', ["It can draft emails, but it can't send them for you, nor can it make decisions or take actions in the real world."], ["With Gmail connected, Claude can send emails, and by default it asks for your approval first."]);
+p('rejtett-talalgatas-leggyakoribb', ["Hidden guesses are the most common source of wrong answers."], ["A hidden guess can make the whole answer wrong."]);
+p('rossz-valasz-homalyos-keres', ["Most bad AI replies come from vague prompts."], ["If an AI reply misses the mark, look at what your prompt left out."]);
+p('osszevetes-ugyanott', ["Then send the new four-part version in the same chat."], ["Put the four parts together and send them in a new chat."]);
+p('formatum-a-legerosebb', ["The fix: the format is the single biggest lever."], ["Tell the assistant what the answer should look like."]);
+p('barmely-robot-hasznos', ["You will know how to phrase a request so that any AI-powered chatbot gives you a useful, on-point reply."], ["A good prompt makes a useful answer more likely. It doesn't guarantee one."]);
+p('sosem-itel-turelmes', ["The AI is infinitely patient and will never judge you."], ["Ask about something you know well."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

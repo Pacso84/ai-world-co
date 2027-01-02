@@ -203,6 +203,7 @@ export function hozzatoldottSajat(eredeti, forditas) {
 const TERMEK_MEGHATAROZAS = /(?<![\p{L}]|\p{Lu}[\p{L}\p{N}]* )([A-Z][A-Za-z0-9]{3,})(?:\*\*)?(?:,| is) an? (?:[\p{L}\p{N}'’-]+ ){0,4}(?:assistant|app|tool|service|model|platform|chatbot|company|program|website)(?![\p{L}])/gu;
 export function cimbolEltuntNev(enCim, enTorzs, cim) {
   for (const [, nev] of String(enTorzs || '').matchAll(TERMEK_MEGHATAROZAS)) {
+    if (/^(?:What|Which|Where|When|This|That|There|Here)$/.test(nev)) continue; // „What is a large language model?” — kérdőszó, nem termék (2027-01-02)
     if (!new RegExp('\\b' + nev + '\\b').test(String(enCim || ''))) continue;
     if (!String(cim || '').toLowerCase().includes(nev.slice(0, -1).toLowerCase())) return nev;
   }

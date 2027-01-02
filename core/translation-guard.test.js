@@ -346,6 +346,7 @@ assert.equal(UNTRANSLATED_BODY_THRESHOLD, 0.06);
   assert.equal(cimbolEltuntNev(cim, torzs, 'Vásárlás ösztönösen: így működik most az Amazon Alexa for Shopping'), 'Instinct');
   assert.equal(cimbolEltuntNev(cim, torzs, 'Comprar por instinto: cómo funciona ahora Alexa for Shopping'), 'Instinct');
   assert.equal(cimbolEltuntNev(cim, torzs, 'Vásárlás az Instincten keresztül'), '');
+  assert.equal(cimbolEltuntNev('What everyday tasks AI is actually great at', '💬 Example: "What is a large language model? Explain it to a beginner."', 'Milyen mindennapi feladatokban igazán jó az AI'), '');
   const en = 'Tap **Add dish**. Open **Menu settings**. Click **Publish**.';
   assert.equal(elveszettGombok(en, 'Koppints a **Fogás hozzáadása** gombra. Nyisd meg a **Menübeállítások** részt. **Közzététel**').length, 3);
   assert.deepEqual(elveszettGombok(en, 'Koppints az **Add dish** (fogás hozzáadása) gombra, **Menu settings**, **Publish**'), []);
