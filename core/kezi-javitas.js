@@ -68,7 +68,7 @@ export function tervez(lista, { tartalom = TARTALOM, most = new Date() } = {}) {
           else j._meta.source_links = l.filter(x => x !== u);
         }
         if (!c.csakSeo && !c.apro) Object.assign(j._meta, { manual_fix_note: `${most.toISOString().slice(0, 10)}: ${c.note}`, fact_checked_at: most.toISOString(), javitott_hibak: c.hibak });
-      } else for (const l of ['hu', 'es']) if (c[l]) j[l] = csere(j[l], c[l], `${hol} ${l}`, hibak);
+      } else for (const l of ['hu', 'es']) if (c[l]?.length) j[l] = csere(j[l], c[l], `${hol} ${l}`, hibak);
       let ki = JSON.stringify(j, null, 2) + (nyers.endsWith('\n') ? '\n' : '');
       if (nyers.includes('\r\n')) ki = ki.replace(/\r?\n/g, '\r\n');
       if (ki !== nyers) irando.push([ut, ki]);

@@ -29,7 +29,7 @@ import {
   idegenIrasBeszivargas, hozzatoldottSajat, kimaradtBekezdes
   , angolValasztKer, cimbolEltuntNev, elveszettGombok, tobbszavasGombok, funkcioNevek, modNevek, menuUtak, forditottArany, mindenkinekTulzas, angolBirtokos
 } from '../../core/translation-guard.js';
-import { rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from '../../core/fordito-szoparok.js';   // 12-31: ismert félrefordítások
+import { rosszSzopar, szoparTiltja, szoparokPrompt, kettosNevuto, eltuntSugocim } from '../../core/fordito-szoparok.js';   // 12-31: ismert félrefordítások
 import { looksTruncated, translationTooShort } from '../../core/truncation-guard.js';
 import { applyFixes } from '../../core/hu-proofread.js';
 import { huAllandoJavit } from '../../core/hu-allando-hibak.js';   // 🇭🇺 12-31: jogosítványtábla → rendszámtábla
@@ -192,7 +192,7 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   const enSub = fmValue(parts.fm, 'subtitle');
 
   const nyelv = Object.keys(LANGS).find(k => LANGS[k] === langName) || '';
-  const gombok = [...new Set([...tobbszavasGombok(parts.body), ...funkcioNevek(parts.body), ...modNevek(parts.body), ...menuUtak(parts.body)])];   // 12-31, 5. adag: név szerint is megkapja, mi nem fordítható le
+  const gombok = [...new Set([...tobbszavasGombok(parts.body), ...funkcioNevek(parts.body), ...modNevek(parts.body), ...menuUtak(parts.body)])].filter(g => !szoparTiltja(markdown, g, nyelv));   // 12-31, 5. adag: név szerint is megkapja, mi nem fordítható le
   const szavak = [szoparokPrompt(nyelv, markdown), gombok.length ? `- Button and feature names that must stay in English, letter by letter (meaning in parentheses after them): ${gombok.map(g => `"${g}"`).join(', ')}` : ''].filter(Boolean).join('\n');
   const prompt = `Translate the following into ${langName}. Use the exact output format (TITLE / SUBTITLE / BODY).${szavak ? `\n\nUse these translations:\n${szavak}` : ''}\n\nTITLE: ${enTitle}\nSUBTITLE: ${enSub}\nBODY:\n${parts.body}`;
   // 16000: a gemini-2.5-flash "gondolkodási" tokenjei IS ebbe a keretbe számítanak —
@@ -231,13 +231,15 @@ async function translateMarkdown(markdown, langName, { maxTokens = BASE_TOKENS }
   if (angolValasztKer(parts.body, body)) return { reason: FAIL.ENGLISH_ASK, cost: r.costUsd || 0 };
   // TERMÉKNÉV A CÍMBEN + GOMBNEVEK (2026-12-31, forrás-összevetés)
   if (cimbolEltuntNev(enTitle, parts.body, title)) return { reason: FAIL.NAME_IN_TITLE, cost: r.costUsd || 0 };
-  if (elveszettGombok(parts.body, body).length) return { reason: FAIL.UI_LABEL, cost: r.costUsd || 0 };
+  if (elveszettGombok(parts.body, body).some(g => !szoparTiltja(markdown, g, nyelv))) return { reason: FAIL.UI_LABEL, cost: r.costUsd || 0 };
   // SZÓHASZNÁLATI TÉVEDÉSEK (2026-12-31)
   const kesz = `${sub}\n${body}`;
   if (forditottArany(kesz)) return { reason: FAIL.WRONG_FOLD, cost: r.costUsd || 0 };
   if (mindenkinekTulzas(`${enSub}\n${parts.body}`, kesz)) return { reason: FAIL.FOR_EVERYONE, cost: r.costUsd || 0 };
   if (angolBirtokos(kesz)) return { reason: FAIL.ENGLISH_POSSESSIVE, cost: r.costUsd || 0 };
-  if (rosszSzopar(markdown, `title: ${title}\n${kesz}`, nyelv)) return { reason: FAIL.WORD_PAIR, cost: r.costUsd || 0 };
+  const szopar = rosszSzopar(markdown, `title: ${title}\n${kesz}`, nyelv);
+  if (szopar) console.log(`      ↳ szópár: ${szopar.slice(0, 160)}`);   // 2027-01-02: a naplóból eddig nem derült ki, MELYIK
+  if (szopar) return { reason: FAIL.WORD_PAIR, cost: r.costUsd || 0 };
   if (nyelv === 'hu' && kettosNevuto(kesz)) return { reason: FAIL.DOUBLE_POSTPOSITION, cost: r.costUsd || 0 };
   if (eltuntSugocim(parts.body, body).length) return { reason: FAIL.HELP_TITLE, cost: r.costUsd || 0 };
   // NEM-FORDÍTÁS VÉDELEM (2026-07-25): a modell néha visszaadja az ANGOLT (nem

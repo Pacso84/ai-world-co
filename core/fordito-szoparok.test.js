@@ -1,7 +1,7 @@
 // Ismert félrefordítások (2026-12-31): minden sor a saját valódi hibás mondatával próbálja magát.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { ketszerUgyanaz, SZOPAROK, angolPelda, rosszSzopar, szoparokPrompt, kettosNevuto, eltuntSugocim } from './fordito-szoparok.js';
+import { ketszerUgyanaz, SZOPAROK, angolPelda, rosszSzopar, szoparTiltja, szoparokPrompt, kettosNevuto, eltuntSugocim } from './fordito-szoparok.js';
 import { FAIL, shouldRetryTranslation } from './translation-guard.js';
 
 for (const p of SZOPAROK) {
@@ -31,9 +31,16 @@ const ag = readFileSync(new URL('../agents/translator/agent.js', import.meta.url
 for (const k of ['WORD_PAIR', 'DOUBLE_POSTPOSITION', 'HELP_TITLE']) assert.ok(FAIL[k] && shouldRetryTranslation(FAIL[k]) && ag.includes('FAIL.' + k), k + ' nincs bekötve');
 assert.ok(ag.includes('szoparokPrompt(nyelv, markdown)') && ag.includes('TITLE OF A HELP ARTICLE'), 'a fordító nem kapja meg a szabályt');
 
+// 2027-01-02: a Search Live útmutató magyar fordítása minden futásban elbukott, mert a gomb nevében is tiltottuk az „AI Mode”-ot
+assert.equal(rosszSzopar('Go to **AI Mode history**, in AI Mode.', 'Az AI-módban nyisd meg az **AI Mode history** részt.', 'hu'), '');
+assert.ok(rosszSzopar('Open AI Mode.', 'Nyisd meg az AI Mode felületét.', 'hu'));
+assert.ok(szoparTiltja('tap **Load more meetings**, then View recap', 'Load more meetings', 'hu') && !szoparTiltja('Go to **AI Mode history**', 'AI Mode history', 'hu'));
+assert.equal((ag.match(/!szoparTiltja\(markdown, g, nyelv\)/g) || []).length, 2, 'a gomb-szabály nem követelhet olyan nevet, amit a szópár tilt');
+
 const T = new URL('../content/translations/', import.meta.url), A = new URL('../content/articles/', import.meta.url), rossz = [];
 for (const f of readdirSync(T).filter(f => f.endsWith('.json') && existsSync(new URL(encodeURIComponent(f), A)))) {
   const t = JSON.parse(readFileSync(new URL(encodeURIComponent(f), T), 'utf-8')), e = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8')).article_markdown;
+  for (const l of ['hu', 'es']) assert.notEqual(t[l], '', `üres ${l} fordítás: ${f}`);   // 2027-01-02: a kézi javító írt ilyet
   for (const l of ['hu', 'es']) if (t[l]) { const x = rosszSzopar(e, t[l], l) || (l === 'hu' && kettosNevuto(t[l])) || eltuntSugocim(e, t[l]).join('; '); if (x) rossz.push(`${l} ${f}: ${x}`); }
 }
 // a keresőcímek és -leírások is (12-31)
