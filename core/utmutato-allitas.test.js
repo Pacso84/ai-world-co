@@ -68,6 +68,14 @@ p('harom-resz-igazolja', ["If those three match what the assistant told you, the
 p('kartyavita-hatarido', ["A chargeback is a normal consumer right, not an aggressive move, but it should usually be a last step after you've tried to resolve things directly."], ["A chargeback is a normal consumer right. In the US, the bank must receive your written notice no later than 60 days after the first statement."]);
 p('valtozas-egy-szamlabol', ['Group these charges into fees, taxes, and anything that changed from my last bill: [paste your bill lines here].'], ["Group these charges. This month's lines: [paste them here]. Last month's lines: [paste them here]."]);
 p('frissites-uj-beszelgetes', ["If you can't find it, just refresh the page or close and reopen the app — most assistants start you on a blank conversation by default."], ["If you can't find it, go back to the assistant's start page."]);
+p('gyari-visszaallitas-ai-szavara', ["Power-cycle by unplugging instead, and only use the reset hole if the AI specifically tells you to."], ["Only use the reset hole if your provider or the router's maker tells you to."]);
+p('kitalalt-rendeles-valodi-boltnak', ["Find its chat option, open a conversation, and type: “I need help changing the delivery address for order #ABCDE”."], ["Find its chat option, open a conversation, and type: “What is your return policy?”"]);
+p('nev-marad-a-leirasban', ['If a description contains a personal name, such as "Transfer to Maria Lopez," you can shorten it to "Transfer" or "Maria" before you paste.'], ['If a description contains a personal name, such as "Transfer to Maria Lopez," shorten it to "Transfer" before you paste.']);
+p('mvno-marka-pelda', ["**MVNO (Mobile Virtual Network Operator)** = smaller brands (think Mint, Consumer Cellular, Cricket) that rent coverage from the big carriers."], ["**MVNO (Mobile Virtual Network Operator)** = a brand that uses a big carrier's network instead of its own."]);
+p('legtobben-tulfizetnek', ["Look at the coverage in your area — most people overpay because they pick by brand instead of fit.", "Promotional rates that double after 12-24 months are the most common cause of bill shock."], ["Promotional rates can jump after 12 or 24 months."]);
+p('ai-bolti-ar', ["Keep in mind that the AI cannot see real store prices or sale dates where you live.", "The AI doesn't know what things cost in your local stores today."], ["Prices in the AI's answer can be wrong or out of date."]);
+p('fajlnev-elsokent', ["The file name is often the first thing an AI tool sees."], ["The file name can be visible to the AI tool too."]);
+p('nem-tanitott-beallitas', ["If you run a small online shop, you’ll know how to configure the chat so customers get rapid answers."], ["If you contact suppliers for work, put the order number first."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
