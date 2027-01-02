@@ -88,6 +88,11 @@ p('vezetes-kozben-diktalas', ["Never use hands-free typing while driving unless 
 p('kitalalt-dupla-koppintas', ["Some assistants ask you to tap it twice the first time."], ["Look for a button that says to submit."]);
 p('legtobben-kihagyjak', ["This is the step most people skip — and it's the one that saves you from missing a deadline.", "These are the items AI most often mistypes or \"smooths over.\""], ["This step helps you catch a deadline."]);
 p('mindent-kijelol-egy-reszhez', ["This method is called chunking. You might need to use keyboard shortcuts (Ctrl+A then Ctrl+C on Windows)."], ["This method is called chunking. Drag your mouse over the section, then press Ctrl+C.", "Copy the whole document with Ctrl+A then Ctrl+C."]);
+p('kitalalt-bolti-tetelar', ["A list like \"- 1 small zucchini ($2.50) – 1 block feta ($4.00)\" and a line that reads \"Total ≈ $7.70\".", "The AI will then use typical local supermarket pricing instead of US dollars or another market."], ["One list of missing items with quantities and an estimated total."]);
+p('csirke-hofok-nelkul', ["Here's what I have:\nFreezer: 4 chicken thighs.\nPlan 5 dinners."], ["Freezer: 4 chicken thighs.\n\nCook the chicken to 165°F inside."]);
+p('ai-nem-latja-az-idojarast', ["The AI does not know today's weather, opening hours or prices where you live.", "The AI can't see today's weather, opening hours or current prices."], ["Opening hours and prices in an AI answer can be out of date."]);
+p('gyerekprofil-altalanos-utasitasba', ["If you see something similar in the settings or sidebar, paste your profile there."], ["If yours has projects, make one for these explanations and paste your profile there."]);
+p('legtobben-kihagyjak', ["Then ask a second question that many people skip: which part was simplified too much?"], ["Then ask a second question: which part was simplified too much?"]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

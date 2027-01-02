@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { olvasottsagBetolt, szotarBetolt, mezoJeloles, konyvHtml, utmutatokBetolt, SZOVEG } from './ebook-build.js';
 import { valogat, csomag, alkalmas, teruletOf, szovegNyelven, DB_NAGY } from './ebook-pack.js';
 import { temaOf } from './topics.js';
+import { elakadasHtml } from './elakadas-html.js';
 
 let hiba = 0;
 const t = (nev, fn) => { try { fn(); console.log('  ✅ ' + nev); } catch (e) { hiba++; console.log('  ❌ ' + nev + '\n     ' + e.message); } };
@@ -107,8 +108,11 @@ t('5) szójegyzék: angolul és spanyolul is mind a 46 szó, ábécérendben, a 
 // ---------- 3)+5)+6) a kész könyvben, VALÓDI útmutatókkal ----------
 const elo = utmutatokBetolt();
 t('3) VALÓDI útmutatóval: a „Ha elakadsz” doboz a PDF-be is bekerül, angolul és spanyolul a saját nyelvén', () => {
-  const c = elo.find(x => x.slug === 'how-to-plan-meals-and-a-grocery-budget-with-ai');
-  if (!c) { console.log('     (az útmutató nincs fent — kihagyva)'); return; }
+  // 2027-01-02: eddig egy FIX cikk dobozára épült; amikor annak a témába nem vágó dobozát levettük, a teszt hamisan bukott.
+  // Most bármelyik élő, alkalmas útmutató jó, amelyiknek angolul ÉS spanyolul is van megjelenő doboza.
+  const c = elo.find(x => alkalmas(x) && szovegNyelven(x, 'en') !== null && szovegNyelven(x, 'es') !== null
+    && ['en', 'es'].every(ny => elakadasHtml(x.elakadas, ny, SZOVEG[ny].elak)));
+  assert.ok(c, 'egyetlen alkalmas útmutatónak sincs megjelenő „Ha elakadsz” doboza');
   const sz = [{ id: 'home', cim: 'Home & family', cikkek: [c] }];
   const en = konyvHtml(sz, { nyelv: 'en', tema: 'home' }), es = konyvHtml(sz, { nyelv: 'es', tema: 'home' });
   assert.match(en, /<section class="g-elakad"><h2 class="g-elakad__cim">🔧 If you get stuck<\/h2>/);

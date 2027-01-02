@@ -228,10 +228,22 @@ export const UTMUTATO_SZABALYOK = [
     fn: md => mind(md, /\bassistants ask you to tap it twice\b/i) },
   { id: 'legtobben-kihagyjak', mi: "forrás nélkül állítja, hogy egy lépést a legtöbben kihagynak, vagy hogy az MI mit ront el leggyakrabban",
     uz: "No source measures this. Say why the step matters instead:",
-    fn: md => mind(md, /\bthis is the step most people skip\b|\bthe items AI most often mistypes\b/i) },
+    fn: md => mind(md, /\bthis is the step most people skip\b|\bquestion that many people skip\b|\bthe items AI most often mistypes\b/i) },
   { id: 'mindent-kijelol-egy-reszhez', mi: "egy rész kimásolásához a mindent kijelölő billentyűparancsot adja (Ctrl+A)",
     uz: "Ctrl+A selects the whole document. To copy one section, drag over it, then press Ctrl+C:",
     fn: md => /\bchunk/i.test(md) ? mind(md, /\bCtrl ?\+ ?A then Ctrl ?\+ ?C\b/i) : [] },
+  { id: 'kitalalt-bolti-tetelar', mi: "kitalált bolti árakat vagy végösszeget mutat mintaválaszként, vagy azt ígéri, hogy a pénznem megadásától helyi ár lesz",
+    uz: "Never show made-up store prices. Say that the total is an estimate and that the reader should check the store:",
+    fn: md => mind(md, /\bTotal ≈ \$\d|\(\$\d+\.\d\d\) – |\btypical local supermarket pricing instead of\b/i) },
+  { id: 'csirke-hofok-nelkul', mi: "csirkés főzési tervet kérő cikk nem mondja meg, hogy a csirkét át kell sütni (FDA: 165 °F)",
+    uz: "Add the FDA advice: thaw chicken in the refrigerator, cold water or microwave, and cook it to 165°F inside:",
+    fn: md => /\bFreezer: \d+ chicken\b/i.test(md) && !/165 ?°F/.test(md) ? mind(md, /\bFreezer: \d+ chicken\b/i) : [] },
+  { id: 'ai-nem-latja-az-idojarast', mi: "azt állítja, hogy az MI egyáltalán nem ismeri a mai időjárást vagy nyitvatartást; több asszisztens keres a weben, csak tévedhet",
+    uz: "Too absolute: several assistants can search the web. Say that weather, hours and prices can be wrong or out of date:",
+    fn: md => mind(md, /\bAI (?:does not know|doesn[’']t know|can[’']t see|cannot see) today[’']s weather\b/i) },
+  { id: 'gyerekprofil-altalanos-utasitasba', mi: "a gyerek profilját az általános állandó utasítások közé teteti, pedig az minden beszélgetésre hathat",
+    uz: "General custom instructions can affect all chats. Keep the profile in a project or a note:",
+    fn: md => mind(md, /\bsimilar in the settings or sidebar, paste your profile there\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 
