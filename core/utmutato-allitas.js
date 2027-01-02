@@ -343,6 +343,15 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'harom-klip-eleg', mi: "egy sorozatból csak három klip ellenőrzését kéri",
     uz: "Have the reader check every clip in the batch:",
     fn: md => mind(md, /\bat least three clips in your batch\b/i) },
+  { id: 'nem-latja-a-kepet', mi: "azt állítja, hogy az AI-asszisztens csak leírásból ismerhet meg egy képet, pedig a feltöltöttet látja",
+    uz: "Assistants can read an image you upload. Say it doesn't know which photos the reader has seen:",
+    fn: md => mind(md, /\bcan't see the [^.\n]{0,30}photos unless you describe them\b/i) },
+  { id: 'negybol-egy-valasz', mi: "négy adatvédelmi kérdésből egyetlen tisztázott választ is elégnek tart a feltöltéshez",
+    uz: "All four privacy answers must be clear before a face photo is uploaded:",
+    fn: md => mind(md, /\bat least one of them is clear enough to act on\b/i) },
+  { id: 'belepes-elott-ai-leiras', mi: "látássérült olvasót arra biztat, hogy egy helyiségbe lépés előtt az AI képleírására támaszkodjon",
+    uz: "Don't suggest relying on an AI description for moving around safely:",
+    fn: md => mind(md, /\bsummary of a scene before you walk into a room\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 

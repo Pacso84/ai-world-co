@@ -144,6 +144,9 @@ p('ingyenes-kep-szabadon', ["As a general rule, images you make on free accounts
 p('fotos-szakszot-nem-erti', ["- **Using photo jargon the tool may not expect.** Words like these can produce odd results."], ["- **Using photo terms you're not sure about.** Image tools can follow words like these."]);
 p('legtobb-eszkoz-felhasznalo', ["Most AI image tools respond well to that.", "Most people who try AI video tools type a new description every time."], ["If you type a new description for every clip, the clips can look unrelated."]);
 p('harom-klip-eleg', ["You'll know it worked when at least three clips in your batch look like they share a style."], ["You'll know it worked when you have checked every clip."]);
+p('nem-latja-a-kepet', ["An AI chat assistant can't see the trend's photos unless you describe them, so your description is the whole job."], ["The assistant doesn't know which photos you've seen, so describe them in detail."]);
+p('negybol-egy-valasz', ["You have four short answers written down, and at least one of them is clear enough to act on."], ["If any of the four is missing or vague, don't upload your face."]);
+p('belepes-elott-ai-leiras', ["Get a quick summary of a scene before you walk into a room."], ["Hear what a travel or event photo shows."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');
