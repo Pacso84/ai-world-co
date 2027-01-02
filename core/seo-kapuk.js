@@ -13,6 +13,7 @@
 //   - SEO_ELES_BE: a kapcsoló — false-nál a build a régi viselkedést adja (egy mozdulat vissza).
 // ===================================================================
 
+import { NYELVEK, tevedesekASzovegben } from './ismert-tevedesek.js';
 import { vanAr } from './ar-tilalom.js';
 import { eszkozNevek } from './forras-tema.js';
 import { cimTag } from './title-tag.js';
@@ -92,6 +93,8 @@ export function seoKapuk({ cim, leiras, cikkMd, regiCim, regiLeiras } = {}) {
   if (LEIRAS_NYITO.test(l)) hibak.push('LEIRAS_NYITO: sablonos kezdés („Learn how”, „See how”, „Discover”) — a leírás a válasszal vagy a kézzelfogható eredménnyel kezdődjön');
   hibak.push(...igeretKapuk(c, cikkMd));
   hibak.push(...seoTenyHibak(c, l, cikkMd));
+  // 2027-01-02: a keresőleírás azt írta, hogy a Gemini 4 Carbon még tesztben van — a lista addig csak a cikk szövegét nézte
+  for (const ny of NYELVEK) for (const x of tevedesekASzovegben(`${c}.\n${l}`, ny)) hibak.push(`ISMERT_TEVEDES: ${x.id} — „${x.mondat.slice(0, 120)}”`);
   if (regiCim && c === String(regiCim).trim() && regiLeiras && l === String(regiLeiras).trim()) hibak.push('VALTOZATLAN: ugyanaz, mint a mostani cím és leírás');
   hibak.push(...markaKapu(c, regiCim));
   return hibak;

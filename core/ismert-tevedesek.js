@@ -1686,6 +1686,17 @@ export const TEVEDESEK = [
       hu: { mind: [/^szükséged van rá a bejelentkezéshez és a Lum|(?:először|előbb) szükséged lesz egyre|^(?:kezdd azzal, hogy bejelentkezel|először jelentkezz be) a Proton-fiók/iu] },
       es: { mind: [/^necesitas una para iniciar sesión y acceder a tus chats|así que (?:primero|antes) necesitas una|^empieza (?:iniciando|por iniciar) sesión en tu cuenta de Proton/iu] }
     }
+  },
+  {
+    id: 'gemini-carbon-meg-tesztben',
+    leiras: 'A Gemini 4 Carbon „még tesztelés alatt áll, nincs kiadási dátuma” — 2026-11-10 óta elérhető fejlesztőknek, cégeknek és a Google AI Ultra előfizetőinek (blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available; 2027-01-02, élő cikkben és keresőleírásban).',
+    javitas: 'Gemini 4 Carbon has been available since November 10, 2026 to developers, enterprises and Google AI Ultra subscribers. Do not say it is still in testing or has no launch date.',
+    szovegben: /Carbon/u,
+    nyelvek: {
+      en: { mind: [/Carbon (?:is still|stays|remains|is) in (?:pre-release )?testing|^for now it is in pre-release testing/iu] },
+      hu: { mind: [/Carbont? (?:egyelőre tesztelik|tesztelés alatt)|Carbon [^.\n]{0,60}tesztelésben marad|^egyelőre bevezetés előtti tesztelésben/iu] },
+      es: { mind: [/Carbon (?:sigue|está) en (?:fase de )?pruebas|^por ahora se encuentra en pruebas previas/iu] }
+    }
   }
 ];
 

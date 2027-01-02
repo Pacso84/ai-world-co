@@ -28,7 +28,7 @@ const meetFajl = readdirSync(join(ROOT, 'content', 'articles')).find(f => {
 const MEET = JSON.parse(readFileSync(join(ROOT, 'content', 'articles', meetFajl), 'utf-8'));
 const MD = MEET.article_markdown;
 const JO_CIM = 'Where to Find Google Meet Recordings, Transcripts and Notes';
-const JO_LEIRAS = "Google Meet saves recordings, transcripts and Gemini notes in the organizer's Google Drive, in a folder called Meet Recordings. Here is how to find them.";
+const JO_LEIRAS = "Google Meet saves recordings, transcripts and Gemini notes in the organizer's Google Drive, in a folder called Google Meet. Here is how to find them all.";
 const kodok = h => h.map(x => x.split(':')[0]);
 const kapu = (o) => kodok(seoKapuk({ cim: JO_CIM, leiras: JO_LEIRAS, cikkMd: MD, ...o }));
 

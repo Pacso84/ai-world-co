@@ -43,7 +43,7 @@ await t('📋 a lista ép: egyedi azonosító, magyar leírás forrással, csak 
   for (const x of TEVEDESEK) {
     assert.match(x.id, /^[a-z0-9-]+$/);
     assert.ok(x.leiras && /[áéíóöőúüű]/.test(x.leiras), x.id + ': nincs magyar leírás');
-    assert.match(x.leiras, /\.(com|ai|co|gov|me|org)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
+    assert.match(x.leiras, /\.(com|ai|co|gov|me|org|google)\b/, x.id + ': a leírásból hiányzik a cáfoló hivatalos forrás');
     for (const k of Object.keys(x.nyelvek)) assert.ok(k === '*' || NYELVEK.includes(k), x.id + ': ismeretlen nyelv ' + k);
   }
 });
@@ -1094,6 +1094,13 @@ await t('🦙 Proton Lumo: fiók nélkül is használható (2027-01-01, öt él�
   van('lumo-fiok-kotelezo', 'Start by logging in to your Proton Account, then open Lumo from wherever Proton makes it available to you.', 'en');
   van('lumo-fiok-kotelezo', 'Szükséged van rá a bejelentkezéshez és a Lumóval folytatott beszélgetéseid eléréséhez.', 'hu');
   van('lumo-fiok-kotelezo', 'Kezdd azzal, hogy bejelentkezel a Proton-fiókodba, majd nyisd meg a Lumót.', 'hu');
+  van('gemini-carbon-meg-tesztben', 'Google released Gemini 4 Argon in October 2026 while Gemini 4 Carbon stays in pre-release testing with the U.S. government.', 'en');
+  van('gemini-carbon-meg-tesztben', 'Gemini 4 Carbon was announced later. For now it is in pre-release testing with the U.S. government.', 'en');
+  van('gemini-carbon-meg-tesztben', 'Nem minden érhető el még mindenkinek: a Gemini 4 Carbont egyelőre tesztelik.', 'hu');
+  van('gemini-carbon-meg-tesztben', 'A Gemini 4 Argon megjelent, a Carbon tesztelés alatt', 'hu');
+  van('gemini-carbon-meg-tesztben', 'A Google kiadta a Gemini 4 Argont, miközben a Gemini 4 Carbon az amerikai kormánnyal végzett tesztelésben marad.', 'hu');
+  van('gemini-carbon-meg-tesztben', 'No todo está abierto a todo el mundo: Gemini 4 Carbon sigue en pruebas.', 'es');
+  assert.equal(tevedesekASzovegben('In October, Gemini 4 Carbon was still in testing. It has been available since November 10, 2026.', 'en').filter(x => x.id === 'gemini-carbon-meg-tesztben').length, 0);
   van('lumo-fiok-kotelezo', 'Empieza iniciando sesión en tu cuenta de Proton y, después, abre Lumo.', 'es');
   nincs('Proton says you can use Lumo for free without an account. If you want to come back to a chat later, sign in with a Proton Account first.', 'en');
   nincs('A Lumo fiók nélkül is ingyen használható. Ha később vissza szeretnél térni egy beszélgetéshez, előbb jelentkezz be egy Proton-fiókkal.', 'hu');
@@ -1240,6 +1247,18 @@ await t('🔒 az éles memória érintetlen: a teszt jelölője nincs az éles t
 });
 
 // ── (c) KORPUSZ: az élő cikkekben és fordításaikban 0 ismert tévedés ──
+await t('🔎 KORPUSZ: a keresőben látszó címekben és leírásokban (en/hu/es) sincs ismert tévedés', async () => {
+  const { seoKapuk } = await import('./seo-kapuk.js');
+  assert.ok(seoKapuk({ cim: 'Gemini 4 Argon Released, Carbon in Testing', leiras: 'Google released Gemini 4 Argon in October 2026 while Gemini 4 Carbon stays in pre-release testing with the U.S. government, with no launch date given.', cikkMd: '' }).some(h => h.startsWith('ISMERT_TEVEDES')));
+  const ADIR = join(ROOT, 'content', 'articles'), rossz = [];
+  let db = 0;
+  const nez = (ny, hol, cim, leiras) => { db++; for (const x of tevedesekASzovegben((cim || '') + '.\n' + (leiras || ''), ny)) rossz.push(hol + ' [' + ny + '] ' + x.id + ': „' + x.mondat.slice(0, 160) + '”'); };
+  for (const f of readdirSync(ADIR).filter(x => x.endsWith('.json'))) { const s = JSON.parse(readFileSync(join(ADIR, f), 'utf-8'))._meta?.seo; if (s?.meta_description) nez('en', f, s.seo_title, s.meta_description); }
+  for (const [slug, x] of Object.entries(JSON.parse(readFileSync(join(ROOT, 'content', 'seo-forditas.json'), 'utf-8')))) for (const ny of ['hu', 'es']) if (x[ny]?.leiras) nez(ny, slug, x[ny].cim, x[ny].leiras);
+  assert.ok(db > 300, 'gyanúsan kevés keresőszöveg: ' + db);
+  assert.deepEqual(rossz, []);
+});
+
 await t('📚 KORPUSZ: az élő cikkekben és fordításaikban (en/hu/es) nincs ismert tévedés', () => {
   const ADIR = join(ROOT, 'content', 'articles'), TDIR = join(ROOT, 'content', 'translations');
   const talalat = [];
