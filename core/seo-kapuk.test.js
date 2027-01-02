@@ -38,6 +38,7 @@ t('határok a spec szerint (25–60 / 120–158)', () => {
 t('jó cím + leírás a valódi Meet-cikken → nincs hiba', () => {
   assert.deepEqual(seoKapuk({ cim: JO_CIM, leiras: JO_LEIRAS, cikkMd: MD }), []);
 });
+t('IDOIGERET: mérés nélküli idő a leírásban (valódi leírás, 2027-01-02)', () => assert.ok(kapu({ leiras: 'Work on a copy, ask Copilot in Word which parts are unclear, rewrite them, and turn scattered notes into a table. A short file takes about ten minutes.' }).includes('IDOIGERET')));
 t('CIM_HOSSZ: 61 karakter', () => assert.ok(kapu({ cim: JO_CIM + 'xx' }).includes('CIM_HOSSZ')));
 t('CIM_HOSSZ: 24 karakter', () => assert.ok(kapu({ cim: 'Find Meet Recordings Now' }).includes('CIM_HOSSZ')));
 t('LEIRAS_HOSSZ: 119 és 159 karakter', () => {

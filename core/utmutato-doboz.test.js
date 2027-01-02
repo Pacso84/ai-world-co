@@ -66,10 +66,10 @@ t('csillagSzokoz: a 12-08-i fordítói „** x**” alakok félkövérek lesznek
   assert.equal(csillagSzokoz('** egy **kettő** három'), '** egy **kettő** három');
   assert.equal(csillagSzokoz('írd: `** x**`'), 'írd: `** x**`');
 });
-t('⏱️ az útmutató-író promptja: minden időadat a teljes időn belül, az opcionális extra „ADDITIONAL time” (12-08)', () => {
+t('⏱️ az útmutató-író promptja: nem ígér mérés nélküli időt (2027-01-02, user; addig „rough total time” sort kért)', () => {
   const src = readFileSync(join(ROOT, 'agents', 'guide', 'agent.js'), 'utf-8');
-  assert.match(src, /Every other duration in the guide must fit inside that total time/);
-  assert.match(src, /optional ADDITIONAL time/);
+  assert.doesNotMatch(src, /rough total time/);
+  assert.match(src, /Do NOT say how long the\s+guide or a step takes the reader/);
 });
 t('🔌 a build mindkettőt használja (példa-doboz + útiterv)', () => {
   const src = readFileSync(join(ROOT, 'website', 'build.js'), 'utf-8');

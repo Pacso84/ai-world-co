@@ -5,6 +5,28 @@
 const torzs = md => String(md || '').replace(/^---[\s\S]*?\n---/, '');
 const mondatok = md => torzs(md).split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
 const van = (forras, re) => re.test(String(forras || ''));
+// „Mielőtt elkezded” pontjai közül az, amelyik mérés nélkül megmondja, mennyi ideig tart az útmutató (2027-01-02: 261 élő cikkben állt ilyen,
+// mert az író utasítása kérte). A súgóból vett időtartam (a pont megnevezi, ki mondja) maradhat.
+const IDO_SZAM = '(?:\\d+|a few|a couple of|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|half an)';
+const IDO_PONT = new RegExp('^(?:(?:rough |total |estimated |some )*time(?: needed| commitment)?\\s*:|(?:total time|about|roughly|around|allow|set aside|plan on|an?|some)?[^.:]{0,25}?\\b' + IDO_SZAM + '\\b[^.:]{0,22}\\b(?:minutes?|hours?)\\b)', 'i');
+export function idoigeretek(md) {
+  const sz = torzs(md).split(/^## /m)[1] || '';
+  return sz.split('\n').filter(x => /^\s*[-*•]\s/.test(x)).map(x => x.replace(/^\s*[-*•]\s+/, '').replace(/\*\*/g, '').trim())
+    .filter(x => IDO_PONT.test(x) && !/\b(?:help (?:center|page)|according to|official|recommends?|says)\b/i.test(x));
+}
+// Ugyanez a törzsben, az alcímben és a keresőleírásban: kész eredményt vagy beállítást ígér időre („You'll have a draft in under two minutes”).
+const IDO_E = IDO_SZAM.slice(0, -1) + '|just a few|\\d+\\s*(?:-|–|to|or)\\s*\\d+)';
+const IDO_TORZS = new RegExp([
+  "\\b(?:setup|set-?up|it|this|that|guide|process|routine|extra|file|draft)\\b[^.,:]{0,25}\\b(?:takes?|lasts)\\s+(?:only |just )?(?:about |around |roughly |under )?" + IDO_E + "\\s+(?:more |extra )?minutes?\\b",
+  "\\b(?:you'll|you will|you can|you've|here's how)\\b[^.]{0,110}\\bin (?:about |under |around |just )?(?:" + IDO_E + "\\s+)?minutes\\b",
+  "\\b(?:plan on|spend|aim for|allow) (?:about |around |roughly )" + IDO_E + "\\s+minutes\\b",
+].join('|'), 'i');
+/** Mérés nélküli időígéret a folyó szövegben; a forrást megnevező mondat és a prompt-idézet marad. */
+export function idoigeretTorzs(md) {
+  const fm = (String(md || '').match(/^subtitle:.*$/m) || [''])[0];
+  return mondatok(fm + '\n\n' + torzs(md).replace(/```[\s\S]*?```/g, '').replace(/^\s*(?:>\s*)?💬.*$/gm, '').replace(/`[^`\n]*`|"[^"\n]*"/g, '…'))
+    .filter(x => IDO_TORZS.test(x) && !/\b(?:help (?:center|page)|according to|official|recommends?|says?|(?:can|may) take|read)\b/i.test(x));
+}
 const mind = (md, re) => mondatok(md).filter(m => re.test(m));
 
 /** { id, mi: magyar leírás, uz: angol utasítás az átdolgozónak, fn(md, súgó) → a hibás mondatok } */
@@ -379,6 +401,12 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'sosem-itel-turelmes', mi: "emberi tulajdonságot (végtelen türelem, ítélkezésmentesség) tulajdonít az AI-nak",
     uz: "Don't give the AI human virtues:",
     fn: md => mind(md, /\binfinitely patient and will never judge\b/i) },
+  { id: 'idoigeret-elokeszulet', mi: "mérés nélkül megmondja, mennyi ideig tart végigcsinálni az útmutatót",
+    uz: "Nobody measured how long this takes the reader. Delete the time line from \"Before you start\":",
+    fn: md => idoigeretek(md) },
+  { id: 'idoigeret-torzs', mi: "mérés nélkül időre ígér eredményt vagy beállítást a folyó szövegben",
+    uz: "Nobody measured how long this takes. Drop the time and keep the rest of the sentence:",
+    fn: md => idoigeretTorzs(md) },
   // — ÚJ SZABÁLY IDE —
 ];
 

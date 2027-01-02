@@ -780,10 +780,9 @@ every step without getting lost or misled; the Reviewer rejects guides that fail
   of custom GPTs. Alexa routines: the reader types the phrase WITHOUT the word
   "Alexa" (type "good morning", then say "Alexa, good morning").
 - "Before you start" lists EVERYTHING needed (account, app/website, device,
-  free-or-paid plan, rough total time) so nobody hits a surprise blocker later.
-  Every other duration in the guide must fit inside that total time. If an OPTIONAL
-  extra or tip takes longer, say plainly that it is optional ADDITIONAL time (e.g.
-  "this optional extra takes about 15 more minutes") — never a second, different total.
+  free-or-paid plan) so nobody hits a surprise blocker later. Do NOT say how long the
+  guide or a step takes the reader ("About 10 minutes", "in seconds"): nobody measured
+  it. Give a duration only when the source page states it, and name that source.
 
 WORKED EXAMPLE — study this contrast, then write EVERY step like the ✅ version
 (this is the single most important thing; the Reviewer rejects vague steps):

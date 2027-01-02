@@ -23,6 +23,10 @@ try {
   assert.equal(tervez([{ slug: 'a', note: 'n', seo: 'rendben', hibak: ['WORD_PAIR'], en: [['kettő', 'x']] }], o).hibak.length, 1, 'kétszer szereplő szöveg');
   assert.equal(tervez([{ slug: 'a', note: 'n', seo: 'rendben', en: [['egy', 'x']] }], o).hibak.length, 1, 'nincs szabály');
   assert.match(tervez([{ slug: 'a', note: 'n', hibak: ['WORD_PAIR'], en: [['egy', '1']] }], o).hibak.join(), /hiányzik a seo/, 'a keresőleírás átnézése kötelező');
+  // apro (2027-01-02): egy sor törlése nem frissítés — dátum és note nem íródik; hosszabbítani nem lehet vele
+  const ap = tervez([{ slug: 'a', apro: true, hibak: ['PREP_TIME'], en: [['egy', '1']] }], o);
+  assert.deepEqual(ap.hibak, []); assert.ok(ap.irando.length && !/fact_checked_at|manual_fix_note/.test(ap.irando[0][1]));
+  assert.match(tervez([{ slug: 'a', apro: true, hibak: ['PREP_TIME'], en: [['egy', 'hosszabb']] }], o).hibak.join(), /csak rövidíthet/);
   const j = tervez([{ slug: 'a', note: 'n', seo: 'rendben', hibak: ['WORD_PAIR'], en: [['egy', '1']], hu: [['három', '3']] }], o);
   assert.deepEqual([j.hibak.length, j.irando.length], [0, 2]);
   const m = JSON.parse(j.irando[0][1]);

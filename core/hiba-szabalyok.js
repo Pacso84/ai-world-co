@@ -93,6 +93,7 @@ export const HIBA_SZABALYOK = Object.freeze({
   JOINT_ANNOUNCEMENT: { mi: "két cégnek tulajdonítja az egyik bejegyzését", or: [F, 'kozosBejelentes'], teszt: [FT, 'kozosBejelentes'] },
   READABLE_ON_WRONG: { mi: "más eszközt ír, mint a forrás", or: [F, 'telefonLaptop'], teszt: [FT, 'telefonLaptop'] },
   SAFE_DATA_MISSING: { mi: "kimaradt az adatvédelmi figyelmeztetés", or: [F, 'mintaAdatKimarad'], teszt: [FT, 'mintaAdatKimarad'] },
+  PREP_TIME: { mi: 'mérés nélküli időígéret a „Mielőtt elkezded” részben', or: [U, 'idoigeret-elokeszulet'], teszt: [UT, 'idoigeret-elokeszulet'] },
   TIME_CLAIM: { mi: "kitalált időtartam", or: [F, 'kitaltIdo'], teszt: [FT, 'kitaltIdo'] },
   EVERY_STYLE: { mi: "egy sablonra nem igaz, mégis mindre állítja", or: [F, 'mindenStilusra'], teszt: [FT, 'mindenStilusra'] },
   EXAMPLE_NOT_IN_SOURCE: { mi: "a felsorolt eszköz nincs a forrásban", or: [F, 'eszkozNincs'], teszt: [FT, 'eszkozNincs'] },

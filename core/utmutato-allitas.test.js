@@ -156,6 +156,11 @@ p('osszevetes-ugyanott', ["Then send the new four-part version in the same chat.
 p('formatum-a-legerosebb', ["The fix: the format is the single biggest lever."], ["Tell the assistant what the answer should look like."]);
 p('barmely-robot-hasznos', ["You will know how to phrase a request so that any AI-powered chatbot gives you a useful, on-point reply."], ["A good prompt makes a useful answer more likely. It doesn't guarantee one."]);
 p('sosem-itel-turelmes', ["The AI is infinitely patient and will never judge you."], ["Ask about something you know well."]);
+p('idoigeret-elokeszulet', ["## Before you start\n- A phone.\n- About 15 minutes.\n\n## Step 1 — Go\nx", "## Before you start\n- **Rough total time:** Allow about 5-7 minutes for your first guided attempt.\n", "## Before you start\n-   **About 6 minutes.**\n", "## Before you start\n- Five quiet minutes to memory-jog.\n", "## Before you start\n- **Total time: about 15 minutes**, including the check at the end.\n"],
+  ["## Before you start\n- One task you can work on for 25 minutes.\n- **A video or audio file.** Files can be up to 180 minutes long.\n- **A longer meeting.** Google recommends the feature for meetings from 15 minutes up to 8 hours.\n- **A timer.** Any app works.\n\n## Step 1 — Bake\n- About 20 minutes at 350°F."]);
+p('idoigeret-elokeszulet', ["## Before you start\n- A phone.\n- About three minutes the first time.\n\n## Step 1 — Go\nx"], ["## Before you start\n- A phone.\n\n## Step 1 — Go\nx"]);
+p('idoigeret-torzs', ["The entire process takes 30-60 minutes.", "Setup takes about five minutes.", "You'll have a first draft in under two minutes.", "This optional extra takes about 5 more minutes to set up.", "Plan on about 30 minutes.", "Spend about 30 minutes on your memories and an outline.", '---\nsubtitle: "You can build a budget in under 15 minutes."\n---\nText.'],
+  ["According to the help center, creating the clip takes a few minutes.", "This may take a few minutes.", "You'll know it worked when you can read the whole plan in under two minutes.", "💬 Example: You can cook it in 30 minutes.", "Say \"Alexa, set a timer for five minutes.\""]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

@@ -52,7 +52,7 @@ import { keresoFejOsszes } from '../core/kereso-cim.js';   // 🔎 SEO 4. rész:
 import { keresoForditott, szotarBetolt as seoSzotarBetolt } from '../core/seo-forditas.js';
 const SEO_SZOTAR = seoSzotarBetolt();   // egyszer a build elején
 import { lepesReszek, dobozSzoveg } from '../core/guide-step-parts.js';
-import { elvegzesiIdo, GYIK_ISMETLO_BE } from '../core/faq-ido.js';   // 2026-12-04: a GYIK „Mennyi idő?” = az előkészület ideje, nem az olvasási idő
+import { GYIK_ISMETLO_BE } from '../core/faq-ido.js';   // 2027-01-02: a GYIK időt nem mond (senki nem mérte), a lépések számát igen
 import { kitolthetoHtml, promptJelolt } from '../core/kitoltheto-prompt.js';
 import { torzsLinkek } from '../core/torzs-linkek.js';
 import { peldaFelkover, peldaSorkozi, dobozRendez, terkepCimke, csillagSzokoz } from '../core/utmutato-doboz.js';   // 🧹 12-08: **…** a példa-dobozban, útiterv szóhatáron   // 🧩 2026-10-23
@@ -793,17 +793,17 @@ function videoBlock(a) {
 }
 
 // GYIK-blokk az útmutatók végén (2026-07-11) — a MEGLÉVŐ, már lefordított
-// tartalomból épül ($0 AI-költség): idő/eszköz templatelt válasz + az
+// tartalomból épül ($0 AI-költség): lépésszám/eszköz templatelt válasz + az
 // "Mielőtt elkezded" és "Gyakori hibák" szekciók újracsomagolva. A Google
 // FAQPage-jelölést is kap → kinyíló kérdések a találati listában.
 const UI_FAQ = {
-  en: { faqTitle: 'Quick questions', faqQTime: 'How long does this take?', faqATime: 'About {min} minutes — the guide has {steps} steps, and you can tick each one off as you go.',
+  en: { faqTitle: 'Quick questions', faqQSteps: 'How many steps are there?', faqASteps: 'The guide has {steps} steps, and you can tick each one off as you go.',
         faqQTool: 'Which tool do I need?', faqATool: 'This guide uses {tool} — but the approach works very similarly in other AI assistants.',
         faqQPrep: 'Do I need to prepare anything?', faqQMist: 'What mistakes should I avoid?' },
-  hu: { faqTitle: 'Gyors kérdések', faqQTime: 'Mennyi időt vesz igénybe?', faqATime: 'Kb. {min} perc — az útmutató {steps} lépésből áll, és mindegyiket ki tudod pipálni, ahogy haladsz.',
+  hu: { faqTitle: 'Gyors kérdések', faqQSteps: 'Hány lépésből áll?', faqASteps: 'Az útmutató {steps} lépésből áll, és mindegyiket ki tudod pipálni, ahogy haladsz.',
         faqQTool: 'Milyen eszköz kell hozzá?', faqATool: 'Ez az útmutató a(z) {tool} eszközt használja — de a módszer nagyon hasonlóan működik más AI-asszisztensekben is.',
         faqQPrep: 'Kell valamit előkészítenem?', faqQMist: 'Milyen hibákat kerüljek el?' },
-  es: { faqTitle: 'Preguntas rápidas', faqQTime: '¿Cuánto tiempo lleva?', faqATime: 'Unos {min} minutos — la guía tiene {steps} pasos y puedes ir marcándolos a medida que avanzas.',
+  es: { faqTitle: 'Preguntas rápidas', faqQSteps: '¿Cuántos pasos tiene?', faqASteps: 'La guía tiene {steps} pasos y puedes ir marcándolos a medida que avanzas.',
         faqQTool: '¿Qué herramienta necesito?', faqATool: 'Esta guía usa {tool} — pero el método funciona de forma muy parecida en otros asistentes de IA.',
         faqQPrep: '¿Necesito preparar algo?', faqQMist: '¿Qué errores debo evitar?' },
 
@@ -2785,13 +2785,11 @@ function buildGuidePage(a) {
   const levelChip = a.level ? `<span class="g-level">${escapeHtml(tr('lvl_' + a.level) || a.level)}</span>` : '';
   const stepsTotal = stepHeadings.length;   // többnyelvű STEP_RX-ből (régen csak "Step N"-t értett)
 
-  // GYIK-blokk (2026-07-11): 2 templatelt kérdés (idő, eszköz) + max 2 a már
+  // GYIK-blokk (2026-07-11): 2 templatelt kérdés (lépések száma, eszköz) + max 2 a már
   // MEGLÉVŐ (lefordított) szekciókból — $0 AI-költség, Google FAQ-jelöléssel.
   const faqs = [];
-  // 2026-12-04: ha a „Mielőtt elkezded” lista kimondja az elvégzés idejét („Nagyjából 10 perc”), a válasz
-  // AZT mondja — a read_time OLVASÁSI idő, és 181 útmutatóban ellentmondott a lapon álló előkészület-sornak.
-  const faqPerc = elvegzesiIdo(faqPrepBody) || a.readTime;
-  if (faqPerc && stepsTotal) faqs.push({ q: tr('faqQTime'), aHtml: `<p>${escapeHtml(tr('faqATime').replace('{min}', faqPerc).replace('{steps}', stepsTotal))}</p>` });
+  // 2027-01-02 (user: igen): elvégzési időt nem írunk, mert senki nem mérte; a lépések száma tény.
+  if (stepsTotal > 1) faqs.push({ q: tr('faqQSteps'), aHtml: `<p>${escapeHtml(tr('faqASteps').replace('{steps}', stepsTotal))}</p>` });
   // Kettőződés nélkül: "GitHub" + "GitHub Copilot" → "GitHub Copilot" (core/tool-label.js).
   const faqTool = toolLabel(a.company, a.tool);
   if (faqTool) faqs.push({ q: tr('faqQTool'), aHtml: `<p>${escapeHtml(tr('faqATool').replace('{tool}', faqTool))}</p>` });
