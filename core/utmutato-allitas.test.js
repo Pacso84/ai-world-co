@@ -76,6 +76,10 @@ p('legtobben-tulfizetnek', ["Look at the coverage in your area — most people o
 p('ai-bolti-ar', ["Keep in mind that the AI cannot see real store prices or sale dates where you live.", "The AI doesn't know what things cost in your local stores today."], ["Prices in the AI's answer can be wrong or out of date."]);
 p('fajlnev-elsokent', ["The file name is often the first thing an AI tool sees."], ["The file name can be visible to the AI tool too."]);
 p('nem-tanitott-beallitas', ["If you run a small online shop, you’ll know how to configure the chat so customers get rapid answers."], ["If you contact suppliers for work, put the order number first."]);
+p('mi-nem-emlekszik', ["Either way, the assistant does not remember your business on its own, so the brief is what keeps the tone consistent."], ["Some assistants also have a memory feature, but you can't count on it to recall every rule."]);
+p('allando-utasitas-egy-feladatra', ["Some assistants also let you save standing instructions in a settings or personalization area, often under a name like \"custom instructions.\" Look for something like that, but if you don't see it, don't worry; the note works everywhere."], ["Some assistants also let you save standing instructions, often under a name like \"custom instructions.\" Those can affect all your chats, so keep the deadline prompt in your note."]);
+p('kuldesre-kesz-vazlat', ["Within a few minutes, you'll have a ready-to-send email draft."], ["Within a few minutes, you'll have a first draft."]);
+p('sokaknak-bevalik', ["Many people do best with \"thank them, say no, and stop.\"", "Most small businesses answer the same handful of questions every week.", "It's usually faster and more effective to give the AI a clearer, more specific prompt in the chat."], ["A simple pattern is \"thank them, say no, and stop.\""]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

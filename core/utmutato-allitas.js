@@ -196,6 +196,18 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'nem-tanitott-beallitas', mi: "azt ígéri, hogy az olvasó a saját boltja csevegőjét is be tudja majd állítani, pedig erről egy lépés sem szól",
     uz: "The guide never teaches this. Promise only what the steps cover:",
     fn: md => mind(md, /\byou[’']ll know how to configure the chat\b/i) },
+  { id: 'mi-nem-emlekszik', mi: "azt állítja, hogy az asszisztens magától nem emlékszik; a ChatGPT-nek, a Claude-nak és a Gemininek van memóriája",
+    uz: "Too absolute: several assistants have a memory feature. Say that it may not recall every rule, so paste the brief again:",
+    fn: md => mind(md, /\bassistant (?:does not|doesn[’']t|won[’']t) remember your [a-z]+ on its own\b/i) },
+  { id: 'allando-utasitas-egy-feladatra', mi: "egyetlen feladat promptját állandó utasításnak menteti, és nem mondja meg, hogy az minden beszélgetésre hathat",
+    uz: "Custom instructions can affect all chats. Say so, and keep a one-task prompt in a note:",
+    fn: md => mind(md, /\bstanding instructions\b[^\n]*\bcustom instructions\b[^\n]*\bthe note works everywhere\b/i) },
+  { id: 'kuldesre-kesz-vazlat', mi: "küldésre késznek ígéri az MI első vázlatát, pedig előbb ellenőrizni kell",
+    uz: "An unchecked AI draft is not ready to send. Call it a first draft and point to the checking step:",
+    fn: md => mind(md, /\bready-to-send (?:\w+ )?draft\b/i) },
+  { id: 'sokaknak-bevalik', mi: "forrás nélkül állítja, hogy a legtöbb embernek vagy cégnek mi válik be, vagy mi a gyorsabb",
+    uz: "No source measures this. Offer it as a simple pattern, without the claim about many people:",
+    fn: md => mind(md, /\bmany people do best with\b|\bmost small businesses answer the same\b|\busually faster and more effective to give the AI\b/i) },
   // — ÚJ SZABÁLY IDE —
 ];
 
