@@ -3,7 +3,7 @@
   "probalva": "2026-12-02T18:50:49.405Z",
   "doboz": {
     "keszult": "2026-12-02T18:50:49.405Z",
-    "enHash": "e299a9e1414780f3d26743e1c556ea66c6d64577",
+    "enHash": "86c0e3d97b48158aa8d36beabdfa89c8ab5d00f5",
     "forrasok": {
       "https://support.google.com/gemini/answer/15574928": "Make calls & send messages on WhatsApp with the Gemini mobile app on Android",
       "https://support.google.com/gemini/answer/15574940": "Send messages with the Gemini mobile app on Android",
@@ -30,7 +30,7 @@
       },
       {
         "symptom": "The ChatGPT phone line stopped responding partway through the month.",
-        "why": "You can talk to 1-800-ChatGPT for a limited number of minutes each month. We provide a notice as you approach the limit and inform you when the limit has been reached.",
+        "why": "You can talk to 1-800-ChatGPT for a limited number of minutes each month. OpenAI gives a notice as you approach the limit and tells you when you have reached it.",
         "fix": "In ChatGPT: You can talk to 1-800-ChatGPT for 30 minutes per month for free (US and CA only). You can continue chatting with ChatGPT by downloading the ChatGPT app at chatgpt.com/download or going to chatgpt.com.",
         "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
       }
@@ -56,7 +56,7 @@
       },
       {
         "symptom": "A ChatGPT telefonvonala a hónap közepén abbahagyta a válaszadást.",
-        "why": "Az 1-800-ChatGPT szolgáltatással havonta korlátozott számú percig beszélhetsz. A limit közeledtével értesítést küldünk, és tájékoztatunk, amikor eléred a limitet.",
+        "why": "Az 1-800-ChatGPT szolgáltatással havonta korlátozott számú percig beszélhetsz. Az OpenAI jelzi, ha közeledsz a korláthoz, és azt is, ha elérted.",
         "fix": "A ChatGPT-ben: Az 1-800-ChatGPT szolgáltatással havonta 30 percig ingyenesen beszélhetsz (csak az Egyesült Államokban és Kanadában). A ChatGPT-vel folytathatod a csevegést a ChatGPT alkalmazás letöltésével a chatgpt.com/download oldalról, vagy a chatgpt.com megnyitásával.",
         "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
       }
@@ -82,7 +82,7 @@
       },
       {
         "symptom": "La línea telefónica de ChatGPT dejó de responder a mitad de mes.",
-        "why": "Puedes hablar con 1-800-ChatGPT durante un número limitado de minutos cada mes. Te avisamos cuando te acercas al límite y te informamos cuando se alcanza el límite.",
+        "why": "Puedes hablar con 1-800-ChatGPT durante un número limitado de minutos cada mes. OpenAI te avisa cuando te acercas al límite y cuando lo alcanzas.",
         "fix": "En ChatGPT: Puedes hablar con 1-800-ChatGPT durante 30 minutos al mes de forma gratuita (solo en EE. UU. y Canadá). Puedes seguir chateando con ChatGPT descargando la aplicación ChatGPT en chatgpt.com/download o accediendo a chatgpt.com.",
         "source": "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone"
       }

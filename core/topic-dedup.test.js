@@ -173,7 +173,12 @@ if (ELES_LOG_ELOTTE) {
   const elesBy = new Set(valodiak.map(e => e.by).filter(Boolean));
   // 'exact' (10-24): a betűre egyező cím ága (topic-dedup.js 73. sor) — 10-24-én fordult elő először
   // élesben, és a CI-ben pirosra vitte ezt a tesztet, pedig szabályos döntés.
-  for (const b of elesBy) assert.ok(['embedding', 'jaccard', 'exact'].includes(b),
+  // 'feladat' (2027-01-02): a core/feladat-ismetles.js ága először élesben — ugyanígy vitte pirosra a tesztet. Ezért a lista
+  // teljességét most a KÓD adja: minden réteg, amelynek döntése a naplóba kerülhet, már megírásakor ide kényszerül.
+  const ISMERT = ['embedding', 'jaccard', 'exact', 'feladat', 'targy'];
+  for (const m of ['topic-dedup.js', 'feladat-ismetles.js', 'hir-ismetles.js'])
+    for (const [, b] of rfs(new URL('./' + m, import.meta.url), 'utf-8').matchAll(/\bby: *'([a-z-]+)'/g)) assert.ok(ISMERT.includes(b), `🔴 ${m}: új \`by\` érték (${b}) — vedd fel az ISMERT listába`);
+  for (const b of elesBy) assert.ok(ISMERT.includes(b),
     '🔴 ismeretlen `by` érték az éles naplóban: ' + b);
 }
 

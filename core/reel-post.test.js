@@ -389,8 +389,11 @@ await at('⛔ ÉLES küldésnél viszont a hiányzó webhook megállít', async 
 });
 
 await at('🧪 próbamód halott címre is szól — ez a lényege', async () => {
-  const { f } = mock({ headOk: false });
-  assert.equal((await sendReel({ video: VIDEO, caption: 'c', hook: HOOK, fetchFn: f, dry: true })).ok, false);
+  // alvas: ál-óra — enélkül a próbák közti valódi 3 × 15 mp várakozás futott (a tesztsor leglassabb fájlja volt)
+  const { f, hivott } = mock({ headOk: false }), alvasok = [];
+  assert.equal((await sendReel({ video: VIDEO, caption: 'c', hook: HOOK, fetchFn: f, dry: true, alvas: async (ms) => { alvasok.push(ms); } })).ok, false);
+  assert.equal(hivott.length, 4, 'próbamódban is mind a 4 próba lefut');
+  assert.deepEqual(alvasok, [15000, 15000, 15000], 'az alapértelmezett várakozás él');
 });
 
 // ── és a VALÓDI cikkeken ────────────────────────────────────────────

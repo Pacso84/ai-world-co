@@ -59,6 +59,9 @@ p('youtube-link-minden-asszisztens', ["Any modern AI assistant can read the page
 p('hang-stopperben', ["Open the Clock app and switch to a stopwatch, which often has a record option."], ["Install a recorder app from the official store."]);
 p('gemini-gems-projekt', ["Claude has Projects, ChatGPT has projects, Gemini has Gems."], ["Claude and ChatGPT have projects."]);
 p('asszisztens-nem-lat-elot', ["The assistant cannot see live schedules or ticket availability.","Keep in mind that the AI cannot check current admission fees or store prices."], ["The assistant's answer may contain outdated opening hours."]);
+p('duckai-csak-helyben', ["DuckDuckGo says these chats are stored locally on your device, not on its servers, so they may not appear on a different device."], ["By default, these chats are stored locally on your device. The optional **Sync & Backup** keeps an encrypted copy on a DuckDuckGo server."]);
+p('csak-abbol-amit-beirsz', ["Check opening hours and transit times yourself before you go, because the chat only works from what you type."], ["Check opening hours yourself, because the AI's answers can be wrong or out of date. The AI only knows what you tell it about your child."]);
+p('ket-perc-teljes-ido', ["- **Total time:** about 15 to 20 minutes\nThat's it: in two minutes you'll have a real plan to work from."], ["- **Total time:** about 5 minutes\nIn five minutes you'll have a real plan to work from."]);
 // — ÚJ PRÓBA IDE —
 
 for (const s of UTMUTATO_SZABALYOK) assert.ok(proba.has(s.id) && s.mi && s.uz, s.id + ': nincs próbája vagy leírása');

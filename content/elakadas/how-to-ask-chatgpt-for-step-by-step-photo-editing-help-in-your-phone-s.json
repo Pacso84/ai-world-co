@@ -1,53 +1,5 @@
 {
   "slug": "how-to-ask-chatgpt-for-step-by-step-photo-editing-help-in-your-phone-s",
   "probalva": "2027-01-02T04:53:02.868Z",
-  "doboz": {
-    "keszult": "2027-01-02T04:53:02.868Z",
-    "enHash": "e2de49cfabbf5aa7b6e53d34eb85a47aef52ad10",
-    "forrasok": {
-      "https://help.openai.com/en/articles/20001274-chatgpt-voice": "ChatGPT Voice"
-    },
-    "en": [
-      {
-        "symptom": "I can't find the option to share my camera or screen during a voice chat.",
-        "why": "Live video and screen sharing are rolling out on iOS and Android. If your plan includes these features, you may get Live 1.2 audio before the sharing controls appear.",
-        "fix": "Live video and screen sharing are available on Plus and all Pro plans. On eligible plans, you can share your camera or screen while using Chat or Work in the ChatGPT app.",
-        "source": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
-      },
-      {
-        "symptom": "I can't tell how many minutes of voice time I have left.",
-        "why": "The percentage left doesn't tell you how many minutes you can talk. On plans with shared usage, Voice on web and mobile counts toward your shared allowance.",
-        "fix": "On plans with shared usage, open Usage in Settings to check your remaining allowance and reset times.",
-        "source": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
-      }
-    ],
-    "hu": [
-      {
-        "symptom": "Nem találom a kamerám vagy a képernyőm megosztására szolgáló lehetőséget hangcsevegés közben.",
-        "why": "Az élő videó és a képernyőmegosztás fokozatosan válik elérhetővé iOS és Android rendszeren. Ha a csomagod tartalmazza ezeket a funkciókat, előfordulhat, hogy előbb kapod meg a Live 1.2 hangfunkciót, mint hogy megjelennének a megosztási vezérlők.",
-        "fix": "Az élő videó és a képernyőmegosztás Plus és minden Pro csomagban elérhető. Jogosult csomagok esetén megoszthatod a kamerádat vagy a képernyődet, miközben a Chat vagy a Work funkciót használod a ChatGPT alkalmazásban.",
-        "source": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
-      },
-      {
-        "symptom": "Nem tudom, hány perc hangidőm maradt.",
-        "why": "A hátralévő százalékos értékből nem derül ki, hány percig beszélhetsz. A megosztott használatot biztosító csomagoknál a webes és mobilos Voice beleszámít a közös keretbe.",
-        "fix": "A megosztott használatot biztosító csomagoknál nyisd meg a Settings menüben a Usage lehetőséget a fennmaradó keret és a visszaállítási időpontok ellenőrzéséhez.",
-        "source": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
-      }
-    ],
-    "es": [
-      {
-        "symptom": "No encuentro la opción para compartir mi cámara o pantalla durante un chat de voz.",
-        "why": "El video en directo y el uso compartido de pantalla se están implementando gradualmente en iOS y Android. Si tu plan incluye estas funciones, es posible que recibas el audio de Live 1.2 antes de que aparezcan los controles para compartir.",
-        "fix": "El video en directo y el uso compartido de pantalla están disponibles en Plus y en todos los planes Pro. En los planes que cumplen los requisitos, puedes compartir tu cámara o pantalla mientras usas Chat o Work en la aplicación ChatGPT.",
-        "source": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
-      },
-      {
-        "symptom": "No sé cuántos minutos de tiempo de voz me quedan.",
-        "why": "El porcentaje restante no te indica cuántos minutos puedes hablar. En los planes con uso compartido, Voice en la web y en dispositivos móviles cuenta para tu límite compartido.",
-        "fix": "En los planes con uso compartido, abre Usage en Settings para consultar tu límite restante y las horas de restablecimiento.",
-        "source": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
-      }
-    ]
-  }
+  "doboz": null
 }

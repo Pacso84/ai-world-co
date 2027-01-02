@@ -3,7 +3,7 @@
   "probalva": "2026-10-29T03:50:09.618Z",
   "doboz": {
     "keszult": "2026-10-29T03:50:09.618Z",
-    "enHash": "2625e033a78625b213a7877b6457f4b196f92f98",
+    "enHash": "7e56f5a80b0d213db4ba41273c9eff7c5c4f83b8",
     "forrasok": {
       "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations": "I would like to input sensitive data into my chats with claude who can view my conversations",
       "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data": "Exporting your ChatGPT history and data"
@@ -11,7 +11,7 @@
     "en": [
       {
         "symptom": "Is it okay to paste my health records or a password into Claude?",
-        "why": "We recommend being thoughtful about sharing highly sensitive personal details, such as health records, passwords or private login credentials, and confidential business or personal documents.",
+        "why": "Anthropic recommends being thoughtful about sharing highly sensitive personal details, such as health records, passwords or private login credentials, and confidential business or personal documents.",
         "fix": "In Claude: be thoughtful about sharing health records, passwords or private login credentials, and confidential business or personal documents in your chats. You can adjust your privacy and model improvement settings at any time.",
         "source": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       },
@@ -31,7 +31,7 @@
     "hu": [
       {
         "symptom": "Rendben van, ha egészségügyi nyilvántartásokat vagy jelszót illesztek be a Claude-ba?",
-        "why": "Azt javasoljuk, hogy körültekintően oszd meg a rendkívül érzékeny személyes adatokat, például egészségügyi nyilvántartásokat, jelszavakat vagy privát bejelentkezési adatokat, valamint bizalmas üzleti vagy személyes dokumentumokat.",
+        "why": "Az Anthropic azt javasolja, hogy körültekintően oszd meg a rendkívül érzékeny személyes adatokat, például egészségügyi nyilvántartásokat, jelszavakat vagy privát bejelentkezési adatokat, valamint bizalmas üzleti vagy személyes dokumentumokat.",
         "fix": "A Claude-ban: körültekintően oszd meg az egészségügyi nyilvántartásokat, jelszavakat vagy privát bejelentkezési adatokat, valamint bizalmas üzleti vagy személyes dokumentumokat a csevegéseidben. Az adatvédelmi és modellfejlesztési beállításaidat bármikor módosíthatod.",
         "source": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       },
@@ -51,7 +51,7 @@
     "es": [
       {
         "symptom": "¿Está bien pegar mis registros médicos o una contraseña en Claude?",
-        "why": "Te recomendamos que seas prudente al compartir datos personales muy confidenciales, como registros médicos, contraseñas o credenciales privadas de inicio de sesión, así como documentos empresariales o personales confidenciales.",
+        "why": "Anthropic recomienda que seas prudente al compartir datos personales muy confidenciales, como registros médicos, contraseñas o credenciales privadas de inicio de sesión, así como documentos empresariales o personales confidenciales.",
         "fix": "En Claude: sé prudente al compartir registros médicos, contraseñas o credenciales privadas de inicio de sesión, así como documentos empresariales o personales confidenciales en tus chats. Puedes ajustar tu configuración de privacidad y de mejora del modelo en cualquier momento.",
         "source": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       },

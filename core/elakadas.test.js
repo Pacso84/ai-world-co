@@ -4,8 +4,9 @@
 // hanem hogy KITALÁLT hibaelhárítás kerül élő oldalra: nem létező menü, kitalált forrás-URL, a súgóban
 // nem szereplő állítás, vagy a „Common mistakes” megismétlése. Ezeket kell biztosan kiszűrni.
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import {
-  ELAKADAS_BE, jeloltCikkek, promptEpit, valaszErtelmez, alatamasztott, ismetliHibat, dobozKeszit, tunetIllik, igazoltResz, keszulekNev
+  ELAKADAS_BE, jeloltCikkek, promptEpit, valaszErtelmez, alatamasztott, ismetliHibat, dobozKeszit, tunetIllik, igazoltResz, keszulekNev, cegHang, idegenHang
 } from './elakadas.js';
 
 const U1 = 'https://help.openai.com/en/articles/8555545-file-uploads-faq';
@@ -353,6 +354,31 @@ assert.equal(ismetliHibat(jo2, ''), false);
     { symptom: 'Upload limit reached', why: 'w', fix: 'f', source: u },
     { symptom: '  upload   LIMIT reached ', why: 'w2', fix: 'f2', source: u }] });
   assert.equal(valaszErtelmez(ket, cikk).length, 1, 'ugyanaz a tünet kétszer');
+}
+
+// 10) A SZOLGÁLTATÓ HANGJA + IDEGEN HANG-TÉMA (2027-01-02): a mondatok az élő dobozokban talált VALÓDI hibák
+{
+  for (const v of ['We only allow a maximum of three Claude accounts to be verified with the same phone number.',
+    'Log in to one of them and contact our Support team to ask for help unlinking your phone number.',
+    "By default, we don't keep the audio from your voice mode conversations.", 'You can give feedback on that response to let us know.']) assert.ok(cegHang(v), v);
+  for (const v of ['You can talk to 1-800-ChatGPT for 30 minutes per month for free (US and CA only).',
+    'Turn off Allow us to use your voice data.', 'Anthropic allows at most three Claude accounts per phone number.']) assert.ok(!cegHang(v), v);
+  assert.ok(cegHang('Vedd fel a kapcsolatot a Support csapatunkkal.', 'hu') && cegHang('Ponte en contacto con nuestro equipo.', 'es'));
+  const c = [{ url: U1, cim: 'x', szoveg: FORRAS1 }];
+  assert.equal(valaszErtelmez(JSON.stringify({ items: [{ symptom: 's', why: 'We only allow 80 files.', fix: 'Split the file.', source: U1 }] }), c).length, 0);
+  assert.match(promptEpit(utm, c).rendszer, /Never speak as the company/);
+  const perc = { symptom: "I can't tell how many minutes of voice time I have left." };
+  assert.ok(idegenHang(perc, 'Ask ChatGPT for step-by-step photo editing help.'));
+  assert.ok(!idegenHang(perc, 'Speak your message instead of typing.') && !idegenHang(perc, undefined));
+  // AZ ÉLŐ DOBOZOK: egyikben sem szól a szolgáltató a mi nevünkben, és nincs idegen hang-téma
+  const D = new URL('../content/elakadas/', import.meta.url), A = new URL('../content/articles/', import.meta.url), rossz = [], torzs = {};
+  for (const f of readdirSync(A).filter(f => f.endsWith('.json'))) { const a = JSON.parse(readFileSync(new URL(encodeURIComponent(f), A), 'utf-8')); torzs[a._meta?.slug] = a.article_markdown; }
+  for (const f of readdirSync(D).filter(f => f.endsWith('.json'))) {
+    const d = JSON.parse(readFileSync(new URL(encodeURIComponent(f), D), 'utf-8')).doboz;
+    for (const l of ['en', 'hu', 'es']) for (const i of d?.[l] || []) if ([i.symptom, i.why, i.fix].some(v => cegHang(v, l))) rossz.push(f + ' ' + l + ': ' + i.why);
+    for (const i of d?.en || []) if (idegenHang(i, torzs[f.slice(0, -5)])) rossz.push(f + ': ' + i.symptom);
+  }
+  assert.deepEqual(rossz, [], 'hibás élő doboz');
 }
 
 console.log('✅ elakadas: modul rendben');

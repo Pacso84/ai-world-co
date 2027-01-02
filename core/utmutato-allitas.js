@@ -144,6 +144,16 @@ export const UTMUTATO_SZABALYOK = [
   { id: 'asszisztens-nem-lat-elot', mi: "azt állítja, hogy az asszisztens nem lát élő vagy friss adatot; több asszisztens keres a weben, csak tévedhet",
     uz: "Too absolute: several assistants can search the web. Say that opening hours, fees and tickets may be outdated in the answer, so check the official website:",
     fn: md => mind(md, /\b(?:assistant|AI|it) can(?:not|'t) (?:see|check|access) (?:live|current|real-time)\b/i) },
+  { id: 'duckai-csak-helyben', mi: "Duck.ai: azt írja, hogy a csevegések csak az eszközön vannak; ez csak az alapbeállítás, a Sync & Backup a szerverre is ment",
+    uz: "Local storage is only the default. Say \"by default\" and mention the optional Sync & Backup, which keeps an encrypted copy on a DuckDuckGo server:",
+    fn: md => (/Sync & Backup/.test(md) ? [] : mind(md, /\bchats?\b[^.]*\blocally on your device\b[^.]*\bservers?\b/i)) },
+  { id: 'csak-abbol-amit-beirsz', mi: "a nyitvatartást azzal indokolja, hogy a csevegés csak abból dolgozik, amit beírsz; valójában a válasz lehet téves vagy elavult",
+    uz: "That is not the reason. Say that the AI's answers can be wrong or out of date:",
+    fn: md => mind(md, /\bchat only works from what you type\b/i) },
+  { id: 'ket-perc-teljes-ido', mi: "a végén jóval rövidebb időt ígér, mint a saját „Total time” sora",
+    uz: "This contradicts the guide's own Total time line. Drop the number of minutes:",
+    fn: md => { const o = +(String(md).match(/Total time:?\*{0,2}:?\s*(?:about |around |roughly )?(\d+)/i) || [])[1], SZ = { one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10 };
+      return o ? mind(md, /\bin (?:about |under |just )?(?:one|two|three|four|five|ten|\d+) minutes?,? you(?:'ll| will) have\b/i).filter(m => { const n = m.match(/\bin (?:about |under |just )?(\w+) minutes?/i)[1].toLowerCase(); return (SZ[n] || +n) * 2 < o; }) : []; } },
   // — ÚJ SZABÁLY IDE —
 ];
 

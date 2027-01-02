@@ -3,7 +3,7 @@
   "probalva": "2026-10-31T14:04:53.043Z",
   "doboz": {
     "keszult": "2026-10-31T14:04:53.043Z",
-    "enHash": "4badc84c94533d25a218ff773342c9087591f426",
+    "enHash": "e3ee6a65747f19ae3394b3e0ae62c474fea2558b",
     "forrasok": {
       "https://support.google.com/gemini/answer/15574928": "Make calls & send messages on WhatsApp with the Gemini mobile app on Android",
       "https://support.google.com/gemini/answer/13275746": "Send feedback or report a problem with Gemini Apps - Computer"
@@ -18,7 +18,7 @@
       {
         "symptom": "How do I report a Gemini answer that feels unsafe?",
         "why": "If you get a response that's inaccurate or that you feel is unsafe, you can give feedback on that response. Choosing a reason helps Gemini understand your rating.",
-        "fix": "In Gemini: below the response, click Good response or Bad response. If you select Bad response because it's unsafe or offensive, selecting Offensive / Unsafe helps us understand your rating.",
+        "fix": "In Gemini: below the response, click Good response or Bad response. If you select Bad response because it's unsafe or offensive, selecting Offensive / Unsafe helps Google understand your rating.",
         "source": "https://support.google.com/gemini/answer/13275746"
       }
     ],
@@ -32,7 +32,7 @@
       {
         "symptom": "Hogyan jelenthetek egy nem biztonságosnak tűnő Gemini-választ?",
         "why": "Ha pontatlan választ kapsz, vagy úgy érzed, hogy egy válasz nem biztonságos, visszajelzést adhatsz róla. Az ok kiválasztása segít a Gemininek megérteni az értékelésedet.",
-        "fix": "A Geminiben: a válasz alatt kattints a Jó válasz vagy a Rossz válasz lehetőségre. Ha azért választod a Rossz válasz lehetőséget, mert a válasz nem biztonságos vagy sértő, a Sértő / Nem biztonságos lehetőség kiválasztása segít nekünk megérteni az értékelésedet.",
+        "fix": "A Geminiben: a válasz alatt kattints a Jó válasz vagy a Rossz válasz lehetőségre. Ha azért választod a Rossz válasz lehetőséget, mert a válasz nem biztonságos vagy sértő, a Sértő / Nem biztonságos lehetőség kiválasztása segít a Google-nek megérteni az értékelésedet.",
         "source": "https://support.google.com/gemini/answer/13275746"
       }
     ],
@@ -46,7 +46,7 @@
       {
         "symptom": "¿Cómo informo de una respuesta de Gemini que parece insegura?",
         "why": "Si recibes una respuesta inexacta o que te parece insegura, puedes enviar comentarios sobre esa respuesta. Elegir un motivo ayuda a Gemini a entender tu valoración.",
-        "fix": "En Gemini: debajo de la respuesta, haz clic en Good response o Bad response. Si seleccionas Bad response porque es insegura u ofensiva, seleccionar Offensive / Unsafe nos ayuda a entender tu valoración.",
+        "fix": "En Gemini: debajo de la respuesta, haz clic en Good response o Bad response. Si seleccionas Bad response porque es insegura u ofensiva, seleccionar Offensive / Unsafe ayuda a Google a entender tu valoración.",
         "source": "https://support.google.com/gemini/answer/13275746"
       }
     ]

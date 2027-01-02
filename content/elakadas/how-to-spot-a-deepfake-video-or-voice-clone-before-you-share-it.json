@@ -3,7 +3,7 @@
   "probalva": "2026-12-30T21:57:03.520Z",
   "doboz": {
     "keszult": "2026-12-30T21:57:03.520Z",
-    "enHash": "c88ce4282667f9ee0f6970d21db342ccd31d6a9d",
+    "enHash": "32ef75afe797758e4755faa55c86f59d291f8488",
     "forrasok": {
       "https://support.google.com/gemini/answer/18941404": "Assign & track Gemini tasks through text message - Computer",
       "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic": "Share your voice recordings with Anthropic"
@@ -17,7 +17,7 @@
       },
       {
         "symptom": "Could someone copy my voice from my Claude voice chats?",
-        "why": "By default, we don't keep the audio from your voice mode conversations or dictated prompts. We don't use your recordings to recreate your voice or to recognize who you are from your voice.",
+        "why": "By default, Anthropic doesn't keep the audio from your voice mode conversations or dictated prompts. It says it doesn't use your recordings to recreate your voice or to recognize who you are from your voice.",
         "fix": "In Claude: To stop sharing new recordings, go to Settings, then Privacy, and turn off Allow us to use your voice data. To remove recordings you've already shared, tap \"Delete shared recordings.\"",
         "source": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
       }
@@ -31,7 +31,7 @@
       },
       {
         "symptom": "Valaki lemásolhatja a hangomat a Claude-dal folytatott hangcsevegéseimből?",
-        "why": "Alapértelmezés szerint nem őrizzük meg a hangmódú beszélgetéseidből vagy diktált parancsaidból származó hanganyagot. Nem használjuk a felvételeidet a hangod újraalkotására, és arra sem, hogy a hangod alapján felismerjük, ki vagy.",
+        "why": "Az Anthropic alapértelmezés szerint nem őrzi meg a hangmódú beszélgetéseid és a lediktált kéréseid hanganyagát. Azt írja, hogy nem használja a felvételeidet a hangod újraalkotására, és arra sem, hogy a hangod alapján felismerjük, ki vagy.",
         "fix": "A Claude-ban: az új felvételek megosztásának leállításához nyisd meg a Settings, majd a Privacy menüt, és kapcsold ki az Allow us to use your voice data lehetőséget. A már megosztott felvételek eltávolításához koppints a „Delete shared recordings” lehetőségre.",
         "source": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
       }
@@ -45,7 +45,7 @@
       },
       {
         "symptom": "¿Podría alguien copiar mi voz de mis chats de voz de Claude?",
-        "why": "De forma predeterminada, no conservamos el audio de tus conversaciones en el modo de voz ni de tus indicaciones dictadas. No usamos tus grabaciones para recrear tu voz ni para reconocer quién eres por tu voz.",
+        "why": "De forma predeterminada, Anthropic no conserva el audio de tus conversaciones en el modo de voz ni de tus indicaciones dictadas. Afirma que no usa tus grabaciones para recrear tu voz ni para reconocer quién eres por tu voz.",
         "fix": "En Claude: Para dejar de compartir grabaciones nuevas, ve a Settings, luego a Privacy y desactiva Allow us to use your voice data. Para eliminar las grabaciones que ya compartiste, toca \"Delete shared recordings.\"",
         "source": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
       }

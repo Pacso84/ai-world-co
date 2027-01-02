@@ -35,7 +35,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { szolgaltatok, indexLetolt } from './sugo-index.js';
-import { ELAKADAS_BE, jeloltCikkek, promptEpit, valaszErtelmez, dobozKeszit } from './elakadas.js';
+import { ELAKADAS_BE, jeloltCikkek, promptEpit, valaszErtelmez, dobozKeszit, cegHang } from './elakadas.js';
 import { cikkTorzs } from './sugo-torzs.js';
 import { latogatasok } from './guide-prune.js';
 import { utmutatoE } from './guide-kind.js';
@@ -87,6 +87,7 @@ export function utmutatoAdat(cikkJson) {
     slug, tool: j._meta?.tool || '', company: j._meta?.company || '',
     cim: (md.match(/^#\s+(.+)$/m) || [])[1] || slug,
     eszkoz: j._meta?.tool || '',
+    torzs: md,
     lepesek: szek.filter(s => STEP_RX.test(s.split('\n')[0])).map(s => s.split('\n')[0].replace(STEP_RX, '').trim()),
     hibak: (szek.find(s => /^common mistakes/i.test(s)) || '').split('\n').slice(1).join('\n').trim()
   };
@@ -203,6 +204,9 @@ const egyAlak = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '
 const LINK_VAGY_HTML = /https?:\/\/|www\.|[<>]|\]\(/i;
 const MAX_MEZO = { symptom: 300, why: 900, fix: 1200 };
 
+/** A fordítás nyelvkódja nélkül is: bármelyik nyelven a szolgáltató nevében szól-e. */
+const cegHangHuEs = v => cegHang(v, 'hu') || cegHang(v, 'es');
+
 /** A JSON kibontása: ```json burok → nyers szöveg → az első „{” és az utolsó „}” közötti rész. */
 function jsonKibont(szoveg) {
   const s = String(szoveg || '').trim();
@@ -231,7 +235,7 @@ export function forditasErtelmez(szoveg, items) {
     const tetel = {};
     for (const mezo of ['symptom', 'why', 'fix']) {
       const v = it[mezo];
-      if (typeof v !== 'string' || !v.trim() || v.trim().length > MAX_MEZO[mezo] || LINK_VAGY_HTML.test(v)) return null;
+      if (typeof v !== 'string' || !v.trim() || v.trim().length > MAX_MEZO[mezo] || LINK_VAGY_HTML.test(v) || cegHangHuEs(v)) return null;
       tetel[mezo] = v.trim();
     }
     // VISSZAMÁSOLT (angol) mező: a 40 szavas küszöb alatt a bodyLooksUntranslated nem lát semmit, a tünetet pedig sosem

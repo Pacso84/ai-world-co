@@ -112,6 +112,7 @@ ${eszkozSzabaly}
 - Keep every condition from the article (a plan, "only", "if", "before", "unless") in the SAME sentence as the step it applies to.
 - Write menu paths in words ("in Settings under Data controls"), never with ">".
 - The reader never sees the help article: never mention "the article", "the FAQ" or "the help page" — state the fact itself.
+- Never speak as the company: no "we", "our" or "us". Name the company or the product instead ("Anthropic allows…", "contact Claude support").
 - Never state a price, fee or dollar amount for any product or plan (we never publish prices).
 - Never name specific devices, hardware models or device brands (e.g. phone, tablet, laptop or speaker models) and never contrast what works on one device versus another. Leave out any problem that only applies to particular devices.
 - US English.`;
@@ -155,6 +156,21 @@ export const keszulekNev = v => typeof v === 'string' &&
   (/\b(samsung|galaxy|pixel\s*\d+[a-z]*|pixel\s+(phones?|devices?|pro|fold|tablet|watch|buds)|z\s*(flip|fold)\s*\d*|iphone\s*\d+|ipad\s+(pro|air|mini)|macbook|surface\s+(pro|laptop|go|book)|oneplus|xiaomi|huawei|motorola|oppo|vivo|nokia|xperia|echo\s+(show|dot|pop|hub|studio|spot|frames|buds)|fire\s+(tv|hd|tablet)|kindle|chromebook|apple\s+watch|galaxy\s+watch|nest\s+(hub|audio|mini)|google\s+tv|fitbit|android\s+auto|carplay|air\s*pods?|vision\s+pro|wear\s*os)\b/i.test(v) ||
     /\bcopilot\s*\+\s*pcs?\b/i.test(v));
 
+/** A SZOLGÁLTATÓ NEVÉBEN beszél-e a tétel („We only allow…”, „contact our Support team”)? MIÉRT (2027-01-02): a súgó többes
+ *  első személye változatlanul átkerült a mi oldalunkra (58 dobozból 8), mintha mi őriznénk a hangfelvételt vagy mi tiltanánk a
+ *  fiókot. A gomb neve (Allow us to use…) nem beszéd; a „US” ország. */
+const CEG_HANG = {
+  en: v => /\b(?:we|our|ours)\b/i.test(v) || /\bus\b/.test(v),
+  hu: v => /(?<!\p{L})(?:csapatunk\p{L}*|engedélyezzük|javasoljuk|küldünk|tájékoztatunk|őrizzük|használjuk|nekünk)(?!\p{L})/iu.test(v),
+  es: v => /(?<!\p{L})(?:nuestr[oa]s?|permitimos|recomendamos|conservamos|usamos|avisamos|informamos|(?:informar|contar|ayudar)nos|nos ayuda)(?!\p{L})/iu.test(v)
+};
+export const cegHang = (v, nyelv = 'en') => typeof v === 'string' && !!CEG_HANG[nyelv]?.(v.replace(/Allow us to use your voice data/gi, ''));
+
+/** HANGOS TÉMA olyan útmutatóban, amely a hangról egy szót sem ír? MIÉRT (2027-01-02): a képszerkesztős útmutató a ChatGPT Voice
+ *  percszámlálójáról kapott dobozt. `torzs` = a teljes angol cikk; nélküle nem ítél. */
+export const idegenHang = (item, torzs) => !!torzs && /\b(?:voice|microphone|dictat\w*)\b/i.test(String(item?.symptom || '')) &&
+  !/\b(?:voice|microphone|dictat\w*|speak\w*|spoken|aloud|talk(?:ing)? to|hands-free|audio)\b/i.test(torzs);
+
 /** A JSON kibontása: ```json burok → nyers szöveg → az első „{” és az utolsó „}” közötti rész. */
 function jsonKibont(szoveg) {
   const s = String(szoveg || '').trim();
@@ -191,6 +207,7 @@ export function valaszErtelmez(szoveg, cikkek) {
     if ([it.why, it.fix].some(cikkreUtal)) continue;
     if ([it.symptom, it.why, it.fix].some(keszulekNev)) continue;   // készüléknév = megkülönböztetés (user 10-26)
     if ([it.symptom, it.why, it.fix].some(v => typeof v === 'string' && vanAr(v))) continue;   // árat nem közlünk (user 11-01, core/ar-tilalom.js)
+    if ([it.symptom, it.why, it.fix].some(v => cegHang(v))) continue;   // a szolgáltató nevében beszél (2027-01-02)
     const tetel = { symptom, why, fix, source };
     const prompt = szovegMezo(it.prompt, 400);
     if (prompt && /^["“„]/.test(prompt)) tetel.prompt = prompt;
@@ -368,7 +385,7 @@ export function eszkozElotagOk(item) {
 export function dobozKeszit(items, forrasok, hibak, be = ELAKADAS_BE, utm) {
   if (!be) return null;
   const elotagKell = !!utm && !String(utm.eszkoz || '').trim();
-  const marad = (items || []).map(it => igazoltResz(it, forrasok?.[it?.source])).filter(it => it && tunetIllik(it, forrasok?.[it?.source]) &&
+  const marad = (items || []).map(it => igazoltResz(it, forrasok?.[it?.source])).filter(it => it && tunetIllik(it, forrasok?.[it?.source]) && !idegenHang(it, utm?.torzs) &&
     !ismetliHibat(it, hibak, [utm?.cim, utm?.eszkoz].join(' ')) && (!elotagKell || eszkozElotagOk(it)));
   return marad.length >= 2 ? { items: marad.slice(0, 4) } : null;
 }
